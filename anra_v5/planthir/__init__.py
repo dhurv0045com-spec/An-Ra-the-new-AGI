@@ -70,6 +70,7 @@ from .archives import (
     mirror_to_working_dir,
     prune_completed_job_artifacts,
     safe_extract_planthir_archive,
+    verify_and_load_weights,
     verify_session_archive,
     win_long_path,
 )
@@ -204,6 +205,7 @@ from .resources import (
 from .scheduler import IndependentWorkerScheduler, WorkerJobSpec, run_scheduled_workers
 from .scoring import (
     TypedByteSequenceKernel,
+    decode_bytes_safe,
     decode_generated_bytes,
     infer_public_byte_bound,
     normalize_typed_value,
@@ -358,6 +360,7 @@ __all__ = [
     "compute_effective_rank",
     "compute_representation_isotropy",
     "ConfirmLock",
+    "decode_bytes_safe",
     "decode_generated_bytes",
     "default_protocol_manifest",
     "detect_truth_leaks",
@@ -457,6 +460,7 @@ __all__ = [
     "verify_single_planthir_zip",
     "verify_split_disjointness",
     "verify_tier2_capsule",
+    "verify_and_load_weights",
     "win_long_path",
     "write_tier1_summary",
     "write_tier2_diagnostic_capsule",

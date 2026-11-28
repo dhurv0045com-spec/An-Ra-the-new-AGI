@@ -363,22 +363,42 @@ class CheckpointStore:
         return {"schema": MILESTONES_SCHEMA, "lineage_id": self.lineage_id,
                 "milestones": milestones}
 
-    def restore(self, checkpoint_sha256: str | None = None) -> tuple[TrainingState, dict[str, bytes]]:
+    def restore(
+        self,
+        checkpoint_sha256: str | None = None,
+        *,
+        allow_compacted_weights_only: bool = False,
+    ) -> tuple[TrainingState, dict[str, bytes]]:
         """Restore the established local v1 format, rejecting distributed heads."""
 
-        state, payloads = self._restore_transaction(checkpoint_sha256)
+        state, payloads = self._restore_transaction(
+            checkpoint_sha256,
+            allow_compacted_weights_only=allow_compacted_weights_only,
+        )
         if "distributed.json" in payloads:
             raise ValueError("distributed v2 checkpoint requires restore_distributed")
         return state, payloads
 
+    def restore_weights_only(self, checkpoint_sha256: str | None = None) -> tuple[TrainingState, dict[str, bytes]]:
+        """Verify SHA-256 integrity and restore either a full or leaf-compacted weights-only checkpoint."""
+
+        return self.restore(checkpoint_sha256, allow_compacted_weights_only=True)
+
     def _restore_transaction(
-        self, checkpoint_sha256: str | None = None,
+        self,
+        checkpoint_sha256: str | None = None,
+        *,
+        allow_compacted_weights_only: bool = False,
     ) -> tuple[TrainingState, dict[str, bytes]]:
         identity = self.latest_sha256() if checkpoint_sha256 is None else checkpoint_sha256
         if identity is None:
             raise ValueError("no committed checkpoint exists")
         _validate_checkpoint_sha(identity)
-        return self._verify_directory(self.objects / identity, expected_sha256=identity)
+        return self._verify_directory(
+            self.objects / identity,
+            expected_sha256=identity,
+            allow_compacted_weights_only=allow_compacted_weights_only,
+        )
 
     def restore_distributed(
         self,
@@ -501,7 +521,11 @@ class CheckpointStore:
         return metadata
 
     def _verify_directory(
-        self, directory: Path, *, expected_sha256: str
+        self,
+        directory: Path,
+        *,
+        expected_sha256: str,
+        allow_compacted_weights_only: bool = False,
     ) -> tuple[TrainingState, dict[str, bytes]]:
         dir_fs = _win_long_path(directory)
         manifest_path = dir_fs / "manifest.json"
@@ -528,13 +552,43 @@ class CheckpointStore:
         if names != required_components or len(manifest["components"]) != len(required_components):
             raise ValueError("checkpoint component inventory is incomplete")
         actual_children = {path.name for path in dir_fs.iterdir()}
-        expected_children = set(required_components) | {"manifest.json"}
+        compacted = "COMPACTION_RECEIPT.json" in actual_children and "optimizer.bin" not in actual_children
+        if compacted:
+            if not allow_compacted_weights_only:
+                raise ValueError(
+                    "checkpoint is compacted weights-only (optimizer.bin stripped); "
+                    "use restore(..., allow_compacted_weights_only=True) or verify_and_load_weights(...) "
+                    "for inference/evaluation"
+                )
+            comp_path = dir_fs / "COMPACTION_RECEIPT.json"
+            if comp_path.is_symlink() or not comp_path.is_file():
+                raise ValueError("compaction receipt is missing or symlink")
+            try:
+                comp_doc = json.loads(comp_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError, UnicodeDecodeError) as exc:
+                raise ValueError("compaction receipt is corrupt") from exc
+            if (
+                not isinstance(comp_doc, dict)
+                or comp_doc.get("schema") != "anra-planthir-leaf-compaction-v1"
+                or comp_doc.get("object_sha") != expected_sha256
+                or comp_doc.get("inference_and_weights_only") is not True
+                or comp_doc.get("stripped_components") != ["optimizer.bin"]
+            ):
+                raise ValueError("compaction receipt does not match compacted weights-only checkpoint")
+            expected_children = (set(required_components) - {"optimizer.bin"}) | {
+                "manifest.json",
+                "COMPACTION_RECEIPT.json",
+            }
+        else:
+            expected_children = set(required_components) | {"manifest.json"}
         if actual_children != expected_children:
             raise ValueError("checkpoint directory contains missing or untracked components")
         payloads: dict[str, bytes] = {}
         for item in manifest["components"]:
             if set(item) != {"name", "sha256", "byte_size"}:
                 raise ValueError("component identity fields do not match schema")
+            if compacted and item["name"] == "optimizer.bin":
+                continue
             path = dir_fs / item["name"]
             if path.is_symlink() or not path.is_file():
                 raise ValueError(f"checkpoint component is missing: {item['name']}")
@@ -558,10 +612,10 @@ class CheckpointStore:
             raise ValueError("cursor component disagrees with training state")
         if ledger_payload != dict(state.tokens_by_source):
             raise ValueError("source ledger component disagrees with training state")
-        if schema == DISTRIBUTED_MANIFEST_SCHEMA:
+        if schema == DISTRIBUTED_MANIFEST_SCHEMA and not compacted:
             metadata = self._validate_distributed_payloads(state=state, payloads=payloads)
             if metadata.schema != DISTRIBUTED_CHECKPOINT_SCHEMA:
                 raise ValueError("distributed metadata schema does not match transaction version")
-        if self.payload_validator is not None:
+        if self.payload_validator is not None and not compacted:
             self.payload_validator(state, payloads)
         return state, payloads

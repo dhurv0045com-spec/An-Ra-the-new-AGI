@@ -705,8 +705,20 @@ def decode_generated_bytes(
     }
 
 
+def decode_bytes_safe(
+    token_ids: Iterable[Any],
+    *,
+    strip_special: bool = True,
+    errors: str = "replace",
+) -> str:
+    """Decode byte/symbol token IDs lossily into a typed `str` (discarding the cleanliness bool)."""
+
+    return UTF8.decode_bytes_safe(token_ids, strip_special=strip_special, errors=errors)
+
+
 __all__ = [
     "TypedByteSequenceKernel",
+    "decode_bytes_safe",
     "decode_generated_bytes",
     "infer_public_byte_bound",
     "normalize_typed_value",

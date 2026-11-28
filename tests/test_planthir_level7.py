@@ -1206,3 +1206,189 @@ def test_level7_production_preflight_vram_scaling_and_orchestrator_gate(
 
     assert explain_error_code("PREPACK_VRAM_BLOAT")["known"] is True
     assert explain_error_code("GENERATOR_SUPERLINEAR_SCALING")["known"] is True
+
+
+def test_level7_wave_device_sync_compacted_weights_restore_and_decode_bytes_safe(tmp_path: Path) -> None:
+    from anra_v5.palantiri import (
+        decode_bytes_safe,
+        prune_completed_job_artifacts,
+        verify_and_load_weights,
+    )
+    from v5_training.checkpoint import CheckpointStore
+
+    assert "compacted_weights_only_verification" in level_info()["capabilities"]
+
+    # 1. CampaignOrchestrator.run_waves + run_registered_plan sync `job.device` to assigned lane
+    #    and pass worker Path as 2nd positional arg to `command_builder(job, wroot)`.
+    builder_seen: dict[str, tuple[Path, str]] = {}
+    wave_calls: dict[str, tuple[str, Path, str, str, str]] = {}
+
+    def _wave_cmd(job: SessionJob, wroot: Path) -> tuple[str, ...]:
+        assert isinstance(wroot, Path)
+        builder_seen[job.job_id] = (wroot, job.device)
+        return ("worker", job.job_id, "--work-root", str(wroot), "--device", job.device)
+
+    def _wave_runner(wspec, env, cmd):
+        wave_calls[wspec.worker_id] = (
+            wspec.device,
+            Path(wspec.work_root),
+            str(env.get("PLANTHIR_ASSIGNED_DEVICE", "")),
+            str(env.get("PLANTHIR_VISIBLE_CUDA_DEVICE", "")),
+            cmd[-1],
+        )
+        return 0
+
+    wave_jobs = [
+        SessionJob("wj0", "P", 7, 17, 2, device="cuda:0"),
+        SessionJob("wj1", "P", 19, 29, 2, device="cuda:0"),
+    ]
+    orch_w = CampaignOrchestrator(
+        campaign_id="WAVE-DEV-SYNC",
+        source_commit="7" * 40,
+        work_dir=tmp_path / "waves_only",
+        in_process_runner=_wave_runner,
+    )
+    res_w = orch_w.run_waves(wave_jobs, command_builder=_wave_cmd, devices=("cpu", "cuda:1"))
+    assert res_w["status"] == "COMPLETE"
+    assert builder_seen == {
+        "wj0": (tmp_path / "waves_only" / "jobs" / "wj0", "cpu"),
+        "wj1": (tmp_path / "waves_only" / "jobs" / "wj1", "cuda:1"),
+    }
+    assert wave_calls == {
+        "wj0": ("cpu", tmp_path / "waves_only" / "jobs" / "wj0", "cpu", "", "cpu"),
+        "wj1": ("cuda:1", tmp_path / "waves_only" / "jobs" / "wj1", "cuda:1", "cuda:0", "cuda:0"),
+    }
+
+    reg_builder_seen: dict[str, str] = {}
+    reg_calls: dict[str, tuple[str, str]] = {}
+
+    def _reg_cmd(job: SessionJob, wroot: Path) -> tuple[str, ...]:
+        assert isinstance(wroot, Path)
+        reg_builder_seen[job.job_id] = job.device
+        return ("worker", job.job_id, "--device", job.device)
+
+    def _reg_runner(wspec, env, cmd):
+        reg_calls[wspec.worker_id] = (cmd[-1], str(env.get("PLANTHIR_ASSIGNED_DEVICE", "")))
+        jr = Path(wspec.work_root) / "JOB_RECEIPT.json"
+        jr.parent.mkdir(parents=True, exist_ok=True)
+        jr.write_text(
+            dump_json_safe(
+                {
+                    "job_id": wspec.worker_id,
+                    "completed_updates": 2,
+                    "eval_rows": 4,
+                    "dataset_counts": {"eval": 4},
+                }
+            ),
+            encoding="utf-8",
+        )
+        return 0
+
+    orch_r = CampaignOrchestrator(
+        campaign_id="REG-DEV-SYNC",
+        source_commit="7" * 40,
+        work_dir=tmp_path / "reg_waves",
+        in_process_runner=_reg_runner,
+    )
+    res_r = orch_r.run_registered_plan(
+        wave_jobs,
+        command_builder=_reg_cmd,
+        devices=("cpu", "cuda:1"),
+        measured_seconds_per_update=0.1,
+        live_wall_clock_preemption=False,
+    )
+    assert res_r["status"] == "COMPLETE"
+    assert reg_builder_seen == {"wj0": "cpu", "wj1": "cuda:1"}
+    assert reg_calls == {"wj0": ("cpu", "cpu"), "wj1": ("cuda:0", "cuda:1")}
+
+    # 2. Compacted leaf checkpoint (`optimizer.bin` stripped + `COMPACTION_RECEIPT.json`)
+    #    refuses full training restore but passes strict SHA-256 verification via
+    #    `restore(..., allow_compacted_weights_only=True)`, `restore_weights_only()`,
+    #    and `verify_and_load_weights(...)`.
+    model = nn.Linear(4, 2)
+    spec = GenericModelSpec("tiny_lin", {"in_dim": 4, "out_dim": 2}, sum(p.numel() for p in model.parameters()), "tiny_lin")
+    recipe = GenericTrainRecipe(seed=7, total_updates=1, batch_size=4, micro_batch_size=4, lr=1e-2, precision="fp32")
+    items = [(torch.ones(4) * (1.0 if i % 2 == 0 else -1.0), i % 2) for i in range(4)]
+
+    def _lin_loss(m: nn.Module, batch: list[tuple[torch.Tensor, int]], _rec: GenericTrainRecipe) -> torch.Tensor:
+        xs = torch.stack([b[0] for b in batch])
+        ys = torch.tensor([b[1] for b in batch], dtype=torch.int64)
+        return F.cross_entropy(m(xs), ys)
+
+    job_dir = tmp_path / "leaf_job"
+    ckpt_store_root = job_dir / "ckpt"
+    trainer = GenericExperimentTrainer(
+        backend_id="tiny_lin",
+        model=model,
+        model_spec=spec,
+        recipe=recipe,
+        loss_fn=_lin_loss,
+        items=items,
+        data_provenance={"dataset_name": "tiny"},
+        order_seed=7,
+        source_commit="8" * 40,
+        root=ckpt_store_root,
+        lineage="main",
+        device="cpu",
+        cpu_canary=True,
+    )
+    trainer.step()
+    sha = trainer.save()
+    expected_weight = model.weight.detach().clone()
+
+    pr1 = prune_completed_job_artifacts(
+        job_dir,
+        strip_final_optimizer=True,
+        preserve_final_optimizer=False,
+        completed_updates=1,
+        full_job_updates=1,
+    )
+    assert pr1["optimizer_stripped"] is True
+    assert pr1["already_compacted"] is False
+    assert "optimizer_sha256" in pr1["compaction_receipts"][0]
+
+    # Idempotent 2nd prune on already-compacted directory
+    pr2 = prune_completed_job_artifacts(
+        job_dir,
+        strip_final_optimizer=True,
+        preserve_final_optimizer=False,
+        completed_updates=1,
+        full_job_updates=1,
+    )
+    assert pr2["optimizer_stripped"] is False
+    assert pr2["already_compacted"] is True
+
+    store = CheckpointStore(ckpt_store_root, lineage_id="main")
+    with pytest.raises(ValueError, match="compacted weights-only"):
+        store.restore(sha)
+
+    st_w, payloads_w = store.restore_weights_only(sha)
+    assert st_w.global_update == 1
+    assert "optimizer.bin" not in payloads_w
+    assert "model.bin" in payloads_w
+
+    obj_dir = ckpt_store_root / "main" / "objects" / sha
+    for probe_path in (ckpt_store_root, ckpt_store_root / "main", obj_dir):
+        loaded = Palantiri.verify_and_load_weights(probe_path)
+        assert loaded["verified"] is True
+        assert loaded["compacted_weights_only"] is True
+        assert loaded["checkpoint_sha256"] == sha
+        assert loaded["lineage_id"] == "main"
+        assert torch.allclose(loaded["state_dict"]["weight"], expected_weight)
+    raw_meta = verify_and_load_weights(obj_dir, deserialize=False)
+    assert raw_meta["state_dict"] is None and isinstance(raw_meta["model_bytes"], bytes)
+
+    # Corrupting 1 byte of model.bin must still fail SHA-256 verification cleanly
+    mod_file = obj_dir / "model.bin"
+    orig_bytes = mod_file.read_bytes()
+    mod_file.write_bytes(bytes([orig_bytes[0] ^ 0xFF]) + orig_bytes[1:])
+    with pytest.raises(ValueError, match="checkpoint component is corrupt: model.bin"):
+        verify_and_load_weights(obj_dir)
+
+    # 3. `UTF8.decode_lossy` returns `(str, bool)` vs `decode_bytes_safe` returning `str`
+    seq = [UTF8.bos_id, *(4 + b for b in b"ANS:42"), 4 + 0xB5, UTF8.eos_id]
+    text_tuple, clean_flag = UTF8.decode_lossy(seq)
+    assert isinstance(text_tuple, str) and clean_flag is False
+    assert UTF8.decode_bytes_safe(seq) == text_tuple
+    assert decode_bytes_safe(seq) == text_tuple
+    assert Palantiri.decode_bytes_safe([4 + b for b in b"OK"]) == "OK"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -11,6 +12,9 @@ import shutil
 import stat
 from typing import Any, Mapping, Sequence
 import zipfile
+
+import torch
+from v5_training.checkpoint import CheckpointStore
 
 from anra_v5.elendril.codec import canonical
 
@@ -536,6 +540,7 @@ def prune_completed_job_artifacts(
     can_strip_opt = bool(strip_final_optimizer) and not preservation_reasons
     compaction_receipts: list[dict[str, Any]] = []
     optimizer_stripped = False
+    already_compacted = False
 
     if not lp_root.exists():
         return {
@@ -543,6 +548,7 @@ def prune_completed_job_artifacts(
             "removed_files": 0,
             "freed_bytes": 0,
             "optimizer_stripped": False,
+            "already_compacted": False,
             "optimizer_preserved": bool(preservation_reasons) or not strip_final_optimizer,
             "preservation_reasons": preservation_reasons,
             "compaction_receipts": compaction_receipts,
@@ -578,8 +584,11 @@ def prune_completed_job_artifacts(
                     continue
                 if can_strip_opt:
                     opt_file = win_long_path(child / "optimizer.bin")
+                    rec_path = child / "COMPACTION_RECEIPT.json"
+                    lp_rec = win_long_path(rec_path)
                     if opt_file.is_file():
                         opt_bytes = int(os.path.getsize(opt_file))
+                        opt_sha = _stream_file_sha256(opt_file)
                         opt_file.unlink(missing_ok=True)
                         freed_bytes += opt_bytes
                         removed_files += 1
@@ -588,26 +597,128 @@ def prune_completed_job_artifacts(
                             "schema": "anra-planthir-leaf-compaction-v1",
                             "object_sha": child.name,
                             "stripped_components": ["optimizer.bin"],
+                            "optimizer_sha256": opt_sha,
                             "inference_and_weights_only": True,
                             "freed_bytes": opt_bytes,
                         }
-                        rec_path = child / "COMPACTION_RECEIPT.json"
                         tmp_rec = child / f".tmp-COMPACTION_RECEIPT-{os.getpid()}.json"
                         win_long_path(tmp_rec).write_text(
                             json.dumps(rec, indent=2, sort_keys=True) + "\n", encoding="utf-8"
                         )
                         _atomic_replace(tmp_rec, rec_path)
                         compaction_receipts.append(rec)
+                    elif lp_rec.is_file():
+                        already_compacted = True
+                        try:
+                            existing_rec = json.loads(lp_rec.read_text(encoding="utf-8"))
+                            if isinstance(existing_rec, dict):
+                                compaction_receipts.append(existing_rec)
+                        except Exception:
+                            pass
 
     return {
         "job_root": str(root),
         "removed_files": removed_files,
         "freed_bytes": freed_bytes,
         "optimizer_stripped": optimizer_stripped,
-        "optimizer_preserved": (not optimizer_stripped) and (bool(preservation_reasons) or not strip_final_optimizer),
+        "already_compacted": already_compacted,
+        "optimizer_preserved": (not optimizer_stripped) and (not already_compacted) and (bool(preservation_reasons) or not strip_final_optimizer),
         "preservation_reasons": preservation_reasons,
         "compaction_receipts": compaction_receipts,
     }
+
+
+def verify_and_load_weights(
+    checkpoint_path: Path | str,
+    *,
+    lineage_id: str | None = None,
+    checkpoint_sha256: str | None = None,
+    map_location: Any = "cpu",
+    weights_only: bool = True,
+    deserialize: bool = True,
+) -> dict[str, Any]:
+    """Strictly verify SHA-256 manifest/components of full or compacted weights-only checkpoints and load weights."""
+
+    target = Path(checkpoint_path)
+    lp_target = win_long_path(target)
+    if not lp_target.exists():
+        raise FileNotFoundError(f"checkpoint path not found: {target}")
+
+    resolved_lineage = lineage_id
+    resolved_sha = checkpoint_sha256
+    store_root: Path | None = None
+
+    manifest_direct = lp_target / "manifest.json"
+    if manifest_direct.is_file() and (lp_target.parent.name == "objects"):
+        # Direct `.../objects/<sha256>` directory
+        lin_dir = target.parent.parent
+        store_root = lin_dir.parent
+        manifest_doc = json.loads(manifest_direct.read_text(encoding="utf-8"))
+        manifest_lineage = str(manifest_doc.get("lineage_id", "")).strip()
+        if resolved_lineage is None:
+            resolved_lineage = manifest_lineage
+        elif resolved_lineage != manifest_lineage:
+            raise ValueError(f"lineage mismatch: expected {resolved_lineage!r}, manifest has {manifest_lineage!r}")
+        if resolved_sha is None:
+            resolved_sha = target.name
+    elif (lp_target / "objects").is_dir() or (lp_target / "LATEST").is_file():
+        # Lineage directory
+        store_root = target.parent
+        if resolved_lineage is None:
+            resolved_lineage = target.name
+    else:
+        # CheckpointStore root directory containing `<lineage_id>/LATEST`
+        candidates = [
+            c.name
+            for c in sorted(lp_target.iterdir(), key=lambda p: p.name)
+            if c.is_dir() and ((c / "LATEST").is_file() or (c / "objects").is_dir())
+        ]
+        if resolved_lineage is not None:
+            store_root = target
+        elif len(candidates) == 1:
+            resolved_lineage = candidates[0]
+            store_root = target
+        elif not candidates:
+            raise ValueError(f"no checkpoint lineage found under store root: {target}")
+        else:
+            raise ValueError(f"multiple checkpoint lineages under {target}: {candidates}; pass lineage_id=...")
+
+    assert resolved_lineage is not None and store_root is not None
+    store = CheckpointStore(store_root, lineage_id=resolved_lineage)
+    target_sha = store.latest_sha256() if resolved_sha is None else str(resolved_sha)
+    if target_sha is None:
+        raise ValueError(f"no committed checkpoint SHA found for lineage {resolved_lineage!r}")
+
+    state, payloads = store.restore(target_sha, allow_compacted_weights_only=True)
+    obj_dir = win_long_path(store.objects / target_sha)
+    comp_path = obj_dir / "COMPACTION_RECEIPT.json"
+    compacted = comp_path.is_file() and ("optimizer.bin" not in payloads)
+    comp_rec = json.loads(comp_path.read_text(encoding="utf-8")) if compacted else None
+
+    model_bytes = payloads["model.bin"]
+    model_sha256 = sha256(model_bytes).hexdigest()
+    state_dict = (
+        torch.load(io.BytesIO(model_bytes), map_location=map_location, weights_only=weights_only)
+        if deserialize
+        else None
+    )
+
+    out: dict[str, Any] = {
+        "schema": "anra-planthir-verified-weights-v1",
+        "verified": True,
+        "checkpoint_sha256": target_sha,
+        "lineage_id": resolved_lineage,
+        "compacted_weights_only": compacted,
+        "global_update": int(state.global_update),
+        "state": state.canonical(),
+        "model_sha256": model_sha256,
+        "model_byte_size": len(model_bytes),
+        "state_dict": state_dict,
+        "compaction_receipt": comp_rec,
+    }
+    if not deserialize:
+        out["model_bytes"] = model_bytes
+    return out
 
 
 def mirror_to_working_dir(src_paths: Sequence[Path | str], working_dir: Path | str) -> list[dict[str, str]]:
@@ -649,6 +760,7 @@ __all__ = [
     "mirror_to_working_dir",
     "prune_completed_job_artifacts",
     "safe_extract_planthir_archive",
+    "verify_and_load_weights",
     "verify_session_archive",
     "win_long_path",
 ]

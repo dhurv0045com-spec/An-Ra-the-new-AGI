@@ -13,6 +13,7 @@ from .archives import (
     export_session_archives,
     mirror_to_working_dir,
     prune_completed_job_artifacts,
+    verify_and_load_weights,
     verify_session_archive,
     win_long_path,
 )
@@ -43,7 +44,7 @@ from .resources import (
     measure_tensor_container_bytes,
 )
 from .runtime import build_x1_spec
-from .scoring import decode_generated_bytes, infer_public_byte_bound, score_typed_output
+from .scoring import decode_bytes_safe, decode_generated_bytes, infer_public_byte_bound, score_typed_output
 
 PLANTHIR_LEVEL = 7
 PLANTHIR_LEVEL_NAME = "Level 7 — Zero-Late-Crash Pre-Flight, Adversarial Byte/AMP Shield & Crash-Safe Custody"
@@ -58,12 +59,12 @@ def level_info() -> dict[str, Any]:
         "level": PLANTHIR_LEVEL,
         "name": PLANTHIR_LEVEL_NAME,
         "subsystems": {
-            "archives": "Streaming v6 archives, dependency-aware CheckpointStore collection/pruning, zero-copy hardlinks & win_long_path",
+            "archives": "Streaming v6 archives, dependency-aware CheckpointStore collection/pruning, compacted weights-only verification, zero-copy hardlinks & win_long_path",
             "custody": "ConfirmLock tamper-evident cross-session gate, CampaignLedgerVerifier & structural AST/graph/Horn split disjointness",
             "notebooks": "Preflight-before-launch Kaggle 2xT4 notebook generator, try/finally crash mirror & byte verifier",
             "reporting": "Analyst-first campaign reports, archive rescoring & live Markdown dashboard",
             "runtime": "ExperimentModule, GenericExperimentTrainer (native AMP), BytePromptTrainer, CampaignOrchestrator",
-            "scoring": "Lossy 0xB5-safe byte decoding, exact typed grammar/byte-sequence scoring & TypedByteSequenceKernel",
+            "scoring": "Lossy 0xB5-safe byte decoding (`decode_lossy`/`decode_bytes_safe`), exact typed grammar/byte-sequence scoring & TypedByteSequenceKernel",
             "causal_science": "McNemar + Holm-Bonferroni statistics, linear+MLP probe manifolds, N-hop decomposition, convergence guard",
             "studio": "Unified Palantiri facade, read-only status dashboard & runnable plugin scaffolder",
         },
@@ -85,6 +86,7 @@ def level_info() -> dict[str, Any]:
             "exact_typed_byte_sequence_scoring",
             "canonical_ast_graph_horn_split_disjointness",
             "dependency_aware_leaf_optimizer_compaction",
+            "compacted_weights_only_verification",
             "cuda_safe_cpu_representation_handoff",
             "trainer_post_step_and_loop_hooks",
             "u0000_fp16_autocast_gate",
@@ -666,6 +668,14 @@ class Palantiri:
     @staticmethod
     def preflight(**kwargs: Any) -> dict[str, Any]:
         return estimate_production_preflight(**kwargs)
+
+    @staticmethod
+    def verify_and_load_weights(checkpoint_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        return verify_and_load_weights(checkpoint_path, **kwargs)
+
+    @staticmethod
+    def decode_bytes_safe(token_ids: Sequence[Any], **kwargs: Any) -> str:
+        return decode_bytes_safe(token_ids, **kwargs)
 
 
 __all__ = [

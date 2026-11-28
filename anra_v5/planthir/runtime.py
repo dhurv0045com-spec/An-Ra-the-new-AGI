@@ -1939,6 +1939,13 @@ class CampaignOrchestrator:
         devices: Sequence[str] = ("cuda:0", "cuda:1"),
         resume: bool = False,
     ) -> dict[str, Any]:
+        """Dispatch jobs in parallel waves across `devices`.
+
+        `command_builder` receives `(job, wroot)` where `wroot` is the worker
+        directory `Path` (never a device string) and `job.device` is synchronized to
+        the assigned lane device; `IndependentWorkerScheduler` also injects
+        `PLANTHIR_ASSIGNED_DEVICE` and `PLANTHIR_VISIBLE_CUDA_DEVICE` into worker env.
+        """
         done_file = self.work_dir / "COMPLETED_JOBS.json"
         completed: set[str] = set()
         if resume and done_file.is_file():
@@ -1952,12 +1959,13 @@ class CampaignOrchestrator:
             worker_specs = []
             for lane, job in enumerate(chunk):
                 dev = str(devices[lane])
-                wroot = self.work_dir / "jobs" / job.job_id
+                lane_job = job if job.device == dev else replace(job, device=dev)
+                wroot = self.work_dir / "jobs" / lane_job.job_id
                 worker_specs.append(
                     WorkerJobSpec(
-                        worker_id=job.job_id,
+                        worker_id=lane_job.job_id,
                         work_root=wroot,
-                        command=tuple(command_builder(job, wroot)),
+                        command=tuple(command_builder(lane_job, wroot)),
                         device=dev,
                     )
                 )
@@ -3096,12 +3104,13 @@ class CampaignOrchestrator:
                 worker_specs = []
                 for lane, job in enumerate(selected_jobs):
                     dev = str(device_list[lane])
-                    wroot = self.work_dir / "jobs" / job.job_id
+                    lane_job = job if job.device == dev else replace(job, device=dev)
+                    wroot = self.work_dir / "jobs" / lane_job.job_id
                     worker_specs.append(
                         WorkerJobSpec(
-                            worker_id=job.job_id,
+                            worker_id=lane_job.job_id,
                             work_root=wroot,
-                            command=tuple(cmd_builder(job, wroot)),
+                            command=tuple(cmd_builder(lane_job, wroot)),
                             device=dev,
                         )
                     )
