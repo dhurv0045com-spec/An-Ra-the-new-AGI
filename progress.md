@@ -494,3 +494,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Verified the full archive, 81 receipts and checkpoints, and all 11 registered contrasts.
 - Rebuilt two schedules, tested future-target isolation and rendering sensitivity, and scored a family-only predictor.
 - Filed the report, measured limits and next controlled experiment under Experiment Result/V8-X4.
+
+### 2026-11-29 | Codex | V8-X5 Gemini research handoff
+- Verified the U-P/U2 identity fixture, compared archived gradients and localized R1's OOD advantage by family.
+- Registered adaptive S20 research, controls, recovery studies and Kaggle release criteria in research/v8-x5/GEMINI_EXECUTION.md.
+- CPU Palantiri doctor and all four shields passed. X5 implementation and GPU studies await the execution handoff.
