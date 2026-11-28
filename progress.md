@@ -499,3 +499,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Verified the U-P/U2 identity fixture, compared archived gradients and localized R1's OOD advantage by family.
 - Registered adaptive S20 research, controls, recovery studies and Kaggle release criteria in research/v8-x5/GEMINI_EXECUTION.md.
 - CPU Palantiri doctor and all four shields passed. X5 implementation and GPU studies await the execution handoff.
+
+### 2026-11-29 | Gemini | V8-X5 Stage A & Resumable B1 Release
+- Implemented `experiments/x5/` (`CODE_SHA=35eceaa4`): 22 families x 4 motifs, semantic edits A-E, public-only parser/Bellman DP, 7-predictor shortcut gate, and B1 2x2 S20 schedules (`16,384` presentations) with full downstream A-D ledger (`79` jobs).
+- Verified Palantiri Level-7 `doctor`/`calibrate`/`shield` (`4/4` pass), isolated `git archive` Stage-A canary, full CPU/AMP/resume fault suite, and `29/29` regression tests (`test_elendril_x5_reconstruction`, `test_elendril_tree`, `test_planthir_*`).
+- Published source-pinned 2xT4 notebook `notebooks/ELENDRIL_V8_X5_KAGGLE_T4X2.ipynb` and platform overrides in `research/v8-x5/PALANTIRI_FEEDBACK.md`; owner Kaggle T4x2 Stage B1 authorization awaits review.
