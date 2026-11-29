@@ -204,6 +204,7 @@ from .resources import (
 )
 from .scheduler import IndependentWorkerScheduler, WorkerJobSpec, run_scheduled_workers
 from .scoring import (
+    MultiTurnBellmanKernelEvaluator,
     TypedByteSequenceKernel,
     decode_bytes_safe,
     decode_generated_bytes,
@@ -211,6 +212,7 @@ from .scoring import (
     normalize_typed_value,
     parse_typed_output_envelope,
     score_typed_output,
+    solve_bellman_dp,
 )
 from .runtime import (
     BytePromptSample,
@@ -274,6 +276,7 @@ __all__ = [
     "IndependentWorkerScheduler",
     "InspectionError",
     "InternalTelemetryCollector",
+    "MultiTurnBellmanKernelEvaluator",
     "ObservablePolicy",
     "PLANTHIR_LEAK_MARKERS",
     "PLANTHIR_LEVEL",
@@ -432,6 +435,7 @@ __all__ = [
     "score_typed_output",
     "serialize_pinned_notebook",
     "SessionJob",
+    "solve_bellman_dp",
     "StaticPromptKernel",
     "stratify_intervention_worlds",
     "stream_raw_evidence_chunks",

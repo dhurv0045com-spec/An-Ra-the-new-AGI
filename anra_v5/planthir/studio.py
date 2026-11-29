@@ -44,7 +44,14 @@ from .resources import (
     measure_tensor_container_bytes,
 )
 from .runtime import build_x1_spec
-from .scoring import decode_bytes_safe, decode_generated_bytes, infer_public_byte_bound, score_typed_output
+from .scoring import (
+    MultiTurnBellmanKernelEvaluator,
+    decode_bytes_safe,
+    decode_generated_bytes,
+    infer_public_byte_bound,
+    score_typed_output,
+    solve_bellman_dp,
+)
 
 PLANTHIR_LEVEL = 7
 PLANTHIR_LEVEL_NAME = "Level 7 — Zero-Late-Crash Pre-Flight, Adversarial Byte/AMP Shield & Crash-Safe Custody"
@@ -63,8 +70,8 @@ def level_info() -> dict[str, Any]:
             "custody": "ConfirmLock tamper-evident cross-session gate, CampaignLedgerVerifier & structural AST/graph/Horn split disjointness",
             "notebooks": "Preflight-before-launch Kaggle 2xT4 notebook generator, try/finally crash mirror & byte verifier",
             "reporting": "Analyst-first campaign reports, archive rescoring & live Markdown dashboard",
-            "runtime": "ExperimentModule, GenericExperimentTrainer (native AMP), BytePromptTrainer, CampaignOrchestrator",
-            "scoring": "Lossy 0xB5-safe byte decoding (`decode_lossy`/`decode_bytes_safe`), exact typed grammar/byte-sequence scoring & TypedByteSequenceKernel",
+            "runtime": "ExperimentModule, GenericExperimentTrainer (native AMP + full RNG/scaler/cursor hooks), BytePromptTrainer, CampaignOrchestrator",
+            "scoring": "Lossy 0xB5-safe byte decoding (`decode_lossy`/`decode_bytes_safe`), exact typed scoring, Bellman DP & MultiTurnBellmanKernelEvaluator",
             "causal_science": "McNemar + Holm-Bonferroni statistics, linear+MLP probe manifolds, N-hop decomposition, convergence guard",
             "studio": "Unified Palantiri facade, read-only status dashboard & runnable plugin scaffolder",
         },
@@ -101,6 +108,9 @@ def level_info() -> dict[str, Any]:
             "fp16_static_ast_and_half_emulation",
             "production_quota_split_disjointness",
             "production_stress_preflight_estimator",
+            "multiturn_bellman_evaluator",
+            "full_rng_amp_sampler_cursor_hooks",
+            "custom_analysis_rescore_hook",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
@@ -676,6 +686,14 @@ class Palantiri:
     @staticmethod
     def decode_bytes_safe(token_ids: Sequence[Any], **kwargs: Any) -> str:
         return decode_bytes_safe(token_ids, **kwargs)
+
+    @staticmethod
+    def solve_bellman_dp(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        return solve_bellman_dp(*args, **kwargs)
+
+    @staticmethod
+    def multiturn_evaluator(kernel: Any, **kwargs: Any) -> MultiTurnBellmanKernelEvaluator:
+        return MultiTurnBellmanKernelEvaluator(kernel, **kwargs)
 
 
 __all__ = [

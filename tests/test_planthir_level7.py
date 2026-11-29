@@ -1392,3 +1392,298 @@ def test_level7_wave_device_sync_compacted_weights_restore_and_decode_bytes_safe
     assert UTF8.decode_bytes_safe(seq) == text_tuple
     assert decode_bytes_safe(seq) == text_tuple
     assert Palantiri.decode_bytes_safe([4 + b for b in b"OK"]) == "OK"
+
+
+def test_level7_multiturn_bellman_full_rng_hooks_and_custom_rescore(tmp_path: Path) -> None:
+    import numpy as np
+
+    from anra_v5.palantiri import (
+        MultiTurnBellmanKernelEvaluator,
+        UniversalAction,
+        UniversalObservation,
+        safe_extract_planthir_archive,
+        solve_bellman_dp,
+    )
+
+    assert {
+        "multiturn_bellman_evaluator",
+        "full_rng_amp_sampler_cursor_hooks",
+        "custom_analysis_rescore_hook",
+    }.issubset(set(level_info()["capabilities"]))
+
+    # 1. Exact finite-horizon Bellman DP (deterministic QUERY + stochastic blind guess)
+    states = ("init", "queried", "done_ok", "done_bad")
+
+    def _actions(s: str) -> list[str]:
+        if s == "init":
+            return ["QUERY", "GUESS"]
+        if s == "queried":
+            return ["ANSWER_GOLD"]
+        return []
+
+    def _trans(s: str, a: str):
+        if s == "init" and a == "QUERY":
+            return "queried"
+        if s == "init" and a == "GUESS":
+            return [("done_ok", 0.5), ("done_bad", 0.5)]
+        if s == "queried" and a == "ANSWER_GOLD":
+            return "done_ok"
+        return s
+
+    def _rew(_s: str, a: str, ns: str) -> float:
+        if a == "QUERY":
+            return -0.1
+        return 1.0 if ns == "done_ok" else -1.0
+
+    dp = Palantiri.solve_bellman_dp(
+        states,
+        _actions,
+        _trans,
+        _rew,
+        terminal_fn=lambda s: s in ("done_ok", "done_bad"),
+        horizon=2,
+        gamma=1.0,
+        initial_state="init",
+    )
+    assert dp["optimal_first_action"] == "QUERY"
+    assert abs(float(dp["optimal_value"]) - 0.9) < 1e-8
+
+    # Multi-turn EnvironmentKernel + 2-world x 2-render joint endpoint evaluation
+    class _MultiTurnKernel:
+        def __init__(self, *, inject_leak: bool = False) -> None:
+            self.inject_leak = inject_leak
+
+        def initial_state(self, world):
+            return {"step": 0, "queried": False, "terminal": False, "world": world}
+
+        def observe(self, state):
+            w = state["world"]
+            meta = {"render_mode": w["render_mode"]}
+            if self.inject_leak:
+                meta["gold"] = w["gold"]
+            return UniversalObservation(
+                obs_id=f"{w['world_id']}:s{state['step']}",
+                rendered_text=f"world={w['base_world_id']} queried={state['queried']}",
+                available_tools={"query": not state["queried"]},
+                consumed_tools=frozenset({"query"} if state["queried"] else ()),
+                decision_index=int(state["step"]),
+                budget_remaining=max(0, 2 - int(state["step"])),
+                metadata=meta,
+            )
+
+        def step(self, state, op, arg):
+            if op == "QUERY":
+                return {**state, "step": state["step"] + 1, "queried": True, "terminal": False}
+            return {**state, "step": state["step"] + 1, "terminal": True}
+
+        def verify(self, world, actions):
+            ok = len(actions) == 2 and actions[0][0] == "QUERY" and actions[1] == ("ANSWER", world["gold"])
+            rew = (1.0 - 0.1 * sum(1 for op, _ in actions if op == "QUERY")) if ok else 0.0
+            return {"correct": ok, "reward": rew, "optimal_value": 0.9}
+
+    eval_worlds = [
+        {"world_id": "w0_rA", "base_world_id": "w0", "joint_group_id": "w0", "render_mode": "rA", "gold": "X"},
+        {"world_id": "w0_rB", "base_world_id": "w0", "joint_group_id": "w0", "render_mode": "rB", "gold": "X"},
+        {"world_id": "w1_rA", "base_world_id": "w1", "joint_group_id": "w1", "render_mode": "rA", "gold": "Y"},
+        {"world_id": "w1_rB", "base_world_id": "w1", "joint_group_id": "w1", "render_mode": "rB", "gold": "Y"},
+    ]
+
+    class _Policy:
+        def __init__(self, *, fail_render_w0_b: bool = False) -> None:
+            self.fail_render_w0_b = fail_render_w0_b
+            self.reset_calls = 0
+
+        def reset_episode(self) -> None:
+            self.reset_calls += 1
+
+        def propose_with_telemetry(self, obs: UniversalObservation) -> UniversalAction:
+            if obs.decision_index == 0:
+                return UniversalAction("QUERY", None, 0.0, {"QUERY": 1.0}, "raw", "QUERY", None)
+            wid = obs.obs_id.split(":", 1)[0]
+            gold = "X" if wid.startswith("w0") else "Y"
+            if self.fail_render_w0_b and wid == "w0_rB":
+                gold = "WRONG"
+            return UniversalAction("ANSWER", gold, 0.0, {"ANSWER": 1.0}, "raw", "ANSWER", gold)
+
+    evaluator = Palantiri.multiturn_evaluator(_MultiTurnKernel(), max_turns=4)
+    opt_pol = _Policy()
+    res_opt = evaluator.evaluate(opt_pol, eval_worlds, expected_group_size=2)
+    assert opt_pol.reset_calls == 4
+    assert res_opt["episode_accuracy"] == 1.0
+    assert res_opt["joint_endpoint_rate"] == 1.0
+    assert res_opt["mean_bellman_regret"] == 0.0
+    assert res_opt["zero_regret_rate"] == 1.0
+    assert res_opt["mean_turns"] == 2.0
+    assert res_opt["distinct_worlds"] == ["w0", "w1"]
+    assert res_opt["distinct_renders"] == ["rA", "rB"]
+
+    res_partial = evaluator.evaluate(_Policy(fail_render_w0_b=True), eval_worlds, expected_group_size=2)
+    assert res_partial["episode_accuracy"] == 0.75
+    assert res_partial["joint_endpoint_rate"] == 0.5
+    assert res_partial["mean_bellman_regret"] > 0.0
+
+    res_inc = evaluator.evaluate(opt_pol, eval_worlds, expected_group_size=3)
+    assert res_inc["incomplete_groups"] == ["w0", "w1"]
+    assert res_inc["joint_endpoint_rate"] == 0.0
+
+    with pytest.raises(ValueError, match="forbidden_metadata_key"):
+        MultiTurnBellmanKernelEvaluator(_MultiTurnKernel()).evaluate_episode(opt_pol, eval_worlds[0]) if False else (
+            MultiTurnBellmanKernelEvaluator(_MultiTurnKernel(inject_leak=True)).evaluate_episode(opt_pol, eval_worlds[0])
+        )
+
+    # 2. Full Python/NumPy/Torch RNG + GradScaler + sampler_cursor + extra RNG persistence on resume
+    def _build_trainer_components(seed_val: int):
+        torch.manual_seed(seed_val)
+        m = nn.Linear(4, 2)
+        spec = GenericModelSpec("tiny_rng", {"in": 4}, sum(p.numel() for p in m.parameters()), "tiny_rng")
+        rec = GenericTrainRecipe(seed=seed_val, total_updates=2, batch_size=4, micro_batch_size=4, lr=1e-2, precision="fp32")
+        items = [(torch.ones(4) * (1.0 if i % 2 == 0 else -1.0), i % 2) for i in range(4)]
+
+        def _loss(mod: nn.Module, batch: list[tuple[torch.Tensor, int]], _r: GenericTrainRecipe) -> torch.Tensor:
+            xs = torch.stack([b[0] for b in batch])
+            ys = torch.tensor([b[1] for b in batch], dtype=torch.int64)
+            return F.cross_entropy(mod(xs), ys)
+
+        return m, spec, rec, items, _loss
+
+    # Uninterrupted reference run (commit at u=1, continue to u=2)
+    m_a, spec_a, rec_a, items_a, loss_a = _build_trainer_components(13)
+    state_a = {"cursor": 100, "scale": 1024.0, "cuda_mock": 5}
+    random.seed(9001)
+    np.random.seed(9002)
+    torch.manual_seed(9003)
+    tr_a = GenericExperimentTrainer(
+        backend_id="tiny_rng",
+        model=m_a,
+        model_spec=spec_a,
+        recipe=rec_a,
+        loss_fn=loss_a,
+        items=items_a,
+        data_provenance={"dataset_name": "tiny"},
+        order_seed=7,
+        source_commit="9" * 40,
+        root=tmp_path / "ckpt_a",
+        lineage="c",
+        device="cpu",
+        cpu_canary=True,
+        capture_full_rng_state=True,
+        scaler_state_fn=lambda _tr: {"scale": state_a["scale"]},
+        sampler_cursor_fn=lambda _tr: {"pos": state_a["cursor"]},
+        extra_rng_state_fn=lambda _tr: {"cuda_mock": state_a["cuda_mock"]},
+    )
+    tr_a.step()
+    _ = random.random()
+    _ = np.random.rand()
+    _ = torch.rand(1)
+    state_a["cursor"] += 7
+    state_a["scale"] = 2048.0
+    state_a["cuda_mock"] = 42
+    sha_mid = tr_a.save()
+
+    tr_a.step()
+    ref_py = random.random()
+    ref_np = float(np.random.rand())
+    ref_torch = torch.rand(2)
+    ref_weight = m_a.weight.detach().clone()
+
+    # Scramble global RNGs completely before resuming from `tr_a`'s checkpoint store
+    random.seed(1111)
+    np.random.seed(2222)
+    torch.manual_seed(3333)
+    m_b, spec_b, rec_b, items_b, loss_b = _build_trainer_components(13)
+    restored_box: dict[str, Any] = {}
+    tr_b = GenericExperimentTrainer(
+        backend_id="tiny_rng",
+        model=m_b,
+        model_spec=spec_b,
+        recipe=rec_b,
+        loss_fn=loss_b,
+        items=items_b,
+        data_provenance={"dataset_name": "tiny"},
+        order_seed=7,
+        source_commit="9" * 40,
+        root=tmp_path / "ckpt_a",
+        lineage="c",
+        device="cpu",
+        cpu_canary=True,
+        resume=True,
+        capture_full_rng_state=True,
+        restore_scaler_state_fn=lambda _tr, sc: restored_box.__setitem__("scaler", dict(sc)),
+        restore_sampler_cursor_fn=lambda _tr, cur: restored_box.__setitem__("cursor", dict(cur)),
+        restore_extra_rng_state_fn=lambda _tr, ex: restored_box.__setitem__("extra", dict(ex)),
+    )
+    assert tr_b.parent == sha_mid
+    assert restored_box["scaler"] == {"scale": 2048.0}
+    assert restored_box["cursor"] == {"pos": 107}
+    assert restored_box["extra"] == {"cuda_mock": 42}
+
+    tr_b.step()
+    assert random.random() == ref_py
+    assert float(np.random.rand()) == ref_np
+    assert torch.equal(torch.rand(2), ref_torch)
+    assert torch.allclose(m_b.weight.detach(), ref_weight, atol=0.0, rtol=0.0)
+
+    # 3. Custom rescore_fn hook on CampaignOrchestrator.run_registered_plan without METRICS.json
+    rs_jobs = [
+        SessionJob("rs_j1", "P", 7, 17, 2),
+        SessionJob("rs_j2", "P", 19, 29, 2),
+    ]
+    orch_rs = CampaignOrchestrator(
+        campaign_id="X5-RESCORE",
+        source_commit="a" * 40,
+        work_dir=tmp_path / "rescore_run",
+    )
+
+    def _custom_rescore(analysis_zip: Path, rescored_dir: Path) -> dict[str, Any]:
+        rescored_dir.mkdir(parents=True, exist_ok=True)
+        safe_extract_planthir_archive(analysis_zip, rescored_dir / "extracted")
+        jr_doc = json.loads((rescored_dir / "extracted" / "JOB_RECEIPTS.json").read_text(encoding="utf-8"))
+        out = {
+            "schema": "x5-custom-rescore-v1",
+            "verified": True,
+            "jobs_rescored": len(jr_doc["receipts"]),
+            "archive_name": analysis_zip.name,
+        }
+        (rescored_dir / "RESCORED_CUSTOM.json").write_text(dump_json_safe(out), encoding="utf-8")
+        return out
+
+    res_rs = orch_rs.run_registered_plan(
+        rs_jobs,
+        job_runner=lambda job, _wr, _dev: {
+            "exit_code": 0,
+            "completed_updates": job.updates,
+            "eval_rows": 8,
+            "dataset_counts": {"eval": 8},
+        },
+        devices=("cuda:0", "cuda:1"),
+        measured_seconds_per_update=0.1,
+        export_prefix="X5",
+        write_full_zip=False,
+        rescore_fn=_custom_rescore,
+        live_wall_clock_preemption=False,
+    )
+    assert res_rs["rescore_receipt"]["verified"] is True
+    assert res_rs["rescore_receipt"]["jobs_rescored"] == 2
+    assert (tmp_path / "rescore_run" / "RESCORE_RECEIPT.json").is_file()
+
+    orch_rs_bad = CampaignOrchestrator(
+        campaign_id="X5-RESCORE-BAD",
+        source_commit="a" * 40,
+        work_dir=tmp_path / "rescore_bad",
+    )
+    with pytest.raises(RuntimeError, match="RESCORE_ARCHIVE_FAILED"):
+        orch_rs_bad.run_registered_plan(
+            rs_jobs,
+            job_runner=lambda job, _wr, _dev: {
+                "exit_code": 0,
+                "completed_updates": job.updates,
+                "eval_rows": 8,
+                "dataset_counts": {"eval": 8},
+            },
+            devices=("cuda:0", "cuda:1"),
+            measured_seconds_per_update=0.1,
+            export_prefix="X5BAD",
+            write_full_zip=False,
+            rescore_fn=lambda _az, _rd: {"verified": False, "reason": "bad_receipt"},
+            live_wall_clock_preemption=False,
+        )

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from dataclasses import asdict, dataclass, field, replace
 from hashlib import sha256
 import json
@@ -191,6 +192,13 @@ class GenericExperimentTrainer:
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        capture_full_rng_state: bool = False,
+        scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
+        restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
+        sampler_cursor_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_sampler_cursor_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        extra_rng_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_extra_rng_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
     ) -> None:
         if not items:
             raise ValueError("GenericExperimentTrainer requires non-empty training items")
@@ -204,6 +212,29 @@ class GenericExperimentTrainer:
         self.items = tuple(items)
         self.order_seed = int(order_seed)
         self.post_step_hook = post_step_hook
+        self.scaler_state_fn = scaler_state_fn
+        self.restore_scaler_state_fn = restore_scaler_state_fn
+        self.sampler_cursor_fn = sampler_cursor_fn
+        self.restore_sampler_cursor_fn = restore_sampler_cursor_fn
+        self.extra_rng_state_fn = extra_rng_state_fn
+        self.restore_extra_rng_state_fn = restore_extra_rng_state_fn
+        self.capture_full_rng_state = bool(
+            capture_full_rng_state
+            or any(
+                fn is not None
+                for fn in (
+                    scaler_state_fn,
+                    restore_scaler_state_fn,
+                    sampler_cursor_fn,
+                    restore_sampler_cursor_fn,
+                    extra_rng_state_fn,
+                    restore_extra_rng_state_fn,
+                )
+            )
+        )
+        self.restored_sampler_cursor: Any = None
+        self.restored_scaler_state: dict[str, Any] | None = None
+        self.restored_extra_rng_state: Any = None
         self.device = torch.device(device)
         param_count = sum(int(p.numel()) for p in model.parameters())
 
@@ -301,18 +332,122 @@ class GenericExperimentTrainer:
             state, payloads = self.store.restore(self.parent)
             self.model.load_state_dict(_load(payloads["model.bin"]), strict=True)
             self.optimizer.load_state_dict(_load(payloads["optimizer.bin"]))
-            if self.scaler.is_enabled():
-                sched_doc = json.loads(payloads["scheduler.json"])
-                if sched_doc.get("scaler"):
-                    self.scaler.load_state_dict(sched_doc["scaler"])
-            self.rng.set_state(torch.tensor(list(payloads["rng.bin"]), dtype=torch.uint8))
+            sched_doc = json.loads(payloads["scheduler.json"])
+            self._restore_rng_and_auxiliary_bytes(payloads["rng.bin"], sched_doc)
             self.state = replace(state)
             self.published_update = state.global_update
         elif self.parent is not None:
             raise ValueError("existing checkpoint lineage requires explicit resume=True")
 
+    def _capture_scaler_state(self) -> dict[str, Any]:
+        if self.scaler_state_fn is not None:
+            return dict(sanitize_for_json(self.scaler_state_fn(self)))
+        if self.scaler.is_enabled():
+            return dict(sanitize_for_json(self.scaler.state_dict()))
+        return {}
+
+    def _restore_rng_and_auxiliary_bytes(self, raw_rng: bytes, sched_doc: Mapping[str, Any]) -> None:
+        restored_full = False
+        if raw_rng[:1] == b"{":
+            try:
+                doc = json.loads(raw_rng.decode("utf-8"))
+                if isinstance(doc, Mapping) and doc.get("schema") == "anra-planthir-full-rng-state-v1":
+                    restored_full = True
+                    local_b = base64.b64decode(doc["local_torch_rng_b64"])
+                    self.rng.set_state(torch.tensor(list(local_b), dtype=torch.uint8))
+                    torch_cpu_b = base64.b64decode(doc["torch_cpu_rng_b64"])
+                    torch.set_rng_state(torch.tensor(list(torch_cpu_b), dtype=torch.uint8))
+                    cuda_all = doc.get("torch_cuda_rng_all_b64")
+                    if isinstance(cuda_all, list) and torch.cuda.is_available():
+                        torch.cuda.set_rng_state_all(
+                            [torch.tensor(list(base64.b64decode(s)), dtype=torch.uint8) for s in cuda_all]
+                        )
+                    py_st = doc.get("python_random_state")
+                    if isinstance(py_st, list) and len(py_st) == 3:
+                        random.setstate((int(py_st[0]), tuple(int(x) for x in py_st[1]), py_st[2]))
+                    np_st = doc.get("numpy_random_state")
+                    if isinstance(np_st, list) and len(np_st) == 5:
+                        try:
+                            import numpy as np  # type: ignore
+
+                            arr = np.frombuffer(base64.b64decode(np_st[1]), dtype=np.uint32).copy()
+                            np.random.set_state((str(np_st[0]), arr, int(np_st[2]), int(np_st[3]), float(np_st[4])))
+                        except Exception:
+                            pass
+                    sc_state = doc.get("scaler_state")
+                    if isinstance(sc_state, Mapping) and sc_state:
+                        self.restored_scaler_state = dict(sc_state)
+                        if self.restore_scaler_state_fn is not None:
+                            self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                        elif self.scaler.is_enabled():
+                            self.scaler.load_state_dict(dict(sc_state))
+                    elif sched_doc.get("scaler"):
+                        self.restored_scaler_state = dict(sched_doc["scaler"])
+                        if self.restore_scaler_state_fn is not None:
+                            self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                        elif self.scaler.is_enabled():
+                            self.scaler.load_state_dict(dict(sched_doc["scaler"]))
+                    cursor_val = doc.get("sampler_cursor", sched_doc.get("sampler_cursor"))
+                    if cursor_val is not None:
+                        self.restored_sampler_cursor = cursor_val
+                        if self.restore_sampler_cursor_fn is not None:
+                            self.restore_sampler_cursor_fn(self, cursor_val)
+                    extra_val = doc.get("extra_rng_state")
+                    if extra_val is not None:
+                        self.restored_extra_rng_state = extra_val
+                        if self.restore_extra_rng_state_fn is not None:
+                            self.restore_extra_rng_state_fn(self, extra_val)
+            except (UnicodeDecodeError, ValueError, KeyError, TypeError):
+                restored_full = False
+        if not restored_full:
+            if sched_doc.get("scaler"):
+                self.restored_scaler_state = dict(sched_doc["scaler"])
+                if self.restore_scaler_state_fn is not None:
+                    self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                elif self.scaler.is_enabled():
+                    self.scaler.load_state_dict(dict(sched_doc["scaler"]))
+            self.rng.set_state(torch.tensor(list(raw_rng), dtype=torch.uint8))
+
     def rng_bytes(self) -> bytes:
-        return bytes(self.rng.get_state().tolist())
+        local_raw = bytes(self.rng.get_state().tolist())
+        if not self.capture_full_rng_state:
+            return local_raw
+        torch_cpu_raw = bytes(torch.get_rng_state().tolist())
+        cuda_b64: list[str] | None = None
+        if torch.cuda.is_available():
+            cuda_b64 = [
+                base64.b64encode(bytes(st.tolist())).decode("ascii")
+                for st in torch.cuda.get_rng_state_all()
+            ]
+        py_ver, py_inner, py_gauss = random.getstate()
+        np_state_payload: list[Any] | None = None
+        try:
+            import numpy as np  # type: ignore
+
+            kind, keys, pos, has_gauss, cached_gauss = np.random.get_state()
+            np_state_payload = [
+                str(kind),
+                base64.b64encode(keys.astype(np.uint32, copy=False).tobytes()).decode("ascii"),
+                int(pos),
+                int(has_gauss),
+                float(cached_gauss),
+            ]
+        except Exception:
+            np_state_payload = None
+        cursor_val = sanitize_for_json(self.sampler_cursor_fn(self)) if self.sampler_cursor_fn is not None else None
+        extra_val = sanitize_for_json(self.extra_rng_state_fn(self)) if self.extra_rng_state_fn is not None else None
+        payload = {
+            "schema": "anra-planthir-full-rng-state-v1",
+            "local_torch_rng_b64": base64.b64encode(local_raw).decode("ascii"),
+            "torch_cpu_rng_b64": base64.b64encode(torch_cpu_raw).decode("ascii"),
+            "torch_cuda_rng_all_b64": cuda_b64,
+            "python_random_state": [int(py_ver), [int(x) for x in py_inner], py_gauss],
+            "numpy_random_state": np_state_payload,
+            "scaler_state": self._capture_scaler_state(),
+            "sampler_cursor": cursor_val,
+            "extra_rng_state": extra_val,
+        }
+        return canonical(payload)
 
     def learning_rate(self, update: int) -> float:
         if self.recipe.schedule == "constant":
@@ -424,14 +559,23 @@ class GenericExperimentTrainer:
     def save(self, *, inject_crash_at: str | None = None, prune_old: bool = True) -> str:
         if self.faulted or self.state.global_update <= self.published_update:
             raise ValueError("cannot publish faulted or repeated update")
-        state = replace(self.state, parent_checkpoint_sha256=self.parent)
+        rng_payload = self.rng_bytes()
+        state = replace(
+            self.state,
+            parent_checkpoint_sha256=self.parent,
+            rng_state_sha256=sha256(rng_payload).hexdigest(),
+        )
+        sched_payload: dict[str, Any] = {
+            "metadata": self.metadata,
+            "scaler": self._capture_scaler_state(),
+        }
+        if self.sampler_cursor_fn is not None:
+            sched_payload["sampler_cursor"] = sanitize_for_json(self.sampler_cursor_fn(self))
         payloads = {
             "model.bin": _dump({k: v.detach().cpu() for k, v in self.model.state_dict().items()}),
             "optimizer.bin": _dump(self.optimizer.state_dict()),
-            "rng.bin": self.rng_bytes(),
-            "scheduler.json": canonical(
-                {"metadata": self.metadata, "scaler": (self.scaler.state_dict() if self.scaler.is_enabled() else {})}
-            ),
+            "rng.bin": rng_payload,
+            "scheduler.json": canonical(sched_payload),
             "cursor.json": canonical(asdict(state.cursor)),
             "ledger.json": canonical(dict(state.tokens_by_source)),
             "training_state.json": canonical(state.canonical()),
@@ -503,28 +647,28 @@ class GenericExperimentTrainer:
         shared_backbone_dir: Path | str | None = None,
         backbone_prefix: str = "core.",
     ) -> Path:
-        """Persist inference milestone weights with optional u0000 shared-backbone deduplication."""
+        """Persist inference milestone weights with optional u0000 shared-backbone deduplication and win_long_path."""
 
         mdir = Path(milestones_dir)
-        mdir.mkdir(parents=True, exist_ok=True)
+        win_long_path(mdir).mkdir(parents=True, exist_ok=True)
         sd = {k: v.detach().cpu() for k, v in self.model.state_dict().items()}
         out_dir = mdir / f"u{int(update):04d}"
-        out_dir.mkdir(parents=True, exist_ok=True)
+        win_long_path(out_dir).mkdir(parents=True, exist_ok=True)
 
         if int(update) == 0 and shared_backbone_dir is not None and any(k.startswith(backbone_prefix) for k in sd):
             sb_dir = Path(shared_backbone_dir)
-            sb_dir.mkdir(parents=True, exist_ok=True)
+            win_long_path(sb_dir).mkdir(parents=True, exist_ok=True)
             core_keys = {k: v for k, v in sd.items() if k.startswith(backbone_prefix)}
             head_keys = {k: v for k, v in sd.items() if not k.startswith(backbone_prefix)}
             bb_bytes = _dump(core_keys)
             bb_sha = sha256(bb_bytes).hexdigest()
             bb_path = sb_dir / f"init_backbone_s{self.recipe.seed}_{bb_sha[:12]}.bin"
-            if not bb_path.exists():
+            if not win_long_path(bb_path).exists():
                 tmp_bb = bb_path.with_suffix(f".{os.getpid()}.tmp")
-                tmp_bb.write_bytes(bb_bytes)
-                os.replace(tmp_bb, bb_path)
+                win_long_path(tmp_bb).write_bytes(bb_bytes)
+                os.replace(win_long_path(tmp_bb), win_long_path(bb_path))
             head_bytes = _dump(head_keys)
-            (out_dir / "head_weights.bin").write_bytes(head_bytes)
+            win_long_path(out_dir / "head_weights.bin").write_bytes(head_bytes)
             meta = {
                 "schema": "anra-planthir-inference-milestone-v1",
                 "resume_capable": False,
@@ -534,11 +678,13 @@ class GenericExperimentTrainer:
                 "head_weights_file": "head_weights.bin",
                 "head_weights_sha256": sha256(head_bytes).hexdigest(),
             }
-            (out_dir / "milestone_weights_manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            win_long_path(out_dir / "milestone_weights_manifest.json").write_text(
+                json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
             return out_dir
 
         w_bytes = _dump(sd)
-        (out_dir / "model_inference.bin").write_bytes(w_bytes)
+        win_long_path(out_dir / "model_inference.bin").write_bytes(w_bytes)
         meta = {
             "schema": "anra-planthir-inference-milestone-v1",
             "resume_capable": False,
@@ -546,7 +692,9 @@ class GenericExperimentTrainer:
             "weights_file": "model_inference.bin",
             "weights_sha256": sha256(w_bytes).hexdigest(),
         }
-        (out_dir / "milestone_weights_manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        win_long_path(out_dir / "milestone_weights_manifest.json").write_text(
+            json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
         return out_dir
 
 
@@ -1128,6 +1276,13 @@ class BytePromptTrainer(GenericExperimentTrainer):
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        capture_full_rng_state: bool = False,
+        scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
+        restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
+        sampler_cursor_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_sampler_cursor_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        extra_rng_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_extra_rng_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
     ) -> None:
         spec.assert_valid()
         rcp = recipe if recipe is not None else GenericTrainRecipe()
@@ -1171,6 +1326,13 @@ class BytePromptTrainer(GenericExperimentTrainer):
             max_cpu_samples=max_cpu_samples,
             max_cpu_updates=max_cpu_updates,
             post_step_hook=post_step_hook,
+            capture_full_rng_state=capture_full_rng_state,
+            scaler_state_fn=scaler_state_fn,
+            restore_scaler_state_fn=restore_scaler_state_fn,
+            sampler_cursor_fn=sampler_cursor_fn,
+            restore_sampler_cursor_fn=restore_sampler_cursor_fn,
+            extra_rng_state_fn=extra_rng_state_fn,
+            restore_extra_rng_state_fn=restore_extra_rng_state_fn,
         )
 
 
@@ -2181,6 +2343,7 @@ class CampaignOrchestrator:
         summary_max_bytes: int = 5 * 1024 * 1024,
         write_full_zip: bool = True,
         run_rescore: bool = False,
+        rescore_fn: Callable[[Path, Path], Mapping[str, Any]] | None = None,
         confirm_lock_path: Path | str | None = None,
         confirm_required_job_ids: Sequence[str] = (),
         prune_completed_checkpoints: bool = False,
@@ -3307,11 +3470,30 @@ class CampaignOrchestrator:
                 for kind, arch_p in sorted(export_receipt["archives"].items())
             }
             rescore_receipt = None
-            if run_rescore and "METRICS.json" in analysis_files and "analysis" in export_receipt["archives"]:
-                rescore_receipt = rescore_compact_analysis_archive(
-                    export_receipt["archives"]["analysis"],
-                    out_dir / "rescored_report",
-                )
+            if "analysis" in export_receipt["archives"]:
+                if rescore_fn is not None:
+                    rescore_receipt = dict(
+                        rescore_fn(
+                            Path(export_receipt["archives"]["analysis"]),
+                            out_dir / "rescored_report",
+                        )
+                    )
+                    rescore_receipt.setdefault("verified", True)
+                    win_long_path(self.work_dir / "RESCORE_RECEIPT.json").write_text(
+                        dump_json_safe(rescore_receipt),
+                        encoding="utf-8",
+                    )
+                    if rescore_receipt.get("verified") is False:
+                        status_doc["export_receipt"] = export_receipt
+                        status_doc["archive_verifications"] = archive_verifications
+                        status_doc["rescore_receipt"] = rescore_receipt
+                        reg_status_path.write_text(dump_json_safe(status_doc), encoding="utf-8")
+                        raise RuntimeError(f"RESCORE_ARCHIVE_FAILED:{rescore_receipt}")
+                elif run_rescore and "METRICS.json" in analysis_files:
+                    rescore_receipt = rescore_compact_analysis_archive(
+                        export_receipt["archives"]["analysis"],
+                        out_dir / "rescored_report",
+                    )
             status_doc["export_receipt"] = export_receipt
             status_doc["archive_verifications"] = archive_verifications
             status_doc["rescore_receipt"] = rescore_receipt
