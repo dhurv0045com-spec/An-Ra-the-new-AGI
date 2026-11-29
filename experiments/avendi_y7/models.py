@@ -352,12 +352,12 @@ class AvendiY7VoIAgent(nn.Module):
         self.states = 3
 
     def forward(self, cost: float, reliability: float, observation: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
-        x = torch.tensor([[1.0 / self.states, float(cost), float(reliability), 1.0]], dtype=torch.float32)
+        dev = next(self.parameters()).device
+        x = torch.tensor([[1.0 / self.states, float(cost), float(reliability), 1.0]], dtype=torch.float32, device=dev)
         action_logits = self.policy(x)
-        obs_vec = observation if observation is not None else torch.zeros((1, 3), dtype=torch.float32)
-        ans_in = torch.cat([x[:, :1].repeat(1, 1), obs_vec, torch.tensor([[float(cost), float(reliability)]], dtype=torch.float32)], dim=-1)
-        # align dims: answer input expects 5
-        ans_in = torch.cat([obs_vec, torch.tensor([[float(cost), float(reliability)]], dtype=torch.float32)], dim=-1)
+        obs_vec = observation if observation is not None else torch.zeros((1, 3), dtype=torch.float32, device=dev)
+        obs_vec = obs_vec.to(dev)
+        ans_in = torch.cat([obs_vec, torch.tensor([[float(cost), float(reliability)]], dtype=torch.float32, device=dev)], dim=-1)
         answer_logits = self.answer(ans_in)
         return action_logits, answer_logits
 

@@ -224,13 +224,9 @@ def run_job(job, ctx):
         arch = "categorical"
         model = y7_models.AvendiY7Executor(arch=arch, width=32 if canary else 128, seed=seed, halt_mode=halt_mode).to(device)
         if arm == "y6_aliased":
-            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train", depths=(1, 2, 3))
-            # diagonal schedule: rebuild with diagonal
-            diag_cells = y7_tasks.diagonal_schedule((1, 2, 3), quota=len(train_eps))
-            # Rebuild episodes using diagonal cells by monkey: generate schedule then episodes per cell
-            # Simpler: use normal but mark arm; for canary just train normal
-            pass
-        train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train", schedule_mode="diagonal")
+        else:
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
         batches = _batches(len(train_eps), updates, seed + 1, size=16)
         tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b, halt_mode=halt_mode), lr=1e-3)
         ev_sp = "dev" if split == "dev" else "confirm"
@@ -297,7 +293,7 @@ def run_job(job, ctx):
     if stage == "R1":
         demo = (arm == "demo")
         procedural = (arm in ("procedural", "demo"))
-        mode = "procedural" if procedural else "template"
+        mode = "demo" if arm == "demo" else ("procedural" if arm == "procedural" else "template")
         model = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary, demo_mode=demo).to(device)
         train_items = y7_tasks.build_reader_items(seed, n(canary, 12), mode, "train", demo_variant="valid" if demo else "none")
         batches = _batches(len(train_items), updates, seed + 5, size=16)
@@ -338,12 +334,16 @@ def run_job(job, ctx):
         batches = _batches(len(train_items), updates, seed + 6, size=15)
         # replay mixing
         if arm in ("ordinary_replay", "adapter_replay"):
-            old_train = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "train", invert_roles=False)
+            old_train = y7_tasks.build_reader_items(seed, n(canary, 12), "procedural", "train", invert_roles=False)
             mixed = []
-            for i in range(len(batches)):
-                mixed.append(batches[i])
-            # append old indices offset by len(train_items) handled by items concat
-            train_items = list(train_items) + list(old_train)
+            oi = 0
+            for i, it in enumerate(train_items):
+                mixed.append(it)
+                if (i + 1) % 19 == 0 and oi < len(old_train):
+                    mixed.append(old_train[oi % len(old_train)])
+                    oi += 1
+            train_items = mixed
+        batches = _batches(len(train_items), updates, seed + 6, size=15)
         def _post(step, m):
             if arm == "cap":
                 apply_radial_norm_cap(m, initial, max_rel_norm=0.001)
@@ -359,9 +359,20 @@ def run_job(job, ctx):
             prof = "S20" if arm == "mono_s20" else "S3"
             model = AvendiY4ByteModel(get_y4_byte_spec(prof, cpu_canary=canary), seed=seed, use_aux=False).to(device)
             tr_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
-            batches = _batches(len(tr_eps), updates, seed + 7, size=16)
-            tr = ctx.train(model, tr_eps, batches, lambda m, b: 0.0, lr=3e-4)
-            return {"status": "COMPLETE", "training": tr, "primary": {"case_rate": 0.0, "n": len(tr_eps)}, "note": "monolithic byte training placeholder"}
+            batches = _batches(len(tr_eps), updates, seed + 7, size=8)
+            from experiments.avendi_y6.unified import monolithic_loss
+            tr = ctx.train(model, tr_eps, batches, lambda m, b: monolithic_loss(m, b), lr=3e-4)
+            ev_eps = y7_tasks.build_executor_episodes(seed, n(canary, 4), ev_sp)
+            # exact-match decode
+            from experiments.avendi_y6.unified import _decode_bytes_batch
+            prompts = [e.get("unified_prompt") or e["public_prompt"] for e in ev_eps]
+            preds = _decode_bytes_batch(model, prompts, limit=8)
+            correct = 0
+            for e, (pred, eos) in zip(ev_eps, preds):
+                exp = "ABSTAIN" if e.get("expected_answer") is None else str(e.get("expected_answer"))
+                if pred.strip() == exp.strip():
+                    correct += 1
+            return {"status": "COMPLETE", "training": tr, "primary": {"case_rate": correct / max(1, len(ev_eps)), "n": len(ev_eps)}, "qualified": False}
         # modular
         model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
         parent = job["checkpoint_parent"]
@@ -507,11 +518,16 @@ def seal_global_confirmation(root, jobs, dev_rows, source, protocol, split_hashe
         if role == "diagnostic":
             diagnostic_dispositions[jid] = {"status": status, "dev_sha256": digest(row), "role": role}
             continue
-        if status in ("COMPLETE", "COMPLETED") and row.get("weights"):
-            w = row["weights"]
-            verify_and_load_weights(Path(root) / "weights", jid, w["checkpoint_sha256"], expected_source=source, expected_updates=w["updates"])
-            eligible[jid] = {"dev_sha256": digest(row), "checkpoint_sha256": w["checkpoint_sha256"], "updates": w["updates"]}
-            checkpoint_shas[jid] = w["checkpoint_sha256"]
+        eval_only = bool(job.get("evaluation_only")) or int(job.get("updates", 0)) == 0
+        if status in ("COMPLETE", "COMPLETED") and (row.get("weights") or eval_only):
+            if row.get("weights"):
+                w = row["weights"]
+                verify_and_load_weights(Path(root) / "weights", jid, w["checkpoint_sha256"], expected_source=source, expected_updates=w["updates"])
+                eligible[jid] = {"dev_sha256": digest(row), "checkpoint_sha256": w.get("checkpoint_sha256"), "updates": w.get("updates", 0)}
+                checkpoint_shas[jid] = w.get("checkpoint_sha256")
+            else:
+                eligible[jid] = {"dev_sha256": digest(row), "checkpoint_sha256": None, "updates": 0}
+            continue
         elif status in ("GATED", "BLOCKED"):
             exclusions[jid] = {"status": status, "reason": (row.get("result") or {}).get("verification") or status, "witness_sha256": digest(row)}
         else:

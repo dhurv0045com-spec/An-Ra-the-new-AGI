@@ -791,10 +791,14 @@ def build_executor_episodes(
     depths: Sequence[int] | None = None,
     grammar_mode: str = "procedural",
     include_stress: bool = False,
+    schedule_mode: str = "balanced",
 ) -> list[dict[str, Any]]:
     """Build balanced families crossing query, edge assignment and row order (8 siblings per family)."""
     ds = tuple(depths) if depths is not None else (TRAIN_DEPTHS if split == "train" else HELD_OUT_DEPTHS)
-    schedule = schedule_cells(ds, quota=int(families), rng=_stable_rng(seed, split, "schedule"))
+    if schedule_mode == "diagonal":
+        schedule = diagonal_schedule(ds, quota=int(families))
+    else:
+        schedule = schedule_cells(ds, quota=int(families), rng=_stable_rng(seed, split, "schedule"))
     out: list[dict[str, Any]] = []
     for fi, (d, cond, mem) in enumerate(schedule):
         latent = build_latent_graph(seed, d, split=split, condition=cond, memory_op=mem, family_index=fi, rng=_stable_rng(seed, split, fi, "latent"))

@@ -30,14 +30,37 @@ def summarize_y7(rows_by_split):
 
 def rescore_y7_evidence(root, strict=False):
     root = Path(root)
-    # Reconstruct summary from receipts without loading FULL.
     receipts = {}
+    reconstructed = {}
     for split in ("dev", "confirm"):
         d = root / split
         if d.exists():
             for p in d.glob("*.json"):
-                receipts.setdefault(split, {})[p.stem] = json.loads(p.read_text(encoding="utf-8"))
-    return {"schema": "avendi-y7-rescore-v1", "receipts": {k: len(v) for k, v in receipts.items()}, "strict": bool(strict)}
+                row = json.loads(p.read_text(encoding="utf-8"))
+                receipts.setdefault(split, {})[p.stem] = row
+                res = (row.get("result") or {})
+                # Reconstruct from raw rows if present
+                for key in ("primary", "variants", "diagnostics"):
+                    pass
+    # Aggregate any rows containing 'correct' or 'family_rate'
+    fam_rates = {}
+    for split, bucket in receipts.items():
+        for jid, row in bucket.items():
+            res = row.get("result") or {}
+            # find nested family_rate
+            def find(obj):
+                if isinstance(obj, dict):
+                    if "family_rate" in obj:
+                        yield obj.get("family_rate")
+                    for v in obj.values():
+                        yield from find(v)
+                elif isinstance(obj, list):
+                    for v in obj:
+                        yield from find(v)
+            rates = list(find(res))
+            if rates:
+                fam_rates[jid] = rates
+    return {"schema": "avendi-y7-rescore-v1", "receipts": {k: len(v) for k, v in receipts.items()}, "reconstructed_family_rates": fam_rates, "strict": bool(strict)}
 
 
 def run_optional_y4_y5_bridge(job, ctx):
