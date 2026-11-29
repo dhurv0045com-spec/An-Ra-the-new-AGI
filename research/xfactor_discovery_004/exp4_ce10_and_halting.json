@@ -1,0 +1,488 @@
+{
+  "partA_CE10_bypass": [
+    {
+      "seed": 0,
+      "mode": "residual_bypass",
+      "L2": 1,
+      "L3": 0.7539,
+      "L12": 0.3184,
+      "finalRecGradNorm": 4.14e-7,
+      "finalBypassGradNorm": 7.79e-7,
+      "finalAlphaGate": 1.0766
+    },
+    {
+      "seed": 1,
+      "mode": "residual_bypass",
+      "L2": 1,
+      "L3": 0.4648,
+      "L12": 0.3145,
+      "finalRecGradNorm": 4.86e-7,
+      "finalBypassGradNorm": 8.61e-7,
+      "finalAlphaGate": 1.0749
+    },
+    {
+      "seed": 2,
+      "mode": "residual_bypass",
+      "L2": 1,
+      "L3": 0.7363,
+      "L12": 0.3145,
+      "finalRecGradNorm": 5e-7,
+      "finalBypassGradNorm": 7.56e-7,
+      "finalAlphaGate": 1.0227
+    },
+    {
+      "seed": 3,
+      "mode": "residual_bypass",
+      "L2": 1,
+      "L3": 0.5039,
+      "L12": 0.332,
+      "finalRecGradNorm": 4.03e-7,
+      "finalBypassGradNorm": 7.3e-7,
+      "finalAlphaGate": 1.0562
+    },
+    {
+      "seed": 4,
+      "mode": "residual_bypass",
+      "L2": 1,
+      "L3": 0.8086,
+      "L12": 0.3203,
+      "finalRecGradNorm": 4.35e-7,
+      "finalBypassGradNorm": 6.64e-7,
+      "finalAlphaGate": 1.0296
+    }
+  ],
+  "partA_CE10_cure": [
+    {
+      "seed": 0,
+      "mode": "routed_cptp_no_bypass",
+      "L2": 1,
+      "L3": 1,
+      "L12": 1,
+      "finalRecGradNorm": 0.00221,
+      "finalBypassGradNorm": 0,
+      "finalAlphaGate": 0.25
+    },
+    {
+      "seed": 1,
+      "mode": "routed_cptp_no_bypass",
+      "L2": 1,
+      "L3": 0.0254,
+      "L12": 0.7832,
+      "finalRecGradNorm": 0.591,
+      "finalBypassGradNorm": 0,
+      "finalAlphaGate": 0.25
+    },
+    {
+      "seed": 2,
+      "mode": "routed_cptp_no_bypass",
+      "L2": 1,
+      "L3": 1,
+      "L12": 1,
+      "finalRecGradNorm": 0.00221,
+      "finalBypassGradNorm": 0,
+      "finalAlphaGate": 0.25
+    },
+    {
+      "seed": 3,
+      "mode": "routed_cptp_no_bypass",
+      "L2": 1,
+      "L3": 1,
+      "L12": 1,
+      "finalRecGradNorm": 0.00382,
+      "finalBypassGradNorm": 0,
+      "finalAlphaGate": 0.25
+    },
+    {
+      "seed": 4,
+      "mode": "routed_cptp_no_bypass",
+      "L2": 1,
+      "L3": 1,
+      "L12": 1,
+      "finalRecGradNorm": 0.00218,
+      "finalBypassGradNorm": 0,
+      "finalAlphaGate": 0.25
+    }
+  ],
+  "partB_halting_regimes": [
+    {
+      "name": "Contractive_CPTP_DAG",
+      "trajectory": [
+        {
+          "t": 1,
+          "acc": 0.5,
+          "delta": 0.75,
+          "gamma": null,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 2,
+          "acc": 0.625,
+          "delta": 0.5,
+          "gamma": 0.6667,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 3,
+          "acc": 0.75,
+          "delta": 0.375,
+          "gamma": 0.75,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 4,
+          "acc": 0.875,
+          "delta": 0.25,
+          "gamma": 0.6667,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 5,
+          "acc": 1,
+          "delta": 0.125,
+          "gamma": 0.5,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 6,
+          "acc": 1,
+          "delta": 0,
+          "gamma": 0,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "PRESERVING_HALT"
+        },
+        {
+          "t": 7,
+          "acc": 1,
+          "delta": 0,
+          "gamma": null,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "PRESERVING_HALT"
+        },
+        {
+          "t": 8,
+          "acc": 1,
+          "delta": 0,
+          "gamma": null,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "PRESERVING_HALT"
+        },
+        {
+          "t": 9,
+          "acc": 1,
+          "delta": 0,
+          "gamma": null,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "PRESERVING_HALT"
+        },
+        {
+          "t": 10,
+          "acc": 1,
+          "delta": 0,
+          "gamma": null,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "PRESERVING_HALT"
+        }
+      ]
+    },
+    {
+      "name": "Reversible_Cyclic_Unitary",
+      "trajectory": [
+        {
+          "t": 1,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": null,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 2,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 3,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 4,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 5,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 6,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 7,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 8,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 9,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        },
+        {
+          "t": 10,
+          "acc": 0.25,
+          "delta": 1,
+          "gamma": 1,
+          "dS": 0,
+          "massDrift": 0,
+          "regime": "DAMAGING_CYCLIC_NONCONTRACTIVE"
+        }
+      ]
+    },
+    {
+      "name": "Expansive_CE9_Drift",
+      "trajectory": [
+        {
+          "t": 1,
+          "acc": 0.5,
+          "delta": 0.84,
+          "gamma": null,
+          "dS": -0.2818,
+          "massDrift": 0.18,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 2,
+          "acc": 0.625,
+          "delta": 0.6962,
+          "gamma": 0.8288,
+          "dS": -0.3832,
+          "massDrift": 0.3924,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 3,
+          "acc": 0.75,
+          "delta": 0.6475,
+          "gamma": 0.93,
+          "dS": -0.512,
+          "massDrift": 0.643,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 4,
+          "acc": 0.875,
+          "delta": 0.5586,
+          "gamma": 0.8628,
+          "dS": -0.6748,
+          "massDrift": 0.9388,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 5,
+          "acc": 1,
+          "delta": 0.4168,
+          "gamma": 0.7462,
+          "dS": -0.8796,
+          "massDrift": 1.2878,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 6,
+          "acc": 1,
+          "delta": 0.2059,
+          "gamma": 0.494,
+          "dS": -1.1363,
+          "massDrift": 1.6996,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 7,
+          "acc": 1,
+          "delta": 0.243,
+          "gamma": 1.18,
+          "dS": -1.4568,
+          "massDrift": 2.1855,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 8,
+          "acc": 1,
+          "delta": 0.2867,
+          "gamma": 1.18,
+          "dS": -1.856,
+          "massDrift": 2.7589,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 9,
+          "acc": 1,
+          "delta": 0.3383,
+          "gamma": 1.18,
+          "dS": -2.3516,
+          "massDrift": 3.4355,
+          "regime": "DAMAGING_EXPANSIVE"
+        },
+        {
+          "t": 10,
+          "acc": 1,
+          "delta": 0.3992,
+          "gamma": 1.18,
+          "dS": -2.9656,
+          "massDrift": 4.2338,
+          "regime": "DAMAGING_EXPANSIVE"
+        }
+      ]
+    },
+    {
+      "name": "OverDissipative_Noise",
+      "trajectory": [
+        {
+          "t": 1,
+          "acc": 0.5,
+          "delta": 0.7875,
+          "gamma": null,
+          "dS": 1.5674,
+          "massDrift": 0,
+          "regime": "DAMAGING_ENTROPY_NOISE"
+        },
+        {
+          "t": 2,
+          "acc": 0.625,
+          "delta": 0.4156,
+          "gamma": 0.5278,
+          "dS": 0.5975,
+          "massDrift": 0,
+          "regime": "DAMAGING_ENTROPY_NOISE"
+        },
+        {
+          "t": 3,
+          "acc": 0.75,
+          "delta": 0.2389,
+          "gamma": 0.5747,
+          "dS": 0.255,
+          "massDrift": 0,
+          "regime": "DAMAGING_ENTROPY_NOISE"
+        },
+        {
+          "t": 4,
+          "acc": 0.875,
+          "delta": 0.1276,
+          "gamma": 0.534,
+          "dS": 0.0976,
+          "massDrift": 0,
+          "regime": "DAMAGING_ENTROPY_NOISE"
+        },
+        {
+          "t": 5,
+          "acc": 1,
+          "delta": 0.0593,
+          "gamma": 0.4647,
+          "dS": 0.0273,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 6,
+          "acc": 1,
+          "delta": 0.0189,
+          "gamma": 0.319,
+          "dS": 0.014,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 7,
+          "acc": 0.75,
+          "delta": 0.0132,
+          "gamma": 0.7,
+          "dS": 0.0069,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 8,
+          "acc": 0.75,
+          "delta": 0.0093,
+          "gamma": 0.7,
+          "dS": 0.0034,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 9,
+          "acc": 0.75,
+          "delta": 0.0065,
+          "gamma": 0.7,
+          "dS": 0.0017,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        },
+        {
+          "t": 10,
+          "acc": 0.75,
+          "delta": 0.0045,
+          "gamma": 0.7,
+          "dS": 0.0008,
+          "massDrift": 0,
+          "regime": "IMPROVING"
+        }
+      ]
+    }
+  ]
+}

@@ -234,3 +234,137 @@ def health_check() -> dict[str, Any]:
         "status": "ok" if audit["is_unimodular"] else "error",
         "snf_check": audit["snf_invariant_factors"],
     }
+
+
+# ==============================================================================
+# Cycle 4 Extensions: Generalized Oblique/Wedderburn PGC & Zero-Privilege Curator
+# ==============================================================================
+
+def oblique_perron_reflection(pi: Sequence[float | Fraction]) -> list[list[Fraction]]:
+    """Exact Oblique Perron-Biorthogonal Reflection H_pi = 2 pi 1^T - I_n (Q2).
+
+    Generalizes Cycle 2's symmetric Householder reflection to non-doubly-stochastic
+    irreversible monoids sharing a stationary distribution pi (sum(pi) = 1).
+    Satisfies H_pi^2 = I, 1^T H_pi = 1^T, and H_pi T = T H_pi for all column-stochastic T fixing pi.
+    """
+    n = len(pi)
+    vec = [Fraction(v).limit_denominator(10**9) for v in pi]
+    return [
+        [2 * vec[i] - (Fraction(1) if i == j else Fraction(0)) for j in range(n)]
+        for i in range(n)
+    ]
+
+
+def wedderburn_block_pgc(
+    learned_mats: Sequence[Sequence[Sequence[float | Fraction]]],
+    idempotents: Sequence[Sequence[Sequence[float | Fraction]]],
+) -> dict[str, Any]:
+    """Wedderburn-Malcev Block-Idempotent PGC H(s) = sum_r s_r P_r (Q2, zero extra data).
+
+    Recovers exact sign bits s in {+1, -1}^m minimizing negative-entry violation
+    across all candidate operators H(s) @ M_a, curing split-mode partial reflections
+    where Cycle 2's global rank-1 PGC fails.
+    """
+    from itertools import product
+
+    m = len(idempotents)
+    n = len(idempotents[0])
+
+    def _mm(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+
+    best_signs: list[int] | None = None
+    best_neg_energy: float | None = None
+    best_mats = None
+
+    for signs in product((1, -1), repeat=m):
+        H = [[0.0] * n for _ in range(n)]
+        for s, P in zip(signs, idempotents):
+            for i in range(n):
+                for j in range(n):
+                    H[i][j] += float(s) * float(P[i][j])
+        cands = [_mm(H, [[float(v) for v in row] for row in M]) for M in learned_mats]
+        neg_energy = sum(min(0.0, v) ** 2 for C in cands for row in C for v in row)
+        if best_neg_energy is None or neg_energy < best_neg_energy:
+            best_neg_energy = neg_energy
+            best_signs = list(signs)
+            best_mats = cands
+
+    return {
+        "signs": best_signs,
+        "negative_entry_energy": best_neg_energy,
+        "canonical_mats": best_mats,
+    }
+
+
+def _compose_map(p: tuple[int, ...], q: tuple[int, ...]) -> tuple[int, ...]:
+    return tuple(p[q[x]] for x in range(len(q)))
+
+
+def _eval_word_map(ops: dict[str, tuple[int, ...]], word: Sequence[str]) -> tuple[int, ...]:
+    n = len(next(iter(ops.values())))
+    cur = tuple(range(n))
+    for sym in word:
+        cur = _compose_map(ops[sym], cur)
+    return cur
+
+
+def zero_privilege_symmetry_twin_query(
+    learned_ops: dict[str, Sequence[int]],
+    train_words: Sequence[Sequence[str]],
+) -> dict[str, Any]:
+    """Zero-Privilege Symmetry-Twin Curator (Q5/Q6, immune to CE-12 basin collapse).
+
+    Uses ONLY the learned operator maps `learned_ops` and observed `train_words`
+    (ZERO access to ground-truth environment algebra!). Synthesizes a non-trivial
+    training-loss-preserving gauge twin (global centralizer or kernel-fiber swap)
+    and returns the shortest word separating the model from its twin.
+    """
+    from itertools import permutations
+
+    ops = {k: tuple(int(v) for v in mp) for k, mp in learned_ops.items()}
+    alpha = sorted(ops.keys())
+    n = len(ops[alpha[0]])
+    w_tuples = [tuple(w) for w in train_words]
+    train_targets = {w: _eval_word_map(ops, w) for w in w_tuples}
+
+    # 1. Global left-gauge twin (for small state spaces n <= 6)
+    if n <= 6:
+        ident = tuple(range(n))
+        for perm in permutations(range(n)):
+            if perm == ident:
+                continue
+            cand = {a: _compose_map(perm, ops[a]) for a in alpha}
+            if all(_eval_word_map(cand, w) == train_targets[w] for w in w_tuples):
+                for a in alpha:
+                    if cand[a] != ops[a]:
+                        return {
+                            "twin_found": True,
+                            "twin_kind": "global_gauge_twin",
+                            "twin_witness": list(perm),
+                            "chosen_query": [a],
+                        }
+
+    # 2. Per-operator kernel-fiber twin (scalable O(|A|^2 * n^2))
+    fiber_swaps: set[tuple[int, int]] = set()
+    for b in alpha:
+        mp = ops[b]
+        for u in range(n):
+            for v in range(u + 1, n):
+                if mp[u] == mp[v]:
+                    fiber_swaps.add((u, v))
+    for a in alpha:
+        for u, v in sorted(fiber_swaps):
+            swap = list(range(n))
+            swap[u], swap[v] = v, u
+            cand = dict(ops)
+            cand[a] = _compose_map(tuple(swap), ops[a])
+            if cand[a] != ops[a] and all(_eval_word_map(cand, w) == train_targets[w] for w in w_tuples):
+                return {
+                    "twin_found": True,
+                    "twin_kind": "kernel_fiber_twin",
+                    "twin_witness": [a, u, v],
+                    "chosen_query": [a],
+                }
+
+    return {"twin_found": False, "twin_kind": None, "twin_witness": None, "chosen_query": None}

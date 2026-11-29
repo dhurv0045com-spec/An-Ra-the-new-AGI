@@ -144,3 +144,208 @@ def health_check() -> dict[str, Any]:
     loss = blk.aux_loss()
     ok = y.shape == x.shape and bool(torch.isfinite(loss).item())
     return {"status": "ok" if ok else "error", "state_dim": 8, "num_ops": 4}
+
+
+def classify_halting_step(
+    delta: float,
+    prev_delta: float | None,
+    d_entropy: float,
+    mass_drift: float,
+    *,
+    halt_eps: float = 1e-6,
+    entropy_eps: float = 1e-4,
+    mass_eps: float = 1e-3,
+    step_idx: int = 1,
+) -> str:
+    """Label-free 3-regime geometric halting classifier for internal CPTP compute (Q7).
+
+    Returns one of:
+      - 'IMPROVING': contractive descent (gamma < 1, delta > eps, non-increasing entropy)
+      - 'PRESERVING_HALT': idempotent fixed point reached (delta <= eps)
+      - 'DAMAGING_EXPANSIVE': norm/mass drift or gamma > 1 (CE-9 signature)
+      - 'DAMAGING_ENTROPY_NOISE': positive entropy production eroding pure signal
+      - 'DAMAGING_CYCLIC_NONCONTRACTIVE': unitary/periodic overshoot (gamma ~ 1)
+    """
+    gamma = (delta / prev_delta) if (prev_delta is not None and prev_delta > 1e-12) else None
+    if mass_drift > mass_eps or (gamma is not None and gamma > 1.001):
+        return "DAMAGING_EXPANSIVE"
+    if d_entropy > entropy_eps:
+        return "DAMAGING_ENTROPY_NOISE"
+    if delta <= halt_eps:
+        return "PRESERVING_HALT"
+    if gamma is not None and abs(gamma - 1.0) < 1e-3 and step_idx >= 2:
+        return "DAMAGING_CYCLIC_NONCONTRACTIVE"
+    return "IMPROVING"
+
+
+class StinespringCPTPStateBlock(nn.Module):
+    """Cycle 4 Block-Diagonal Tall-Stiefel Kraus Transport (Unified Rev + Irrev CPTP).
+
+    Unifies reversible (Kraus rank 1) and state-dependent irreversible (Kraus rank >= 2)
+    operations on a single compact Stiefel manifold St(m * d_h, d_h) across H heads:
+      - Exact trace conservation Tr(rho) = 1 and PSD positivity rho >= 0 at every depth L
+      - Uniform trace-norm contractivity ||E_L ... E_1||_{1->1} = 1 (eliminates CE-9 without
+        incompatible Euclidean spectral caps)
+      - Multiplicative operator-routed fusion (no unconstrained additive bypass, curing CE-10)
+      - O(d)-invariant subspace closure + Abelian commutativity aux loss (cures CE-11 & 6A)
+      - Exact zero-forgetting slot expansion (`expand_operator_slot`) for Q8/Q9/Q10
+      - Autonomous Landauer erasure diagnostic (`landauer_erasure_bits`) for Q1
+    """
+
+    def __init__(
+        self,
+        n_embd: int,
+        num_heads: int = 4,
+        head_dim: int = 8,
+        kraus_rank: int = 2,
+        num_ops: int = 6,
+    ) -> None:
+        super().__init__()
+        self.n_embd = int(n_embd)
+        self.num_heads = int(num_heads)
+        self.head_dim = int(head_dim)
+        self.kraus_rank = int(kraus_rank)
+        self.num_ops = int(num_ops)
+        total_state = self.num_heads * self.head_dim
+
+        self.e_in = nn.Linear(self.n_embd, total_state, bias=False)
+        self.d_out = nn.Linear(total_state, self.n_embd, bias=False)
+        nn.init.orthogonal_(self.e_in.weight)
+        nn.init.orthogonal_(self.d_out.weight)
+
+        # Tall-Stiefel Kraus bank: [K, H, m * d_h, d_h], initialized on St(m * d_h, d_h)
+        raw = torch.randn(self.num_ops, self.num_heads, self.kraus_rank * self.head_dim, self.head_dim)
+        # Near-identity on branch 0 for stable early transport
+        eye_h = torch.eye(self.head_dim).view(1, 1, self.head_dim, self.head_dim)
+        raw[:, :, : self.head_dim, :] = eye_h + 0.05 * raw[:, :, : self.head_dim, :]
+        raw[:, :, self.head_dim :, :] *= 0.05
+        self.kraus_bank = nn.Parameter(self._polar_retract_bank(raw))
+
+        # Attention/token operator router (multiplicative routing, NO additive state bypass!)
+        self.router = nn.Linear(self.n_embd, self.num_ops, bias=False)
+        nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
+        self.mix_gate = nn.Linear(self.n_embd, 1)
+        nn.init.zeros_(self.mix_gate.weight)
+        nn.init.constant_(self.mix_gate.bias, -1.0)
+        self.out_scale = nn.Parameter(torch.tensor(0.25))
+
+    @staticmethod
+    def _polar_retract_bank(V: torch.Tensor, iters: int = 8) -> torch.Tensor:
+        """Retract [..., m*d, d] tall matrices onto St(m*d, d) via Newton-Schulz."""
+        X = V.float()
+        norm = X.norm(dim=(-2, -1), keepdim=True).clamp_min(1e-7)
+        X = X / norm
+        d = X.size(-1)
+        eye = torch.eye(d, device=X.device, dtype=X.dtype)
+        for _ in range(iters):
+            xtx = X.transpose(-2, -1) @ X
+            X = X @ (1.5 * eye - 0.5 * xtx)
+        return X.to(V.dtype)
+
+    @torch.no_grad()
+    def retract_stiefel_(self, iters: int = 8) -> None:
+        """In-place polar retraction of the Kraus bank onto St(m*d_h, d_h)."""
+        self.kraus_bank.data.copy_(self._polar_retract_bank(self.kraus_bank.data, iters=iters))
+
+    def apply_operator_density(self, op_idx: int, rho: torch.Tensor) -> torch.Tensor:
+        """Apply single CPTP operator `op_idx` to head density states rho [..., H, d_h, d_h]."""
+        V = self.kraus_bank[op_idx]  # [H, m*d_h, d_h]
+        K = V.view(self.num_heads, self.kraus_rank, self.head_dim, self.head_dim)
+        # sum_r K_r rho K_r^T
+        tmp = torch.einsum("hrij,...hjk->...hrik", K, rho)
+        return torch.einsum("...hrik,hrjk->...hij", tmp, K)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Operator-routed CPTP density transport over token stream x [B, T, n_embd]."""
+        bsz, seq_len, _ = x.shape
+        H, dh, m = self.num_heads, self.head_dim, self.kraus_rank
+        device, dtype = x.device, x.dtype
+
+        # Map input tokens to unit pure-state amplitudes per head -> pure density rho_in = psi psi^T
+        psi = self.e_in(x).view(bsz, seq_len, H, dh)
+        psi = F.normalize(psi, dim=-1, eps=1e-6)
+        weights = F.softmax(self.router(x), dim=-1)  # [B, T, K]
+        inject = torch.sigmoid(self.mix_gate(x)).view(bsz, seq_len, 1, 1, 1)
+
+        # Initialize density state as maximally mixed I / d_h
+        rho = torch.eye(dh, device=device, dtype=dtype).view(1, 1, dh, dh).expand(bsz, H, dh, dh) / float(dh)
+        K_bank = self.kraus_bank.view(self.num_ops, H, m, dh, dh)
+
+        readouts: list[torch.Tensor] = []
+        for t in range(seq_len):
+            # Convex combination of CPTP channels E_{w_t}(rho) = sum_k w_{t,k} E_k(rho) is EXACTLY CPTP!
+            w_t = weights[:, t, :]  # [B, K]
+            tmp = torch.einsum("khrij,bhjl->bkhri l".replace(" ", ""), K_bank, rho)
+            e_all = torch.einsum("bkhril,khrjl->bkhij", tmp, K_bank)
+            rho_trans = torch.einsum("bk,bkhij->bhij", w_t, e_all)
+
+            psi_t = psi[:, t]  # [B, H, dh]
+            rho_in = torch.einsum("bhi,bhj->bhij", psi_t, psi_t)
+            eta = inject[:, t, 0]  # [B, 1, 1, 1] -> broadcast over [B, H, dh, dh]
+            rho = (1.0 - eta) * rho_trans + eta * rho_in
+
+            # Diagonal probability readout projected back to residual space
+            diag_probs = torch.diagonal(rho, dim1=-2, dim2=-1)  # [B, H, dh]
+            readouts.append(diag_probs.reshape(bsz, H * dh))
+
+        stacked = torch.stack(readouts, dim=1)  # [B, T, H*dh]
+        return x + self.out_scale * self.d_out(stacked)
+
+    def aux_loss(self, decoherence_weight: float = 0.25) -> torch.Tensor:
+        """Stiefel isometry residual + O(d)-invariant off-diagonal decoherence penalty (cures CE-11)."""
+        H, dh, m = self.num_heads, self.head_dim, self.kraus_rank
+        V = self.kraus_bank  # [K, H, m*dh, dh]
+        eye = torch.eye(dh, device=V.device, dtype=V.dtype)
+        vtv = V.transpose(-2, -1) @ V
+        loss_stiefel = ((vtv - eye) ** 2).mean()
+
+        if decoherence_weight <= 0.0:
+            return loss_stiefel
+
+        # Basis-state L=1 off-diagonal coherence penalty (label-free!)
+        K_mat = V.view(self.num_ops, H, m, dh, dh)
+        # E_k(e_x e_x^T)_{ij} = sum_r K_{k,h,r,i,x} * K_{k,h,r,j,x}
+        rho1 = torch.einsum("khrix,khrjx->khxij", K_mat, K_mat)
+        off_mask = 1.0 - eye.view(1, 1, 1, dh, dh)
+        loss_coh = ((rho1 * off_mask) ** 2).mean()
+        return loss_stiefel + decoherence_weight * loss_coh
+
+    @torch.no_grad()
+    def landauer_erasure_bits(self) -> list[float]:
+        """Autonomous keep-vs-discard metric: mean Landauer entropy drop log2(d_h) - S(E_k(I/d_h))."""
+        H, dh = self.num_heads, self.head_dim
+        rho_mix = torch.eye(dh, device=self.kraus_bank.device, dtype=torch.float32) / float(dh)
+        rho_mix = rho_mix.view(1, dh, dh).expand(H, dh, dh)
+        max_ent = math.log2(dh)
+        bits: list[float] = []
+        for k in range(self.num_ops):
+            out = self.apply_operator_density(k, rho_mix.to(self.kraus_bank.dtype)).float()
+            evals = torch.linalg.eigvalsh(0.5 * (out + out.transpose(-2, -1))).clamp_min(1e-12)
+            ent = -(evals * torch.log2(evals)).sum(dim=-1).mean().item()
+            bits.append(round(max(0.0, max_ent - ent), 6))
+        return bits
+
+    @torch.no_grad()
+    def expand_operator_slot(self, freeze_existing: bool = True) -> int:
+        """Zero-forgetting modular bank expansion (Q8/Q9/Q10): appends one new Stiefel slot."""
+        device, dtype = self.kraus_bank.device, self.kraus_bank.dtype
+        new_raw = torch.randn(1, self.num_heads, self.kraus_rank * self.head_dim, self.head_dim, device=device, dtype=dtype)
+        new_slot = self._polar_retract_bank(new_raw)
+        combined = torch.cat([self.kraus_bank.data, new_slot], dim=0)
+        self.num_ops += 1
+        self.kraus_bank = nn.Parameter(combined)
+        new_router = nn.Linear(self.n_embd, self.num_ops, bias=False, device=device, dtype=dtype)
+        new_router.weight.data[:-1].copy_(self.router.weight.data)
+        nn.init.normal_(new_router.weight.data[-1:], mean=0.0, std=0.02)
+        self.router = new_router
+        if freeze_existing:
+            frozen_k = self.num_ops - 1
+            self._frozen_prefix = frozen_k
+
+            def _zero_frozen_grad(grad: torch.Tensor) -> torch.Tensor:
+                out = grad.clone()
+                out[:frozen_k].zero_()
+                return out
+
+            self.kraus_bank.register_hook(_zero_frozen_grad)
+        return self.num_ops - 1

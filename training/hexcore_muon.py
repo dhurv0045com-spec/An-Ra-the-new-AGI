@@ -33,6 +33,27 @@ def zeropower_via_newtonschulz5(G: torch.Tensor, steps: int = 5) -> torch.Tensor
     return X.to(G.dtype)
 
 
+
+
+def stiefel_tangent_project(V: torch.Tensor, G: torch.Tensor) -> torch.Tensor:
+    """Project Euclidean gradient G onto tangent space T_V St(rows, cols)."""
+    vtg = V.transpose(-2, -1) @ G
+    sym = 0.5 * (vtg + vtg.transpose(-2, -1))
+    return G - V @ sym
+
+
+def tall_stiefel_polar_retract(V: torch.Tensor, steps: int = 8) -> torch.Tensor:
+    """Retract tall [..., m*d, d] matrix onto St(m*d, d) (V^T V = I_d) via Newton-Schulz."""
+    X = V.float()
+    X = X / X.norm(dim=(-2, -1), keepdim=True).clamp_min(1e-7)
+    d = X.size(-1)
+    eye = torch.eye(d, device=X.device, dtype=X.dtype)
+    for _ in range(steps):
+        xtx = X.transpose(-2, -1) @ X
+        X = X @ (1.5 * eye - 0.5 * xtx)
+    return X.to(V.dtype)
+
+
 def _apply_spectral_guard(
     W: torch.Tensor,
     u_buf: torch.Tensor,
@@ -99,6 +120,7 @@ class HexCoreMuon(torch.optim.Optimizer):
             ns_steps = int(group.get("ns_steps", 5))
             max_spec = group.get("max_spectral_norm", 1.5)
             use_muon_group = bool(group.get("use_muon", True))
+            use_stiefel_group = bool(group.get("use_stiefel", False))
 
             for p in group["params"]:
                 if p.grad is None:
@@ -108,7 +130,17 @@ class HexCoreMuon(torch.optim.Optimizer):
                     raise RuntimeError("HexCoreMuon does not support sparse gradients")
                 st = self.state[p]
 
-                if use_muon_group and p.ndim >= 2:
+                if use_stiefel_group and p.ndim >= 2 and p.size(-2) >= p.size(-1):
+                    # Exact Riemannian Stiefel update + polar retraction for Stinespring-CPTP Kraus banks
+                    g_tan = stiefel_tangent_project(p, g)
+                    if "momentum_buffer" not in st:
+                        st["momentum_buffer"] = torch.zeros_like(g_tan)
+                    buf = st["momentum_buffer"]
+                    buf.mul_(mom).add_(g_tan)
+                    m_tan = stiefel_tangent_project(p, buf)
+                    p.add_(m_tan, alpha=-lr)
+                    p.copy_(tall_stiefel_polar_retract(p, steps=max(8, ns_steps)))
+                elif use_muon_group and p.ndim >= 2:
                     if "momentum_buffer" not in st:
                         st["momentum_buffer"] = torch.zeros_like(g)
                     buf = st["momentum_buffer"]

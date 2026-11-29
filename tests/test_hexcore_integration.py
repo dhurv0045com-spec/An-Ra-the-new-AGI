@@ -151,3 +151,45 @@ def test_hexcore_registered_and_default_configs_preserved() -> None:
     names = {c.name for c in component_registry()}
     assert "hexcore" in names
     assert feature_flags.is_enabled("hexcore") is True
+
+
+def test_stinespring_cptp_state_block_stiefel_muon_and_expansion() -> None:
+    from anra.core.hexcore_state import StinespringCPTPStateBlock, classify_halting_step
+
+    blk = StinespringCPTPStateBlock(n_embd=64, num_heads=4, head_dim=8, kraus_rank=2, num_ops=4)
+    x = torch.randn(2, 6, 64)
+    y = blk(x)
+    assert y.shape == x.shape
+    aux = blk.aux_loss(decoherence_weight=0.25)
+    assert float(aux.item()) >= 0.0
+    (y.pow(2).mean() + aux).backward()
+    assert blk.kraus_bank.grad is not None
+
+    # Test Riemannian Stiefel parameter group inside HexCoreMuon
+    opt = HexCoreMuon(
+        [
+            {"params": [blk.kraus_bank], "use_stiefel": True, "lr": 1e-2},
+            {"params": [p for n, p in blk.named_parameters() if n != "kraus_bank"], "use_muon": False, "lr": 1e-3},
+        ]
+    )
+    opt.step()
+    opt.zero_grad()
+
+    # Exact Stiefel isometry V^T V = I_d check after retraction
+    with torch.no_grad():
+        vtv = blk.kraus_bank.transpose(-2, -1) @ blk.kraus_bank
+        eye = torch.eye(8).view(1, 1, 8, 8)
+        assert float((vtv - eye).abs().max().item()) < 1e-4
+        bits = blk.landauer_erasure_bits()
+        assert len(bits) == 4 and all(b >= 0.0 for b in bits)
+
+    # Zero-forgetting slot expansion (Q8/Q9/Q10)
+    new_idx = blk.expand_operator_slot(freeze_existing=True)
+    assert new_idx == 4 and blk.num_ops == 5
+
+    # 3-regime halting classifier sanity (Q7)
+    assert classify_halting_step(0.25, 0.5, 0.0, 0.0, step_idx=2) == "IMPROVING"
+    assert classify_halting_step(0.0, 0.1, 0.0, 0.0, step_idx=6) == "PRESERVING_HALT"
+    assert classify_halting_step(0.5, 0.5, 0.0, 0.0, step_idx=3) == "DAMAGING_CYCLIC_NONCONTRACTIVE"
+    assert classify_halting_step(0.2, 0.4, 0.05, 0.0, step_idx=2) == "DAMAGING_ENTROPY_NOISE"
+    assert classify_halting_step(0.5, 0.4, 0.0, 0.02, step_idx=2) == "DAMAGING_EXPANSIVE"

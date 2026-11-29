@@ -1,0 +1,78 @@
+{
+  "conference_matrix_sqrt3_C4": [
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      0,
+      1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      0,
+      1
+    ],
+    [
+      -1,
+      1,
+      -1,
+      0
+    ]
+  ],
+  "s4_total_elements_lifted": 24,
+  "s4_all_576_L2_pairs_exact_zero_loss": true,
+  "s4_all_L1_true_state_prob_exact_zero": true,
+  "s4_natural_generator_lifts": {
+    "a": {
+      "perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "eps": -1,
+      "D_sigma": [
+        1,
+        -1,
+        1,
+        1
+      ]
+    },
+    "b": {
+      "perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "eps": -1,
+      "D_sigma": [
+        1,
+        1,
+        -1,
+        1
+      ]
+    },
+    "c": {
+      "perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "eps": -1,
+      "D_sigma": [
+        1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}
