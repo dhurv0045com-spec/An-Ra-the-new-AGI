@@ -60,8 +60,8 @@ def candidate_report(model: torch.nn.Module, *, config: OptimizerConfig | None =
         },
         {
             "name": "muon",
-            "status": "optional_dependency",
-            "implementation": "muon.Muon if installed; AdamW fallback otherwise",
+            "status": "available",
+            "implementation": "training.hexcore_muon.HexCoreMuon (native Newton-Schulz + AdamW)",
             "muon_params": muon_params,
             "adamw_side_params": adamw_side_params,
             "optimizer_state_bytes_estimate": _adamw_state_bytes(adamw_side_params),
@@ -127,18 +127,24 @@ def build_optimizer_with_report(
         muon_params = [p for name, p in named_params if _is_muon_param(name, p)]
         adamw_params = [p for name, p in named_params if not _is_muon_param(name, p)]
         try:
-            from muon import Muon  # type: ignore
+            from training.hexcore_muon import HexCoreMuon
 
             groups = []
             if muon_params:
-                groups.append({"params": muon_params, "use_muon": True})
+                groups.append({"params": muon_params, "use_muon": True, "weight_decay": weight_decay})
             if adamw_params:
                 groups.append({"params": adamw_params, "use_muon": False, "weight_decay": weight_decay})
-            optimizer = Muon(groups, lr=lr, adamw_betas=cfg.betas, adamw_eps=cfg.eps)
+            optimizer = HexCoreMuon(
+                groups,
+                lr=lr,
+                weight_decay=weight_decay,
+                betas=cfg.betas,
+                eps=cfg.eps,
+            )
             actual = "muon"
             selected = "muon" if requested == "auto" else requested
             reason = (
-                f"Muon active; muon_params={_param_count(muon_params):,}, "
+                f"HexCoreMuon active; muon_params={_param_count(muon_params):,}, "
                 f"adamw_side_params={_param_count(adamw_params):,}"
             )
         except Exception as exc:

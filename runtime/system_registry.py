@@ -243,6 +243,17 @@ def component_registry() -> list[SystemComponent]:
                 "phase3/sovereignty_45r/reporter.py",
             ),
         ),
+        _component(
+            name="hexcore",
+            layer="cognition",
+            role="Endomorphic associative state transport (HexCoreStateBlock), spectral-guarded Muon, and Parikh-SNF Curator.",
+            paths=(
+                "anra/core/hexcore_state.py",
+                "training/hexcore_muon.py",
+                "training/hexcore_curator.py",
+            ),
+            import_name="anra.core.hexcore_state",
+        ),
     ]
 
 

@@ -200,7 +200,7 @@ class BlockV2(nn.Module):
 
 @MODEL_REGISTRY.register("causal_transformer_v2")
 class CausalTransformerV2(nn.Module):
-    def __init__(self, vocab_size: int, n_embd: int, n_head: int, n_layer: int, block_size: int, *, n_kv_head: int | None = None, rms_norm_eps: float = 1e-5, dropout: float = 0.0, mod_layers=(), base_seq_len: int = 512, target_seq_len: int = 2048, pad_token_id: int = 0, use_layer_temperature_bias: bool = True, use_hal: bool = False, hal_module=None):
+    def __init__(self, vocab_size: int, n_embd: int, n_head: int, n_layer: int, block_size: int, *, n_kv_head: int | None = None, rms_norm_eps: float = 1e-5, dropout: float = 0.0, mod_layers=(), base_seq_len: int = 512, target_seq_len: int = 2048, pad_token_id: int = 0, use_layer_temperature_bias: bool = True, use_hal: bool = False, hal_module=None, use_hexcore: bool = False, hexcore_layers=(), hexcore_state_dim: int = 32, hexcore_num_ops: int = 8):
         super().__init__()
         if not 0 <= pad_token_id < vocab_size:
             raise ValueError(f"pad_token_id={pad_token_id} must be within vocab_size={vocab_size}")
@@ -217,6 +217,10 @@ class CausalTransformerV2(nn.Module):
         self.target_seq_len = target_seq_len
         self.use_layer_temperature_bias = bool(use_layer_temperature_bias)
         self.use_hal = bool(use_hal)
+        self.use_hexcore = bool(use_hexcore)
+        self.hexcore_layers = tuple(sorted(int(i) for i in hexcore_layers))
+        self.hexcore_state_dim = int(hexcore_state_dim)
+        self.hexcore_num_ops = int(hexcore_num_ops)
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
         self.token_embedding = self.token_embedding_table
         self.blocks = nn.ModuleList([BlockV2(n_embd, n_head, n_kv_head=self.n_kv_head, eps=rms_norm_eps, dropout=dropout, base_seq_len=base_seq_len, target_seq_len=target_seq_len) for _ in range(n_layer)])
@@ -226,6 +230,23 @@ class CausalTransformerV2(nn.Module):
         self.lm_head.weight = self.token_embedding_table.weight
         self.use_gradient_checkpointing: bool = False
         self.apply(self._init_weights)
+        if self.use_hexcore:
+            from anra.core.hexcore_state import HexCoreStateBlock
+
+            effective_layers = self.hexcore_layers or ((max(0, n_layer // 2),) if n_layer > 0 else ())
+            self.hexcore_layers = tuple(effective_layers)
+            self.hexcore_blocks = nn.ModuleDict(
+                {
+                    str(i): HexCoreStateBlock(
+                        n_embd,
+                        state_dim=self.hexcore_state_dim,
+                        num_ops=self.hexcore_num_ops,
+                    )
+                    for i in self.hexcore_layers
+                }
+            )
+        else:
+            self.hexcore_blocks = nn.ModuleDict()
         self.esv_module = ESVModule(d_model=n_embd, d_esv=min(64, n_embd))
         if self.use_hal:
             if hal_module is not None:
@@ -247,24 +268,44 @@ class CausalTransformerV2(nn.Module):
         elif isinstance(module, nn.Embedding):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
-    def model_config(self) -> dict[str, int | bool]:
-        return {"vocab_size": self.vocab_size, "pad_token_id": self.pad_token_id, "n_embd": self.n_embd, "n_head": self.n_head, "n_layer": self.n_layer, "block_size": self.block_size, "n_kv_head": self.n_kv_head, "base_seq_len": self.base_seq_len, "target_seq_len": self.target_seq_len, "use_layer_temperature_bias": self.use_layer_temperature_bias, "use_hal": self.use_hal}
+    def model_config(self) -> dict[str, int | bool | tuple[int, ...]]:
+        return {"vocab_size": self.vocab_size, "pad_token_id": self.pad_token_id, "n_embd": self.n_embd, "n_head": self.n_head, "n_layer": self.n_layer, "block_size": self.block_size, "n_kv_head": self.n_kv_head, "base_seq_len": self.base_seq_len, "target_seq_len": self.target_seq_len, "use_layer_temperature_bias": self.use_layer_temperature_bias, "use_hal": self.use_hal, "use_hexcore": self.use_hexcore, "hexcore_layers": self.hexcore_layers, "hexcore_state_dim": self.hexcore_state_dim, "hexcore_num_ops": self.hexcore_num_ops}
 
     def enable_kv_cache(self) -> None:
         """Call before inference. Never call during training."""
         for i, block in enumerate(self.blocks):
             block.attn._kv_cache = {}
             block.attn._layer_idx = i
+        for hx in self.hexcore_blocks.values():
+            hx.enable_state_cache()
 
     def disable_kv_cache(self) -> None:
         for block in self.blocks:
             block.attn._kv_cache = None
+        for hx in self.hexcore_blocks.values():
+            hx.disable_state_cache()
 
     def clear_kv_cache(self) -> None:
         """Call between independent generation calls."""
         for block in self.blocks:
             if block.attn._kv_cache is not None:
                 block.attn._kv_cache.clear()
+        for hx in self.hexcore_blocks.values():
+            hx.clear_state_cache()
+
+    def hexcore_aux_loss(self) -> torch.Tensor:
+        """Combined endomorphic/conservation auxiliary loss across active HexCore layers."""
+        device = self.token_embedding_table.weight.device
+        dtype = self.token_embedding_table.weight.dtype
+        if not self.use_hexcore or not self.hexcore_blocks:
+            return torch.zeros((), device=device, dtype=dtype)
+        losses = [hx.aux_loss() for hx in self.hexcore_blocks.values()]
+        return torch.stack(losses).mean()
+
+    @torch.no_grad()
+    def canonicalize_hexcore_pgc(self) -> dict[str, dict[str, object]]:
+        """Run zero-retraining Perron-Gauge Canonicalization on all HexCore blocks."""
+        return {key: hx.canonicalize_pgc() for key, hx in self.hexcore_blocks.items()}
 
     def get_hidden_states(self, idx: torch.Tensor) -> list[torch.Tensor]:
         """Return the residual stream after each transformer block."""
@@ -296,6 +337,8 @@ class CausalTransformerV2(nn.Module):
                         attention_temperature=attention_temperature,
                         mod_router=mod_router,
                     )
+                    if self.use_hexcore and key in self.hexcore_blocks:
+                        x = self.hexcore_blocks[key](x)
                     hidden_states.append(x.detach().cpu())
         finally:
             self.train(was_training)
@@ -323,6 +366,7 @@ class CausalTransformerV2(nn.Module):
         for i, block in enumerate(self.blocks):
             key = str(i)
             mod_router = self.mod_routers[key] if key in self.mod_routers else None
+            hexcore_blk = self.hexcore_blocks[key] if (self.use_hexcore and key in self.hexcore_blocks) else None
 
             if self.use_gradient_checkpointing and self.training:
                 # Recompute temperature from the checkpointed residual stream during backward.
@@ -342,6 +386,7 @@ class CausalTransformerV2(nn.Module):
                     hal_: object = hal_mod,
                     bias_: torch.Tensor | None = bias_i,
                     mr_: MoDRouter | None = mod_router,
+                    hx_: nn.Module | None = hexcore_blk,
                 ) -> torch.Tensor:
                     esv_state_ = esv_(x_)
                     if hal_ is not None:
@@ -353,7 +398,10 @@ class CausalTransformerV2(nn.Module):
                         at_ = esv_.attention_temperature_tensor(esv_state_)
                     if bias_ is not None:
                         at_ = at_ * bias_
-                    return b_(x_, attention_temperature=at_, mod_router=mr_)
+                    out_ = b_(x_, attention_temperature=at_, mod_router=mr_)
+                    if hx_ is not None:
+                        out_ = hx_(out_)
+                    return out_
 
                 x = _torch_checkpoint(_block_fn, x, use_reentrant=False)
             else:
@@ -368,6 +416,8 @@ class CausalTransformerV2(nn.Module):
                 if self.use_layer_temperature_bias:
                     attention_temperature = attention_temperature * self.layer_temperature_bias[i]
                 x = block(x, attention_temperature=attention_temperature, mod_router=mod_router)
+                if hexcore_blk is not None:
+                    x = hexcore_blk(x)
 
         x = self.norm_f(x)
         return x

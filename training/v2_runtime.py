@@ -353,7 +353,15 @@ def _load_state_with_base_fallback(
         base.load_state_dict(_adapt_state_vocab_rows(model_state, base.state_dict()), strict=strict)
 
 
-def build_v2_model(*, vocab_size: int, block_size: int = V2_MODEL.block_size) -> CausalTransformerV2:
+def build_v2_model(
+    *,
+    vocab_size: int,
+    block_size: int = V2_MODEL.block_size,
+    use_hexcore: bool = V2_MODEL.use_hexcore,
+    hexcore_layers: tuple = V2_MODEL.hexcore_layers,
+    hexcore_state_dim: int = V2_MODEL.hexcore_state_dim,
+    hexcore_num_ops: int = V2_MODEL.hexcore_num_ops,
+) -> CausalTransformerV2:
     if vocab_size not in {V2_MODEL.vocab_size, EXPECTED_TOKENIZER_VOCAB_SIZE}:
         raise AssertionError(
             f"Model/tokenizer vocab mismatch at construction: vocab_size={vocab_size}, "
@@ -372,6 +380,10 @@ def build_v2_model(*, vocab_size: int, block_size: int = V2_MODEL.block_size) ->
         base_seq_len=V2_MODEL.base_seq_len,
         target_seq_len=V2_MODEL.target_seq_len,
         pad_token_id=V2_MODEL.pad_token_id,
+        use_hexcore=use_hexcore,
+        hexcore_layers=hexcore_layers,
+        hexcore_state_dim=hexcore_state_dim,
+        hexcore_num_ops=hexcore_num_ops,
     )
 
 

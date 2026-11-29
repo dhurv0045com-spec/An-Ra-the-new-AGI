@@ -52,6 +52,7 @@ class MixReport:
     teacher_external_used: int
     replay_available: int
     civ_rejected: int = 0
+    compositional_audit: dict[str, object] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -609,6 +610,7 @@ def build_v2_training_examples(
     teacher_ratio: float | None = None,
     symbolic_ratio: float | None = None,
     replay_ratio: float | None = None,
+    include_hexcore_compositional: bool = False,
 ) -> tuple[list[TrainingExample], MixReport]:
     dataset_path = dataset_path or get_dataset_file()
     rng = random.Random(seed)
@@ -619,6 +621,12 @@ def build_v2_training_examples(
     external_teacher_examples = _load_external_teacher_examples(style_filter)
     teacher_examples = external_teacher_examples + _generate_teacher_examples(style_filter)
     symbolic_examples = _generate_symbolic_examples(style_filter)
+    compositional_audit: dict[str, object] = {}
+    if include_hexcore_compositional:
+        from training.hexcore_curator import generate_curated_compositional_examples
+
+        curated_examples, compositional_audit = generate_curated_compositional_examples(seed=seed)
+        symbolic_examples.extend(curated_examples)
     replay_examples = _load_replay_examples(style_filter)
     frontier_examples = _load_frontier_dfc_examples(dataset_path)
 
@@ -690,6 +698,7 @@ def build_v2_training_examples(
         teacher_external_used=len(external_teacher_examples),
         replay_available=len(replay_examples),
         civ_rejected=civ_rejected,
+        compositional_audit=compositional_audit,
     )
     return mixed, report
 

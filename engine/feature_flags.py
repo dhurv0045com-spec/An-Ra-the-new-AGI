@@ -27,6 +27,7 @@ _DEFAULTS: dict[str, bool] = {
     "ghost_memory": True,
     "symbolic_bridge": True,
     "sovereignty": True,
+    "hexcore": True,
 }
 
 

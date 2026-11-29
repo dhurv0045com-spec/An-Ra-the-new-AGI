@@ -1,0 +1,409 @@
+{
+  "pre_run_compute": {
+    "ram_total_gb": 15.32,
+    "ram_free_gb": 1.24,
+    "ram_load_pct": 91,
+    "disk_free_gb": 178.73,
+    "storage_mb": 0.009,
+    "cuda_available": true,
+    "torch_vram_free_gb": 4.953,
+    "torch_vram_total_gb": 5.997,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_util_pct": 0,
+    "gpu_temp_c": 48,
+    "vram_used_mb": 0.0,
+    "vram_free_mb": 5920.0,
+    "vram_total_mb": 6141.0
+  },
+  "stage1_theorem7_and_ce9_cure": {
+    "aperiodic_n8_curator_added": [
+      [
+        "a"
+      ]
+    ],
+    "aperiodic_n8": {
+      "EndoPGC_Cycle2_baseline": {
+        "coset_flips": 0,
+        "lengths": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 0.001731,
+            "mean_norm": 1.0071
+          },
+          "L=3": {
+            "acc": 0.4149,
+            "mse": 0.666984,
+            "mean_norm": 0.9674
+          },
+          "L=4": {
+            "acc": 1.0,
+            "mse": 0.033303,
+            "mean_norm": 0.9856
+          },
+          "L=6": {
+            "acc": 0.9531,
+            "mse": 0.080163,
+            "mean_norm": 0.9646
+          },
+          "L=10": {
+            "acc": 0.882,
+            "mse": 0.140901,
+            "mean_norm": 0.9653
+          },
+          "L=12": {
+            "acc": 0.8246,
+            "mse": 0.193832,
+            "mean_norm": 0.9428
+          }
+        }
+      },
+      "EndoPosPGC_v2_Theorem7": {
+        "coset_flips": 0,
+        "lengths": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 0.010446,
+            "mean_norm": 0.8704
+          },
+          "L=3": {
+            "acc": 0.5573,
+            "mse": 0.343409,
+            "mean_norm": 0.7501
+          },
+          "L=4": {
+            "acc": 1.0,
+            "mse": 0.047521,
+            "mean_norm": 0.7388
+          },
+          "L=6": {
+            "acc": 0.9966,
+            "mse": 0.097314,
+            "mean_norm": 0.6295
+          },
+          "L=10": {
+            "acc": 0.9618,
+            "mse": 0.179751,
+            "mean_norm": 0.4684
+          },
+          "L=12": {
+            "acc": 0.868,
+            "mse": 0.235394,
+            "mean_norm": 0.4006
+          }
+        }
+      },
+      "Undamped_Muon_CE9_fail": {
+        "coset_flips": 1,
+        "lengths": {
+          "L=2": {
+            "acc": 0.8125,
+            "mse": 473753.274441,
+            "mean_norm": 441.9402
+          },
+          "L=3": {
+            "acc": 0.6198,
+            "mse": 994647774.104767,
+            "mean_norm": 17387.735
+          },
+          "L=4": {
+            "acc": 0.743,
+            "mse": 52492825211.10254,
+            "mean_norm": 121549.8056
+          },
+          "L=6": {
+            "acc": 0.7223,
+            "mse": 1.5793729993148032e+18,
+            "mean_norm": 338068181.2157
+          },
+          "L=10": {
+            "acc": 0.717,
+            "mse": 2.0000155647917145e+31,
+            "mean_norm": 924645971377698.5
+          },
+          "L=12": {
+            "acc": 0.6371,
+            "mse": 1.1399489147716831e+34,
+            "mean_norm": 3.1057311289901604e+16
+          }
+        }
+      },
+      "HexCoreMuon_Damped_Theorem7": {
+        "coset_flips": 0,
+        "lengths": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 0.007319,
+            "mean_norm": 1.0897
+          },
+          "L=3": {
+            "acc": 0.7986,
+            "mse": 0.197223,
+            "mean_norm": 1.0425
+          },
+          "L=4": {
+            "acc": 0.9323,
+            "mse": 0.050005,
+            "mean_norm": 1.0092
+          },
+          "L=6": {
+            "acc": 0.9097,
+            "mse": 0.069926,
+            "mean_norm": 0.9814
+          },
+          "L=10": {
+            "acc": 0.9011,
+            "mse": 0.085668,
+            "mean_norm": 0.9351
+          },
+          "L=12": {
+            "acc": 0.8246,
+            "mse": 0.114162,
+            "mean_norm": 0.8988
+          }
+        }
+      },
+      "HexCoreMuon_Curator_Theorem7": {
+        "coset_flips": 0,
+        "lengths": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 0.000172,
+            "mean_norm": 1.005
+          },
+          "L=3": {
+            "acc": 1.0,
+            "mse": 0.000238,
+            "mean_norm": 1.0059
+          },
+          "L=4": {
+            "acc": 1.0,
+            "mse": 0.000325,
+            "mean_norm": 1.0088
+          },
+          "L=6": {
+            "acc": 1.0,
+            "mse": 0.000491,
+            "mean_norm": 1.0105
+          },
+          "L=10": {
+            "acc": 1.0,
+            "mse": 0.000905,
+            "mean_norm": 1.0149
+          },
+          "L=12": {
+            "acc": 1.0,
+            "mse": 0.001239,
+            "mean_norm": 1.0181
+          }
+        }
+      }
+    }
+  },
+  "stage2_anra_hybrid_parity": {
+    "compositional_benchmarks": {
+      "s4_natural": {
+        "curator_added": [
+          [
+            "a"
+          ]
+        ],
+        "CausalTransformerV2_Baseline_AdamW": {
+          "L=2": {
+            "acc": 0.7361,
+            "mse": 0.19298,
+            "mean_norm": 1.0
+          },
+          "L=3": {
+            "acc": 0.3334,
+            "mse": 0.463102,
+            "mean_norm": 1.0
+          },
+          "L=4": {
+            "acc": 0.3359,
+            "mse": 0.473224,
+            "mean_norm": 1.0
+          },
+          "L=8": {
+            "acc": 0.2656,
+            "mse": 0.502421,
+            "mean_norm": 1.0
+          },
+          "L=12": {
+            "acc": 0.2422,
+            "mse": 0.539778,
+            "mean_norm": 1.0
+          }
+        },
+        "CausalTransformerV2_HexCore_Muon_Curator": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 0.0,
+            "mean_norm": 1.0
+          },
+          "L=3": {
+            "acc": 0.4166,
+            "mse": 0.541449,
+            "mean_norm": 1.0
+          },
+          "L=4": {
+            "acc": 0.3555,
+            "mse": 0.59509,
+            "mean_norm": 1.0
+          },
+          "L=8": {
+            "acc": 0.2344,
+            "mse": 0.702203,
+            "mean_norm": 1.0
+          },
+          "L=12": {
+            "acc": 0.2383,
+            "mse": 0.721658,
+            "mean_norm": 1.0
+          }
+        }
+      },
+      "aperiodic_n8": {
+        "curator_added": [
+          [
+            "a"
+          ]
+        ],
+        "CausalTransformerV2_Baseline_AdamW": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 8e-05,
+            "mean_norm": 1.0
+          },
+          "L=3": {
+            "acc": 0.7715,
+            "mse": 0.201458,
+            "mean_norm": 1.0
+          },
+          "L=4": {
+            "acc": 0.5938,
+            "mse": 0.372507,
+            "mean_norm": 1.0
+          },
+          "L=8": {
+            "acc": 0.3321,
+            "mse": 0.625171,
+            "mean_norm": 1.0
+          },
+          "L=12": {
+            "acc": 0.2129,
+            "mse": 0.738807,
+            "mean_norm": 1.0
+          }
+        },
+        "CausalTransformerV2_HexCore_Muon_Curator": {
+          "L=2": {
+            "acc": 1.0,
+            "mse": 0.000137,
+            "mean_norm": 1.0
+          },
+          "L=3": {
+            "acc": 0.6914,
+            "mse": 0.271008,
+            "mean_norm": 1.0
+          },
+          "L=4": {
+            "acc": 0.5391,
+            "mse": 0.415358,
+            "mean_norm": 1.0
+          },
+          "L=8": {
+            "acc": 0.33,
+            "mse": 0.598289,
+            "mean_norm": 1.0
+          },
+          "L=12": {
+            "acc": 0.2579,
+            "mse": 0.652975,
+            "mean_norm": 1.0
+          }
+        }
+      }
+    },
+    "plain_lm_parity": {
+      "baseline_adamw": {
+        "val_lm_loss": 0.11191
+      },
+      "hexcore_muon": {
+        "val_lm_loss": 0.11203
+      }
+    }
+  },
+  "stage3_independent_verify_c3": {
+    "passed": true,
+    "theorem7_aperiodic_L3_baseline_damped_curator": [
+      0.4149,
+      0.7986,
+      1.0
+    ],
+    "ce9_undamped_vs_damped_vs_curator_L10_norm": [
+      924645971377698.5,
+      0.9351,
+      1.0149
+    ],
+    "production_v2_s4_L2_L3_baseline_vs_hexcore": [
+      [
+        0.7361,
+        0.3334
+      ],
+      [
+        1.0,
+        0.4166
+      ]
+    ],
+    "production_v2_s4_L12_baseline_vs_hexcore": [
+      0.2422,
+      0.2383
+    ],
+    "production_v2_aperiodic_L12_baseline_vs_hexcore": [
+      0.2129,
+      0.2579
+    ],
+    "ce10_residual_attention_bypass_detected": true,
+    "plain_lm_loss_baseline_vs_hexcore": [
+      0.11191,
+      0.11203
+    ]
+  },
+  "budget_summary": {
+    "total_elapsed_s": 183.2501,
+    "stage_logs": [
+      {
+        "stage": "stage1_theorem7_and_ce9_cure",
+        "elapsed_s": 67.2432,
+        "peak_vram_mb": 26.366,
+        "pre_free_ram_gb": 1.11,
+        "pre_free_vram_gb": 4.953,
+        "pre_gpu_temp_c": 48
+      },
+      {
+        "stage": "stage2a_hybrid_s4",
+        "elapsed_s": 44.2372,
+        "peak_vram_mb": 25.977,
+        "pre_free_ram_gb": 1.13,
+        "pre_free_vram_gb": 4.885,
+        "pre_gpu_temp_c": 48
+      },
+      {
+        "stage": "stage2b_hybrid_aperiodic_and_lm",
+        "elapsed_s": 71.515,
+        "peak_vram_mb": 71.797,
+        "pre_free_ram_gb": 2.94,
+        "pre_free_vram_gb": 4.881,
+        "pre_gpu_temp_c": 48
+      },
+      {
+        "stage": "stage3_independent_verify_c3",
+        "elapsed_s": 0.0001,
+        "peak_vram_mb": 17.25,
+        "pre_free_ram_gb": 2.55,
+        "pre_free_vram_gb": 4.881,
+        "pre_gpu_temp_c": 50
+      }
+    ]
+  }
+}

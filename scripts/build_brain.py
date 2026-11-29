@@ -435,6 +435,8 @@ def train_anra_v2(
                     wb,
                     pad_id=tokenizer.pad_token_id,
                 )
+                if getattr(model, "use_hexcore", False) and hasattr(model, "hexcore_aux_loss"):
+                    batch_loss = batch_loss + V2_MODEL.hexcore_aux_loss_weight * model.hexcore_aux_loss()
                 loss = batch_loss / training_cfg.grad_accum_steps
 
             mp.backward(loss)

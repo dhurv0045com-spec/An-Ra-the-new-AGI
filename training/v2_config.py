@@ -60,6 +60,11 @@ class V2ModelConfig:
     base_seq_len: int = 512
     target_seq_len: int = 2048
     use_hal: bool = False
+    use_hexcore: bool = False
+    hexcore_layers: tuple = ()
+    hexcore_state_dim: int = 32
+    hexcore_num_ops: int = 8
+    hexcore_aux_loss_weight: float = 0.05
 
 
 @dataclass(frozen=True)
@@ -127,6 +132,13 @@ class V2FrontierTrainingConfig(V2TrainingConfig):
 
 
 V2_MODEL = V2ModelConfig()
+V2_HEXCORE_MODEL = V2ModelConfig(
+    use_hexcore=True,
+    hexcore_layers=(2, 5),
+    hexcore_state_dim=32,
+    hexcore_num_ops=8,
+    hexcore_aux_loss_weight=0.05,
+)
 V2_1B_FRONTIER = V2FrontierModelConfig()
 V2_TRAINING = V2TrainingConfig()
 V2_1B_TRAINING = V2FrontierTrainingConfig()

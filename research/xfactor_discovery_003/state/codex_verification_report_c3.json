@@ -1,0 +1,72 @@
+{
+  "overall_passed": true,
+  "passed": true,
+  "theorem7_aperiodic_L3_baseline_damped_curator": [
+    0.4149,
+    0.7986,
+    1.0
+  ],
+  "ce9_undamped_vs_damped_vs_curator_L10_norm": [
+    924645971377698.5,
+    0.9351,
+    1.0149
+  ],
+  "production_v2_s4_L2_L3_baseline_vs_hexcore": [
+    [
+      0.7361,
+      0.3334
+    ],
+    [
+      1.0,
+      0.4166
+    ]
+  ],
+  "production_v2_s4_L12_baseline_vs_hexcore": [
+    0.2422,
+    0.2383
+  ],
+  "production_v2_aperiodic_L12_baseline_vs_hexcore": [
+    0.2129,
+    0.2579
+  ],
+  "ce10_residual_attention_bypass_detected": true,
+  "plain_lm_loss_baseline_vs_hexcore": [
+    0.11191,
+    0.11203
+  ],
+  "total_elapsed_s": 183.2501,
+  "stage_logs": [
+    {
+      "stage": "stage1_theorem7_and_ce9_cure",
+      "elapsed_s": 67.2432,
+      "peak_vram_mb": 26.366,
+      "pre_free_ram_gb": 1.11,
+      "pre_free_vram_gb": 4.953,
+      "pre_gpu_temp_c": 48
+    },
+    {
+      "stage": "stage2a_hybrid_s4",
+      "elapsed_s": 44.2372,
+      "peak_vram_mb": 25.977,
+      "pre_free_ram_gb": 1.13,
+      "pre_free_vram_gb": 4.885,
+      "pre_gpu_temp_c": 48
+    },
+    {
+      "stage": "stage2b_hybrid_aperiodic_and_lm",
+      "elapsed_s": 71.515,
+      "peak_vram_mb": 71.797,
+      "pre_free_ram_gb": 2.94,
+      "pre_free_vram_gb": 4.881,
+      "pre_gpu_temp_c": 48
+    },
+    {
+      "stage": "stage3_independent_verify_c3",
+      "elapsed_s": 0.0001,
+      "peak_vram_mb": 17.25,
+      "pre_free_ram_gb": 2.55,
+      "pre_free_vram_gb": 4.881,
+      "pre_gpu_temp_c": 50
+    }
+  ]
+}
