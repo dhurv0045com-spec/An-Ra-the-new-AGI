@@ -287,3 +287,72 @@ def test_polar_vector_state_block_and_transformer_variants() -> None:
     assert classify_grounded_thinking_step(0.5, 0.2, 0.0, 0.02, residual_curr=0.4, residual_prev=0.3) == "DAMAGING_UNSTABLE"
 
 
+def test_cycle6_delta_plus_cse_metacog_and_curator() -> None:
+    from anra.core.hexcore_state import (
+        CSEExpandableLinear,
+        DualFiberStateBlock,
+        classify_metacognitive_action,
+        sinkhorn_birkhoff_routing,
+    )
+    from training.hexcore_curator import (
+        find_relational_bisimulations,
+        localize_fault_bisection,
+        operator_relational_fingerprint,
+    )
+
+    # 1. Theorem 16 DualFiber Delta_+ nonnegativity & extreme-logit bounded Sinkhorn stability
+    df_pos = DualFiberStateBlock(n_embd=32, num_heads=2, head_dim=6, num_ops=4, simplex_nonnegative=True)
+    with torch.no_grad():
+        df_pos.l1_bank.data.sub_(0.5)
+        pgc = df_pos.canonicalize_pgc()
+        assert pgc["simplex_nonnegative"] is True
+        assert pgc["min_simplex_entry"] >= -1e-6
+        assert pgc["max_col_l1_norm"] <= 1.001
+
+    extreme_logits = torch.tensor(
+        [[50.0, -50.0, 0.0, 10.0], [49.0, -50.0, 0.0, 10.0], [-50.0, 50.0, 1.0, 0.0], [0.0, 0.0, 45.0, -45.0]],
+        requires_grad=True,
+    )
+    P_bounded = sinkhorn_birkhoff_routing(extreme_logits, tau=0.18, iters=20, logit_bound=2.5)
+    assert torch.isfinite(P_bounded).all()
+    assert torch.allclose(P_bounded.sum(dim=-1), torch.ones(4), atol=1e-2)
+    assert torch.allclose(P_bounded.sum(dim=-2), torch.ones(4), atol=1e-2)
+
+    # 2. Theorem 19 CSEExpandableLinear function-preserving orthogonal width expansion
+    cse = CSEExpandableLinear(in_features=4, hidden_features=4, out_features=3)
+    x_old = torch.randn(8, 4)
+    with torch.no_grad():
+        y_before = cse(x_old).clone()
+        h_old = torch.nn.functional.linear(x_old, cse.w_in)
+        rank = cse.record_protected_subspace(h_old)
+        assert rank == 4 and cse.remaining_nullity() == 0
+        new_h = cse.expand_orthogonal_unit(extra_units=2, freeze_existing_out_cols=True)
+        assert new_h == 6 and cse.remaining_nullity() == 2
+        y_after = cse(x_old)
+        torch.testing.assert_close(y_before, y_after, atol=1e-6, rtol=1e-6)
+
+    # 3. Theorem 18 5-action metacognitive controller
+    assert classify_metacognitive_action(delta=0.2, prev_delta=0.4, mass_drift=0.0, verifier_residual=0.2, prev_verifier_residual=0.4) == "CONTINUE"
+    assert classify_metacognitive_action(delta=0.0, prev_delta=0.1, mass_drift=0.0, verifier_residual=0.0, challenger_disagreement=0.0) == "TERMINATE_VERIFIED"
+    assert classify_metacognitive_action(delta=0.0, prev_delta=0.1, mass_drift=0.0, verifier_residual=0.0, challenger_disagreement=1.0) == "REQUEST_INFO"
+    assert classify_metacognitive_action(delta=0.0, prev_delta=0.1, mass_drift=0.0, verifier_residual=0.5) == "REVISE_STEP"
+    assert classify_metacognitive_action(delta=0.5, prev_delta=0.2, mass_drift=0.05, verifier_residual=0.1) == "ABORT_UNSTABLE"
+
+    # 4. Theorem 17 Relational Bisimulation Alignment + Problem 4 Fault Bisection
+    rigid_ops = [[1, 2, 3, 0], [0, 0, 2, 3]]
+    perm = [2, 0, 3, 1]
+    inv_perm = [0] * 4
+    for i, p in enumerate(perm):
+        inv_perm[p] = i
+    perm_ops = [[perm[op[inv_perm[s]]] for s in range(4)] for op in rigid_ops]
+    assert operator_relational_fingerprint(rigid_ops[0]) == operator_relational_fingerprint(perm_ops[0])
+    rba = find_relational_bisimulations(rigid_ops, perm_ops)
+    assert rba["aligned"] is True and rba["unique"] is True and rba["solutions"][0] == perm
+
+    # Counterfactual binary bisection localizes step 11 in <= 5 queries on L=16
+    trace = list(range(17))
+    res = localize_fault_bisection(trace, lambda step, _st: step < 11)
+    assert res["fault_detected"] is True and res["localized_step"] == 11 and res["queries_used"] <= 5
+
+
+

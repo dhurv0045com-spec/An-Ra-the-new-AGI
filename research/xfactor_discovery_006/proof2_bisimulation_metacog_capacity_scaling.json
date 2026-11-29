@@ -1,0 +1,55 @@
+{
+  "theorem_17_and_ce17_bisimulation": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "z4_exact_conjugacy_P_a_Pinv_eq_b": true,
+    "z4_automorphism_group_size": 2,
+    "z4_min_grounding_anchors_bits": 1,
+    "rigid_algebra_distinct_rank_fingerprints": {
+      "rotate_rank": 4,
+      "merge_rank": 3
+    },
+    "conclusion": "Unlabeled relational bisimulation identifies cross-format representations up to Aut(S) (0 anchors for rigid algebras, exactly ceil(log2 |Aut(S)|) anchors to break non-trivial automorphisms like CE-17)."
+  },
+  "theorem_18_and_ce18_partial_verifier_completeness": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "h_true_residuals": {
+      "R_mass": "0",
+      "R_parity": "0"
+    },
+    "h_wrong_residuals": {
+      "R_mass": "0",
+      "R_parity": "0"
+    },
+    "inner_product_h_true_h_wrong": "0",
+    "challenger_probe_separation": {
+      "true": "1/2",
+      "wrong": "0"
+    },
+    "conclusion": "Partial verifiers admit zero-residual wrong fixed points whenever V \\ S* is nonempty (CE-18); sound halting requires pairing partial verifiers with a Verifier-Respecting Gauge Challenger."
+  },
+  "counterexample_ce19_irreversible_masking": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "step1_divergent_states_equal_after_erasure": true,
+    "conclusion": "Post-fault irreversible erasure maps distinct faulty trajectories to identical end-states, making end-state-only fault attribution impossible without intermediate trace snapshots."
+  },
+  "theorem_19_capacity_exhaustion": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "full_rank_d2_minimum_unavoidable_forgetting": "1/1",
+    "cse_fp_ose_expanded_forgetting": "0",
+    "cse_fp_ose_new_task_exact_fit": true,
+    "conclusion": "Once old representations saturate rank(H_old) = d, fixed-width gradient updates face an exact forgetting lower bound sigma_min^2 ||Delta_W||_F^2 > 0; exact zero-forgetting plasticity requires either shared-operator reuse, quotient compression, or function-preserving orthogonal expansion."
+  },
+  "theorem_20_and_ce20_scaling": {
+    "classification": "ESTABLISHED_THEORY_APPLIED_WITH_EXACT_WITNESS",
+    "recurrent_operator_bank_params": 256,
+    "depth1_free_lookup_entries_by_L": {
+      "L=2": 128,
+      "L=4": 2048,
+      "L=8": 524288,
+      "L=12": 134217728
+    },
+    "L12_compression_ratio": 524288,
+    "ce20_hankel_memory_floor_rank": 4,
+    "conclusion": "Recurrent operator banks achieve exponential parameter compression in compositional depth L (256 params vs 134M at L=12), but cannot bypass the exact Hankel-rank state-width floor (r >= r_min) or compress arbitrary high-entropy static factual tables."
+  }
+}

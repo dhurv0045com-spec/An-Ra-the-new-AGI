@@ -1,0 +1,136 @@
+{
+  "world_rigid_aut1_zero_shot_transfer_L10": {
+    "meanAutomorphismCountB": 1,
+    "meanAutomorphismCountC": 1,
+    "meanNaiveTransfer_B_Linguistic": 0.1945,
+    "meanNaiveTransfer_C_Continuous": 0.19,
+    "meanUnsupervisedRBA_B_Linguistic": 1,
+    "meanUnsupervisedRBA_C_Continuous": 1,
+    "meanAnchored1QueryRBA_B_Linguistic": 1,
+    "meanAnchored1QueryRBA_C_Continuous": 1,
+    "runs": [
+      {
+        "seed": 0,
+        "numAutomorphismsB": 1,
+        "numAutomorphismsC": 1,
+        "naiveDirectTransfer_B": 0.1725,
+        "naiveDirectTransfer_C": 0.1275,
+        "unsupervised_RBA_B": 1,
+        "unsupervised_RBA_C": 1,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 1,
+        "numAutomorphismsB": 1,
+        "numAutomorphismsC": 1,
+        "naiveDirectTransfer_B": 0.335,
+        "naiveDirectTransfer_C": 0.1225,
+        "unsupervised_RBA_B": 1,
+        "unsupervised_RBA_C": 1,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 2,
+        "numAutomorphismsB": 1,
+        "numAutomorphismsC": 1,
+        "naiveDirectTransfer_B": 0.1675,
+        "naiveDirectTransfer_C": 0.335,
+        "unsupervised_RBA_B": 1,
+        "unsupervised_RBA_C": 1,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 3,
+        "numAutomorphismsB": 1,
+        "numAutomorphismsC": 1,
+        "naiveDirectTransfer_B": 0.155,
+        "naiveDirectTransfer_C": 0.205,
+        "unsupervised_RBA_B": 1,
+        "unsupervised_RBA_C": 1,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 4,
+        "numAutomorphismsB": 1,
+        "numAutomorphismsC": 1,
+        "naiveDirectTransfer_B": 0.1425,
+        "naiveDirectTransfer_C": 0.16,
+        "unsupervised_RBA_B": 1,
+        "unsupervised_RBA_C": 1,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      }
+    ]
+  },
+  "world_z4_symmetric_ce17_aut8_transfer_L10": {
+    "meanAutomorphismCountB": 8,
+    "meanAutomorphismCountC": 8,
+    "meanNaiveTransfer_B_Linguistic": 0.25,
+    "meanNaiveTransfer_C_Continuous": 0.25,
+    "meanUnsupervisedRBA_B_Linguistic": 0.25,
+    "meanUnsupervisedRBA_C_Continuous": 0.25,
+    "meanAnchored1QueryRBA_B_Linguistic": 1,
+    "meanAnchored1QueryRBA_C_Continuous": 1,
+    "runs": [
+      {
+        "seed": 0,
+        "numAutomorphismsB": 8,
+        "numAutomorphismsC": 8,
+        "naiveDirectTransfer_B": 0.5,
+        "naiveDirectTransfer_C": 0,
+        "unsupervised_RBA_B": 0.25,
+        "unsupervised_RBA_C": 0.25,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 1,
+        "numAutomorphismsB": 8,
+        "numAutomorphismsC": 8,
+        "naiveDirectTransfer_B": 0.25,
+        "naiveDirectTransfer_C": 0.5,
+        "unsupervised_RBA_B": 0.25,
+        "unsupervised_RBA_C": 0.25,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 2,
+        "numAutomorphismsB": 8,
+        "numAutomorphismsC": 8,
+        "naiveDirectTransfer_B": 0,
+        "naiveDirectTransfer_C": 0,
+        "unsupervised_RBA_B": 0.25,
+        "unsupervised_RBA_C": 0.25,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 3,
+        "numAutomorphismsB": 8,
+        "numAutomorphismsC": 8,
+        "naiveDirectTransfer_B": 0,
+        "naiveDirectTransfer_C": 0.5,
+        "unsupervised_RBA_B": 0.25,
+        "unsupervised_RBA_C": 0.25,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      },
+      {
+        "seed": 4,
+        "numAutomorphismsB": 8,
+        "numAutomorphismsC": 8,
+        "naiveDirectTransfer_B": 0.5,
+        "naiveDirectTransfer_C": 0.25,
+        "unsupervised_RBA_B": 0.25,
+        "unsupervised_RBA_C": 0.25,
+        "anchored_1query_RBA_B": 1,
+        "anchored_1query_RBA_C": 1
+      }
+    ]
+  }
+}

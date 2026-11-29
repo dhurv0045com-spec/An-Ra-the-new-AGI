@@ -638,16 +638,20 @@ def sinkhorn_birkhoff_routing(
     logits: torch.Tensor,
     *,
     tau: float = 0.25,
-    iters: int = 6,
+    iters: int = 12,
+    logit_bound: float | None = 2.5,
 ) -> torch.Tensor:
     """Differentiable log-domain Sinkhorn-Knopp projection onto the Birkhoff polytope.
 
-    Given routing logits [..., N_tokens, K_ops], alternates row and column log-softmax
-    normalization so every operator slot maintains balanced utilization (preventing
-    dead-slot softmax Jacobian collapse) while converging toward sharp permutation
-    extreme points as tau -> 0+.
+    Cycle 6 Upgrade: Optional smooth logit clamping `logit_bound * tanh(logits / logit_bound)`
+    prevents Adam-induced logit blow-up from causing Sinkhorn exponential underflow and
+    non-bijective slot collapse (Cycle 6 Problem 1 / Exp 1).
     """
-    log_p = logits.float() / max(1e-4, float(tau))
+    z = logits.float()
+    if logit_bound is not None and float(logit_bound) > 0.0:
+        b = float(logit_bound)
+        z = b * torch.tanh(z / b)
+    log_p = z / max(1e-4, float(tau))
     for _ in range(max(1, int(iters))):
         log_p = log_p - torch.logsumexp(log_p, dim=-1, keepdim=True)
         log_p = log_p - torch.logsumexp(log_p, dim=-2, keepdim=True)
@@ -679,12 +683,14 @@ class DualFiberStateBlock(nn.Module):
         num_heads: int = 4,
         head_dim: int = 8,
         num_ops: int = 6,
+        simplex_nonnegative: bool = True,
     ) -> None:
         super().__init__()
         self.n_embd = int(n_embd)
         self.num_heads = int(num_heads)
         self.head_dim = int(head_dim)
         self.num_ops = int(num_ops)
+        self.simplex_nonnegative = bool(simplex_nonnegative)
         total_state = self.num_heads * self.head_dim
 
         self.e_in = nn.Linear(self.n_embd, total_state, bias=False)
@@ -698,11 +704,11 @@ class DualFiberStateBlock(nn.Module):
         self.ortho_bank = nn.Parameter(PolarVectorStateBlock._polar_retract_ortho(raw_q))
         self.sv_logits = nn.Parameter(torch.full((self.num_ops, self.num_heads, self.head_dim), 2.2))
 
-        # Fiber 2: Signed L1 column-ball bank (projected onto ||col||_1 <= 1)
-        raw_l1 = 0.75 * eye_h + 0.05 * torch.randn(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
-        self.l1_bank = nn.Parameter(self._project_col_l1_ball(raw_l1))
+        # Fiber 2: Cycle 6 Theorem 16 Nonnegative Simplex Cone Delta_+ (default) or Signed-L1 ball
+        raw_l1 = 0.75 * eye_h + 0.05 * torch.rand(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.l1_bank = nn.Parameter(self._project_simplex_fiber(raw_l1))
 
-        # Per-head learned convex fiber gate (sigmoid(0) = 0.5 -> neutral 50/50 Polar vs Signed-L1 init)
+        # Per-head learned convex fiber gate (sigmoid(0) = 0.5 -> neutral 50/50 Polar vs Simplex init)
         self.fiber_gate_logits = nn.Parameter(torch.zeros(1, self.num_heads, 1))
 
         self.router = nn.Linear(self.n_embd, self.num_ops, bias=False)
@@ -729,7 +735,6 @@ class DualFiberStateBlock(nn.Module):
     @staticmethod
     def _project_col_l1_ball(M: torch.Tensor) -> torch.Tensor:
         """Exact Euclidean projection of every column of [..., d, d] onto {c : ||c||_1 <= 1}."""
-        # Columns lie along dim=-2; sort |M| descending along dim=-2 (Duchi et al. 2008)
         X = M.float()
         abs_x = X.abs()
         col_l1 = abs_x.sum(dim=-2, keepdim=True)
@@ -748,11 +753,40 @@ class DualFiberStateBlock(nn.Module):
         proj = torch.sign(X) * torch.clamp(abs_x - theta, min=0.0)
         return torch.where(needs_proj, proj, X).to(M.dtype)
 
+    @staticmethod
+    def _project_col_delta_plus(M: torch.Tensor) -> torch.Tensor:
+        """Theorem 16 Euclidean projection of every column onto nonnegative simplex cone Delta_+.
+
+        Delta_+ = {c >= 0 : 1^T c <= 1}. Eliminates Z_2 sign-parity flips (-M not in Delta_+)
+        while preserving exact k-to-1 discrete merges (||M||_{1->1} = 1).
+        """
+        X = torch.clamp(M.float(), min=0.0)
+        col_sum = X.sum(dim=-2, keepdim=True)
+        needs_proj = col_sum > 1.0
+        if not bool(needs_proj.any().item()):
+            return X.to(M.dtype)
+        u, _ = torch.sort(X, dim=-2, descending=True)
+        cssv = torch.cumsum(u, dim=-2) - 1.0
+        d = X.size(-2)
+        ind = torch.arange(1, d + 1, device=X.device, dtype=X.dtype).view(
+            *([1] * (X.ndim - 2)), d, 1
+        )
+        cond = u - cssv / ind > 0
+        rho = cond.sum(dim=-2, keepdim=True).clamp_min(1) - 1
+        theta = torch.gather(cssv, -2, rho) / (rho.to(X.dtype) + 1.0)
+        proj = torch.clamp(X - theta, min=0.0)
+        return torch.where(needs_proj, proj, X).to(M.dtype)
+
+    def _project_simplex_fiber(self, M: torch.Tensor) -> torch.Tensor:
+        if self.simplex_nonnegative:
+            return self._project_col_delta_plus(M)
+        return self._project_col_l1_ball(M)
+
     @torch.no_grad()
     def retract_dual_fibers_(self, iters: int = 8) -> None:
-        """In-place retraction: Polar bank onto O(d_h) and Signed-L1 bank onto ||col||_1 <= 1."""
+        """In-place retraction: Polar bank onto O(d_h) and Simplex fiber onto Delta_+ (or L1 ball)."""
         self.ortho_bank.data.copy_(PolarVectorStateBlock._polar_retract_ortho(self.ortho_bank.data, iters=iters))
-        self.l1_bank.data.copy_(self._project_col_l1_ball(self.l1_bank.data))
+        self.l1_bank.data.copy_(self._project_simplex_fiber(self.l1_bank.data))
 
     def effective_polar_operators(self) -> torch.Tensor:
         sv = torch.sigmoid(self.sv_logits).unsqueeze(-2)  # [K, H, 1, dh]
@@ -813,6 +847,8 @@ class DualFiberStateBlock(nn.Module):
 
         col_l1 = self.l1_bank.abs().sum(dim=-2)  # [K, H, dh]
         loss_l1 = (torch.clamp(col_l1 - 1.0, min=0.0) ** 2).mean()
+        if self.simplex_nonnegative:
+            loss_l1 = loss_l1 + (torch.clamp(-self.l1_bank, min=0.0) ** 2).mean()
 
         total_dim = self.num_heads * self.head_dim
         eye_tot = torch.eye(total_dim, device=self.ortho_bank.device, dtype=self.ortho_bank.dtype)
@@ -826,11 +862,14 @@ class DualFiberStateBlock(nn.Module):
         self.retract_dual_fibers_()
         fg = torch.sigmoid(self.fiber_gate_logits).reshape(-1).tolist()
         max_col_l1 = float(self.l1_bank.abs().sum(dim=-2).max().item())
+        min_entry = float(self.l1_bank.min().item())
         return {
             "num_ops": self.num_ops,
             "variant": "dual_fiber",
+            "simplex_nonnegative": self.simplex_nonnegative,
             "simplex_l1_fiber_weights": [round(float(v), 6) for v in fg],
             "max_col_l1_norm": round(max_col_l1, 6),
+            "min_simplex_entry": round(min_entry, 6),
         }
 
     @torch.no_grad()
@@ -842,8 +881,8 @@ class DualFiberStateBlock(nn.Module):
             eye_h + 0.05 * torch.randn(1, self.num_heads, self.head_dim, self.head_dim, device=device, dtype=dtype)
         )
         new_sv = torch.full((1, self.num_heads, self.head_dim), 2.2, device=device, dtype=dtype)
-        new_l1 = self._project_col_l1_ball(
-            0.75 * eye_h + 0.05 * torch.randn(1, self.num_heads, self.head_dim, self.head_dim, device=device, dtype=dtype)
+        new_l1 = self._project_simplex_fiber(
+            0.75 * eye_h + 0.05 * torch.rand(1, self.num_heads, self.head_dim, self.head_dim, device=device, dtype=dtype)
         )
         self.num_ops += 1
         self.ortho_bank = nn.Parameter(torch.cat([self.ortho_bank.data, new_q], dim=0))
@@ -867,5 +906,129 @@ class DualFiberStateBlock(nn.Module):
             self.sv_logits.register_hook(_zero_prefix)
             self.l1_bank.register_hook(_zero_prefix)
         return self.num_ops - 1
+
+
+class CSEExpandableLinear(nn.Module):
+    """Cycle 6 Theorem 19 Function-Preserving Orthogonal Capacity Expansion (CSE-FP-OSE).
+
+    Resolves finite-nullspace capacity exhaustion: when a protected task subspace spans
+    all existing hidden units (nullity = 0), appends k new orthogonal hidden coordinates
+    initialized with zero output weights so that every previously learned function
+    f(x) = W_out @ phi(W_in @ x) is preserved to exact numerical precision (forgetting = 0),
+    while opening a fresh orthogonal subspace for new tasks.
+    """
+
+    def __init__(self, in_features: int, hidden_features: int, out_features: int) -> None:
+        super().__init__()
+        self.in_features = int(in_features)
+        self.hidden_features = int(hidden_features)
+        self.out_features = int(out_features)
+        self.w_in = nn.Parameter(torch.randn(self.hidden_features, self.in_features) / math.sqrt(max(1, self.in_features)))
+        self.w_out = nn.Parameter(torch.randn(self.out_features, self.hidden_features) / math.sqrt(max(1, self.hidden_features)))
+        self.register_buffer("protected_basis", torch.empty(0, self.hidden_features))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return F.linear(F.linear(x, self.w_in), self.w_out)
+
+    @torch.no_grad()
+    def record_protected_subspace(self, activations: torch.Tensor, tol: float = 1e-5) -> int:
+        """Update orthonormal basis Q_prot [r, hidden_features] of protected hidden activations."""
+        H = activations.reshape(-1, self.hidden_features).float()
+        if self.protected_basis.numel() > 0:
+            H = torch.cat([self.protected_basis.float(), H], dim=0)
+        if H.size(0) == 0:
+            return 0
+        _, S, Vh = torch.linalg.svd(H, full_matrices=False)
+        keep = S > tol
+        Q = Vh[keep].to(device=self.w_in.device, dtype=self.w_in.dtype)
+        self.protected_basis = Q
+        return int(Q.size(0))
+
+    def remaining_nullity(self) -> int:
+        return max(0, self.hidden_features - int(self.protected_basis.size(0)))
+
+    @torch.no_grad()
+    def expand_orthogonal_unit(self, extra_units: int = 1, freeze_existing_out_cols: bool = True) -> int:
+        """Function-preserving width expansion: appends `extra_units` with zero output columns."""
+        k = max(1, int(extra_units))
+        device, dtype = self.w_in.device, self.w_in.dtype
+        old_h = self.hidden_features
+        new_h = old_h + k
+
+        new_in_rows = torch.randn(k, self.in_features, device=device, dtype=dtype) / math.sqrt(max(1, self.in_features))
+        new_out_cols = torch.zeros(self.out_features, k, device=device, dtype=dtype)
+
+        self.w_in = nn.Parameter(torch.cat([self.w_in.data, new_in_rows], dim=0))
+        self.w_out = nn.Parameter(torch.cat([self.w_out.data, new_out_cols], dim=1))
+        self.hidden_features = new_h
+
+        if self.protected_basis.numel() > 0:
+            pad = torch.zeros(self.protected_basis.size(0), k, device=device, dtype=dtype)
+            self.protected_basis = torch.cat([self.protected_basis, pad], dim=1)
+        else:
+            self.protected_basis = torch.empty(0, new_h, device=device, dtype=dtype)
+
+        if freeze_existing_out_cols:
+            def _freeze_old_out(grad: torch.Tensor) -> torch.Tensor:
+                out = grad.clone()
+                out[:, :old_h].zero_()
+                return out
+
+            def _freeze_old_in(grad: torch.Tensor) -> torch.Tensor:
+                out = grad.clone()
+                out[:old_h, :].zero_()
+                return out
+
+            self.w_out.register_hook(_freeze_old_out)
+            self.w_in.register_hook(_freeze_old_in)
+
+        return self.hidden_features
+
+
+def classify_metacognitive_action(
+    *,
+    delta: float,
+    prev_delta: float | None,
+    mass_drift: float,
+    verifier_residual: float | None,
+    prev_verifier_residual: float | None = None,
+    challenger_disagreement: float = 0.0,
+    halt_eps: float = 1e-5,
+    residual_eps: float = 1e-3,
+    mass_eps: float = 1e-3,
+    challenger_eps: float = 1e-3,
+) -> str:
+    """Cycle 6 Theorem 18 5-Action Metacognitive Reasoning Controller.
+
+    Never accepts internal contraction or partial-verifier satisfaction alone as
+    evidence of correctness when a Verifier-Respecting Gauge Challenger disagrees:
+      - 'ABORT_UNSTABLE': mass/norm drift or expansive divergence (gamma > 1)
+      - 'REVISE_STEP': verifier residual increases, or stationary at wrong fixed point
+      - 'REQUEST_INFO': missing verifier OR verifier-preserving gauge challenger disagrees (CE-18!)
+      - 'TERMINATE_VERIFIED': stationary, verifier residual <= eps, AND challenger_disagreement <= eps
+      - 'CONTINUE': bounded contractive/progressing trajectory not yet stationary
+    """
+    gamma = (delta / prev_delta) if (prev_delta is not None and prev_delta > 1e-12) else None
+    if mass_drift > mass_eps or (gamma is not None and gamma > 1.001):
+        return "ABORT_UNSTABLE"
+
+    if verifier_residual is None:
+        return "REQUEST_INFO"
+
+    if prev_verifier_residual is not None and (verifier_residual - prev_verifier_residual) > 1e-6:
+        return "REVISE_STEP"
+
+    if delta <= halt_eps:
+        if verifier_residual > residual_eps:
+            return "REVISE_STEP"
+        if challenger_disagreement > challenger_eps:
+            return "REQUEST_INFO"
+        return "TERMINATE_VERIFIED"
+
+    if verifier_residual <= residual_eps and challenger_disagreement > challenger_eps:
+        return "REQUEST_INFO"
+
+    return "CONTINUE"
+
 
 

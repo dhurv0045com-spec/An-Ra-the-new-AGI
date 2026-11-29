@@ -517,3 +517,193 @@ def five_way_continual_diagnosis(
         "action": "preserve_parameters",
     }
 
+
+# ==============================================================================
+# Cycle 6 Extensions: Relational Bisimulation Alignment & Counterfactual Bisection
+# ==============================================================================
+
+def operator_relational_fingerprint(op_map: Sequence[int]) -> dict[str, Any]:
+    """Compute basis- and label-invariant structural fingerprint of a discrete operator (Theorem 17).
+
+    Invariant under arbitrary state relabelings phi in S_n (conjugacy M -> phi M phi^{-1}):
+      - image_size: |Im(M)|
+      - fixed_points: |{s : M(s) = s}|
+      - indegree_profile: sorted multiset of preimage fiber sizes |M^{-1}(y)|
+      - cycle_lengths: sorted multiset of directed cycle lengths in the functional graph
+    """
+    n = len(op_map)
+    mp = [int(v) for v in op_map]
+    indeg = [0] * n
+    fixed = 0
+    for s, ns in enumerate(mp):
+        indeg[ns] += 1
+        if ns == s:
+            fixed += 1
+
+    # Functional-graph cycle decomposition
+    state_mark = [0] * n  # 0=unvisited, 1=visiting, 2=done
+    cycles: list[int] = []
+    for start in range(n):
+        if state_mark[start] != 0:
+            continue
+        path_idx: dict[int, int] = {}
+        cur = start
+        step = 0
+        while state_mark[cur] == 0:
+            state_mark[cur] = 1
+            path_idx[cur] = step
+            cur = mp[cur]
+            step += 1
+        if state_mark[cur] == 1:
+            cycles.append(step - path_idx[cur])
+        for node in path_idx:
+            state_mark[node] = 2
+
+    return {
+        "n_states": n,
+        "image_size": sum(1 for c in indeg if c > 0),
+        "fixed_points": fixed,
+        "indegree_profile": tuple(sorted(indeg)),
+        "cycle_lengths": tuple(sorted(cycles)),
+    }
+
+
+def find_relational_bisimulations(
+    source_ops: Sequence[Sequence[int]],
+    target_ops: Sequence[Sequence[int]],
+    *,
+    anchors: dict[int, int] | None = None,
+    max_solutions: int = 32,
+) -> dict[str, Any]:
+    """Discover exact state bijections phi conjugating source_ops to target_ops (Theorem 17).
+
+    Finds bijections phi: {0..n-1} -> {0..n-1} such that for every operator k and state s:
+        phi(source_ops[k][s]) == target_ops[k][phi(s)].
+    When |Aut(S)| = 1 (rigid algebra), 0 anchors suffice for unique exact alignment.
+    When |Aut(S)| > 1 (symmetric algebra, CE-17), returns the full automorphism orbit
+    (up to max_solutions) and allows minimal anchor disambiguation via `anchors`.
+    """
+    if not source_ops or len(source_ops) != len(target_ops):
+        return {"aligned": False, "num_bisimulations": 0, "solutions": [], "unique": False}
+
+    n = len(source_ops[0])
+    k_ops = len(source_ops)
+    src = [[int(v) for v in op] for op in source_ops]
+    tgt = [[int(v) for v in op] for op in target_ops]
+
+    # Per-state structural signature (indegree & self-loop flags across all ops) prunes search
+    def _state_sig(ops: list[list[int]], s: int) -> tuple[int, ...]:
+        sig: list[int] = []
+        for op in ops:
+            sig.append(1 if op[s] == s else 0)
+            sig.append(sum(1 for u in range(n) if op[u] == s))
+            sig.append(1 if op[op[s]] == s else 0)
+        return tuple(sig)
+
+    src_sigs = [_state_sig(src, s) for s in range(n)]
+    tgt_sigs = [_state_sig(tgt, t) for t in range(n)]
+
+    fixed_map: dict[int, int] = {int(k): int(v) for k, v in (anchors or {}).items()}
+    used_tgt: set[int] = set(fixed_map.values())
+    if len(used_tgt) != len(fixed_map):
+        return {"aligned": False, "num_bisimulations": 0, "solutions": [], "unique": False}
+
+    # Build candidate target lists ordered by most-constrained source state first
+    candidates: dict[int, list[int]] = {}
+    for s in range(n):
+        if s in fixed_map:
+            t = fixed_map[s]
+            if not (0 <= t < n) or src_sigs[s] != tgt_sigs[t]:
+                return {"aligned": False, "num_bisimulations": 0, "solutions": [], "unique": False}
+            candidates[s] = [t]
+        else:
+            candidates[s] = [t for t in range(n) if t not in used_tgt and tgt_sigs[t] == src_sigs[s]]
+            if not candidates[s]:
+                return {"aligned": False, "num_bisimulations": 0, "solutions": [], "unique": False}
+
+    order = sorted(range(n), key=lambda s: (0 if s in fixed_map else 1, len(candidates[s]), s))
+    mapping = [-1] * n
+    used = [False] * n
+    solutions: list[list[int]] = []
+
+    def _consistent(s: int, t: int) -> bool:
+        for k in range(k_ops):
+            ns = src[k][s]
+            nt = tgt[k][t]
+            if ns == s:
+                if nt != t:
+                    return False
+            elif mapping[ns] != -1 and mapping[ns] != nt:
+                return False
+            # Also check already-mapped predecessors pointing into s
+            for u in range(n):
+                if mapping[u] != -1:
+                    if src[k][u] == s and tgt[k][mapping[u]] != t:
+                        return False
+        return True
+
+    def _backtrack(pos: int) -> None:
+        if len(solutions) >= max_solutions:
+            return
+        if pos == n:
+            solutions.append(list(mapping))
+            return
+        s = order[pos]
+        for t in candidates[s]:
+            if used[t]:
+                continue
+            if not _consistent(s, t):
+                continue
+            mapping[s] = t
+            used[t] = True
+            _backtrack(pos + 1)
+            mapping[s] = -1
+            used[t] = False
+
+    _backtrack(0)
+    return {
+        "aligned": len(solutions) > 0,
+        "num_bisimulations": len(solutions),
+        "unique": len(solutions) == 1,
+        "solutions": solutions,
+    }
+
+
+def localize_fault_bisection(
+    trace_states: Sequence[Any],
+    oracle_check_fn: Any,
+) -> dict[str, Any]:
+    """O(log L) counterfactual binary-bisection fault localizer (Problem 4).
+
+    Given a reasoning trajectory `trace_states` of length L+1 (s_0, s_1, ..., s_L)
+    and a step-validity predicate `oracle_check_fn(step_idx, state) -> bool`:
+      - If the final state passes (`oracle_check_fn(L, s_L) == True`), returns
+        `fault_detected=False` (note CE-19: irreversible erasure can mask an earlier
+        corrupted state from an end-state-only check!).
+      - Otherwise performs binary search over [1..L] in at most ceil(log2(L)) queries
+        to pinpoint the earliest divergent reasoning step `t*`.
+    """
+    if len(trace_states) < 2:
+        return {"fault_detected": False, "localized_step": None, "queries_used": 0}
+
+    L = len(trace_states) - 1
+    queries = 1
+    if bool(oracle_check_fn(L, trace_states[L])):
+        return {"fault_detected": False, "localized_step": None, "queries_used": queries}
+
+    lo, hi = 1, L
+    while lo < hi:
+        mid = (lo + hi) // 2
+        queries += 1
+        if bool(oracle_check_fn(mid, trace_states[mid])):
+            lo = mid + 1
+        else:
+            hi = mid
+
+    return {
+        "fault_detected": True,
+        "localized_step": lo,
+        "queries_used": queries,
+    }
+
+

@@ -1,0 +1,277 @@
+{
+  "Naive_FineTune": {
+    "meanForgettingDelta": 0.148114,
+    "meanSharedReuseMSE": 0.223158,
+    "meanNovelOverflowMSE": 0.00151,
+    "meanFinalWidth": 8,
+    "meanReuseHits": 0,
+    "meanExpansions": 0,
+    "runs": [
+      {
+        "seed": 0,
+        "baseForgettingDelta": 0.140013,
+        "sharedReuseTasks8_9_MSE": 0.209996,
+        "novelOverflowTasks10_11_MSE": 0.001505,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 1,
+        "baseForgettingDelta": 0.311755,
+        "sharedReuseTasks8_9_MSE": 0.273112,
+        "novelOverflowTasks10_11_MSE": 0.00288,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 2,
+        "baseForgettingDelta": 0.110094,
+        "sharedReuseTasks8_9_MSE": 0.420912,
+        "novelOverflowTasks10_11_MSE": 0.000693,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 3,
+        "baseForgettingDelta": 0.132857,
+        "sharedReuseTasks8_9_MSE": 0.135763,
+        "novelOverflowTasks10_11_MSE": 0.001802,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 4,
+        "baseForgettingDelta": 0.045851,
+        "sharedReuseTasks8_9_MSE": 0.076007,
+        "novelOverflowTasks10_11_MSE": 0.000671,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      }
+    ]
+  },
+  "EWC_Quadratic": {
+    "meanForgettingDelta": 0.059939,
+    "meanSharedReuseMSE": 0.096737,
+    "meanNovelOverflowMSE": 0.201797,
+    "meanFinalWidth": 8,
+    "meanReuseHits": 0,
+    "meanExpansions": 0,
+    "runs": [
+      {
+        "seed": 0,
+        "baseForgettingDelta": 0.04408,
+        "sharedReuseTasks8_9_MSE": 0.054257,
+        "novelOverflowTasks10_11_MSE": 0.260665,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 1,
+        "baseForgettingDelta": 0.146821,
+        "sharedReuseTasks8_9_MSE": 0.148135,
+        "novelOverflowTasks10_11_MSE": 0.307967,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 2,
+        "baseForgettingDelta": 0.050764,
+        "sharedReuseTasks8_9_MSE": 0.196922,
+        "novelOverflowTasks10_11_MSE": 0.103817,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 3,
+        "baseForgettingDelta": 0.043107,
+        "sharedReuseTasks8_9_MSE": 0.057621,
+        "novelOverflowTasks10_11_MSE": 0.243239,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 4,
+        "baseForgettingDelta": 0.014923,
+        "sharedReuseTasks8_9_MSE": 0.026749,
+        "novelOverflowTasks10_11_MSE": 0.093299,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      }
+    ]
+  },
+  "Fixed_Width_FP_OSE": {
+    "meanForgettingDelta": 0,
+    "meanSharedReuseMSE": 0,
+    "meanNovelOverflowMSE": 1.372025,
+    "meanFinalWidth": 8,
+    "meanReuseHits": 0,
+    "meanExpansions": 0,
+    "runs": [
+      {
+        "seed": 0,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 1.232652,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 1,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 3.146194,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 2,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0.997194,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 3,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 1.073658,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      },
+      {
+        "seed": 4,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0.410425,
+        "finalWidth": 8,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 0
+      }
+    ]
+  },
+  "Blind_Expand_Every_Task": {
+    "meanForgettingDelta": 0,
+    "meanSharedReuseMSE": 0,
+    "meanNovelOverflowMSE": 0,
+    "meanFinalWidth": 12,
+    "meanReuseHits": 0,
+    "meanExpansions": 4,
+    "runs": [
+      {
+        "seed": 0,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 12,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 4
+      },
+      {
+        "seed": 1,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 12,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 4
+      },
+      {
+        "seed": 2,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 12,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 4
+      },
+      {
+        "seed": 3,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 12,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 4
+      },
+      {
+        "seed": 4,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 12,
+        "positiveTransferReuseHits": 0,
+        "expansionsPerformed": 4
+      }
+    ]
+  },
+  "CSE_FP_OSE": {
+    "meanForgettingDelta": 0,
+    "meanSharedReuseMSE": 0,
+    "meanNovelOverflowMSE": 0,
+    "meanFinalWidth": 10,
+    "meanReuseHits": 2,
+    "meanExpansions": 2,
+    "runs": [
+      {
+        "seed": 0,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 10,
+        "positiveTransferReuseHits": 2,
+        "expansionsPerformed": 2
+      },
+      {
+        "seed": 1,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 10,
+        "positiveTransferReuseHits": 2,
+        "expansionsPerformed": 2
+      },
+      {
+        "seed": 2,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 10,
+        "positiveTransferReuseHits": 2,
+        "expansionsPerformed": 2
+      },
+      {
+        "seed": 3,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 10,
+        "positiveTransferReuseHits": 2,
+        "expansionsPerformed": 2
+      },
+      {
+        "seed": 4,
+        "baseForgettingDelta": 0,
+        "sharedReuseTasks8_9_MSE": 0,
+        "novelOverflowTasks10_11_MSE": 0,
+        "finalWidth": 10,
+        "positiveTransferReuseHits": 2,
+        "expansionsPerformed": 2
+      }
+    ]
+  }
+}

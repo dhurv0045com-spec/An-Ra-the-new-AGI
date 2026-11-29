@@ -1,0 +1,49 @@
+{
+  "theorem_15_shortcut_dominance": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "init_contraction_rho": "1/2",
+    "per_operator_grad_sq_ratio_rec_over_byp": {
+      "L=1": "1/1",
+      "L=2": "1/4",
+      "L=3": "1/16",
+      "L=6": "1/1024",
+      "L=10": "1/262144"
+    },
+    "shared_operator_grad_sq_ratio_rec_over_byp": {
+      "L=1": "1/1",
+      "L=2": "1/1",
+      "L=3": "9/16",
+      "L=6": "9/256",
+      "L=10": "25/65536"
+    },
+    "exact_L10_starvation_factor": "1/262144",
+    "conclusion": "In additive residual architectures y = f_byp + f_rec, depth-L operator chains suffer exact exponential gradient starvation rho^{2(L-1)} relative to a depth-1 bypass, causing gradient descent to fit training lengths via shortcuts before the core escapes initialization."
+  },
+  "theorem_16_trigeometry_cone_resolution": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "signed_l1_L2_exact_parity_collision": true,
+    "signed_l1_L3_exact_sign_flip": true,
+    "delta_plus_admits_unsigned_swap_and_2to1_merge": true,
+    "delta_plus_forbids_negated_parity_twins": true,
+    "polar_l2_admits_signed_permutations_and_SO2_rotations": true,
+    "conclusion": "Replacing the signed L1 fiber with the nonnegative Simplex Cone Delta_+ eliminates Cycle 5's Z_2 sign-parity gauge ambiguity by construction on all unsigned discrete algebras, while the parallel Polar L2 fiber preserves exact signed rotations and signed permutations."
+  },
+  "counterexample_ce16_signed_irreversible_merge": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "matrix": [
+      [
+        "-1",
+        "-1"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "l2_operator_norm_sq": "2/1",
+    "in_polar_l2": false,
+    "in_simplex_delta_plus": false,
+    "in_signed_l1_ball": true,
+    "conclusion": "CE-16 proves an exact expressivity boundary: signed irreversible k-to-1 merges lie outside both Polar(L2) and Delta_+ and require either signed-L1 with active odd-length parity witnesses (Theorem 2) or a doubled positive-negative split representation (x+, x-)."
+  }
+}

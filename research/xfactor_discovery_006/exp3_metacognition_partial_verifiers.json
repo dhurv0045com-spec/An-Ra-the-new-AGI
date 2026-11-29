@@ -1,0 +1,137 @@
+{
+  "partA_theorem18_ce18_metacognitive_policies": {
+    "Internal_Contraction_Only": {
+      "policy": "Internal_Contraction_Only",
+      "accuracy": 0.6,
+      "falsePositiveWrongHalts": 2,
+      "details": [
+        {
+          "scenario": "R1_Healthy_Grounded_FixedPoint",
+          "action": "TERMINATE_VERIFIED",
+          "expected": "TERMINATE_VERIFIED",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R2_Unstable_Expansive_Divergence",
+          "action": "ABORT_UNSTABLE",
+          "expected": "ABORT_UNSTABLE",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R3_Invariant_Violating_Wrong_FixedPoint",
+          "action": "TERMINATE_VERIFIED",
+          "expected": "REVISE_STEP",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R4_CE18_Invariant_Preserving_Wrong_FixedPoint",
+          "action": "TERMINATE_VERIFIED",
+          "expected": "REQUEST_INFO",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R5_Useful_Progress_Not_Yet_Converged",
+          "action": "CONTINUE",
+          "expected": "CONTINUE",
+          "resolvedAfterProbe": null
+        }
+      ]
+    },
+    "Partial_Verifier_Only": {
+      "policy": "Partial_Verifier_Only",
+      "accuracy": 0.8,
+      "falsePositiveWrongHalts": 1,
+      "details": [
+        {
+          "scenario": "R1_Healthy_Grounded_FixedPoint",
+          "action": "TERMINATE_VERIFIED",
+          "expected": "TERMINATE_VERIFIED",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R2_Unstable_Expansive_Divergence",
+          "action": "ABORT_UNSTABLE",
+          "expected": "ABORT_UNSTABLE",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R3_Invariant_Violating_Wrong_FixedPoint",
+          "action": "REVISE_STEP",
+          "expected": "REVISE_STEP",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R4_CE18_Invariant_Preserving_Wrong_FixedPoint",
+          "action": "TERMINATE_VERIFIED",
+          "expected": "REQUEST_INFO",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R5_Useful_Progress_Not_Yet_Converged",
+          "action": "CONTINUE",
+          "expected": "CONTINUE",
+          "resolvedAfterProbe": null
+        }
+      ]
+    },
+    "MetacognitiveGate_With_GaugeChallenger": {
+      "policy": "MetacognitiveGate_With_GaugeChallenger",
+      "accuracy": 1,
+      "falsePositiveWrongHalts": 0,
+      "details": [
+        {
+          "scenario": "R1_Healthy_Grounded_FixedPoint",
+          "action": "TERMINATE_VERIFIED",
+          "expected": "TERMINATE_VERIFIED",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R2_Unstable_Expansive_Divergence",
+          "action": "ABORT_UNSTABLE",
+          "expected": "ABORT_UNSTABLE",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R3_Invariant_Violating_Wrong_FixedPoint",
+          "action": "REVISE_STEP",
+          "expected": "REVISE_STEP",
+          "resolvedAfterProbe": null
+        },
+        {
+          "scenario": "R4_CE18_Invariant_Preserving_Wrong_FixedPoint",
+          "action": "REQUEST_INFO",
+          "expected": "REQUEST_INFO",
+          "resolvedAfterProbe": "DETECTED_WRONG_FIXED_POINT_AND_REVISED"
+        },
+        {
+          "scenario": "R5_Useful_Progress_Not_Yet_Converged",
+          "action": "CONTINUE",
+          "expected": "CONTINUE",
+          "resolvedAfterProbe": null
+        }
+      ]
+    }
+  },
+  "partB_causal_step_localization_and_ce19": {
+    "reversible_L16_chains": {
+      "L": 16,
+      "trials": 64,
+      "endStateDetectedFaults": 64,
+      "ce19MaskedFaults_UndetectableFromEndState": 0,
+      "bisectionLocalizationAcc_GivenDetected": 1,
+      "overallLocalizationAcc_EndStateTriggered": 1,
+      "meanVerifierQueriesPerBisection": 4,
+      "theoreticalLog2L": 4
+    },
+    "ce19_post_fault_erasure_L16_chains": {
+      "L": 16,
+      "trials": 64,
+      "endStateDetectedFaults": 32,
+      "ce19MaskedFaults_UndetectableFromEndState": 32,
+      "bisectionLocalizationAcc_GivenDetected": 1,
+      "overallLocalizationAcc_EndStateTriggered": 0.5,
+      "meanVerifierQueriesPerBisection": 4,
+      "theoreticalLog2L": 4
+    }
+  }
+}

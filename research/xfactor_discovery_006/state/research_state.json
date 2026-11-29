@@ -1,0 +1,105 @@
+{
+  "cycle": 6,
+  "title": "HEXCORE Cycle 6 — Fundamental Barriers to General Intelligence",
+  "branch": "anra-hexcore",
+  "default_use_hexcore_preserved": false,
+  "theorems": [
+    {
+      "id": "Theorem 15",
+      "name": "Shortcut Gradient-Ratio Dominance",
+      "proof_file": "proof1_shortcut_and_trigeometry.py",
+      "exact_witness": "rho^{2(L-1)} = 1/262144 at L=10, rho=1/2",
+      "status": "PROVED_EXACT_Q"
+    },
+    {
+      "id": "Theorem 16",
+      "name": "Tri-Geometry Cone Resolution (Polar L2 + Nonnegative Simplex Delta_+)",
+      "proof_file": "proof1_shortcut_and_trigeometry.py",
+      "exact_witness": "Forbids -M parity twins while admitting exact k-to-1 merges and SO(d) rotations",
+      "status": "PROVED_EXACT_Q"
+    },
+    {
+      "id": "Theorem 17",
+      "name": "Relational Bisimulation Alignment up to Aut(S)",
+      "proof_file": "proof2_bisimulation_metacog_capacity_scaling.py",
+      "exact_witness": "0 anchors for |Aut|=1 rigid algebra; ceil(log2 |Aut|) anchors for symmetric algebras",
+      "status": "PROVED_EXACT_Q"
+    },
+    {
+      "id": "Theorem 18",
+      "name": "Partial Verifier Incompleteness & Gauge Challenger Sufficiency",
+      "proof_file": "proof2_bisimulation_metacog_capacity_scaling.py",
+      "exact_witness": "Zero-residual wrong fixed point orthogonal to h_true separated by gauge challenger (1/2 vs 0)",
+      "status": "PROVED_EXACT_Q"
+    },
+    {
+      "id": "Theorem 19",
+      "name": "Continual Capacity Exhaustion & CSE-FP-OSE Exact Zero-Forgetting Expansion",
+      "proof_file": "proof2_bisimulation_metacog_capacity_scaling.py",
+      "exact_witness": "Fixed-width forgetting >= 1/1 at rank(H_old)=d=2 vs 0 forgetting under orthogonal expansion",
+      "status": "PROVED_EXACT_Q"
+    },
+    {
+      "id": "Theorem 20",
+      "name": "Parameter-Depth Exponential Compression vs Hankel Memory Floor",
+      "proof_file": "proof2_bisimulation_metacog_capacity_scaling.py",
+      "exact_witness": "256 params vs 134,217,728 at L=12 (524,288x), subject to r >= r_min = 4",
+      "status": "ESTABLISHED_THEORY_EXACT_WITNESS"
+    }
+  ],
+  "counterexamples": [
+    "CE-16: Signed irreversible merge [[-1,-1],[0,0]] lies outside both Polar L2 and Delta_+ (exp1 MSE 0.34095 vs 0.000919)",
+    "CE-17: Z_4 automorphism blindness caps unsupervised RBA at 0.2500 until 1 anchor query lifts it to 1.0000",
+    "CE-18: Invariant-preserving wrong fixed point fools partial verifiers (falsePositiveWrongHalts=1 -> 0 with Gauge Challenger)",
+    "CE-19: Post-fault irreversible erasure masks 32/64 faults from end-state-only checks",
+    "CE-20: Period-4 Hankel memory floor enforces exact linear MSE >= (4-r)/16 for r < 4"
+  ],
+  "falsified_hypotheses_preserved": [
+    "MirrorSimplex softmax-with-slack parameterization of Delta_+ degraded L10 from 0.7813 to 0.4284 due to vanishing vertex gradients despite 10/10 bijective routing",
+    "Static Polar-Muon projection on unsigned discrete s4_natural failed (0/5, MSE=0.28438) prior to unifying unsigned tasks onto Delta_+",
+    "Linear SQFL failed on nonlinear quadratic z -> z^2 (MSE=0.2971 vs MLP 0.000233), confirming nonlinear lifting encoder is necessary"
+  ],
+  "empirical_highlights": {
+    "exp1_dualfiber_DeltaPlus_Bounded_10s": {
+      "meanL3": 0.9167,
+      "meanL10": 0.7813,
+      "distinct4SlotSeeds": "9/10",
+      "z2SignParityCollapsesAcrossAll40DeltaPlusRuns": 0,
+      "so3_L12_SignAcc": 1.0,
+      "sqfl_L10_4ops": 1.0,
+      "sqfl_L10_5ops_after_alloc": 1.0
+    },
+    "exp2_rba_L10": {
+      "rigid_unsupervised_B_C": [1.0, 1.0],
+      "z4_unsupervised_B_C": [0.25, 0.25],
+      "z4_1anchor_B_C": [1.0, 1.0]
+    },
+    "exp3_metacog": {
+      "policy_acc": 1.0,
+      "false_positive_wrong_halts": 0,
+      "bisection_acc_given_detected": 1.0,
+      "bisection_mean_queries_L16": 4.0,
+      "ce19_masked_faults": "32/64"
+    },
+    "exp4_cse_fp_ose": {
+      "forgetting": 0.0,
+      "reuse_mse": 0.0,
+      "overflow_mse": 0.0,
+      "final_width": 10,
+      "fixed_width_fp_ose_overflow_mse": 1.372025,
+      "naive_finetune_forgetting": 0.148114
+    },
+    "exp5_arct_meta_scaling": {
+      "AR_CT_Unified_read_L2_L10": [1.0, 1.0, 1.0],
+      "Residual_HexCore_L10": 0.1333,
+      "RegimeDSL_identifiable_solved": "14/15",
+      "RegimeDSL_identifiable_meanMSE": 0.00987,
+      "SGD_Momentum_identifiable_solved": "10/15",
+      "unidentifiable_z4_control_all_optimizers": "0/5"
+    }
+  },
+  "production_donor_modules": [
+    "anra/core/hexcore_state.py",
+    "training/hexcore_curator.py"
+  ]
+}
