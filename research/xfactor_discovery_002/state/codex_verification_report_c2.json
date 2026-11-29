@@ -1,0 +1,32 @@
+{
+  "theorem5_exact_algebra": {
+    "passed": true,
+    "cases_verified": 8,
+    "aperiodic_n8_protected": true
+  },
+  "theorem6_subspace_pipeline_escape": {
+    "passed": true,
+    "pipeline_DE_err": 2.0,
+    "pipeline_leak_err": 2.0,
+    "pipeline_L2_acc": 1.0,
+    "pipeline_L2_mse": 0.0
+  },
+  "cycle2_gpu_results": {
+    "passed": true,
+    "total_elapsed_s": 258.7118,
+    "peak_vram_mb": 37.021,
+    "s4_raw_vs_EndoPGC_L20": [
+      0.2269,
+      1.0
+    ],
+    "s5_raw_vs_EndoPGC_L20": [
+      0.2093,
+      1.0
+    ],
+    "s5_tf_vs_EndoPGC_L12": [
+      0.1723,
+      1.0
+    ]
+  },
+  "overall_passed": true
+}

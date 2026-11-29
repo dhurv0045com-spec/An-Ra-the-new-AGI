@@ -1,0 +1,122 @@
+{
+  "theorem1_parikh_snf": {
+    "passed": true,
+    "len2_snf_fixed_ed": [
+      1,
+      1,
+      2
+    ],
+    "len2_learned_ed_nullity": 1,
+    "continuous_witness": [
+      -2,
+      1,
+      1,
+      1
+    ],
+    "anchored_snf": [
+      1,
+      1,
+      1
+    ]
+  },
+  "theorem2_variational_law": {
+    "passed": true,
+    "variational_checks": [
+      {
+        "L": 2,
+        "k": 2,
+        "gamma_star": 1.0,
+        "df": 4.440892098500626e-10,
+        "d2f": 16.0005
+      },
+      {
+        "L": 2,
+        "k": 3,
+        "gamma_star": 0.903602,
+        "df": 0.0,
+        "d2f": 24.0021
+      },
+      {
+        "L": 2,
+        "k": 4,
+        "gamma_star": 0.840896,
+        "df": 0.0,
+        "d2f": 32.0011
+      },
+      {
+        "L": 2,
+        "k": 6,
+        "gamma_star": 0.759836,
+        "df": 0.0,
+        "d2f": 48.0007
+      },
+      {
+        "L": 3,
+        "k": 2,
+        "gamma_star": 1.084472,
+        "df": 0.0,
+        "d2f": 20.0018
+      },
+      {
+        "L": 3,
+        "k": 3,
+        "gamma_star": 1.0,
+        "df": 4.440892098500626e-10,
+        "d2f": 30.0
+      },
+      {
+        "L": 3,
+        "k": 4,
+        "gamma_star": 0.944088,
+        "df": 0.0,
+        "d2f": 40.0
+      },
+      {
+        "L": 3,
+        "k": 6,
+        "gamma_star": 0.870551,
+        "df": -4.440892098500626e-10,
+        "d2f": 59.9991
+      }
+    ]
+  },
+  "theorem3_exact_rank_bound": {
+    "passed": true,
+    "exact_rank_Mb_Ma": 3
+  },
+  "theorem4_exhaustive_centralizers": {
+    "passed": true,
+    "environments": {
+      "c4_cycle": {
+        "centralizer_size": 4,
+        "tor2_size": 2
+      },
+      "s4_natural": {
+        "centralizer_size": 1,
+        "tor2_size": 1
+      },
+      "s3_natural": {
+        "centralizer_size": 1,
+        "tor2_size": 1
+      },
+      "s3_regular": {
+        "centralizer_size": 6,
+        "tor2_size": 4
+      }
+    }
+  },
+  "cycle1_results_invariants": {
+    "passed": true,
+    "total_elapsed_s": 120.3295,
+    "peak_process_ram_mb": 20.047,
+    "ce_verified": {
+      "CE-1": true,
+      "CE-2": true,
+      "CE-3": true,
+      "CE-4": true,
+      "CE-5": true,
+      "CE-6": true
+    }
+  },
+  "overall_passed": true
+}
