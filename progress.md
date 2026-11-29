@@ -504,3 +504,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Implemented `experiments/x5/` (`CODE_SHA=35eceaa4`): 22 families x 4 motifs, semantic edits A-E, public-only parser/Bellman DP, 7-predictor shortcut gate, and B1 2x2 S20 schedules (`16,384` presentations) with full downstream A-D ledger (`79` jobs).
 - Verified Palantiri Level-7 `doctor`/`calibrate`/`shield` (`4/4` pass), isolated `git archive` Stage-A canary, full CPU/AMP/resume fault suite, and `29/29` regression tests (`test_elendril_x5_reconstruction`, `test_elendril_tree`, `test_planthir_*`).
 - Published source-pinned 2xT4 notebook `notebooks/ELENDRIL_V8_X5_KAGGLE_T4X2.ipynb` and platform overrides in `research/v8-x5/PALANTIRI_FEEDBACK.md`; owner Kaggle T4x2 Stage B1 authorization awaits review.
+
+### 2026-11-29 | Codex | V8-X5 B1 owner results
+- Verified the FULL archive, reconstructed the factorial contrasts, and checked per-job checkpoint custody.
+- Audited the realized development panel, shortcut baseline, rendering assignment and oracle disagreements.
+- Filed B1 measurements and the evaluation-first launch decision under Experiment Result/V8-X5.
