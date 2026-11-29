@@ -151,10 +151,11 @@ def registry() -> dict[str, dict[str, Any]]:
             rows.append(_row(jid=f"F-{arm}-s{seed}", stage="F", arm=arm, seed=seed, depends=[f_parent], updates=256, role="primary", profile_group="F", objective=arm, checkpoint_parent=f_parent, split_counts={"train": 240, "dev": 96, "confirm": 96, "transfer": 96}, allowed_exclusions=["F_parent_unqualified"]))
 
         # --- U: integrated comparisons, gated on development prerequisites ---
-        u_deps = [f"X1-crossed-s{seed}", f"X2-learned_evidence-s{seed}", f"X3-memory-s{seed}", f"X4-voi-s{seed}", f"R1-demo-s{seed}"]
-        rows.append(_row(jid=f"U-modular-s{seed}", stage="U", arm="modular", seed=seed, depends=u_deps, updates=512, role="primary", profile_group="U-modular", objective="modular", checkpoint_parent=f"X1-crossed-s{seed}", split_counts={"train": 192, "dev": 192, "confirm": 192, "transfer": 192}, allowed_exclusions=["U_prerequisite_gate_failed"]))
-        rows.append(_row(jid=f"U-mono_s3-s{seed}", stage="U", arm="mono_s3", seed=seed, depends=[], updates=768, role="primary", profile_group="U-s3", objective="mono_s3", split_counts={"train": 192, "dev": 192, "confirm": 192, "transfer": 192}))
-        rows.append(_row(jid=f"U-mono_s20-s{seed}", stage="U", arm="mono_s20", seed=seed, depends=[], updates=512, role="primary", profile_group="U-s20", objective="mono_s20", split_counts={"train": 192, "dev": 192, "confirm": 192, "transfer": 192}))
+        u_deps = [f"{prefix}-s{s}" for s in SEEDS for prefix in
+                  ("X1-crossed","X2-learned_evidence","X3-memory","X4-voi","R1-demo","R1-template")]
+        rows.append(_row(jid=f"U-modular-s{seed}", stage="U", arm="modular", seed=seed, depends=u_deps, updates=0, role="evaluation", profile_group="U-modular", objective="frozen_modular", checkpoint_parent=f"X3-memory-s{seed}", evaluation_only=True, split_counts={"train": 192, "dev": 192, "confirm": 192, "transfer": 192}, allowed_exclusions=["U_prerequisite_gate_failed"]))
+        rows.append(_row(jid=f"U-mono_s3-s{seed}", stage="U", arm="mono_s3", seed=seed, depends=u_deps, updates=768, role="primary", profile_group="U-s3", objective="mono_s3", split_counts={"train": 192, "dev": 192, "confirm": 192, "transfer": 192}))
+        rows.append(_row(jid=f"U-mono_s20-s{seed}", stage="U", arm="mono_s20", seed=seed, depends=u_deps, updates=512, role="primary", profile_group="U-s20", objective="mono_s20", split_counts={"train": 192, "dev": 192, "confirm": 192, "transfer": 192}))
 
         # --- D1/D2: inference-only causal diagnostics on the qualified executor ---
         rows.append(_row(jid=f"D1-state_reset-s{seed}", stage="D1", arm="state_reset", seed=seed, depends=[f"X1-crossed-s{seed}"], updates=0, role="diagnostic", profile_group="D1", objective="state_reset", split_counts={"dev": 320, "confirm": 320, "transfer": 0}, checkpoint_parent=f"X1-crossed-s{seed}", evaluation_only=True, allowed_exclusions=["X1_parent_unqualified", "no_wrong_hops_at_ceiling"]))

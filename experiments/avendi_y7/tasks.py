@@ -802,6 +802,7 @@ def build_executor_episodes(
     include_stress: bool = False,
     schedule_mode: str = "balanced",
     complete_only: bool = False,
+    grammar_split: str | None = None,
 ) -> list[dict[str, Any]]:
     """Build balanced families crossing query, edge assignment and row order (8 siblings per family)."""
     ds = tuple(depths) if depths is not None else (TRAIN_DEPTHS if split == "train" else HELD_OUT_DEPTHS)
@@ -826,7 +827,7 @@ def build_executor_episodes(
                 for order in (0, 1):
                     # Rebuild with the same family index but a different query/assignment; latent rows are stable.
                     lat = build_latent_graph(seed, d, split=split, condition=cond, memory_op=mem, family_index=fi, assignment=assignment, query_index=query_index, rng=_stable_rng(seed, split, fi, "latent"))
-                    grammar, layout = _grammar_choice(split, fi, assignment * 2 + query_index, mode=grammar_mode)
+                    grammar, layout = _grammar_choice(grammar_split or split, fi, assignment * 2 + query_index, mode=grammar_mode)
                     rows = list(lat["live_rows"])
                     if order:
                         rows = list(reversed(rows))
@@ -913,6 +914,7 @@ def build_reader_items(
     invert_roles: bool = False,
     demo_variant: str = "valid",
     grammar_split: str | None = None,
+    task_tag: str | None = None,
 ) -> list[dict[str, Any]]:
     """Build 8-cell reader perception families; demo mode adds an unrelated one-shot demonstration."""
     out: list[dict[str, Any]] = []
@@ -928,7 +930,7 @@ def build_reader_items(
                     rows = list(lat2["rows"])
                     if order:
                         rows = list(reversed(rows))
-                    ren = render_graph(rows, lat2["latent"]["query"], grammar, layout=layout, seed=int(seed) + fi, invert_roles=invert_roles, task_tag="INVERT" if invert_roles else None)
+                    ren = render_graph(rows, lat2["latent"]["query"], grammar, layout=layout, seed=int(seed) + fi, invert_roles=invert_roles, task_tag=task_tag or ("INVERT" if invert_roles else None))
                     semantic_rows = [(b, a) for a, b in rows] if invert_roles else rows
                     demo = {"demo_prompt": "", "variant": "none"}
                     if mode == "demo":

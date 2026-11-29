@@ -69,6 +69,7 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
                 allow_tool_exec=not transition_only,
                 depth_hint=[b["depth"] for b in chunk] if depth_hint else None,
                 terminal_nodes=[b.get("terminal_nodes", ()) for b in chunk],
+                external_query_allowed=[bool(b.get("external_query_allowed",True)) for b in chunk] if any("external_query_allowed" in b for b in chunk) else None,
             )
         for bi, b in enumerate(chunk):
             pred_idx = int(res["final_logits"][bi].argmax(-1).item())

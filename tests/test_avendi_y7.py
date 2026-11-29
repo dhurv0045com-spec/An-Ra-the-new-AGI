@@ -172,3 +172,28 @@ def test_matched_exposure_marginals():
     assert Counter(x["condition"] for x in a)==Counter(x["condition"] for x in b)
     assert len(set((x["depth"],x["condition"]) for x in a))==3
     assert len(set((x["depth"],x["condition"]) for x in b))==9
+
+
+def test_unified_request_does_not_reveal_bridge_before_query():
+    from experiments.avendi_y7.unified import training_items
+    items=tasks.build_executor_episodes(7,72,"train")
+    ep=next(x for x in items if x["expected_op"]=="QUERY")
+    before,after=training_items([ep])
+    assert before["expected_answer"]=="QUERY "+ep["hidden_bridge"]["node"]
+    assert "OBSERVED EDGE" not in before["unified_prompt"]
+    assert "OBSERVED EDGE" in after["unified_prompt"]
+    assert after["expected_answer"]==ep["expected_answer"]
+
+
+def test_adapter_public_route_preserves_old_features():
+    import torch
+    from anra_v5.elendril.representation import UTF8
+    model=models.AvendiY7Reader(seed=7,cpu_canary=True)
+    model.eval()
+    ids=torch.tensor([list(UTF8.frame("A0->B0; Q:A0","").ids)])
+    before=model.encode_features(ids)[1].detach()
+    model.enable_adapter()
+    with torch.no_grad():
+        model.adapter[2].weight.fill_(0.2)
+    after=model.encode_features(ids)[1]
+    assert torch.equal(before,after)

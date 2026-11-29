@@ -150,6 +150,7 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
         state_overrides: Mapping[tuple[int, int], str] | None = None,
         collect_trajectory: bool = True,
         terminal_nodes: Sequence[Sequence[str]] | None = None,
+        external_query_allowed: Sequence[bool] | None = None,
     ) -> dict[str, Any]:
         # Never mutate the trained head's input layout for an evaluation override.
         disable_halt = halt_mode == "never" or depth_hint is not None
@@ -271,6 +272,11 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                                       torch.where(tool_remaining.bool(), torch.ones_like(current_idx),
                                                   torch.full_like(current_idx,2)))
                 op_lg = F.one_hot(rule_op,3).float()
+            if external_query_allowed is not None:
+                veto = torch.tensor([not x for x in external_query_allowed],device=dev,dtype=torch.bool)
+                veto = veto & (op_lg.argmax(-1)==1)
+                abstain = F.one_hot(torch.full_like(current_idx,2),3).float()
+                op_lg = torch.where(veto[:,None],abstain,op_lg)
             if allow_tool_exec and hidden_bridges is not None:
                 for bi in range(bsz):
                     if (
@@ -435,7 +441,13 @@ class AvendiY7Reader(AvendiY6SyntaxReader):
     def encode_features(self, token_ids):
         logits, feat = super().encode_features(token_ids)
         if self.adapter is not None:
-            feat = feat + 0.1 * self.adapter(feat.float()).to(feat.dtype)
+            # Publicly instructed task routing, not autonomous task discovery.
+            mask = torch.zeros(token_ids.shape[0], device=token_ids.device, dtype=torch.bool)
+            for text in ("TASK=INVERT","TASK=ADAPT"):
+                tag = torch.tensor(list(UTF8.encode(text)),device=token_ids.device,dtype=token_ids.dtype)
+                if token_ids.shape[1] >= tag.numel():
+                    mask |= (token_ids.unfold(1,tag.numel(),1)==tag).all(-1).any(-1)
+            feat = feat + 0.1 * self.adapter(feat.float()).to(feat.dtype) * mask[:,None,None].to(feat.dtype)
         return logits, feat
 
     def extract_graph_from_text(self, prompts, demo_lengths=None):

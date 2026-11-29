@@ -54,6 +54,10 @@ def rescore_y7_evidence(root, strict=False):
                         ok = r["predicted_op"] == "ABSTAIN" and not r.get("request_attempted",r["queried"])
                     ok = bool(ok and not r.get("parse_failed", False) and not r.get("cap_exhausted",False))
                     claimed = r.get("correct")
+                elif {"expected_initial","predicted_initial","initial_eos","expected_terminal","predicted_terminal","terminal_eos"} <= set(r):
+                    ok=bool(r["initial_eos"] and r["expected_initial"]==r["predicted_initial"]
+                            and (r["expected_terminal"] is None or (r["terminal_eos"] and r["expected_terminal"]==r["predicted_terminal"])))
+                    claimed=r.get("correct")
                 elif {"prediction","expected","eos"} <= set(r):
                     ok = bool(r["eos"] and r["prediction"] == r["expected"])
                     claimed = r.get("correct")

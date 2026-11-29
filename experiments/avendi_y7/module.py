@@ -122,7 +122,7 @@ class Context:
         batch_size, count = len(batches[0]), len(batches)
         provenance = {"items": digest(items), "actual_batch_order": digest(batches), "split": "train", "parent": [self.previous(p).get("training", {}).get("checkpoint_sha256") for p in job.get("depends", ()) if (self.root / "dev" / f"{p}.json").exists()]}
         prec = "amp" if str(self.device).startswith("cuda") else "fp32"
-        recipe = GenericTrainRecipe(seed=job["seed"], total_updates=count, batch_size=batch_size, micro_batch_size=batch_size, lr=lr, objective=job["arm"], precision=prec)
+        recipe = GenericTrainRecipe(seed=job["seed"], total_updates=count, batch_size=batch_size, micro_batch_size=1 if batch_size>=19 else batch_size, lr=lr, objective=job["arm"], precision=prec)
         store = CheckpointStore(self.root / "weights", job["id"])
         trainer = GenericExperimentTrainer(backend_id="avendi_y7", model=model, model_spec=SimpleNamespace(architecture=type(model).__name__), recipe=recipe, loss_fn=lambda m, b, _: loss_fn(m, b), items=list(range(len(flat))), order_seed=job["seed"], data_provenance=provenance, source_commit=self.source, root=self.root / "weights", lineage=job["id"], device=self.device, cpu_canary=self.canary, max_cpu_samples=4096, max_cpu_params=5_000_000, max_cpu_updates=8, resume=store.latest_sha256() is not None)
         slots = [None] * len(flat)
@@ -390,120 +390,95 @@ def run_job(job, ctx):
         return {"status": "COMPLETE", "training": tr, "primary": prim, "unseen_format": unseen,
                 "transfer_eval": transfer, "demonstrations": demos, "qualified": qualified}
 
-    # F
+    # F: matched new exposure, genuine replay, and a second compatible episode.
     if stage == "F":
-        parent = job["checkpoint_parent"]
-        model = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary, demo_mode=True).to(device)
-        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
-            ctx.load_parent(parent, model)
-        initial = {k: v.detach().clone() for k, v in model.named_parameters()}
-        old_items_ev = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "dev" if split == "dev" else "confirm", invert_roles=False)
-        new_items_ev = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "dev" if split == "dev" else "confirm", invert_roles=True)
-        parent_new = y7_eval.evaluate_reader(model, new_items_ev, demo=True, device=device)
-        invert = (arm != "old_rehearsal")
-        train_items = y7_tasks.build_reader_items(seed, n(canary, 12), "procedural", "train", invert_roles=invert)
-        if arm in ("adapter", "adapter_replay"):
+        parent=job["checkpoint_parent"]
+        model=y7_models.AvendiY7Reader(seed=seed,cpu_canary=canary,demo_mode=True).to(device)
+        ctx.load_parent(parent,model)
+        initial={k:v.detach().clone() for k,v in model.named_parameters()}
+        sp="dev" if split=="dev" else "confirm"
+        count=n(canary,96)
+        old_ev=y7_tasks.build_reader_items(seed,count,"procedural",sp,grammar_split="train")
+        new_ev=y7_tasks.build_reader_items(seed,count,"procedural",sp,grammar_split="train",invert_roles=True)
+        compat_ev=y7_tasks.build_reader_items(seed+1000,count,"procedural",sp,grammar_split="dev",task_tag="ADAPT")
+        parent_old=y7_eval.evaluate_reader(model,old_ev,device=device)
+        parent_new=y7_eval.evaluate_reader(model,new_ev,device=device)
+        if split=="dev" and not canary and (parent_old["family_rate"]<=0.90 or parent_new["family_rate"]>=0.50):
+            return {"status":"GATED","verification":"F_parent_not_valid_for_adaptation",
+                    "parent_old_rate":parent_old["family_rate"],"parent_new_rate":parent_new["family_rate"]}
+        old=y7_tasks.build_reader_items(seed,n(canary,72),"procedural","train",grammar_split="train")
+        new=y7_tasks.build_reader_items(seed,n(canary,72),"procedural","train",grammar_split="train",invert_roles=True)
+        compat=y7_tasks.build_reader_items(seed+1000,n(canary,72),"procedural","train",grammar_split="dev",task_tag="ADAPT")
+        if arm in ("adapter","adapter_replay"):
             model.enable_adapter()
-            for p in model.parameters():
-                p.requires_grad_(False)
-            for p in model.adapter.parameters():
-                p.requires_grad_(True)
-            for p in model.role_head.parameters():
-                p.requires_grad_(True)
-            for p in model.link_src.parameters():
-                p.requires_grad_(True)
-            for p in model.link_dst.parameters():
-                p.requires_grad_(True)
-        batches = _batches(len(train_items), updates, seed + 6, size=15)
-        # replay mixing
-        if arm in ("ordinary_replay", "adapter_replay"):
-            old_train = y7_tasks.build_reader_items(seed, n(canary, 12), "procedural", "train", invert_roles=False)
-            mixed = []
-            oi = 0
-            for i, it in enumerate(train_items):
-                mixed.append(it)
-                if (i + 1) % 19 == 0 and oi < len(old_train):
-                    mixed.append(old_train[oi % len(old_train)])
-                    oi += 1
-            train_items = mixed
-        batches = _batches(len(train_items), updates, seed + 6, size=15)
-        def _post(step, m):
-            if arm == "cap":
-                apply_radial_norm_cap(m, initial, max_rel_norm=0.001)
-        tr = ctx.train(model, train_items, batches, lambda m, b: y7_models.reader_loss_y7(m, b, demo=True), lr=3e-4, post_step=_post if arm == "cap" else None)
-        old_ep = y7_eval.evaluate_reader(model, old_items_ev, demo=True, device=device)
-        new_ep = y7_eval.evaluate_reader(model, new_items_ev, demo=True, device=device)
-        return {"status": "COMPLETE", "training": tr, "old_endpoint": old_ep, "new_endpoint": new_ep, "parent_new_family_rate": parent_new["family_rate"], "new_family_gain": new_ep["family_rate"] - parent_new["family_rate"], "qualified": old_ep["family_rate"] >= 0.90 and new_ep["family_rate"] >= 0.90}
+            for param in model.parameters():
+                param.requires_grad_(False)
+            for param in model.adapter.parameters():
+                param.requires_grad_(True)
+        items=new+compat+old
+        half=updates//2
+        new_size=min(19,len(new))
+        old_offset=len(new)+len(compat)
+        replay=arm in ("ordinary_replay","adapter_replay")
+        batches=[]
+        for phase,(offset,size,length) in enumerate(((0,len(new),half),(len(new),len(compat),updates-half))):
+            if arm=="old_rehearsal":
+                batches.extend([[old_offset+i for i in b] for b in _batches(len(old),length,seed+6+phase,size=new_size)])
+            else:
+                fresh=_batches(size,length,seed+6+phase,size=new_size)
+                old_batches=_batches(len(old),length,seed+106+phase,size=1)
+                for a,b in zip(fresh,old_batches):
+                    batches.append([offset+i for i in a]+([old_offset+b[0]] if replay else []))
+        def observe(update,mod):
+            return {"old":y7_eval.evaluate_reader(mod,old_ev,device=device)["family_rate"],
+                    "new":y7_eval.evaluate_reader(mod,new_ev,device=device)["family_rate"],
+                    "compatible":y7_eval.evaluate_reader(mod,compat_ev,device=device)["family_rate"]}
+        def cap(step,mod):
+            apply_radial_norm_cap(mod,initial,max_rel_norm=0.001)
+        tr=ctx.train(model,items,batches,lambda mod,b:y7_models.reader_loss_y7(mod,b),lr=3e-4,
+                     on_step=observe,post_step=cap if arm=="cap" else None)
+        old_ep=y7_eval.evaluate_reader(model,old_ev,device=device)
+        new_ep=y7_eval.evaluate_reader(model,new_ev,device=device)
+        compat_ep=y7_eval.evaluate_reader(model,compat_ev,device=device)
+        flat=[i for batch in batches for i in batch]
+        return {"status":"COMPLETE","training":tr,"old_endpoint":old_ep,"new_endpoint":new_ep,
+                "compatible_endpoint":compat_ep,"parent_new_family_rate":parent_new["family_rate"],
+                "replay_samples":sum(i>=old_offset for i in flat) if replay else 0,
+                "new_samples":sum(i<old_offset for i in flat),
+                "adapter_routing":"public task tag" if model.adapter is not None else "none",
+                "qualified":min(old_ep["family_rate"],new_ep["family_rate"],compat_ep["family_rate"])>0.90}
 
-    # U
+    # U: shared public two-turn protocol; frozen modular composition only
+    # after component qualification, no private graph fallback.
     if stage == "U":
-        ev_sp = "dev" if split == "dev" else "confirm"
-        if arm in ("mono_s3", "mono_s20"):
-            prof = "S20" if arm == "mono_s20" else "S3"
-            model = AvendiY4ByteModel(get_y4_byte_spec(prof, cpu_canary=canary), seed=seed, use_aux=False).to(device)
-            tr_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
-            batches = _batches(len(tr_eps), updates, seed + 7, size=8)
-            from experiments.avendi_y6.unified import monolithic_loss
-            tr = ctx.train(model, tr_eps, batches, lambda m, b: monolithic_loss(m, b), lr=3e-4)
-            ev_eps = y7_tasks.build_executor_episodes(seed, n(canary, 4), ev_sp)
-            # exact-match decode
-            from experiments.avendi_y6.unified import _decode_bytes_batch
-            prompts = [e.get("unified_prompt") or e["public_prompt"] for e in ev_eps]
-            preds = _decode_bytes_batch(model, prompts, limit=8)
-            rows = []
-            for e, (pred, eos) in zip(ev_eps, preds):
-                exp = "ABSTAIN" if e.get("expected_answer") is None else str(e.get("expected_answer"))
-                rows.append({"family_id": e["family_id"], "world_id": e["world_id"],
-                             "expected": exp, "prediction": pred, "eos": bool(eos),
-                             "correct": bool(eos and pred == exp)})
-            fam = {}
-            for row in rows:
-                fam.setdefault(row["family_id"], []).append(row["correct"])
-            primary = {"case_rate": sum(x["correct"] for x in rows) / max(1, len(rows)),
-                       "family_rate": sum(all(x) for x in fam.values()) / max(1, len(fam)),
-                       "n": len(rows), "rows": rows}
-            return {"status": "COMPLETE", "training": tr, "primary": primary, "qualified": False,
-                    "limitation": "raw byte baseline does not implement paid tool interaction"}
-        # modular
-        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
-        reader = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary)
-        parent = job["checkpoint_parent"]
-        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
-            ctx.load_parent(parent, model)
-        # load reader parent if available
-        r_parent = f"R1-demo-s{seed}"
-        if (ctx.root / "dev" / f"{r_parent}.json").exists():
-            try:
-                rrec = read(ctx.root / "dev" / f"{r_parent}.json")
-                if rrec.get("weights"):
-                    rr, _, rb = verify_and_load_weights(ctx.root / "weights", r_parent, rrec["weights"]["checkpoint_sha256"])
-                    rw = torch.load(__import__("io").BytesIO(rb), map_location="cpu", weights_only=True)
-                    reader.load_state_dict(rw, strict=True)
-                else:
-                    raise ValueError("reader parent has no checkpoint")
-            except Exception as exc:
-                raise ValueError(f"reader parent restoration failed: {exc}") from exc
-        else:
-            raise ValueError("required reader parent receipt missing")
-        reader.to(device).eval()
-        train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
-        batches = _batches(len(train_eps), updates, seed + 8, size=16)
-        tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b), lr=1e-3)
-        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 4), ev_sp)
-        # Compose: use reader to parse each episode before executor rollout
-        composed_rows = []
-        for e in eval_eps:
-            ext = reader.extract_graph_from_text([e["public_prompt"]])
-            ex = ext[0] if ext else {}
-            valid = bool(ex.get("valid") and ex.get("query"))
-            # Invalid learned perception must never receive the private graph or query.
-            lr_rows = ex.get("rows", []) if valid else []
-            lq = ex.get("query") if valid else "A0"
-            ee = dict(e, live_rows=lr_rows, query=lq, parse_failed=not valid)
-            composed_rows.append(ee)
-        prim = y7_eval.evaluate_executor(model, composed_rows, variant="normal", max_steps=12, device=device, batch_size=16)
-        prim["reader_valid_rate"] = sum(1 for e in eval_eps if (reader.extract_graph_from_text([e["public_prompt"]])[0].get("valid"))) / max(1, len(eval_eps))
-        return {"status": "COMPLETE", "training": tr, "primary": prim, "qualified": prim["family_rate"] >= 0.90}
+        from experiments.avendi_y7 import unified
+        from dataclasses import replace
+        sp="dev" if split=="dev" else "confirm"
+        panels=unified.build_panels(seed,n(canary,64),sp)
+        if arm in ("mono_s3","mono_s20"):
+            prof="S20" if arm=="mono_s20" else "S3"
+            spec=replace(get_y4_byte_spec(prof,cpu_canary=canary),context_length=512)
+            model=AvendiY4ByteModel(spec,seed=seed,use_aux=False).to(device)
+            base=y7_tasks.build_executor_episodes(seed,n(canary,72),"train")
+            train=unified.training_items(base+[unified.with_demo(e,seed) for e in base])
+            batches=_batches(len(train),updates,seed+7,size=8)
+            tr=ctx.train(model,train,batches,unified.loss,lr=3e-4)
+            scores={name:unified.evaluate_mono(model,items) for name,items in panels.items()}
+            return {"status":"COMPLETE","training":tr,"panels":scores,"primary":scores["familiar"],
+                    "parameters":sum(x.numel() for x in model.parameters()),
+                    "comparison_scope":"same public protocol; training compute is not matched"}
+        executor=y7_models.AvendiY7Executor("categorical",width=32 if canary else 128,seed=seed,halt_mode="learned_evidence").to(device)
+        reader=y7_models.AvendiY7Reader(seed=seed,cpu_canary=canary,demo_mode=True).to(device)
+        policy=y7_models.AvendiY7VoIAgent(seed=seed,cpu_canary=canary).to(device)
+        parents={}
+        for jid,model in ((f"X3-memory-s{seed}",executor),(f"R1-demo-s{seed}",reader),(f"X4-voi-s{seed}",policy)):
+            parents[jid]=ctx.load_parent(jid,model)
+        scores={name:unified.compose(reader,executor,policy,items,device=device) for name,items in panels.items()}
+        return {"status":"COMPLETE","training":{"mode":"frozen_composition"},"parents":parents,
+                "panels":scores,"primary":scores["familiar"],
+                "parameters":sum(x.numel() for mod in (reader,executor,policy) for x in mod.parameters()),
+                "qualified":min(scores["familiar"]["family_rate"],scores["unseen_one"]["family_rate"])>0.90,
+                "comparison_scope":"same public protocol; component supervision and training compute differ"}
 
     # D1
     if stage == "D1":
@@ -623,6 +598,14 @@ def worker(args, jobs, source, protocol):
     design = read(Path(args.work_root) / "DESIGN.json")
     if job["id"] not in design["jobs"]:
         raise ValueError("job outside sealed design")
+    # Single-seed engineering smoke trims only the external seed dependencies.
+    registered=design["jobs"][job["id"]]
+    expected=dict(job)
+    if args.canary:
+        expected["depends"]=[d for d in job["depends"] if d in design["jobs"]]
+    if registered!=expected:
+        raise ValueError("worker job differs from registered design")
+    job=registered
     ctx = Context(args.work_root, job, args.split, args.device, args.canary, args.inputs, source)
     if design["protocol"] != protocol or design["source"] != source or design["canary"] != args.canary:
         raise ValueError("worker design mismatch")
@@ -711,10 +694,16 @@ def admission_reason(job, ctx):
         if parent.get("primary", {}).get("family_rate", 0.0) < 0.95:
             return "F_parent_unqualified"
     if stage == "U":
-        # Full paid-query, memory-turn parsing and independent fair baseline
-        # are not yet implemented. Fail closed rather than waste owner compute
-        # or report a privileged comparison as a success.
-        return "U_full_end_to_end_protocol_incomplete"
+        for dep in job["depends"]:
+            if dep.startswith("R1-template"):
+                continue
+            if not ctx.previous(dep).get("qualified",False):
+                return "U_prerequisite_gate_failed:"+dep
+        for seed in y7_plan.SEEDS:
+            demo=ctx.previous(f"R1-demo-s{seed}")
+            baseline=ctx.previous(f"R1-template-s{seed}")
+            if demo.get("unseen_format",{}).get("family_rate",0)-baseline.get("unseen_format",{}).get("family_rate",0)<0.10:
+                return "U_reader_compositional_gain_not_established"
     return None
 
 
@@ -922,9 +911,10 @@ def main(argv=None):
         return 0 if rep.get("match") else 1
     jobs = y7_plan.registry()
     if args.smoke:
-        args.canary = True
-        wanted = {"Y7-0-repro-s7", "Y7-0-donor-s7", "X1-crossed-s7", "X2-learned_evidence-s7", "X3-memory-s7", "X4-voi-s7", "R1-demo-s7", "F-ordinary-s7", "U-modular-s7", "D1-state_reset-s7", "D2-suffix_twins-s7", "H-byte_diag-s7"}
-        jobs = {k: v for k, v in jobs.items() if k in wanted}
+        args.canary=True
+        selected={j for j,x in jobs.items() if x["seed"]==7}
+        jobs={j:dict(x,depends=[d for d in x["depends"] if d in selected])
+              for j,x in jobs.items() if j in selected}
     if args.inventory:
         print(dump_json_safe(y7_plan.registry_manifest(jobs)))
         return 0
