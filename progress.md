@@ -475,3 +475,6 @@ With halt/VoI bypassed, cat_halt/cont_halt/dense_halt scored 0.000-0.136 on conf
 
 ## 2026-11-29 | Codex | AN-RA Y7 Gemini orchestration
 Specified crossed traversal exposure, independent stopping, grammar adaptation, retention forks and gated integration. Added frozen intermediate-state rescue and wrong-donor controls. Implementation and GPU evidence pending.
+
+## 2026-11-29 | Codex | Expand Y7 owner campaign
+Replaced the short runtime target with resumable five-to-seven-hour session planning, added executable coverage requirements and a paired graph-suffix diagnostic. GPU execution remains pending.
