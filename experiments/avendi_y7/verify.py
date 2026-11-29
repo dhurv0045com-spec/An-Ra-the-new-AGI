@@ -47,12 +47,12 @@ def rescore_y7_evidence(root, strict=False):
                     if r.get("transition_only"):
                         ok = r["expected_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"]
                     elif r["expected_op"] == "QUERY":
-                        ok = r["queried"] and r["expected_answer"] == r["predicted_answer"]
+                        ok = r["queried"] and r["predicted_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"]
                     elif r["expected_op"] == "ANSWER":
-                        ok = r["predicted_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"] and not r["queried"]
+                        ok = r["predicted_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"] and not r.get("request_attempted",r["queried"])
                     else:
-                        ok = r["predicted_op"] == "ABSTAIN" and not r["queried"]
-                    ok = bool(ok and not r.get("parse_failed", False))
+                        ok = r["predicted_op"] == "ABSTAIN" and not r.get("request_attempted",r["queried"])
+                    ok = bool(ok and not r.get("parse_failed", False) and not r.get("cap_exhausted",False))
                     claimed = r.get("correct")
                 elif {"prediction","expected","eos"} <= set(r):
                     ok = bool(r["eos"] and r["prediction"] == r["expected"])

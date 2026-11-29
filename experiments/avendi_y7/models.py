@@ -149,6 +149,7 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
         depth_hint: Sequence[int] | None = None,
         state_overrides: Mapping[tuple[int, int], str] | None = None,
         collect_trajectory: bool = True,
+        terminal_nodes: Sequence[Sequence[str]] | None = None,
     ) -> dict[str, Any]:
         # Never mutate the trained head's input layout for an evaluation override.
         disable_halt = halt_mode == "never" or depth_hint is not None
@@ -185,6 +186,11 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
         edge_m = torch.cat([live_m, mem_use["valid"]], dim=1)
 
         q_idx = torch.tensor([ENT_TO_IDX.get(q, 0) for q in queries], device=dev, dtype=torch.long)
+        terminal_mask = torch.zeros((bsz, self.vocab_size), device=dev, dtype=torch.bool)
+        for bi, nodes in enumerate(terminal_nodes or [[] for _ in queries]):
+            for ent in nodes:
+                if ent in ENT_TO_IDX:
+                    terminal_mask[bi, ENT_TO_IDX[ent]] = True
         cur = F.one_hot(q_idx, num_classes=self.vocab_size).float() if self.arch == "categorical" else self.emb(q_idx)
 
         finished = torch.zeros(bsz, device=dev, dtype=torch.bool)
@@ -197,6 +203,9 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
         min_match_hist = torch.full((bsz,), 20.0, device=dev, dtype=torch.float32)
         stalled_match = torch.zeros(bsz, device=dev, dtype=torch.float32)
         queried = [False] * bsz
+        request_attempted = [False] * bsz
+        query_nodes = [None] * bsz
+        halt_at = torch.full((bsz,), -1, device=dev, dtype=torch.long)
         edge_k_cur, edge_v_cur, edge_m_cur = edge_k.clone(), edge_v.clone(), edge_m.clone()
         overrides = state_overrides or {}
         dh = torch.tensor([int(x) for x in depth_hint], device=dev, dtype=torch.long) if depth_hint is not None else None
@@ -232,7 +241,8 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                 has_edge = (key_hits & edge_m_cur).any(dim=1)
             else:
                 has_edge = max_match > -5.0
-            mem_valid_frac = mem_use["valid"].float().mean(dim=-1)
+            # Keep occupancy neutral so it cannot become a condition shortcut.
+            mem_valid_frac = torch.zeros_like(max_match)
             hf = self._halt_features(max_match, cur, has_edge, mem_valid_frac, st, max_steps)
             if self.halt_head is not None:
                 halt_lg = self.halt_head(hf)
@@ -249,27 +259,28 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
             )
             is_dead_end = (learned_halt | rule_halt) & (~finished)
 
-            op_feat = torch.stack(
-                [
-                    min_match_hist,
-                    torch.tensor(costs, device=dev, dtype=torch.float32),
-                    torch.tensor([float(x) for x in (tool_avail if isinstance(tool_avail, (list, tuple)) else [tool_avail] * bsz)], device=dev, dtype=torch.float32),
-                    torch.tensor([float(bool(x)) for x in (tool_avail if isinstance(tool_avail, (list, tuple)) else [False] * bsz)], device=dev, dtype=torch.float32),
-                    has_edge.float(),
-                ],
-                dim=-1,
-            )
-            # tool_present derived from cost? use costs length
+            current_idx = self._to_logits(cur).argmax(-1)
+            certified = terminal_mask.gather(1, current_idx[:, None]).squeeze(1)
+            tool_remaining = torch.tensor([float(bool(x) and not request_attempted[i]) for i, x in enumerate(tool_avail)],
+                                          device=dev, dtype=torch.float32)
+            op_feat = torch.stack([max_match, torch.tensor(costs, device=dev, dtype=torch.float32),
+                                   tool_remaining, certified.float(), has_edge.float()], dim=-1)
             op_lg = self.decision_head(op_feat)
+            if self.halt_mode == "engineered":
+                rule_op = torch.where(certified, torch.zeros_like(current_idx),
+                                      torch.where(tool_remaining.bool(), torch.ones_like(current_idx),
+                                                  torch.full_like(current_idx,2)))
+                op_lg = F.one_hot(rule_op,3).float()
             if allow_tool_exec and hidden_bridges is not None:
                 for bi in range(bsz):
                     if (
                         is_dead_end[bi].item()
-                        and not queried[bi]
-                        and bool(tool_avail[bi] if isinstance(tool_avail, (list, tuple)) else tool_avail)
+                        and not request_attempted[bi]
                         and int(op_lg[bi].argmax(-1).item()) == 1
                     ):
-                        hb = hidden_bridges[bi]
+                        request_attempted[bi] = True
+                        query_nodes[bi] = IDX_TO_ENT[int(current_idx[bi].item())]
+                        hb = hidden_bridges[bi] if bool(tool_avail[bi]) else None
                         # A request is addressed to the current entity; it cannot
                         # reveal an unrelated private bridge at a premature stop.
                         if hb is not None and IDX_TO_ENT[int(self._to_logits(cur[bi:bi+1]).argmax(-1).item())] == hb["node"]:
@@ -296,29 +307,30 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                 final_state = torch.where(depth_halt.unsqueeze(-1), nxt, final_state)
             min_match_hist = torch.where(keep_mask | is_dead_end, torch.minimum(min_match_hist, max_match), min_match_hist)
             stalled_match = torch.where(is_dead_end & (stalled_match == 0), max_match, stalled_match)
+            halt_at = torch.where(is_dead_end, torch.full_like(halt_at, st), halt_at)
             finished = finished | is_dead_end
-            # op decision at halt
-            op_at_halt = is_dead_end & (~finished | finished)
             final_op = torch.where(is_dead_end, op_lg.argmax(-1), final_op)
             cur = torch.where(finished.unsqueeze(-1), cur, nxt)
             if bool(finished.all().item()):
                 break
 
-        cost_t = torch.tensor(costs, device=dev, dtype=torch.float32)
-        tool_t = torch.tensor([float(x) for x in (tool_avail if isinstance(tool_avail, (list, tuple)) else [tool_avail] * bsz)], device=dev, dtype=torch.float32)
-        op_feat_final = torch.stack([min_match_hist, cost_t, tool_t, tool_t, (min_match_hist > -5).float()], dim=-1)
-        # Keep decision_head input size 5; above matches.
-        if not bool(finished.any().item()):
-            final_op = self.decision_head(op_feat_final).argmax(-1)
-        # Recompute op logits properly with 5 features (min_match, cost, tool_present, tool, has_edge)
-        # tool_present proxy = 1 if cost prefix exists; use tool_t as present flag too
-        final_op_logits = self.decision_head(op_feat_final)
+        # Score the action at the actual halt. A cap is an execution failure,
+        # not a successful abstention. Fixed-depth controls only score traversal.
+        if dh is not None or halt_mode == "never":
+            final_op = torch.zeros_like(final_op)
+        else:
+            final_op = torch.where(finished, final_op, torch.full_like(final_op, 2))
+        final_op_logits = F.one_hot(final_op, num_classes=3).float()
         return {
             "final_logits": self._to_logits(final_state),
             "halt_logits": halt_probs_steps,
             "op_logits": final_op_logits,
             "min_match": min_match_hist,
             "queried": queried,
+            "request_attempted": request_attempted,
+            "query_nodes": query_nodes,
+            "halt_at": halt_at,
+            "cap_exhausted": (~finished) if not disable_halt else torch.zeros_like(finished),
             "step_logits": step_logits_hist,
             "trajectory": trajectory,
             "native_states": native_states,
@@ -398,6 +410,13 @@ class AvendiY7VoIAgent(nn.Module):
 class AvendiY7Reader(AvendiY6SyntaxReader):
     def __init__(self, *, seed: int = 7, cpu_canary: bool = True, demo_mode: bool = False) -> None:
         super().__init__(seed=seed, cpu_canary=cpu_canary)
+        # CPU canaries keep tiny weights but exercise the same context budget
+        # as the production reader, rather than truncating demonstrations.
+        if cpu_canary:
+            from dataclasses import replace
+            self.spec = replace(self.spec, context_length=512)
+            self.base = AvendiY4ByteModel(self.spec, seed=seed, use_aux=True)
+            self.core = self.base.core
         self.demo_mode = bool(demo_mode)
         self.adapter = None
 
@@ -579,51 +598,69 @@ def transition_loss_y7(model, batch):
     return F.cross_entropy(end, torch.tensor(targets, device=dev)) + F.cross_entropy(one, torch.tensor(one_targets, device=dev))
 
 
-def executor_loss_y7(model, batch, *, sham: bool = False, halt_mode: str | None = None, freeze_transitions: bool = False) -> torch.Tensor:
+def halt_loss_y7(model, batch):
+    """Supervise the halt/decision heads on reachable public states, not on
+    arbitrary predicted states mislabeled by the nominal target depth."""
+    from experiments.avendi_y7.tasks import walk_functional_graph
     dev = next(model.parameters()).device
-    mem = model.memory.blank_state(len(batch), dev)
-    mem = model.memory.write_facts(mem, [b.get("t1_rows", ()) for b in batch])
-    t2 = [b.get("t2_rows", ()) for b in batch]
-    if sham:
-        t2 = [list(reversed(x)) for x in t2]
-    mem = model.memory.write_facts(mem, t2)
-    mem = model.memory.forget_keys(mem, [b.get("forget_keys", ()) or b.get("t2_forget", ()) for b in batch])
-    mem = model.memory.edit_facts(mem, [b.get("edit_rows", ()) for b in batch])
-
-    res = model.forward_rollout(
-        [b["live_rows"] for b in batch],
-        [b["query"] for b in batch],
-        mem,
-        [b.get("cost", 0.0) for b in batch],
-        [bool(b.get("tool_available", False)) for b in batch],
-        max_steps=max(4, max(int(b.get("depth", 1)) + 2 for b in batch)),
-        hidden_bridges=[b.get("hidden_bridge") or (b.get("hidden") or {}).get("hidden_bridge") for b in batch],
-        allow_tool_exec=True,
-        halt_mode=halt_mode,
-    )
-    tgt_idx = torch.tensor([ENT_TO_IDX.get(b.get("expected_answer") if b.get("expected_answer") is not None else b.get("gold", "A0"), 0) for b in batch], device=dev, dtype=torch.long)
-    if sham:
-        tgt_idx = torch.tensor([ENT_TO_IDX.get(b.get("rival", "A0"), 0) for b in batch], device=dev, dtype=torch.long)
-
-    ans_mask = torch.tensor([b.get("expected_op") == "ANSWER" for b in batch], device=dev, dtype=torch.bool)
-    loss = torch.tensor(0.0, device=dev, dtype=torch.float32)
-    if (not freeze_transitions) and ans_mask.any():
-        loss = loss + F.cross_entropy(res["final_logits"][ans_mask], tgt_idx[ans_mask])
-
-    # Transition supervision along the live reachable path.
-    op_map = {"ANSWER": 0, "QUERY": 1, "ABSTAIN": 2}
-    voi_tgt = torch.tensor([op_map[b.get("expected_op", "ANSWER") if not sham else "ANSWER"] for b in batch], device=dev, dtype=torch.long)
-    loss = loss + 0.5 * F.cross_entropy(res["op_logits"], voi_tgt)
-
-    # Halt supervision: halt at terminal step.
-    for st, hl in enumerate(res["halt_logits"]):
-        at_term = torch.tensor(
-            [1 if st >= int(b.get("depth", 1)) else 0 for b in batch],
-            device=dev,
-            dtype=torch.long,
-        )
-        loss = loss + 0.1 * F.cross_entropy(hl, at_term) / max(1, len(res["halt_logits"]))
+    examples = []
+    for item in batch:
+        graphs = [(_visible_graph(item), bool(item.get("tool_available")))]
+        bridge = item.get("hidden_bridge")
+        if item.get("tool_available") and bridge:
+            # Simulated teacher observation following a paid query.
+            post = dict(_visible_graph(item))
+            post[bridge["node"]] = bridge["target"]
+            graphs.append((list(post.items()),False))
+        for rows, tool in graphs:
+            path = walk_functional_graph(rows,item["query"])["path"]
+            outgoing = dict(rows)
+            terminals = set(item.get("terminal_nodes", ()))
+            for step,entity in enumerate(path):
+                has = entity in outgoing
+                op = 0 if entity in terminals else (1 if tool else 2)
+                examples.append((rows,entity,step,has,op,float(item.get("cost",0)),tool,entity in terminals))
+    width = max(1,max(len(x[0]) for x in examples))
+    n=len(examples)
+    keys=torch.zeros((n,width,model.vocab_size),device=dev)
+    vals=torch.zeros_like(keys)
+    valid=torch.zeros((n,width),dtype=torch.bool,device=dev)
+    for i,(rows,*_) in enumerate(examples):
+        for j,(k,v) in enumerate(rows):
+            keys[i,j,ENT_TO_IDX[k]]=1
+            vals[i,j,ENT_TO_IDX[v]]=1
+            valid[i,j]=True
+    q=torch.tensor([ENT_TO_IDX[x[1]] for x in examples],device=dev)
+    cur=F.one_hot(q,model.vocab_size).float()
+    _,score,_=model._step(cur,keys,vals,valid)
+    has=torch.tensor([x[3] for x in examples],device=dev,dtype=torch.bool)
+    norm=cur.norm(dim=-1)
+    if model.halt_mode=="original":
+        features=torch.stack([score,norm,torch.tensor([x[2]/13.0 for x in examples],device=dev)],dim=-1)
+    elif model.halt_mode=="no_step_frac":
+        features=torch.stack([score,norm],dim=-1)
+    else:
+        features=torch.stack([score,has.float(),norm,torch.zeros_like(score)],dim=-1)
+    loss=score.sum()*0
+    if model.halt_head is not None:
+        loss=loss+F.cross_entropy(model.halt_head(features),(~has).long())
+    no_edge=~has
+    if no_edge.any():
+        cost=torch.tensor([x[5] for x in examples],device=dev)
+        tool=torch.tensor([float(x[6]) for x in examples],device=dev)
+        terminal=torch.tensor([float(x[7]) for x in examples],device=dev)
+        feats=torch.stack([score,cost,tool,terminal,has.float()],dim=-1)
+        targets=torch.tensor([x[4] for x in examples],device=dev)
+        loss=loss+F.cross_entropy(model.decision_head(feats[no_edge]),targets[no_edge])
     return loss
+
+
+def executor_loss_y7(model,batch,*,sham=False,halt_mode=None,freeze_transitions=False):
+    if sham:
+        raise ValueError("Y7 sham supervision is not registered")
+    if halt_mode not in (None,model.halt_mode):
+        raise ValueError("training halt mode differs from constructed architecture")
+    return halt_loss_y7(model,batch) if freeze_transitions else transition_loss_y7(model,batch)+halt_loss_y7(model,batch)
 
 
 def _char_spans_to_token_targets(item, tok_len, *, sham=False):

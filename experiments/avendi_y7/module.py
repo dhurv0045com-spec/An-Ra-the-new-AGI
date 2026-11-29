@@ -275,7 +275,7 @@ def run_job(job, ctx):
         if arm == "y6_aliased":
             train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 72), "train", schedule_mode="diagonal")
         else:
-            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 72), "train")
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 72), "train", schedule_mode="crossed_matched")
         batches = _batches(len(train_eps), updates, seed + 1, size=16)
         tr = ctx.train(model, train_eps, batches, y7_models.transition_loss_y7, lr=1e-3)
         ev_sp = "dev" if split == "dev" else "confirm"
@@ -302,9 +302,10 @@ def run_job(job, ctx):
             batches = _batches(len(train_eps), updates, seed + 2, size=16)
             tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b, halt_mode=arm, freeze_transitions=True), lr=1e-3)
         ev_sp = "dev" if split == "dev" else "confirm"
-        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), ev_sp)
-        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=12, device=device, batch_size=16)
-        return {"status": "COMPLETE", "training": tr, "primary": prim, "qualified": prim["family_rate"] >= 0.90}
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 320), ev_sp)
+        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=13, device=device, batch_size=16)
+        return {"status": "COMPLETE", "training": tr, "primary": prim,
+                "qualified": prim["family_rate"] > 0.90 and prim["premature_stop_rate"] < 0.05 and prim["false_abstention_rate"] < 0.05}
 
     # X3
     if stage == "X3":
@@ -316,11 +317,20 @@ def run_job(job, ctx):
         batches = _batches(len(train_eps), updates, seed + 3, size=16)
         tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b), lr=1e-3)
         ev_sp = "dev" if split == "dev" else "confirm"
-        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), ev_sp)
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 320), ev_sp)
         variants = {}
         for v in ("normal", "erase_relevant", "erase_irrelevant", "oracle_memory"):
-            variants[v] = y7_eval.evaluate_executor(model, eval_eps, variant=v, max_steps=12, device=device, batch_size=16)
-        return {"status": "COMPLETE", "training": tr, "variants": variants, "qualified": variants["normal"]["family_rate"] >= 0.90}
+            variants[v] = y7_eval.evaluate_executor(model, eval_eps, variant=v, max_steps=13, device=device, batch_size=16)
+        def memory_rate(panel, edit_only=False):
+            fam = {}
+            for row in panel["rows"]:
+                if row["condition"] == "remembered" and row["expected_op"] == "ANSWER" and (not edit_only or row["memory_op"] == "edit"):
+                    fam.setdefault(row["family_id"], []).append(row["correct"])
+            return sum(all(x) for x in fam.values()) / max(1,len(fam))
+        rates = {k:memory_rate(val) for k,val in variants.items()}
+        qualified = (rates["normal"] > 0.90 and rates["normal"]-rates["erase_relevant"] >= 0.30
+                     and rates["normal"]-rates["erase_irrelevant"] <= 0.05 and memory_rate(variants["normal"], True) > 0.90)
+        return {"status": "COMPLETE", "training": tr, "variants": variants, "memory_rates":rates, "qualified": qualified}
 
     # X4
     if stage == "X4":

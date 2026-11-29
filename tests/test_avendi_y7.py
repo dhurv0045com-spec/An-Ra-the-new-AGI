@@ -139,3 +139,36 @@ def test_donor_loader_rejects_unregistered_and_wrong_digest(tmp_path):
     (tmp_path/"AVENDI_Y4_FULL.zip").write_bytes(b"not the registered archive")
     with pytest.raises(ValueError,match="hash mismatch"):
         checked_archive([tmp_path],"AVENDI_Y4_FULL.zip")
+
+
+def test_terminal_certificate_does_not_certify_hidden_key():
+    items = tasks.build_executor_episodes(7,72,"train")
+    missing = [e for e in items if e["condition"]=="missing_obtainable"]
+    assert missing
+    for e in missing:
+        parsed=tasks.parse_public_prompt(e["public_prompt"])
+        assert e["hidden_bridge"]["node"] not in parsed["terminal_nodes"]
+        assert e["gold"] in parsed["terminal_nodes"]
+        assert tasks.solve_public_episode(e)["answer"] == e["gold"]
+
+
+def test_halt_loss_has_trainable_head_gradients():
+    import torch
+    model=models.AvendiY7Executor("categorical",width=32)
+    model.freeze_transitions()
+    loss=models.halt_loss_y7(model,tasks.build_executor_episodes(7,3,"train"))
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert model.halt_head.weight.grad is not None
+    assert model.decision_head[0].weight.grad is not None
+    assert model.q_proj.weight.grad is None
+
+
+def test_matched_exposure_marginals():
+    from collections import Counter
+    a=tasks.build_executor_episodes(7,72,"train",schedule_mode="diagonal")
+    b=tasks.build_executor_episodes(7,72,"train",schedule_mode="crossed_matched")
+    assert Counter(x["depth"] for x in a)==Counter(x["depth"] for x in b)
+    assert Counter(x["condition"] for x in a)==Counter(x["condition"] for x in b)
+    assert len(set((x["depth"],x["condition"]) for x in a))==3
+    assert len(set((x["depth"],x["condition"]) for x in b))==9

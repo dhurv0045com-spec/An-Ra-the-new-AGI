@@ -68,26 +68,30 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
                 hidden_bridges=[b.get("hidden_bridge") or (b.get("hidden") or {}).get("hidden_bridge") for b in chunk],
                 allow_tool_exec=not transition_only,
                 depth_hint=[b["depth"] for b in chunk] if depth_hint else None,
+                terminal_nodes=[b.get("terminal_nodes", ()) for b in chunk],
             )
         for bi, b in enumerate(chunk):
             pred_idx = int(res["final_logits"][bi].argmax(-1).item())
             pred_ent = IDX_TO_ENT[pred_idx]
-            pred_op = int(res["op_logits"][bi].argmax(-1).item()) if "op_logits" in res else 0
+            pred_op = int(res["final_op"][bi].item())
             op_name = ["ANSWER", "QUERY", "ABSTAIN"][pred_op]
             exp_op = b.get("expected_op", "ANSWER")
             exp_ans = b.get("expected_answer")
             queried = bool(res["queried"][bi])
+            attempted = bool(res["request_attempted"][bi])
+            cap = bool(res["cap_exhausted"][bi].item())
+            halted = int(res["halt_at"][bi].item())
             # Score acquisition and downstream correctness together; a query label
             # alone is not a correct terminal result.
             if transition_only:
                 ok = exp_op == "ANSWER" and pred_ent == exp_ans
             elif exp_op == "QUERY":
-                ok = queried and pred_ent == exp_ans
+                ok = queried and op_name == "ANSWER" and pred_ent == exp_ans
             elif exp_op == "ANSWER":
-                ok = op_name == "ANSWER" and pred_ent == exp_ans and not queried
+                ok = op_name == "ANSWER" and pred_ent == exp_ans and not attempted
             else:
-                ok = op_name == "ABSTAIN" and not queried
-            ok = bool(ok and not b.get("parse_failed", False))
+                ok = op_name == "ABSTAIN" and not attempted
+            ok = bool(ok and not cap and not b.get("parse_failed", False))
             family_ok[str(b["family_id"])].append(ok)
             per_depth[int(b["depth"])][1] += 1
             if ok:
@@ -117,6 +121,10 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
                     "correct": bool(ok),
                     "parse_failed": bool(b.get("parse_failed", False)),
                     "transition_only": bool(transition_only),
+                    "request_attempted": attempted,
+                    "query_node": res["query_nodes"][bi],
+                    "cap_exhausted": cap,
+                    "halt_at": halted,
                     "queried": bool(res["queried"][bi]) if isinstance(res["queried"], list) else bool(res["queried"][bi].item()),
                     "min_match": float(res["min_match"][bi].item()),
                 }
@@ -133,6 +141,8 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
         "per_depth": {str(k): {"correct": v[0], "total": v[1]} for k, v in sorted(per_depth.items())},
         "first_wrong_histogram": dict(sorted(first_wrong.items())),
         "depth_families": depth_families,
+        "premature_stop_rate": sum(r["halt_at"] >= 0 and r["halt_at"] < r["depth"] for r in out_rows if r["condition"]=="complete") / max(1,sum(r["condition"]=="complete" for r in out_rows)),
+        "false_abstention_rate": sum(r["predicted_op"]=="ABSTAIN" for r in out_rows if r["expected_op"]=="ANSWER") / max(1,sum(r["expected_op"]=="ANSWER" for r in out_rows)),
         "rows": out_rows,
         "n_families": len(family_ok),
         "n_cases": len(out_rows),

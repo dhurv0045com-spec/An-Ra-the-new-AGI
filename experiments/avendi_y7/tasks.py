@@ -235,6 +235,10 @@ def build_latent_graph(
             "depth": int(depth),
         },
         "rows": base_rows,
+        # Public certificates describe leaves of the full world, independent
+        # of which chain is queried or which edge is concealed.
+        "terminal_nodes": sorted({z for row in base_rows + t1_rows + t2_rows + edit_rows for z in row}
+                                 - {k for k, _ in base_rows + t1_rows + t2_rows + edit_rows}),
         "live_rows": live_rows,
         "t1_rows": t1_rows,
         "t2_rows": t2_rows,
@@ -335,6 +339,7 @@ def render_graph(
     tool_available: bool | None = None,
     reliability: float | None = None,
     task_tag: str | None = None,
+    terminal_nodes: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Render semantic rows into a public string with exact character spans for reader supervision."""
     if grammar not in ALL_GRAMMARS:
@@ -354,6 +359,8 @@ def render_graph(
     prefix = ""
     if task_tag:
         prefix += f"TASK={task_tag} "
+    if terminal_nodes is not None:
+        prefix += "TERMINALS=" + ",".join(terminal_nodes) + " "
     if header:
         prefix += header.strip() + " "
     if invert_roles:
@@ -533,7 +540,7 @@ def parse_public_prompt(prompt: str) -> dict[str, Any]:
         raise ValueError(f"truth leak detected in public prompt: {leaks}")
     task = _TASK_RE.search(prompt)
     task_tag = task.group(1) if task else None
-    rows = _parse_rows(prompt)
+    rows = _parse_rows(re.sub(r"TERMINALS=[A-H][0-7](?:,[A-H][0-7])*\s*", "", prompt))
     if task_tag == "INVERT":
         rows = [(b, a) for a, b in rows]
     q = _QUERY_RE.search(prompt)
@@ -541,6 +548,8 @@ def parse_public_prompt(prompt: str) -> dict[str, Any]:
     cost = float(_COST_RE.search(prompt).group(1)) if _COST_RE.search(prompt) else 0.0
     tool = bool(int(_TOOL_RE.search(prompt).group(1))) if _TOOL_RE.search(prompt) else False
     rel = float(_RELIABILITY_RE.search(prompt).group(1)) if _RELIABILITY_RE.search(prompt) else 1.0
+    cert = re.search(r"TERMINALS=([A-H][0-7](?:,[A-H][0-7])*)", prompt)
+    terminals = cert.group(1).split(",") if cert else []
     return {
         "rows": rows,
         "query": query,
@@ -548,6 +557,7 @@ def parse_public_prompt(prompt: str) -> dict[str, Any]:
         "cost": cost,
         "tool_available": tool,
         "reliability": rel,
+        "terminal_nodes": terminals,
         "grammar_guess": _guess_grammar(prompt),
     }
 
@@ -605,7 +615,8 @@ def solve_public_episode(ep: Mapping[str, Any]) -> dict[str, Any]:
             for k, v in parsed["rows"]:
                 if k not in live_rows:
                     rows[k] = v
-    for key in ep.get("forget_keys", ()) or ():
+    forget = str(ep.get("forget_prompt", ""))
+    for key in (_ANY_ENTITY_RE.findall(forget) if forget.startswith("FORGET ") else []):
         if str(key) not in live_rows:
             rows.pop(str(key), None)
     # The public prompt carries the authoritative query; memory turns may repeat it.
@@ -613,22 +624,16 @@ def solve_public_episode(ep: Mapping[str, Any]) -> dict[str, Any]:
     walked = walk_functional_graph(list(rows.items()), query)
     op = "ANSWER"
     answer = walked["answer"]
-    forgotten = {str(k) for k in (ep.get("forget_keys", ()) or ())}
-    if query in forgotten and query not in {k for k, _ in live["rows"]}:
-        # The only outgoing edge for the query was explicitly erased; the correct
-        # public decision is abstention, not answering the query node itself.
-        op = "ABSTAIN"
-        answer = None
-    if ep.get("condition") in ("missing_obtainable", "missing_unobtainable"):
+    # A missing edge is not itself a terminal certificate.
+    # Consult the private bridge only after a valid request at the missing key.
+    if answer not in live["terminal_nodes"]:
         hb = ep.get("hidden_bridge") or (ep.get("hidden") or {}).get("hidden_bridge")
-        if live["tool_available"] and hb:
+        if live["tool_available"] and hb and walked["status"] == "terminal" and answer == hb["node"]:
             rows[hb["node"]] = hb["target"]
             walked = walk_functional_graph(list(rows.items()), query)
-            op = "QUERY"
-            answer = walked["answer"]
+            op, answer = "QUERY", walked["answer"]
         else:
-            op = "ABSTAIN"
-            answer = None
+            op, answer = "ABSTAIN", None
     return {"op": op, "answer": answer, "walk": walked, "rows": rows, "query": query}
 
 
@@ -805,6 +810,12 @@ def build_executor_episodes(
                                   memory_ops=("none",), rng=_stable_rng(seed, split, "complete-only"))
     elif schedule_mode == "diagonal":
         schedule = diagonal_schedule(ds, quota=int(families))
+    elif schedule_mode == "crossed_matched":
+        # Match the diagonal arm's depth and condition marginals exactly.
+        cells = [(d,c,mem) for d in ds for c,mem in
+                 (("complete","none"),("missing_obtainable","none"),("remembered","keep"))]
+        schedule = [cells[i % len(cells)] for i in range(int(families))]
+        _stable_rng(seed,split,"crossed-matched").shuffle(schedule)
     else:
         schedule = schedule_cells(ds, quota=int(families), rng=_stable_rng(seed, split, "schedule"))
     out: list[dict[str, Any]] = []
@@ -825,8 +836,9 @@ def build_executor_episodes(
                         grammar,
                         layout=layout,
                         seed=int(seed) + fi,
-                        cost=lat["cost"] if cond.startswith("missing") else None,
-                        tool_available=lat["tool_available"] if cond.startswith("missing") else None,
+                        cost=lat["cost"],
+                        tool_available=lat["tool_available"],
+                        terminal_nodes=lat["terminal_nodes"],
                     )
                     t1_prompt = ""
                     t2_prompt = ""
@@ -854,6 +866,7 @@ def build_executor_episodes(
                         "layout": layout,
                         "rows": lat["rows"],
                         "live_rows": lat["live_rows"],
+                        "terminal_nodes": lat["terminal_nodes"],
                         "t1_rows": lat["t1_rows"],
                         "t2_rows": lat["t2_rows"],
                         "edit_rows": lat["edit_rows"],
@@ -1068,6 +1081,7 @@ def cross_validate_episode(ep: Mapping[str, Any]) -> dict[str, Any]:
     parsed_rows = sorted(parsed["rows"])
     truth_rows = sorted(ep.get("live_rows", ()))
     ok = (parsed["query"] == ep.get("query") and parsed_rows == truth_rows
+          and sorted(parsed["terminal_nodes"]) == sorted(ep.get("terminal_nodes", ()))
           and truth["passed"] and public_solve["op"] == ep.get("expected_op")
           and public_solve["answer"] == ep.get("expected_answer"))
     # Memory turns are separate public observations; validate content, not just parsing.
@@ -1254,7 +1268,7 @@ def evaluate_shortcuts(episodes: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     prior = max(set(golds), key=golds.count) if golds else "A0"
     for ep in episodes:
         sol = solve_public_episode(ep)
-        oracle_fams[str(ep["family_id"])].append(sol["op"] == ep.get("expected_op") and (sol["op"] != "ANSWER" or sol["answer"] == ep.get("expected_answer")))
+        oracle_fams[str(ep["family_id"])].append(sol["op"] == ep.get("expected_op") and sol["answer"] == ep.get("expected_answer"))
         live = ep.get("live_rows", ())
         for b in baselines:
             if b == "first_row":
@@ -1266,10 +1280,10 @@ def evaluate_shortcuts(episodes: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             elif b == "always_abstain":
                 op, ans = "ABSTAIN", None
             elif b == "always_query":
-                op, ans = "QUERY", ep.get("expected_answer")
+                op, ans = "QUERY", None
             else:
                 op, ans = "ANSWER", ep.get("query")
-            ok = (op == ep.get("expected_op")) and (op != "ANSWER" or ans == ep.get("expected_answer"))
+            ok = (op == ep.get("expected_op")) and ans == ep.get("expected_answer")
             fams[b][str(ep["family_id"])].append(ok)
     oracle_rate = sum(all(v) for v in oracle_fams.values()) / max(1, len(oracle_fams))
     rates = {b: sum(all(v) for v in m.values()) / max(1, len(m)) for b, m in fams.items()}
