@@ -459,3 +459,8 @@ Verified `60 passed` (`tests/test_avendi_y5_*.py`, `test_elendril_tree.py`, `tes
 
 ## 2026-11-27 | Codex | Y5 owner experiment audit
 Verified FULL archive membership, digests and checkpoint identities; reconstructed response metrics. Published observed-cohort results, missing Y4 prerequisite and reader panel alias.
+
+## 2026-11-29 | Antigravity | Avendi V8-Y6 Y5.5-closure and unified cognitive campaign
+Implemented `research/avendi/GEMINI_AVENDI_V8_Y6.md` and `experiments/avendi_y6` (60-job 3-seed DAG: `Y55-C` donor fix, `Y55-F` continual retention, optional `Y55-Bridge`, `Y6-R` procedural reader, `Y6-X` learned-halting/VoI/memory executor, `Y6-U` unified showdown vs `mono_s3`/`mono_s20`) with global `CONFIRM_LOCK.json` embargo and evidence-only rescorer.
+Verified `32 passed` (`tests/test_avendi_y6_*.py` + Level-7/Elendril suites), `--preflight` (`ok: true`, `0xB5` & FP16 AMP shields across 7 architectures), `--smoke` (`FINISHED_WITH_BLOCKS`, 15 rescored), `init->validate->run->verify-bundle->replay-bundle` (`REPLAY_VERIFIED`), clean `git archive`, and `LEVEL7_SHIELD_PASS`.
+Pinned single Kaggle 2×T4 notebook `notebooks/AVENDI_V8_Y6_T4X2.ipynb` (`SESSION_MINUTES=660`, `OWNER_AUTHORIZED=True`) to `76119f8d`. Live 2×T4 GPU execution awaits owner Kaggle Run All.
