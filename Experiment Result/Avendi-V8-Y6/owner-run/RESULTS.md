@@ -1,5 +1,7 @@
 # Avendi V8-Y6 (Y5.5 Closure & Unified Cognitive Architecture) · Owner GPU Run & Independent Audit
 
+> **ERRATUM (2026-11-29, CPU checkpoint replay, see [Section 6](#6-erratum-cpu-checkpoint-replay)).** The `Y6-X`/`Y6-U` task generator tied depth to condition: in training every `complete` episode has depth 1, every `missing_bridge` depth 2 and every `memory_multi_turn` depth 3. The executor never saw a multi-hop `complete` chain. The `G2_exec_cat_vs_dense_depth4to6` PASS and the depth `4..6` rates below mostly reflect `missing_bridge` decisions, not traversal, and statements below that the executors were "trained on depths 1..3" overstate their exposure. The Y6 architecture is therefore **untested**, not refuted, on long-horizon traversal.
+
 **Direct Answer on Completeness & Runtime.** **Yes — `AVENDI_Y6_FULL.zip` is a complete 100% FULL production run**, not a partial run or canary (`engineering_canary = false`, `60/60 dev`, `57/57 confirm`, `errors = []`, `pending = []`, `confirm_pending = []`, global `CONFIRM_LOCK.json` sealed). Total summed single-GPU execution time across all workers is **`3,727.79` GPU-seconds (`62.13` GPU-minutes)**. Executed concurrently across **2× NVIDIA T4 GPUs** (`~31.1` compute-minutes in ideal parallel utilization plus wave orchestration, checkpointing/pruning, and preflight checks), the observed **~46-minute wall-clock duration** matches the full 60-job schedule cleanly. Only the three optional diagnostic `Y55-Bridge` jobs (`s7, s19, s41`) returned `BLOCKED` (`0.0 s`) because `AVENDI_Y4_FULL.zip` and `AVENDI_Y5_FULL.zip` were not mounted under `/kaggle/input`; per protocol, optional diagnostics did not block confirmation.
 
 **Scientific Decision.** Five mechanism findings emerge on pre-registered confirmation (`seeds 7, 19, 41`, `SCORER_VERSION = avendi_y6_scorer_v1`):
@@ -149,3 +151,30 @@ Evaluated end-to-end from raw UTF-8 prompts rendered in **unseen** `G4_table_uns
 2. **Decouple `halt_head` from dead-end `ABSTAIN` (`Y6-X` over-abstention):** Separately calibrate normal step termination vs missing-edge detection using explicit match-score margin + normalized step survival features, and verify >85% on depth `2..6` `complete` chains *before* combining `missing_bridge` VoI and `memory_multi_turn`.
 3. **Continual Adaptation without a Binary Freeze (`Y55-F`):** Replace the hard global `radial_norm_cap` with parameter-selective consolidation (EWC/LoRA adapters or replay-mixed `INVERT_ROLES` training) so new-role adaptation does not require erasing `100%` of familiar syntax.
 4. **Mount Historical Y4/Y5 Inputs When Running `Y55-Bridge`:** Attach `AVENDI_Y4_FULL.zip` and `AVENDI_Y5_FULL.zip` as Kaggle dataset inputs if cross-generation frozen checkpoint replay is desired.
+## 6. Erratum: CPU checkpoint replay
+
+Read-only replay of the saved `Y6-X` / `Y6-U` checkpoints (CPU, no training, confirm split, seeds 7/19/41).
+
+**Depth-condition aliasing (counted from the generator, seed 7).** Train: `complete`→depth 1 only (256 cases), `missing_bridge`→depth 2, `memory_multi_turn`→depth 3. Dev and confirm: `complete`→depths 2 and 5 only; `missing_bridge`→3 and 6; `memory_multi_turn`→4 and 8. Depths 3, 4, 6 and 8 never occur under `complete`, so "depth 4..6" never measured traversal by itself.
+
+**Traversal with halt head, VoI head and abstention bypassed** (run exactly `depth` attention steps from the query):
+
+| Executor | Train `complete` (depth 1) case acc, s7 / s19 / s41 | Confirm `complete` family rate, s7 / s19 / s41 | Memory keep/overwrite, missing-bridge with bridge supplied |
+|---|---|---|---|
+| `cat_halt` | 1.000 / 0.969 / 0.625 | 0.000 / 0.136 / 0.091 | 0.000 on all seeds |
+| `cont_halt` | 1.000 / 1.000 / 0.930 | 0.000 / 0.000 / 0.000 | 0.000 on all seeds |
+| `dense_halt` | not measured | 0.000 on all seeds | 0.000 on all seeds |
+
+The executors learned the one-hop lookup and did not transfer it to two or more hops. Over-abstention was real but is not the main cause: bypassing it does not recover traversal.
+
+**`Y6-U` on familiar grammars (G0..G3), avendi6 arms only** (monolithic baselines were not replayed on CPU for seeds 19/41; `mono_s3` seed 7 familiar: family 0.208, accuracy 0.250):
+
+| Arm | Family rate s7 / s19 / s41 | Mean | Mean accuracy | `complete` family |
+|---|---|---:|---:|---:|
+| `avendi6_cat` | 0.167 / 0.021 / 0.000 | 0.063 | 0.200 | 0.000 |
+| `avendi6_cont` | 0.042 / 0.250 / 0.063 | 0.118 | 0.194 | 0.000 |
+| `avendi6_sham` | 0.000 / 0.000 / 0.000 | 0.000 | 0.014 | 0.000 |
+
+Familiar syntax does not rescue the unified agent, so the unseen-grammar front end was not its only bottleneck. `complete` is 0 on every arm, consistent with the executor finding.
+
+**Consequence for Y7.** Fix the generator first: cross depth with condition, train `complete` on depths 1..3 at minimum, and require the executor to pass a CPU multi-hop gate before any unified run. Reader unseen-format failure (`G4` tables) remains a separate, verified finding.

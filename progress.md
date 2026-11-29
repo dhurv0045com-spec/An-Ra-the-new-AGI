@@ -468,3 +468,7 @@ Pinned single Kaggle 2×T4 notebook `notebooks/AVENDI_V8_Y6_T4X2.ipynb` (`SESSIO
 ## 2026-11-29 | Antigravity | Avendi V8-Y6 owner GPU run audit
 Verified `AVENDI_Y6_FULL.zip` (`1,081,052,395` B, `1,219` members, commit `76119f8d`) is a complete `2×T4` FULL production run (`60/60 dev`, `57/57 confirm`, `3` optional `Y55-Bridge` diagnostics `BLOCKED`, `errors: []`, `3,727.79` GPU-seconds / ~46 min wall-clock) with `rescore_y6_evidence` passing `117/117`.
 Published [RESULTS.md](Experiment%20Result/Avendi-V8-Y6/owner-run/RESULTS.md), curated [METRICS.json](Experiment%20Result/Avendi-V8-Y6/owner-run/METRICS.json) (`1.64` MB), and [README.md](Experiment%20Result/README.md): `Y55-F` (`G4 PASS`, `+100 pp` retention / `0%` plasticity) and `Y6-X` (`G2 PASS`, `cat_halt > dense_halt` `+5.21 pp` on depths `4..6` in `3/3` seeds) passed while `G4`/`G5` unseen syntax bottlenecked `Y6-R` (`0/16`) and `Y6-U`.
+
+## 2026-11-29 | Antigravity | Y6 checkpoint replay erratum
+CPU replay of saved Y6-X/Y6-U checkpoints found the generator aliased depth with condition (train `complete` is depth 1 only), so Y6 multi-hop claims were confounded and depth 4..6 gains were mostly missing_bridge decisions.
+With halt/VoI bypassed, cat_halt/cont_halt/dense_halt scored 0.000-0.136 on confirm `complete`; avendi6_cat/cont familiar-grammar family rates were 0.063/0.118. Added an erratum to Y6 RESULTS.md. Y7 is pending.
