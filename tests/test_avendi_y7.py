@@ -37,3 +37,49 @@ def test_model_smoke():
 def test_cli_preflight():
     r = subprocess.run([sys.executable, "-m", "experiments.avendi_y7.module", "--preflight"], capture_output=True, text=True)
     assert r.returncode == 0
+
+
+def test_adapter_has_gradient_and_correct_width():
+    import torch
+    model = models.AvendiY7Reader(seed=7, cpu_canary=True)
+    model.enable_adapter()
+    x = torch.randn(2, 4, int(model.spec.width))
+    model.adapter(x).sum().backward()
+    assert model.adapter[2].weight.grad.abs().sum() > 0
+    assert model.adapter[0].in_features == int(model.spec.width)
+
+
+def test_halt_override_does_not_change_head():
+    import torch
+    model = models.AvendiY7Executor("categorical", width=32, seed=7)
+    state = model.memory.blank_state(1, torch.device("cpu"))
+    out = model.forward_rollout([[("A0", "A1"), ("A1", "A2")]], ["A0"], state, [0.0], [False], max_steps=2, halt_mode="never")
+    assert model.halt_mode == "learned_evidence"
+    assert len(out["trajectory"]) == 2
+    assert out["final_logits"].shape[0] == 1
+
+
+def test_demo_disjoint_and_wrong_meaning_changes():
+    items = tasks.build_reader_items(7, 2, "demo", "train")
+    for item in items:
+        assert item["demo_prompt"]
+        import re
+        target = set(re.findall(r"[A-H][0-7]", item["public_prompt"]))
+        demonstration = set(re.findall(r"[A-H][0-7]", item["demo_prompt"]))
+        assert not target & demonstration
+    valid = tasks.render_demonstration([("A0", "A1")], "A0", "G0_arrow", variant="valid")
+    wrong = tasks.render_demonstration([("A0", "A1")], "A0", "G0_arrow", variant="reversed")
+    assert valid["demo_prompt"].split("MEANING")[0] == wrong["demo_prompt"].split("MEANING")[0]
+    assert valid["demo_prompt"] != wrong["demo_prompt"]
+
+
+def test_memory_edit_is_batch_local():
+    import torch
+    from experiments.avendi_y7.evaluation import _mem_state
+    from experiments.avendi_y4.models import ENT_TO_IDX
+    model = models.AvendiY7Executor("categorical", width=32)
+    batch = [{"t1_rows": [("A0", "A1")], "edit_rows": [("A0", "A2")]},
+             {"t1_rows": [("B0", "B1")], "edit_rows": [("B0", "B2")]}]
+    mem = _mem_state(model, batch)
+    assert int(mem["vals"][0, 0].argmax()) == ENT_TO_IDX["A2"]
+    assert int(mem["vals"][1, 0].argmax()) == ENT_TO_IDX["B2"]

@@ -31,13 +31,16 @@ def _mem_state(model, batch, variant="normal"):
     t2 = [b.get("t2_rows", ()) for b in batch]
     mem = model.memory.write_facts(mem, t2)
     mem = model.memory.forget_keys(mem, [b.get("forget_keys", ()) for b in batch])
-    for b in batch:
-        if b.get("edit_rows"):
-            mem = model.memory.edit_facts(mem, [b.get("edit_rows", ())])
+    mem = model.memory.edit_facts(mem, [b.get("edit_rows", ()) for b in batch])
     if variant == "erase_relevant":
         mem = model.memory.erase_keys(mem, [[b.get("query", "")] for b in batch])
     elif variant == "erase_irrelevant":
-        mem = model.memory.erase_keys(mem, [["ZZ"] for _ in batch])
+        # Erase a real, unreachable stored key when one exists; never a fake entity.
+        keys = []
+        for b in batch:
+            reachable = set(b.get("latent", {}).get("trajectory", ()))
+            keys.append([k for k, _ in (*b.get("t1_rows", ()), *b.get("t2_rows", ()), *b.get("edit_rows", ())) if k not in reachable])
+        mem = model.memory.erase_keys(mem, keys)
     elif variant == "oracle_memory":
         mem = model.memory.write_facts(mem, [b.get("live_rows", ()) for b in batch])
     return mem
@@ -73,7 +76,16 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
             op_name = ["ANSWER", "QUERY", "ABSTAIN"][pred_op]
             exp_op = b.get("expected_op", "ANSWER")
             exp_ans = b.get("expected_answer")
-            ok = (op_name == exp_op) and (op_name != "ANSWER" or pred_ent == exp_ans)
+            queried = bool(res["queried"][bi])
+            # Score acquisition and downstream correctness together; a query label
+            # alone is not a correct terminal result.
+            if exp_op == "QUERY":
+                ok = queried and pred_ent == exp_ans
+            elif exp_op == "ANSWER":
+                ok = op_name == "ANSWER" and pred_ent == exp_ans and not queried
+            else:
+                ok = op_name == "ABSTAIN" and not queried
+            ok = bool(ok and not b.get("parse_failed", False))
             family_ok[str(b["family_id"])].append(ok)
             per_depth[int(b["depth"])][1] += 1
             if ok:
@@ -84,8 +96,8 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
             fw = None
             for st, t in enumerate(traj):
                 tt = t[bi] if torch.is_tensor(t) and t.dim() > 0 else t
-                if st + 1 < len(true_path) and int(tt.item()) != ENT_TO_IDX.get(true_path[st + 1], -1):
-                    fw = st + 1
+                if st < len(true_path) and int(tt.item()) != ENT_TO_IDX.get(true_path[st], -1):
+                    fw = st
                     break
             if fw is not None:
                 first_wrong[fw] += 1
@@ -101,6 +113,7 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
                     "expected_answer": exp_ans,
                     "predicted_answer": pred_ent,
                     "correct": bool(ok),
+                    "parse_failed": bool(b.get("parse_failed", False)),
                     "queried": bool(res["queried"][bi]) if isinstance(res["queried"], list) else bool(res["queried"][bi].item()),
                     "min_match": float(res["min_match"][bi].item()),
                 }
@@ -125,7 +138,7 @@ def evaluate_reader(model, items, *, demo=False, device="cpu", batch_size=16):
     for it in items:
         demo_prompt = it.get("demo_prompt", "") if demo else ""
         text = (demo_prompt + "\n" + it["public_prompt"]) if demo and demo_prompt else it["public_prompt"]
-        ext = model.extract_graph_from_text([text])
+        ext = model.extract_graph_from_text([text], demo_lengths=[len((demo_prompt + "\n").encode("utf-8")) if demo_prompt else 0])
         ex = ext[0] if ext else {"rows": [], "query": None, "valid": False}
         pred_rows = ex.get("rows", [])
         pred_q = ex.get("query")
@@ -133,7 +146,7 @@ def evaluate_reader(model, items, *, demo=False, device="cpu", batch_size=16):
         pred_set = set(tuple(x) for x in pred_rows)
         entity_ok = pred_set == truth_rows
         query_ok = pred_q == it.get("query")
-        graph_ok = entity_ok and query_ok
+        graph_ok = entity_ok and query_ok and bool(ex.get("valid", False))
         rows.append(
             {
                 "world_id": it["world_id"],
@@ -168,39 +181,45 @@ def evaluate_reader(model, items, *, demo=False, device="cpu", batch_size=16):
     }
 
 
+@torch.no_grad()
 def evaluate_voi(model, costs, reliabilities, *, device="cpu"):
-    model.eval()
-    dev = torch.device(device)
-    model.to(dev)
+    """Enumerate every hidden value and observation; score actual policy utility."""
+    from experiments.avendi_y7.tasks import observation_kernel
+    model.eval().to(device)
     rows = []
     for c in costs:
         for r in reliabilities:
-            e = voi_enumeration(c, r)
-            with torch.no_grad():
-                al, an = model(float(c), float(r))
-            pred_action = int(al.argmax(-1).item())
-            oracle_action = {"ANSWER": 0, "QUERY": 1, "ABSTAIN": 2}[e["optimal_action"]]
-            action_ok = pred_action == oracle_action
-            # post-query accuracy on noiseless useful worlds
-            post_ok = None
-            if pred_action == 1:
-                # simulate noiseless observation = true state 0
-                obs = torch.tensor([[1.0, 0.0, 0.0]], dtype=torch.float32)
-                _, ans = model(float(c), float(r), obs)
-                post_ok = int(ans.argmax(-1).item()) == 0
-            rows.append(
-                {
-                    "cost": float(c),
-                    "reliability": float(r),
-                    "oracle_action": e["optimal_action"],
-                    "predicted_action": ["ANSWER", "QUERY", "ABSTAIN"][pred_action],
-                    "action_correct": bool(action_ok),
-                    "oracle_value": float(e["optimal_value"]),
-                    "post_query_correct": post_ok,
-                }
-            )
-    action_rate = sum(r["action_correct"] for r in rows) / max(1, len(rows))
-    return {"action_rate": action_rate, "rows": rows, "n": len(rows)}
+            oracle = voi_enumeration(c, r)
+            al, direct = model(float(c), float(r))
+            action = int(al.argmax(-1).item())
+            direct_choice = int(direct.argmax(-1).item())
+            kernel = observation_kernel(float(r), states=3)
+            post = []
+            for obs in range(3):
+                vec = F.one_hot(torch.tensor([obs], device=device), 3).float()
+                _, logits = model(float(c), float(r), vec)
+                post.append(int(logits.argmax(-1).item()))
+            query_accuracy = sum(float(kernel[h, o]) / 3.0 for h in range(3) for o in range(3) if post[o] == h)
+            value = (1.0/3.0, query_accuracy - float(c), 1.0/3.0)[action]
+            rows.append({
+                "cost": float(c), "reliability": float(r),
+                "oracle_action": oracle["optimal_action"],
+                "predicted_action": ["ANSWER", "QUERY", "ABSTAIN"][action],
+                "action_correct": abs(value - float(oracle["optimal_value"])) <= 1e-8,
+                "oracle_value": float(oracle["optimal_value"]),
+                "realized_expected_utility": value,
+                "regret": float(oracle["optimal_value"]) - value,
+                "direct_choice": direct_choice, "observation_choices": post,
+                "post_query_accuracy": query_accuracy,
+            })
+    mean = lambda key: sum(float(x[key]) for x in rows) / max(1, len(rows))
+    useful = [x for x in rows if x["reliability"] == 1.0]
+    positive = [x for x in rows if x["oracle_value"] > 1.0/3.0 + 1e-8]
+    return {"action_rate": mean("action_correct"), "mean_regret": mean("regret"),
+            "utility": mean("realized_expected_utility"),
+            "positive_value_gain": sum(x["realized_expected_utility"] - 1.0/3.0 for x in positive) / max(1, len(positive)),
+            "noiseless_post_query": min((x["post_query_accuracy"] for x in useful), default=0.0),
+            "rows": rows, "n": len(rows)}
 
 
 def state_reset_diagnostics(model, cases, *, device="cpu", max_steps=12):
@@ -258,16 +277,18 @@ def suffix_twin_diagnostics(model, twins, *, reader=None, device="cpu"):
     model.to(dev)
     rows = []
     for t in twins:
-        for parse_mode in ("oracle", "learned"):
+        for parse_mode in (("oracle", "learned") if reader is not None else ("oracle",)):
             if parse_mode == "oracle":
                 rows_a = t["original_rows"]
                 rows_b = t["changed_rows"]
                 rows_c = t["distractor_rows"]
             else:
-                # use provided parsed rows if available else oracle
-                rows_a = t.get("original_parsed_rows", t["original_rows"])
-                rows_b = t.get("changed_parsed_rows", t["changed_rows"])
-                rows_c = t.get("distractor_parsed_rows", t["distractor_rows"])
+                parsed = reader.extract_graph_from_text([t["original_prompt"], t["changed_prompt"], t["distractor_prompt"]])
+                if any(not x.get("valid") or x.get("query") != t["query"] for x in parsed):
+                    rows.append({"pair_id": t["pair_id"], "parse_mode": "learned", "original_correct": False,
+                                 "changed_correct": False, "distractor_invariant": False, "parse_failed": True})
+                    continue
+                rows_a, rows_b, rows_c = [x["rows"] for x in parsed]
             mem = model.memory.blank_state(1, dev)
             def run(rows):
                 r = model.forward_rollout([rows], [t["query"]], mem, [0.0], [False], max_steps=t["depth"], halt_mode="never")
@@ -296,7 +317,7 @@ def suffix_twin_diagnostics(model, twins, *, reader=None, device="cpu"):
                 }
             )
     total = len(rows)
-    both = sum(1 for r in rows if r["original_correct"] and r["changed_correct"]) / max(1, total / 2)
+    both = sum(1 for r in rows if r["original_correct"] and r["changed_correct"]) / max(1, total)
     distractor_inv = sum(1 for r in rows if r["distractor_invariant"]) / max(1, total)
     return {"rows": rows, "pairs": len(twins), "both_correct_rate": both, "distractor_invariance": distractor_inv}
 

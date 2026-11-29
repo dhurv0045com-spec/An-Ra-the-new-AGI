@@ -150,8 +150,10 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
         state_overrides: Mapping[tuple[int, int], str] | None = None,
         collect_trajectory: bool = True,
     ) -> dict[str, Any]:
-        if halt_mode is not None:
-            self.halt_mode = str(halt_mode)
+        # Never mutate the trained head's input layout for an evaluation override.
+        disable_halt = halt_mode == "never" or depth_hint is not None
+        if halt_mode not in (None, "never", self.halt_mode):
+            raise ValueError(f"halt mode {halt_mode} disagrees with model {self.halt_mode}")
         dev = next(self.parameters()).device
         bsz = len(queries)
         mem_use = mem_state
@@ -200,17 +202,30 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
 
         for st in range(max_steps):
             # Apply explicit state injection before the transition.
-            for bi in range(bsz):
-                ent = overrides.get((bi, st))
-                if ent is not None and ent in ENT_TO_IDX:
-                    oh = F.one_hot(torch.tensor(ENT_TO_IDX[ent], device=dev), num_classes=self.vocab_size).float()
-                    cur[bi] = oh if self.arch == "categorical" else self.emb(torch.tensor(ENT_TO_IDX[ent], device=dev))
+            if overrides:
+                replacement = []
+                for bi in range(bsz):
+                    ent = overrides.get((bi, st))
+                    if ent is None:
+                        replacement.append(cur[bi])
+                    elif ent not in ENT_TO_IDX:
+                        raise ValueError(f"unknown injected entity: {ent}")
+                    else:
+                        idx = torch.tensor(ENT_TO_IDX[ent], device=dev)
+                        replacement.append(F.one_hot(idx, num_classes=self.vocab_size).float()
+                                           if self.arch == "categorical" else self.emb(idx))
+                cur = torch.stack(replacement)
             if collect_trajectory:
                 trajectory.append(cur.argmax(-1).detach().clone())
 
             nxt, max_match, lg = self._step(cur, edge_k_cur, edge_v_cur, edge_m_cur)
             step_logits_hist.append(lg)
-            has_edge = max_match > -5.0
+            # Exact current-key existence is an engineered public-evidence feature.
+            if self.arch == "categorical":
+                key_hits = edge_k_cur.argmax(-1) == cur.argmax(-1).unsqueeze(1)
+                has_edge = (key_hits & edge_m_cur).any(dim=1)
+            else:
+                has_edge = max_match > -5.0
             mem_valid_frac = mem_use["valid"].float().mean(dim=-1)
             hf = self._halt_features(max_match, cur, has_edge, mem_valid_frac, st, max_steps)
             if self.halt_head is not None:
@@ -221,7 +236,11 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                 halt_lg[:, 1] = torch.where(has_edge, torch.tensor(-10.0, device=dev), torch.tensor(10.0, device=dev))
             halt_probs_steps.append(halt_lg)
             learned_halt = halt_lg.argmax(-1) == 1
-            rule_halt = self._halt_now(max_match, has_edge, st, max_steps, dh)
+            if disable_halt:
+                learned_halt = torch.zeros_like(learned_halt)
+            rule_halt = ((st + 1) >= dh) if dh is not None else (
+                torch.zeros_like(has_edge) if disable_halt else self._halt_now(max_match, has_edge, st, max_steps, dh)
+            )
             is_dead_end = (learned_halt | rule_halt) & (~finished)
 
             op_feat = torch.stack(
@@ -245,7 +264,9 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                         and int(op_lg[bi].argmax(-1).item()) == 1
                     ):
                         hb = hidden_bridges[bi]
-                        if hb is not None:
+                        # A request is addressed to the current entity; it cannot
+                        # reveal an unrelated private bridge at a premature stop.
+                        if hb is not None and IDX_TO_ENT[int(self._to_logits(cur[bi:bi+1]).argmax(-1).item())] == hb["node"]:
                             queried[bi] = True
                             mem_use = self.memory.write_facts(mem_use, [[(hb["node"], hb["target"])] if ix == bi else [] for ix in range(bsz)])
                             k_oh = F.one_hot(torch.tensor(ENT_TO_IDX[hb["node"]], device=dev), num_classes=self.vocab_size).float().view(1, 1, -1)
@@ -258,7 +279,7 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                             edge_v_cur[bi : bi + 1, -1:] = v_oh
                             edge_m_cur[bi : bi + 1, -1:] = m_t
                             nxt_b, mm_b, _ = self._step(cur[bi : bi + 1], edge_k_cur[bi : bi + 1], edge_v_cur[bi : bi + 1], edge_m_cur[bi : bi + 1])
-                            nxt[bi] = nxt_b[0]
+                            nxt = torch.cat((nxt[:bi], nxt_b, nxt[bi+1:]), dim=0)
                             is_dead_end[bi] = False
 
             keep_mask = (~finished) & (~is_dead_end)
@@ -335,8 +356,9 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                 state_overrides={(0, 1): hop1_ent},
                 halt_mode="never",
             )
-            ok = True
-            return {"passed": bool(ok), "hop1": hop1_ent, "final": IDX_TO_ENT[int(res2["final_logits"].argmax(-1).item())]}
+            expected = dict(e["live_rows"]).get(hop1_ent)
+            final = IDX_TO_ENT[int(res2["final_logits"].argmax(-1).item())]
+            return {"passed": expected is not None and final == expected, "hop1": hop1_ent, "final": final, "expected": expected}
         except Exception as exc:
             return {"passed": False, "error": str(exc)}
 
@@ -373,15 +395,16 @@ class AvendiY7Reader(AvendiY6SyntaxReader):
         self.adapter = None
 
     def enable_adapter(self) -> None:
+        # Match backbone features, not the link projection dimension.
+        width = int(self.spec.width)
+        device = next(self.parameters()).device
         self.adapter = nn.Sequential(
-            nn.Linear(self.link_dim, 8, bias=False),
+            nn.Linear(width, 8, bias=False),
             nn.ReLU(),
-            nn.Linear(8, self.link_dim, bias=False),
-        )
-        with torch.no_grad():
-            for m in self.adapter.modules():
-                if isinstance(m, nn.Linear):
-                    nn.init.zeros_(m.weight)
+            nn.Linear(8, width, bias=False),
+        ).to(device)
+        # One nonzero factor is necessary for the zero-output adapter to learn.
+        nn.init.zeros_(self.adapter[2].weight)
 
     def encode_features(self, token_ids):
         logits, feat = super().encode_features(token_ids)
@@ -390,11 +413,62 @@ class AvendiY7Reader(AvendiY6SyntaxReader):
         return logits, feat
 
     def extract_graph_from_text(self, prompts, demo_lengths=None):
-        base = super().extract_graph_from_text(prompts)
-        if not demo_lengths:
-            return base
-        # Filter spans that fall inside the demonstration prefix.
-        return base
+        # The prefix must remain visible to the backbone, but must not be
+        # decoded as part of the target graph. The inherited extractor has no
+        # prefix-mask API, so use the same role/link decoder with target offsets.
+        return self._extract_target_graph(prompts, demo_lengths)
+
+    @torch.no_grad()
+    def _extract_target_graph(self, prompts, demo_lengths=None):
+        import re
+        dev = next(self.parameters()).device
+        max_ctx = int(self.spec.context_length)
+        ans_tok = UTF8.special(SpecialToken.ANSWER)
+        offsets = list(demo_lengths or [0] * len(prompts))
+        if len(offsets) != len(prompts):
+            raise ValueError("demonstration offset count mismatch")
+        out = []
+        for prompt, offset in zip(prompts, offsets):
+            fr = list(UTF8.frame(prompt, "").ids)
+            if ans_tok in fr:
+                fr = fr[:fr.index(ans_tok)]
+            if len(fr) > max_ctx:
+                out.append({"rows": [], "query": None, "valid": False, "reason": "context_overflow"})
+                continue
+            ids = torch.tensor([fr], device=dev, dtype=torch.long)
+            _, feat = self.encode_features(ids)
+            labels = self.role_head(feat.float())[0].argmax(-1).tolist()
+            # UTF8.frame has a leading BOS. Offsets are UTF-8 byte counts.
+            start = int(offset) + 1
+            groups = {1: [], 2: [], 3: []}
+            pos = start
+            while pos < len(fr):
+                label = labels[pos]
+                end = pos + 1
+                while end < len(fr) and labels[end] == label:
+                    end += 1
+                if label in groups:
+                    raw = decode_bytes_safe(fr[pos:end])
+                    match = re.search(r"([A-H][0-7])", raw)
+                    if match:
+                        groups[label].append((match.group(1), pos, end))
+                pos = end
+            keys, vals, queries = groups[1], groups[2], groups[3]
+            rows = []
+            if keys and vals:
+                kv = torch.stack([feat[0, a:b].float().mean(0) for _, a, b in keys])
+                vv = torch.stack([feat[0, a:b].float().mean(0) for _, a, b in vals])
+                scores = self.link_src(kv).float() @ self.link_dst(vv).float().T
+                used = set()
+                for i, (key, _, _) in enumerate(keys):
+                    pick = next((j for j in scores[i].argsort(descending=True).tolist() if j not in used), None)
+                    if pick is not None:
+                        used.add(pick)
+                        rows.append((key, vals[pick][0]))
+            query = queries[0][0] if len(queries) == 1 else None
+            valid = bool(rows) and query is not None and len(keys) == len(vals) == len(rows) and len({k for k, _ in rows}) == len(rows)
+            out.append({"rows": rows, "query": query, "valid": valid})
+        return out
 
 
 def reader_loss_y7(model, batch, *, demo: bool = False, sham: bool = False) -> torch.Tensor:
@@ -419,11 +493,11 @@ def reader_loss_y7(model, batch, *, demo: bool = False, sham: bool = False) -> t
         fr = list(UTF8.frame(text, "").ids)
         if ans_tok in fr:
             fr = fr[: fr.index(ans_tok)]
-        fr = fr[:max_ctx]
+        if len(fr) > max_ctx:
+            raise ValueError(f"reader example exceeds context: {len(fr)} > {max_ctx}")
         sp_y, kt, vt = _y6_char_spans(item_used, len(fr), sham=sham)
         if demo and demo_prompt:
-            demo_ids = list(UTF8.frame(demo_prompt + "\n", "").ids)
-            plen = min(len(demo_ids), len(sp_y))
+            plen = min(len((demo_prompt + "\n").encode("utf-8")) + 1, len(sp_y))
             sp_y = sp_y.clone()
             sp_y[:plen] = -100
         ids_l.append(fr)
@@ -457,9 +531,7 @@ def executor_loss_y7(model, batch, *, sham: bool = False, halt_mode: str | None 
         t2 = [list(reversed(x)) for x in t2]
     mem = model.memory.write_facts(mem, t2)
     mem = model.memory.forget_keys(mem, [b.get("forget_keys", ()) or b.get("t2_forget", ()) for b in batch])
-    for b in batch:
-        if b.get("edit_rows"):
-            mem = model.memory.edit_facts(mem, [b.get("edit_rows", ())])
+    mem = model.memory.edit_facts(mem, [b.get("edit_rows", ()) for b in batch])
 
     res = model.forward_rollout(
         [b["live_rows"] for b in batch],
@@ -489,7 +561,7 @@ def executor_loss_y7(model, batch, *, sham: bool = False, halt_mode: str | None 
     # Halt supervision: halt at terminal step.
     for st, hl in enumerate(res["halt_logits"]):
         at_term = torch.tensor(
-            [1 if st >= max(0, int(b.get("depth", 1)) - 1) else 0 for b in batch],
+            [1 if st >= int(b.get("depth", 1)) else 0 for b in batch],
             device=dev,
             dtype=torch.long,
         )

@@ -401,7 +401,8 @@ def render_graph(
     shift = len(prefix)
     key_spans = [(a + shift, b + shift) if not invert_roles else (spans[i]["v_span"][0] + shift, spans[i]["v_span"][1] + shift) for i, (a, b) in enumerate((s["k_span"] for s in spans))]
     val_spans = [(s["v_span"][0] + shift, s["v_span"][1] + shift) if not invert_roles else (s["k_span"][0] + shift, s["k_span"][1] + shift) for s in spans]
-    q_at = text.rfind(query)
+    # The query can also occur as a graph key; use the query surface position.
+    q_at = shift + (0 if cfg["query_pos"] == "start" else len(body) - len(q_surface)) + q_surface.find(query)
     links = [
         ((s["v_span"][0] + shift, s["v_span"][1] + shift), (s["k_span"][0] + shift, s["k_span"][1] + shift))
         if invert_roles
@@ -432,12 +433,8 @@ def render_demonstration(
     if variant == "empty":
         return {"demo_prompt": "", "variant": variant}
     rows = list(demo_rows)
-    if variant == "irrelevant":
-        rows = rows[:1]
-    elif variant == "reversed":
-        rows = [(b, a) for a, b in rows]
     ren = render_graph(rows, demo_query, grammar, layout=layout, seed=seed, header="DEMO")
-    meanings = " ; ".join(f"{k} -> {v}" for k, v in rows)
+    meanings = " ; ".join(f"{v} -> {k}" if variant == "reversed" else f"{k} -> {v}" for k, v in rows)
     text = f"DEMO |{ren['public_prompt']}| MEANING |{meanings}|"
     return {"demo_prompt": text, "variant": variant, "rows": rows, "query": demo_query}
 
@@ -909,12 +906,17 @@ def build_reader_items(
                     ren = render_graph(rows, lat2["latent"]["query"], grammar, layout=layout, seed=int(seed) + fi, invert_roles=invert_roles, task_tag="INVERT" if invert_roles else None)
                     semantic_rows = [(b, a) for a, b in rows] if invert_roles else rows
                     demo = {"demo_prompt": "", "variant": "none"}
-                    if mode == "demo" and split != "train":
-                        demo_rows = [(lat2["latent"]["chains"][1][i], lat2["latent"]["chains"][1][i + 1]) for i in range(max(1, d - 1))]
-                        demo = render_demonstration(demo_rows, lat2["latent"]["chains"][1][0], grammar, layout=layout, seed=int(seed) + fi + 77, variant=demo_variant)
-                    elif mode == "demo":
-                        demo_rows = [(lat2["latent"]["chains"][1][i], lat2["latent"]["chains"][1][i + 1]) for i in range(max(1, d - 1))]
-                        demo = render_demonstration(demo_rows, lat2["latent"]["chains"][1][0], grammar, layout=layout, seed=int(seed) + fi + 77, variant="valid")
+                    if mode == "demo":
+                        used = {x for row in rows for x in row} | {lat2["latent"]["query"]}
+                        pool = [x for x in ENTITY_64 if x not in used]
+                        drng = _stable_rng(seed, split, fi, "demo-independent")
+                        drng.shuffle(pool)
+                        if len(pool) < 3:
+                            raise ValueError("insufficient independent demonstration entities")
+                        demo_rows = [(pool[0], pool[1]), (pool[1], pool[2])]
+                        demo_grammar = ("G0_arrow" if grammar != "G0_arrow" else "G1_bracket") if demo_variant == "irrelevant" else grammar
+                        demo = render_demonstration(demo_rows, pool[0], demo_grammar, layout=layout,
+                                                    seed=int(seed) + fi + 77, variant=demo_variant)
                     item = {
                         "world_id": f"{lat2['family_id']}-r-a{assignment}q{query_index}o{order}",
                         "family_id": lat2["family_id"],
@@ -1053,11 +1055,13 @@ def cross_validate_episode(ep: Mapping[str, Any]) -> dict[str, Any]:
     truth = verify_truth(ep)
     parsed_rows = sorted(parsed["rows"])
     truth_rows = sorted(ep.get("live_rows", ()))
-    ok = parsed["query"] == ep.get("query") and truth["passed"]
-    # Memory turns are separate public observations; cross-check their parsed rows too.
-    for key in ("t1_prompt", "t2_prompt", "edit_prompt"):
+    ok = (parsed["query"] == ep.get("query") and parsed_rows == truth_rows
+          and truth["passed"] and public_solve["op"] == ep.get("expected_op")
+          and public_solve["answer"] == ep.get("expected_answer"))
+    # Memory turns are separate public observations; validate content, not just parsing.
+    for key, row_key in (("t1_prompt", "t1_rows"), ("t2_prompt", "t2_rows"), ("edit_prompt", "edit_rows")):
         if ep.get(key):
-            parse_public_prompt(str(ep[key]))
+            ok = ok and sorted(parse_public_prompt(str(ep[key]))["rows"]) == sorted(ep.get(row_key, ()))
     return {
         "passed": bool(ok),
         "query_match": parsed["query"] == ep.get("query"),
