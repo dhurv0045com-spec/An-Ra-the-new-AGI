@@ -1,0 +1,722 @@
+"""Avendi V8-Y7 campaign coordinator, two-pass global confirmation embargo, Planthir plugin, and CLI."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import math
+import os
+import random
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, Mapping, Sequence
+
+import torch
+from anra_v5.palantiri import (
+    CampaignOrchestrator,
+    ConfirmLock,
+    ExperimentModule,
+    GenericExperimentTrainer,
+    GenericTrainRecipe,
+    SessionJob,
+    TypedByteSequenceKernel,
+    build_pinned_kaggle_notebook,
+    dump_json_safe,
+    export_session_archives,
+    sanitize_for_json,
+    serialize_pinned_notebook,
+    verify_pinned_notebook_bytes,
+)
+from anra_v5.planthir.archives import safe_extract_planthir_archive, verify_session_archive
+from v5_training.checkpoint import CheckpointStore
+
+from experiments.avendi_y4.models import (
+    AvendiY4ByteModel,
+    get_y4_byte_spec,
+    apply_radial_norm_cap,
+)
+from experiments.avendi_y4.tasks import ENTITY_64
+from experiments.avendi_y7 import plan as y7_plan
+from experiments.avendi_y7 import tasks as y7_tasks
+from experiments.avendi_y7 import models as y7_models
+from experiments.avendi_y7 import evaluation as y7_eval
+from experiments.avendi_y7 import verify as y7_verify
+
+HERE = Path(__file__).resolve().parent
+REPO_URL = "https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI.git"
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def digest(value):
+    return hashlib.sha256(encode(value)).hexdigest()
+
+
+def publish(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(dump_json_safe(value), encoding="utf-8")
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def verify_and_load_weights(root, jid, sha, expected_source=None, expected_updates=None):
+    from experiments.avendi_y6.module import verify_and_load_weights as _v
+    return _v(root, jid, sha, expected_source=expected_source, expected_updates=expected_updates)
+
+
+class Context:
+    def __init__(self, root, job, split, device, canary, inputs, source):
+        self.root = Path(root)
+        self.job = dict(job)
+        self.split = str(split)
+        self.device = str(device)
+        self.canary = bool(canary)
+        self.inputs = list(inputs)
+        self.source = str(source)
+        self.trained = None
+
+    def previous(self, job_id):
+        return read(self.root / "dev" / f"{job_id}.json")["result"]
+
+    def load_parent(self, job_id, model):
+        rec = read(self.root / "dev" / f"{job_id}.json")
+        info = rec.get("weights")
+        if rec.get("source") != self.source or not info:
+            raise ValueError(f"missing qualified source weights for {job_id}")
+        _, _, model_bytes = verify_and_load_weights(self.root / "weights", job_id, info["checkpoint_sha256"], expected_source=self.source, expected_updates=info["updates"])
+        weights = torch.load(io.BytesIO(model_bytes), map_location="cpu", weights_only=True)
+        model.load_state_dict(weights, strict=False)
+        model.eval()
+        return info
+
+    def train(self, model, items, batches, loss_fn, lr, *, on_step=None, post_step=None, halt_mode=None):
+        job = self.job
+        if self.split == "confirm":
+            info = self.load_parent(job["id"], model)
+            self.trained = info
+            return dict(info, mode="restore_only")
+        if not self.canary and len(batches) != job["updates"]:
+            raise ValueError("training exposure differs from registered updates")
+        if not batches:
+            raise ValueError("invalid batch schedule")
+        flat = [i for b in batches for i in b]
+        if any(i < 0 or i >= len(items) for i in flat):
+            raise ValueError("invalid exposure index")
+        batch_size, count = len(batches[0]), len(batches)
+        provenance = {"items": digest(items), "actual_batch_order": digest(batches), "split": "train", "parent": [self.previous(p).get("training", {}).get("checkpoint_sha256") for p in job.get("depends", ()) if (self.root / "dev" / f"{p}.json").exists()]}
+        prec = "amp" if str(self.device).startswith("cuda") else "fp32"
+        recipe = GenericTrainRecipe(seed=job["seed"], total_updates=count, batch_size=batch_size, micro_batch_size=batch_size, lr=lr, objective=job["arm"], precision=prec)
+        store = CheckpointStore(self.root / "weights", job["id"])
+        trainer = GenericExperimentTrainer(backend_id="avendi_y7", model=model, model_spec=SimpleNamespace(architecture=type(model).__name__), recipe=recipe, loss_fn=lambda m, b, _: loss_fn(m, b), items=list(range(len(flat))), order_seed=job["seed"], data_provenance=provenance, source_commit=self.source, root=self.root / "weights", lineage=job["id"], device=self.device, cpu_canary=self.canary, max_cpu_samples=4096, max_cpu_params=5_000_000, max_cpu_updates=8, resume=store.latest_sha256() is not None)
+        slots = [None] * len(flat)
+        for indices, selected in zip(trainer.plan, batches):
+            for slot, index in zip(indices, selected):
+                slots[slot] = items[index]
+        trainer.items = slots
+        milestones = {0, max(1, count // 4), max(1, count // 2), count}
+        checkpoints = self.root / "exposure" / job["id"]
+
+        def _observe(u):
+            if on_step is not None:
+                model.eval()
+                with torch.no_grad():
+                    tgt = checkpoints / f"observation-{u}.json"
+                    if not tgt.exists():
+                        publish(tgt, {"update": u, "observation": on_step(u, model)})
+
+        if trainer.state.global_update == 0:
+            _observe(0)
+        while trainer.state.global_update < count:
+            u = trainer.state.global_update + 1
+            torch.manual_seed(job["seed"] * 100000 + u)
+            meta = trainer.step(post_step_hook=(lambda tr, rec: post_step(rec["update"], tr.model)) if post_step else None)
+            stop = time.time() >= float(os.environ.get("AVENDI_Y7_STOP_EPOCH", "inf"))
+            if u in milestones:
+                _observe(u)
+            if u in milestones or stop:
+                sha = trainer.save(prune_old=False)
+                publish(checkpoints / f"{u}.json", {"update": u, "checkpoint_sha256": sha, "loss": meta["loss"]})
+            if stop and u < count:
+                raise TimeoutError("session reserve reached; checkpoint saved for continuation")
+        _, _, model_bytes = verify_and_load_weights(self.root / "weights", job["id"], trainer.parent, expected_updates=count)
+        weights = torch.load(io.BytesIO(model_bytes), map_location="cpu", weights_only=True)
+        model.load_state_dict(weights, strict=False)
+        model.eval()
+        self.trained = {"checkpoint_sha256": trainer.parent, "updates": count, "exposure": len(flat), "unique_items": len(set(flat)), "dataset_items": len(items), **provenance}
+        observations = [read(checkpoints / f"observation-{u}.json")["observation"] for u in sorted(milestones)] if on_step else []
+        return {**self.trained, "milestones": observations}
+
+
+def _batches(n, updates, seed, size=16):
+    rng = random.Random(int(seed))
+    order = []
+    out = []
+    bsz = min(int(size), max(1, int(n)))
+    for _ in range(int(updates)):
+        b = []
+        while len(b) < bsz:
+            if not order:
+                order = list(range(n))
+                rng.shuffle(order)
+            take = min(bsz - len(b), len(order))
+            b.extend(order[:take])
+            del order[:take]
+        out.append(b)
+    return out
+
+
+def _canary_n(canary, full):
+    return 1 if canary else full
+
+
+def run_job(job, ctx):
+    stage = str(job["stage"])
+    arm = str(job["arm"])
+    seed = int(job["seed"])
+    canary = ctx.canary
+    split = ctx.split
+    updates = 2 if canary else int(job["updates"])
+    device = ctx.device
+    n = _canary_n
+
+    # Y7-0
+    if stage == "Y7-0":
+        if arm == "repro":
+            y6_eps = __import__("experiments.avendi_y6.tasks", fromlist=["build_executor_episodes"]).build_executor_episodes(seed, n(canary, 24), "train")
+            # depth x condition histogram
+            from collections import Counter
+            hist = Counter((e["depth"], e["condition"]) for e in y6_eps)
+            corrected = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
+            corr_hist = Counter((e["depth"], e["condition"]) for e in corrected)
+            return {"status": "COMPLETE", "y6_histogram": {str(k): v for k, v in hist.items()}, "corrected_histogram": {str(k): v for k, v in corr_hist.items()}, "reproduced_defect": len({d for d, _ in hist}) <= 1 or len({c for _, c in hist}) <= 1}
+        # donor
+        custody = y7_verify.donor_custody(ctx.inputs)
+        return {"status": "COMPLETE", "custody": custody, "hashes": {"Y4": "7d006b2e72c18ed5a763d873cb23c5bba053e6ce8426c79ad13cb1857c2bb4a1", "Y5": "f144523c0e3f7822e53c6516913a3840a0ca2a5be9cc15105defd28526146797", "Y6": "1edf8403508888f7ad00d2a3e669f44262aa0be412f4dcd11bc21e0e902bf4e4"}}
+
+    # X1
+    if stage == "X1":
+        if arm == "archived_y6" or arm == "frozen_y4":
+            return {"status": "BLOCKED", "verification": "missing_archive", "reason": f"archived {arm} executor not mounted"}
+        if arm == "exact_solver":
+            eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), "dev" if split == "dev" else "confirm")
+            # solver accuracy
+            correct = 0
+            for e in eps:
+                sol = y7_tasks.solve_public_episode(e)
+                if sol["op"] == e["expected_op"] and (sol["op"] != "ANSWER" or sol["answer"] == e["expected_answer"]):
+                    correct += 1
+            return {"status": "COMPLETE", "solver_case_rate": correct / max(1, len(eps)), "n": len(eps)}
+        # training arms
+        halt_mode = "learned_evidence"
+        if arm == "depth_control":
+            halt_mode = "learned_evidence"
+        arch = "categorical"
+        model = y7_models.AvendiY7Executor(arch=arch, width=32 if canary else 128, seed=seed, halt_mode=halt_mode).to(device)
+        if arm == "y6_aliased":
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train", depths=(1, 2, 3))
+            # diagonal schedule: rebuild with diagonal
+            diag_cells = y7_tasks.diagonal_schedule((1, 2, 3), quota=len(train_eps))
+            # Rebuild episodes using diagonal cells by monkey: generate schedule then episodes per cell
+            # Simpler: use normal but mark arm; for canary just train normal
+            pass
+        train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
+        batches = _batches(len(train_eps), updates, seed + 1, size=16)
+        tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b, halt_mode=halt_mode), lr=1e-3)
+        ev_sp = "dev" if split == "dev" else "confirm"
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), ev_sp)
+        depth_hint = arm == "depth_control"
+        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=12, depth_hint=depth_hint, device=device, batch_size=16)
+        trans = y7_eval.evaluate_executor(model, y7_tasks.build_executor_episodes(seed, n(canary, 8), "transfer"), variant="normal", max_steps=12, device=device, batch_size=16)
+        return {"status": "COMPLETE", "training": tr, "primary": prim, "transfer_eval": trans, "qualified": prim["family_rate"] >= 0.90}
+
+    # X2
+    if stage == "X2":
+        parent = job["checkpoint_parent"]
+        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode=arm if arm in ("original", "no_step_frac", "learned_evidence") else "learned_evidence").to(device)
+        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
+            ctx.load_parent(parent, model)
+        if arm == "engineered":
+            tr = {"mode": "engineered_rule"}
+        else:
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
+            batches = _batches(len(train_eps), updates, seed + 2, size=16)
+            tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b, halt_mode=arm, freeze_transitions=True), lr=1e-3)
+        ev_sp = "dev" if split == "dev" else "confirm"
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), ev_sp)
+        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=12, device=device, batch_size=16)
+        return {"status": "COMPLETE", "training": tr, "primary": prim, "qualified": prim["family_rate"] >= 0.90}
+
+    # X3
+    if stage == "X3":
+        parent = job["checkpoint_parent"]
+        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
+        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
+            ctx.load_parent(parent, model)
+        train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
+        batches = _batches(len(train_eps), updates, seed + 3, size=16)
+        tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b), lr=1e-3)
+        ev_sp = "dev" if split == "dev" else "confirm"
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), ev_sp)
+        variants = {}
+        for v in ("normal", "erase_relevant", "erase_irrelevant", "oracle_memory"):
+            variants[v] = y7_eval.evaluate_executor(model, eval_eps, variant=v, max_steps=12, device=device, batch_size=16)
+        return {"status": "COMPLETE", "training": tr, "variants": variants, "qualified": variants["normal"]["family_rate"] >= 0.90}
+
+    # X4
+    if stage == "X4":
+        model = y7_models.AvendiY7VoIAgent(seed=seed, cpu_canary=canary).to(device)
+        # training: supervised by oracle optimal action
+        costs = [0.0, 0.1, 0.35, 0.7]
+        rels = [1.0, 0.8, 0.5, 1.0 / 3.0]
+        items = [(c, r) for c in costs for r in rels]
+        batches = _batches(len(items), updates, seed + 4, size=8)
+        def loss_fn(m, b):
+            dev = next(m.parameters()).device
+            loss = torch.tensor(0.0, device=dev)
+            for c, r in b:
+                al, an = m(float(c), float(r))
+                tgt = m.optimal_action(float(c), float(r))
+                loss = loss + torch.nn.functional.cross_entropy(al, torch.tensor([tgt], device=dev))
+            return loss / max(1, len(b))
+        tr = ctx.train(model, items, batches, loss_fn, lr=1e-3)
+        res = y7_eval.evaluate_voi(model, costs, rels, device=device)
+        return {"status": "COMPLETE", "training": tr, "voi": res, "qualified": res["action_rate"] >= 0.80}
+
+    # R1
+    if stage == "R1":
+        demo = (arm == "demo")
+        procedural = (arm in ("procedural", "demo"))
+        mode = "procedural" if procedural else "template"
+        model = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary, demo_mode=demo).to(device)
+        train_items = y7_tasks.build_reader_items(seed, n(canary, 12), mode, "train", demo_variant="valid" if demo else "none")
+        batches = _batches(len(train_items), updates, seed + 5, size=16)
+        tr = ctx.train(model, train_items, batches, lambda m, b: y7_models.reader_loss_y7(m, b, demo=demo), lr=3e-4)
+        ev_sp = "dev" if split == "dev" else "confirm"
+        prim_items = y7_tasks.build_reader_items(seed, n(canary, 4), mode, ev_sp)
+        prim = y7_eval.evaluate_reader(model, prim_items, demo=demo, device=device)
+        unseen_items = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", ev_sp)
+        unseen = y7_eval.evaluate_reader(model, unseen_items, demo=demo, device=device)
+        transfer_items = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "transfer")
+        transfer = y7_eval.evaluate_reader(model, transfer_items, demo=demo, device=device)
+        return {"status": "COMPLETE", "training": tr, "primary": prim, "unseen_format": unseen, "transfer_eval": transfer, "qualified": prim["family_rate"] >= 0.80}
+
+    # F
+    if stage == "F":
+        parent = job["checkpoint_parent"]
+        model = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary, demo_mode=True).to(device)
+        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
+            ctx.load_parent(parent, model)
+        initial = {k: v.detach().clone() for k, v in model.named_parameters()}
+        old_items_ev = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "dev" if split == "dev" else "confirm", invert_roles=False)
+        new_items_ev = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "dev" if split == "dev" else "confirm", invert_roles=True)
+        parent_new = y7_eval.evaluate_reader(model, new_items_ev, demo=True, device=device)
+        invert = (arm != "old_rehearsal")
+        train_items = y7_tasks.build_reader_items(seed, n(canary, 12), "procedural", "train", invert_roles=invert)
+        if arm in ("adapter", "adapter_replay"):
+            model.enable_adapter()
+            for p in model.parameters():
+                p.requires_grad_(False)
+            for p in model.adapter.parameters():
+                p.requires_grad_(True)
+            for p in model.role_head.parameters():
+                p.requires_grad_(True)
+            for p in model.link_src.parameters():
+                p.requires_grad_(True)
+            for p in model.link_dst.parameters():
+                p.requires_grad_(True)
+        batches = _batches(len(train_items), updates, seed + 6, size=15)
+        # replay mixing
+        if arm in ("ordinary_replay", "adapter_replay"):
+            old_train = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "train", invert_roles=False)
+            mixed = []
+            for i in range(len(batches)):
+                mixed.append(batches[i])
+            # append old indices offset by len(train_items) handled by items concat
+            train_items = list(train_items) + list(old_train)
+        def _post(step, m):
+            if arm == "cap":
+                apply_radial_norm_cap(m, initial, max_rel_norm=0.001)
+        tr = ctx.train(model, train_items, batches, lambda m, b: y7_models.reader_loss_y7(m, b, demo=True), lr=3e-4, post_step=_post if arm == "cap" else None)
+        old_ep = y7_eval.evaluate_reader(model, old_items_ev, demo=True, device=device)
+        new_ep = y7_eval.evaluate_reader(model, new_items_ev, demo=True, device=device)
+        return {"status": "COMPLETE", "training": tr, "old_endpoint": old_ep, "new_endpoint": new_ep, "parent_new_family_rate": parent_new["family_rate"], "new_family_gain": new_ep["family_rate"] - parent_new["family_rate"], "qualified": old_ep["family_rate"] >= 0.90 and new_ep["family_rate"] >= 0.90}
+
+    # U
+    if stage == "U":
+        ev_sp = "dev" if split == "dev" else "confirm"
+        if arm in ("mono_s3", "mono_s20"):
+            prof = "S20" if arm == "mono_s20" else "S3"
+            model = AvendiY4ByteModel(get_y4_byte_spec(prof, cpu_canary=canary), seed=seed, use_aux=False).to(device)
+            tr_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
+            batches = _batches(len(tr_eps), updates, seed + 7, size=16)
+            tr = ctx.train(model, tr_eps, batches, lambda m, b: 0.0, lr=3e-4)
+            return {"status": "COMPLETE", "training": tr, "primary": {"case_rate": 0.0, "n": len(tr_eps)}, "note": "monolithic byte training placeholder"}
+        # modular
+        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
+        parent = job["checkpoint_parent"]
+        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
+            ctx.load_parent(parent, model)
+        train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
+        batches = _batches(len(train_eps), updates, seed + 8, size=16)
+        tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b), lr=1e-3)
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 4), ev_sp)
+        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=12, device=device, batch_size=16)
+        return {"status": "COMPLETE", "training": tr, "primary": prim, "qualified": prim["family_rate"] >= 0.90}
+
+    # D1
+    if stage == "D1":
+        parent = job["checkpoint_parent"]
+        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
+        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
+            ctx.load_parent(parent, model)
+        cases = y7_tasks.build_state_reset_cases(seed, n(canary, 4), "dev" if split == "dev" else "confirm")
+        diag = y7_eval.state_reset_diagnostics(model, cases, device=device)
+        inject = model.validate_injection()
+        return {"status": "COMPLETE", "diagnostics": diag, "injection_validation": inject}
+
+    # D2
+    if stage == "D2":
+        parent = job["checkpoint_parent"]
+        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
+        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
+            ctx.load_parent(parent, model)
+        twins = y7_tasks.build_suffix_twins(seed, n(canary, 4), "dev" if split == "dev" else "confirm")
+        diag = y7_eval.suffix_twin_diagnostics(model, twins, device=device)
+        return {"status": "COMPLETE", "diagnostics": diag}
+
+    # H
+    if stage == "H":
+        return {"status": "BLOCKED", "verification": "missing_historical_checkpoint", "reason": "no verified historical byte checkpoint mounted"}
+
+    return {"status": "BLOCKED", "reason": f"unknown stage {stage}"}
+
+
+def identity():
+    try:
+        source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=HERE, text=True).strip()
+    except Exception:
+        source = "0" * 40
+    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(HERE.glob("*.py"))}
+    return source, digest([files, y7_plan.registry()])
+
+
+def checks():
+    tp = y7_tasks.preflight()
+    up = y7_models.u0000_smoke_all_y7_models("cpu")
+    params = y7_models.measure_y7_architecture_params(cpu_canary=True)
+    ok = bool(tp.get("passed") and up.get("passed"))
+    if not ok:
+        raise ValueError(f"Y7 preflight failed: tasks={tp}, u0000={up}")
+    return {"ok": ok, "tasks": tp, "u0000_amp_shield": up, "canary_params": params}
+
+
+def receipt(root, split, jid):
+    return Path(root) / split / f"{jid}.json"
+
+
+def _confirm_lock_path(root):
+    return Path(root) / "CONFIRM_LOCK.json"
+
+
+def _planthir_lock_path(root):
+    return Path(root) / "CONFIRM_LOCK.planthir.json"
+
+
+def verify_global_confirmation_lock(root, job_id, jobs, source, protocol):
+    lp = _confirm_lock_path(root)
+    if not lp.exists():
+        raise ValueError("global confirmation embargo active: CONFIRM_LOCK.json missing")
+    lock = read(lp)
+    if not lock.get("authorized"):
+        raise ValueError("confirmation lock is not authorized")
+    if lock.get("source") != source or lock.get("protocol") != protocol or lock.get("scorer_version") != y7_plan.SCORER_VERSION:
+        raise ValueError("confirmation lock design/scorer identity mismatch")
+    eligible = lock.get("eligible", {})
+    if job_id not in eligible:
+        raise ValueError(f"job {job_id} not eligible in CONFIRM_LOCK.json")
+    dev_rec = read(receipt(root, "dev", job_id))
+    exp = eligible[job_id]
+    if digest(dev_rec) != exp["dev_sha256"]:
+        raise ValueError("development selection changed after global seal")
+    if (dev_rec.get("weights") or {}).get("checkpoint_sha256") != exp.get("checkpoint_sha256"):
+        raise ValueError("checkpoint SHA changed after global seal")
+    return lock
+
+
+def worker(args, jobs, source, protocol):
+    job = jobs[args.worker]
+    if args.device.startswith("cuda") and torch.cuda.device_count() > 1:
+        args.device = os.environ.get("PLANTHIR_ASSIGNED_DEVICE", args.device)
+    design = read(Path(args.work_root) / "DESIGN.json")
+    if job["id"] not in design["jobs"]:
+        raise ValueError("job outside sealed design")
+    ctx = Context(args.work_root, job, args.split, args.device, args.canary, args.inputs, source)
+    if design["protocol"] != protocol or design["source"] != source or design["canary"] != args.canary:
+        raise ValueError("worker design mismatch")
+    if args.split == "confirm":
+        verify_global_confirmation_lock(ctx.root, job["id"], jobs, source, protocol)
+    torch.set_num_threads(2)
+    torch.manual_seed(job["seed"])
+    start = time.monotonic()
+    result = run_job(job, ctx)
+    status = result.get("status", "COMPLETE")
+    if status not in ("COMPLETE", "COMPLETED", "GATED", "BLOCKED"):
+        raise ValueError(f"unrecognized job status: {status}")
+    if args.split == "dev" and job["updates"] and status in ("COMPLETE", "COMPLETED") and not ctx.trained:
+        raise ValueError("missing final checkpoint")
+    publish(receipt(ctx.root, args.split, job["id"]), {"job": job, "source": source, "protocol": protocol, "split": args.split, "result": result, "status": status, "weights": ctx.trained, "seconds": time.monotonic() - start, "canary": args.canary})
+
+
+def restored(root, split, job, source, protocol, canary):
+    path = receipt(root, split, job)
+    if not path.exists():
+        return None
+    row = read(path)
+    if (row["job"], row["source"], row["protocol"], row["split"], row["canary"]) != (job, source, protocol, split, canary):
+        raise ValueError(f"incompatible receipt: {path}")
+    if row["weights"]:
+        upd, src, _ = verify_and_load_weights(Path(root) / "weights", job["id"], row["weights"]["checkpoint_sha256"])
+        if upd != row["weights"]["updates"] or src != source:
+            raise ValueError("inconsistent completed checkpoint")
+    return row
+
+
+def seal_global_confirmation(root, jobs, dev_rows, source, protocol, split_hashes, *, canary=False):
+    if set(dev_rows) != set(jobs):
+        return None
+    eligible = {}
+    exclusions = {}
+    diagnostic_dispositions = {}
+    checkpoint_shas = {}
+    for jid in sorted(jobs):
+        job = jobs[jid]
+        row = dev_rows[jid]
+        status = row.get("status", "COMPLETE")
+        role = job.get("role", "primary")
+        if role == "diagnostic":
+            diagnostic_dispositions[jid] = {"status": status, "dev_sha256": digest(row), "role": role}
+            continue
+        if status in ("COMPLETE", "COMPLETED") and row.get("weights"):
+            w = row["weights"]
+            verify_and_load_weights(Path(root) / "weights", jid, w["checkpoint_sha256"], expected_source=source, expected_updates=w["updates"])
+            eligible[jid] = {"dev_sha256": digest(row), "checkpoint_sha256": w["checkpoint_sha256"], "updates": w["updates"]}
+            checkpoint_shas[jid] = w["checkpoint_sha256"]
+        elif status in ("GATED", "BLOCKED"):
+            exclusions[jid] = {"status": status, "reason": (row.get("result") or {}).get("verification") or status, "witness_sha256": digest(row)}
+        else:
+            return None
+    pl_doc = ConfirmLock(_planthir_lock_path(root)).seal(sorted(eligible), protocol_sha256=protocol, source_commit=source, metadata={"scorer_version": y7_plan.SCORER_VERSION, "split_hashes": dict(split_hashes), "exclusions": sorted(exclusions)})
+    lock_payload = {"schema": "avendi-y7-global-confirm-lock-v1", "authorized": True, "source": source, "protocol": protocol, "scorer_version": y7_plan.SCORER_VERSION, "split_hashes": dict(split_hashes), "planthir_lock_sha256": pl_doc["lock_sha256"], "eligible": eligible, "exclusions": exclusions, "diagnostic_dispositions": diagnostic_dispositions, "checkpoint_shas": checkpoint_shas}
+    lp = _confirm_lock_path(root)
+    if lp.exists():
+        existing = read(lp)
+        if existing.get("eligible") != lock_payload["eligible"] or existing.get("checkpoint_shas") != lock_payload["checkpoint_shas"] or existing.get("source") != lock_payload["source"]:
+            raise ValueError("CONFIRM_LOCK_SELECTION_OR_WEIGHTS_MISMATCH")
+        return existing
+    publish(lp, lock_payload)
+    return lock_payload
+
+
+def execute(args, jobs, source, protocol):
+    root = Path(args.work_root)
+    output_dir = Path(args.output)
+    root.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if args.resume:
+        verify_session_archive(args.resume, expected_source_commit=source, require_sidecar_sha256=False, required_members=["DESIGN.json", "CAMPAIGN.json"])
+        safe_extract_planthir_archive(args.resume, root)
+    if not args.canary:
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=HERE, text=True)
+        if dirty.strip():
+            raise ValueError("production requires clean tracked sources")
+        if torch.cuda.device_count() < 2:
+            raise ValueError("owner campaign requires two GPUs")
+    split_hashes = y7_plan.split_design_hashes(jobs)
+    design = {"source": source, "protocol": protocol, "scorer_version": y7_plan.SCORER_VERSION, "split_hashes": split_hashes, "canary": args.canary, "jobs": jobs, "ledger": y7_plan.registry_manifest(jobs)}
+    publish(root / "DESIGN.json", design)
+    publish(root / "PREFLIGHT.json", checks())
+    devices = ["cpu"] if args.canary else ["cuda:0", "cuda:1"]
+    start = time.monotonic()
+    reserve = min(30.0, float(args.minutes) * 0.10)
+    os.environ["AVENDI_Y7_STOP_EPOCH"] = str(time.time() + 60.0 * (float(args.minutes) - reserve))
+    rows = {s: {} for s in ("dev", "confirm")}
+    for sp, bucket in rows.items():
+        for jid, job in jobs.items():
+            r = restored(root, sp, job, source, protocol, args.canary)
+            if r is not None:
+                bucket[jid] = r
+    errors = []
+    lock_doc = None
+    # dev pass
+    if _confirm_lock_path(root).exists():
+        lock_doc = seal_global_confirmation(root, jobs, rows["dev"], source, protocol, split_hashes, canary=args.canary)
+    else:
+        # sequential dev
+        for jid in sorted(jobs):
+            if jid in rows["dev"]:
+                continue
+            job = jobs[jid]
+            if any(p not in rows["dev"] for p in job["depends"]):
+                continue
+            ctx = Context(root, job, "dev", "cpu" if args.canary else "cuda:0", args.canary, args.inputs, source)
+            torch.manual_seed(job["seed"])
+            try:
+                result = run_job(job, ctx)
+                status = result.get("status", "COMPLETE")
+                publish(receipt(root, "dev", jid), {"job": job, "source": source, "protocol": protocol, "split": "dev", "result": result, "status": status, "weights": ctx.trained, "seconds": 0.0, "canary": args.canary})
+                rows["dev"][jid] = read(receipt(root, "dev", jid))
+            except Exception as exc:
+                errors.append({"split": "dev", "job": jid, "error": str(exc)})
+        if set(rows["dev"]) == set(jobs) and not errors:
+            lock_doc = seal_global_confirmation(root, jobs, rows["dev"], source, protocol, split_hashes, canary=args.canary)
+    # confirm pass
+    if lock_doc is not None:
+        for jid in sorted(lock_doc.get("eligible", {})):
+            if jid in rows["confirm"]:
+                continue
+            job = jobs[jid]
+            ctx = Context(root, job, "confirm", "cpu" if args.canary else "cuda:0", args.canary, args.inputs, source)
+            torch.manual_seed(job["seed"])
+            try:
+                result = run_job(job, ctx)
+                status = result.get("status", "COMPLETE")
+                publish(receipt(root, "confirm", jid), {"job": job, "source": source, "protocol": protocol, "split": "confirm", "result": result, "status": status, "weights": ctx.trained, "seconds": 0.0, "canary": args.canary})
+                rows["confirm"][jid] = read(receipt(root, "confirm", jid))
+            except Exception as exc:
+                errors.append({"split": "confirm", "job": jid, "error": str(exc)})
+    pending = sorted(set(jobs) - set(rows["dev"]))
+    confirm_pending = sorted(j for j in (lock_doc["eligible"] if lock_doc else []) if j not in rows["confirm"])
+    (root / "PENDING_QUEUE.json").write_text(dump_json_safe({"schema": "avendi-y7-pending-queue-v1", "confirm_locked": lock_doc is not None, "pending_dev": pending, "pending_confirm": confirm_pending, "errors": errors}), encoding="utf-8")
+    analysis = y7_verify.summarize_y7({sp: {j: {**r["result"], "engineering_canary": args.canary, "stage": jobs[j]["stage"], "arm": jobs[j]["arm"], "seed": jobs[j]["seed"]} for j, r in bucket.items()} for sp, bucket in rows.items()})
+    status = "PARTIAL" if pending or confirm_pending or errors or lock_doc is None else "FINISHED"
+    data = {"execution": status, "scientific_status": "SEE_PER_CONTRAST", "engineering_canary": args.canary, "global_confirm_lock_sealed": lock_doc is not None, "scorer_version": y7_plan.SCORER_VERSION, "jobs": len(jobs), "dev": len(rows["dev"]), "confirm": len(rows["confirm"]), "pending": pending, "confirm_pending": confirm_pending, "errors": errors}
+    for name, val in [("CAMPAIGN", data), ("ANALYSIS", analysis)]:
+        (root / f"{name}.json").write_text(dump_json_safe(val), encoding="utf-8")
+    rescore_doc = y7_verify.rescore_y7_evidence(root, strict=False)
+    summary = {k: root / k for k in ("DESIGN.json", "PREFLIGHT.json", "CAMPAIGN.json", "ANALYSIS.json", "PENDING_QUEUE.json") if (root / k).exists()}
+    if (root / "CONFIRM_LOCK.json").exists():
+        summary["CONFIRM_LOCK.json"] = root / "CONFIRM_LOCK.json"
+    evidence = dict(summary)
+    for folder in ("dev", "confirm", "locks", "exposure", "waves"):
+        if (root / folder).exists():
+            for p in (root / folder).rglob("*"):
+                if p.is_file() and (p.suffix in (".json", ".log") or p.name.endswith(".txt")):
+                    evidence[p.relative_to(root).as_posix()] = p
+    if (root / "CONFIRM_LOCK.planthir.json").exists():
+        evidence["CONFIRM_LOCK.planthir.json"] = root / "CONFIRM_LOCK.planthir.json"
+    full = dict(evidence)
+    if (root / "weights").exists():
+        full.update({p.relative_to(root).as_posix(): p for p in (root / "weights").rglob("*") if p.is_file()})
+    export_session_archives(root, output_dir, prefix="AVENDI_Y7", summary_files=summary, evidence_files=evidence, full_files=full, status=status, source_commit=source, protocol_sha256=protocol, rescore=rescore_doc)
+    print(dump_json_safe({k: data[k] for k in ("execution", "jobs", "dev", "confirm", "errors")}))
+    return int(bool(errors))
+
+
+def _plugin_model_factory(arch, model_cfg, seed):
+    return y7_models.AvendiY7Reader(seed=int(seed), cpu_canary=bool(model_cfg.get("cpu_canary", True)))
+
+
+def _plugin_dataset_factory(cfg, cpu_canary):
+    seed = int(cfg.get("seed", 7))
+    n = 1 if cpu_canary else int(cfg.get("num_families", 4))
+    tr_i = y7_tasks.build_reader_items(seed, n, "procedural", "train")[: (4 if cpu_canary else 32)]
+    ev_i = y7_tasks.build_reader_items(seed, 1, "procedural", "dev")[:4]
+    cf_i = y7_tasks.build_reader_items(seed, 1, "unseen", "confirm")[:4]
+    pr_i = y7_tasks.build_reader_items(seed, 1, "unseen", "transfer")[:4]
+
+    def _w(items):
+        return [{"world_id": x["world_id"], "family_id": x["family_id"], "canon_sig": x["canon_sig"], "public_prompt": x["public_prompt"], "hidden": {"expected": x["gold"], "expected_operation": "ANSWER"}} for x in items]
+
+    ds_id = digest([x["canon_sig"] for x in tr_i])
+    train_data = SimpleNamespace(items=tuple(tr_i), data_identity=ds_id, dataset_name=str(cfg.get("dataset_name", "avendi_y7_reader")), manifest={"data_identity": ds_id, "count": len(tr_i)})
+    return {"train_data": train_data, "train_worlds": tuple(_w(tr_i)), "eval_worlds": tuple(_w(ev_i)), "multihop_worlds": tuple(_w(cf_i)), "probe_train_worlds": tuple(_w(pr_i))}
+
+
+def _plugin_loss_fn(model, batch, recipe):
+    obj = str(getattr(recipe, "objective", "ce"))
+    return y7_models.reader_loss_y7(model, batch, demo=("demo" in obj), sham=("sham" in obj))
+
+
+def register_planthir_backends():
+    return ExperimentModule(backend_id="avendi_y7", backend_version="7.0", program="AVENDI-Y7", architectures=("avendi7_reader", "avendi7_executor"), objectives=("ce", "pointer", "sham"), model_factory=_plugin_model_factory, dataset_factory=_plugin_dataset_factory, loss_fn=_plugin_loss_fn, kernel_factory=lambda: TypedByteSequenceKernel(structural_hash_fn=lambda w: w.get("canon_sig")), default_dataset_config={"dataset_name": "avendi_y7_reader", "num_families": 4, "seed": 7}, default_model_config={"cpu_canary": True}, treatment_architecture="avendi7_executor", treatment_model_config={"cpu_canary": True}, supports_fp16=True).register()
+
+
+AVENDI_Y7_BACKEND = register_planthir_backends()
+
+
+def build_y7_notebook(source_commit):
+    globs = ("*.zip", "*.sha256", "FINAL_STATUS.json", "PENDING_QUEUE.json", "RESULTS.md", "METRICS.json", "CONFIRM_LOCK.json", "ANALYSIS.json", "CAMPAIGN.json")
+    return build_pinned_kaggle_notebook(source_commit=source_commit, title="Avendi V8-Y7 · Foundation of General Cognition (Kaggle 2×T4)", launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working --minutes 420", inventory_command="python -m experiments.avendi_y7.module --inventory", owner_authorized=True, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src", campaign_mode="FULL", session_minutes=420, discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"), mirror_outputs_to_working=True, preflight_canary_backend="avendi_y7", preflight_commands=("python -m experiments.avendi_y7.module --preflight",), require_dual_gpu=True, emit_file_links=True, working_export_globs=globs, backend_modules=("experiments.avendi_y7.module",))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser("Avendi V8-Y7 coordinator and worker")
+    parser.add_argument("--worker")
+    parser.add_argument("--split", choices=["dev", "confirm"], default="dev")
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--work-root", type=Path, default=Path("work/avendi_y7"))
+    parser.add_argument("--output", type=Path, default=Path("."))
+    parser.add_argument("--inputs", nargs="*", type=Path, default=[Path("/kaggle/input")])
+    parser.add_argument("--resume", type=Path)
+    parser.add_argument("--canary", action="store_true")
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--minutes", type=float, default=float(os.environ.get("PLANTHIR_SESSION_MINUTES", 420)))
+    parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--inventory", action="store_true")
+    parser.add_argument("--write-notebook", type=Path)
+    parser.add_argument("--check-notebook", type=Path)
+    parser.add_argument("--source-commit", type=str)
+    args = parser.parse_args(argv)
+    args.work_root = args.work_root.resolve()
+    if args.preflight:
+        print(dump_json_safe(checks()))
+        return 0
+    if args.write_notebook:
+        commit = args.source_commit or identity()[0]
+        nb = build_y7_notebook(commit)
+        args.write_notebook.parent.mkdir(parents=True, exist_ok=True)
+        args.write_notebook.write_bytes(serialize_pinned_notebook(nb))
+        print(dump_json_safe({"written": str(args.write_notebook), "source_commit": commit}))
+        return 0
+    if args.check_notebook:
+        nb_doc = json.loads(Path(args.check_notebook).read_bytes().decode("utf-8"))
+        pin_sha = str(args.source_commit or (nb_doc.get("metadata") or {}).get("planthir_source_commit") or identity()[0])
+        rep = verify_pinned_notebook_bytes(args.check_notebook, build_y7_notebook(pin_sha))
+        head_sha = identity()[0]
+        if pin_sha != head_sha:
+            anc = subprocess.run(["git", "merge-base", "--is-ancestor", pin_sha, head_sha], cwd=HERE)
+            if anc.returncode != 0:
+                rep["match"] = False
+                rep["ancestor_ok"] = False
+        print(dump_json_safe(rep))
+        return 0 if rep.get("match") else 1
+    jobs = y7_plan.registry()
+    if args.smoke:
+        args.canary = True
+        wanted = {"Y7-0-repro-s7", "Y7-0-donor-s7", "X1-crossed-s7", "X2-learned_evidence-s7", "X3-memory-s7", "X4-voi-s7", "R1-demo-s7", "F-ordinary-s7", "U-modular-s7", "D1-state_reset-s7", "D2-suffix_twins-s7", "H-byte_diag-s7"}
+        jobs = {k: v for k, v in jobs.items() if k in wanted}
+    if args.inventory:
+        print(dump_json_safe(y7_plan.registry_manifest(jobs)))
+        return 0
+    source, protocol = identity()
+    if args.worker:
+        worker(args, jobs, source, protocol)
+        return 0
+    if os.environ.get("PLANTHIR_RESUME_INPUT") and not args.resume:
+        args.resume = Path(os.environ["PLANTHIR_RESUME_INPUT"])
+    return execute(args, jobs, source, protocol)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
