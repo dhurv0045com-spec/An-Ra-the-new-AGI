@@ -589,7 +589,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
         fp32_vars: set[str],
         matmul_vars: set[str],
         inside_autocast: bool,
+        autocast_disabled: bool = False,
     ) -> None:
+        if autocast_disabled:
+            return
         for child in ast.walk(expr):
             if isinstance(child, ast.Call) and isinstance(child.func, ast.Attribute):
                 attr = child.func.attr
@@ -616,8 +619,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                                     "from_matmul_op": _expr_uses_matmul(recv, matmul_vars),
                                     "inside_autocast": inside_autocast,
                                     "remediation": (
-                                        "Cast tensor with .float() or .to(torch.float32) before masking, or use "
-                                        "torch.finfo(x.dtype).min / 2.0."
+                                        "torch.autocast(..., dtype=torch.float16) downcasts torch.bmm/matmul/einsum "
+                                        "outputs to float16 even when inputs are .float(); wrap score+mask+softmax in "
+                                        "torch.amp.autocast(..., enabled=False) / amp_autocast_context(dev, use_amp=False), "
+                                        "or cast the bmm/matmul output with .float() / .to(torch.float32) before masking."
                                     ),
                                 }
                             )
@@ -636,7 +641,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                                 "literal_value": a_lit,
                                 "from_matmul_op": _expr_uses_matmul(child.args[2], matmul_vars),
                                 "inside_autocast": inside_autocast,
-                                "remediation": "Cast tensor operand with .float() before torch.where(..., -1e9).",
+                                "remediation": (
+                                    "Wrap score+mask+softmax in torch.amp.autocast(..., enabled=False) / "
+                                    "amp_autocast_context(dev, use_amp=False) or cast tensor operand with .float() before torch.where(..., -1e9)."
+                                ),
                             }
                         )
                     if b_lit is not None and abs(b_lit) > 65504.0 and not _is_fp32_cast_expr(child.args[1], fp32_vars):
@@ -651,7 +659,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                                 "literal_value": b_lit,
                                 "from_matmul_op": _expr_uses_matmul(child.args[1], matmul_vars),
                                 "inside_autocast": inside_autocast,
-                                "remediation": "Cast tensor operand with .float() before torch.where(..., -1e9).",
+                                "remediation": (
+                                    "Wrap score+mask+softmax in torch.amp.autocast(..., enabled=False) / "
+                                    "amp_autocast_context(dev, use_amp=False) or cast tensor operand with .float() before torch.where(..., -1e9)."
+                                ),
                             }
                         )
             elif isinstance(child, ast.Call) and isinstance(child.func, ast.Name) and child.func.id == "where" and len(child.args) >= 3:
@@ -669,7 +680,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                                 "literal_value": lit,
                                 "from_matmul_op": _expr_uses_matmul(child.args[tensor_idx], matmul_vars),
                                 "inside_autocast": inside_autocast,
-                                "remediation": "Cast tensor operand with .float() before where(..., -1e9).",
+                                "remediation": (
+                                    "Wrap score+mask+softmax in torch.amp.autocast(..., enabled=False) / "
+                                    "amp_autocast_context(dev, use_amp=False) or cast tensor operand with .float() before where(..., -1e9)."
+                                ),
                             }
                         )
             elif isinstance(child, ast.BinOp) and isinstance(child.op, ast.Mult):
@@ -687,7 +701,9 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                             "literal_value": l_lit,
                             "from_matmul_op": _expr_uses_matmul(child.right, matmul_vars),
                             "inside_autocast": inside_autocast,
-                            "remediation": "Cast mask/score tensor to .float() before multiplying by -1e9.",
+                            "remediation": (
+                                "Wrap score+mask+softmax in torch.amp.autocast(..., enabled=False) or cast mask/score tensor to .float() before multiplying by -1e9."
+                            ),
                         }
                     )
                 elif r_lit is not None and abs(r_lit) > 65504.0 and l_lit is None and not _is_fp32_cast_expr(child.left, fp32_vars):
@@ -702,7 +718,9 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                             "literal_value": r_lit,
                             "from_matmul_op": _expr_uses_matmul(child.left, matmul_vars),
                             "inside_autocast": inside_autocast,
-                            "remediation": "Cast mask/score tensor to .float() before multiplying by -1e9.",
+                            "remediation": (
+                                "Wrap score+mask+softmax in torch.amp.autocast(..., enabled=False) or cast mask/score tensor to .float() before multiplying by -1e9."
+                            ),
                         }
                     )
 
@@ -714,6 +732,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
         fp32_vars: set[str],
         matmul_vars: set[str],
         autocast_depth: int,
+        autocast_disabled: bool = False,
     ) -> None:
         for stmt in stmts:
             if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -724,6 +743,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=set(),
                     matmul_vars=set(),
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 continue
             if isinstance(stmt, ast.ClassDef):
@@ -734,10 +754,12 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=set(),
                     matmul_vars=set(),
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 continue
             if isinstance(stmt, (ast.With, ast.AsyncWith)):
                 added_depth = 0
+                next_disabled = autocast_disabled
                 for item in stmt.items:
                     ctx_expr = item.context_expr
                     _scan_expr(
@@ -747,8 +769,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                         fp32_vars=fp32_vars,
                         matmul_vars=matmul_vars,
                         inside_autocast=autocast_depth > 0,
+                        autocast_disabled=autocast_disabled,
                     )
-                    if isinstance(ctx_expr, ast.Call) and _attr_dotted_tail(ctx_expr.func).split(".")[-1] == "autocast":
+                    call_tail = _attr_dotted_tail(ctx_expr.func).split(".")[-1] if isinstance(ctx_expr, ast.Call) else ""
+                    if isinstance(ctx_expr, ast.Call) and call_tail == "autocast":
                         enabled_false = False
                         has_enabled_kw = False
                         for kw in ctx_expr.keywords:
@@ -756,7 +780,10 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                                 has_enabled_kw = True
                                 if isinstance(kw.value, ast.Constant) and kw.value.value is False:
                                     enabled_false = True
-                        if not enabled_false:
+                        if enabled_false:
+                            next_disabled = True
+                        else:
+                            next_disabled = False
                             added_depth += 1
                             dev_node = ctx_expr.args[0] if ctx_expr.args else None
                             if dev_node is None:
@@ -783,6 +810,14 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                                             ),
                                         }
                                     )
+                    elif isinstance(ctx_expr, ast.Call) and call_tail in ("amp_autocast_context", "amp_context"):
+                        for kw in ctx_expr.keywords:
+                            if kw.arg == "use_amp" and isinstance(kw.value, ast.Constant):
+                                if kw.value.value is False:
+                                    next_disabled = True
+                                elif kw.value.value is True:
+                                    next_disabled = False
+                                    added_depth += 1
                 _walk_stmt_list(
                     stmt.body,
                     src_label=src_label,
@@ -790,6 +825,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=set(fp32_vars),
                     matmul_vars=set(matmul_vars),
                     autocast_depth=autocast_depth + added_depth,
+                    autocast_disabled=next_disabled,
                 )
                 continue
             if isinstance(stmt, ast.If):
@@ -800,6 +836,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     inside_autocast=autocast_depth > 0,
+                    autocast_disabled=autocast_disabled,
                 )
                 _walk_stmt_list(
                     stmt.body,
@@ -808,6 +845,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=set(fp32_vars),
                     matmul_vars=set(matmul_vars),
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 _walk_stmt_list(
                     stmt.orelse,
@@ -816,6 +854,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=set(fp32_vars),
                     matmul_vars=set(matmul_vars),
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 continue
             if isinstance(stmt, (ast.For, ast.AsyncFor)):
@@ -826,6 +865,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     inside_autocast=autocast_depth > 0,
+                    autocast_disabled=autocast_disabled,
                 )
                 _walk_stmt_list(
                     stmt.body,
@@ -834,6 +874,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 _walk_stmt_list(
                     stmt.orelse,
@@ -842,6 +883,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 continue
             if isinstance(stmt, ast.While):
@@ -852,6 +894,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     inside_autocast=autocast_depth > 0,
+                    autocast_disabled=autocast_disabled,
                 )
                 _walk_stmt_list(
                     stmt.body,
@@ -860,6 +903,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 continue
             if isinstance(stmt, ast.Try):
@@ -870,6 +914,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 for h in stmt.handlers:
                     _walk_stmt_list(
@@ -879,6 +924,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                         fp32_vars=fp32_vars,
                         matmul_vars=matmul_vars,
                         autocast_depth=autocast_depth,
+                        autocast_disabled=autocast_disabled,
                     )
                 _walk_stmt_list(
                     stmt.orelse,
@@ -887,6 +933,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 _walk_stmt_list(
                     stmt.finalbody,
@@ -895,6 +942,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     autocast_depth=autocast_depth,
+                    autocast_disabled=autocast_disabled,
                 )
                 continue
             if isinstance(stmt, ast.Assign):
@@ -905,8 +953,9 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     inside_autocast=autocast_depth > 0,
+                    autocast_disabled=autocast_disabled,
                 )
-                is_fp32 = _is_fp32_cast_expr(stmt.value, fp32_vars)
+                is_fp32 = _is_fp32_cast_expr(stmt.value, fp32_vars) or autocast_disabled
                 uses_mm = (not is_fp32) and _expr_uses_matmul(stmt.value, matmul_vars)
                 for tgt in stmt.targets:
                     for vname in _assigned_var_names(tgt):
@@ -928,8 +977,9 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                     fp32_vars=fp32_vars,
                     matmul_vars=matmul_vars,
                     inside_autocast=autocast_depth > 0,
+                    autocast_disabled=autocast_disabled,
                 )
-                is_fp32 = _is_fp32_cast_expr(stmt.value, fp32_vars)
+                is_fp32 = _is_fp32_cast_expr(stmt.value, fp32_vars) or autocast_disabled
                 uses_mm = (not is_fp32) and _expr_uses_matmul(stmt.value, matmul_vars)
                 for vname in _assigned_var_names(stmt.target):
                     if is_fp32:
@@ -949,6 +999,7 @@ def audit_fp16_autocast_source(source_or_obj: Any, *, label: str = "<source>") -
                 fp32_vars=fp32_vars,
                 matmul_vars=matmul_vars,
                 inside_autocast=autocast_depth > 0,
+                autocast_disabled=autocast_disabled,
             )
 
     for src_label, src_text in sources:

@@ -376,3 +376,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Added finite-horizon `solve_bellman_dp` and `MultiTurnBellmanKernelEvaluator` (multi-turn `UniversalObservation` invariants, Bellman regret & joint world×render endpoints) in `scoring.py` (`Palantiri.solve_bellman_dp` / `multiturn_evaluator` / `__init__.py`).
 - Added `capture_full_rng_state` / `scaler_state_fn` / `sampler_cursor_fn` / `extra_rng_state_fn` persistence & restore in `GenericExperimentTrainer` / `BytePromptTrainer`, `win_long_path` in `save_inference_milestone_weights`, and custom `rescore_fn` in `run_registered_plan` (`runtime.py`).
 - Updated 3-way manuals, added `test_level7_multiturn_bellman_full_rng_hooks_and_custom_rescore` (`tests/test_planthir_level7.py`), and verified Level-7/manual/v2/X3/tree suites, `shield`, and `doctor` on CPU (live GPU pending).
+
+### 2026-11-29 | Antigravity | Document torch.bmm Autocast Downcast & Causal Conv1d Parity, Harden FP16 AST Audit
+- Updated `audit_fp16_autocast_source` (`instrument.py`) to honor `autocast(..., enabled=False)` / `amp_autocast_context(..., use_amp=False)` blocks and highlight that `torch.autocast` downcasts `torch.bmm`/`matmul`/`einsum` outputs to `float16` even with `.float()` inputs.
+- Documented both `torch.bmm` FP16 autocast disabling and strictly causal `Conv1d` left-padding (`F.pad(..., (kernel_size - 1, 0))`, `padding=0`) across 3-way manuals (`orchestrator_agent.md`, `execution_agent.md`, `agent.md`).
+- Added `test_fp16_bmm_float_inputs_still_downcast_and_autocast_disabled_fix` (`tests/test_planthir_fp16_autocast_gate.py`) and verified FP16/manual/Level-7/tree suites, `shield`, and `doctor` on CPU (live GPU pending).

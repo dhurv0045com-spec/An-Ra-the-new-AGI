@@ -404,3 +404,88 @@ def good_attn(q, k, mask):
     )
     assert rep_all_false_masked["passed"] is False
     assert any("fp16_static_ast_hazard" in d for d in rep_all_false_masked["defects"])
+
+
+class _BmmFloatInputNet(nn.Module):
+    def __init__(self, *, wrap_autocast_disabled: bool) -> None:
+        super().__init__()
+        self.q_proj = nn.Linear(4, 4, bias=False)
+        self.k_proj = nn.Linear(4, 4, bias=False)
+        self.head = nn.Linear(4, 2)
+        self.wrap_autocast_disabled = wrap_autocast_disabled
+
+    def forward(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        q_v = self.q_proj(x)
+        k_v = self.k_proj(x)
+        if self.wrap_autocast_disabled:
+            with torch.amp.autocast(x.device.type, enabled=False):
+                scores = torch.bmm(q_v.float(), k_v.float().transpose(1, 2))
+                masked = scores.masked_fill(mask, -1e9)
+                probs = F.softmax(masked, dim=-1)
+                ctx = torch.bmm(probs, x.float())[:, 0, :]
+        else:
+            # Even with .float() inputs, autocast downcasts torch.bmm output to float16!
+            scores = torch.bmm(q_v.float(), k_v.float().transpose(1, 2))
+            masked = scores.masked_fill(mask, -1e9)
+            probs = F.softmax(masked.float(), dim=-1)
+            ctx = torch.bmm(probs, x.float())[:, 0, :]
+        return self.head(ctx.to(x.dtype))
+
+
+def test_fp16_bmm_float_inputs_still_downcast_and_autocast_disabled_fix() -> None:
+    from anra_v5.palantiri import audit_fp16_autocast_source
+
+    x_in = torch.ones((2, 3, 4), dtype=torch.float32)
+    mask_in = torch.tensor(
+        [[[False, False, True], [False, False, True], [False, False, True]],
+         [[False, True, True], [False, True, True], [False, True, True]]],
+        dtype=torch.bool,
+    )
+    targets = torch.tensor([0, 1], dtype=torch.long)
+
+    bad_net = _BmmFloatInputNet(wrap_autocast_disabled=False)
+    rep_bad = validate_fp16_autocast_forward_backward(
+        bad_net,
+        lambda m: F.cross_entropy(m(x_in, mask_in).float(), targets),
+    )
+    assert rep_bad["passed"] is False
+    assert any("Half" in d or "overflow" in d for d in rep_bad["defects"])
+
+    good_net = _BmmFloatInputNet(wrap_autocast_disabled=True)
+    rep_good = validate_fp16_autocast_forward_backward(
+        good_net,
+        lambda m: F.cross_entropy(m(x_in, mask_in).float(), targets),
+    )
+    assert rep_good["passed"] is True
+
+    bad_src = """
+import torch
+def bad_bmm_attn(q_v, k_v, mask):
+    scores = torch.bmm(q_v.float(), k_v.float().transpose(1, 2))
+    scores = scores.masked_fill(mask, -1e9)
+    return torch.softmax(scores.float(), dim=-1)
+"""
+    safe_disabled_src = """
+import torch
+def safe_bmm_attn(q_v, k_v, mask):
+    with torch.amp.autocast("cpu", enabled=False):
+        scores = torch.bmm(q_v.float(), k_v.float().transpose(1, 2))
+        scores = scores.masked_fill(mask, -1e9)
+        return torch.softmax(scores, dim=-1)
+"""
+    safe_ctx_src = """
+from anra_v5.palantiri import amp_autocast_context
+import torch
+def safe_bmm_ctx(q_v, k_v, mask):
+    with amp_autocast_context(q_v.device, use_amp=False):
+        scores = torch.bmm(q_v.float(), k_v.float().transpose(1, 2))
+        scores = scores.masked_fill(mask, -1e9)
+        return torch.softmax(scores, dim=-1)
+"""
+    audit_bad = audit_fp16_autocast_source(bad_src, label="bad_bmm.py")
+    assert audit_bad["passed"] is False
+    assert audit_bad["errors"][0]["code"] == "FP16_HALF_MASK_OVERFLOW_HAZARD"
+    assert "enabled=False" in audit_bad["errors"][0]["remediation"]
+
+    assert audit_fp16_autocast_source(safe_disabled_src, label="safe_dis.py")["passed"] is True
+    assert audit_fp16_autocast_source(safe_ctx_src, label="safe_ctx.py")["passed"] is True
