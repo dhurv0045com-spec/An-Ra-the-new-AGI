@@ -515,3 +515,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Built full 5-stage S0-S4 ledger (`91` jobs): X5 donor verification/inheritance, B1-MH, B-TWINS, B2, B3.0-B3.5, C0-C2 mechanisms/shams, and D1-D2 with automatic stage gates, intra-stage waves, and per-stage `_orch/` isolation (`PALANTIRI_FEEDBACK.md`).
 - Verified on CPU: Palantiri L7 `doctor`/`calibrate`/`shield` (`4/4`), isolated `git archive` `stage-a --canary` (`352/352` oracle), and `38 passed in 403.21s` across X6/X5/tree/Palantiri suites.
 - Pinned `notebooks/ELENDRIL_V8_X6_KAGGLE_T4X2.ipynb` (`13,927` bytes) to `e21481ee`; ready for single-launch adaptive Kaggle 2xT4 execution reusing any attached X5 FULL archive.
+
+### 2026-11-29 | Codex | V8-X6 owner evidence audit
+- Verified archive, 91 receipts, leaves and lineage. Recomputed joint outcomes and compared all stages.
+- Isolated disconnected graft output on a saved checkpoint and zero pair-margin gradient on an aligned counterfactual fixture. Filed evidence and repair decisions under Experiment Result/V8-X6.

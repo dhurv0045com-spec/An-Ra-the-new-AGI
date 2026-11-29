@@ -1,0 +1,737 @@
+{
+  "archive_bytes": 6855626681,
+  "archive_sha256": "bc692c499af804c20a1f6b04f95af939df02a00457b432422775b93bdda03571",
+  "source": "e21481ee1e11e1d2c4c97f2efe246efa8c5dee93",
+  "manifest_entries_verified": 194,
+  "worker_seconds": 29762.731497067994,
+  "graft_probe": {
+    "seed": 7,
+    "split": "dev",
+    "first_cases": 4,
+    "intervention": "zero donor_proj.weight only",
+    "max_abs_action_logits_delta": [
+      0.0054931640625,
+      0.005429267883300781,
+      0.0054187774658203125,
+      0.005471229553222656
+    ],
+    "max_abs_log_p_unified_delta": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "pair_margin_fixture": {
+    "inputs": [
+      "VALUE=A",
+      "VALUE=B"
+    ],
+    "targets": [
+      "ANSWER:A",
+      "ANSWER:B"
+    ],
+    "model": "tiny R-Ref seed 7",
+    "aux_loss": 0.10000000149,
+    "max_abs_aux_gradient": 0
+  },
+  "b1_recomputed_coverage_effect": {
+    "7": 0.18892045454545447,
+    "19": 0.2073863636363636,
+    "41": 0.21022727272727276
+  },
+  "jobs": {
+    "X6-S1-broad-fresh-s19": {
+      "dev_joint_y": 0.45454545454545453,
+      "dev_marginal_acc": 0.5944602272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-fresh-s41": {
+      "dev_joint_y": 0.44886363636363635,
+      "dev_marginal_acc": 0.6036931818181818,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-fresh-s7": {
+      "dev_joint_y": 0.4289772727272727,
+      "dev_marginal_acc": 0.6001420454545454,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-fresh-s7swap": {
+      "dev_joint_y": 0.4602272727272727,
+      "dev_marginal_acc": 0.6086647727272727,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-repeated-s19": {
+      "dev_joint_y": 0.41761363636363635,
+      "dev_marginal_acc": 0.5930397727272727,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-repeated-s41": {
+      "dev_joint_y": 0.38920454545454547,
+      "dev_marginal_acc": 0.5710227272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-repeated-s7": {
+      "dev_joint_y": 0.4346590909090909,
+      "dev_marginal_acc": 0.6100852272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-broad-repeated-s7swap": {
+      "dev_joint_y": 0.3465909090909091,
+      "dev_marginal_acc": 0.5688920454545454,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-narrow-fresh-s19": {
+      "dev_joint_y": 0.21306818181818182,
+      "dev_marginal_acc": 0.38707386363636365,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-narrow-fresh-s41": {
+      "dev_joint_y": 0.20738636363636365,
+      "dev_marginal_acc": 0.3934659090909091,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-narrow-fresh-s7": {
+      "dev_joint_y": 0.26420454545454547,
+      "dev_marginal_acc": 0.44176136363636365,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S1-narrow-repeated-s19": {
+      "dev_joint_y": 0.24431818181818182,
+      "dev_marginal_acc": 0.4588068181818182,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-narrow-repeated-s41": {
+      "dev_joint_y": 0.21022727272727273,
+      "dev_marginal_acc": 0.35014204545454547,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S1-narrow-repeated-s7": {
+      "dev_joint_y": 0.2215909090909091,
+      "dev_marginal_acc": 0.40198863636363635,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S2-B1H-broad-fresh-s7": {
+      "dev_joint_y": 0.5511363636363636,
+      "dev_marginal_acc": 0.640625,
+      "successful_updates": 2048,
+      "inherited_from": {
+        "parent_ckpt_sha256": "7966619f7daa4962d8830e8808237168be29000cc3d4309c882e7dddb348b55d",
+        "parent_job_id": "X6-S2-B1M-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B1H-broad-repeated-s7": {
+      "dev_joint_y": 0.36079545454545453,
+      "dev_marginal_acc": 0.5575284090909091,
+      "successful_updates": 2047,
+      "inherited_from": {
+        "parent_ckpt_sha256": "9da52d330d5946ac9bf06d0589c9ef037903e3091eac8170496263d2d95e6ceb",
+        "parent_job_id": "X6-S2-B1M-broad-repeated-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B1M-broad-fresh-s7": {
+      "dev_joint_y": 0.5255681818181818,
+      "dev_marginal_acc": 0.6207386363636364,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B1M-broad-repeated-s7": {
+      "dev_joint_y": 0.38920454545454547,
+      "dev_marginal_acc": 0.5703125,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "a8d7a32ced4d773539f8a5485263a6a12f04c161fba73bc79e5c099da8966ebf",
+        "parent_job_id": "X6-S1-broad-repeated-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B2-D2-ExactCF-s19": {
+      "dev_joint_y": 0.2840909090909091,
+      "dev_marginal_acc": 0.46235795454545453,
+      "successful_updates": 1023,
+      "inherited_from": {
+        "parent_ckpt_sha256": "7dd2dffef96c975b0a1e785fa3d06e51234f04cd670a888448967343f609fc80",
+        "parent_job_id": "X6-S1-broad-fresh-s19",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B2-D2-ExactCF-s41": {
+      "dev_joint_y": 0.5028409090909091,
+      "dev_marginal_acc": 0.6100852272727273,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "82f4d3ad9bde838d9890e11e4f418d6f0fecb5005a61b1f6d7058da480669d2d",
+        "parent_job_id": "X6-S1-broad-fresh-s41",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B2-D2-ExactCF-s7": {
+      "dev_joint_y": 0.5340909090909091,
+      "dev_marginal_acc": 0.6164772727272727,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B2-D4-ECCO-s19": {
+      "dev_joint_y": 0.5142045454545454,
+      "dev_marginal_acc": 0.625,
+      "successful_updates": 1023,
+      "inherited_from": {
+        "parent_ckpt_sha256": "7dd2dffef96c975b0a1e785fa3d06e51234f04cd670a888448967343f609fc80",
+        "parent_job_id": "X6-S1-broad-fresh-s19",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B2-D4-ECCO-s41": {
+      "dev_joint_y": 0.48011363636363635,
+      "dev_marginal_acc": 0.6022727272727273,
+      "successful_updates": 1023,
+      "inherited_from": {
+        "parent_ckpt_sha256": "82f4d3ad9bde838d9890e11e4f418d6f0fecb5005a61b1f6d7058da480669d2d",
+        "parent_job_id": "X6-S1-broad-fresh-s41",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B2-D4-ECCO-s7": {
+      "dev_joint_y": 0.4375,
+      "dev_marginal_acc": 0.5703125,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B3.0-GrammarCE-s7": {
+      "dev_joint_y": 0.5142045454545454,
+      "dev_marginal_acc": 0.6342329545454546,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B3.1-PairMargin-s7": {
+      "dev_joint_y": 0.5454545454545454,
+      "dev_marginal_acc": 0.6342329545454546,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B3.2-EquivCF-s7": {
+      "dev_joint_y": 0.5085227272727273,
+      "dev_marginal_acc": 0.6129261363636364,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B3.3-StepUtility-s7": {
+      "dev_joint_y": 0.5284090909090909,
+      "dev_marginal_acc": 0.6242897727272727,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B3.4-VerifyCalib-s7": {
+      "dev_joint_y": 0.5142045454545454,
+      "dev_marginal_acc": 0.6079545454545454,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-B3.5-PersistMem-s7": {
+      "dev_joint_y": 0.0,
+      "dev_marginal_acc": 0.08309659090909091,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S2-BTWINS-A-s7": {
+      "dev_joint_y": 0.35795454545454547,
+      "dev_marginal_acc": 0.5426136363636364,
+      "successful_updates": 1022,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-BTWINS-B-s7": {
+      "dev_joint_y": 0.42329545454545453,
+      "dev_marginal_acc": 0.5596590909090909,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-BTWINS-C-s7": {
+      "dev_joint_y": 0.2471590909090909,
+      "dev_marginal_acc": 0.4744318181818182,
+      "successful_updates": 1023,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-BTWINS-D-s7": {
+      "dev_joint_y": 0.36363636363636365,
+      "dev_marginal_acc": 0.5099431818181818,
+      "successful_updates": 1023,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S2-BTWINS-E-s7": {
+      "dev_joint_y": 0.4715909090909091,
+      "dev_marginal_acc": 0.5930397727272727,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "85f6c3c834efd5f78ef3ad6d457386ab43c4fcf1a62b272765eca981fbe336eb",
+        "parent_job_id": "X6-S1-broad-fresh-s7",
+        "source": "x6_parent"
+      }
+    },
+    "X6-S3-C0-Base-s19": {
+      "dev_joint_y": 0.4346590909090909,
+      "dev_marginal_acc": 0.5553977272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C0-Base-s41": {
+      "dev_joint_y": 0.3210227272727273,
+      "dev_marginal_acc": 0.4978693181818182,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C0-Base-s7": {
+      "dev_joint_y": 0.4375,
+      "dev_marginal_acc": 0.5816761363636364,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C0-P-Ref-s19": {
+      "dev_joint_y": 0.5170454545454546,
+      "dev_marginal_acc": 0.6349431818181818,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C0-P-Ref-s41": {
+      "dev_joint_y": 0.4971590909090909,
+      "dev_marginal_acc": 0.6200284090909091,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C0-P-Ref-s7": {
+      "dev_joint_y": 0.46875,
+      "dev_marginal_acc": 0.609375,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C0-R-Ref-s19": {
+      "dev_joint_y": 0.4289772727272727,
+      "dev_marginal_acc": 0.5610795454545454,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C0-R-Ref-s41": {
+      "dev_joint_y": 0.38920454545454547,
+      "dev_marginal_acc": 0.5653409090909091,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C0-R-Ref-s7": {
+      "dev_joint_y": 0.5284090909090909,
+      "dev_marginal_acc": 0.6349431818181818,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-P-s19": {
+      "dev_joint_y": 0.45454545454545453,
+      "dev_marginal_acc": 0.59375,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-P-s41": {
+      "dev_joint_y": 0.4403409090909091,
+      "dev_marginal_acc": 0.5887784090909091,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-P-s7": {
+      "dev_joint_y": 0.5426136363636364,
+      "dev_marginal_acc": 0.6271306818181818,
+      "successful_updates": 1022,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-READ-s19": {
+      "dev_joint_y": 0.5085227272727273,
+      "dev_marginal_acc": 0.6207386363636364,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-READ-s41": {
+      "dev_joint_y": 0.4289772727272727,
+      "dev_marginal_acc": 0.5703125,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-READ-s7": {
+      "dev_joint_y": 0.5340909090909091,
+      "dev_marginal_acc": 0.6321022727272727,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-REL-ShamOp-s19": {
+      "dev_joint_y": 0.4460227272727273,
+      "dev_marginal_acc": 0.5866477272727273,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-REL-ShamOp-s41": {
+      "dev_joint_y": 0.5397727272727273,
+      "dev_marginal_acc": 0.6171875,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-REL-ShamOp-s7": {
+      "dev_joint_y": 0.4744318181818182,
+      "dev_marginal_acc": 0.5980113636363636,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-REL-s19": {
+      "dev_joint_y": 0.4346590909090909,
+      "dev_marginal_acc": 0.6044034090909091,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-REL-s41": {
+      "dev_joint_y": 0.5227272727272727,
+      "dev_marginal_acc": 0.6257102272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C1-C-REL-s7": {
+      "dev_joint_y": 0.5056818181818182,
+      "dev_marginal_acc": 0.6122159090909091,
+      "successful_updates": 1022,
+      "inherited_from": null
+    },
+    "X6-S3-C1-X6-DenseControl-s19": {
+      "dev_joint_y": 0.4659090909090909,
+      "dev_marginal_acc": 0.6072443181818182,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C1-X6-DenseControl-s41": {
+      "dev_joint_y": 0.5056818181818182,
+      "dev_marginal_acc": 0.59375,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C1-X6-DenseControl-s7": {
+      "dev_joint_y": 0.45454545454545453,
+      "dev_marginal_acc": 0.5965909090909091,
+      "successful_updates": 1022,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-CE-Sham-s19": {
+      "dev_joint_y": 0.48295454545454547,
+      "dev_marginal_acc": 0.6157670454545454,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-CE-Sham-s41": {
+      "dev_joint_y": 0.4460227272727273,
+      "dev_marginal_acc": 0.5887784090909091,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-CE-Sham-s7": {
+      "dev_joint_y": 0.53125,
+      "dev_marginal_acc": 0.6413352272727273,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-CE-s19": {
+      "dev_joint_y": 0.4659090909090909,
+      "dev_marginal_acc": 0.6100852272727273,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-CE-s41": {
+      "dev_joint_y": 0.4090909090909091,
+      "dev_marginal_acc": 0.5930397727272727,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-CE-s7": {
+      "dev_joint_y": 0.45454545454545453,
+      "dev_marginal_acc": 0.6072443181818182,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-DEPTH-s19": {
+      "dev_joint_y": 0.4772727272727273,
+      "dev_marginal_acc": 0.6115056818181818,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-DEPTH-s41": {
+      "dev_joint_y": 0.4659090909090909,
+      "dev_marginal_acc": 0.5944602272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-DEPTH-s7": {
+      "dev_joint_y": 0.5142045454545454,
+      "dev_marginal_acc": 0.640625,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-MEM-s19": {
+      "dev_joint_y": 0.019886363636363636,
+      "dev_marginal_acc": 0.1015625,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-MEM-s41": {
+      "dev_joint_y": 0.011363636363636364,
+      "dev_marginal_acc": 0.10227272727272728,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-MEM-s7": {
+      "dev_joint_y": 0.03409090909090909,
+      "dev_marginal_acc": 0.12357954545454546,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-OP-DenseCtrl-s19": {
+      "dev_joint_y": 0.42613636363636365,
+      "dev_marginal_acc": 0.5788352272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-OP-DenseCtrl-s41": {
+      "dev_joint_y": 0.4602272727272727,
+      "dev_marginal_acc": 0.5823863636363636,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-OP-DenseCtrl-s7": {
+      "dev_joint_y": 0.5113636363636364,
+      "dev_marginal_acc": 0.6292613636363636,
+      "successful_updates": 1022,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-OP-s19": {
+      "dev_joint_y": 0.5085227272727273,
+      "dev_marginal_acc": 0.6292613636363636,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-OP-s41": {
+      "dev_joint_y": 0.5255681818181818,
+      "dev_marginal_acc": 0.5987215909090909,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-OP-s7": {
+      "dev_joint_y": 0.42045454545454547,
+      "dev_marginal_acc": 0.5688920454545454,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-TRANSPORT-s19": {
+      "dev_joint_y": 0.4744318181818182,
+      "dev_marginal_acc": 0.6129261363636364,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-TRANSPORT-s41": {
+      "dev_joint_y": 0.5255681818181818,
+      "dev_marginal_acc": 0.6100852272727273,
+      "successful_updates": 1024,
+      "inherited_from": null
+    },
+    "X6-S3-C2-C-TRANSPORT-s7": {
+      "dev_joint_y": 0.4602272727272727,
+      "dev_marginal_acc": 0.6207386363636364,
+      "successful_updates": 1023,
+      "inherited_from": null
+    },
+    "X6-S4-D1-D-GRAFT-Sham-s19": {
+      "dev_joint_y": 0.4005681818181818,
+      "dev_marginal_acc": 0.6001420454545454,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "7bbeb5459bd57d566d0ba19f7d4cf0a7694500d92f02a195c337e54f269ec293",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s19",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.30113636363636365,
+      "ood_joint_y": 0.04261363636363636
+    },
+    "X6-S4-D1-D-GRAFT-Sham-s41": {
+      "dev_joint_y": 0.5340909090909091,
+      "dev_marginal_acc": 0.6278409090909091,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "cc9a228519622a5ce8b3c7aa46ab387f7bf6776c98d49c61a75657b228d31ca0",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s41",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.38920454545454547,
+      "ood_joint_y": 0.08522727272727272
+    },
+    "X6-S4-D1-D-GRAFT-Sham-s7": {
+      "dev_joint_y": 0.5681818181818182,
+      "dev_marginal_acc": 0.6548295454545454,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "82a578a77dce1d037774032302a764f7bbc7099befdec63a83e813704aaf8204",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s7",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.4090909090909091,
+      "ood_joint_y": 0.08522727272727272
+    },
+    "X6-S4-D1-D-GRAFT-s19": {
+      "dev_joint_y": 0.4715909090909091,
+      "dev_marginal_acc": 0.6079545454545454,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "7bbeb5459bd57d566d0ba19f7d4cf0a7694500d92f02a195c337e54f269ec293",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s19",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.30113636363636365,
+      "ood_joint_y": 0.14772727272727273
+    },
+    "X6-S4-D1-D-GRAFT-s41": {
+      "dev_joint_y": 0.4659090909090909,
+      "dev_marginal_acc": 0.5852272727272727,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "cc9a228519622a5ce8b3c7aa46ab387f7bf6776c98d49c61a75657b228d31ca0",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s41",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.4460227272727273,
+      "ood_joint_y": 0.17329545454545456
+    },
+    "X6-S4-D1-D-GRAFT-s7": {
+      "dev_joint_y": 0.5340909090909091,
+      "dev_marginal_acc": 0.6228693181818182,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "82a578a77dce1d037774032302a764f7bbc7099befdec63a83e813704aaf8204",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s7",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.36079545454545453,
+      "ood_joint_y": 0.16193181818181818
+    },
+    "X6-S4-D1-EqualCost-s19": {
+      "dev_joint_y": 0.5539772727272727,
+      "dev_marginal_acc": 0.6278409090909091,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "0dc8df25bcb95e7b8c87116cdc40fbdc2cd3e0cacf89176483b9f558987ae333",
+        "parent_job_id": "X6-S3-C0-R-Ref-s19",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.39488636363636365,
+      "ood_joint_y": 0.14772727272727273
+    },
+    "X6-S4-D1-EqualCost-s41": {
+      "dev_joint_y": 0.53125,
+      "dev_marginal_acc": 0.6271306818181818,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "b58639998eeaaddb0ac110231e43c9ea60734d0c0856f93d5103d99af484a6a1",
+        "parent_job_id": "X6-S3-C0-R-Ref-s41",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.3835227272727273,
+      "ood_joint_y": 0.23863636363636365
+    },
+    "X6-S4-D1-EqualCost-s7": {
+      "dev_joint_y": 0.4630681818181818,
+      "dev_marginal_acc": 0.59375,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "09d82b72e073f1bc18b6b5ee4e9458ec83ec938e4d8cf9ac8d2def8d83d942bc",
+        "parent_job_id": "X6-S3-C0-R-Ref-s7",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.3039772727272727,
+      "ood_joint_y": 0.05965909090909091
+    },
+    "X6-S4-D2-D-GRAFT-s101": {
+      "dev_joint_y": 0.29545454545454547,
+      "dev_marginal_acc": 0.5227272727272727,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "82a578a77dce1d037774032302a764f7bbc7099befdec63a83e813704aaf8204",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s7",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.1903409090909091,
+      "ood_joint_y": 0.11931818181818182
+    },
+    "X6-S4-D2-D-GRAFT-s202": {
+      "dev_joint_y": 0.48295454545454547,
+      "dev_marginal_acc": 0.609375,
+      "successful_updates": 1024,
+      "inherited_from": {
+        "parent_ckpt_sha256": "82a578a77dce1d037774032302a764f7bbc7099befdec63a83e813704aaf8204",
+        "parent_job_id": "X6-S3-C2-C-TRANSPORT-s7",
+        "source": "x6_parent"
+      },
+      "confirm_joint_y": 0.25,
+      "ood_joint_y": 0.3352272727272727
+    }
+  }
+}

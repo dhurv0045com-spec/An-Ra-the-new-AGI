@@ -6,6 +6,8 @@ This is a **results folder only**. It is not an instruction to Codex and does no
 
 ## Saved results
 
+- [V8-X6 owner results](V8-X6/OWNER_RUN_01.md). Complete 91-job audit, coverage effects and two mechanism-path tests.
+
 - **[V8-X5 B1 owner results](V8-X5/OWNER_RUN_01.md)**. Twelve factorial fits, two repeats, separate marginal and joint outcomes, and the public-oracle audit.
 
 - **[V8-X4 owner results](V8-X4/OWNER_RUN_01.md)**. All 81 S20 fits verified. Includes the generator coverage audit, family-only baseline and checkpoint renderer intervention.
