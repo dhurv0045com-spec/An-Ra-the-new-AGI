@@ -4,6 +4,8 @@ on:
     branches: [hitchhiker]
     paths:
       - 'experiments/avendi_y7/**'
+      - 'v5_training/optimizer.py'
+      - 'anra_v5/planthir/runtime.py'
       - 'tests/test_avendi_y7.py'
       - '.github/workflows/y7-qualification.yml'
       - 'notebooks/AVENDI_V8_Y7_T4X2.ipynb'

@@ -124,7 +124,7 @@ class Context:
         prec = "amp" if str(self.device).startswith("cuda") else "fp32"
         recipe = GenericTrainRecipe(seed=job["seed"], total_updates=count, batch_size=batch_size, micro_batch_size=1 if batch_size>=19 else batch_size, lr=lr, objective=job["arm"], precision=prec)
         store = CheckpointStore(self.root / "weights", job["id"])
-        trainer = GenericExperimentTrainer(backend_id="avendi_y7", model=model, model_spec=SimpleNamespace(architecture=type(model).__name__), recipe=recipe, loss_fn=lambda m, b, _: loss_fn(m, b), items=list(range(len(flat))), order_seed=job["seed"], data_provenance=provenance, source_commit=self.source, root=self.root / "weights", lineage=job["id"], device=self.device, cpu_canary=self.canary, max_cpu_samples=4096, max_cpu_params=5_000_000, max_cpu_updates=8, resume=store.latest_sha256() is not None)
+        trainer = GenericExperimentTrainer(backend_id="avendi_y7", model=model, model_spec=SimpleNamespace(architecture=type(model).__name__), recipe=recipe, loss_fn=lambda m, b, _: loss_fn(m, b), items=list(range(len(flat))), order_seed=job["seed"], data_provenance=provenance, source_commit=self.source, root=self.root / "weights", lineage=job["id"], device=self.device, cpu_canary=self.canary, max_cpu_samples=4096, max_cpu_params=5_000_000, max_cpu_updates=8, allow_frozen=any(not p.requires_grad for p in model.parameters()), resume=store.latest_sha256() is not None)
         slots = [None] * len(flat)
         if len(trainer.plan)!=len(batches) or any(len(a)!=len(b) for a,b in zip(trainer.plan,batches)):
             raise ValueError("registered exposure shape mismatch")

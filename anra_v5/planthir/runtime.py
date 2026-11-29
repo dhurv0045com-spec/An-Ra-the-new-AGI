@@ -188,6 +188,7 @@ class GenericExperimentTrainer:
         max_cpu_params: int = 100_000,
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
+        allow_frozen: bool = False,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
     ) -> None:
         if not items:
@@ -227,7 +228,8 @@ class GenericExperimentTrainer:
             "cuda",
             enabled=(self.device.type == "cuda" and prec in ("fp16", "amp", "float16")),
         )
-        self.optimizer = build_adamw_optimizer(self.model, lr=float(recipe.lr), torch_module=torch)
+        self.allow_frozen = bool(allow_frozen)
+        self.optimizer = build_adamw_optimizer(self.model, lr=float(recipe.lr), torch_module=torch, allow_frozen=self.allow_frozen)
 
         # Build deterministic epoch-shuffled update plan
         self.plan: list[tuple[int, ...]] = []
@@ -274,7 +276,7 @@ class GenericExperimentTrainer:
             self.data_sha,
             self.data_sha,
             digest(self.metadata),
-            optimizer_group_receipt(self.model, self.optimizer)["sha256"],
+            optimizer_group_receipt(self.model, self.optimizer, allow_frozen=self.allow_frozen)["sha256"],
             digest([recipe.schedule, float(recipe.lr), int(recipe.total_updates)]),
             digest([recipe.sampling, self.order_seed]),
             sampler_spec_sha256=digest(self.plan),
@@ -368,7 +370,9 @@ class GenericExperimentTrainer:
 
         if self.scaler.is_enabled():
             self.scaler.unscale_(self.optimizer)
-        validate_parameter_ownership(self.model, self.optimizer)
+        validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
+        if self.allow_frozen and any(p.grad is not None for p in self.model.parameters() if not p.requires_grad):
+            raise ValueError("frozen parameter has a gradient")
         amp_overflow_skipped = False
         if self.scaler.is_enabled():
             norm = torch.nn.utils.clip_grad_norm_(

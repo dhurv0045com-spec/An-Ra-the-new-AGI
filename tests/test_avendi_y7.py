@@ -197,3 +197,55 @@ def test_adapter_public_route_preserves_old_features():
         model.adapter[2].weight.fill_(0.2)
     after=model.encode_features(ids)[1]
     assert torch.equal(before,after)
+
+
+def test_frozen_optimizer_policy_preserves_backbone_and_strict_default():
+    import pytest
+    import torch
+    from v5_training.optimizer import build_adamw_optimizer, optimizer_group_receipt, validate_parameter_ownership
+    model=torch.nn.Sequential(torch.nn.Linear(4,4),torch.nn.Linear(4,2))
+    model[0].requires_grad_(False)
+    before={k:v.detach().clone() for k,v in model.named_parameters()}
+    with pytest.raises(ValueError, match="all model parameters"):
+        build_adamw_optimizer(model)
+    opt=build_adamw_optimizer(model,lr=0.01,allow_frozen=True)
+    owned={id(p) for group in opt.param_groups for p in group["params"]}
+    assert owned=={id(p) for p in model.parameters() if p.requires_grad}
+    receipt=optimizer_group_receipt(model,opt,allow_frozen=True)
+    assert receipt["frozen_parameter_names"]==["0.bias","0.weight"]
+    model(torch.ones(3,4)).square().mean().backward()
+    validate_parameter_ownership(model,opt,allow_frozen=True)
+    opt.step()
+    for name,p in model.named_parameters():
+        if not p.requires_grad:
+            assert p.grad is None and torch.equal(p,before[name])
+    assert any(not torch.equal(p,before[k]) for k,p in model.named_parameters() if p.requires_grad)
+    model[0].requires_grad_(True)
+    with pytest.raises(ValueError,match="ownership mismatch"):
+        validate_parameter_ownership(model,opt,allow_frozen=True)
+
+
+def test_y7_frozen_head_real_trainer_checkpoint(tmp_path):
+    import torch
+    from types import SimpleNamespace
+    from anra_v5.planthir.runtime import GenericExperimentTrainer, GenericTrainRecipe
+    model=models.AvendiY7Executor("categorical",width=32,seed=7)
+    model.freeze_transitions()
+    before={k:v.detach().clone() for k,v in model.named_parameters()}
+    items=tasks.build_executor_episodes(7,1,"train",complete_only=True)[:2]
+    recipe=GenericTrainRecipe(seed=7,total_updates=2,batch_size=2,micro_batch_size=2,lr=1e-3,objective="halt_regression",precision="fp32")
+    kwargs=dict(backend_id="avendi_y7",model=model,model_spec=SimpleNamespace(architecture="halt_regression"),
+                recipe=recipe,loss_fn=lambda m,b,_:models.halt_loss_y7(m,b),items=items,
+                data_provenance={"fixture":"frozen_halt"},order_seed=7,source_commit="a"*40,
+                root=tmp_path,lineage="frozen-halt",allow_frozen=True,max_cpu_params=5000000)
+    trainer=GenericExperimentTrainer(**kwargs)
+    trainer.step()
+    trainer.save()
+    resumed=GenericExperimentTrainer(**kwargs,resume=True)
+    resumed.step()
+    resumed.save()
+    assert resumed.state.global_update==2
+    for name,p in model.named_parameters():
+        if not p.requires_grad:
+            assert torch.equal(p,before[name])
+    assert any(not torch.equal(p,before[k]) for k,p in model.named_parameters() if p.requires_grad)
