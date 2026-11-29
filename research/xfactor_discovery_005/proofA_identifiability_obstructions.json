@@ -1,0 +1,128 @@
+{
+  "theorem_10_ce13": {
+    "theorem": "Theorem 10 (CE-13: Unsegmented Composition Non-Identifiability)",
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "reversible_collision": {
+      "group": "Z_4",
+      "library_1_K2": [
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ]
+      ],
+      "library_2_K2": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      "disjoint_primitives": true,
+      "exact_L2_distribution_match": true,
+      "L2_distribution": {
+        "[2, 3, 0, 1]": "1/2",
+        "[0, 1, 2, 3]": "1/2"
+      }
+    },
+    "unknown_K_nilpotent_collision": {
+      "state_space_size": 4,
+      "lib_K1_ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "lib_K2_ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "lib_K3_ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "distinct_primitives_in_K3": 3,
+      "exact_L2_distribution_identical_for_K1_K2_K3": true,
+      "exact_L_ge_2_output": "[0, 0, 0, 0]"
+    },
+    "consequence": "From unsegmented L>=2 composite trajectories alone, neither primitive identities (Z_4 coset collision) nor primitive count K (nilpotent K=1 vs K=2 vs K=3 collision) is mathematically identifiable. Recovery requires either atomic-stride (L=1) visibility, change-point boundary cues, or an explicit MDL/parsimony prior."
+  },
+  "theorem_11_hankel": {
+    "theorem": "Theorem 11 (Exact Behavioral Hankel-Rank Latent Identifiability Bound)",
+    "classification": "ESTABLISHED_THEORY_WITH_EXACT_Q_VERIFICATION",
+    "prior_art": "Ho-Kalman / Myhill-Nerode / Hankel realization theory (Fliess 1974; Hsu-Kakade-Zhang 2012).",
+    "example_1_aliasing_projection": {
+      "pi": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hidden_states": 4,
+      "observed_symbols": 2,
+      "L1_markov_counts": {
+        "0->0": 1,
+        "0->1": 1,
+        "1->0": 1,
+        "1->1": 1
+      },
+      "exact_markov_L1_bayes_error": "1/2",
+      "exact_hankel_rank_over_Q": 3,
+      "insight": "Even for a 4-state cycle, pi=(0,0,1,1) has zero k=2 Fourier mode (0-0+1-1=0), so the exact observable Hankel rank is 3 (not 4). A linear observable realization only needs dimension 3, while memoryless Markov on O={0,1} suffers irreducible 1/2 Bayes error."
+    },
+    "example_2_full_rank_projection": {
+      "pi": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "hidden_states": 4,
+      "observed_symbols": 2,
+      "exact_hankel_rank_over_Q": 4,
+      "recovers_exact_hidden_dimension": true
+    }
+  }
+}

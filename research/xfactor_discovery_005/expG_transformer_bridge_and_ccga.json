@@ -1,0 +1,1027 @@
+{
+  "part1_nine_arch_bridge_and_causal_audit": {
+    "Transformer_Base": {
+      "meanL2": 1,
+      "meanL3": 0.3281,
+      "meanL6": 0.2813,
+      "meanL10": 0.1992,
+      "meanGradStateShare": 0,
+      "meanCausalDropStateL2": 0,
+      "meanCausalDropStateL10": 0,
+      "meanCausalDropBypassL2": 0.8594,
+      "runtimeMs": 1581,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "Transformer_Base",
+          "L2": 1,
+          "L3": 0.3281,
+          "L6": 0.2813,
+          "L10": 0.1992,
+          "gradStateShare": 0,
+          "causalDropWhenStateAblated_L2": 0,
+          "causalDropWhenStateAblated_L10": 0,
+          "causalDropWhenBypassAblated_L2": 0.8594
+        },
+        {
+          "seed": 1,
+          "archName": "Transformer_Base",
+          "L2": 1,
+          "L3": 0.3281,
+          "L6": 0.2813,
+          "L10": 0.1992,
+          "gradStateShare": 0,
+          "causalDropWhenStateAblated_L2": 0,
+          "causalDropWhenStateAblated_L10": 0,
+          "causalDropWhenBypassAblated_L2": 0.8594
+        },
+        {
+          "seed": 2,
+          "archName": "Transformer_Base",
+          "L2": 1,
+          "L3": 0.3281,
+          "L6": 0.2813,
+          "L10": 0.1992,
+          "gradStateShare": 0,
+          "causalDropWhenStateAblated_L2": 0,
+          "causalDropWhenStateAblated_L10": 0,
+          "causalDropWhenBypassAblated_L2": 0.8594
+        },
+        {
+          "seed": 3,
+          "archName": "Transformer_Base",
+          "L2": 1,
+          "L3": 0.3281,
+          "L6": 0.2813,
+          "L10": 0.1992,
+          "gradStateShare": 0,
+          "causalDropWhenStateAblated_L2": 0,
+          "causalDropWhenStateAblated_L10": 0,
+          "causalDropWhenBypassAblated_L2": 0.8594
+        },
+        {
+          "seed": 4,
+          "archName": "Transformer_Base",
+          "L2": 1,
+          "L3": 0.3281,
+          "L6": 0.2813,
+          "L10": 0.1992,
+          "gradStateShare": 0,
+          "causalDropWhenStateAblated_L2": 0,
+          "causalDropWhenStateAblated_L10": 0,
+          "causalDropWhenBypassAblated_L2": 0.8594
+        }
+      ]
+    },
+    "RNN_Base": {
+      "meanL2": 0.4516,
+      "meanL3": 0.3828,
+      "meanL6": 0.2742,
+      "meanL10": 0.1977,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.311,
+      "meanCausalDropStateL10": 0.0414,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 942,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "RNN_Base",
+          "L2": 0.4531,
+          "L3": 0.375,
+          "L6": 0.2539,
+          "L10": 0.1836,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.3125,
+          "causalDropWhenStateAblated_L10": 0.0273,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "RNN_Base",
+          "L2": 0.4844,
+          "L3": 0.3984,
+          "L6": 0.2969,
+          "L10": 0.207,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.3438,
+          "causalDropWhenStateAblated_L10": 0.0508,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "RNN_Base",
+          "L2": 0.4297,
+          "L3": 0.3945,
+          "L6": 0.2383,
+          "L10": 0.1719,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.2891,
+          "causalDropWhenStateAblated_L10": 0.0156,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "RNN_Base",
+          "L2": 0.4375,
+          "L3": 0.3516,
+          "L6": 0.293,
+          "L10": 0.2227,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.2969,
+          "causalDropWhenStateAblated_L10": 0.0664,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "RNN_Base",
+          "L2": 0.4531,
+          "L3": 0.3945,
+          "L6": 0.2891,
+          "L10": 0.2031,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.3125,
+          "causalDropWhenStateAblated_L10": 0.0469,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    },
+    "Transformer_Residual_HexCore": {
+      "meanL2": 1,
+      "meanL3": 0.5328,
+      "meanL6": 0.4172,
+      "meanL10": 0.2961,
+      "meanGradStateShare": 0.2561,
+      "meanCausalDropStateL2": 0.2734,
+      "meanCausalDropStateL10": 0.1367,
+      "meanCausalDropBypassL2": 0.2406,
+      "runtimeMs": 3909,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "Transformer_Residual_HexCore",
+          "L2": 1,
+          "L3": 0.3945,
+          "L6": 0.2813,
+          "L10": 0.2383,
+          "gradStateShare": 0.2625,
+          "causalDropWhenStateAblated_L2": 0.2109,
+          "causalDropWhenStateAblated_L10": 0.0664,
+          "causalDropWhenBypassAblated_L2": 0.3281
+        },
+        {
+          "seed": 1,
+          "archName": "Transformer_Residual_HexCore",
+          "L2": 1,
+          "L3": 0.8438,
+          "L6": 0.7109,
+          "L10": 0.4844,
+          "gradStateShare": 0.288,
+          "causalDropWhenStateAblated_L2": 0.3516,
+          "causalDropWhenStateAblated_L10": 0.3203,
+          "causalDropWhenBypassAblated_L2": 0.0156
+        },
+        {
+          "seed": 2,
+          "archName": "Transformer_Residual_HexCore",
+          "L2": 1,
+          "L3": 0.5938,
+          "L6": 0.4258,
+          "L10": 0.2773,
+          "gradStateShare": 0.2526,
+          "causalDropWhenStateAblated_L2": 0.2109,
+          "causalDropWhenStateAblated_L10": 0.1016,
+          "causalDropWhenBypassAblated_L2": 0.2891
+        },
+        {
+          "seed": 3,
+          "archName": "Transformer_Residual_HexCore",
+          "L2": 1,
+          "L3": 0.3516,
+          "L6": 0.3203,
+          "L10": 0.2383,
+          "gradStateShare": 0.1887,
+          "causalDropWhenStateAblated_L2": 0.4766,
+          "causalDropWhenStateAblated_L10": 0.1133,
+          "causalDropWhenBypassAblated_L2": 0.2656
+        },
+        {
+          "seed": 4,
+          "archName": "Transformer_Residual_HexCore",
+          "L2": 1,
+          "L3": 0.4805,
+          "L6": 0.3477,
+          "L10": 0.2422,
+          "gradStateShare": 0.2889,
+          "causalDropWhenStateAblated_L2": 0.1172,
+          "causalDropWhenStateAblated_L10": 0.082,
+          "causalDropWhenBypassAblated_L2": 0.3047
+        }
+      ]
+    },
+    "Transformer_Routed_HexCore": {
+      "meanL2": 0.9063,
+      "meanL3": 0.8008,
+      "meanL6": 0.6735,
+      "meanL10": 0.518,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.7657,
+      "meanCausalDropStateL10": 0.3617,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 2765,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "Transformer_Routed_HexCore",
+          "L2": 0.9219,
+          "L3": 0.7461,
+          "L6": 0.5938,
+          "L10": 0.3828,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.7813,
+          "causalDropWhenStateAblated_L10": 0.2266,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "Transformer_Routed_HexCore",
+          "L2": 0.9219,
+          "L3": 0.8516,
+          "L6": 0.7383,
+          "L10": 0.6055,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.7813,
+          "causalDropWhenStateAblated_L10": 0.4492,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "Transformer_Routed_HexCore",
+          "L2": 0.9219,
+          "L3": 0.8438,
+          "L6": 0.7891,
+          "L10": 0.6133,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.7813,
+          "causalDropWhenStateAblated_L10": 0.457,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "Transformer_Routed_HexCore",
+          "L2": 0.9688,
+          "L3": 0.875,
+          "L6": 0.7539,
+          "L10": 0.5703,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8281,
+          "causalDropWhenStateAblated_L10": 0.4141,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "Transformer_Routed_HexCore",
+          "L2": 0.7969,
+          "L3": 0.6875,
+          "L6": 0.4922,
+          "L10": 0.418,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.6563,
+          "causalDropWhenStateAblated_L10": 0.2617,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    },
+    "HexCore_Closure_Only": {
+      "meanL2": 0.9094,
+      "meanL3": 0.8687,
+      "meanL6": 0.7687,
+      "meanL10": 0.6125,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.7688,
+      "meanCausalDropStateL10": 0.4562,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 2454,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "HexCore_Closure_Only",
+          "L2": 1,
+          "L3": 0.9609,
+          "L6": 0.8281,
+          "L10": 0.7148,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.5586,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "HexCore_Closure_Only",
+          "L2": 0.9844,
+          "L3": 0.9688,
+          "L6": 0.8281,
+          "L10": 0.6719,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8438,
+          "causalDropWhenStateAblated_L10": 0.5156,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "HexCore_Closure_Only",
+          "L2": 0.7266,
+          "L3": 0.582,
+          "L6": 0.4922,
+          "L10": 0.2695,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.5859,
+          "causalDropWhenStateAblated_L10": 0.1133,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "HexCore_Closure_Only",
+          "L2": 1,
+          "L3": 1,
+          "L6": 1,
+          "L10": 0.9766,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.8203,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "HexCore_Closure_Only",
+          "L2": 0.8359,
+          "L3": 0.832,
+          "L6": 0.6953,
+          "L10": 0.4297,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.6953,
+          "causalDropWhenStateAblated_L10": 0.2734,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    },
+    "HexCore_PGC_Only": {
+      "meanL2": 0.9422,
+      "meanL3": 0.7625,
+      "meanL6": 0.7844,
+      "meanL10": 0.6274,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.8016,
+      "meanCausalDropStateL10": 0.4711,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 2587,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "HexCore_PGC_Only",
+          "L2": 0.7656,
+          "L3": 0.5664,
+          "L6": 0.5039,
+          "L10": 0.2539,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.625,
+          "causalDropWhenStateAblated_L10": 0.0977,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "HexCore_PGC_Only",
+          "L2": 0.9453,
+          "L3": 0.2656,
+          "L6": 0.6016,
+          "L10": 0.3633,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8047,
+          "causalDropWhenStateAblated_L10": 0.207,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "HexCore_PGC_Only",
+          "L2": 1,
+          "L3": 1,
+          "L6": 1,
+          "L10": 0.9922,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.8359,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "HexCore_PGC_Only",
+          "L2": 1,
+          "L3": 0.9844,
+          "L6": 0.8594,
+          "L10": 0.7422,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.5859,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "HexCore_PGC_Only",
+          "L2": 1,
+          "L3": 0.9961,
+          "L6": 0.957,
+          "L10": 0.7852,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.6289,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    },
+    "HexCore_Closure_PGC": {
+      "meanL2": 0.8766,
+      "meanL3": 0.8039,
+      "meanL6": 0.7101,
+      "meanL10": 0.5985,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.736,
+      "meanCausalDropStateL10": 0.4422,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 2706,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "HexCore_Closure_PGC",
+          "L2": 0.8125,
+          "L3": 0.7305,
+          "L6": 0.5625,
+          "L10": 0.3711,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.6719,
+          "causalDropWhenStateAblated_L10": 0.2148,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "HexCore_Closure_PGC",
+          "L2": 1,
+          "L3": 1,
+          "L6": 1,
+          "L10": 1,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.8438,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "HexCore_Closure_PGC",
+          "L2": 0.9531,
+          "L3": 0.8633,
+          "L6": 0.7539,
+          "L10": 0.5977,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8125,
+          "causalDropWhenStateAblated_L10": 0.4414,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "HexCore_Closure_PGC",
+          "L2": 1,
+          "L3": 0.9688,
+          "L6": 0.8398,
+          "L10": 0.7227,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.8594,
+          "causalDropWhenStateAblated_L10": 0.5664,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "HexCore_Closure_PGC",
+          "L2": 0.6172,
+          "L3": 0.457,
+          "L6": 0.3945,
+          "L10": 0.3008,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.4766,
+          "causalDropWhenStateAblated_L10": 0.1445,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    },
+    "HexCore_Stinespring_CPTP": {
+      "meanL2": 0.6578,
+      "meanL3": 0.1609,
+      "meanL6": 0.3352,
+      "meanL10": 0.207,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.5172,
+      "meanCausalDropStateL10": 0.0508,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 24046,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "HexCore_Stinespring_CPTP",
+          "L2": 0.8359,
+          "L3": 0.2617,
+          "L6": 0.418,
+          "L10": 0.2344,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.6953,
+          "causalDropWhenStateAblated_L10": 0.0781,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "HexCore_Stinespring_CPTP",
+          "L2": 0.4688,
+          "L3": 0.2344,
+          "L6": 0.1953,
+          "L10": 0.1523,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.3281,
+          "causalDropWhenStateAblated_L10": -0.0039,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "HexCore_Stinespring_CPTP",
+          "L2": 0.7813,
+          "L3": 0.0547,
+          "L6": 0.4297,
+          "L10": 0.2813,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.6406,
+          "causalDropWhenStateAblated_L10": 0.125,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "HexCore_Stinespring_CPTP",
+          "L2": 0.6797,
+          "L3": 0.0742,
+          "L6": 0.4102,
+          "L10": 0.2383,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.5391,
+          "causalDropWhenStateAblated_L10": 0.082,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "HexCore_Stinespring_CPTP",
+          "L2": 0.5234,
+          "L3": 0.1797,
+          "L6": 0.2227,
+          "L10": 0.1289,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.3828,
+          "causalDropWhenStateAblated_L10": -0.0273,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    },
+    "HexCore_Polar_Vector": {
+      "meanL2": 0.7109,
+      "meanL3": 0.4688,
+      "meanL6": 0.3719,
+      "meanL10": 0.2305,
+      "meanGradStateShare": 1,
+      "meanCausalDropStateL2": 0.5703,
+      "meanCausalDropStateL10": 0.0742,
+      "meanCausalDropBypassL2": 0,
+      "runtimeMs": 5168,
+      "runs": [
+        {
+          "seed": 0,
+          "archName": "HexCore_Polar_Vector",
+          "L2": 0.7656,
+          "L3": 0.5,
+          "L6": 0.3945,
+          "L10": 0.2461,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.625,
+          "causalDropWhenStateAblated_L10": 0.0898,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 1,
+          "archName": "HexCore_Polar_Vector",
+          "L2": 0.5547,
+          "L3": 0.3164,
+          "L6": 0.2578,
+          "L10": 0.1836,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.4141,
+          "causalDropWhenStateAblated_L10": 0.0273,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 2,
+          "archName": "HexCore_Polar_Vector",
+          "L2": 0.8359,
+          "L3": 0.3516,
+          "L6": 0.3828,
+          "L10": 0.1914,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.6953,
+          "causalDropWhenStateAblated_L10": 0.0352,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 3,
+          "archName": "HexCore_Polar_Vector",
+          "L2": 0.6641,
+          "L3": 0.6172,
+          "L6": 0.3789,
+          "L10": 0.293,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.5234,
+          "causalDropWhenStateAblated_L10": 0.1367,
+          "causalDropWhenBypassAblated_L2": 0
+        },
+        {
+          "seed": 4,
+          "archName": "HexCore_Polar_Vector",
+          "L2": 0.7344,
+          "L3": 0.5586,
+          "L6": 0.4453,
+          "L10": 0.2383,
+          "gradStateShare": 1,
+          "causalDropWhenStateAblated_L2": 0.5938,
+          "causalDropWhenStateAblated_L10": 0.082,
+          "causalDropWhenBypassAblated_L2": 0
+        }
+      ]
+    }
+  },
+  "part2_ccga_v2_2x2x2_matrix": {
+    "totalCells": 24,
+    "ccgaV2PredictionAccuracy": 0.875,
+    "cells": [
+      {
+        "env": "c4_cycle",
+        "I_data": 0,
+        "R_arch": 0,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.2847,
+        "seedAccs": [
+          0.3542,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 0,
+        "R_arch": 0,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.151,
+        "seedAccs": [
+          0,
+          0.4531,
+          0
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 0,
+        "R_arch": 1,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.6667,
+        "seedAccs": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 0,
+        "R_arch": 1,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.6667,
+        "seedAccs": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 1,
+        "R_arch": 0,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.25,
+        "seedAccs": [
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 1,
+        "R_arch": 0,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.0035,
+        "seedAccs": [
+          0.0104,
+          0,
+          0
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 1,
+        "R_arch": 1,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": true,
+        "predictionMatch": false,
+        "meanL9Acc": 0.9792,
+        "seedAccs": [
+          0.9792,
+          0.9792,
+          0.9792
+        ]
+      },
+      {
+        "env": "c4_cycle",
+        "I_data": 1,
+        "R_arch": 1,
+        "E_alg": 1,
+        "predictedSuccess": true,
+        "empiricalSuccess": true,
+        "predictionMatch": true,
+        "meanL9Acc": 0.9792,
+        "seedAccs": [
+          0.9792,
+          0.9792,
+          0.9792
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 0,
+        "R_arch": 0,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.25,
+        "seedAccs": [
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 0,
+        "R_arch": 0,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.2153,
+        "seedAccs": [
+          0.2083,
+          0.2188,
+          0.2188
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 0,
+        "R_arch": 1,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0,
+        "seedAccs": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 0,
+        "R_arch": 1,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0,
+        "seedAccs": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 1,
+        "R_arch": 0,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.2535,
+        "seedAccs": [
+          0.2604,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 1,
+        "R_arch": 0,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.2188,
+        "seedAccs": [
+          0.2188,
+          0.2188,
+          0.2188
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 1,
+        "R_arch": 1,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": true,
+        "predictionMatch": false,
+        "meanL9Acc": 1,
+        "seedAccs": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "env": "s4_natural",
+        "I_data": 1,
+        "R_arch": 1,
+        "E_alg": 1,
+        "predictedSuccess": true,
+        "empiricalSuccess": true,
+        "predictionMatch": true,
+        "meanL9Acc": 1,
+        "seedAccs": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 0,
+        "R_arch": 0,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.1415,
+        "seedAccs": [
+          0.1224,
+          0.1458,
+          0.1563
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 0,
+        "R_arch": 0,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.1588,
+        "seedAccs": [
+          0.1719,
+          0.1536,
+          0.151
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 0,
+        "R_arch": 1,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.0009,
+        "seedAccs": [
+          0,
+          0,
+          0.0026
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 0,
+        "R_arch": 1,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0,
+        "seedAccs": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 1,
+        "R_arch": 0,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.2301,
+        "seedAccs": [
+          0.1563,
+          0.2813,
+          0.2526
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 1,
+        "R_arch": 0,
+        "E_alg": 1,
+        "predictedSuccess": false,
+        "empiricalSuccess": false,
+        "predictionMatch": true,
+        "meanL9Acc": 0.2005,
+        "seedAccs": [
+          0.1953,
+          0.2031,
+          0.2031
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 1,
+        "R_arch": 1,
+        "E_alg": 0,
+        "predictedSuccess": false,
+        "empiricalSuccess": true,
+        "predictionMatch": false,
+        "meanL9Acc": 0.9844,
+        "seedAccs": [
+          0.9844,
+          0.9844,
+          0.9844
+        ]
+      },
+      {
+        "env": "mixed_n8",
+        "I_data": 1,
+        "R_arch": 1,
+        "E_alg": 1,
+        "predictedSuccess": true,
+        "empiricalSuccess": true,
+        "predictionMatch": true,
+        "meanL9Acc": 0.9931,
+        "seedAccs": [
+          0.9896,
+          0.9896,
+          1
+        ]
+      }
+    ]
+  }
+}

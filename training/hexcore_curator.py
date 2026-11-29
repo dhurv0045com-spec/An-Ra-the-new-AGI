@@ -368,3 +368,152 @@ def zero_privilege_symmetry_twin_query(
                 }
 
     return {"twin_found": False, "twin_kind": None, "twin_witness": None, "chosen_query": None}
+
+
+# ==============================================================================
+# Cycle 5 Extensions: Exact Rational Hankel Rank, Cost-Aware VOI & 5-Way Diagnosis
+# ==============================================================================
+
+def exact_hankel_rank_q(matrix: Sequence[Sequence[int | float | Fraction]]) -> int:
+    """Exact rank over Q of a Hankel / Markov transition matrix (Theorem 11).
+
+    Determines the minimal identifiable latent state dimension observable through
+    a given observation readout map without floating-point rank threshold ambiguity.
+    """
+    if not matrix or not matrix[0]:
+        return 0
+    rows, cols = len(matrix), len(matrix[0])
+    M = [
+        [
+            v if isinstance(v, Fraction) else Fraction(v).limit_denominator(10**9)
+            for v in row
+        ]
+        for row in matrix
+    ]
+    r = 0
+    for c in range(cols):
+        piv = next((i for i in range(r, rows) if M[i][c] != 0), None)
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        inv = Fraction(1) / M[r][c]
+        M[r] = [v * inv for v in M[r]]
+        for i in range(rows):
+            if i != r and M[i][c] != 0:
+                fac = M[i][c]
+                M[i] = [M[i][j] - fac * M[r][j] for j in range(cols)]
+        r += 1
+        if r == rows:
+            break
+    return r
+
+
+def cost_aware_voi_select(
+    hypothesis_predictions: dict[str, Sequence[Any]],
+    query_costs: dict[str, float],
+    prior: Sequence[float] | None = None,
+) -> dict[str, Any]:
+    """Select the query maximizing cost-normalized information gain I(H; Y_q) / cost(q).
+
+    Args:
+        hypothesis_predictions: mapping query_id -> sequence of predicted outcomes across H.
+        query_costs: mapping query_id -> strictly positive query cost.
+        prior: optional probability weights over hypotheses (defaults to uniform).
+    """
+    import math
+
+    if not hypothesis_predictions:
+        return {"chosen_query": None, "info_gain_bits": 0.0, "voi_per_cost": 0.0, "scores": {}}
+
+    first_preds = next(iter(hypothesis_predictions.values()))
+    n_hyp = len(first_preds)
+    if n_hyp <= 1:
+        return {"chosen_query": None, "info_gain_bits": 0.0, "voi_per_cost": 0.0, "scores": {}}
+
+    if prior is None:
+        probs = [1.0 / n_hyp] * n_hyp
+    else:
+        total_p = sum(float(p) for p in prior)
+        probs = [float(p) / total_p for p in prior] if total_p > 0 else [1.0 / n_hyp] * n_hyp
+
+    best_q: str | None = None
+    best_voi = -1.0
+    best_ig = 0.0
+    scores: dict[str, dict[str, float]] = {}
+
+    for q, preds in hypothesis_predictions.items():
+        cost = max(1e-9, float(query_costs.get(q, 1.0)))
+        buckets: dict[Any, float] = {}
+        for p, out in zip(probs, preds):
+            buckets[out] = buckets.get(out, 0.0) + p
+        ig_bits = -sum(pb * math.log2(pb) for pb in buckets.values() if pb > 1e-15)
+        voi = ig_bits / cost
+        scores[q] = {
+            "info_gain_bits": round(ig_bits, 6),
+            "cost": round(cost, 6),
+            "voi_per_cost": round(voi, 6),
+        }
+        if voi > best_voi + 1e-12:
+            best_voi = voi
+            best_ig = ig_bits
+            best_q = q
+
+    return {
+        "chosen_query": best_q,
+        "info_gain_bits": round(best_ig, 6),
+        "voi_per_cost": round(max(0.0, best_voi), 6),
+        "scores": scores,
+    }
+
+
+def five_way_continual_diagnosis(
+    *,
+    best_existing_bank_loss: float,
+    routed_loss: float,
+    old_task_drift: float,
+    challenger_ambiguity: float,
+    optimization_grad_norm: float,
+    loss_tol: float = 0.05,
+    drift_tol: float = 0.02,
+    ambiguity_tol: float = 0.05,
+    grad_tol: float = 1e-3,
+) -> dict[str, str]:
+    """Cycle 5 Problem E 5-way continual-learning failure diagnosis.
+
+    Separates:
+      1. AMBIGUOUS_DATA: unresolved gauge/equivalence class -> query active challenger
+      2. REPRESENTATION_INTERFERENCE: shared encoder/subspace drift -> subspace-project updates
+      3. ROUTING_CONFLICT: an existing bank op solves the batch, router picked wrong slot -> update router only
+      4. NEW_PRIMITIVE_NEEDED: no existing op fits even with oracle routing -> allocate modular slot
+      5. OPTIMIZATION_FAILURE: existing bank fits and router is near-optimal, yet gradient stalled -> restart/LR adapt
+    """
+    if challenger_ambiguity > ambiguity_tol:
+        return {
+            "diagnosis": "AMBIGUOUS_DATA",
+            "action": "query_gauge_challenger_before_parameter_update",
+        }
+    if old_task_drift > drift_tol:
+        return {
+            "diagnosis": "REPRESENTATION_INTERFERENCE",
+            "action": "orthogonal_subspace_projection_on_shared_encoder",
+        }
+    if best_existing_bank_loss <= loss_tol and (routed_loss - best_existing_bank_loss) > loss_tol:
+        return {
+            "diagnosis": "ROUTING_CONFLICT",
+            "action": "freeze_operator_bank_and_update_router_with_replay",
+        }
+    if best_existing_bank_loss > loss_tol:
+        return {
+            "diagnosis": "NEW_PRIMITIVE_NEEDED",
+            "action": "allocate_modular_operator_slot_with_replay_protected_router",
+        }
+    if routed_loss > loss_tol and optimization_grad_norm > grad_tol:
+        return {
+            "diagnosis": "OPTIMIZATION_FAILURE",
+            "action": "reseed_or_switch_optimizer_rule_with_rollback_guard",
+        }
+    return {
+        "diagnosis": "CONVERGED",
+        "action": "preserve_parameters",
+    }
+

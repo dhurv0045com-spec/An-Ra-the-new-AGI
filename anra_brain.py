@@ -200,7 +200,7 @@ class BlockV2(nn.Module):
 
 @MODEL_REGISTRY.register("causal_transformer_v2")
 class CausalTransformerV2(nn.Module):
-    def __init__(self, vocab_size: int, n_embd: int, n_head: int, n_layer: int, block_size: int, *, n_kv_head: int | None = None, rms_norm_eps: float = 1e-5, dropout: float = 0.0, mod_layers=(), base_seq_len: int = 512, target_seq_len: int = 2048, pad_token_id: int = 0, use_layer_temperature_bias: bool = True, use_hal: bool = False, hal_module=None, use_hexcore: bool = False, hexcore_layers=(), hexcore_state_dim: int = 32, hexcore_num_ops: int = 8):
+    def __init__(self, vocab_size: int, n_embd: int, n_head: int, n_layer: int, block_size: int, *, n_kv_head: int | None = None, rms_norm_eps: float = 1e-5, dropout: float = 0.0, mod_layers=(), base_seq_len: int = 512, target_seq_len: int = 2048, pad_token_id: int = 0, use_layer_temperature_bias: bool = True, use_hal: bool = False, hal_module=None, use_hexcore: bool = False, hexcore_layers=(), hexcore_state_dim: int = 32, hexcore_num_ops: int = 8, hexcore_variant: str = "legacy", hexcore_num_heads: int = 4, hexcore_kraus_rank: int = 2):
         super().__init__()
         if not 0 <= pad_token_id < vocab_size:
             raise ValueError(f"pad_token_id={pad_token_id} must be within vocab_size={vocab_size}")
@@ -221,6 +221,9 @@ class CausalTransformerV2(nn.Module):
         self.hexcore_layers = tuple(sorted(int(i) for i in hexcore_layers))
         self.hexcore_state_dim = int(hexcore_state_dim)
         self.hexcore_num_ops = int(hexcore_num_ops)
+        self.hexcore_variant = str(hexcore_variant)
+        self.hexcore_num_heads = max(1, int(hexcore_num_heads))
+        self.hexcore_kraus_rank = max(1, int(hexcore_kraus_rank))
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
         self.token_embedding = self.token_embedding_table
         self.blocks = nn.ModuleList([BlockV2(n_embd, n_head, n_kv_head=self.n_kv_head, eps=rms_norm_eps, dropout=dropout, base_seq_len=base_seq_len, target_seq_len=target_seq_len) for _ in range(n_layer)])
@@ -231,19 +234,45 @@ class CausalTransformerV2(nn.Module):
         self.use_gradient_checkpointing: bool = False
         self.apply(self._init_weights)
         if self.use_hexcore:
-            from anra.core.hexcore_state import HexCoreStateBlock
+            from anra.core.hexcore_state import (
+                HexCoreStateBlock,
+                PolarVectorStateBlock,
+                StinespringCPTPStateBlock,
+            )
 
             effective_layers = self.hexcore_layers or ((max(0, n_layer // 2),) if n_layer > 0 else ())
             self.hexcore_layers = tuple(effective_layers)
-            self.hexcore_blocks = nn.ModuleDict(
-                {
-                    str(i): HexCoreStateBlock(
+            head_dim = max(2, self.hexcore_state_dim // self.hexcore_num_heads)
+
+            def _make_hexcore_block() -> nn.Module:
+                if self.hexcore_variant == "legacy":
+                    return HexCoreStateBlock(
                         n_embd,
                         state_dim=self.hexcore_state_dim,
                         num_ops=self.hexcore_num_ops,
                     )
-                    for i in self.hexcore_layers
-                }
+                if self.hexcore_variant == "stinespring_cptp":
+                    return StinespringCPTPStateBlock(
+                        n_embd,
+                        num_heads=self.hexcore_num_heads,
+                        head_dim=head_dim,
+                        kraus_rank=self.hexcore_kraus_rank,
+                        num_ops=self.hexcore_num_ops,
+                    )
+                if self.hexcore_variant == "polar_vector":
+                    return PolarVectorStateBlock(
+                        n_embd,
+                        num_heads=self.hexcore_num_heads,
+                        head_dim=head_dim,
+                        num_ops=self.hexcore_num_ops,
+                    )
+                raise ValueError(
+                    f"Unknown hexcore_variant={self.hexcore_variant!r}; "
+                    "expected 'legacy', 'stinespring_cptp', or 'polar_vector'."
+                )
+
+            self.hexcore_blocks = nn.ModuleDict(
+                {str(i): _make_hexcore_block() for i in self.hexcore_layers}
             )
         else:
             self.hexcore_blocks = nn.ModuleDict()
@@ -268,8 +297,8 @@ class CausalTransformerV2(nn.Module):
         elif isinstance(module, nn.Embedding):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
-    def model_config(self) -> dict[str, int | bool | tuple[int, ...]]:
-        return {"vocab_size": self.vocab_size, "pad_token_id": self.pad_token_id, "n_embd": self.n_embd, "n_head": self.n_head, "n_layer": self.n_layer, "block_size": self.block_size, "n_kv_head": self.n_kv_head, "base_seq_len": self.base_seq_len, "target_seq_len": self.target_seq_len, "use_layer_temperature_bias": self.use_layer_temperature_bias, "use_hal": self.use_hal, "use_hexcore": self.use_hexcore, "hexcore_layers": self.hexcore_layers, "hexcore_state_dim": self.hexcore_state_dim, "hexcore_num_ops": self.hexcore_num_ops}
+    def model_config(self) -> dict[str, int | bool | str | tuple[int, ...]]:
+        return {"vocab_size": self.vocab_size, "pad_token_id": self.pad_token_id, "n_embd": self.n_embd, "n_head": self.n_head, "n_layer": self.n_layer, "block_size": self.block_size, "n_kv_head": self.n_kv_head, "base_seq_len": self.base_seq_len, "target_seq_len": self.target_seq_len, "use_layer_temperature_bias": self.use_layer_temperature_bias, "use_hal": self.use_hal, "use_hexcore": self.use_hexcore, "hexcore_layers": self.hexcore_layers, "hexcore_state_dim": self.hexcore_state_dim, "hexcore_num_ops": self.hexcore_num_ops, "hexcore_variant": self.hexcore_variant, "hexcore_num_heads": self.hexcore_num_heads, "hexcore_kraus_rank": self.hexcore_kraus_rank}
 
     def enable_kv_cache(self) -> None:
         """Call before inference. Never call during training."""

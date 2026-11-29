@@ -178,6 +178,68 @@ def classify_halting_step(
     return "IMPROVING"
 
 
+def classify_grounded_thinking_step(
+    delta: float,
+    prev_delta: float | None,
+    d_entropy: float,
+    mass_drift: float,
+    *,
+    residual_curr: float | None = None,
+    residual_prev: float | None = None,
+    identifiability_ambiguity: float = 0.0,
+    halt_eps: float = 1e-6,
+    residual_eps: float = 1e-3,
+    entropy_eps: float = 1e-4,
+    mass_eps: float = 1e-3,
+    ambiguity_eps: float = 1e-3,
+    step_idx: int = 1,
+) -> str:
+    """Cycle 5 Grounded Constraint-Residual Gate (GCR-Gate, Problem B / Theorem 12).
+
+    Fixes Cycle 4's `classify_halting_step` blind spot where an over-dissipative or
+    gauge-swapped contraction was mislabeled IMPROVING while correctness degraded.
+    Distinguishes all 6 Problem B regimes using BOTH internal geometry and an
+    external/grounded constraint residual R_t (and identifiability gap):
+      - 'NEEDS_INFORMATION': unresolved equivalence class / identifiability ambiguity
+      - 'DAMAGING_UNSTABLE': mass/norm drift or expansive dynamics (gamma > 1)
+      - 'WRONG_FIXED_POINT': internally stationary (delta <= eps) but grounded residual > eps
+      - 'SEMANTIC_REGRESSION': grounded constraint residual increases (or pure noise erosion)
+      - 'CORRECT_FIXED_POINT': internally stationary AND grounded residual <= eps
+      - 'USEFUL_PROGRESS': grounded residual strictly decreases under bounded dynamics
+      - 'INFORMATION_PRESERVING_WAIT': bounded/reversible step with flat residual (no proof of progress)
+    """
+    gamma = (delta / prev_delta) if (prev_delta is not None and prev_delta > 1e-12) else None
+    if identifiability_ambiguity > ambiguity_eps:
+        return "NEEDS_INFORMATION"
+    if mass_drift > mass_eps or (gamma is not None and gamma > 1.001):
+        return "DAMAGING_UNSTABLE"
+
+    if residual_curr is not None:
+        if delta <= halt_eps:
+            if residual_curr <= residual_eps:
+                return "CORRECT_FIXED_POINT"
+            return "WRONG_FIXED_POINT"
+        if residual_prev is not None:
+            d_res = residual_curr - residual_prev
+            if d_res > 1e-6:
+                return "SEMANTIC_REGRESSION"
+            if d_res < -1e-6:
+                return "USEFUL_PROGRESS"
+        if d_entropy > entropy_eps:
+            return "SEMANTIC_REGRESSION"
+        if residual_curr <= residual_eps:
+            return "CORRECT_FIXED_POINT"
+        return "INFORMATION_PRESERVING_WAIT"
+
+    # Without an external/grounded verifier, Theorem 12 proves correctness is unidentifiable:
+    # never claim USEFUL_PROGRESS without grounded evidence!
+    if d_entropy > entropy_eps:
+        return "SEMANTIC_REGRESSION"
+    if delta <= halt_eps:
+        return "NEEDS_INFORMATION"
+    return "INFORMATION_PRESERVING_WAIT"
+
+
 class StinespringCPTPStateBlock(nn.Module):
     """Cycle 4 Block-Diagonal Tall-Stiefel Kraus Transport (Unified Rev + Irrev CPTP).
 
@@ -187,9 +249,13 @@ class StinespringCPTPStateBlock(nn.Module):
       - Uniform trace-norm contractivity ||E_L ... E_1||_{1->1} = 1 (eliminates CE-9 without
         incompatible Euclidean spectral caps)
       - Multiplicative operator-routed fusion (no unconstrained additive bypass, curing CE-10)
-      - O(d)-invariant subspace closure + Abelian commutativity aux loss (cures CE-11 & 6A)
+      - O(d)-invariant subspace closure aux loss (cures CE-11)
       - Exact zero-forgetting slot expansion (`expand_operator_slot`) for Q8/Q9/Q10
       - Autonomous Landauer erasure diagnostic (`landauer_erasure_bits`) for Q1
+
+    Cycle 5 Note (CE-15): Density matrices rho = psi psi^T are sign-blind (-psi -> rho) and
+    cost O(m * d_h^3) per step. For signed continuous/vector dynamics or lower-cost transport,
+    prefer `PolarVectorStateBlock` (O(d_h^2) per step).
     """
 
     def __init__(
@@ -229,6 +295,20 @@ class StinespringCPTPStateBlock(nn.Module):
         nn.init.constant_(self.mix_gate.bias, -1.0)
         self.out_scale = nn.Parameter(torch.tensor(0.25))
 
+        self._cache_enabled: bool = False
+        self._state_cache: torch.Tensor | None = None
+
+    def enable_state_cache(self) -> None:
+        self._cache_enabled = True
+        self._state_cache = None
+
+    def disable_state_cache(self) -> None:
+        self._cache_enabled = False
+        self._state_cache = None
+
+    def clear_state_cache(self) -> None:
+        self._state_cache = None
+
     @staticmethod
     def _polar_retract_bank(V: torch.Tensor, iters: int = 8) -> torch.Tensor:
         """Retract [..., m*d, d] tall matrices onto St(m*d, d) via Newton-Schulz."""
@@ -246,6 +326,16 @@ class StinespringCPTPStateBlock(nn.Module):
     def retract_stiefel_(self, iters: int = 8) -> None:
         """In-place polar retraction of the Kraus bank onto St(m*d_h, d_h)."""
         self.kraus_bank.data.copy_(self._polar_retract_bank(self.kraus_bank.data, iters=iters))
+
+    @torch.no_grad()
+    def canonicalize_pgc(self) -> dict[str, Any]:
+        """Retract Kraus bank onto exact Stiefel manifold and report Landauer erasure bits."""
+        self.retract_stiefel_()
+        return {
+            "num_ops": self.num_ops,
+            "variant": "stinespring_cptp",
+            "landauer_erasure_bits": self.landauer_erasure_bits(),
+        }
 
     def apply_operator_density(self, op_idx: int, rho: torch.Tensor) -> torch.Tensor:
         """Apply single CPTP operator `op_idx` to head density states rho [..., H, d_h, d_h]."""
@@ -267,15 +357,28 @@ class StinespringCPTPStateBlock(nn.Module):
         weights = F.softmax(self.router(x), dim=-1)  # [B, T, K]
         inject = torch.sigmoid(self.mix_gate(x)).view(bsz, seq_len, 1, 1, 1)
 
-        # Initialize density state as maximally mixed I / d_h
-        rho = torch.eye(dh, device=device, dtype=dtype).view(1, 1, dh, dh).expand(bsz, H, dh, dh) / float(dh)
+        if (
+            self._cache_enabled
+            and self._state_cache is not None
+            and self._state_cache.size(0) == bsz
+            and seq_len == 1
+        ):
+            rho = self._state_cache.to(device=device, dtype=dtype)
+        else:
+            rho = (
+                torch.eye(dh, device=device, dtype=dtype)
+                .view(1, 1, dh, dh)
+                .expand(bsz, H, dh, dh)
+                .clone()
+                / float(dh)
+            )
         K_bank = self.kraus_bank.view(self.num_ops, H, m, dh, dh)
 
         readouts: list[torch.Tensor] = []
         for t in range(seq_len):
             # Convex combination of CPTP channels E_{w_t}(rho) = sum_k w_{t,k} E_k(rho) is EXACTLY CPTP!
             w_t = weights[:, t, :]  # [B, K]
-            tmp = torch.einsum("khrij,bhjl->bkhri l".replace(" ", ""), K_bank, rho)
+            tmp = torch.einsum("khrij,bhjl->bkhril", K_bank, rho)
             e_all = torch.einsum("bkhril,khrjl->bkhij", tmp, K_bank)
             rho_trans = torch.einsum("bk,bkhij->bhij", w_t, e_all)
 
@@ -287,6 +390,9 @@ class StinespringCPTPStateBlock(nn.Module):
             # Diagonal probability readout projected back to residual space
             diag_probs = torch.diagonal(rho, dim1=-2, dim2=-1)  # [B, H, dh]
             readouts.append(diag_probs.reshape(bsz, H * dh))
+
+        if self._cache_enabled:
+            self._state_cache = rho.detach()
 
         stacked = torch.stack(readouts, dim=1)  # [B, T, H*dh]
         return x + self.out_scale * self.d_out(stacked)
@@ -349,3 +455,181 @@ class StinespringCPTPStateBlock(nn.Module):
 
             self.kraus_bank.register_hook(_zero_frozen_grad)
         return self.num_ops - 1
+
+
+class PolarVectorStateBlock(nn.Module):
+    """Cycle 5 O(d_h^2) Polar-Contractive Vector State-Transport Block (Problem C / Section 8).
+
+    Replaces O(m * d_h^3) density-matrix Stinespring-CPTP transport with signed vector
+    transport parameterized in polar form:
+        M_{k,h} = Q_{k,h} @ diag(sigma(s_{k,h})),   Q_{k,h} in O(d_h)
+    Key guarantees (established in Cycle 5 Problem C & Section 8):
+      1. Preserves vector sign (eliminates CE-15 density-matrix sign-blindness).
+      2. Exact singular-value contractivity ||M_{k,h}||_2 <= 1 eliminates both CE-9
+         exponential blow-up and non-normal Jordan/nilpotent transient amplification (Q2).
+      3. Supports both noncommuting reversible rotations (sigma(s) -> 1) and dissipative
+         contractive projections (sigma(s) < 1) in one unified O(d_h^2) mechanism (Q3, Q4).
+      4. Multiplicative convex input-state mixing (no additive state bypass, curing CE-10)
+         plus KV-cache compatible recurrent state caching and modular slot expansion.
+    """
+
+    def __init__(
+        self,
+        n_embd: int,
+        num_heads: int = 4,
+        head_dim: int = 8,
+        num_ops: int = 6,
+    ) -> None:
+        super().__init__()
+        self.n_embd = int(n_embd)
+        self.num_heads = int(num_heads)
+        self.head_dim = int(head_dim)
+        self.num_ops = int(num_ops)
+        total_state = self.num_heads * self.head_dim
+
+        self.e_in = nn.Linear(self.n_embd, total_state, bias=False)
+        self.d_out = nn.Linear(total_state, self.n_embd, bias=False)
+        nn.init.orthogonal_(self.e_in.weight)
+        nn.init.orthogonal_(self.d_out.weight)
+
+        # Orthogonal factor Q_{k,h} initialized near I + small skew perturbation
+        eye_h = torch.eye(self.head_dim).view(1, 1, self.head_dim, self.head_dim)
+        raw_q = eye_h + 0.05 * torch.randn(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.ortho_bank = nn.Parameter(self._polar_retract_ortho(raw_q))
+        # Singular-value logits: sigmoid(2.2) ~ 0.90 (starts nearly isometric, free to become contractive)
+        self.sv_logits = nn.Parameter(torch.full((self.num_ops, self.num_heads, self.head_dim), 2.2))
+
+        self.router = nn.Linear(self.n_embd, self.num_ops, bias=False)
+        nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
+        self.mix_gate = nn.Linear(self.n_embd, 1)
+        nn.init.zeros_(self.mix_gate.weight)
+        nn.init.constant_(self.mix_gate.bias, -1.0)
+        self.out_scale = nn.Parameter(torch.tensor(0.25))
+
+        self._cache_enabled: bool = False
+        self._state_cache: torch.Tensor | None = None
+
+    def enable_state_cache(self) -> None:
+        self._cache_enabled = True
+        self._state_cache = None
+
+    def disable_state_cache(self) -> None:
+        self._cache_enabled = False
+        self._state_cache = None
+
+    def clear_state_cache(self) -> None:
+        self._state_cache = None
+
+    @staticmethod
+    def _polar_retract_ortho(Q: torch.Tensor, iters: int = 8) -> torch.Tensor:
+        """Newton-Schulz polar retraction of [..., d, d] matrices onto O(d)."""
+        X = Q.float()
+        norm = X.norm(dim=(-2, -1), keepdim=True).clamp_min(1e-7)
+        X = X / norm
+        d = X.size(-1)
+        eye = torch.eye(d, device=X.device, dtype=X.dtype)
+        for _ in range(iters):
+            xtx = X.transpose(-2, -1) @ X
+            X = X @ (1.5 * eye - 0.5 * xtx)
+        return X.to(Q.dtype)
+
+    @torch.no_grad()
+    def retract_orthogonal_(self, iters: int = 8) -> None:
+        self.ortho_bank.data.copy_(self._polar_retract_ortho(self.ortho_bank.data, iters=iters))
+
+    def effective_operators(self) -> torch.Tensor:
+        """Return M_{k,h} = Q_{k,h} @ diag(sigmoid(sv_logits_{k,h})) with ||M_{k,h}||_2 <= 1."""
+        sv = torch.sigmoid(self.sv_logits).unsqueeze(-2)  # [K, H, 1, d_h]
+        return self.ortho_bank * sv
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """O(d_h^2) Polar-contractive vector transport over token stream x [B, T, n_embd]."""
+        bsz, seq_len, _ = x.shape
+        H, dh = self.num_heads, self.head_dim
+        device, dtype = x.device, x.dtype
+
+        if (
+            self._cache_enabled
+            and self._state_cache is not None
+            and self._state_cache.size(0) == bsz
+            and seq_len == 1
+        ):
+            s = self._state_cache.to(device=device, dtype=dtype)
+        else:
+            s = torch.zeros(bsz, H, dh, device=device, dtype=dtype)
+
+        u = self.e_in(x).view(bsz, seq_len, H, dh)
+        weights = F.softmax(self.router(x), dim=-1)  # [B, T, K]
+        inject = torch.sigmoid(self.mix_gate(x)).view(bsz, seq_len, 1, 1)  # [B, T, 1, 1]
+        M_bank = self.effective_operators()  # [K, H, dh, dh]
+
+        states: list[torch.Tensor] = []
+        for t in range(seq_len):
+            w_t = weights[:, t, :]  # [B, K]
+            # Convex combination of polar contractions preserves ||M_mix||_2 <= 1!
+            m_t = torch.einsum("bk,khij->bhij", w_t, M_bank)
+            s_trans = torch.einsum("bhij,bhj->bhi", m_t, s)
+            eta = inject[:, t]  # [B, 1, 1]
+            s = (1.0 - eta) * s_trans + eta * u[:, t]
+            states.append(s.reshape(bsz, H * dh))
+
+        if self._cache_enabled:
+            self._state_cache = s.detach()
+
+        stacked = torch.stack(states, dim=1)  # [B, T, H*dh]
+        return x + self.out_scale * self.d_out(stacked)
+
+    def aux_loss(self) -> torch.Tensor:
+        """Orthogonality defect + biorthogonal subspace closure (no Abelian bias!)."""
+        dh = self.head_dim
+        eye_h = torch.eye(dh, device=self.ortho_bank.device, dtype=self.ortho_bank.dtype)
+        qtq = self.ortho_bank.transpose(-2, -1) @ self.ortho_bank
+        loss_ortho = ((qtq - eye_h) ** 2).mean()
+
+        total_dim = self.num_heads * self.head_dim
+        eye_tot = torch.eye(total_dim, device=self.ortho_bank.device, dtype=self.ortho_bank.dtype)
+        de = self.e_in.weight @ self.d_out.weight
+        loss_de = ((de - eye_tot) ** 2).mean()
+        return loss_ortho + 0.5 * loss_de
+
+    @torch.no_grad()
+    def canonicalize_pgc(self) -> dict[str, Any]:
+        """Retract orthogonal bank onto O(d_h) and report per-operator mean singular values."""
+        self.retract_orthogonal_()
+        sv_means = torch.sigmoid(self.sv_logits).mean(dim=(-2, -1)).tolist()
+        return {
+            "num_ops": self.num_ops,
+            "variant": "polar_vector",
+            "mean_singular_values": [round(float(v), 6) for v in sv_means],
+        }
+
+    @torch.no_grad()
+    def expand_operator_slot(self, freeze_existing: bool = True) -> int:
+        """Append one new polar-contractive operator slot with optional freezing of prior slots."""
+        device, dtype = self.ortho_bank.device, self.ortho_bank.dtype
+        eye_h = torch.eye(self.head_dim, device=device, dtype=dtype).view(1, 1, self.head_dim, self.head_dim)
+        new_q = self._polar_retract_ortho(
+            eye_h + 0.05 * torch.randn(1, self.num_heads, self.head_dim, self.head_dim, device=device, dtype=dtype)
+        )
+        new_sv = torch.full((1, self.num_heads, self.head_dim), 2.2, device=device, dtype=dtype)
+        self.num_ops += 1
+        self.ortho_bank = nn.Parameter(torch.cat([self.ortho_bank.data, new_q], dim=0))
+        self.sv_logits = nn.Parameter(torch.cat([self.sv_logits.data, new_sv], dim=0))
+
+        new_router = nn.Linear(self.n_embd, self.num_ops, bias=False, device=device, dtype=dtype)
+        new_router.weight.data[:-1].copy_(self.router.weight.data)
+        nn.init.normal_(new_router.weight.data[-1:], mean=0.0, std=0.02)
+        self.router = new_router
+
+        if freeze_existing:
+            frozen_k = self.num_ops - 1
+
+            def _zero_prefix(grad: torch.Tensor) -> torch.Tensor:
+                out = grad.clone()
+                out[:frozen_k].zero_()
+                return out
+
+            self.ortho_bank.register_hook(_zero_prefix)
+            self.sv_logits.register_hook(_zero_prefix)
+        return self.num_ops - 1
+

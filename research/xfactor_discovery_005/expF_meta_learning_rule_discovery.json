@@ -1,0 +1,808 @@
+{
+  "protocol": "Strict train/eval separation: DSL rules searched on (c4_cycle, s4_natural) only, frozen and evaluated once on unseen (mixed_n8, aperiodic_n8, continuous_so3_dissipative).",
+  "epistemic_scope": "LEARNING_RULE_DISCOVERY_OVER_BOUNDED_DSL (NOT open-ended AGI self-improvement)",
+  "candidatesEvaluated": 16,
+  "rollbackCheckpoints": [
+    {
+      "replaced": "Adam_Standard",
+      "with": "DSL_sgd_scNone_kick0",
+      "newTrainScore": 0.992258
+    },
+    {
+      "replaced": "DSL_sgd_scNone_kick0",
+      "with": "DSL_muon_polar_scNone_kick0",
+      "newTrainScore": 0.992261
+    },
+    {
+      "replaced": "DSL_muon_polar_scNone_kick0",
+      "with": "DSL_muon_polar_sc103_kick0",
+      "newTrainScore": 0.999998
+    }
+  ],
+  "discoveredRule": {
+    "name": "DSL_muon_polar_sc103_kick0",
+    "precond": "muon_polar",
+    "beta": 0.9,
+    "lr": 0.07,
+    "weightDecay": 0.005,
+    "spectralClamp": 1.03,
+    "cosineDecay": true,
+    "saddleKick": false
+  },
+  "trainSearchLog": [
+    {
+      "candidate": "DSL_sgd_scNone_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.015484,
+      "score": 0.992258,
+      "accepted": true
+    },
+    {
+      "candidate": "DSL_sgd_scNone_kick1",
+      "trainSolved": "5/6",
+      "trainMeanL10MSE": 0.03037,
+      "score": 0.818148,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_sgd_sc103_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.017528,
+      "score": 0.991236,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_sgd_sc103_kick1",
+      "trainSolved": "5/6",
+      "trainMeanL10MSE": 0.030986,
+      "score": 0.81784,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_adam_scNone_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.015485,
+      "score": 0.992258,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_adam_scNone_kick1",
+      "trainSolved": "5/6",
+      "trainMeanL10MSE": 0.031592,
+      "score": 0.817537,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_adam_sc103_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.018096,
+      "score": 0.990952,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_adam_sc103_kick1",
+      "trainSolved": "5/6",
+      "trainMeanL10MSE": 0.031284,
+      "score": 0.817691,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_muon_polar_scNone_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.015477,
+      "score": 0.992261,
+      "accepted": true
+    },
+    {
+      "candidate": "DSL_muon_polar_scNone_kick1",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.015477,
+      "score": 0.992261,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_muon_polar_sc103_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.000003,
+      "score": 0.999998,
+      "accepted": true
+    },
+    {
+      "candidate": "DSL_muon_polar_sc103_kick1",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.000003,
+      "score": 0.999998,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_hybrid_adam_polar_scNone_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.015478,
+      "score": 0.992261,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_hybrid_adam_polar_scNone_kick1",
+      "trainSolved": "5/6",
+      "trainMeanL10MSE": 0.024485,
+      "score": 0.821091,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_hybrid_adam_polar_sc103_kick0",
+      "trainSolved": "6/6",
+      "trainMeanL10MSE": 0.017553,
+      "score": 0.991224,
+      "accepted": false
+    },
+    {
+      "candidate": "DSL_hybrid_adam_polar_sc103_kick1",
+      "trainSolved": "5/6",
+      "trainMeanL10MSE": 0.033816,
+      "score": 0.816425,
+      "accepted": false
+    }
+  ],
+  "heldOutUnseenEvaluation": {
+    "SGD_Momentum": {
+      "overallHeldOutSolved": "9/15",
+      "overallHeldOutRate": 0.6,
+      "perEnv": {
+        "mixed_n8": {
+          "solved": "5/5",
+          "meanL10MSE": 0.008153,
+          "meanL10Acc": 1,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.000047,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.000091,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.607939,
+              "L10_MSE": 0.020383,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.607935,
+              "L10_MSE": 0.020383,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.000061,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        },
+        "aperiodic_n8": {
+          "solved": "0/5",
+          "meanL10MSE": 0.055177,
+          "meanL10Acc": 0.8219,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.724489,
+              "L10_MSE": 0.045652,
+              "L10_Acc": 0.9187,
+              "solved": false
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 1.43239,
+              "L10_MSE": 0.054265,
+              "L10_Acc": 0.7875,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 1.283329,
+              "L10_MSE": 0.059868,
+              "L10_Acc": 0.8625,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 1.272944,
+              "L10_MSE": 0.058259,
+              "L10_Acc": 0.8094,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 1.410493,
+              "L10_MSE": 0.05784,
+              "L10_Acc": 0.7312,
+              "solved": false
+            }
+          ]
+        },
+        "continuous_so3_dissipative": {
+          "solved": "4/5",
+          "meanL10MSE": 0.017729,
+          "meanL10Acc": 0.8,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.000066,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.000077,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.000019,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.7293,
+              "L10_MSE": 0.088645,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.000023,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        }
+      }
+    },
+    "Adam_Standard": {
+      "overallHeldOutSolved": "8/15",
+      "overallHeldOutRate": 0.5333,
+      "perEnv": {
+        "mixed_n8": {
+          "solved": "4/5",
+          "meanL10MSE": 0.019333,
+          "meanL10Acc": 0.9856,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.000084,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 1.893602,
+              "L10_MSE": 0.055898,
+              "L10_Acc": 0.9281,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.607925,
+              "L10_MSE": 0.020383,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.607981,
+              "L10_MSE": 0.020382,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.000008,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        },
+        "aperiodic_n8": {
+          "solved": "0/5",
+          "meanL10MSE": 0.052149,
+          "meanL10Acc": 0.8206,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.773007,
+              "L10_MSE": 0.032975,
+              "L10_Acc": 0.9531,
+              "solved": false
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 1.430176,
+              "L10_MSE": 0.054877,
+              "L10_Acc": 0.7813,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 1.273251,
+              "L10_MSE": 0.058424,
+              "L10_Acc": 0.8031,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 1.272989,
+              "L10_MSE": 0.058173,
+              "L10_Acc": 0.8094,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 1.378215,
+              "L10_MSE": 0.056298,
+              "L10_Acc": 0.7562,
+              "solved": false
+            }
+          ]
+        },
+        "continuous_so3_dissipative": {
+          "solved": "4/5",
+          "meanL10MSE": 0.017729,
+          "meanL10Acc": 0.8,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.000018,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.000061,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.000003,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.729276,
+              "L10_MSE": 0.088647,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.000019,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        }
+      }
+    },
+    "Fixed_Polar_Muon": {
+      "overallHeldOutSolved": "7/15",
+      "overallHeldOutRate": 0.4667,
+      "perEnv": {
+        "mixed_n8": {
+          "solved": "5/5",
+          "meanL10MSE": 0.022312,
+          "meanL10Acc": 1,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.15874,
+              "L10_MSE": 0.019251,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.153911,
+              "L10_MSE": 0.019246,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.715447,
+              "L10_MSE": 0.034564,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.135652,
+              "L10_MSE": 0.01925,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.158722,
+              "L10_MSE": 0.019251,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        },
+        "aperiodic_n8": {
+          "solved": "0/5",
+          "meanL10MSE": 0.094754,
+          "meanL10Acc": 0.8363,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 1.431568,
+              "L10_MSE": 0.086199,
+              "L10_Acc": 0.9031,
+              "solved": false
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 2.155186,
+              "L10_MSE": 0.092946,
+              "L10_Acc": 0.8,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 2.153737,
+              "L10_MSE": 0.100967,
+              "L10_Acc": 0.8688,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 2.035178,
+              "L10_MSE": 0.094313,
+              "L10_Acc": 0.8125,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 2.186752,
+              "L10_MSE": 0.099347,
+              "L10_Acc": 0.7969,
+              "solved": false
+            }
+          ]
+        },
+        "continuous_so3_dissipative": {
+          "solved": "2/5",
+          "meanL10MSE": 0.022409,
+          "meanL10Acc": 0.4,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.004052,
+              "L10_MSE": 0.003943,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.003292,
+              "L10_MSE": 0.01175,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.00563,
+              "L10_MSE": 0.011887,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.752908,
+              "L10_MSE": 0.081297,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.005688,
+              "L10_MSE": 0.003166,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        }
+      }
+    },
+    "Cycle4_Heuristic": {
+      "overallHeldOutSolved": "4/15",
+      "overallHeldOutRate": 0.2667,
+      "perEnv": {
+        "mixed_n8": {
+          "solved": "0/5",
+          "meanL10MSE": 0.116965,
+          "meanL10Acc": 0.5044,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.159305,
+              "L10_MSE": 0.115373,
+              "L10_Acc": 0.6062,
+              "solved": false
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 1.553373,
+              "L10_MSE": 0.12173,
+              "L10_Acc": 0.3469,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.715497,
+              "L10_MSE": 0.11816,
+              "L10_Acc": 0.5938,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.135692,
+              "L10_MSE": 0.122442,
+              "L10_Acc": 0.4625,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.160039,
+              "L10_MSE": 0.107121,
+              "L10_Acc": 0.5125,
+              "solved": false
+            }
+          ]
+        },
+        "aperiodic_n8": {
+          "solved": "0/5",
+          "meanL10MSE": 0.096034,
+          "meanL10Acc": 0.7987,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 1.487971,
+              "L10_MSE": 0.088144,
+              "L10_Acc": 0.9187,
+              "solved": false
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 2.208737,
+              "L10_MSE": 0.094193,
+              "L10_Acc": 0.7906,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 2.36669,
+              "L10_MSE": 0.102556,
+              "L10_Acc": 0.775,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 2.23071,
+              "L10_MSE": 0.094454,
+              "L10_Acc": 0.7281,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 2.248712,
+              "L10_MSE": 0.100825,
+              "L10_Acc": 0.7813,
+              "solved": false
+            }
+          ]
+        },
+        "continuous_so3_dissipative": {
+          "solved": "4/5",
+          "meanL10MSE": 0.017714,
+          "meanL10Acc": 0.8,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.000012,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.000075,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.000045,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.752668,
+              "L10_MSE": 0.08857,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.000098,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        }
+      }
+    },
+    "DISCOVERED(DSL_muon_polar_sc103_kick0)": {
+      "overallHeldOutSolved": "9/15",
+      "overallHeldOutRate": 0.6,
+      "perEnv": {
+        "mixed_n8": {
+          "solved": "5/5",
+          "meanL10MSE": 0.028068,
+          "meanL10Acc": 1,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.18716,
+              "L10_MSE": 0.025354,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.177879,
+              "L10_MSE": 0.025204,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.738973,
+              "L10_MSE": 0.039308,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.164421,
+              "L10_MSE": 0.025111,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.187273,
+              "L10_MSE": 0.025365,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        },
+        "aperiodic_n8": {
+          "solved": "0/5",
+          "meanL10MSE": 0.099461,
+          "meanL10Acc": 0.8012,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 1.57982,
+              "L10_MSE": 0.09244,
+              "L10_Acc": 0.9125,
+              "solved": false
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 2.299819,
+              "L10_MSE": 0.097953,
+              "L10_Acc": 0.7875,
+              "solved": false
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 2.4548,
+              "L10_MSE": 0.104744,
+              "L10_Acc": 0.75,
+              "solved": false
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 2.285443,
+              "L10_MSE": 0.098338,
+              "L10_Acc": 0.7781,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 2.330988,
+              "L10_MSE": 0.10383,
+              "L10_Acc": 0.7781,
+              "solved": false
+            }
+          ]
+        },
+        "continuous_so3_dissipative": {
+          "solved": "4/5",
+          "meanL10MSE": 0.016229,
+          "meanL10Acc": 0.8,
+          "runs": [
+            {
+              "seed": 0,
+              "trainBestLoss": 0.000062,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 1,
+              "trainBestLoss": 0.000034,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 2,
+              "trainBestLoss": 0.000077,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            },
+            {
+              "seed": 3,
+              "trainBestLoss": 0.755395,
+              "L10_MSE": 0.081146,
+              "L10_Acc": 0,
+              "solved": false
+            },
+            {
+              "seed": 4,
+              "trainBestLoss": 0.000047,
+              "L10_MSE": 0,
+              "L10_Acc": 1,
+              "solved": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

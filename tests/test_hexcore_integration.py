@@ -193,3 +193,72 @@ def test_stinespring_cptp_state_block_stiefel_muon_and_expansion() -> None:
     assert classify_halting_step(0.5, 0.5, 0.0, 0.0, step_idx=3) == "DAMAGING_CYCLIC_NONCONTRACTIVE"
     assert classify_halting_step(0.2, 0.4, 0.05, 0.0, step_idx=2) == "DAMAGING_ENTROPY_NOISE"
     assert classify_halting_step(0.5, 0.4, 0.0, 0.02, step_idx=2) == "DAMAGING_EXPANSIVE"
+
+
+def test_polar_vector_state_block_and_transformer_variants() -> None:
+    from anra.core.hexcore_state import (
+        PolarVectorStateBlock,
+        StinespringCPTPStateBlock,
+        classify_grounded_thinking_step,
+    )
+
+    blk = PolarVectorStateBlock(n_embd=64, num_heads=4, head_dim=8, num_ops=4)
+    x = torch.randn(2, 6, 64)
+    y = blk(x)
+    assert y.shape == x.shape
+    aux = blk.aux_loss()
+    assert float(aux.item()) >= 0.0
+    (y.pow(2).mean() + aux).backward()
+    assert blk.ortho_bank.grad is not None and blk.sv_logits.grad is not None
+
+    # Exact singular-value contractivity check ||M_{k,h}||_2 <= 1
+    with torch.no_grad():
+        blk.retract_orthogonal_()
+        M = blk.effective_operators()
+        sv = torch.linalg.svdvals(M)
+        assert float(sv.max().item()) <= 1.001
+
+    new_idx = blk.expand_operator_slot(freeze_existing=True)
+    assert new_idx == 4 and blk.num_ops == 5
+
+    # Verify CausalTransformerV2 wires both 'polar_vector' and 'stinespring_cptp' with KV cache!
+    for variant, cls in (
+        ("polar_vector", PolarVectorStateBlock),
+        ("stinespring_cptp", StinespringCPTPStateBlock),
+    ):
+        model = CausalTransformerV2(
+            vocab_size=128,
+            n_embd=64,
+            n_head=4,
+            n_kv_head=2,
+            n_layer=2,
+            block_size=32,
+            use_hexcore=True,
+            hexcore_layers=(1,),
+            hexcore_state_dim=32,
+            hexcore_num_ops=4,
+            hexcore_variant=variant,
+            hexcore_num_heads=4,
+        )
+        assert isinstance(model.hexcore_blocks["1"], cls)
+        assert model.model_config()["hexcore_variant"] == variant
+        model.eval()
+        idx = torch.randint(1, 128, (1, 8))
+        with torch.no_grad():
+            logits_plain, _ = model(idx)
+        model.enable_kv_cache()
+        with torch.no_grad():
+            logits_cached, _ = model(idx)
+        model.disable_kv_cache()
+        torch.testing.assert_close(logits_plain, logits_cached, atol=1e-4, rtol=1e-4)
+        pgc = model.canonicalize_hexcore_pgc()
+        assert pgc["1"]["variant"] == variant
+
+    # Cycle 5 GCR-Gate 6-regime thinking classifier sanity (Problem B / Theorem 12)
+    assert classify_grounded_thinking_step(0.2, 0.4, 0.0, 0.0, residual_curr=0.2, residual_prev=0.5) == "USEFUL_PROGRESS"
+    assert classify_grounded_thinking_step(0.0, 0.1, 0.0, 0.0, residual_curr=0.0, residual_prev=0.1) == "CORRECT_FIXED_POINT"
+    assert classify_grounded_thinking_step(0.0, 0.1, 0.0, 0.0, residual_curr=0.5, residual_prev=0.5) == "WRONG_FIXED_POINT"
+    assert classify_grounded_thinking_step(0.2, 0.4, 0.0, 0.0, residual_curr=0.6, residual_prev=0.3) == "SEMANTIC_REGRESSION"
+    assert classify_grounded_thinking_step(0.2, 0.4, 0.0, 0.0, identifiability_ambiguity=0.5) == "NEEDS_INFORMATION"
+    assert classify_grounded_thinking_step(0.5, 0.2, 0.0, 0.02, residual_curr=0.4, residual_prev=0.3) == "DAMAGING_UNSTABLE"
+

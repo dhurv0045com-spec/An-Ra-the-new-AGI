@@ -1,0 +1,461 @@
+{
+  "part1_so3_dissipative_and_ce15": {
+    "trueCommutatorNorm": 0.8652,
+    "byMode": {
+      "unconstrained_linear": {
+        "paramCount": 108,
+        "flopsPerStep": 72,
+        "mean_L3_MSE": 0.000039,
+        "mean_L12_MSE": 0.000073,
+        "mean_L12_SignAcc": 1,
+        "runs": [
+          {
+            "seed": 0,
+            "mode": "unconstrained_linear",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 70.77,
+            "L3_MSE": 0.000062,
+            "L12_MSE": 0.000177,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9949
+          },
+          {
+            "seed": 1,
+            "mode": "unconstrained_linear",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 43.95,
+            "L3_MSE": 0.000004,
+            "L12_MSE": 0.000008,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9873
+          },
+          {
+            "seed": 2,
+            "mode": "unconstrained_linear",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 47.96,
+            "L3_MSE": 0.000048,
+            "L12_MSE": 0.000044,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 1.0055
+          },
+          {
+            "seed": 3,
+            "mode": "unconstrained_linear",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 36.33,
+            "L3_MSE": 0.000017,
+            "L12_MSE": 0.000013,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 1.0061
+          },
+          {
+            "seed": 4,
+            "mode": "unconstrained_linear",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 35.24,
+            "L3_MSE": 0.000065,
+            "L12_MSE": 0.000125,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 1.0058
+          }
+        ]
+      },
+      "abelian_commutator_penalty": {
+        "paramCount": 108,
+        "flopsPerStep": 72,
+        "mean_L3_MSE": 0.021139,
+        "mean_L12_MSE": 0.016757,
+        "mean_L12_SignAcc": 0.906,
+        "runs": [
+          {
+            "seed": 0,
+            "mode": "abelian_commutator_penalty",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 101.46,
+            "L3_MSE": 0.020654,
+            "L12_MSE": 0.016208,
+            "L12_SignAcc": 0.95,
+            "L12_MaxNorm": 0.2934
+          },
+          {
+            "seed": 1,
+            "mode": "abelian_commutator_penalty",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 68.87,
+            "L3_MSE": 0.021236,
+            "L12_MSE": 0.015903,
+            "L12_SignAcc": 0.89,
+            "L12_MaxNorm": 0.3644
+          },
+          {
+            "seed": 2,
+            "mode": "abelian_commutator_penalty",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 60.49,
+            "L3_MSE": 0.02165,
+            "L12_MSE": 0.017061,
+            "L12_SignAcc": 0.89,
+            "L12_MaxNorm": 0.2704
+          },
+          {
+            "seed": 3,
+            "mode": "abelian_commutator_penalty",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 42.67,
+            "L3_MSE": 0.020798,
+            "L12_MSE": 0.016748,
+            "L12_SignAcc": 0.89,
+            "L12_MaxNorm": 0.2626
+          },
+          {
+            "seed": 4,
+            "mode": "abelian_commutator_penalty",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 42.41,
+            "L3_MSE": 0.021358,
+            "L12_MSE": 0.017863,
+            "L12_SignAcc": 0.91,
+            "L12_MaxNorm": 0.3116
+          }
+        ]
+      },
+      "polar_subspace_contractive": {
+        "paramCount": 108,
+        "flopsPerStep": 72,
+        "mean_L3_MSE": 0.000012,
+        "mean_L12_MSE": 0.000009,
+        "mean_L12_SignAcc": 1,
+        "runs": [
+          {
+            "seed": 0,
+            "mode": "polar_subspace_contractive",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 102.82,
+            "L3_MSE": 0.000022,
+            "L12_MSE": 0.000017,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9897
+          },
+          {
+            "seed": 1,
+            "mode": "polar_subspace_contractive",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 61.53,
+            "L3_MSE": 0.000002,
+            "L12_MSE": 0.000002,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9924
+          },
+          {
+            "seed": 2,
+            "mode": "polar_subspace_contractive",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 48.75,
+            "L3_MSE": 0.000005,
+            "L12_MSE": 0.000004,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9952
+          },
+          {
+            "seed": 3,
+            "mode": "polar_subspace_contractive",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 48.58,
+            "L3_MSE": 0.00001,
+            "L12_MSE": 0.000006,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9942
+          },
+          {
+            "seed": 4,
+            "mode": "polar_subspace_contractive",
+            "paramCount": 108,
+            "flopsPerStep": 72,
+            "runtimeMs": 50.65,
+            "L3_MSE": 0.00002,
+            "L12_MSE": 0.000016,
+            "L12_SignAcc": 1,
+            "L12_MaxNorm": 0.9803
+          }
+        ]
+      },
+      "stinespring_cptp_density": {
+        "paramCount": 216,
+        "flopsPerStep": 864,
+        "mean_L3_MSE": 0.20232,
+        "mean_L12_MSE": 0.05058,
+        "mean_L12_SignAcc": 0.42,
+        "runs": [
+          {
+            "seed": 0,
+            "mode": "stinespring_cptp_density",
+            "paramCount": 216,
+            "flopsPerStep": 864,
+            "runtimeMs": 6.4,
+            "L3_MSE": 0.20232,
+            "L12_MSE": 0.05058,
+            "L12_SignAcc": 0.42,
+            "note": "CE-15 Oracle-Kraus upper bound: rho=yy^T is strictly invariant to y -> -y (50% sign blindness!)"
+          },
+          {
+            "seed": 1,
+            "mode": "stinespring_cptp_density",
+            "paramCount": 216,
+            "flopsPerStep": 864,
+            "runtimeMs": 4.57,
+            "L3_MSE": 0.20232,
+            "L12_MSE": 0.05058,
+            "L12_SignAcc": 0.42,
+            "note": "CE-15 Oracle-Kraus upper bound: rho=yy^T is strictly invariant to y -> -y (50% sign blindness!)"
+          },
+          {
+            "seed": 2,
+            "mode": "stinespring_cptp_density",
+            "paramCount": 216,
+            "flopsPerStep": 864,
+            "runtimeMs": 4.68,
+            "L3_MSE": 0.20232,
+            "L12_MSE": 0.05058,
+            "L12_SignAcc": 0.42,
+            "note": "CE-15 Oracle-Kraus upper bound: rho=yy^T is strictly invariant to y -> -y (50% sign blindness!)"
+          },
+          {
+            "seed": 3,
+            "mode": "stinespring_cptp_density",
+            "paramCount": 216,
+            "flopsPerStep": 864,
+            "runtimeMs": 5.28,
+            "L3_MSE": 0.20232,
+            "L12_MSE": 0.05058,
+            "L12_SignAcc": 0.42,
+            "note": "CE-15 Oracle-Kraus upper bound: rho=yy^T is strictly invariant to y -> -y (50% sign blindness!)"
+          },
+          {
+            "seed": 4,
+            "mode": "stinespring_cptp_density",
+            "paramCount": 216,
+            "flopsPerStep": 864,
+            "runtimeMs": 5.85,
+            "L3_MSE": 0.20232,
+            "L12_MSE": 0.05058,
+            "L12_SignAcc": 0.42,
+            "note": "CE-15 Oracle-Kraus upper bound: rho=yy^T is strictly invariant to y -> -y (50% sign blindness!)"
+          }
+        ]
+      }
+    }
+  },
+  "part2_non_normal_transient_Q2": {
+    "jordan_rho085_alpha3": {
+      "spectralRadius": 0.85,
+      "sigmaMax": 3.6699,
+      "peakTransientNorm": 1754.9106,
+      "powerNorms": [
+        3.6699,
+        13.0022,
+        42.6806,
+        107.5327,
+        210.4532,
+        346.4867,
+        507.4984,
+        684.3199,
+        867.9736,
+        1050.3881,
+        1224.7696,
+        1385.743,
+        1529.3409,
+        1652.901,
+        1754.9106
+      ]
+    },
+    "nilpotent_rho0_alpha4": {
+      "spectralRadius": 0,
+      "sigmaMax": 4,
+      "peakTransientNorm": 64,
+      "powerNorms": [
+        4,
+        16,
+        64,
+        0,
+        0,
+        0
+      ]
+    },
+    "polar_contractive_clamped": {
+      "sigmaMax": 1,
+      "peakTransientNorm": 1,
+      "powerNorms": [
+        1,
+        0.9654,
+        0.8635,
+        0.5928,
+        0.3161,
+        0.1418,
+        0.0566,
+        0.0208,
+        0.0072,
+        0.0024,
+        0.0008,
+        0.0002,
+        0.0001,
+        0,
+        0
+      ]
+    }
+  },
+  "part3_nonlinear_partially_observable_pendulum": {
+    "unconstrained_linear_ssm": {
+      "mean_L4_MSE": 0.00142,
+      "mean_L16_Extrap_MSE": 0.22434,
+      "runs": [
+        {
+          "seed": 0,
+          "modelType": "unconstrained_linear_ssm",
+          "L4_MSE": 0.00142,
+          "L16_Extrap_MSE": 0.32416
+        },
+        {
+          "seed": 1,
+          "modelType": "unconstrained_linear_ssm",
+          "L4_MSE": 0.00146,
+          "L16_Extrap_MSE": 0.15126
+        },
+        {
+          "seed": 2,
+          "modelType": "unconstrained_linear_ssm",
+          "L4_MSE": 0.0007,
+          "L16_Extrap_MSE": 0.09928
+        },
+        {
+          "seed": 3,
+          "modelType": "unconstrained_linear_ssm",
+          "L4_MSE": 0.00207,
+          "L16_Extrap_MSE": 0.4487
+        },
+        {
+          "seed": 4,
+          "modelType": "unconstrained_linear_ssm",
+          "L4_MSE": 0.00146,
+          "L16_Extrap_MSE": 0.09832
+        }
+      ]
+    },
+    "standard_tanh_rnn": {
+      "mean_L4_MSE": 0.006,
+      "mean_L16_Extrap_MSE": 0.93552,
+      "runs": [
+        {
+          "seed": 0,
+          "modelType": "standard_tanh_rnn",
+          "L4_MSE": 0.00504,
+          "L16_Extrap_MSE": 0.81721
+        },
+        {
+          "seed": 1,
+          "modelType": "standard_tanh_rnn",
+          "L4_MSE": 0.0056,
+          "L16_Extrap_MSE": 0.72341
+        },
+        {
+          "seed": 2,
+          "modelType": "standard_tanh_rnn",
+          "L4_MSE": 0.00895,
+          "L16_Extrap_MSE": 1.23521
+        },
+        {
+          "seed": 3,
+          "modelType": "standard_tanh_rnn",
+          "L4_MSE": 0.00618,
+          "L16_Extrap_MSE": 0.55034
+        },
+        {
+          "seed": 4,
+          "modelType": "standard_tanh_rnn",
+          "L4_MSE": 0.00424,
+          "L16_Extrap_MSE": 1.35144
+        }
+      ]
+    },
+    "port_hamiltonian_polar": {
+      "mean_L4_MSE": 0.00121,
+      "mean_L16_Extrap_MSE": 0.07113,
+      "runs": [
+        {
+          "seed": 0,
+          "modelType": "port_hamiltonian_polar",
+          "L4_MSE": 0.00097,
+          "L16_Extrap_MSE": 0.07033
+        },
+        {
+          "seed": 1,
+          "modelType": "port_hamiltonian_polar",
+          "L4_MSE": 0.00121,
+          "L16_Extrap_MSE": 0.06336
+        },
+        {
+          "seed": 2,
+          "modelType": "port_hamiltonian_polar",
+          "L4_MSE": 0.00131,
+          "L16_Extrap_MSE": 0.07458
+        },
+        {
+          "seed": 3,
+          "modelType": "port_hamiltonian_polar",
+          "L4_MSE": 0.00128,
+          "L16_Extrap_MSE": 0.08631
+        },
+        {
+          "seed": 4,
+          "modelType": "port_hamiltonian_polar",
+          "L4_MSE": 0.00128,
+          "L16_Extrap_MSE": 0.06105
+        }
+      ]
+    }
+  },
+  "part4_unified_port_hamiltonian_Q4": {
+    "sequential_transport_R0_dists": [
+      1.4145,
+      1.41478,
+      1.41506,
+      1.41535,
+      1.41563,
+      1.41591,
+      1.41619,
+      1.41648,
+      1.41676,
+      1.41704,
+      1.41733,
+      1.41761
+    ],
+    "iterative_convergence_R06_dists": [
+      1.25141,
+      1.10735,
+      0.97987,
+      0.86707,
+      0.76725,
+      0.67892,
+      0.60076,
+      0.5316,
+      0.47041,
+      0.41625,
+      0.36833,
+      0.32593
+    ]
+  }
+}
