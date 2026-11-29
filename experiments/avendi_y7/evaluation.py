@@ -159,6 +159,8 @@ def evaluate_reader(model, items, *, demo=False, device="cpu", batch_size=16):
                 "valid": bool(ex.get("valid", False)),
                 "predicted_rows": pred_rows,
                 "predicted_query": pred_q,
+                "expected_rows": sorted(truth_rows),
+                "expected_query": it.get("query"),
             }
         )
     fam = defaultdict(list)

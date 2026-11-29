@@ -83,3 +83,21 @@ def test_memory_edit_is_batch_local():
     mem = _mem_state(model, batch)
     assert int(mem["vals"][0, 0].argmax()) == ENT_TO_IDX["A2"]
     assert int(mem["vals"][1, 0].argmax()) == ENT_TO_IDX["B2"]
+
+
+def test_coverage_rejects_one_missing_arm():
+    jobs = plan.registry()
+    del jobs["X1-crossed-s7"]
+    assert not plan.coverage(jobs)["complete"]
+
+
+def test_rescorer_detects_false_claim(tmp_path):
+    import json
+    from experiments.avendi_y7.verify import rescore_y7_evidence
+    (tmp_path / "dev").mkdir()
+    row = {"status":"COMPLETE","result":{"primary":{"family_rate":1.0,"rows":[
+        {"family_id":"f","world_id":"w","prediction":"B0","expected":"A0","eos":True,"correct":True}]}}}
+    (tmp_path / "dev" / "test.json").write_text(json.dumps(row))
+    report = rescore_y7_evidence(tmp_path)
+    assert report["mismatches"]
+    assert report["reconstructed_family_rates"]["dev/test/primary"]["family_rate"] == 0.0

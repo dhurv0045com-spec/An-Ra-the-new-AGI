@@ -888,6 +888,7 @@ def build_reader_items(
     *,
     invert_roles: bool = False,
     demo_variant: str = "valid",
+    grammar_split: str | None = None,
 ) -> list[dict[str, Any]]:
     """Build 8-cell reader perception families; demo mode adds an unrelated one-shot demonstration."""
     out: list[dict[str, Any]] = []
@@ -899,7 +900,7 @@ def build_reader_items(
             for query_index in (0, 1):
                 for order in (0, 1):
                     lat2 = build_latent_graph(seed, d, split=split, condition="complete", memory_op="none", family_index=fi, assignment=assignment, query_index=query_index, rng=_stable_rng(seed, split, fi, "reader"))
-                    grammar, layout = _grammar_choice(split, fi, assignment * 2 + query_index, mode=mode)
+                    grammar, layout = _grammar_choice(grammar_split or split, fi, assignment * 2 + query_index, mode=mode)
                     rows = list(lat2["rows"])
                     if order:
                         rows = list(reversed(rows))

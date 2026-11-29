@@ -138,7 +138,7 @@ def registry() -> dict[str, dict[str, Any]]:
         rows.append(_row(jid=f"X3-memory-s{seed}", stage="X3", arm="memory", seed=seed, depends=[f"X1-crossed-s{seed}"], updates=384, role="primary", profile_group="X3", objective="memory_ops", checkpoint_parent=f"X1-crossed-s{seed}", split_counts={"train": 288, "dev": 384, "confirm": 384, "transfer": 192}, allowed_exclusions=["X1_parent_unqualified"]))
 
         # --- X4: paid information ---
-        rows.append(_row(jid=f"X4-voi-s{seed}", stage="X4", arm="voi", seed=seed, depends=[f"X1-crossed-s{seed}"], updates=384, role="primary", profile_group="X4", objective="voi_3x3", checkpoint_parent=f"X1-crossed-s{seed}", split_counts={"train": 288, "dev": 384, "confirm": 384, "transfer": 192}, allowed_exclusions=["X1_parent_unqualified"]))
+        rows.append(_row(jid=f"X4-voi-s{seed}", stage="X4", arm="voi", seed=seed, depends=[], updates=384, role="primary", profile_group="X4", objective="voi_3x3", checkpoint_parent=None, split_counts={"train": 288, "dev": 384, "confirm": 384, "transfer": 192}, allowed_exclusions=["X1_parent_unqualified"]))
 
         # --- R1-R3: reader arms ---
         r_counts = {"train": 192, "dev": 96, "confirm": 96, "transfer": 96}
@@ -158,7 +158,7 @@ def registry() -> dict[str, dict[str, Any]]:
 
         # --- D1/D2: inference-only causal diagnostics on the qualified executor ---
         rows.append(_row(jid=f"D1-state_reset-s{seed}", stage="D1", arm="state_reset", seed=seed, depends=[f"X1-crossed-s{seed}"], updates=0, role="diagnostic", profile_group="D1", objective="state_reset", split_counts={"dev": 320, "confirm": 320, "transfer": 0}, checkpoint_parent=f"X1-crossed-s{seed}", evaluation_only=True, allowed_exclusions=["X1_parent_unqualified", "no_wrong_hops_at_ceiling"]))
-        rows.append(_row(jid=f"D2-suffix_twins-s{seed}", stage="D2", arm="suffix_twins", seed=seed, depends=[f"X1-crossed-s{seed}"], updates=0, role="diagnostic", profile_group="D2", objective="suffix_twins", split_counts={"dev": 320, "confirm": 320, "transfer": 0}, checkpoint_parent=f"X1-crossed-s{seed}", evaluation_only=True, allowed_exclusions=["X1_parent_unqualified", "no_certified_twin_pairs"]))
+        rows.append(_row(jid=f"D2-suffix_twins-s{seed}", stage="D2", arm="suffix_twins", seed=seed, depends=[f"X1-crossed-s{seed}", f"R1-demo-s{seed}"], updates=0, role="diagnostic", profile_group="D2", objective="suffix_twins", split_counts={"dev": 320, "confirm": 320, "transfer": 0}, checkpoint_parent=f"X1-crossed-s{seed}", evaluation_only=True, allowed_exclusions=["X1_parent_unqualified", "no_certified_twin_pairs"]))
 
         # --- H: historical byte-answering diagnosis (inference-only) ---
         rows.append(_row(jid=f"H-byte_diag-s{seed}", stage="H", arm="byte_diag", seed=seed, depends=[], updates=0, role="diagnostic", profile_group="H", objective="historical_byte", split_counts={"dev": 128, "confirm": 0, "transfer": 0}, evaluation_only=True, allowed_exclusions=["missing_historical_checkpoint"]))
@@ -209,7 +209,7 @@ def coverage(jobs: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, A
     missing: list[str] = []
     for package, prefixes in REQUIRED_INVESTIGATIONS.items():
         ids = sorted(jid for jid in jobs if any(jid.startswith(p) for p in prefixes))
-        if not ids:
+        if any(f"{prefix}-s{seed}" not in jobs for prefix in prefixes for seed in SEEDS):
             missing.append(package)
         table[package] = {
             "job_ids": ids,

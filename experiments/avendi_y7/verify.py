@@ -29,38 +29,65 @@ def summarize_y7(rows_by_split):
 
 
 def rescore_y7_evidence(root, strict=False):
+    """Reconstruct supported scores from raw records; do not promote unsupported panels."""
     root = Path(root)
-    receipts = {}
-    reconstructed = {}
+    counts, reconstructed, mismatches, unsupported = {}, {}, [], []
+    def visit(obj, path):
+        if not isinstance(obj, dict):
+            return
+        rows = obj.get("rows")
+        if isinstance(rows, list) and rows and "family_rate" in obj:
+            families, correct = {}, []
+            for r in rows:
+                if {"expected_rows", "predicted_rows", "expected_query", "predicted_query", "valid"} <= set(r):
+                    ok = bool(r["valid"] and set(map(tuple,r["expected_rows"])) == set(map(tuple,r["predicted_rows"]))
+                              and r["expected_query"] == r["predicted_query"])
+                    claimed = r.get("graph_ok")
+                elif {"expected_op","predicted_op","expected_answer","predicted_answer","queried"} <= set(r):
+                    if r["expected_op"] == "QUERY":
+                        ok = r["queried"] and r["expected_answer"] == r["predicted_answer"]
+                    elif r["expected_op"] == "ANSWER":
+                        ok = r["predicted_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"] and not r["queried"]
+                    else:
+                        ok = r["predicted_op"] == "ABSTAIN" and not r["queried"]
+                    ok = bool(ok and not r.get("parse_failed", False))
+                    claimed = r.get("correct")
+                elif {"prediction","expected","eos"} <= set(r):
+                    ok = bool(r["eos"] and r["prediction"] == r["expected"])
+                    claimed = r.get("correct")
+                else:
+                    unsupported.append(path)
+                    return
+                if "family_id" not in r:
+                    unsupported.append(path)
+                    return
+                if claimed is not None and bool(claimed) != ok:
+                    mismatches.append(path + "/" + str(r.get("world_id")))
+                correct.append(ok)
+                families.setdefault(r["family_id"], []).append(ok)
+            rate = sum(all(x) for x in families.values()) / len(families)
+            reconstructed[path] = {"family_rate":rate, "case_rate":sum(correct)/len(correct), "families":len(families)}
+            if abs(float(obj["family_rate"]) - rate) > 1e-10:
+                mismatches.append(path + "/family_rate")
+        elif "family_rate" in obj:
+            unsupported.append(path)
+        for key, child in obj.items():
+            if key != "rows" and isinstance(child, dict):
+                visit(child, path + "/" + key)
     for split in ("dev", "confirm"):
-        d = root / split
-        if d.exists():
-            for p in d.glob("*.json"):
-                row = json.loads(p.read_text(encoding="utf-8"))
-                receipts.setdefault(split, {})[p.stem] = row
-                res = (row.get("result") or {})
-                # Reconstruct from raw rows if present
-                for key in ("primary", "variants", "diagnostics"):
-                    pass
-    # Aggregate any rows containing 'correct' or 'family_rate'
-    fam_rates = {}
-    for split, bucket in receipts.items():
-        for jid, row in bucket.items():
-            res = row.get("result") or {}
-            # find nested family_rate
-            def find(obj):
-                if isinstance(obj, dict):
-                    if "family_rate" in obj:
-                        yield obj.get("family_rate")
-                    for v in obj.values():
-                        yield from find(v)
-                elif isinstance(obj, list):
-                    for v in obj:
-                        yield from find(v)
-            rates = list(find(res))
-            if rates:
-                fam_rates[jid] = rates
-    return {"schema": "avendi-y7-rescore-v1", "receipts": {k: len(v) for k, v in receipts.items()}, "reconstructed_family_rates": fam_rates, "strict": bool(strict)}
+        receipts = list((root / split).glob("*.json"))
+        counts[split] = len(receipts)
+        for p in receipts:
+            row = json.loads(p.read_text(encoding="utf-8"))
+            if row.get("status") in ("COMPLETE","COMPLETED"):
+                visit(row.get("result", {}), split + "/" + p.stem)
+    if strict and (mismatches or unsupported):
+        raise ValueError(f"unsupported or mismatched raw evidence: {mismatches}, {unsupported}")
+    return {"schema":"avendi-y7-rescore-v2","receipts":counts,
+            "reconstructed_family_rates":reconstructed,"mismatches":mismatches,
+            "unsupported_panels":unsupported,"strict":bool(strict),
+            "family_score_replay_passed":not mismatches and not unsupported,
+            "scientific_qualification_verified":False}
 
 
 def run_optional_y4_y5_bridge(job, ctx):

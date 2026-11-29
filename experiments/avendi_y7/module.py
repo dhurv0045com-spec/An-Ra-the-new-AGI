@@ -89,14 +89,20 @@ class Context:
     def previous(self, job_id):
         return read(self.root / "dev" / f"{job_id}.json")["result"]
 
-    def load_parent(self, job_id, model):
+    def load_parent(self, job_id, model, *, new_halt_head=False):
         rec = read(self.root / "dev" / f"{job_id}.json")
         info = rec.get("weights")
         if rec.get("source") != self.source or not info:
             raise ValueError(f"missing qualified source weights for {job_id}")
         _, _, model_bytes = verify_and_load_weights(self.root / "weights", job_id, info["checkpoint_sha256"], expected_source=self.source, expected_updates=info["updates"])
         weights = torch.load(io.BytesIO(model_bytes), map_location="cpu", weights_only=True)
-        model.load_state_dict(weights, strict=False)
+        if new_halt_head:
+            weights = {k: v for k, v in weights.items() if not k.startswith("halt_head.")}
+            missing, unexpected = model.load_state_dict(weights, strict=False)
+            if unexpected or any(not k.startswith("halt_head.") for k in missing):
+                raise ValueError(f"incompatible transition parent: {missing}, {unexpected}")
+        else:
+            model.load_state_dict(weights, strict=True)
         model.eval()
         return info
 
@@ -151,7 +157,7 @@ class Context:
                 raise TimeoutError("session reserve reached; checkpoint saved for continuation")
         _, _, model_bytes = verify_and_load_weights(self.root / "weights", job["id"], trainer.parent, expected_updates=count)
         weights = torch.load(io.BytesIO(model_bytes), map_location="cpu", weights_only=True)
-        model.load_state_dict(weights, strict=False)
+        model.load_state_dict(weights, strict=True)
         model.eval()
         self.trained = {"checkpoint_sha256": trainer.parent, "updates": count, "exposure": len(flat), "unique_items": len(set(flat)), "dataset_items": len(items), **provenance}
         observations = [read(checkpoints / f"observation-{u}.json")["observation"] for u in sorted(milestones)] if on_step else []
@@ -239,9 +245,11 @@ def run_job(job, ctx):
     # X2
     if stage == "X2":
         parent = job["checkpoint_parent"]
-        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode=arm if arm in ("original", "no_step_frac", "learned_evidence") else "learned_evidence").to(device)
-        if parent and (ctx.root / "dev" / f"{parent}.json").exists():
-            ctx.load_parent(parent, model)
+        model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode=arm).to(device)
+        if not parent:
+            raise ValueError("X2 requires a registered parent")
+        ctx.load_parent(parent, model, new_halt_head=(arm != "learned_evidence"))
+        model.freeze_transitions()
         if arm == "engineered":
             tr = {"mode": "engineered_rule"}
         else:
@@ -281,13 +289,25 @@ def run_job(job, ctx):
             dev = next(m.parameters()).device
             loss = torch.tensor(0.0, device=dev)
             for c, r in b:
-                al, an = m(float(c), float(r))
+                al, _ = m(float(c), float(r))
+                oracle = y7_tasks.voi_enumeration(c, r)
                 tgt = m.optimal_action(float(c), float(r))
-                loss = loss + torch.nn.functional.cross_entropy(al, torch.tensor([tgt], device=dev))
+                decision_loss = torch.nn.functional.cross_entropy(al, torch.tensor([tgt], device=dev))
+                post = torch.tensor(oracle["posterior"], device=dev, dtype=torch.float32)
+                answer_loss = torch.zeros((), device=dev)
+                for obs in range(3):
+                    vec = torch.nn.functional.one_hot(torch.tensor([obs], device=dev), 3).float()
+                    _, answer = m(float(c), float(r), vec)
+                    answer_loss = answer_loss - float(oracle["observation_probability"][obs]) * (post[:, obs] * answer.log_softmax(-1)[0]).sum()
+                loss = loss + decision_loss + answer_loss
             return loss / max(1, len(b))
         tr = ctx.train(model, items, batches, loss_fn, lr=1e-3)
-        res = y7_eval.evaluate_voi(model, costs, rels, device=device)
-        return {"status": "COMPLETE", "training": tr, "voi": res, "qualified": res["action_rate"] >= 0.80}
+        train_grid = y7_eval.evaluate_voi(model, costs, rels, device=device)
+        grid_costs = [0.04, 0.18, 0.27, 0.41, 0.60] if split == "dev" else [0.02, 0.16, 0.29, 0.47, 0.63]
+        grid_rels = [0.60, 0.72, 0.93, 1.0] if split == "dev" else [0.57, 0.69, 0.91, 1.0]
+        res = y7_eval.evaluate_voi(model, grid_costs, grid_rels, device=device)
+        return {"status": "COMPLETE", "training": tr, "train_grid": train_grid, "voi": res,
+                "qualified": res["positive_value_gain"] > 0 and res["mean_regret"] <= 0.05 and res["noiseless_post_query"] > 0.90}
 
     # R1
     if stage == "R1":
@@ -299,13 +319,21 @@ def run_job(job, ctx):
         batches = _batches(len(train_items), updates, seed + 5, size=16)
         tr = ctx.train(model, train_items, batches, lambda m, b: y7_models.reader_loss_y7(m, b, demo=demo), lr=3e-4)
         ev_sp = "dev" if split == "dev" else "confirm"
-        prim_items = y7_tasks.build_reader_items(seed, n(canary, 4), mode, ev_sp)
-        prim = y7_eval.evaluate_reader(model, prim_items, demo=demo, device=device)
-        unseen_items = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", ev_sp)
-        unseen = y7_eval.evaluate_reader(model, unseen_items, demo=demo, device=device)
-        transfer_items = y7_tasks.build_reader_items(seed, n(canary, 4), "procedural", "transfer")
-        transfer = y7_eval.evaluate_reader(model, transfer_items, demo=demo, device=device)
-        return {"status": "COMPLETE", "training": tr, "primary": prim, "unseen_format": unseen, "transfer_eval": transfer, "qualified": prim["family_rate"] >= 0.80}
+        count = n(canary, 96)
+        prim_items = y7_tasks.build_reader_items(seed, count, "procedural", ev_sp, grammar_split="train")
+        prim = y7_eval.evaluate_reader(model, prim_items, demo=False, device=device)
+        unseen_items = y7_tasks.build_reader_items(seed, count, "procedural", ev_sp, grammar_split=ev_sp)
+        unseen = y7_eval.evaluate_reader(model, unseen_items, demo=False, device=device)
+        transfer_items = y7_tasks.build_reader_items(seed, count, "procedural", "transfer", grammar_split="transfer")
+        transfer = y7_eval.evaluate_reader(model, transfer_items, demo=False, device=device)
+        demos = {}
+        for variant in ("valid", "irrelevant", "reversed", "empty"):
+            items = y7_tasks.build_reader_items(seed, count, "demo", ev_sp, grammar_split="transfer", demo_variant=variant)
+            demos[variant] = y7_eval.evaluate_reader(model, items, demo=True, device=device)
+        qualified = (prim["family_rate"] >= 0.95 and demos["valid"]["family_rate"] >= 0.90
+                     and demos["valid"]["family_rate"] - demos["irrelevant"]["family_rate"] >= 0.15)
+        return {"status": "COMPLETE", "training": tr, "primary": prim, "unseen_format": unseen,
+                "transfer_eval": transfer, "demonstrations": demos, "qualified": qualified}
 
     # F
     if stage == "F":
@@ -367,12 +395,20 @@ def run_job(job, ctx):
             from experiments.avendi_y6.unified import _decode_bytes_batch
             prompts = [e.get("unified_prompt") or e["public_prompt"] for e in ev_eps]
             preds = _decode_bytes_batch(model, prompts, limit=8)
-            correct = 0
+            rows = []
             for e, (pred, eos) in zip(ev_eps, preds):
                 exp = "ABSTAIN" if e.get("expected_answer") is None else str(e.get("expected_answer"))
-                if pred.strip() == exp.strip():
-                    correct += 1
-            return {"status": "COMPLETE", "training": tr, "primary": {"case_rate": correct / max(1, len(ev_eps)), "n": len(ev_eps)}, "qualified": False}
+                rows.append({"family_id": e["family_id"], "world_id": e["world_id"],
+                             "expected": exp, "prediction": pred, "eos": bool(eos),
+                             "correct": bool(eos and pred == exp)})
+            fam = {}
+            for row in rows:
+                fam.setdefault(row["family_id"], []).append(row["correct"])
+            primary = {"case_rate": sum(x["correct"] for x in rows) / max(1, len(rows)),
+                       "family_rate": sum(all(x) for x in fam.values()) / max(1, len(fam)),
+                       "n": len(rows), "rows": rows}
+            return {"status": "COMPLETE", "training": tr, "primary": primary, "qualified": False,
+                    "limitation": "raw byte baseline does not implement paid tool interaction"}
         # modular
         model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
         reader = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary)
@@ -387,9 +423,13 @@ def run_job(job, ctx):
                 if rrec.get("weights"):
                     rr, _, rb = verify_and_load_weights(ctx.root / "weights", r_parent, rrec["weights"]["checkpoint_sha256"])
                     rw = torch.load(__import__("io").BytesIO(rb), map_location="cpu", weights_only=True)
-                    reader.load_state_dict(rw, strict=False)
-            except Exception:
-                pass
+                    reader.load_state_dict(rw, strict=True)
+                else:
+                    raise ValueError("reader parent has no checkpoint")
+            except Exception as exc:
+                raise ValueError(f"reader parent restoration failed: {exc}") from exc
+        else:
+            raise ValueError("required reader parent receipt missing")
         reader.to(device).eval()
         train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
         batches = _batches(len(train_eps), updates, seed + 8, size=16)
@@ -400,9 +440,11 @@ def run_job(job, ctx):
         for e in eval_eps:
             ext = reader.extract_graph_from_text([e["public_prompt"]])
             ex = ext[0] if ext else {}
-            lr_rows = ex.get("rows") if ex.get("valid") else e["live_rows"]
-            lq = ex.get("query") if ex.get("query") else e["query"]
-            ee = dict(e, live_rows=lr_rows, query=lq)
+            valid = bool(ex.get("valid") and ex.get("query"))
+            # Invalid learned perception must never receive the private graph or query.
+            lr_rows = ex.get("rows", []) if valid else []
+            lq = ex.get("query") if valid else "A0"
+            ee = dict(e, live_rows=lr_rows, query=lq, parse_failed=not valid)
             composed_rows.append(ee)
         prim = y7_eval.evaluate_executor(model, composed_rows, variant="normal", max_steps=12, device=device, batch_size=16)
         prim["reader_valid_rate"] = sum(1 for e in eval_eps if (reader.extract_graph_from_text([e["public_prompt"]])[0].get("valid"))) / max(1, len(eval_eps))
@@ -426,7 +468,13 @@ def run_job(job, ctx):
         if parent and (ctx.root / "dev" / f"{parent}.json").exists():
             ctx.load_parent(parent, model)
         twins = y7_tasks.build_suffix_twins(seed, n(canary, 4), "dev" if split == "dev" else "confirm")
-        diag = y7_eval.suffix_twin_diagnostics(model, twins, device=device)
+        reader = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary).to(device)
+        reader_id = f"R1-demo-s{seed}"
+        if (ctx.root / "dev" / f"{reader_id}.json").exists():
+            ctx.load_parent(reader_id, reader)
+        else:
+            reader = None
+        diag = y7_eval.suffix_twin_diagnostics(model, twins, reader=reader, device=device)
         return {"status": "COMPLETE", "diagnostics": diag}
 
     # H
@@ -569,7 +617,8 @@ def worker(args, jobs, source, protocol):
     torch.set_num_threads(2)
     torch.manual_seed(job["seed"])
     start = time.monotonic()
-    result = run_job(job, ctx)
+    gate = admission_reason(job, ctx)
+    result = {"status": "GATED", "reason": gate, "verification": gate} if gate else run_job(job, ctx)
     status = result.get("status", "COMPLETE")
     if status not in ("COMPLETE", "COMPLETED", "GATED", "BLOCKED"):
         raise ValueError(f"unrecognized job status: {status}")
@@ -633,12 +682,36 @@ def seal_global_confirmation(root, jobs, dev_rows, source, protocol, split_hashe
     return lock_payload
 
 
+def admission_reason(job, ctx):
+    if ctx.split != "dev" or ctx.canary:
+        return None
+    stage = job["stage"]
+    # Diagnostics remain available on failed parents; only training prerequisites
+    # are gated. Never claim integrated success before the registered components pass.
+    if stage in ("X2", "X3"):
+        parent = job["checkpoint_parent"]
+        if not ctx.previous(parent).get("qualified", False):
+            return "X1_parent_unqualified"
+    if stage == "F":
+        parent = ctx.previous(job["checkpoint_parent"])
+        if parent.get("primary", {}).get("family_rate", 0.0) < 0.95:
+            return "F_parent_unqualified"
+    if stage == "U":
+        # Full paid-query, memory-turn parsing and independent fair baseline
+        # are not yet implemented. Fail closed rather than waste owner compute
+        # or report a privileged comparison as a success.
+        return "U_full_end_to_end_protocol_incomplete"
+    return None
+
+
 def execute(args, jobs, source, protocol):
     root = Path(args.work_root)
     output_dir = Path(args.output)
     root.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)
     if args.resume:
+        if (root / "DESIGN.json").exists():
+            raise ValueError("resume import requires an empty work root")
         verify_session_archive(args.resume, expected_source_commit=source, require_sidecar_sha256=False, required_members=["DESIGN.json", "CAMPAIGN.json"])
         safe_extract_planthir_archive(args.resume, root)
     if not args.canary:
@@ -649,57 +722,79 @@ def execute(args, jobs, source, protocol):
             raise ValueError("owner campaign requires two GPUs")
     split_hashes = y7_plan.split_design_hashes(jobs)
     design = {"source": source, "protocol": protocol, "scorer_version": y7_plan.SCORER_VERSION, "split_hashes": split_hashes, "canary": args.canary, "jobs": jobs, "ledger": y7_plan.registry_manifest(jobs)}
+    if (root / "DESIGN.json").exists() and read(root / "DESIGN.json") != design:
+        raise ValueError("resume design mismatch")
     publish(root / "DESIGN.json", design)
     publish(root / "PREFLIGHT.json", checks())
     devices = ["cpu"] if args.canary else ["cuda:0", "cuda:1"]
-    start = time.monotonic()
     reserve = min(30.0, float(args.minutes) * 0.10)
-    os.environ["AVENDI_Y7_STOP_EPOCH"] = str(time.time() + 60.0 * (float(args.minutes) - reserve))
+    deadline = time.time() + 60.0 * (float(args.minutes) - reserve)
+    os.environ["AVENDI_Y7_STOP_EPOCH"] = str(deadline)
     rows = {s: {} for s in ("dev", "confirm")}
     for sp, bucket in rows.items():
         for jid, job in jobs.items():
-            r = restored(root, sp, job, source, protocol, args.canary)
-            if r is not None:
-                bucket[jid] = r
+            rec = restored(root, sp, job, source, protocol, args.canary)
+            if rec is not None:
+                bucket[jid] = rec
     errors = []
     lock_doc = None
-    # dev pass
+
+    def run_wave(split, ids):
+        processes = []
+        for jid, device in zip(ids, devices):
+            log = root / "waves" / split / f"{jid}.log"
+            log.parent.mkdir(parents=True, exist_ok=True)
+            handle = log.open("ab")
+            cmd = [sys.executable, "-m", "experiments.avendi_y7.module", "--worker", jid,
+                   "--split", split, "--device", device, "--work-root", str(root),
+                   "--inputs", *[str(x) for x in args.inputs]]
+            if args.canary:
+                cmd.append("--canary")
+            env = dict(os.environ, PLANTHIR_ASSIGNED_DEVICE=device)
+            try:
+                proc = subprocess.Popen(cmd, stdout=handle, stderr=subprocess.STDOUT, env=env)
+            except Exception:
+                handle.close()
+                raise
+            processes.append((jid, device, proc, handle, log))
+        for jid, device, proc, handle, log in processes:
+            try:
+                code = proc.wait()
+            finally:
+                handle.close()
+            rec = restored(root, split, jobs[jid], source, protocol, args.canary)
+            if code != 0 or rec is None:
+                errors.append({"split": split, "job": jid, "device": device, "returncode": code, "log": str(log)})
+            else:
+                rows[split][jid] = rec
+        publish(root / "waves" / f"{split}-{time.time_ns()}.json",
+                {"split": split, "jobs": [{"job": j, "device": d, "returncode": p.returncode} for j,d,p,_,_ in processes]})
+
     if _confirm_lock_path(root).exists():
         lock_doc = seal_global_confirmation(root, jobs, rows["dev"], source, protocol, split_hashes, canary=args.canary)
     else:
-        # sequential dev (reliable for canary; owner uses --worker per job via orchestrator)
-        for jid in sorted(jobs):
-            if jid in rows["dev"]:
-                continue
-            job = jobs[jid]
-            if any(p not in rows["dev"] for p in job["depends"]):
-                continue
-            ctx = Context(root, job, "dev", "cpu" if args.canary else "cuda:0", args.canary, args.inputs, source)
-            torch.manual_seed(job["seed"])
-            try:
-                result = run_job(job, ctx)
-                status = result.get("status", "COMPLETE")
-                publish(receipt(root, "dev", jid), {"job": job, "source": source, "protocol": protocol, "split": "dev", "result": result, "status": status, "weights": ctx.trained, "seconds": 0.0, "canary": args.canary})
-                rows["dev"][jid] = read(receipt(root, "dev", jid))
-            except Exception as exc:
-                errors.append({"split": "dev", "job": jid, "error": str(exc)})
+        attempted = set()
+        while time.time() < deadline:
+            ready = sorted(j for j in jobs if j not in rows["dev"] and j not in attempted
+                           and all(dep in rows["dev"] for dep in jobs[j]["depends"]))
+            if not ready:
+                break
+            wave = ready[:len(devices)]
+            attempted.update(wave)
+            run_wave("dev", wave)
         if set(rows["dev"]) == set(jobs) and not errors:
             lock_doc = seal_global_confirmation(root, jobs, rows["dev"], source, protocol, split_hashes, canary=args.canary)
-    # confirm pass
     if lock_doc is not None:
-        for jid in sorted(lock_doc.get("eligible", {})):
-            if jid in rows["confirm"]:
-                continue
-            job = jobs[jid]
-            ctx = Context(root, job, "confirm", "cpu" if args.canary else "cuda:0", args.canary, args.inputs, source)
-            torch.manual_seed(job["seed"])
-            try:
-                result = run_job(job, ctx)
-                status = result.get("status", "COMPLETE")
-                publish(receipt(root, "confirm", jid), {"job": job, "source": source, "protocol": protocol, "split": "confirm", "result": result, "status": status, "weights": ctx.trained, "seconds": 0.0, "canary": args.canary})
-                rows["confirm"][jid] = read(receipt(root, "confirm", jid))
-            except Exception as exc:
-                errors.append({"split": "confirm", "job": jid, "error": str(exc)})
+        if set(rows["confirm"]) - set(lock_doc["eligible"]):
+            raise ValueError("confirmation receipt outside sealed cohort")
+        attempted = set()
+        while time.time() < deadline:
+            ready = sorted(j for j in lock_doc["eligible"] if j not in rows["confirm"] and j not in attempted)
+            if not ready:
+                break
+            wave = ready[:len(devices)]
+            attempted.update(wave)
+            run_wave("confirm", wave)
     pending = sorted(set(jobs) - set(rows["dev"]))
     confirm_pending = sorted(j for j in (lock_doc["eligible"] if lock_doc else []) if j not in rows["confirm"])
     (root / "PENDING_QUEUE.json").write_text(dump_json_safe({"schema": "avendi-y7-pending-queue-v1", "confirm_locked": lock_doc is not None, "pending_dev": pending, "pending_confirm": confirm_pending, "errors": errors}), encoding="utf-8")
@@ -709,6 +804,11 @@ def execute(args, jobs, source, protocol):
     for name, val in [("CAMPAIGN", data), ("ANALYSIS", analysis)]:
         (root / f"{name}.json").write_text(dump_json_safe(val), encoding="utf-8")
     rescore_doc = y7_verify.rescore_y7_evidence(root, strict=False)
+    if rescore_doc.get("mismatches"):
+        status = "PARTIAL"
+        data["execution"] = status
+        data["evidence_errors"] = rescore_doc["mismatches"]
+        publish(root / "CAMPAIGN.json", data)
     summary = {k: root / k for k in ("DESIGN.json", "PREFLIGHT.json", "CAMPAIGN.json", "ANALYSIS.json", "PENDING_QUEUE.json") if (root / k).exists()}
     if (root / "CONFIRM_LOCK.json").exists():
         summary["CONFIRM_LOCK.json"] = root / "CONFIRM_LOCK.json"
@@ -725,7 +825,7 @@ def execute(args, jobs, source, protocol):
         full.update({p.relative_to(root).as_posix(): p for p in (root / "weights").rglob("*") if p.is_file()})
     export_session_archives(root, output_dir, prefix="AVENDI_Y7", summary_files=summary, evidence_files=evidence, full_files=full, status=status, source_commit=source, protocol_sha256=protocol, rescore=rescore_doc)
     print(dump_json_safe({k: data[k] for k in ("execution", "jobs", "dev", "confirm", "errors")}))
-    return int(bool(errors))
+    return 0 if status == "FINISHED" else 1
 
 
 def _plugin_model_factory(arch, model_cfg, seed):
@@ -762,7 +862,7 @@ AVENDI_Y7_BACKEND = register_planthir_backends()
 
 def build_y7_notebook(source_commit):
     globs = ("*.zip", "*.sha256", "FINAL_STATUS.json", "PENDING_QUEUE.json", "RESULTS.md", "METRICS.json", "CONFIRM_LOCK.json", "ANALYSIS.json", "CAMPAIGN.json")
-    return build_pinned_kaggle_notebook(source_commit=source_commit, title="Avendi V8-Y7 · Foundation of General Cognition (Kaggle 2×T4)", launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working --minutes 420", inventory_command="python -m experiments.avendi_y7.module --inventory", owner_authorized=True, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src", campaign_mode="FULL", session_minutes=420, discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"), mirror_outputs_to_working=True, preflight_canary_backend="avendi_y7", preflight_commands=("python -m experiments.avendi_y7.module --preflight",), require_dual_gpu=True, emit_file_links=True, working_export_globs=globs, backend_modules=("experiments.avendi_y7.module",))
+    return build_pinned_kaggle_notebook(source_commit=source_commit, title="Avendi V8-Y7 · Foundation of General Cognition (Kaggle 2×T4)", launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working --minutes 420", inventory_command="python -m experiments.avendi_y7.module --inventory", owner_authorized=False, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src", campaign_mode="FULL", session_minutes=420, discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"), mirror_outputs_to_working=True, preflight_canary_backend="avendi_y7", preflight_commands=("python -m experiments.avendi_y7.module --preflight",), require_dual_gpu=True, preflight_cuda_canary=True, emit_file_links=True, working_export_globs=globs, backend_modules=("experiments.avendi_y7.module",))
 
 
 def main(argv=None):
