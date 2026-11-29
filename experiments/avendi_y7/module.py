@@ -207,13 +207,56 @@ def run_job(job, ctx):
             corr_hist = Counter((e["depth"], e["condition"]) for e in corrected)
             return {"status": "COMPLETE", "y6_histogram": {str(k): v for k, v in hist.items()}, "corrected_histogram": {str(k): v for k, v in corr_hist.items()}, "reproduced_defect": len({d for d, _ in hist}) <= 1 or len({c for _, c in hist}) <= 1}
         # donor
-        custody = y7_verify.donor_custody(ctx.inputs)
+        custody = y7_verify.donor_custody(ctx.inputs, ctx.root)
         return {"status": "COMPLETE", "custody": custody, "hashes": {"Y4": "7d006b2e72c18ed5a763d873cb23c5bba053e6ce8426c79ad13cb1857c2bb4a1", "Y5": "f144523c0e3f7822e53c6516913a3840a0ca2a5be9cc15105defd28526146797", "Y6": "1edf8403508888f7ad00d2a3e669f44262aa0be412f4dcd11bc21e0e902bf4e4"}}
 
     # X1
     if stage == "X1":
-        if arm == "archived_y6" or arm == "frozen_y4":
-            return {"status": "BLOCKED", "verification": "missing_archive", "reason": f"archived {arm} executor not mounted"}
+        if arm in ("archived_y6", "frozen_y4"):
+            from experiments.avendi_y7.donors import load_named, MissingDonor
+            from experiments.avendi_y4.models import Y4TypedCompositionModel, encode_y4_typed_batch
+            from experiments.avendi_y6.models import AvendiY6HaltingExecutor
+            filename = "AVENDI_Y4_FULL.zip" if arm=="frozen_y4" else "AVENDI_Y6_FULL.zip"
+            lineage = f"y4-C-categorical_endpoint_only-s{seed}" if arm=="frozen_y4" else f"Y6-X-cat_halt-s{seed}"
+            try:
+                weights, donor = load_named(ctx.inputs, filename, lineage, expected_updates=1024, cache_root=ctx.root)
+            except MissingDonor as exc:
+                return {"status":"BLOCKED","verification":"missing_archive","reason":str(exc)}
+            width = int(weights["emb.weight"].shape[1])
+            model = (Y4TypedCompositionModel("categorical",width,seed=seed) if arm=="frozen_y4"
+                     else AvendiY6HaltingExecutor("categorical",width,seed=seed)).to(device)
+            model.load_state_dict(weights,strict=True)
+            model.eval()
+            eps = y7_tasks.build_executor_episodes(seed,n(canary,320), "dev" if split=="dev" else "confirm",complete_only=True)
+            rows = []
+            with torch.no_grad():
+                for depth in sorted({x["depth"] for x in eps}):
+                    panel = [x for x in eps if x["depth"]==depth]
+                    for start in range(0,len(panel),16):
+                        batch=panel[start:start+16]
+                        rk,rv,q,mask,gold=encode_y4_typed_batch(batch,torch.device(device))
+                        if arm=="frozen_y4":
+                            pred=model.forward_trace(rk,rv,q,mask,steps=depth)["final_logits"].argmax(-1)
+                        else:
+                            # Exact-depth replay of Y6 transition weights, without
+                            # its defective historical stopping rule.
+                            cur=torch.nn.functional.one_hot(q,model.vocab_size).float()
+                            keys=torch.nn.functional.one_hot(rk.clamp_max(model.vocab_size-1),model.vocab_size).float()
+                            vals=torch.nn.functional.one_hot(rv.clamp_max(model.vocab_size-1),model.vocab_size).float()
+                            for _ in range(depth):
+                                cur,_,_=model._step(cur,keys,vals,mask)
+                            pred=model._to_logits(cur).argmax(-1)
+                        for item,p,g in zip(batch,pred.tolist(),gold.tolist()):
+                            rows.append({"world_id":item["world_id"],"family_id":item["family_id"],
+                                         "depth":depth,"prediction":str(p),"expected":str(g),
+                                         "eos":True,"correct":p==g})
+            fam={}
+            for row in rows:
+                fam.setdefault(row["family_id"],[]).append(row["correct"])
+            return {"status":"COMPLETE","verification":"strict_named_donor_restore",
+                    "donor":donor,"primary":{"case_rate":sum(r["correct"] for r in rows)/max(1,len(rows)),
+                     "family_rate":sum(all(x) for x in fam.values())/max(1,len(fam)),"rows":rows},
+                    "limitation":"new fixed-depth panel; archived fixture parity is not established by this replay"}
         if arm == "exact_solver":
             eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), "dev" if split == "dev" else "confirm")
             # solver accuracy
@@ -479,75 +522,34 @@ def run_job(job, ctx):
         diag = y7_eval.suffix_twin_diagnostics(model, twins, reader=reader, device=device)
         return {"status": "COMPLETE", "diagnostics": diag}
 
-    # H
+    # H: named historical Y4 byte model; no guessing from the first ZIP member.
     if stage == "H":
-        import zipfile, hashlib
-        mounted = []
-        for inp in ctx.inputs:
-            inp = Path(inp)
-            if not inp.exists():
-                continue
-            for z in inp.rglob("*.zip"):
-                try:
-                    h = hashlib.sha256(z.read_bytes()).hexdigest()
-                except Exception:
-                    h = "unreadable"
-                mounted.append({"path": str(z), "name": z.name, "sha256": h, "size": z.stat().st_size})
-        # Look for registered donor archives
-        expected = {
-            "AVENDI_Y4_FULL.zip": "7d006b2e72c18ed5a763d873cb23c5bba053e6ce8426c79ad13cb1857c2bb4a1",
-            "AVENDI_Y5_FULL.zip": "f144523c0e3f7822e53c6516913a3840a0ca2a5be9cc15105defd28526146797",
-            "AVENDI_Y6_FULL.zip": "1edf8403508888f7ad00d2a3e669f44262aa0be412f4dcd11bc21e0e902bf4e4",
-        }
-        found = {}
-        for m in mounted:
-            if m["name"] in expected:
-                found[m["name"]] = {"sha_match": m["sha256"] == expected[m["name"]], "sha256": m["sha256"], "path": m["path"]}
-        # Attempt to find a byte-model checkpoint inside any mounted archive
-        ckpt_found = False
-        ckpt_info = None
-        for m in mounted:
-            try:
-                with zipfile.ZipFile(m["path"]) as zf:
-                    names = zf.namelist()
-                    pt_files = [n for n in names if n.endswith(".pt") or n.endswith(".pth") or n.endswith(".bin")]
-                    if pt_files:
-                        ckpt_found = True
-                        ckpt_info = {"archive": m["name"], "checkpoint_members": pt_files[:10], "total_members": len(names)}
-                        break
-            except Exception:
-                continue
-        if not found and not ckpt_found:
-            return {"status": "BLOCKED", "verification": "missing_historical_checkpoint", "reason": "no registered donor archives or model checkpoints mounted", "mounted": mounted, "expected": expected}
-        # If archives found but no compatible checkpoint, still BLOCKED but with custody info
-        if not ckpt_found:
-            return {"status": "BLOCKED", "verification": "missing_historical_checkpoint", "reason": "donor archives mounted but no compatible byte-model checkpoint found", "custody": found, "mounted_count": len(mounted)}
-        # If checkpoint found, run diagnostics on a fresh byte model using the checkpoint
+        from experiments.avendi_y7.donors import load_named, MissingDonor
+        from experiments.avendi_y6.unified import _decode_bytes_batch
         try:
-            import io as _io
-            from anra_v5.elendril.representation import SpecialToken, UTF8
-            # Find the archive with checkpoint
-            for m in mounted:
-                with zipfile.ZipFile(m["path"]) as zf:
-                    pt_files = [n for n in zf.namelist() if n.endswith(".pt") or n.endswith(".pth") or n.endswith(".bin")]
-                    if not pt_files:
-                        continue
-                    # Try loading first checkpoint into a fresh S3 byte model
-                    spec = get_y4_byte_spec("S3", cpu_canary=ctx.canary)
-                    model = AvendiY4ByteModel(spec, seed=seed, use_aux=False).to(ctx.device)
-                    try:
-                        data = zf.read(pt_files[0])
-                        state = torch.load(_io.BytesIO(data), map_location="cpu", weights_only=True)
-                        model.load_state_dict(state, strict=False)
-                        model.eval()
-                        # Run a minimal diagnostic: paired query/edge counterfactual
-                        diag = {"checkpoint_loaded": pt_files[0], "archive": m["name"], "params": sum(p.numel() for p in model.parameters())}
-                        return {"status": "COMPLETE", "verification": "historical_checkpoint_restored", "diagnostics": diag, "custody": found}
-                    except Exception as le:
-                        continue
-        except Exception as e:
-            pass
-        return {"status": "BLOCKED", "verification": "missing_historical_checkpoint", "reason": "checkpoint found but incompatible with byte model", "custody": found, "checkpoint_info": ckpt_info}
+            weights, donor = load_named(ctx.inputs,"AVENDI_Y4_FULL.zip",f"y4-A-ce-s{seed}",
+                                        expected_updates=1024,cache_root=ctx.root)
+        except MissingDonor as exc:
+            return {"status":"BLOCKED","verification":"missing_historical_checkpoint","reason":str(exc)}
+        model=AvendiY4ByteModel(get_y4_byte_spec("S3",cpu_canary=False),seed=seed,use_aux=False).to(device)
+        model.load_state_dict(weights,strict=True)
+        model.eval()
+        cases=y7_tasks.build_executor_episodes(seed,n(canary,16),"dev",depths=(1,2,3),complete_only=True)
+        rows=[]
+        for start in range(0,len(cases),8):
+            batch=cases[start:start+8]
+            decoded=_decode_bytes_batch(model,[b["public_prompt"] for b in batch],limit=8)
+            for item,(pred,eos) in zip(batch,decoded):
+                rows.append({"world_id":item["world_id"],"family_id":item["family_id"],
+                             "query":item["query"],"prediction":pred,"expected":item["expected_answer"],
+                             "eos":bool(eos),"correct":bool(eos and pred==item["expected_answer"])})
+        fam={}
+        for row in rows:
+            fam.setdefault(row["family_id"],[]).append(row["correct"])
+        return {"status":"COMPLETE","verification":"strict_named_donor_restore","donor":donor,
+                "primary":{"case_rate":sum(r["correct"] for r in rows)/max(1,len(rows)),
+                           "family_rate":sum(all(x) for x in fam.values())/max(1,len(fam)),"rows":rows},
+                "limitation":"new-format frozen decoding; original fixture and teacher-forced parity pending"}
 
     return {"status": "BLOCKED", "reason": f"unknown stage {stage}"}
 

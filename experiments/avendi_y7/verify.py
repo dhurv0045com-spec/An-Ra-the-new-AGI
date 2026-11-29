@@ -97,15 +97,17 @@ def run_optional_y4_y5_bridge(job, ctx):
     return {"status": "BLOCKED", "reason": "donor_inputs_not_mounted", "job_id": job["id"]}
 
 
-def donor_custody(inputs):
+def donor_custody(inputs, cache_root=None):
+    from experiments.avendi_y7.donors import ARCHIVE_PINS, checked_archive, MissingDonor
     out = {}
-    for p in inputs:
-        p = Path(p)
-        if not p.exists():
-            out[str(p)] = {"status": "MISSING"}
-            continue
-        zips = list(p.rglob("*.zip"))
-        out[str(p)] = {"status": "MOUNTED", "zip_count": len(zips), "zips": [z.name for z in zips]}
+    for filename in ARCHIVE_PINS:
+        try:
+            _, info = checked_archive(inputs, filename, cache_root)
+            out[filename] = {"status": "HASH_VERIFIED", **info}
+        except MissingDonor as exc:
+            out[filename] = {"status": "MISSING", "reason": str(exc)}
+        except (ValueError, OSError) as exc:
+            out[filename] = {"status": "INVALID", "reason": str(exc)}
     return out
 
 

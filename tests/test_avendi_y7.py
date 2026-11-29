@@ -129,3 +129,13 @@ def test_transition_loss_backprop():
     loss.backward()
     assert model.q_proj.weight.grad is not None
     assert model.q_proj.weight.grad.abs().sum() > 0
+
+
+def test_donor_loader_rejects_unregistered_and_wrong_digest(tmp_path):
+    import pytest
+    from experiments.avendi_y7.donors import checked_archive
+    with pytest.raises(ValueError,match="unregistered"):
+        checked_archive([tmp_path],"unknown.zip")
+    (tmp_path/"AVENDI_Y4_FULL.zip").write_bytes(b"not the registered archive")
+    with pytest.raises(ValueError,match="hash mismatch"):
+        checked_archive([tmp_path],"AVENDI_Y4_FULL.zip")
