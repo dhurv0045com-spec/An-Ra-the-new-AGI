@@ -472,3 +472,6 @@ Published [RESULTS.md](Experiment%20Result/Avendi-V8-Y6/owner-run/RESULTS.md), c
 ## 2026-11-29 | Antigravity | Y6 checkpoint replay erratum
 CPU replay of saved Y6-X/Y6-U checkpoints found the generator aliased depth with condition (train `complete` is depth 1 only), so Y6 multi-hop claims were confounded and depth 4..6 gains were mostly missing_bridge decisions.
 With halt/VoI bypassed, cat_halt/cont_halt/dense_halt scored 0.000-0.136 on confirm `complete`; avendi6_cat/cont familiar-grammar family rates were 0.063/0.118. Added an erratum to Y6 RESULTS.md. Y7 is pending.
+
+## 2026-11-29 | Codex | AN-RA Y7 Gemini orchestration
+Specified crossed traversal exposure, independent stopping, grammar adaptation, retention forks and gated integration. Added frozen intermediate-state rescue and wrong-donor controls. Implementation and GPU evidence pending.
