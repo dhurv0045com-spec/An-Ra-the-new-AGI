@@ -12,6 +12,8 @@ This is a **results folder only**. It is not an instruction to Codex and does no
 
 ## Saved results
 
+- **[Avendi V8-Y6 (Y5.5 closure & unified cognitive architecture) owner audit](Avendi-V8-Y6/owner-run/RESULTS.md)**. Confirmed full `60/60 dev` + `57/57 confirm` `2×T4` production run (`3,727.79 s` GPU-time, ~46 min wall-clock; `117/117` evidence-only rescores verified). `Y55-F` passed continual retention (`+100 pp`) with a total plasticity cliff; `Y6-R` solved `16/16` familiar multi-grammar families (`0/16` unseen `G4`/`G5`); `Y6-X` categorical halting beat dense out-of-distribution (`+5.21 pp` depths `4..6`, `3/3` seeds) despite over-abstention; and `Y6-U` was bottlenecked by unseen `G4`/`G5` front-end parsing.
+
 - **[Avendi V8-Y4 frozen checkpoint replay](Avendi-V8-Y4/y4-owner-20261125/checkpoint-replay/REPORT.md)**. Connecting the byte span parser to the typed executor recovered native graph traversal. Paired renderings located the transfer failure in row parsing.
 
 - **[Avendi V8-Y4 owner GPU audit](Avendi-V8-Y4/y4-owner-20261125/RESULTS.md)**. Typed graph traversal generalized to three and four hops. The byte grounding and executive controls exposed failures that change the interpretation of those studies.
