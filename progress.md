@@ -478,3 +478,6 @@ Specified crossed traversal exposure, independent stopping, grammar adaptation, 
 
 ## 2026-11-29 | Codex | Expand Y7 owner campaign
 Replaced the short runtime target with resumable five-to-seven-hour session planning, added executable coverage requirements and a paired graph-suffix diagnostic. GPU execution remains pending.
+## 2026-11-29 | Antigravity | Avendi V8-Y7 implementation and CPU qualification
+Implemented experiments/avendi_y7 (plan, corrected exposure generator, models, evaluation, module, verify), tests, readiness report; preflight passes and smoke dev jobs complete.
+Registered 87-job/12-package campaign with corrected depth x condition scheduling, suffix twins, state-reset diagnostics, and donor custody; notebook pending commit pin.
