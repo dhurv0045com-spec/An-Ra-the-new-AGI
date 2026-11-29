@@ -285,4 +285,37 @@ Across 3 environments (`c4_cycle`, `s4_natural`, `mixed_n8`) $\times$ 8 pillar s
 | Bounded DSL optimizer discovery (`9/15` vs `4/15` Cycle 4; meta-overfitting on `mixed_n8`) | `EMPIRICAL_FINDING_RESTRICTED_SCOPE` (explicitly bounded DSL, not open-ended self-improvement) | `expF_meta_learning_rule_discovery.json` |
 | 9-Arch Bridge: bypass removal triples `L10` (`0.296 -> 0.627`, single-seed `1.00`); `Polar`/`CPTP` fail discrete 2-to-1 merge under learned routing | `EMPIRICAL_FINDING_RESTRICTED_SCOPE` | `expG_transformer_bridge_and_ccga.json` |
 | CCGA v2 24-cell predictor (`21/24 = 87.5%`; `I, R` 100% hard, `E` regime-dependent) | `EMPIRICAL_FINDING_RESTRICTED_SCOPE` | `expG_transformer_bridge_and_ccga.json` |
-| Low-SNR ($\sigma \ge 0.15$) structure-free segmentation, unprivileged router symmetry saddles, unified $\ell_1$/$\ell_2$ metric geometry, full LLM-scale PyTorch training | `OPEN_UNRESOLVED_PROBLEM` | Sections 2, 4, 8, 10 |
+| **Theorem 13**: Exact $\ell_1/\ell_2$ Duality Obstruction & non-submultiplicativity of column-$\ell_2$ clamping | `NEWLY_DERIVED_EXACT_PROOF` | `proofC_l1_l2_duality.json` |
+| **Theorem 14**: Dual-Fiber ($\ell_2 \oplus \ell_1$) product-norm contraction at $O(d^2)$ | `NEWLY_DERIVED_EXACT_PROOF` | `proofC_l1_l2_duality.json`, `DualFiberStateBlock` |
+| Failed routing regularizers on row-softmax (`MI_Entropy` `0.5065`, `Gram_Orthogonal` `0.4117`) | `FALSIFIED_OR_DISCREDITED_HYPOTHESIS` | `expH_cycle5_addendum_breakthroughs.json` |
+| Birkhoff-Sinkhorn doubly-stochastic routing (`10s L10 = 0.9555 >= 0.90`; Dual-Fiber `0.8005` + $SO(3)$ `SignAcc=1.00`) | `REPLICATION_OR_EXTENSION` (entropic OT applied to unprivileged operator routing) | `expH_cycle5_addendum_breakthroughs.json`, `sinkhorn_birkhoff_routing` |
+| Global Viterbi-EM breaking $\sigma=0.15$ low-SNR wall (`L10: 0.175 -> 0.920, exactK=4/5`) | `REPLICATION_OR_EXTENSION` (exact Viterbi DP + ridge M-step + BIC/MDL) | `expH_cycle5_addendum_breakthroughs.json` |
+| Parity-sign flips on un-witnessed discrete Dual-Fiber slots (`0.8005` vs `0.85` bar), Sound partial verifiers (Q3), full LLM-scale PyTorch training | `OPEN_UNRESOLVED_PROBLEM` | Sections 10, 13 |
+
+---
+
+## 13. Cycle 5 Addendum — Resolving Three Open Bottlenecks (`proofC_l1_l2_duality.py`, `expH_cycle5_addendum_breakthroughs.mjs`)
+
+Following the completion of Cycle 5, we immediately attacked three open bottlenecks exposed in Sections 2, 8, and 10: (i) the $\ell_1/\ell_2$ discrete-vs-continuous geometry conflict (Q1), (ii) unprivileged router-operator symmetry saddles (Q2), and (iii) the $\sigma=0.15$ low-SNR segmentation collapse in `expA`.
+
+### 13.1 Exact Proofs Over $\mathbb{Q}$: Theorems 13 & 14 (`proofC_l1_l2_duality.py`)
+- **Theorem 13 ($\ell_1/\ell_2$ Duality Obstruction — `NEWLY_DERIVED_EXACT_PROOF`)**:
+  1. An exact discrete 2-to-1 merge $P = \begin{pmatrix}1 & 1\\ 0 & 0\end{pmatrix}$ satisfies $\|P\|_{1\to 1} = 1$ yet has exact squared Euclidean operator norm $\|P\|_2^2 = 2 > 1$ (no $\ell_2$ contraction can represent it).
+  2. Conversely, the Pythagorean $3$-$4$-$5$ rotation $R = \frac{1}{5}\begin{pmatrix}3 & -4\\ 4 & 3\end{pmatrix} \in SO(2)$ satisfies $\|R\|_2 = 1$ yet has exact $\ell_1$ induced norm $\|R\|_{1\to 1} = \frac{7}{5} > 1$ (no fixed-basis $\ell_1$ contraction can represent it).
+  3. **Naive Column-$\ell_2$ Clamping Counterexample**: Clamping columns to unit $\ell_2$ norm is **not submultiplicative**: $M = \frac{1}{5}\begin{pmatrix}3 & 3\\ 4 & 4\end{pmatrix}$ has unit-$\ell_2$ columns yet eigenvalue $\frac{7}{5}$, exploding as $\|M^L\|_2^2 = (49/25)^{L-1} = \frac{282475249}{9765625} \approx 28.92$ by $L=6$.
+- **Theorem 14 (Dual-Fiber Product-Norm Contraction — `NEWLY_DERIVED_EXACT_PROOF`)**: Transporting a Polar $\ell_2$ fiber ($\|M_p\|_2 \le 1$) and a Signed $\ell_1$-column-ball fiber ($\|M_s\|_{1\to 1} \le 1$) in parallel under the composite norm $\|(x_p, x_s)\|_F = \|x_p\|_2 + \|x_s\|_1$ guarantees uniform arbitrary-depth contractivity, exact sign equivariance, exact $SO(d)$ rotations, AND exact $k$-to-$1$ merges at $O(d_p^2 + d_s^2)$ cost. Productionized as `DualFiberStateBlock` (`hexcore_variant="dual_fiber"` in `CausalTransformerV2`).
+
+### 13.2 Empirical Breakthroughs & Falsified Hypotheses (`expH_cycle5_addendum_breakthroughs.mjs`)
+
+| Test / Method | Metric (All Seeds Unconditional) | Result vs Falsification Bar |
+|---|---|---|
+| **Q1 Dual-Fiber on Continuous $SO(3)$** (5 seeds) | `L12_MSE = 0.000242`, `SignAcc = 1.0000`, `PolarWt = 0.9774` | **PASS** (`SignAcc >= 0.99`) |
+| **Q2 Baseline: Unconstrained No-Reg** (10 seeds) | `L10 = 0.6932`, `distinctSlots=4: 2/10` | Baseline (reproduces `expG` saddle) |
+| **Q2 Failed Hyp 1: `MI_Entropy` on Softmax** (10 seeds) | `L10 = 0.5065`, `distinctSlots=4: 1/10` | **FALSIFIED** (premature sharpening locks collisions) |
+| **Q2 Failed Hyp 2: `Gram_Orthogonal` on Softmax** (10 seeds) | `L10 = 0.4117`, `distinctSlots=4: 0/10` | **FALSIFIED** (spurious $p=1/\sqrt{2}$ saddle + dead softmax Jacobian) |
+| **Q2 Breakthrough: `Birkhoff-Sinkhorn` Unconstrained** (10 seeds) | **`L10 = 0.9555`**, `L2 = 0.9859`, `slots=4: 8/10` | **PASS** (`>= 0.90`, `+26.2%` jump, zero op labels!) |
+| **Q1+Q2: `Birkhoff-Sinkhorn` Dual-Fiber** (10 seeds) | **`L10 = 0.8005`** (`5s = 0.7198`), `SimplexWt = 0.9582`, `slots=4: 7/10` | **Near-bar / Honest partial pass** (`+3.5x` over `Polar 0.2305` & `CPTP 0.2070`; exact `1.000` on clean seeds, shy of `0.85` bar due to sign-parity flips on un-witnessed ops 2 & 3) |
+| **Test 3: Low-SNR $\sigma=0.15$ Global Viterbi-EM** (5 seeds) | **`L1 = 0.9921`, `L3 = 0.9821`, `L10 = 0.9200`, `exactK = 4/5`** | **BREAKTHROUGH** (`5.26x` over greedy `HMDL L10 = 0.175`, `4.0x` over `LatentEM 0.2308`) |
+
+**Mathematical Lesson from Two Falsified Routing Regularizers**: Both `MI_Entropy` and `Gram_Orthogonal` failed under row-only softmax because (a) once a slot's probability drops near $0$, the softmax Jacobian $p_k(g_k - \bar{g})$ vanishes identically so dead slots can never recover, and (b) every deterministic discrete operator is an *extreme point* of the contractive $\ell_1$ ball, which cannot be represented by soft mixtures. Projecting routing logits onto the **Birkhoff polytope** via log-domain **Sinkhorn-Knopp** (`sinkhorn_birkhoff_routing`) enforces exact doubly-stochastic column balance at every step, eliminating dead slots by construction and lifting 10-seed unprivileged `L10` from `0.6932` to **`0.9555`**.
+

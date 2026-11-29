@@ -122,6 +122,7 @@ def test_production_python_compile_and_ast_wiring() -> None:
         ROOT / "research/xfactor_discovery_005/audit_c4_record.py",
         ROOT / "research/xfactor_discovery_005/proofA_identifiability_obstructions.py",
         ROOT / "research/xfactor_discovery_005/proofB_fixed_point_impossibility.py",
+        ROOT / "research/xfactor_discovery_005/proofC_l1_l2_duality.py",
     ]
     for path in targets:
         assert path.exists(), f"Missing file: {path}"
@@ -133,15 +134,18 @@ def test_production_python_compile_and_ast_wiring() -> None:
     assert 'use_hexcore: bool = False' in brain_src
     assert "StinespringCPTPStateBlock" in brain_src
     assert "PolarVectorStateBlock" in brain_src
+    assert "DualFiberStateBlock" in brain_src
 
-    # Verify PolarVectorStateBlock, StinespringCPTPStateBlock KV-cache, and classify_grounded_thinking_step
+    # Verify PolarVectorStateBlock, DualFiberStateBlock, StinespringCPTPStateBlock, and routing/halting helpers
     state_tree = ast.parse((ROOT / "anra/core/hexcore_state.py").read_text(encoding="utf-8"))
     top_defs = {node.name for node in state_tree.body if isinstance(node, (ast.ClassDef, ast.FunctionDef))}
     assert "PolarVectorStateBlock" in top_defs
+    assert "DualFiberStateBlock" in top_defs
     assert "StinespringCPTPStateBlock" in top_defs
     assert "classify_grounded_thinking_step" in top_defs
+    assert "sinkhorn_birkhoff_routing" in top_defs
 
-    for cls_name in ("StinespringCPTPStateBlock", "PolarVectorStateBlock"):
+    for cls_name in ("StinespringCPTPStateBlock", "PolarVectorStateBlock", "DualFiberStateBlock"):
         cls_node = next(n for n in state_tree.body if isinstance(n, ast.ClassDef) and n.name == cls_name)
         methods = {m.name for m in cls_node.body if isinstance(m, ast.FunctionDef)}
         for req in ("enable_state_cache", "disable_state_cache", "clear_state_cache", "canonicalize_pgc", "expand_operator_slot"):
@@ -154,6 +158,7 @@ def test_cycle5_exact_proof_scripts_and_artifacts() -> None:
     for script in (
         "proofA_identifiability_obstructions.py",
         "proofB_fixed_point_impossibility.py",
+        "proofC_l1_l2_duality.py",
     ):
         proc = subprocess.run(
             [sys.executable, str(c5_dir / script)],
@@ -168,12 +173,14 @@ def test_cycle5_exact_proof_scripts_and_artifacts() -> None:
         "audit_c4_record.json",
         "proofA_identifiability_obstructions.json",
         "proofB_fixed_point_impossibility.json",
+        "proofC_l1_l2_duality.json",
         "expA_structure_free_discovery.json",
         "expC_continuous_noncommuting_comparison.json",
         "expD_active_question_discovery.json",
         "expE_continual_plasticity_preservation.json",
         "expF_meta_learning_rule_discovery.json",
         "expG_transformer_bridge_and_ccga.json",
+        "expH_cycle5_addendum_breakthroughs.json",
     ]
     for name in required_jsons:
         p = c5_dir / name

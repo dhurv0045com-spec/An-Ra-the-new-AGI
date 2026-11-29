@@ -221,10 +221,13 @@ def test_polar_vector_state_block_and_transformer_variants() -> None:
     new_idx = blk.expand_operator_slot(freeze_existing=True)
     assert new_idx == 4 and blk.num_ops == 5
 
-    # Verify CausalTransformerV2 wires both 'polar_vector' and 'stinespring_cptp' with KV cache!
+    # Verify CausalTransformerV2 wires 'polar_vector', 'stinespring_cptp', and 'dual_fiber' with KV cache!
+    from anra.core.hexcore_state import DualFiberStateBlock, sinkhorn_birkhoff_routing
+
     for variant, cls in (
         ("polar_vector", PolarVectorStateBlock),
         ("stinespring_cptp", StinespringCPTPStateBlock),
+        ("dual_fiber", DualFiberStateBlock),
     ):
         model = CausalTransformerV2(
             vocab_size=128,
@@ -254,6 +257,27 @@ def test_polar_vector_state_block_and_transformer_variants() -> None:
         pgc = model.canonicalize_hexcore_pgc()
         assert pgc["1"]["variant"] == variant
 
+    # DualFiberStateBlock exact L2 + L1 dual contraction and slot expansion (Theorem 14)
+    df = DualFiberStateBlock(n_embd=64, num_heads=4, head_dim=8, num_ops=4)
+    x_df = torch.randn(2, 6, 64)
+    y_df = df(x_df)
+    assert y_df.shape == x_df.shape
+    (y_df.pow(2).mean() + df.aux_loss()).backward()
+    assert df.ortho_bank.grad is not None and df.l1_bank.grad is not None
+    with torch.no_grad():
+        df.retract_dual_fibers_()
+        assert float(torch.linalg.svdvals(df.effective_polar_operators()).max().item()) <= 1.001
+        assert float(df.l1_bank.abs().sum(dim=-2).max().item()) <= 1.001
+    assert df.expand_operator_slot(freeze_existing=True) == 4 and df.num_ops == 5
+
+    # Sinkhorn-Birkhoff doubly-stochastic routing check
+    logits_sk = torch.randn(4, 4, requires_grad=True)
+    P_sk = sinkhorn_birkhoff_routing(logits_sk, tau=0.25, iters=12)
+    assert torch.allclose(P_sk.sum(dim=-1), torch.ones(4), atol=1e-3)
+    assert torch.allclose(P_sk.sum(dim=-2), torch.ones(4), atol=1e-3)
+    P_sk.pow(2).sum().backward()
+    assert logits_sk.grad is not None
+
     # Cycle 5 GCR-Gate 6-regime thinking classifier sanity (Problem B / Theorem 12)
     assert classify_grounded_thinking_step(0.2, 0.4, 0.0, 0.0, residual_curr=0.2, residual_prev=0.5) == "USEFUL_PROGRESS"
     assert classify_grounded_thinking_step(0.0, 0.1, 0.0, 0.0, residual_curr=0.0, residual_prev=0.1) == "CORRECT_FIXED_POINT"
@@ -261,4 +285,5 @@ def test_polar_vector_state_block_and_transformer_variants() -> None:
     assert classify_grounded_thinking_step(0.2, 0.4, 0.0, 0.0, residual_curr=0.6, residual_prev=0.3) == "SEMANTIC_REGRESSION"
     assert classify_grounded_thinking_step(0.2, 0.4, 0.0, 0.0, identifiability_ambiguity=0.5) == "NEEDS_INFORMATION"
     assert classify_grounded_thinking_step(0.5, 0.2, 0.0, 0.02, residual_curr=0.4, residual_prev=0.3) == "DAMAGING_UNSTABLE"
+
 

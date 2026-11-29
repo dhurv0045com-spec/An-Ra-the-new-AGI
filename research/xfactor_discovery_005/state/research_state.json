@@ -16,7 +16,9 @@
     "Theorem 10 / CE-13: Unsegmented L>=2 non-identifiability (Z_4 coset + nilpotent K=1,2,3)",
     "Theorem 11: Exact Hankel-rank observable dimension bound (rank 3 vs 4)",
     "Theorem 12 / CE-14: SWAP(p,1-p) impossibility of label-free internal progress",
-    "CE-15: Density-matrix sign-blindness rho(psi)=rho(-psi)"
+    "CE-15: Density-matrix sign-blindness rho(psi)=rho(-psi)",
+    "Theorem 13: Exact L1/L2 Duality Obstruction + non-submultiplicativity of naive column-L2 clamping",
+    "Theorem 14: Dual-Fiber (Polar L2 + Signed L1) product-norm contraction at O(d^2)"
   ],
   "key_empirical_results": {
     "expA_noise00_HMDL_L10": 0.93,
@@ -39,7 +41,16 @@
     "expG_residual_hexcore_L10": 0.2961,
     "expG_pgc_only_routed_L10": 0.6274,
     "expG_closure_pgc_best_seed_L10": 1.0,
-    "expG_ccga_v2_prediction_acc": 0.875
+    "expG_ccga_v2_prediction_acc": 0.875,
+    "expH_dual_fiber_SO3_L12_MSE": 0.000242,
+    "expH_dual_fiber_SO3_SignAcc": 1.0,
+    "expH_dual_fiber_SO3_PolarWt": 0.9774,
+    "expH_birkhoff_sinkhorn_unconstrained_10s_L10": 0.9555,
+    "expH_birkhoff_sinkhorn_dual_fiber_10s_L10": 0.8005,
+    "expH_birkhoff_sinkhorn_dual_fiber_SimplexWt": 0.9582,
+    "expH_viterbi_em_sigma015_L3": 0.9821,
+    "expH_viterbi_em_sigma015_L10": 0.92,
+    "expH_viterbi_em_sigma015_exactK": "4/5"
   },
   "failed_hypotheses_logged": [
     "Pointwise A7 novelty buffer (0.375-0.500 -> revised to segment-level 1.0000)",
@@ -47,18 +58,21 @@
     "Cycle 4 Abelian commutator penalty on noncommuting SO(3) (1860x MSE degradation)",
     "Stinespring-CPTP universality on signed vector dynamics (CE-15: 42% sign acc, 12x FLOPs)",
     "Strict ||M||_2 <= 1 Euclidean spectral clamp on discrete one-hot 2-to-1 merges (meta-overfitting in expF and bias in expG)",
-    "Unconditional E_alg failure prediction on noiseless identifiable positive-basin GD (3/24 CCGA v2 mismatches)"
+    "Unconditional E_alg failure prediction on noiseless identifiable positive-basin GD (3/24 CCGA v2 mismatches)",
+    "Row-softmax MI entropy penalty on expG (L10=0.5065 < 0.6932 baseline; premature sharpening locks slot collisions)",
+    "Row-softmax Gram-Orthogonal penalty ||P^T P - I||_F^2 on expG (L10=0.4117, 0/10 slots=4; spurious p=1/sqrt(2) collision saddle + dead softmax Jacobian)"
   ],
   "production_donor_modules": [
-    "anra/core/hexcore_state.py (PolarVectorStateBlock, StinespringCPTPStateBlock KV-cache, classify_grounded_thinking_step)",
-    "anra_brain.py (CausalTransformerV2 opt-in hexcore_variant='legacy'|'stinespring_cptp'|'polar_vector')",
+    "anra/core/hexcore_state.py (DualFiberStateBlock, PolarVectorStateBlock, StinespringCPTPStateBlock KV-cache, sinkhorn_birkhoff_routing, classify_grounded_thinking_step)",
+    "anra_brain.py (CausalTransformerV2 opt-in hexcore_variant='legacy'|'stinespring_cptp'|'polar_vector'|'dual_fiber')",
     "training/hexcore_curator.py (exact_hankel_rank_q, cost_aware_voi_select, five_way_continual_diagnosis)",
     "tests/test_hexcore_integration.py",
     "tests/test_hexcore_cycle5_pure.py"
   ],
   "next_cycle_questions": [
-    "Q1: Metric-adaptive O(d^2) contractivity unifying discrete k-to-1 merges (norm sqrt(k)) and signed continuous rotations",
-    "Q2: Breaking joint router-operator symmetry saddles without privileged operator labels",
-    "Q3: Minimum completeness of partial verifiers paired with adversarial gauge challengers beyond Theorem 12"
+    "Q1-Refined: Eliminating residual sign-parity gauge flips on un-witnessed Dual-Fiber discrete operators (0.8005 -> >=0.95) via nonnegative simplex sub-cones or active parity witnesses",
+    "Q3: Minimum completeness of partial verifiers paired with adversarial gauge challengers beyond Theorem 12",
+    "Q4: Full LLM-scale PyTorch training validation of CausalTransformerV2(hexcore_variant='dual_fiber') on Elendril"
   ]
 }
+

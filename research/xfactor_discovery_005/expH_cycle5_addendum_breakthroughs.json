@@ -1,0 +1,758 @@
+{
+  "test1_q1_dual_fiber_unification": {
+    "continuous_so3_5seeds": {
+      "meanL12_MSE": 0.000242,
+      "meanL12_SignAcc": 1,
+      "meanLearnedPolarWeight": 0.9774,
+      "passesFalsificationBar_SignAcc_ge_099": true,
+      "runs": [
+        {
+          "seed": 0,
+          "L12_MSE": 0.000248,
+          "L12_SignAcc": 1,
+          "learnedPolarFiberWeight": 0.9779
+        },
+        {
+          "seed": 1,
+          "L12_MSE": 0.0003,
+          "L12_SignAcc": 1,
+          "learnedPolarFiberWeight": 0.9714
+        },
+        {
+          "seed": 2,
+          "L12_MSE": 0.000165,
+          "L12_SignAcc": 1,
+          "learnedPolarFiberWeight": 0.9684
+        },
+        {
+          "seed": 3,
+          "L12_MSE": 0.000234,
+          "L12_SignAcc": 1,
+          "learnedPolarFiberWeight": 0.982
+        },
+        {
+          "seed": 4,
+          "L12_MSE": 0.000261,
+          "L12_SignAcc": 1,
+          "learnedPolarFiberWeight": 0.9871
+        }
+      ]
+    },
+    "discrete_cognitive_failed_mi_5seeds": {
+      "meanL2": 0.7703,
+      "meanL10": 0.3135,
+      "meanLearnedSimplexWeight": 0.8179,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "dual_fiber_mi",
+          "L2": 0.8438,
+          "L3": 0.6693,
+          "L10": 0.3307,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9964
+        },
+        {
+          "seed": 1,
+          "mode": "dual_fiber_mi",
+          "L2": 0.7813,
+          "L3": 0.651,
+          "L10": 0.4219,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9969
+        },
+        {
+          "seed": 2,
+          "mode": "dual_fiber_mi",
+          "L2": 0.6797,
+          "L3": 0.125,
+          "L10": 0.2109,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.6598
+        },
+        {
+          "seed": 3,
+          "mode": "dual_fiber_mi",
+          "L2": 0.7969,
+          "L3": 0.6615,
+          "L10": 0.4141,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9973
+        },
+        {
+          "seed": 4,
+          "mode": "dual_fiber_mi",
+          "L2": 0.75,
+          "L3": 0.349,
+          "L10": 0.1901,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.4392
+        }
+      ]
+    },
+    "discrete_cognitive_failed_gram_orth_5seeds": {
+      "meanL2": 0.6485,
+      "meanL10": 0.2901,
+      "meanLearnedSimplexWeight": 0.9407,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "dual_fiber_gram_orth",
+          "L2": 0.7578,
+          "L3": 0.4922,
+          "L10": 0.2031,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": 0.9971
+        },
+        {
+          "seed": 1,
+          "mode": "dual_fiber_gram_orth",
+          "L2": 0.6641,
+          "L3": 0.7292,
+          "L10": 0.3802,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9985
+        },
+        {
+          "seed": 2,
+          "mode": "dual_fiber_gram_orth",
+          "L2": 0.6641,
+          "L3": 0.7161,
+          "L10": 0.3568,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9944
+        },
+        {
+          "seed": 3,
+          "mode": "dual_fiber_gram_orth",
+          "L2": 0.4063,
+          "L3": 0.2266,
+          "L10": 0.1536,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.7171
+        },
+        {
+          "seed": 4,
+          "mode": "dual_fiber_gram_orth",
+          "L2": 0.75,
+          "L3": 0.6068,
+          "L10": 0.3568,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9964
+        }
+      ]
+    },
+    "discrete_cognitive_birkhoff_sinkhorn_5seeds": {
+      "meanL2": 0.9109,
+      "meanL3": 0.788,
+      "meanL10": 0.7198,
+      "perfectRoutingSeeds": 3,
+      "meanLearnedSimplexWeight": 0.9184,
+      "passesFalsificationBar_L10_ge_085": false,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9989
+        },
+        {
+          "seed": 1,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9969
+        },
+        {
+          "seed": 2,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 0.6797,
+          "L3": 0.2083,
+          "L10": 0.1927,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.6019
+        },
+        {
+          "seed": 3,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9956
+        },
+        {
+          "seed": 4,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9989
+        }
+      ]
+    }
+  },
+  "test2_q2_routing_saddle_breaker_10seeds": {
+    "unconstrained_no_reg": {
+      "meanL2": 0.9125,
+      "meanL3": 0.8615,
+      "meanL10": 0.6932,
+      "perfectRoutingSeeds": 2,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "unconstrained_no_mi",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 1,
+          "mode": "unconstrained_no_mi",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 2,
+          "mode": "unconstrained_no_mi",
+          "L2": 0.9688,
+          "L3": 0.9792,
+          "L10": 0.7474,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 3,
+          "mode": "unconstrained_no_mi",
+          "L2": 0.5391,
+          "L3": 0.3828,
+          "L10": 0.2214,
+          "distinctRouterSlots": 1,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 4,
+          "mode": "unconstrained_no_mi",
+          "L2": 0.8203,
+          "L3": 0.6875,
+          "L10": 0.4036,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 5,
+          "mode": "unconstrained_no_mi",
+          "L2": 0.9219,
+          "L3": 0.8255,
+          "L10": 0.3802,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 6,
+          "mode": "unconstrained_no_mi",
+          "L2": 1,
+          "L3": 0.9896,
+          "L10": 0.7161,
+          "distinctRouterSlots": 1,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 7,
+          "mode": "unconstrained_no_mi",
+          "L2": 1,
+          "L3": 1,
+          "L10": 0.9974,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 8,
+          "mode": "unconstrained_no_mi",
+          "L2": 0.875,
+          "L3": 0.75,
+          "L10": 0.4661,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 9,
+          "mode": "unconstrained_no_mi",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        }
+      ]
+    },
+    "failed_hyp1_mi_entropy_penalty": {
+      "meanL2": 0.8508,
+      "meanL3": 0.7357,
+      "meanL10": 0.5065,
+      "perfectRoutingSeeds": 1,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "unconstrained_mi",
+          "L2": 0.9219,
+          "L3": 0.875,
+          "L10": 0.5573,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 1,
+          "mode": "unconstrained_mi",
+          "L2": 0.8281,
+          "L3": 0.5755,
+          "L10": 0.2891,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 2,
+          "mode": "unconstrained_mi",
+          "L2": 0.9219,
+          "L3": 0.8776,
+          "L10": 0.5573,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 3,
+          "mode": "unconstrained_mi",
+          "L2": 0.7734,
+          "L3": 0.4974,
+          "L10": 0.3307,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 4,
+          "mode": "unconstrained_mi",
+          "L2": 0.7109,
+          "L3": 0.599,
+          "L10": 0.2891,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 5,
+          "mode": "unconstrained_mi",
+          "L2": 0.8672,
+          "L3": 0.7708,
+          "L10": 0.4688,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 6,
+          "mode": "unconstrained_mi",
+          "L2": 0.875,
+          "L3": 0.8359,
+          "L10": 0.7266,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 7,
+          "mode": "unconstrained_mi",
+          "L2": 1,
+          "L3": 1,
+          "L10": 0.9974,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 8,
+          "mode": "unconstrained_mi",
+          "L2": 0.9219,
+          "L3": 0.8776,
+          "L10": 0.5573,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 9,
+          "mode": "unconstrained_mi",
+          "L2": 0.6875,
+          "L3": 0.4479,
+          "L10": 0.2917,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        }
+      ]
+    },
+    "failed_hyp2_gram_orthogonal_softmax": {
+      "meanL2": 0.8219,
+      "meanL3": 0.7128,
+      "meanL10": 0.4117,
+      "perfectRoutingSeeds": 0,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.9531,
+          "L3": 0.9115,
+          "L10": 0.5417,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 1,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.6875,
+          "L3": 0.6094,
+          "L10": 0.263,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 2,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.7031,
+          "L3": 0.6068,
+          "L10": 0.3073,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 3,
+          "mode": "unconstrained_gram_orth",
+          "L2": 1,
+          "L3": 0.9948,
+          "L10": 0.8958,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 4,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.8984,
+          "L3": 0.6484,
+          "L10": 0.3255,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 5,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.9219,
+          "L3": 0.8776,
+          "L10": 0.5573,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 6,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.7969,
+          "L3": 0.6042,
+          "L10": 0.2865,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 7,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.6328,
+          "L3": 0.5391,
+          "L10": 0.2135,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 8,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.8438,
+          "L3": 0.7005,
+          "L10": 0.3542,
+          "distinctRouterSlots": 2,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 9,
+          "mode": "unconstrained_gram_orth",
+          "L2": 0.7813,
+          "L3": 0.6354,
+          "L10": 0.3724,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        }
+      ]
+    },
+    "breakthrough_birkhoff_sinkhorn_unconstrained_10seeds": {
+      "meanL2": 0.9969,
+      "meanL3": 0.9404,
+      "meanL10": 0.9555,
+      "perfectRoutingSeeds": 8,
+      "passesFalsificationBar_L10_ge_090": true,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 1,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 0.9974,
+          "L10": 0.8984,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 2,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 3,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 4,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 5,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 0.9688,
+          "L3": 0.4063,
+          "L10": 0.6589,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 6,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 7,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 0.9974,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 8,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        },
+        {
+          "seed": 9,
+          "mode": "unconstrained_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": null
+        }
+      ]
+    },
+    "breakthrough_birkhoff_sinkhorn_dual_fiber_10seeds": {
+      "meanL2": 0.943,
+      "meanL3": 0.8672,
+      "meanL10": 0.8005,
+      "perfectRoutingSeeds": 7,
+      "meanLearnedSimplexWeight": 0.9582,
+      "passesFalsificationBar_L10_ge_090": false,
+      "runs": [
+        {
+          "seed": 0,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9989
+        },
+        {
+          "seed": 1,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9969
+        },
+        {
+          "seed": 2,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 0.6797,
+          "L3": 0.2083,
+          "L10": 0.1927,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.6019
+        },
+        {
+          "seed": 3,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9956
+        },
+        {
+          "seed": 4,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9989
+        },
+        {
+          "seed": 5,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9976
+        },
+        {
+          "seed": 6,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexFiberGate": 0.9975
+        },
+        {
+          "seed": 7,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9985
+        },
+        {
+          "seed": 8,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9975
+        },
+        {
+          "seed": 9,
+          "mode": "dual_fiber_sinkhorn",
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexFiberGate": 0.9991
+        }
+      ]
+    }
+  },
+  "test3_low_snr_sigma015_viterbi_em": {
+    "previousGreedyHMDL_L3": 0.3525,
+    "previousGreedyHMDL_L10": 0.175,
+    "previousLatentEM_L3": 0.42,
+    "previousLatentEM_L10": 0.2308,
+    "viterbiEM_meanL1": 0.9921,
+    "viterbiEM_meanL3": 0.9821,
+    "viterbiEM_meanL10": 0.92,
+    "exactKCount": "4/5",
+    "runs": [
+      {
+        "seed": 0,
+        "sigma": 0.15,
+        "discoveredK": 4,
+        "trueK": 3,
+        "exactK": false,
+        "L1": 0.9604,
+        "L3": 0.9104,
+        "L10": 0.8146
+      },
+      {
+        "seed": 1,
+        "sigma": 0.15,
+        "discoveredK": 3,
+        "trueK": 3,
+        "exactK": true,
+        "L1": 1,
+        "L3": 1,
+        "L10": 0.9563
+      },
+      {
+        "seed": 2,
+        "sigma": 0.15,
+        "discoveredK": 3,
+        "trueK": 3,
+        "exactK": true,
+        "L1": 1,
+        "L3": 1,
+        "L10": 0.9854
+      },
+      {
+        "seed": 3,
+        "sigma": 0.15,
+        "discoveredK": 3,
+        "trueK": 3,
+        "exactK": true,
+        "L1": 1,
+        "L3": 1,
+        "L10": 0.8958
+      },
+      {
+        "seed": 4,
+        "sigma": 0.15,
+        "discoveredK": 3,
+        "trueK": 3,
+        "exactK": true,
+        "L1": 1,
+        "L3": 1,
+        "L10": 0.9479
+      }
+    ]
+  }
+}

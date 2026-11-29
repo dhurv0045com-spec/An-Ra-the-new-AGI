@@ -235,6 +235,7 @@ class CausalTransformerV2(nn.Module):
         self.apply(self._init_weights)
         if self.use_hexcore:
             from anra.core.hexcore_state import (
+                DualFiberStateBlock,
                 HexCoreStateBlock,
                 PolarVectorStateBlock,
                 StinespringCPTPStateBlock,
@@ -266,9 +267,16 @@ class CausalTransformerV2(nn.Module):
                         head_dim=head_dim,
                         num_ops=self.hexcore_num_ops,
                     )
+                if self.hexcore_variant == "dual_fiber":
+                    return DualFiberStateBlock(
+                        n_embd,
+                        num_heads=self.hexcore_num_heads,
+                        head_dim=head_dim,
+                        num_ops=self.hexcore_num_ops,
+                    )
                 raise ValueError(
                     f"Unknown hexcore_variant={self.hexcore_variant!r}; "
-                    "expected 'legacy', 'stinespring_cptp', or 'polar_vector'."
+                    "expected 'legacy', 'stinespring_cptp', 'polar_vector', or 'dual_fiber'."
                 )
 
             self.hexcore_blocks = nn.ModuleDict(

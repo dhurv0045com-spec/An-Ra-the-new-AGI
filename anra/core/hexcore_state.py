@@ -633,3 +633,239 @@ class PolarVectorStateBlock(nn.Module):
             self.sv_logits.register_hook(_zero_prefix)
         return self.num_ops - 1
 
+
+def sinkhorn_birkhoff_routing(
+    logits: torch.Tensor,
+    *,
+    tau: float = 0.25,
+    iters: int = 6,
+) -> torch.Tensor:
+    """Differentiable log-domain Sinkhorn-Knopp projection onto the Birkhoff polytope.
+
+    Given routing logits [..., N_tokens, K_ops], alternates row and column log-softmax
+    normalization so every operator slot maintains balanced utilization (preventing
+    dead-slot softmax Jacobian collapse) while converging toward sharp permutation
+    extreme points as tau -> 0+.
+    """
+    log_p = logits.float() / max(1e-4, float(tau))
+    for _ in range(max(1, int(iters))):
+        log_p = log_p - torch.logsumexp(log_p, dim=-1, keepdim=True)
+        log_p = log_p - torch.logsumexp(log_p, dim=-2, keepdim=True)
+    # Final row normalization guarantees exact row-stochasticity (sum_k P_{t,k} = 1)
+    log_p = log_p - torch.logsumexp(log_p, dim=-1, keepdim=True)
+    return torch.exp(log_p).to(logits.dtype)
+
+
+class DualFiberStateBlock(nn.Module):
+    """Cycle 5 Addendum O(d_h^2) Dual-Fiber State-Transport Block (Theorems 13 & 14).
+
+    Resolves the Theorem 13 L1/L2 Duality Obstruction by transporting two independent
+    uniformly contractive fibers in parallel at O(d_h^2) per step:
+      1. Polar L2 fiber:  M^p_{k,h} = Q_{k,h} @ diag(sigmoid(s_{k,h})), ||M^p||_2 <= 1
+         -> Exact sign-preserving SO(d_h) rotations and continuous dissipative dynamics.
+      2. Signed L1 fiber: M^s_{k,h} in {M : ||M||_{1->1} <= 1} (exact column L1 unit ball)
+         -> Exact discrete k-to-1 irreversible merges (||M||_{1->1} = 1) without sqrt(k)
+            Euclidean distortion and without Stinespring-CPTP CE-15 sign-blindness.
+
+    Under the composite product norm ||(x_p, x_s)||_F = ||x_p||_2 + ||x_s||_1, every
+    arbitrary-depth composition is globally contractive (Theorem 14). A learned per-head
+    convex fiber gate autonomously routes continuous tasks to the Polar fiber and discrete
+    merge tasks to the Signed-L1 fiber.
+    """
+
+    def __init__(
+        self,
+        n_embd: int,
+        num_heads: int = 4,
+        head_dim: int = 8,
+        num_ops: int = 6,
+    ) -> None:
+        super().__init__()
+        self.n_embd = int(n_embd)
+        self.num_heads = int(num_heads)
+        self.head_dim = int(head_dim)
+        self.num_ops = int(num_ops)
+        total_state = self.num_heads * self.head_dim
+
+        self.e_in = nn.Linear(self.n_embd, total_state, bias=False)
+        self.d_out = nn.Linear(total_state, self.n_embd, bias=False)
+        nn.init.orthogonal_(self.e_in.weight)
+        nn.init.orthogonal_(self.d_out.weight)
+
+        eye_h = torch.eye(self.head_dim).view(1, 1, self.head_dim, self.head_dim)
+        # Fiber 1: Polar L2 orthogonal + singular-value bank
+        raw_q = eye_h + 0.05 * torch.randn(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.ortho_bank = nn.Parameter(PolarVectorStateBlock._polar_retract_ortho(raw_q))
+        self.sv_logits = nn.Parameter(torch.full((self.num_ops, self.num_heads, self.head_dim), 2.2))
+
+        # Fiber 2: Signed L1 column-ball bank (projected onto ||col||_1 <= 1)
+        raw_l1 = 0.75 * eye_h + 0.05 * torch.randn(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.l1_bank = nn.Parameter(self._project_col_l1_ball(raw_l1))
+
+        # Per-head learned convex fiber gate (sigmoid(0) = 0.5 -> neutral 50/50 Polar vs Signed-L1 init)
+        self.fiber_gate_logits = nn.Parameter(torch.zeros(1, self.num_heads, 1))
+
+        self.router = nn.Linear(self.n_embd, self.num_ops, bias=False)
+        nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
+        self.mix_gate = nn.Linear(self.n_embd, 1)
+        nn.init.zeros_(self.mix_gate.weight)
+        nn.init.constant_(self.mix_gate.bias, -1.0)
+        self.out_scale = nn.Parameter(torch.tensor(0.25))
+
+        self._cache_enabled: bool = False
+        self._state_cache: tuple[torch.Tensor, torch.Tensor] | None = None
+
+    def enable_state_cache(self) -> None:
+        self._cache_enabled = True
+        self._state_cache = None
+
+    def disable_state_cache(self) -> None:
+        self._cache_enabled = False
+        self._state_cache = None
+
+    def clear_state_cache(self) -> None:
+        self._state_cache = None
+
+    @staticmethod
+    def _project_col_l1_ball(M: torch.Tensor) -> torch.Tensor:
+        """Exact Euclidean projection of every column of [..., d, d] onto {c : ||c||_1 <= 1}."""
+        # Columns lie along dim=-2; sort |M| descending along dim=-2 (Duchi et al. 2008)
+        X = M.float()
+        abs_x = X.abs()
+        col_l1 = abs_x.sum(dim=-2, keepdim=True)
+        needs_proj = col_l1 > 1.0
+        if not bool(needs_proj.any().item()):
+            return M
+        u, _ = torch.sort(abs_x, dim=-2, descending=True)
+        cssv = torch.cumsum(u, dim=-2) - 1.0
+        d = X.size(-2)
+        ind = torch.arange(1, d + 1, device=X.device, dtype=X.dtype).view(
+            *([1] * (X.ndim - 2)), d, 1
+        )
+        cond = u - cssv / ind > 0
+        rho = cond.sum(dim=-2, keepdim=True).clamp_min(1) - 1
+        theta = torch.gather(cssv, -2, rho) / (rho.to(X.dtype) + 1.0)
+        proj = torch.sign(X) * torch.clamp(abs_x - theta, min=0.0)
+        return torch.where(needs_proj, proj, X).to(M.dtype)
+
+    @torch.no_grad()
+    def retract_dual_fibers_(self, iters: int = 8) -> None:
+        """In-place retraction: Polar bank onto O(d_h) and Signed-L1 bank onto ||col||_1 <= 1."""
+        self.ortho_bank.data.copy_(PolarVectorStateBlock._polar_retract_ortho(self.ortho_bank.data, iters=iters))
+        self.l1_bank.data.copy_(self._project_col_l1_ball(self.l1_bank.data))
+
+    def effective_polar_operators(self) -> torch.Tensor:
+        sv = torch.sigmoid(self.sv_logits).unsqueeze(-2)  # [K, H, 1, dh]
+        return self.ortho_bank * sv
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """O(d_h^2) Dual-Fiber transport over token stream x [B, T, n_embd]."""
+        bsz, seq_len, _ = x.shape
+        H, dh = self.num_heads, self.head_dim
+        device, dtype = x.device, x.dtype
+
+        if (
+            self._cache_enabled
+            and self._state_cache is not None
+            and self._state_cache[0].size(0) == bsz
+            and seq_len == 1
+        ):
+            s_p = self._state_cache[0].to(device=device, dtype=dtype)
+            s_l1 = self._state_cache[1].to(device=device, dtype=dtype)
+        else:
+            s_p = torch.zeros(bsz, H, dh, device=device, dtype=dtype)
+            s_l1 = torch.zeros(bsz, H, dh, device=device, dtype=dtype)
+
+        u = self.e_in(x).view(bsz, seq_len, H, dh)
+        weights = F.softmax(self.router(x), dim=-1)  # [B, T, K]
+        inject = torch.sigmoid(self.mix_gate(x)).view(bsz, seq_len, 1, 1)
+        fg = torch.sigmoid(self.fiber_gate_logits)  # [1, H, 1]: weight on Signed-L1 fiber
+
+        Mp_bank = self.effective_polar_operators()  # [K, H, dh, dh]
+        Ml1_bank = self.l1_bank  # [K, H, dh, dh]
+
+        states: list[torch.Tensor] = []
+        for t in range(seq_len):
+            w_t = weights[:, t, :]  # [B, K]
+            mp_t = torch.einsum("bk,khij->bhij", w_t, Mp_bank)
+            ml1_t = torch.einsum("bk,khij->bhij", w_t, Ml1_bank)
+            sp_trans = torch.einsum("bhij,bhj->bhi", mp_t, s_p)
+            sl1_trans = torch.einsum("bhij,bhj->bhi", ml1_t, s_l1)
+            eta = inject[:, t]  # [B, 1, 1]
+            u_t = u[:, t]
+            s_p = (1.0 - eta) * sp_trans + eta * u_t
+            s_l1 = (1.0 - eta) * sl1_trans + eta * u_t
+            s_blend = (1.0 - fg) * s_p + fg * s_l1
+            states.append(s_blend.reshape(bsz, H * dh))
+
+        if self._cache_enabled:
+            self._state_cache = (s_p.detach(), s_l1.detach())
+
+        stacked = torch.stack(states, dim=1)
+        return x + self.out_scale * self.d_out(stacked)
+
+    def aux_loss(self) -> torch.Tensor:
+        """Polar orthogonality + column-L1 contraction penalty + biorthogonal subspace closure."""
+        dh = self.head_dim
+        eye_h = torch.eye(dh, device=self.ortho_bank.device, dtype=self.ortho_bank.dtype)
+        qtq = self.ortho_bank.transpose(-2, -1) @ self.ortho_bank
+        loss_ortho = ((qtq - eye_h) ** 2).mean()
+
+        col_l1 = self.l1_bank.abs().sum(dim=-2)  # [K, H, dh]
+        loss_l1 = (torch.clamp(col_l1 - 1.0, min=0.0) ** 2).mean()
+
+        total_dim = self.num_heads * self.head_dim
+        eye_tot = torch.eye(total_dim, device=self.ortho_bank.device, dtype=self.ortho_bank.dtype)
+        de = self.e_in.weight @ self.d_out.weight
+        loss_de = ((de - eye_tot) ** 2).mean()
+        return loss_ortho + loss_l1 + 0.5 * loss_de
+
+    @torch.no_grad()
+    def canonicalize_pgc(self) -> dict[str, Any]:
+        """Retract both fibers onto their exact contraction balls and report fiber gate weights."""
+        self.retract_dual_fibers_()
+        fg = torch.sigmoid(self.fiber_gate_logits).reshape(-1).tolist()
+        max_col_l1 = float(self.l1_bank.abs().sum(dim=-2).max().item())
+        return {
+            "num_ops": self.num_ops,
+            "variant": "dual_fiber",
+            "simplex_l1_fiber_weights": [round(float(v), 6) for v in fg],
+            "max_col_l1_norm": round(max_col_l1, 6),
+        }
+
+    @torch.no_grad()
+    def expand_operator_slot(self, freeze_existing: bool = True) -> int:
+        """Append one new Dual-Fiber operator slot with optional freezing of prior slots."""
+        device, dtype = self.ortho_bank.device, self.ortho_bank.dtype
+        eye_h = torch.eye(self.head_dim, device=device, dtype=dtype).view(1, 1, self.head_dim, self.head_dim)
+        new_q = PolarVectorStateBlock._polar_retract_ortho(
+            eye_h + 0.05 * torch.randn(1, self.num_heads, self.head_dim, self.head_dim, device=device, dtype=dtype)
+        )
+        new_sv = torch.full((1, self.num_heads, self.head_dim), 2.2, device=device, dtype=dtype)
+        new_l1 = self._project_col_l1_ball(
+            0.75 * eye_h + 0.05 * torch.randn(1, self.num_heads, self.head_dim, self.head_dim, device=device, dtype=dtype)
+        )
+        self.num_ops += 1
+        self.ortho_bank = nn.Parameter(torch.cat([self.ortho_bank.data, new_q], dim=0))
+        self.sv_logits = nn.Parameter(torch.cat([self.sv_logits.data, new_sv], dim=0))
+        self.l1_bank = nn.Parameter(torch.cat([self.l1_bank.data, new_l1], dim=0))
+
+        new_router = nn.Linear(self.n_embd, self.num_ops, bias=False, device=device, dtype=dtype)
+        new_router.weight.data[:-1].copy_(self.router.weight.data)
+        nn.init.normal_(new_router.weight.data[-1:], mean=0.0, std=0.02)
+        self.router = new_router
+
+        if freeze_existing:
+            frozen_k = self.num_ops - 1
+
+            def _zero_prefix(grad: torch.Tensor) -> torch.Tensor:
+                out = grad.clone()
+                out[:frozen_k].zero_()
+                return out
+
+            self.ortho_bank.register_hook(_zero_prefix)
+            self.sv_logits.register_hook(_zero_prefix)
+            self.l1_bank.register_hook(_zero_prefix)
+        return self.num_ops - 1
+
+

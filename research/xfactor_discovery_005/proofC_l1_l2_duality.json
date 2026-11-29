@@ -1,0 +1,41 @@
+{
+  "theorem_13_l1_l2_duality_obstruction": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "merge_2to1_exact_l2_norm_sq": "2",
+    "merge_2to1_exact_l1_norm": "1",
+    "pythagorean_rotation_345_exact_l2_norm": "1",
+    "pythagorean_rotation_345_exact_l1_norm": "7/5",
+    "naive_col_l2_unit_counterexample": {
+      "matrix": [
+        [
+          "3/5",
+          "3/5"
+        ],
+        [
+          "4/5",
+          "4/5"
+        ]
+      ],
+      "col_l2_norm_sq": "1",
+      "eigenvalue": "7/5",
+      "power_l2_sq_L1_to_L6": [
+        "1",
+        "49/25",
+        "2401/625",
+        "117649/15625",
+        "5764801/390625",
+        "282475249/9765625"
+      ],
+      "proves_naive_col_l2_not_submultiplicative": true
+    },
+    "conclusion": "No fixed-basis L2 contraction (||M||_2 <= 1) can represent exact k-to-1 merges (k >= 2); no fixed-basis L1 contraction (||M||_{1->1} <= 1) can represent exact SO(2) rotations; and naive column-L2 unit clamping is non-submultiplicative and explodes exponentially."
+  },
+  "theorem_14_dual_fiber_unification": {
+    "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+    "composite_norm": "||x||_F = ||x_polar||_2 + ||x_simplex||_1",
+    "exact_10step_polar_isometry_preserved": true,
+    "exact_10step_simplex_l1_contractivity_preserved": true,
+    "exact_sign_equivariance_preserved": true,
+    "complexity_per_step": "O(d_polar^2 + d_simplex^2)"
+  }
+}
