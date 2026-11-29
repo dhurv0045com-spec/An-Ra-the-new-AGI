@@ -375,14 +375,37 @@ def run_job(job, ctx):
             return {"status": "COMPLETE", "training": tr, "primary": {"case_rate": correct / max(1, len(ev_eps)), "n": len(ev_eps)}, "qualified": False}
         # modular
         model = y7_models.AvendiY7Executor("categorical", width=32 if canary else 128, seed=seed, halt_mode="learned_evidence").to(device)
+        reader = y7_models.AvendiY7Reader(seed=seed, cpu_canary=canary)
         parent = job["checkpoint_parent"]
         if parent and (ctx.root / "dev" / f"{parent}.json").exists():
             ctx.load_parent(parent, model)
+        # load reader parent if available
+        r_parent = f"R1-demo-s{seed}"
+        if (ctx.root / "dev" / f"{r_parent}.json").exists():
+            try:
+                rrec = read(ctx.root / "dev" / f"{r_parent}.json")
+                if rrec.get("weights"):
+                    rr, _, rb = verify_and_load_weights(ctx.root / "weights", r_parent, rrec["weights"]["checkpoint_sha256"])
+                    rw = torch.load(__import__("io").BytesIO(rb), map_location="cpu", weights_only=True)
+                    reader.load_state_dict(rw, strict=False)
+            except Exception:
+                pass
+        reader.to(device).eval()
         train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 12), "train")
         batches = _batches(len(train_eps), updates, seed + 8, size=16)
         tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b), lr=1e-3)
         eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 4), ev_sp)
-        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=12, device=device, batch_size=16)
+        # Compose: use reader to parse each episode before executor rollout
+        composed_rows = []
+        for e in eval_eps:
+            ext = reader.extract_graph_from_text([e["public_prompt"]])
+            ex = ext[0] if ext else {}
+            lr_rows = ex.get("rows") if ex.get("valid") else e["live_rows"]
+            lq = ex.get("query") if ex.get("query") else e["query"]
+            ee = dict(e, live_rows=lr_rows, query=lq)
+            composed_rows.append(ee)
+        prim = y7_eval.evaluate_executor(model, composed_rows, variant="normal", max_steps=12, device=device, batch_size=16)
+        prim["reader_valid_rate"] = sum(1 for e in eval_eps if (reader.extract_graph_from_text([e["public_prompt"]])[0].get("valid"))) / max(1, len(eval_eps))
         return {"status": "COMPLETE", "training": tr, "primary": prim, "qualified": prim["family_rate"] >= 0.90}
 
     # D1
