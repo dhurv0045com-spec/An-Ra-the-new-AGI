@@ -46,7 +46,7 @@ def _mem_state(model, batch, variant="normal"):
     return mem
 
 
-def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_hint=False, device="cpu", batch_size=16):
+def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_hint=False, transition_only=False, device="cpu", batch_size=16):
     model.eval()
     dev = torch.device(device)
     model.to(dev)
@@ -66,7 +66,7 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
                 [bool(b.get("tool_available", False)) for b in chunk],
                 max_steps=max_steps,
                 hidden_bridges=[b.get("hidden_bridge") or (b.get("hidden") or {}).get("hidden_bridge") for b in chunk],
-                allow_tool_exec=True,
+                allow_tool_exec=not transition_only,
                 depth_hint=[b["depth"] for b in chunk] if depth_hint else None,
             )
         for bi, b in enumerate(chunk):
@@ -79,7 +79,9 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
             queried = bool(res["queried"][bi])
             # Score acquisition and downstream correctness together; a query label
             # alone is not a correct terminal result.
-            if exp_op == "QUERY":
+            if transition_only:
+                ok = exp_op == "ANSWER" and pred_ent == exp_ans
+            elif exp_op == "QUERY":
                 ok = queried and pred_ent == exp_ans
             elif exp_op == "ANSWER":
                 ok = op_name == "ANSWER" and pred_ent == exp_ans and not queried
@@ -114,20 +116,33 @@ def evaluate_executor(model, episodes, *, variant="normal", max_steps=12, depth_
                     "predicted_answer": pred_ent,
                     "correct": bool(ok),
                     "parse_failed": bool(b.get("parse_failed", False)),
+                    "transition_only": bool(transition_only),
                     "queried": bool(res["queried"][bi]) if isinstance(res["queried"], list) else bool(res["queried"][bi].item()),
                     "min_match": float(res["min_match"][bi].item()),
                 }
             )
     fam_rate = sum(all(v) for v in family_ok.values()) / max(1, len(family_ok))
+    family_depth = defaultdict(dict)
+    for row in out_rows:
+        family_depth[row["depth"]].setdefault(row["family_id"], []).append(row["correct"])
+    depth_families = {str(d): {"correct": sum(all(v) for v in fs.values()), "total":len(fs)}
+                      for d, fs in family_depth.items()}
     return {
         "case_rate": sum(r["correct"] for r in out_rows) / max(1, len(out_rows)),
         "family_rate": fam_rate,
         "per_depth": {str(k): {"correct": v[0], "total": v[1]} for k, v in sorted(per_depth.items())},
         "first_wrong_histogram": dict(sorted(first_wrong.items())),
+        "depth_families": depth_families,
         "rows": out_rows,
         "n_families": len(family_ok),
         "n_cases": len(out_rows),
     }
+
+
+def depth_gate(panel, depths, threshold=0.90, min_families=64):
+    table = panel.get("depth_families", {})
+    return all(str(d) in table and table[str(d)]["total"] >= min_families
+               and table[str(d)]["correct"] / table[str(d)]["total"] > threshold for d in depths)
 
 
 def evaluate_reader(model, items, *, demo=False, device="cpu", batch_size=16):
@@ -224,53 +239,54 @@ def evaluate_voi(model, costs, reliabilities, *, device="cpu"):
             "rows": rows, "n": len(rows)}
 
 
+@torch.no_grad()
 def state_reset_diagnostics(model, cases, *, device="cpu", max_steps=12):
-    model.eval()
-    dev = torch.device(device)
-    model.to(dev)
-    case_rows = []
+    model.eval().to(device)
+    rows = []
     for c in cases:
-        depth = int(c["depth"])
-        traj = list(c["trajectory"])
-        # free run
-        mem = model.memory.blank_state(1, dev)
-        res_free = model.forward_rollout([c["rows"]], [c["query"]], mem, [0.0], [False], max_steps=depth, halt_mode="never")
-        free_traj = [IDX_TO_ENT[int(t.item())] for t in res_free["trajectory"]]
-        # first wrong hop
-        first_wrong = None
-        for st in range(depth):
-            if st + 1 < len(traj) and st < len(free_traj) and free_traj[st] != traj[st + 1] if st < len(free_traj) else False:
-                first_wrong = st + 1
-                break
-        if first_wrong is None:
-            # check path
-            for st in range(1, depth):
-                if st < len(free_traj) and st < len(traj) and free_traj[st - 1] != traj[st]:
-                    first_wrong = st
-                    break
+        d = int(c["depth"])
+        mem = model.memory.blank_state(1, torch.device(device))
+        def run(overrides=None):
+            return model.forward_rollout([c["rows"]], [c["query"]], mem, [0.0], [False],
+                                         max_steps=d, state_overrides=overrides, halt_mode="never")
+        free = run()
+        native = free["native_states"]
+        free_path = [IDX_TO_ENT[int(x.item())] for x in free["trajectory"]]
+        free_final = IDX_TO_ENT[int(free["final_logits"][0].argmax().item())]
+        first = next((i for i,(a,b) in enumerate(zip(free_path+[free_final], c["trajectory"])) if a != b), None)
         forks = []
-        for fork in c.get("forks", []):
-            hop = int(fork["hop"])
-            kind = fork["kind"]
-            ent = fork["entity"]
-            if kind == "untouched":
-                inject = None
-            elif kind == "self":
-                inject = free_traj[hop - 1] if hop - 1 < len(free_traj) else traj[hop]
-            elif kind == "true":
-                inject = traj[hop]
-            elif kind == "alternative":
-                inject = c.get("alternative_donor")
-            else:
-                inject = None
-            overrides = {(0, hop): inject} if inject is not None else {}
-            res = model.forward_rollout([c["rows"]], [c["query"]], mem, [0.0], [False], max_steps=depth, state_overrides=overrides, halt_mode="never")
-            final = IDX_TO_ENT[int(res["final_logits"][0].argmax(-1).item())]
-            # next-step correctness: state at hop -> next predicted
-            next_ok = True
-            forks.append({"hop": hop, "kind": kind, "injected": inject, "final": final})
-        case_rows.append({"case_id": c["case_id"], "depth": depth, "first_wrong_hop": first_wrong, "free_traj": free_traj, "forks": forks})
-    return {"cases": case_rows, "n": len(case_rows)}
+        for fork in c["forks"]:
+            h, kind = int(fork["hop"]), fork["kind"]
+            entity = fork.get("entity")
+            patch = None if kind == "untouched" else native[h][0] if kind == "self" else entity
+            result = run({(0,h): patch} if patch is not None else None)
+            final = IDX_TO_ENT[int(result["final_logits"][0].argmax().item())]
+            path = [IDX_TO_ENT[int(x.item())] for x in result["trajectory"]]
+            same = path == free_path and final == free_final
+            expected = None
+            next_expected = None
+            if kind in ("true", "alternative"):
+                walk = walk_functional_graph(c["rows"], entity)
+                if walk["steps"] != d-h:
+                    raise ValueError("donor suffix has wrong remaining depth")
+                expected = walk["answer"]
+                next_expected = walk["path"][1]
+            next_actual = path[h+1] if h+1 < len(path) else final
+            forks.append({"hop": h, "kind": kind, "injected": entity, "final": final,
+                          "expected": expected, "suffix_correct": final == expected if expected else None,
+                          "next_correct": next_actual == next_expected if next_expected else None,
+                          "identical_to_free": same})
+        rows.append({"case_id":c["case_id"],"depth":d,"first_wrong_hop":first,
+                     "free_traj":free_path,"free_final":free_final,"gold":c["gold"],"forks":forks})
+    selfs = [f for r in rows for f in r["forks"] if f["kind"] in ("untouched","self")]
+    true = [f for r in rows for f in r["forks"] if f["kind"]=="true"]
+    wrong = [f for r in rows for f in r["forks"] if f["kind"]=="alternative"]
+    rescue = [f for r in rows if r["free_final"] != r["gold"] for f in r["forks"]
+              if f["kind"]=="true" and f["hop"]==r["first_wrong_hop"]]
+    return {"cases":rows,"n":len(rows),"self_parity":all(f["identical_to_free"] for f in selfs),
+            "true_next_rate":sum(bool(f["next_correct"]) for f in true)/max(1,len(true)),
+            "alternative_suffix_rate":sum(bool(f["suffix_correct"]) for f in wrong)/max(1,len(wrong)),
+            "rescue_n":len(rescue),"rescue_rate":sum(bool(f["suffix_correct"]) for f in rescue)/max(1,len(rescue))}
 
 
 def suffix_twin_diagnostics(model, twins, *, reader=None, device="cpu"):

@@ -101,3 +101,31 @@ def test_rescorer_detects_false_claim(tmp_path):
     report = rescore_y7_evidence(tmp_path)
     assert report["mismatches"]
     assert report["reconstructed_family_rates"]["dev/test/primary"]["family_rate"] == 0.0
+
+
+def test_assignment_changes_endpoint():
+    import random
+    for q in (0, 1):
+        a = tasks.build_latent_graph(7, 3, assignment=0, query_index=q, rng=random.Random(33))
+        b = tasks.build_latent_graph(7, 3, assignment=1, query_index=q, rng=random.Random(33))
+        assert a["query"] == b["query"]
+        assert a["gold"] != b["gold"]
+        assert a["latent"]["trajectory"][:-1] == b["latent"]["trajectory"][:-1]
+
+
+def test_transition_depth_gate_rejects_missing_depth():
+    from experiments.avendi_y7.evaluation import depth_gate
+    panel = {"depth_families":{"4":{"correct":64,"total":64}}}
+    assert not depth_gate(panel, (4,5))
+    assert depth_gate(panel, (4,))
+
+
+def test_transition_loss_backprop():
+    import torch
+    model = models.AvendiY7Executor("categorical", width=32, seed=7)
+    items = tasks.build_executor_episodes(7, 1, "train", complete_only=True)
+    loss = models.transition_loss_y7(model, items)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert model.q_proj.weight.grad is not None
+    assert model.q_proj.weight.grad.abs().sum() > 0

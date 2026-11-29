@@ -84,11 +84,8 @@ def validate_symbol_capacity(max_depth: int = max(HELD_OUT_DEPTHS)) -> dict[str,
 
 
 def _entity_pool_for(split: str, seed: int, depth: int) -> tuple[str, ...]:
-    # Long held-out graphs need the global alphabet; training uses a split-local pool.
-    if split == "train" and depth <= 3:
-        return split_entity_pool("train", seed)
-    if split in ("dev", "confirm", "transfer") and depth <= 3:
-        return split_entity_pool(split, seed)
+    # Hold out graph families, not untrained embedding entries. Depth transfer
+    # must not be confounded by an entirely untrained symbol vocabulary.
     return ENTITY_64
 
 
@@ -130,6 +127,11 @@ def build_latent_graph(
     r = rng or _stable_rng(seed, depth, family_index, assignment, query_index, condition, memory_op)
     pool = _entity_pool_for(split, seed, depth)
     c0, c1, extras = _sample_two_chains(r, depth, pool)
+    # The two assignments genuinely exchange endpoints, while preserving query
+    # identities and interior prefixes. Distractor changes alone are not a
+    # counterfactual test of answer grounding.
+    if assignment % 2:
+        c0[-1], c1[-1] = c1[-1], c0[-1]
     chains = [c0, c1]
     q_chain = chains[query_index % 2]
     other_chain = chains[(query_index + 1) % 2]
@@ -209,14 +211,19 @@ def build_latent_graph(
             raise ValueError(f"contradictory requires overwrite/forget/edit, got {memory_op}")
     elif condition == "complete":
         if memory_op == "distractor":
-            t1_rows = [(extras[0], extras[1])]
-            forget_keys = [extras[0]]
+            unused = next(x for x in ENTITY_64 if x not in {z for row in base_rows for z in row})
+            t1_rows = [(unused, extras[0])]
         elif memory_op != "none":
             raise ValueError(f"complete requires none/distractor, got {memory_op}")
         expected_answer = gold
     else:
         raise ValueError(f"unknown condition: {condition}")
 
+    if condition == "remembered" and memory_op in ("keep", "edit"):
+        # A real irrelevant retained fact, for a meaningful erasure control.
+        used = {z for row in base_rows + t1_rows + edit_rows for z in row}
+        extra_key = next(x for x in ENTITY_64 if x not in used)
+        t1_rows.append((extra_key, extras[0]))
     return {
         "family_id": f"{split}-{condition}-{memory_op}-d{depth}-f{family_index:04}",
         "latent": {
@@ -789,10 +796,14 @@ def build_executor_episodes(
     grammar_mode: str = "procedural",
     include_stress: bool = False,
     schedule_mode: str = "balanced",
+    complete_only: bool = False,
 ) -> list[dict[str, Any]]:
     """Build balanced families crossing query, edge assignment and row order (8 siblings per family)."""
     ds = tuple(depths) if depths is not None else (TRAIN_DEPTHS if split == "train" else HELD_OUT_DEPTHS)
-    if schedule_mode == "diagonal":
+    if complete_only:
+        schedule = schedule_cells(ds, quota=int(families), conditions=("complete",),
+                                  memory_ops=("none",), rng=_stable_rng(seed, split, "complete-only"))
+    elif schedule_mode == "diagonal":
         schedule = diagonal_schedule(ds, quota=int(families))
     else:
         schedule = schedule_cells(ds, quota=int(families), rng=_stable_rng(seed, split, "schedule"))
@@ -1152,8 +1163,10 @@ def build_suffix_twins(seed: int, pairs: int, split: str = "dev", *, depths: Seq
         changed_at = k + (i % max(1, d - k))
         alt = lat["latent"]["chains"][1][-1]
         twin_rows = [(a, b) for a, b in lat["live_rows"]]
-        # Replace the suffix edge at changed_at with an edge to the alternative chain endpoint.
-        twin_rows = [(a, alt if a == chain[changed_at] else b) for a, b in twin_rows]
+        # Redirect to the other chain at the same next hop. This changes the
+        # endpoint without changing the required remaining depth.
+        alt_next = lat["latent"]["chains"][1][changed_at + 1]
+        twin_rows = [(a, alt_next if a == chain[changed_at] else b) for a, b in twin_rows]
         distractor_rows = [(a, b) for a, b in twin_rows]
         # Matched unreachable distractor edit.
         unused = [e for e in ENTITY_64 if e not in {x for row in twin_rows for x in row}]
@@ -1192,6 +1205,7 @@ def build_suffix_twins(seed: int, pairs: int, split: str = "dev", *, depths: Seq
                 and wa["answer"] != wb["answer"]
                 and wc["answer"] == wb["answer"]
                 and wa["status"] == wb["status"] == wc["status"] == "terminal"
+                and wa["steps"] == wb["steps"] == wc["steps"] == d
             ),
         })
     return out
@@ -1220,7 +1234,7 @@ def build_state_reset_cases(seed: int, cases: int, split: str = "dev", *, depths
             "alternative_donor": alt,
             "alternative_endpoint": alt_suffix,
             "forks": [
-                {"hop": h, "kind": kind, "entity": (chain[h] if kind == "true" else (alt if kind == "alternative" else None))}
+                {"hop": h, "kind": kind, "entity": (chain[h] if kind == "true" else (other[h] if kind == "alternative" else None))}
                 for h in range(1, d)
                 for kind in ("untouched", "self", "true", "alternative")
             ],

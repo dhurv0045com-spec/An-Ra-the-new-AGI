@@ -193,6 +193,7 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
         halt_probs_steps: list[torch.Tensor] = []
         step_logits_hist: list[torch.Tensor] = []
         trajectory: list[torch.Tensor] = []
+        native_states: list[torch.Tensor] = []
         min_match_hist = torch.full((bsz,), 20.0, device=dev, dtype=torch.float32)
         stalled_match = torch.zeros(bsz, device=dev, dtype=torch.float32)
         queried = [False] * bsz
@@ -208,6 +209,10 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                     ent = overrides.get((bi, st))
                     if ent is None:
                         replacement.append(cur[bi])
+                    elif torch.is_tensor(ent):
+                        if ent.shape != cur[bi].shape:
+                            raise ValueError("native-state override shape mismatch")
+                        replacement.append(ent.to(device=dev, dtype=cur.dtype))
                     elif ent not in ENT_TO_IDX:
                         raise ValueError(f"unknown injected entity: {ent}")
                     else:
@@ -216,7 +221,8 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
                                            if self.arch == "categorical" else self.emb(idx))
                 cur = torch.stack(replacement)
             if collect_trajectory:
-                trajectory.append(cur.argmax(-1).detach().clone())
+                trajectory.append(self._to_logits(cur).argmax(-1).detach().clone())
+                native_states.append(cur.detach().clone())
 
             nxt, max_match, lg = self._step(cur, edge_k_cur, edge_v_cur, edge_m_cur)
             step_logits_hist.append(lg)
@@ -315,6 +321,7 @@ class AvendiY7Executor(AvendiY6HaltingExecutor):
             "queried": queried,
             "step_logits": step_logits_hist,
             "trajectory": trajectory,
+            "native_states": native_states,
             "final_op": final_op,
         }
 
@@ -520,6 +527,56 @@ def reader_loss_y7(model, batch, *, demo: bool = False, sham: bool = False) -> t
     if link_losses:
         loss = loss + 0.5 * torch.stack(link_losses).mean()
     return loss
+
+
+
+def _visible_graph(item):
+    """Training-only oracle for the actual public memory/live union."""
+    memory = {}
+    for name in ("t1_rows", "t2_rows"):
+        memory.update(dict(item.get(name, ())))
+    for key in item.get("forget_keys", ()):
+        memory.pop(key, None)
+    memory.update(dict(item.get("edit_rows", ())))
+    memory.update(dict(item.get("live_rows", ())))
+    return list(memory.items())
+
+
+def transition_loss_y7(model, batch):
+    """Learn reachable transitions without a random halt head blocking gradients.
+
+    Both exposure arms use this identical objective. The target is an observed
+    edge, never a hidden bridge. A free-running endpoint loss measures
+    composition separately from teacher-forced one-step supervision.
+    """
+    from experiments.avendi_y7.tasks import walk_functional_graph
+    dev = next(model.parameters()).device
+    graphs, queries, depths, targets = [], [], [], []
+    one_rows, one_queries, one_targets = [], [], []
+    for item in batch:
+        rows = _visible_graph(item)
+        path = walk_functional_graph(rows, item["query"])["path"]
+        if len(path) < 2:
+            continue
+        graphs.append(rows)
+        queries.append(path[0])
+        depths.append(len(path) - 1)
+        targets.append(ENT_TO_IDX[path[-1]])
+        for src, dst in zip(path, path[1:]):
+            one_rows.append(rows)
+            one_queries.append(src)
+            one_targets.append(ENT_TO_IDX[dst])
+    if not graphs:
+        # Keep the optimizer contract even for an all-unanswerable batch.
+        return model.q_proj.weight.sum() * 0.0
+    blank = model.memory.blank_state(len(graphs), dev)
+    end = model.forward_rollout(graphs, queries, blank, [0.0]*len(graphs), [False]*len(graphs),
+                               max_steps=max(depths), depth_hint=depths, halt_mode="never",
+                               collect_trajectory=False)["final_logits"]
+    one = model.forward_rollout(one_rows, one_queries, model.memory.blank_state(len(one_rows), dev),
+                               [0.0]*len(one_rows), [False]*len(one_rows), max_steps=1,
+                               halt_mode="never", collect_trajectory=False)["final_logits"]
+    return F.cross_entropy(end, torch.tensor(targets, device=dev)) + F.cross_entropy(one, torch.tensor(one_targets, device=dev))
 
 
 def executor_loss_y7(model, batch, *, sham: bool = False, halt_mode: str | None = None, freeze_transitions: bool = False) -> torch.Tensor:

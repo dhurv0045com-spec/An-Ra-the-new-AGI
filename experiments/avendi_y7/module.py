@@ -230,17 +230,19 @@ def run_job(job, ctx):
         arch = "categorical"
         model = y7_models.AvendiY7Executor(arch=arch, width=32 if canary else 128, seed=seed, halt_mode=halt_mode).to(device)
         if arm == "y6_aliased":
-            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train", schedule_mode="diagonal")
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 72), "train", schedule_mode="diagonal")
         else:
-            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
+            train_eps = y7_tasks.build_executor_episodes(seed, n(canary, 72), "train")
         batches = _batches(len(train_eps), updates, seed + 1, size=16)
-        tr = ctx.train(model, train_eps, batches, lambda m, b: y7_models.executor_loss_y7(m, b, halt_mode=halt_mode), lr=1e-3)
+        tr = ctx.train(model, train_eps, batches, y7_models.transition_loss_y7, lr=1e-3)
         ev_sp = "dev" if split == "dev" else "confirm"
-        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 8), ev_sp)
-        depth_hint = arm == "depth_control"
-        prim = y7_eval.evaluate_executor(model, eval_eps, variant="normal", max_steps=12, depth_hint=depth_hint, device=device, batch_size=16)
-        trans = y7_eval.evaluate_executor(model, y7_tasks.build_executor_episodes(seed, n(canary, 8), "transfer"), variant="normal", max_steps=12, device=device, batch_size=16)
-        return {"status": "COMPLETE", "training": tr, "primary": prim, "transfer_eval": trans, "qualified": prim["family_rate"] >= 0.90}
+        eval_eps = y7_tasks.build_executor_episodes(seed, n(canary, 320), ev_sp, complete_only=True)
+        prim = y7_eval.evaluate_executor(model, eval_eps, max_steps=12, depth_hint=True, transition_only=True, device=device)
+        trans = y7_eval.evaluate_executor(model, y7_tasks.build_executor_episodes(seed, n(canary, 320), "transfer", complete_only=True), max_steps=12, depth_hint=True, transition_only=True, device=device)
+        stress = y7_eval.evaluate_executor(model, y7_tasks.build_executor_episodes(seed, n(canary, 128), ev_sp, depths=(9,12), complete_only=True), max_steps=12, depth_hint=True, transition_only=True, device=device)
+        return {"status": "COMPLETE", "training": tr, "primary": prim, "transfer_eval": trans, "stress_eval": stress,
+                "exposure": y7_tasks.actual_exposure(train_eps, batches),
+                "qualified": y7_eval.depth_gate(prim, y7_tasks.HELD_OUT_DEPTHS)}
 
     # X2
     if stage == "X2":

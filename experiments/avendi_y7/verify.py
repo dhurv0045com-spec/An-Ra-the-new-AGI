@@ -44,7 +44,9 @@ def rescore_y7_evidence(root, strict=False):
                               and r["expected_query"] == r["predicted_query"])
                     claimed = r.get("graph_ok")
                 elif {"expected_op","predicted_op","expected_answer","predicted_answer","queried"} <= set(r):
-                    if r["expected_op"] == "QUERY":
+                    if r.get("transition_only"):
+                        ok = r["expected_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"]
+                    elif r["expected_op"] == "QUERY":
                         ok = r["queried"] and r["expected_answer"] == r["predicted_answer"]
                     elif r["expected_op"] == "ANSWER":
                         ok = r["predicted_op"] == "ANSWER" and r["expected_answer"] == r["predicted_answer"] and not r["queried"]

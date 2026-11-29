@@ -120,7 +120,7 @@ def registry() -> dict[str, dict[str, Any]]:
         rows.append(_row(jid=f"Y7-0-donor-s{seed}", stage="Y7-0", arm="donor", seed=seed, depends=[], updates=0, role="diagnostic", profile_group="Y7-0", objective="custody", split_counts={"dev": 1, "confirm": 0, "transfer": 0}, evaluation_only=True))
 
         # --- X1: transition learning and matched exposure arms ---
-        x1_counts = {"train": 288, "dev": 320, "confirm": 320, "transfer": 128}
+        x1_counts = {"train": 576, "dev": 2560, "confirm": 2560, "transfer": 2560, "stress": 1024}
         rows.append(_row(jid=f"X1-archived_y6-s{seed}", stage="X1", arm="archived_y6", seed=seed, depends=[], updates=0, role="evaluation", profile_group="X1-archived", objective="frozen_replay", split_counts={"dev": 64, "confirm": 64, "transfer": 64}, evaluation_only=True, allowed_exclusions=["missing_y6_archive"]))
         rows.append(_row(jid=f"X1-frozen_y4-s{seed}", stage="X1", arm="frozen_y4", seed=seed, depends=[], updates=0, role="evaluation", profile_group="X1-frozen", objective="frozen_y4", split_counts={"dev": 64, "confirm": 64, "transfer": 64}, evaluation_only=True, allowed_exclusions=["missing_y4_archive"]))
         rows.append(_row(jid=f"X1-y6_aliased-s{seed}", stage="X1", arm="y6_aliased", seed=seed, depends=[], updates=768, role="primary", profile_group="X1", objective="y6_aliased", split_counts=x1_counts))
