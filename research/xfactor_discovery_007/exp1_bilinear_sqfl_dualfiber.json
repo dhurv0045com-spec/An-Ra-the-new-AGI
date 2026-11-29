@@ -1,0 +1,518 @@
+{
+  "experiment": "exp1_bilinear_sqfl_dualfiber",
+  "question": "Q7.1: Break Cycle 6 exact 0.7813 parallel-trajectory single-start SGD ceiling on un-witnessed L=2 operators (>=0.95 bar, <0.90 falsification)",
+  "falsificationThresholdL10": 0.9,
+  "targetThresholdL10": 0.95,
+  "partA1_exact_cycle6_benchmark_10seeds": {
+    "Cycle6_ParallelTraj_SingleStart": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9941
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9929
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9945
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9922
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9934
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9938
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9926
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9926
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9924
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9948
+        }
+      ]
+    },
+    "Cycle6_ParallelTraj_MultiStart3": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9941
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9939
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.993
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9936
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9937
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9932
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9946
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9939
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9924
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9948
+        }
+      ]
+    },
+    "Cycle7_PerStepBlend_SingleStart": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.996
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9952
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.996
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.995
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9949
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9949
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9947
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9956
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9947
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9954
+        }
+      ]
+    },
+    "Cycle7_Hybrid_QI_ParallelTraj_Clean": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9891
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9886
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9821
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9843
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9894
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9893
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9893
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9895
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.989
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9894
+        }
+      ]
+    },
+    "Cycle7_Hybrid_QI_ParallelTraj_Noisy005": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9899
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9938
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9898
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9888
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9935
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9915
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9924
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9914
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9933
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9935
+        }
+      ]
+    }
+  },
+  "partA2_CE22_disconnected_bipartite_5seeds": {
+    "meanUnresolvedByQuotientGraph": 2,
+    "summary": {
+      "meanL2": 0.3875,
+      "meanL3": 0.2958,
+      "meanL10": 0.1781,
+      "perfectL10Seeds": "0/5",
+      "distinct4SlotSeeds": "5/5",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.4453,
+          "L3": 0.3464,
+          "L10": 0.1458,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9846
+        },
+        {
+          "seed": 1,
+          "L2": 0.3438,
+          "L3": 0.2656,
+          "L10": 0.2083,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9851
+        },
+        {
+          "seed": 2,
+          "L2": 0.4063,
+          "L3": 0.3021,
+          "L10": 0.1901,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9021
+        },
+        {
+          "seed": 3,
+          "L2": 0.4063,
+          "L3": 0.3151,
+          "L10": 0.1536,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9822
+        },
+        {
+          "seed": 4,
+          "L2": 0.3359,
+          "L3": 0.25,
+          "L10": 0.1927,
+          "distinctSlots": 4,
+          "simplexWeight": 0.9838
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "reproduced_cycle6_single_start_gap": false,
+    "per_step_blend_single_start_cleared": true,
+    "hybrid_qi_parallel_clean_cleared": true,
+    "hybrid_qi_parallel_noisy005_cleared": true,
+    "ce22_disconnected_boundary_confirmed": true
+  }
+}

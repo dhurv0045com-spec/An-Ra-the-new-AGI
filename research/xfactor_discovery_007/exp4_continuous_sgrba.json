@@ -1,0 +1,49 @@
+{
+  "experiment": "exp4_continuous_sgrba",
+  "question": "Q7.4: Continuous Spectral-Gram RBA zero-shot cross-modal alignment error <0.05 on rigid continuous systems + CE-24 continuum limit",
+  "falsificationThresholdErr": 0.05,
+  "scenarios": {
+    "rigid_affine_O4_0anchor_clean": {
+      "naiveTransferL10Err": 1.030986,
+      "sgrbaTransferL10Err": 0,
+      "sgrbaUpToGlobalSignErr": 0,
+      "opPermutationExactAcc": 1
+    },
+    "rigid_affine_O4_0anchor_noise002": {
+      "naiveTransferL10Err": 1.031833,
+      "sgrbaTransferL10Err": 0.037903,
+      "sgrbaUpToGlobalSignErr": 0.037903,
+      "opPermutationExactAcc": 1
+    },
+    "homogeneous_rigid_O4_0anchor": {
+      "naiveTransferL10Err": 0.360813,
+      "sgrbaTransferL10Err": 0,
+      "sgrbaUpToGlobalSignErr": 0,
+      "opPermutationExactAcc": 1
+    },
+    "homogeneous_rigid_O4_1anchor": {
+      "naiveTransferL10Err": 0.331505,
+      "sgrbaTransferL10Err": 0,
+      "sgrbaUpToGlobalSignErr": 0,
+      "opPermutationExactAcc": 1
+    },
+    "ce24_commutative_SO2xSO2_0anchor": {
+      "naiveTransferL10Err": 1.509115,
+      "sgrbaTransferL10Err": 0,
+      "sgrbaUpToGlobalSignErr": 0,
+      "opPermutationExactAcc": 1
+    },
+    "ce24_commutative_SO2xSO2_2anchors": {
+      "naiveTransferL10Err": 1.642646,
+      "sgrbaTransferL10Err": 0.695743,
+      "sgrbaUpToGlobalSignErr": 0.538126,
+      "opPermutationExactAcc": 0.4
+    }
+  },
+  "verdict": {
+    "q7_4_rigid_clean_cleared": true,
+    "q7_4_rigid_noisy_cleared": true,
+    "homog_up_to_sign_exact_and_1anchor_exact": true,
+    "ce24_continuum_barrier_confirmed": false
+  }
+}

@@ -355,4 +355,72 @@ def test_cycle6_delta_plus_cse_metacog_and_curator() -> None:
     assert res["fault_detected"] is True and res["localized_step"] == 11 and res["queries_used"] <= 5
 
 
+def test_cycle7_arct_quotient_and_sgrba() -> None:
+    import math
+    from anra_brain import CausalTransformerV2
+    from anra.core.hexcore_state import ARCTStateBlock
+    from training.hexcore_curator import algebraic_quotient_deconvolve, continuous_sgrba_align
+
+    # 1. Theorem 21 ARCTStateBlock orthogonal stream separation: S_lang untouched, S_state non-bypassed
+    arct = ARCTStateBlock(n_embd=32, num_heads=2, head_dim=4, num_ops=4)
+    assert arct.lang_dim == 24 and arct.state_dim == 8
+    x = torch.randn(2, 6, 32)
+    y = arct(x)
+    assert y.shape == x.shape
+    torch.testing.assert_close(y[..., :24], x[..., :24], atol=1e-6, rtol=1e-6)
+    pgc = arct.canonicalize_pgc()
+    assert pgc["variant"] == "arct" and pgc["min_entry"] >= -1e-6 and pgc["max_col_l1_norm"] <= 1.001
+
+    # CausalTransformerV2 opt-in hexcore_variant='arct' wiring & cache smoke test
+    model = CausalTransformerV2(
+        vocab_size=64,
+        n_embd=32,
+        n_head=4,
+        n_layer=2,
+        block_size=16,
+        use_hexcore=True,
+        hexcore_layers=(0,),
+        hexcore_state_dim=8,
+        hexcore_num_ops=4,
+        hexcore_num_heads=2,
+        hexcore_variant="arct",
+    )
+    assert isinstance(model.hexcore_blocks["0"], ARCTStateBlock)
+    idx = torch.randint(0, 64, (2, 5))
+    logits, _ = model(idx)
+    assert logits.shape == (2, 5, 64)
+    assert torch.isfinite(logits).all()
+
+    # 2. Theorem 22 algebraic_quotient_deconvolve recovers un-witnessed non-invertible merge op
+    M0 = [[0, 0, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
+    M1 = [[1, 1, 0, 0], [0, 0, 0, 0], [0, 0, 1, 1], [0, 0, 0, 0]]  # un-witnessed 2-to-1 merge
+    P_10 = [[sum(M0[i][k] * M1[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    dq = algebraic_quotient_deconvolve({0: M0}, {(1, 0): P_10}, num_ops=2, steps=80)
+    assert dq["unresolved_ops"] == []
+    err = sum((dq["resolved_ops"][1][i][j] - M1[i][j]) ** 2 for i in range(4) for j in range(4))
+    assert err < 1e-4
+
+    # 3. Theorem 24 continuous_sgrba_align recovers unknown O(2) basis + op permutation with 0 anchors
+    c, s = math.cos(0.7), math.sin(0.7)
+    Q = [[c, -s], [s, c]]
+    Qt = [[c, s], [-s, c]]
+    A0 = ([[0.54, -0.72], [0.72, 0.54]], [0.3, -0.2])
+    A1 = ([[0.85, 0.0], [0.0, -0.85]], [-0.15, 0.4])
+
+    def _conj(op):
+        A, b = op
+        QA = [[sum(Q[i][k] * A[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+        QAQt = [[sum(QA[i][k] * Qt[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+        Qb = [sum(Q[i][k] * b[k] for k in range(2)) for i in range(2)]
+        return (QAQt, Qb)
+
+    B_perm = [_conj(A1), _conj(A0)]  # swapped operator labels!
+    res_sg = continuous_sgrba_align([A0, A1], B_perm)
+    assert res_sg["aligned"] is True
+    assert res_sg["pi"] == [1, 0]
+    q_err = sum((res_sg["Q"][i][j] - Q[i][j]) ** 2 for i in range(2) for j in range(2))
+    assert q_err < 1e-4
+
+
+
 

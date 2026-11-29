@@ -1031,4 +1031,147 @@ def classify_metacognitive_action(
     return "CONTINUE"
 
 
+class ARCTStateBlock(nn.Module):
+    """Cycle 7 Theorem 21 LM-Safe Orthogonal Stream Separation AR-CT Block.
+
+    Partitions the residual stream R^{n_embd} into two orthogonal subspaces:
+      - S_lang (first `n_embd - state_dim` channels): untouched identity pass-through
+        for standard causal language modeling (EXACT zero LM perplexity perturbation
+        on S_lang at initialization).
+      - S_state (last `state_dim` channels): NON-BYPASSED Attention-Routed Compositional
+        Transport (no additive `x_state` skip shortcut -> eliminates Theorem 15
+        rho^{2(L-1)} gradient starvation, restoring grad_state_share = 1.0).
+
+    Reads operator routing and persistence-biased reset gate strictly from S_lang,
+    transports state over a Delta_+ nonnegative simplex operator bank + identity skip slot,
+    and writes the transported state cleanly into S_state.
+    """
+
+    def __init__(
+        self,
+        n_embd: int,
+        num_heads: int = 4,
+        head_dim: int = 8,
+        num_ops: int = 8,
+        reset_bias_init: float = -2.2,
+        skip_route_bias: float = 0.6,
+        logit_bound: float = 2.5,
+    ) -> None:
+        super().__init__()
+        self.n_embd = int(n_embd)
+        self.num_heads = max(1, int(num_heads))
+        self.head_dim = max(2, int(head_dim))
+        self.state_dim = self.num_heads * self.head_dim
+        if self.state_dim >= self.n_embd:
+            # Clamp state stream to at most half of n_embd so S_lang always has >= half capacity
+            self.head_dim = max(2, (self.n_embd // 2) // self.num_heads)
+            self.state_dim = self.num_heads * self.head_dim
+        self.lang_dim = self.n_embd - self.state_dim
+        self.num_ops = max(1, int(num_ops))
+        self.logit_bound = float(logit_bound)
+
+        # Operator bank on nonnegative simplex cone Delta_+ (Theorem 16)
+        eye = torch.eye(self.head_dim).view(1, 1, self.head_dim, self.head_dim)
+        init_ops = 0.65 * eye + 0.08 * torch.rand(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.ops = nn.Parameter(DualFiberStateBlock._project_col_delta_plus(init_ops))
+
+        # Routing (num_ops + 1 skip/identity slot), persistence-biased reset gate, and state writer
+        # All read STRICTLY from S_lang (causal attention output on the language stream)
+        self.router = nn.Linear(self.lang_dim, self.num_ops + 1, bias=True)
+        nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
+        nn.init.zeros_(self.router.bias)
+        self.router.bias.data[-1] = float(skip_route_bias)
+
+        self.reset_gate = nn.Linear(self.lang_dim, 1, bias=True)
+        nn.init.normal_(self.reset_gate.weight, mean=0.0, std=0.02)
+        nn.init.constant_(self.reset_gate.bias, float(reset_bias_init))
+
+        self.state_init = nn.Linear(self.lang_dim, self.state_dim, bias=True)
+        nn.init.normal_(self.state_init.weight, mean=0.0, std=0.02)
+        nn.init.zeros_(self.state_init.bias)
+
+        self._cache_enabled: bool = False
+        self._state_cache: torch.Tensor | None = None
+
+    def enable_cache(self) -> None:
+        self._cache_enabled = True
+        self._state_cache = None
+
+    def disable_cache(self) -> None:
+        self._cache_enabled = False
+        self._state_cache = None
+
+    def reset_cache(self) -> None:
+        self._state_cache = None
+
+    @torch.no_grad()
+    def retract_ops_(self) -> None:
+        self.ops.data.copy_(DualFiberStateBlock._project_col_delta_plus(self.ops.data))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Orthogonal-stream AR-CT forward: x_lang untouched, x_state non-bypassed."""
+        bsz, seq_len, _ = x.shape
+        H, dh = self.num_heads, self.head_dim
+        device, dtype = x.device, x.dtype
+
+        x_lang = x[..., : self.lang_dim]
+
+        if (
+            self._cache_enabled
+            and self._state_cache is not None
+            and self._state_cache.size(0) == bsz
+            and seq_len == 1
+        ):
+            h = self._state_cache.to(device=device, dtype=dtype)
+        else:
+            h = torch.full((bsz, H, dh), 1.0 / dh, device=device, dtype=dtype)
+
+        raw_r = self.router(x_lang)
+        if self.logit_bound > 0:
+            raw_r = self.logit_bound * torch.tanh(raw_r / self.logit_bound)
+        r_probs = F.softmax(raw_r, dim=-1)  # [B, T, K + 1]
+        g_reset = torch.sigmoid(self.reset_gate(x_lang)).view(bsz, seq_len, 1, 1)
+        u_init = F.softmax(self.state_init(x_lang).view(bsz, seq_len, H, dh), dim=-1)
+
+        ops_bank = self.ops  # [K, H, dh, dh]
+        out_states: list[torch.Tensor] = []
+        for t in range(seq_len):
+            gt = g_reset[:, t]
+            h_in = (1.0 - gt) * h + gt * u_init[:, t]
+            w_ops = r_probs[:, t, : self.num_ops]  # [B, K]
+            w_skip = r_probs[:, t, self.num_ops :].view(bsz, 1, 1)  # [B, 1, 1]
+            m_t = torch.einsum("bk,khij->bhij", w_ops, ops_bank)
+            h_trans = torch.einsum("bhij,bhj->bhi", m_t, h_in)
+            h = h_trans + w_skip * h_in
+            out_states.append(h.reshape(bsz, self.state_dim))
+
+        if self._cache_enabled:
+            self._state_cache = h.detach()
+
+        y_state = torch.stack(out_states, dim=1)
+        # Theorem 21: orthogonal concatenation [x_lang, y_state] — ZERO bypass on S_state,
+        # EXACT identity pass-through on S_lang!
+        return torch.cat([x_lang, y_state], dim=-1)
+
+    def aux_loss(self) -> torch.Tensor:
+        """Delta_+ column-sum contraction & nonnegativity penalty."""
+        col_sum = self.ops.sum(dim=-2)
+        loss_cap = (torch.clamp(col_sum - 1.0, min=0.0) ** 2).mean()
+        loss_neg = (torch.clamp(-self.ops, min=0.0) ** 2).mean()
+        return loss_cap + loss_neg
+
+    @torch.no_grad()
+    def canonicalize_pgc(self) -> dict[str, Any]:
+        self.retract_ops_()
+        return {
+            "variant": "arct",
+            "lang_dim": self.lang_dim,
+            "state_dim": self.state_dim,
+            "num_ops": self.num_ops,
+            "max_col_l1_norm": round(float(self.ops.abs().sum(dim=-2).max().item()), 6),
+            "min_entry": round(float(self.ops.min().item()), 6),
+        }
+
+
+
 

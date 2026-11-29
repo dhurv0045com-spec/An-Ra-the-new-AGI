@@ -707,3 +707,276 @@ def localize_fault_bisection(
     }
 
 
+# ==============================================================================
+# Cycle 7 Extensions: Algebraic Quotient Deconvolution & Continuous SG-RBA
+# ==============================================================================
+
+def _project_col_delta_plus_py(M: list[list[float]]) -> list[list[float]]:
+    n = len(M)
+    m = len(M[0]) if n else 0
+    out = [[max(0.0, float(M[i][j])) for j in range(m)] for i in range(n)]
+    for j in range(m):
+        col = [out[i][j] for i in range(n)]
+        if sum(col) <= 1.0:
+            continue
+        u = sorted(col, reverse=True)
+        cssv = 0.0
+        rho = 0
+        for i, val in enumerate(u):
+            cssv += val
+            if val - (cssv - 1.0) / (i + 1) > 0.0:
+                rho = i
+        theta = (sum(u[: rho + 1]) - 1.0) / (rho + 1)
+        for i in range(n):
+            out[i][j] = max(0.0, col[i] - theta)
+    return out
+
+
+def algebraic_quotient_deconvolve(
+    observed_l1: dict[int, Sequence[Sequence[float]]],
+    observed_l2: dict[tuple[int, int], Sequence[Sequence[float]]],
+    num_ops: int,
+    *,
+    steps: int = 120,
+) -> dict[str, Any]:
+    """Theorem 22 convex algebraic quotient deconvolution for un-witnessed L=2 operators on Delta_+.
+
+    Given witnessed single-step transition matrices `observed_l1[k]` and observed L=2 pair
+    compositions `observed_l2[(a, b)]` (applying `a` first then `b`, i.e., M_b @ M_a), resolves
+    every un-witnessed operator connected to the witnessed set by solving the strictly convex
+    projected quadratic least-squares problem over Delta_+.
+
+    Transparently reports `unresolved_ops` for any disconnected component (CE-22 gauge barrier).
+    """
+    if not observed_l1:
+        return {"resolved_ops": {}, "unresolved_ops": list(range(num_ops))}
+    first_mat = next(iter(observed_l1.values()))
+    n = len(first_mat)
+
+    def _mm(A: list[list[float]], B: list[list[float]]) -> list[list[float]]:
+        return [[sum(A[i][p] * B[p][j] for p in range(n)) for j in range(n)] for i in range(n)]
+
+    def _mt(A: list[list[float]]) -> list[list[float]]:
+        return [[A[r][c] for r in range(n)] for c in range(n)]
+
+    resolved: dict[int, list[list[float]]] = {
+        int(k): _project_col_delta_plus_py([[float(v) for v in row] for row in mat])
+        for k, mat in observed_l1.items()
+    }
+    l2_proj: dict[tuple[int, int], list[list[float]]] = {
+        (int(a), int(b)): _project_col_delta_plus_py([[float(v) for v in row] for row in mat])
+        for (a, b), mat in observed_l2.items()
+    }
+
+    for _ in range(num_ops):
+        progressed = False
+        for u in range(num_ops):
+            if u in resolved:
+                continue
+            left_c = [(resolved[k], l2_proj[(u, k)]) for k in resolved if (u, k) in l2_proj]
+            right_c = [(resolved[k], l2_proj[(k, u)]) for k in resolved if (k, u) in l2_proj]
+            if not left_c and not right_c:
+                continue
+            Mu = [[(1.0 / n if i == j else 0.0) for j in range(n)] for i in range(n)]
+            lr = 0.28 / (len(left_c) + len(right_c))
+            for _step in range(steps):
+                G = [[0.0] * n for _ in range(n)]
+                for Mk, P in left_c:
+                    prod = _mm(Mk, Mu)
+                    R = [[prod[i][j] - P[i][j] for j in range(n)] for i in range(n)]
+                    g = _mm(_mt(Mk), R)
+                    for i in range(n):
+                        for j in range(n):
+                            G[i][j] += g[i][j]
+                for Mk, P in right_c:
+                    prod = _mm(Mu, Mk)
+                    R = [[prod[i][j] - P[i][j] for j in range(n)] for i in range(n)]
+                    g = _mm(R, _mt(Mk))
+                    for i in range(n):
+                        for j in range(n):
+                            G[i][j] += g[i][j]
+                Mu = _project_col_delta_plus_py(
+                    [[Mu[i][j] - lr * G[i][j] for j in range(n)] for i in range(n)]
+                )
+            resolved[u] = Mu
+            progressed = True
+        if not progressed:
+            break
+
+    unresolved = [u for u in range(num_ops) if u not in resolved]
+    return {"resolved_ops": resolved, "unresolved_ops": unresolved}
+
+
+def continuous_sgrba_align(
+    ops_a: Sequence[tuple[Sequence[Sequence[float]], Sequence[float]]],
+    ops_b: Sequence[tuple[Sequence[Sequence[float]], Sequence[float]]],
+    *,
+    anchors: Sequence[tuple[Sequence[float], Sequence[float]]] = (),
+) -> dict[str, Any]:
+    """Theorem 24 Continuous Spectral-Gram Relational Bisimulation Alignment (SG-RBA).
+
+    Recovers BOTH the unknown operator permutation `pi` and the unknown orthogonal basis
+    transformation `Q in O(d)` conjugating `(A_k, b_k)` in Modality A to `(B_{pi(k)}, d_{pi(k)})`
+    in Modality B up to the exact orthogonal centralizer C_{O(d)}(G):
+        B_{pi(k)} ~= Q A_k Q^T,   d_{pi(k)} ~= Q b_k.
+
+    Uses zero external dependencies (pure-Python Jacobi symmetric eigensolver + 2^d sign-flip
+    Frobenius search + Krylov-orbit Orthogonal Procrustes when continuous anchors are supplied).
+    """
+    import itertools
+    import math
+
+    k_ops = len(ops_a)
+    if k_ops == 0 or k_ops != len(ops_b):
+        return {"aligned": False, "pi": [], "Q": [], "op_conjugacy_loss": float("inf")}
+    d = len(ops_a[0][0])
+
+    A_list = [([[float(v) for v in row] for row in A], [float(v) for v in b]) for A, b in ops_a]
+    B_list = [([[float(v) for v in row] for row in A], [float(v) for v in b]) for A, b in ops_b]
+    anc_list = [([float(v) for v in x], [float(v) for v in y]) for x, y in anchors]
+
+    def _mm(X: list[list[float]], Y: list[list[float]]) -> list[list[float]]:
+        return [[sum(X[i][p] * Y[p][j] for p in range(d)) for j in range(d)] for i in range(d)]
+
+    def _mv(X: list[list[float]], v: list[float]) -> list[float]:
+        return [sum(X[i][j] * v[j] for j in range(d)) for i in range(d)]
+
+    def _mt(X: list[list[float]]) -> list[list[float]]:
+        return [[X[r][c] for r in range(d)] for c in range(d)]
+
+    def _tr(X: list[list[float]]) -> float:
+        return sum(X[i][i] for i in range(d))
+
+    def _frob_sq(X: list[list[float]], Y: list[list[float]]) -> float:
+        return sum((X[i][j] - Y[i][j]) ** 2 for i in range(d) for j in range(d))
+
+    def _fp(op: tuple[list[list[float]], list[float]]) -> list[float]:
+        A, b = op
+        A2 = _mm(A, A)
+        A3 = _mm(A2, A)
+        AtA = _mm(_mt(A), A)
+        Ab = _mv(A, b)
+        return [_tr(A), _tr(A2), _tr(A3), _tr(AtA), sum(v * v for v in b), sum(b[i] * Ab[i] for i in range(d))]
+
+    def _equiv_sym(ops: list[tuple[list[list[float]], list[float]]]) -> list[list[float]]:
+        wts = [1.0, 0.73, 0.41, 0.29, 0.53, 0.37]
+        H = [[0.0] * d for _ in range(d)]
+        for k, (A, b) in enumerate(ops):
+            At = _mt(A)
+            AtA = _mm(At, A)
+            w0, w1, w2 = wts[k % len(wts)], 0.61 * wts[(k + 1) % len(wts)], 1.13 * wts[(k + 2) % len(wts)]
+            for i in range(d):
+                for j in range(d):
+                    H[i][j] += w0 * 0.5 * (A[i][j] + At[i][j]) + w1 * AtA[i][j] + w2 * b[i] * b[j]
+        if len(ops) >= 2:
+            P01 = _mm(ops[0][0], ops[1][0])
+            P10 = _mm(ops[1][0], ops[0][0])
+            comm = [[P01[i][j] - P10[i][j] for j in range(d)] for i in range(d)]
+            cTc = _mm(_mt(comm), comm)
+            for i in range(d):
+                for j in range(d):
+                    H[i][j] += 0.89 * 0.5 * (P01[i][j] + P01[j][i]) + 0.47 * cTc[i][j]
+        return H
+
+    def _jacobi_eig(S: list[list[float]]) -> list[list[float]]:
+        M = [row[:] for row in S]
+        V = [[1.0 if i == j else 0.0 for j in range(d)] for i in range(d)]
+        for _ in range(120):
+            p, q, mx = 0, 1 if d > 1 else 0, 0.0
+            for i in range(d):
+                for j in range(i + 1, d):
+                    if abs(M[i][j]) > mx:
+                        mx, p, q = abs(M[i][j]), i, j
+            if mx < 1e-12:
+                break
+            theta = 0.5 * math.atan2(2.0 * M[p][q], M[q][q] - M[p][p])
+            c, s = math.cos(theta), math.sin(theta)
+            for i in range(d):
+                if i == p or i == q:
+                    continue
+                mip, miq = M[i][p], M[i][q]
+                M[i][p] = M[p][i] = c * mip - s * miq
+                M[i][q] = M[q][i] = s * mip + c * miq
+            mpp, mqq, mpq = M[p][p], M[q][q], M[p][q]
+            M[p][p] = c * c * mpp - 2.0 * s * c * mpq + s * s * mqq
+            M[q][q] = s * s * mpp + 2.0 * s * c * mpq + c * c * mqq
+            M[p][q] = M[q][p] = 0.0
+            for i in range(d):
+                vip, viq = V[i][p], V[i][q]
+                V[i][p] = c * vip - s * viq
+                V[i][q] = s * vip + c * viq
+        order = sorted(range(d), key=lambda i: M[i][i], reverse=True)
+        return [[V[r][c] for c in order] for r in range(d)]
+
+    def _polar_ortho(M: list[list[float]], iters: int = 16) -> list[list[float]]:
+        nrm = math.sqrt(sum(v * v for row in M for v in row)) or 1.0
+        X = [[v / nrm for v in row] for row in M]
+        for _ in range(iters):
+            X3 = _mm(X, _mm(_mt(X), X))
+            X = [[1.5 * X[i][j] - 0.5 * X3[i][j] for j in range(d)] for i in range(d)]
+        return X
+
+    fp_a = [_fp(op) for op in A_list]
+    fp_b = [_fp(op) for op in B_list]
+    perms = sorted(
+        itertools.permutations(range(k_ops)),
+        key=lambda p: sum((fp_a[k][f] - fp_b[p[k]][f]) ** 2 for k in range(k_ops) for f in range(len(fp_a[k]))),
+    )
+
+    best_total = float("inf")
+    best_op = float("inf")
+    best_pi: list[int] = list(perms[0])
+    best_Q = [[1.0 if i == j else 0.0 for j in range(d)] for i in range(d)]
+
+    def _score(p: tuple[int, ...], Q: list[list[float]]) -> tuple[float, float]:
+        Qt = _mt(Q)
+        op_loss = 0.0
+        for k in range(k_ops):
+            Ak, bk = A_list[k]
+            Bk, dk = B_list[p[k]]
+            op_loss += _frob_sq(_mm(_mm(Q, Ak), Qt), Bk)
+            qb = _mv(Q, bk)
+            op_loss += sum((qb[i] - dk[i]) ** 2 for i in range(d))
+        anc_loss = sum(sum((_mv(Q, x)[i] - y[i]) ** 2 for i in range(d)) for x, y in anc_list)
+        return op_loss + 5.0 * anc_loss, op_loss
+
+    u_a = _jacobi_eig(_equiv_sym(A_list))
+    u_a_t = _mt(u_a)
+
+    for p in perms[: min(6, len(perms))]:
+        ord_b = [B_list[idx] for idx in p]
+        u_b = _jacobi_eig(_equiv_sym(ord_b))
+        for mask in range(1 << d):
+            ub_d = [[(-u_b[r][c] if ((mask >> c) & 1) else u_b[r][c]) for c in range(d)] for r in range(d)]
+            Q = _mm(ub_d, u_a_t)
+            tot, opl = _score(p, Q)
+            if tot < best_total:
+                best_total, best_op, best_pi, best_Q = tot, opl, list(p), Q
+
+        if anc_list:
+            pairs = list(anc_list)
+            for x, y in anc_list:
+                for k in range(k_ops):
+                    x1 = [_mv(A_list[k][0], x)[i] + A_list[k][1][i] for i in range(d)]
+                    y1 = [_mv(ord_b[k][0], y)[i] + ord_b[k][1][i] for i in range(d)]
+                    pairs.append((x1, y1))
+                    for j in range(k_ops):
+                        x2 = [_mv(A_list[j][0], x1)[i] + A_list[j][1][i] for i in range(d)]
+                        y2 = [_mv(ord_b[j][0], y1)[i] + ord_b[j][1][i] for i in range(d)]
+                        pairs.append((x2, y2))
+            M = [[sum(y[i] * x[j] for x, y in pairs) for j in range(d)] for i in range(d)]
+            Q_proc = _polar_ortho(M)
+            tot, opl = _score(p, Q_proc)
+            if tot < best_total:
+                best_total, best_op, best_pi, best_Q = tot, opl, list(p), Q_proc
+
+    return {
+        "aligned": best_op < 1e-1,
+        "pi": best_pi,
+        "Q": best_Q,
+        "op_conjugacy_loss": round(best_op, 6),
+        "total_loss": round(best_total, 6),
+    }
+
+
+

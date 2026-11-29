@@ -1,0 +1,79 @@
+{
+  "experiment": "exp2_koopman_lifted_sqfl",
+  "question": "Q7.2: Reduce nonlinear SQFL error >100x via Koopman lifting while beating plain MLP at L=10 (and verify CE-23 chaos limit)",
+  "partA_quadratic_z2": {
+    "Linear_SQFL": {
+      "testL1": 0.080043,
+      "testL3": 0.075777
+    },
+    "Direct_MLP": {
+      "testL1": 0.000749,
+      "testL3": 0.001607
+    },
+    "KL_SQFL": {
+      "testL1": 0.000352,
+      "testL3": 0.010897
+    }
+  },
+  "partA_power_semigroup_L10": {
+    "Linear_SQFL": {
+      "testL1": 0.000151,
+      "testL10": 0.01425
+    },
+    "Direct_MLP": {
+      "testL1": 0.000226,
+      "testL10": 0.014774
+    },
+    "KL_SQFL": {
+      "testL1": 0.000054,
+      "testL10": 0.003143
+    }
+  },
+  "partB_warped_4d_L10": {
+    "Linear_SQFL": {
+      "testL1": 0.000444,
+      "testL10": 0.002604
+    },
+    "Direct_MLP": {
+      "testL1": 0.000404,
+      "testL10": 0.00283
+    },
+    "KL_SQFL": {
+      "testL1": 0.000391,
+      "testL10": 0.000756
+    }
+  },
+  "partC_ce23_chaotic_logistic": {
+    "Linear_SQFL": {
+      "testL1": 0.033263,
+      "testL6": 0.053042,
+      "testL10": 0.058088
+    },
+    "Direct_MLP": {
+      "testL1": 0.034502,
+      "testL6": 0.047333,
+      "testL10": 0.049341
+    },
+    "KL_SQFL": {
+      "testL1": 0.001099,
+      "testL6": 1.980436,
+      "testL10": 17.718057
+    },
+    "KL_SQFL_Contracted": {
+      "testL1": 0.172007,
+      "testL6": 0.157933,
+      "testL10": 0.150036
+    }
+  },
+  "reductionRatiosVsLinearSQFL": {
+    "quadratic_L1_x": 227.4,
+    "power_L10_x": 4.5,
+    "warped4D_L10_x": 3.4
+  },
+  "verdict": {
+    "quad_100x_cleared": true,
+    "power_beats_mlp_L10": true,
+    "warped4D_beats_mlp_L10": true,
+    "ce23_chaotic_horizon_limit_confirmed": true
+  }
+}
