@@ -640,7 +640,7 @@ def worker(args, jobs, source, protocol):
 
 
 def restored(root, split, job, source, protocol, canary):
-    path = receipt(root, split, job)
+    path = receipt(root, split, job["id"])
     if not path.exists():
         return None
     row = read(path)
@@ -788,6 +788,7 @@ def execute(args, jobs, source, protocol):
             rec = restored(root, split, jobs[jid], source, protocol, args.canary)
             if code != 0 or rec is None:
                 errors.append({"split": split, "job": jid, "device": device, "returncode": code, "log": str(log)})
+                print(f"WORKER FAILURE {split}/{jid}: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}", flush=True)
             else:
                 rows[split][jid] = rec
         publish(root / "waves" / f"{split}-{time.time_ns()}.json",
