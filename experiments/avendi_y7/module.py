@@ -126,9 +126,15 @@ class Context:
         store = CheckpointStore(self.root / "weights", job["id"])
         trainer = GenericExperimentTrainer(backend_id="avendi_y7", model=model, model_spec=SimpleNamespace(architecture=type(model).__name__), recipe=recipe, loss_fn=lambda m, b, _: loss_fn(m, b), items=list(range(len(flat))), order_seed=job["seed"], data_provenance=provenance, source_commit=self.source, root=self.root / "weights", lineage=job["id"], device=self.device, cpu_canary=self.canary, max_cpu_samples=4096, max_cpu_params=5_000_000, max_cpu_updates=8, resume=store.latest_sha256() is not None)
         slots = [None] * len(flat)
+        if len(trainer.plan)!=len(batches) or any(len(a)!=len(b) for a,b in zip(trainer.plan,batches)):
+            raise ValueError("registered exposure shape mismatch")
         for indices, selected in zip(trainer.plan, batches):
             for slot, index in zip(indices, selected):
+                if slots[slot] is not None and slots[slot]!=items[index]:
+                    raise ValueError("conflicting registered exposure slot")
                 slots[slot] = items[index]
+        if any(x is None for x in slots):
+            raise ValueError("registered exposure left an unused slot")
         trainer.items = slots
         milestones = {0, max(1, count // 4), max(1, count // 2), count}
         checkpoints = self.root / "exposure" / job["id"]
@@ -266,6 +272,15 @@ def run_job(job, ctx):
                 if sol["op"] == e["expected_op"] and (sol["op"] != "ANSWER" or sol["answer"] == e["expected_answer"]):
                     correct += 1
             return {"status": "COMPLETE", "solver_case_rate": correct / max(1, len(eps)), "n": len(eps)}
+        if arm == "depth_control":
+            model=y7_models.AvendiY7Executor("categorical",width=32 if canary else 128,seed=seed).to(device)
+            parent=ctx.load_parent(job["checkpoint_parent"],model)
+            sp="dev" if split=="dev" else "confirm"
+            eps=y7_tasks.build_executor_episodes(seed,n(canary,320),sp,complete_only=True)
+            panel=y7_eval.evaluate_executor(model,eps,max_steps=12,depth_hint=True,transition_only=True,device=device)
+            return {"status":"COMPLETE","parent":parent,"primary":panel,
+                    "mode":"same-checkpoint supplied-depth control; no redundant training",
+                    "qualified":y7_eval.depth_gate(panel,y7_tasks.HELD_OUT_DEPTHS)}
         # training arms
         halt_mode = "learned_evidence"
         if arm == "depth_control":
@@ -723,13 +738,18 @@ def execute(args, jobs, source, protocol):
             raise ValueError("production requires clean tracked sources")
         if torch.cuda.device_count() < 2:
             raise ValueError("owner campaign requires two GPUs")
+        donors=y7_verify.donor_custody(args.inputs,root)
+        if any(x["status"]!="HASH_VERIFIED" for x in donors.values()):
+            raise ValueError(f"FULL launch requires the three registered donor archives: {donors}")
     split_hashes = y7_plan.split_design_hashes(jobs)
     design = {"source": source, "protocol": protocol, "scorer_version": y7_plan.SCORER_VERSION, "split_hashes": split_hashes, "canary": args.canary, "jobs": jobs, "ledger": y7_plan.registry_manifest(jobs)}
     if (root / "DESIGN.json").exists() and read(root / "DESIGN.json") != design:
         raise ValueError("resume design mismatch")
     publish(root / "DESIGN.json", design)
     publish(root / "PREFLIGHT.json", checks())
-    devices = ["cpu"] if args.canary else ["cuda:0", "cuda:1"]
+    if args.gpu_smoke and torch.cuda.device_count()<2:
+        raise ValueError("dual CUDA engineering smoke requires two GPUs")
+    devices = ["cpu"] if args.canary and not args.gpu_smoke else ["cuda:0", "cuda:1"]
     reserve = min(30.0, float(args.minutes) * 0.10)
     deadline = time.time() + 60.0 * (float(args.minutes) - reserve)
     os.environ["AVENDI_Y7_STOP_EPOCH"] = str(deadline)
@@ -865,7 +885,7 @@ AVENDI_Y7_BACKEND = register_planthir_backends()
 
 def build_y7_notebook(source_commit):
     globs = ("*.zip", "*.sha256", "FINAL_STATUS.json", "PENDING_QUEUE.json", "RESULTS.md", "METRICS.json", "CONFIRM_LOCK.json", "ANALYSIS.json", "CAMPAIGN.json")
-    return build_pinned_kaggle_notebook(source_commit=source_commit, title="Avendi V8-Y7 · Foundation of General Cognition (Kaggle 2×T4)", launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working --minutes 420", inventory_command="python -m experiments.avendi_y7.module --inventory", owner_authorized=False, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src", campaign_mode="FULL", session_minutes=420, discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"), mirror_outputs_to_working=True, preflight_canary_backend="avendi_y7", preflight_commands=("python -m experiments.avendi_y7.module --preflight",), require_dual_gpu=True, preflight_cuda_canary=True, emit_file_links=True, working_export_globs=globs, backend_modules=("experiments.avendi_y7.module",))
+    return build_pinned_kaggle_notebook(source_commit=source_commit, title="Avendi V8-Y7 · Foundation of General Cognition (Kaggle 2×T4)", launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working --minutes 420", inventory_command="python -m experiments.avendi_y7.module --inventory", owner_authorized=False, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src", campaign_mode="FULL", session_minutes=420, discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"), mirror_outputs_to_working=True, preflight_canary_backend=None, preflight_commands=("python -m experiments.avendi_y7.module --preflight", "python -m experiments.avendi_y7.module --smoke --gpu-smoke --work-root /kaggle/working/y7-preflight-state --output /kaggle/working/y7-preflight-output --minutes 20 --inputs /kaggle/working/y7-no-donor-canary", "python -m experiments.avendi_y7.module --donor-preflight --work-root /kaggle/working/y7-state"), require_dual_gpu=True, preflight_cuda_canary=True, emit_file_links=True, working_export_globs=globs, backend_modules=("experiments.avendi_y7.module",))
 
 
 def main(argv=None):
@@ -879,6 +899,8 @@ def main(argv=None):
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--canary", action="store_true")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--gpu-smoke", action="store_true", help="run all one-seed engineering arms on both CUDA devices")
+    parser.add_argument("--donor-preflight",action="store_true")
     parser.add_argument("--minutes", type=float, default=float(os.environ.get("PLANTHIR_SESSION_MINUTES", 420)))
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--inventory", action="store_true")
@@ -887,6 +909,12 @@ def main(argv=None):
     parser.add_argument("--source-commit", type=str)
     args = parser.parse_args(argv)
     args.work_root = args.work_root.resolve()
+    if args.gpu_smoke and not args.smoke:
+        parser.error("--gpu-smoke requires --smoke")
+    if args.donor_preflight:
+        report=y7_verify.donor_custody(args.inputs,args.work_root)
+        print(dump_json_safe(report))
+        return 0 if all(x["status"]=="HASH_VERIFIED" for x in report.values()) else 1
     if args.preflight:
         print(dump_json_safe(checks()))
         return 0

@@ -32,3 +32,7 @@ jobs:
       - run: python -m compileall -q experiments/avendi_y7
       - run: python -m pytest -q tests/test_avendi_y7.py
       - run: python -m experiments.avendi_y7.module --preflight
+      - name: All one-seed engineering jobs, including confirmation and export
+        run: python -m experiments.avendi_y7.module --smoke --minutes 10 --work-root /tmp/y7-smoke-state --output /tmp/y7-smoke-output --inputs /tmp/no-donor-input
+      - name: Verify in-place continuation of completed engineering campaign
+        run: python -m experiments.avendi_y7.module --smoke --minutes 10 --work-root /tmp/y7-smoke-state --output /tmp/y7-smoke-output --inputs /tmp/no-donor-input

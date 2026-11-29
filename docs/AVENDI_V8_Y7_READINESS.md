@@ -1,33 +1,24 @@
-# Avendi V8-Y7 readiness report
+# AN-RA V8-Y7 readiness — repair revision
 
-## CPU verification
-- Level/doctor/calibrate/shield: passed (Level 7).
-- `tasks.preflight(7, families=72)`: passed.
-- `u0000_smoke_all_y7_models("cpu")`: passed (executor, reader, VoI, byte).
-- `measure_y7_architecture_params`: recorded.
-- Regression tests: `tests/test_avendi_y7.py` (7 passed).
-- CLI preflight: passed.
-- Notebook build/check: matched bytes.
+The historical Avendi file names are retained. Production authorization defaults to FALSE.
 
-## Registered campaign
-- 87 jobs (29 per seed × 3 seeds), 12 required work packages.
-- Training depths 1-3; held-out 4-8; stress 9/12.
-- 12 feasible cells (complete/missing × none/distractor; remembered × keep/edit/forget; contradictory × overwrite/forget/edit).
+## Evidence already observed
 
-## Donor custody
-- Y4 7d006b2e..., Y5 f144523c..., Y6 1edf8403... registered; missing inputs return BLOCKED with visible dependency.
+- GitHub CPU qualification on `130ae6f9`: passed.
+- GitHub CPU qualification on `4c254eb9`: **22 tests passed**, compilation and registered preflight passed.
+- [CPU check](https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI/actions/runs/46295886361/job/141449642177).
 
-## Scientific gates
-- X1 >.90 family at each held-out depth 4-8.
-- X2 >.90 families, <.05 premature/false abstention.
-- X3 >.90 memory families, relevant erase >=.30, irrelevant <=.05, edit change >.90.
-- X4 positive paired utility, regret <=.05, >.90 noiseless post-query.
-- R1 familiar >=.95, unseen gain >=.10, one-shot >=.90 and >=.15 above irrelevant.
-- F old and new >.90 after subsequent episode.
-- D1 >=.20 family rescue and >=.90 oracle-start next-step.
-- D2 >.90 twin answers, >.95 distractor invariance.
+## Changes after the initial audit
 
-## Owner inputs
-- Work root `/kaggle/working/y7-state`, output `/kaggle/working`, minutes 420.
-- Discover inputs: AVENDI_Y4_FULL.zip, AVENDI_Y5_FULL.zip, AVENDI_Y6_FULL.zip.
-EOF
+Corrected graph counterfactuals, matched depth/condition marginals, independent transition training and stopping, public terminal certificates, actual post-query scoring, batch-local memory edits, disjoint demonstrations, task-routed adapters, real replay and a subsequent compatible adaptation episode. Named SHA-verified historical checkpoints, strict restoration, dependency-aware two-device subprocess scheduling, genuine gated public two-turn integration and raw family-score replay. The 87 registered jobs remain; the redundant supplied-depth training arm and the frozen integration arm are now evaluation-only.
+
+## Required qualification before FULL
+
+1. Latest pinned revision must pass the targeted CPU workflow, including all one-seed arms and in-place continuation.
+2. Run the pinned notebook with OWNER_AUTHORIZED=False on Kaggle 2xT4. It runs the registered preflight and the two-device engineering smoke; failure prevents launch.
+3. Mount all three original registered FULL ZIPs (Y4, Y5, Y6). Donor-preflight checks archive SHA-256 and fails closed when any are missing or changed.
+4. Only after successful preflight and owner approval, change OWNER_AUTHORIZED=True and rerun the notebook. FULL will use independent development gates and preserve excluded jobs with explicit reasons.
+
+## Limits
+
+No owner T4 execution or original donor archives were available during this repair. CPU tests are engineering evidence, not proof that scientific hypotheses hold. Frozen historical replay on new graphs is not original-fixture numerical parity. The integrated comparison shares a public protocol but uses differing training supervision and compute; superiority under matched compute is not established. Explicit task-tag routing is not autonomous task identification. The finite three-state information policy transfers as a query veto, not a proof of graph-optimal decision making. Raw family scores are reconstructed; full independent qualification of all scientific contrasts remains incomplete. Runtime is capped for resumable sessions, not promised to finish within a fixed time. No GPU training was launched by the assistant.

@@ -13,8 +13,8 @@ import json
 from typing import Any, Mapping
 
 SEEDS: tuple[int, ...] = (7, 19, 41)
-SCORER_VERSION = "avendi_y7_scorer_v1"
-PROTOCOL_VERSION = "avendi-y7-protocol-v1"
+SCORER_VERSION = "avendi_y7_scorer_v2"
+PROTOCOL_VERSION = "avendi-y7-protocol-v2"
 MAX_WORKING_BYTES = int(19.5 * (1024**3))
 SESSION_MINUTES = 420
 RESULT_ROOT = "Experiment Result/Avendi-V8-Y7"
@@ -125,7 +125,7 @@ def registry() -> dict[str, dict[str, Any]]:
         rows.append(_row(jid=f"X1-frozen_y4-s{seed}", stage="X1", arm="frozen_y4", seed=seed, depends=[], updates=0, role="evaluation", profile_group="X1-frozen", objective="frozen_y4", split_counts={"dev": 64, "confirm": 64, "transfer": 64}, evaluation_only=True, allowed_exclusions=["missing_y4_archive"]))
         rows.append(_row(jid=f"X1-y6_aliased-s{seed}", stage="X1", arm="y6_aliased", seed=seed, depends=[], updates=768, role="primary", profile_group="X1", objective="y6_aliased", split_counts=x1_counts))
         rows.append(_row(jid=f"X1-crossed-s{seed}", stage="X1", arm="crossed", seed=seed, depends=[], updates=768, role="primary", profile_group="X1", objective="crossed", split_counts=x1_counts))
-        rows.append(_row(jid=f"X1-depth_control-s{seed}", stage="X1", arm="depth_control", seed=seed, depends=[], updates=768, role="primary", profile_group="X1", objective="depth_supplied", split_counts=x1_counts))
+        rows.append(_row(jid=f"X1-depth_control-s{seed}", stage="X1", arm="depth_control", seed=seed, depends=[f"X1-crossed-s{seed}"], updates=0, role="evaluation", profile_group="X1", objective="depth_supplied", checkpoint_parent=f"X1-crossed-s{seed}", evaluation_only=True, split_counts=x1_counts))
         rows.append(_row(jid=f"X1-exact_solver-s{seed}", stage="X1", arm="exact_solver", seed=seed, depends=[], updates=0, role="evaluation", profile_group="X1-exact", objective="solver", split_counts={"dev": 64, "confirm": 64, "transfer": 64}, evaluation_only=True))
 
         # --- X2: independent stopping on frozen qualified transitions ---
