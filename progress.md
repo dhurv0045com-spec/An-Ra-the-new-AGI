@@ -490,3 +490,6 @@ Owner log verified the dual-T4 smoke passed. Made production launch automatic, s
 
 ## 2026-11-30 | Codex | Y7 Y4/Y5 input scope
 Added a separate pinned owner notebook and 84-job inventory for the two available archives, with matching custody and confirmation. All 28 targeted tests passed.
+
+## 2026-11-30 | Codex | Audit Y7 owner archive
+Verified 1,126 archive entries and reconstructed structured and reader endpoints. Recorded 75/84 development dispositions, nine missing-input jobs, zero confirmations, and next diagnostic priorities.
