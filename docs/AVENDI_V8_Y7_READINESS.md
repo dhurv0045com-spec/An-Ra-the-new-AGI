@@ -26,3 +26,9 @@ No owner T4 execution or original donor archives were available during this repa
 ## Owner preflight failure (2026-11-30)
 
 The owner dual-T4 smoke produced 21/29 development receipts, five worker crashes and zero confirmation receipts. F-adapter, F-adapter_replay and three learned X2 arms hit the inherited strict AdamW constructor. The CPU lifecycle CI reproduced the same failure (job 141451231612). The repair opts Y7 partial-freeze runs into trainable-only optimizer ownership; all legacy callers retain strict defaults. Ownership receipts bind frozen parameter names; checkpoint model payloads remain complete. Regression tests check unchanged frozen weights and actual trainer save/resume. Full launch remains disabled until the revised lifecycle and CUDA smoke succeed. Do not reuse old preflight state with the new source identity.
+
+## Owner relaunch revision (2026-11-30)
+
+Use the newest pinned notebook. The two older Downloads copies point to different source commits. This revision isolates preflight state by source SHA, checks both visible GPUs before running the engineering smoke, and writes Y7_PREFLIGHT_FAILURE.json on a failed gate. It strictly loads and evaluates the registered historical checkpoint paths after archive hash verification. A session cutoff checkpoints unfinished training and lists it in PENDING_QUEUE.json. Worker crashes retain their logs and fail the run.
+
+The Y4 and Y5 local archive hashes matched. The original Y6 FULL archive was unavailable in Downloads. Attach all three original ZIPs in Kaggle. Run once with OWNER_AUTHORIZED=False to qualify the two-device launch before starting FULL. Use a same-revision FULL archive for continuation.

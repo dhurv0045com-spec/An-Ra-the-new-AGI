@@ -481,3 +481,6 @@ Replaced the short runtime target with resumable five-to-seven-hour session plan
 ## 2026-11-29 | Antigravity | Avendi V8-Y7 implementation and CPU qualification
 Implemented experiments/avendi_y7 (plan, corrected exposure generator, models, evaluation, module, verify), tests, readiness report; preflight passes and smoke dev jobs complete.
 Registered 87-job/12-package campaign with corrected depth x condition scheduling, suffix twins, state-reset diagnostics, and donor custody; notebook pending commit pin.
+
+## 2026-11-30 | Codex | Y7 relaunch checks
+Isolated preflight by revision, added named donor replays, and handled resumable time cutoffs separately from crashes. 26 CPU tests and registered preflight passed. Repinned the owner notebook.
