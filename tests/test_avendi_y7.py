@@ -249,3 +249,29 @@ def test_y7_frozen_head_real_trainer_checkpoint(tmp_path):
         if not p.requires_grad:
             assert torch.equal(p,before[name])
     assert any(not torch.equal(p,before[k]) for k,p in model.named_parameters() if p.requires_grad)
+
+
+def test_y7_worker_checkpoint_cutoff_is_deferred(monkeypatch, capsys):
+    from experiments.avendi_y7 import module
+
+    def stopped(*args):
+        raise module.SessionDeferred("checkpoint saved")
+
+    monkeypatch.setattr(module, "identity", lambda: ("a" * 40, "b" * 64))
+    monkeypatch.setattr(module, "worker", stopped)
+    assert module.main(["--worker", "X1-crossed-s7"]) == module.DEFERRED_EXIT
+    assert "checkpoint saved" in capsys.readouterr().out
+
+
+def test_y7_notebook_uses_revision_scoped_preflight_and_session_setting():
+    import ast
+    from experiments.avendi_y7 import module
+
+    notebook = module.build_y7_notebook("a" * 40)
+    cells = ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
+    for cell in cells:
+        ast.parse(cell)
+    assert "OWNER_AUTHORIZED = False" in cells[0]
+    assert "/kaggle/working/y7-preflight-aaaaaaaaaaaa/state" in cells[1]
+    assert "Y7_PREFLIGHT_FAILURE.json" in cells[1]
+    assert "'--minutes', '420'" not in cells[0]

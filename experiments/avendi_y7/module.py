@@ -50,6 +50,11 @@ from experiments.avendi_y7 import verify as y7_verify
 
 HERE = Path(__file__).resolve().parent
 REPO_URL = "https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI.git"
+DEFERRED_EXIT = 75
+
+
+class SessionDeferred(RuntimeError):
+    """A worker saved a resumable checkpoint before the session cutoff."""
 
 
 def encode(value):
@@ -160,7 +165,7 @@ class Context:
                 sha = trainer.save(prune_old=False)
                 publish(checkpoints / f"{u}.json", {"update": u, "checkpoint_sha256": sha, "loss": meta["loss"]})
             if stop and u < count:
-                raise TimeoutError("session reserve reached; checkpoint saved for continuation")
+                raise SessionDeferred("session reserve reached; checkpoint saved for continuation")
         _, _, model_bytes = verify_and_load_weights(self.root / "weights", job["id"], trainer.parent, expected_updates=count)
         weights = torch.load(io.BytesIO(model_bytes), map_location="cpu", weights_only=True)
         model.load_state_dict(weights, strict=True)
@@ -211,7 +216,8 @@ def run_job(job, ctx):
             hist = Counter((e["depth"], e["condition"]) for e in y6_eps)
             corrected = y7_tasks.build_executor_episodes(seed, n(canary, 24), "train")
             corr_hist = Counter((e["depth"], e["condition"]) for e in corrected)
-            return {"status": "COMPLETE", "y6_histogram": {str(k): v for k, v in hist.items()}, "corrected_histogram": {str(k): v for k, v in corr_hist.items()}, "reproduced_defect": len({d for d, _ in hist}) <= 1 or len({c for _, c in hist}) <= 1}
+            expected = {(depth, condition) for depth, _ in hist for _, condition in hist}
+            return {"status": "COMPLETE", "y6_histogram": {str(k): v for k, v in hist.items()}, "corrected_histogram": {str(k): v for k, v in corr_hist.items()}, "reproduced_defect": bool(expected - hist.keys())}
         # donor
         custody = y7_verify.donor_custody(ctx.inputs, ctx.root)
         return {"status": "COMPLETE", "custody": custody, "hashes": {"Y4": "7d006b2e72c18ed5a763d873cb23c5bba053e6ce8426c79ad13cb1857c2bb4a1", "Y5": "f144523c0e3f7822e53c6516913a3840a0ca2a5be9cc15105defd28526146797", "Y6": "1edf8403508888f7ad00d2a3e669f44262aa0be412f4dcd11bc21e0e902bf4e4"}}
@@ -723,6 +729,8 @@ def admission_reason(job, ctx):
 
 
 def execute(args, jobs, source, protocol):
+    if not math.isfinite(args.minutes) or args.minutes <= 0:
+        raise ValueError("session minutes must be finite and positive")
     root = Path(args.work_root)
     output_dir = Path(args.output)
     root.mkdir(parents=True, exist_ok=True)
@@ -760,6 +768,7 @@ def execute(args, jobs, source, protocol):
             if rec is not None:
                 bucket[jid] = rec
     errors = []
+    deferred = []
     lock_doc = None
 
     def run_wave(split, ids):
@@ -786,7 +795,10 @@ def execute(args, jobs, source, protocol):
             finally:
                 handle.close()
             rec = restored(root, split, jobs[jid], source, protocol, args.canary)
-            if code != 0 or rec is None:
+            if code == DEFERRED_EXIT and rec is None:
+                deferred.append(jid)
+                print(f"DEFERRED {split}/{jid}: checkpoint saved at session cutoff", flush=True)
+            elif code != 0 or rec is None:
                 errors.append({"split": split, "job": jid, "device": device, "returncode": code, "log": str(log)})
                 print(f"WORKER FAILURE {split}/{jid}: {log.read_text(encoding='utf-8', errors='replace')[-5000:]}", flush=True)
             else:
@@ -821,7 +833,7 @@ def execute(args, jobs, source, protocol):
             run_wave("confirm", wave)
     pending = sorted(set(jobs) - set(rows["dev"]))
     confirm_pending = sorted(j for j in (lock_doc["eligible"] if lock_doc else []) if j not in rows["confirm"])
-    (root / "PENDING_QUEUE.json").write_text(dump_json_safe({"schema": "avendi-y7-pending-queue-v1", "confirm_locked": lock_doc is not None, "pending_dev": pending, "pending_confirm": confirm_pending, "errors": errors}), encoding="utf-8")
+    (root / "PENDING_QUEUE.json").write_text(dump_json_safe({"schema": "avendi-y7-pending-queue-v1", "confirm_locked": lock_doc is not None, "pending_dev": pending, "pending_confirm": confirm_pending, "deferred_at_cutoff": deferred, "errors": errors}), encoding="utf-8")
     analysis = y7_verify.summarize_y7({sp: {j: {**r["result"], "engineering_canary": args.canary, "stage": jobs[j]["stage"], "arm": jobs[j]["arm"], "seed": jobs[j]["seed"]} for j, r in bucket.items()} for sp, bucket in rows.items()})
     status = "PARTIAL" if pending or confirm_pending or errors or lock_doc is None else "FINISHED"
     data = {"execution": status, "scientific_status": "SEE_PER_CONTRAST", "engineering_canary": args.canary, "global_confirm_lock_sealed": lock_doc is not None, "scorer_version": y7_plan.SCORER_VERSION, "jobs": len(jobs), "dev": len(rows["dev"]), "confirm": len(rows["confirm"]), "pending": pending, "confirm_pending": confirm_pending, "errors": errors}
@@ -832,7 +844,7 @@ def execute(args, jobs, source, protocol):
         status = "PARTIAL"
         data["execution"] = status
         data["evidence_errors"] = rescore_doc["mismatches"]
-        publish(root / "CAMPAIGN.json", data)
+        (root / "CAMPAIGN.json").write_text(dump_json_safe(data), encoding="utf-8")
     summary = {k: root / k for k in ("DESIGN.json", "PREFLIGHT.json", "CAMPAIGN.json", "ANALYSIS.json", "PENDING_QUEUE.json") if (root / k).exists()}
     if (root / "CONFIRM_LOCK.json").exists():
         summary["CONFIRM_LOCK.json"] = root / "CONFIRM_LOCK.json"
@@ -849,7 +861,9 @@ def execute(args, jobs, source, protocol):
         full.update({p.relative_to(root).as_posix(): p for p in (root / "weights").rglob("*") if p.is_file()})
     export_session_archives(root, output_dir, prefix="AVENDI_Y7", summary_files=summary, evidence_files=evidence, full_files=full, status=status, source_commit=source, protocol_sha256=protocol, rescore=rescore_doc)
     print(dump_json_safe({k: data[k] for k in ("execution", "jobs", "dev", "confirm", "errors")}))
-    return 0 if status == "FINISHED" else 1
+    # A production time slice can succeed with valid resumable work pending.
+    # Engineering smoke must still complete its whole registered slice.
+    return int(bool(errors or data.get("evidence_errors") or (args.canary and status != "FINISHED")))
 
 
 def _plugin_model_factory(arch, model_cfg, seed):
@@ -886,7 +900,46 @@ AVENDI_Y7_BACKEND = register_planthir_backends()
 
 def build_y7_notebook(source_commit):
     globs = ("*.zip", "*.sha256", "FINAL_STATUS.json", "PENDING_QUEUE.json", "RESULTS.md", "METRICS.json", "CONFIRM_LOCK.json", "ANALYSIS.json", "CAMPAIGN.json")
-    return build_pinned_kaggle_notebook(source_commit=source_commit, title="Avendi V8-Y7 · Foundation of General Cognition (Kaggle 2×T4)", launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working --minutes 420", inventory_command="python -m experiments.avendi_y7.module --inventory", owner_authorized=False, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src", campaign_mode="FULL", session_minutes=420, discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"), mirror_outputs_to_working=True, preflight_canary_backend=None, preflight_commands=("python -m experiments.avendi_y7.module --preflight", "python -m experiments.avendi_y7.module --smoke --gpu-smoke --work-root /kaggle/working/y7-preflight-state --output /kaggle/working/y7-preflight-output --minutes 20 --inputs /kaggle/working/y7-no-donor-canary", "python -m experiments.avendi_y7.module --donor-preflight --work-root /kaggle/working/y7-state"), require_dual_gpu=True, preflight_cuda_canary=True, emit_file_links=True, working_export_globs=globs, backend_modules=("experiments.avendi_y7.module",))
+    smoke_dir = f"/kaggle/working/y7-preflight-{source_commit[:12]}"
+    notebook = build_pinned_kaggle_notebook(
+        source_commit=source_commit,
+        title="Avendi V8-Y7 | Foundation of General Cognition (Kaggle 2xT4)",
+        launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working",
+        inventory_command="python -m experiments.avendi_y7.module --inventory",
+        owner_authorized=False, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src",
+        campaign_mode="FULL", session_minutes=420,
+        discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"),
+        mirror_outputs_to_working=True,
+        preflight_commands=(
+            "python -m experiments.avendi_y7.module --preflight",
+            f"python -m experiments.avendi_y7.module --smoke --gpu-smoke --work-root {smoke_dir}/state --output {smoke_dir}/output --minutes 30 --inputs {smoke_dir}/no-donors",
+            f"python -m experiments.avendi_y7.module --donor-preflight --work-root {smoke_dir}/state",
+        ),
+        require_dual_gpu=True, emit_file_links=True, working_export_globs=globs,
+        backend_modules=("experiments.avendi_y7.module",),
+    )
+    notebook["cells"][0]["source"].append(
+        "Enable 2xT4 and Internet. Attach the original Y4, Y5 and Y6 FULL archives. "
+        "The first run checks both GPUs and the donor inputs. After it passes, set OWNER_AUTHORIZED = True to launch. "
+        "Use RESUME_INPUT with a same-revision FULL archive in a fresh session.\n"
+    )
+    gate = notebook["cells"][2]["source"]
+    start = next(i for i, line in enumerate(gate) if line.startswith("if REQUIRE_DUAL_GPU"))
+    end = next(i for i, line in enumerate(gate[start:], start) if line.startswith("if PREFLIGHT_BACKEND"))
+    gate[start:end] = [
+        "import json\n",
+        "try:\n",
+        "    assert torch.cuda.device_count() == 2, f'Select Kaggle GPU T4 x2 (visible GPUs={torch.cuda.device_count()})'\n",
+        "    subprocess.check_call([sys.executable, '-m', 'anra_v5.palantiri', 'doctor'])\n",
+        "    for pf_cmd in PREFLIGHT_COMMANDS:\n",
+        "        subprocess.check_call([sys.executable, *pf_cmd[1:]])\n",
+        "except Exception as exc:\n",
+        "    Path('/kaggle/working/Y7_PREFLIGHT_FAILURE.json').write_text(json.dumps({'source': SOURCE_SHA, 'error': str(exc)}, indent=2), encoding='utf-8')\n",
+        "    raise\n",
+        "else:\n",
+        "    Path('/kaggle/working/Y7_PREFLIGHT_FAILURE.json').unlink(missing_ok=True)\n",
+    ]
+    return notebook
 
 
 def main(argv=None):
@@ -913,9 +966,21 @@ def main(argv=None):
     if args.gpu_smoke and not args.smoke:
         parser.error("--gpu-smoke requires --smoke")
     if args.donor_preflight:
-        report=y7_verify.donor_custody(args.inputs,args.work_root)
+        report = y7_verify.donor_custody(args.inputs, args.work_root)
         print(dump_json_safe(report))
-        return 0 if all(x["status"]=="HASH_VERIFIED" for x in report.values()) else 1
+        if any(x["status"] != "HASH_VERIFIED" for x in report.values()):
+            return 1
+        source, _ = identity()
+        torch.set_num_threads(2)
+        for job in y7_plan.registry().values():
+            if job["arm"] not in ("archived_y6", "frozen_y4", "byte_diag"):
+                continue
+            ctx = Context(args.work_root, job, "dev", "cpu", True, args.inputs, source)
+            result = run_job(job, ctx)
+            if result["status"] not in ("COMPLETE", "COMPLETED"):
+                raise ValueError(f"donor replay failed for {job['id']}: {result}")
+            print(dump_json_safe({"job": job["id"], "donor": result["donor"]}))
+        return 0
     if args.preflight:
         print(dump_json_safe(checks()))
         return 0
@@ -949,7 +1014,11 @@ def main(argv=None):
         return 0
     source, protocol = identity()
     if args.worker:
-        worker(args, jobs, source, protocol)
+        try:
+            worker(args, jobs, source, protocol)
+        except SessionDeferred as exc:
+            print(str(exc), flush=True)
+            return DEFERRED_EXIT
         return 0
     if os.environ.get("PLANTHIR_RESUME_INPUT") and not args.resume:
         args.resume = Path(os.environ["PLANTHIR_RESUME_INPUT"])
