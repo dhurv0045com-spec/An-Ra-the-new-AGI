@@ -101,10 +101,12 @@ def run_optional_y4_y5_bridge(job, ctx):
     return {"status": "BLOCKED", "reason": "donor_inputs_not_mounted", "job_id": job["id"]}
 
 
-def donor_custody(inputs, cache_root=None):
+def donor_custody(inputs, cache_root=None, *, required="all"):
     from experiments.avendi_y7.donors import ARCHIVE_PINS, checked_archive, MissingDonor
     out = {}
     for filename in ARCHIVE_PINS:
+        if required == "y4-y5" and filename == "AVENDI_Y6_FULL.zip":
+            continue
         try:
             _, info = checked_archive(inputs, filename, cache_root)
             out[filename] = {"status": "HASH_VERIFIED", **info}

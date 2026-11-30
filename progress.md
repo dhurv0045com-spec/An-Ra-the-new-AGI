@@ -487,3 +487,6 @@ Isolated preflight by revision, added named donor replays, and handled resumable
 
 ## 2026-11-30 | Codex | Y7 missing-donor continuation
 Owner log verified the dual-T4 smoke passed. Made production launch automatic, scheduled independent development with missing donors, and verified sealed confirmation followed by resume when inputs return.
+
+## 2026-11-30 | Codex | Y7 Y4/Y5 input scope
+Added a separate pinned owner notebook and 84-job inventory for the two available archives, with matching custody and confirmation. All 28 targeted tests passed.

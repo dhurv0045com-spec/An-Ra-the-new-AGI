@@ -219,8 +219,8 @@ def run_job(job, ctx):
             expected = {(depth, condition) for depth, _ in hist for _, condition in hist}
             return {"status": "COMPLETE", "y6_histogram": {str(k): v for k, v in hist.items()}, "corrected_histogram": {str(k): v for k, v in corr_hist.items()}, "reproduced_defect": bool(expected - hist.keys())}
         # donor
-        custody = y7_verify.donor_custody(ctx.inputs, ctx.root)
-        return {"status": "COMPLETE", "custody": custody, "hashes": {"Y4": "7d006b2e72c18ed5a763d873cb23c5bba053e6ce8426c79ad13cb1857c2bb4a1", "Y5": "f144523c0e3f7822e53c6516913a3840a0ca2a5be9cc15105defd28526146797", "Y6": "1edf8403508888f7ad00d2a3e669f44262aa0be412f4dcd11bc21e0e902bf4e4"}}
+        custody = y7_verify.donor_custody(ctx.inputs, ctx.root, required=getattr(ctx, "donor_scope", "all"))
+        return {"status": "COMPLETE", "custody": custody}
 
     # X1
     if stage == "X1":
@@ -628,7 +628,9 @@ def worker(args, jobs, source, protocol):
         raise ValueError("worker job differs from registered design")
     job=registered
     ctx = Context(args.work_root, job, args.split, args.device, args.canary, args.inputs, source)
-    if design["protocol"] != protocol or design["source"] != source or design["canary"] != args.canary:
+    ctx.donor_scope = args.donor_scope
+    if (design["protocol"] != protocol or design["source"] != source
+            or design["canary"] != args.canary or design["donor_scope"] != args.donor_scope):
         raise ValueError("worker design mismatch")
     if args.split == "confirm":
         verify_global_confirmation_lock(ctx.root, job["id"], jobs, source, protocol)
@@ -757,6 +759,7 @@ def execute(args, jobs, source, protocol):
             raise ValueError("resume import requires an empty work root")
         verify_session_archive(args.resume, expected_source_commit=source, require_sidecar_sha256=False, required_members=["DESIGN.json", "CAMPAIGN.json"])
         safe_extract_planthir_archive(args.resume, root)
+    donor_scope = getattr(args, "donor_scope", "all")
     donors = {}
     if not args.canary:
         dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=HERE, text=True)
@@ -764,7 +767,7 @@ def execute(args, jobs, source, protocol):
             raise ValueError("production requires clean tracked sources")
         if torch.cuda.device_count() < 2:
             raise ValueError("owner campaign requires two GPUs")
-        donors = y7_verify.donor_custody(args.inputs, root)
+        donors = y7_verify.donor_custody(args.inputs, root, required=donor_scope)
         publish(root / "DONOR_INPUTS.json", donors)
         print(dump_json_safe(donors), flush=True)
     waiting_for_donors = pending_donors(jobs, donors)
@@ -772,6 +775,7 @@ def execute(args, jobs, source, protocol):
         print("Historical archives pending. Running independent development. Confirmation stays sealed.", flush=True)
     split_hashes = y7_plan.split_design_hashes(jobs)
     design = {"source": source, "protocol": protocol, "scorer_version": y7_plan.SCORER_VERSION, "split_hashes": split_hashes, "canary": args.canary, "jobs": jobs, "ledger": y7_plan.registry_manifest(jobs)}
+    design["donor_scope"] = donor_scope
     if (root / "DESIGN.json").exists() and read(root / "DESIGN.json") != design:
         raise ValueError("resume design mismatch")
     publish(root / "DESIGN.json", design)
@@ -799,7 +803,7 @@ def execute(args, jobs, source, protocol):
             log.parent.mkdir(parents=True, exist_ok=True)
             handle = log.open("ab")
             cmd = [sys.executable, "-m", "experiments.avendi_y7.module", "--worker", jid,
-                   "--split", split, "--device", device, "--work-root", str(root),
+                   "--split", split, "--device", device, "--work-root", str(root), "--donor-scope", donor_scope,
                    "--inputs", *[str(x) for x in args.inputs]]
             if args.canary:
                 cmd.append("--canary")
@@ -859,6 +863,7 @@ def execute(args, jobs, source, protocol):
     analysis = y7_verify.summarize_y7({sp: {j: {**r["result"], "engineering_canary": args.canary, "stage": jobs[j]["stage"], "arm": jobs[j]["arm"], "seed": jobs[j]["seed"]} for j, r in bucket.items()} for sp, bucket in rows.items()})
     status = "PARTIAL" if pending or confirm_pending or errors or lock_doc is None else "FINISHED"
     data = {"execution": status, "scientific_status": "SEE_PER_CONTRAST", "engineering_canary": args.canary, "global_confirm_lock_sealed": lock_doc is not None, "scorer_version": y7_plan.SCORER_VERSION, "jobs": len(jobs), "dev": len(rows["dev"]), "confirm": len(rows["confirm"]), "pending": pending, "confirm_pending": confirm_pending, "waiting_for_donors": waiting_for_donors, "errors": errors}
+    data["donor_scope"] = donor_scope
     for name, val in [("CAMPAIGN", data), ("ANALYSIS", analysis)]:
         (root / f"{name}.json").write_text(dump_json_safe(val), encoding="utf-8")
     rescore_doc = y7_verify.rescore_y7_evidence(root, strict=False)
@@ -881,7 +886,8 @@ def execute(args, jobs, source, protocol):
     full = dict(evidence)
     if (root / "weights").exists():
         full.update({p.relative_to(root).as_posix(): p for p in (root / "weights").rglob("*") if p.is_file()})
-    export_session_archives(root, output_dir, prefix="AVENDI_Y7", summary_files=summary, evidence_files=evidence, full_files=full, status=status, source_commit=source, protocol_sha256=protocol, rescore=rescore_doc)
+    prefix = "AVENDI_Y7_Y4_Y5" if donor_scope == "y4-y5" else "AVENDI_Y7"
+    export_session_archives(root, output_dir, prefix=prefix, summary_files=summary, evidence_files=evidence, full_files=full, status=status, source_commit=source, protocol_sha256=protocol, rescore=rescore_doc)
     print(dump_json_safe({k: data[k] for k in ("execution", "jobs", "dev", "confirm", "errors")}))
     # A production time slice can succeed with valid resumable work pending.
     # Engineering smoke must still complete its whole registered slice.
@@ -920,17 +926,24 @@ def register_planthir_backends():
 AVENDI_Y7_BACKEND = register_planthir_backends()
 
 
-def build_y7_notebook(source_commit):
+def build_y7_notebook(source_commit, donor_scope="all"):
     globs = ("*.zip", "*.sha256", "FINAL_STATUS.json", "PENDING_QUEUE.json", "RESULTS.md", "METRICS.json", "CONFIRM_LOCK.json", "ANALYSIS.json", "CAMPAIGN.json")
     smoke_dir = f"/kaggle/working/y7-preflight-{source_commit[:12]}"
+    two_donors = donor_scope == "y4-y5"
+    launch = ("python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-y4-y5-state "
+              "--output /kaggle/working --donor-scope y4-y5") if two_donors else (
+              "python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working")
+    inputs = ("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip")
+    if not two_donors:
+        inputs += ("AVENDI_Y6_FULL.zip",)
     notebook = build_pinned_kaggle_notebook(
         source_commit=source_commit,
         title="Avendi V8-Y7 | Foundation of General Cognition (Kaggle 2xT4)",
-        launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working",
+        launch_command=launch,
         inventory_command="python -m experiments.avendi_y7.module --inventory",
         owner_authorized=True, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src",
         campaign_mode="FULL", session_minutes=420,
-        discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"),
+        discover_kaggle_inputs=inputs,
         mirror_outputs_to_working=True,
         preflight_commands=(
             "python -m experiments.avendi_y7.module --preflight",
@@ -939,8 +952,10 @@ def build_y7_notebook(source_commit):
         require_dual_gpu=True, emit_file_links=True, working_export_globs=globs,
         backend_modules=("experiments.avendi_y7.module",),
     )
+    notebook["metadata"]["y7_donor_scope"] = donor_scope
+    scope_note = "This Y4/Y5 cohort omits the three archived Y6 checkpoint replays. " if two_donors else ""
     notebook["cells"][0]["source"].append(
-        "Enable 2xT4 and Internet, then Run All. Attach the original Y4, Y5 and Y6 FULL archives for historical jobs and confirmation. "
+        f"Enable 2xT4 and Internet, then Run All. Attach {', '.join(inputs)}. {scope_note}"
         "Independent development starts after the GPU smoke passes, including when archives are pending. "
         "Use RESUME_INPUT with a same-revision Y7 FULL archive to continue in a fresh session.\n"
     )
@@ -976,6 +991,7 @@ def main(argv=None):
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--gpu-smoke", action="store_true", help="run all one-seed engineering arms on both CUDA devices")
     parser.add_argument("--donor-preflight",action="store_true")
+    parser.add_argument("--donor-scope", choices=("all", "y4-y5"), default="all")
     parser.add_argument("--minutes", type=float, default=float(os.environ.get("PLANTHIR_SESSION_MINUTES", 420)))
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--inventory", action="store_true")
@@ -987,7 +1003,7 @@ def main(argv=None):
     if args.gpu_smoke and not args.smoke:
         parser.error("--gpu-smoke requires --smoke")
     if args.donor_preflight:
-        report = y7_verify.donor_custody(args.inputs, args.work_root)
+        report = y7_verify.donor_custody(args.inputs, args.work_root, required=args.donor_scope)
         print(dump_json_safe(report))
         if any(x["status"] != "HASH_VERIFIED" for x in report.values()):
             return 1
@@ -995,6 +1011,8 @@ def main(argv=None):
         torch.set_num_threads(2)
         for job in y7_plan.registry().values():
             if job["arm"] not in ("archived_y6", "frozen_y4", "byte_diag"):
+                continue
+            if args.donor_scope == "y4-y5" and job["arm"] == "archived_y6":
                 continue
             ctx = Context(args.work_root, job, "dev", "cpu", True, args.inputs, source)
             result = run_job(job, ctx)
@@ -1007,7 +1025,7 @@ def main(argv=None):
         return 0
     if args.write_notebook:
         commit = args.source_commit or identity()[0]
-        nb = build_y7_notebook(commit)
+        nb = build_y7_notebook(commit, args.donor_scope)
         args.write_notebook.parent.mkdir(parents=True, exist_ok=True)
         args.write_notebook.write_bytes(serialize_pinned_notebook(nb))
         print(dump_json_safe({"written": str(args.write_notebook), "source_commit": commit}))
@@ -1015,7 +1033,8 @@ def main(argv=None):
     if args.check_notebook:
         nb_doc = json.loads(Path(args.check_notebook).read_bytes().decode("utf-8"))
         pin_sha = str(args.source_commit or (nb_doc.get("metadata") or {}).get("planthir_source_commit") or identity()[0])
-        rep = verify_pinned_notebook_bytes(args.check_notebook, build_y7_notebook(pin_sha))
+        scope = nb_doc.get("metadata", {}).get("y7_donor_scope", "all")
+        rep = verify_pinned_notebook_bytes(args.check_notebook, build_y7_notebook(pin_sha, scope))
         head_sha = identity()[0]
         if pin_sha != head_sha:
             anc = subprocess.run(["git", "merge-base", "--is-ancestor", pin_sha, head_sha], cwd=HERE)
@@ -1025,6 +1044,8 @@ def main(argv=None):
         print(dump_json_safe(rep))
         return 0 if rep.get("match") else 1
     jobs = y7_plan.registry()
+    if args.donor_scope == "y4-y5":
+        jobs = {jid: job for jid, job in jobs.items() if job["arm"] != "archived_y6"}
     if args.smoke:
         args.canary=True
         selected={j for j,x in jobs.items() if x["seed"]==7}

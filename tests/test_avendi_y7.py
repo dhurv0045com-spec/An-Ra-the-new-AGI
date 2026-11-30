@@ -311,7 +311,7 @@ def test_y7_missing_donors_preserve_development_and_resume(tmp_path, monkeypatch
     monkeypatch.setattr(module.subprocess, "check_output", lambda *a, **kw: "")
     monkeypatch.setattr(module.subprocess, "Popen", CompletedWorker)
     monkeypatch.setattr(module.torch.cuda, "device_count", lambda: 2)
-    monkeypatch.setattr(module.y7_verify, "donor_custody", lambda *_: custody)
+    monkeypatch.setattr(module.y7_verify, "donor_custody", lambda *a, **kw: custody)
     monkeypatch.setattr(module, "checks", lambda: {"ok": True})
     monkeypatch.setattr(module, "export_session_archives", lambda *a, **kw: None)
 
@@ -326,3 +326,23 @@ def test_y7_missing_donors_preserve_development_and_resume(tmp_path, monkeypatch
     assert module.execute(args, jobs, source, protocol) == 0
     assert calls == [("dev", independent), ("dev", dependent),
                      ("confirm", dependent), ("confirm", independent)]
+
+
+def test_y7_two_donor_scope(monkeypatch, capsys):
+    import json
+    from experiments.avendi_y7 import donors, module
+
+    assert module.main(["--inventory", "--donor-scope", "y4-y5"]) == 0
+    ledger = json.loads(capsys.readouterr().out)
+    registry = module.y7_plan.registry()
+    assert set(registry) - set(ledger) == {j for j in registry if "archived_y6" in j}
+    assert len(ledger) == 84
+    assert all(set(job["depends"]) <= set(ledger) for job in ledger.values())
+    monkeypatch.setattr(donors, "checked_archive", lambda *a: (None, {}))
+    report = module.y7_verify.donor_custody([], required="y4-y5")
+    assert set(report) == {"AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip"}
+    assert not module.pending_donors(ledger, report)
+    notebook = module.build_y7_notebook("a" * 40, "y4-y5")
+    assert notebook["metadata"]["y7_donor_scope"] == "y4-y5"
+    launch = "".join(notebook["cells"][1]["source"])
+    assert "OWNER_AUTHORIZED = True" in launch and "y7-y4-y5-state" in launch

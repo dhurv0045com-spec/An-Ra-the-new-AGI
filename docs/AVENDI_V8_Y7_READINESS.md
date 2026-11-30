@@ -34,3 +34,7 @@ The Y4 and Y5 local archive hashes matched. The original Y6 FULL archive was una
 ## Donor input failure on Kaggle
 
 The supplied run log records 29 development dispositions, 22 confirmations and zero worker errors for the two-T4 engineering smoke. The next subprocess returned status 1 because none of the three donor archive filenames appeared under the Kaggle input path. The revised notebook starts independent production development in that situation. On remount, the same run can restore the donor-dependent branch before opening the global confirmation cohort.
+
+## Y4/Y5 owner notebook
+
+Use AVENDI_V8_Y7_T4X2_Y4_Y5.ipynb with AVENDI_Y4_FULL.zip and AVENDI_Y5_FULL.zip. The 84-job cohort is fixed before training and omits the three archived Y6 checkpoint replay jobs. Confirmation requires completion of this cohort and verified Y4/Y5 custody. The separate source pinned notebook defaults to owner authorization, uses a separate work root, and writes AVENDI_Y7_Y4_Y5_FULL.zip for resuming this cohort. Missing Y4 or Y5 inputs still allow independent development and a partial export.
