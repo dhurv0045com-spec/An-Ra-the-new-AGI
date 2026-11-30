@@ -1,0 +1,40 @@
+{
+  "program": "HEXCORE C4-01..C4-08 Priorities & P0 Memoryless Dormant-Skill Retention",
+  "status": "completed_verified",
+  "timestamp": "2026-11-30T15:50:00Z",
+  "safety_invariant": {
+    "V2_MODEL_use_hexcore": false,
+    "all_production_additions_opt_in": true
+  },
+  "theorems_and_counterexamples": {
+    "Theorem_25": "Certified Holder-Triggered Exact Spectral Guard (zero blind spots)",
+    "CE_25": "Orthogonal-to-ones rank-1 spike breaks legacy 1-step power guard (measured 0 vs true 10)",
+    "Theorem_26": "Memoryless Cascading Right-Nullspace Retention + Activity-Gated WD + CSE Expansion + Activation-Normalized Readout",
+    "CE_26": "Exact contradictory-label same-input lower bound (min err_sq = 2, max combined acc = 0.50 without context/task ID)"
+  },
+  "key_metrics": {
+    "p0_memoryless_dsr_dormant_forgetting_acc": 0.0,
+    "p0_memoryless_dsr_all6_blind_acc": 1.0,
+    "p0_naive_adamw_dormant_forgetting_acc": 0.3,
+    "p0_fixed_nullspace_with_wd_mse": 0.148739,
+    "c4_01_02_03_mst_ret_acc": 1.0,
+    "c4_01_02_03_mst_comp_l10_acc": 0.915,
+    "c4_01_02_03_mst_perfect_seeds": "4/5 (seed 2 = 0.575 transparently preserved)",
+    "c4_01_disable_attention_ret_drop": "1.0000 -> 0.2406 (compL10 stays 0.8900)",
+    "c4_01_disable_hexcore_l10_drop": "0.9150 -> 0.2525 (ret stays 1.0000)",
+    "c4_03_autonomous_alpha_separation": "0.0056 (Ret) vs 0.9883 (Comp L10)",
+    "c4_04_main_effects_l10": {
+      "architecture_MST_minus_Bypass": 0.7262,
+      "data_Curated_minus_Random": 0.1362,
+      "optimizer_SpecDeltaPlus_minus_Adam": 0.03
+    },
+    "c4_05_certified_l64_max_norm": 1.0,
+    "c4_06_n16_to_n128_l64_acc": 1.0,
+    "c4_08_unfamiliar_transfer_all3_acc": 1.0
+  },
+  "production_upgrades": [
+    "anra_brain.py (C4-01 disable_attention & disable_hexcore causal intervention switches)",
+    "anra/core/hexcore_state.py (ARCTStateBlock.disable_state_transport, AdaptiveCognitiveRouter, MemorylessDSRLayer)",
+    "training/hexcore_muon.py (C4-05 Certified Holder Spectral Guard, P0 activity_gated_wd)"
+  ]
+}

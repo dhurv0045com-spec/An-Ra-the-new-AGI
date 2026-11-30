@@ -189,8 +189,10 @@ class BlockV2(nn.Module):
         *,
         attention_temperature: torch.Tensor | float | None = None,
         mod_router: MoDRouter | None = None,
+        disable_attention: bool = False,
     ) -> torch.Tensor:
-        x = x + self.attn(self.norm_1(x), attention_temperature=attention_temperature)
+        if not disable_attention:
+            x = x + self.attn(self.norm_1(x), attention_temperature=attention_temperature)
         if mod_router is not None:
             x = mod_router(x, self._normed_mlp)
             return x
@@ -381,8 +383,13 @@ class CausalTransformerV2(nn.Module):
                         x,
                         attention_temperature=attention_temperature,
                         mod_router=mod_router,
+                        disable_attention=bool(getattr(self, "disable_attention", False)),
                     )
-                    if self.use_hexcore and key in self.hexcore_blocks:
+                    if (
+                        self.use_hexcore
+                        and not bool(getattr(self, "disable_hexcore", False))
+                        and key in self.hexcore_blocks
+                    ):
                         x = self.hexcore_blocks[key](x)
                     hidden_states.append(x.detach().cpu())
         finally:
@@ -406,12 +413,32 @@ class CausalTransformerV2(nn.Module):
         """Expose canonical token embedding for milestone reasoning wrappers."""
         return self.token_embedding_table(idx)
 
-    def run_all_layers(self, x: torch.Tensor) -> torch.Tensor:
-        """Run residual stream with optional gradient checkpointing."""
+    def run_all_layers(
+        self,
+        x: torch.Tensor,
+        *,
+        disable_attention: bool | None = None,
+        disable_hexcore: bool | None = None,
+    ) -> torch.Tensor:
+        """Run residual stream with optional gradient checkpointing and C4-01 causal intervention switches."""
+        eff_disable_attn = (
+            bool(getattr(self, "disable_attention", False))
+            if disable_attention is None
+            else bool(disable_attention)
+        )
+        eff_disable_hex = (
+            bool(getattr(self, "disable_hexcore", False))
+            if disable_hexcore is None
+            else bool(disable_hexcore)
+        )
         for i, block in enumerate(self.blocks):
             key = str(i)
             mod_router = self.mod_routers[key] if key in self.mod_routers else None
-            hexcore_blk = self.hexcore_blocks[key] if (self.use_hexcore and key in self.hexcore_blocks) else None
+            hexcore_blk = (
+                self.hexcore_blocks[key]
+                if (self.use_hexcore and not eff_disable_hex and key in self.hexcore_blocks)
+                else None
+            )
 
             if self.use_gradient_checkpointing and self.training:
                 # Recompute temperature from the checkpointed residual stream during backward.
@@ -432,6 +459,7 @@ class CausalTransformerV2(nn.Module):
                     bias_: torch.Tensor | None = bias_i,
                     mr_: MoDRouter | None = mod_router,
                     hx_: nn.Module | None = hexcore_blk,
+                    da_: bool = eff_disable_attn,
                 ) -> torch.Tensor:
                     esv_state_ = esv_(x_)
                     if hal_ is not None:
@@ -443,7 +471,7 @@ class CausalTransformerV2(nn.Module):
                         at_ = esv_.attention_temperature_tensor(esv_state_)
                     if bias_ is not None:
                         at_ = at_ * bias_
-                    out_ = b_(x_, attention_temperature=at_, mod_router=mr_)
+                    out_ = b_(x_, attention_temperature=at_, mod_router=mr_, disable_attention=da_)
                     if hx_ is not None:
                         out_ = hx_(out_)
                     return out_
@@ -460,18 +488,34 @@ class CausalTransformerV2(nn.Module):
                     attention_temperature = self.esv_module.attention_temperature_tensor(esv_state)
                 if self.use_layer_temperature_bias:
                     attention_temperature = attention_temperature * self.layer_temperature_bias[i]
-                x = block(x, attention_temperature=attention_temperature, mod_router=mod_router)
+                x = block(
+                    x,
+                    attention_temperature=attention_temperature,
+                    mod_router=mod_router,
+                    disable_attention=eff_disable_attn,
+                )
                 if hexcore_blk is not None:
                     x = hexcore_blk(x)
 
         x = self.norm_f(x)
         return x
 
-    def forward(self, idx: torch.Tensor, targets: torch.Tensor | None = None):
+    def forward(
+        self,
+        idx: torch.Tensor,
+        targets: torch.Tensor | None = None,
+        *,
+        disable_attention: bool | None = None,
+        disable_hexcore: bool | None = None,
+    ):
         _, seq_len = idx.shape
         if seq_len > self.block_size:
             raise ValueError(f"sequence length {seq_len} exceeds block size {self.block_size}")
-        x = self.run_all_layers(self.embed(idx))
+        x = self.run_all_layers(
+            self.embed(idx),
+            disable_attention=disable_attention,
+            disable_hexcore=disable_hexcore,
+        )
         logits = self.lm_head(x)
         loss = None
         if targets is not None:

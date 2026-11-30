@@ -1,0 +1,379 @@
+{
+  "experiment": "exp_c4_06_08_hidden_worlds_and_transfer",
+  "priorities": [
+    "C4-06 Hidden-World Generalization (16..128 states, L=16..64)",
+    "C4-07 Reproducible Predictions",
+    "C4-08 Unfamiliar General-Purpose Reasoning Transfer"
+  ],
+  "part1_c4_06_hidden_worlds": {
+    "N16": {
+      "states": 16,
+      "hexCore_DeltaPlus": {
+        "meanL16": 1,
+        "meanL32": 1,
+        "meanL64": 1
+      },
+      "unconstrainedRNN": {
+        "meanL16": 0.7042,
+        "meanL32": 0,
+        "meanL64": 0
+      },
+      "contextBaseline": {
+        "meanL16": 0.1292,
+        "meanL32": 0.1708,
+        "meanL64": 0.0917
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0833
+        },
+        {
+          "seed": 1,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0625
+        },
+        {
+          "seed": 2,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.125
+        },
+        {
+          "seed": 3,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.1458
+        },
+        {
+          "seed": 4,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0417
+        }
+      ]
+    },
+    "N32": {
+      "states": 32,
+      "hexCore_DeltaPlus": {
+        "meanL16": 1,
+        "meanL32": 1,
+        "meanL64": 1
+      },
+      "unconstrainedRNN": {
+        "meanL16": 0.3417,
+        "meanL32": 0,
+        "meanL64": 0
+      },
+      "contextBaseline": {
+        "meanL16": 0.0625,
+        "meanL32": 0.0792,
+        "meanL64": 0.0792
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0833
+        },
+        {
+          "seed": 1,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.1042
+        },
+        {
+          "seed": 2,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0625
+        },
+        {
+          "seed": 3,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0625
+        },
+        {
+          "seed": 4,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0833
+        }
+      ]
+    },
+    "N64": {
+      "states": 64,
+      "hexCore_DeltaPlus": {
+        "meanL16": 1,
+        "meanL32": 1,
+        "meanL64": 1
+      },
+      "unconstrainedRNN": {
+        "meanL16": 0,
+        "meanL32": 0,
+        "meanL64": 0
+      },
+      "contextBaseline": {
+        "meanL16": 0.05,
+        "meanL32": 0.0417,
+        "meanL64": 0.0375
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0208
+        },
+        {
+          "seed": 1,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0417
+        },
+        {
+          "seed": 2,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0
+        },
+        {
+          "seed": 3,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0417
+        },
+        {
+          "seed": 4,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0833
+        }
+      ]
+    },
+    "N128": {
+      "states": 128,
+      "hexCore_DeltaPlus": {
+        "meanL16": 1,
+        "meanL32": 1,
+        "meanL64": 1
+      },
+      "unconstrainedRNN": {
+        "meanL16": 0,
+        "meanL32": 0,
+        "meanL64": 0
+      },
+      "contextBaseline": {
+        "meanL16": 0.0125,
+        "meanL32": 0.0167,
+        "meanL64": 0.0083
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0
+        },
+        {
+          "seed": 1,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0208
+        },
+        {
+          "seed": 2,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0
+        },
+        {
+          "seed": 3,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0.0208
+        },
+        {
+          "seed": 4,
+          "hexL64": 1,
+          "rnnL64": 0,
+          "ctxL64": 0
+        }
+      ]
+    }
+  },
+  "part2_c4_08_unfamiliar_transfer": {
+    "Dyck1_BracketDepth_16": {
+      "states": 16,
+      "actions": [
+        "(",
+        ")",
+        "."
+      ],
+      "unseenEvalLength": 24,
+      "hexCore_DeltaPlus": {
+        "meanL2": 1,
+        "meanUnseenLong": 1
+      },
+      "unconstrainedRNN": {
+        "meanL2": 1,
+        "meanUnseenLong": 0
+      },
+      "contextBaseline": {
+        "meanL2": 0.4125,
+        "meanUnseenLong": 0.1525
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.15
+        },
+        {
+          "seed": 1,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.2
+        },
+        {
+          "seed": 2,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.1375
+        },
+        {
+          "seed": 3,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.125
+        },
+        {
+          "seed": 4,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.15
+        }
+      ]
+    },
+    "Grid4x4_WallNav_16": {
+      "states": 16,
+      "actions": [
+        "N",
+        "S",
+        "E",
+        "W"
+      ],
+      "unseenEvalLength": 32,
+      "hexCore_DeltaPlus": {
+        "meanL2": 1,
+        "meanUnseenLong": 1
+      },
+      "unconstrainedRNN": {
+        "meanL2": 1,
+        "meanUnseenLong": 0
+      },
+      "contextBaseline": {
+        "meanL2": 0.6531,
+        "meanUnseenLong": 0.285
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.3375
+        },
+        {
+          "seed": 1,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.2625
+        },
+        {
+          "seed": 2,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.2375
+        },
+        {
+          "seed": 3,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.2875
+        },
+        {
+          "seed": 4,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.3
+        }
+      ]
+    },
+    "Register_Mod16_ALU": {
+      "states": 16,
+      "actions": [
+        "+1",
+        "+3",
+        "*2",
+        "CLR"
+      ],
+      "unseenEvalLength": 32,
+      "hexCore_DeltaPlus": {
+        "meanL2": 1,
+        "meanUnseenLong": 1
+      },
+      "unconstrainedRNN": {
+        "meanL2": 0.8594,
+        "meanUnseenLong": 0.03
+      },
+      "contextBaseline": {
+        "meanL2": 0.3937,
+        "meanUnseenLong": 0.37
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "hexLong": 1,
+          "rnnLong": 0.05,
+          "ctxLong": 0.4
+        },
+        {
+          "seed": 1,
+          "hexLong": 1,
+          "rnnLong": 0,
+          "ctxLong": 0.2625
+        },
+        {
+          "seed": 2,
+          "hexLong": 1,
+          "rnnLong": 0.0125,
+          "ctxLong": 0.375
+        },
+        {
+          "seed": 3,
+          "hexLong": 1,
+          "rnnLong": 0.0375,
+          "ctxLong": 0.375
+        },
+        {
+          "seed": 4,
+          "hexLong": 1,
+          "rnnLong": 0.05,
+          "ctxLong": 0.4375
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "c4_06_hexcore_clears_16_to_128_states_at_L64": true,
+    "c4_06_hexcore_beats_unconstrained_rnn_at_N128_L64": true,
+    "c4_08_hexcore_transfers_to_all_3_unfamiliar_domains": true,
+    "c4_08_beats_context_baseline_by_large_margin": true
+  }
+}

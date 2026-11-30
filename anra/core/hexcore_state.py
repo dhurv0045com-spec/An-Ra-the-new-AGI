@@ -1092,6 +1092,7 @@ class ARCTStateBlock(nn.Module):
 
         self._cache_enabled: bool = False
         self._state_cache: torch.Tensor | None = None
+        self.disable_state_transport: bool = False
 
     def enable_cache(self) -> None:
         self._cache_enabled = True
@@ -1108,13 +1109,18 @@ class ARCTStateBlock(nn.Module):
     def retract_ops_(self) -> None:
         self.ops.data.copy_(DualFiberStateBlock._project_col_delta_plus(self.ops.data))
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """Orthogonal-stream AR-CT forward: x_lang untouched, x_state non-bypassed."""
+    def forward(self, x: torch.Tensor, *, disable_state_transport: bool | None = None) -> torch.Tensor:
+        """Orthogonal-stream AR-CT forward: x_lang untouched, x_state non-bypassed (with C4-01 kill-switch)."""
         bsz, seq_len, _ = x.shape
         H, dh = self.num_heads, self.head_dim
         device, dtype = x.device, x.dtype
 
         x_lang = x[..., : self.lang_dim]
+        if self.disable_state_transport if disable_state_transport is None else bool(disable_state_transport):
+            return torch.cat(
+                [x_lang, torch.zeros(bsz, seq_len, self.state_dim, device=device, dtype=dtype)],
+                dim=-1,
+            )
 
         if (
             self._cache_enabled
@@ -1171,6 +1177,218 @@ class ARCTStateBlock(nn.Module):
             "max_col_l1_norm": round(float(self.ops.abs().sum(dim=-2).max().item()), 6),
             "min_entry": round(float(self.ops.min().item()), 6),
         }
+
+
+class AdaptiveCognitiveRouter(nn.Module):
+    """C4-01 / C4-02 / C4-03 Autonomous Input-Driven Pathway Router (Attention vs HexCore).
+
+    Computes a convex gate alpha(x) in [0, 1] strictly from the hidden representation x
+    (ZERO task or route label at inference!) to route contextual retrieval through the
+    Attention pathway (alpha -> 0) and compositional state tracking through Mandatory
+    HexCore State Transport (alpha -> 1). Supports C4-01 causal intervention switches:
+      - `disable_attention=True` zeroes Attention pathway output
+      - `disable_hexcore=True` zeroes HexCore pathway output
+      - `invert_router=True` replaces alpha with (1 - alpha)
+    """
+
+    def __init__(self, d_model: int, *, init_bias: float = 0.0, polarization_weight: float = 0.008) -> None:
+        super().__init__()
+        self.d_model = int(d_model)
+        self.polarization_weight = float(polarization_weight)
+        self.gate = nn.Linear(self.d_model, 1, bias=True)
+        nn.init.normal_(self.gate.weight, mean=0.0, std=0.05)
+        nn.init.constant_(self.gate.bias, float(init_bias))
+
+    def forward(
+        self,
+        query_repr: torch.Tensor,
+        attn_out: torch.Tensor,
+        hex_out: torch.Tensor,
+        *,
+        disable_attention: bool = False,
+        disable_hexcore: bool = False,
+        invert_router: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        alpha = torch.sigmoid(self.gate(query_repr))
+        if invert_router:
+            alpha = 1.0 - alpha
+        a_part = torch.zeros_like(attn_out) if disable_attention else attn_out
+        h_part = torch.zeros_like(hex_out) if disable_hexcore else hex_out
+        routed = (1.0 - alpha) * a_part + alpha * h_part
+        return routed, alpha
+
+    def polarization_loss(self, alpha: torch.Tensor) -> torch.Tensor:
+        """Symmetric unsupervised polarization bonus w * E[alpha * (1 - alpha)] (no directional bias)."""
+        return self.polarization_weight * (alpha * (1.0 - alpha)).mean()
+
+
+class MemorylessDSRLayer(nn.Module):
+    """P0 Theorem 26 Memoryless Dormant-Skill Retention (DSR) Nonlinear Block.
+
+    Solves catastrophic forgetting of dormant past skills with ZERO replay buffers,
+    ZERO episodic/information memory, and ZERO task IDs at inference by combining:
+      1. Principal-Energy Covariance Subspace Consolidation (Q1, Q2) — filters isotropic
+         noise to prevent Noise-Driven Nullspace Collapse while keeping O(d^2) geometry.
+      2. Cascading Layer-by-Layer Right-Nullspace Gradient Projection (Delta W_l (I - Q_l^T Q_l)).
+      3. Activity-Gated Weight Decay (zero weight decay on dormant/protected directions).
+      4. Function-Preserving CSE Orthogonal Width Expansion when hidden nullity exhausts.
+      5. Bias-Free Activation-Normalized Readout s * W2 @ (h / ||h||) — exact Theorem 26
+         right-nullspace invariance with zero shared-bias logit hijacking.
+    """
+
+    def __init__(
+        self,
+        in_features: int,
+        hidden_features: int,
+        out_features: int,
+        *,
+        logit_scale: float = 2.5,
+        negative_slope: float = 0.1,
+    ) -> None:
+        super().__init__()
+        self.in_features = int(in_features)
+        self.hidden_features = int(hidden_features)
+        self.out_features = int(out_features)
+        self.logit_scale = float(logit_scale)
+        self.negative_slope = float(negative_slope)
+        self.frozen_hidden_prefix: int = 0
+
+        self.w1 = nn.Parameter(torch.randn(self.hidden_features, self.in_features) * (0.35 / math.sqrt(max(1, self.in_features))))
+        self.w2 = nn.Parameter(torch.randn(self.out_features, self.hidden_features) * (0.35 / math.sqrt(max(1, self.hidden_features))))
+        self.register_buffer("q1", torch.empty(0, self.in_features))
+        self.register_buffer("q2", torch.empty(0, self.hidden_features))
+
+    def hidden_activations(self, x: torch.Tensor) -> torch.Tensor:
+        return F.leaky_relu(F.linear(x, self.w1), negative_slope=self.negative_slope)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.hidden_activations(x)
+        h_norm = h.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+        return self.logit_scale * F.linear(h / h_norm, self.w2)
+
+    @staticmethod
+    def _project_right_nullspace(mat: torch.Tensor, q_basis: torch.Tensor) -> torch.Tensor:
+        if q_basis.numel() == 0:
+            return mat
+        q = q_basis.to(device=mat.device, dtype=mat.dtype)
+        return mat - (mat @ q.t()) @ q
+
+    @staticmethod
+    def _append_principal_basis(
+        q_basis: torch.Tensor,
+        vectors: torch.Tensor,
+        *,
+        energy_ratio: float = 0.08,
+        abs_floor: float = 0.02,
+        max_added: int = 4,
+    ) -> torch.Tensor:
+        """Principal-energy covariance subspace consolidation (immune to noise-driven collapse)."""
+        X = vectors.detach().float().reshape(-1, vectors.size(-1))
+        d = X.size(-1)
+        if q_basis.numel() > 0:
+            Q = q_basis.detach().float()
+            X = X - (X @ Q.t()) @ Q
+        else:
+            Q = torch.empty(0, d, device=X.device, dtype=torch.float32)
+        if Q.size(0) >= d or X.size(0) == 0:
+            return q_basis
+        cov = (X.t() @ X) / max(1, X.size(0))
+        evals, evecs = torch.linalg.eigh(cov)
+        order = torch.argsort(evals, descending=True)
+        evals = evals[order]
+        evecs = evecs[:, order]
+        top_eig = float(evals[0].item()) if evals.numel() > 0 else 0.0
+        thresh = max(energy_ratio * top_eig, abs_floor)
+        new_dirs: list[torch.Tensor] = []
+        for idx in range(min(max_added, d - Q.size(0))):
+            if float(evals[idx].item()) < thresh:
+                break
+            v = evecs[:, idx]
+            if Q.size(0) > 0:
+                v = v - Q.t() @ (Q @ v)
+            for prev in new_dirs:
+                v = v - torch.dot(v, prev) * prev
+            vn = float(v.norm().item())
+            if vn > 1e-6:
+                new_dirs.append(v / vn)
+        if not new_dirs:
+            return q_basis
+        added = torch.stack(new_dirs, dim=0).to(device=q_basis.device, dtype=q_basis.dtype)
+        if q_basis.numel() == 0:
+            return added
+        return torch.cat([q_basis, added], dim=0)
+
+    @torch.no_grad()
+    def consolidate_subspace(
+        self,
+        x_batch: torch.Tensor,
+        *,
+        energy_ratio: float = 0.08,
+        abs_floor: float = 0.02,
+        max_in_dims: int = 4,
+        max_hidden_dims: int = 4,
+    ) -> dict[str, int]:
+        """Consolidate compact O(d^2) geometric subspace sketches Q1, Q2 and discard all raw data."""
+        h_batch = self.hidden_activations(x_batch)
+        self.q1 = self._append_principal_basis(
+            self.q1, x_batch, energy_ratio=energy_ratio, abs_floor=abs_floor, max_added=max_in_dims
+        )
+        self.q2 = self._append_principal_basis(
+            self.q2, h_batch, energy_ratio=energy_ratio, abs_floor=abs_floor * 0.75, max_added=max_hidden_dims
+        )
+        return {"rank_q1": int(self.q1.size(0)), "rank_q2": int(self.q2.size(0)), "hidden_features": self.hidden_features}
+
+    @torch.no_grad()
+    def project_gradients_(self) -> None:
+        """Apply Theorem 26 cascading right-nullspace projection to w1.grad and w2.grad."""
+        if self.w1.grad is not None:
+            self.w1.grad.copy_(self._project_right_nullspace(self.w1.grad, self.q1))
+            if self.frozen_hidden_prefix > 0:
+                self.w1.grad[: self.frozen_hidden_prefix].zero_()
+        if self.w2.grad is not None:
+            self.w2.grad.copy_(self._project_right_nullspace(self.w2.grad, self.q2))
+            if self.frozen_hidden_prefix > 0:
+                self.w2.grad[:, : self.frozen_hidden_prefix].zero_()
+
+    @torch.no_grad()
+    def apply_activity_gated_wd_(self, lr: float, weight_decay: float, eps: float = 1e-10) -> None:
+        """Apply nullspace-projected activity-gated WD (EXACT 0 decay on dormant skills)."""
+        if weight_decay <= 0.0:
+            return
+        for param, q_basis in ((self.w1, self.q1), (self.w2, self.q2)):
+            if param.grad is None:
+                continue
+            wd_mat = self._project_right_nullspace(weight_decay * param.data, q_basis)
+            active_rows = (param.grad.norm(dim=-1, keepdim=True) > eps).to(param.dtype)
+            param.data.add_(wd_mat * active_rows, alpha=-lr)
+
+    @torch.no_grad()
+    def expand_if_exhausted(self, extra_units: int = 4, min_nullity: int = 2) -> bool:
+        """Function-preserving CSE orthogonal width expansion when hidden nullspace saturates."""
+        nullity = self.hidden_features - int(self.q2.size(0))
+        if nullity >= min_nullity:
+            return False
+        k = max(1, int(extra_units))
+        device, dtype = self.w1.device, self.w1.dtype
+        old_h = self.hidden_features
+        new_h = old_h + k
+
+        # Initialize new w1 rows strictly in Null(Q1) -> exact 0 activation on all dormant inputs!
+        new_w1 = torch.randn(k, self.in_features, device=device, dtype=dtype) * (0.4 / math.sqrt(max(1, self.in_features)))
+        new_w1 = self._project_right_nullspace(new_w1, self.q1)
+        new_w2 = torch.zeros(self.out_features, k, device=device, dtype=dtype)
+
+        self.w1 = nn.Parameter(torch.cat([self.w1.data, new_w1], dim=0))
+        self.w2 = nn.Parameter(torch.cat([self.w2.data, new_w2], dim=1))
+        self.hidden_features = new_h
+        if self.q2.numel() > 0:
+            pad = torch.zeros(self.q2.size(0), k, device=device, dtype=dtype)
+            self.q2 = torch.cat([self.q2, pad], dim=1)
+        else:
+            self.q2 = torch.empty(0, new_h, device=device, dtype=dtype)
+        self.frozen_hidden_prefix = old_h
+        return True
+
 
 
 

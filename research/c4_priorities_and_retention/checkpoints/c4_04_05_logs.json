@@ -1,0 +1,310 @@
+{
+  "cells": [
+    {
+      "label": "Bypass + Adam + Random",
+      "archMST": false,
+      "optSpectralDeltaPlus": false,
+      "dataCurated": false,
+      "meanL2": 0.4781,
+      "meanL10": 0.1525,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.4219,
+          "L10": 0.125
+        },
+        {
+          "seed": 1,
+          "L2": 0.5156,
+          "L10": 0.125
+        },
+        {
+          "seed": 2,
+          "L2": 0.5,
+          "L10": 0.1625
+        },
+        {
+          "seed": 3,
+          "L2": 0.5,
+          "L10": 0.175
+        },
+        {
+          "seed": 4,
+          "L2": 0.4531,
+          "L10": 0.175
+        }
+      ]
+    },
+    {
+      "label": "Bypass + Adam + Curated",
+      "archMST": false,
+      "optSpectralDeltaPlus": false,
+      "dataCurated": true,
+      "meanL2": 0.675,
+      "meanL10": 0.1075,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.6719,
+          "L10": 0.1375
+        },
+        {
+          "seed": 1,
+          "L2": 0.6875,
+          "L10": 0.0875
+        },
+        {
+          "seed": 2,
+          "L2": 0.6719,
+          "L10": 0.125
+        },
+        {
+          "seed": 3,
+          "L2": 0.6719,
+          "L10": 0.1375
+        },
+        {
+          "seed": 4,
+          "L2": 0.6719,
+          "L10": 0.05
+        }
+      ]
+    },
+    {
+      "label": "Bypass + SpecDelta+ + Random",
+      "archMST": false,
+      "optSpectralDeltaPlus": true,
+      "dataCurated": false,
+      "meanL2": 0.5313,
+      "meanL10": 0.1225,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.5,
+          "L10": 0.1375
+        },
+        {
+          "seed": 1,
+          "L2": 0.5,
+          "L10": 0.15
+        },
+        {
+          "seed": 2,
+          "L2": 0.6094,
+          "L10": 0.125
+        },
+        {
+          "seed": 3,
+          "L2": 0.5781,
+          "L10": 0.0875
+        },
+        {
+          "seed": 4,
+          "L2": 0.4688,
+          "L10": 0.1125
+        }
+      ]
+    },
+    {
+      "label": "Bypass + SpecDelta+ + Curated",
+      "archMST": false,
+      "optSpectralDeltaPlus": true,
+      "dataCurated": true,
+      "meanL2": 0.7531,
+      "meanL10": 0.175,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.7344,
+          "L10": 0.175
+        },
+        {
+          "seed": 1,
+          "L2": 0.7188,
+          "L10": 0.1625
+        },
+        {
+          "seed": 2,
+          "L2": 0.7969,
+          "L10": 0.2
+        },
+        {
+          "seed": 3,
+          "L2": 0.7344,
+          "L10": 0.175
+        },
+        {
+          "seed": 4,
+          "L2": 0.7813,
+          "L10": 0.1625
+        }
+      ]
+    },
+    {
+      "label": "MST + Adam + Random",
+      "archMST": true,
+      "optSpectralDeltaPlus": false,
+      "dataCurated": false,
+      "meanL2": 0.9094,
+      "meanL10": 0.69,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.9219,
+          "L10": 0.75
+        },
+        {
+          "seed": 1,
+          "L2": 0.9688,
+          "L10": 0.825
+        },
+        {
+          "seed": 2,
+          "L2": 0.9219,
+          "L10": 0.8
+        },
+        {
+          "seed": 3,
+          "L2": 0.8594,
+          "L10": 0.425
+        },
+        {
+          "seed": 4,
+          "L2": 0.875,
+          "L10": 0.65
+        }
+      ]
+    },
+    {
+      "label": "MST + Adam + Curated",
+      "archMST": true,
+      "optSpectralDeltaPlus": false,
+      "dataCurated": true,
+      "meanL2": 1,
+      "meanL10": 1,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L10": 1
+        }
+      ]
+    },
+    {
+      "label": "MST + SpecDelta+ + Random",
+      "archMST": true,
+      "optSpectralDeltaPlus": true,
+      "dataCurated": false,
+      "meanL2": 0.9437,
+      "meanL10": 0.7725,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.9219,
+          "L10": 0.7375
+        },
+        {
+          "seed": 1,
+          "L2": 0.9688,
+          "L10": 0.825
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 3,
+          "L2": 0.9531,
+          "L10": 0.65
+        },
+        {
+          "seed": 4,
+          "L2": 0.875,
+          "L10": 0.65
+        }
+      ]
+    },
+    {
+      "label": "MST + SpecDelta+ + Curated",
+      "archMST": true,
+      "optSpectralDeltaPlus": true,
+      "dataCurated": true,
+      "meanL2": 1,
+      "meanL10": 1,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L10": 1
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L10": 1
+        }
+      ]
+    }
+  ],
+  "c405": {
+    "ce25_orthogonal_to_ones_spike": {
+      "trueSigma": 10,
+      "legacyMeasuredSigma": 0,
+      "legacyPostGuardTrueSigma": 10,
+      "certifiedHolderUB": 10,
+      "certifiedPostGuardTrueSigma": 1
+    },
+    "warm_start_sudden_orthogonal_spike": {
+      "trueSigma": 8,
+      "legacyMeasuredSigma": 0.8,
+      "legacyPostGuardTrueSigma": 8,
+      "certifiedPostGuardTrueSigma": 1
+    },
+    "non_normal_jordan_shear": {
+      "eigenvalueMax": 0.5,
+      "trueSigma": 5.0495,
+      "legacyPostGuardTrueSigma": 1.5,
+      "certifiedPostGuardTrueSigma": 1
+    },
+    "deep_L64_rollout_max_norm": {
+      "unconstrainedMaxNorm": 1000000000000,
+      "legacyMaxSpec15Norm": 434500000000,
+      "certifiedMaxSpec10Norm": 1
+    }
+  }
+}

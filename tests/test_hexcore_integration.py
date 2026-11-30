@@ -422,5 +422,129 @@ def test_cycle7_arct_quotient_and_sgrba() -> None:
     assert q_err < 1e-4
 
 
+def test_c4_01_causal_pathway_intervention_switches():
+    """C4-01: CausalTransformerV2 disable_attention and disable_hexcore toggle cleanly without changing default."""
+    model = CausalTransformerV2(
+        vocab_size=64,
+        n_embd=32,
+        n_head=4,
+        n_layer=2,
+        block_size=16,
+        use_hexcore=True,
+        hexcore_layers=(0, 1),
+        hexcore_state_dim=16,
+        hexcore_num_ops=4,
+        hexcore_variant="arct",
+        hexcore_num_heads=2,
+    )
+    model.eval()
+    idx = torch.randint(1, 64, (2, 8))
+    logits_full, _ = model(idx)
+    logits_no_attn, _ = model(idx, disable_attention=True)
+    logits_no_hex, _ = model(idx, disable_hexcore=True)
+
+    assert logits_full.shape == (2, 8, 64)
+    assert not torch.allclose(logits_full, logits_no_attn)
+    assert not torch.allclose(logits_full, logits_no_hex)
+
+
+def test_c4_03_adaptive_cognitive_router_causal_interventions():
+    """C4-03: AdaptiveCognitiveRouter cleanly routes and obeys disable_attention/disable_hexcore/invert_router."""
+    from anra.core.hexcore_state import AdaptiveCognitiveRouter
+
+    router = AdaptiveCognitiveRouter(d_model=16)
+    q = torch.randn(3, 16)
+    a = torch.ones(3, 4) * 2.0
+    h = torch.ones(3, 4) * -3.0
+
+    routed, alpha = router(q, a, h)
+    assert routed.shape == (3, 4)
+    assert torch.all((alpha >= 0.0) & (alpha <= 1.0))
+
+    r_no_attn, _ = router(q, a, h, disable_attention=True)
+    assert torch.allclose(r_no_attn, alpha * h, atol=1e-6)
+
+    r_no_hex, _ = router(q, a, h, disable_hexcore=True)
+    assert torch.allclose(r_no_hex, (1.0 - alpha) * a, atol=1e-6)
+
+    r_inv, alpha_inv = router(q, a, h, invert_router=True)
+    assert torch.allclose(alpha_inv, 1.0 - alpha, atol=1e-6)
+    assert torch.allclose(r_inv, (1.0 - alpha_inv) * a + alpha_inv * h, atol=1e-6)
+
+
+def test_c4_05_certified_spectral_guard_defeats_ce25():
+    """C4-05: Repaired _apply_spectral_guard catches CE-25 orthogonal-to-ones and Jordan shear spikes."""
+    from training.hexcore_muon import _apply_spectral_guard, exact_spectral_norm
+
+    # CE-25: orthogonal to all-ones vector, true sigma = 10.0
+    W_ce25 = torch.tensor(
+        [[5.0, -5.0, 0.0, 0.0], [-5.0, 5.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+    )
+    u_ones = torch.ones(4) / 2.0
+    _apply_spectral_guard(W_ce25, u_ones, max_spectral_norm=1.0)
+    assert exact_spectral_norm(W_ce25) <= 1.0 + 1e-5
+
+    # Non-normal Jordan shear [[0.5, 5.0], [0.0, 0.5]]
+    W_j = torch.tensor([[0.5, 5.0], [0.0, 0.5]])
+    _apply_spectral_guard(W_j, None, max_spectral_norm=1.0)
+    assert exact_spectral_norm(W_j) <= 1.0 + 1e-5
+
+
+def test_p0_memoryless_dsr_layer_and_activity_gated_wd():
+    """P0 Theorem 26: MemorylessDSRLayer preserves dormant outputs exactly with zero replay and zero WD drift."""
+    from anra.core.hexcore_state import MemorylessDSRLayer
+    from training.hexcore_muon import HexCoreMuon
+
+    torch.manual_seed(7)
+    layer = MemorylessDSRLayer(in_features=8, hidden_features=4, out_features=4)
+
+    # Skill 0 lives in dims [0, 1]
+    x_old = torch.zeros(4, 8)
+    x_old[0, 0] = 1.0
+    x_old[1, 0] = -1.0
+    x_old[2, 1] = 1.0
+    x_old[3, 1] = -1.0
+
+    with torch.no_grad():
+        y_old_before = layer(x_old).clone()
+    layer.consolidate_subspace(x_old, max_in_dims=2, max_hidden_dims=4)
+
+    # Trigger CSE expansion if hidden nullity exhausted
+    layer.expand_if_exhausted(extra_units=4, min_nullity=2)
+    with torch.no_grad():
+        y_old_after_expand = layer(x_old)
+    assert torch.allclose(y_old_before, y_old_after_expand, atol=1e-5)
+
+    # Train 30 steps strictly on orthogonal Task 1 (dims [4, 5]) with ZERO replay of x_old!
+    x_new = torch.zeros(4, 8)
+    x_new[0, 4] = 1.0
+    x_new[1, 4] = -1.0
+    x_new[2, 5] = 1.0
+    x_new[3, 5] = -1.0
+    y_target = torch.tensor([0, 1, 2, 3])
+
+    for _ in range(30):
+        layer.zero_grad()
+        loss = F.cross_entropy(layer(x_new), y_target)
+        loss.backward()
+        layer.project_gradients_()
+        layer.apply_activity_gated_wd_(lr=0.1, weight_decay=0.05)
+        with torch.no_grad():
+            layer.w1.data.add_(layer.w1.grad, alpha=-0.1)
+            layer.w2.data.add_(layer.w2.grad, alpha=-0.1)
+
+    with torch.no_grad():
+        y_old_after_train = layer(x_old)
+    assert torch.allclose(y_old_before, y_old_after_train, atol=1e-5)
+
+    # Verify HexCoreMuon activity_gated_wd=True causes ZERO decay on dormant rows (grad == 0)
+    p = torch.nn.Parameter(torch.tensor([[2.0, 2.0], [3.0, 3.0]]))
+    opt = HexCoreMuon([p], lr=0.1, weight_decay=0.5, max_spectral_norm=None, activity_gated_wd=True)
+    p.grad = torch.tensor([[0.0, 0.0], [1.0, 0.0]])  # Row 0 completely dormant!
+    opt.step()
+    assert torch.allclose(p.data[0], torch.tensor([2.0, 2.0]), atol=1e-6)
+
+
+
 
 
