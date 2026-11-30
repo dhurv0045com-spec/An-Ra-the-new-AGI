@@ -1,6 +1,6 @@
 # AN-RA V8-Y7 readiness — repair revision
 
-The historical Avendi file names are retained. Production authorization defaults to FALSE.
+The historical Avendi file names are retained. The current notebook defaults to `OWNER_AUTHORIZED = True`.
 
 ## Evidence already observed
 
@@ -12,12 +12,9 @@ The historical Avendi file names are retained. Production authorization defaults
 
 Corrected graph counterfactuals, matched depth/condition marginals, independent transition training and stopping, public terminal certificates, actual post-query scoring, batch-local memory edits, disjoint demonstrations, task-routed adapters, real replay and a subsequent compatible adaptation episode. Named SHA-verified historical checkpoints, strict restoration, dependency-aware two-device subprocess scheduling, genuine gated public two-turn integration and raw family-score replay. The 87 registered jobs remain; the redundant supplied-depth training arm and the frozen integration arm are now evaluation-only.
 
-## Required qualification before FULL
+## Run on Kaggle
 
-1. Latest pinned revision must pass the targeted CPU workflow, including all one-seed arms and in-place continuation.
-2. Run the pinned notebook with OWNER_AUTHORIZED=False on Kaggle 2xT4. It runs the registered preflight and the two-device engineering smoke; failure prevents launch.
-3. Mount all three original registered FULL ZIPs (Y4, Y5, Y6). Donor-preflight checks archive SHA-256 and fails closed when any are missing or changed.
-4. Only after successful preflight and owner approval, change OWNER_AUTHORIZED=True and rerun the notebook. FULL will use independent development gates and preserve excluded jobs with explicit reasons.
+Select 2xT4, enable Internet and choose Run All. After the GPU smoke passes, development starts automatically. Attach the original Y4, Y5 and Y6 FULL ZIPs to run the historical comparisons and unlock confirmation. The coordinator records missing or invalid inputs in `DONOR_INPUTS.json` and exports a resumable partial result with the affected jobs still pending. To continue in a fresh session, attach the same-revision Y7 FULL export and set `RESUME_INPUT` to its mounted path.
 
 ## Limits
 
@@ -32,3 +29,8 @@ The owner dual-T4 smoke produced 21/29 development receipts, five worker crashes
 Use the newest pinned notebook. The two older Downloads copies point to different source commits. This revision isolates preflight state by source SHA, checks both visible GPUs before running the engineering smoke, and writes Y7_PREFLIGHT_FAILURE.json on a failed gate. It strictly loads and evaluates the registered historical checkpoint paths after archive hash verification. A session cutoff checkpoints unfinished training and lists it in PENDING_QUEUE.json. Worker crashes retain their logs and fail the run.
 
 The Y4 and Y5 local archive hashes matched. The original Y6 FULL archive was unavailable in Downloads. Attach all three original ZIPs in Kaggle. Run once with OWNER_AUTHORIZED=False to qualify the two-device launch before starting FULL. Use a same-revision FULL archive for continuation.
+
+
+## Donor input failure on Kaggle
+
+The supplied run log records 29 development dispositions, 22 confirmations and zero worker errors for the two-T4 engineering smoke. The next subprocess returned status 1 because none of the three donor archive filenames appeared under the Kaggle input path. The revised notebook starts independent production development in that situation. On remount, the same run can restore the donor-dependent branch before opening the global confirmation cohort.

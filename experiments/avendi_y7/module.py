@@ -728,6 +728,23 @@ def admission_reason(job, ctx):
     return None
 
 
+def pending_donors(jobs, custody):
+    from experiments.avendi_y7.donors import ARCHIVE_PINS
+
+    missing = {name for name, row in custody.items() if row["status"] != "HASH_VERIFIED"}
+    requirements = {
+        "donor": set(ARCHIVE_PINS),
+        "archived_y6": {"AVENDI_Y6_FULL.zip"},
+        "frozen_y4": {"AVENDI_Y4_FULL.zip"},
+        "byte_diag": {"AVENDI_Y4_FULL.zip"},
+    }
+    return {
+        jid: sorted(missing & requirements[job["arm"]])
+        for jid, job in jobs.items()
+        if missing & requirements.get(job["arm"], set())
+    }
+
+
 def execute(args, jobs, source, protocol):
     if not math.isfinite(args.minutes) or args.minutes <= 0:
         raise ValueError("session minutes must be finite and positive")
@@ -740,15 +757,19 @@ def execute(args, jobs, source, protocol):
             raise ValueError("resume import requires an empty work root")
         verify_session_archive(args.resume, expected_source_commit=source, require_sidecar_sha256=False, required_members=["DESIGN.json", "CAMPAIGN.json"])
         safe_extract_planthir_archive(args.resume, root)
+    donors = {}
     if not args.canary:
         dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=HERE, text=True)
         if dirty.strip():
             raise ValueError("production requires clean tracked sources")
         if torch.cuda.device_count() < 2:
             raise ValueError("owner campaign requires two GPUs")
-        donors=y7_verify.donor_custody(args.inputs,root)
-        if any(x["status"]!="HASH_VERIFIED" for x in donors.values()):
-            raise ValueError(f"FULL launch requires the three registered donor archives: {donors}")
+        donors = y7_verify.donor_custody(args.inputs, root)
+        publish(root / "DONOR_INPUTS.json", donors)
+        print(dump_json_safe(donors), flush=True)
+    waiting_for_donors = pending_donors(jobs, donors)
+    if waiting_for_donors:
+        print("Historical archives pending. Running independent development. Confirmation stays sealed.", flush=True)
     split_hashes = y7_plan.split_design_hashes(jobs)
     design = {"source": source, "protocol": protocol, "scorer_version": y7_plan.SCORER_VERSION, "split_hashes": split_hashes, "canary": args.canary, "jobs": jobs, "ledger": y7_plan.registry_manifest(jobs)}
     if (root / "DESIGN.json").exists() and read(root / "DESIGN.json") != design:
@@ -806,19 +827,20 @@ def execute(args, jobs, source, protocol):
         publish(root / "waves" / f"{split}-{time.time_ns()}.json",
                 {"split": split, "jobs": [{"job": j, "device": d, "returncode": p.returncode} for j,d,p,_,_ in processes]})
 
-    if _confirm_lock_path(root).exists():
+    if _confirm_lock_path(root).exists() and not waiting_for_donors:
         lock_doc = seal_global_confirmation(root, jobs, rows["dev"], source, protocol, split_hashes, canary=args.canary)
     else:
         attempted = set()
         while time.time() < deadline:
             ready = sorted(j for j in jobs if j not in rows["dev"] and j not in attempted
+                           and j not in waiting_for_donors
                            and all(dep in rows["dev"] for dep in jobs[j]["depends"]))
             if not ready:
                 break
             wave = ready[:len(devices)]
             attempted.update(wave)
             run_wave("dev", wave)
-        if set(rows["dev"]) == set(jobs) and not errors:
+        if set(rows["dev"]) == set(jobs) and not errors and not waiting_for_donors:
             lock_doc = seal_global_confirmation(root, jobs, rows["dev"], source, protocol, split_hashes, canary=args.canary)
     if lock_doc is not None:
         if set(rows["confirm"]) - set(lock_doc["eligible"]):
@@ -833,10 +855,10 @@ def execute(args, jobs, source, protocol):
             run_wave("confirm", wave)
     pending = sorted(set(jobs) - set(rows["dev"]))
     confirm_pending = sorted(j for j in (lock_doc["eligible"] if lock_doc else []) if j not in rows["confirm"])
-    (root / "PENDING_QUEUE.json").write_text(dump_json_safe({"schema": "avendi-y7-pending-queue-v1", "confirm_locked": lock_doc is not None, "pending_dev": pending, "pending_confirm": confirm_pending, "deferred_at_cutoff": deferred, "errors": errors}), encoding="utf-8")
+    (root / "PENDING_QUEUE.json").write_text(dump_json_safe({"schema": "avendi-y7-pending-queue-v1", "confirm_locked": lock_doc is not None, "pending_dev": pending, "pending_confirm": confirm_pending, "waiting_for_donors": waiting_for_donors, "deferred_at_cutoff": deferred, "errors": errors}), encoding="utf-8")
     analysis = y7_verify.summarize_y7({sp: {j: {**r["result"], "engineering_canary": args.canary, "stage": jobs[j]["stage"], "arm": jobs[j]["arm"], "seed": jobs[j]["seed"]} for j, r in bucket.items()} for sp, bucket in rows.items()})
     status = "PARTIAL" if pending or confirm_pending or errors or lock_doc is None else "FINISHED"
-    data = {"execution": status, "scientific_status": "SEE_PER_CONTRAST", "engineering_canary": args.canary, "global_confirm_lock_sealed": lock_doc is not None, "scorer_version": y7_plan.SCORER_VERSION, "jobs": len(jobs), "dev": len(rows["dev"]), "confirm": len(rows["confirm"]), "pending": pending, "confirm_pending": confirm_pending, "errors": errors}
+    data = {"execution": status, "scientific_status": "SEE_PER_CONTRAST", "engineering_canary": args.canary, "global_confirm_lock_sealed": lock_doc is not None, "scorer_version": y7_plan.SCORER_VERSION, "jobs": len(jobs), "dev": len(rows["dev"]), "confirm": len(rows["confirm"]), "pending": pending, "confirm_pending": confirm_pending, "waiting_for_donors": waiting_for_donors, "errors": errors}
     for name, val in [("CAMPAIGN", data), ("ANALYSIS", analysis)]:
         (root / f"{name}.json").write_text(dump_json_safe(val), encoding="utf-8")
     rescore_doc = y7_verify.rescore_y7_evidence(root, strict=False)
@@ -845,7 +867,7 @@ def execute(args, jobs, source, protocol):
         data["execution"] = status
         data["evidence_errors"] = rescore_doc["mismatches"]
         (root / "CAMPAIGN.json").write_text(dump_json_safe(data), encoding="utf-8")
-    summary = {k: root / k for k in ("DESIGN.json", "PREFLIGHT.json", "CAMPAIGN.json", "ANALYSIS.json", "PENDING_QUEUE.json") if (root / k).exists()}
+    summary = {k: root / k for k in ("DESIGN.json", "PREFLIGHT.json", "CAMPAIGN.json", "ANALYSIS.json", "PENDING_QUEUE.json", "DONOR_INPUTS.json") if (root / k).exists()}
     if (root / "CONFIRM_LOCK.json").exists():
         summary["CONFIRM_LOCK.json"] = root / "CONFIRM_LOCK.json"
     evidence = dict(summary)
@@ -906,22 +928,21 @@ def build_y7_notebook(source_commit):
         title="Avendi V8-Y7 | Foundation of General Cognition (Kaggle 2xT4)",
         launch_command="python -m experiments.avendi_y7.module --work-root /kaggle/working/y7-state --output /kaggle/working",
         inventory_command="python -m experiments.avendi_y7.module --inventory",
-        owner_authorized=False, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src",
+        owner_authorized=True, repo_url=REPO_URL, repo_dir="/kaggle/working/anra_avendi_y7_src",
         campaign_mode="FULL", session_minutes=420,
         discover_kaggle_inputs=("AVENDI_Y4_FULL.zip", "AVENDI_Y5_FULL.zip", "AVENDI_Y6_FULL.zip"),
         mirror_outputs_to_working=True,
         preflight_commands=(
             "python -m experiments.avendi_y7.module --preflight",
             f"python -m experiments.avendi_y7.module --smoke --gpu-smoke --work-root {smoke_dir}/state --output {smoke_dir}/output --minutes 30 --inputs {smoke_dir}/no-donors",
-            f"python -m experiments.avendi_y7.module --donor-preflight --work-root {smoke_dir}/state",
         ),
         require_dual_gpu=True, emit_file_links=True, working_export_globs=globs,
         backend_modules=("experiments.avendi_y7.module",),
     )
     notebook["cells"][0]["source"].append(
-        "Enable 2xT4 and Internet. Attach the original Y4, Y5 and Y6 FULL archives. "
-        "The first run checks both GPUs and the donor inputs. After it passes, set OWNER_AUTHORIZED = True to launch. "
-        "Use RESUME_INPUT with a same-revision FULL archive in a fresh session.\n"
+        "Enable 2xT4 and Internet, then Run All. Attach the original Y4, Y5 and Y6 FULL archives for historical jobs and confirmation. "
+        "Independent development starts after the GPU smoke passes, including when archives are pending. "
+        "Use RESUME_INPUT with a same-revision Y7 FULL archive to continue in a fresh session.\n"
     )
     gate = notebook["cells"][2]["source"]
     start = next(i for i, line in enumerate(gate) if line.startswith("if REQUIRE_DUAL_GPU"))

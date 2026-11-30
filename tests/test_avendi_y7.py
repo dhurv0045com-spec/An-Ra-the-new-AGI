@@ -271,7 +271,58 @@ def test_y7_notebook_uses_revision_scoped_preflight_and_session_setting():
     cells = ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
     for cell in cells:
         ast.parse(cell)
-    assert "OWNER_AUTHORIZED = False" in cells[0]
+    assert "OWNER_AUTHORIZED = True" in cells[0]
     assert "/kaggle/working/y7-preflight-aaaaaaaaaaaa/state" in cells[1]
     assert "Y7_PREFLIGHT_FAILURE.json" in cells[1]
+    assert "--donor-preflight" not in cells[1]
     assert "'--minutes', '420'" not in cells[0]
+
+
+def test_y7_missing_donors_preserve_development_and_resume(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from experiments.avendi_y7 import module
+    from experiments.avendi_y7.donors import ARCHIVE_PINS
+
+    source, protocol = "a" * 40, "b" * 64
+    independent = "X1-exact_solver-s7"
+    dependent = "X1-archived_y6-s7"
+    registry = module.y7_plan.registry()
+    jobs = {jid: registry[jid] for jid in (independent, dependent)}
+    args = SimpleNamespace(work_root=tmp_path / "state", output=tmp_path / "out",
+                           resume=None, canary=False, gpu_smoke=False, minutes=1, inputs=[])
+    custody = {name: {"status": "MISSING"} for name in ARCHIVE_PINS}
+    calls = []
+
+    class CompletedWorker:
+        returncode = 0
+
+        def __init__(self, command, **kwargs):
+            jid = command[command.index("--worker") + 1]
+            split = command[command.index("--split") + 1]
+            calls.append((split, jid))
+            module.publish(module.receipt(args.work_root, split, jid), {
+                "job": jobs[jid], "source": source, "protocol": protocol, "split": split,
+                "canary": False, "weights": None, "status": "COMPLETE", "result": {},
+            })
+
+        def wait(self):
+            return self.returncode
+
+    monkeypatch.setattr(module.subprocess, "check_output", lambda *a, **kw: "")
+    monkeypatch.setattr(module.subprocess, "Popen", CompletedWorker)
+    monkeypatch.setattr(module.torch.cuda, "device_count", lambda: 2)
+    monkeypatch.setattr(module.y7_verify, "donor_custody", lambda *_: custody)
+    monkeypatch.setattr(module, "checks", lambda: {"ok": True})
+    monkeypatch.setattr(module, "export_session_archives", lambda *a, **kw: None)
+
+    assert module.execute(args, jobs, source, protocol) == 0
+    assert calls == [("dev", independent)]
+    queue = module.read(args.work_root / "PENDING_QUEUE.json")
+    assert queue["waiting_for_donors"] == {dependent: ["AVENDI_Y6_FULL.zip"]}
+    assert not queue["confirm_locked"]
+    assert not module._confirm_lock_path(args.work_root).exists()
+    for name in custody:
+        custody[name] = {"status": "HASH_VERIFIED"}
+    assert module.execute(args, jobs, source, protocol) == 0
+    assert calls == [("dev", independent), ("dev", dependent),
+                     ("confirm", dependent), ("confirm", independent)]
