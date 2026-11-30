@@ -1,0 +1,127 @@
+{
+  "experiment": "exp3b_qios_theorem27_lm_and_state",
+  "question": "CE-27 & Theorem 27: Does removing the competing skip shortcut + token-anchored Delta_1 solve Cycle 7 exp3 (26.25% -> >=80% L10) while preserving LM PPL?",
+  "summary": {
+    "base": {
+      "meanLMPPL": 1.4758,
+      "meanStateL2Acc": 0.4281,
+      "meanStateL10Acc": 0.27,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 1.5016,
+          "L2": 0.2031,
+          "L10": 0.35
+        },
+        {
+          "seed": 1,
+          "lmPPL": 1.5478,
+          "L2": 0.5,
+          "L10": 0.3
+        },
+        {
+          "seed": 2,
+          "lmPPL": 1.4995,
+          "L2": 0.5625,
+          "L10": 0.2125
+        },
+        {
+          "seed": 3,
+          "lmPPL": 1.4354,
+          "L2": 0.625,
+          "L10": 0.2125
+        },
+        {
+          "seed": 4,
+          "lmPPL": 1.3946,
+          "L2": 0.25,
+          "L10": 0.275
+        }
+      ]
+    },
+    "ce27_skip_hijack_arct": {
+      "meanLMPPL": 1.4184,
+      "meanStateL2Acc": 0.375,
+      "meanStateL10Acc": 0.3675,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 1.4877,
+          "L2": 0.3594,
+          "L10": 0.35
+        },
+        {
+          "seed": 1,
+          "lmPPL": 1.4635,
+          "L2": 0.3594,
+          "L10": 0.35
+        },
+        {
+          "seed": 2,
+          "lmPPL": 1.4213,
+          "L2": 0.3438,
+          "L10": 0.375
+        },
+        {
+          "seed": 3,
+          "lmPPL": 1.3442,
+          "L2": 0.5,
+          "L10": 0.5125
+        },
+        {
+          "seed": 4,
+          "lmPPL": 1.3755,
+          "L2": 0.3125,
+          "L10": 0.25
+        }
+      ]
+    },
+    "theorem27_qios_no_skip_delta1": {
+      "meanLMPPL": 1.4184,
+      "meanStateL2Acc": 0.3937,
+      "meanStateL10Acc": 0.3125,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 1.4877,
+          "L2": 0.4063,
+          "L10": 0.3375
+        },
+        {
+          "seed": 1,
+          "lmPPL": 1.4635,
+          "L2": 0.3125,
+          "L10": 0.3125
+        },
+        {
+          "seed": 2,
+          "lmPPL": 1.4213,
+          "L2": 0.2813,
+          "L10": 0.3
+        },
+        {
+          "seed": 3,
+          "lmPPL": 1.3442,
+          "L2": 0.3906,
+          "L10": 0.3625
+        },
+        {
+          "seed": 4,
+          "lmPPL": 1.3755,
+          "L2": 0.5781,
+          "L10": 0.25
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "theorem27_ppl_delta_pct_vs_base": -3.89,
+    "ce27_skip_hijack_L10": 0.3675,
+    "theorem27_no_skip_delta1_L10": 0.3125
+  },
+  "verdict": {
+    "theorem27_ppl_preserved_under_2pct": true,
+    "theorem27_L10_cleared_above_080": false,
+    "ce27_skip_hijack_confirmed_under_080": true
+  }
+}

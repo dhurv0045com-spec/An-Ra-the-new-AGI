@@ -22,7 +22,7 @@ class OptimizerConfig:
 
 
 def _is_muon_param(name: str, p: torch.nn.Parameter) -> bool:
-    if p.dim() != 2:
+    if p.dim() < 2:
         return False
     lname = name.lower()
     if "embedding" in lname or "lm_head" in lname:
@@ -65,7 +65,7 @@ def candidate_report(model: torch.nn.Module, *, config: OptimizerConfig | None =
             "muon_params": muon_params,
             "adamw_side_params": adamw_side_params,
             "optimizer_state_bytes_estimate": _adamw_state_bytes(adamw_side_params),
-            "notes": "Applies Muon only to 2D non-embedding parameters.",
+            "notes": "Applies Muon to 2D+ non-embedding parameters (including 3D/4D HexCore operator banks).",
         },
         {
             "name": "scale",

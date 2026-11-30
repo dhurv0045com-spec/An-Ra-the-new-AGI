@@ -202,7 +202,7 @@ class BlockV2(nn.Module):
 
 @MODEL_REGISTRY.register("causal_transformer_v2")
 class CausalTransformerV2(nn.Module):
-    def __init__(self, vocab_size: int, n_embd: int, n_head: int, n_layer: int, block_size: int, *, n_kv_head: int | None = None, rms_norm_eps: float = 1e-5, dropout: float = 0.0, mod_layers=(), base_seq_len: int = 512, target_seq_len: int = 2048, pad_token_id: int = 0, use_layer_temperature_bias: bool = True, use_hal: bool = False, hal_module=None, use_hexcore: bool = False, hexcore_layers=(), hexcore_state_dim: int = 32, hexcore_num_ops: int = 8, hexcore_variant: str = "legacy", hexcore_num_heads: int = 4, hexcore_kraus_rank: int = 2):
+    def __init__(self, vocab_size: int, n_embd: int, n_head: int, n_layer: int, block_size: int, *, n_kv_head: int | None = None, rms_norm_eps: float = 1e-5, dropout: float = 0.0, mod_layers=(), base_seq_len: int = 512, target_seq_len: int = 2048, pad_token_id: int = 0, use_layer_temperature_bias: bool = True, use_hal: bool = False, hal_module=None, use_hexcore: bool = False, hexcore_layers=(), hexcore_state_dim: int = 32, hexcore_num_ops: int = 8, hexcore_variant: str = "legacy", hexcore_num_heads: int = 4, hexcore_kraus_rank: int = 2, hexcore_isolate_lm_head: bool = False):
         super().__init__()
         if not 0 <= pad_token_id < vocab_size:
             raise ValueError(f"pad_token_id={pad_token_id} must be within vocab_size={vocab_size}")
@@ -226,6 +226,7 @@ class CausalTransformerV2(nn.Module):
         self.hexcore_variant = str(hexcore_variant)
         self.hexcore_num_heads = max(1, int(hexcore_num_heads))
         self.hexcore_kraus_rank = max(1, int(hexcore_kraus_rank))
+        self.hexcore_isolate_lm_head = bool(hexcore_isolate_lm_head)
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
         self.token_embedding = self.token_embedding_table
         self.blocks = nn.ModuleList([BlockV2(n_embd, n_head, n_kv_head=self.n_kv_head, eps=rms_norm_eps, dropout=dropout, base_seq_len=base_seq_len, target_seq_len=target_seq_len) for _ in range(n_layer)])
@@ -316,7 +317,7 @@ class CausalTransformerV2(nn.Module):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
     def model_config(self) -> dict[str, int | bool | str | tuple[int, ...]]:
-        return {"vocab_size": self.vocab_size, "pad_token_id": self.pad_token_id, "n_embd": self.n_embd, "n_head": self.n_head, "n_layer": self.n_layer, "block_size": self.block_size, "n_kv_head": self.n_kv_head, "base_seq_len": self.base_seq_len, "target_seq_len": self.target_seq_len, "use_layer_temperature_bias": self.use_layer_temperature_bias, "use_hal": self.use_hal, "use_hexcore": self.use_hexcore, "hexcore_layers": self.hexcore_layers, "hexcore_state_dim": self.hexcore_state_dim, "hexcore_num_ops": self.hexcore_num_ops, "hexcore_variant": self.hexcore_variant, "hexcore_num_heads": self.hexcore_num_heads, "hexcore_kraus_rank": self.hexcore_kraus_rank}
+        return {"vocab_size": self.vocab_size, "pad_token_id": self.pad_token_id, "n_embd": self.n_embd, "n_head": self.n_head, "n_layer": self.n_layer, "block_size": self.block_size, "n_kv_head": self.n_kv_head, "base_seq_len": self.base_seq_len, "target_seq_len": self.target_seq_len, "use_layer_temperature_bias": self.use_layer_temperature_bias, "use_hal": self.use_hal, "use_hexcore": self.use_hexcore, "hexcore_layers": self.hexcore_layers, "hexcore_state_dim": self.hexcore_state_dim, "hexcore_num_ops": self.hexcore_num_ops, "hexcore_variant": self.hexcore_variant, "hexcore_num_heads": self.hexcore_num_heads, "hexcore_kraus_rank": self.hexcore_kraus_rank, "hexcore_isolate_lm_head": self.hexcore_isolate_lm_head}
 
     def enable_kv_cache(self) -> None:
         """Call before inference. Never call during training."""
@@ -361,7 +362,8 @@ class CausalTransformerV2(nn.Module):
         hidden_states: list[torch.Tensor] = []
         try:
             with torch.no_grad():
-                x = self.embed(idx)
+                tok_emb = self.embed(idx)
+                x = tok_emb
                 for i, block in enumerate(self.blocks):
                     esv_state = self.esv_module(x)
                     if self.use_hal and hasattr(self, "hal_module"):
@@ -390,7 +392,10 @@ class CausalTransformerV2(nn.Module):
                         and not bool(getattr(self, "disable_hexcore", False))
                         and key in self.hexcore_blocks
                     ):
-                        x = self.hexcore_blocks[key](x)
+                        if self.hexcore_variant == "arct":
+                            x = self.hexcore_blocks[key](x, token_embed=tok_emb)
+                        else:
+                            x = self.hexcore_blocks[key](x)
                     hidden_states.append(x.detach().cpu())
         finally:
             self.train(was_training)
@@ -419,6 +424,8 @@ class CausalTransformerV2(nn.Module):
         *,
         disable_attention: bool | None = None,
         disable_hexcore: bool | None = None,
+        token_embed: torch.Tensor | None = None,
+        apply_norm: bool = True,
     ) -> torch.Tensor:
         """Run residual stream with optional gradient checkpointing and C4-01 causal intervention switches."""
         eff_disable_attn = (
@@ -450,6 +457,7 @@ class CausalTransformerV2(nn.Module):
                     if self.use_layer_temperature_bias
                     else None
                 )
+                is_arct = self.hexcore_variant == "arct"
 
                 def _block_fn(
                     x_: torch.Tensor,
@@ -460,6 +468,8 @@ class CausalTransformerV2(nn.Module):
                     mr_: MoDRouter | None = mod_router,
                     hx_: nn.Module | None = hexcore_blk,
                     da_: bool = eff_disable_attn,
+                    te_: torch.Tensor | None = token_embed,
+                    arct_: bool = is_arct,
                 ) -> torch.Tensor:
                     esv_state_ = esv_(x_)
                     if hal_ is not None:
@@ -473,7 +483,7 @@ class CausalTransformerV2(nn.Module):
                         at_ = at_ * bias_
                     out_ = b_(x_, attention_temperature=at_, mod_router=mr_, disable_attention=da_)
                     if hx_ is not None:
-                        out_ = hx_(out_)
+                        out_ = hx_(out_, token_embed=te_) if (arct_ and te_ is not None) else hx_(out_)
                     return out_
 
                 x = _torch_checkpoint(_block_fn, x, use_reentrant=False)
@@ -495,9 +505,13 @@ class CausalTransformerV2(nn.Module):
                     disable_attention=eff_disable_attn,
                 )
                 if hexcore_blk is not None:
-                    x = hexcore_blk(x)
+                    if self.hexcore_variant == "arct" and token_embed is not None:
+                        x = hexcore_blk(x, token_embed=token_embed)
+                    else:
+                        x = hexcore_blk(x)
 
-        x = self.norm_f(x)
+        if apply_norm:
+            x = self.norm_f(x)
         return x
 
     def forward(
@@ -511,11 +525,25 @@ class CausalTransformerV2(nn.Module):
         _, seq_len = idx.shape
         if seq_len > self.block_size:
             raise ValueError(f"sequence length {seq_len} exceeds block size {self.block_size}")
+        tok_emb = self.embed(idx)
+        isolate_lm = (
+            self.use_hexcore
+            and self.hexcore_isolate_lm_head
+            and self.hexcore_variant == "arct"
+            and bool(self.hexcore_blocks)
+        )
         x = self.run_all_layers(
-            self.embed(idx),
+            tok_emb,
             disable_attention=disable_attention,
             disable_hexcore=disable_hexcore,
+            token_embed=tok_emb,
+            apply_norm=not isolate_lm,
         )
+        if isolate_lm:
+            first_blk = next(iter(self.hexcore_blocks.values()))
+            lang_dim = int(getattr(first_blk, "lang_dim", self.n_embd))
+            x = torch.cat([x[..., :lang_dim], torch.zeros_like(x[..., lang_dim:])], dim=-1)
+            x = self.norm_f(x)
         logits = self.lm_head(x)
         loss = None
         if targets is not None:
