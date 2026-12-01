@@ -96,6 +96,3 @@ if __name__=="__main__":
     p.add_argument("--output",type=Path,default=HERE/"HEXCORE_DUAL_T4.ipynb")
     a=p.parse_args()
     a.output.write_text(json.dumps(build_notebook(a.commit),indent=1)+"\n",encoding="utf-8")
-
-
-

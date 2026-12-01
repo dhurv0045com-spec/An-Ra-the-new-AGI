@@ -1,5 +1,8 @@
 # Independent Hexcore validation campaign
 
+## Current executable coverage
+
+The generated HEXCORE_DUAL_T4.ipynb runs the paired G-rope/G-qios S3 acquisition pilot. Each arm targets 1,024 successful updates on a separate T4 and can export partial work. The public finite-machine panel, checkpoint continuation, live answer-path qualification and independent prediction scorer are implemented. Use the notebook only for this engineering pilot. Remaining scientific cohorts require further integration and device qualification before launch. A pilot receipt cannot satisfy a complete registered gauntlet job. The historical X6 adapter is a separate canary. Its model and source identities are distinct from the proposed E quartet.
 ## Scientific decision
 
 Test three claims separately. A native learner can infer operators and execute long compositions while preserving retrieval and language learning. A portable acquisition, optimization or retention mechanism can improve an established learner. A genuine Elendril parent benefits from a Hexcore graft on previously unseen grounded tasks. Either path can succeed independently. Fixed historical results are discovery evidence.
@@ -47,4 +50,3 @@ Confirm with independently trained matched seeds 101/202/303/404/505/606 and hel
 Preserve learning curves, distinct worlds, supervised tokens, gradient health, internal-state alignment, evidence sensitivity, first observable divergence, supported answers, unnecessary steps, false confident halts, localization, selective risk, forward/backward transfer, retained bytes, speed and memory. Publish denominator and uncertainty per component. Separate raw, constrained, externally corrected and oracle-assisted performance. The report package must contain a coverage ledger, capability registry, architecture and learning comparisons, measured interaction matrix, failure diagnosis, transfer decision and reproducibility manifest. A deferred or invalid test cannot count as evidence.
 
 **Copy-paste handoff.** Read this specification and the two pinned Level 7 manuals. Run the campaign qualification suite in an isolated checkout. Inspect the machine-readable backend status before treating any row as runnable. Complete unresolved adapters and causal gates under distinct identities, retaining every preregistered control. Deliver the source-verified notebook and evidence archive. The owner checks Kaggle quota, chooses the session limit and launches the dual-T4 scientific run.
-

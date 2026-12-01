@@ -51,4 +51,3 @@ if __name__ == "__main__":
     assert len(ids)==len(artifact["jobs"])
     assert all(set(row["comparators"])<=ids and (not row["parent"] or row["parent"] in ids) for row in artifact["jobs"])
     (HERE/"EXPERIMENT_REGISTRY.json").write_text(json.dumps(artifact,indent=2)+"\n", encoding="utf-8")
-

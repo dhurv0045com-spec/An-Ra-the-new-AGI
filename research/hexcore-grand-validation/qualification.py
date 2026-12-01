@@ -75,5 +75,3 @@ def verify_registry():
 
 if __name__=="__main__":
     print(json.dumps(dict(jobs=verify_registry(),historical=source_audit(),exact=exact_witnesses(),live=verify_live()),indent=2))
-
-

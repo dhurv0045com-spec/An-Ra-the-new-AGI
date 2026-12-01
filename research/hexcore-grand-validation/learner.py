@@ -203,5 +203,3 @@ def initialize(job,device,lr=3e-4):
     optimizer=build_optimizer(model,kind,lr=lr,weight_decay=.01)
     scaler=torch.amp.GradScaler("cuda",enabled=device.type=="cuda")
     return model,optimizer,scaler
-
-

@@ -99,6 +99,11 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(2) as pool:
             list(pool.map(launch,range(2)))
     finally:
+        from reporting import analyze
+        try:
+            analyze(evidence,HERE/"EXPERIMENT_REGISTRY.json",output=evidence/"RESULTS.md")
+        except Exception as exc:
+            atomic_json(evidence/"analysis_failure.json",{"message":str(exc)})
         files={p.relative_to(evidence).as_posix():p for p in evidence.rglob("*") if p.is_file() and p.name!="BUNDLE_MANIFEST.json" and not p.name.endswith(".tmp")}
         if files:
             receipt=export_session_archives(evidence,out/"delivery",prefix="HEXCORE",full_files=files,

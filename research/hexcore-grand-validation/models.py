@@ -197,8 +197,10 @@ class HexcoreModel(nn.Module):
             seq = tokens
             for _ in range(2):
                 generated_lm, _ = self._encode(seq)
-                next_token = generated_lm[:, -1].argmax(-1, keepdim=True).clamp_min(1)
-                seq = torch.cat((seq, next_token), dim=1)
+                last = seq.ne(0).sum(1) - 1
+                next_token = generated_lm[torch.arange(len(seq), device=seq.device), last, 1:].argmax(-1) + 1
+                seq = F.pad(seq, (0, 1))
+                seq[torch.arange(len(seq), device=seq.device), last + 1] = next_token
         _, generated_answer = self._encode(seq)
         return lm_logits, generated_answer
 
@@ -233,10 +235,11 @@ class HexcoreModel(nn.Module):
         seq = tokens
         for _ in range(steps):
             logits, _ = self._encode(seq)
-            next_token = logits[:, -1].argmax(-1, keepdim=True)
-            # Token zero is reserved for right padding; generated positions are always public IDs.
-            next_token = next_token.clamp_min(1)
-            seq = torch.cat((seq, next_token), dim=1)
+            last = seq.ne(0).sum(1) - 1
+            indices = torch.arange(len(seq), device=seq.device)
+            next_token = logits[indices,last,1:].argmax(-1) + 1
+            seq = F.pad(seq, (0,1))
+            seq[indices,last+1] = next_token
         return seq
 
 
@@ -251,7 +254,7 @@ def build_model(arm: str, scale: str = "tiny") -> nn.Module:
 def build_optimizer(model: nn.Module, kind: str, lr: float = 1e-3, weight_decay: float = 0.01):
     kind = kind.lower()
     if kind == "adamw":
-        return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+        return torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9,0.95), weight_decay=weight_decay)
     if kind in {"muon", "certified"}:
         matrix, side = [], []
         for name, p in model.named_parameters():
@@ -281,4 +284,3 @@ def post_step(model: nn.Module):
     for module in model.modules():
         if isinstance(module, ARCTStateBlock):
             module.retract_ops_()
-

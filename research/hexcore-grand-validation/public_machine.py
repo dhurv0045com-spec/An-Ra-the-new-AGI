@@ -88,4 +88,3 @@ def oracle_target(family,split,world,case,depth,task,policy="none"):
 
 def semantic_edit_pair(family,split,world,case,depth,task,policy="none"):
     return tuple(_episode(family,split,world,case,depth,task,0,policy,e) for e in (False,True))
-

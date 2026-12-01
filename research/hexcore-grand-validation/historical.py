@@ -68,4 +68,3 @@ def point7(arm,out):
         ref=json.loads((C7/(BASE+".json")).read_text())
         if data["summary"]!=ref["summary"]: raise ValueError("Point-7 reproduction failed")
     return {"arm":arm,"source_sha256":hashlib.sha256(src.encode()).hexdigest(),"summary":data["summary"]}
-
