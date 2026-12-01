@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 BUNDLE_ROOT = HERE.parents[1]
 X2_SOURCE = BUNDLE_ROOT / "historical_elendril"
 X2_COMMIT = "07a3a189b6fb2a7f119aefe9e5d0c65cb37ce9fd"
-X6_COMMIT = "e21481ee1e11e1d2c4c97f2efe246efa8c5dee93"
+X6_COMMIT = "07a3a189b6fb2a7f119aefe9e5d0c65cb37ce9fd"
 E_ARMS = ("parent", "graft", "sham", "dense")
 
 
@@ -109,12 +109,17 @@ def _install_qios_variant(models, variant: str):
                 routed = self.hexcore_dense(hidden)
             else:
                 token_embed = self.core.embedding(token_ids)
-                routed = self.hexcore_state(hidden, token_embed=token_embed)
                 if variant == "sham":
-                    # Pair each example with the previous example's state.
-                    # For single-example autoregressive generation, shift the
-                    # sequence stream so the sham stays active at batch size 1.
-                    routed = routed.roll(1, dims=0 if token_ids.shape[0] > 1 else 1)
+                    # Same ARCT computation and tensor shapes, but a fixed
+                    # public null donor cannot leak another row or future token.
+                    routed = self.hexcore_state(torch.zeros_like(hidden),
+                                                token_embed=torch.zeros_like(token_embed))
+                else:
+                    routed = self.hexcore_state(hidden, token_embed=token_embed)
+                # Preserve the protected language slice. Only the transported
+                # state subspace can influence the byte head.
+                routed = torch.cat((torch.zeros_like(routed[..., :self.hexcore_state.lang_dim]),
+                                    routed[..., self.hexcore_state.lang_dim:]), dim=-1)
             end = kwargs.get("prompt_end_positions", kwargs.get("action_positions"))
             if end is None:
                 end = (token_ids != getattr(self, "pad_id", 0)).long().sum(-1).sub(1).clamp_min(0)
@@ -133,6 +138,7 @@ def _install_qios_variant(models, variant: str):
             return out
         model.forward = MethodType(forward_with_hexcore, model)
         counts[variant] = sum(p.numel() for p in model.parameters())
+        counts[variant + "_aux"] = mechanism_params
         return model
 
     return build, counts
@@ -157,16 +163,29 @@ def _x6_job(job: Mapping[str, Any], plan, device: str, canary: bool) -> dict[str
     return spec
 
 
+def _historical_x6_modules():
+    if not X2_SOURCE.is_dir():
+        raise FileNotFoundError(f"offline Elendril source closure is missing: {X2_SOURCE}")
+    source = str(X2_SOURCE)
+    while source in sys.path:
+        sys.path.remove(source)
+    sys.path.insert(0, source)
+    if str(BUNDLE_ROOT) in sys.path:
+        sys.path.remove(str(BUNDLE_ROOT))
+    sys.path.insert(1, str(BUNDLE_ROOT))
+    import importlib
+    return (importlib.import_module("experiments.x6.models"),
+            importlib.import_module("experiments.x6.plan"),
+            importlib.import_module("experiments.x6.eval"),
+            importlib.import_module("experiments.x6.schedule"))
+
+
 def _run_e(job: Mapping[str, Any], lane, folder: Path, cutoff, identity) -> dict[str, Any]:
     _check_cutoff(cutoff)
-    import elendril_bridge as bridge
     device = _device(lane)
     canary = bool(job.get("canary", False))
-    models, plan, evaluator, _schedule = bridge._load_pinned(folder / "bridge")
-    bridge._install_normalized_byte_graft(models.X6CognitiveModel)
-    # Use the same genuine R-Ref/X4 constructor for the quartet and install the
-    # normalized byte-distribution graft path before constructing any model.
-    plan.build_x6_model = models.build_x6_model
+    models, plan, _evaluator, _schedule = _historical_x6_modules()
+    # Use the same genuine X4 R-Ref constructor for all four registered arms.
     arm = _arm(job)
     build_variant, parameter_counts = _install_qios_variant(models, arm)
     plan.build_x6_model = build_variant
@@ -180,6 +199,7 @@ def _run_e(job: Mapping[str, Any], lane, folder: Path, cutoff, identity) -> dict
     rec = dict(rec)
     rec.update({"architecture": "R-Ref", "hexcore_variant": arm,
                 "parameter_count": parameter_counts.get(arm),
+                "hexcore_aux_parameter_count": parameter_counts.get(arm + "_aux", 0),
                 "primary_score": rec.get("dev_joint_y"),
                 "retrieval_score": rec.get("terminal_supported_acc", rec.get("dev_marginal_acc")),
                 "generated_byte_path_used": True,
@@ -223,16 +243,60 @@ def _enable_x2_resume(runner) -> None:
         def __init__(self, *args, **kwargs):
             kwargs["resume"] = True
             super().__init__(*args, **kwargs)
-            self._bridge_target_updates = int(self.recipe.total_updates)
-
-        def step(self):
-            if int(self.state.global_update) >= self._bridge_target_updates:
-                return {"update": int(self.state.global_update), "loss": 0.0,
-                        "lr": float(self.optimizer.param_groups[0]["lr"]),
-                        "bridge_resumed_complete": True}
-            return super().step()
 
     runner.GenericExperimentTrainer = ResumableTrainer
+
+    def train_resuming(**kw):
+        split = "confirmation" if "confirmation" in kw["dataset_name"] else (
+            "dev" if "t14" in kw["dataset_name"] else "train")
+        ds_bundle = runner.x2_dataset_factory(
+            {"dataset_name": kw["dataset_name"], "seed": kw["seed"], "split": split},
+            cpu_canary=kw["canary"])
+        train_data = ds_bundle["train_data"]
+        updates = int(kw["updates"])
+        recipe = runner.GenericTrainRecipe(
+            seed=kw["seed"], total_updates=updates,
+            batch_size=4 if kw["canary"] else 16, micro_batch_size=2,
+            lr=1e-3 if kw["canary"] else 1e-4, objective=kw["objective"],
+            sampling="uniform", schedule="cosine", precision="fp32")
+        lineage_id = f"{kw['job_id'].lower()}-{kw['architecture'].lower()}-s{kw['order_seed']}"
+        trainer = runner.GenericExperimentTrainer(
+            backend_id="elendril_x2", model=kw["model"], model_spec=kw["model_spec"],
+            recipe=recipe, loss_fn=runner.x2_loss_fn, items=train_data.items,
+            data_provenance=train_data.manifest, order_seed=kw["order_seed"],
+            source_commit=kw["source_commit"], root=kw["work_root"] / "checkpoints",
+            lineage=lineage_id, device=kw["device"], cpu_canary=kw["canary"], resume=True)
+        start = int(trainer.state.global_update)
+        milestone_set = {int(m) for m in kw["milestones"] if int(m) > 0}
+        logs, recorded = [], []
+        for _ in range(start, updates):
+            info = trainer.step()
+            logs.append(info)
+            cur = int(info["update"])
+            if cur in milestone_set or cur == updates:
+                sha = trainer.save(prune_old=False)
+                trainer.store.record_milestone(threshold_tokens=trainer.state.cumulative_tokens,
+                                               checkpoint_sha256=sha)
+                recorded.append({"global_update": cur,
+                    "cumulative_tokens": int(trainer.state.cumulative_tokens),
+                    "checkpoint_sha256": sha, "loss": float(info["loss"]),
+                    "lr": float(info["lr"])})
+            cutoff = getattr(runner, "_bridge_cutoff", None)
+            if cutoff is not None and time.time() >= float(cutoff) and cur < updates:
+                sha = trainer.save(prune_old=False)
+                trainer.store.record_milestone(threshold_tokens=trainer.state.cumulative_tokens,
+                                               checkpoint_sha256=sha)
+                raise TimeoutError(f"X2 saved resumable checkpoint at update {cur} before cutoff")
+        if trainer.published_update < trainer.state.global_update:
+            sha = trainer.save(prune_old=False)
+            recorded.append({"global_update": int(trainer.state.global_update),
+                "cumulative_tokens": int(trainer.state.cumulative_tokens),
+                "checkpoint_sha256": sha})
+        return {"ds_bundle": ds_bundle, "split": split, "trainer": trainer,
+                "lineage_id": lineage_id, "step_logs": logs, "milestones": recorded,
+                "optimizer_group_receipt": runner.optimizer_group_receipt(kw["model"], trainer.optimizer)}
+
+    runner._train_standalone_with_trainer = train_resuming
 
 
 def _run_b(job: Mapping[str, Any], lane, folder: Path, cutoff, identity) -> dict[str, Any]:
@@ -240,6 +304,7 @@ def _run_b(job: Mapping[str, Any], lane, folder: Path, cutoff, identity) -> dict
     import torch
     runner, tasks = _historical_x2_modules()
     _enable_x2_resume(runner)
+    runner._bridge_cutoff = cutoff
     device = _device(lane)
     if device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("X2 historical job requires the requested CUDA device")
@@ -328,9 +393,8 @@ def evaluate_locked(job, lane, folder, cutoff, identity, split):
         raise ValueError("locked evaluation requires the matching complete registered receipt")
     if job.get("group") == "E":
         import torch
-        import elendril_bridge as bridge
         device = _device(lane)
-        models, _plan, evaluator, _schedule = bridge._load_pinned(folder / "bridge")
+        models, _plan, evaluator, _schedule = _historical_x6_modules()
         arm = _arm(job)
         build_variant, _counts = _install_qios_variant(models, arm)
         model = build_variant("R-Ref", str(job.get("scale", "S20")), seed=int(job["initialization_seed"]))

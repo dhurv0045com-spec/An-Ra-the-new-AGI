@@ -64,9 +64,12 @@ def _endpoint_complete(job, metrics):
                          for f in required_families for t in required_tasks for d in required_depths)
         if job["group"] == "G":
             retention = metrics.get("retention", {})
+            required_retention = {"old_before", "old_after", "norm_matched_sham", "noise_norm"}
+            if job.get("arm") == "full":
+                required_retention |= {"dsr_mode", "dsr_rank", "retained_bytes"}
             return (full_panel and metrics.get("adaptation_protocol") ==
                     {"sigma": 0.05, "decay": 0.05, "replay": False} and
-                    {"old_before", "old_after", "norm_matched_sham", "noise_norm"}.issubset(retention))
+                    required_retention.issubset(retention))
         return full_panel
     if job["group"] == "R":
         required = {"old_before", "old_after", "new_a", "new_b", "rank", "retained_bytes"}
@@ -83,9 +86,9 @@ def _parent_checkpoint(job, folder, device):
     if not parent_id:
         raise ValueError("retention job has no registered parent")
     parent_folder = Path(folder).parent / parent_id
-    if not (parent_folder / "latest.json").is_file():
-        raise FileNotFoundError(f"registered parent checkpoint unavailable: {parent_id}")
-    ck, ptr = restore(parent_folder, "latest", device)
+    if not (parent_folder / "acquired.json").is_file():
+        raise FileNotFoundError(f"registered acquired parent checkpoint unavailable: {parent_id}")
+    ck, ptr = restore(parent_folder, "acquired", device)
     return ck, ptr["sha256"]
 
 
@@ -103,7 +106,7 @@ def _retention_setup(model, optimizer, arm, anchor_rows, device):
     if layer is None:
         raise ValueError("registered retention model has no DSR readout")
     feats = _feature_batch(model, anchor_rows, device)
-    if arm in {"fixed-null", "fixed-null-zero-wd", "dsr", "dsr-gated", "expand"}:
+    if arm in {"fixed-null", "fixed-null-zero-wd", "dsr", "dsr-gated", "expand"} and not layer.q1.numel():
         layer.consolidate_subspace(feats)
     handles = []
     if arm in {"fixed-null", "fixed-null-zero-wd", "dsr", "dsr-gated", "expand"}:
@@ -124,9 +127,15 @@ def _retention_setup(model, optimizer, arm, anchor_rows, device):
         for group in optimizer.param_groups:
             group["weight_decay"] = 0.0
     if arm == "dsr-gated":
-        for group in optimizer.param_groups:
-            if any(p is layer.w1 or p is layer.w2 for p in group["params"]):
-                group["weight_decay"] = 0.0
+        protected = {id(layer.w1), id(layer.w2)}
+        for group in list(optimizer.param_groups):
+            selected = [p for p in group["params"] if id(p) in protected]
+            if selected and float(group.get("weight_decay", 0.0)) != 0.0:
+                group["params"] = [p for p in group["params"] if id(p) not in protected]
+                new_group = dict(group)
+                new_group["params"] = selected
+                new_group["weight_decay"] = 0.0
+                optimizer.add_param_group(new_group)
     return layer, handles, replay, feats
 
 
@@ -170,7 +179,9 @@ def _add_embedding_noise(model, seed, sigma=0.05):
 
 def _norm_matched_sham(model, acquired_state, delta_norm, seed):
     sham = copy.deepcopy(model)
-    sham.load_state_dict(acquired_state)
+    filtered = {k: v for k, v in acquired_state.items()
+                if k not in {"retention.q1", "retention.q2"}}
+    sham.load_state_dict(filtered, strict=False)
     gen = torch.Generator(device=next(sham.parameters()).device)
     gen.manual_seed(int(seed))
     params = list(sham.parameters())
@@ -189,6 +200,21 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
     device = torch.device(f"cuda:{lane}" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":
         torch.cuda.set_device(device)
+    probe_evidence = None
+    peak_lr = 3e-4
+    if job["group"] == "O":
+        probe_path = folder / "optimizer_probe.json"
+        if probe_path.is_file():
+            cached = json.loads(probe_path.read_text(encoding="utf-8"))
+            if cached.get("job") != job["id"] or cached.get("identity") != identity:
+                raise ValueError("optimizer probe cache identity mismatch")
+            peak_lr, probe_evidence = float(cached["selected_lr"]), cached["evidence"]
+        else:
+            from optimizer_probe import choose_lr
+            peak_lr, probe_evidence = choose_lr(job, device, float(cutoff))
+            peak_lr = float(peak_lr)
+            atomic_json(probe_path, {"job": job["id"], "identity": identity,
+                                     "selected_lr": peak_lr, "evidence": probe_evidence})
     model, optimizer, scaler = initialize(job, device)
     step, journal, imported_sha = 0, [], None
     ck = None
@@ -216,6 +242,7 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
         init_evidence = _configure_arm(model, job)
     is_retention = job["group"] == "R"
     old_rows, layer, handles, replay = [], None, [], None
+    g_full_layer, g_full_handles = None, []
     ewc = None
     pre_metrics = None
     if is_retention:
@@ -225,8 +252,11 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
         pre_metrics = evaluate(model, job, device, "dev",
                                folder / "old_before_predictions.jsonl",
                                tasks=("composition", "retrieval"))
+        save_checkpoint(folder, model, optimizer, scaler, 1024, identity,
+                        device, "acquired", [], prefix="acquired",
+                        extra={"parent_checkpoint_sha256": imported_sha})
         if (_old_score(pre_metrics) or 0.0) < 0.85:
-            atomic_json(folder / "acquired.json", {"status": "GATED_PARENT_COMPETENCE",
+            atomic_json(folder / "acquired_metrics.json", {"status": "GATED_PARENT_COMPETENCE",
                         "parent_checkpoint_sha256": imported_sha,
                         "old_competence": _old_score(pre_metrics)})
             receipt = {"job": job["id"], "step": 1024,
@@ -237,9 +267,6 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
                        "parent_checkpoint_sha256": imported_sha}
             atomic_json(folder / "receipt.json", receipt)
             return receipt
-        save_checkpoint(folder, model, optimizer, scaler, 1024, identity,
-                        device, "acquired", [], prefix="acquired",
-                        extra={"parent_checkpoint_sha256": imported_sha})
         layer, handles, replay, feats = _retention_setup(
             model, optimizer, job["arm"], old_rows, device)
         if job["arm"] == "ewc":
@@ -265,13 +292,17 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
                         folder, model, optimizer, scaler, step, identity, device,
                         "acquired", journal, prefix="acquired")
                     acquired_score = _old_score(acquired_metrics)
-                    atomic_json(acquired_path, {"status": "ACQUIRED",
+                    atomic_json(folder / "acquired_metrics.json", {"status": "ACQUIRED",
                                 "checkpoint_sha256": acquired_sha,
                                 "old_competence": acquired_score,
                                 "metrics": acquired_metrics})
-                    if (acquired_score or 0.0) < 0.85:
-                        gated_parent = True
-                        break
+                if job["arm"] == "full" and g_full_layer is None:
+                    g_full_layer, g_full_handles, _, _ = _retention_setup(
+                        model, optimizer, "dsr-gated",
+                        training_rows(job, 0, adapt=False, count=128), device)
+                    save_checkpoint(folder, model, optimizer, scaler, step, identity,
+                                    device, "registered", journal,
+                                    extra={"parent_checkpoint_sha256": imported_sha})
             if time.time() >= cutoff:
                 break
             base_updates = 1024 if is_retention else int(job["updates"])
@@ -280,7 +311,7 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
             horizon = int(job["updates"]) if is_retention else (
                 int(job.get("adaptation_updates", 0)) if adapting else int(job["updates"]))
             for group in optimizer.param_groups:
-                group["lr"] = lr_at(phase_step, horizon, 3e-4)
+                group["lr"] = lr_at(phase_step, horizon, peak_lr)
                 if job["group"] == "G" and adapting:
                     group["weight_decay"] = 0.05
             start = time.monotonic()
@@ -303,6 +334,9 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
                 if replay is not None and adapting:
                     for row in rows[4:]:
                         replay.add(row)
+            if job["group"] == "G" and job["arm"] == "full" and adapting and success:
+                g_full_layer.project_gradients_()
+                g_full_layer.apply_activity_gated_wd_(group["lr"], 0.05)
             if device.type == "cuda":
                 torch.cuda.synchronize(device)
             journal.append({"step": step, "loss": loss, "applied": success,
@@ -321,6 +355,8 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
     if is_retention:
         for handle in handles:
             handle.remove()
+    for handle in g_full_handles:
+        handle.remove()
     if step == target_steps and time.time() < cutoff:
         eval_tasks = ("composition", "retrieval", "new_a", "new_b") if job["group"] in ("G", "R") else None
         prediction_name = "public_predictions.jsonl" if split == "dev" else f"{split}_predictions.jsonl"
@@ -339,13 +375,14 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
             }
             atomic_json(folder / f"{split}_metrics.json", metrics)
         if job["group"] == "G":
-            acquired_meta = json.loads((folder / "acquired.json").read_text(encoding="utf-8"))
+            acquired_meta = json.loads((folder / "acquired_metrics.json").read_text(encoding="utf-8"))
             acquired_ck, _ = restore(folder, "acquired", device)
             acquired_state = acquired_ck["model"]
-            current_state = model.state_dict()
-            delta_sq = sum(float((current_state[k].float() - acquired_state[k].to(device).float())
-                                 .square().sum())
-                           for k in current_state if current_state[k].is_floating_point())
+            current_params = dict(model.named_parameters())
+            acquired_params = {k: v for k, v in acquired_state.items()
+                               if k in current_params}
+            delta_sq = sum(float((current_params[k].float() - acquired_params[k].to(device).float())
+                                 .detach().square().sum()) for k in current_params)
             delta = math.sqrt(delta_sq)
             sham = _norm_matched_sham(model, acquired_state, delta,
                                       int(job["order_seed"]) + 9187)
@@ -359,6 +396,14 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
                 "norm_matched_sham": _old_score(sham_metrics),
                 "noise_norm": delta,
             }
+            if job["arm"] == "full":
+                metrics["retention"].update({
+                    "dsr_mode": "activity_gated_nullspace",
+                    "dsr_rank": {"q1": int(model.retention.q1.size(0)),
+                                 "q2": int(model.retention.q2.size(0))},
+                    "retained_bytes": int(model.retention.q1.numel() * model.retention.q1.element_size() +
+                                          model.retention.q2.numel() * model.retention.q2.element_size()),
+                })
             metrics["adaptation_protocol"] = {"sigma": 0.05, "decay": 0.05,
                                               "replay": False}
             atomic_json(folder / f"{split}_metrics.json", metrics)
@@ -371,6 +416,14 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
                "primary_score": _primary_score(job, metrics),
                "retrieval_score": _mean_endpoint(metrics, "retrieval"),
                "perplexity": metrics.get("perplexity") if metrics else None,
+               "optimizer_probe": probe_evidence,
+               "sample_accounting": {"successful_updates": step,
+                                     "registered_batch_size": 16,
+                                     "examples_seen": step * 16},
+               "gradient_health": {"attempted_updates": len(journal),
+                                    "successful_updates": sum(bool(j["applied"]) for j in journal),
+                                    "skipped_updates": sum(not bool(j["applied"]) for j in journal),
+                                    "preclip_norms": [j["norm"] for j in journal]},
                "initialization": init_evidence,
                "imported_pilot_sha256": imported_sha,
                "parent_checkpoint_sha256": imported_sha if is_retention else None,

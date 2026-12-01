@@ -132,7 +132,7 @@ def _c2_episode(family, split, world, case, depth, task, renderer, policy, edite
     start=q.randrange(16) if task=="retrieval" else missing[case%len(missing)]
     if task=="new_a": start=(start+5)%16
     elif task=="new_b": start=(start+9)%16
-    if policy in ("twin","uncertainty") and task!="retrieval": queries=[start] if start in missing else []
+    if policy in ("twin","uncertainty") and task=="composition": queries=[start] if start in missing else []
     if edited: start=(start+1)%16
     if task=="retrieval": ops=[3]
     else: ops=[0]+[1]*(depth-1)
@@ -213,8 +213,8 @@ def semantic_edit_pair(family,split,world,case,depth,task,policy="none"):
 def register_witnesses(order_seed, count=None):
     """Matched public calibration rows for register operator initialization.
 
-    Every row carries the same complete two-operator transition database and
-    asks for a one- or two-step word from every starting state.
+    Every row carries the same singleton-A and paired AB/BA public database,
+    then asks for one of those words from a starting state.
     """
     r=random.Random(_seed("register-calibration",order_seed))
     alphabet=list(range(65,81)); r.shuffle(alphabet)

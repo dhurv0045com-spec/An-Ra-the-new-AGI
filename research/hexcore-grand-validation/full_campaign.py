@@ -196,6 +196,8 @@ def main():
     try:
         run(args,jobs,evidence,manifest,start+60*args.minutes)
     finally:
+        from sealed_report import analyze_locked
+        atomic_json(evidence/"sealed_claims.json",analyze_locked(evidence,jobs,CONTROLS))
         from reporting import analyze
         try: analyze(evidence,HERE/"EXPERIMENT_REGISTRY.json",output=evidence/"RESULTS.md")
         except Exception as e: atomic_json(evidence/"analysis_failure.json",{"message":str(e)})

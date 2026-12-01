@@ -71,6 +71,9 @@ def test_independent_families_run_through_learner_interface():
         left, right = semantic_edit_pair(family, "dev", 10003, 9, 16, "composition")
         assert left["input_ids"] != right["input_ids"]
         assert left["target"] != right["target"]
+        rendered=[example(family,"dev",10003,9,16,"composition",renderer=r) for r in range(4)]
+        assert len({row["audit"]["semantic_target"] for row in rendered})==1
+        assert len({tuple(row["input_ids"]) for row in rendered})==4
         new_a=example(family,"transfer",30007,13,16,"new_a",policy="twin")
         new_b=example(family,"transfer",30007,13,16,"new_b",policy="twin")
         assert new_a["input_ids"][:new_a["input_ids"].index(63)] == new_b["input_ids"][:new_b["input_ids"].index(63)]

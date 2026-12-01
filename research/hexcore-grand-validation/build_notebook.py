@@ -124,7 +124,15 @@ print('Verified',len(manifest['files']),'source objects at',manifest['implementa
            code(bootstrap),code("""args = [sys.executable,str(campaign/'full_campaign.py'),'--out','/kaggle/working/hexcore_full_results','--minutes',str(SESSION_MINUTES)]
 if PILOT_ARCHIVE is None and not RESUME_ARCHIVE:
     candidates=sorted(pathlib.Path('/kaggle/input').rglob('results.zip'))
-    PILOT_ARCHIVE=next((str(p) for p in candidates if zipfile.is_zipfile(p) and 'hexcore_results/delivery/HEXCORE_FULL.zip' in zipfile.ZipFile(p).namelist()),None)
+    for candidate in candidates:
+        if zipfile.is_zipfile(candidate):
+            with zipfile.ZipFile(candidate) as result_zip:
+                if 'hexcore_results/delivery/HEXCORE_FULL.zip' in result_zip.namelist():
+                    PILOT_ARCHIVE = str(candidate)
+                    break
+    if PILOT_ARCHIVE is None:
+        PILOT_ARCHIVE = next((str(p) for p in pathlib.Path('/kaggle/input').rglob('HEXCORE_FULL.zip') if p.stat().st_size==73477215 and hashlib.sha256(p.read_bytes()).hexdigest()=='0db2807617852f1346e27a6fcb1ffc8ca9f837f2167dc348f863c7bebc8028f9'),None)
+    print('Importing pilot from', PILOT_ARCHIVE or 'fresh model initializations')
 if PILOT_ARCHIVE: args += ['--pilot',str(PILOT_ARCHIVE)]
 if RESUME_ARCHIVE: args += ['--resume',str(RESUME_ARCHIVE)]
 subprocess.run(args,cwd=root,check=True)
