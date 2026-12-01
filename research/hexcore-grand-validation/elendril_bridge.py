@@ -51,9 +51,10 @@ def _git_root(folder: Path) -> Path:
 def _materialize(folder: Path) -> Path:
     dst = folder / "pinned_source"
     marker = dst / ".bridge_source.json"
+    closure = required_source_closure()
     if marker.exists():
         saved = json.loads(marker.read_text(encoding="utf8"))
-        if saved.get("commit") == PINNED_COMMIT:
+        if saved.get("commit") == PINNED_COMMIT and saved.get("closure") == closure:
             return dst
         shutil.rmtree(dst)
     dst.mkdir(parents=True, exist_ok=True)
@@ -82,7 +83,7 @@ def _materialize(folder: Path) -> Path:
     if code:
         raise RuntimeError(f"git archive failed ({code}): {stderr[-2000:]}")
     manifest = {"commit": PINNED_COMMIT, "audit_commit": X6_AUDIT_COMMIT,
-                "closure": required_source_closure()}
+                "closure": closure}
     marker.write_text(json.dumps(manifest, sort_keys=True, indent=2), encoding="utf8")
     return dst
 
@@ -162,14 +163,21 @@ def _normalized_byte_canary(model, device: str = "cpu") -> dict[str, Any]:
         active = model(ids, pos, mask, **kw)
         before = active["log_p_unified"].clone()
         donor = model.donor_proj.weight.detach().clone()
-        model.donor_proj.weight.zero_()
-        off = model(ids, pos, mask, **kw)
-        model.donor_proj.weight.copy_(donor)
+        try:
+            model.donor_proj.weight.zero_()
+            off = model(ids, pos, mask, **kw)
+        finally:
+            model.donor_proj.weight.copy_(donor)
+        with model.ablate_mechanism("disable_opbank"):
+            disabled_a = model(ids, pos, mask, **kw)["log_p_unified"].clone()
+            model.donor_proj.weight.zero_()
+            disabled_b = model(ids, pos, mask, **kw)["log_p_unified"].clone()
+            model.donor_proj.weight.copy_(donor)
     delta = (before - off["log_p_unified"]).abs()
     return {"normalized_byte_delta_max": float(delta.max().item()),
             "action_delta_max": float((active["action_logits"]-off["action_logits"]).abs().max().item()),
             "normalized_path_live": bool(delta.max().item() > 0),
-            "disabled_zero_effect": bool(delta.max().item() == 0) if False else None}
+            "disabled_zero_effect": bool((disabled_a-disabled_b).abs().max().item() == 0)}
 
 
 def _arm_job(plan, arm: str, seed: int, objective: str, ledger: Mapping[str, Any]) -> dict[str, Any]:
@@ -216,26 +224,49 @@ def run(job, folder, device="cpu", deadline=None, identity=None) -> dict[str, An
     _install_normalized_byte_graft(models.X6CognitiveModel)
     plan.build_x6_model = models.build_x6_model
     bridge = request.get("bridge")
-    arms = ("P-Ref", "R-Ref") if bridge == "x2_pr" else (str(request.get("architecture", "R-Ref")),)
-    invalid = set(arms) - set(SUPPORTED_ARMS)
+    x2_pr = bridge == "x2_pr"
+    arms = ("P", "R") if x2_pr else (str(request.get("architecture", "R-Ref")),)
+    invalid = set(arms) - (set(("P", "R")) if x2_pr else set(SUPPORTED_ARMS))
     if invalid: raise ValueError(f"unsupported pinned architecture(s): {sorted(invalid)}")
     # Source ledger supplies authentic task manifests, budgets, and evals.
-    ledger = plan.build_x6_campaign_ledger(source_commit=PINNED_COMMIT, canary=True)
+    ledger = plan.build_x6_campaign_ledger(source_commit=PINNED_COMMIT, canary=True) if not x2_pr else None
+    x2_runner = importlib.import_module("experiments.x2.lineage_runner") if x2_pr else None
     results=[]
     for arm in arms:
         _deadline_check(deadline)
         seed = int(request.get("seed", 7))
         objective = str(request.get("objective", "B1-PureCE"))
-        spec = _arm_job(plan, arm, seed, objective, ledger)
-        spec["updates"] = min(4, int(request.get("updates", spec.get("updates", 4))))
-        spec["init_seed"] = seed
-        spec["source_commit"] = PINNED_COMMIT
-        # Job execution is the pinned training, objective, checkpoint, and eval path.
-        rec = plan.run_x6_single_job(job=spec, work_root=folder / arm.replace("/", "_"),
-                                     device=device, canary=True,
-                                     resume_from_step=False)
-        if not rec.get("finite_loss", False):
-            raise RuntimeError(f"pinned Elendril job failed its finite-loss gate: {rec.get('job_id')}")
+        if x2_pr:
+            rec = x2_runner.run_scratch_single(
+                job_id=f"bridge-X2-{arm}-s{seed}", architecture=arm,
+                dataset_name=str(request.get("dataset_name", "x2_canary_fixture")),
+                objective=str(request.get("objective", "standard")),
+                work_root=folder / f"X2-{arm}", source_commit=PINNED_COMMIT,
+                seed=seed, order_seed=seed, updates=min(4, int(request.get("updates", 2))),
+                milestones=(1,), device=device, canary=True)
+            if rec.get("final_receipt", {}).get("status") != "COMPLETE":
+                raise RuntimeError(f"pinned Elendril X2 arm failed: {arm}")
+        else:
+            spec = _arm_job(plan, arm, seed, objective, ledger)
+            if arm in ("D-GRAFT", "D-GRAFT-Sham") and spec.get("inherit_from_parent"):
+                # Materialize the real pinned S3 C-TRANSPORT parent needed by
+                # the historical S4 graft, in the same custody work root.
+                parent_id = str(spec.get("parent_job_ids", [""])[0])
+                parent = next((dict(x) for x in ledger["jobs"] if x.get("job_id") == parent_id), None)
+                if parent is None:
+                    raise RuntimeError(f"missing pinned graft parent job {parent_id}")
+                parent["updates"] = min(4, int(request.get("updates", parent.get("updates", 4))))
+                plan.run_x6_single_job(job=parent, work_root=folder / arm.replace("/", "_"),
+                                       device=device, canary=True, resume_from_step=False)
+            spec["updates"] = min(4, int(request.get("updates", spec.get("updates", 4))))
+            spec["init_seed"] = seed
+            spec["source_commit"] = PINNED_COMMIT
+            # Job execution is the pinned training, objective, checkpoint, and eval path.
+            rec = plan.run_x6_single_job(job=spec, work_root=folder / arm.replace("/", "_"),
+                                         device=device, canary=True,
+                                         resume_from_step=False)
+            if not rec.get("finite_loss", False):
+                raise RuntimeError(f"pinned Elendril job failed its finite-loss gate: {rec.get('job_id')}")
         results.append({"architecture": arm, "receipt": rec})
     # Parameter/compute parity evidence for the true sham pair. Both modules
     # execute one donor projection, gate, nonlinear and output projection.
@@ -251,6 +282,8 @@ def run(job, folder, device="cpu", deadline=None, identity=None) -> dict[str, An
     out = {"status": "CANARY_COMPLETE", "identity": identity, "pinned_commit": PINNED_COMMIT,
            "audit_commit": X6_AUDIT_COMMIT, "device": str(device), "results": results,
            "compute_matched_sham": parity,
+           "comparison_class": "historical_elendril_x2_pr" if x2_pr else "historical_elendril_x6_comparator",
+           "not_a_proxy_for": ["E quartet", "new matched QIOS graft", "scientific result"],
            "source_closure": required_source_closure()}
     (folder / "bridge_receipt.json").write_text(json.dumps(out, default=str, sort_keys=True, indent=2), encoding="utf8")
     return out
