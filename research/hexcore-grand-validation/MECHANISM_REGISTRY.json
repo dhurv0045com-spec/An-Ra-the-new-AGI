@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "An-Ra-the-new-AGI",
+    "branch": "anra-hexcore",
+    "revision": "591d3c5a7fc5ef274fe8274e3f4ffbd51a37a2ae",
+    "handoff": "research/HEXCORE_COMPLETE_SYNTHESIS_AND_CODEX_HANDOFF.md",
+    "revision_note": "Campaign source pin is latest known requested HEAD 591d3c5a7fc5ef274fe8274e3f4ffbd51a37a2ae. The supplied handoff itself declares base verified commit 41f0d143 plus Point-7 production changes in an uncommitted tree; those historical evidence artifacts are distinct from the campaign pin and must be hash-audited before execution.",
+    "state_sources": [
+      "research/xfactor_discovery_007/exp3b_qios_theorem27_lm_and_state.json",
+      "research/c4_priorities_and_retention/state/research_state.json"
+    ],
+    "handoff_revision": "41f0d143b1e1a1fa91425b42aff469cee7fb4952"
+  },
+  "evidence_policy": "Inventor-reported proofs and experiments are hypotheses/evidence to independently replicate. Exact synthetic witnesses support only their stated mathematical scope. Transfer is unvalidated unless marked otherwise.",
+  "theorem_claims": [
+    {
+      "id": "C1-T1",
+      "label": "Theorem 1",
+      "claim": "Augmented Parikh-SNF scale/sign gauge and torsion obstruction",
+      "scope": "Cycle 1",
+      "source": "research/xfactor_discovery_001/RESEARCH_JOURNAL.md",
+      "status": "reported proven; neural relevance untested"
+    },
+    {
+      "id": "C1-T2",
+      "label": "Theorem 2",
+      "claim": "Weight-decay shrinkage stationary law gamma*=(L/k)^(1/(L+2)) under equal operator Frobenius norms",
+      "scope": "Cycle 1; stated assumptions only",
+      "source": "same journal",
+      "status": "reported proven and numerically verified; assumptions must be checked"
+    },
+    {
+      "id": "C1-T3",
+      "label": "Theorem 3",
+      "claim": "Balanced factorization may sabotage rank/invertibility with rank-deficient projections",
+      "scope": "Cycle 1",
+      "source": "same journal",
+      "status": "reported proven"
+    },
+    {
+      "id": "C1-T4",
+      "label": "Theorem 4",
+      "claim": "Ambient commutant g-torsion obstruction depends on representation; trivial group center is insufficient",
+      "scope": "Cycle 1",
+      "source": "same journal",
+      "status": "reported proven/exhaustively verified"
+    },
+    {
+      "id": "C2-T5",
+      "label": "Theorem 5",
+      "claim": "Perron/biorthogonal gauge canonicalization under positivity/irreducibility assumptions",
+      "scope": "Cycle 2",
+      "source": "research/xfactor_discovery_002/hexcore_pgc.py",
+      "status": "conditional construction; reported verified"
+    },
+    {
+      "id": "C2-T6",
+      "label": "Theorem 6",
+      "claim": "Subspace-pipeline escape witness and closure conditions DE=I, (I-ED)ME=0",
+      "scope": "Cycle 2",
+      "source": "research/xfactor_discovery_002/independent_verifier_c2.py",
+      "status": "exact witness, not general learning guarantee"
+    },
+    {
+      "id": "C3-T7",
+      "label": "Theorem 7",
+      "claim": "Decoded-endomorphism positivity and sign-coset canonicalization",
+      "scope": "Cycle 3",
+      "source": "research/xfactor_discovery_003/theorem7_monoid_cure.py",
+      "status": "conditional; verify monoid assumptions"
+    },
+    {
+      "id": "C4-T8",
+      "label": "Theorem 8 (Cycle 4)",
+      "claim": "Oblique Perron-Biorthogonal and Wedderburn-Malcev Block-Idempotent PGC.",
+      "scope": "Cycle 4",
+      "source": "research/xfactor_discovery_004/state/research_state.json",
+      "status": "handoff supersedes broad post-hoc claim on aperiodic_n8; inspect exact proof before promotion"
+    },
+    {
+      "id": "C4-T9",
+      "label": "Theorem 9",
+      "claim": "Positive-loss strict quasi-involution local minima on aperiodic_n8; post-hoc GL(n) canonicalization cannot repair",
+      "scope": "Cycle 4 witness",
+      "source": "research/xfactor_discovery_004/CYCLE4_RESEARCH_REPORT.md",
+      "status": "reported exact witness; negative boundary evidence"
+    },
+    {
+      "id": "C4-T10",
+      "label": "Theorem 10 (Cycle 4)",
+      "claim": "Positive-Cone Rigidity and Born-Stiefel Exact Universality.",
+      "scope": "Cycle 4; source-specific construction",
+      "source": "research/xfactor_discovery_004/state/research_state.json",
+      "status": "cycle-local claim; preserve separately from C5-T10 and check Born-Stiefel corner barriers noted in same state."
+    },
+    {
+      "id": "C4-T11",
+      "label": "Theorem 11 (Cycle 4)",
+      "claim": "Exact Zero-Forgetting Modular Stiefel Bank Expansion and Landauer Missing-Capability Obstruction.",
+      "scope": "Cycle 4; source-specific construction",
+      "source": "research/xfactor_discovery_004/state/research_state.json",
+      "status": "cycle-local claim; preserve separately from C5-T11 and treat transfer as unvalidated."
+    },
+    {
+      "id": "C5-T10",
+      "label": "Theorem 10 (Cycle 5; CE-13)",
+      "claim": "Unsegmented L>=2 recovery is non-identifiable under Z4 coset/nilpotent collisions",
+      "scope": "Cycle 5",
+      "source": "research/xfactor_discovery_005/proofA_identifiability_obstructions.py",
+      "status": "reported exact Q proof"
+    },
+    {
+      "id": "C5-T11",
+      "label": "Theorem 11 (Cycle 5)",
+      "claim": "Observable latent dimension has exact behavioral Hankel-rank lower bound",
+      "scope": "Cycle 5",
+      "source": "research/xfactor_discovery_005/proofA_identifiability_obstructions.py",
+      "status": "Ho-Kalman/Myhill-Nerode scope with exact witness"
+    },
+    {
+      "id": "C5-T12",
+      "label": "Theorem 12",
+      "claim": "No internal trajectory metric distinguishes correct from isomorphic wrong attractor; require sound external/structural verifier",
+      "scope": "Cycle 5",
+      "source": "research/xfactor_discovery_005/proofB_fixed_point_impossibility.py",
+      "status": "reported exact Q proof; verifier completeness remains empirical"
+    },
+    {
+      "id": "C5-T13",
+      "label": "Theorem 13",
+      "claim": "L1/L2 contraction duality obstruction; naive column-L2 clamping is not generally compositional",
+      "scope": "Cycle 5",
+      "source": "research/xfactor_discovery_005/proofC_l1_l2_duality.py",
+      "status": "reported exact Q proof"
+    },
+    {
+      "id": "C5-T14",
+      "label": "Theorem 14",
+      "claim": "Dual-fiber polar L2 plus signed L1 product geometry gives stated contractivity/expressivity",
+      "scope": "Cycle 5",
+      "source": "same proof",
+      "status": "conditional exact construction; CE-16 boundary"
+    },
+    {
+      "id": "C6-T15",
+      "label": "Theorem 15",
+      "claim": "Residual bypass can starve compositional core gradients at rho^(2(L-1)) under stated model",
+      "scope": "Cycle 6",
+      "source": "research/xfactor_discovery_006/proof1_shortcut_and_trigeometry.json",
+      "status": "reported exact mechanism and synthetic measurements; neural transfer unconfirmed"
+    },
+    {
+      "id": "C6-T16",
+      "label": "Theorem 16",
+      "claim": "Polar and nonnegative Delta+ fibers resolve specific sign/parity ambiguity; signed irreversible merges remain outside both",
+      "scope": "Cycle 6",
+      "source": "research/xfactor_discovery_006/exp1_dualfiber_signparity_and_sqfl.mjs",
+      "status": "conditional; CE-16 explicit limit"
+    },
+    {
+      "id": "C6-T17",
+      "label": "Theorem 17",
+      "claim": "Parallel-trajectory/symmetry resolution result",
+      "scope": "Cycle 6",
+      "source": "research/xfactor_discovery_006/state/research_state.json",
+      "status": "cycle claim; inspect exact statement before promotion"
+    },
+    {
+      "id": "C6-T18",
+      "label": "Theorem 18",
+      "claim": "Partial verifiers require verifier-respecting gauge challengers to avoid wrong fixed points",
+      "scope": "Cycle 6",
+      "source": "research/xfactor_discovery_006/exp3_metacognition_partial_verifiers.mjs",
+      "status": "conditional construction; verifier coverage is assumption"
+    },
+    {
+      "id": "C6-T19",
+      "label": "Theorem 19",
+      "claim": "Rank saturation and right-nullspace constraints characterize a dormant-skill forgetting mechanism under stated updates",
+      "scope": "Cycle 6",
+      "source": "research/xfactor_discovery_006/state/research_state.json",
+      "status": "reported exact witness; retention transfer needs matched tests"
+    },
+    {
+      "id": "C6-T20",
+      "label": "Theorem 20",
+      "claim": "Sub-Hankel width below behavioral rank incurs approximation floor",
+      "scope": "Cycle 6",
+      "source": "same state",
+      "status": "Eckart-Young/Hankel scope, not a learning result"
+    },
+    {
+      "id": "C7-T21",
+      "label": "Theorem 21",
+      "claim": "Orthogonal language/state separation prevents shared-readout shortcut leakage under specified wiring",
+      "scope": "Cycle 7",
+      "source": "research/xfactor_discovery_007/proof_cycle7_theorems21_24.py",
+      "status": "reported proof and synthetic evidence; transfer unvalidated"
+    },
+    {
+      "id": "C7-T22",
+      "label": "Theorem 22",
+      "claim": "Quotient deconvolution can recover unwitnessed L2 operators where factor graph is connected/identifiable",
+      "scope": "Cycle 7",
+      "source": "same proof",
+      "status": "conditional; CE-22 disconnected component defeats it"
+    },
+    {
+      "id": "C7-T23",
+      "label": "Theorem 23",
+      "claim": "Finite-dimensional Koopman conjugacy for specified rational conjugate dynamics, not arbitrary chaotic maps",
+      "scope": "Cycle 7",
+      "source": "same proof",
+      "status": "conditional; CE-23 boundary"
+    },
+    {
+      "id": "C7-T24",
+      "label": "Theorem 24",
+      "claim": "Continuous spectral-Gram RBA identifies up to orthogonal centralizer",
+      "scope": "Cycle 7",
+      "source": "same proof",
+      "status": "conditional; CE-24 continuum ambiguity"
+    },
+    {
+      "id": "C4P-T25",
+      "label": "Theorem 25",
+      "claim": "Holder-triggered certified spectral guard under stated finite precision/check implementation",
+      "scope": "C4 priorities",
+      "source": "research/c4_priorities_and_retention/proof_c4_and_retention.py",
+      "status": "reported verified; test optimizer overhead and behavior"
+    },
+    {
+      "id": "C4P-T26",
+      "label": "Theorem 26",
+      "claim": "Memoryless cascading right-nullspace retention with activity-gated WD, CSE expansion and normalized bias-free readout",
+      "scope": "C4 priorities",
+      "source": "same proof",
+      "status": "reported exact invariance and synthetic results; CE-26 impossibility"
+    },
+    {
+      "id": "Pt7-T27",
+      "label": "Theorem 27",
+      "claim": "Token-anchored Delta1 AR-CT, no competing skip slot, isolated language readout",
+      "scope": "Point-7",
+      "source": "research/xfactor_discovery_007/exp3b_qios_theorem27_lm_and_state.json",
+      "status": "mixed: LM PPL 1.4184 vs 1.4758 (-3.89%); state L10 .3125 vs base .2700 and below predicted >=.80; do not promote full claim"
+    },
+    {
+      "id": "T10-COLLISION",
+      "label": "Theorem 10 numbering collision: Cycle 4 vs Cycle 5",
+      "claim": "Cycle 4 T10 is Positive-Cone Rigidity/Born-Stiefel universality; Cycle 5 T10 is unsegmented composition non-identifiability (CE-13). They are distinct cycle-local claims.",
+      "scope": "Numbering",
+      "source": "research/xfactor_discovery_004/state/research_state.json; research/xfactor_discovery_005/proofA_identifiability_obstructions.py",
+      "status": "resolved by cycle qualification; no C7-T10 source substantiated."
+    },
+    {
+      "id": "T11-COLLISION",
+      "label": "Theorem 11 numbering collision: Cycle 4 vs Cycle 5",
+      "claim": "Cycle 4 T11 is modular Stiefel bank expansion/Landauer obstruction; Cycle 5 T11 is behavioral Hankel-rank bound. They are distinct cycle-local claims.",
+      "scope": "Numbering",
+      "source": "research/xfactor_discovery_004/state/research_state.json; research/xfactor_discovery_005/proofA_identifiability_obstructions.py",
+      "status": "resolved by cycle qualification; no C7-T11 source substantiated."
+    },
+    {
+      "id": "Pt7-T28",
+      "label": "Theorem 28 (Point-7 local code label)",
+      "claim": "Least-Action Operator Inertia: code adds a 0.025 identity-centered gradient term uniformly across tokens in no-skip mode.",
+      "scope": "Point-7 exp3b implementation comment; not in canonical handoff theorem registry",
+      "source": "research/xfactor_discovery_007/exp3b_qios_theorem27_lm_and_state.mjs (operator update loop near line 566)",
+      "status": "implementation heuristic, not established theorem: no separate ablation/results field isolates inertia, while no-skip Delta1 L10=.3125; do not attribute measured improvement to Theorem 28."
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "M01",
+      "name": "CCGA / Parikh-SNF / ambient centralizer / symmetry analysis",
+      "family": "identifiability",
+      "purpose": "Diagnose scale nullity, integer torsion, parity and factorization gauges before learning.",
+      "source": "training/hexcore_curator.py; xfactor_discovery_001",
+      "assumptions": [
+        "Finite generator/operator description; exact integer/rational input for exact claims"
+      ],
+      "evidence": [
+        "Theorems 1-4 and C1 reported exact diagnostics"
+      ],
+      "counterexamples": [
+        "CE-1..6, CE-13, CE-22, CE-24"
+      ],
+      "information_requirements": "Generator incidence, trajectories, exact SNF input for certified torsion",
+      "dependencies": [],
+      "transfer": "Offline dataset/model identifiability audit; no transfer benefit measured.",
+      "scale": "Algebraic preprocessing; log matrix sizes, coefficient bit growth and wall time.",
+      "decisive_test": "Blind identifiability classification and minimal distinguishing query prediction on held-out finite groups/monoids, including disconnected/continuous cases.",
+      "falsifier": "False certificates or no query/sample efficiency gain over rank/coverage baselines.",
+      "disposition": "Essential exact-math qualification and screening; proof alone does not promote neural use."
+    },
+    {
+      "id": "M02",
+      "name": "Symmetry-Twin / cost-aware VOI / QBC / cross-format RBA",
+      "family": "active data and diagnosis",
+      "purpose": "Find observational equivalences, coverage gaps and cost-aware separating queries.",
+      "source": "training/hexcore_curator.py; C1/C6/C7",
+      "assumptions": [
+        "Candidate symmetries/actions sufficiently enumerated; outcomes observable"
+      ],
+      "evidence": [
+        "CE-14 isometry; CE-16..18 ambiguity/verifier boundaries; curator APIs"
+      ],
+      "counterexamples": [
+        "CE-12 collapsed ensemble has zero QBC disagreement; CE-24 continuous centralizer"
+      ],
+      "information_requirements": "Candidate hypotheses, query costs and labels or sound structural verifier",
+      "dependencies": [
+        "M01"
+      ],
+      "transfer": "Active data acquisition candidate; compare against random, entropy and standard QBC.",
+      "scale": "Enumeration may be exponential; log coverage/truncation.",
+      "decisive_test": "Blind symmetric worlds; queries to disambiguation, regret/calibration/cost vs baselines.",
+      "falsifier": "No query-efficiency gain or missed out-of-class symmetries.",
+      "disposition": "Bounded active-learning test, not universal epistemic solver."
+    },
+    {
+      "id": "M03",
+      "name": "Endomorphic closure and subspace-pipeline escape",
+      "family": "reusable computation",
+      "purpose": "Ensure recurrent state stays closed under composition and distinguish true closure from depth-specific fit.",
+      "source": "anra/core/hexcore_state.py; xfactor_discovery_002",
+      "assumptions": [
+        "Embedding/readout and operator family specified; closure applies to modeled transitions"
+      ],
+      "evidence": [
+        "Theorem 6/6B exact witness and closure constraints"
+      ],
+      "counterexamples": [
+        "CE-10/15 bypass starvation; CE-20 width floor; CE-13 ambiguity"
+      ],
+      "information_requirements": "Ordered sequences over multiple depths; heldout lengths required",
+      "dependencies": [
+        "M01"
+      ],
+      "transfer": "State-space/recurrent candidate only if OOD lengths beat matched baselines.",
+      "scale": "Dense rollout O(Ld^2); measure memory and throughput.",
+      "decisive_test": "Train short, evaluate unseen lengths/generator combinations/distractors; measure closure residual and causal knockout.",
+      "falsifier": "Shortcut matches core, core inactive, or closure fails to predict OOD.",
+      "disposition": "Essential direct test, separate from QIOS."
+    },
+    {
+      "id": "M04",
+      "name": "Perron-Gauge Canonicalization (PGC) and generalized quotient canonicalization",
+      "family": "canonicalization",
+      "purpose": "Choose a representative of a factorization gauge orbit without retraining in valid structural regimes.",
+      "source": "research/xfactor_discovery_002/hexcore_pgc.py; xfactor_discovery_004",
+      "assumptions": [
+        "Positivity/irreducibility, valid biorthogonality or Wedderburn decomposition; quotient matches true gauge"
+      ],
+      "evidence": [
+        "Theorem 5; C4 oblique/block constructions"
+      ],
+      "counterexamples": [
+        "CE-7/8 reflection/noise; CE-9 quasi-involution; CE-24 continuum"
+      ],
+      "information_requirements": "Learned operators and gauge constraints",
+      "dependencies": [
+        "M01",
+        "M03"
+      ],
+      "transfer": "Niche diagnostic; not generic neural optimizer.",
+      "scale": "Small linear algebra; report conditioning/noise amplification.",
+      "decisive_test": "Blind positive, noisy, nonnormal and aperiodic systems; parameter and behavior equivalence.",
+      "falsifier": "Behavior changed, noise amplified, or uniqueness claimed with residual centralizer.",
+      "disposition": "Exact-math test; defer broad transfer."
+    },
+    {
+      "id": "M05",
+      "name": "Dual-conservation / identifiability-aware representation learning",
+      "family": "representation",
+      "purpose": "Preserve task invariants while removing nuisance gauge freedom.",
+      "source": "hexcore_pgc.py; handoff Parts I-II",
+      "assumptions": [
+        "Conserved quantities and symmetries correctly specified and compatible with task"
+      ],
+      "evidence": [
+        "Theorem 5/6B constructions"
+      ],
+      "counterexamples": [
+        "CE-8,11,13,24,26"
+      ],
+      "information_requirements": "Structural priors and trajectories; no heldout answers",
+      "dependencies": [
+        "M01",
+        "M03"
+      ],
+      "transfer": "Candidate regularizer; natural-data benefit unestablished.",
+      "scale": "Penalty/projection; report conditioning and gradient effects.",
+      "decisive_test": "Ablate constraints on synthetic and natural compositional tasks; sample efficiency/OOD/constraint residual.",
+      "falsifier": "No heldout benefit or prior misspecification harms performance.",
+      "disposition": "Screen only with task-independent preregistered constraints."
+    },
+    {
+      "id": "M06",
+      "name": "Legacy HexCoreStateBlock",
+      "family": "neural architecture",
+      "purpose": "Multiplicative recurrent operator composition in latent state.",
+      "source": "anra/core/hexcore_state.py; Cycle 3",
+      "assumptions": [
+        "Operators identifiable; core receives gradient and cannot be shortcut"
+      ],
+      "evidence": [
+        "Historical synthetic reports; handoff documents residual failure"
+      ],
+      "counterexamples": [
+        "CE-10, CE-15"
+      ],
+      "information_requirements": "Ordered causal observations and multi-length targets",
+      "dependencies": [
+        "M03"
+      ],
+      "transfer": "Baseline/negative control; do not graft residual wrapper unchanged.",
+      "scale": "Dense O(Td^2); compare throughput.",
+      "decisive_test": "Matched residual attention/state-only/routed with gradient norms, knockout and unseen length.",
+      "falsifier": "Shortcut alone matches or core has negligible gradient/output influence.",
+      "disposition": "Required cautionary comparator."
+    },
+    {
+      "id": "M07",
+      "name": "Stinespring-CPTP / density transport",
+      "family": "architecture geometry",
+      "purpose": "Represent transitions as completely positive trace-preserving maps.",
+      "source": "research/xfactor_discovery_004/exp5_basis_free_q4.mjs",
+      "assumptions": [
+        "Density quotient preserves target observables and its cost is justified"
+      ],
+      "evidence": [
+        "Cycle 4/5 evidence summarized by CE-15"
+      ],
+      "counterexamples": [
+        "CE-15 removes global sign; 42% SO(3) sign accuracy at 12x FLOPs"
+      ],
+      "information_requirements": "Density/operator labels or channel supervision",
+      "dependencies": [
+        "M01"
+      ],
+      "transfer": "Alternative for quantum/probabilistic tasks; low priority for signed geometry.",
+      "scale": "Reported ~12x FLOPs in witness; measure memory/compute.",
+      "decisive_test": "Signed SO(d), parity and CPTP-native tasks vs polar/simplex at matched compute.",
+      "falsifier": "Sign needed but irrecoverable without added channel/cost.",
+      "disposition": "Alternative geometry, not default combined."
+    },
+    {
+      "id": "M08",
+      "name": "PolarVectorStateBlock (signed polar L2)",
+      "family": "architecture geometry",
+      "purpose": "Continuous signed orthogonal/contractive transforms and rotation-like updates.",
+      "source": "anra/core/hexcore_state.py; Theorems 13/16",
+      "assumptions": [
+        "Targets fit signed L2-contractive geometry"
+      ],
+      "evidence": [
+        "Reported exact geometry witnesses and production block"
+      ],
+      "counterexamples": [
+        "CE-16: k-to-1 merge norm sqrt(k)>1 under L2 contraction"
+      ],
+      "information_requirements": "Ordered signed transitions",
+      "dependencies": [
+        "M03"
+      ],
+      "transfer": "Candidate for signed continuous-state workloads after isolated test.",
+      "scale": "Dense O(d^2); routing adds cost.",
+      "decisive_test": "Rotation, parity, nonnormal stability and discrete merge suite.",
+      "falsifier": "Cannot fit required merge or no matched-compute gain.",
+      "disposition": "Use only for signed continuous fiber."
+    },
+    {
+      "id": "M09",
+      "name": "DualFiberStateBlock (polar L2 plus Delta+ / L1 fiber)",
+      "family": "architecture geometry",
+      "purpose": "Separate continuous signed transforms from nonnegative merge/transport.",
+      "source": "anra/core/hexcore_state.py; xfactor_discovery_006",
+      "assumptions": [
+        "Task decomposes across fibers; signed irreversible merge exception treated explicitly"
+      ],
+      "evidence": [
+        "Theorems 14/16 and production implementation"
+      ],
+      "counterexamples": [
+        "CE-16..20"
+      ],
+      "information_requirements": "Fiber assignment or validated learned router",
+      "dependencies": [
+        "M08",
+        "M10"
+      ],
+      "transfer": "Structured block candidate; compare with simpler separate heads.",
+      "scale": "O(dp^2+ds^2) plus routing.",
+      "decisive_test": "Factorial geometry comparison on rotations, merges, parity, nonnormal depth and sequence tasks.",
+      "falsifier": "Cannot preserve capacities or gives no matched-compute benefit.",
+      "disposition": "Selected pairwise geometry tests only."
+    },
+    {
+      "id": "M10",
+      "name": "Nonnegative simplex Delta+ / mass-preserving Delta1 transport",
+      "family": "architecture geometry",
+      "purpose": "Constrain nonnegative stochastic routing; Delta1 preserves mass across depth.",
+      "source": "anra/core/hexcore_state.py; Point-7 AR-CT",
+      "assumptions": [
+        "Probability/mass semantics valid; signed information represented elsewhere"
+      ],
+      "evidence": [
+        "Cycle 6/7 witnesses; exp3b L10 .3125 despite LM improvement"
+      ],
+      "counterexamples": [
+        "CE-16, CE-27, CE-28; Theorem 27 misses >=.80 state target"
+      ],
+      "information_requirements": "Ordered transitions; token/operator anchors for unlabeled distractors",
+      "dependencies": [
+        "M03",
+        "M08"
+      ],
+      "transfer": "Routing candidate; compare with softmax/Sinkhorn/unconstrained controls.",
+      "scale": "Dense O(d^2), Sinkhorn iterations; log convergence/throughput.",
+      "decisive_test": "Anchored/unanchored, distractor and skip/reset interventions at L2/L10/L32.",
+      "falsifier": "Constraints block signal or gains vanish under blind distractors/matched controls.",
+      "disposition": "Untested default: Delta+ only nonnegative fiber; no transfer promotion for Delta1 yet."
+    },
+    {
+      "id": "M11",
+      "name": "Mandatory State Transport / AR-CT",
+      "family": "architecture and routing",
+      "purpose": "Force computation through causal state transport; isolate language/state paths and remove competing skip.",
+      "source": "anra/core/hexcore_state.py; c4_priorities_and_retention/state/research_state.json; xfactor_discovery_007",
+      "assumptions": [
+        "Router is causal; no task/answer leakage; test distribution matches intended use"
+      ],
+      "evidence": [
+        "C4 reports .915 comp L10, retention 1.0/double dissociation; Point-7 exp3b L10 .3125 and LM PPL -3.89%"
+      ],
+      "counterexamples": [
+        "CE-10/15, CE-21, CE-27/28; exp3b below .80 prediction"
+      ],
+      "information_requirements": "Causal sequences, separate readouts, optional token anchors, intervention switches",
+      "dependencies": [
+        "M03",
+        "M08",
+        "M10"
+      ],
+      "transfer": "High-priority graft candidate only after independent replay on causal tasks and matched controls.",
+      "scale": "State cache plus attention; profile S3/S9/S20 throughput and memory.",
+      "decisive_test": "Double dissociation, unseen length, retrieval, anchor/distractor controls, LM guard.",
+      "falsifier": "No reproducible OOD gain, inactive pathway, leakage, or material LM regression.",
+      "disposition": "Central test; Theorem 27 does not resolve composition yet."
+    },
+    {
+      "id": "M12",
+      "name": "AdaptiveCognitiveRouter",
+      "family": "architecture and routing",
+      "purpose": "Select retrieval/language versus composition from input without task label.",
+      "source": "anra/core/hexcore_state.py; C4-03",
+      "assumptions": [
+        "Modes inferable from causal input; renderer/intervention identity hidden"
+      ],
+      "evidence": [
+        "C4 alpha separation .0056 retrieval vs .9883 composition"
+      ],
+      "counterexamples": [
+        "CE-12, CE-14; known renderer leakage risks"
+      ],
+      "information_requirements": "Unlabeled heterogeneous tasks; renderer randomized independently",
+      "dependencies": [
+        "M11"
+      ],
+      "transfer": "Adaptive-compute candidate; require shift test.",
+      "scale": "Small gate overhead; report calibration/latency.",
+      "decisive_test": "Blinded mode mixture, renderer randomized, counterfactual router intervention.",
+      "falsifier": "Gate tracks renderer/label or fails under shift.",
+      "disposition": "High-priority AR-CT interaction after leakage audit."
+    },
+    {
+      "id": "M13",
+      "name": "Stream-separated language and computation readouts",
+      "family": "architecture",
+      "purpose": "Prevent state computation from corrupting LM stream and shared-head shortcut.",
+      "source": "research/xfactor_discovery_007/proof_cycle7_theorems21_24.py; ARCTStateBlock",
+      "assumptions": [
+        "Subspaces/readouts isolated in actual loss and generation wiring"
+      ],
+      "evidence": [
+        "Theorem 21; exp3b PPL 1.4184 vs 1.4758 base"
+      ],
+      "counterexamples": [
+        "CE-21 shared W_lm leak; CE-27 reset/skip interaction"
+      ],
+      "information_requirements": "Separate LM/state targets and leakage probes",
+      "dependencies": [
+        "M11"
+      ],
+      "transfer": "High-priority LM-safe graft property; validate frozen and trainable regimes.",
+      "scale": "Partition may reduce effective capacity; parameter/FLOP-matched controls.",
+      "decisive_test": "PPL, state accuracy, gradient cross-talk, causal logit influence vs shared-head sham.",
+      "falsifier": "Leak remains or benefit is explained by capacity/data.",
+      "disposition": "Required for combined AR-CT LM candidate."
+    },
+    {
+      "id": "M14",
+      "name": "QIOS dual-stream computational engine",
+      "family": "integrated architecture",
+      "purpose": "Unify causal state transport, language stream, adaptive routing, certified geometry, retention and verifier-grounded metacognition.",
+      "source": "Handoff Part II; C4/C7 production files",
+      "assumptions": [
+        "All pieces active; interfaces coherent; tasks sufficiently identifiable"
+      ],
+      "evidence": [
+        "C4 synthetic results and Point-7 partial outcomes; no independent natural intelligence result"
+      ],
+      "counterexamples": [
+        "CE-10,14,15,21,26,27,28; Point-7 L10 .3125 vs >=.80 prediction"
+      ],
+      "information_requirements": "Causal sequences, language data, symmetry-break query/verifier and continual stream",
+      "dependencies": [
+        "M11",
+        "M12",
+        "M13",
+        "M15",
+        "M18",
+        "M20",
+        "M21"
+      ],
+      "transfer": "Path B candidate; compare complete system, grafts and matched baseline; no production promotion yet.",
+      "scale": "S3/S9/S20 multi-fidelity; reserve integrated replication/checkpoint time.",
+      "decisive_test": "Blind dual-stream acquisition/ambiguity/retention gauntlet; leave-one-component-out and pathway knockout.",
+      "falsifier": "No locked gain, inactive parts, or gains only in engineered worlds.",
+      "disposition": "Conditional after qualification; default production remains off."
+    },
+    {
+      "id": "M15",
+      "name": "Gradient operator acquisition and endomorphic/conservation regularization",
+      "family": "learning algorithm",
+      "purpose": "Learn transition operators by gradients while constraining closure/conservation.",
+      "source": "Cycles 1-3; training/hexcore_state.py",
+      "assumptions": [
+        "Loss identifies operators; conditioning and gradient path sufficient"
+      ],
+      "evidence": [
+        "Reported synthetic acquisition; negative evidence CE-3,9,10"
+      ],
+      "counterexamples": [
+        "CE-1..6, CE-9, CE-10"
+      ],
+      "information_requirements": "Sufficient sequences and connected factor graph",
+      "dependencies": [
+        "M01",
+        "M03"
+      ],
+      "transfer": "Baseline against AdamW/SGD and matched alternatives.",
+      "scale": "Backprop through sequence; report gradients/update cost.",
+      "decisive_test": "Matched seeds/data/optimizer budget, sample efficiency/OOD/stability with regularizer ablations.",
+      "falsifier": "No gain or regularizer creates new optimization floor.",
+      "disposition": "Essential baseline and ablation."
+    },
+    {
+      "id": "M16",
+      "name": "SQFL / quotient deconvolution / algebraic initialization",
+      "family": "learning algorithm",
+      "purpose": "Factor compositional products and initialize/learn quotient operators algebraically.",
+      "source": "training/hexcore_curator.py; xfactor_discovery_007/exp1_bilinear_sqfl_dualfiber.mjs",
+      "assumptions": [
+        "Connected factor graph, sufficient data, correct quotient/model class"
+      ],
+      "evidence": [
+        "Theorem 22 connected setting; Cycle 7 clean L1/L2 subset"
+      ],
+      "counterexamples": [
+        "CE-22 disconnected [3,2]; CE-23 chaotic KL-SQFL L10 error 17.72"
+      ],
+      "information_requirements": "L1/L2 products and graph connectivity; no heldout-length peeking",
+      "dependencies": [
+        "M01",
+        "M03"
+      ],
+      "transfer": "Possible sample-efficiency aid; compare wall time and equal data.",
+      "scale": "Algebraic solve may be ill-conditioned; log failures/preprocessing.",
+      "decisive_test": "Connected/disconnected and conjugate/nonconjugate worlds; hybrid/backprop/algebraic comparison.",
+      "falsifier": "Claims disconnected recovery, chaos divergence, or no compute/sample benefit.",
+      "disposition": "Conditional on automatic connectivity checks."
+    },
+    {
+      "id": "M17",
+      "name": "Koopman-lifted SQFL",
+      "family": "learning algorithm",
+      "purpose": "Lift nonlinear dynamics into finite-dimensional linear operator space.",
+      "source": "research/xfactor_discovery_007/exp2_koopman_lifted_sqfl.mjs",
+      "assumptions": [
+        "Feasible finite-dimensional invariant lift exists"
+      ],
+      "evidence": [
+        "Theorem 23 specified rational conjugacy"
+      ],
+      "counterexamples": [
+        "CE-23 chaotic/non-conjugate degree explosion"
+      ],
+      "information_requirements": "Dynamics samples and basis selection without confirmation leakage",
+      "dependencies": [
+        "M16"
+      ],
+      "transfer": "Niche system identification only; no default LLM integration.",
+      "scale": "Feature dimension may grow combinatorially; cap/log degree.",
+      "decisive_test": "Conjugate/chaotic boundary; degree, conditioning, rollout vs nonlinear baseline.",
+      "falsifier": "No low-rank lift or unstable target-horizon error.",
+      "disposition": "Boundary test; defer broad grid."
+    },
+    {
+      "id": "M18",
+      "name": "HexCoreMuon / Stiefel retraction / certified spectral guard",
+      "family": "optimizer/stability",
+      "purpose": "Orthogonalized momentum with manifold retraction and deterministic upper-bound-triggered norm correction.",
+      "source": "training/hexcore_muon.py; training/anra_optimizer.py; C4-05",
+      "assumptions": [
+        "Geometry benefits target matrices; guard/precision valid; optimizer comparison matched"
+      ],
+      "evidence": [
+        "Theorem 25; C4 reports L64 norm 1.0; CE-25 exposes legacy guard"
+      ],
+      "counterexamples": [
+        "CE-9 nonnormal explosion; CE-25 ones-seeded guard miss; 1.25 clamp conflicts with sqrt(2) transforms"
+      ],
+      "information_requirements": "Weights and gradients only",
+      "dependencies": [],
+      "transfer": "High-priority RNN/SSM/LoRA graft candidate after matched optimization studies.",
+      "scale": "O(mn) bound plus occasional exact SVD/power iteration; measure checks and throughput.",
+      "decisive_test": "Matched learning curves/stability/generalization/retention on RNN/SSM/LoRA and spike stress.",
+      "falsifier": "No compute-adjusted gain or guard harms needed operator capacity.",
+      "disposition": "Priority independent graft; default remains AdamW without guard."
+    },
+    {
+      "id": "M19",
+      "name": "Domain-dependent geometric constraints",
+      "family": "geometry/representation",
+      "purpose": "Use appropriate per-domain geometry rather than one universal contraction norm.",
+      "source": "handoff Parts I/V; Theorems 13-16",
+      "assumptions": [
+        "Task-to-geometry assignment justified without confirmation labels"
+      ],
+      "evidence": [
+        "CE-15/16 and duality witnesses"
+      ],
+      "counterexamples": [
+        "CE-16 signed irreversible merges escape Polar and Delta+"
+      ],
+      "information_requirements": "Task semantics or frozen development-only selection",
+      "dependencies": [
+        "M08",
+        "M10"
+      ],
+      "transfer": "Potential per-head constraint; controls include unconstrained and single-geometry.",
+      "scale": "Extra fibers/projections; parameter/FLOP match.",
+      "decisive_test": "Cross-domain heldout tasks with assignment frozen before confirmation.",
+      "falsifier": "Assignment uses answers or gains only in source synthetic geometry.",
+      "disposition": "Selected factorial, no universal geometry claim."
+    },
+    {
+      "id": "M20",
+      "name": "Grounded metacognitive halting / partial verifier / counterfactual bisection",
+      "family": "metacognition",
+      "purpose": "Estimate useful computation/information need or localize faults using external structural residuals.",
+      "source": "anra/core/hexcore_state.py; Cycle 5/6",
+      "assumptions": [
+        "Verifier sound for tested claims and challengers respect its invariants"
+      ],
+      "evidence": [
+        "Theorems 12/18; exp4 false IMPROVING audit prompted grounded replacement"
+      ],
+      "counterexamples": [
+        "CE-14 internal SWAP isometry; CE-18 partial verifier wrong fixed point"
+      ],
+      "information_requirements": "Verifier residual, action candidates, intervention feedback",
+      "dependencies": [
+        "M02"
+      ],
+      "transfer": "Controller candidate only where residual is verifiable; not open-ended confidence guarantee.",
+      "scale": "Verifier/counterfactual calls add latency; report false halt and cost.",
+      "decisive_test": "Correct/wrong isometric trajectories and partial verifier sweep vs confidence/entropy baselines.",
+      "falsifier": "Wrong attractor passes challengers or decisions fail locked utility test.",
+      "disposition": "Conditional narrow test; internal progress is not semantic correctness."
+    },
+    {
+      "id": "M21",
+      "name": "MemorylessDSR / activity-gated WD / principal-energy consolidation / CSE",
+      "family": "continual learning",
+      "purpose": "Protect dormant skills without replay/task IDs and expand capacity function-preservingly.",
+      "source": "anra/core/hexcore_state.py; training/hexcore_muon.py; c4_priorities_and_retention",
+      "assumptions": [
+        "Past skills occupy estimable subspaces; no contradictory identical-input labels without context"
+      ],
+      "evidence": [
+        "Theorem 26; synthetic report 0 forgetting vs .30 AdamW"
+      ],
+      "counterexamples": [
+        "CE-19 erasure masking; CE-26 identical-input ceiling .50; fixed-nullspace+WD MSE .148739"
+      ],
+      "information_requirements": "Current activations; retained covariance/subspace state (no episodic replay claim)",
+      "dependencies": [],
+      "transfer": "High-priority continual adapter candidate after task/data/storage-matched replication.",
+      "scale": "Subspace state/projection cost; audit memory growth/rank saturation.",
+      "decisive_test": "Blinded task streams, dormancy 10/100/500, task-free and task-aware controls, equal capacity/all-task eval.",
+      "falsifier": "Gain disappears with matched storage/capacity or fails under drift/overlap.",
+      "disposition": "Priority transfer test; memoryless means no episodic replay, not zero retained state."
+    },
+    {
+      "id": "M22",
+      "name": "Token-anchored routing; persistence/reset/skip controls",
+      "family": "routing controls",
+      "purpose": "Anchor operators to token identity and manage persistence/reset while preventing skip hijack.",
+      "source": "ARCTStateBlock; Point-7 exp3b",
+      "assumptions": [
+        "Identity is causal; reset semantics appropriate; no future-answer leakage"
+      ],
+      "evidence": [
+        "CE-27/28; no-skip exp3b improved LM but L10 .3125"
+      ],
+      "counterexamples": [
+        "CE-27 skip collapse/reset hijack; CE-28 distractor permutation; naive inertia weakens fit"
+      ],
+      "information_requirements": "Online token identity and state only",
+      "dependencies": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "transfer": "Implementation-integrity ablations in AR-CT, not standalone value claim.",
+      "scale": "Small embedding/gate overhead; test cache/reset correctness.",
+      "decisive_test": "Anchor x skip x reset x distractor x inertia factorial; causal state/logit tests.",
+      "falsifier": "Route ignores anchors, exploits render order, or knockout has no effect.",
+      "disposition": "Default AR-CT: no skip, explicit reset audit, token anchor when distractors present."
+    },
+    {
+      "id": "M23",
+      "name": "Nonlinear and Koopman-lifted computation",
+      "family": "nonlinear computation",
+      "purpose": "Support nonlinear computation where a tractable invariant lift exists.",
+      "source": "Cycle 7 Theorem 23 / CE-23",
+      "assumptions": [
+        "Low-dimensional invariant lift exists and is learnable"
+      ],
+      "evidence": [
+        "Specified rational conjugacy only"
+      ],
+      "counterexamples": [
+        "Chaotic non-conjugate map degree explosion; L10 error 17.72"
+      ],
+      "information_requirements": "Nonlinear transition data and heldout horizons",
+      "dependencies": [
+        "M17"
+      ],
+      "transfer": "Niche system-identification possibility, not broad intelligence claim.",
+      "scale": "Potential combinatorial features.",
+      "decisive_test": "Conjugate vs chaotic boundary, degree and compute matched.",
+      "falsifier": "Lift explodes or rollout worse than nonlinear model.",
+      "disposition": "Explicit scoped boundary benchmark."
+    },
+    {
+      "id": "M24",
+      "name": "Cognitive architecture stream/state persistence, reset and skip mechanism family",
+      "family": "architecture controls",
+      "purpose": "Maintain causal state across tokens, reset by regime, and control paths competing with state transport.",
+      "source": "anra/core/hexcore_state.py; handoff Part V",
+      "assumptions": [
+        "State cache is causal and reset/skip semantics match benchmark"
+      ],
+      "evidence": [
+        "C4 causal interventions; CE-10/27/28 failures inform defaults"
+      ],
+      "counterexamples": [
+        "CE-10 bypass starvation; CE-27 skip/reset hijack; CE-28 distractor ambiguity"
+      ],
+      "information_requirements": "Causal stream/cache; no future tokens",
+      "dependencies": [
+        "M11",
+        "M22"
+      ],
+      "transfer": "Architecture infrastructure only; require cache correctness and pathway causality before transfer.",
+      "scale": "Cache grows with state width/sequence; measure memory and latency.",
+      "decisive_test": "Prefix invariance, reset intervention, skip ablation, cache/full-recompute parity and distractor randomization.",
+      "falsifier": "Future leakage, render shortcut, or state path has no causal influence.",
+      "disposition": "Mandatory integrity qualification for all recurrent/QIOS candidates."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "CE-1",
+      "cycle": "C1",
+      "broken": "Naive linear GD/scale identifiability",
+      "cause": "Factorization scale nullity",
+      "implication": "Evaluate behavior and quotient-aware parameter distance"
+    },
+    {
+      "id": "CE-2",
+      "cycle": "C1",
+      "broken": "Weight decay as neutral regularizer",
+      "cause": "Depth/length-dependent operator shrinkage",
+      "implication": "Match WD and report function-level effects"
+    },
+    {
+      "id": "CE-3",
+      "cycle": "C1",
+      "broken": "Balanced factorization rank preservation",
+      "cause": "Rank-collapse sabotage with rank-deficient projections",
+      "implication": "Track rank/singular values"
+    },
+    {
+      "id": "CE-4",
+      "cycle": "C1",
+      "broken": "Trivial group center implies no ambiguity",
+      "cause": "Representation-dependent ambient commutant torsion",
+      "implication": "Compute represented centralizer"
+    },
+    {
+      "id": "CE-5",
+      "cycle": "C1",
+      "broken": "Smooth-to-simplex homotopy as universal cure",
+      "cause": "Cycle-1 gauge/sign limitations",
+      "implication": "Keep scope counterexample-specific"
+    },
+    {
+      "id": "CE-6",
+      "cycle": "C1",
+      "broken": "Naive sign/root-of-unity canonicalization",
+      "cause": "Torsion and -I capture",
+      "implication": "Do not claim unique representative without quotient audit"
+    },
+    {
+      "id": "CE-7",
+      "cycle": "C2",
+      "broken": "EndoPGC alone on C4",
+      "cause": "Centralizer reflection ambiguity",
+      "implication": "Add anchors or report residual orbit"
+    },
+    {
+      "id": "CE-8",
+      "cycle": "C2",
+      "broken": "PGC under off-manifold noise",
+      "cause": "Noise blow-up at sigma>=.05",
+      "implication": "Test conditioning/noise normalization"
+    },
+    {
+      "id": "CE-9",
+      "cycle": "C2",
+      "broken": "Undamped Muon on irreversible monoid",
+      "cause": "Nonnormal growth reported 9.25e14",
+      "implication": "Use finite-horizon norm stress and certified guard"
+    },
+    {
+      "id": "CE-10",
+      "cycle": "C2/C3",
+      "broken": "Residual HexCore in Transformer",
+      "cause": "Attention bypass starves state gradient (~4.5e-7)",
+      "implication": "Measure gradient and causal contribution"
+    },
+    {
+      "id": "CE-11",
+      "cycle": "C4",
+      "broken": "Complex/quantum C4 projective gauge on S4",
+      "cause": "C4^2=-I gives zero L2 loss and zero odd accuracy",
+      "implication": "Include parity/odd-length witnesses"
+    },
+    {
+      "id": "CE-12",
+      "cycle": "C4",
+      "broken": "Collapsed-ensemble QBC",
+      "cause": "Zero disagreement despite ambiguity",
+      "implication": "Stress collapsed priors and uncertainty calibration"
+    },
+    {
+      "id": "CE-13",
+      "cycle": "C5",
+      "broken": "Unsegmented primitive recovery",
+      "cause": "Z4 coset and nilpotent collisions",
+      "implication": "Add anchors or state irreducible ambiguity"
+    },
+    {
+      "id": "CE-14",
+      "cycle": "C5",
+      "broken": "Label-free internal halting",
+      "cause": "SWAP(p,1-p) isometric correct/wrong trajectories",
+      "implication": "Require external/structural verifier"
+    },
+    {
+      "id": "CE-15",
+      "cycle": "C5",
+      "broken": "Stinespring density transport on SO(3)",
+      "cause": "Density quotient removes global sign; 42% sign accuracy at 12x FLOPs",
+      "implication": "Use signed fiber when sign matters"
+    },
+    {
+      "id": "CE-16",
+      "cycle": "C6",
+      "broken": "Signed irreversible merge in Delta+/Polar L2",
+      "cause": "Cone positivity and L2 contraction exclude merge",
+      "implication": "Test signed-L1 or doubled positive-negative representation separately"
+    },
+    {
+      "id": "CE-17",
+      "cycle": "C6",
+      "broken": "Symmetric RBA without anchors",
+      "cause": "Automorphism size 8; symmetry floor .25",
+      "implication": "Measure identifiability floor/query cost"
+    },
+    {
+      "id": "CE-18",
+      "cycle": "C6",
+      "broken": "Partial invariant verifier",
+      "cause": "Wrong fixed points in V\\S* satisfy known invariants",
+      "implication": "Add verifier-respecting challengers and report coverage"
+    },
+    {
+      "id": "CE-19",
+      "cycle": "C6",
+      "broken": "Post-fault erasure masking",
+      "cause": "Many-to-one erasure hides fault",
+      "implication": "Preserve pre-erasure evidence and intervene"
+    },
+    {
+      "id": "CE-20",
+      "cycle": "C6",
+      "broken": "Latent width r<4",
+      "cause": "Eckart-Young/sub-Hankel rank floor",
+      "implication": "Select width from behavioral rank"
+    },
+    {
+      "id": "CE-21",
+      "cycle": "C7",
+      "broken": "Shared LM/state head",
+      "cause": "Shared W_lm leakage 1/262145",
+      "implication": "Separate streams/readouts; measure logit influence"
+    },
+    {
+      "id": "CE-22",
+      "cycle": "C7",
+      "broken": "SQFL disconnected bipartite [3,2] graph",
+      "cause": "Disconnected factor graph leaves gauge unidentified",
+      "implication": "Check connectivity before solve"
+    },
+    {
+      "id": "CE-23",
+      "cycle": "C7",
+      "broken": "Chaotic KL-SQFL on z^2+c",
+      "cause": "Polynomial degree explosion; L10 error 17.72",
+      "implication": "Limit to low-degree conjugate regime"
+    },
+    {
+      "id": "CE-24",
+      "cycle": "C7",
+      "broken": "Continuous spectral-Gram RBA on commuting SO(2)^2",
+      "cause": "Unfixed continuous eigenplane rotation",
+      "implication": "Add anchors or report equivalence class"
+    },
+    {
+      "id": "CE-25",
+      "cycle": "C4P",
+      "broken": "Ones-seeded one-step spectral guard",
+      "cause": "W^T 1=0 hides sigma_max=10",
+      "implication": "Use certified upper bound and exact-trigger checks"
+    },
+    {
+      "id": "CE-26",
+      "cycle": "C4P",
+      "broken": "Memoryless retention with contradictory identical-input labels",
+      "cause": "No context implies max combined accuracy .50",
+      "implication": "State lower bound; add context or accept limit"
+    },
+    {
+      "id": "CE-27",
+      "cycle": "Point-7",
+      "broken": "AR-CT softmax skip/reset gate",
+      "cause": "Operators collapse on skip; reset hijacked (.45-.88)",
+      "implication": "No skip by default; instrument reset and routes"
+    },
+    {
+      "id": "CE-28",
+      "cycle": "Point-7",
+      "broken": "Fixed-slot unlabeled distractors in exp3",
+      "cause": "Distractors absorb conjugation permutation P!=I; naive inertia weakens fit (L10=.3125)",
+      "implication": "Token anchor and randomized distractors; exp3b misses >=.80 state target"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "source_revision": "591d3c5a7fc5ef274fe8274e3f4ffbd51a37a2ae",
+  "default_rule": "Untested interactions are UNKNOWN, not compatible or beneficial. Keep components isolated; combinations require prerequisites, implementation-integrity gates and development admission criteria. All promotion requires locked confirmation.",
+  "compatibility_classes": [
+    "compatible_candidate",
+    "complementary_with_isolation",
+    "alternative",
+    "incompatible_or_bounded",
+    "conditional_prerequisite",
+    "unknown_defer"
+  ],
+  "dependencies": [
+    {
+      "from": "CCGA/Parikh-SNF",
+      "to": "Symmetry-Twin VOI",
+      "relation": "prerequisite",
+      "why": "Identifiability and candidate symmetries guide separating query selection."
+    },
+    {
+      "from": "CCGA/Parikh-SNF",
+      "to": "PGC/quotient canonicalization",
+      "relation": "prerequisite",
+      "why": "Canonicalize only after gauge/centralizer diagnosis."
+    },
+    {
+      "from": "Endomorphic closure",
+      "to": "MST/AR-CT",
+      "relation": "prerequisite",
+      "why": "The recurrent state must be closed under intended compositions."
+    },
+    {
+      "from": "PolarVector (signed L2)",
+      "to": "DualFiber",
+      "relation": "component",
+      "why": "Continuous signed rotations occupy polar fiber."
+    },
+    {
+      "from": "Delta+/Delta1",
+      "to": "DualFiber",
+      "relation": "component",
+      "why": "Nonnegative transport occupies separate fiber; signed merge exception remains."
+    },
+    {
+      "from": "Stream separation",
+      "to": "QIOS",
+      "relation": "required",
+      "why": "Isolated language and computation paths/readouts address CE-21."
+    },
+    {
+      "from": "MST/AR-CT",
+      "to": "AdaptiveCognitiveRouter",
+      "relation": "required",
+      "why": "Router must select among genuinely causal pathways without task labels."
+    },
+    {
+      "from": "Token anchoring",
+      "to": "AR-CT with distractors",
+      "relation": "required candidate",
+      "why": "CE-28 shows unanchored distractors admit conjugation permutation."
+    },
+    {
+      "from": "No skip slot",
+      "to": "AR-CT",
+      "relation": "default required",
+      "why": "CE-27 reports skip collapse and reset hijack."
+    },
+    {
+      "from": "Sound partial verifier",
+      "to": "Metacognitive halting",
+      "relation": "required",
+      "why": "CE-14/18 rule out internal trajectory alone as correctness proof."
+    },
+    {
+      "from": "Connected factor graph",
+      "to": "SQFL",
+      "relation": "required",
+      "why": "CE-22 disconnected [3,2] component is unidentifiable."
+    },
+    {
+      "from": "Low-degree invariant Koopman lift",
+      "to": "Koopman-SQFL",
+      "relation": "required",
+      "why": "CE-23 non-conjugate chaotic dynamics cause degree explosion."
+    },
+    {
+      "from": "Behavioral Hankel rank",
+      "to": "State width",
+      "relation": "capacity prerequisite",
+      "why": "CE-20 width below rank has irreducible approximation floor."
+    },
+    {
+      "from": "Active subspace estimate",
+      "to": "MemorylessDSR",
+      "relation": "required",
+      "why": "Nullspace consolidation depends on reliable activity estimates."
+    },
+    {
+      "from": "Certified spectral guard",
+      "to": "HexCoreMuon",
+      "relation": "required for safety claim",
+      "why": "CE-25 invalidates legacy guard; CE-9 shows nonnormal instability."
+    }
+  ],
+  "priority_interactions": [
+    {
+      "id": "I01",
+      "components": [
+        "MST/AR-CT",
+        "AdaptiveCognitiveRouter"
+      ],
+      "priority": "P0",
+      "hypothesis": "Autonomous routing with mandatory state transport improves unseen composition and preserves retrieval.",
+      "design": "2x2 router on/off by state path enabled/knockout; remove task labels, randomize renderers, match capacity/data; record pathway gradients and causal interventions.",
+      "evidence_status": "C4 reports .915 L10 and double dissociation; independently unconfirmed."
+    },
+    {
+      "id": "I02",
+      "components": [
+        "MST/AR-CT",
+        "Stream separation"
+      ],
+      "priority": "P0",
+      "hypothesis": "Isolated language/state streams preserve LM quality and support state computation.",
+      "design": "Factorial shared/isolated streams and readouts, state/attention knockouts, LM PPL and parameter/FLOP matched controls.",
+      "evidence_status": "Theorem 21/CE-21 motivates; independent confirmation required."
+    },
+    {
+      "id": "I03",
+      "components": [
+        "AR-CT",
+        "Delta1",
+        "Token anchoring",
+        "Skip/reset"
+      ],
+      "priority": "P0",
+      "hypothesis": "No skip slot, anchors and explicit reset controls mitigate CE-27/28 while retaining LM quality; state benefit unresolved.",
+      "design": "Anchor x skip x reset x distractor factorial; inertia secondary development-only factor; blind L2/L10/L32 and locked seeds.",
+      "evidence_status": "exp3b LM PPL 1.4184 vs 1.4758 base, state L10 .3125 vs .2700; predicted >=.80 not met."
+    },
+    {
+      "id": "I04",
+      "components": [
+        "PolarVector",
+        "Delta+/Delta1"
+      ],
+      "priority": "P1",
+      "hypothesis": "Separate fibers support signed continuous rotations and positive merges.",
+      "design": "Single geometry, DualFiber and unconstrained comparisons on separate/mixed tasks, exact parity/merge witnesses plus neural sequence benchmark.",
+      "evidence_status": "Conditional mathematical complementarity; CE-16 limits scope."
+    },
+    {
+      "id": "I05",
+      "components": [
+        "HexCoreMuon",
+        "Certified spectral guard",
+        "Activity-gated WD"
+      ],
+      "priority": "P0",
+      "hypothesis": "Certified updates improve stability and dormant retention without reducing compute-adjusted fit.",
+      "design": "Optimizer x guard x activity-WD factorial on nonnormal/continual tasks; AdamW/SGD controls; report exact-check frequency and throughput.",
+      "evidence_status": "C4 evidence reported; independent transfer untested."
+    },
+    {
+      "id": "I06",
+      "components": [
+        "MemorylessDSR",
+        "CSE",
+        "Activity-gated WD",
+        "Normalized readout"
+      ],
+      "priority": "P0",
+      "hypothesis": "Components jointly preserve dormant skills versus capacity/storage-matched continual baselines.",
+      "design": "Leave-one-component-out tests on task-free/task-aware streams; include contradiction bound, all-task accuracy and retained-state size.",
+      "evidence_status": "Synthetic evidence only; transfer untested."
+    },
+    {
+      "id": "I07",
+      "components": [
+        "CCGA/SNF",
+        "SQFL",
+        "Koopman lift"
+      ],
+      "priority": "P1",
+      "hypothesis": "Connectivity/identifiability diagnosis predicts when quotient learning helps.",
+      "design": "Connected/disconnected x conjugate/chaotic worlds; freeze development-only gating; compare hybrid, backprop and algebraic methods.",
+      "evidence_status": "Conditional; CE-22/23 required negative controls."
+    },
+    {
+      "id": "I08",
+      "components": [
+        "PGC",
+        "Endomorphic closure",
+        "Neural optimization"
+      ],
+      "priority": "P2",
+      "hypothesis": "Canonical gauge constraints improve conditioning only in valid structural regimes.",
+      "design": "Positive/irreducible vs noisy/aperiodic regimes; posthoc vs in-training quotient vs unconstrained baseline.",
+      "evidence_status": "Niche; CE-7/8/9 boundaries."
+    },
+    {
+      "id": "I09",
+      "components": [
+        "Partial verifier",
+        "Metacognitive halt",
+        "Symmetry-Twin challenger"
+      ],
+      "priority": "P1",
+      "hypothesis": "Verifier plus invariant-respecting challenges reduce false halts versus internal confidence.",
+      "design": "Correct/wrong isometric trajectories and partial verifier coverage sweep; adversarial verifier-respecting transformations.",
+      "evidence_status": "Theorem-motivated; operational guarantee untested."
+    }
+  ],
+  "alternatives": [
+    {
+      "components": [
+        "Stinespring-CPTP density transport",
+        "PolarVector signed transport"
+      ],
+      "class": "alternative",
+      "default": "Prefer signed polar for sign-sensitive classical computation; CPTP only where physical density semantics justify its cost."
+    },
+    {
+      "components": [
+        "Polar L2",
+        "Delta+/Delta1"
+      ],
+      "class": "separate fibers, not one operator constraint",
+      "default": "Select by transition semantics. Neither is universal; signed irreversible merges need a separate treatment."
+    },
+    {
+      "components": [
+        "Residual HexCore additive bypass",
+        "MST/AR-CT mandatory state"
+      ],
+      "class": "alternative architecture treatments",
+      "default": "Residual bypass stays a negative comparator; sidecar presence does not prove active computation."
+    },
+    {
+      "components": [
+        "AdamW",
+        "HexCoreMuon"
+      ],
+      "class": "optimizer alternatives",
+      "default": "AdamW baseline; Muon is a registered treatment, not implicit default."
+    }
+  ],
+  "uncombined_dispositions": [
+    {
+      "combination": "All mechanisms x scales x seeds x benchmarks Cartesian product",
+      "disposition": "compute waste",
+      "reason": "Use central factorials, compatible pairwise cover, selected triples, integrated comparison and leave-one-out."
+    },
+    {
+      "combination": "PGC across every neural architecture/scale",
+      "disposition": "defer",
+      "reason": "Niche; structural prerequisites must pass first."
+    },
+    {
+      "combination": "Koopman-SQFL on chaotic tasks across scales",
+      "disposition": "blocked by prerequisite",
+      "reason": "CE-23 is a boundary test; expand only after low-degree invariant lift is shown."
+    },
+    {
+      "combination": "CPTP x Delta1 x Polar x signed-L1 in one block",
+      "disposition": "unknown/defer",
+      "reason": "No coherent interface evidence; qualify geometries separately first."
+    },
+    {
+      "combination": "All mechanisms integrated without ablations",
+      "disposition": "uninformative",
+      "reason": "Requires active-path probes and leave-one-component-out contrasts."
+    },
+    {
+      "combination": "MemorylessDSR on contradictory identical inputs without context",
+      "disposition": "incompatible/impossible",
+      "reason": "CE-26 ceiling is .50 accuracy."
+    },
+    {
+      "combination": "Metacognitive correctness claim without sound verifier",
+      "disposition": "incompatible",
+      "reason": "CE-14 proves internal trajectory cannot resolve isomorphic wrong attractor."
+    },
+    {
+      "combination": "Delta+ alone for signed parity/irreversible merge",
+      "disposition": "incompatible/bounded",
+      "reason": "CE-16; test added signed fiber separately."
+    },
+    {
+      "combination": "MST with shared LM readout",
+      "disposition": "negative control/defer",
+      "reason": "CE-21 leakage; use only as controlled ablation."
+    },
+    {
+      "combination": "AR-CT skip slot enabled by default",
+      "disposition": "not recommended",
+      "reason": "CE-27 skip collapse; retain only as ablation."
+    }
+  ],
+  "untested_defaults": {
+    "baseline": "Matched conventional architecture + AdamW, no Hexcore mechanisms.",
+    "mechanisms": "Disabled unless explicitly registered; unknown compatibility is not inferred.",
+    "AR_CT": "Separate language/state readouts, no skip slot, reset audit, causal cache, token anchoring when distractors occur.",
+    "geometry": "Polar for signed continuous transforms; Delta+ for nonnegative merge; no out-of-domain assumption.",
+    "optimizer": "Standard optimizer baseline; certified guard only in treatment arm.",
+    "retention": "Report stored subspace/covariance state; memoryless means no episodic replay, not zero retained state.",
+    "metacognition": "No correctness claim without external verifier and challenger audit.",
+    "promotion": "Development-only gates admit jobs; claimed benefit requires independent locked confirmation and compute-adjusted controls."
+  },
+  "handoff_revision": "41f0d143b1e1a1fa91425b42aff469cee7fb4952"
+}
