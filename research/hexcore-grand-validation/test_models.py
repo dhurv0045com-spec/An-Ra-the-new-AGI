@@ -83,3 +83,10 @@ def test_full_alias_public_grounding_and_production_readout():
         torch.tensor([[3, 0, 0]]), [torch.tensor([[12, 13]]), torch.tensor([[24, 0]])]
     )
     assert choice in (0, 1) and scores.shape == (2,)
+
+
+def test_rotary_attention_cpu_bfloat16_padding():
+    model = build_model("rope", "tiny").to(dtype=torch.bfloat16)
+    lm, answer = model(torch.tensor([[4, 9, 0]]))
+    assert lm.dtype == torch.bfloat16 and answer.dtype == torch.bfloat16
+    assert torch.isfinite(lm).all() and torch.count_nonzero(lm[:, 2:]) == 0

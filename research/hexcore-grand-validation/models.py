@@ -100,36 +100,6 @@ class GRUBlock(nn.Module):
         return torch.stack(ys, 1)
 
 
-class ARCTBlock(nn.Module):
-    """Causal gated associative operator recurrence with an exact simplex mixture."""
-    def __init__(self, width, state_size, gated=True, causal=True, full=False):
-        super().__init__()
-        self.width, self.state_size, self.gated, self.causal = width, state_size, gated, causal
-        self.ops = nn.Parameter(torch.empty(state_size, width, width))
-        nn.init.orthogonal_(self.ops.reshape(state_size * width, width))
-        self.router = nn.Linear(width, state_size)
-        self.gate = nn.Linear(2 * width, width)
-        self.norm = nn.LayerNorm(width)
-        self.full = full
-
-    def forward(self, x, valid):
-        if not self.causal:
-            raise ValueError("ARCT requires causal=True; noncausal routing is unsupported")
-        h = x.new_zeros((x.shape[0], x.shape[-1]))
-        ys = []
-        for i in range(x.shape[1]):
-            weights = self.router(x[:, i]).softmax(-1)
-            op = torch.einsum("bs,sij->bij", weights, self.ops)
-            candidate = torch.bmm(op, h.unsqueeze(-1)).squeeze(-1) + x[:, i]
-            if self.gated:
-                g = torch.sigmoid(self.gate(torch.cat((x[:, i], h), -1)))
-                candidate = g * candidate + (1 - g) * h
-            h = self.norm(candidate)
-            h = torch.where(valid[:, i, None], h, h)
-            ys.append(h * valid[:, i, None])
-        return torch.stack(ys, 1)
-
-
 class ScratchpadBlock(nn.Module):
     """Explicit token-space recurrent scratchpad, no latent-answer supervision."""
     def __init__(self, width, hidden=None):
@@ -278,45 +248,6 @@ def build_model(arm: str, scale: str = "tiny") -> nn.Module:
     return HexcoreModel(arm, scale)
 
 
-class _MuonAdamW(torch.optim.Optimizer):
-    """Muon for matrix parameters, AdamW for vectors/scalars; certified norm cap."""
-    def __init__(self, params, lr=1e-3, weight_decay=0.0, momentum=0.9, ns_steps=5, max_spectral_norm=1.0, activity_gated_wd=False):
-        super().__init__(params, dict(lr=lr, weight_decay=weight_decay, momentum=momentum, ns_steps=ns_steps, max_spectral_norm=max_spectral_norm, activity_gated_wd=activity_gated_wd))
-
-    @torch.no_grad()
-    def step(self, closure=None):
-        loss = closure() if closure is not None else None
-        for group in self.param_groups:
-            for p in group["params"]:
-                if p.grad is None: continue
-                g = p.grad
-                state = self.state[p]
-                if p.ndim < 2:
-                    state.setdefault("step", 0); state["step"] += 1
-                    m = state.setdefault("exp_avg", torch.zeros_like(p)); v = state.setdefault("exp_avg_sq", torch.zeros_like(p))
-                    m.mul_(0.9).add_(g, alpha=0.1); v.mul_(0.999).addcmul_(g, g, value=0.001)
-                    p.addcdiv_(m / (1 - .9 ** state["step"]), (v / (1 - .999 ** state["step"])).sqrt().add_(1e-8), value=-group["lr"])
-                    if group["weight_decay"] and (not group["activity_gated_wd"] or g.norm() > 1e-8): p.mul_(1 - group["lr"] * group["weight_decay"])
-                    continue
-                mom = state.setdefault("momentum_buffer", torch.zeros_like(g)); mom.mul_(group["momentum"]).add_(g)
-                u = mom.reshape(mom.shape[0], -1) if mom.ndim > 2 else mom
-                trans = u.shape[0] > u.shape[1]
-                if trans: u = u.T
-                u = u / (u.norm() + 1e-7)
-                for _ in range(group["ns_steps"]):
-                    a = u @ u.T
-                    u = 3.4445 * u + (-4.7750 * a + 2.0315 * (a @ a)) @ u
-                if trans: u = u.T
-                u = u.reshape_as(p)
-                # Deterministic Frobenius upper bound; rescale before applying update.
-                cap = group["max_spectral_norm"]
-                fro = torch.linalg.vector_norm(p)
-                if cap > 0 and fro > cap: p.mul_(cap / fro)
-                p.add_(u, alpha=-group["lr"])
-                if group["weight_decay"] and (not group["activity_gated_wd"] or g.norm() > 1e-8): p.mul_(1 - group["lr"] * group["weight_decay"])
-        return loss
-
-
 def build_optimizer(model: nn.Module, kind: str, lr: float = 1e-3, weight_decay: float = 0.01):
     kind = kind.lower()
     if kind == "adamw":
@@ -324,7 +255,9 @@ def build_optimizer(model: nn.Module, kind: str, lr: float = 1e-3, weight_decay:
     if kind in {"muon", "certified"}:
         matrix, side = [], []
         for name, p in model.named_parameters():
-            (matrix if p.ndim >= 2 and "embedding" not in name and "lm_head" not in name else side).append(p)
+            lower_name = name.lower()
+            is_matrix = p.ndim >= 2 and "embed" not in lower_name and "lm_head" not in lower_name
+            (matrix if is_matrix else side).append(p)
         groups = []
         if matrix:
             if kind == "certified":

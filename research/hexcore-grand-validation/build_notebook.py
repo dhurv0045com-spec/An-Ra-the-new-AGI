@@ -13,7 +13,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 SUB=HERE.relative_to(ROOT).as_posix()
 PLATFORM=("anra_v5/elendril/codec.py","anra_v5/planthir/archives.py","anra_v5/planthir/custody.py",
-          "anra_v5/planthir/design.py","anra_v5/planthir/execution.py","v5_training/checkpoint_lock.py")
+          "anra_v5/planthir/design.py","anra_v5/planthir/execution.py","v5_training/checkpoint_lock.py","tools/elendril_v6_export.py")
 
 def git(*args):
     return subprocess.check_output(["git",*args],cwd=ROOT)
@@ -96,5 +96,6 @@ if __name__=="__main__":
     p.add_argument("--output",type=Path,default=HERE/"HEXCORE_DUAL_T4.ipynb")
     a=p.parse_args()
     a.output.write_text(json.dumps(build_notebook(a.commit),indent=1)+"\n",encoding="utf-8")
+
 
 
