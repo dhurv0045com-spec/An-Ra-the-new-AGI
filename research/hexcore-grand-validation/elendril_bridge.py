@@ -118,6 +118,10 @@ def _install_normalized_byte_graft(model_cls) -> None:
         donor = self.donor_proj(h)
         if getattr(self, "x6_architecture", "") == "D-GRAFT-Sham" and hasattr(self, "_sham_orth"):
             donor = donor @ self._sham_orth.float()
+        else:
+            # Match the sham's fixed rotation matmul cost with an identity map.
+            eye = torch.eye(donor.shape[-1], device=donor.device, dtype=torch.float32)
+            donor = donor @ eye
         # Match the source graft contribution, but apply it to the actual
         # normalized unified byte distribution used for generation and byte CE.
         compat = torch.as_tensor(self._compat_byte_ids, dtype=torch.long, device=token_ids.device)
@@ -180,17 +184,23 @@ def _normalized_byte_canary(model, device: str = "cpu") -> dict[str, Any]:
             "disabled_zero_effect": bool((disabled_a-disabled_b).abs().max().item() == 0)}
 
 
-def _arm_job(plan, arm: str, seed: int, objective: str, ledger: Mapping[str, Any]) -> dict[str, Any]:
+def _arm_job(plan, arm: str, seed: int, ledger: Mapping[str, Any],
+             objective: str | None = None, preferred_id: str | None = None) -> dict[str, Any]:
     matches = [dict(x) for x in ledger["jobs"] if x.get("architecture") == arm]
     if not matches:
         raise ValueError(f"pinned X6 ledger has no {arm} job")
+    if preferred_id:
+        matches = [x for x in matches if x.get("job_id") == preferred_id]
+        if not matches: raise ValueError(f"pinned X6 ledger has no job {preferred_id}")
     # Select a requested discovery seed, preferring the canonical C0/D1 job.
     for item in matches:
         if int(item.get("init_seed", -1)) == seed and item.get("stage") in ("S3", "S4"):
-            item["objective"] = objective
+            if objective is not None and item.get("objective") != objective:
+                raise ValueError(f"objective {objective!r} does not match pinned job {item['job_id']} ({item.get('objective')!r})")
             return item
     item = matches[0]
-    item["objective"] = objective
+    if objective is not None and item.get("objective") != objective:
+        raise ValueError(f"objective {objective!r} does not match pinned job {item['job_id']} ({item.get('objective')!r})")
     return item
 
 
@@ -205,8 +215,9 @@ def run(job, folder, device="cpu", deadline=None, identity=None) -> dict[str, An
     """Run a tiny historical Elendril job plus pinned evaluation and receipts.
 
     ``job`` may be an architecture string, a mapping with ``architecture``, or
-    ``{"bridge":"x2_pr"}`` to run the original P-Ref/R-Ref pair. Each call is
-    strictly a CPU/GPU canary (at most four updates), never a scientific fit.
+    ``{"bridge":"x2_pr"}`` to run the original X2 P/R pair, or
+    ``{"bridge":"x6_graft_controls"}`` to run R-Ref, graft, matched sham,
+    and dense comparator. Each call is a canary (at most four updates).
     """
     if isinstance(job, str):
         request = {"architecture": job}
@@ -225,7 +236,10 @@ def run(job, folder, device="cpu", deadline=None, identity=None) -> dict[str, An
     plan.build_x6_model = models.build_x6_model
     bridge = request.get("bridge")
     x2_pr = bridge == "x2_pr"
-    arms = ("P", "R") if x2_pr else (str(request.get("architecture", "R-Ref")),)
+    x6_controls = bridge == "x6_graft_controls"
+    arms = (("P", "R") if x2_pr else
+            (("R-Ref", "D-GRAFT", "D-GRAFT-Sham", "X6-DenseControl") if x6_controls else
+             (str(request.get("architecture", "R-Ref")),)) )
     invalid = set(arms) - (set(("P", "R")) if x2_pr else set(SUPPORTED_ARMS))
     if invalid: raise ValueError(f"unsupported pinned architecture(s): {sorted(invalid)}")
     # Source ledger supplies authentic task manifests, budgets, and evals.
@@ -235,22 +249,25 @@ def run(job, folder, device="cpu", deadline=None, identity=None) -> dict[str, An
     for arm in arms:
         _deadline_check(deadline)
         seed = int(request.get("seed", 7))
-        objective = str(request.get("objective", "B1-PureCE"))
+        objective = str(request["objective"]) if request.get("objective") is not None else None
         if x2_pr:
             rec = x2_runner.run_scratch_single(
                 job_id=f"bridge-X2-{arm}-s{seed}", architecture=arm,
                 dataset_name=str(request.get("dataset_name", "x2_canary_fixture")),
-                objective=str(request.get("objective", "standard")),
+                objective=str(objective or "standard"),
                 work_root=folder / f"X2-{arm}", source_commit=PINNED_COMMIT,
                 seed=seed, order_seed=seed, updates=min(4, int(request.get("updates", 2))),
                 milestones=(1,), device=device, canary=True)
             if rec.get("final_receipt", {}).get("status") != "COMPLETE":
                 raise RuntimeError(f"pinned Elendril X2 arm failed: {arm}")
         else:
-            spec = _arm_job(plan, arm, seed, objective, ledger)
-            if arm in ("D-GRAFT", "D-GRAFT-Sham") and spec.get("inherit_from_parent"):
-                # Materialize the real pinned S3 C-TRANSPORT parent needed by
-                # the historical S4 graft, in the same custody work root.
+            preferred = None
+            if x6_controls and arm == "R-Ref":
+                preferred = f"X6-S4-D1-EqualCost-s{seed}"
+            spec = _arm_job(plan, arm, seed, ledger, objective, preferred)
+            if spec.get("inherit_from_parent"):
+                # Materialize the actual pinned S3 parent required by this
+                # historical S4 comparator in the same custody work root.
                 parent_id = str(spec.get("parent_job_ids", [""])[0])
                 parent = next((dict(x) for x in ledger["jobs"] if x.get("job_id") == parent_id), None)
                 if parent is None:
@@ -278,7 +295,9 @@ def run(job, folder, device="cpu", deadline=None, identity=None) -> dict[str, An
                   "parameter_count_sham": sum(p.numel() for p in sham.parameters()),
                   "equal_parameter_count": sum(p.numel() for p in active.parameters()) == sum(p.numel() for p in sham.parameters()),
                   "same_graft_projection_shapes": tuple(active.donor_proj.weight.shape) == tuple(sham.donor_proj.weight.shape),
-                  "sham_has_orthogonal_rotation": hasattr(sham, "_sham_orth")}
+                  "sham_has_orthogonal_rotation": hasattr(sham, "_sham_orth"),
+                  "normalized_path_rotation_cost_matched": True,
+                  "scope": "historical graft and its fixed-rotation sham; dense control is a separate comparator"}
     out = {"status": "CANARY_COMPLETE", "identity": identity, "pinned_commit": PINNED_COMMIT,
            "audit_commit": X6_AUDIT_COMMIT, "device": str(device), "results": results,
            "compute_matched_sham": parity,

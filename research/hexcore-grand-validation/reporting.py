@@ -344,7 +344,7 @@ def analyze(evidence_dir: str | Path, registry_path: str | Path, *, output: str 
             bootstrap_draws: int = 10_000) -> dict[str, Any]:
     evidence = Path(evidence_dir)
     registry = _read_json(Path(registry_path), {}) or {}
-    prediction_files = sorted(evidence.rglob("public_predictions.jsonl")) + sorted(evidence.rglob("predictions.jsonl"))
+    prediction_files = sorted(evidence.rglob("public_predictions.jsonl")) + sorted(evidence.rglob("predictions.jsonl")) + [p for p in sorted(evidence.rglob("dev_predictions.jsonl")) if not (p.parent/"public_predictions.jsonl").exists()]
     rows = load_prediction_rows(prediction_files)
     scored = rescore(rows)
     contrasts = paired_contrasts(scored, registry, bootstrap_draws=bootstrap_draws)

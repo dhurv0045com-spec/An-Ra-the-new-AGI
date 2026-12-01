@@ -39,6 +39,7 @@ def point7(arm,out):
     if arm!="original":
         src=replace_once(src,"0.025 * (this.ops","0.0 * (this.ops")
         src=replace_once(src,"['base', 'ce27_skip_hijack_arct', 'theorem27_qios_no_skip_delta1']","['theorem27_qios_no_skip_delta1']")
+        src=replace_once(src,"const basePPL =","fs.writeFileSync(path.join(__dirname, 'derived.json'), JSON.stringify({summary})); return; const basePPL =")
         if arm in ("anchor","both"):
             src=replace_once(src,"...buildStateDataset(seed, 1, 40)","...Array.from({length:8}, (_,i)=>({toks:[12+i%N_STATE,23],targetState:i%N_STATE})), ...buildStateDataset(seed, 1, 32)")
         if arm in ("varied","both"):
