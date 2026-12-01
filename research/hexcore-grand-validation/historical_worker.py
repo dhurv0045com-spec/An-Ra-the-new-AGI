@@ -241,7 +241,7 @@ def _enable_x2_resume(runner) -> None:
 
     class ResumableTrainer(base):
         def __init__(self, *args, **kwargs):
-            kwargs["resume"] = True
+            kwargs["resume"] = (Path(kwargs["root"]) / kwargs["lineage"] / "LATEST").is_file()
             super().__init__(*args, **kwargs)
 
     runner.GenericExperimentTrainer = ResumableTrainer

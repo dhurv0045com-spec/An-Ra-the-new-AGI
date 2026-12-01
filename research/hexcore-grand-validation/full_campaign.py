@@ -87,6 +87,31 @@ def worker(job, lane, folder, cutoff, identity, split):
     else:
         backend.run(job,lane,folder,cutoff,identity)
 
+def artifact_bytes(root):
+    total=0
+    for item in root.rglob("*"):
+        try:
+            if item.is_file(): total+=item.stat().st_size
+        except FileNotFoundError:
+            continue  # a worker atomically advanced a checkpoint
+    return total
+
+def estimated_fit_seconds(job,folder,receipts_dir):
+    # Use completed paired-protocol journals when available. The two shipped
+    # seed-7 pilot medians are fallback measurements only for their own recipe.
+    reference=receipts_dir/jid(job["group"],job["arm"],job["scale"],7)/"trajectory.json"
+    observations=[r["seconds"] for r in read(reference) if r.get("applied") and r.get("seconds",0)>0] if reference.exists() else []
+    estimate=None
+    if len(observations)>=32:
+        estimate=sorted(observations)[int(.9*(len(observations)-1))]
+    elif job["group"]=="G" and job["scale"]=="S3":
+        estimate={"rope":.066,"qios":1.17}.get(job["arm"])
+    if estimate is None: return None
+    completed=read(folder/"latest.json").get("step",0)
+    if not completed and (folder/"pilot.pt").is_file(): completed=1024
+    horizon=job["updates"]+job.get("adaptation_updates",0)
+    return max(0,horizon-completed)*estimate*1.25
+
 def run(args, jobs, evidence, manifest, session_end):
     import torch
     from qualification import exact_witnesses, verify_live, verify_registry
@@ -144,13 +169,19 @@ def run(args, jobs, evidence, manifest, session_end):
         atomic_json(evidence/"coverage.json",{i:receipts[i].get("status") or ("RUNNING" if any(v[2][0]==i for v in active.values()) else "FAILED_THIS_SESSION" if (evidence/i/"failure_fit.json").exists() else "PENDING" if i in eligible else "CONDITIONAL") for i in records})
         # Leave enough free space to publish both evidence views while old session
         # archives may still occupy disk. Never admit work on pooled VRAM.
-        live_bytes=sum(p.stat().st_size for p in evidence.rglob("*") if p.is_file()) if not active or queue else 0
+        live_bytes=artifact_bytes(evidence) if not active or queue else 0
         if time.time()<cutoff and shutil.disk_usage(evidence).free>2*live_bytes+3*1024**3:
             for lane in (0,1):
                 if lane in active or not queue: continue
                 key=queue.pop(0)
                 folder=evidence/key[0]
                 folder.mkdir(exist_ok=True)
+                estimate=estimated_fit_seconds(records[key[0]],folder,evidence) if not key[1] else None
+                if estimate is not None and time.time()+estimate>cutoff:
+                    # Continue scanning the queue: a shorter registered contrast may fit.
+                    attempted.add(key)
+                    atomic_json(folder/"admission.json",{"status":"DEFERRED_TIME","estimated_training_seconds":estimate})
+                    continue
                 log=(folder/"worker.log").open("a",encoding="utf-8")
                 command=[sys.executable,__file__,"--out",str(evidence.parent),"--job",key[0],"--lane",str(lane),"--cutoff",str(cutoff)]
                 if key[1]: command.extend(("--split",key[1]))
@@ -158,7 +189,9 @@ def run(args, jobs, evidence, manifest, session_end):
                 active[lane]=(subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env),log,key)
                 attempted.add(key)
                 print(f"GPU {lane}: {key[0]} {key[1] or 'fit'}; {max(0,int(cutoff-time.time()))//60} experiment minutes remaining",flush=True)
-        if not active: break
+        if not active:
+            if queue and time.time()<cutoff and shutil.disk_usage(evidence).free>2*live_bytes+3*1024**3: continue
+            break
         time.sleep(3)
     atomic_json(evidence/"session.json",{"registered":len(jobs),"completed":len(finished),"cohort":cohort,"attempted":len(attempted),"status":"PARTIAL" if wanted-terminal or (cohort and not all((evidence/i/(sp+"_receipt.json")).exists() for i in cohort for sp in ("confirm","transfer"))) else "COMPLETE_ELIGIBLE"})
 
