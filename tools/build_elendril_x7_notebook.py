@@ -22,13 +22,13 @@ def notebook(sha):
         cell(
             "markdown",
             """# ELENDRIL V8-X7
-Select two T4 GPUs and enable Internet. Attach the X6 FULL ZIP for the four horizon extensions. Attach all previous saved X7 output volumes on later sessions. Run All qualifies the environment. To authorize the registered campaign change RUN_FULL to True before Run All. Outputs appear under x7-volume. Save the entire volume as a Kaggle notebook version. The analysis ZIP contains reports; the adjacent checkpoint folders are needed to resume.""",
+Select two T4 GPUs and enable Internet. Attach the X6 FULL ZIP for the four horizon extensions. Attach all previous saved X7 output volumes on later sessions. `RUN_FULL = True` by default: Run All qualifies the environment and launches the registered campaign automatically (set `RUN_FULL = False` for preflight-only checks). Outputs appear under x7-volume. Save the entire volume as a Kaggle notebook version. The analysis ZIP contains reports; the adjacent checkpoint folders are needed to resume.""",
         ),
         cell(
             "code",
             f"""import os, subprocess, sys, tempfile
 from pathlib import Path
-RUN_FULL = False
+RUN_FULL = True
 SOURCE = '{sha}'
 REPO = Path(tempfile.gettempdir()) / 'elendril-x7' / SOURCE
 OUT = Path('/kaggle/working/x7-volume')

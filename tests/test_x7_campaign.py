@@ -112,17 +112,36 @@ class CampaignTests(unittest.TestCase):
 
 
 def test_single_gpu_campaign_dispatch_and_notebook_compile(tmp_path, monkeypatch):
+    import concurrent.futures
     import hashlib
+    import importlib.util
     from experiments.x7 import campaign as runner
     from experiments.x7.custody import digest, write_json
     from experiments.x7.design import Job
-    from tests.test_x7_scheduler import ImmediatePool
+
+    class _ImmediatePool:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def submit(self, worker, *args):
+            future = concurrent.futures.Future()
+            try:
+                future.set_result(worker(*args))
+            except Exception as error:
+                future.set_exception(error)
+            return future
 
     jobs = [Job("S4", "one", 7, updates=2)]
     monkeypatch.setattr(runner, "registry", lambda: jobs)
     monkeypatch.setattr(runner.torch.cuda, "device_count", lambda: 1)
     monkeypatch.setattr(runner.torch.cuda, "get_device_name", lambda i: "NVIDIA L4")
-    monkeypatch.setattr(runner.concurrent.futures, "ProcessPoolExecutor", ImmediatePool)
+    monkeypatch.setattr(runner.concurrent.futures, "ProcessPoolExecutor", _ImmediatePool)
     monkeypatch.setattr(runner, "select_objective", lambda *args: "pure-ce")
     seen_devices = []
 
@@ -147,9 +166,13 @@ def test_single_gpu_campaign_dispatch_and_notebook_compile(tmp_path, monkeypatch
     assert not res["errors"]
     assert seen_devices == ["cuda:0"]
 
-    from tools.build_elendril_x7_notebook import notebook
+    nb_spec = importlib.util.spec_from_file_location("build_elendril_x7_notebook", Path("tools/build_elendril_x7_notebook.py"))
+    nb_mod = importlib.util.module_from_spec(nb_spec)
+    assert nb_spec.loader is not None
+    nb_spec.loader.exec_module(nb_mod)
 
-    nb = notebook("a" * 40)
+    nb = nb_mod.notebook("a" * 40)
+    assert "RUN_FULL = True" in "".join(nb["cells"][1]["source"])
     for c in nb["cells"]:
         if c["cell_type"] == "code":
             compile("".join(c["source"]), "ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb", "exec")
