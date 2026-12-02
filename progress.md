@@ -539,3 +539,9 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Designed and implemented S0–S7, 205 conditional jobs, S20/S50 matched cohorts, two-lane scheduling, resumable volumes and public-prediction rescoring.
 - Replayed archive weights, audited 5,632 development views, and exercised 17 worker recipes plus recovery and sealed-export fixtures.
 - Filed the Gemini guide and engineering evidence. Full research results await the owner-run two-T4 admission and campaign.
+
+### 2026-12-02 | Antigravity | V8-X7 Notebook CPU Preflight & CUDA Determinism/AMP Fixes (`6ef505aa`)
+- Fixed `ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` `In [2]` `RuntimeError: Select dual T4 before profiling FULL.` on CPU preflight (`--allow-cpu-skip` writes `SKIPPED_NO_CUDA`; `RUN_FULL=True` without GPU fails fast with actionable accelerator instructions).
+- Hardened `admission.py`, `worker.py`, and `campaign.py` for Kaggle GPU runs: `warn_only=True` for `torch.use_deterministic_algorithms` (`scatter_add_`), FP16 overflow scale-backoff retry loop, per-device `set_device`, `allclose` resume parity, and 1-or-2 GPU scheduling.
+- Verified on CPU: `doctor`/`calibrate`/`shield` (`4/4` pass), `75 passed in 31.23s` across `tests/test_x7_*.py`, `experiments.x7.canary`, `acceptance` (17/17 COMPLETE), `--allow-cpu-skip` admission, and isolated `git archive` smoke.
+- Rebuilt and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) pinned to `6ef505aa`.
