@@ -519,3 +519,23 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-11-29 | Codex | V8-X6 owner evidence audit
 - Verified archive, 91 receipts, leaves and lineage. Recomputed joint outcomes and compared all stages.
 - Isolated disconnected graft output on a saved checkpoint and zero pair-margin gradient on an aligned counterfactual fixture. Filed evidence and repair decisions under Experiment Result/V8-X6.
+
+### 2026-12-02 | Codex | X7 teacher-forced objectives
+- Added raw X6 case support, token/example CE controls, independently teacher-forced four-way pair scores, PairMargin-V2 and intervention diagnostic objectives in `experiments/x7/objectives.py`.
+- Added regression coverage for distinct prompt lengths, four independent forward passes, objective gradients, CE controls and ignored unclassified pairs.
+- Focused verification: `python -m pytest tests/test_x7_objectives.py -q` (3 passed); no training run.
+
+### 2026-12-02 | Codex | X7 tasks and evaluation
+- Added deterministic X7/X6-contract task construction, all 22 historical families, paired panels, renderer eligibility, training curricula, trajectory fixtures and support/error stratification.
+- Added four-view paired scoring and distinct frozen ICL, persistent state, parameter adaptation, information internalization and cross-domain transfer endpoints with controls.
+- Verification: `python -m unittest tests.test_x7_evaluation -v` (4 passed); Python compilation passed. No training run.
+
+### 2026-12-02 | Codex | X7 measurement integrity repairs
+- Changed training updates to semantic pairs and attached environment-solved Bellman action values; removed unsupported family-to-error labels and gold-op utility proxies.
+- Added independent raw-output rescoring, same-world renderer consistency, actual distinct held-out prompts, L0 exposure gating and L1-L5 diagnostics.
+- Exercised five-mode and L0-L5 paths on a tiny X6 model; five focused task/evaluation tests pass. Mode 4 remained unqualified when the model did not acquire information.
+
+### 2026-12-02 | Codex | V8-X7 integrated release
+- Designed and implemented S0–S7, 205 conditional jobs, S20/S50 matched cohorts, two-lane scheduling, resumable volumes and public-prediction rescoring.
+- Replayed archive weights, audited 5,632 development views, and exercised 17 worker recipes plus recovery and sealed-export fixtures.
+- Filed the Gemini guide and engineering evidence. Full research results await the owner-run two-T4 admission and campaign.

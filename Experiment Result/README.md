@@ -6,6 +6,8 @@ This is a **results folder only**. It is not an instruction to Codex and does no
 
 ## Saved results
 
+- [V8-X7 engineering qualification](V8-X7/ENGINEERING_QUALIFICATION.md). Frozen X6 replay, instrument checks and CPU campaign validation. Owner-run GPU results pending.
+
 - [V8-X6 owner results](V8-X6/OWNER_RUN_01.md). Complete 91-job audit, coverage effects and two mechanism-path tests.
 
 - **[V8-X5 B1 owner results](V8-X5/OWNER_RUN_01.md)**. Twelve factorial fits, two repeats, separate marginal and joint outcomes, and the public-oracle audit.
