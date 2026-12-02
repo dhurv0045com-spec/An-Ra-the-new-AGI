@@ -13,7 +13,47 @@ import torch
 
 from learner import atomic_json
 from promotion_followup import analyze_retention, analyze_scaling
-from register import HERE, build
+from register import HERE, build, jid
+from full_campaign import fresh_ids
+
+
+def promotion_report(evidence):
+    return {"scaling": analyze_scaling(evidence, "qios", "rope"),
+            "retention_vs": {arm: analyze_retention(evidence, "dsr", arm)
+                             for arm in ("finetune", "fixed-null")}}
+
+
+def freeze(evidence, jobs, report):
+    """Read development evidence only. A resumed run must reproduce the lock."""
+    scaling = report["scaling"]
+    retention = list(report["retention_vs"].values())
+    gated = False
+    for job in jobs:
+        if (job["group"] == "R" and job["initialization_seed"] in (7, 19, 41)
+                and job["arm"] in ("dsr", "finetune", "fixed-null")):
+            receipt = evidence / job["id"] / "receipt.json"
+            if receipt.exists() and json.loads(receipt.read_text())["status"] == "GATED_PARENT_COMPETENCE":
+                gated = True
+    path = evidence / "cohort.json"
+    if (scaling["status"] == "INSUFFICIENT_EVIDENCE" or
+            (not gated and any(r["status"] == "INSUFFICIENT_EVIDENCE" for r in retention))):
+        if path.exists():
+            raise ValueError("Frozen cohort lost its supporting development evidence")
+        return None
+    ids = []
+    if scaling["eligible"]:
+        # One native confirmation arm. S3 is specified before viewing development scores.
+        ids.append(jid("S","qios","S3",7))
+    if not gated and all(r["eligible"] for r in retention):
+        ids.append(jid("R","dsr","S3",7))
+    winners = [j for j in jobs if j["id"] in ids]
+    lock = {"winners": ids, "required": sorted(fresh_ids(winners,jobs))}
+    if path.exists():
+        if json.loads(path.read_text()) != lock:
+            raise ValueError("Development decision differs from the frozen cohort")
+    else:
+        atomic_json(path, lock)
+    return lock
 
 
 def collect(out, minutes):
@@ -56,11 +96,22 @@ def collect(out, minutes):
             subprocess.run([sys.executable, __file__, "--out", str(out), "--job", job["id"],
                             "--cutoff", str(cutoff)], env=env, check=True)
 
-    for batch in batches:
+    def dispatch(batch):
         with ThreadPoolExecutor(max_workers=devices) as pool:
             futures = [pool.submit(lane_worker, i, batch[i::devices]) for i in range(devices)]
             for future in futures:
                 future.result()
+
+    for batch in batches:
+        dispatch(batch)
+    report = promotion_report(evidence)
+    atomic_json(out / "promotion.json", report)
+    lock = freeze(evidence, jobs, report)
+    if lock:
+        required = set(lock["required"])
+        cohort = [j for j in jobs if j["id"] in required]
+        dispatch([j for j in cohort if not j["parent"]])
+        dispatch([j for j in cohort if j["parent"]])
     return evidence
 
 
@@ -80,7 +131,7 @@ def main():
         from scientific_worker import run
         job = next(j for j in build()["jobs"] if j["id"] == args.job)
         commit = json.loads((evidence / "implementation.json").read_text())["commit"]
-        run(dict(job, followup_curve=job["group"]=="S"), 0, evidence / job["id"],
+        run(dict(job, followup_curve=job["group"]=="S" and job["initialization_seed"] in (7,19,41)), 0, evidence / job["id"],
             args.cutoff, commit + job["id"])
         return
     from causal_followup import run as review
@@ -97,12 +148,14 @@ def main():
             safe_extract_planthir_archive(locked, restored)
             (restored / ".extracted").touch()
         locked = restored
-    review(locked, out / "sealed_review.json")
+    if args.evidence:
+        review(locked, out / "prior_campaign_review.json")
     if args.profile == "full":
         collect(out, args.minutes)
-    comparisons = {arm: analyze_retention(evidence, "dsr", arm) for arm in ("finetune", "fixed-null")}
-    atomic_json(out / "promotion.json", {"scaling": analyze_scaling(evidence,"qios","rope"),
-                                         "retention_vs": comparisons})
+    else:
+        atomic_json(out / "promotion.json", promotion_report(evidence))
+    review(evidence, out / "sealed_review.json")
+
 
 
 if __name__ == "__main__":

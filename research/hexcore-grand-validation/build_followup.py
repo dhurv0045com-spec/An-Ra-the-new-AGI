@@ -54,7 +54,7 @@ def build(commit):
     bootstrap = (bootstrap[:bootstrap.index("payload =")] + "import lzma\npayload = lzma.decompress(base64.b85decode("
                  + repr(packed) + "))\n" + bootstrap[bootstrap.index("assert hashlib"):])
     bootstrap = bootstrap.replace(hashlib.sha256(original).hexdigest(),hashlib.sha256(data).hexdigest())
-    nb["cells"][0]["source"] = ["# Hexcore follow-up experiment\n","Run on GPU. Full mode fits paired mechanism models and collects development learning curves and retention measures. An optional previous campaign FULL archive or extracted evidence directory enables frozen-cohort review. Preserve the output directory to resume development jobs."]
+    nb["cells"][0]["source"] = ["# Hexcore follow-up experiment\n","Run on GPU. Full mode fits paired mechanism models and collects development learning curves and retention measures, freezes eligible candidates, then trains matched fresh seeds and evaluates them on held-out worlds. An optional previous campaign FULL archive or extracted evidence directory enables a separate review of that earlier cohort. Preserve the output directory to resume development jobs."]
     nb["cells"][1] = code("PROFILE = 'full'\nDEVELOPMENT_MINUTES = 480\nCAMPAIGN_EVIDENCE = None  # verified campaign FULL zip or extracted evidence directory\n")
     nb["cells"][2] = code(bootstrap)
     nb["cells"][3] = code("""out = pathlib.Path('/kaggle/working/hexcore_followup')
@@ -63,8 +63,8 @@ if CAMPAIGN_EVIDENCE: args.extend(['--evidence', str(CAMPAIGN_EVIDENCE)])
 subprocess.run(args, cwd=root, check=True)
 """)
     nb["cells"][4] = code("""from IPython.display import FileLink, display
-for name in ('mechanisms.json','sealed_review.json','promotion.json'):
-    display(FileLink(str(out/name)))
+for name in ('mechanisms.json','promotion.json','sealed_review.json','prior_campaign_review.json'):
+    if (out/name).exists(): display(FileLink(str(out/name)))
 """)
     return nb
 
