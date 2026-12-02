@@ -1,0 +1,553 @@
+# Progress register
+
+Append an entry after each meaningful change, upgrade or execution. Use the local date and AI name, with at most five nonempty lines per entry including its heading. Multiple entries per day are welcome. Record actual outcomes and distinguish implementation, validation and experiments awaiting execution.
+
+### 2026-11-07 | Codex | V6 campaign foundation
+
+- Implemented raw-evidence data generation, controlled training and the original 15 diagnostic panels on the existing V5 foundation.
+- Added two-T4 worker scheduling, multiple seeds, conditional model scaling and independent action replay.
+- Added checkpoint recovery, incremental saving, failure preservation and verified results-ZIP export.
+- Preserved historical evidence; committed `6273b0dd`, `1cb3f377` and initial notebook publication `9dec5c0e`.
+
+### 2026-11-07 | Codex | Four additional experiments
+
+- Added S16 effort budgets, S17 symbol remapping, S18 stale-memory interference and S19 query-cost robustness to the same notebook.
+- Added per-condition recovery, raw replay, summaries and charts without additional training arms.
+- Repaired P14 tensor/checkpoint identity checks and strengthened diagnostic receipt verification.
+- Pushed implementation `6ad49799` and notebook/evidence publication `ca7d46f6`; notebook pins `6ad497997f728d8161a42f7525e1dfb91ffe6d22`.
+
+### 2026-11-07 | Codex | Engineering qualification
+
+- Linux CI passed 213 tests plus seven subtests; closing Windows suite passed 212 tests plus seven subtests, with one symlink-privilege skip.
+- Reverified 78 historical evidence hashes and 1,659 checkpoint components; checked notebook schema, disabled defaults and pinned-source reproduction.
+- Saved engineered-control traces for effort, permutation and stale memory; the separate tiny QUERY/EOS correctness check scored 4/4 on its training prompts.
+- No GPU or research training campaign ran; full launch still requires live T4 canaries and fresh-VM recovery. These checks establish mechanics, not learned cognition.
+
+### 2026-11-07 | Codex | Progress register
+
+- Created this dated register and added the future logging convention to root `AGENTS.md`.
+- Documentation-only change; checked formatting and entry lengths without rerunning model tests.
+
+### 2026-11-07 | ChatGPT | V6 export-retry safety fix
+
+- Audited V6 Kaggle notebook against its generated source and observed CI evidence.
+- Removed the unnecessary T4 requirement from read-only, source-bound ZIP export retry; GPU training and recovery gates remain unchanged.
+- Replaced stale draft-only notebook footer with the accurate owner-run qualification state and added a regression contract.
+- No GPU training or Kaggle environment was executed; source remains pending live hardware qualification.
+
+### 2026-11-07 | ChatGPT | V6 notebook release verification
+
+- Published regenerated notebook `90b083be` pinning fixed source `9b2f1b29`; no training mechanism or prior evidence was replaced.
+- Verified Linux CI 214 tests and seven subtests, including exact pinned notebook generator equivalence.
+- Reconciled the owner documentation to the latest Kaggle notebook after the CPU-only export retry fix.
+- Live T4 training, off-session checkpoint recovery and Kaggle saved-output export remain unverified owner gates.
+
+### 2026-11-07 | ChatGPT | One-session V6 launch mode
+- Added explicit one-session full-campaign admission after positive training and same-T4 fresh-process optimizer resume.
+- Preserved honest cross-VM unverified status, existing scientific gates, failures, checkpoint and ZIP custody.
+- Added simulated admission/config tests and owner one-run instructions; no Kaggle GPU validation claimed.
+
+### 2026-11-07 | ChatGPT | Single-switch owner launch
+- Added RUN_ALL_19 as the only required launch toggle for one-session T4x2 screening, gated training and diagnostics.
+- Preserved default-disabled source, real canaries, immutable source pin and owner authorization.
+- Added regression that proves the launch switch enables the intended set without fresh-VM attestation.
+
+### 2026-11-07 | ChatGPT | V6 no-edit Kaggle release
+- Removed the off-by-default V6 campaign trap; Run All now starts the single-session campaign.
+- Replaced misleading second-session and unfinished-implementation notebook prose.
+- Added source-specific checkout directories and explicit default-on/restricted-preview tests.
+- Preserved pinned-source integrity, dual-T4 preflight, same-process-checkpoint gate and independent results export.
+- Still requires live Kaggle GPU qualification; CI alone cannot guarantee zero runtime bugs.
+
+### 2026-11-08 | Codex | V6 evidence reconstruction
+- Audited the supplied archive and replayed 14 model, 98 control and eight supplemental records without training.
+- All 120 pass versioned V7 replay; 60 historical strict failures are bounded utility-reduction differences only.
+- Preserved raw V6 evidence and recorded the export journal's verified/deferred events without inventing causes.
+
+### 2026-11-08 | Codex | V7 controlled diagnosis and recovery
+- Implemented evidence-supply diagnostics, exact utility accounting and matched-data uniform/blocked/interleaved training.
+- Added two-GPU owner-run orchestration, positive/recovery canaries, incremental checkpoints and separate analysis/full exports.
+- Built a source-pinned Kaggle notebook and fixed a Windows data-publication fsync failure found during validation.
+- V7 research training and live T4 qualification remain pending owner execution; no capability promotion.
+
+### 2026-11-08 | Codex | V7 notebook publication and validation
+- Pinned the notebook to bca0e53403bc5d2046ee262034cfd9ea89967236 and verified reconstruction from that Git object.
+- V7 focused suite passed 35 tests; full run passed 253 with one Windows-only scheduler-fixture failure and one skip.
+- Corrected that fixture without relaxing real Linux qualification; repaired scheduler and publication checks both passed.
+- Recorded data/replay/custody receipts; live Kaggle learning, timing and recovery qualification remain pending.
+
+### 2026-11-08 | Codex | Focused V7 release and scientific reporting repair
+- Enabled owner-authorized Run All while preserving all nine registered four-epoch runs and evaluation conditions.
+- Added mandatory-result coverage, current-run dual-ZIP verification and failure exit gates; partial evidence remains preserved.
+- Added descriptive case/reference/trajectory reports and immutable owner-result intake under Experiment Result/V7; CAUSE UNRESOLVED.
+- Focused CPU checks passed 43 tests; actual V7 GPU research and root-cause identification remain pending.
+
+### 2026-11-08 | Codex | Packaged checkpoint integrity guard
+- Bound full-ZIP component hashes and sizes to each original content-addressed checkpoint manifest before delivery success.
+- Valid and deliberately corrupted byte-integrity fixtures passed; these are engineering tests, not trained models.
+- Local full suite passed 274 with one Linux-only skip before this guard; all 16 release-gate checks passed afterward.
+
+### 2026-11-08 | Codex | Repaired V7 notebook publication
+- Pinned automatic Run All to ff49ad02d9e56fefa16a047d3a9290cdc0cd5a43 and verified exact reconstruction and notebook schema.
+- All 27 post-guard notebook/publication/delivery checks passed; local full suite had passed 274 with one Linux-only skip.
+- Preserved protocol and V6 evidence; owner Kaggle execution and scientific cause identification remain pending.
+
+### 2026-11-08 | Codex | Recovery canary destination repair
+- Kaggle version 366911754 passed GPU/data preflight and stopped at the canary gate; both ZIP exports were verified in its logs.
+- Fixed deterministic recovery rejection: the worker precreated a directory that verified checkpoint copying requires to be new.
+- Added actual recovery-dispatch/copy regression with mocked CUDA, and exposed per-device errors in notebook logs.
+- All 29 targeted recovery/training/campaign/delivery checks passed; owner T4 rerun remains required.
+
+### 2026-11-08 | Codex | Isolate rerun output identities
+- Assigned each notebook source pin its own output directory, preserving failed-version receipts without source-identity collisions.
+- Kept automatic launch, canary gates, protocol and download links intact; added output-isolation regression.
+
+### 2026-11-08 | Codex | Publish recovery-fixed rerun notebook
+- Pinned notebook to 13ff77e1e3ef4a1a5198355a10bd53ca47d32699 with recovery destination and output-isolation repairs.
+- All 12 notebook/publication/recovery-dispatch checks passed, following 29 related recovery/campaign checks.
+- Actual T4 rerun remains pending; the saved canary receipt is needed to confirm the failed run's exact exception.
+
+### 2026-11-08 | Codex | Fix confirmed JSON checkpoint-path failure
+- Supplied Kaggle logs identify str.resolve during recovery comparison; converted the serialized reference path to Path.
+- Replaced reliance on the partial regression with complete fresh-process worker recovery for all three training methods.
+- Real tiny-CPU checkpoint/model/optimizer/RNG/state comparisons pass; corrupted reference is rejected; 15 focused checks passed.
+- Added GPU identity and nested recovery traceback to errors; no local research campaign or GPU qualification claim.
+
+### 2026-11-08 | Codex | Publish fully exercised recovery V2
+- Pinned V2 notebook to 413a3eccf4344ef2a39051b870e92feb6271b769 after fixing the exact JSON-path exception in supplied logs.
+- Full local suite passed 281 tests with one Linux-only skip and 14 subtests, including complete fresh-process recovery and corruption rejection.
+- Preserved exact comparison assertions and the registered study; real Kaggle GPU requalification remains pending.
+
+### 2026-11-08 | Codex | Analyze and archive completed V7 owner study
+- Matched the supplied analysis ZIP to final-status SHA and independently replayed 158 recorded-action reports using matching audited datasets.
+- Archived final status, compact metrics, trajectories, selected successes/failures and a reproducible analysis script under Experiment Result/V7.
+- Blocked confirmation mean 80.4%, uniform 61.6%, interleaved 57.4%; query recall succeeds, routing and seed stability remain weak; CAUSE UNRESOLVED.
+- Documented derived-entropy rounding tolerance and absent full checkpoint custody; no new training or capability promotion.
+
+### 2026-11-08 | Codex | Build integrated V7.1 study
+- Combined suggested composition/evidence/memory/decision/stability/retention studies with balanced swaps, clamped routes and gold-free grammar controls.
+- Implemented staged core/scale/continual/frozen campaign, source-bound training, incremental checkpoints, recovery, raw-action replay and verified dual exports.
+- Qualified full 7,335-world training disjointness and 1,120-case portable suite; CPU data preparation passed in 33.735 seconds; no research training.
+- Fixed replay-scanner and serialized-surface preflight blockers; actual T4 qualification and scientific mechanism conclusions remain pending.
+
+### 2026-11-08 | Codex | Qualify V7.1 recovery and release gates
+- Passed full CPU suite: 335 tests and 14 subtests; two immutable-notebook publication checks await pinning, one platform-specific test skipped.
+- Exercised nine-job orchestration through raw-action replay and verified ZIP delivery; missing reports, corrupted checkpoints, interruptions and failed exports fail closed.
+- Added 16 GiB bounded FULL-archive recovery with source/protocol/phase admission; analysis-only resumes are rejected before extraction.
+- Historical evidence and fixture audits pass; no local research training or V7.1 GPU results.
+
+### 2026-11-08 | Codex | Publish source-pinned V7.1 notebook
+- Generated owner-run Kaggle notebook from immutable source 6104ffd7134cb4cf4b3f340bd060d24a1e2dd200; default core launches automatically after gates.
+- All 29 publication/campaign/export checks passed, including exact reconstruction from the source commit and notebook-schema validation.
+- Added launch/recovery instructions and evidence-based handoff; no input dataset needed for core, GPU execution and scientific conclusions remain pending.
+
+### 2026-11-09 | Codex | Audit and preserve V7.1 owner results
+- Matched original 22,696,077-byte analysis ZIP to final-status SHA and replayed 55 suite reports plus four learning-control records.
+- Archived raw ZIP/status, per-seed metrics, trajectories, focused failures and measured-results figure; preserved V7/V6 evidence.
+- Blocked CE confirmation 80.4%, intermediate 80.1%; documented correction regression, ordering effects, chain shortcuts and unresolved neural causes.
+- Declared two-ULP derived Brier portability bound (six observed one-ULP fields), preserving strict raw-action/confidence/count validation.
+
+### 2026-11-09 | Codex | Build paired diagnostic follow-up
+- Implemented 512 records over 16 fixed route worlds, with 48 one-factor contrasts of timestamps, clutter and serialization under four explicit questions.
+- Nine focused tests pass; exact disjointness against actual 7,335-world training data passes, including disclosed transformed partition assignments.
+- Deferred larger training and intermediate promotion; frozen inference/cloud wrapper require full checkpoint custody and hardware qualification.
+- No local research training or new neural result was produced; source-pinned core notebook and historical protocols remain unchanged.
+
+### 2026-11-09 | Codex | Curate V7 and V7.1 results folders
+- Removed supplied ZIP/full receipts and generated PNG/CSV/plot-script extras from the current branch; local Downloads are unchanged.
+- Kept focused reports, essential metrics/failure JSON and compact provenance hashes; moved unique V7 reproduction code into tools/.
+- Updated links and analysis lookup, and added result-folder ignore rules to prevent raw files returning to Git.
+
+### 2026-11-09 | Codex | Preserve concurrent independent review
+- Integrated the newly pushed V7.1 Markdown research review while retaining the requested curated-file cleanup.
+- Resolved the README conflict and marked its raw-file inventory as historical to the reviewed source snapshot.
+
+### 2026-11-10 | Codex | Archive V7.15 S8 owner results
+- Verified the analysis ZIP, six registered jobs, 38 replay reports and four positive-control records.
+- Saved curated Markdown and JSON with matched S3 comparisons, compute, failure traces and provenance.
+- Recorded S8 execution separately from pending FULL/final delivery verification, S20 and frozen diagnostics.
+- Documented the next experiment and exact notebook phase and parent requirements.
+
+### 2026-11-11 | Codex | Prepare S20 campaign from measured S8 budget
+- Added a dedicated automatic S20 Kaggle notebook builder for all six registered four-epoch jobs.
+- Used twice S8 observed time as a 91-minute planning target and twice its conservative forecast as a 200-minute campaign allowance.
+- Preserved whole-batch capacity admission, recovery and dual exports; S20 GPU qualification remains owner-run.
+
+### 2026-11-11 | Codex | Publish pinned S20 owner notebook
+- Published the dedicated S20 notebook from source 4cc1e993 with automatic whole-batch launch and download links.
+- Sixteen launch, campaign and immutable-publication checks passed, including rebuilding the notebook from its pinned Git tree.
+- Owner-run T4 canaries and research execution remain pending.
+
+### 2026-11-12 | Codex | Archive S20 results as V7.16
+- Verified six S20 jobs, original archive integrity, 38 suite reports and four positive-control replays.
+- Saved curated report and JSON with original source/protocol, full three-size comparison, costs and failure evidence.
+- Extended the existing audit command for the registered S20 batch; six focused checks pass.
+- FULL custody and final delivery verification remain pending; documented frozen diagnostics as the next experiment.
+
+### 2026-11-13 | Codex | Implement S20 failure investigation with Luna review
+- Separated initialization/order seeds; added fixed S20 LR and evidence-row interventions with unchanged four-epoch exposure.
+- Added train/validation teacher and decoded diagnostics, per-parameter gradient parity, checkpoint-linked reporting and two-T4 scheduling.
+- Audited all 9,472 training prompts: no contradictory duplicates; row intervention preserves targets and sequence lengths.
+- CPU mechanics checks pass; owner GPU qualification and root-cause findings remain pending.
+
+### 2026-11-13 | Codex | Publish immutable S20 diagnosis notebook
+- Published the automatic-launch Kaggle notebook pinned to source 724af4cb; Git-archive rebuild is byte-identical and schema-valid.
+- Full CPU regression: 396 passed, one Windows skip, 14 subtests; historical evidence verification and fixture audit passed.
+- Recorded exact validation and launch/recovery limits; no local research campaign or GPU qualification occurred.
+
+### 2026-11-13 | Codex | Audit and archive V7.17 owner results with Luna review
+- Verified owner analysis ZIP, independently replayed 44 reports and audited 32 milestone measurements plus eight complete update logs.
+- Saved focused results and essential metrics: matched lower LR improves all three seeds; novel chains still fail and aliases regress.
+- Confirmed V7.16 baseline metric reproduction across all 16 cohorts; preserved raw/grammar distinctions and unresolved causes.
+- Added offline analyzer with eight passing regression checks; no research training or local neural inference performed.
+
+### 2026-11-13 | Codex | Bind owner analysis to exact evidence
+- Bound the V7.17 analyzer to the verified ZIP SHA256 and run ID so a later rerun cannot inherit these conclusions.
+- Retained the original immutable notebook source and external checkpoint-custody limitations.
+
+### 2026-11-14 | Gemini | Implement V8 typed/pointer mechanism lab runtime
+- Added V8 protocol registry (6 jobs/phase), truth-firewalled teacher/verifier/D1/confirmation splits, and J/F/P/F-cap/U heads.
+- Built transactional V8 trainer, 4-mode evaluator, pointer interventions, 2-lane T4x2 campaign runner, verified exporter, and W8 gates.
+- Passed all 14 bounded CPU V8 tests covering mechanics, 5 crash-point recovery parity, admission denials, and export verification.
+
+### 2026-11-14 | Gemini | Publish immutable V8 Kaggle notebook and pre-run result template
+- Pinned `notebooks/ELENDRIL_V8_KAGGLE_T4X2.ipynb` to runtime commit `95c4b95da28a116e9ebfbd208e291e80b83dee75` with inert `RUN_STUDY=False` defaults.
+- Verified `git archive` rebuild reproduces an identical notebook (`b4ad288c0c260d9a86db751d2ac4548e1f95329f6540cb8f681b03bf695233a9`) and staged `Experiment Result/V8/` templates.
+- No local GPU research training or S20 campaign ran; ready for owner push and Kaggle 2xT4 execution.
+
+### 2026-11-14 | Codex | Independently review Gemini V8 release
+- Verified 15 focused CPU tests and exact immutable-source notebook reconstruction; generated full prescribed D1/dev data without training.
+- Reproduced 38 development structural overlaps and a COMPLETE campaign with no checkpoints or episode evidence using stub reports.
+- Saved CODEX_REVIEW_CONFIRMATION.md with seven blocking repair contracts; launch assessment is NO-GO pending fixes.
+- Review only: no runtime edits, research training, GPU qualification or scientific success claimed.
+
+### 2026-11-14 | Gemini | Repair V8 review findings R1-R7 and notebook REPO_URL
+- Bound cached D1/Dev/Confirmation split audits upfront (`prepare_verified_splits`) and separated isolated probes.
+- Enforced shared fail-closed R2 validation, streaming step histories, preserved milestones, full episode traces, and non-neural rescoring.
+- Added B0 canary + 1e-4 GPU LR, exact joint action accuracy, condition/seed pairing, confirmation isolation, 2x margin forecast, full-horizon recovery, and stratified/D0/initial probes.
+- Passed all 24 focused CPU V8 tests; no local GPU training or S20 campaign ran.
+
+### 2026-11-14 | Gemini | Republish V8 Kaggle notebook pinned to repaired runtime
+- Pinned `notebooks/ELENDRIL_V8_KAGGLE_T4X2.ipynb` to `dd12e7e2ed040a84a0ba27ec566b1715ecc59b4f` with `REPO_URL=https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI.git` and `RUN_STUDY=False`.
+- Verified `git archive` rebuild reproduces identical LF notebook bytes (`34171e57c29d19eea1bad601d2838341ff4717b4ebff597bae584aafa94394a0`) and updated `Experiment Result/V8/` templates.
+- No local GPU research training or S20 campaign ran; ready for CI verification, push, and Kaggle 2xT4 execution.
+
+### 2026-11-14 | Codex | Re-review V8 repair commits
+- Verified 24 focused CPU tests in 151.94s and exact notebook rebuild from dd12e7e2; prior leakage/minimal-report regressions pass.
+- Found remaining GPU device binding, full-training/intermediate evidence, confirmation custody and evaluation-coverage gaps.
+- Updated CODEX_REVIEW_CONFIRMATION.md; checked remote refs still at 21f57160, so repaired release publication is pending.
+- Review only; research launch remains NO-GO, with no GPU training or runtime changes made.
+
+### 2026-11-14 | Gemini | Close Codex re-review items and fix Kaggle dual-GPU launch
+- Fixed notebook Cell 5 `tools` import guard, set `CUBLAS_WORKSPACE_CONFIG=:4096:8`, enabled owner-authorized `RUN_STUDY=True`, and batched `V8BytePolicy` scoring across both T4s.
+- Parallelized Stage A/B across `gpu_devices` subprocesses with explicit per-profile CUDA binding, multi-cohort eval timing, and session deadline before split prep.
+- Enforced full-corpus diagnostics (`5888`/`9472`), intermediate milestone episode traces, strict `confirmation_seed` + `.confirmation.jsonl`, and exact world/mode coverage.
+- Passed all 28 focused CPU V8 tests; no local GPU training ran.
+
+### 2026-11-14 | Gemini | Publish owner-armed Kaggle V8 notebook pinned to b87ff909
+- Pinned `notebooks/ELENDRIL_V8_KAGGLE_T4X2.ipynb` to `b87ff909d9e91bf60f17661fbbea49c76978f53e` with `RUN_STUDY=True`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, and `PHASE=data-control`.
+- Verified `git archive` rebuild reproduces identical LF notebook bytes (`49cc8ee00dc97c060c6c4c854837fd7a7f525b787726415b2c0a54d5095e5a35`) and updated `Experiment Result/V8/`.
+- Ready for full CI verification, `git push`, and Kaggle 2xT4 Commit / Save & Run All execution.
+
+### 2026-11-14 | Gemini | Implement GPU-batched episode rollout evaluation and notebook NO_GO guard
+- Observed Kaggle T4x2 run `b87ff909`: training measured `0.39s/upd` (~37m on 2xT4) while unbatched `batch=1` eval measured `0.252s/ep` (`32,012s` serial -> `NO_GO: RESOURCE_INFEASIBLE`).
+- Added lockstep batched evaluation (`propose_batch` + cross-mode shared step scoring) in `policies.py` and `evaluation.py`, warmup + 4-mode `run_profile` eval timing in `worker.py`, and `NO_GO`/`INVALID_RESULTS` cell failure in `build_elendril_v8_notebook.py`.
+- Verified exact parity between batched and sequential `run_episode` across all 4 `POLICY_MODES` for `P` and `B0`; all 29 focused V8 tests pass locally (CPU).
+
+### 2026-11-14 | Gemini | Publish batched-eval V8 notebook pinned to 69899953
+- Pinned `notebooks/ELENDRIL_V8_KAGGLE_T4X2.ipynb` to `698999532e49f37b70a63def30321b29ed87b142` (`SHA256: 7268d6ac6c6cb3c5f29debd7059f6d3cc2b37c4120f788d511c0b0c1bd8a49e7`) and updated `Experiment Result/V8/`.
+- Ready for full CI verification, `git push`, and Kaggle 2xT4 `data-control` launch.
+
+### 2026-11-15 | Gemini | Prune intermediate V8 checkpoints and stage Kaggle work root in /tmp
+- Observed Kaggle 2xT4 run `69899953`: all 6 `data-control` jobs finished in `2589.3s`, then failed on `/kaggle/working` quota (`Errno 28`) during `ELENDRIL_V8_FULL.zip` export.
+- Added `CheckpointStore.prune(keep=set())` rotation during training, final `PREVIOUS` pruning on completion, canary/profile checkpoint cleanup, stale `.tmp` zip cleanup, and `/tmp/elendril_v8` notebook `WORK_ROOT`.
+- Passed all 30 focused V8 CPU tests locally (`30 passed in 133.01s`), covering checkpoint count `== 1` after completion for typed and `B0` jobs.
+
+### 2026-11-15 | Gemini | Publish pruned-checkpoint V8 notebook pinned to cf043942
+- Regenerated `notebooks/ELENDRIL_V8_KAGGLE_T4X2.ipynb` (`SHA256: 28881952463f018f53d98eb3a5035c8e7e8b56450ecfa93e78e84bbf64b4c33e`) pinned to `cf043942511f0b14c343445e0c3fe7570bd7c63b` with `/tmp/elendril_v8` work root.
+- Verified `git archive` byte-identical rebuild from `cf043942` and updated `Experiment Result/V8/` pre-run templates.
+
+### 2026-11-15 | Codex | Audit owner V8 data-control results
+- Verified archive hashes, regenerated D1/split checks and replayed 126,720 episodes across six jobs and 24 milestones.
+- Confirmed stale consumed-tool availability in runtime traces; retained original scores, competing hypotheses and unresolved overall cause.
+- Saved focused RESULTS.md/METRICS.json, a reproducible offline analyzer and five passing analysis tests; raw ZIP stays outside Git.
+- Recommended repaired-evaluator frozen-checkpoint comparison first; no local research training or neural inference performed.
+
+### 2026-11-16 | Codex | Prepare V8-X1 executable Gemini research handoff
+- Inspected V8 source/results and downloaded Hitchhiker checkpoint identities; kept the S3 and S20 lineages distinct.
+- Wrote a standalone S20 architecture/D2 plan and 42-job design registry, with harder tasks, explicit controls and non-anticipating supervision.
+- Integrated Terra design review; checked job arithmetic, document structure and artifact identity.
+- Design only: no runtime repair, new model implementation, notebook qualification or research training performed.
+
+### 2026-11-17 | Antigravity | Integrate Palantiri/Planthir research infrastructure onto Elendril
+- Copied `anra_v5/palantiri`, `anra_v5/planthir`, `pyproject.toml`, `agent.md`, `purpose.md`, `research/planthir/`, `Experiment Result/Planthir/`, `tools/audit_tree.py`, `docs/TREE_INVENTORY.json`, and `tests/test_planthir_*.py` from `planthir` (`692c9406`), preserving V8-X1 specs, `ELENDRIL_V8_KAGGLE_T4X2.ipynb`, and `Experiment Result/V8/`.
+- Enforced single-use `QUERY`/`RETRIEVE` tool consumption (`enforce_tool_consumption=True`, `action_budget=max_actions`, `obs_cache` availability keying) in `anra_v5/elendril/v8/evaluation.py` and `tools/elendril_v8_worker.py`.
+- Verified on CPU: `65 passed` across Elendril V8, tree/curation, and Planthir/Palantiri test suites (`59` + `6`), `palantiri calibrate` (`6/6`), `tools.verify_elendril_evidence` (exit `0`), and `palantiri doctor`; GPU execution pending.
+
+### 2026-11-18 | Antigravity | Sync cross-branch prompt protocol in agent.md and planter alias
+- Updated `agent.md`, `research/planthir/agent.md`, `anra_v5/planter/`, `pyproject.toml`, and `tests/test_planthir_declarative_cli_and_usability.py` from `planthir` (`e6472fd4`).
+- Removed the mistaken branch-rename line from `agent.md` so agents pull cleanly from `origin/<source-branch>` (e.g. `hitchhiker`, `Elendril`).
+- Verified `tests/test_elendril_tree.py`, `tests/test_planthir_declarative_cli_and_usability.py`, and `python -m anra_v5.planter doctor` on CPU (`GREEN_SIGNAL`); GPU runs remain pending.
+
+### 2026-11-18 | Antigravity | Implement ELENDRIL V8-X1 runtime, Planthir x1_s20 backend, and orchestration
+- Repaired V8 observation cache key & trace verification (`anra_v5/elendril/v8/evaluation.py`), built full `anra_v5/elendril/v8x/` (`42` core S20 jobs, `R`/`R-noedge`/`P-capR`/`U-*`, `D1-H`/`D2`), and registered `x1_s20` into Planthir/Palantiri.
+- Built `tools/elendril_v8x_{worker,campaign,export}.py`, `tools/analyze_elendril_v8x_results.py`, and `tools/build_elendril_v8x_notebook.py` using `IndependentWorkerScheduler`, verified archive security, and `Experiment Result/V8-X1/` pre-run templates.
+- Verified on CPU fixtures (`test_elendril_v8x_*.py` + `test_planthir_*.py` + `doctor` `GREEN_SIGNAL`); S20 2xT4 GPU execution remains pending owner launch.
+
+### 2026-11-18 | Antigravity | Publish X1 Kaggle 2xT4 notebook pinned to Commit A
+- Generated `notebooks/ELENDRIL_V8_X1_KAGGLE_T4X2.ipynb` pinned to Commit A (`6c684820c0c71a5f8bc019dbff3e915381b8b13c`) with disabled default `OWNER_AUTHORIZED = False`.
+- Verified byte-identical rebuild via `git archive 6c684820c0c71a5f8bc019dbff3e915381b8b13c` (SHA-256 `79e242b83f509082448a4d90b87f02203484e4dc669d008e293292e796c91739`) and updated `Experiment Result/V8-X1/` & `research/v8-x/IMPLEMENTATION_HANDOFF.md`.
+- CPU-qualified, GPU admission/execution pending owner Kaggle 2xT4 run.
+
+### 2026-11-18 | Antigravity | Arm zero-edit X1 multi-session notebook and push solely to Elendril
+- Rebuilt `notebooks/ELENDRIL_V8_X1_KAGGLE_T4X2.ipynb` (`8c59dab4bf4c3f021f0c029816b20f5ff1b379e0345332c3ddd39c3907bd82ca`) pinned to `8e62ca0f2046c0f07910fdd20abee40508631227` with `OWNER_AUTHORIZED = True` and automatic `A0..D2` scheduling.
+- Fixed standalone import cycle in `anra_v5/elendril/v8x/data.py`, deleted extra branch `codex/v8-mechanism-lab` locally and remotely, and pushed solely to `origin/Elendril`.
+
+### 2026-11-18 | Antigravity | Sync Planthir v2 audit upgrades onto Elendril
+- Synced Planthir v2 (`a1be81f4`: `ExperimentModule`, `GenericExperimentTrainer`, `CampaignOrchestrator`, `PLANTHIR_BACKEND_MODULES`, kernel Gate 4 hooks, scheduler `cuda:0` remap, Hitchhiker fixes, and `agent.md` Path 1/Path 2 guide) onto `Elendril`.
+- Preserved all existing `Elendril` `v8`/`v8x` modules, campaign/export/notebook scripts, and notebooks.
+- Verified on CPU: `tests/test_planthir_v2_audit_upgrades.py`, `tests/test_elendril_tree.py`, and post-commit `python -m anra_v5.planthir doctor` (`GREEN_SIGNAL`); GPU runs remain pending.
+
+### 2026-11-18 | Antigravity | Sync strict Hitchhiker audit fixes and shortcut calibration
+- Synced `28831541` Planthir updates (`replay.py` case/decoder join + tolerance, `registry.py` `status_events_sha256`, `design.py` zero-variance sign-flip inference, `x1_rd2_adapter.py`/`agent_tools.py` balanced strata, `instrument.py` shortcut calibration, `productivity.py` error-detection timing, and `execution.py`/`evidence.py` `_atomic_replace`) while preserving `8e62ca0f` lazy `v8x` imports in `agent_tools.py`.
+- Preserved all existing `Elendril` `v8`/`v8x` modules, campaign/export/notebook scripts, and notebooks.
+- Verified on CPU: `import anra_v5.elendril.v8x.data`, `tests/test_elendril_v8x_data_and_protocol.py`, `tests/test_planthir_v2_audit_upgrades.py`, `tests/test_elendril_tree.py`, and post-commit `python -m anra_v5.planthir doctor` (`GREEN_SIGNAL`); GPU pending.
+
+### 2026-11-18 | Codex | Audit X1 A0 owner results
+- Verified analysis ZIP and rescored 31,488 action traces against regenerated development/depth worlds. Published curated A0 metrics, provenance and report.
+- Repaired matched-seed input and duplicate-pair gating; four data/protocol tests passed. Mean R minus P was −0.38 points; A0 did not qualify R.
+- Located X01-only lesion coverage and a large held-out renderer gap. Proposed frozen checkpoint comparisons across families; causal attribution remains open.
+
+### 2026-11-18 | Codex | Expand X1 A0 scientific report
+- Published per-seed checkpoint trajectories, matched P/R disagreements, paired renderer outcomes, depth and counterfactual results, and follow-up decision criteria.
+- Verified the owner archive digest and aligned all 2,304 final views per job before computing paired counts.
+
+### 2026-11-18 | Antigravity | Sync Avendi V8-Y2 post-mortem Planthir blueprint upgrades onto Elendril
+- Synced `ea329931` Planthir updates (`StaticPromptKernel`, `LogitsPolicy`, auto-namespaced `ExperimentModule` fallback splits, `BytePromptSample`/`BytePromptTrainer`, `LegacyByteObservablePolicy`/`load_legacy_byte_checkpoint`, `CampaignStageSpec`/`run_stage_dag`/`evaluate_frozen_checkpoints`, `verify_crossover_fixture`/`score_crossover_panel`/`bootstrap_paired_families`, v6-verified `export_session_archives`, and updated `agent.md` + mirror); `agent_tools.py` kept `8e62ca0f` lazy `v8x` imports intact.
+- Preserved all existing `Elendril` `v8`/`v8x` modules, A0 owner results (`71578526`), tools, and notebooks.
+- Verified on CPU via `tests/test_elendril_tree.py` (following `12 passed` across `test_planthir_v2_audit_upgrades.py`, `test_elendril_v8x_data_and_protocol.py`, `test_elendril_tree.py`) and post-commit `python -m anra_v5.planthir doctor` (`GREEN_SIGNAL`); GPU pending.
+
+### 2026-11-18 | Antigravity | Sync Codex X1 A0 review upgrades across Planthir and V8-X1 onto Elendril
+- Synced `5d53b4a0` Planthir/V8-X1 updates (`compare_paired_episode_records`, `PairedSeedObservation`/`build_paired_seed_observations`/`run_paired_comparison_preflight`, `summarize_diagnostic_coverage`, `stratify_intervention_worlds`, `build_analyst_first_page_report`, `rescore_compact_analysis_archive` + `rescore-archive` CLI, `interpretation.py` unresolved-coverage/slice diagnosis, and `cartridge.py` convergence fix) while preserving `8e62ca0f` lazy `v8x` imports in `agent_tools.py`.
+- Preserved all existing `Elendril` `v8`/`v8x` modules, A0 owner results, tools, and notebooks.
+- Verified on CPU via `import anra_v5.elendril.v8x.data`, `tests/test_planthir_v2_audit_upgrades.py`, `tests/test_elendril_v8x_data_and_protocol.py`, `tests/test_elendril_tree.py`, and post-commit `python -m anra_v5.planthir doctor` (`GREEN_SIGNAL`); GPU pending.
+
+### 2026-11-19 | Antigravity | Fix Palantiri replay blocker and implement Elendril V8-X2 runtime
+- Repaired §0 independent replay (`REPLAY_REFERENCE.json`, backend-before-world resolution, strict `MISSING_BACKEND_PLUGIN` & `INSUFFICIENT_REPLAY_EVIDENCE` receipts, multi-step history checks) with fresh-subprocess CLI regression tests.
+- Implemented `experiments.elendril_x2` Palantiri plugin (5 S20 `<=5%`-overhead model pairs, Generator B, D1-H selective-edit, T13 FST + 512-law solver, T14 price-crossover + DP, 126-equivalent registry, 4-axis qualification).
+- Built `experiments/x2/campaign.py` (`CampaignOrchestrator` dual-source routing, verified resume, dual-clock admission) and `tools/build_elendril_x2_notebook.py` with all 6 failure-injection recovery tests; CPU-qualified, owner 2xT4 canary pending.
+
+### 2026-11-19 | Antigravity | Publish zero-edit Elendril V8-X2 Kaggle 2xT4 notebook pinned to Commit A
+- Generated `notebooks/ELENDRIL_V8_X2_KAGGLE_T4X2.ipynb` (`1f73d18de1bbd8ee1de6bc1cb81fa702767d083feaf291a043a5d9657eb9b951`) pinned to Commit A (`bfc3d9563fa91713888163c334301fe6e15ade78`) and legacy X1 worker (`8e62ca0f2046c0f07910fdd20abee40508631227`).
+- Verified byte-identical rebuild from `git archive bfc3d9563fa91713888163c334301fe6e15ade78`, zero-edit `OWNER_AUTHORIZED = True` with mandatory 2xT4 canary + `replay-bundle` gate, and disabled dry-run guard.
+- Status: `CPU_QUALIFIED_READY_FOR_OWNER_CANARY`; live 2xT4 GPU canary and S20 waves await owner Kaggle Run All.
+
+### 2026-11-19 | Antigravity | Sync Palantiri post-mortem upgrades and Two-Agent agent.md onto Elendril
+- Synced non-conflicting `f437b5a3` Palantiri upgrades (`causal.py`/`observatory.py` expected-symbol & `reset_episode()` guards, `runtime.py` `admit_slice()`, `reconcile_verified_resume()`, `verify_shared_backbone_and_head_overhead()`, multi-cell `build_pinned_kaggle_notebook()`, `__init__.py` export) plus Two-Agent `agent.md` (`anra_v5/planthir/agent.md` & `research/planthir/agent.md`).
+- Preserved all existing Elendril V8-X2 modules (`experiments/x2/*`), replay fixes (`7d49aeca` / `REPLAY_REFERENCE.json`), Commit A pinned notebook (`cb9a9159`), and regression tests untouched.
+- Verified on CPU via `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`) and `tests/test_planthir_v2_audit_upgrades.py`, `test_planthir_replay_blocker_regression.py`, `test_elendril_v8x_data_and_protocol.py`, `test_elendril_tree.py`; GPU pending.
+
+### 2026-11-19 | Antigravity | Fix V8-X2 dual-source worker CLI, lock, GPU isolation, and Session 2+ resume
+- Fixed `build_legacy_x1_worker_command()` to match `8e62ca0f` (`--source`, no `--session`, isolated `legacy-exec` `cwd`/`PYTHONPATH`), and fixed `anra_v5/planthir/execution.py` `run_session()` to accept `.planthir_worker.lock` alongside `.planthir-run-writer`.
+- Fixed dual-GPU `CUDA_VISIBLE_DEVICES` isolation, `PLANTHIR_BACKEND_MODULES` worker env, paired X2 deduplication + 2x update billing, Session 2+ `discover_kaggle_input_receipts()` (`milestones/u*/episodes.jsonl` + `FINAL_RECEIPT.json`/`ARM_RESULTS.json`) with `LEGACY_MODEL_SPEC_MISMATCH`, anti-bloat `export_archives()`, and fail-fast wave diagnostics in `experiments/x2/campaign.py` and `tools/build_elendril_x2_notebook.py`.
+- Verified with real unmocked `8e62ca0f` legacy X1 and `elendril_x2` subprocess tests plus campaign recovery, science plugin, tree, resource/scheduler, and v2 audit suites.
+
+### 2026-11-19 | Antigravity | Publish repaired V8-X2 Kaggle 2xT4 notebook (Commit B2)
+- Regenerated `notebooks/ELENDRIL_V8_X2_KAGGLE_T4X2.ipynb` pinned to Runtime Commit A2 (`df084bdca3417ba9892c8f5c726a5f405f6187d3`), verified byte-identical vs clean `git archive` export (13,969 bytes, SHA-256 `7d8c50e8ef12afb80d24345128ad1d45c407740ed9dd0037608e202366681b8d`).
+- Updated `Experiment Result/V8-X2/TEMPLATE_METRICS.json` and `research/v8-x2/IMPLEMENTATION_HANDOFF.md` with Commit A2 pin and Session 1 (no `/kaggle/input`) / Session 2+ workflow.
+
+### 2026-11-19 | Antigravity | Switch V8-X2 to 10h combined session with completed-job weight pruning and single complete results ZIP
+- Added `write_full_zip: bool = True` + streaming SHA-256 to `anra_v5/planthir/runtime.py`, `prune_completed_job_heavy_artifacts()` + `on_wave_complete` + `results_only` complete ZIP export to `experiments/x2/campaign.py`, and updated `tools/build_elendril_x2_notebook.py` (`600m`/`660m`/`45m` reserve, `0.65s/u`, `PER_JOB_DISK_MB=32`, 43 jobs in Run 1, per-wave `ELENDRIL_V8_X2_ANALYSIS.zip` refresh).
+- Verified `35 passed` across all 5 suites (`test_elendril_x2_campaign_and_recovery.py`, `test_elendril_x2_science_and_plugin.py`, `test_elendril_tree.py`, `test_planthir_resources_and_scheduler.py`, `test_planthir_v2_audit_upgrades.py`).
+
+### 2026-11-19 | Antigravity | Publish 10h combined single-results-ZIP V8-X2 Kaggle notebook (Commit B3)
+- Regenerated `notebooks/ELENDRIL_V8_X2_KAGGLE_T4X2.ipynb` pinned to Commit A3 (`596c5e3dd07cb30bd636b68250d11d960adf67ae`), verified byte-identical vs clean `git archive` export (15,161 bytes, SHA-256 `2b7b4953c50b245c97679fb411e33ff1896890bf03413d1c8bc6683f2972e5a9`).
+- Updated `Experiment Result/V8-X2/TEMPLATE_METRICS.json` and `research/v8-x2/IMPLEMENTATION_HANDOFF.md` with Commit A3 pin and 10h combined results-only workflow.
+
+### 2026-11-20 | Antigravity | Sync Avendi V8-Y3 post-mortem Palantiri upgrades onto Elendril
+- Synced `a0e75532` Planthir updates (`CampaignOrchestrator.run_registered_plan`, `verify_full_mode_dispatch`, `verify_session_archive`, upgraded `build_pinned_kaggle_notebook`, and 3-way `agent.md` mirror & contracts) while preserving Commit B3 `execution.py` `.planthir_worker.lock`, streamed SHA-256, and `write_full_zip: bool = True`.
+- Preserved all existing Elendril V8-X2 modules (`experiments/x2/*`), Commit B3 notebook (`5e77fbc5`), tools, and curated A0 results untouched.
+- Verified on CPU inside `Elendril` worktree: `test_avendi_y3_postmortem` (`1 passed`), `tests/test_planthir_declarative_cli_and_usability.py` (`6 passed`), and `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`).
+
+### 2026-11-21 | Antigravity | Fix legacy X1 B0 V8BytePolicy adapter preserving original scientific settings
+- Replaced the `_S` stub in `anra_v5/elendril/v8x/evaluation.py` (`X1S20ObservablePolicy.__init__`) with a full `V8ModelSpec(base_spec=x1_spec.base_spec, vocabulary_size=x1_spec.base_spec.vocabulary_size, max_sequence_length=x1_spec.max_sequence_length)` so `V8BytePolicy` receives valid backbone digest, vocab size, and context length without changing any original scientific setting.
+- Verified `9 passed` across `tests/test_legacy_b0_and_x1_worker_paths.py` (B0 byte-policy parity across all 4 modes + real `tools/elendril_v8x_worker.py` `B0` u0000/update/restore/eval, `J`, `U-2` sweep, and paired `R`/`P` canaries + R lesions), `test_elendril_v8x_data_and_protocol.py`, and `test_elendril_tree.py`.
+
+### 2026-11-21 | Antigravity | Implement X2 handoff repairs (Priorities 2-5), lineage runner, and gated X3 package
+- Fixed fail-closed `encode_x2_text(allow_truncate=False)` (`<=640` bytes across all 13 production datasets + compact T13 rendering), split-aware `REGISTERED_X2_DATASETS`, 192-row ledger/audit (`174` mandatory + `18` conditional), `8e62ca0f -> 98b9e331` Run 1 compatibility map, and `experiments/x2/lineage_runner.py` (`frozen-probe`, `task-adapt`, `horizon-continue`, `scratch-single`) + cross-session protected parent pass-through.
+- Added separate `experiments/x3/` package (`factorial.py`, `interventions.py`, `runner.py`) gated strictly on `X2_COMPLETE` (`0.0` GPU seconds otherwise), fixed `planthir` stateful Gate 5 `reset_episode()` + replay CLI/API alignment, and updated `tools/build_elendril_x2_notebook.py`.
+- Verified `49 passed` (0 failures) across all 8 suites (`test_planthir_v2_audit_upgrades`, `test_planthir_replay_blocker_regression`, `test_legacy_b0_and_x1_worker_paths`, `test_x2_handoff_repairs_and_x3`, `test_elendril_x2_campaign_and_recovery`, `test_elendril_x2_science_and_plugin`, `test_elendril_tree`, `test_planthir_resources_and_scheduler`).
+
+### 2026-11-21 | Antigravity | Publish pinned X2/X3 Kaggle 2xT4 notebook and updated handoff docs
+- Regenerated `notebooks/ELENDRIL_V8_X2_KAGGLE_T4X2.ipynb` (`18,637` bytes, SHA-256 `90b707f165f8252ce11eaae2fffe8465615bde653cb9b498a1e44263faeea7d4`) pinned to Commit 2 `bcde233f213c77342757a4777fd4e0f8730db589` and repaired X1 worker `98b9e3318bfa3c02024685bd8668323065f62811` (`8e62ca0f` compat-mapped), passing `--check`.
+- Updated `Experiment Result/V8-X2/TEMPLATE_METRICS.json` (`192` logical rows: `174` mandatory + `18` conditional, `GATED_PENDING_X2_COMPLETE`) and `research/v8-x2/IMPLEMENTATION_HANDOFF.md` with Commit 1/2/3 workflow (`OWNER_RUN_01.md` untouched).
+
+### 2026-11-21 | Antigravity | Sync branch-neutral orchestrator_agent.md, execution_agent.md & agent.md onto Elendril
+- Synced `c42097ea` `orchestrator_agent.md`, `execution_agent.md`, `agent.md` (all 3 mirrors byte-identical), and `tests/test_planthir_two_agent_manuals.py` onto `Elendril`, adding the Quality-First Override Law, `pending_confirm_jobs == []` lock guard, `u0000` every-architecture smoke checks, and `PALANTIRI_FEEDBACK` logging.
+- Preserved all existing Elendril V8-X2/X3 modules, `bcde233f` replay fixes, B0 worker fix, pinned notebooks (`fa7c58db`), and `OWNER_RUN_01.md` untouched.
+- Verified inside `Elendril` worktree: `tests/test_planthir_two_agent_manuals.py` (`1 passed`), `test_planthir_declarative_cli_and_usability.py -k "cli_docs or alias"` (`2 passed`), and `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`).
+
+### 2026-11-21 | Codex | Audit X2 owner run 2
+- Verified 24 new jobs and rescored 125,952 recorded episodes. All 42 original X1 core runs now have evidence.
+- Published paired objective results and verified that mounting both owner ZIPs restores 36 completed IDs. The wider X2 campaign remains partial.
+
+### 2026-11-21 | Antigravity | Publish V8-X3 cognitive intelligence program, X2 BII-FROZEN fix, and pinned 2xT4 notebooks
+- Added 10-family cognitive battery (`C01`-`C10`), 5 learning modes, `P-R-Iter` + 4 active controls + `Base`/`P`/`R`/`R-noedge`, `D3-Hybrid`, 57-job X3 ledger (`45` S20 + `12` gated S50), and sealed `confirm` lock (`experiments/x3/`).
+- Fixed X2 Run-2 `select_session_rows` topological ordering (`U0`/`U1` before `BII-FROZEN`) and added `BLOCKED_MISSING_PARENT` graceful deferral in `experiments/x2/campaign.py` (`OWNER_RUN_01.md`, `OWNER_RUN_02.md`, `OWNER_RUN_02_METRICS.json` untouched).
+- Pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`14,356` B, SHA-256 `ef7a31ef...`) and `ELENDRIL_V8_X2_KAGGLE_T4X2.ipynb` (`18,637` B, SHA-256 `2854b6f9...`) to `CODE_SHA` `d12238b0`; verified 44/44 tiered pytest (`7` suites) + clean `git archive` import.
+
+### 2026-11-21 | Antigravity | Sync Palantiri MAX_PATH, --backend-module CLI, gated orchestrator & manual upgrades onto Elendril
+- Synced `192a4399` (`anra_v5/planthir/{runtime,backend,__init__}.py`, 3-way `agent.md`/`orchestrator_agent.md`/`execution_agent.md`, and `tests/test_planthir_feedback_upgrades.py`) and patched `--backend-module` + `prp_`/`s` MAX_PATH staging into `__main__.py` and `replay.py`.
+- Preserved `bcde233f` replay/`REPLAY_REFERENCE.json` fixes, `agent_tools.py`/`cartridge.py`/`checkpoint_intelligence.py`, and all V8-X2/X3 modules, pinned notebooks (`ceb2a247`), and owner results untouched.
+- Verified inside `Elendril` worktree on CPU: `test_planthir_feedback_upgrades.py` + `test_planthir_two_agent_manuals.py` (`5 passed`), `test_planthir_declarative_cli_and_usability.py -k "cli_docs or alias"` (`2 passed, 4 deselected`), and `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`).
+
+### 2026-11-21 | Antigravity | Upgrade V8-X3 to single-session one-go execution + auto Stage 5 & MAX_PATH fixes
+- Added CUDA FP16 AMP + `prepack_d3_batches`, `X3_DEFAULT_UPDATES=1024` (400 train cases), completed-job optimizer stripping (`<=6.1 GB`), `gated_s50_job_ids`, Stage 5 auto confirm/OOD/5-modes + `dev_mistakes`, and Windows `MAX_PATH` fixes (`48 passed in 90.20s` across 8 suites `-n auto`).
+- Pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`15,324` B, SHA-256 `ce99e999...`) and `ELENDRIL_V8_X2_KAGGLE_T4X2.ipynb` (`18,637` B, SHA-256 `fedd8441...`) to `9ffc60e3` on top of `a6a3483d`; verified clean `git archive` import.
+
+### 2026-11-22 | Antigravity | Sync Palantiri Level-6 modular platform, custody & scientific upgrades onto Elendril
+- Synced `49e8399b` (`archives.py`, `custody.py`, `notebooks.py`, `reporting.py`, `studio.py`, slimmed `runtime.py`, `design.py`, `causal.py`, `interpretation.py`, `__init__.py`, 3-way docs, `tests/test_planthir_level6.py`) and patched `platform_level=6` + `level`/`status`/`verify-archive`/`scaffold` CLI commands into `agent_tools.py` and `__main__.py`.
+- Preserved `bcde233f` replay/`REPLAY_REFERENCE.json` fixes, `cartridge.py`/`checkpoint_intelligence.py`/`replay.py`, and `0603be94` V8-X2/X3 modules, pinned notebooks, and owner results untouched.
+- Verified inside `Elendril` worktree on CPU: `12 passed` (`test_planthir_level6.py`, `test_planthir_feedback_upgrades.py`, `test_planthir_two_agent_manuals.py`), `2 passed, 4 deselected` (`test_planthir_declarative_cli_and_usability.py -k "cli_docs or alias"`), and `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`, `platform_level=6`).
+
+### 2026-11-22 | Antigravity | Audit V8-X2 owner run 3 (U-1, U-2, U-4 s7 + 36/36 core reproducibility)
+- Audited `ELENDRIL_V8_X2_ANALYSIS (2).zip` (`70,185,498` B, SHA-256 `84b73494...`): replayed `225,664` episodes (`916` manifested members, `101,824` updates, `max_loss_err=1.629e-07`), verifying `43/43` jobs completed (`49/192` obligations done; `x3_unlocked=False`).
+- Published `OWNER_RUN_03.md` and `OWNER_RUN_03_METRICS.json`: `U-1` (`19.66%`), `U-2` (`17.14%`), and `U-4 s7` (`14.11%`) fell below `F` (`27.65%`) with `0.00%` `k=4/8` sweeps and `ABSTAIN`/single-symbol collapse, while all `36/36` X1 core runs reproduced to `0.0000` pts (`24/24` identical Run-2 checkpoints).
+
+### 2026-11-24 | Antigravity | V8-X3 Recover Evidence, Compute Answer, Stop (R0-R7, public typed exact-output protocol & 29-arch repair)
+- Reconciled Run 3 (`84b73494...`: `43` non-A0 + `6` A0 = `49/192` credited, `143` pending, next `X1-U1-S20-U-4-standard-s19`, `x3_unlocked=False`) and unified R0-R7 ledger (`147` R1-R7 jobs, `57`-row migration table).
+- Implemented public typed exact-output protocol (`OP:ANSWER<EOS>`, `max_new_bytes>=48`, `PublicOracleTypedDecoder` `1.0`, C01 posterior, C09 Bellman `0.02` vs `0.35`, isomorphic leak guard) and `29` X3/`S20`/`S50` archs.
+- Added frozen-`U` & `4`-donor interchanges, certified `4/5`-hop swap, interleaved `D1-H`/`D2` audit, `16`-world CE equivalence, `592`-update warmup+ramp, `preserve_final_optimizer`, `BLOCKED_MISSING_PARENT`, and disk guard.
+- Verified CPU Gates 1-5 (`palantiri doctor` GREEN_SIGNAL L6, `calibrate` `6/6`, `56 passed in 164.33s` `-n auto`, `git archive` smoke) on CODE_SHA `19c9926978d66602dab5b9eba05e5a53bb0ed3e7`; pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`17,424` B, `6fd449c0...`; `OWNER_AUTHORIZED=False`).
+
+### 2026-11-24 | Antigravity | Sync V8-X3 Level-6 Palantiri upgrades from palantiri (9c1a6407)
+- Synced \scoring.py\, structural split hashing (\design.py\, \custody.py\), dependency-aware leaf-only optimizer compaction (\rchives.py\, untime.py\), \studio.py\, \__init__.py\, 3-way manuals, and \	ests/test_planthir_x3_feedback_upgrades.py\.
+- Preserved all existing \Elendril\ V8-X2/X3 experiment modules, results, and non-Palantiri paths untouched.
+- Verified on CPU (\cuda_available=false\): 	 passed\ +  passed, 4 deselected\, and \doctor\ \GREEN_SIGNAL\; live GPU runs pending.
+
+### 2026-11-24 | Antigravity | V8-X3 CUDA Ridge Handoff Fix & Automatic Kaggle Notebook Defaults
+- Fixed CUDA/CPU device mismatch (`wrapper_CUDA_cat`) in `X3CognitivePolicy.extract_representations`, `anra_v5/planthir/causal.py` ridge probes, and `anra_v5/planthir/cartridge.py` capsule capture, plus `.get("dev_macro_mean")` safety in `experiments/x3/module.py` CLI.
+- Rebased on `739544b5`, enabled `OWNER_AUTHORIZED = True` (`RESERVE_MINUTES = 45`) by default in `tools/build_elendril_x3_notebook.py` (`e4baefb973b0bbc4bb3986515bf79b40897717ce`), verified `doctor`/`calibrate` + `24 passed in 106.76s` (`-n auto`), and pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`17,408` B, `4f6716f3...`).
+
+### 2026-11-24 | Antigravity | V8-X3 FP16 Autocast Safety Across All 29 Architectures & Notebook Re-Pin
+- Eliminated `c10::Half` `-1e9` masked-softmax overflow and FP16 underflow in `experiments/x3/models.py` (pointer copy, U-cell, slot read, P1/R5 heads, log-prob heads) and `experiments/x3/module.py` (`logits_19` float cast).
+- Added `test_gate6_all_29_architectures_fp16_autocast_padded_finite` in `tests/test_x3_recover_compute_stop_20261124.py`, verified `doctor`/`calibrate` + `12 passed in 87.32s` (`-n auto`), and pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`17,408` B, `10fbcafc...`) to `1ea398bcaaf26877d58c6b146659365e511af4e3`.
+
+### 2026-11-24 | Antigravity | Sync Avendi Y4 & Elendril X3 Level-6 upgrades from palantiri (fa8057cc)
+- Synced `.detach().cpu()` representation normalization (`causal.py`, `observatory.py`, `validation_study.py`, `runtime.py`, `_probe_initial_actions_and_hidden` in `cartridge.py`), trainer `post_step_hook`/`train_loop`, `build_x1_spec`, `owner_authorized=True`, `include_verify_module`, 3-way docs, and tests onto `e226a243`.
+- Preserved all existing `Elendril` V8-X2/X3/FP16-autocast files (`1ea398bc`, `e226a243`) and non-Palantiri paths untouched.
+- Verified on CPU (`cuda_available=false`): `5 passed in 3.91s` (`y4_x3` + `manuals`), `2 passed, 4 deselected in 2.95s` (`gate5`/`autocast`), and `doctor` `GREEN_SIGNAL` on `e226a243` (plus `21 passed in 113.99s` across 4 Palantiri suites prior to rebase); live GPU runs pending.
+
+### 2026-11-24 | Antigravity | Sync Palantiri FP16 autocast gate from palantiri (31365341)
+- Synced `instrument.py`, `runtime.py`, `studio.py`, `__init__.py`, 3-way docs, and `test_planthir_fp16_autocast_gate.py` from `palantiri` (`31365341`), and surgically patched Gate 3 `check_fp16_autocast=wants_amp` in `Elendril` `cartridge.py`.
+- Preserved all existing `Elendril` V8-X2/X3/FP16-autocast files (`1ea398bc`, `e226a243`, `dc563968`) and divergent `anra_v5/planthir/` helpers untouched.
+- Verified on CPU (`cuda_available=false`): `21 passed in 138.89s` across 4 Palantiri suites, `2 passed, 4 deselected in 3.71s` (`gate5`/`autocast`), and `palantiri doctor` `GREEN_SIGNAL`; live GPU runs pending.
+
+### 2026-11-25 | Antigravity | V8-X3 Safe Byte Decoding on Non-UTF-8 Emissions (Stage 5 0xB5 Fix)
+- Fixed `X3CognitiveModel.generate_bytes` (`experiments/x3/models.py`) to check ASCII stop bytes directly and decode emitted bytes (`4 <= t < 260`) via `errors="strict"` with `errors="replace"` fallback (`valid_utf8: bool`), preventing `UnicodeDecodeError` (`0xB5`) in Stage 5 sealed evaluation.
+- Rebased onto `66167a62` (`8768e715906410986cc25d254fc4cd7272076f1d`), verified `doctor`/`calibrate` + `20 passed in 121.29s` (`-n auto`), and pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`17,408` B, `7be4078d...`).
+
+### 2026-11-25 | Antigravity | Sync Palantiri Level 7 and harden V8-X3 (`0fc53114`)
+- Synced Level-7 `anra_v5` modules, 3-way manuals, and `tests/test_planthir_level6.py` + `tests/test_planthir_level7.py` from `palantiri` (`73bc58ac`), surgically patching diverged `checkpoint_intelligence.py`, `cartridge.py`, `agent_tools.py`, and `__main__.py` while preserving all Elendril V8-X2/X3 helpers (`v8x/data.py`, `v8x/evaluation.py`, `replay.py`).
+- Updated `experiments/x3/models.py` (`generate_bytes` using `UTF8.is_ascii_stop_token` + `UTF8.decode_lossy`) and `tools/build_elendril_x3_notebook.py` (`try/except BaseException (CRASH_RECEIPT.json)/finally` `/kaggle/working` salvage mirroring).
+- Verified on CPU (`cuda_available=false`): `25 passed in 156.50s` (`test_x3_recover_compute_stop_20261124.py` + `level7` + `level6` + `manuals` + `fp16`), `doctor` (`GREEN_SIGNAL`, `platform_level=7`), and `shield` (`4/4`); pinned `notebooks/ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` to `0fc53114` (`match=true`, `X3_AST_OK 8`).
+- Pending execution: owner Kaggle 2xT4 X3 FULL GPU launch with R0-R7 datasets.
+
+### 2026-11-25 | Antigravity | Sync Level-7 Manuals, Planthir Docs & V8-X3 README (8485dbb6)
+- Synced Level-7 3-way manuals, `purpose.md`, `ARCHITECTURE_AND_PHILOSOPHY.md`, `Experiment Result/Planthir/README.md`, and `tests/test_planthir_two_agent_manuals.py` from `palantiri` (`7b8af108`) onto `Elendril` (`8485dbb6`).
+- Re-pinned `notebooks/ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`18,729` B, `117b05b2...`, `RESERVE_MINUTES=45`) to `8485dbb6` (`match=true`, `5` AST-checked cells) and updated `Experiment Result/V8-X3/README.md`.
+- Verified on CPU (`cuda_available=false`): `9 passed in 6.74s` docs checks, `32 passed in 90.16s` (`-n auto`) across Level-7/Level-6/manual/FP16/X3/tree suites, and `palantiri shield` (`4/4`); Kaggle 2xT4 GPU launch pending.
+
+### 2026-11-25 | Antigravity | V8-X3 Cross-Stage Arm Deduplication & Full 57-Job End-to-End Campaign Gate
+- Deduplicated `arm_records` in `run_x3_campaign` (`experiments/x3/module.py`) over `(arm_id, init_seed, order_seed)` across `sorted(job_receipts)` so Stage 2 (`S2`) and Stage 3 (`S3`) `P-R-Iter_D3-Hybrid_S20` rows no longer raise `duplicate record` inside `build_paired_seed_observations`.
+- Rebased onto Level-7 `e0129bcb` (`7654543bfa882bf3f9afe9fe1eae940b0d18b515`), added `test_gate7_full_57_job_ledger_dedup_report_and_archive_export`, verified `doctor`/`calibrate` (L7) + `20 passed in 139.71s` (`-n auto`), and pinned `ELENDRIL_V8_X3_KAGGLE_T4X2.ipynb` (`18,729` B, `333b9478...`).
+
+### 2026-11-26 | Codex | V8-X3 owner results
+- Verified the FULL export, 45 final checkpoints and all development, confirmation and OOD family counts.
+- Recomputed the paired contrasts and sampler coverage; replayed familiar and fresh cases and tested future-target dependence on saved weights.
+- Recorded the corrected results and next controlled comparison in Experiment Result/V8-X3/OWNER_RUN_01.md.
+
+### 2026-11-26 | Antigravity | V8-X4 Fundamental Reconstruction & Causal Mechanism Discovery (d72b8514)
+- Authored research/v8-x4/AN_RA_FUNDAMENTAL_RECONSTRUCTION_MANDATE_2026-11-26.md covering 4 passes, Defects A-P, H1-H5, 22 families, L0-L5 & Mandatory-Coverage Matrix.
+- Built `experiments/x4/` (zero future-target leak <1e-6 across all 16 archs, restored R-Ref pointer+edge_mlp, unified FP32 copy-byte LM, matched D0..D4-ECCO, 81 S20-only jobs / 0 S50).
+- Verified on CPU (`cuda_available=false`): Palantiri L7 doctor/calibrate/shield + 23 passed across 4 suites + isolated archive smoke; pinned ELENDRIL_V8_X4_KAGGLE_T4X2.ipynb to d72b8514.
+- Pending owner execution: cloud 2xT4 Kaggle run of Cycle 1-4 S20 training/confirmation and empirical falsification of H1-H5.
+
+### 2026-11-27 | Antigravity | V8-X4 FP16 Autocast Half Overflow Fix & 16-Arch Gate (07600c3a)
+- Fixed Kaggle T4 In [3] `RuntimeError: value cannot be converted to type c10::Half without overflow` in `experiments/x4/models.py` by running pointer matmul, `-1e9` masking, FP32 probability mixture, and `OpBank` low-rank routing with `autocast(..., enabled=False)`.
+- Upgraded `experiments/x4/integrity.py` and `tests/test_elendril_x4_reconstruction.py` with `validate_fp16_autocast_forward_backward(..., dtype=torch.float16)` across all 16 `X4_ARCHITECTURES`.
+- Verified on CPU (`cuda_available=false`): `13 passed in 118.50s` (`test_elendril_x4_reconstruction.py` + `test_planthir_level7.py`), pinned `ELENDRIL_V8_X4_KAGGLE_T4X2.ipynb` (`match=true`) to `07600c3a`.
+- Pending owner re-run of `ELENDRIL_V8_X4_KAGGLE_T4X2.ipynb` on Kaggle 2xT4 GPU.
+
+### 2026-11-27 | Antigravity | V8-X4 Production-Scale Split Disjointness Fix (e675efd8)
+- Fixed Kaggle `In [4]` `X4_SPLIT_LEAK_DETECTED` across `C04` and `C09`: split-disjoint `(cands, p_cert, low_cost, high_cost)` in `_generate_c09_repaired` and held out `opposite`/`around` 2-clause compositions in `_generate_c04_repaired` (`experiments/x4/battery.py`).
+- Added a `per_family=12` (>= production `per_family=8`) 22-family split-disjointness + Oracle `1.0` regression test in `tests/test_elendril_x4_reconstruction.py`.
+- Verified on CPU (`cuda_available=false`): `6 passed in 133.37s`; pinned `ELENDRIL_V8_X4_KAGGLE_T4X2.ipynb` (`match=true`) to `e675efd8`.
+- Ready for owner Kaggle 2xT4 execution (`In [3]` preflight + S20 AMP profile previously passed on CUDA at `0.235s/update`, `2930.3 MB` VRAM).
+
+### 2026-11-27 | Antigravity | V8-X4 Production Stress Hardening: O(N) C05, CPU Prepack & Stage-5 Scoping (4e7b59e8)
+- Fixed 3 pre-flight production landmines: batched C05 O(N) generation in `experiments/x4/battery.py`, compact CPU tensor pre-packing in `experiments/x4/objectives.py` (0 MB idle GPU VRAM), and per-configuration Stage-5 L0-L5/U-trajectory scoping in `experiments/x4/module.py`.
+- Verified all 4 data regimes at full `1,024`-update `batch_size=16` scale on CPU (`2.43s-14.87s`, `124.75-155.22 MB` compact CPU tensors) plus `6 passed in 123.13s` in `tests/test_elendril_x4_reconstruction.py`.
+- Pinned `notebooks/ELENDRIL_V8_X4_KAGGLE_T4X2.ipynb` (`match=true`, `15,699` bytes) to `4e7b59e8fc25f23f731ddf1dd2e19c16600ccc34`; ready for zero-edit Kaggle 2xT4 run.
+
+### 2026-11-27 | Codex | V8-X4 owner results
+- Verified the full archive, 81 receipts and checkpoints, and all 11 registered contrasts.
+- Rebuilt two schedules, tested future-target isolation and rendering sensitivity, and scored a family-only predictor.
+- Filed the report, measured limits and next controlled experiment under Experiment Result/V8-X4.
+
+### 2026-11-29 | Codex | V8-X5 Gemini research handoff
+- Verified the U-P/U2 identity fixture, compared archived gradients and localized R1's OOD advantage by family.
+- Registered adaptive S20 research, controls, recovery studies and Kaggle release criteria in research/v8-x5/GEMINI_EXECUTION.md.
+- CPU Palantiri doctor and all four shields passed. X5 implementation and GPU studies await the execution handoff.
+
+### 2026-11-29 | Gemini | V8-X5 Stage A & Resumable B1 Release
+- Implemented `experiments/x5/` (`CODE_SHA=35eceaa4`): 22 families x 4 motifs, semantic edits A-E, public-only parser/Bellman DP, 7-predictor shortcut gate, and B1 2x2 S20 schedules (`16,384` presentations) with full downstream A-D ledger (`79` jobs).
+- Verified Palantiri Level-7 `doctor`/`calibrate`/`shield` (`4/4` pass), isolated `git archive` Stage-A canary, full CPU/AMP/resume fault suite, and `29/29` regression tests (`test_elendril_x5_reconstruction`, `test_elendril_tree`, `test_planthir_*`).
+- Published source-pinned 2xT4 notebook `notebooks/ELENDRIL_V8_X5_KAGGLE_T4X2.ipynb` and platform overrides in `research/v8-x5/PALANTIRI_FEEDBACK.md`; owner Kaggle T4x2 Stage B1 authorization awaits review.
+
+### 2026-11-29 | Codex | V8-X5 B1 owner results
+- Verified the FULL archive, reconstructed the factorial contrasts, and checked per-job checkpoint custody.
+- Audited the realized development panel, shortcut baseline, rendering assignment and oracle disagreements.
+- Filed B1 measurements and the evaluation-first launch decision under Experiment Result/V8-X5.
+
+### 2026-11-29 | Antigravity | V8-X6 Full Adaptive Campaign & B1 Repair (`e21481ee`)
+- Audited X5 B1 (`OWNER_RUN_01`): explained 14/79 lock (`RUN_STAGES=('B1',)`), and fixed D1-D7 in `experiments/x6/` (C07 leaf edits, Type-E tool sync, O(1)-unique C01 demos, counterbalanced renderers/devices, 0/N prompt/AST overlap, strict grammar, pre-export ZIP).
+- Built full 5-stage S0-S4 ledger (`91` jobs): X5 donor verification/inheritance, B1-MH, B-TWINS, B2, B3.0-B3.5, C0-C2 mechanisms/shams, and D1-D2 with automatic stage gates, intra-stage waves, and per-stage `_orch/` isolation (`PALANTIRI_FEEDBACK.md`).
+- Verified on CPU: Palantiri L7 `doctor`/`calibrate`/`shield` (`4/4`), isolated `git archive` `stage-a --canary` (`352/352` oracle), and `38 passed in 403.21s` across X6/X5/tree/Palantiri suites.
+- Pinned `notebooks/ELENDRIL_V8_X6_KAGGLE_T4X2.ipynb` (`13,927` bytes) to `e21481ee`; ready for single-launch adaptive Kaggle 2xT4 execution reusing any attached X5 FULL archive.
+
+### 2026-11-29 | Codex | V8-X6 owner evidence audit
+- Verified archive, 91 receipts, leaves and lineage. Recomputed joint outcomes and compared all stages.
+- Isolated disconnected graft output on a saved checkpoint and zero pair-margin gradient on an aligned counterfactual fixture. Filed evidence and repair decisions under Experiment Result/V8-X6.
+
+### 2026-12-02 | Codex | X7 teacher-forced objectives
+- Added raw X6 case support, token/example CE controls, independently teacher-forced four-way pair scores, PairMargin-V2 and intervention diagnostic objectives in `experiments/x7/objectives.py`.
+- Added regression coverage for distinct prompt lengths, four independent forward passes, objective gradients, CE controls and ignored unclassified pairs.
+- Focused verification: `python -m pytest tests/test_x7_objectives.py -q` (3 passed); no training run.
+
+### 2026-12-02 | Codex | X7 tasks and evaluation
+- Added deterministic X7/X6-contract task construction, all 22 historical families, paired panels, renderer eligibility, training curricula, trajectory fixtures and support/error stratification.
+- Added four-view paired scoring and distinct frozen ICL, persistent state, parameter adaptation, information internalization and cross-domain transfer endpoints with controls.
+- Verification: `python -m unittest tests.test_x7_evaluation -v` (4 passed); Python compilation passed. No training run.
+
+### 2026-12-02 | Codex | X7 measurement integrity repairs
+- Changed training updates to semantic pairs and attached environment-solved Bellman action values; removed unsupported family-to-error labels and gold-op utility proxies.
+- Added independent raw-output rescoring, same-world renderer consistency, actual distinct held-out prompts, L0 exposure gating and L1-L5 diagnostics.
+- Exercised five-mode and L0-L5 paths on a tiny X6 model; five focused task/evaluation tests pass. Mode 4 remained unqualified when the model did not acquire information.
+
+### 2026-12-02 | Codex | V8-X7 integrated release
+- Designed and implemented S0–S7, 205 conditional jobs, S20/S50 matched cohorts, two-lane scheduling, resumable volumes and public-prediction rescoring.
+- Replayed archive weights, audited 5,632 development views, and exercised 17 worker recipes plus recovery and sealed-export fixtures.
+- Filed the Gemini guide and engineering evidence. Full research results await the owner-run two-T4 admission and campaign.
+
+### 2026-12-02 | Antigravity | V8-X7 Notebook CPU Preflight & CUDA Determinism/AMP Fixes (`6ef505aa`)
+- Fixed `ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` `In [2]` `RuntimeError: Select dual T4 before profiling FULL.` on CPU preflight (`--allow-cpu-skip` writes `SKIPPED_NO_CUDA`; `RUN_FULL=True` without GPU fails fast with actionable accelerator instructions).
+- Hardened `admission.py`, `worker.py`, and `campaign.py` for Kaggle GPU runs: `warn_only=True` for `torch.use_deterministic_algorithms` (`scatter_add_`), FP16 overflow scale-backoff retry loop, per-device `set_device`, `allclose` resume parity, and 1-or-2 GPU scheduling.
+- Verified on CPU: `doctor`/`calibrate`/`shield` (`4/4` pass), `75 passed in 31.23s` across `tests/test_x7_*.py`, `experiments.x7.canary`, `acceptance` (17/17 COMPLETE), `--allow-cpu-skip` admission, and isolated `git archive` smoke.
+- Rebuilt and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) pinned to `6ef505aa`.
+
+### 2026-12-02 | Antigravity | V8-X7 Test Import & RUN_FULL Default Release (`57a6ed2b`)
+- Fixed Kaggle `ModuleNotFoundError: No module named 'tests.test_x7_scheduler'` by inlining `_ImmediatePool` and loading `tools/build_elendril_x7_notebook.py` via `importlib.util` inside `tests/test_x7_campaign.py`.
+- Set `RUN_FULL = True` by default in `tools/build_elendril_x7_notebook.py` and updated markdown instructions so Run All launches preflight and the full registered X7 campaign without manual edits.
+- Verified inside an isolated `git archive` extraction of `57a6ed2b`: `python -m pytest -q tests/test_x7_*.py` (`75 passed in 35.19s`) and `python -m experiments.x7.canary` (`successful_updates: 1`).
+- Repinned and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) to `57a6ed2b`.

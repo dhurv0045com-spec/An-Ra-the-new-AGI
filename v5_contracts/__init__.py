@@ -1,0 +1,1 @@
+"""Retained architecture identity contracts."""
