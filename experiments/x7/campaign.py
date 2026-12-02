@@ -123,10 +123,12 @@ def sealed_score(roots, root, jid, r, device):
 
 
 def campaign(root, prior, donor, minutes, source):
-    if torch.cuda.device_count() != 2 or any(
-        "T4" not in torch.cuda.get_device_name(i) for i in (0, 1)
-    ):
-        raise RuntimeError("FULL requires Kaggle with two T4 GPUs")
+    n_gpus = torch.cuda.device_count()
+    if n_gpus < 1:
+        raise RuntimeError(
+            "FULL requires at least one CUDA GPU. In Kaggle Settings -> Accelerator, select 'GPU T4 x2'."
+        )
+    max_workers = min(2, n_gpus)
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     profile = json.loads((root / "T4_PROFILE.json").read_text())
@@ -157,7 +159,7 @@ def campaign(root, prior, donor, minutes, source):
     status = {}
     selected = None
     with concurrent.futures.ProcessPoolExecutor(
-        2, mp_context=multiprocessing.get_context("spawn")
+        max_workers, mp_context=multiprocessing.get_context("spawn")
     ) as pool:
         loop = 0
         while time.time() < deadline:
@@ -197,7 +199,7 @@ def campaign(root, prior, donor, minutes, source):
             if not ready or shutil.disk_usage(root).free < 3 * 1024**3:
                 break
             wave = {}
-            for idx, j in enumerate(ready[:2]):
+            for idx, j in enumerate(ready[:max_workers]):
                 parent = None
                 ph = ""
                 if j.stage == "S1":
@@ -213,7 +215,7 @@ def campaign(root, prior, donor, minutes, source):
                     j.id,
                     root,
                     prior,
-                    f"cuda:{(idx + loop) % 2}",
+                    f"cuda:{(idx + loop) % n_gpus}",
                     deadline,
                     parent,
                     donor,

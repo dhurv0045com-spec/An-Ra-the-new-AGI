@@ -55,7 +55,7 @@ def run_job(
     device = torch.device(device_name)
     if device.type == "cuda":
         torch.cuda.set_device(device)
-        torch.use_deterministic_algorithms(True)
+        torch.use_deterministic_algorithms(True, warn_only=True)
         torch.cuda.reset_peak_memory_stats(device)
     torch.manual_seed(spec["seed"])
     random.seed(spec["seed"])

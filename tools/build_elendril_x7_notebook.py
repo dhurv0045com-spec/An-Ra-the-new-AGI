@@ -50,14 +50,21 @@ print('Source verified',SOURCE)""",
             "code",
             """import torch
 assert sys.version_info >= (3,11), "This source needs Python 3.11 or later for streaming archive verification."
-print(torch.__version__,[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
+n_gpus = torch.cuda.device_count()
+print(torch.__version__, [torch.cuda.get_device_name(i) for i in range(n_gpus)])
+if RUN_FULL and n_gpus == 0:
+    raise RuntimeError("No CUDA GPU detected (cuda_device_count=0). In Kaggle Settings -> Accelerator, select 'GPU T4 x2' before running with RUN_FULL=True.")
 for cmd in ('doctor','calibrate','shield'):
     run(sys.executable,'-m','anra_v5.palantiri',cmd)
 suites = sorted(str(p.relative_to(REPO)) for p in (REPO/'tests').glob('test_x7_*.py'))
 run(sys.executable,'-m','pytest','-q',*suites)
 run(sys.executable,'-m','experiments.x7.canary')
 run(sys.executable,'-m','experiments.x7.acceptance',str(OUT/'CPU_WORKERS.json'))
-run(sys.executable,'-m','experiments.x7.admission',str(OUT))""",
+if n_gpus >= 1:
+    run(sys.executable,'-m','experiments.x7.admission',str(OUT))
+else:
+    run(sys.executable,'-m','experiments.x7.admission',str(OUT),'--allow-cpu-skip')
+    print('CPU PREFLIGHT PASSED. GPU admission skipped because cuda_device_count=0. In Kaggle Settings -> Accelerator, select GPU T4 x2 and set RUN_FULL=True to run the campaign.')""",
         ),
         cell(
             "code",

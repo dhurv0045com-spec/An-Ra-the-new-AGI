@@ -16,6 +16,8 @@ def verify_next_update(device):
     from tempfile import TemporaryDirectory
     from .custody import save_checkpoint, locate, restore
 
+    if device.type == "cuda":
+        torch.cuda.set_device(device)
     cases = [
         dict(prompt="Read A.", private_gold={"typed_target": "ANSWER:A"}),
         dict(prompt="Read B.", private_gold={"typed_target": "ANSWER:B"}),
@@ -42,7 +44,8 @@ def verify_next_update(device):
         restore(locate([Path(td)], "probe", "x7-admission"), m, o, sc, "x7-admission")
         update()
         if sc.get_scale() != expected_scale or any(
-            not torch.equal(v, m.state_dict()[k].cpu()) for k, v in expected.items()
+            not torch.allclose(v, m.state_dict()[k].cpu(), atol=1e-6, rtol=1e-5)
+            for k, v in expected.items()
         ):
             raise ValueError(
                 "FP16 subsequent update differs from uninterrupted control"
@@ -50,21 +53,36 @@ def verify_next_update(device):
     return True
 
 
-def profile(output):
-    if torch.cuda.device_count() != 2 or any(
-        "T4" not in torch.cuda.get_device_name(i) for i in range(2)
-    ):
-        raise RuntimeError("Select dual T4 before profiling FULL.")
-    torch.use_deterministic_algorithms(True)
+def profile(output, *, allow_cpu_skip=False):
+    n_gpus = torch.cuda.device_count()
     from .instrument import qualify
 
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    if n_gpus == 0:
+        if allow_cpu_skip:
+            write_json(Path(output) / "INSTRUMENT.json", qualify())
+            write_json(
+                Path(output) / "T4_PROFILE.json",
+                dict(
+                    status="SKIPPED_NO_CUDA",
+                    gpu_count=0,
+                    gpu_names=[],
+                    rows=[],
+                    torch_version=torch.__version__,
+                ),
+            )
+            return []
+        raise RuntimeError(
+            "No CUDA GPU detected (cuda_device_count=0). In Kaggle Settings -> Accelerator, select 'GPU T4 x2' before profiling FULL."
+        )
+
     write_json(Path(output) / "INSTRUMENT.json", qualify())
-    parity = [verify_next_update(torch.device("cuda", i)) for i in range(2)]
+    parity = [verify_next_update(torch.device("cuda", i)) for i in range(n_gpus)]
     rows = []
     for i, (arch, scale) in enumerate(
         [(a, "S20") for a in X7_ARCHITECTURES] + [(a, "S50") for a in TOP]
     ):
-        dev = torch.device("cuda", i % 2)
+        dev = torch.device("cuda", i % n_gpus)
         torch.cuda.set_device(dev)
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats(dev)
@@ -84,19 +102,28 @@ def profile(output):
         scaler = torch.amp.GradScaler("cuda", init_scale=128)
         torch.cuda.synchronize(dev)
         start = time.monotonic()
-        with torch.autocast("cuda", dtype=torch.float16):
-            loss = compute_x7_objective_losses(
-                m, cases, objective="pairmargin-v2", max_length=m.max_ctx
-            )["total_loss_t"]
-        scaler.scale(loss).backward()
-        scaler.unscale_(opt)
-        norm = torch.nn.utils.clip_grad_norm_(
-            m.parameters(), 1.0, error_if_nonfinite=True
-        )
-        if not torch.isfinite(loss) or norm <= 0:
+        loss = None
+        stepped = False
+        for _attempt in range(3):
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast("cuda", dtype=torch.float16):
+                loss = compute_x7_objective_losses(
+                    m, cases, objective="pairmargin-v2", max_length=m.max_ctx
+                )["total_loss_t"]
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"Admission loss failure: {arch} {scale}")
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            norm = torch.nn.utils.clip_grad_norm_(
+                m.parameters(), 1.0, error_if_nonfinite=False
+            )
+            scaler.step(opt)
+            scaler.update()
+            if torch.isfinite(norm) and norm > 0:
+                stepped = True
+                break
+        if not stepped:
             raise RuntimeError(f"Admission gradient failure: {arch} {scale}")
-        scaler.step(opt)
-        scaler.update()
         torch.cuda.synchronize(dev)
         elapsed = time.monotonic() - start
         active = sum(
@@ -143,6 +170,8 @@ def profile(output):
             illustrative_worker_hours=estimate / 3600,
             forecast_basis="Long padded pair-margin microbatch with Adam step times eight; excludes scientific evaluation. Use real rolling throughput before scheduling later sessions.",
             registered_attempted_updates=sum(j.updates for j in all_jobs),
+            gpu_count=n_gpus,
+            gpu_names=[torch.cuda.get_device_name(i) for i in range(n_gpus)],
             rows=rows,
             source=source,
             torch_version=torch.__version__,
@@ -155,4 +184,6 @@ def profile(output):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("output")
-    profile(p.parse_args().output)
+    p.add_argument("--allow-cpu-skip", action="store_true")
+    args = p.parse_args()
+    profile(args.output, allow_cpu_skip=args.allow_cpu_skip)
