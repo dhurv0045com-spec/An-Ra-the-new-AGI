@@ -1,0 +1,85 @@
+{
+  "profile": "full",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "config": {
+    "batch": 4,
+    "cases": 4,
+    "scale": "S3",
+    "seeds": [
+      701,
+      877,
+      1069
+    ],
+    "steps": 64,
+    "worlds": 32
+  },
+  "completed_fits": 12,
+  "training_updates": 768,
+  "paired_evaluations": 6144,
+  "result_sha256": "91311e3145f391edfc08147fee0ea5e3da4faa05a31ef8f02a55bd546057ac19",
+  "paired_seed_effects": [
+    {
+      "architecture_alignment_interaction": 0.0078125,
+      "seed": 701
+    },
+    {
+      "architecture_alignment_interaction": -0.00390625,
+      "seed": 877
+    },
+    {
+      "architecture_alignment_interaction": 0.00390625,
+      "seed": 1069
+    }
+  ],
+  "mean_scores_by_arm": {
+    "rope_aligned_False": {
+      "alignment_margin": 0.03310070357595881,
+      "certified_coverage": 0.45703125,
+      "guided_accuracy": 0.158203125,
+      "raw_accuracy": 0.06640625,
+      "renderer_conjunction": 0.06640625,
+      "sham_accuracy": 0.055338541666666664
+    },
+    "rope_aligned_True": {
+      "alignment_margin": 0.04682218256251266,
+      "certified_coverage": 0.45703125,
+      "guided_accuracy": 0.158203125,
+      "raw_accuracy": 0.06510416666666667,
+      "renderer_conjunction": 0.06510416666666667,
+      "sham_accuracy": 0.051432291666666664
+    },
+    "qios_aligned_False": {
+      "alignment_margin": 0.028318155634527404,
+      "certified_coverage": 0.45703125,
+      "disable_attention_conjunction_change": -0.005208333333333333,
+      "disable_attention_prediction_change": 0.029947916666666668,
+      "disable_hexcore_conjunction_change": 0.0,
+      "disable_hexcore_prediction_change": 0.0026041666666666665,
+      "disable_state_transport_conjunction_change": 0.0,
+      "disable_state_transport_prediction_change": 0.0,
+      "guided_accuracy": 0.15364583333333334,
+      "invert_router_conjunction_change": -0.0013020833333333333,
+      "invert_router_prediction_change": 0.024088541666666668,
+      "raw_accuracy": 0.0703125,
+      "renderer_conjunction": 0.0703125,
+      "sham_accuracy": 0.06315104166666667
+    },
+    "qios_aligned_True": {
+      "alignment_margin": 0.3180607156828046,
+      "certified_coverage": 0.45703125,
+      "disable_attention_conjunction_change": -0.0013020833333333333,
+      "disable_attention_prediction_change": 0.025390625,
+      "disable_hexcore_conjunction_change": 0.0013020833333333333,
+      "disable_hexcore_prediction_change": 0.00390625,
+      "disable_state_transport_conjunction_change": 0.0,
+      "disable_state_transport_prediction_change": 0.0,
+      "guided_accuracy": 0.154296875,
+      "invert_router_conjunction_change": -0.0013020833333333333,
+      "invert_router_prediction_change": 0.017252604166666668,
+      "raw_accuracy": 0.07161458333333333,
+      "renderer_conjunction": 0.07161458333333333,
+      "sham_accuracy": 0.057291666666666664
+    }
+  }
+}

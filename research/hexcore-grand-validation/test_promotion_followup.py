@@ -50,3 +50,20 @@ def test_missing_evidence_is_not_promotion(tmp_path):
     report = analyze_scaling(tmp_path, "qios", "rope")
     assert report["status"] == "INSUFFICIENT_EVIDENCE"
     assert not report.get("eligible", False)
+
+def test_missed_competence_is_not_a_sample_efficiency_win(tmp_path):
+    for scale in ("S3", "S9", "S20"):
+        for seed in (7, 19, 41):
+            _write_job(tmp_path, "S", "qios", scale, seed, _scaling_metrics(.70, 80))
+            _write_job(tmp_path, "S", "rope", scale, seed, _scaling_metrics(.80, 100))
+    report = analyze_scaling(tmp_path, "qios", "rope")
+    assert report["status"] == "PROMOTION_NOT_MET"
+
+
+def test_each_new_skill_must_hold_up_individually(tmp_path):
+    for seed in (7, 19, 41):
+        for arm, after, a, b in (("dsr", .90, .70, .92), ("finetune", .85, .90, .70)):
+            _write_job(tmp_path, "R", arm, "S3", seed, {"retention": {
+                "old_before": .9, "old_after": after, "new_a": a, "new_b": b,
+            }})
+    assert analyze_retention(tmp_path, "dsr")["status"] == "PROMOTION_NOT_MET"
