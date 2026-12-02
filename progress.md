@@ -545,3 +545,9 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Hardened `admission.py`, `worker.py`, and `campaign.py` for Kaggle GPU runs: `warn_only=True` for `torch.use_deterministic_algorithms` (`scatter_add_`), FP16 overflow scale-backoff retry loop, per-device `set_device`, `allclose` resume parity, and 1-or-2 GPU scheduling.
 - Verified on CPU: `doctor`/`calibrate`/`shield` (`4/4` pass), `75 passed in 31.23s` across `tests/test_x7_*.py`, `experiments.x7.canary`, `acceptance` (17/17 COMPLETE), `--allow-cpu-skip` admission, and isolated `git archive` smoke.
 - Rebuilt and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) pinned to `6ef505aa`.
+
+### 2026-12-02 | Antigravity | V8-X7 Test Import & RUN_FULL Default Release (`57a6ed2b`)
+- Fixed Kaggle `ModuleNotFoundError: No module named 'tests.test_x7_scheduler'` by inlining `_ImmediatePool` and loading `tools/build_elendril_x7_notebook.py` via `importlib.util` inside `tests/test_x7_campaign.py`.
+- Set `RUN_FULL = True` by default in `tools/build_elendril_x7_notebook.py` and updated markdown instructions so Run All launches preflight and the full registered X7 campaign without manual edits.
+- Verified inside an isolated `git archive` extraction of `57a6ed2b`: `python -m pytest -q tests/test_x7_*.py` (`75 passed in 35.19s`) and `python -m experiments.x7.canary` (`successful_updates: 1`).
+- Repinned and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) to `57a6ed2b`.
