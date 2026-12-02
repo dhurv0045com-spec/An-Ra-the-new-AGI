@@ -83,12 +83,11 @@ def training_rows(job, step, adapt=False, count=BATCH):
 
 
 @torch.no_grad()
-def evaluate(model, job, device, split, output, *, worlds=None, cases=None, policy=None, tasks=None):
+def evaluate(model, job, device, split, output, *, worlds=None, cases=None, policy=None, tasks=None, depths=(2,16,32)):
     model.eval()
     families=family_list(job)
     nworlds=worlds or (64 if split=="dev" else 128)
     ncases=cases or 16
-    depths=(2,16,32)
     tasks=tasks or ("composition","retrieval")
     policy=policy or policy_for(job)
     output=Path(output)

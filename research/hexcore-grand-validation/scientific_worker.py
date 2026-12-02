@@ -342,6 +342,16 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
             journal.append({"step": step, "loss": loss, "applied": success,
                             "norm": norm, "seconds": time.monotonic() - start})
             step += int(success)
+            if job.get("followup_curve") and success and step % 128 == 0:
+                from promotion_followup import _composition_renderer_l32
+                curve_metrics = evaluate(model, job, device, "dev", folder / "curve_predictions.jsonl",
+                                         tasks=("composition",), depths=(32,))
+                curve_file = folder / "curve.json"
+                curve = json.loads(curve_file.read_text()) if curve_file.exists() else []
+                curve = [point for point in curve if point["examples_seen"] < step * 16]
+                curve.append({"examples_seen": step * 16,
+                              "composition_l32_both": _composition_renderer_l32(curve_metrics)})
+                atomic_json(curve_file, curve)
             if step and step % 128 == 0 and success:
                 save_checkpoint(folder, model, optimizer, scaler, step, identity,
                                 device, "registered", journal,
@@ -362,11 +372,13 @@ def _run(job, lane, folder, cutoff, identity, split="dev"):
         prediction_name = "public_predictions.jsonl" if split == "dev" else f"{split}_predictions.jsonl"
         metrics = evaluate(model, job, device, split,
                            folder / prediction_name, tasks=eval_tasks)
+        if job.get("followup_curve"):
+            metrics["learning_curve"] = json.loads((folder / "curve.json").read_text())
         atomic_json(folder / f"{split}_metrics.json", metrics)
         if is_retention:
             metrics["retention"] = {
-                "old_before": _mean_endpoint(pre_metrics, "retrieval"),
-                "old_after": _mean_endpoint(metrics, "retrieval"),
+                "old_before": _old_score(pre_metrics),
+                "old_after": _old_score(metrics),
                 "new_a": _mean_endpoint(metrics, "new_a"),
                 "new_b": _mean_endpoint(metrics, "new_b"),
                 "rank": {"q1": int(layer.q1.size(0)), "q2": int(layer.q2.size(0))},
