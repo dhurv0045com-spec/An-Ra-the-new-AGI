@@ -37,3 +37,16 @@ def test_failed_retention_parent_allows_native_only_decision(tmp_path):
     lock = freeze(tmp_path, build()["jobs"], report(retention=None))
     assert lock["winners"] == [jid("S","qios","S3",7)]
     assert len(lock["required"]) == 2*len(FRESH)
+
+
+def test_full_profile_fails_fast_without_gpu(tmp_path, monkeypatch):
+    import sys
+    import torch
+    import followup
+    import mechanism_followup
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(sys, "argv", ["followup.py", "--out", str(tmp_path), "--profile", "full"])
+    monkeypatch.setattr(mechanism_followup, "run", lambda *a, **kw: pytest.fail("mechanism_followup.run should not execute without GPU"))
+    with pytest.raises(RuntimeError, match="No GPU detected"):
+        followup.main()

@@ -134,8 +134,15 @@ def main():
         run(dict(job, followup_curve=job["group"]=="S" and job["initialization_seed"] in (7,19,41)), 0, evidence / job["id"],
             args.cutoff, commit + job["id"])
         return
+    if args.profile == "full" and not torch.cuda.is_available():
+        raise RuntimeError(
+            "No GPU detected (Accelerator is None / CPU-only). "
+            "In Kaggle, set Settings -> Accelerator -> GPU T4 x2 (or P100) before running PROFILE='full', "
+            "or set PROFILE='quick' for a fast CPU smoke test."
+        )
     from causal_followup import run as review
     from mechanism_followup import run
+    print(f"[followup] Starting mechanism_followup (profile={args.profile})...", flush=True)
     atomic_json(out / "mechanisms.json", run(args.profile, cache_dir=out / "fits"))
     os.environ["HEXCORE_PANEL_CACHE"] = str(out / "sealed_panels")
     locked = args.evidence or evidence
@@ -151,9 +158,11 @@ def main():
     if args.evidence:
         review(locked, out / "prior_campaign_review.json")
     if args.profile == "full":
+        print(f"[followup] Starting registered development & cohort collection (minutes={args.minutes})...", flush=True)
         collect(out, args.minutes)
     else:
         atomic_json(out / "promotion.json", promotion_report(evidence))
+    print("[followup] Running sealed causal review...", flush=True)
     review(evidence, out / "sealed_review.json")
 
 

@@ -8,6 +8,7 @@ import argparse
 import json
 import hashlib
 import random
+import time
 from pathlib import Path
 
 import torch
@@ -175,10 +176,14 @@ def run(profile="quick", device="auto", scale=None, cache_dir=None):
     signature = hashlib.sha256(manifest.read_bytes() if manifest.is_file() else source.read_bytes()).hexdigest()
     runs = []
     interactions = []
+    total = len(cfg["seeds"]) * 4
+    idx = 0
+    print(f"[mechanism] profile={profile} scale={cfg['scale']} device={device} runs={total}", flush=True)
     for seed in cfg["seeds"]:
         summaries = {}
         for arm in ("rope", "qios"):
             for aligned in (False, True):
+                idx += 1
                 key = dict(config=cfg, device=str(device), architecture=arm, aligned=aligned,
                            seed=seed, source_sha256=signature, torch_version=str(torch.__version__))
                 key_sha = hashlib.sha256(json.dumps(key,sort_keys=True).encode()).hexdigest()
@@ -190,8 +195,13 @@ def run(profile="quick", device="auto", scale=None, cache_dir=None):
                     run_result = saved["run"]
                     summaries[arm, aligned] = run_result["scores"]["renderer_conjunction"]
                     runs.append(run_result)
+                    print(f"[mechanism] [{idx}/{total}] Cached {arm}, aligned={aligned}, seed={seed}", flush=True)
                     continue
+                t0 = time.monotonic()
+                print(f"[mechanism] [{idx}/{total}] Fitting {arm}, aligned={aligned}, seed={seed} on {device} ({cfg['steps']} steps)...", flush=True)
                 model = fit(arm, aligned, seed, cfg, device)
+                t_fit = time.monotonic() - t0
+                print(f"[mechanism] [{idx}/{total}] Evaluating {arm}, aligned={aligned}, seed={seed} (fit {t_fit:.1f}s)...", flush=True)
                 records = evaluate(model, cfg, device)
                 scores = summarize(records)
                 summaries[arm, aligned] = scores["renderer_conjunction"]
@@ -200,7 +210,7 @@ def run(profile="quick", device="auto", scale=None, cache_dir=None):
                                  scores=scores, observations=records))
                 if cache is not None:
                     atomic_json(cache, {"key": key, "run": runs[-1]})
-                    print(f"Saved {arm}, aligned={aligned}, seed={seed}", flush=True)
+                    print(f"Saved {arm}, aligned={aligned}, seed={seed} ({time.monotonic() - t0:.1f}s)", flush=True)
                 del model
         interactions.append(dict(seed=seed, architecture_alignment_interaction=
                             (summaries["qios", True]-summaries["qios", False]) -
