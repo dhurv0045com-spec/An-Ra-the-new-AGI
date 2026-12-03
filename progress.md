@@ -493,3 +493,10 @@ Added a separate pinned owner notebook and 84-job inventory for the two availabl
 
 ## 2026-11-30 | Codex | Audit Y7 owner archive
 Verified 1,126 archive entries and reconstructed structured and reader endpoints. Recorded 75/84 development dispositions, nine missing-input jobs, zero confirmations, and next diagnostic priorities.
+
+## 2026-12-03 | Codex | Y8 scaling worker
+Added a resumable one-job-per-launch architecture screen, matched learning factorial, actual 19–21M scale configs, public complete-only exposure tracking, frozen evaluation, and JSONL rescoring. Added targeted worker tests; GPU campaign remains pending.
+
+## 2026-12-03 | Codex and Luna | Y8 reconstruction and owner release
+Prepared the Y8 protocol, 327 conditional job IDs, frozen donor replay, reader and memory interventions, retention, conditional program tasks, matched scale and integration baselines.
+CPU engineering and donor development replay completed; owner training, two-T4 qualification and independent confirmation remain pending.
