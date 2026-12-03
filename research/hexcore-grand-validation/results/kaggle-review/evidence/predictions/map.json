@@ -1,0 +1,584 @@
+[
+  {
+    "archive": "campaign",
+    "member": "F-000-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "c1d795503555e38b87c735cfa7539d5922242d7551bb6cd7de80127ae3e49a9b.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-001-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "c1d795503555e38b87c735cfa7539d5922242d7551bb6cd7de80127ae3e49a9b.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-010-S3-7-1007/public_predictions.jsonl",
+    "heads": "3e8b65013e5ea1fd2393ab2e1e816a14392502341cffad55a4555122231713cb.heads.gz",
+    "answers": "41dd01daf71b35151d4e59ecf2f7bc1aaf601dcb97f051dc62df7863e16a7904.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-011-S3-7-1007/public_predictions.jsonl",
+    "heads": "3e8b65013e5ea1fd2393ab2e1e816a14392502341cffad55a4555122231713cb.heads.gz",
+    "answers": "324d2a8bcf6485dd0e018f46abc0c1cecdd70aae736dbd4ca4d4430c9fe9b85e.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-100-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "2f550645221346b4499b70dd3ad25386526666bf941316b510f266f9c3087f22.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-101-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "c1d795503555e38b87c735cfa7539d5922242d7551bb6cd7de80127ae3e49a9b.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-110-S3-7-1007/public_predictions.jsonl",
+    "heads": "3e8b65013e5ea1fd2393ab2e1e816a14392502341cffad55a4555122231713cb.heads.gz",
+    "answers": "198fec0e67c2b0d894802a3f39527bab18ed3737aaffabb1eaa0c32466ee6fac.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "F-111-S3-7-1007/public_predictions.jsonl",
+    "heads": "3e8b65013e5ea1fd2393ab2e1e816a14392502341cffad55a4555122231713cb.heads.gz",
+    "answers": "e3c27f236e193be7846ff2ff1e0a245b70f9645ef9ffaec62ba1be8dd12fb312.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-full-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "e560690aa08639a82e0d8609f052a5719de6d443ce76fd2c36ee1ccea6b9c369.heads.gz",
+    "answers": "09465954bcfbc4d46e682588d7024cf52649b91c2423783560d2b6fc0045a394.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-full-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "d0b049a13e3530a6eba7833418491b185a2e9eacee308cad7f49f8e52f1059e0.heads.gz",
+    "answers": "36b8bd26e2872913d9cade902797d327f9e83a681e7aee7c172d3fb1b9967d14.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-full-S3-7-1007/public_predictions.jsonl",
+    "heads": "7028024801a30b6e9c3dcb020a9dbff337e41e99033c36b09f5441baa102f30d.heads.gz",
+    "answers": "eaf1bc5ee3167cb46758f31bbfc4f2516100cc83b89d89f8e371a23cdbe0e902.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-gru-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "8a952e56fa19b13a03c49cf59ce3df50c0206fe9650a80fb4da513cf62bd2caf.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-gru-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "7231ae972627850308984cf9cd20036c094f9b3b463264e834eccc14364f451b.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-gru-S3-7-1007/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "c5ad5dfe9c3984bceeac64e4a7a01cd1d73d21e51e12b3fd24a99b5ae86742cf.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-qios-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-qios-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "1f22c9a365e0c983c0bd69992c947daa4dfb3be45b757618fbdaf5c44a453be3.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-qios-S3-7-1007/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "550391c273757534b824979a7a452de0d92b30c01c652a184d326904f2aba48c.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-residual-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-residual-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "1f22c9a365e0c983c0bd69992c947daa4dfb3be45b757618fbdaf5c44a453be3.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-residual-S3-7-1007/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "550391c273757534b824979a7a452de0d92b30c01c652a184d326904f2aba48c.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-rope-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e9d77f63d3a94ea35ddf4c4f27ef3a9c87829618fff8e571b1112f4050c35bb1.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-rope-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "e7f6278e23a3c806d1007ee1622dd1fd8339f87b10e06941c82edc65e21870da.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-rope-S3-7-1007/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "6ee1de3d91ccd297fdbc70f9f3e55ae2e241f61d0e3e802dbc6f010b18966d4a.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-scratchpad-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e0b2bd05aaf88acc0832a1e0665466e270ac032910a464c64db306cdc4bba37b.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-scratchpad-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "e198328ba6f3d12eeac6fd5dce8385161af5b27dd0e1fe0ac268735698648d16.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "G-scratchpad-S3-7-1007/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "8ff410881e10d89318119b0c88eb91e675368bd4a057285322016c1b87cde249.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "O-adamw-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "cbb25d919571fd8711990e374dab754b52a6356aaf951a721167564e82b0de8a.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "O-certified-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "53440738ec0c2366848c6386d714d9819c1a50e520a32c0a62b4c71b13ab1343.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "O-muon-S3-7-1007/public_predictions.jsonl",
+    "heads": "42598d53a0043612fd122ef6232b0bf9bbc2c358ab681d469482b59b86bba5e7.heads.gz",
+    "answers": "6bcbb6e589ae82be8e249c7c7adb8683cb20fbfd6d9044835636c72883b8898c.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-dsr-gated-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-dsr-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-ewc-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-expand-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-finetune-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-fixed-null-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-fixed-null-zero-wd-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "R-replay-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "S-qios-S20-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "5d00f7f8ca6e319f3470fb21d775cad6318e3e7f31214585783ec09066685ade.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "S-qios-S3-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "5d00f7f8ca6e319f3470fb21d775cad6318e3e7f31214585783ec09066685ade.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "S-qios-S9-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "5d00f7f8ca6e319f3470fb21d775cad6318e3e7f31214585783ec09066685ade.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "S-rope-S20-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "d584ed41733f718c77c931f2abccad1f6f45ac556cd5ec788b08376a3470d0bc.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "S-rope-S3-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "aa9e64cfb963fa62eba6bac60d1cad5049b27af06e060712f16097983b5bb179.answers.gz"
+  },
+  {
+    "archive": "campaign",
+    "member": "S-rope-S9-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "c6c6bac695911d5cc61719f540227261128295c889d403e363a168b5b07585f4.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-19-1019/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "33118e2108e191721d0ae0b175b04f1f0345949e74730ac34c0297ca511d7299.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-19-1019/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "2e2fa283d2dda41b8263b224a3d4c1af471c1b7ce6325fba13104780af881e57.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-19-1019/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "d6184c7f1e216b9fd0145fc60ac03ae1ab822d022cd243d3c233fb5a7a3c17b3.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-41-1041/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "27bda6257f7896873a31470136072defb48f717df71a1c46e5223b6808b1f84f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-41-1041/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "50d82da440ecca3c9f5559ed2823241563226228ccbbff02ca5f937944a6723f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-41-1041/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "c50693d862549fc134994d3e9108d6ad7301f7adaf58ffb3db35c6f107ecacb8.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-7-1007/acquired_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-7-1007/norm_matched_sham_predictions.jsonl",
+    "heads": "39f4079d2ad89857b75ecdf5c3616951eb0194cbdfe9f0d2e473cecefd7570dc.heads.gz",
+    "answers": "1f22c9a365e0c983c0bd69992c947daa4dfb3be45b757618fbdaf5c44a453be3.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/G-qios-S3-7-1007/public_predictions.jsonl",
+    "heads": "8c5426e5277a17527b6146c80221a628035dd324efed527aa3fe6e5b158e3739.heads.gz",
+    "answers": "550391c273757534b824979a7a452de0d92b30c01c652a184d326904f2aba48c.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-dsr-S3-19-1019/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "33118e2108e191721d0ae0b175b04f1f0345949e74730ac34c0297ca511d7299.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-dsr-S3-41-1041/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "27bda6257f7896873a31470136072defb48f717df71a1c46e5223b6808b1f84f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-dsr-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-finetune-S3-19-1019/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "33118e2108e191721d0ae0b175b04f1f0345949e74730ac34c0297ca511d7299.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-finetune-S3-41-1041/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "27bda6257f7896873a31470136072defb48f717df71a1c46e5223b6808b1f84f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-finetune-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-fixed-null-S3-19-1019/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "33118e2108e191721d0ae0b175b04f1f0345949e74730ac34c0297ca511d7299.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-fixed-null-S3-41-1041/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "27bda6257f7896873a31470136072defb48f717df71a1c46e5223b6808b1f84f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/R-fixed-null-S3-7-1007/old_before_predictions.jsonl",
+    "heads": "0d5c95363f0a00be8feeb9ce4db1c39c231da803ef9c0741a285704f292784b0.heads.gz",
+    "answers": "e90325ff28d56e25d7f90a205e8f0a5c4e96e9d06a4208ec0274781b352841aa.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S20-19-1019/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "e20965ff3317264d2e472f9a00090872076b1578059e2f1ac576e5ae382f0d06.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S20-19-1019/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "f1e931232db665c6d748f7be595e23ceba7f26047d49af6eb28a959ad0ccbc9a.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S20-41-1041/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "0100616c5d0deb0771d100d6efad55f843abf79e010348962f6b87db0a008f24.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S20-41-1041/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "45d72096092acee0f9976ca0ce5e258ee61860347fbd4c03f470472c1238d96f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S20-7-1007/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "caa17b76ebac756da7690c31dc85ba4a99c91ff4bbc089c59ade89b71db790bd.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S20-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "5d00f7f8ca6e319f3470fb21d775cad6318e3e7f31214585783ec09066685ade.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S3-19-1019/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "e20965ff3317264d2e472f9a00090872076b1578059e2f1ac576e5ae382f0d06.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S3-19-1019/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "1d0033256d8d5642a4eaf9058d741bb0402b37d66309d5f55aec0907dfdba7cc.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S3-41-1041/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "0100616c5d0deb0771d100d6efad55f843abf79e010348962f6b87db0a008f24.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S3-41-1041/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "45d72096092acee0f9976ca0ce5e258ee61860347fbd4c03f470472c1238d96f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S3-7-1007/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "caa17b76ebac756da7690c31dc85ba4a99c91ff4bbc089c59ade89b71db790bd.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S3-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "5d00f7f8ca6e319f3470fb21d775cad6318e3e7f31214585783ec09066685ade.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S9-19-1019/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "0cb05d8e409e649e8d8057c9422d5c57dfc0312a72c4bad225d2d94dac9b17f6.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S9-19-1019/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "65dd669b025899a1cf2fdbbe2d16e74b4a789d377cec633bb31943f0c8aca3b5.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S9-41-1041/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "f88460ae36c340ab45f84e2c5b2ba117862b1290034546cb23ba8bcd207103d5.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S9-41-1041/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "b133641a88b357be32a3661cd272ec3ae1b88dbcacd62613f8c0770274c50150.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S9-7-1007/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "caa17b76ebac756da7690c31dc85ba4a99c91ff4bbc089c59ade89b71db790bd.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-qios-S9-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "5d00f7f8ca6e319f3470fb21d775cad6318e3e7f31214585783ec09066685ade.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S20-19-1019/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "792a497c7619b37a81290064f868d19439bed789e1aef964bed376be56e2481d.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S20-19-1019/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "8be4a972c0b0220d0c509ce4e310127e2b672c346b9e7898ae6955e9877c5122.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S20-41-1041/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "6919a4193638313d323676a1e3a45ffd39fbcf5808116a6ed04cbcf12e7bbdfe.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S20-41-1041/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "4cd70c998f492164b41f23066781b842c54ff82405b4679cdbe284d3c80dff1f.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S20-7-1007/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "a25ce08cced49d40fa1226b60b308a02ce3727bb0ebf11d6cf30f1dbb655ccc2.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S20-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "d584ed41733f718c77c931f2abccad1f6f45ac556cd5ec788b08376a3470d0bc.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S3-19-1019/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "50f9aa417bcd51b884db450eaa078cdce738a4f683349741e1ee3ecceccdc340.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S3-19-1019/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "2536365fb50df70dab336a9da5d1c580f7a48412dad5dcb3aecd90f9f1b09ba2.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S3-41-1041/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "7f232ba627526e1a4d0b8f97153b525832a93a05006563cdb5b1e21431b7bfc8.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S3-41-1041/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "fbfe31232b5917ac588bdfffdcc30e1177f8fd737513e445cec7bc68cefd24c1.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S3-7-1007/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "6eb5192f8d63956509c61800883f7dab2b348a6e73e885fc9f86853c2b8d43b6.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S3-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "99a4336aaf4d589326ee8b7d53bec433fffb36fe0c08feaa3ea8b407f1c35d29.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S9-19-1019/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "d11d4ab236f202d84798dda1ab02e83aa20da59374e6a5dd70741d653c52a5aa.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S9-19-1019/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "3f821fbe92ecc7335d61a376f39265e678b1baf228c28852dfb400f7d5271537.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S9-41-1041/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "f25818ee7c739e0ee7bcba747c2ced8be32bd263315ce7c459a45b5b6994a47e.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S9-41-1041/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "f7bfab89938ceaf18c3d640736234d14bb98759393a8a7332bc5bb31345d69d9.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S9-7-1007/curve_predictions.jsonl",
+    "heads": "d749c6c6eaf73aab1942ad195063f7992b18e0e4a3d15ea1c4779407d2d2083c.heads.gz",
+    "answers": "91d4ff449e4b0f11824e5df7b9d555803efaeb84f9137017a3b872498f8d688b.answers.gz"
+  },
+  {
+    "archive": "followup",
+    "member": "notebooks/drdoom1/hexcore-followup/hexcore_followup/development/S-rope-S9-7-1007/public_predictions.jsonl",
+    "heads": "d53287493da04e6da204f8ae3a34e7a50e948d735cf3d8425452d12edbd392dc.heads.gz",
+    "answers": "c6c6bac695911d5cc61719f540227261128295c889d403e363a168b5b07585f4.answers.gz"
+  }
+]

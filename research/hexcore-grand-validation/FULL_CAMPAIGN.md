@@ -10,3 +10,7 @@ The supplied pilot ran 1,024 updates per arm. Its journals summed to 1,078.67 se
 
 The downloadable delivery contains analysis, checkpoints, intermediate evidence, independent scores and per-job errors. Scheduling or archive completion alone establishes no scientific claim.
 
+
+## Observed Kaggle results
+
+See the [joint results and branch handoff](results/kaggle-review/README.md) for the completed and gated comparisons, corrected historical scores, reproducible evidence, and work proposed for downstream branches.

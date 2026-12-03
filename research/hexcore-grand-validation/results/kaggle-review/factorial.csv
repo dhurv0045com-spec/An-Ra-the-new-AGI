@@ -1,0 +1,8 @@
+contrast,difference_pp
+mandatory_transport,0.244140625
+twin_query,-1.220703125
+structural_init,0.5859375
+mandatory_transport x twin_query,0.5859375
+mandatory_transport x structural_init,-0.68359375
+twin_query x structural_init,1.07421875
+mandatory_transport x twin_query x structural_init,-1.5625

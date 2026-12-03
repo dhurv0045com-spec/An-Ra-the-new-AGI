@@ -1,0 +1,142 @@
+{
+  "profile": "full",
+  "config": {
+    "batch": 4,
+    "cases": 4,
+    "scale": "S3",
+    "seeds": [
+      701,
+      877,
+      1069
+    ],
+    "steps": 64,
+    "worlds": 32
+  },
+  "device": "cuda",
+  "run_count": 12,
+  "observations_per_run": 512,
+  "distinct_paired_seed_count": 3,
+  "renderer_conjunction_by_run": [
+    {
+      "seed": 701,
+      "architecture": "rope",
+      "aligned": false,
+      "score": 0.06640625,
+      "parameters": 3286784
+    },
+    {
+      "seed": 701,
+      "architecture": "rope",
+      "aligned": true,
+      "score": 0.06640625,
+      "parameters": 3286784
+    },
+    {
+      "seed": 701,
+      "architecture": "qios",
+      "aligned": false,
+      "score": 0.0703125,
+      "parameters": 3363594
+    },
+    {
+      "seed": 701,
+      "architecture": "qios",
+      "aligned": true,
+      "score": 0.078125,
+      "parameters": 3363594
+    },
+    {
+      "seed": 877,
+      "architecture": "rope",
+      "aligned": false,
+      "score": 0.06640625,
+      "parameters": 3286784
+    },
+    {
+      "seed": 877,
+      "architecture": "rope",
+      "aligned": true,
+      "score": 0.0546875,
+      "parameters": 3286784
+    },
+    {
+      "seed": 877,
+      "architecture": "qios",
+      "aligned": false,
+      "score": 0.09375,
+      "parameters": 3363594
+    },
+    {
+      "seed": 877,
+      "architecture": "qios",
+      "aligned": true,
+      "score": 0.078125,
+      "parameters": 3363594
+    },
+    {
+      "seed": 1069,
+      "architecture": "rope",
+      "aligned": false,
+      "score": 0.06640625,
+      "parameters": 3286784
+    },
+    {
+      "seed": 1069,
+      "architecture": "rope",
+      "aligned": true,
+      "score": 0.07421875,
+      "parameters": 3286784
+    },
+    {
+      "seed": 1069,
+      "architecture": "qios",
+      "aligned": false,
+      "score": 0.046875,
+      "parameters": 3363594
+    },
+    {
+      "seed": 1069,
+      "architecture": "qios",
+      "aligned": true,
+      "score": 0.05859375,
+      "parameters": 3363594
+    }
+  ],
+  "architecture_alignment_interaction_by_seed": [
+    {
+      "architecture_alignment_interaction": 0.0078125,
+      "seed": 701
+    },
+    {
+      "architecture_alignment_interaction": -0.00390625,
+      "seed": 877
+    },
+    {
+      "architecture_alignment_interaction": 0.00390625,
+      "seed": 1069
+    }
+  ],
+  "mean_interaction": 0.0026041666666666665,
+  "positive_interaction_seed_count": 2,
+  "guided_accuracy_mean": 0.15608723958333334,
+  "raw_accuracy_mean": 0.068359375,
+  "sham_accuracy_mean": 0.056803385416666664,
+  "certificate_coverage_mean": 0.45703125,
+  "ablations_frozen_not_retrained": true,
+  "limitations": [
+    "Fresh fits on the campaign public-machine generator. Full uses short fixed training budgets.",
+    "Renderer alignment changes separators while preserving all state symbols. It tests a limited invariance.",
+    "Verifier compares four candidate answers under a public partial transition table; it falls back to the learned top answer if no candidate passes. Structural certification requires a unique feasible state.",
+    "The verifier sham shifts the allowed state set by seven with its cardinality preserved.",
+    "Ablations measure frozen routing/state dependence, not the effect of retraining without each subsystem.",
+    "Worlds and model seeds are the replication units. Cases and renderer variants are paired observations."
+  ],
+  "independent_rescore_checks": {
+    "observation_keys_unique": true,
+    "rescores_match_saved_renderer_guided_and_coverage": true,
+    "alignment_interaction_recomputed_matches_saved": true
+  },
+  "qios_alignment_main_effect": 0.0013020833333333333,
+  "disable_state_transport_top_answer_changed_decisions": 0.0,
+  "disable_state_transport_renderer_conjunction_changed_runs": 0
+}
