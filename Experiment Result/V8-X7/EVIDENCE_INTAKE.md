@@ -19,7 +19,7 @@ We rescored the 40 saved public responses from X6-S1-broad-fresh-s7 by literal e
 | C09_METACOGNITION_SELF_CHECK | 3/4 |
 | C10_LANGUAGE_MATH_TRANSFER | 0/4 |
 
-The 3/4 self-check score is especially misleading in isolation. The model returned ANSWER:OK on all four cases, exactly matching a constant-response baseline on those cases. In hierarchical ListOps, four different targets elicited ANSWER:5 every time. In compositional instruction following, each of the four targets contained eight action tokens and each prediction contained four. Two predictions matched the last four target actions exactly. This warrants testing sequence truncation, recency and instruction binding separately. The traces alone cannot distinguish them. Four correct graph answers on one checkpoint likewise leave transfer to unseen structures open.
+The 3/4 self-check score is especially misleading in isolation. The model returned ANSWER:OK on all four cases, exactly matching a constant-response baseline on those cases. In hierarchical ListOps, four different targets elicited ANSWER:5 every time. In compositional instruction following, each of the four targets contained eight action tokens and each prediction contained four. One prediction matched the last four target actions exactly. This warrants testing sequence truncation, recency and instruction binding separately. The traces alone cannot distinguish them. Four correct graph answers on one checkpoint likewise leave transfer to unseen structures open.
 
 ## What the graft probe establishes
 
