@@ -504,3 +504,7 @@ CPU engineering and donor development replay completed; owner training, two-T4 q
 ## 2026-12-03 | Codex | Audit Y8 owner results
 Verified all 1,445 archive entries and 240 job receipts, reconstructed scaling, reader, program and utility endpoints, and probed frozen categorical edge selection across three seeds.
 Published the partial-run report with 60 scale confirmations and 63 donor-dependent pending jobs.
+
+## 2026-12-03 | Codex | Strengthen Y8 owner report
+Verified matched training streams and paired family discordances; reranked frozen checkpoint edges under cosine scoring and quantified uncertainty in realized information-policy gains.
+Added an executable audit, compact follow-up measurements, and decision tests to the owner report.

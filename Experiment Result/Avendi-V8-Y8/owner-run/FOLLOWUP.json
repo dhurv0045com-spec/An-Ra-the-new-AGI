@@ -1,0 +1,164 @@
+{
+  "7": {
+    "equal_exposure_digest": "8957bd2aa5573dbe2274c24b86ef1c3497346bbd5457b06b8fd0ab586dd5db53",
+    "paired_confirmation": {
+      "categorical": [
+        62,
+        0,
+        2,
+        0
+      ],
+      "multihead": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "continuous": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "hybrid": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "transformer": [
+        0,
+        0,
+        0,
+        64
+      ]
+    },
+    "small": {
+      "hops": 3056,
+      "native_correct": 3056,
+      "cosine_correct": 3056,
+      "cosine_repairs": 0,
+      "cosine_breaks": 0
+    },
+    "large": {
+      "hops": 3056,
+      "native_correct": 2252,
+      "cosine_correct": 2544,
+      "cosine_repairs": 312,
+      "cosine_breaks": 20
+    },
+    "realized_gain_vs_direct": [
+      0.02071802005498486,
+      -0.05684602706260315,
+      0.09999895632001428
+    ]
+  },
+  "19": {
+    "equal_exposure_digest": "0c8191a08da531b362cc53c170dcc55e57ba524deff8a5a04e9e721b5e310373",
+    "paired_confirmation": {
+      "categorical": [
+        60,
+        0,
+        4,
+        0
+      ],
+      "multihead": [
+        56,
+        0,
+        8,
+        0
+      ],
+      "continuous": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "hybrid": [
+        63,
+        0,
+        0,
+        1
+      ],
+      "transformer": [
+        0,
+        0,
+        0,
+        64
+      ]
+    },
+    "small": {
+      "hops": 3056,
+      "native_correct": 3056,
+      "cosine_correct": 3056,
+      "cosine_repairs": 0,
+      "cosine_breaks": 0
+    },
+    "large": {
+      "hops": 3056,
+      "native_correct": 2200,
+      "cosine_correct": 2360,
+      "cosine_repairs": 188,
+      "cosine_breaks": 28
+    },
+    "realized_gain_vs_direct": [
+      0.11152921275420397,
+      0.030009777255113078,
+      0.19436010778189672
+    ]
+  },
+  "41": {
+    "equal_exposure_digest": "e1237bdc3e0b27fa50a9c295cbd18e5a888bdc29f117d11a6e9f31730c33f173",
+    "paired_confirmation": {
+      "categorical": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "multihead": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "continuous": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "hybrid": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "transformer": [
+        0,
+        0,
+        0,
+        64
+      ]
+    },
+    "small": {
+      "hops": 3056,
+      "native_correct": 3056,
+      "cosine_correct": 3056,
+      "cosine_repairs": 0,
+      "cosine_breaks": 0
+    },
+    "large": {
+      "hops": 3056,
+      "native_correct": 1940,
+      "cosine_correct": 2324,
+      "cosine_repairs": 416,
+      "cosine_breaks": 32
+    },
+    "realized_gain_vs_direct": [
+      0.04262591363869608,
+      -0.027904394444499773,
+      0.11249098392045251
+    ]
+  }
+}
