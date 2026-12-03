@@ -500,3 +500,7 @@ Added a resumable one-job-per-launch architecture screen, matched learning facto
 ## 2026-12-03 | Codex and Luna | Y8 reconstruction and owner release
 Prepared the Y8 protocol, 327 conditional job IDs, frozen donor replay, reader and memory interventions, retention, conditional program tasks, matched scale and integration baselines.
 CPU engineering and donor development replay completed; owner training, two-T4 qualification and independent confirmation remain pending.
+
+## 2026-12-03 | Codex | Audit Y8 owner results
+Verified all 1,445 archive entries and 240 job receipts, reconstructed scaling, reader, program and utility endpoints, and probed frozen categorical edge selection across three seeds.
+Published the partial-run report with 60 scale confirmations and 63 donor-dependent pending jobs.
