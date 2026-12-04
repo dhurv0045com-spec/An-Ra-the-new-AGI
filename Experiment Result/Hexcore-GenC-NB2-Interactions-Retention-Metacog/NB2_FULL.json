@@ -1,0 +1,668 @@
+{
+  "continual_retention": {
+    "correlated_high_rank": {
+      "dsr_v2": {
+        "forgetting": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 32.0,
+        "new_acc": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "ewc": {
+        "forgetting": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "finetune_wd": {
+        "forgetting": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "lora": {
+        "forgetting": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr_16": {
+        "forgetting": {
+          "mean": 0.9757,
+          "std": 0.0159
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 16.0,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0243,
+          "std": 0.0159
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr_8": {
+        "forgetting": {
+          "mean": 0.9983,
+          "std": 0.003
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 8.0,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0017,
+          "std": 0.003
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "replay_16": {
+        "forgetting": {
+          "mean": 0.8872,
+          "std": 0.0235
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.1128,
+          "std": 0.0235
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "replay_64": {
+        "forgetting": {
+          "mean": 0.6163,
+          "std": 0.0167
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.3837,
+          "std": 0.0167
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      }
+    },
+    "moderate_overlap": {
+      "dsr_v2": {
+        "forgetting": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 14.0,
+        "new_acc": {
+          "mean": 0.0503,
+          "std": 0.0737
+        },
+        "old_after": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "ewc": {
+        "forgetting": {
+          "mean": 0.9948,
+          "std": 0.0052
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0052,
+          "std": 0.0052
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "finetune_wd": {
+        "forgetting": {
+          "mean": 0.9983,
+          "std": 0.003
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0017,
+          "std": 0.003
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "lora": {
+        "forgetting": {
+          "mean": 0.9896,
+          "std": 0.0138
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 0.9983,
+          "std": 0.003
+        },
+        "old_after": {
+          "mean": 0.0104,
+          "std": 0.0138
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr_16": {
+        "forgetting": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 14.0,
+        "new_acc": {
+          "mean": 0.9514,
+          "std": 0.0262
+        },
+        "old_after": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr_8": {
+        "forgetting": {
+          "mean": 0.0017,
+          "std": 0.003
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 8.0,
+        "new_acc": {
+          "mean": 0.9635,
+          "std": 0.026
+        },
+        "old_after": {
+          "mean": 0.9983,
+          "std": 0.003
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "replay_16": {
+        "forgetting": {
+          "mean": 0.5538,
+          "std": 0.0217
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.4462,
+          "std": 0.0217
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "replay_64": {
+        "forgetting": {
+          "mean": 0.1858,
+          "std": 0.0421
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.8142,
+          "std": 0.0421
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      }
+    },
+    "orthogonal_low_rank": {
+      "dsr_v2": {
+        "forgetting": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 18.0,
+        "new_acc": {
+          "mean": 0.0417,
+          "std": 0.0276
+        },
+        "old_after": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "ewc": {
+        "forgetting": {
+          "mean": 0.9722,
+          "std": 0.0197
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0278,
+          "std": 0.0197
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "finetune_wd": {
+        "forgetting": {
+          "mean": 0.9948,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.0052,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "lora": {
+        "forgetting": {
+          "mean": 0.9931,
+          "std": 0.012
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 0.9983,
+          "std": 0.003
+        },
+        "old_after": {
+          "mean": 0.0069,
+          "std": 0.012
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr_16": {
+        "forgetting": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 16.0,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr_8": {
+        "forgetting": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": 8.0,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "replay_16": {
+        "forgetting": {
+          "mean": 0.3524,
+          "std": 0.0262
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.6476,
+          "std": 0.0262
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      },
+      "replay_64": {
+        "forgetting": {
+          "mean": 0.1285,
+          "std": 0.0246
+        },
+        "gated_seeds": 0,
+        "mean_rank_q1": null,
+        "new_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "old_after": {
+          "mean": 0.8715,
+          "std": 0.0246
+        },
+        "parent_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "status": "COMPLETE"
+      }
+    }
+  },
+  "device": "cuda",
+  "elapsed_s": 4956.5,
+  "metacognition_stopping": {
+    "ce19_bisection": {
+      "L16": {
+        "detected": true,
+        "found_step": 2,
+        "masked_at_end": false,
+        "queries": 5,
+        "true_first_divergence": 2
+      },
+      "L32": {
+        "detected": true,
+        "found_step": 2,
+        "masked_at_end": false,
+        "queries": 6,
+        "true_first_divergence": 2
+      },
+      "L64": {
+        "detected": true,
+        "found_step": 2,
+        "masked_at_end": false,
+        "queries": 7,
+        "true_first_divergence": 2
+      },
+      "L8": {
+        "detected": true,
+        "found_step": 2,
+        "masked_at_end": false,
+        "queries": 4,
+        "true_first_divergence": 2
+      }
+    },
+    "ce19_erasure_masked": {
+      "detected": false,
+      "found_step": null,
+      "masked_at_end": true,
+      "queries": 1,
+      "true_first_divergence": 2
+    },
+    "regimes": {
+      "ce18_adversarial": {
+        "pure_internal_stopping": {
+          "mean": 0.3333,
+          "std": 0.0
+        },
+        "verifier_gain": 0.6667,
+        "verifier_stopping": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "clean": {
+        "pure_internal_stopping": {
+          "mean": 0.6667,
+          "std": 0.0
+        },
+        "verifier_gain": 0.3333,
+        "verifier_stopping": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "noisy_logits": {
+        "pure_internal_stopping": {
+          "mean": 0.9878,
+          "std": 0.0046
+        },
+        "verifier_gain": 0.0122,
+        "verifier_stopping": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "mode": "full",
+  "pair_and_triple_synergies": {
+    "arch_x_opt_eval_acc": {
+      "baseline_rope+adamw": {
+        "mean": 0.1875,
+        "std": 0.0104
+      },
+      "baseline_rope+certified_v2": {
+        "mean": 0.2188,
+        "std": 0.0312
+      },
+      "baseline_rope+muon_v2": {
+        "mean": 0.2188,
+        "std": 0.0312
+      },
+      "neon_cdce+adamw": {
+        "mean": 0.2118,
+        "std": 0.0159
+      },
+      "neon_cdce+certified_v2": {
+        "mean": 0.2361,
+        "std": 0.0394
+      },
+      "neon_cdce+muon_v2": {
+        "mean": 0.2361,
+        "std": 0.0394
+      },
+      "qios_v2+adamw": {
+        "mean": 0.2014,
+        "std": 0.012
+      },
+      "qios_v2+certified_v2": {
+        "mean": 0.2326,
+        "std": 0.0159
+      },
+      "qios_v2+muon_v2": {
+        "mean": 0.2292,
+        "std": 0.0376
+      }
+    },
+    "cdce_2x2x2_factorial": {
+      "cos0_pol0_nd0": {
+        "mean": 0.2361,
+        "std": 0.0159
+      },
+      "cos0_pol0_nd1": {
+        "mean": 0.2396,
+        "std": 0.0104
+      },
+      "cos0_pol1_nd0": {
+        "mean": 0.2361,
+        "std": 0.0159
+      },
+      "cos0_pol1_nd1": {
+        "mean": 0.2535,
+        "std": 0.0159
+      },
+      "cos1_pol0_nd0": {
+        "mean": 0.2361,
+        "std": 0.0159
+      },
+      "cos1_pol0_nd1": {
+        "mean": 0.2292,
+        "std": 0.0208
+      },
+      "cos1_pol1_nd0": {
+        "mean": 0.2361,
+        "std": 0.0159
+      },
+      "cos1_pol1_nd1": {
+        "mean": 0.2292,
+        "std": 0.0276
+      }
+    },
+    "sqfl_deltaplus_err": 9.5367431640625e-07,
+    "sqfl_raw_err": 9.5367431640625e-07
+  },
+  "schema": "neon-gen-c-nb2-v2"
+}
