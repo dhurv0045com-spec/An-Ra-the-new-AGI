@@ -553,3 +553,14 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Repinned and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) to `57a6ed2b`.
 
 2026-12-04 | Codex | Verified the owner X7 partial run, ten checkpoint hashes and 39 development panels. Published nine seed-7 learning curves, failure analysis and resume decision under Experiment Result/V8-X7.
+
+### 2026-12-04 | Codex | X7B Objective Math & Batched Action Scoring
+- Added opt-in versioned CE/action-choice/utility-choice loss API; frozen X7 objective code and IDs remain unchanged.
+- Action scoring omits EOS and batches candidate continuations into one causal-model forward.
+- Added math/coverage notes and CPU fixtures for serial parity, EOS exclusion, finite gradients and utility-direction reversal.
+- Verified `tests/test_x7b_math.py` and `tests/test_x7_objectives.py`: 15 passed; research benefit remains untested.
+
+### 2026-12-05 | Codex | X7B reconstruction and release
+- Replayed the frozen X7 specialists, audited exposure and reconstructed the five scheduling waves.
+- Added the 316-job campaign, migration, matched controls, free-lane scheduling and resumable evaluation.
+- Qualified CPU paths, generated the owner-run Kaggle notebook and preserved receipts under Experiment Result/V8-X7B.

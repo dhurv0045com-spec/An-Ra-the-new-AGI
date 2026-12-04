@@ -1,0 +1,2667 @@
+[
+ {
+  "original_job_id": "S1_fresh_S20_19",
+  "x7b_job_id": "X7B_S1_fresh_S20_19",
+  "comparison_cohort": "S1/S20/19",
+  "resource_requirement": {
+   "updates": 3072,
+   "scale": "S20",
+   "estimated_seconds": 5400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S1_repeated_S20_19",
+  "x7b_job_id": "X7B_S1_repeated_S20_19",
+  "comparison_cohort": "S1/S20/19",
+  "resource_requirement": {
+   "updates": 3072,
+   "scale": "S20",
+   "estimated_seconds": 5400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S1_fresh_S20_41",
+  "x7b_job_id": "X7B_S1_fresh_S20_41",
+  "comparison_cohort": "S1/S20/41",
+  "resource_requirement": {
+   "updates": 3072,
+   "scale": "S20",
+   "estimated_seconds": 5400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S1_repeated_S20_41",
+  "x7b_job_id": "X7B_S1_repeated_S20_41",
+  "comparison_cohort": "S1/S20/41",
+  "resource_requirement": {
+   "updates": 3072,
+   "scale": "S20",
+   "estimated_seconds": 5400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_pure-ce_S20_7",
+  "x7b_job_id": "X7B_S2_pure-ce_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_exactcf-v2_S20_7",
+  "x7b_job_id": "X7B_S2_exactcf-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_pairmargin-v2_S20_7",
+  "x7b_job_id": "X7B_S2_pairmargin-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_action-margin-v2_S20_7",
+  "x7b_job_id": "X7B_S2_action-margin-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": "X7B_S2_action-choice-x7b-v1-broad_fresh_S20_7"
+ },
+ {
+  "original_job_id": "S2_adaptive-margin-v2_S20_7",
+  "x7b_job_id": "X7B_S2_adaptive-margin-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": "X7B_S2_adaptive-choice-x7b-v1-broad_fresh_S20_7"
+ },
+ {
+  "original_job_id": "S2_ecco-v2_S20_7",
+  "x7b_job_id": "X7B_S2_ecco-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_difficulty-weighted-control_S20_7",
+  "x7b_job_id": "X7B_S2_difficulty-weighted-control_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_equivariance-v2_S20_7",
+  "x7b_job_id": "X7B_S2_equivariance-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_grammar-ce-v2_S20_7",
+  "x7b_job_id": "X7B_S2_grammar-ce-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "EXACT_RESUME_COMPATIBLE",
+  "reason": "Continue the verified historical checkpoint at update 917 with frozen code.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_step-utility-v2_S20_7",
+  "x7b_job_id": "X7B_S2_step-utility-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "VERIFIED_REUSABLE",
+  "reason": "Import the published complete checkpoint and replay its development score.",
+  "corrected_comparison": "X7B_S2_utility-choice-x7b-v1-broad_fresh_S20_7"
+ },
+ {
+  "original_job_id": "S2_verify-calib-v2_S20_7",
+  "x7b_job_id": "X7B_S2_verify-calib-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_persist-mem-v2_S20_7",
+  "x7b_job_id": "X7B_S2_persist-mem-v2_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_compositional-credit-v1_S20_7",
+  "x7b_job_id": "X7B_S2_compositional-credit-v1_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_intervention-diagnostic_S20_7",
+  "x7b_job_id": "X7B_S2_intervention-diagnostic_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_token-ce_S20_7",
+  "x7b_job_id": "X7B_S2_token-ce_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_episodes-ce_S20_7",
+  "x7b_job_id": "X7B_S2_episodes-ce_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_belief-ce_S20_7",
+  "x7b_job_id": "X7B_S2_belief-ce_S20_7",
+  "comparison_cohort": "S2/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_Base_S20_7",
+  "x7b_job_id": "X7B_S3_Base_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+_S20_7",
+  "x7b_job_id": "X7B_S3_P-Ref+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+-Sham_S20_7",
+  "x7b_job_id": "X7B_S3_P-Ref+-Sham_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+-DenseCtrl_S20_7",
+  "x7b_job_id": "X7B_S3_P-Ref+-DenseCtrl_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+_S20_7",
+  "x7b_job_id": "X7B_S3_C-READ+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Single_S20_7",
+  "x7b_job_id": "X7B_S3_C-READ+-Single_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Parallel_S20_7",
+  "x7b_job_id": "X7B_S3_C-READ+-Parallel_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Sequential_S20_7",
+  "x7b_job_id": "X7B_S3_C-READ+-Sequential_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+_S20_7",
+  "x7b_job_id": "X7B_S3_C-REL+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+-NoMessage_S20_7",
+  "x7b_job_id": "X7B_S3_C-REL+-NoMessage_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+-DenseCtrl_S20_7",
+  "x7b_job_id": "X7B_S3_C-REL+-DenseCtrl_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-DEPTH+_S20_7",
+  "x7b_job_id": "X7B_S3_C-DEPTH+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-OP+_S20_7",
+  "x7b_job_id": "X7B_S3_C-OP+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-OP+-DenseCtrl_S20_7",
+  "x7b_job_id": "X7B_S3_C-OP+-DenseCtrl_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-TRANSPORT+_S20_7",
+  "x7b_job_id": "X7B_S3_C-TRANSPORT+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-CE+_S20_7",
+  "x7b_job_id": "X7B_S3_C-CE+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-CE+-Sham_S20_7",
+  "x7b_job_id": "X7B_S3_C-CE+-Sham_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-MEM+_S20_7",
+  "x7b_job_id": "X7B_S3_C-MEM+_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_D-GRAFT+-Parent_S20_7",
+  "x7b_job_id": "X7B_S3_D-GRAFT+-Parent_S20_7",
+  "comparison_cohort": "S3/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_broad_fresh_S20_7",
+  "x7b_job_id": "X7B_S4_broad_fresh_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_primitive_blocked_S20_7",
+  "x7b_job_id": "X7B_S4_primitive_blocked_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_primitive_interleaved_S20_7",
+  "x7b_job_id": "X7B_S4_primitive_interleaved_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_first_error_practice_S20_7",
+  "x7b_job_id": "X7B_S4_first_error_practice_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_random_prefix_practice_S20_7",
+  "x7b_job_id": "X7B_S4_random_prefix_practice_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_mixed_S20_7",
+  "x7b_job_id": "X7B_S4_mixed_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_broad_repeated_S20_7",
+  "x7b_job_id": "X7B_S4_broad_repeated_S20_7",
+  "comparison_cohort": "S4/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_P-Ref+_S20_7",
+  "x7b_job_id": "X7B_S5_P-Ref+_S20_7",
+  "comparison_cohort": "S5/S20/7",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_P-Ref+_S50_7",
+  "x7b_job_id": "X7B_S5_P-Ref+_S50_7",
+  "comparison_cohort": "S5/S50/7",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-READ+_S20_7",
+  "x7b_job_id": "X7B_S5_C-READ+_S20_7",
+  "comparison_cohort": "S5/S20/7",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-READ+_S50_7",
+  "x7b_job_id": "X7B_S5_C-READ+_S50_7",
+  "comparison_cohort": "S5/S50/7",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-REL+_S20_7",
+  "x7b_job_id": "X7B_S5_C-REL+_S20_7",
+  "comparison_cohort": "S5/S20/7",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-REL+_S50_7",
+  "x7b_job_id": "X7B_S5_C-REL+_S50_7",
+  "comparison_cohort": "S5/S50/7",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-Parent_S20_7",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-Parent_S20_7",
+  "comparison_cohort": "S6/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+_S20_7",
+  "x7b_job_id": "X7B_S6_D-GRAFT+_S20_7",
+  "comparison_cohort": "S6/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-Sham_S20_7",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-Sham_S20_7",
+  "comparison_cohort": "S6/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-DenseCtrl_S20_7",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-DenseCtrl_S20_7",
+  "comparison_cohort": "S6/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_parent-replay_S20_7",
+  "x7b_job_id": "X7B_S6_parent-replay_S20_7",
+  "comparison_cohort": "S6/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_permuted-parent-replay_S20_7",
+  "x7b_job_id": "X7B_S6_permuted-parent-replay_S20_7",
+  "comparison_cohort": "S6/S20/7",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_pure-ce_S20_19",
+  "x7b_job_id": "X7B_S2_pure-ce_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_exactcf-v2_S20_19",
+  "x7b_job_id": "X7B_S2_exactcf-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_pairmargin-v2_S20_19",
+  "x7b_job_id": "X7B_S2_pairmargin-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_action-margin-v2_S20_19",
+  "x7b_job_id": "X7B_S2_action-margin-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": "X7B_S2_action-choice-x7b-v1-broad_fresh_S20_19"
+ },
+ {
+  "original_job_id": "S2_adaptive-margin-v2_S20_19",
+  "x7b_job_id": "X7B_S2_adaptive-margin-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": "X7B_S2_adaptive-choice-x7b-v1-broad_fresh_S20_19"
+ },
+ {
+  "original_job_id": "S2_ecco-v2_S20_19",
+  "x7b_job_id": "X7B_S2_ecco-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_difficulty-weighted-control_S20_19",
+  "x7b_job_id": "X7B_S2_difficulty-weighted-control_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_equivariance-v2_S20_19",
+  "x7b_job_id": "X7B_S2_equivariance-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_grammar-ce-v2_S20_19",
+  "x7b_job_id": "X7B_S2_grammar-ce-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_step-utility-v2_S20_19",
+  "x7b_job_id": "X7B_S2_step-utility-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": "X7B_S2_utility-choice-x7b-v1-broad_fresh_S20_19"
+ },
+ {
+  "original_job_id": "S2_verify-calib-v2_S20_19",
+  "x7b_job_id": "X7B_S2_verify-calib-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_persist-mem-v2_S20_19",
+  "x7b_job_id": "X7B_S2_persist-mem-v2_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_compositional-credit-v1_S20_19",
+  "x7b_job_id": "X7B_S2_compositional-credit-v1_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_intervention-diagnostic_S20_19",
+  "x7b_job_id": "X7B_S2_intervention-diagnostic_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_token-ce_S20_19",
+  "x7b_job_id": "X7B_S2_token-ce_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_episodes-ce_S20_19",
+  "x7b_job_id": "X7B_S2_episodes-ce_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_belief-ce_S20_19",
+  "x7b_job_id": "X7B_S2_belief-ce_S20_19",
+  "comparison_cohort": "S2/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_Base_S20_19",
+  "x7b_job_id": "X7B_S3_Base_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+_S20_19",
+  "x7b_job_id": "X7B_S3_P-Ref+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+-Sham_S20_19",
+  "x7b_job_id": "X7B_S3_P-Ref+-Sham_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+-DenseCtrl_S20_19",
+  "x7b_job_id": "X7B_S3_P-Ref+-DenseCtrl_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+_S20_19",
+  "x7b_job_id": "X7B_S3_C-READ+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Single_S20_19",
+  "x7b_job_id": "X7B_S3_C-READ+-Single_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Parallel_S20_19",
+  "x7b_job_id": "X7B_S3_C-READ+-Parallel_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Sequential_S20_19",
+  "x7b_job_id": "X7B_S3_C-READ+-Sequential_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+_S20_19",
+  "x7b_job_id": "X7B_S3_C-REL+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+-NoMessage_S20_19",
+  "x7b_job_id": "X7B_S3_C-REL+-NoMessage_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+-DenseCtrl_S20_19",
+  "x7b_job_id": "X7B_S3_C-REL+-DenseCtrl_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-DEPTH+_S20_19",
+  "x7b_job_id": "X7B_S3_C-DEPTH+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-OP+_S20_19",
+  "x7b_job_id": "X7B_S3_C-OP+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-OP+-DenseCtrl_S20_19",
+  "x7b_job_id": "X7B_S3_C-OP+-DenseCtrl_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-TRANSPORT+_S20_19",
+  "x7b_job_id": "X7B_S3_C-TRANSPORT+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-CE+_S20_19",
+  "x7b_job_id": "X7B_S3_C-CE+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-CE+-Sham_S20_19",
+  "x7b_job_id": "X7B_S3_C-CE+-Sham_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-MEM+_S20_19",
+  "x7b_job_id": "X7B_S3_C-MEM+_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_D-GRAFT+-Parent_S20_19",
+  "x7b_job_id": "X7B_S3_D-GRAFT+-Parent_S20_19",
+  "comparison_cohort": "S3/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_broad_fresh_S20_19",
+  "x7b_job_id": "X7B_S4_broad_fresh_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_primitive_blocked_S20_19",
+  "x7b_job_id": "X7B_S4_primitive_blocked_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_primitive_interleaved_S20_19",
+  "x7b_job_id": "X7B_S4_primitive_interleaved_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_first_error_practice_S20_19",
+  "x7b_job_id": "X7B_S4_first_error_practice_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_random_prefix_practice_S20_19",
+  "x7b_job_id": "X7B_S4_random_prefix_practice_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_mixed_S20_19",
+  "x7b_job_id": "X7B_S4_mixed_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_broad_repeated_S20_19",
+  "x7b_job_id": "X7B_S4_broad_repeated_S20_19",
+  "comparison_cohort": "S4/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_P-Ref+_S20_19",
+  "x7b_job_id": "X7B_S5_P-Ref+_S20_19",
+  "comparison_cohort": "S5/S20/19",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_P-Ref+_S50_19",
+  "x7b_job_id": "X7B_S5_P-Ref+_S50_19",
+  "comparison_cohort": "S5/S50/19",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-READ+_S20_19",
+  "x7b_job_id": "X7B_S5_C-READ+_S20_19",
+  "comparison_cohort": "S5/S20/19",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-READ+_S50_19",
+  "x7b_job_id": "X7B_S5_C-READ+_S50_19",
+  "comparison_cohort": "S5/S50/19",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-REL+_S20_19",
+  "x7b_job_id": "X7B_S5_C-REL+_S20_19",
+  "comparison_cohort": "S5/S20/19",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-REL+_S50_19",
+  "x7b_job_id": "X7B_S5_C-REL+_S50_19",
+  "comparison_cohort": "S5/S50/19",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-Parent_S20_19",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-Parent_S20_19",
+  "comparison_cohort": "S6/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+_S20_19",
+  "x7b_job_id": "X7B_S6_D-GRAFT+_S20_19",
+  "comparison_cohort": "S6/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-Sham_S20_19",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-Sham_S20_19",
+  "comparison_cohort": "S6/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-DenseCtrl_S20_19",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-DenseCtrl_S20_19",
+  "comparison_cohort": "S6/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_parent-replay_S20_19",
+  "x7b_job_id": "X7B_S6_parent-replay_S20_19",
+  "comparison_cohort": "S6/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_permuted-parent-replay_S20_19",
+  "x7b_job_id": "X7B_S6_permuted-parent-replay_S20_19",
+  "comparison_cohort": "S6/S20/19",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_pure-ce_S20_41",
+  "x7b_job_id": "X7B_S2_pure-ce_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_exactcf-v2_S20_41",
+  "x7b_job_id": "X7B_S2_exactcf-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_pairmargin-v2_S20_41",
+  "x7b_job_id": "X7B_S2_pairmargin-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_action-margin-v2_S20_41",
+  "x7b_job_id": "X7B_S2_action-margin-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": "X7B_S2_action-choice-x7b-v1-broad_fresh_S20_41"
+ },
+ {
+  "original_job_id": "S2_adaptive-margin-v2_S20_41",
+  "x7b_job_id": "X7B_S2_adaptive-margin-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": "X7B_S2_adaptive-choice-x7b-v1-broad_fresh_S20_41"
+ },
+ {
+  "original_job_id": "S2_ecco-v2_S20_41",
+  "x7b_job_id": "X7B_S2_ecco-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_difficulty-weighted-control_S20_41",
+  "x7b_job_id": "X7B_S2_difficulty-weighted-control_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_equivariance-v2_S20_41",
+  "x7b_job_id": "X7B_S2_equivariance-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_grammar-ce-v2_S20_41",
+  "x7b_job_id": "X7B_S2_grammar-ce-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_step-utility-v2_S20_41",
+  "x7b_job_id": "X7B_S2_step-utility-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": "X7B_S2_utility-choice-x7b-v1-broad_fresh_S20_41"
+ },
+ {
+  "original_job_id": "S2_verify-calib-v2_S20_41",
+  "x7b_job_id": "X7B_S2_verify-calib-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_persist-mem-v2_S20_41",
+  "x7b_job_id": "X7B_S2_persist-mem-v2_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_compositional-credit-v1_S20_41",
+  "x7b_job_id": "X7B_S2_compositional-credit-v1_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_intervention-diagnostic_S20_41",
+  "x7b_job_id": "X7B_S2_intervention-diagnostic_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_token-ce_S20_41",
+  "x7b_job_id": "X7B_S2_token-ce_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_episodes-ce_S20_41",
+  "x7b_job_id": "X7B_S2_episodes-ce_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S2_belief-ce_S20_41",
+  "x7b_job_id": "X7B_S2_belief-ce_S20_41",
+  "comparison_cohort": "S2/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_Base_S20_41",
+  "x7b_job_id": "X7B_S3_Base_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+_S20_41",
+  "x7b_job_id": "X7B_S3_P-Ref+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+-Sham_S20_41",
+  "x7b_job_id": "X7B_S3_P-Ref+-Sham_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_P-Ref+-DenseCtrl_S20_41",
+  "x7b_job_id": "X7B_S3_P-Ref+-DenseCtrl_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+_S20_41",
+  "x7b_job_id": "X7B_S3_C-READ+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Single_S20_41",
+  "x7b_job_id": "X7B_S3_C-READ+-Single_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Parallel_S20_41",
+  "x7b_job_id": "X7B_S3_C-READ+-Parallel_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-READ+-Sequential_S20_41",
+  "x7b_job_id": "X7B_S3_C-READ+-Sequential_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+_S20_41",
+  "x7b_job_id": "X7B_S3_C-REL+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+-NoMessage_S20_41",
+  "x7b_job_id": "X7B_S3_C-REL+-NoMessage_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-REL+-DenseCtrl_S20_41",
+  "x7b_job_id": "X7B_S3_C-REL+-DenseCtrl_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-DEPTH+_S20_41",
+  "x7b_job_id": "X7B_S3_C-DEPTH+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-OP+_S20_41",
+  "x7b_job_id": "X7B_S3_C-OP+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-OP+-DenseCtrl_S20_41",
+  "x7b_job_id": "X7B_S3_C-OP+-DenseCtrl_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-TRANSPORT+_S20_41",
+  "x7b_job_id": "X7B_S3_C-TRANSPORT+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-CE+_S20_41",
+  "x7b_job_id": "X7B_S3_C-CE+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-CE+-Sham_S20_41",
+  "x7b_job_id": "X7B_S3_C-CE+-Sham_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_C-MEM+_S20_41",
+  "x7b_job_id": "X7B_S3_C-MEM+_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_D-GRAFT+-Parent_S20_41",
+  "x7b_job_id": "X7B_S3_D-GRAFT+-Parent_S20_41",
+  "comparison_cohort": "S3/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_broad_fresh_S20_41",
+  "x7b_job_id": "X7B_S4_broad_fresh_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_primitive_blocked_S20_41",
+  "x7b_job_id": "X7B_S4_primitive_blocked_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_primitive_interleaved_S20_41",
+  "x7b_job_id": "X7B_S4_primitive_interleaved_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_first_error_practice_S20_41",
+  "x7b_job_id": "X7B_S4_first_error_practice_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_random_prefix_practice_S20_41",
+  "x7b_job_id": "X7B_S4_random_prefix_practice_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_mixed_S20_41",
+  "x7b_job_id": "X7B_S4_mixed_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S4_broad_repeated_S20_41",
+  "x7b_job_id": "X7B_S4_broad_repeated_S20_41",
+  "comparison_cohort": "S4/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 900
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "An eligible run must supply its own checkpoint and evaluation; no completed historical fit is available.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_P-Ref+_S20_41",
+  "x7b_job_id": "X7B_S5_P-Ref+_S20_41",
+  "comparison_cohort": "S5/S20/41",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_P-Ref+_S50_41",
+  "x7b_job_id": "X7B_S5_P-Ref+_S50_41",
+  "comparison_cohort": "S5/S50/41",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-READ+_S20_41",
+  "x7b_job_id": "X7B_S5_C-READ+_S20_41",
+  "comparison_cohort": "S5/S20/41",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-READ+_S50_41",
+  "x7b_job_id": "X7B_S5_C-READ+_S50_41",
+  "comparison_cohort": "S5/S50/41",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-REL+_S20_41",
+  "x7b_job_id": "X7B_S5_C-REL+_S20_41",
+  "comparison_cohort": "S5/S20/41",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S5_C-REL+_S50_41",
+  "x7b_job_id": "X7B_S5_C-REL+_S50_41",
+  "comparison_cohort": "S5/S50/41",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S50",
+   "estimated_seconds": 6000
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-Parent_S20_41",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-Parent_S20_41",
+  "comparison_cohort": "S6/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+_S20_41",
+  "x7b_job_id": "X7B_S6_D-GRAFT+_S20_41",
+  "comparison_cohort": "S6/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-Sham_S20_41",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-Sham_S20_41",
+  "comparison_cohort": "S6/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_D-GRAFT+-DenseCtrl_S20_41",
+  "x7b_job_id": "X7B_S6_D-GRAFT+-DenseCtrl_S20_41",
+  "comparison_cohort": "S6/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_parent-replay_S20_41",
+  "x7b_job_id": "X7B_S6_parent-replay_S20_41",
+  "comparison_cohort": "S6/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S6_permuted-parent-replay_S20_41",
+  "x7b_job_id": "X7B_S6_permuted-parent-replay_S20_41",
+  "comparison_cohort": "S6/S20/41",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1500
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_D-GRAFT+-Parent_S20_101",
+  "x7b_job_id": "X7B_S3_D-GRAFT+-Parent_S20_101",
+  "comparison_cohort": "S3/S20/101",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-Parent_S20_101",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-Parent_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+_S20_101",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-Sham_S20_101",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-Sham_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-DenseCtrl_S20_101",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-DenseCtrl_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_P-Ref+_S20_101",
+  "x7b_job_id": "X7B_S7_P-Ref+_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-READ+_S20_101",
+  "x7b_job_id": "X7B_S7_C-READ+_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-REL+_S20_101",
+  "x7b_job_id": "X7B_S7_C-REL+_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_Base_S20_101",
+  "x7b_job_id": "X7B_S7_Base_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_P-Ref+-Sham_S20_101",
+  "x7b_job_id": "X7B_S7_P-Ref+-Sham_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-READ+-Single_S20_101",
+  "x7b_job_id": "X7B_S7_C-READ+-Single_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-REL+-NoMessage_S20_101",
+  "x7b_job_id": "X7B_S7_C-REL+-NoMessage_S20_101",
+  "comparison_cohort": "S7/S20/101",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_D-GRAFT+-Parent_S20_202",
+  "x7b_job_id": "X7B_S3_D-GRAFT+-Parent_S20_202",
+  "comparison_cohort": "S3/S20/202",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-Parent_S20_202",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-Parent_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+_S20_202",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-Sham_S20_202",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-Sham_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-DenseCtrl_S20_202",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-DenseCtrl_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_P-Ref+_S20_202",
+  "x7b_job_id": "X7B_S7_P-Ref+_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-READ+_S20_202",
+  "x7b_job_id": "X7B_S7_C-READ+_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-REL+_S20_202",
+  "x7b_job_id": "X7B_S7_C-REL+_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_Base_S20_202",
+  "x7b_job_id": "X7B_S7_Base_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_P-Ref+-Sham_S20_202",
+  "x7b_job_id": "X7B_S7_P-Ref+-Sham_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-READ+-Single_S20_202",
+  "x7b_job_id": "X7B_S7_C-READ+-Single_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-REL+-NoMessage_S20_202",
+  "x7b_job_id": "X7B_S7_C-REL+-NoMessage_S20_202",
+  "comparison_cohort": "S7/S20/202",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S3_D-GRAFT+-Parent_S20_303",
+  "x7b_job_id": "X7B_S3_D-GRAFT+-Parent_S20_303",
+  "comparison_cohort": "S3/S20/303",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-Parent_S20_303",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-Parent_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+_S20_303",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-Sham_S20_303",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-Sham_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_replicate-D-GRAFT+-DenseCtrl_S20_303",
+  "x7b_job_id": "X7B_S7_replicate-D-GRAFT+-DenseCtrl_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 1024,
+   "scale": "S20",
+   "estimated_seconds": 1200
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_P-Ref+_S20_303",
+  "x7b_job_id": "X7B_S7_P-Ref+_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-READ+_S20_303",
+  "x7b_job_id": "X7B_S7_C-READ+_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-REL+_S20_303",
+  "x7b_job_id": "X7B_S7_C-REL+_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_Base_S20_303",
+  "x7b_job_id": "X7B_S7_Base_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_P-Ref+-Sham_S20_303",
+  "x7b_job_id": "X7B_S7_P-Ref+-Sham_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-READ+-Single_S20_303",
+  "x7b_job_id": "X7B_S7_C-READ+-Single_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ },
+ {
+  "original_job_id": "S7_C-REL+-NoMessage_S20_303",
+  "x7b_job_id": "X7B_S7_C-REL+-NoMessage_S20_303",
+  "comparison_cohort": "S7/S20/303",
+  "resource_requirement": {
+   "updates": 2048,
+   "scale": "S20",
+   "estimated_seconds": 2400
+  },
+  "disposition": "REQUIRES_NEW_MATCHED_COMPARISON",
+  "reason": "Test architecture or scale with a fixed CE comparator.",
+  "corrected_comparison": ""
+ }
+]

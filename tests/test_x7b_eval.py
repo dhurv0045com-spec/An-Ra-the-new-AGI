@@ -1,0 +1,25 @@
+import time
+
+import pytest
+import torch
+
+from experiments.x7.evaluation import evaluate_panel
+from experiments.x7.models import build_x7_model
+from experiments.x7b.evaluation import evaluate_resumable
+
+
+def test_resume_family_budget_parity_and_weight_rejection(tmp_path):
+    torch.set_num_threads(1)
+    model=build_x7_model("P-Ref+", "tiny", seed=7).eval()
+    args=dict(device="cpu",folder=tmp_path,step=0,spec_hash="test",batch_size=3)
+    a=evaluate_resumable(model,"dev",915,2,deadline=time.time()+300,families=["X01"],**args)
+    assert a==evaluate_panel(model,"dev",915,2,families=["X01"],batch_size=1)
+    with pytest.raises(TimeoutError):
+        evaluate_resumable(model,"dev",915,2,deadline=0,families=["X01","X02"],**args)
+    b=evaluate_resumable(model,"dev",915,2,deadline=time.time()+300,families=["X01","X02"],**args)
+    assert b==evaluate_panel(model,"dev",915,2,families=["X01","X02"],batch_size=1)
+    with torch.no_grad():
+        next(model.parameters()).flatten()[0].add_(1)
+    with pytest.raises(ValueError,match="Incompatible"):
+        evaluate_resumable(model,"dev",915,2,deadline=0,families=["X01"],**args)
+
