@@ -551,3 +551,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Set `RUN_FULL = True` by default in `tools/build_elendril_x7_notebook.py` and updated markdown instructions so Run All launches preflight and the full registered X7 campaign without manual edits.
 - Verified inside an isolated `git archive` extraction of `57a6ed2b`: `python -m pytest -q tests/test_x7_*.py` (`75 passed in 35.19s`) and `python -m experiments.x7.canary` (`successful_updates: 1`).
 - Repinned and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) to `57a6ed2b`.
+
+### 2026-12-04 | Antigravity (Neon) | Generation C Hexcore Discovery Reconstruction Program (`bf7cfd32`)
+- Created `neon/hexcore-grand-discovery` uniting `anra-hexcore` (`7b6579e0`), `Elendril` (`19331f41`), and Palantiri L7 (`576322e9`), and built `research/neon_hexcore_program/` (`O(log T)` FP32 scan, 8 geometries, `CDCE`, `HexCoreMuonV2`, `MemorylessDSR-V2`/`LowRankDSR`, `VerifierResidualStopping`, `HEX-V3` 4-view oracle benchmarks, 5 complete architectures, 6 synthesis atlases).
+- Isolated `CE-29` (static-op in-context impossibility) and `CE-30` (AdamW coordinate scaling & unprojected CSE hidden-norm nullspace leakage, cured via `enforce_nullspace_invariance_()` and `ker(Q1)` init).
+- Verified on CPU (`cuda_available=false`): `palantiri doctor`/`shield` (`5/5`), `26 passed in 8.71s`, all 4 `--mode quick` qualification suites (`nb1..nb4_quick.json`), and all 4 pinned `<1 MB` notebooks (`906,800–906,824` B) passing `verify_notebooks.py` end-to-end; S3/S9/S20 GPU runs pending owner launch.
