@@ -1,0 +1,599 @@
+{
+  "analysis_sha256": "d77ac922b1cb608ba96fadaf71c9a33cebdf867abcbd926be1cd84c11de836aa",
+  "arms": {
+    "S2_action-margin-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ANSWER": 133,
+        "ABSTAIN->QUERY": 187,
+        "ANSWER->ANSWER": 1765,
+        "ANSWER->QUERY": 2875,
+        "QUERY->ANSWER": 208,
+        "QUERY->QUERY": 208,
+        "RETRIEVE->ANSWER": 160,
+        "RETRIEVE->QUERY": 96
+      },
+      "auxiliary_magnitude": 97.78214363008738,
+      "auxiliary_rows": 8192,
+      "checkpoint_sha256": "aef21966f7d18ab435fb609a9ceb559ddefef0e3eeae2e20b5b857596e679d81",
+      "checkpoint_step": 1024,
+      "compute_seconds": 2063.163326164007,
+      "exposure": "c32faa5bdf2a9034f25db4c70490dec24c371def1217c5f233694de7cfa63379",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 0,
+        "C06_OPEN_WORLD_DEDUCTION": 0,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 0,
+        "C09_METACOGNITION_SELF_CHECK": 0,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 0,
+        "X02": 0,
+        "X03": 0,
+        "X04": 0,
+        "X05": 0,
+        "X06": 0,
+        "X07": 0,
+        "X08": 0,
+        "X09": 0,
+        "X10": 0,
+        "X11": 0,
+        "X12": 0
+      },
+      "gain_loss_vs_ce": [
+        0,
+        783
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 0,
+        "256": 0,
+        "512": 0
+      },
+      "parameters": 20267976,
+      "recipe": "belief",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 241,
+        "grammar": 5144,
+        "views": 5632
+      }
+    },
+    "S2_adaptive-margin-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ANSWER": 143,
+        "ABSTAIN->QUERY": 177,
+        "ANSWER->ANSWER": 1730,
+        "ANSWER->QUERY": 2910,
+        "QUERY->ANSWER": 182,
+        "QUERY->QUERY": 234,
+        "RETRIEVE->ANSWER": 160,
+        "RETRIEVE->QUERY": 96
+      },
+      "auxiliary_magnitude": 34.51142679899931,
+      "auxiliary_rows": 8192,
+      "checkpoint_sha256": "23859336be50a882df7b797d01cb7ab40cfa9311bbc0b8463203b74110aa5a42",
+      "checkpoint_step": 1024,
+      "compute_seconds": 2092.5013263480014,
+      "exposure": "c32faa5bdf2a9034f25db4c70490dec24c371def1217c5f233694de7cfa63379",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 0,
+        "C06_OPEN_WORLD_DEDUCTION": 0,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 0,
+        "C09_METACOGNITION_SELF_CHECK": 0,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 0,
+        "X02": 0,
+        "X03": 0,
+        "X04": 0,
+        "X05": 0,
+        "X06": 0,
+        "X07": 0,
+        "X08": 0,
+        "X09": 0,
+        "X10": 0,
+        "X11": 0,
+        "X12": 0
+      },
+      "gain_loss_vs_ce": [
+        0,
+        783
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 0,
+        "256": 0,
+        "512": 0
+      },
+      "parameters": 20267976,
+      "recipe": "belief",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 236,
+        "grammar": 3981,
+        "views": 5632
+      }
+    },
+    "S2_difficulty-weighted-control_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ABSTAIN": 229,
+        "ABSTAIN->ANSWER": 91,
+        "ANSWER->ABSTAIN": 59,
+        "ANSWER->ANSWER": 4545,
+        "ANSWER->QUERY": 36,
+        "QUERY->QUERY": 416,
+        "RETRIEVE->RETRIEVE": 256
+      },
+      "auxiliary_magnitude": 0.0,
+      "auxiliary_rows": 16384,
+      "checkpoint_sha256": "e585e47fa367d9479eea4d7823131e1b83a8dbd4569a711aadf8672531785b24",
+      "checkpoint_step": 1024,
+      "compute_seconds": 497.81299692799075,
+      "exposure": "af4ca29cbda052ccd5d9e6f585a3722a1a168837299e2f2c00e3222c9c6c958d",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 64,
+        "C06_OPEN_WORLD_DEDUCTION": 16,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 44,
+        "C09_METACOGNITION_SELF_CHECK": 16,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 64,
+        "X02": 64,
+        "X03": 64,
+        "X04": 45,
+        "X05": 53,
+        "X06": 64,
+        "X07": 43,
+        "X08": 41,
+        "X09": 53,
+        "X10": 48,
+        "X11": 53,
+        "X12": 48
+      },
+      "gain_loss_vs_ce": [
+        47,
+        50
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 780,
+        "256": 694,
+        "512": 701
+      },
+      "parameters": 20267976,
+      "recipe": "broad_fresh",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 3703,
+        "grammar": 5619,
+        "views": 5632
+      }
+    },
+    "S2_ecco-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ABSTAIN": 211,
+        "ABSTAIN->ANSWER": 109,
+        "ANSWER->ABSTAIN": 184,
+        "ANSWER->ANSWER": 4381,
+        "ANSWER->QUERY": 75,
+        "QUERY->ANSWER": 4,
+        "QUERY->QUERY": 412,
+        "RETRIEVE->RETRIEVE": 256
+      },
+      "auxiliary_magnitude": 6966.924833714962,
+      "auxiliary_rows": 5964,
+      "checkpoint_sha256": "46c91b6176b050f67683b883e43481985ec8343b4939bdc752f5b7857754d52b",
+      "checkpoint_step": 1024,
+      "compute_seconds": 516.2423959489925,
+      "exposure": "af4ca29cbda052ccd5d9e6f585a3722a1a168837299e2f2c00e3222c9c6c958d",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 55,
+        "C06_OPEN_WORLD_DEDUCTION": 12,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 19,
+        "C09_METACOGNITION_SELF_CHECK": 16,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 55,
+        "X02": 55,
+        "X03": 55,
+        "X04": 33,
+        "X05": 42,
+        "X06": 55,
+        "X07": 26,
+        "X08": 32,
+        "X09": 42,
+        "X10": 37,
+        "X11": 42,
+        "X12": 38
+      },
+      "gain_loss_vs_ce": [
+        31,
+        200
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 614,
+        "256": 686,
+        "512": 589
+      },
+      "parameters": 20267976,
+      "recipe": "broad_fresh",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 3472,
+        "grammar": 5628,
+        "views": 5632
+      }
+    },
+    "S2_equivariance-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ABSTAIN": 174,
+        "ABSTAIN->ANSWER": 146,
+        "ANSWER->ABSTAIN": 147,
+        "ANSWER->ANSWER": 4493,
+        "QUERY->ANSWER": 89,
+        "QUERY->QUERY": 327,
+        "RETRIEVE->ANSWER": 6,
+        "RETRIEVE->RETRIEVE": 250
+      },
+      "auxiliary_magnitude": 901.02458780294,
+      "auxiliary_rows": 7817,
+      "checkpoint_sha256": "3ac91294092b014f3860450fe512b80a269456966ae70e7ad10d89bec08cb7de",
+      "checkpoint_step": 1024,
+      "compute_seconds": 2136.843501143012,
+      "exposure": "af4ca29cbda052ccd5d9e6f585a3722a1a168837299e2f2c00e3222c9c6c958d",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 1,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 58,
+        "C06_OPEN_WORLD_DEDUCTION": 0,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 39,
+        "C09_METACOGNITION_SELF_CHECK": 16,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 58,
+        "X02": 58,
+        "X03": 58,
+        "X04": 34,
+        "X05": 37,
+        "X06": 58,
+        "X07": 36,
+        "X08": 37,
+        "X09": 36,
+        "X10": 26,
+        "X11": 36,
+        "X12": 26
+      },
+      "gain_loss_vs_ce": [
+        32,
+        201
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 614,
+        "256": 548,
+        "512": 548
+      },
+      "parameters": 20267976,
+      "recipe": "broad_fresh",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 3475,
+        "grammar": 5602,
+        "views": 5632
+      }
+    },
+    "S2_exactcf-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ABSTAIN": 224,
+        "ABSTAIN->ANSWER": 96,
+        "ANSWER->ABSTAIN": 59,
+        "ANSWER->ANSWER": 4536,
+        "ANSWER->QUERY": 45,
+        "QUERY->ABSTAIN": 9,
+        "QUERY->QUERY": 407,
+        "RETRIEVE->RETRIEVE": 256
+      },
+      "auxiliary_magnitude": 966.0982015952468,
+      "auxiliary_rows": 2790,
+      "checkpoint_sha256": "b695fdfe97654f83a219596d87ca0ffd4d65f5687751448216ec3e00ce20107c",
+      "checkpoint_step": 1024,
+      "compute_seconds": 1078.9883802549948,
+      "exposure": "af4ca29cbda052ccd5d9e6f585a3722a1a168837299e2f2c00e3222c9c6c958d",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 64,
+        "C06_OPEN_WORLD_DEDUCTION": 16,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 47,
+        "C09_METACOGNITION_SELF_CHECK": 16,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 64,
+        "X02": 64,
+        "X03": 64,
+        "X04": 44,
+        "X05": 50,
+        "X06": 64,
+        "X07": 41,
+        "X08": 42,
+        "X09": 50,
+        "X10": 42,
+        "X11": 50,
+        "X12": 42
+      },
+      "gain_loss_vs_ce": [
+        31,
+        54
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 760,
+        "256": 630,
+        "512": 666
+      },
+      "parameters": 20267976,
+      "recipe": "broad_fresh",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 3685,
+        "grammar": 5616,
+        "views": 5632
+      }
+    },
+    "S2_grammar-ce-v2_S20_7": {
+      "checkpoint_sha256": "a4e1577cd3558db36a642d451fcd82b60135f182cf8d541e2ccacb003be38d92",
+      "checkpoint_step": 917,
+      "family_joint": {},
+      "milestones": {
+        "0": 0,
+        "256": 532,
+        "512": 565
+      }
+    },
+    "S2_pairmargin-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ABSTAIN": 172,
+        "ABSTAIN->ANSWER": 148,
+        "ANSWER->ABSTAIN": 33,
+        "ANSWER->ANSWER": 4568,
+        "ANSWER->QUERY": 39,
+        "QUERY->ANSWER": 10,
+        "QUERY->QUERY": 406,
+        "RETRIEVE->RETRIEVE": 256
+      },
+      "auxiliary_magnitude": 462.6493621170521,
+      "auxiliary_rows": 2790,
+      "checkpoint_sha256": "229c4c008f241463f84d764856e18a29b211e53ed72bf47ebac54521b7902bec",
+      "checkpoint_step": 1024,
+      "compute_seconds": 1109.4616065119994,
+      "exposure": "af4ca29cbda052ccd5d9e6f585a3722a1a168837299e2f2c00e3222c9c6c958d",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 64,
+        "C06_OPEN_WORLD_DEDUCTION": 6,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 44,
+        "C09_METACOGNITION_SELF_CHECK": 16,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 64,
+        "X02": 64,
+        "X03": 64,
+        "X04": 48,
+        "X05": 55,
+        "X06": 64,
+        "X07": 46,
+        "X08": 48,
+        "X09": 55,
+        "X10": 45,
+        "X11": 54,
+        "X12": 45
+      },
+      "gain_loss_vs_ce": [
+        31,
+        32
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 782,
+        "256": 667,
+        "512": 534
+      },
+      "parameters": 20267976,
+      "recipe": "broad_fresh",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 3673,
+        "grammar": 5623,
+        "views": 5632
+      }
+    },
+    "S2_pure-ce_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ABSTAIN": 269,
+        "ABSTAIN->ANSWER": 51,
+        "ANSWER->ABSTAIN": 60,
+        "ANSWER->ANSWER": 4520,
+        "ANSWER->QUERY": 60,
+        "QUERY->ABSTAIN": 5,
+        "QUERY->ANSWER": 23,
+        "QUERY->QUERY": 388,
+        "RETRIEVE->RETRIEVE": 256
+      },
+      "auxiliary_magnitude": 0.0,
+      "auxiliary_rows": 0,
+      "checkpoint_sha256": "669566581b3d07eccc2a2ce1fb1151fa072880de8202a41a894bc6173f62f11a",
+      "checkpoint_step": 1024,
+      "compute_seconds": 480.56879199099956,
+      "exposure": "af4ca29cbda052ccd5d9e6f585a3722a1a168837299e2f2c00e3222c9c6c958d",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 64,
+        "C06_OPEN_WORLD_DEDUCTION": 18,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 48,
+        "C09_METACOGNITION_SELF_CHECK": 16,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 64,
+        "X02": 64,
+        "X03": 64,
+        "X04": 48,
+        "X05": 54,
+        "X06": 64,
+        "X07": 48,
+        "X08": 48,
+        "X09": 54,
+        "X10": 37,
+        "X11": 54,
+        "X12": 38
+      },
+      "gain_loss_vs_ce": [
+        0,
+        0
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 783,
+        "256": 655,
+        "512": 687
+      },
+      "parameters": 20267976,
+      "recipe": "broad_fresh",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 3721,
+        "grammar": 5631,
+        "views": 5632
+      }
+    },
+    "S2_step-utility-v2_S20_7": {
+      "action_confusion": {
+        "ABSTAIN->ANSWER": 149,
+        "ABSTAIN->QUERY": 171,
+        "ANSWER->ANSWER": 2091,
+        "ANSWER->QUERY": 2549,
+        "QUERY->ANSWER": 283,
+        "QUERY->QUERY": 133,
+        "RETRIEVE->ANSWER": 160,
+        "RETRIEVE->QUERY": 96
+      },
+      "auxiliary_magnitude": 4499.49572122097,
+      "auxiliary_rows": 16384,
+      "checkpoint_sha256": "86e3a4a2649ccffaafbf8f42b0dcdb4f2138222923cc9c6967812a04e76915ec",
+      "checkpoint_step": 1024,
+      "compute_seconds": 3020.3246209419995,
+      "exposure": "c32faa5bdf2a9034f25db4c70490dec24c371def1217c5f233694de7cfa63379",
+      "family_joint": {
+        "C01_NOVEL_OP_INDUCTION": 0,
+        "C02_FST_RULE_COMPOSITION": 0,
+        "C03_GRID_TRANSFORM_ARC": 0,
+        "C04_COMPOSITIONAL_SCAN": 0,
+        "C05_RELATIONAL_GRAPH_CF": 0,
+        "C06_OPEN_WORLD_DEDUCTION": 0,
+        "C07_HIERARCHICAL_LISTOPS": 0,
+        "C08_ADAPTIVE_MEMORY_REVISION": 0,
+        "C09_METACOGNITION_SELF_CHECK": 0,
+        "C10_LANGUAGE_MATH_TRANSFER": 0,
+        "X01": 0,
+        "X02": 0,
+        "X03": 0,
+        "X04": 0,
+        "X05": 0,
+        "X06": 0,
+        "X07": 0,
+        "X08": 0,
+        "X09": 0,
+        "X10": 0,
+        "X11": 0,
+        "X12": 0
+      },
+      "gain_loss_vs_ce": [
+        0,
+        783
+      ],
+      "milestones": {
+        "0": 0,
+        "1024": 0,
+        "256": 0,
+        "512": 0
+      },
+      "parameters": 20267976,
+      "recipe": "belief",
+      "successful": 1024,
+      "view_counts": {
+        "exact": 133,
+        "grammar": 2949,
+        "views": 5632
+      }
+    }
+  },
+  "baseline_error_partition": {
+    "exact": 3721,
+    "invalid_grammar": 1,
+    "wrong_action_with_valid_grammar": 198,
+    "wrong_payload_with_correct_action": 1712
+  },
+  "checkpoint_files_verified": 10,
+  "comparisons": {
+    "INCOMPLETE_COHORT": 27
+  },
+  "complete": 9,
+  "completed_update_compute_hours": 3.60997415173111,
+  "manifest_files_verified": 75,
+  "outer_sha256": "860c10ed1a1593163fc4a6deb0f423263c794514b680f1d5a9ac8ba99e2f42dd",
+  "parents_per_family": 64,
+  "parents_per_panel": 1408,
+  "pending": 196,
+  "profile": {
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "next_update_equal": [
+      true,
+      true
+    ],
+    "status": "PASS",
+    "torch_version": "2.11.0+cu130"
+  },
+  "queue_counts": {
+    "BLOCKED_MISSING_X6_LEAF": 4,
+    "COMPLETE": 9,
+    "DEFERRED_TIME": 1,
+    "ELIGIBLE": 62,
+    "WAIT_PARENT": 30,
+    "WAIT_S2_COMPLETE": 99
+  },
+  "registered": 205,
+  "source": {
+    "protocol": "e7683ef4731726aa7e5282121bae180bfb0500a00c79c3e0d9e793f5f6796901",
+    "source": "57a6ed2b49b6de72478b2121c57037e315d3f188"
+  },
+  "status": "PARTIAL",
+  "view_outputs_rescored": 219648
+}

@@ -551,3 +551,5 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Set `RUN_FULL = True` by default in `tools/build_elendril_x7_notebook.py` and updated markdown instructions so Run All launches preflight and the full registered X7 campaign without manual edits.
 - Verified inside an isolated `git archive` extraction of `57a6ed2b`: `python -m pytest -q tests/test_x7_*.py` (`75 passed in 35.19s`) and `python -m experiments.x7.canary` (`successful_updates: 1`).
 - Repinned and `--check` verified `notebooks/ELENDRIL_V8_X7_KAGGLE_T4X2.ipynb` (`match=true`) to `57a6ed2b`.
+
+2026-12-04 | Codex | Verified the owner X7 partial run, ten checkpoint hashes and 39 development panels. Published nine seed-7 learning curves, failure analysis and resume decision under Experiment Result/V8-X7.
