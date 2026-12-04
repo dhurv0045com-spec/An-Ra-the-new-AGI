@@ -1,0 +1,349 @@
+{
+  "device": "cpu",
+  "elapsed_s": 24.88,
+  "mode": "quick",
+  "preflight_shields_passed": true,
+  "runs": [
+    {
+      "architecture": "baseline_rope",
+      "causal_interventions": {
+        "disable_attention": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.0034719575196504593,
+          "max_logit_delta": 0.2287604808807373,
+          "total": 32
+        }
+      },
+      "diagnostic_branch": {
+        "attention_flip_rate": 0.0,
+        "reason": "joint_4view < 0.15",
+        "top_pred_concentration": 1.0,
+        "transport_flip_rate": null,
+        "triggered": true
+      },
+      "elapsed_s": 0.56,
+      "first_ce_loss": 5.5299,
+      "last_ce_loss": 2.5638,
+      "optimizer": "adamw",
+      "param_receipt": {
+        "aux_buffer_kb": 0.0,
+        "estimated_adamw_state_mb": 2.903,
+        "param_mb": 0.968,
+        "total_params": 253700,
+        "trainable_params": 253700
+      },
+      "process_funnel": {
+        "families": 8,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.1875,
+        "stage3_world_responsive_rate": 0.0,
+        "stage4_renderer_invariant_rate": 1.0,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "scale": "micro",
+      "seed": 7,
+      "steps": 10
+    },
+    {
+      "architecture": "pointer_rope",
+      "causal_interventions": {
+        "disable_attention": {
+          "acc_delta": -0.03125,
+          "flip_count": 7,
+          "flip_rate": 0.21875,
+          "kl_div": 0.19569729268550873,
+          "max_logit_delta": 4.144281387329102,
+          "total": 32
+        },
+        "disable_pointer": {
+          "acc_delta": -0.125,
+          "flip_count": 32,
+          "flip_rate": 1.0,
+          "kl_div": 1.9415466785430908,
+          "max_logit_delta": 3.2241499423980713,
+          "total": 32
+        }
+      },
+      "diagnostic_branch": {
+        "attention_flip_rate": 0.21875,
+        "reason": "joint_4view < 0.15",
+        "top_pred_concentration": 0.59375,
+        "transport_flip_rate": null,
+        "triggered": true
+      },
+      "elapsed_s": 0.56,
+      "first_ce_loss": 3.3614,
+      "last_ce_loss": 1.6492,
+      "optimizer": "adamw",
+      "param_receipt": {
+        "aux_buffer_kb": 0.0,
+        "estimated_adamw_state_mb": 3.01,
+        "param_mb": 1.003,
+        "total_params": 263013,
+        "trainable_params": 263013
+      },
+      "process_funnel": {
+        "families": 8,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.15625,
+        "stage3_world_responsive_rate": 0.375,
+        "stage4_renderer_invariant_rate": 0.625,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "scale": "micro",
+      "seed": 7,
+      "steps": 10
+    },
+    {
+      "architecture": "qios_v2",
+      "causal_interventions": {
+        "disable_attention": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.08454156666994095,
+          "max_logit_delta": 0.8054898381233215,
+          "total": 32
+        },
+        "disable_state_transport": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 1.4020556591276545e-06,
+          "max_logit_delta": 0.0027655363082885742,
+          "total": 32
+        },
+        "invert_router": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.4208531975746155,
+          "max_logit_delta": 1.7290387153625488,
+          "total": 32
+        }
+      },
+      "diagnostic_branch": {
+        "attention_flip_rate": 0.0,
+        "reason": "joint_4view < 0.15",
+        "top_pred_concentration": 1.0,
+        "transport_flip_rate": 0.0,
+        "triggered": true
+      },
+      "elapsed_s": 1.19,
+      "first_ce_loss": 5.5226,
+      "last_ce_loss": 3.0605,
+      "optimizer": "muon_v2",
+      "param_receipt": {
+        "aux_buffer_kb": 0.0,
+        "estimated_adamw_state_mb": 3.091,
+        "param_mb": 1.03,
+        "total_params": 270125,
+        "trainable_params": 270125
+      },
+      "process_funnel": {
+        "families": 8,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.1875,
+        "stage3_world_responsive_rate": 0.0,
+        "stage4_renderer_invariant_rate": 1.0,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "scale": "micro",
+      "seed": 7,
+      "steps": 10
+    },
+    {
+      "architecture": "neon_cdce",
+      "causal_interventions": {
+        "disable_attention": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.06740602105855942,
+          "max_logit_delta": 0.8114253282546997,
+          "total": 32
+        },
+        "disable_discrete_fiber": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 2.5673198251752183e-05,
+          "max_logit_delta": 0.014440178871154785,
+          "total": 32
+        },
+        "disable_polar_fiber": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 7.437841986757121e-07,
+          "max_logit_delta": 0.002900242805480957,
+          "total": 32
+        },
+        "disable_state_transport": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 3.4344717278145254e-05,
+          "max_logit_delta": 0.01640629768371582,
+          "total": 32
+        },
+        "invert_router": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.27996838092803955,
+          "max_logit_delta": 1.7428863048553467,
+          "total": 32
+        }
+      },
+      "diagnostic_branch": {
+        "attention_flip_rate": 0.0,
+        "reason": "joint_4view < 0.15",
+        "top_pred_concentration": 1.0,
+        "transport_flip_rate": 0.0,
+        "triggered": true
+      },
+      "elapsed_s": 1.52,
+      "first_ce_loss": 5.5691,
+      "last_ce_loss": 3.1902,
+      "optimizer": "muon_v2",
+      "param_receipt": {
+        "aux_buffer_kb": 0.0,
+        "estimated_adamw_state_mb": 3.727,
+        "param_mb": 1.242,
+        "total_params": 325678,
+        "trainable_params": 325678
+      },
+      "process_funnel": {
+        "families": 8,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.1875,
+        "stage3_world_responsive_rate": 0.0,
+        "stage4_renderer_invariant_rate": 1.0,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "scale": "micro",
+      "seed": 7,
+      "steps": 10
+    },
+    {
+      "architecture": "hitchhiker_hexcore",
+      "causal_interventions": {
+        "disable_discrete_fiber": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.000337963952915743,
+          "max_logit_delta": 0.12274070084095001,
+          "total": 32
+        },
+        "disable_polar_fiber": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.0,
+          "max_logit_delta": 0.0,
+          "total": 32
+        },
+        "disable_state_transport": {
+          "acc_delta": 0.0,
+          "flip_count": 0,
+          "flip_rate": 0.0,
+          "kl_div": 0.000337963952915743,
+          "max_logit_delta": 0.12274070084095001,
+          "total": 32
+        }
+      },
+      "diagnostic_branch": {
+        "attention_flip_rate": null,
+        "reason": "joint_4view < 0.15",
+        "top_pred_concentration": 1.0,
+        "transport_flip_rate": 0.0,
+        "triggered": true
+      },
+      "elapsed_s": 2.88,
+      "first_ce_loss": 5.5523,
+      "last_ce_loss": 5.3782,
+      "optimizer": "adamw",
+      "param_receipt": {
+        "aux_buffer_kb": 0.0,
+        "estimated_adamw_state_mb": 2.789,
+        "param_mb": 0.93,
+        "total_params": 243726,
+        "trainable_params": 243726
+      },
+      "process_funnel": {
+        "families": 8,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.0625,
+        "stage3_world_responsive_rate": 0.0,
+        "stage4_renderer_invariant_rate": 1.0,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "scale": "micro",
+      "seed": 7,
+      "steps": 10
+    }
+  ],
+  "scale_receipts": {
+    "S20": {
+      "aux_buffer_kb": 0.0,
+      "estimated_adamw_state_mb": 230.385,
+      "param_mb": 76.795,
+      "total_params": 20131310,
+      "trainable_params": 20131310
+    },
+    "S3": {
+      "aux_buffer_kb": 0.0,
+      "estimated_adamw_state_mb": 40.286,
+      "param_mb": 13.429,
+      "total_params": 3520262,
+      "trainable_params": 3520262
+    },
+    "S9": {
+      "aux_buffer_kb": 0.0,
+      "estimated_adamw_state_mb": 129.329,
+      "param_mb": 43.11,
+      "total_params": 11300958,
+      "trainable_params": 11300958
+    },
+    "micro": {
+      "aux_buffer_kb": 0.0,
+      "estimated_adamw_state_mb": 3.727,
+      "param_mb": 1.242,
+      "total_params": 325678,
+      "trainable_params": 325678
+    }
+  },
+  "schema": "neon-gen-c-nb3-v1",
+  "y8_cosine_vs_dot_probe": {
+    "micro_cosine": {
+      "funnel": {
+        "families": 4,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.125,
+        "stage3_world_responsive_rate": 0.0,
+        "stage4_renderer_invariant_rate": 1.0,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "params": 243726,
+      "scale": "micro",
+      "use_cosine": true
+    },
+    "micro_dot": {
+      "funnel": {
+        "families": 4,
+        "stage1_valid_state_rate": 1.0,
+        "stage2_view_accuracy": 0.125,
+        "stage3_world_responsive_rate": 0.0,
+        "stage4_renderer_invariant_rate": 1.0,
+        "stage5_4view_joint_accuracy": 0.0
+      },
+      "params": 243726,
+      "scale": "micro",
+      "use_cosine": false
+    }
+  }
+}

@@ -1,0 +1,96 @@
+"""Core Generation C mathematical, geometric, compiler, optimizer, DSR, and metacognitive modules."""
+from __future__ import annotations
+
+from .parallel_scan import (
+    associative_affine_scan,
+    multiplicative_reset_scan,
+    sequential_affine_scan,
+)
+from .geometries import (
+    ALL_GEOMETRIES,
+    ContractiveOperatorBank,
+    certified_spectral_clip_,
+    exact_spectral_norm,
+    holder_spectral_upper_bound,
+    project_col_delta_plus,
+    project_col_l1_ball,
+    project_col_simplex,
+    sinkhorn_birkhoff_routing,
+    verify_geometry_invariants,
+)
+from .contextual_compiler import (
+    CDCEByteAdapter,
+    ContextualDualConeExecutor,
+    CosineNormalizedRuleExtractor,
+    NonDilutedCognitiveRouter,
+)
+from .learning_algorithms import (
+    HexCoreMuonV2,
+    KoopmanLiftedSQFL,
+    build_hexcore_optimizer,
+    endomorphic_closure_loss,
+    perron_gauge_canonicalize,
+    repaired_continuous_sgrba,
+    sqfl_quotient_deconvolve,
+    symmetry_twin_voi_agent,
+)
+from .memory_dsr import (
+    EWCHelper,
+    LoRAAdapterHead,
+    LowRankSubspaceDSR,
+    MemorylessDSRLayerV2,
+    ReplayBuffer,
+)
+from .metacognition import (
+    ACTION_ANSWER,
+    ACTION_ABSTAIN,
+    ACTION_CONTINUE,
+    ACTION_NAMES,
+    ACTION_QUERY,
+    PartialStructuralVerifier,
+    PureInternalStoppingController,
+    VerifierResidualStoppingController,
+    counterfactual_bisection_localize,
+)
+
+__all__ = [
+    "associative_affine_scan",
+    "multiplicative_reset_scan",
+    "sequential_affine_scan",
+    "ALL_GEOMETRIES",
+    "ContractiveOperatorBank",
+    "certified_spectral_clip_",
+    "exact_spectral_norm",
+    "holder_spectral_upper_bound",
+    "project_col_delta_plus",
+    "project_col_l1_ball",
+    "project_col_simplex",
+    "sinkhorn_birkhoff_routing",
+    "verify_geometry_invariants",
+    "CDCEByteAdapter",
+    "ContextualDualConeExecutor",
+    "CosineNormalizedRuleExtractor",
+    "NonDilutedCognitiveRouter",
+    "HexCoreMuonV2",
+    "KoopmanLiftedSQFL",
+    "build_hexcore_optimizer",
+    "endomorphic_closure_loss",
+    "perron_gauge_canonicalize",
+    "repaired_continuous_sgrba",
+    "sqfl_quotient_deconvolve",
+    "symmetry_twin_voi_agent",
+    "EWCHelper",
+    "LoRAAdapterHead",
+    "LowRankSubspaceDSR",
+    "MemorylessDSRLayerV2",
+    "ReplayBuffer",
+    "ACTION_ANSWER",
+    "ACTION_ABSTAIN",
+    "ACTION_CONTINUE",
+    "ACTION_NAMES",
+    "ACTION_QUERY",
+    "PartialStructuralVerifier",
+    "PureInternalStoppingController",
+    "VerifierResidualStoppingController",
+    "counterfactual_bisection_localize",
+]

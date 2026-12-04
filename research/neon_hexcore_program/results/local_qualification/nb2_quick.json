@@ -1,0 +1,139 @@
+{
+  "continual_retention": {
+    "correlated_high_rank": {
+      "dsr_v2": {
+        "forgetting": 0.0,
+        "new_acc": 0.0,
+        "old_after": 1.0,
+        "parent_acc": 1.0,
+        "rank_q1": 32,
+        "status": "COMPLETE"
+      },
+      "ewc": {
+        "forgetting": 1.0,
+        "new_acc": 1.0,
+        "old_after": 0.0,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      },
+      "finetune_wd": {
+        "forgetting": 1.0,
+        "new_acc": 1.0,
+        "old_after": 0.0,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      },
+      "lora": {
+        "forgetting": 1.0,
+        "new_acc": 0.9792,
+        "old_after": 0.0,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr": {
+        "forgetting": 0.849,
+        "new_acc": 0.8646,
+        "old_after": 0.151,
+        "parent_acc": 1.0,
+        "rank_q1": 16,
+        "status": "COMPLETE"
+      },
+      "replay": {
+        "forgetting": 0.4948,
+        "new_acc": 0.9375,
+        "old_after": 0.5052,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      }
+    },
+    "orthogonal_low_rank": {
+      "dsr_v2": {
+        "forgetting": 0.0,
+        "new_acc": 1.0,
+        "old_after": 1.0,
+        "parent_acc": 1.0,
+        "rank_q1": 6,
+        "status": "COMPLETE"
+      },
+      "ewc": {
+        "forgetting": 0.9948,
+        "new_acc": 1.0,
+        "old_after": 0.0052,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      },
+      "finetune_wd": {
+        "forgetting": 0.9948,
+        "new_acc": 1.0,
+        "old_after": 0.0052,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      },
+      "lora": {
+        "forgetting": 0.5312,
+        "new_acc": 0.9844,
+        "old_after": 0.4688,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      },
+      "low_rank_dsr": {
+        "forgetting": 0.0,
+        "new_acc": 0.9948,
+        "old_after": 1.0,
+        "parent_acc": 1.0,
+        "rank_q1": 6,
+        "status": "COMPLETE"
+      },
+      "replay": {
+        "forgetting": 0.0521,
+        "new_acc": 1.0,
+        "old_after": 0.9479,
+        "parent_acc": 1.0,
+        "rank_q1": null,
+        "status": "COMPLETE"
+      }
+    }
+  },
+  "device": "cpu",
+  "elapsed_s": 10.27,
+  "metacognition_stopping": {
+    "ce19_bisection_detected": {
+      "detected": true,
+      "found_step": 2,
+      "masked_at_end": false,
+      "queries": 4,
+      "true_first_divergence": 2
+    },
+    "ce19_bisection_erasure_masked": {
+      "detected": false,
+      "found_step": null,
+      "masked_at_end": true,
+      "queries": 1,
+      "true_first_divergence": 2
+    },
+    "pure_internal_stopping_test_acc": 0.6667,
+    "verifier_gain": 0.3333,
+    "verifier_stopping_test_acc": 1.0
+  },
+  "mode": "quick",
+  "pair_and_triple_synergies": {
+    "arch_x_opt_eval_acc": {
+      "baseline_rope+adamw": 0.25,
+      "baseline_rope+muon_v2": 0.25,
+      "neon_cdce+adamw": 0.25,
+      "neon_cdce+muon_v2": 0.25,
+      "qios_v2+adamw": 0.0,
+      "qios_v2+muon_v2": 0.125
+    },
+    "sqfl_deltaplus_err": 9.5367431640625e-07,
+    "sqfl_raw_err": 9.5367431640625e-07
+  },
+  "schema": "neon-gen-c-nb2-v1"
+}
