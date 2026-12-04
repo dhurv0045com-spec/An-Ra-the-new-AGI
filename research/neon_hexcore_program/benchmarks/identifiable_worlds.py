@@ -124,12 +124,20 @@ def _build_transition_table(family: str, rng: random.Random, num_states: int = 8
             for s, ns in zip(states, targets):
                 table[(s, op)] = ns
     elif family == "dyck_stack":
-        # Bounded counter / bounded stack height transitions (push/pop/noop/flip)
-        for idx, op in enumerate(ops):
-            delta = (1 if idx % 3 == 0 else (-1 if idx % 3 == 1 else 0))
+        # Bounded counter / bounded stack height transitions randomized per world RNG
+        ops_shuffled = list(ops)
+        rng.shuffle(ops_shuffled)
+        shift2 = rng.choice((2, 3))
+        xor_mask = rng.choice((1, 2, 3))
+        delta_choices = [1, -1, 0, shift2]
+        rng.shuffle(delta_choices)
+        for op, delta in zip(ops_shuffled, delta_choices):
+            wrap_mode = rng.random() < 0.35
             for s_idx, s in enumerate(states):
                 if delta == 0:
-                    ns_idx = (s_idx ^ 1) % num_states
+                    ns_idx = (s_idx ^ xor_mask) % num_states
+                elif wrap_mode:
+                    ns_idx = (s_idx + delta) % num_states
                 else:
                     ns_idx = max(0, min(num_states - 1, s_idx + delta))
                 table[(s, op)] = states[ns_idx]
@@ -162,6 +170,20 @@ def _render_case(
         rng_r = random.Random(rng.randrange(1 << 30))
         rng_r.shuffle(items)
 
+    # Compute exact intermediate trajectory
+    traj = [start]
+    cur = start
+    for op in op_seq:
+        cur = table[(cur, op)]
+        traj.append(cur)
+
+    # Ensure last clause destination never equals final answer (kills last-row copy shortcuts at 0%!)
+    if len(items) > 1 and items[-1][1] == cur:
+        for swap_i, (_, d_cand) in enumerate(items[:-1]):
+            if d_cand != cur:
+                items[swap_i], items[-1] = items[-1], items[swap_i]
+                break
+
     tokens: List[int] = [BOS_TOK]
     for (src, op), dst in items:
         tokens.extend([src, op, dst, rsep])
@@ -169,13 +191,6 @@ def _render_case(
     tokens.append(start)
     tokens.extend(op_seq)
     tokens.append(QUERY_TOK)
-
-    # Compute exact intermediate trajectory
-    traj = [start]
-    cur = start
-    for op in op_seq:
-        cur = table[(cur, op)]
-        traj.append(cur)
     oracle = public_oracle_solve(tokens)
     assert oracle["identifiable"] and oracle["target"] == cur, "Generated execution case failed public-oracle verification!"
 
@@ -257,24 +272,64 @@ def sample_execution_dataset(
     num_ops: int = 4,
     start_world_id: int = 0,
 ) -> List[Dict[str, Any]]:
-    """Build crossed (family x depth) 4-view families preventing depth-condition aliasing."""
+    """Build crossed (family x depth) 4-view families preventing depth-condition aliasing & collisions."""
     families_out: List[Dict[str, Any]] = []
+    seen_sigs: set[str] = set()
     wid = start_world_id
     for depth in depths:
         for fam in families:
-            for _ in range(worlds_per_cell):
-                families_out.append(
-                    build_incontext_4view_family(
-                        fam,
-                        split=split,
-                        world_id=wid,
-                        depth=depth,
-                        num_states=num_states,
-                        num_ops=num_ops,
-                    )
+            collected = 0
+            while collected < worlds_per_cell:
+                candidate = build_incontext_4view_family(
+                    fam,
+                    split=split,
+                    world_id=wid,
+                    depth=depth,
+                    num_states=num_states,
+                    num_ops=num_ops,
                 )
                 wid += 1
+                sig_pair = (candidate["views"][0]["canonical_sig"], candidate["views"][2]["canonical_sig"])
+                key_str = f"{sig_pair[0]}|{sig_pair[1]}"
+                if key_str in seen_sigs:
+                    continue
+                seen_sigs.add(key_str)
+                families_out.append(candidate)
+                collected += 1
     return families_out
+
+
+SPLIT_WORLD_RANGES = {
+    "train": (0, 5_000_000),
+    "dev": (5_000_000, 7_000_000),
+    "confirm": (7_000_000, 9_000_000),
+}
+
+
+def stream_execution_batch(
+    split: str,
+    batch_size: int,
+    families: Sequence[str] = ALL_EXECUTION_FAMILIES,
+    depths: Sequence[int] = (1, 2, 3),
+    rng: Optional[random.Random] = None,
+    num_states: int = 8,
+    num_ops: int = 4,
+    device: Optional[torch.device] = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Stream fresh procedural 4-view execution episodes from split-disjoint world ID ranges."""
+    lo, hi = SPLIT_WORLD_RANGES[split]
+    local_rng = rng or random.Random()
+    rows: List[Dict[str, Any]] = []
+    while len(rows) < batch_size:
+        fam_name = local_rng.choice(families)
+        depth = local_rng.choice(depths)
+        wid = local_rng.randrange(lo, hi)
+        fam = build_incontext_4view_family(fam_name, split=split, world_id=wid, depth=depth, num_states=num_states, num_ops=num_ops)
+        for v in fam["views"]:
+            rows.append(v)
+            if len(rows) >= batch_size:
+                break
+    return collate_execution_batch(rows[:batch_size], device or torch.device("cpu"))
 
 
 def collate_execution_batch(
@@ -516,6 +571,22 @@ def build_continual_retention_tasks(
             w_true = torch.randn(sub_dim, classes_per_task, generator=gen)
             y = (z @ w_true).argmax(dim=-1) + t * classes_per_task
             x = z @ block.t()
+            tasks.append({"task_id": t, "x": x, "y": y, "num_classes": num_tasks * classes_per_task})
+    elif regime == "moderate_overlap":
+        # Partial low-rank subspace sharing controlled 25% directional overlap across tasks
+        basis, _ = torch.linalg.qr(torch.randn(in_dim, in_dim, generator=gen))
+        sub_dim = max(4, min(6, in_dim // max(2, num_tasks)))
+        shared_dim = max(1, sub_dim // 3)
+        shared_block = basis[:, :shared_dim]
+        rem_dim = sub_dim - shared_dim
+        for t in range(num_tasks):
+            priv_start = shared_dim + t * rem_dim
+            priv_block = basis[:, priv_start : priv_start + rem_dim]
+            comb = torch.cat([shared_block, priv_block], dim=1)
+            z = torch.randn(n_samples, comb.shape[1], generator=gen)
+            w_true = torch.randn(comb.shape[1], classes_per_task, generator=gen)
+            y = (z @ w_true).argmax(dim=-1) + t * classes_per_task
+            x = z @ comb.t()
             tasks.append({"task_id": t, "x": x, "y": y, "num_classes": num_tasks * classes_per_task})
     elif regime == "correlated_high_rank":
         # Shared high-rank background subspace + task-specific directional signal

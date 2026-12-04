@@ -6,17 +6,29 @@ from research.neon_hexcore_program.benchmarks.identifiable_worlds import (
     build_epistemic_voi_episode,
     build_incontext_4view_family,
     public_oracle_solve,
+    stream_execution_batch,
 )
 
 
 def test_full_hexv3_benchmark_integrity_passes() -> None:
-    res = audit_benchmark_integrity(worlds_per_cell=2)
+    res = audit_benchmark_integrity(worlds_per_cell=8)
     assert res["passed"], f"Benchmark audit failed: {res}"
     assert res["truth_leaks"] == 0
     assert res["oracle_exact"] == res["total_views"]
     assert res["constant_4view_joint"] == 0
     assert res["last_row_4view_joint"] == 0
     assert res["split_overlaps"] == {"train_dev": 0, "train_confirm": 0, "dev_confirm": 0}
+
+
+def test_stream_execution_batch_returns_valid_padded_tensors() -> None:
+    import random
+    import torch
+
+    xb, yb, lb = stream_execution_batch("train", batch_size=12, depths=(1, 2, 3), rng=random.Random(7), device=torch.device("cpu"))
+    assert xb.shape[0] == 12
+    assert yb.shape == (12,)
+    assert lb.shape == (12,)
+    assert int(yb.min().item()) >= 65 and int(yb.max().item()) < 81
 
 
 def test_world_edit_forces_distinct_answers_across_all_families() -> None:

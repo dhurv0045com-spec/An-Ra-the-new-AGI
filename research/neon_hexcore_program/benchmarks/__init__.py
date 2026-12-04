@@ -15,6 +15,7 @@ from .identifiable_worlds import (
     detect_diagonal_schedule,
     public_oracle_solve,
     sample_execution_dataset,
+    stream_execution_batch,
 )
 
 __all__ = [
@@ -31,4 +32,5 @@ __all__ = [
     "detect_diagonal_schedule",
     "public_oracle_solve",
     "sample_execution_dataset",
+    "stream_execution_batch",
 ]
