@@ -1,0 +1,22 @@
+[
+  {
+    "archive": "HEXCORE_CAMPAIGN_FULL.zip",
+    "archive_sha256": "906ff7fe39132495a3b5c7da42233807f292e2278371e4ec34f00fd6358f8f66",
+    "bytes": 6255009195,
+    "entries": 462,
+    "files": 462,
+    "extracted_bytes": 7369142955,
+    "manifest_verified": 461,
+    "sums_verified": 460
+  },
+  {
+    "archive": "hexcore_results.zip",
+    "archive_sha256": "32bdd24677faa68c4f789d3565e2a79d7cda2ac7295ee823d4576d38817f21fe",
+    "bytes": 2916582142,
+    "entries": 599,
+    "files": 522,
+    "extracted_bytes": 4050696098,
+    "source_objects_verified": 255,
+    "source_commit": "755320b6013a61286f1b42240a4b30064131da90"
+  }
+]

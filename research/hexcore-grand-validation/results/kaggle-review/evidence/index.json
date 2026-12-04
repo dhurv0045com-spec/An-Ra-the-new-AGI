@@ -1,0 +1,110 @@
+[
+  {
+    "pack": "campaign_B.tar.xz",
+    "files": 72,
+    "bytes": 147128,
+    "sha256": "782841bbb554cc8b0a35a412292776c43ebfc11af8760b8eb3ecbe16c3f6f20c"
+  },
+  {
+    "pack": "campaign_D.tar.xz",
+    "files": 16,
+    "bytes": 8044,
+    "sha256": "4ae6e2a8ddfdbb92d3b9602801d07df917a1103bbbb7bf89b2682aef66f7e91c"
+  },
+  {
+    "pack": "campaign_E.tar.xz",
+    "files": 64,
+    "bytes": 50548,
+    "sha256": "789d8bc4e04c414d181eca7668ac5b86375392b7cf5b240fa5b71d2ccf0ea7d4"
+  },
+  {
+    "pack": "campaign_F.tar.xz",
+    "files": 40,
+    "bytes": 276568,
+    "sha256": "bb4b888285d19544e5c612ab2b2e4b2cc145537b1ec8efe0edf585e989f65c01"
+  },
+  {
+    "pack": "campaign_G.tar.xz",
+    "files": 42,
+    "bytes": 304060,
+    "sha256": "810e2811ab49e53bb5bcc3d1cb7dee4f35aa06b0d837e9ec691ec84dde19073d"
+  },
+  {
+    "pack": "campaign_O.tar.xz",
+    "files": 18,
+    "bytes": 105648,
+    "sha256": "eff6dc3780563b1da0000df89b6a01a27c9a514e67702bf078b7ac1202876856"
+  },
+  {
+    "pack": "campaign_R.tar.xz",
+    "files": 32,
+    "bytes": 1376,
+    "sha256": "b9c391971bacd5d49d33dafafeb5dff8eb68e644336e0136d2f6476ced6c08ab"
+  },
+  {
+    "pack": "campaign_S_S20.tar.xz",
+    "files": 10,
+    "bytes": 70936,
+    "sha256": "198a1d03606d255a30d52c1aa5636a9e83949a876d7ba71be8a2d9f8cff896df"
+  },
+  {
+    "pack": "campaign_S_S3.tar.xz",
+    "files": 10,
+    "bytes": 70884,
+    "sha256": "35860537921940bc824a0c8867252e198974dad4a6020ef5649094a4f487c207"
+  },
+  {
+    "pack": "campaign_S_S9.tar.xz",
+    "files": 10,
+    "bytes": 70636,
+    "sha256": "e743731b866e0e08a8d1b96f952deadbe9a75776d254d87836e6ab72225eaefa"
+  },
+  {
+    "pack": "campaign_summary.tar.xz",
+    "files": 10,
+    "bytes": 124952,
+    "sha256": "72d5fb7826257cae88a60b723b1866a31dc3694f4f8b1dffe0b3a884c1838ae3"
+  },
+  {
+    "pack": "followup_G.tar.xz",
+    "files": 18,
+    "bytes": 153668,
+    "sha256": "6902a1d007c2e3a6b05b449d4774f48389dcaea3e8d4b000cdec552bf8b4c614"
+  },
+  {
+    "pack": "followup_R.tar.xz",
+    "files": 27,
+    "bytes": 1728,
+    "sha256": "9712746b0c3e6c47d35fc2200046f8e0f69c66be209121418596f82b70fc78e1"
+  },
+  {
+    "pack": "followup_S_S20.tar.xz",
+    "files": 30,
+    "bytes": 210536,
+    "sha256": "f8816587377a6664348c90ea81f4137748aa21aecc994771fe836a1fc1929e6f"
+  },
+  {
+    "pack": "followup_S_S3.tar.xz",
+    "files": 30,
+    "bytes": 210060,
+    "sha256": "ae0ca14231bbae30ddb8d7a07fbe4eb3f1482d20a828c7c8942403a02908d381"
+  },
+  {
+    "pack": "followup_S_S9.tar.xz",
+    "files": 30,
+    "bytes": 210144,
+    "sha256": "8802d4c90c42047723b7969e7cd5b908b00e3a40a8d352593bd017e78f4f86e3"
+  },
+  {
+    "pack": "followup_source_manifest.tar.xz",
+    "files": 1,
+    "bytes": 20756,
+    "sha256": "cb8b1ea4ecaf7a739b3eda21be1e2d40004d2359a53db8ad8a6b0409173bef73"
+  },
+  {
+    "pack": "followup_summary.tar.xz",
+    "files": 17,
+    "bytes": 236232,
+    "sha256": "69376cf1f4b587fa2316736b1adfebf8188db771e7b02730b8e5309908416f6f"
+  }
+]

@@ -57,8 +57,18 @@ def build(commit):
     nb["cells"][0]["source"] = ["# Hexcore follow-up experiment\n","Run on GPU. Full mode fits paired mechanism models and collects development learning curves and retention measures, freezes eligible candidates, then trains matched fresh seeds and evaluates them on held-out worlds. An optional previous campaign FULL archive or extracted evidence directory enables a separate review of that earlier cohort. Preserve the output directory to resume development jobs."]
     nb["cells"][1] = code("PROFILE = 'full'\nDEVELOPMENT_MINUTES = 480\nCAMPAIGN_EVIDENCE = None  # verified campaign FULL zip or extracted evidence directory\n")
     nb["cells"][2] = code(bootstrap)
-    nb["cells"][3] = code("""out = pathlib.Path('/kaggle/working/hexcore_followup')
-args = [sys.executable, str(campaign/'followup.py'), '--out', str(out), '--profile', PROFILE, '--minutes', str(DEVELOPMENT_MINUTES)]
+    nb["cells"][3] = code("""import torch
+if PROFILE == 'full' and not torch.cuda.is_available():
+    raise RuntimeError(
+        "No GPU detected (Accelerator is None / CPU-only). "
+        "In Kaggle, set Settings -> Accelerator -> GPU T4 x2 (or P100) before running PROFILE='full', "
+        "or set PROFILE='quick' for a fast CPU smoke test."
+    )
+if torch.cuda.is_available():
+    gpus = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+    print(f"Detected {len(gpus)} GPU(s): {gpus}", flush=True)
+out = pathlib.Path('/kaggle/working/hexcore_followup')
+args = [sys.executable, '-u', str(campaign/'followup.py'), '--out', str(out), '--profile', PROFILE, '--minutes', str(DEVELOPMENT_MINUTES)]
 if CAMPAIGN_EVIDENCE: args.extend(['--evidence', str(CAMPAIGN_EVIDENCE)])
 subprocess.run(args, cwd=root, check=True)
 """)
