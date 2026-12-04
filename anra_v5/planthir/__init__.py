@@ -70,6 +70,7 @@ from .archives import (
     mirror_to_working_dir,
     prune_completed_job_artifacts,
     safe_extract_planthir_archive,
+    verify_and_load_weights,
     verify_session_archive,
     win_long_path,
 )
@@ -106,6 +107,8 @@ from .design import (
     holm_bonferroni_adjust,
     run_paired_comparison_preflight,
     validate_cohort_and_split_transitivity,
+    validate_paired_arm_records_preflight,
+    verify_production_split_disjointness,
     verify_split_disjointness,
 )
 from .evidence import (
@@ -138,6 +141,8 @@ from .evidence import (
 from .execution import dump_json_safe, sanitize_for_json
 from .instrument import (
     ADVERSARIAL_BYTE_SEQUENCES,
+    amp_autocast_context,
+    audit_fp16_autocast_source,
     audit_sampled_strata,
     run_fault_injection_suite,
     run_level7_runtime_shield_suite,
@@ -180,7 +185,7 @@ from .productivity import (
     default_protocol_manifest,
 )
 from .registry import PlanthirRegistry, build_historical_atlas
-from .replay import build_custody_receipt, independent_replay_bundle
+from .replay import ReplayVerificationError, build_custody_receipt, independent_replay_bundle
 from .reporting import (
     build_analyst_first_page_report,
     build_verification_matrix,
@@ -192,16 +197,22 @@ from .resources import (
     ResourceMonitor,
     ResourceQuota,
     ResourceQuotaExceededError,
+    audit_generator_scaling,
     cleanup_unreferenced_staging,
+    estimate_production_preflight,
+    measure_tensor_container_bytes,
 )
 from .scheduler import IndependentWorkerScheduler, WorkerJobSpec, run_scheduled_workers
 from .scoring import (
+    MultiTurnBellmanKernelEvaluator,
     TypedByteSequenceKernel,
+    decode_bytes_safe,
     decode_generated_bytes,
     infer_public_byte_bound,
     normalize_typed_value,
     parse_typed_output_envelope,
     score_typed_output,
+    solve_bellman_dp,
 )
 from .runtime import (
     BytePromptSample,
@@ -265,6 +276,7 @@ __all__ = [
     "IndependentWorkerScheduler",
     "InspectionError",
     "InternalTelemetryCollector",
+    "MultiTurnBellmanKernelEvaluator",
     "ObservablePolicy",
     "PLANTHIR_LEAK_MARKERS",
     "PLANTHIR_LEVEL",
@@ -310,10 +322,13 @@ __all__ = [
     "X1RD2Spec",
     "X1RD2Trainer",
     "agent_info",
+    "amp_autocast_context",
     "analyze_checkpoint_trajectory",
     "analyze_paired_seed_runs",
     "analyze_productivity_study",
     "audit_experimental_design",
+    "audit_fp16_autocast_source",
+    "audit_generator_scaling",
     "audit_sampled_strata",
     "audit_pair_margin_gradient_sign_reversal",
     "audit_typed_experimental_design",
@@ -348,10 +363,12 @@ __all__ = [
     "compute_effective_rank",
     "compute_representation_isotropy",
     "ConfirmLock",
+    "decode_bytes_safe",
     "decode_generated_bytes",
     "default_protocol_manifest",
     "detect_truth_leaks",
     "dump_json_safe",
+    "estimate_production_preflight",
     "estimate_token_fuel_savings",
     "exact_mcnemar_test",
     "ExperimentModule",
@@ -377,6 +394,7 @@ __all__ = [
     "load_legacy_byte_checkpoint",
     "locate_checkpoint_store_root",
     "LogitsPolicy",
+    "measure_tensor_container_bytes",
     "mirror_to_working_dir",
     "normalize_typed_value",
     "package_three_tier_evidence",
@@ -391,6 +409,7 @@ __all__ = [
     "register_backend",
     "render_campaign_dashboard",
     "render_campaign_results_markdown",
+    "ReplayVerificationError",
     "rescore_compact_analysis_archive",
     "resolve_published_generation",
     "run_compute_depth_scaling_intervention",
@@ -416,6 +435,7 @@ __all__ = [
     "score_typed_output",
     "serialize_pinned_notebook",
     "SessionJob",
+    "solve_bellman_dp",
     "StaticPromptKernel",
     "stratify_intervention_worlds",
     "stream_raw_evidence_chunks",
@@ -429,11 +449,13 @@ __all__ = [
     "validate_metric_aggregator",
     "validate_model_and_gradients",
     "validate_nonanticipating_teacher",
+    "validate_paired_arm_records_preflight",
     "validate_spec_document",
     "verify_campaign_ledger",
     "verify_crossover_fixture",
     "verify_full_mode_dispatch",
     "verify_pinned_notebook_bytes",
+    "verify_production_split_disjointness",
     "verify_provenance_identity",
     "verify_raw_evidence_chunks",
     "verify_result_bundle",
@@ -442,6 +464,7 @@ __all__ = [
     "verify_single_planthir_zip",
     "verify_split_disjointness",
     "verify_tier2_capsule",
+    "verify_and_load_weights",
     "win_long_path",
     "write_tier1_summary",
     "write_tier2_diagnostic_capsule",

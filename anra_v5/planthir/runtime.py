@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from dataclasses import asdict, dataclass, field, replace
 from hashlib import sha256
 import json
@@ -47,10 +48,12 @@ from .custody import (
     ConfirmLock,
     canonical_structural_hash,
     verify_campaign_ledger,
+    verify_production_split_disjointness,
     verify_split_disjointness,
 )
+from .design import validate_paired_arm_records_preflight
 from .execution import dump_json_safe, sanitize_for_json
-from .instrument import validate_byte_decoder_resilience
+from .instrument import amp_autocast_context, validate_byte_decoder_resilience
 from .notebooks import build_pinned_kaggle_notebook, serialize_pinned_notebook, verify_pinned_notebook_bytes
 from .reporting import (
     build_analyst_first_page_report,
@@ -189,6 +192,13 @@ class GenericExperimentTrainer:
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        capture_full_rng_state: bool = False,
+        scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
+        restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
+        sampler_cursor_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_sampler_cursor_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        extra_rng_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_extra_rng_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
     ) -> None:
         if not items:
             raise ValueError("GenericExperimentTrainer requires non-empty training items")
@@ -202,6 +212,29 @@ class GenericExperimentTrainer:
         self.items = tuple(items)
         self.order_seed = int(order_seed)
         self.post_step_hook = post_step_hook
+        self.scaler_state_fn = scaler_state_fn
+        self.restore_scaler_state_fn = restore_scaler_state_fn
+        self.sampler_cursor_fn = sampler_cursor_fn
+        self.restore_sampler_cursor_fn = restore_sampler_cursor_fn
+        self.extra_rng_state_fn = extra_rng_state_fn
+        self.restore_extra_rng_state_fn = restore_extra_rng_state_fn
+        self.capture_full_rng_state = bool(
+            capture_full_rng_state
+            or any(
+                fn is not None
+                for fn in (
+                    scaler_state_fn,
+                    restore_scaler_state_fn,
+                    sampler_cursor_fn,
+                    restore_sampler_cursor_fn,
+                    extra_rng_state_fn,
+                    restore_extra_rng_state_fn,
+                )
+            )
+        )
+        self.restored_sampler_cursor: Any = None
+        self.restored_scaler_state: dict[str, Any] | None = None
+        self.restored_extra_rng_state: Any = None
         self.device = torch.device(device)
         param_count = sum(int(p.numel()) for p in model.parameters())
 
@@ -299,18 +332,122 @@ class GenericExperimentTrainer:
             state, payloads = self.store.restore(self.parent)
             self.model.load_state_dict(_load(payloads["model.bin"]), strict=True)
             self.optimizer.load_state_dict(_load(payloads["optimizer.bin"]))
-            if self.scaler.is_enabled():
-                sched_doc = json.loads(payloads["scheduler.json"])
-                if sched_doc.get("scaler"):
-                    self.scaler.load_state_dict(sched_doc["scaler"])
-            self.rng.set_state(torch.tensor(list(payloads["rng.bin"]), dtype=torch.uint8))
+            sched_doc = json.loads(payloads["scheduler.json"])
+            self._restore_rng_and_auxiliary_bytes(payloads["rng.bin"], sched_doc)
             self.state = replace(state)
             self.published_update = state.global_update
         elif self.parent is not None:
             raise ValueError("existing checkpoint lineage requires explicit resume=True")
 
+    def _capture_scaler_state(self) -> dict[str, Any]:
+        if self.scaler_state_fn is not None:
+            return dict(sanitize_for_json(self.scaler_state_fn(self)))
+        if self.scaler.is_enabled():
+            return dict(sanitize_for_json(self.scaler.state_dict()))
+        return {}
+
+    def _restore_rng_and_auxiliary_bytes(self, raw_rng: bytes, sched_doc: Mapping[str, Any]) -> None:
+        restored_full = False
+        if raw_rng[:1] == b"{":
+            try:
+                doc = json.loads(raw_rng.decode("utf-8"))
+                if isinstance(doc, Mapping) and doc.get("schema") == "anra-planthir-full-rng-state-v1":
+                    restored_full = True
+                    local_b = base64.b64decode(doc["local_torch_rng_b64"])
+                    self.rng.set_state(torch.tensor(list(local_b), dtype=torch.uint8))
+                    torch_cpu_b = base64.b64decode(doc["torch_cpu_rng_b64"])
+                    torch.set_rng_state(torch.tensor(list(torch_cpu_b), dtype=torch.uint8))
+                    cuda_all = doc.get("torch_cuda_rng_all_b64")
+                    if isinstance(cuda_all, list) and torch.cuda.is_available():
+                        torch.cuda.set_rng_state_all(
+                            [torch.tensor(list(base64.b64decode(s)), dtype=torch.uint8) for s in cuda_all]
+                        )
+                    py_st = doc.get("python_random_state")
+                    if isinstance(py_st, list) and len(py_st) == 3:
+                        random.setstate((int(py_st[0]), tuple(int(x) for x in py_st[1]), py_st[2]))
+                    np_st = doc.get("numpy_random_state")
+                    if isinstance(np_st, list) and len(np_st) == 5:
+                        try:
+                            import numpy as np  # type: ignore
+
+                            arr = np.frombuffer(base64.b64decode(np_st[1]), dtype=np.uint32).copy()
+                            np.random.set_state((str(np_st[0]), arr, int(np_st[2]), int(np_st[3]), float(np_st[4])))
+                        except Exception:
+                            pass
+                    sc_state = doc.get("scaler_state")
+                    if isinstance(sc_state, Mapping) and sc_state:
+                        self.restored_scaler_state = dict(sc_state)
+                        if self.restore_scaler_state_fn is not None:
+                            self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                        elif self.scaler.is_enabled():
+                            self.scaler.load_state_dict(dict(sc_state))
+                    elif sched_doc.get("scaler"):
+                        self.restored_scaler_state = dict(sched_doc["scaler"])
+                        if self.restore_scaler_state_fn is not None:
+                            self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                        elif self.scaler.is_enabled():
+                            self.scaler.load_state_dict(dict(sched_doc["scaler"]))
+                    cursor_val = doc.get("sampler_cursor", sched_doc.get("sampler_cursor"))
+                    if cursor_val is not None:
+                        self.restored_sampler_cursor = cursor_val
+                        if self.restore_sampler_cursor_fn is not None:
+                            self.restore_sampler_cursor_fn(self, cursor_val)
+                    extra_val = doc.get("extra_rng_state")
+                    if extra_val is not None:
+                        self.restored_extra_rng_state = extra_val
+                        if self.restore_extra_rng_state_fn is not None:
+                            self.restore_extra_rng_state_fn(self, extra_val)
+            except (UnicodeDecodeError, ValueError, KeyError, TypeError):
+                restored_full = False
+        if not restored_full:
+            if sched_doc.get("scaler"):
+                self.restored_scaler_state = dict(sched_doc["scaler"])
+                if self.restore_scaler_state_fn is not None:
+                    self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                elif self.scaler.is_enabled():
+                    self.scaler.load_state_dict(dict(sched_doc["scaler"]))
+            self.rng.set_state(torch.tensor(list(raw_rng), dtype=torch.uint8))
+
     def rng_bytes(self) -> bytes:
-        return bytes(self.rng.get_state().tolist())
+        local_raw = bytes(self.rng.get_state().tolist())
+        if not self.capture_full_rng_state:
+            return local_raw
+        torch_cpu_raw = bytes(torch.get_rng_state().tolist())
+        cuda_b64: list[str] | None = None
+        if torch.cuda.is_available():
+            cuda_b64 = [
+                base64.b64encode(bytes(st.tolist())).decode("ascii")
+                for st in torch.cuda.get_rng_state_all()
+            ]
+        py_ver, py_inner, py_gauss = random.getstate()
+        np_state_payload: list[Any] | None = None
+        try:
+            import numpy as np  # type: ignore
+
+            kind, keys, pos, has_gauss, cached_gauss = np.random.get_state()
+            np_state_payload = [
+                str(kind),
+                base64.b64encode(keys.astype(np.uint32, copy=False).tobytes()).decode("ascii"),
+                int(pos),
+                int(has_gauss),
+                float(cached_gauss),
+            ]
+        except Exception:
+            np_state_payload = None
+        cursor_val = sanitize_for_json(self.sampler_cursor_fn(self)) if self.sampler_cursor_fn is not None else None
+        extra_val = sanitize_for_json(self.extra_rng_state_fn(self)) if self.extra_rng_state_fn is not None else None
+        payload = {
+            "schema": "anra-planthir-full-rng-state-v1",
+            "local_torch_rng_b64": base64.b64encode(local_raw).decode("ascii"),
+            "torch_cpu_rng_b64": base64.b64encode(torch_cpu_raw).decode("ascii"),
+            "torch_cuda_rng_all_b64": cuda_b64,
+            "python_random_state": [int(py_ver), [int(x) for x in py_inner], py_gauss],
+            "numpy_random_state": np_state_payload,
+            "scaler_state": self._capture_scaler_state(),
+            "sampler_cursor": cursor_val,
+            "extra_rng_state": extra_val,
+        }
+        return canonical(payload)
 
     def learning_rate(self, update: int) -> float:
         if self.recipe.schedule == "constant":
@@ -354,11 +491,10 @@ class GenericExperimentTrainer:
         chosen = [self.items[i] for i in self.plan[u]]
         micro = max(1, min(len(chosen), int(self.recipe.micro_batch_size)))
         acc_loss = 0.0
-        amp_dev_type = "cuda" if self.device.type == "cuda" else "cpu"
         for start in range(0, len(chosen), micro):
             chunk = chosen[start : start + micro]
             scale = float(len(chunk)) / float(max(1, len(chosen)))
-            with torch.amp.autocast(device_type=amp_dev_type, dtype=self.amp_dtype, enabled=self.amp_enabled):
+            with amp_autocast_context(self.device, use_amp=self.amp_enabled, dtype=self.amp_dtype):
                 scaled_loss, scalar = _compute_loss_from_fn(self.loss_fn, self.model, chunk, self.recipe, scale)
             if self.scaler.is_enabled():
                 self.scaler.scale(scaled_loss).backward()
@@ -423,14 +559,23 @@ class GenericExperimentTrainer:
     def save(self, *, inject_crash_at: str | None = None, prune_old: bool = True) -> str:
         if self.faulted or self.state.global_update <= self.published_update:
             raise ValueError("cannot publish faulted or repeated update")
-        state = replace(self.state, parent_checkpoint_sha256=self.parent)
+        rng_payload = self.rng_bytes()
+        state = replace(
+            self.state,
+            parent_checkpoint_sha256=self.parent,
+            rng_state_sha256=sha256(rng_payload).hexdigest(),
+        )
+        sched_payload: dict[str, Any] = {
+            "metadata": self.metadata,
+            "scaler": self._capture_scaler_state(),
+        }
+        if self.sampler_cursor_fn is not None:
+            sched_payload["sampler_cursor"] = sanitize_for_json(self.sampler_cursor_fn(self))
         payloads = {
             "model.bin": _dump({k: v.detach().cpu() for k, v in self.model.state_dict().items()}),
             "optimizer.bin": _dump(self.optimizer.state_dict()),
-            "rng.bin": self.rng_bytes(),
-            "scheduler.json": canonical(
-                {"metadata": self.metadata, "scaler": (self.scaler.state_dict() if self.scaler.is_enabled() else {})}
-            ),
+            "rng.bin": rng_payload,
+            "scheduler.json": canonical(sched_payload),
             "cursor.json": canonical(asdict(state.cursor)),
             "ledger.json": canonical(dict(state.tokens_by_source)),
             "training_state.json": canonical(state.canonical()),
@@ -502,28 +647,28 @@ class GenericExperimentTrainer:
         shared_backbone_dir: Path | str | None = None,
         backbone_prefix: str = "core.",
     ) -> Path:
-        """Persist inference milestone weights with optional u0000 shared-backbone deduplication."""
+        """Persist inference milestone weights with optional u0000 shared-backbone deduplication and win_long_path."""
 
         mdir = Path(milestones_dir)
-        mdir.mkdir(parents=True, exist_ok=True)
+        win_long_path(mdir).mkdir(parents=True, exist_ok=True)
         sd = {k: v.detach().cpu() for k, v in self.model.state_dict().items()}
         out_dir = mdir / f"u{int(update):04d}"
-        out_dir.mkdir(parents=True, exist_ok=True)
+        win_long_path(out_dir).mkdir(parents=True, exist_ok=True)
 
         if int(update) == 0 and shared_backbone_dir is not None and any(k.startswith(backbone_prefix) for k in sd):
             sb_dir = Path(shared_backbone_dir)
-            sb_dir.mkdir(parents=True, exist_ok=True)
+            win_long_path(sb_dir).mkdir(parents=True, exist_ok=True)
             core_keys = {k: v for k, v in sd.items() if k.startswith(backbone_prefix)}
             head_keys = {k: v for k, v in sd.items() if not k.startswith(backbone_prefix)}
             bb_bytes = _dump(core_keys)
             bb_sha = sha256(bb_bytes).hexdigest()
             bb_path = sb_dir / f"init_backbone_s{self.recipe.seed}_{bb_sha[:12]}.bin"
-            if not bb_path.exists():
+            if not win_long_path(bb_path).exists():
                 tmp_bb = bb_path.with_suffix(f".{os.getpid()}.tmp")
-                tmp_bb.write_bytes(bb_bytes)
-                os.replace(tmp_bb, bb_path)
+                win_long_path(tmp_bb).write_bytes(bb_bytes)
+                os.replace(win_long_path(tmp_bb), win_long_path(bb_path))
             head_bytes = _dump(head_keys)
-            (out_dir / "head_weights.bin").write_bytes(head_bytes)
+            win_long_path(out_dir / "head_weights.bin").write_bytes(head_bytes)
             meta = {
                 "schema": "anra-planthir-inference-milestone-v1",
                 "resume_capable": False,
@@ -533,11 +678,13 @@ class GenericExperimentTrainer:
                 "head_weights_file": "head_weights.bin",
                 "head_weights_sha256": sha256(head_bytes).hexdigest(),
             }
-            (out_dir / "milestone_weights_manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            win_long_path(out_dir / "milestone_weights_manifest.json").write_text(
+                json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
             return out_dir
 
         w_bytes = _dump(sd)
-        (out_dir / "model_inference.bin").write_bytes(w_bytes)
+        win_long_path(out_dir / "model_inference.bin").write_bytes(w_bytes)
         meta = {
             "schema": "anra-planthir-inference-milestone-v1",
             "resume_capable": False,
@@ -545,7 +692,9 @@ class GenericExperimentTrainer:
             "weights_file": "model_inference.bin",
             "weights_sha256": sha256(w_bytes).hexdigest(),
         }
-        (out_dir / "milestone_weights_manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        win_long_path(out_dir / "milestone_weights_manifest.json").write_text(
+            json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
         return out_dir
 
 
@@ -1127,6 +1276,13 @@ class BytePromptTrainer(GenericExperimentTrainer):
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        capture_full_rng_state: bool = False,
+        scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
+        restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
+        sampler_cursor_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_sampler_cursor_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        extra_rng_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_extra_rng_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
     ) -> None:
         spec.assert_valid()
         rcp = recipe if recipe is not None else GenericTrainRecipe()
@@ -1170,6 +1326,13 @@ class BytePromptTrainer(GenericExperimentTrainer):
             max_cpu_samples=max_cpu_samples,
             max_cpu_updates=max_cpu_updates,
             post_step_hook=post_step_hook,
+            capture_full_rng_state=capture_full_rng_state,
+            scaler_state_fn=scaler_state_fn,
+            restore_scaler_state_fn=restore_scaler_state_fn,
+            sampler_cursor_fn=sampler_cursor_fn,
+            restore_sampler_cursor_fn=restore_sampler_cursor_fn,
+            extra_rng_state_fn=extra_rng_state_fn,
+            restore_extra_rng_state_fn=restore_extra_rng_state_fn,
         )
 
 
@@ -1668,15 +1831,57 @@ class CampaignOrchestrator:
         self.min_disk_bytes = int(min_disk_bytes)
         self.in_process_runner = in_process_runner
 
-    def prepare(self, jobs: Sequence[SessionJob]) -> dict[str, Any]:
-        doc = {
+    def preflight_paired_arm_records(
+        self,
+        jobs: Sequence[SessionJob],
+        *,
+        arm_key: str = "arm_id",
+        fallback_arm_keys: Sequence[str] = ("architecture",),
+        require_unique_without_scope: bool = False,
+        fail_on_collision: bool = False,
+    ) -> dict[str, Any]:
+        """Validate paired-contrast arm uniqueness/scoping across the full campaign job ledger before training."""
+
+        records = [asdict(j) for j in jobs]
+        return validate_paired_arm_records_preflight(
+            records,
+            arm_key=arm_key,
+            fallback_arm_keys=fallback_arm_keys,
+            require_unique_without_scope=require_unique_without_scope,
+            fail_on_collision=fail_on_collision,
+        )
+
+    def prepare(
+        self,
+        jobs: Sequence[SessionJob],
+        *,
+        check_paired_uniqueness: bool = True,
+        require_unique_without_scope: bool = False,
+        fail_on_arm_collision: bool = False,
+    ) -> dict[str, Any]:
+        job_dicts = [asdict(j) for j in jobs]
+        doc: dict[str, Any] = {
             "schema": "anra-planthir-campaign-manifest-v1",
             "campaign_id": self.campaign_id,
             "source_commit": self.source_commit,
             "job_count": len(jobs),
-            "jobs": [asdict(j) for j in jobs],
+            "jobs": job_dicts,
         }
+        paired_pf: dict[str, Any] | None = None
+        if check_paired_uniqueness:
+            paired_pf = validate_paired_arm_records_preflight(
+                job_dicts,
+                require_unique_without_scope=require_unique_without_scope,
+                fail_on_collision=False,
+            )
+            doc["paired_arm_preflight"] = paired_pf
         (self.work_dir / "PREPARED_MANIFEST.json").write_text(dump_json_safe(doc), encoding="utf-8")
+        if paired_pf is not None and fail_on_arm_collision and not bool(paired_pf.get("passed", False)):
+            validate_paired_arm_records_preflight(
+                job_dicts,
+                require_unique_without_scope=require_unique_without_scope,
+                fail_on_collision=True,
+            )
         return doc
 
     def admit(
@@ -1896,6 +2101,13 @@ class CampaignOrchestrator:
         devices: Sequence[str] = ("cuda:0", "cuda:1"),
         resume: bool = False,
     ) -> dict[str, Any]:
+        """Dispatch jobs in parallel waves across `devices`.
+
+        `command_builder` receives `(job, wroot)` where `wroot` is the worker
+        directory `Path` (never a device string) and `job.device` is synchronized to
+        the assigned lane device; `IndependentWorkerScheduler` also injects
+        `PLANTHIR_ASSIGNED_DEVICE` and `PLANTHIR_VISIBLE_CUDA_DEVICE` into worker env.
+        """
         done_file = self.work_dir / "COMPLETED_JOBS.json"
         completed: set[str] = set()
         if resume and done_file.is_file():
@@ -1909,12 +2121,13 @@ class CampaignOrchestrator:
             worker_specs = []
             for lane, job in enumerate(chunk):
                 dev = str(devices[lane])
-                wroot = self.work_dir / "jobs" / job.job_id
+                lane_job = job if job.device == dev else replace(job, device=dev)
+                wroot = self.work_dir / "jobs" / lane_job.job_id
                 worker_specs.append(
                     WorkerJobSpec(
-                        worker_id=job.job_id,
+                        worker_id=lane_job.job_id,
                         work_root=wroot,
-                        command=tuple(command_builder(job, wroot)),
+                        command=tuple(command_builder(lane_job, wroot)),
                         device=dev,
                     )
                 )
@@ -2119,6 +2332,8 @@ class CampaignOrchestrator:
         require_u0000_fp16_autocast: bool = False,
         byte_decode_fn: Callable[[Sequence[int]], Any] | None = None,
         stage5_preflight_fn: Callable[[Path], Mapping[str, Any] | bool] | None = None,
+        split_disjointness_fn: Callable[[Path], Mapping[str, Any] | bool] | None = None,
+        production_preflight_fn: Callable[[Path], Mapping[str, Any] | bool] | None = None,
         export_prefix: str | None = None,
         export_dir: Path | str | None = None,
         extra_summary_files: Mapping[str, Path | str] | None = None,
@@ -2128,10 +2343,14 @@ class CampaignOrchestrator:
         summary_max_bytes: int = 5 * 1024 * 1024,
         write_full_zip: bool = True,
         run_rescore: bool = False,
+        rescore_fn: Callable[[Path, Path], Mapping[str, Any]] | None = None,
         confirm_lock_path: Path | str | None = None,
         confirm_required_job_ids: Sequence[str] = (),
         prune_completed_checkpoints: bool = False,
         strip_leaf_optimizers: bool = False,
+        check_paired_arm_uniqueness: bool = True,
+        require_unique_arms_without_scope: bool = False,
+        fail_on_paired_arm_collision: bool = False,
     ) -> dict[str, Any]:
         """Execute a full registered multi-job campaign with resume, profiling, gating, 2-GPU preemption, and export."""
 
@@ -2157,7 +2376,12 @@ class CampaignOrchestrator:
         if not inventory_only and command_builder is None and job_runner is None and self.in_process_runner is None:
             raise ValueError("run_registered_plan requires command_builder, job_runner, or in_process_runner")
 
-        prepared = self.prepare(job_list)
+        prepared = self.prepare(
+            job_list,
+            check_paired_uniqueness=check_paired_arm_uniqueness,
+            require_unique_without_scope=require_unique_arms_without_scope,
+            fail_on_arm_collision=fail_on_paired_arm_collision,
+        )
         registry_rows: list[dict[str, Any]] = []
         for job in job_list:
             spec_sha = job.extra.get("spec_sha256")
@@ -2357,6 +2581,7 @@ class CampaignOrchestrator:
                 "source_commit": self.source_commit,
                 "work_dir": str(self.work_dir),
                 "prepared": prepared,
+                "paired_arm_preflight": prepared.get("paired_arm_preflight"),
                 "resume_receipt": resume_receipt,
                 "admission_plan": admission_plan,
                 "admitted_job_ids": admitted_ids,
@@ -2372,6 +2597,8 @@ class CampaignOrchestrator:
                 "preemption_reason": None,
                 "u0000_smoke_receipt": None,
                 "stage5_preflight_receipt": None,
+                "split_disjointness_receipt": None,
+                "production_preflight_receipt": None,
                 "byte_decoder_shield": None,
                 "completed_jobs": sorted(verified_completed),
                 "dispatched_devices": [],
@@ -2413,6 +2640,8 @@ class CampaignOrchestrator:
 
         byte_shield: dict[str, Any] | None = None
         stage5_preflight_receipt: dict[str, Any] | None = None
+        split_disjointness_receipt: dict[str, Any] | None = None
+        production_preflight_receipt: dict[str, Any] | None = None
         u0000_smoke_receipt: dict[str, Any] | None = None
         if admitted_jobs:
             byte_shield = validate_byte_decoder_resilience(decode_fn=byte_decode_fn)
@@ -2560,6 +2789,102 @@ class CampaignOrchestrator:
                     if s5_err is not None:
                         raise RuntimeError(f"STAGE5_PREFLIGHT_FAILED:{s5_detail}") from s5_err
                     raise RuntimeError(f"STAGE5_PREFLIGHT_FAILED:{s5_detail}")
+
+        if split_disjointness_fn is not None and admitted_jobs:
+            with tempfile.TemporaryDirectory(prefix="sdp_", ignore_cleanup_errors=True) as sd_tmp:
+                sd_dir = Path(sd_tmp) / "split_disjointness"
+                sd_dir.mkdir(parents=True, exist_ok=True)
+                sd_err: BaseException | None = None
+                try:
+                    raw_sd = split_disjointness_fn(sd_dir)
+                    if isinstance(raw_sd, Mapping):
+                        sd_passed = bool(raw_sd.get("passed", True))
+                        sd_detail = dict(raw_sd)
+                        sd_detail.setdefault("passed", sd_passed)
+                    else:
+                        sd_passed = bool(raw_sd)
+                        sd_detail = {"passed": sd_passed}
+                except BaseException as exc:
+                    sd_passed = False
+                    sd_err = exc
+                    sd_detail = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+                split_disjointness_receipt = {
+                    "schema": "anra-planthir-split-disjointness-preflight-v1",
+                    "campaign_id": self.campaign_id,
+                    **sd_detail,
+                }
+                if u0000_smoke_receipt is None:
+                    u0000_smoke_receipt = {
+                        "schema": "anra-planthir-u0000-smoke-v1",
+                        "campaign_id": self.campaign_id,
+                        "passed": bool(sd_passed and (byte_shield is None or byte_shield.get("passed"))),
+                        "byte_decoder_shield": byte_shield,
+                        "fp16_autocast_checked": False,
+                        "architectures": {},
+                    }
+                else:
+                    u0000_smoke_receipt["passed"] = bool(u0000_smoke_receipt.get("passed", True) and sd_passed)
+                u0000_smoke_receipt["split_disjointness_preflight"] = split_disjointness_receipt
+                (self.work_dir / "U0000_SMOKE_RECEIPT.json").write_text(
+                    dump_json_safe(u0000_smoke_receipt),
+                    encoding="utf-8",
+                )
+                (self.work_dir / "SPLIT_DISJOINTNESS_RECEIPT.json").write_text(
+                    dump_json_safe(split_disjointness_receipt),
+                    encoding="utf-8",
+                )
+                if not sd_passed:
+                    if sd_err is not None:
+                        raise RuntimeError(f"SPLIT_DISJOINTNESS_PREFLIGHT_FAILED:{sd_detail}") from sd_err
+                    raise RuntimeError(f"SPLIT_DISJOINTNESS_PREFLIGHT_FAILED:{sd_detail}")
+
+        if production_preflight_fn is not None and admitted_jobs:
+            with tempfile.TemporaryDirectory(prefix="ppf_", ignore_cleanup_errors=True) as pf_tmp:
+                pf_dir = Path(pf_tmp) / "production_preflight"
+                pf_dir.mkdir(parents=True, exist_ok=True)
+                pf_err: BaseException | None = None
+                try:
+                    raw_pf = production_preflight_fn(pf_dir)
+                    if isinstance(raw_pf, Mapping):
+                        pf_passed = bool(raw_pf.get("passed", True))
+                        pf_detail = dict(raw_pf)
+                        pf_detail.setdefault("passed", pf_passed)
+                    else:
+                        pf_passed = bool(raw_pf)
+                        pf_detail = {"passed": pf_passed}
+                except BaseException as exc:
+                    pf_passed = False
+                    pf_err = exc
+                    pf_detail = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+                production_preflight_receipt = {
+                    "schema": "anra-planthir-production-preflight-hook-v1",
+                    "campaign_id": self.campaign_id,
+                    **pf_detail,
+                }
+                if u0000_smoke_receipt is None:
+                    u0000_smoke_receipt = {
+                        "schema": "anra-planthir-u0000-smoke-v1",
+                        "campaign_id": self.campaign_id,
+                        "passed": bool(pf_passed and (byte_shield is None or byte_shield.get("passed"))),
+                        "byte_decoder_shield": byte_shield,
+                        "fp16_autocast_checked": False,
+                        "architectures": {},
+                    }
+                else:
+                    u0000_smoke_receipt["passed"] = bool(u0000_smoke_receipt.get("passed", True) and pf_passed)
+                u0000_smoke_receipt["production_preflight"] = production_preflight_receipt
+                (self.work_dir / "U0000_SMOKE_RECEIPT.json").write_text(
+                    dump_json_safe(u0000_smoke_receipt),
+                    encoding="utf-8",
+                )
+                (self.work_dir / "PRODUCTION_PREFLIGHT_RECEIPT.json").write_text(
+                    dump_json_safe(production_preflight_receipt),
+                    encoding="utf-8",
+                )
+                if not pf_passed:
+                    if pf_err is not None:
+                        raise RuntimeError(f"PRODUCTION_PREFLIGHT_FAILED:{pf_detail}") from pf_err
+                    raise RuntimeError(f"PRODUCTION_PREFLIGHT_FAILED:{pf_detail}")
 
         def _job_deps(j: SessionJob) -> tuple[str, ...]:
             raw: list[str] = []
@@ -2750,6 +3075,7 @@ class CampaignOrchestrator:
                 "work_dir": str(self.work_dir),
                 "total_jobs": len(job_list),
                 "prepared": prepared,
+                "paired_arm_preflight": prepared.get("paired_arm_preflight"),
                 "resume_receipt": resume_receipt,
                 "admission_plan": admission_plan,
                 "admitted_job_ids": admitted_ids,
@@ -2765,6 +3091,8 @@ class CampaignOrchestrator:
                 "preemption_reason": preemption_reason,
                 "u0000_smoke_receipt": u0000_smoke_receipt,
                 "stage5_preflight_receipt": stage5_preflight_receipt,
+                "split_disjointness_receipt": split_disjointness_receipt,
+                "production_preflight_receipt": production_preflight_receipt,
                 "byte_decoder_shield": byte_shield,
                 "completed_jobs": comp_jobs,
                 "dispatched_devices": sorted(d for d in dispatched_devices_set if d),
@@ -2939,12 +3267,13 @@ class CampaignOrchestrator:
                 worker_specs = []
                 for lane, job in enumerate(selected_jobs):
                     dev = str(device_list[lane])
-                    wroot = self.work_dir / "jobs" / job.job_id
+                    lane_job = job if job.device == dev else replace(job, device=dev)
+                    wroot = self.work_dir / "jobs" / lane_job.job_id
                     worker_specs.append(
                         WorkerJobSpec(
-                            worker_id=job.job_id,
+                            worker_id=lane_job.job_id,
                             work_root=wroot,
-                            command=tuple(cmd_builder(job, wroot)),
+                            command=tuple(cmd_builder(lane_job, wroot)),
                             device=dev,
                         )
                     )
@@ -3084,6 +3413,8 @@ class CampaignOrchestrator:
                 "STAGE_GATES.json",
                 "U0000_SMOKE_RECEIPT.json",
                 "STAGE5_PREFLIGHT_RECEIPT.json",
+                "SPLIT_DISJOINTNESS_RECEIPT.json",
+                "PRODUCTION_PREFLIGHT_RECEIPT.json",
                 "CONFIRM_LOCK.json",
                 "REGISTERED_PLAN_STATUS.json",
             )
@@ -3139,11 +3470,30 @@ class CampaignOrchestrator:
                 for kind, arch_p in sorted(export_receipt["archives"].items())
             }
             rescore_receipt = None
-            if run_rescore and "METRICS.json" in analysis_files and "analysis" in export_receipt["archives"]:
-                rescore_receipt = rescore_compact_analysis_archive(
-                    export_receipt["archives"]["analysis"],
-                    out_dir / "rescored_report",
-                )
+            if "analysis" in export_receipt["archives"]:
+                if rescore_fn is not None:
+                    rescore_receipt = dict(
+                        rescore_fn(
+                            Path(export_receipt["archives"]["analysis"]),
+                            out_dir / "rescored_report",
+                        )
+                    )
+                    rescore_receipt.setdefault("verified", True)
+                    win_long_path(self.work_dir / "RESCORE_RECEIPT.json").write_text(
+                        dump_json_safe(rescore_receipt),
+                        encoding="utf-8",
+                    )
+                    if rescore_receipt.get("verified") is False:
+                        status_doc["export_receipt"] = export_receipt
+                        status_doc["archive_verifications"] = archive_verifications
+                        status_doc["rescore_receipt"] = rescore_receipt
+                        reg_status_path.write_text(dump_json_safe(status_doc), encoding="utf-8")
+                        raise RuntimeError(f"RESCORE_ARCHIVE_FAILED:{rescore_receipt}")
+                elif run_rescore and "METRICS.json" in analysis_files:
+                    rescore_receipt = rescore_compact_analysis_archive(
+                        export_receipt["archives"]["analysis"],
+                        out_dir / "rescored_report",
+                    )
             status_doc["export_receipt"] = export_receipt
             status_doc["archive_verifications"] = archive_verifications
             status_doc["rescore_receipt"] = rescore_receipt
@@ -3239,6 +3589,8 @@ def verify_full_mode_dispatch(
     full_session_minutes: float = 300.0,
     work_root: Path | str | None = None,
     require_multi_session_resume: bool = True,
+    split_disjointness_fn: Callable[[], Mapping[str, Any] | bool] | None = None,
+    production_preflight_fn: Callable[[], Mapping[str, Any] | bool] | None = None,
     raise_on_failure: bool = True,
 ) -> dict[str, Any]:
     """Verify FULL-mode multi-GPU job dispatch, uncompressed dataset denominators, and tight-session overflow/resume."""
@@ -3249,7 +3601,43 @@ def verify_full_mode_dispatch(
     min_counts = {str(k): int(v) for k, v in dict(min_dataset_counts or {}).items()}
     defects: list[str] = []
 
-    def _run_suite(root_path: Path) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    def _run_suite(
+        root_path: Path,
+    ) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any] | None, dict[str, Any] | None]:
+        sd_summary: dict[str, Any] | None = None
+        if split_disjointness_fn is not None:
+            try:
+                raw_sd = split_disjointness_fn()
+                if isinstance(raw_sd, Mapping):
+                    sd_passed = bool(raw_sd.get("passed", True))
+                    sd_summary = dict(raw_sd)
+                    sd_summary.setdefault("passed", sd_passed)
+                else:
+                    sd_passed = bool(raw_sd)
+                    sd_summary = {"passed": sd_passed}
+            except Exception as exc:
+                sd_passed = False
+                sd_summary = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+            if not sd_passed:
+                defects.append(f"PRODUCTION_SPLIT_DISJOINTNESS_FAILED:{sd_summary}")
+
+        pf_summary: dict[str, Any] | None = None
+        if production_preflight_fn is not None:
+            try:
+                raw_pf = production_preflight_fn()
+                if isinstance(raw_pf, Mapping):
+                    pf_passed = bool(raw_pf.get("passed", True))
+                    pf_summary = dict(raw_pf)
+                    pf_summary.setdefault("passed", pf_passed)
+                else:
+                    pf_passed = bool(raw_pf)
+                    pf_summary = {"passed": pf_passed}
+            except Exception as exc:
+                pf_passed = False
+                pf_summary = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+            if not pf_passed:
+                defects.append(f"PRODUCTION_PREFLIGHT_FAILED:{pf_summary}")
+
         full_dir = root_path / "full_pass"
         full_dir.mkdir(parents=True, exist_ok=True)
         res_full = dispatch_fn(full_dir, session_minutes=float(full_session_minutes), resume_input=None)
@@ -3340,15 +3728,15 @@ def verify_full_mode_dispatch(
                 "resume_source": str(resume_src),
             }
 
-        return full_summary, resume_summary
+        return full_summary, resume_summary, sd_summary, pf_summary
 
     if work_root is not None:
         rp = Path(work_root)
         rp.mkdir(parents=True, exist_ok=True)
-        full_summary, resume_summary = _run_suite(rp)
+        full_summary, resume_summary, sd_summary, pf_summary = _run_suite(rp)
     else:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-            full_summary, resume_summary = _run_suite(Path(tmp))
+            full_summary, resume_summary, sd_summary, pf_summary = _run_suite(Path(tmp))
 
     passed = len(defects) == 0
     if not passed and raise_on_failure:
@@ -3359,6 +3747,8 @@ def verify_full_mode_dispatch(
         "defects": defects,
         "full_pass": full_summary,
         "multi_session_resume": resume_summary,
+        "split_disjointness": sd_summary,
+        "production_preflight": pf_summary,
     }
 
 
@@ -3563,6 +3953,7 @@ __all__ = [
     "verify_campaign_ledger",
     "verify_full_mode_dispatch",
     "verify_pinned_notebook_bytes",
+    "verify_production_split_disjointness",
     "verify_session_archive",
     "verify_shared_backbone_and_head_overhead",
     "verify_split_disjointness",

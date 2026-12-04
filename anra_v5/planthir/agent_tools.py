@@ -19,6 +19,16 @@ from anra_v5.elendril.v6_registry import MODEL_PROFILES
 from anra_v5.elendril.v8.contracts import V8ModelSpec, build_v8_model_spec
 from anra_v5.elendril.v8.data import D1_TRAIN_SEED, build_d1_training_dataset
 from anra_v5.elendril.v8.training import prepare_v8_training_data
+from anra_v5.elendril.v8x.contracts import X1ModelSpec, build_x1_model_spec
+from anra_v5.elendril.v8x.data import (
+    X1D1HDataset,
+    X1D2Dataset,
+    build_x1_d1h_training_dataset,
+    build_x1_d2_paired_dataset,
+    build_x1_eval_splits,
+)
+from anra_v5.elendril.v8x.evaluation import X1S20EnvironmentKernel
+from anra_v5.elendril.v8x.training import X1TrainRecipe
 
 from .adapters.v8_adapter import V8EnvironmentKernel
 from .adapters.x1_rd2_adapter import (
@@ -27,6 +37,7 @@ from .adapters.x1_rd2_adapter import (
     X1RD2Spec,
     prepare_x1_rd2_training_data,
 )
+from .adapters.x1_s20_adapter import prepare_x1_s20_canary_data
 from .backend import get_backend, list_backends
 from .cartridge import (
     CartridgeArmSpec,
@@ -589,9 +600,6 @@ def _build_arm_components(
             )
 
         if backend_id == "x1_s20":
-            from anra_v5.elendril.v8x.contracts import build_x1_model_spec
-            from anra_v5.elendril.v8x.training import X1TrainRecipe
-
             base_spec, max_seq = _build_base_model_spec(m_doc, default_ctx=640, defaults_from_s20=True)
             x1_s20_spec = build_x1_model_spec(
                 arch,
@@ -1114,13 +1122,6 @@ def _validate_and_compile(
             train_worlds = build_d1_training_dataset(quota_per_family=max(16, d1_quota)).worlds
             kernel = V8EnvironmentKernel()
         elif backend_id == "x1_s20":
-            from anra_v5.elendril.v8x.data import (
-                build_x1_d1h_training_dataset,
-                build_x1_d2_paired_dataset,
-            )
-            from anra_v5.elendril.v8x.evaluation import X1S20EnvironmentKernel
-            from .adapters.x1_s20_adapter import prepare_x1_s20_canary_data
-
             qpf = int(ds_doc.get("quota_per_family", 1 if cpu_canary else 512))
             ctrl_obj = str(doc.get("control_arm", {}).get("recipe", {}).get("objective", "standard"))
             use_paired = str(ds_doc.get("dataset_name", "")) in ("D2", "X1-D2") or ctrl_obj.startswith("PAIR")
@@ -1271,8 +1272,6 @@ def _validate_and_compile(
         mh_list = []
         probe_list = []
         if backend_id == "x1_s20":
-            from anra_v5.elendril.v8x.data import build_x1_eval_splits
-
             x1_splits = build_x1_eval_splits(
                 train_worlds=train_worlds,
                 dev_per_family=max(1, (eval_count + 11) // 12),
@@ -1484,6 +1483,62 @@ _ERROR_CATALOG: dict[str, dict[str, Any]] = {
         "meaning": "Running with `device='cuda'` requires a clean git tracked working tree matching `source_commit`.",
         "remediation": ["Commit tracked edits (`git commit ...`), set `source_commit` to `HEAD`, and retry CUDA run."],
     },
+    "ORIGINAL_PREDICTION_MISMATCH": {
+        "meaning": "Independent bundle replay disagreed with archived reference predictions/observations on one or more cohort cases.",
+        "remediation": [
+            "Inspect `mismatch_reasons`, `mismatch_counts_by_reason`, `mismatches`, `triage_hints`, and `pythonhashseed` emitted by `replay-bundle`.",
+            "Pin `PYTHONHASHSEED=0` across training and replay subprocesses, eliminate unordered set/dict rendering nondeterminism, and verify `policy.reset_episode()` + `eval()` mode.",
+        ],
+    },
+    "SPLIT_DISJOINTNESS_VIOLATION": {
+        "meaning": "Cross-split leak detected across IDs, cohort/base ancestors, exact rendered prompts, or canonical structural hashes.",
+        "remediation": [
+            "Separate world generation domains/seeds cleanly per split and verify with `verify_production_split_disjointness(..., production_quota=...)` at >= production quota.",
+        ],
+    },
+    "UNDERQUOTA_SPLIT_DISJOINTNESS_CHECK": {
+        "meaning": "Split-disjointness audit ran below the required production quota (e.g. canary per_family=2 instead of production per_family=8).",
+        "remediation": [
+            "Pass `min_per_family >= production_quota` to `verify_split_disjointness(...)` or use `verify_production_split_disjointness(builder, production_quota=...)` in Gate 1 / preflight.",
+        ],
+    },
+    "PREPACK_VRAM_BLOAT": {
+        "meaning": "Prepacked tensor payload or per-worker prepack mask footprint exceeds max_prepack_bytes_per_worker.",
+        "remediation": [
+            "Construct causal/attention masks lazily per micro-batch or compact CPU uint8/bool prepacks instead of pre-allocating gigabytes of dense masks per worker.",
+            "Measure containers with `Palantiri.measure_tensor_bytes(payload)` and re-run `python -m anra_v5.palantiri preflight ...`.",
+        ],
+    },
+    "WORKER_VRAM_BUDGET_EXCEEDED": {
+        "meaning": "Estimated per-worker VRAM (model states + activations + prepacked buffers + CUDA overhead) exceeds max_vram_bytes_per_worker.",
+        "remediation": [
+            "Reduce micro_batch_size/seq_len/prepack footprint or enable AMP fp16/gradient accumulation before cloud export.",
+        ],
+    },
+    "GENERATOR_SUPERLINEAR_SCALING": {
+        "meaning": "Dataset/world generator timing exhibits superlinear/O(N^2) scaling across probe sizes (projected production build time risks session stall).",
+        "remediation": [
+            "Replace O(N^2) list/pair scans with O(N) hash-set indexing and verify via `Palantiri.audit_generator_scaling(..., target_size=40000)`.",
+        ],
+    },
+    "GENERATOR_WALL_BUDGET_EXCEEDED": {
+        "meaning": "Projected generator wall-clock time at production target_size exceeds max_projected_seconds.",
+        "remediation": [
+            "Vectorize or parallelize world synthesis, eliminate O(N^2) candidate retries, and re-run `audit_generator_scaling`.",
+        ],
+    },
+    "WALL_CLOCK_BUDGET_EXCEEDED": {
+        "meaning": "Projected full-schedule training + generator wall-clock minutes exceed usable session budget (max_session_minutes - reserve_minutes).",
+        "remediation": [
+            "Split waves across sessions with `CampaignOrchestrator.run_registered_plan` (`PENDING_QUEUE.json` + `RESUME_INPUT`) or adjust parallel_workers / session_minutes.",
+        ],
+    },
+    "DISK_BUDGET_EXCEEDED": {
+        "meaning": "Projected total job disk footprint exceeds max_disk_bytes.",
+        "remediation": [
+            "Enable `prune_completed_checkpoints=True`, coarse `ckpt_every`, `strip_leaf_optimizers=True`, and `collect_minimal_checkpoint_files` (`LATEST`-only archives).",
+        ],
+    },
 }
 
 
@@ -1626,10 +1681,19 @@ def planthir_doctor() -> dict[str, Any]:
 
         pf = run_paired_comparison_preflight()
         pf_ok = bool(pf.get("passed", False))
+        ms_fx = pf.get("multi_stage_collision_fixture") or {}
         checks["paired_comparison_preflight"] = {
             "passed": pf_ok,
             "complete_pairs": pf["complete_fixture"]["complete_pair_count"],
             "dropped_pair_detected": len(pf["dropped_arm_fixture"]["missing_pairs"]) == 1,
+            "multi_stage_collision_detected": (
+                ms_fx.get("unscoped_preflight", {}).get("status") == "COLLIDING_ARM_SEED_KEYS"
+            ),
+            "multi_stage_scoped_disambiguated": (
+                ms_fx.get("scoped_preflight", {}).get("status") == "SCOPED_ARM_SEED_KEYS_UNIQUE"
+                and ms_fx.get("scoped_bundle", {}).get("complete_pair_count")
+                == pf["complete_fixture"]["complete_pair_count"]
+            ),
         }
         if not pf_ok:
             all_ok = False
@@ -1665,7 +1729,7 @@ def planthir_doctor() -> dict[str, Any]:
         "status": "GREEN_SIGNAL" if all_ok else "CHECK_FAILED",
         "mutates_files": False,
         "checks": checks,
-        "next_recommended_command": "python -m anra_v5.planthir calibrate" if all_ok else "inspect failed check above",
+        "next_recommended_command": "python -m anra_v5.palantiri calibrate" if all_ok else "inspect failed check above",
     }
 
 
@@ -1701,6 +1765,7 @@ def agent_info() -> dict[str, Any]:
             "schema": {"mutates_files": False, "trains": False},
             "init": {"mutates_files": "only with --out", "trains": False},
             "validate": {"mutates_files": False, "trains": False},
+            "preflight": {"mutates_files": "only with --output", "trains": False},
             "run": {"mutates_files": True, "trains": True},
             "resume": {"mutates_files": True, "trains": True},
             "inspect-run": {"mutates_files": False, "trains": False},

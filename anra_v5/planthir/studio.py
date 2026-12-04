@@ -13,6 +13,7 @@ from .archives import (
     export_session_archives,
     mirror_to_working_dir,
     prune_completed_job_artifacts,
+    verify_and_load_weights,
     verify_session_archive,
     win_long_path,
 )
@@ -22,10 +23,14 @@ from .custody import (
     ConfirmLock,
     canonical_structural_hash,
     verify_campaign_ledger,
+    verify_production_split_disjointness,
     verify_split_disjointness,
 )
+from .design import validate_paired_arm_records_preflight
 from .execution import dump_json_safe, sanitize_for_json
 from .instrument import (
+    amp_autocast_context,
+    audit_fp16_autocast_source,
     run_level7_runtime_shield_suite,
     validate_byte_decoder_resilience,
     validate_end_to_end_lifecycle,
@@ -33,8 +38,20 @@ from .instrument import (
 )
 from .notebooks import build_pinned_kaggle_notebook, verify_pinned_notebook_bytes
 from .reporting import render_campaign_dashboard, rescore_compact_analysis_archive
+from .resources import (
+    audit_generator_scaling,
+    estimate_production_preflight,
+    measure_tensor_container_bytes,
+)
 from .runtime import build_x1_spec
-from .scoring import decode_generated_bytes, infer_public_byte_bound, score_typed_output
+from .scoring import (
+    MultiTurnBellmanKernelEvaluator,
+    decode_bytes_safe,
+    decode_generated_bytes,
+    infer_public_byte_bound,
+    score_typed_output,
+    solve_bellman_dp,
+)
 
 PLANTHIR_LEVEL = 7
 PLANTHIR_LEVEL_NAME = "Level 7 — Zero-Late-Crash Pre-Flight, Adversarial Byte/AMP Shield & Crash-Safe Custody"
@@ -49,12 +66,12 @@ def level_info() -> dict[str, Any]:
         "level": PLANTHIR_LEVEL,
         "name": PLANTHIR_LEVEL_NAME,
         "subsystems": {
-            "archives": "Streaming v6 archives, dependency-aware CheckpointStore collection/pruning, zero-copy hardlinks & win_long_path",
+            "archives": "Streaming v6 archives, dependency-aware CheckpointStore collection/pruning, compacted weights-only verification, zero-copy hardlinks & win_long_path",
             "custody": "ConfirmLock tamper-evident cross-session gate, CampaignLedgerVerifier & structural AST/graph/Horn split disjointness",
             "notebooks": "Preflight-before-launch Kaggle 2xT4 notebook generator, try/finally crash mirror & byte verifier",
             "reporting": "Analyst-first campaign reports, archive rescoring & live Markdown dashboard",
-            "runtime": "ExperimentModule, GenericExperimentTrainer (native AMP), BytePromptTrainer, CampaignOrchestrator",
-            "scoring": "Lossy 0xB5-safe byte decoding, exact typed grammar/byte-sequence scoring & TypedByteSequenceKernel",
+            "runtime": "ExperimentModule, GenericExperimentTrainer (native AMP + full RNG/scaler/cursor hooks), BytePromptTrainer, CampaignOrchestrator",
+            "scoring": "Lossy 0xB5-safe byte decoding (`decode_lossy`/`decode_bytes_safe`), exact typed scoring, Bellman DP & MultiTurnBellmanKernelEvaluator",
             "causal_science": "McNemar + Holm-Bonferroni statistics, linear+MLP probe manifolds, N-hop decomposition, convergence guard",
             "studio": "Unified Palantiri facade, read-only status dashboard & runnable plugin scaffolder",
         },
@@ -76,6 +93,7 @@ def level_info() -> dict[str, Any]:
             "exact_typed_byte_sequence_scoring",
             "canonical_ast_graph_horn_split_disjointness",
             "dependency_aware_leaf_optimizer_compaction",
+            "compacted_weights_only_verification",
             "cuda_safe_cpu_representation_handoff",
             "trainer_post_step_and_loop_hooks",
             "u0000_fp16_autocast_gate",
@@ -86,12 +104,20 @@ def level_info() -> dict[str, Any]:
             "trainer_native_amp_grad_scaler",
             "wave_crash_partial_receipt_persistence",
             "cli_shield_runtime_suite",
+            "multi_stage_paired_arm_preflight",
+            "fp16_static_ast_and_half_emulation",
+            "production_quota_split_disjointness",
+            "production_stress_preflight_estimator",
+            "multiturn_bellman_evaluator",
+            "full_rng_amp_sampler_cursor_hooks",
+            "custom_analysis_rescore_hook",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
             "python -m anra_v5.palantiri doctor",
             "python -m anra_v5.palantiri calibrate",
             "python -m anra_v5.palantiri shield",
+            "python -m anra_v5.palantiri preflight --total-updates 1024 --num-jobs 12 --parallel-workers 2",
             "python -m anra_v5.palantiri status --work-root <dir>",
             "python -m anra_v5.palantiri verify-archive --archive <zip>",
             "python -m anra_v5.palantiri scaffold --name <backend_id> --out-dir <dir>",
@@ -592,8 +618,22 @@ class Palantiri:
         return verify_split_disjointness(*args, **kwargs)
 
     @staticmethod
+    def verify_production_splits(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        return verify_production_split_disjointness(*args, **kwargs)
+
+    @staticmethod
     def validate_fp16_autocast(model: Any, loss_fn: Any, **kwargs: Any) -> dict[str, Any]:
         return validate_fp16_autocast_forward_backward(model, loss_fn, **kwargs)
+
+    @staticmethod
+    def amp_context(device: Any = None, *, use_amp: bool | None = None, dtype: Any = None) -> Any:
+        import torch
+
+        return amp_autocast_context(device, use_amp=use_amp, dtype=(dtype if dtype is not None else torch.float16))
+
+    @staticmethod
+    def audit_fp16_source(source_or_obj: Any, *, label: str = "<source>") -> dict[str, Any]:
+        return audit_fp16_autocast_source(source_or_obj, label=label)
 
     @staticmethod
     def decode_lossy(token_ids: Sequence[Any], *, strip_special: bool = True, errors: str = "replace") -> tuple[str, bool]:
@@ -622,6 +662,38 @@ class Palantiri:
     @staticmethod
     def dump_json_safe(obj: Any, *, indent: int | None = 2) -> str:
         return dump_json_safe(obj, indent=indent)
+
+    @staticmethod
+    def validate_paired_arm_records(records: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
+        return validate_paired_arm_records_preflight(records, **kwargs)
+
+    @staticmethod
+    def measure_tensor_bytes(obj: Any, **kwargs: Any) -> dict[str, Any]:
+        return measure_tensor_container_bytes(obj, **kwargs)
+
+    @staticmethod
+    def audit_generator_scaling(generator_fn: Any = None, **kwargs: Any) -> dict[str, Any]:
+        return audit_generator_scaling(generator_fn, **kwargs)
+
+    @staticmethod
+    def preflight(**kwargs: Any) -> dict[str, Any]:
+        return estimate_production_preflight(**kwargs)
+
+    @staticmethod
+    def verify_and_load_weights(checkpoint_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        return verify_and_load_weights(checkpoint_path, **kwargs)
+
+    @staticmethod
+    def decode_bytes_safe(token_ids: Sequence[Any], **kwargs: Any) -> str:
+        return decode_bytes_safe(token_ids, **kwargs)
+
+    @staticmethod
+    def solve_bellman_dp(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        return solve_bellman_dp(*args, **kwargs)
+
+    @staticmethod
+    def multiturn_evaluator(kernel: Any, **kwargs: Any) -> MultiTurnBellmanKernelEvaluator:
+        return MultiTurnBellmanKernelEvaluator(kernel, **kwargs)
 
 
 __all__ = [

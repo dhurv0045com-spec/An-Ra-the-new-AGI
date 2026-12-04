@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field, fields
 from hashlib import sha256
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
@@ -25,6 +26,7 @@ from v5_training.checkpoint import CheckpointStore, MILESTONES_FILENAME
 from v5_training.state import TrainingState
 
 from .adapters.v8_adapter import V8ObservablePolicy
+from .archives import win_long_path
 from .contracts import UniversalAction, UniversalObservation
 from .evidence import verify_single_planthir_zip
 
@@ -63,24 +65,34 @@ class CheckpointRecord:
         return asdict(self)
 
 
+def _strip_win_long_prefix(path: Path) -> str:
+    s = str(path)
+    if s.startswith("\\\\?\\UNC\\"):
+        return "\\\\" + s[8:]
+    if s.startswith("\\\\?\\"):
+        return s[4:]
+    return s
+
+
 def _resolve_store_for_lineage_dir(lineage_dir: Path, sample_sha: str | None = None) -> CheckpointStore | None:
     """Resolve the (root, lineage_id) pair matching an on-disk CheckpointStore lineage directory."""
 
-    lineage_id = lineage_dir.name
-    candidates = [lineage_dir.parent, lineage_dir.parent.parent]
-    resolved_dir = lineage_dir.resolve()
+    ldir_clean = Path(_strip_win_long_prefix(lineage_dir))
+    lineage_id = ldir_clean.name
+    candidates = [ldir_clean.parent, ldir_clean.parent.parent]
+    resolved_str = os.path.normcase(os.path.abspath(str(ldir_clean)))
     for cand_root in candidates:
         try:
             store = CheckpointStore(cand_root, lineage_id)
         except ValueError:
             continue
-        if store.lineage_root.resolve() != resolved_dir:
+        if os.path.normcase(os.path.abspath(_strip_win_long_prefix(store.lineage_root))) != resolved_str:
             continue
         if sample_sha is None:
-            if store.objects.is_dir() or (lineage_dir / "LATEST").is_file():
+            if win_long_path(store.objects).is_dir() or win_long_path(ldir_clean / "LATEST").is_file():
                 return store
         else:
-            if (store.objects / sample_sha / "manifest.json").is_file():
+            if win_long_path(store.objects / sample_sha / "manifest.json").is_file():
                 return store
     return None
 
@@ -123,6 +135,9 @@ def _reconstruct_x1_spec(raw: Mapping[str, Any]):
     return X1RD2Spec(**filtered)
 
 
+_BUILTIN_BACKEND_IDS = ("v8", "x1_rd2", "x1_s20", "byte_prompt")
+
+
 def _extract_arch_and_params(
     scheduler_payload: Mapping[str, Any],
 ) -> tuple[str, str, int | None, Any, ModelSpec | None]:
@@ -130,24 +145,24 @@ def _extract_arch_and_params(
     if not isinstance(meta, Mapping):
         meta = {}
 
-    if isinstance(meta.get("backend_id"), str):
+    if isinstance(meta.get("backend_id"), str) and meta["backend_id"]:
         bid = str(meta["backend_id"])
-        try:
-            from .backend import get_backend
+        from .backend import get_backend
 
+        be = None
+        try:
             be = get_backend(bid)
-            if callable(getattr(be, "extract_checkpoint_metadata", None)):
-                extracted = be.extract_checkpoint_metadata(meta)  # type: ignore[attr-defined]
-                if extracted is not None:
-                    return extracted
         except (KeyError, ValueError):
-            if bid not in ("v8", "x1_rd2", "x1_s20", "byte_prompt"):
-                raw_ms = meta.get("model_spec") if isinstance(meta.get("model_spec"), Mapping) else {}
-                arch = str(meta.get("architecture", raw_ms.get("architecture", "unknown")))
-                pcount = meta.get("parameter_count", raw_ms.get("parameter_count"))
-                return bid, arch, (int(pcount) if isinstance(pcount, int) else None), None, None
-        except Exception:
-            pass
+            be = None
+        if be is not None and callable(getattr(be, "extract_checkpoint_metadata", None)):
+            extracted = be.extract_checkpoint_metadata(meta)  # type: ignore[attr-defined]
+            if extracted is not None:
+                return extracted
+        if be is None and bid not in _BUILTIN_BACKEND_IDS:
+            arch = str(meta.get("architecture", meta.get("method", "unknown")))
+            pcount_raw = meta.get("parameter_count")
+            pcount_val = int(pcount_raw) if isinstance(pcount_raw, (int, float)) else None
+            return bid, arch, pcount_val, None, None
 
     if isinstance(meta.get("x1_model_spec"), Mapping):
         raw_x1 = meta["x1_model_spec"]
@@ -219,10 +234,11 @@ def _build_record_from_object_dir(
     milestone_shas: set[str],
     nearby_metrics: Mapping[str, Any],
 ) -> CheckpointRecord | None:
-    sha = obj_dir.name
-    state_path = obj_dir / "training_state.json"
-    sched_path = obj_dir / "scheduler.json"
-    manifest_path = obj_dir / "manifest.json"
+    obj_fs = win_long_path(obj_dir)
+    sha = obj_fs.name
+    state_path = obj_fs / "training_state.json"
+    sched_path = obj_fs / "scheduler.json"
+    manifest_path = obj_fs / "manifest.json"
     if not (state_path.is_file() and sched_path.is_file() and manifest_path.is_file()):
         return None
     try:
@@ -272,8 +288,8 @@ def _safe_extract_members(
 ) -> None:
     """Extract specific ZIP members into dest_dir while rejecting path traversal."""
 
-    dest_root = dest_dir.resolve()
-    dest_root.mkdir(parents=True, exist_ok=True)
+    dest_root = Path(os.path.abspath(_strip_win_long_prefix(dest_dir)))
+    win_long_path(dest_root).mkdir(parents=True, exist_ok=True)
     for member in members:
         if member.endswith("/"):
             continue
@@ -282,11 +298,14 @@ def _safe_extract_members(
         p = PurePosixPath(member)
         if p.is_absolute() or ".." in p.parts or any(part == "" for part in p.parts):
             raise ValueError(f"unsafe archive member path: {member!r}")
-        target = (dest_root / Path(*p.parts)).resolve()
-        if target != dest_root and dest_root not in target.parents:
+        target = Path(os.path.abspath(str(dest_root / Path(*p.parts))))
+        if os.path.normcase(str(target)) != os.path.normcase(str(dest_root)) and os.path.commonpath(
+            [os.path.normcase(str(dest_root)), os.path.normcase(str(target))]
+        ) != os.path.normcase(str(dest_root)):
             raise ValueError(f"archive member escapes destination directory: {member!r}")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with zf.open(member, "r") as src, target.open("wb") as dst:
+        target_fs = win_long_path(target)
+        target_fs.parent.mkdir(parents=True, exist_ok=True)
+        with zf.open(member, "r") as src, target_fs.open("wb") as dst:
             shutil.copyfileobj(src, dst)
 
 
@@ -309,18 +328,15 @@ def _instantiate_checkpoint_bundle(
     from .adapters.x1_rd2_adapter import X1ObservablePolicy, X1RD2Spec, build_x1_model
 
     meta = sched.get("metadata", sched)
-    if isinstance(meta, Mapping) and isinstance(meta.get("backend_id"), str):
+    if isinstance(meta, Mapping) and isinstance(meta.get("backend_id"), str) and meta["backend_id"]:
         bid = str(meta["backend_id"])
         from .backend import get_backend
 
         try:
             be = get_backend(bid)
         except (KeyError, ValueError) as exc:
-            if bid not in ("v8", "x1_rd2", "x1_s20", "byte_prompt"):
-                raise ValueError(
-                    f"MISSING_BACKEND_PLUGIN:{bid}: backend {bid!r} is not registered for checkpoint restore; "
-                    "register the plugin or set PLANTHIR_BACKEND_MODULES"
-                ) from exc
+            if bid not in _BUILTIN_BACKEND_IDS:
+                raise ValueError(f"MISSING_BACKEND_PLUGIN:{bid}: set PLANTHIR_BACKEND_MODULES to register plugin") from exc
             be = None
         if be is not None and callable(getattr(be, "restore_checkpoint_bundle", None)):
             custom_res = be.restore_checkpoint_bundle(  # type: ignore[attr-defined]
@@ -336,10 +352,9 @@ def _instantiate_checkpoint_bundle(
                 return custom_res
 
     prog, arch, pcount, backend_spec, base_spec = _extract_arch_and_params(sched)
-    resolved_backend_id = "v8"
     if isinstance(backend_spec, X1ModelSpec):
-        resolved_backend_id = "x1_s20"
         v8_spec = None
+        resolved_backend_id = "x1_s20"
         model = build_x1_s20_model(backend_spec, 0, torch_module=torch).to(torch.device(device))
         model.load_state_dict(weights, strict=True)
         model.eval()
@@ -363,8 +378,8 @@ def _instantiate_checkpoint_bundle(
         )
         v8_spec = None
     elif isinstance(backend_spec, V8ModelSpec) and backend_spec.architecture in ARCHITECTURES:
-        resolved_backend_id = "v8"
         v8_spec = backend_spec
+        resolved_backend_id = "v8"
         model = build_v8_model(v8_spec, 0, torch_module=torch).to(torch.device(device))
         model.load_state_dict(weights, strict=True)
         model.eval()
@@ -376,8 +391,8 @@ def _instantiate_checkpoint_bundle(
             copy_enabled_override=copy_enabled_override,
         )
     elif base_spec is not None:
-        resolved_backend_id = "v8"
         v8_spec = None
+        resolved_backend_id = str(meta.get("backend_id") or "v8") if isinstance(meta, Mapping) else "v8"
         model = initialize(base_spec, 0).to(torch.device(device))
         model.load_state_dict(weights, strict=True)
         model.eval()
@@ -395,10 +410,10 @@ def _instantiate_checkpoint_bundle(
     return {
         "checkpoint_sha256": sha,
         "lineage_id": state.lineage_id,
-        "backend_id": resolved_backend_id,
         "global_update": state.global_update,
         "cumulative_tokens": state.cumulative_tokens,
         "curriculum_phase": state.curriculum_phase,
+        "backend_id": resolved_backend_id,
         "program_family": prog,
         "architecture": arch,
         "parameter_count": pcount,
@@ -406,7 +421,7 @@ def _instantiate_checkpoint_bundle(
         "model": model,
         "policy": policy,
         "v8_spec": v8_spec,
-        "x1_spec": backend_spec if isinstance(backend_spec, X1RD2Spec) else None,
+        "x1_spec": backend_spec if isinstance(backend_spec, (X1RD2Spec, X1ModelSpec)) else None,
         "model_spec": base_spec or (backend_spec if isinstance(backend_spec, X1RD2Spec) else None),
         "scheduler": dict(sched),
         "payload_keys": sorted(payload_keys),
@@ -431,8 +446,9 @@ def _restore_compact_fp16_object(
         "ledger.json",
         "rng.bin",
     )
-    manifest_path = obj_dir / "manifest.json"
-    fp16_path = obj_dir / "model_fp16.bin"
+    obj_fs = win_long_path(obj_dir)
+    manifest_path = obj_fs / "manifest.json"
+    fp16_path = obj_fs / "model_fp16.bin"
     if not (manifest_path.is_file() and fp16_path.is_file()):
         raise ValueError(f"compact checkpoint object missing manifest.json or model_fp16.bin in {obj_dir}")
 
@@ -449,7 +465,7 @@ def _restore_compact_fp16_object(
             raise ValueError(f"compact checkpoint manifest missing component: {req_name}")
 
     for comp_name, item in comp_map.items():
-        comp_path = obj_dir / comp_name
+        comp_path = obj_fs / comp_name
         if comp_name in ("model.bin", "optimizer.bin") and not comp_path.exists():
             continue
         if not comp_path.is_file():
@@ -464,7 +480,7 @@ def _restore_compact_fp16_object(
     if state.sha256() != manifest.get("state_sha256"):
         raise ValueError("compact checkpoint TrainingState SHA-256 mismatch")
 
-    sched = json.loads((obj_dir / "scheduler.json").read_text(encoding="utf-8"))
+    sched = json.loads((obj_fs / "scheduler.json").read_text(encoding="utf-8"))
     fp16_weights = _load(fp16_path.read_bytes())
     if not isinstance(fp16_weights, Mapping):
         raise ValueError("model_fp16.bin did not deserialize to a state_dict mapping")
@@ -472,7 +488,7 @@ def _restore_compact_fp16_object(
         key: (val.float() if isinstance(val, torch.Tensor) and torch.is_floating_point(val) else val)
         for key, val in fp16_weights.items()
     }
-    payload_keys = [p.name for p in obj_dir.iterdir() if p.is_file()]
+    payload_keys = [p.name for p in obj_fs.iterdir() if p.is_file()]
     return _instantiate_checkpoint_bundle(
         sha=expected_sha,
         state=state,
@@ -509,18 +525,19 @@ class CheckpointCatalog:
         lineage_dirs_seen: set[Path] = set()
 
         for raw_root in roots:
-            root = Path(raw_root)
+            root = win_long_path(raw_root)
             if not root.exists():
                 continue
             for latest_path in sorted(root.rglob("LATEST")):
                 if latest_path.is_file():
-                    lineage_dirs_seen.add(latest_path.parent.resolve())
+                    lineage_dirs_seen.add(Path(_strip_win_long_prefix(latest_path.parent)))
             for ms_path in sorted(root.rglob(MILESTONES_FILENAME)):
                 if ms_path.is_file():
-                    lineage_dirs_seen.add(ms_path.parent.resolve())
+                    lineage_dirs_seen.add(Path(_strip_win_long_prefix(ms_path.parent)))
 
         for lineage_dir in sorted(lineage_dirs_seen):
-            latest_file = lineage_dir / "LATEST"
+            ldir_fs = win_long_path(lineage_dir)
+            latest_file = ldir_fs / "LATEST"
             latest_sha: str | None = None
             if latest_file.is_file():
                 cand = latest_file.read_text(encoding="ascii", errors="ignore").strip()
@@ -528,7 +545,7 @@ class CheckpointCatalog:
                     latest_sha = cand
 
             milestone_shas: set[str] = set()
-            ms_file = lineage_dir / MILESTONES_FILENAME
+            ms_file = ldir_fs / MILESTONES_FILENAME
             if ms_file.is_file():
                 try:
                     ms_doc = json.loads(ms_file.read_text(encoding="utf-8"))
@@ -543,23 +560,24 @@ class CheckpointCatalog:
             if store is None:
                 continue
 
-            nearby_metrics = _read_nearby_metrics(lineage_dir)
+            nearby_metrics = _read_nearby_metrics(ldir_fs)
             target_shas: list[str]
-            if include_all_generations and store.objects.is_dir():
+            store_objs_fs = win_long_path(store.objects)
+            if include_all_generations and store_objs_fs.is_dir():
                 target_shas = [
                     child.name
-                    for child in sorted(store.objects.iterdir())
+                    for child in sorted(store_objs_fs.iterdir())
                     if child.is_dir() and _is_sha256(child.name)
                 ]
             else:
                 target_shas = sorted(({latest_sha} if latest_sha else set()) | milestone_shas)
 
             for sha in target_shas:
-                key = (str(store.lineage_root.resolve()), sha)
+                key = (os.path.normcase(os.path.abspath(_strip_win_long_prefix(store.lineage_root))), sha)
                 if key in seen_keys:
                     continue
                 obj_dir = store.objects / sha
-                if not obj_dir.is_dir():
+                if not win_long_path(obj_dir).is_dir():
                     continue
                 rec = _build_record_from_object_dir(
                     store,
@@ -756,7 +774,7 @@ class CheckpointCatalog:
         sel_lineage = str(selected["lineage_id"])
         sel_sha = str(selected["latest_checkpoint_sha256"])
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             tmp_root = Path(tmp)
             with zipfile.ZipFile(result_zip, "r") as zf:
                 ckpt_members = [
@@ -859,7 +877,7 @@ class CheckpointCatalog:
         if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
             raise ValueError(f"restore destination must be absent or empty: {dest}")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        with tempfile.TemporaryDirectory(dir=dest.parent, ignore_cleanup_errors=True) as tmp:
             staged = Path(tmp) / "restore"
             with zipfile.ZipFile(full_zip, "r") as zf:
                 members = [m for m in zf.namelist() if not m.endswith("/")]
@@ -870,9 +888,10 @@ class CheckpointCatalog:
             staged.rename(dest)
 
         checkpoints_root = dest / "checkpoints"
+        checkpoints_root_fs = win_long_path(checkpoints_root)
         verified_lineages: list[dict[str, Any]] = []
-        if checkpoints_root.is_dir():
-            for ldir in sorted(p for p in checkpoints_root.iterdir() if p.is_dir()):
+        if checkpoints_root_fs.is_dir():
+            for ldir in sorted(p for p in checkpoints_root_fs.iterdir() if p.is_dir()):
                 if not ((ldir / "LATEST").is_file() or (ldir / MILESTONES_FILENAME).is_file()):
                     continue
                 store = CheckpointStore(checkpoints_root, ldir.name)
@@ -881,8 +900,9 @@ class CheckpointCatalog:
                     raise ValueError(f"restored lineage missing LATEST commit: {ldir.name}")
                 latest_state, _ = store.restore(latest_sha)
                 object_count = 0
-                if store.objects.is_dir():
-                    for obj in sorted(store.objects.iterdir()):
+                objs_fs = win_long_path(store.objects)
+                if objs_fs.is_dir():
+                    for obj in sorted(objs_fs.iterdir()):
                         if obj.is_dir():
                             store.restore(obj.name)
                             object_count += 1
@@ -1042,6 +1062,10 @@ class LegacyByteObservablePolicy:
             },
         )
 
+    def reset_episode(self) -> None:
+        """Reset episode state between worlds (stateless byte prompt wrapper)."""
+        return None
+
     def propose_batch(self, obs_batch: Sequence[UniversalObservation]) -> list[UniversalAction]:
         return [self.propose_with_telemetry(obs) for obs in obs_batch]
 
@@ -1124,7 +1148,7 @@ def load_legacy_byte_checkpoint(
     device: str = "cpu",
 ) -> dict[str, Any]:
     """One-call loader restoring a verified legacy V6/Y1/byte checkpoint wrapped with LegacyByteObservablePolicy."""
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         store_root = locate_checkpoint_store_root(
             checkpoint_root_or_zip,
             temp_extract_dir=Path(tmp),
