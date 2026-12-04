@@ -74,3 +74,33 @@ def test_hitchhiker_cosine_toggle_runs_cleanly() -> None:
     _ = m(x, lengths=l)
     sc_dot = m._last_edge_scores.masked_fill(torch.isinf(m._last_edge_scores), 0.0)
     assert float((sc_cos - sc_dot).abs().max().item()) > 1e-2
+
+
+def test_frozen_causal_suite_restores_all_switches_and_isolates_fibers() -> None:
+    fams = sample_execution_dataset("train", families=("automata",), depths=(2,), worlds_per_cell=1)
+    x, y, l = collate_execution_batch(fams[0]["views"], torch.device("cpu"))
+    m = build_architecture("graft_cdce", scale="micro")
+    # Run one tiny gradient step so weights leave zero-symmetric init
+    opt = torch.optim.SGD(m.parameters(), lr=0.1)
+    opt.zero_grad()
+    torch.nn.functional.nll_loss(m(x, lengths=l)["logits"], y).backward()
+    opt.step()
+
+    m.eval()
+    with torch.no_grad():
+        pre_logits = m(x, lengths=l)["logits"].clone()
+
+    rep = run_frozen_causal_suite(m, x, y, lengths=l)
+    assert m.disable_donor is False
+    assert m.donor.disable_donor is False
+    assert m.donor.cdce.disable_state_transport is False
+    assert m.donor.cdce.disable_discrete_fiber is False
+    assert m.donor.cdce.disable_polar_fiber is False
+
+    with torch.no_grad():
+        post_logits = m(x, lengths=l)["logits"]
+    assert float((pre_logits - post_logits).abs().max().item()) < 1e-6
+
+    iv = rep["interventions"]
+    assert iv["disable_discrete_fiber"]["kl_div"] != iv["disable_donor"]["kl_div"]
+    assert iv["disable_polar_fiber"]["kl_div"] != iv["disable_donor"]["kl_div"]

@@ -82,7 +82,8 @@ def run_preflight_shields(
 def _set_switch(model: nn.Module, attr: str, value: Any) -> Any:
     """Safely toggle causal switch across top-level or nested Hexcore/CDCE/Router submodules."""
     prev: List[tuple[Any, str, Any]] = []
-    for sub in [model, *model.modules()]:
+    # nn.Module.modules() already yields `model` itself first; never prepend `model` twice.
+    for sub in model.modules():
         if hasattr(sub, attr):
             prev.append((sub, attr, getattr(sub, attr)))
             setattr(sub, attr, value)
@@ -95,7 +96,7 @@ def _set_switch(model: nn.Module, attr: str, value: Any) -> Any:
 def _restore_switch(saved: List[tuple[Any, str, Any]], model: nn.Module, attr: str) -> None:
     if attr == "disable_attention" and hasattr(model, "set_disable_attention"):
         model.set_disable_attention(False)
-    for sub, name, val in saved:
+    for sub, name, val in reversed(saved):
         setattr(sub, name, val)
 
 
@@ -126,7 +127,7 @@ def run_frozen_causal_suite(
     )
     interventions: Dict[str, Any] = {}
     for sw in switches:
-        has_any = any(hasattr(sub, sw) for sub in [model, *model.modules()]) or (
+        has_any = any(hasattr(sub, sw) for sub in model.modules()) or (
             sw == "disable_attention" and hasattr(model, "set_disable_attention")
         )
         if not has_any:
