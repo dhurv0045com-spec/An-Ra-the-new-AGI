@@ -6,13 +6,12 @@ from pathlib import Path
 
 import torch
 
-from experiments.x7.models import build_x7_model
-
 from gauntlet.adapters import (
     CheckpointArtifactAdapter,
     CorruptedOutputPolicy,
     DatasetAdapter,
     ExactOraclePolicy,
+    build_gauntlet_model,
     save_x7_checkpoint_for_gauntlet,
 )
 from gauntlet.contracts import TestStatus
@@ -47,7 +46,7 @@ def test_integrity_catches_leaks_corruption_bad_gold_0xb5_nondeterminism_and_tam
 
     # Wrong parent SHA on valid checkpoint -> I01 FAILS
     good_ckpt = save_x7_checkpoint_for_gauntlet(
-        build_x7_model("Base", "tiny", seed=7),
+        build_gauntlet_model("Base", "tiny", seed=7),
         tmp_path / "base_tiny.pt",
         architecture="Base",
         scale="tiny",

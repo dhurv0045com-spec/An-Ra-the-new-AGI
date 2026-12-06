@@ -6,9 +6,14 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from experiments.x7.models import X7_ARCHITECTURES, build_x7_model
-from experiments.x7.objectives import compute_x7_objective_losses
-from experiments.x7b.math import compute_x7b_objective_losses
+import importlib
+
+from gauntlet.adapters.reference_model import (
+    REFERENCE_ARCHITECTURES,
+    build_gauntlet_model,
+    compute_reference_objective_losses,
+    get_default_objective_fn,
+)
 
 from gauntlet.contracts import AdapterCapabilities, SubjectManifest
 from gauntlet.protocols.panels import build_panel
@@ -65,8 +70,16 @@ def discover_local_subjects(repo_root: Path | str = ".") -> dict[str, Any]:
             "abstain",
             "corrupt_0xb5",
         ],
-        "builtin_architectures": list(X7_ARCHITECTURES),
-        "builtin_objectives": ["x7:pure-ce", "x7b:pure-ce-x7b-v1", "x7b:action-choice-x7b-v1", "x7b:utility-choice-x7b-v1"],
+        "builtin_architectures": list(REFERENCE_ARCHITECTURES),
+        "builtin_objectives": [
+            "gauntlet:gauntlet-ce-v1",
+            "gauntlet:gauntlet-action-choice-v1",
+            "gauntlet:gauntlet-utility-choice-v1",
+            "x7:pure-ce",
+            "x7b:pure-ce-x7b-v1",
+            "x7b:action-choice-x7b-v1",
+            "x7b:utility-choice-x7b-v1",
+        ],
     }
 
 
@@ -125,16 +138,24 @@ def load_subject_from_manifest(manifest_path: Path | str) -> SubjectAdapter:
         )
 
     if kind == "algorithm":
-        obj_spec = str(doc.get("objective", "x7b:pure-ce-x7b-v1"))
-        if obj_spec.startswith("x7b:"):
+        obj_spec = str(doc.get("objective", "default"))
+        if obj_spec == "default":
+            fn, obj_name = get_default_objective_fn()
+        elif obj_spec.startswith("gauntlet:"):
             obj_name = obj_spec.split(":", 1)[1]
-            fn = compute_x7b_objective_losses
+            fn = compute_reference_objective_losses
+        elif obj_spec.startswith("x7b:"):
+            obj_name = obj_spec.split(":", 1)[1]
+            fn = importlib.import_module("experiments.x7b.math").compute_x7b_objective_losses
         elif obj_spec.startswith("x7:"):
             obj_name = obj_spec.split(":", 1)[1]
-            fn = compute_x7_objective_losses
+            fn = importlib.import_module("experiments.x7.objectives").compute_x7_objective_losses
         else:
             obj_name = obj_spec
-            fn = compute_x7b_objective_losses if obj_name.endswith("x7b-v1") else compute_x7_objective_losses
+            if obj_name.endswith("x7b-v1"):
+                fn = importlib.import_module("experiments.x7b.math").compute_x7b_objective_losses
+            else:
+                fn = compute_reference_objective_losses
         return ObjectiveAlgorithmAdapter(
             subject_id=str(doc.get("subject_id", obj_spec)),
             objective_fn=fn,
@@ -158,7 +179,7 @@ def load_subject_from_manifest(manifest_path: Path | str) -> SubjectAdapter:
         arch = str(doc.get("architecture", "Base"))
         scale = str(doc.get("scale", "tiny"))
         seed = int(doc.get("seed", 7))
-        model = build_x7_model(arch, scale, seed=seed)
+        model = build_gauntlet_model(arch, scale, seed=seed)
         return X7ModelAdapter(
             model,
             subject_id=str(doc.get("subject_id", f"arch-{arch}-{scale}")),

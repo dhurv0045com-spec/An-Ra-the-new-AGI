@@ -11,10 +11,9 @@ from typing import Any, Mapping, Sequence
 import torch
 import torch.nn as nn
 
-from experiments.x7.models import X7CognitiveModel, build_x7_backbone_spec
-
 from gauntlet.adapters.models import DatasetAdapter, ObjectiveAlgorithmAdapter, X7ModelAdapter
 from gauntlet.adapters.oracles import PredictionOutput, SymbolicPolicyAdapter
+from gauntlet.adapters.reference_model import GauntletReferenceByteModel, compute_reference_objective_losses
 
 
 def build_leaked_dataset_adapter() -> DatasetAdapter:
@@ -161,11 +160,11 @@ def build_nondeterministic_policy_adapter() -> SymbolicPolicyAdapter:
     )
 
 
-class DisconnectedMechanismModel(X7CognitiveModel):
+class DisconnectedMechanismModel(GauntletReferenceByteModel):
     """P-Ref+ clone whose _x7_evidence branch is detached/zeroed before output."""
 
     def __init__(self, seed: int = 7) -> None:
-        super().__init__("P-Ref+", build_x7_backbone_spec("tiny"), seed=seed)
+        super().__init__("P-Ref+", seed=seed)
         self._force_disconnected_mechanism = True
 
     def forward(self, token_ids: torch.Tensor, positions: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Any) -> dict[str, Any]:
@@ -178,11 +177,11 @@ class DisconnectedMechanismModel(X7CognitiveModel):
             self._x7_evidence = saved
 
 
-class DisconnectedGraftModel(X7CognitiveModel):
+class DisconnectedGraftModel(GauntletReferenceByteModel):
     """D-GRAFT+ clone whose donor weight is bypassed (receives 0 gradient)."""
 
     def __init__(self, seed: int = 7) -> None:
-        super().__init__("D-GRAFT+", build_x7_backbone_spec("tiny"), seed=seed)
+        super().__init__("D-GRAFT+", seed=seed)
 
     def forward(self, token_ids: torch.Tensor, positions: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Any) -> dict[str, Any]:
         saved = self._x7_donor
@@ -243,10 +242,9 @@ def build_fp16_overflow_adapter() -> X7ModelAdapter:
 
 def build_broken_objective_adapter(mode: str) -> ObjectiveAlgorithmAdapter:
     """Create intentionally defective objective callables for L01/L03/L04/L05 verification."""
-    from experiments.x7b.math import compute_x7b_objective_losses
 
     def _broken_fn(model: nn.Module, raw_batch: Any, **kwargs: Any) -> dict[str, Any]:
-        res = compute_x7b_objective_losses(model, raw_batch, **kwargs)
+        res = compute_reference_objective_losses(model, raw_batch, **kwargs)
         if mode == "wrong_reduction":
             # Corrupts CE scaling by 10x so L01 catches reference mismatch
             res = dict(res)
@@ -273,7 +271,7 @@ def build_broken_objective_adapter(mode: str) -> ObjectiveAlgorithmAdapter:
     return ObjectiveAlgorithmAdapter(
         subject_id=f"fixture-broken-obj-{mode}",
         objective_fn=_broken_fn,
-        objective_name="pure-ce-x7b-v1",
+        objective_name="gauntlet-ce-v1",
         is_fixture=True,
     )
 

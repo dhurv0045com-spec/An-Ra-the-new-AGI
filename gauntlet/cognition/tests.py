@@ -329,7 +329,7 @@ def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         clone = ctx.adapter.clone_isolated()
         m_clone = clone.get_torch_module()
         assert m_clone is not None
-        from experiments.x7b.math import compute_x7b_objective_losses
+        from gauntlet.adapters.reference_model import compute_reference_objective_losses
 
         m_clone.train()
         opt = torch.optim.SGD(m_clone.parameters(), lr=1e-3)
@@ -345,7 +345,7 @@ def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         for _ in range(min(3, budget.max_updates)):
             opt.zero_grad(set_to_none=True)
             with torch.enable_grad():
-                res_loss = compute_x7b_objective_losses(m_clone, batch, objective="pure-ce-x7b-v1", max_length=256)
+                res_loss = compute_reference_objective_losses(m_clone, batch, objective="gauntlet-ce-v1", max_length=256)
                 loss = res_loss.get("total_loss_t", res_loss.get("total_loss"))
                 loss.backward()
             ctx.counters["backward_passes"] += 1

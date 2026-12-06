@@ -4,14 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from experiments.x7.models import build_x7_model
-
 from gauntlet.__main__ import main as cli_main
 from gauntlet.adapters import (
     ExactOraclePolicy,
     FamilyShortcutPolicy,
     LastRowCopyPolicy,
     RandomBytePolicy,
+    build_gauntlet_model,
     save_x7_checkpoint_for_gauntlet,
 )
 from gauntlet.contracts import EpistemicStatus, TestTier
@@ -97,10 +96,10 @@ def test_comparability_gate_rejects_mismatched_profiles_and_pairs_compatible_run
 
 def test_end_to_end_cli_on_two_disposable_checkpoints(tmp_path: Path) -> None:
     ckpt_a = save_x7_checkpoint_for_gauntlet(
-        build_x7_model("Base", "tiny", seed=7), tmp_path / "base.pt", architecture="Base", scale="tiny", is_fixture=True
+        build_gauntlet_model("Base", "tiny", seed=7), tmp_path / "base.pt", architecture="Base", scale="tiny", is_fixture=True
     )
     ckpt_b = save_x7_checkpoint_for_gauntlet(
-        build_x7_model("P-Ref+", "tiny", seed=7), tmp_path / "pref.pt", architecture="P-Ref+", scale="tiny", is_fixture=True
+        build_gauntlet_model("P-Ref+", "tiny", seed=7), tmp_path / "pref.pt", architecture="P-Ref+", scale="tiny", is_fixture=True
     )
     run_a = tmp_path / "run_base"
     run_b = tmp_path / "run_pref"

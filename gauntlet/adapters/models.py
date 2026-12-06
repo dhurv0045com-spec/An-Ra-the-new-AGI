@@ -16,15 +16,19 @@ from anra_v5.elendril.representation import SpecialToken, UTF8
 from anra_v5.planthir.checkpoint_intelligence import CheckpointCatalog
 from anra_v5.planthir.contracts import ObservablePolicy, UniversalObservation
 from anra_v5.planthir.scoring import decode_generated_bytes
-from experiments.x4.models import encode_prompt_and_target_pair
-from experiments.x7.interventions import _decision_hidden, _swap_internal_decision
-from experiments.x7.models import X7_ABLATIONS, X7_ARCHITECTURES, X7CognitiveModel, build_x7_model
-from experiments.x7b.math import batched_candidate_scores
 from v5_model.core import packed_layout
 
 from gauntlet.contracts import AdapterCapabilities, SubjectManifest, canonical_sha256
 
 from .base import PredictionOutput, SubjectAdapter
+from .reference_model import (
+    REFERENCE_ABLATIONS,
+    REFERENCE_ARCHITECTURES,
+    GauntletReferenceByteModel,
+    batched_byte_candidate_scores,
+    build_gauntlet_model,
+    swap_core_hidden_context,
+)
 
 
 def compute_module_weight_sha256(module: nn.Module) -> str:
@@ -64,7 +68,7 @@ class X7ModelAdapter(SubjectAdapter):
         can_depth = arch in ("C-DEPTH+", "U4-Fix") or "DEPTH" in arch or "U4" in arch
         mechs: list[str] = []
         if hasattr(model, "ablate_mechanism"):
-            mechs = list(X7_ABLATIONS)
+            mechs = list(REFERENCE_ABLATIONS)
         w_sha = compute_module_weight_sha256(model)
         caps = AdapterCapabilities(
             can_generate=hasattr(model, "generate_bytes_batch"),
@@ -159,7 +163,7 @@ class X7ModelAdapter(SubjectAdapter):
     ) -> list[float]:
         self.model.eval()
         max_len = int(getattr(self.model, "max_ctx", 512))
-        scores = batched_candidate_scores(
+        scores = batched_byte_candidate_scores(
             self.model,
             prompt,
             candidates,
@@ -179,12 +183,7 @@ class X7ModelAdapter(SubjectAdapter):
 
     @contextmanager
     def swap_hidden(self, donor_prompt: str | None, mode: str = "donor", *, seed: int = 0) -> Iterator[None]:
-        dev = next(self.model.parameters()).device
-        if donor_prompt is None or mode == "same":
-            source = torch.zeros((int(getattr(self.model, "d_model", 64)),), device=dev)
-        else:
-            source = _decision_hidden(self.model, donor_prompt, dev)
-        with _swap_internal_decision(self.model, source, mode, seed=seed):
+        with swap_core_hidden_context(self.model, donor_prompt, mode=mode, seed=seed):
             yield
 
     def clone_isolated(self) -> "X7ModelAdapter":
@@ -346,8 +345,13 @@ class CheckpointArtifactAdapter(SubjectAdapter):
             sd = dict(self.payload)
         arch = self.payload.get("architecture")
         scale = self.payload.get("scale", "tiny")
-        if isinstance(sd, Mapping) and isinstance(arch, str) and arch in X7_ARCHITECTURES:
-            model = build_x7_model(arch, str(scale), seed=int(self.payload.get("seed", 7)))
+        schema = self.payload.get("schema", "")
+        if isinstance(sd, Mapping) and isinstance(arch, str) and arch in REFERENCE_ARCHITECTURES:
+            seed = int(self.payload.get("seed", 7))
+            if schema == "gauntlet-ref-checkpoint-v1" or str(scale).lower() == "reference":
+                model: nn.Module = GauntletReferenceByteModel(architecture=arch, seed=seed)
+            else:
+                model = build_gauntlet_model(arch, str(scale), seed=seed)
             model.load_state_dict(sd, strict=True)
             self.inner_adapter = X7ModelAdapter(
                 model,
@@ -475,7 +479,7 @@ class ObjectiveAlgorithmAdapter(SubjectAdapter):
     ) -> None:
         self.objective_fn = objective_fn
         self.objective_name = str(objective_name)
-        self.model_factory = model_factory or (lambda: build_x7_model("Base", "tiny", seed=7))
+        self.model_factory = model_factory or (lambda: build_gauntlet_model("Base", "tiny", seed=7))
         self.extra_kwargs = dict(extra_kwargs or {})
         manifest = SubjectManifest(
             subject_id=subject_id,
@@ -529,7 +533,7 @@ class ArchiveReceiptAdapter(SubjectAdapter):
 
 
 def save_x7_checkpoint_for_gauntlet(
-    model: X7CognitiveModel,
+    model: nn.Module,
     path: Path | str,
     *,
     architecture: str,
@@ -539,13 +543,14 @@ def save_x7_checkpoint_for_gauntlet(
     training_exposure: Mapping[str, Any] | None = None,
     metadata: Mapping[str, Any] | None = None,
 ) -> Path:
-    """Persist an X7CognitiveModel with full Gauntlet-inspectable metadata."""
+    """Persist a compatible X7 or Reference model with full Gauntlet-inspectable metadata."""
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
+    is_ref = isinstance(model, GauntletReferenceByteModel) or str(scale).lower() == "reference"
     payload = {
-        "schema": "gauntlet-x7-checkpoint-v1",
+        "schema": "gauntlet-ref-checkpoint-v1" if is_ref else "gauntlet-x7-checkpoint-v1",
         "architecture": architecture,
-        "scale": scale,
+        "scale": "reference" if is_ref else scale,
         "seed": int(seed),
         "is_fixture": bool(is_fixture),
         "training_exposure": dict(training_exposure) if training_exposure is not None else None,

@@ -11,9 +11,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from anra_v5.elendril.representation import UTF8
-from experiments.x4.models import encode_prompt_and_target_pair
-from experiments.x7.models import build_x7_model
-from experiments.x7b.math import batched_candidate_scores
+from gauntlet.adapters.reference_model import (
+    batched_byte_candidate_scores,
+    build_gauntlet_model,
+    compute_reference_objective_losses,
+    encode_byte_prompt_and_target,
+    get_default_objective_fn,
+)
 from v5_model.core import packed_layout
 
 from gauntlet.adapters.base import EvaluatedContext
@@ -59,12 +63,10 @@ def _make_l_result(
 def _get_algo_parts(ctx: EvaluatedContext) -> tuple[Any, str, nn.Module]:
     if isinstance(ctx.adapter, ObjectiveAlgorithmAdapter):
         return ctx.adapter.objective_fn, ctx.adapter.objective_name, ctx.adapter.model_factory()
-    # Fallback for model/recipe evaluation using default X7B objective
-    from experiments.x7b.math import compute_x7b_objective_losses
-
+    fn, obj_name = get_default_objective_fn()
     mod = ctx.adapter.get_torch_module()
-    model = deepcopy(mod) if mod is not None else build_x7_model("Base", "tiny", seed=7)
-    return compute_x7b_objective_losses, "pure-ce-x7b-v1", model
+    model = deepcopy(mod) if mod is not None else build_gauntlet_model("Base", "tiny", seed=7)
+    return fn, obj_name, model
 
 
 def _sample_cases() -> list[dict[str, Any]]:
@@ -128,7 +130,7 @@ def _independent_reference_ce(model: nn.Module, cases: Sequence[Mapping[str, Any
     tot_tok = 0
     with torch.no_grad():
         for c in cases:
-            ids, elig, end = encode_prompt_and_target_pair(
+            ids, elig, end = encode_byte_prompt_and_target(
                 str(c["prompt"]), str(c["private_gold"]["typed_target"]), max_length=256
             )
             toks = torch.tensor([ids], dtype=torch.long)
@@ -290,8 +292,8 @@ def run_l03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     pa, pb = cases[0]["prompt"], cases[1]["prompt"]
     ya, yb = cases[0]["private_gold"]["typed_target"], cases[1]["private_gold"]["typed_target"]
     with torch.no_grad():
-        sa = batched_candidate_scores(model, pa, [ya, yb], max_length=256, include_eos=True)
-        sb = batched_candidate_scores(model, pb, [yb, ya], max_length=256, include_eos=True)
+        sa = batched_byte_candidate_scores(model, pa, [ya, yb], max_length=256, include_eos=True)
+        sb = batched_byte_candidate_scores(model, pb, [yb, ya], max_length=256, include_eos=True)
     # Check pairwise margin objective direction when applicable
     reversed_cases = deepcopy(cases)
     reversed_cases[0]["private_gold"]["typed_target"], reversed_cases[1]["private_gold"]["typed_target"] = yb, ya
@@ -334,8 +336,8 @@ def run_l04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     _, _, model = _get_algo_parts(ctx)
     prompt = "FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=12@1"
     with torch.no_grad():
-        s_prefix_no_eos = batched_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=False)
-        s_prefix_with_eos = batched_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=True)
+        s_prefix_no_eos = batched_byte_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=False)
+        s_prefix_with_eos = batched_byte_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=True)
         # Complete terminal answer includes EOS, so log-prob MUST be strictly lower (more negative) than prefix without EOS
         eos_gap_0 = float(s_prefix_no_eos[0].item() - s_prefix_with_eos[0].item())
         eos_gap_1 = float(s_prefix_no_eos[1].item() - s_prefix_with_eos[1].item())
@@ -415,24 +417,22 @@ def run_l06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     with torch.no_grad():
         pa = cases[0]["prompt"]
         cands = ["ANSWER:12", "ABSTAIN"]
-        batched_s = batched_candidate_scores(m2, pa, cands, max_length=256, include_eos=True)
+        batched_s = batched_byte_candidate_scores(m2, pa, cands, max_length=256, include_eos=True)
         serial_s = torch.stack(
-            [batched_candidate_scores(m2, pa, [c], max_length=256, include_eos=True)[0] for c in cands]
+            [batched_byte_candidate_scores(m2, pa, [c], max_length=256, include_eos=True)[0] for c in cands]
         )
         score_diff = float((batched_s - serial_s).abs().max().item())
 
     # Check microbatch accumulation parity on pure CE
-    from experiments.x7b.math import compute_x7b_objective_losses
-
     m_b = deepcopy(model).float()
     m_s = deepcopy(model).float()
     m_b.zero_grad(set_to_none=True)
     m_s.zero_grad(set_to_none=True)
     with torch.enable_grad():
-        lb = _loss_tensor(compute_x7b_objective_losses(m_b, {"cases": cases}, objective="pure-ce-x7b-v1", reduction="example", max_length=256))
+        lb = _loss_tensor(compute_reference_objective_losses(m_b, {"cases": cases}, objective="gauntlet-ce-v1", reduction="example", max_length=256))
         lb.backward()
         for c in cases:
-            ls = _loss_tensor(compute_x7b_objective_losses(m_s, {"cases": [c]}, objective="pure-ce-x7b-v1", reduction="example", max_length=256)) / len(cases)
+            ls = _loss_tensor(compute_reference_objective_losses(m_s, {"cases": [c]}, objective="gauntlet-ce-v1", reduction="example", max_length=256)) / len(cases)
             ls.backward()
     ctx.counters["backward_passes"] += 3
     grad_diff = max(
@@ -459,19 +459,17 @@ def run_l07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     """L07: Multi-term loss interference (component grad norms & cosine; diagnostic only)."""
     _, _, model = _get_algo_parts(ctx)
     cases = _sample_cases()
-    from experiments.x7b.math import compute_x7b_objective_losses
-
     def _grad_vec(obj_id: str) -> torch.Tensor:
         m = deepcopy(model)
         m.zero_grad(set_to_none=True)
         with torch.enable_grad():
-            res = compute_x7b_objective_losses(m, {"cases": cases}, objective=obj_id, max_length=256)
+            res = compute_reference_objective_losses(m, {"cases": cases}, objective=obj_id, max_length=256)
             _loss_tensor(res).backward()
         ctx.counters["backward_passes"] += 1
         return torch.cat([p.grad.detach().reshape(-1) for p in m.parameters() if p.grad is not None])
 
-    g_ce = _grad_vec("pure-ce-x7b-v1")
-    g_act = _grad_vec("action-choice-x7b-v1")
+    g_ce = _grad_vec("gauntlet-ce-v1")
+    g_act = _grad_vec("gauntlet-action-choice-v1")
     cos = float(F.cosine_similarity(g_ce.unsqueeze(0), g_act.unsqueeze(0)).item())
     return _make_l_result(
         contract,
@@ -553,7 +551,6 @@ def run_l09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     _, _, clone = _get_algo_parts(ctx)
     clone.train()
     cases = _sample_cases()
-    from experiments.x7b.math import compute_x7b_objective_losses
 
     opt = torch.optim.AdamW(clone.parameters(), lr=5e-4)
     steps = min(4, max(1, budget.max_updates))
@@ -561,7 +558,7 @@ def run_l09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     for _ in range(steps):
         opt.zero_grad(set_to_none=True)
         with torch.enable_grad():
-            loss = _loss_tensor(compute_x7b_objective_losses(clone, {"cases": cases}, objective="pure-ce-x7b-v1", max_length=256))
+            loss = _loss_tensor(compute_reference_objective_losses(clone, {"cases": cases}, objective="gauntlet-ce-v1", max_length=256))
             loss.backward()
         ctx.counters["backward_passes"] += 1
         opt.step()
@@ -601,7 +598,6 @@ def run_l10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     assert clone_mod is not None
     clone_mod.train()
     cases = _sample_cases()
-    from experiments.x7b.math import compute_x7b_objective_losses
 
     pre_ce = _independent_reference_ce(clone_mod, cases)
     opt = torch.optim.SGD(clone_mod.parameters(), lr=1e-3)
@@ -609,7 +605,7 @@ def run_l10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     for _ in range(steps):
         opt.zero_grad(set_to_none=True)
         with torch.enable_grad():
-            loss = _loss_tensor(compute_x7b_objective_losses(clone_mod, {"cases": cases}, objective="pure-ce-x7b-v1", max_length=256))
+            loss = _loss_tensor(compute_reference_objective_losses(clone_mod, {"cases": cases}, objective="gauntlet-ce-v1", max_length=256))
             loss.backward()
         ctx.counters["backward_passes"] += 1
         opt.step()

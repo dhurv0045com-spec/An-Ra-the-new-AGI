@@ -569,3 +569,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Built standalone `gauntlet/` package (`GAUNTLET.md`, `AGENT.md`, 57 versioned testers `I01-I06`/`D01-D09`/`A01-A12`/`L01-L10`/`C01-C13`/`G01-G03`/`E01-E04`, diff planner, shared `EvaluatedContext`, anti-fabrication diagnostics, cold verifier, CLI) reusing Palantiri L7.
 - Qualified on CPU against planted negative controls (`13 passed in 36.61s` in `tests/test_gauntlet_*.py`) plus 7 CLI runs (`data_std`, `algo_x7b`, `oracle`, `shortcut`, `random`, and disposable `Base`/`P-Ref+` tiny checkpoints, all `verify --strict` PASS, `weights_mutated=false`).
 - Published curated summary and coverage matrix under `Experiment Result/Gauntlet/V1_0_QUALIFICATION/`; trained S20/S50 checkpoint evaluation remains `BLOCKED_MISSING_ARTIFACT` locally with zero training launched.
+
+### 2026-12-06 | Antigravity (Neon) | Make GAUNTLET branch-independent across repo branches
+- Added `gauntlet/adapters/reference_model.py` (`GauntletReferenceByteModel`, reference byte encodings, causal context swap, and reference objectives) and replaced hard top-level `experiments.*` imports across `gauntlet/` and `tests/test_gauntlet_*.py` with portable defaults plus dynamic optional `x7`/`x7b` checks.
+- Verified on `Elendril` (`13 passed in 52.43s` in `tests/test_gauntlet_*.py`; `19 passed in 37.88s` across tree, manual parity, Level-7, and X7B math suites).

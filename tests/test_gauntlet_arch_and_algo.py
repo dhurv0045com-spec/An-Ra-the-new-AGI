@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import importlib
 from pathlib import Path
 
-from experiments.x7.models import build_x7_model
-from experiments.x7.objectives import compute_x7_objective_losses
-from experiments.x7b.math import compute_x7b_objective_losses
-
-from gauntlet.adapters import ObjectiveAlgorithmAdapter, X7ModelAdapter
+from gauntlet.adapters import (
+    ObjectiveAlgorithmAdapter,
+    X7ModelAdapter,
+    build_gauntlet_model,
+    compute_reference_objective_losses,
+)
 from gauntlet.contracts import TestStatus, TestTier
 from gauntlet.fixtures import (
     build_broken_objective_adapter,
@@ -24,7 +26,7 @@ def test_architecture_passes_healthy_and_catches_disconnected_and_fp16_defects(t
     b_std = build_budget_spec("standard", max_tier=TestTier.T2)
 
     # Healthy P-Ref+ tiny model passes A01, A02, A03, A12 and leaves weights untouched
-    pref = X7ModelAdapter(build_x7_model("P-Ref+", "tiny", seed=7), architecture_id="P-Ref+", is_fixture=True)
+    pref = X7ModelAdapter(build_gauntlet_model("P-Ref+", "tiny", seed=7), architecture_id="P-Ref+", is_fixture=True)
     res_ok = execute_gauntlet_run(pref, budget=b_std, out_dir=tmp_path / "pref_ok", requested_tests=("I01", "A01", "A02", "A03", "A12"))
     m_ok = {r.test_id: r for r in res_ok["results"]}
     assert m_ok["A01"].status == TestStatus.PASS
@@ -42,7 +44,7 @@ def test_architecture_passes_healthy_and_catches_disconnected_and_fp16_defects(t
     assert res_disc["diagnostics"]["epistemic_summary"]["confirmed_defects"] >= 1
 
     # Disconnected graft -> A11 FAILS while healthy D-GRAFT+ passes A11 with zero-init note
-    healthy_graft = X7ModelAdapter(build_x7_model("D-GRAFT+", "tiny", seed=7), architecture_id="D-GRAFT+", is_fixture=True)
+    healthy_graft = X7ModelAdapter(build_gauntlet_model("D-GRAFT+", "tiny", seed=7), architecture_id="D-GRAFT+", is_fixture=True)
     res_hg = execute_gauntlet_run(healthy_graft, budget=b_std, out_dir=tmp_path / "healthy_graft", requested_tests=("A01", "A11"))
     assert {r.test_id: r.status for r in res_hg["results"]}["A11"] == TestStatus.PASS
 
@@ -56,7 +58,7 @@ def test_architecture_passes_healthy_and_catches_disconnected_and_fp16_defects(t
     assert res_fp16["results"][0].status == TestStatus.FAIL
 
     # Unsupported depth scaling on Base -> planner excludes with NOT_RUN_UNSUPPORTED (or runner reports it)
-    base = X7ModelAdapter(build_x7_model("Base", "tiny", seed=7), architecture_id="Base", is_fixture=True)
+    base = X7ModelAdapter(build_gauntlet_model("Base", "tiny", seed=7), architecture_id="Base", is_fixture=True)
     res_a07 = execute_gauntlet_run(base, budget=b_std, out_dir=tmp_path / "a07_base", requested_tests=("A07",))
     excl = {e.test_id: e.reason_code for e in res_a07["plan"].excluded_tests}
     assert excl["A07"] == "NOT_RUN_UNSUPPORTED"
@@ -65,12 +67,24 @@ def test_architecture_passes_healthy_and_catches_disconnected_and_fp16_defects(t
 def test_algorithm_passes_x7_and_x7b_and_catches_broken_objectives_and_t3_nonmutation(tmp_path: Path) -> None:
     b_t1 = build_budget_spec("standard", max_tier=TestTier.T1)
 
-    # Real X7 and X7B objectives pass L01-L08
-    for name, fn, obj_id in (
-        ("x7_ce", compute_x7_objective_losses, "pure-ce"),
-        ("x7b_ce", compute_x7b_objective_losses, "pure-ce-x7b-v1"),
-        ("x7b_act", compute_x7b_objective_losses, "action-choice-x7b-v1"),
-    ):
+    # Portable reference objectives and available branch objectives (X7/X7B) pass L01-L08
+    objectives_to_test: list[tuple[str, object, str]] = [
+        ("gauntlet_ce", compute_reference_objective_losses, "gauntlet-ce-v1"),
+        ("gauntlet_act", compute_reference_objective_losses, "gauntlet-action-choice-v1"),
+    ]
+    try:
+        x7_obj = importlib.import_module("experiments.x7.objectives")
+        objectives_to_test.append(("x7_ce", x7_obj.compute_x7_objective_losses, "pure-ce"))
+    except ImportError:
+        pass
+    try:
+        x7b_math = importlib.import_module("experiments.x7b.math")
+        objectives_to_test.append(("x7b_ce", x7b_math.compute_x7b_objective_losses, "pure-ce-x7b-v1"))
+        objectives_to_test.append(("x7b_act", x7b_math.compute_x7b_objective_losses, "action-choice-x7b-v1"))
+    except ImportError:
+        pass
+
+    for name, fn, obj_id in objectives_to_test:
         adp = ObjectiveAlgorithmAdapter(subject_id=name, objective_fn=fn, objective_name=obj_id)
         res = execute_gauntlet_run(
             adp,
@@ -96,7 +110,7 @@ def test_algorithm_passes_x7_and_x7b_and_catches_broken_objectives_and_t3_nonmut
 
     # T3 L09/L10 runs bounded clone adaptation without mutating original checkpoint weights
     b_t3 = build_budget_spec("deep", max_tier=TestTier.T3, max_updates=3)
-    pref = X7ModelAdapter(build_x7_model("P-Ref+", "tiny", seed=7), architecture_id="P-Ref+", is_fixture=True)
+    pref = X7ModelAdapter(build_gauntlet_model("P-Ref+", "tiny", seed=7), architecture_id="P-Ref+", is_fixture=True)
     res_t3 = execute_gauntlet_run(pref, budget=b_t3, out_dir=tmp_path / "t3_probe", requested_tests=("I01", "L09", "L10"))
     m_t3 = {r.test_id: r for r in res_t3["results"]}
     assert m_t3["L09"].status == TestStatus.OBSERVED

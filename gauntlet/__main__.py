@@ -8,15 +8,15 @@ from pathlib import Path
 import sys
 from typing import Any, Sequence
 
-from experiments.x7.models import build_x7_model
-
 from gauntlet.adapters import (
     CheckpointArtifactAdapter,
     DatasetAdapter,
     ObjectiveAlgorithmAdapter,
     X7ModelAdapter,
     build_branch_subject_manifest,
+    build_gauntlet_model,
     discover_local_subjects,
+    get_default_objective_fn,
     load_builtin_policy,
     load_subject_from_manifest,
 )
@@ -59,17 +59,16 @@ def _resolve_subject(args: argparse.Namespace) -> Any:
         ]
         return DatasetAdapter(subject_id="public_anchor_v1", splits={"public_anchor": rows})
     if kind == "algorithm":
-        from experiments.x7b.math import compute_x7b_objective_losses
-
+        fn, obj_name = get_default_objective_fn()
         return ObjectiveAlgorithmAdapter(
-            subject_id="x7b:pure-ce-x7b-v1",
-            objective_fn=compute_x7b_objective_losses,
-            objective_name="pure-ce-x7b-v1",
+            subject_id=f"gauntlet:{obj_name}",
+            objective_fn=fn,
+            objective_name=obj_name,
         )
     if kind == "architecture":
         arch = getattr(args, "arch", None) or "Base"
         scale = getattr(args, "scale", None) or "tiny"
-        return X7ModelAdapter(build_x7_model(arch, scale, seed=7), architecture_id=arch, is_fixture=True)
+        return X7ModelAdapter(build_gauntlet_model(arch, scale, seed=7), architecture_id=arch, is_fixture=True)
     if kind == "archive":
         if not getattr(args, "archive", None):
             raise SystemExit("--archive <dir> is required for --subject archive")
