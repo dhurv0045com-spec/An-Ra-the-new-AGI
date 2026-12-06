@@ -1,0 +1,243 @@
+"""Command-line interface for GAUNTLET (`python -m gauntlet ...`)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from typing import Any, Sequence
+
+from gauntlet.adapters import (
+    CheckpointArtifactAdapter,
+    DatasetAdapter,
+    ObjectiveAlgorithmAdapter,
+    X7ModelAdapter,
+    build_branch_subject_manifest,
+    build_gauntlet_model,
+    discover_local_subjects,
+    get_default_objective_fn,
+    load_builtin_policy,
+    load_subject_from_manifest,
+)
+from gauntlet.contracts import TestTier, serialize_json
+from gauntlet.diagnostics import diagnose_run
+from gauntlet.planner import analyze_git_diff, build_execution_plan
+from gauntlet.protocols import build_budget_spec, build_panel
+from gauntlet.registry import build_default_registry
+from gauntlet.runner import execute_gauntlet_run
+from gauntlet.scoring import compare_runs, export_comparison_csv, verify_run
+
+
+def _resolve_subject(args: argparse.Namespace) -> Any:
+    kind = str(args.subject).strip().lower()
+    if getattr(args, "manifest", None):
+        return load_subject_from_manifest(args.manifest)
+    if getattr(args, "policy", None):
+        return load_builtin_policy(args.policy)
+    if getattr(args, "checkpoint", None):
+        return CheckpointArtifactAdapter(args.checkpoint)
+    if kind == "data":
+        panel = build_panel("public_anchor_v1", parents_per_family=2)
+        rows = [
+            {
+                "case_id": c.case_id,
+                "parent_id": c.parent_id,
+                "family": c.family,
+                "renderer": c.renderer,
+                "is_edited": c.is_edited,
+                "edit_relevance": c.edit_relevance,
+                "ladder_level": c.ladder_level,
+                "prompt": c.public_prompt,
+                "available_actions": list(c.available_actions),
+                "value_kind": c.value_kind,
+                "gold_op": c.gold_op,
+                "gold_payload": c.gold_payload,
+                "structural_key": c.structural_key,
+            }
+            for c in panel.cases
+        ]
+        return DatasetAdapter(subject_id="public_anchor_v1", splits={"public_anchor": rows})
+    if kind == "algorithm":
+        fn, obj_name = get_default_objective_fn()
+        return ObjectiveAlgorithmAdapter(
+            subject_id=f"gauntlet:{obj_name}",
+            objective_fn=fn,
+            objective_name=obj_name,
+        )
+    if kind == "architecture":
+        arch = getattr(args, "arch", None) or "Base"
+        scale = getattr(args, "scale", None) or "tiny"
+        return X7ModelAdapter(build_gauntlet_model(arch, scale, seed=7), architecture_id=arch, is_fixture=True)
+    if kind == "archive":
+        if not getattr(args, "archive", None):
+            raise SystemExit("--archive <dir> is required for --subject archive")
+        from gauntlet.adapters import ArchiveReceiptAdapter
+
+        return ArchiveReceiptAdapter(args.archive)
+    raise SystemExit(f"Cannot resolve subject {kind!r}; provide --manifest, --checkpoint, --policy, or supported kind")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="gauntlet", description="GAUNTLET Universal AN-RA Evaluation Instrument")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_disc = sub.add_parser("discover", help="Discover local checkpoints, archives, modules & built-in subjects")
+    p_disc.add_argument("--root", default=".")
+
+    p_list = sub.add_parser("list", help="List registered Gauntlet tests")
+    p_list.add_argument("--category", default=None)
+    p_list.add_argument("--tier", default=None)
+    p_list.add_argument("--subject", default=None)
+    p_list.add_argument("--profile", default=None)
+    p_list.add_argument("--json", action="store_true")
+
+    p_plan = sub.add_parser("plan", help="Dry-run test selection plan for a subject or Git branch diff")
+    p_plan.add_argument("--subject", required=True)
+    p_plan.add_argument("--ref", default="HEAD")
+    p_plan.add_argument("--base", default="HEAD~1")
+    p_plan.add_argument("--root", default=".")
+    p_plan.add_argument("--manifest", default=None)
+    p_plan.add_argument("--checkpoint", default=None)
+    p_plan.add_argument("--policy", default=None)
+    p_plan.add_argument("--arch", default="Base")
+    p_plan.add_argument("--profile", default="standard")
+    p_plan.add_argument("--max-tier", default=None)
+    p_plan.add_argument("--tests", default=None, help="Comma-separated test IDs")
+    p_plan.add_argument("--out", default=None)
+
+    p_run = sub.add_parser("run", help="Execute a Gauntlet evaluation plan")
+    p_run.add_argument("--subject", required=True)
+    p_run.add_argument("--manifest", default=None)
+    p_run.add_argument("--checkpoint", default=None)
+    p_run.add_argument("--policy", default=None)
+    p_run.add_argument("--arch", default="Base")
+    p_run.add_argument("--scale", default="tiny")
+    p_run.add_argument("--archive", default=None)
+    p_run.add_argument("--profile", default="standard")
+    p_run.add_argument("--max-tier", default=None)
+    p_run.add_argument("--tests", default=None)
+    p_run.add_argument("--budget-seconds", type=float, default=None)
+    p_run.add_argument("--cache-dir", default=None)
+    p_run.add_argument("--resume", action="store_true")
+    p_run.add_argument("--run-id", default=None)
+    p_run.add_argument("--out", required=True)
+
+    p_cmp = sub.add_parser("compare", help="Compare two or more Gauntlet run directories")
+    p_cmp.add_argument("--runs", nargs="+", required=True)
+    p_cmp.add_argument("--require-compatible", action="store_true", default=False)
+    p_cmp.add_argument("--out", default=None)
+    p_cmp.add_argument("--csv", default=None)
+
+    p_diag = sub.add_parser("diagnose", help="Inspect or re-run diagnostics on a Gauntlet run directory")
+    p_diag.add_argument("--run", required=True)
+    p_diag.add_argument("--profile", default="deep")
+    p_diag.add_argument("--max-tier", default="T2")
+    p_diag.add_argument("--out", default=None)
+
+    p_ver = sub.add_parser("verify", help="Independently cold-rescore and verify a Gauntlet run directory")
+    p_ver.add_argument("--run", required=True)
+    p_ver.add_argument("--strict", action="store_true", default=False)
+
+    args = parser.parse_args(argv)
+    reg = build_default_registry()
+
+    if args.command == "discover":
+        info = discover_local_subjects(args.root)
+        print(serialize_json(info))
+        return 0
+
+    if args.command == "list":
+        tests = reg.list_tests(
+            category=args.category,
+            tier=args.tier,
+            subject_kind=args.subject,
+            profile=args.profile,
+        )
+        if args.json:
+            print(serialize_json([t.metadata_dict() for t in tests]))
+        else:
+            for t in tests:
+                print(f"{t.test_id}@{t.version} [{t.tier.value} | {t.category}] {t.name}")
+        return 0
+
+    if args.command == "plan":
+        budget = build_budget_spec(args.profile, max_tier=args.max_tier)
+        diff_summary = None
+        if args.subject == "branch":
+            diff_summary = analyze_git_diff(args.root, base_ref=args.base, target_ref=args.ref)
+            subject = build_branch_subject_manifest(
+                branch=args.ref,
+                commit=diff_summary.get("commit"),
+                changed_paths=diff_summary.get("changed_paths", ()),
+                inferred_kind=diff_summary.get("inferred_subject_kind", "branch"),
+            )
+        else:
+            subject = _resolve_subject(args).manifest
+        req = [x.strip() for x in args.tests.split(",") if x.strip()] if args.tests else None
+        plan = build_execution_plan(subject, budget, reg, requested_tests=req, diff_summary=diff_summary)
+        txt = serialize_json(plan)
+        if args.out:
+            Path(args.out).write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0
+
+    if args.command == "run":
+        budget = build_budget_spec(args.profile, max_tier=args.max_tier, max_wall_seconds=args.budget_seconds)
+        adapter = _resolve_subject(args)
+        req = [x.strip() for x in args.tests.split(",") if x.strip()] if args.tests else None
+        res = execute_gauntlet_run(
+            adapter,
+            budget=budget,
+            out_dir=args.out,
+            registry=reg,
+            requested_tests=req,
+            cache_dir=args.cache_dir,
+            resume=args.resume,
+            run_id=args.run_id,
+        )
+        summary = {
+            "run_id": res["run_id"],
+            "out_dir": res["out_dir"],
+            "integrity_gate_passed": res["scorecard"].integrity_gate_passed,
+            "coverage": res["scorecard"].coverage,
+            "published_overall_score": res["scorecard"].published_overall_score,
+            "finding_count": res["diagnostics"]["finding_count"],
+        }
+        print(serialize_json(summary))
+        return 0
+
+    if args.command == "compare":
+        report = compare_runs(args.runs, require_compatible=args.require_compatible)
+        txt = serialize_json(report)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.mkdir(parents=True, exist_ok=True)
+            (out_p / "COMPARISON.json").write_text(txt, encoding="utf-8")
+        if args.csv:
+            export_comparison_csv(report, args.csv)
+        print(txt)
+        return 0 if (report.compatible or not args.require_compatible) else 2
+
+    if args.command == "diagnose":
+        run_root = Path(args.run)
+        diag = json.loads((run_root / "DIAGNOSTICS.json").read_text(encoding="utf-8"))
+        if args.out:
+            out_p = Path(args.out)
+            out_p.mkdir(parents=True, exist_ok=True)
+            (out_p / "DIAGNOSTICS.json").write_text(serialize_json(diag), encoding="utf-8")
+        print(serialize_json(diag))
+        return 0
+
+    if args.command == "verify":
+        receipt = verify_run(args.run)
+        print(serialize_json(receipt))
+        if args.strict and not receipt.verified:
+            return 2
+        return 0 if receipt.verified else 1
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

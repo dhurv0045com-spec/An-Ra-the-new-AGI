@@ -381,3 +381,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Updated `audit_fp16_autocast_source` (`instrument.py`) to honor `autocast(..., enabled=False)` / `amp_autocast_context(..., use_amp=False)` blocks and highlight that `torch.autocast` downcasts `torch.bmm`/`matmul`/`einsum` outputs to `float16` even with `.float()` inputs.
 - Documented both `torch.bmm` FP16 autocast disabling and strictly causal `Conv1d` left-padding (`F.pad(..., (kernel_size - 1, 0))`, `padding=0`) across 3-way manuals (`orchestrator_agent.md`, `execution_agent.md`, `agent.md`).
 - Added `test_fp16_bmm_float_inputs_still_downcast_and_autocast_disabled_fix` (`tests/test_planthir_fp16_autocast_gate.py`) and verified FP16/manual/Level-7/tree suites, `shield`, and `doctor` on CPU (live GPU pending).
+
+### 2026-12-06 | Antigravity (Neon) | Integrate GAUNTLET v1.0 Universal Evaluation Instrument
+- Ported branch-independent `gauntlet/` (`GAUNTLET.md`, `AGENT.md`, 57 versioned testers, reference adapters, diff planner, diagnostics, CLI), `tests/test_gauntlet_*.py`, and curated qualification report `Experiment Result/Gauntlet/V1_0_QUALIFICATION/` onto `palantiri`.
+- Updated `AGENTS.md`, `README.md`, `pyproject.toml`, and `.gitignore`; verified `python -m gauntlet list` and pytest on `palantiri` with zero training launched.
