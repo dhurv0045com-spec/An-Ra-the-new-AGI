@@ -569,3 +569,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Diagnosed CUDA autocast rejecting probability-based BCE in the owner preflight.
 - Run the inherited calibration objective in FP32 and qualify it first, with device and job details on errors.
 - Added CPU and CUDA worker regressions and repinned the notebook. Live dual-T4 verification is pending.
+
+### 2026-12-07 | Codex | X7B CUDA rerun verification
+- Reproduced the Kaggle BCE autocast exception on RTX 4050 with PyTorch 2.14.1+cu126 and verified two successful S20 calibration updates after the fix.
+- Passed 32 tests, FP16 recovery parity, and S20/S50 candidate and generated-text parity on one CUDA device.
+- Verified the published notebook pin, 10 X7 checkpoints, and four X6 donor leaves. Kaggle dual-T4 qualification remains pending.
