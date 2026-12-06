@@ -41,3 +41,9 @@ foundry_data/
 /Experiment Result/Planthir/**/*.zip
 /Experiment Result/Planthir/**/*.npz
 /Experiment Result/Planthir/**/*.bin
+
+# Gauntlet caches & raw run outputs stay outside Git; curated Experiment Result/Gauntlet/*.md/*.json stay tracked.
+.gauntlet_cache/
+**/EVIDENCE.jsonl
+**/SEALED_ACCESS_LOG.jsonl
+**/SEALED_CONFIRM_LOCK.json

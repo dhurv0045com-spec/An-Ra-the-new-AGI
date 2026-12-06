@@ -1,0 +1,347 @@
+{
+  "base_commit": "96376e38cb008b9586d261fd874f0a61d234162e",
+  "branch_diff_plan_sample": [
+    "I01",
+    "I02",
+    "I04"
+  ],
+  "disposable_checkpoint_comparison": {
+    "compatible": true,
+    "paired_tests": {
+      "ckpt-pref_tiny-bbee9a30f8-plan-5646d": {
+        "baseline_exact_rate": 0.0,
+        "candidate_exact_rate": 0.0,
+        "cohens_h": 0.0,
+        "delta_rate": 0.0,
+        "holm_bonferroni": {
+          "adjusted_p_value": 1.0,
+          "rejected": false
+        },
+        "mcnemar": {
+          "accuracy_delta": 0.0,
+          "b_baseline_only": 0,
+          "both_correct": 0,
+          "both_wrong": 176,
+          "c_treatment_only": 0,
+          "discordant": 0,
+          "n": 176,
+          "p_value": 1.0,
+          "schema": "anra-planthir-mcnemar-v1",
+          "significant_at_005": false
+        },
+        "parent_cluster_delta_95ci": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "method": "cluster_bootstrap_95",
+          "n_clusters": 44,
+          "small_sample_warning": false
+        },
+        "shared_cases": 176
+      }
+    }
+  },
+  "gauntlet_version": "1.0.0",
+  "historical_checkpoints_local": {
+    "reason": "Zero real trained S20/S50 .pt checkpoints or Kaggle result archives exist on local disk; no training launched.",
+    "status": "BLOCKED_MISSING_ARTIFACT"
+  },
+  "palantiri_level7_checks": {
+    "calibrate_faults": "6/6",
+    "doctor": "GREEN_SIGNAL",
+    "level": 7,
+    "shield": "4/4"
+  },
+  "policy_comparison": {
+    "gauntlet-exact-oracle-v1-plan-85281": {
+      "baseline_exact_rate": 0.0,
+      "candidate_exact_rate": 1.0,
+      "cohens_h": 3.141592653589793,
+      "delta_rate": 1.0,
+      "holm_bonferroni": {
+        "adjusted_p_value": 4.176194859519056e-53,
+        "rejected": true
+      },
+      "mcnemar": {
+        "accuracy_delta": 1.0,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 0,
+        "c_treatment_only": 176,
+        "discordant": 176,
+        "n": 176,
+        "p_value": 2.088097429759528e-53,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "parent_cluster_delta_95ci": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "method": "cluster_bootstrap_95",
+        "n_clusters": 44,
+        "small_sample_warning": false
+      },
+      "shared_cases": 176
+    },
+    "gauntlet-family-shortcut-v1-plan-5620c": {
+      "baseline_exact_rate": 0.0,
+      "candidate_exact_rate": 0.0,
+      "cohens_h": 0.0,
+      "delta_rate": 0.0,
+      "holm_bonferroni": {
+        "adjusted_p_value": 1.0,
+        "rejected": false
+      },
+      "mcnemar": {
+        "accuracy_delta": 0.0,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 176,
+        "c_treatment_only": 0,
+        "discordant": 0,
+        "n": 176,
+        "p_value": 1.0,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "parent_cluster_delta_95ci": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "method": "cluster_bootstrap_95",
+        "n_clusters": 44,
+        "small_sample_warning": false
+      },
+      "shared_cases": 176
+    }
+  },
+  "qualified_runs": {
+    "algo_x7b": {
+      "c11_regret": null,
+      "c12_four_view_joint": null,
+      "c12_marginal": null,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 45,
+        "executed_count": 12,
+        "failed_count": 0,
+        "not_run_budget_count": 0,
+        "passed_count": 11,
+        "planned_count": 12
+      },
+      "e01_params": null,
+      "epistemic_summary": {
+        "confirmed_defects": 0,
+        "localized_bottlenecks": 0,
+        "unknown_causes": 0
+      },
+      "g03_status": null,
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 300.625,
+      "post_sha256": null,
+      "pre_sha256": null,
+      "published_overall_score": null,
+      "run_id": "x7b:pure-ce-x7b-v1-plan-fa2a3",
+      "subject_kind": "algorithm",
+      "updates_performed": 1,
+      "verified": true,
+      "wall_seconds": 3.44979349989444,
+      "weights_mutated": false
+    },
+    "ckpt_base": {
+      "c11_regret": 1.8687499999999995,
+      "c12_four_view_joint": 0.0,
+      "c12_marginal": 0.0,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 20,
+        "executed_count": 37,
+        "failed_count": 0,
+        "not_run_budget_count": 0,
+        "passed_count": 19,
+        "planned_count": 37
+      },
+      "e01_params": 56374.0,
+      "epistemic_summary": {
+        "confirmed_defects": 0,
+        "localized_bottlenecks": 0,
+        "unknown_causes": 1
+      },
+      "g03_status": "PASS",
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 307.109375,
+      "post_sha256": "8d6f2c6b8f5c5391576e14aff22cd44551956b0c264ee64bd68f13e9e1ded503",
+      "pre_sha256": "8d6f2c6b8f5c5391576e14aff22cd44551956b0c264ee64bd68f13e9e1ded503",
+      "published_overall_score": 0.0,
+      "run_id": "ckpt-base_tiny-3fd534034c-plan-d600b",
+      "subject_kind": "checkpoint",
+      "updates_performed": 2,
+      "verified": true,
+      "wall_seconds": 4.990172700025141,
+      "weights_mutated": false
+    },
+    "ckpt_pref": {
+      "c11_regret": 1.8687499999999995,
+      "c12_four_view_joint": 0.0,
+      "c12_marginal": 0.0,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 20,
+        "executed_count": 37,
+        "failed_count": 0,
+        "not_run_budget_count": 0,
+        "passed_count": 19,
+        "planned_count": 37
+      },
+      "e01_params": 60296.0,
+      "epistemic_summary": {
+        "confirmed_defects": 0,
+        "localized_bottlenecks": 0,
+        "unknown_causes": 1
+      },
+      "g03_status": "PASS",
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 319.796875,
+      "post_sha256": "e156d0dbc81ddb8b28e9b69bec0bd080b671f243159227314fe302d3553689d9",
+      "pre_sha256": "e156d0dbc81ddb8b28e9b69bec0bd080b671f243159227314fe302d3553689d9",
+      "published_overall_score": 0.0,
+      "run_id": "ckpt-pref_tiny-bbee9a30f8-plan-5646d",
+      "subject_kind": "checkpoint",
+      "updates_performed": 2,
+      "verified": true,
+      "wall_seconds": 27.82518639997579,
+      "weights_mutated": false
+    },
+    "data_std": {
+      "c11_regret": null,
+      "c12_four_view_joint": null,
+      "c12_marginal": null,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 43,
+        "executed_count": 14,
+        "failed_count": 0,
+        "not_run_budget_count": 0,
+        "passed_count": 12,
+        "planned_count": 14
+      },
+      "e01_params": null,
+      "epistemic_summary": {
+        "confirmed_defects": 0,
+        "localized_bottlenecks": 0,
+        "unknown_causes": 0
+      },
+      "g03_status": null,
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 206.296875,
+      "post_sha256": null,
+      "pre_sha256": null,
+      "published_overall_score": null,
+      "run_id": "public_anchor_v1-plan-afcad",
+      "subject_kind": "data",
+      "updates_performed": 0,
+      "verified": true,
+      "wall_seconds": 0.08799689984880388,
+      "weights_mutated": false
+    },
+    "pol_oracle": {
+      "c11_regret": 0.0,
+      "c12_four_view_joint": 1.0,
+      "c12_marginal": 1.0,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 32,
+        "executed_count": 25,
+        "failed_count": 0,
+        "not_run_budget_count": 0,
+        "passed_count": 9,
+        "planned_count": 25
+      },
+      "e01_params": 0.0,
+      "epistemic_summary": {
+        "confirmed_defects": 0,
+        "localized_bottlenecks": 0,
+        "unknown_causes": 0
+      },
+      "g03_status": "PASS",
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 206.71875,
+      "post_sha256": null,
+      "pre_sha256": null,
+      "published_overall_score": 100.0,
+      "run_id": "gauntlet-exact-oracle-v1-plan-85281",
+      "subject_kind": "model",
+      "updates_performed": 0,
+      "verified": true,
+      "wall_seconds": 0.3160242000594735,
+      "weights_mutated": false
+    },
+    "pol_random": {
+      "c11_regret": 1.6135416666666667,
+      "c12_four_view_joint": 0.0,
+      "c12_marginal": 0.0,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 32,
+        "executed_count": 25,
+        "failed_count": 2,
+        "not_run_budget_count": 0,
+        "passed_count": 7,
+        "planned_count": 25
+      },
+      "e01_params": 0.0,
+      "epistemic_summary": {
+        "confirmed_defects": 1,
+        "localized_bottlenecks": 1,
+        "unknown_causes": 1
+      },
+      "g03_status": "FAIL",
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 206.3515625,
+      "post_sha256": null,
+      "pre_sha256": null,
+      "published_overall_score": 0.0,
+      "run_id": "gauntlet-random-policy-s1234-plan-fc958",
+      "subject_kind": "model",
+      "updates_performed": 0,
+      "verified": true,
+      "wall_seconds": 0.26799750002101064,
+      "weights_mutated": false
+    },
+    "pol_shortcut": {
+      "c11_regret": 1.5895833333333333,
+      "c12_four_view_joint": 0.0,
+      "c12_marginal": 0.0,
+      "coverage": {
+        "error_count": 0,
+        "excluded_count": 32,
+        "executed_count": 25,
+        "failed_count": 1,
+        "not_run_budget_count": 0,
+        "passed_count": 8,
+        "planned_count": 25
+      },
+      "e01_params": 0.0,
+      "epistemic_summary": {
+        "confirmed_defects": 0,
+        "localized_bottlenecks": 1,
+        "unknown_causes": 1
+      },
+      "g03_status": "FAIL",
+      "integrity_gate_passed": true,
+      "peak_rss_mb": 206.93359375,
+      "post_sha256": null,
+      "pre_sha256": null,
+      "published_overall_score": 0.0,
+      "run_id": "gauntlet-family-shortcut-v1-plan-5620c",
+      "subject_kind": "model",
+      "updates_performed": 0,
+      "verified": true,
+      "wall_seconds": 0.25143529986962676,
+      "weights_mutated": false
+    }
+  },
+  "schema": "gauntlet-v1.0",
+  "scorer_version": "gauntlet-scorer-v1.0"
+}

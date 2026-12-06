@@ -508,3 +508,7 @@ Published the partial-run report with 60 scale confirmations and 63 donor-depend
 ## 2026-12-03 | Codex | Strengthen Y8 owner report
 Verified matched training streams and paired family discordances; reranked frozen checkpoint edges under cosine scoring and quantified uncertainty in realized information-policy gains.
 Added an executable audit, compact follow-up measurements, and decision tests to the owner report.
+
+## 2026-12-06 | Antigravity (Neon) | Integrate GAUNTLET v1.0 Universal Evaluation Instrument
+Ported branch-independent `gauntlet/` (`GAUNTLET.md`, `AGENT.md`, 57 versioned testers, reference adapters, diff planner, diagnostics, CLI), `tests/test_gauntlet_*.py`, and curated qualification report `Experiment Result/Gauntlet/V1_0_QUALIFICATION/` onto `hitchhiker`.
+Updated `AGENTS.md`, `README.md`, `pyproject.toml`, and `.gitignore`; verified `python -m gauntlet list` and pytest on `hitchhiker` with zero training launched.

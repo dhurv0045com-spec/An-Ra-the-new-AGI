@@ -12,3 +12,7 @@ After each meaningful change, upgrade or execution in this repository, append an
 ## Curated owner results
 
 In `Experiment Result/V7/` and `Experiment Result/V7.1/`, commit only focused Markdown reports and essential curated JSON metrics/provenance. Keep owner-supplied ZIPs, full raw receipts, plots, duplicate CSV exports and raw intake directories outside Git. Maintain reusable analysis code under `tools/`.
+
+## Universal evaluation (`gauntlet/`)
+
+Read [`gauntlet/AGENT.md`](gauntlet/AGENT.md) and [`gauntlet/GAUNTLET.md`](gauntlet/GAUNTLET.md) before evaluating any AN-RA architecture, learning algorithm, dataset, checkpoint, or branch change (`python -m gauntlet --help`). Keep raw Gauntlet `EVIDENCE.jsonl`, cache directories, and `.pt` checkpoints outside Git; commit only curated summaries under `Experiment Result/Gauntlet/`.

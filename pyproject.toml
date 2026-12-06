@@ -15,6 +15,7 @@ test = ["numpy>=1.26,<3", "pytest>=8,<10", "nbformat>=5.10,<6"]
 
 [project.scripts]
 elendril = "anra_v5.elendril.__main__:main"
+gauntlet = "gauntlet.__main__:main"
 palantiri = "anra_v5.palantiri.__main__:main"
 planter = "anra_v5.planter.__main__:main"
 planthir = "anra_v5.planthir.__main__:main"
@@ -23,7 +24,7 @@ planthir = "anra_v5.planthir.__main__:main"
 py-modules = ["v5_checkpointing"]
 
 [tool.setuptools.packages.find]
-include = ["experiments*", "experiments.avendi_y3*", "experiments.avendi_y4*", "experiments.avendi_y5*", "experiments.avendi_y6*", "experiments.avendi_y7*", "elendril", "anra_v5", "anra_v5.elendril*", "anra_v5.palantiri*", "anra_v5.planter*", "anra_v5.planthir*", "v5_contracts", "v5_data", "v5_evaluation", "v5_model", "v5_objectives", "v5_training"]
+include = ["experiments*", "experiments.avendi_y3*", "experiments.avendi_y4*", "experiments.avendi_y5*", "experiments.avendi_y6*", "experiments.avendi_y7*", "gauntlet*", "elendril", "anra_v5", "anra_v5.elendril*", "anra_v5.palantiri*", "anra_v5.planter*", "anra_v5.planthir*", "v5_contracts", "v5_data", "v5_evaluation", "v5_model", "v5_objectives", "v5_training"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
