@@ -574,3 +574,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Reproduced the Kaggle BCE autocast exception on RTX 4050 with PyTorch 2.14.1+cu126 and verified two successful S20 calibration updates after the fix.
 - Passed 32 tests, FP16 recovery parity, and S20/S50 candidate and generated-text parity on one CUDA device.
 - Verified the published notebook pin, 10 X7 checkpoints, and four X6 donor leaves. Kaggle dual-T4 qualification remains pending.
+
+### 2026-12-07 | Codex | X7B T4 decoding recovery
+- Replaced batch-dependent greedy inference for new X7B models with a fixed singleton execution shape after the Kaggle parity failure.
+- Kept the exact parity checks, added fresh broad CE controls and recorded Palantiri integration gaps and overrides.
+- Repinned the notebook after focused regression checks. Dual-T4 verification and research execution remain pending.
