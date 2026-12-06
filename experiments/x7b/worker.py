@@ -38,6 +38,12 @@ def synchronize(device):
         torch.cuda.synchronize(device)
 
 
+def use_fp16_objective(device: torch.device, objective: str) -> bool:
+    # The historical calibration objective consumes probabilities through BCELoss.
+    # CUDA autocast rejects that operator, so keep this objective in full precision.
+    return device.type == "cuda" and objective != "verify-calib-v2"
+
+
 def run_job(
     spec,
     job_id,
@@ -265,10 +271,11 @@ def run_job(
         lengths = [length(c) for c in cases]
         synchronize(device)
         begin = time.monotonic()
+        use_fp16 = use_fp16_objective(device, objective)
         for j in range(0, len(cases), micro):
             chunk = cases[j : j + micro]
             with torch.autocast(
-                device.type, dtype=torch.float16, enabled=device.type == "cuda"
+                device.type, dtype=torch.float16, enabled=use_fp16
             ):
                 if objective.endswith("-x7b-v1"):
                     from .math import compute_x7b_objective_losses

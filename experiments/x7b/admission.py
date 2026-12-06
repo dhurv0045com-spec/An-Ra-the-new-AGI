@@ -69,7 +69,7 @@ def profile_assignments():
             continue
         key=(j.arch,j.scale,j.objective,j.recipe,j.arm if j.stage in ("S1","S6") else "")
         out.setdefault(key,j)
-    return list(out.values())
+    return sorted(out.values(), key=lambda job: job.objective != "verify-calib-v2")
 
 
 def qualify_configuration(j,device,output,*,tiny=False):
@@ -114,7 +114,13 @@ def _lane(jobs,device,output,tiny=False):
     if not tiny:
         torch.cuda.set_device(device)
         torch.use_deterministic_algorithms(True,warn_only=True)
-    return [qualify_configuration(j,device,output,tiny=tiny) for j in jobs]
+    rows = []
+    for job in jobs:
+        try:
+            rows.append(qualify_configuration(job, device, output, tiny=tiny))
+        except Exception as error:
+            raise RuntimeError(f"Qualification failed on {device} for {job.id}: {error}") from error
+    return rows
 
 
 def profile(output,*,expected_source=None,allow_cpu_skip=False):

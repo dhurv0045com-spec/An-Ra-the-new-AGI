@@ -564,3 +564,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Replayed the frozen X7 specialists, audited exposure and reconstructed the five scheduling waves.
 - Added the 316-job campaign, migration, matched controls, free-lane scheduling and resumable evaluation.
 - Qualified CPU paths, generated the owner-run Kaggle notebook and preserved receipts under Experiment Result/V8-X7B.
+
+### 2026-12-06 | Codex | X7B Kaggle calibration hotfix
+- Diagnosed CUDA autocast rejecting probability-based BCE in the owner preflight.
+- Run the inherited calibration objective in FP32 and qualify it first, with device and job details on errors.
+- Added CPU and CUDA worker regressions and repinned the notebook. Live dual-T4 verification is pending.
