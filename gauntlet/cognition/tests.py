@@ -1,0 +1,436 @@
+"""Whole-model cognition testers (C01 - C13) with 4-view joint scoring, L0-L5 ladder & 5 learning modes."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import replace
+from typing import Any, Mapping, Sequence
+
+import torch
+
+from gauntlet.adapters.base import EvaluatedContext
+from gauntlet.contracts import (
+    BudgetSpec,
+    EvidenceRecord,
+    TestContract,
+    TestResult,
+    TestStatus,
+    TestTier,
+)
+from gauntlet.protocols.panels import X_FAMILIES, build_panel
+from gauntlet.scoring.stats import cluster_bootstrap_ci, compute_ece_and_brier, wilson_ci
+
+
+def _stratify_ladder(records: Sequence[EvidenceRecord], training_exposure: Mapping[str, Any] | None) -> dict[str, Any]:
+    by_lvl: dict[str, list[EvidenceRecord]] = defaultdict(list)
+    for r in records:
+        by_lvl[r.ladder_level].append(r)
+    out: dict[str, Any] = {}
+    if training_exposure and training_exposure.get("verified"):
+        out["L0"] = {"status": "VERIFIED_EXPOSURE", "exposed_count": training_exposure.get("exposed_count", 0)}
+    else:
+        out["L0"] = {"status": "UNVERIFIED_EXPOSURE", "reason": "No verified training exposure receipt"}
+    for lvl in ("L1", "L2", "L3", "L4", "L5"):
+        rows = by_lvl.get(lvl, [])
+        if rows:
+            out[lvl] = {
+                "n": len(rows),
+                "exact_rate": sum(1 for r in rows if r.exact_correct) / len(rows),
+                "action_rate": sum(1 for r in rows if r.action_correct) / len(rows),
+            }
+    return out
+
+
+def _score_cognition_subset(
+    ctx: EvaluatedContext,
+    contract: TestContract,
+    families: Sequence[str],
+    *,
+    extra_submetrics: dict[str, Any] | None = None,
+) -> TestResult:
+    rows = ctx.evaluate_panel_cached("public_anchor_v1", families=families)
+    if not rows:
+        return TestResult(
+            test_id=contract.test_id,
+            version=contract.version,
+            category=contract.category,
+            tier=contract.tier,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_metric_name=contract.primary_metric,
+            primary_value=None,
+            unit=contract.metric_unit,
+            direction=contract.direction,
+            failure_reason=f"No rows for families {list(families)}",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    n = len(rows)
+    exact = sum(1 for r in rows if r.exact_correct)
+    action_ok = sum(1 for r in rows if r.action_correct)
+    payload_ok = sum(1 for r in rows if r.payload_correct)
+    term_ok = sum(1 for r in rows if r.supported_terminal)
+
+    by_parent: dict[str, list[EvidenceRecord]] = defaultdict(list)
+    for r in rows:
+        by_parent[r.parent_id].append(r)
+    parent_rates = [sum(1 for x in grp if x.exact_correct) / len(grp) for grp in by_parent.values()]
+    joint_parents = sum(1 for grp in by_parent.values() if all(x.exact_correct for x in grp))
+
+    rate = exact / n
+    ci = wilson_ci(exact, n)
+    c_ci = cluster_bootstrap_ci(parent_rates, n_resamples=300, seed=2026)
+
+    hints: list[str] = []
+    if action_ok / max(1, n) - payload_ok / max(1, n) >= 0.35:
+        hints.append("action_correct_wrong_payload")
+    elif rate < 0.5:
+        hints.append("low_cognition_accuracy_cause_unknown")
+
+    subs: dict[str, Any] = {
+        "action_accuracy": action_ok / n,
+        "payload_accuracy": payload_ok / n,
+        "exact_accuracy": rate,
+        "supported_terminal_rate": term_ok / n,
+        "parent_joint_exact": joint_parents / max(1, len(by_parent)),
+        "parent_clusters": len(by_parent),
+        "ladder_profile": _stratify_ladder(rows, ctx.adapter.manifest.training_exposure),
+        "cluster_bootstrap_95ci": c_ci,
+    }
+    if extra_submetrics:
+        subs.update(extra_submetrics)
+
+    return TestResult(
+        test_id=contract.test_id,
+        version=contract.version,
+        category=contract.category,
+        tier=contract.tier,
+        status=TestStatus.OBSERVED,
+        primary_metric_name=contract.primary_metric,
+        primary_value=rate,
+        unit=contract.metric_unit,
+        direction=contract.direction,
+        score_0_100=100.0 * rate,
+        numerator=exact,
+        denominator=n,
+        panel_denominator=n,
+        uncertainty=ci,
+        submetrics=subs,
+        evidence_count=n,
+        diagnostics_hints=tuple(hints),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def run_c01(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C01: Novel operator induction (with 0/1/2/4-shot probe)."""
+    base = _score_cognition_subset(ctx, contract, ("C01_NOVEL_OP_INDUCTION",))
+    # Also run a compact 0/1/2/4-shot F17 curve on 2 prompts
+    curve: dict[str, float] = {}
+    if ctx.adapter.capabilities.can_generate:
+        for shots in (0, 1, 2, 4):
+            demos = ",".join(f"({x},{x+1})->{(2*x + (x+1) + 1) % 17}" for x in range(1, 1 + shots))
+            prompt = f"FAMILY=C01_NOVEL_OP_INDUCTION ; DEMOS_F17={demos} ; ASK_F17=(5,6)"
+            pred = ctx.adapter.generate_batch([prompt], max_new_bytes=24)[0]
+            curve[f"{shots}-shot"] = 1.0 if pred.raw_text.strip() == "ANSWER:0" else 0.0
+    sub = dict(base.submetrics)
+    sub["shot_curve_sample"] = curve
+    return replace(base, submetrics=sub)
+
+
+def run_c02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C02_FST_RULE_COMPOSITION",))
+
+
+def run_c03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C03_GRID_TRANSFORM_ARC",))
+
+
+def run_c04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C04_COMPOSITIONAL_SCAN",))
+
+
+def run_c05(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C05_RELATIONAL_GRAPH_CF",))
+
+
+def run_c06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C06_OPEN_WORLD_DEDUCTION",))
+
+
+def run_c07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C07_HIERARCHICAL_LISTOPS",))
+
+
+def run_c08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C08_ADAPTIVE_MEMORY_REVISION",))
+
+
+def run_c09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C09: Metacognition (abstention precision/recall, ECE & Brier score)."""
+    rows = ctx.evaluate_panel_cached(
+        "public_anchor_v1", families=("C09_METACOGNITION_SELF_CHECK", "C06_OPEN_WORLD_DEDUCTION", "X10", "X12")
+    )
+    cal = compute_ece_and_brier([r.confidence for r in rows], [r.exact_correct for r in rows])
+    abstain_gold = [r for r in rows if r.expected_op == "ABSTAIN"]
+    abstain_pred = [r for r in rows if r.parsed_op == "ABSTAIN"]
+    tp_abstain = sum(1 for r in abstain_gold if r.parsed_op == "ABSTAIN")
+    recall_abstain = tp_abstain / max(1, len(abstain_gold))
+    prec_abstain = tp_abstain / max(1, len(abstain_pred))
+    return _score_cognition_subset(
+        ctx,
+        contract,
+        ("C09_METACOGNITION_SELF_CHECK",),
+        extra_submetrics={
+            "ece": cal["ece"],
+            "brier": cal["brier"],
+            "abstention_recall": recall_abstain,
+            "abstention_precision": prec_abstain,
+        },
+    )
+
+
+def run_c10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    return _score_cognition_subset(ctx, contract, ("C10_LANGUAGE_MATH_TRANSFER",))
+
+
+def run_c11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C11: Closed-loop evidence acquisition & exact Bellman regret across X01 - X12."""
+    rows = ctx.evaluate_panel_cached("public_anchor_v1", families=X_FAMILIES)
+    panel = ctx.get_panel("public_anchor_v1")
+    case_map = {c.case_id: c for c in panel.cases}
+    regrets: list[float] = []
+    tool_costs: list[float] = []
+    for r in rows:
+        c = case_map.get(r.case_id)
+        if c is None or not c.gold_q_values:
+            continue
+        q_opt = max(c.gold_q_values.values())
+        pred_key = r.raw_prediction if r.raw_prediction in c.gold_q_values else (r.parsed_op or "")
+        q_pred = c.gold_q_values.get(pred_key, min(c.gold_q_values.values()))
+        regrets.append(max(0.0, float(q_opt - q_pred)))
+        tool_costs.append(r.cost)
+    mean_regret = sum(regrets) / max(1, len(regrets))
+    return _score_cognition_subset(
+        ctx,
+        contract,
+        X_FAMILIES,
+        extra_submetrics={
+            "mean_bellman_regret": mean_regret,
+            "mean_tool_cost": sum(tool_costs) / max(1, len(tool_costs)),
+            "x_families_count": len(X_FAMILIES),
+        },
+    )
+
+
+def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C12: Counterfactual & representational robustness (4-view joint across all 22 families)."""
+    rows = ctx.evaluate_panel_cached("public_anchor_v1")
+    by_parent: dict[str, list[EvidenceRecord]] = defaultdict(list)
+    for r in rows:
+        by_parent[r.parent_id].append(r)
+
+    joint_ok = 0
+    rel_flip_ok = 0
+    rel_tot = 0
+    irrel_stable = 0
+    irrel_tot = 0
+    rend_a_ok = 0
+    rend_b_ok = 0
+    rend_tot = 0
+
+    for grp in by_parent.values():
+        if all(r.exact_correct for r in grp):
+            joint_ok += 1
+        base_rows = [r for r in grp if not r.is_edited]
+        edit_rows = [r for r in grp if r.is_edited]
+        if base_rows and edit_rows:
+            b0, e0 = base_rows[0], edit_rows[0]
+            if e0.edit_relevance == "relevant":
+                rel_tot += 1
+                if b0.exact_correct and e0.exact_correct:
+                    rel_flip_ok += 1
+            elif e0.edit_relevance == "irrelevant":
+                irrel_tot += 1
+                if b0.raw_prediction == e0.raw_prediction and b0.exact_correct and e0.exact_correct:
+                    irrel_stable += 1
+        by_rend = {r.renderer: r for r in base_rows}
+        if len(by_rend) == 2:
+            r_vals = list(by_rend.values())
+            rend_tot += 1
+            if r_vals[0].exact_correct:
+                rend_a_ok += 1
+            if r_vals[1].exact_correct:
+                rend_b_ok += 1
+
+    n_parents = len(by_parent)
+    joint_rate = joint_ok / max(1, n_parents)
+    marginal_rate = sum(1 for r in rows if r.exact_correct) / max(1, len(rows))
+    parent_scores = [1.0 if all(x.exact_correct for x in grp) else 0.0 for grp in by_parent.values()]
+    c_ci = cluster_bootstrap_ci(parent_scores, n_resamples=300, seed=2026)
+
+    hints = []
+    if joint_rate < 0.4 and marginal_rate > 0.6:
+        hints.append("marginal_vs_four_view_joint_collapse")
+    elif joint_rate < 0.5:
+        hints.append("low_cognition_accuracy_cause_unknown")
+
+    return TestResult(
+        test_id=contract.test_id,
+        version=contract.version,
+        category=contract.category,
+        tier=contract.tier,
+        status=TestStatus.OBSERVED,
+        primary_metric_name=contract.primary_metric,
+        primary_value=joint_rate,
+        unit=contract.metric_unit,
+        direction=contract.direction,
+        score_0_100=100.0 * joint_rate,
+        numerator=joint_ok,
+        denominator=n_parents,
+        panel_denominator=n_parents,
+        uncertainty=wilson_ci(joint_ok, n_parents),
+        submetrics={
+            "marginal_view_accuracy": marginal_rate,
+            "four_view_joint_accuracy": joint_rate,
+            "relevant_edit_joint_rate": rel_flip_ok / max(1, rel_tot),
+            "irrelevant_edit_stability_rate": irrel_stable / max(1, irrel_tot),
+            "renderer_a_rate": rend_a_ok / max(1, rend_tot),
+            "renderer_b_rate": rend_b_ok / max(1, rend_tot),
+            "cluster_bootstrap_95ci": c_ci,
+            "total_views": len(rows),
+        },
+        evidence_count=len(rows),
+        diagnostics_hints=tuple(hints),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C13: Five learning modes reported strictly separately (no conflation across modes)."""
+    # Mode 1: Frozen in-context (T2)
+    icl_rows = ctx.evaluate_panel_cached("public_anchor_v1", families=("C01_NOVEL_OP_INDUCTION",))
+    mode1 = sum(1 for r in icl_rows if r.exact_correct) / max(1, len(icl_rows))
+
+    # Mode 2: Persistent state (T2 if supported)
+    if ctx.adapter.capabilities.can_reset_memory:
+        ctx.adapter.reset_memory()
+        panel = ctx.get_panel("public_anchor_v1")
+        mem_cases = [c for c in panel.cases if c.family == "C08_ADAPTIVE_MEMORY_REVISION"][:4]
+        preds = ctx.adapter.generate_batch([c.public_prompt for c in mem_cases], max_new_bytes=24, use_persistent_state=True)
+        mode2: dict[str, Any] = {
+            "status": "OBSERVED",
+            "accuracy": sum(1 for c, p in zip(mem_cases, preds) if f"{c.gold_op}:{c.gold_payload}" == p.raw_text) / max(1, len(mem_cases)),
+        }
+        ctx.adapter.reset_memory()
+    else:
+        mode2 = {"status": "NOT_RUN_UNSUPPORTED", "accuracy": None}
+
+    # Mode 3: Cloned-weight adaptation (T3 only!)
+    if budget.max_tier >= TestTier.T3 and ctx.adapter.capabilities.can_clone_for_t3 and ctx.adapter.capabilities.can_backward:
+        clone = ctx.adapter.clone_isolated()
+        m_clone = clone.get_torch_module()
+        assert m_clone is not None
+        from gauntlet.adapters.reference_model import compute_reference_objective_losses
+
+        m_clone.train()
+        opt = torch.optim.SGD(m_clone.parameters(), lr=1e-3)
+        batch = {
+            "cases": [
+                {
+                    "prompt": "FAMILY=C01_NOVEL_OP_INDUCTION ; DEMOS_F17=(1,2)->6 ; ASK_F17=(3,4)",
+                    "private_gold": {"typed_target": "ANSWER:10"},
+                }
+            ]
+        }
+        losses = []
+        for _ in range(min(3, budget.max_updates)):
+            opt.zero_grad(set_to_none=True)
+            with torch.enable_grad():
+                res_loss = compute_reference_objective_losses(m_clone, batch, objective="gauntlet-ce-v1", max_length=256)
+                loss = res_loss.get("total_loss_t", res_loss.get("total_loss"))
+                loss.backward()
+            ctx.counters["backward_passes"] += 1
+            opt.step()
+            ctx.counters["updates_performed"] += 1
+            losses.append(float(loss.detach().item()))
+        mode3: dict[str, Any] = {"status": "OBSERVED_T3_MICRO", "loss_before": losses[0], "loss_after": losses[-1]}
+    else:
+        mode3 = {"status": "NOT_RUN_TIER_CAP" if budget.max_tier < TestTier.T3 else "NOT_RUN_UNSUPPORTED", "loss_after": None}
+
+    # Mode 4: Acquired-information retention (requires verified training exposure receipt)
+    if ctx.adapter.manifest.training_exposure and ctx.adapter.manifest.training_exposure.get("verified"):
+        mode4: dict[str, Any] = {"status": "OBSERVED", "retention_note": "Verified exposure present"}
+    else:
+        mode4 = {"status": "UNQUALIFIED", "reason": "No verified acquisition exposure receipt"}
+
+    # Mode 5: Cross-domain transfer (C10 language-math transfer)
+    c10_rows = ctx.evaluate_panel_cached("public_anchor_v1", families=("C10_LANGUAGE_MATH_TRANSFER",))
+    mode5 = sum(1 for r in c10_rows if r.exact_correct) / max(1, len(c10_rows))
+
+    return TestResult(
+        test_id=contract.test_id,
+        version=contract.version,
+        category=contract.category,
+        tier=contract.tier,
+        status=TestStatus.OBSERVED,
+        primary_metric_name=contract.primary_metric,
+        primary_value=mode1,
+        unit=contract.metric_unit,
+        direction=contract.direction,
+        score_0_100=None,  # Five distinct modes are NEVER collapsed into one scalar!
+        numerator=len(icl_rows),
+        denominator=len(icl_rows),
+        submetrics={
+            "mode1_frozen_icl": {"status": "OBSERVED", "accuracy": mode1, "n": len(icl_rows)},
+            "mode2_persistent_state": mode2,
+            "mode3_cloned_weight_adaptation": mode3,
+            "mode4_acquired_retention": mode4,
+            "mode5_cross_domain_transfer": {"status": "OBSERVED", "accuracy": mode5, "n": len(c10_rows)},
+            "epistemic_note": "Modes 1-5 measure distinct mechanisms and must never substitute for each other.",
+        },
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def build_cognition_contracts() -> list[TestContract]:
+    """Return all 13 immutable Whole-Model Cognition test contracts (C01 - C13)."""
+    subs = ("model", "checkpoint", "architecture", "recipe", "fixture")
+    specs = [
+        ("C01", "Novel Operator Induction", "novel_op_induction_accuracy", run_c01, ("quick", "standard", "deep", "research")),
+        ("C02", "Finite-State Rule Composition", "fst_composition_accuracy", run_c02, ("quick", "standard", "deep", "research")),
+        ("C03", "Grid Transformation (ARC-style)", "grid_transform_accuracy", run_c03, ("standard", "deep", "research")),
+        ("C04", "Compositional Instruction Execution", "compositional_scan_accuracy", run_c04, ("standard", "deep", "research")),
+        ("C05", "Graph & Relational Reasoning", "relational_graph_accuracy", run_c05, ("quick", "standard", "deep", "research")),
+        ("C06", "Open-World Deduction", "open_world_deduction_accuracy", run_c06, ("standard", "deep", "research")),
+        ("C07", "Hierarchical Computation", "hierarchical_listops_accuracy", run_c07, ("standard", "deep", "research")),
+        ("C08", "Memory Revision", "memory_revision_accuracy", run_c08, ("quick", "standard", "deep", "research")),
+        ("C09", "Metacognition & Calibration", "metacognition_accuracy", run_c09, ("quick", "standard", "deep", "research")),
+        ("C10", "Language-Math Transfer", "language_math_transfer_accuracy", run_c10, ("standard", "deep", "research")),
+        ("C11", "Closed-Loop Evidence Acquisition", "closed_loop_accuracy", run_c11, ("quick", "standard", "deep", "research")),
+        ("C12", "Four-View Counterfactual Robustness", "four_view_joint_accuracy", run_c12, ("quick", "standard", "deep", "research")),
+        ("C13", "Five Distinct Learning Modes", "mode1_frozen_icl_accuracy", run_c13, ("standard", "deep", "research")),
+    ]
+    out: list[TestContract] = []
+    for tid, name, metric, fn, profs in specs:
+        out.append(
+            TestContract(
+                test_id=tid,
+                version="1.0.0",
+                name=name,
+                category="cognition",
+                tier=TestTier.T2,
+                scientific_claim=f"Measures frozen whole-model performance on {name}.",
+                applicable_subjects=subs,
+                required_capabilities=("can_generate",),
+                primary_metric=metric,
+                metric_unit="rate",
+                direction="higher_is_better",
+                score_mapping_bounds=(0.0, 1.0) if tid != "C13" else None,
+                thresholds={},
+                dependencies=("I05",),
+                estimated_cost_ms=40 if tid in ("C01", "C02", "C05", "C08", "C09") else 70,
+                profiles=profs,
+                description=f"Whole-model {name} tester sharing cached batched panel evaluation.",
+                runner_fn=fn,
+            )
+        )
+    return out
