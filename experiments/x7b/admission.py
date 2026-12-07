@@ -143,6 +143,7 @@ def profile(output,*,expected_source=None,allow_cpu_skip=False):
         rows=[r for fut in f for r in fut.result()]
     samples=[]
     for i,dev in enumerate(lanes):
+        torch.cuda.set_device(dev)
         if not verify_next_update(torch.device(dev)):raise RuntimeError("Recovery parity failed")
         m=build_x7b_model("P-Ref+","S20" if i==0 else "S50",seed=7).to(dev).eval()
         parity=qualify_candidate_scoring(m,"Evidence "+"z"*570,["ANSWER:4","ANSWER:142"],fp16=True)

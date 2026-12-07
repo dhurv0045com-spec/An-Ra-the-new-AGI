@@ -249,7 +249,8 @@ def run_job(
         if objective.endswith("-x7b-v1") and objective!="pure-ce-x7b-v1" and i in (0,256,512):
             from .math import measure_gradient_conflict
             # Evaluation mode and a forked RNG leave training randomness unchanged.
-            with torch.random.fork_rng(devices=[device.index] if device.type=="cuda" else []):
+            rng_devs = [device.index if device.index is not None else torch.cuda.current_device()] if device.type == "cuda" else []
+            with torch.random.fork_rng(devices=rng_devs):
                 model.eval()
                 probe=measure_gradient_conflict(model,cases[:micro],objective=objective,
                                                 gate_open=i>=256,max_length=model.max_ctx)

@@ -40,9 +40,9 @@ def build_notebook(
         discover_kaggle_inputs=("X7_ALL_OUTPUTS.zip", "ELENDRIL_V8_X6_FULL.zip"),
         mirror_outputs_to_working=True,
         preflight_commands=(
-            ["python", "-m", "anra_v5.palantiri", "doctor"],
             ["python", "-m", "anra_v5.palantiri", "calibrate"],
             ["python", "-m", "anra_v5.palantiri", "shield"],
+            ["python", "-m", "pytest", "-q", "tests/test_x7b_binding.py", "tests/test_x7b_campaign.py", "tests/test_x7b_eval.py", "tests/test_x7b_math.py", "tests/test_x7b_release.py"],
             ["python", "-m", "experiments.x7b.admission", "--output", output],
         ),
         require_dual_gpu=True,

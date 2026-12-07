@@ -36,6 +36,8 @@ def verify_header(root,source,protocol):
 
 def legacy_sources():
     # Lock every tracked package used by the historical worker including tokenizer and optimizer.
+    if subprocess.run(["git", "cat-file", "-e", f"{SOURCE}^{{commit}}"], capture_output=True).returncode != 0:
+        subprocess.run(["git", "fetch", "--depth", "1", "origin", SOURCE], check=False)
     roots=["experiments/x7","experiments/x6","experiments/x4","anra_v5"]+[p.name for p in Path(".").glob("v5_*") if p.is_dir() and not p.name.startswith("v5_runs")]
     delta=subprocess.run(["git","diff","--quiet",SOURCE,"HEAD","--",*roots])
     if delta.returncode:raise ValueError("Legacy source closure differs or archived commit unavailable")
