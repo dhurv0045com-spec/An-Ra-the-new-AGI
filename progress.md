@@ -592,3 +592,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-07 | Elendril | X7B Input Name Matching (`ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c`)
 - Updated `experiments/x7b/notebook.py` (`discover_kaggle_inputs`) and `experiments/x7b/launch.py` to accept `ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c`, `ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c.zip`, `X7_ALL_OUTPUTS.zip`, or any `.zip` containing `X7_VOLUME.json` under `/kaggle/input`.
 - Verified `22 passed, 1 skipped` on `tests/test_x7b_*.py` and repinned `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `b394bb1021790bb4b7aed71b7bea66b7e1eef61a`.
+
+### 2026-12-08 | Elendril | X7B Session 1 Results & Full Report
+- Recorded Session 1 Kaggle 2xT4 execution (`23/319` jobs completed cleanly with `0` errors, `18` gated `S5Q`, `276` budget-deferred) in `Experiment Result/V8-X7B/SESSION_01_REPORT.md` and `SESSION_01_METRICS.json`.
+- Key finding: `X7B_S2_belief-ce_S20` (seeds `7, 19, 41`) matched `action-margin-v2` and `adaptive-margin-v2` (`64/64` familiar, `12/20` novel costs, `8/32` novel priors & costs, `0.0` broad dev), showing training-support (`belief` vs `broad_fresh`) rather than margin objectives drove the earlier separation; `X7B_S2_grammar-ce-v2_S20_7` completed (`0.335938`), and `DIAG` seed-7 scored `3/384` on `C01` and `0/384` on `C02..C10`.
