@@ -1,0 +1,596 @@
+# AN-RA / HEXCORE — Permanent Scientific Knowledge Registry
+
+> **Canonical Path:** `research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md`  
+> **Machine-Readable Companion:** `research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.json`  
+> **Schema Version:** `anra-knowledge-registry-v1.0`  
+> **Last Updated:** `2026-12-07`  
+> **Living Document Mandate:** Update this registry after every significant theoretical proof, GPU campaign, forensic rescore, architecture graft, or defect discovery. Never overwrite or conceal failed runs, unsuccessful seeds, or refuted hypotheses—reclassify them explicitly.
+
+---
+
+## 0. Cross-Branch Zero-Merge Access Protocol
+
+This registry is designed to be consumed directly by AI research agents operating on **`Elendril`**, **`hitchhiker`**, **`palantiri`**, **`anra-hexcore`**, **`neon/hexcore-grand-discovery`**, **`main`**, or any future branch **without merging branches or introducing code conflicts**.
+
+### Instant Zero-Merge Retrieval Commands (Run from Any Branch)
+
+```bash
+# 1. Read directly from git object store without modifying working tree:
+git fetch origin neon/hexcore-grand-discovery anra-hexcore
+git show origin/neon/hexcore-grand-discovery:research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md
+
+# 2. Pull ONLY the registry files into a local working tree (zero branch merge):
+git checkout origin/neon/hexcore-grand-discovery -- \
+  research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md \
+  research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.json
+
+# 3. Raw HTTPS retrieval (zero git state required):
+curl -sL https://raw.githubusercontent.com/dhurv0045com-spec/An-Ra-the-new-AGI/neon/hexcore-grand-discovery/research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md
+curl -sL https://raw.githubusercontent.com/dhurv0045com-spec/An-Ra-the-new-AGI/anra-hexcore/research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md
+```
+
+### Strict Provenance Generations Tracked in This Registry
+
+| Generation | Label | Authoritative Branch & Anchor Commit | Scope & Epistemic Role |
+|---|---|---|---|
+| **Gen A** | Original Hexcore Research (Cycles 1–7, C4-01..C4-08, P0) | `anra-hexcore` (`41f0d143` / `5c2dfb20`) | Exact $\mathbb{R}/\mathbb{Q}$ theorems (`Thm 1–27`), counterexamples (`CE-1–28`), standalone algebraic & 5-seed synthetic benchmarks, opt-in production primitives. |
+| **Gen B** | Codex Independent GPU Validation & Kaggle Review | `anra-hexcore` (`7b6579e0`) | Independent CUDA evaluation across campaigns `B, D, E, F, G, O, R, S` (259 registered rows, 21 rescored endpoints, 9 gated retention jobs, 12 `S3` mechanism fits); exposed engineering/benchmark defects and dead-gate failures. |
+| **Gen C** | Neon Hexcore Reconstruction & V2 GPU Campaign (`NB1–NB4`) | `neon/hexcore-grand-discovery` (`f368f75a`, `395d52ec`) | Rebuilt `research/neon_hexcore_program/` stack (`N01–N06`), `CE-29`/`CE-30` discoveries, `HEX-V3` 4-view zero-leak benchmarks, 2×T4 GPU runs (`NB1–NB4`), forensic rescoring of 43 checkpoints, and Grand Synthesis. |
+| **Sibling** | Ecosystem Donors (`Elendril`, `Hitchhiker`, `Palantiri`) | `Elendril` (`5bbd30f4`), `hitchhiker` (`72288106`), `palantiri` (`576322e9`) | `PointerRoPE` + `X2/X4/X6/X7` grafts, `Y8` cosine key addressing & crossed 4-view diagnostics, Level-7 FP16 shields / Bellman DP / paired statistics / `ConfirmLock`. |
+
+---
+
+## 1. Epistemic Classification System
+
+Every entry in this registry carries **exactly one primary epistemic status tag** so downstream agents never conflate an algebraic theorem with an LLM-scale neural proof or an unverified prototype:
+
+| Tag | Meaning | Evidence Bar Required |
+|---|---|---|
+| `[PROVEN-MATH]` | **Proven Mathematics** | Exact symbolic or rational (`fractions.Fraction`) proof / counterexample witness verified over $\mathbb{R}$ or $\mathbb{Q}$. Holds unconditionally within stated mathematical assumptions. |
+| `[EMPIRICAL-SPECIALIZED]` | **Specialized Empirical Success** | Multi-seed reproducible victory (`>= 3–5` seeds) on well-defined synthetic, algebraic, structured symbolic, or low-dimensional regimes, with explicit boundary conditions documented. |
+| `[PROMISING-NEURAL]` | **Promising Neural Mechanism** | Real neural/GPU signal with verified causal wiring or statistically significant gains on controlled tasks, but still gated by known scaling, supervision, or routing prerequisites before general deployment. |
+| `[ENGINEERED-CAPABILITY]` | **Engineered Capability / Infrastructure** | Verified drop-in algorithm, parallel kernel, safety guard, statistical harness, or diagnostic tool with exact unit/parity tests and clear interface contracts. |
+| `[FAILED-HYPOTHESIS]` | **Failed / Refuted Hypothesis** | Falsified by exact counterexample or controlled empirical test. Preserved permanently so future branches never repeat the dead end. |
+| `[IMPL-DEFECT]` | **Implementation / Experimental Defect** | Code, initialization, optimizer-routing, benchmark-leak, or evaluation-harness bug discovered via forensic audit (marked `[REPAIRED]` or `[OPEN]`). |
+| `[UNRESOLVED]` | **Unresolved Research Problem** | Fundamental open barrier whose failure mode is precisely localized, with falsifiable experiments queued. |
+
+### Quick Agent Retrieval Index (By Capability Need)
+
+- **Need to audit dataset ambiguity or pick optimal active queries?** → **Domain 1** (`K-1.1`, `K-1.2`, `K-1.3`)
+- **Need stable recurrent operators or $O(\log T)$ scans without gradient explosion?** → **Domain 2** (`K-2.1`–`K-2.6`)
+- **Need to combine Attention with a recurrent reasoning core without bypass starvation?** → **Domain 3** (`K-3.1`–`K-3.5`)
+- **Need Muon / spectral-norm stability or algebraic initialization?** → **Domain 4** (`K-4.1`–`K-4.4`)
+- **Need continual learning / dormant skill retention with ZERO replay buffer?** → **Domain 5** (`K-5.1`–`K-5.3`)
+- **Need reliable halting, verification, or step-level error localization?** → **Domain 6** (`K-6.1`–`K-6.3`)
+- **Need representation-invariant 4-view benchmarks, FP16 shields, or graft harnesses?** → **Domain 7** (`K-7.1`–`K-7.4`)
+
+---
+
+## 2. Capability-Organized Knowledge Classification
+
+---
+
+### Domain 1: Algebraic Identifiability, Symmetry Discovery & Active Epistemic Querying
+
+#### `K-1.1` — Compositional Gauge Identifiability (`CCGA`, Parikh-SNF, Ambient Centralizer & Hankel Floor)
+- **Epistemic Status:** `[PROVEN-MATH]` · `[ENGINEERED-CAPABILITY]` *(Atlas ID: `M01`)*
+- **What it does:** Determines *before* gradient training whether an observed compositional dataset uniquely identifies its hidden transformation rules, computes exact unidentifiable symmetry groups (`Aut`), and lower-bounds minimal latent state dimension via exact rational Hankel rank.
+- **How it works:** Builds the Parikh exponent matrix of observed operator sequences, computes its exact Smith Normal Form (`exact_snf_invariant_factors`) over $\mathbb{Z}$ to detect torsion/gauge non-identifiability (e.g., $\mathbb{Z}_4$ sign/phase ambiguity in $L=2$ products), computes the ambient centralizer dimension of learned operators, and runs exact Gaussian elimination over $\mathbb{Q}$ (`exact_hankel_rank_q`) on trajectory Hankel matrices.
+- **Mathematical foundations:**
+  - **Theorems 1–4, 11, 20 (`Ho-Kalman` / `Hankel` floor):** No learner or optimizer can recover a latent realization with dimension $r < \operatorname{rank}_{\mathbb{Q}}(H)$, nor break an observational symmetry subgroup $G \le \operatorname{Aut}(\mathcal{D})$ without symmetry-breaking witnesses (`CE-11`, `CE-13`, `CE-17`, `CE-20`).
+  - **Exact rational verification:** `proofA_identifiability_obstructions.py` (Gen A Cycle 5) and `exp_nb1_mechanisms.py` (Gen C) verify exact $\mathbb{Q}$-rank and `CE-13` unsegmented $L \ge 2$ collisions.
+- **Experimental evidence:**
+  - **Gen A:** Zero-false-positive detection of exact identifiability barriers across Cycles 1, 4, 5, 6 (`tests/test_hexcore_cycle5_pure.py` passes `test_exact_hankel_rank_q`).
+  - **Gen B:** Exposed that `public_machine` under `policy="random"` had **53.6%** unidentifiable automata edges—directly explaining why Gen B native runs could not exceed chance.
+  - **Gen C (`NB1_FULL.json`):** `HEX-V3` oracle identifiability verified at **1,024/1,024 (100%)** across all 4 families (`automata`, `register_alu`, `pointer_graph`, `dyck_stack`), with exact `CE-13` witness passing.
+- **Limitations:** Exact SNF/Hankel diagnostics assume finite discrete or linearizable bilinear state transitions; for open-ended natural language they serve as synthetic preflight audits rather than raw-text parsers.
+- **Dependencies:** Pure Python standard library (`fractions.Fraction`); zero PyTorch/GPU requirement.
+- **Exact source implementation:**
+  - `anra-hexcore`: `training/hexcore_curator.py` (`exact_snf_invariant_factors`, `exact_hankel_rank_q`, `diagnose_continual_regime`)
+  - `anra-hexcore`: `research/xfactor_discovery_005/proofA_identifiability_obstructions.py`
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/benchmarks/identifiable_worlds.py` (`public_oracle_solve`, `audit_benchmark_integrity`)
+- **Integration & independent test protocol:** Run `exact_snf_invariant_factors` and `public_oracle_solve` on any newly proposed symbolic/compositional dataset *before* launching GPU training to guarantee zero unidentifiable edges. Verify via `python3 tests/test_hexcore_cycle5_pure.py` and `pytest research/neon_hexcore_program/tests/test_benchmarks_and_oracles.py`.
+
+---
+
+#### `K-1.2` — Active Epistemic Gauge-Challenger (`Symmetry-Twin`, `CSPH-VOI` & Palantiri Bellman DP)
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` · `[PROVEN-MATH]` *(Atlas ID: `M02`)*
+- **What it does:** Resolves observational ambiguities using minimal active oracle queries when standard ensemble uncertainty (`QBC`) collapses to zero disagreement due to shared wrong priors (`CE-12`).
+- **How it works:** Instead of relying on accidental ensemble variance, the learner constructs a **training-consistent symmetry twin** (searching inside the learned model's own equivalence gauge group) and chooses the query maximizing cost-aware Value of Information (`VOI = expected_accuracy_gain - query_cost`), benchmarked against Palantiri's exact finite-horizon Bellman DP oracle (`solve_bellman_dp`).
+- **Mathematical foundations:** Theorem 10 & `CE-12` (collapsed ensemble QBC exhibits 0 disagreement on $C_4$ symmetries); cost-aware sequential decision optimality via exact Bellman DP over belief partitions.
+- **Experimental evidence:**
+  - **Gen A (Cycle 4 `exp7a` & Cycle 5 `expD`):** Resolves planted symmetries in $\lceil \log_2 |\operatorname{Aut}| \rceil$ queries where collapsed ensembles stall at `0` disagreement.
+  - **Gen B:** `F` factorial arm `twin_query` showed `-1.22 pp` marginal effect at `~6%` chance accuracy (confounded by unconverged base models; non-decisive).
+  - **Gen C (`NB1_FULL.json`):** `symmetry_twin_voi_agent` matched Palantiri's exact `solve_bellman_dp` policy across all regimes: `QUERY` on ambiguous cheap-query states (`ambig_cheap`), `ANSWER` on expensive (`ambig_expensive`) or already-certain (`certain_cheap`) states.
+- **Limitations:** Exact Bellman DP scales only to finite tractable belief partitions; neural active agents must approximate the twin generator when latent symmetries are continuous.
+- **Dependencies:** `training/hexcore_curator.py` (`cost_aware_voi_select`) or `anra_v5.planthir` Bellman DP solver.
+- **Exact source implementation:**
+  - `anra-hexcore`: `training/hexcore_curator.py` (`cost_aware_voi_select`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/learning_algorithms.py` (`symmetry_twin_voi_agent`), `research/neon_hexcore_program/benchmarks/identifiable_worlds.py` (`build_epistemic_voi_episode`)
+- **Integration & independent test protocol:** Couple `symmetry_twin_voi_agent` to any tool-calling or interactive environment where querying costs tokens/latency. Verify via `pytest research/neon_hexcore_program/tests/test_benchmarks_and_oracles.py -k bellman`.
+
+---
+
+#### `K-1.3` — Relational Bisimulation Alignment (`RBA` & Repaired Procrustes Continuous `SG-RBA`)
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` *(Atlas ID: `M02` / `N02`)*
+- **What it does:** Aligns equivalent dynamical worlds presented in completely different surface representations (symbolic permutations, linguistic renamings, or continuous orthogonal coordinate rotations) without privileged state labels.
+- **How it works:** Discrete `find_relational_bisimulations` solves graph isomorphism over learned transition semantics; continuous `repaired_continuous_sgrba` (`N02`) builds equivariant spectral-gram features and solves an explicit orthogonal **Procrustes** alignment over anchor trajectories, replacing Cycle 7's broken heuristic eigenspace sign-sorting.
+- **Mathematical foundations:** `CE-17` (without symmetry-breaking anchors, $|\operatorname{Aut}|=8$ enforces a `0.25` alignment floor) and `CE-24` (commuting $SO(2)\times SO(2)$ spectra admit continuous eigenplane gauge rotations requiring anchor fixing).
+- **Experimental evidence:**
+  - **Gen A (Cycle 6 `exp2` & Cycle 7 `exp4`):** Discrete RBA verified exact in `tests/test_hexcore_cycle6_pure.py`. Cycle 7 `exp4` exposed a bug (`ce24_continuum_barrier_confirmed: false`, 2-anchor degraded to `0.6957` error).
+  - **Gen C (`NB1_FULL.json`, 5 seeds):** `repaired_continuous_sgrba` (`N02`) completely repaired Cycle 7's failure on commuting $SO(2)\times SO(2)$: **`0.000000`** error at $\sigma=0.0$ (both `0-anchor` and `2-anchor`), with smooth quadratic perturbation scaling (`0.00371 / 0.00380` at $\sigma=0.01$, `0.09288 / 0.09484` at $\sigma=0.05$, `0.37329 / 0.37923` at $\sigma=0.10$).
+- **Limitations:** Assumes near-isometric / orthogonal coordinate transforms between views; non-isometric nonlinear distortions require learned encoder alignment before Procrustes matching.
+- **Dependencies:** PyTorch (`torch.linalg.svd`) or NumPy/pure Python for discrete graph matching.
+- **Exact source implementation:**
+  - `anra-hexcore`: `training/hexcore_curator.py` (`find_relational_bisimulations`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/learning_algorithms.py` (`repaired_continuous_sgrba`, `_build_affine_equivariants`)
+- **Integration & independent test protocol:** Use `repaired_continuous_sgrba` as a representation-invariance diagnostic or cross-renderer adapter calibrator. Verify via `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k sgrba`.
+
+---
+
+### Domain 2: Compositional State Geometries, Contractive Cones & Parallel Execution
+
+#### `K-2.1` — Metric Geometry Duality & 8-Geometry Contractive Operator Family
+- **Epistemic Status:** `[PROVEN-MATH]` · `[EMPIRICAL-SPECIALIZED]` *(Atlas IDs: `M06–M10`, `M19`)*
+- **What it does:** Provides domain-matched contractive operator parameterizations (`delta1`, `delta_plus`, `polar_l2`, `signed_l1`, `dual_fiber`, `stinespring_cptp`, `legacy`, `unconstrained`) that prevent exponential state explosion over deep rollouts ($L=16..64$) while matching the exact algebraic topology of the task.
+- **How it works:** Maps unconstrained parameter matrices onto norm-preserving or contractive manifolds: column-stochastic simplex $\Delta_1$ (`sum == 1`, nonneg) via softmax/Euclidean projection, sub-stochastic $\Delta_+$ (`sum <= 1`), signed $\ell_1$ ball (`sum |col| <= 1`), Polar $\ell_2$ orthogonal/contractive cone ($\sigma_{\max} \le 1$), or block-direct-sum `DualFiber` ($\text{Polar }\ell_2 \oplus \Delta_1$).
+- **Mathematical foundations:**
+  - **Theorem 13 (Euclidean Merge Obstruction):** Any exact $k$-to-$1$ discrete state merge matrix $P$ satisfies $\|P\|_2 = \sqrt{k} > 1$; therefore Euclidean contraction ($\sigma_{\max} \le 1$, e.g., Polar $\ell_2$) **cannot** represent exact discrete merges without loss.
+  - **Theorem 14 & 16 (`CE-15`, `CE-16`):** Stinespring-CPTP density transport $\rho \mapsto \sum K_i \rho K_i^\top$ destroys global sign (`CE-15`: `42%` sign acc at $12\times$ FLOPs); nonnegative $\Delta_1/\Delta_+$ cannot express signed irreversible merges (`CE-16`), which require signed $\ell_1$ balls (at the cost of $\mathbb{Z}_2$ parity ambiguity `(-A)(-B)=AB`).
+- **Experimental evidence:**
+  - **Gen A (`C4-06`, `C4-08`):** `Delta1` / `Delta+` achieved **1.0000** accuracy on hidden-world rollouts up to `N=128, L=64` (5/5 seeds) and **1.0000** on unfamiliar Dyck-1, 4×4 Grid Navigation, and Mod-16 ALU (vs `0.00` for unconstrained RNN at `L=32, 64`).
+  - **Gen B:** Never tested 7 of the 8 geometries (only `Delta1` was used inside unconverged native runs).
+  - **Gen C (`NB1_FULL.json`, GPU 5 seeds, 600 steps, Depth 2 → Depth 16, `d ∈ {4, 8}`):** Confirmed Theorem 13 cleanly:
+    - On `discrete_merge (d=8)`: `unconstrained` exploded (`MSE = 2.5737 ± 5.527`, `max_spec = 12.29`), while **`delta1`** stayed bounded (`MSE = 0.0180 ± 0.0268`, `max_spec = 1.98`; `0.00034` at `d=4`).
+    - On `so_rotation (d=8)`: **`polar_l2`** was the best strictly contractive manifold (`MSE = 0.0519 ± 0.0673`, `max_spec = 0.9981` vs `delta1` `0.1432`).
+    - On `signed_merge_ce16`: **`signed_l1`** (`0.0774` at `d=8`, `0.0000` at `d=4`) beat `delta1` (`0.1514`) and `polar_l2` (`0.1298`).
+    - On `non_normal_jordan`: `unconstrained` exploded (`max_spec = 9.40`, `MSE = 2.91e10`), whereas contractive cones capped spectral norm (`<= 1.4142` CPTP, `<= 0.9999` Polar).
+- **Limitations:** No single scalar geometry dominates all regimes—architecture designers must choose the cone by transition semantics or split channels across `DualFiber`. Sub-stochastic `delta_plus` suffers mass decay over deep rollouts (`L >= 10`) compared to mass-preserving `delta1`.
+- **Dependencies:** Pure PyTorch (`torch.linalg.svd` for Polar retraction, column projection helpers).
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`PolarVectorStateBlock`, `DualFiberStateBlock`, `ARCTStateBlock`, `StinespringCPTPStateBlock`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/geometries.py` (`ContractiveOperatorBank`, `project_col_simplex`, `project_col_delta_plus`, `project_col_l1_ball`, `polar_orthogonal_retract`, `verify_geometry_invariants`)
+- **Integration & independent test protocol:** Drop `ContractiveOperatorBank(geometry=...)` into any recurrent transition head. Always assert `verify_geometry_invariants` after optimizer steps. Test via `pytest research/neon_hexcore_program/tests/test_parallel_scan_and_geometries.py`.
+
+---
+
+#### `K-2.2` — FP32-Safe $O(\log_2 T)$ Parallel Associative Affine Scan
+- **Epistemic Status:** `[ENGINEERED-CAPABILITY]` *(Atlas ID: `N05`)*
+- **What it does:** Replaces $O(T)$ sequential Python recurrent loops (which caused a **21× wall-clock slowdown** in Gen B at $T \approx 300$) with an exact $O(\log_2 T)$ parallel prefix scan over affine/multiplicative operator compositions $(A_t, b_t)$, including persistent reset gating.
+- **How it works:** Exploits associativity of affine maps $(A_2, b_2) \circ (A_1, b_1) = (A_2 A_1, A_2 b_1 + b_2)$ via Blelloch/Hillis-Steele doubling in vectorized PyTorch tensors, explicitly running inside `torch.amp.autocast(device_type, enabled=False)` in FP32 to prevent FP16 matrix-product underflow/overflow.
+- **Mathematical foundations:** Exact semigroup associativity on $\text{Aff}(\mathbb{R}^d)$; numerical error bounded by $O(\log_2 T \cdot \epsilon_{\text{fp32}})$.
+- **Experimental evidence:**
+  - **Gen C (`NB1_FULL.json` GPU & CPU tests):** Exact parity against sequential recurrence: **forward max diff = `2.38e-7`**, **backward gradient max diff = `4.77e-7`**, passes Palantiri FP16 AST and CPU Half-emulation shields.
+- **Limitations:** Intermediate activation memory scales as $O(B \cdot H \cdot T \cdot d_h^2)$ vs $O(B \cdot H \cdot T \cdot d_h)$ for sequential loops; optimal for per-head state dimension $d_h \le 16$.
+- **Dependencies:** Pure PyTorch (`>= 2.0`).
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/parallel_scan.py` (`associative_affine_scan`, `multiplicative_reset_scan`, `sequential_affine_scan`)
+- **Integration & independent test protocol:** Drop directly into any linear RNN, SSM, or Hexcore state block. Verify forward/backward parity via `pytest research/neon_hexcore_program/tests/test_parallel_scan_and_geometries.py -k scan`.
+
+---
+
+#### `K-2.3` — Contextual Dual-Cone Compiler-Executor (`CDCE`) & `CDCEByteAdapter`
+- **Epistemic Status:** `[PROMISING-NEURAL]` *(Atlas ID: `N01`)*
+- **What it does:** Solves `CE-29` (**Static-Bank In-Context Impossibility**—a fixed bank of $K=8$ global operator matrices cannot represent episode-specific rules drawn from $|S_{16}| \approx 2\times 10^{13}$ worlds) by dynamically compiling per-episode transition operators from context tokens into parallel $\Delta_1 \oplus \text{Polar }\ell_2$ fibers executed via `associative_affine_scan`.
+- **How it works:** Uses a `CosineNormalizedRuleExtractor` (L2-normalized Q/K cross-attention over prefix rule definitions) to synthesize step-wise discrete $\Delta_1$ transition matrices and continuous Polar $\ell_2$ operators on the fly, combines them with persistent reset gating (`reset_bias = -4.0`), and exposes a `CDCEByteAdapter` that injects FP32 likelihood-ratio deltas directly into `log_p_unified` for Elendril grafting.
+- **Mathematical foundations:** `CE-29` lower bound ($|S_4|=24 > K=8$); Theorem 13 Dual-Cone decomposition; FP32 associative parallel scan (`N05`).
+- **Experimental evidence:**
+  - **Gen C `NB1` (Point-7 Fixed-Monoid, 10 seeds, 800 steps):** Under `varied` distractors, `NeonCDCEModel` reaches **`100.00%` L2** and **`32.11%` unseen L10** (range `28.91%–34.38%`, beating `fixed` `27.50%`).
+  - **Gen C `NB2` (`S3`, 3 seeds, 800 steps):** `NeonCDCEModel` beat `baseline_rope` across every optimizer (`21.18%` vs `18.75%` AdamW; **`23.61%`** vs `21.88%` Muon V2), and $2^3$ component factorial peaked at **`25.35%`** for `dot rule addressing + Polar fiber + NonDilutedRouter` (`use_polar_fiber`: `+0.35 pp`, `non_diluted_router`: `+0.18 pp`, `use_cosine`: `-0.87 pp`).
+  - **Gen C `NB3` (`S3/S9/S20` Confirm `L=4,8,16`):** `neon_cdce` scored `22.22%` (`S3`, `1.85%` 4-view joint), `19.79%` (`S9`), `18.75%` (`S20`)—**confounded by `NonDilutedCognitiveRouter` $\alpha \to 0$ collapse** (`alpha_mean = 0.0040–0.0123`, `lang_only = 22.22%` vs `state_only = 15.97%`).
+  - **Gen C `NB4` (`S20` Graft onto `PointerRoPE`, 3 seeds, 1,500 steps):** Unlike Gen B's dead gates (`0/6,144`), `graft_cdce` was genuinely causally active (`disable_donor` flipped **`54.7%–60.9%`** of top-1 predictions; discrete $\Delta_1$ fiber alone flipped **`64.8%–71.9%`**), **yet** under final-token CE on an unconverged `PointerRoPE` parent (`21.09%` confirm), `graft_cdce` scored `27.60%` dev / `19.01%` confirm (`-2.08 pp` vs `parent`, Holm `p = 0.2869`, `0%` 4-view joint).
+- **Limitations:** Still fails zero-shot `L=1..3 -> L=16` extrapolation when trained solely on single final-token CE without intermediate-state supervision or router anti-collapse warm-start.
+- **Dependencies:** `parallel_scan.py`, `geometries.py`, FP32 autocast guard.
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/contextual_compiler.py` (`CosineNormalizedRuleExtractor`, `ContextualDualConeExecutor`, `CDCEByteAdapter`), `architectures/models.py` (`NeonCDCEModel`, `ElendrilHexcoreGraftWrapper`)
+- **Integration & independent test protocol:** Integrate via `ElendrilHexcoreGraftWrapper` on a **competent** parent (`>= 80%` base accuracy, e.g., Elendril `X7`), or inside `NeonCDCEModel` with **step-by-step `intermediate_states[0..L]` supervision** and `alpha = 1` warm-start. Always run `run_frozen_causal_suite` (repaired `_set_switch`) to verify active donor causation against a norm-matched sham.
+
+---
+
+#### `K-2.4` — Endomorphic Closure, Perron-Gauge Canonicalization (`PGC`) & Dual-Conservation
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` (structural regularizer) / `[FAILED-HYPOTHESIS]` (as standalone neural solver) *(Atlas IDs: `M03–M05`)*
+- **What it does:** Enforces multiplicative semigroup closure ($M_a M_b \approx M_{ab}$), column-mass conservation, and post-hoc Perron-Frobenius / oblique Householder gauge canonicalization on learned finite-state transition matrices.
+- **How it works:** Adds an algebraic composition residual penalty `endomorphic_closure_loss` and canonicalizes nonnegative irreducible monoids via dominant Perron eigenvectors (`perron_gauge_canonicalize`).
+- **Mathematical foundations:** Theorem 5 (Artin-Wedderburn oblique reflections), **Theorem 9 (Refutation on Non-Normal Monoids)**—neural training on irreversible/aperiodic monoids (`aperiodic_n8`) lands in strictly positive-Hessian quasi-involution traps ($\lambda_{\min} \ge 0.235$, $\dim \mathcal{C} = 1$) that no post-hoc $GL(n)$ gauge transform can repair; `CE-7`/`CE-8` show fragility on $C_4$ symmetries and $\sigma \ge 0.05$ noise.
+- **Experimental evidence:**
+  - **Gen A (Cycles 2, 4):** Exact on clean positive irreducible linear monoids; Cycle 4 `exp5` basis-free closure succeeded on only **2/5 seeds** (corrected in Cycle 5 audit).
+  - **Gen C:** Retained solely as an auxiliary structural regularizer (`Delta1` mass conservation is exact); standalone `PGC` retired from general neural backbones.
+- **Limitations:** Strictly niche for clean finite linear Markov monoids; do not deploy across general transformers (`COMPATIBILITY_MAP.json`: `defer`).
+- **Dependencies:** Pure PyTorch / NumPy.
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/learning_algorithms.py` (`endomorphic_closure_loss`, `perron_gauge_canonicalize`)
+  - `anra-hexcore`: `research/xfactor_discovery_004/exp2_q2_wedderburn_exact.py`, `exp2b_quasi_involution_traps.mjs`
+- **Integration & independent test protocol:** Apply only after verifying exact positive irreducible monoid prerequisites; otherwise prefer `Delta1` structural constraints directly.
+
+---
+
+### Domain 3: Dual-Stream Cognitive Architecture, Mandatory Transport & Routing
+
+#### `K-3.1` — Residual Bypass Starvation Law & Mandatory State Transport (`MST` / `AR-CT`)
+- **Epistemic Status:** `[PROVEN-MATH]` · `[EMPIRICAL-SPECIALIZED]` *(Atlas IDs: `M11`, `M13`, `M24`)*
+- **What it does:** Diagnoses why bolting a recurrent Hexcore block onto a Transformer as an additive residual (`x + scale * state(x)`) fails completely, and constructs stream-separated Mandatory State Transport (`ARCTStateBlock`) with isolated $S_{\text{lang}} \oplus S_{\text{state}}$ channels and separate readout heads.
+- **How it works:** Eliminates additive attention bypass into the compositional readout; isolates language channels from state channels (`CE-21`); disables the softmax `skip` slot (`allow_skip_slot=False`, eliminating `CE-27`); uses a persistent negative reset bias (`-0.8` / `-4.0`); and wires runtime C4-01 causal kill-switches (`disable_attention`, `disable_hexcore`, `disable_state_transport`).
+- **Mathematical foundations:**
+  - **Theorem 6 (Subspace-Pipeline Escape) & Theorem 15 (`CE-10`):** In `y = f_bypass(x) + M^L x` with contractive init $\rho \in (0,1)$, state-core gradients decay as $\rho^{2(L-1)}$ (`1/262,144` at $L=10, \rho=0.5$).
+  - **Theorem 21 (`CE-21`):** Shared LM/State projection heads leak language gradients (`1/262,145`) into compositional state coordinates.
+  - **Theorem 27 (`CE-27`, `CE-28`):** Allowing a `skip` operator slot lets gradient descent route `100%` of operators to `skip` and hijack `reset_gate` (`0.45–0.88`).
+- **Experimental evidence:**
+  - **Gen A (`C4-01..04`, 5 seeds / 40-run $2\times 2\times 2$ factorial):**
+    - On bypassed `residual_hexcore`, **disabling Attention actually RAISED** unseen `L=10` accuracy (`0.4000 -> 0.5325`), causally proving shortcut poisoning.
+    - On `MST` (`mst_adaptive_router`), unseen `L=10` jumped to **`0.9150`** (`4/5` seeds = `1.0000`; seed 2 = `0.5750` preserved verbatim), with exact causal double dissociation (`disableAttention`: Retrieval `1.0000 -> 0.2406`, `compL10 = 0.8900`; `disableHexCore`: Retrieval `1.0000`, `compL10: 0.9150 -> 0.2525`).
+    - In the 40-run `C4-04` factorial, **Architecture (`MST`) main effect was `+0.7262`** vs Curated Data (`+0.1362`) and Optimizer (`+0.0300`), hitting **`1.0000` (5/5 seeds)** with `MST + Curated`.
+  - **Gen B (`mechanisms.md` & `native.md`):** On Gen B's un-repaired `QIOS` (`x_lang` concat + tied-embed `first_loss=331.7` + `0.58^t` reset decay), disabling state transport changed **`0/6,144` (`0.00%`)** top-token decisions, proving the state path was dead.
+  - **Gen C (`NB3`):** Rebuilt stream-isolated `QIOSv2Model` beat `baseline_rope` at `S3` (**`25.46%` vs `18.29%`**, Holm `p = 0.0061`, `2.78%` vs `0.00%` 4-view joint), **but** router polarization collapsed $\alpha \to 0.0026$ (see `K-3.2`).
+- **Limitations:** Removing the residual bypass is **necessary but not sufficient** for general Transformer LM+State transfer: without intermediate step supervision and router warm-start, attention still out-races the state core early in training.
+- **Dependencies:** Stream-separated readouts (`S_lang` / `S_state`), mass-preserving `Delta1` or `DualFiber`, causal kill-switch audit.
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`ARCTStateBlock`), `anra_brain.py` (`BlockV2.forward`, `CausalTransformerV2.forward` with `disable_attention`/`disable_hexcore`, default `V2_MODEL.use_hexcore = False` untouched)
+  - `anra-hexcore`: `research/c4_priorities_and_retention/exp_c4_01_02_03_causal_mandatory_routing.mjs`, `exp_c4_04_05_factorial_and_spectral.mjs`
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/architectures/models.py` (`QIOSv2Model`)
+- **Integration & independent test protocol:** Never wire a state block as an additive residual into a shared Transformer readout. Always verify causal reliance with `run_frozen_causal_suite` (disable state transport, disable attention, invert router) and assert non-zero KL and accuracy drop.
+
+---
+
+#### `K-3.2` — Autonomous Cognitive Routing (`AdaptiveCognitiveRouter` & `NonDilutedCognitiveRouter`)
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` (standalone `C4-03`) · `[UNRESOLVED]` (router $\alpha \to 0$ collapse in full GPU Transformer `NB3`) *(Atlas IDs: `M12`, `N06`)*
+- **What it does:** Autonomously routes each prediction between associative attention (`lang_head`, $\alpha \to 0$) and compositional recurrent state transport (`state_head`, $\alpha \to 1$) with **zero task or route labels at inference**.
+- **How it works:** `NonDilutedCognitiveRouter` (`N06`) fixes Gen B's feature-concatenation dilution (where `x_lang` drowned out `y_state` at 87.5%) by routing **at the logit level**: `logits = (1 - alpha) * lang_logits + alpha * state_logits`, with an optional polarization regularizer `lambda * alpha * (1 - alpha)`.
+- **Mathematical foundations:** Logit-level convex mixture preserves clean causal double dissociation (`invert_router: alpha -> 1 - alpha`) without shared-projection interference (`CE-21`).
+- **Experimental evidence:**
+  - **Gen A (`C4-03`, 5 seeds):** Clean autonomous separation with zero labels: `alpha = 0.0056` on Retrieval (`1.0000` acc) vs `alpha = 0.9883` on Compositional `L=10` (`0.9150` acc, `4/5` seeds = `1.0000`). `invertRouter` crashed both tasks (`0.2719 / 0.2525`).
+  - **Gen C (`NB3`, 14 rescored GPU checkpoints across `S3/S9/S20`):** **Critical Failure Discovered — Router Pathway Collapse ($\alpha \to 0$):** Because the GQA language trunk lowers cross-entropy faster than the recurrent scan in early steps, the symmetric `0.05 * alpha * (1 - alpha)` polarization penalty pushed **`frac(alpha < 0.05) = 1.000`** (`alpha_mean = 0.0021–0.0146`) across all 14 `qios_v2` and `neon_cdce` checkpoints! Full accuracy equaled `lang_only` (`25.46%`), `disable_state_transport` produced `0.000` flips, and `invert_router` flipped `45.8%–97.9%` (`KL 3.37–3.58`) by exposing the under-trained `state_head` (`7.6%–17.4%`).
+- **Limitations:** Early symmetric polarization (`alpha * (1 - alpha)`) is **actively harmful** whenever one pathway converges slower than the other—it permanently locks out the slower compositional core.
+- **Dependencies:** Separate `lang_head` and `state_head` modules; **mandatory anti-collapse training schedule** (warm-start `alpha = 1` or decoupled auxiliary loss on `state_head` before releasing the router gate).
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`AdaptiveCognitiveRouter`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/contextual_compiler.py` (`NonDilutedCognitiveRouter`)
+- **Integration & independent test protocol:** Before evaluating any routed hybrid, log `alpha_mean`, `frac(alpha < 0.05)`, `lang_only_acc`, and `state_only_acc` at every checkpoint. Never turn on polarization penalty until `state_only_acc` exceeds the competence threshold.
+
+---
+
+#### `K-3.3` — Token-Anchored Routing, Training Basin Geometry (`Point-7`) & Distractor Robustness
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` · `[PROMISING-NEURAL]` *(Atlas ID: `M22`)*
+- **What it does:** Prevents unlabeled distractor tokens from conjugating/permuting the internal state basis (`CE-28`) and improves depth-10 extrapolation stability across random seeds by diversifying distractor context distributions.
+- **How it works:** Anchors operator selection to clean token embeddings (`token_embed`) instead of drifted contextual hidden states, and trains with varied distractor schedules (`varied` vs `fixed` / `anchor`) to flatten poor local basins.
+- **Mathematical foundations:** Theorem 27 & `CE-28` (fixed unlabeled distractors absorb hidden conjugation permutations $P \neq I$, yielding `diag [0.043, 0, 0, 0.79]` collapse).
+- **Experimental evidence:**
+  - **Gen B (`D` Point-7):** 4/5 seeds stayed at `30%–47.5%` while 1/5 hit `100%` (high basin variance).
+  - **Gen C (`NB1_FULL.json`, 10 seeds `0..9`, 800 steps GPU):** `varied` distractors drove L2 accuracy from `72.97%` (`neon_cdce`) / `76.56%` (`qios_v2`) under `fixed` to **`100.00%` across all 10/10 seeds**, lifted unseen L10 mean from `24.69%–27.50%` to **`31.56%–32.11%`**, and raised the worst-seed floor (`min_l10`: `20.3%–21.1%` → `25.8%–28.9%`).
+- **Limitations:** Still achieves only `~32%` L10 extrapolation under final-token CE alone; training distribution diversity repairs L2 convergence reliability but does not by itself induce full OOD length generalization.
+- **Dependencies:** `build_fixed_monoid_batch` distractor curriculum.
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`ARCTStateBlock` with `token_embed` anchor)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/experiments/exp_nb1_mechanisms.py` (`run_point7_basin_probe`)
+- **Integration & independent test protocol:** Always evaluate multi-seed compositional learners under `varied` distractors (`>= 5–10` seeds) and report `min` across seeds alongside mean.
+
+---
+
+#### `K-3.4` — Cross-Branch Hybrids (`PointerRoPE` Grafts & `HitchhikerHexcoreDecomposedModel` / `Y8`)
+- **Epistemic Status:** `[PROMISING-NEURAL]` (`PointerRoPE` + `Elendril X6` graft) / `[UNRESOLVED]` (`NB3 HitchhikerHexcore` & `NB4` unconverged parent) *(Atlas IDs: `D04`, `D05`)*
+- **What it does:** Combines Elendril's prefix pointer-copy Transformer (`PointerRoPE`, `+30 pp` on `X2`) or Hitchhiker's cosine-addressed graph executor (`Y8`, fixing ~20M dot-product key-magnitude collapse) with Hexcore state cores.
+- **How it works:** `ElendrilHexcoreGraftWrapper` grafts `CDCEByteAdapter` into FP32 `log_p_unified`; `HitchhikerHexcoreDecomposedModel` pairs a BiGRU/encoder reader with cosine-vs-dot edge addressing (`use_cosine`) and a `CDCE` executor.
+- **Mathematical foundations:** Prefix pointer-copy likelihood mixture (`log_p_unified` FP32 additive log-odds preserves probability normalization cleanly without softmax rank collapse), and Hitchhiker `Y8` cosine-normalized Q/K inner products ($q^\top k / (\|q\|_2 \|k\|_2)$) preventing high-width dot-product key-magnitude dominance at ~20M scale.
+- **Experimental evidence:**
+  - **Gen B (`E-graft` on Elendril `X6`, 1 seed `7`, 20.4M params):** Graft scored **`206/352 (58.52%)`** vs Parent `53.69%` (**`+4.83 pp`**), Sham `45.45%` (`+13.07 pp`), Dense `46.02%` (`+12.50 pp`) — largest gains on `X10 (+5/16)` and `X12 (+4/16)`, though `8/10` `C`-families stayed `0/16` and single-seed + missing frozen donor-off check prevent promotion.
+  - **Gen C (`NB3` & `NB4` GPU, 3 seeds):**
+    - `PointerRoPE` significantly beat `baseline_rope` at `S3` (`22.69%` vs `18.29%`, Holm `p = 0.0154`), matching `qios_v2` at `S9` (`23.96%`) and leading `S20` (`22.92%`).
+    - `HitchhikerHexcoreDecomposedModel` collapsed to a single-token `'A'` basin (`18.06%`, `0%` world-resp, `top_pred_conc = 1.000`) across all 7 runs (`S3/S9/S20`) and both `use_cosine ∈ {False, True}` (`[0.0, 0.0]` swap deltas), preventing `Y8`'s width transition from expressing before step supervision is added.
+    - `NB4` `S20` `graft_cdce` onto unconverged `PointerRoPE` (`21.09%` confirm) achieved `19.01%` confirm (`-2.08 pp`, `p = 0.2869`, `0%` joint) despite genuine `55%–61%` causal donor flip rates.
+- **Limitations:** Grafting onto an unconverged parent (`~21%` confirm) cannot test compositional rescue; `HitchhikerHexcoreDecomposedModel` requires residual skip connections or step-level supervision to escape majority-class collapse.
+- **Dependencies:** Healthy `1/sqrt(d)` init, broad-fresh curriculum (`+20.22 pp` from Elendril `X6`), competent parent (`>= 80%`, e.g., Elendril `X7`), repaired `observatory.py::_set_switch`.
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/architectures/models.py` (`PointerRoPEModel`, `ElendrilHexcoreGraftWrapper`, `HitchhikerHexcoreDecomposedModel`), `experiments/exp_nb3_architectures.py`, `experiments/exp_nb4_graft_and_confirm.py`
+  - `anra-hexcore`: `research/hexcore-grand-validation/results/kaggle-review/historical.md` (`E-graft` forensic ledger)
+- **Integration & independent test protocol:** Re-run `E-graft` quartet (`parent`, `graft_cdce`, `dense_ctrl`, `sham_ctrl`) across `>= 3` seeds on a converged `X7` parent (`>= 80%` joint) with frozen `disable_donor` evaluation and `ConfirmLock`.
+
+---
+
+### Domain 4: Learning Algorithms, Algebraic Initialization & Certified Optimization
+
+#### `K-4.1` — `HexCoreMuonV2` & Certified Hölder-SVD Spectral Guard (`CE-25` Repair)
+- **Epistemic Status:** `[PROVEN-MATH]` (guard bound) · `[PROMISING-NEURAL]` (optimizer acceleration) · `[ENGINEERED-CAPABILITY]` *(Atlas ID: `M18`)*
+- **What it does:** Applies Newton-Schulz orthogonalized updates (`HexCoreMuonV2`) strictly to hidden 2D+ trunk/operator weights while routing embeddings, norms, readouts, and DSR heads to `AdamW`, paired with a mathematically certified spectral norm guard that eliminates the legacy 1-step power-iteration blind spot (`CE-25`).
+- **How it works:** Computes deterministic upper bound $B(W) = \min(\|W\|_F, \sqrt{\|W\|_1 \|W\|_\infty})$ (Hölder inequality). Only when $B(W) > \tau$ does it trigger exact spectral norm verification (`exact_spectral_norm`) and rescale $W \leftarrow W \cdot (\tau / \sigma_{\max}(W))$. Supports opt-in `activity_gated_wd` (skips decay on dormant rows/parameters).
+- **Mathematical foundations:**
+  - **Theorem 25 & `CE-25`:** Legacy `ones`-initialized 1-step power iteration reports $\hat{\sigma} = 0$ on anti-symmetric matrices satisfying $W^\top \mathbf{1} = 0$ with true $\sigma_{\max} = 10$ (allowing `4.345e11` norm explosion over `L=64` rollouts). Since $\sigma_{\max}(W) \le \min(\|W\|_F, \sqrt{\|W\|_1 \|W\|_\infty})$, the Hölder trigger has **zero false negatives**.
+- **Experimental evidence:**
+  - **Gen A (`C4-05`):** Certified Hölder guard catches `CE-25` (`10.0 -> 1.000000`) and warm-start spikes (`8.0 -> 1.000000`), bounding `L=64` rollout norms strictly to `1.000000`.
+  - **Gen B (`native.md` `O` campaign):** `O-certified` (`4.59%`) underperformed `O-adamw` (`6.84%`) because Gen B mistakenly put `MemorylessDSR.w1/w2` inside Muon at AdamW LR and capped all layers globally at `1.5` (jumping step-1 loss `233.37 -> 238.17`).
+  - **Gen C (`NB1_FULL.json` & `NB2_FULL.json` GPU, 3 seeds):**
+    - Directly reproduced Gen B's bug (`genb_buggy_certified` step-100 acc `58.07%` at `S3 lr=3e-4` vs **`99.74%`** for `muon_v2` & `certified_v2`; `74.48%` for `adamw` vs `96.61%` `certified_v2` at `lr=3e-3`).
+    - On `NB2` `S3` Arch×Opt matrix (`800` steps), `muon_v2` and `certified_v2` delivered **`+2.43 to +3.13 pp`** over `adamw` across all 3 architectures (`baseline_rope`, `qios_v2`, `neon_cdce`), and `certified_v2` halved `qios_v2`'s cross-seed std (`±1.59%` vs `±3.76%`).
+- **Limitations:** Domain spectral cap $\tau$ must respect task geometry (never cap discrete 2-to-1 merge operators below $\sqrt{k}$; e.g., use $\tau \ge 2.5$ on general recurrent layers).
+- **Dependencies:** PyTorch (`torch.linalg.matrix_norm` / `svdvals`).
+- **Exact source implementation:**
+  - `anra-hexcore`: `training/hexcore_muon.py` (`HexCoreMuon`, `holder_spectral_upper_bound`, `exact_spectral_norm`), `training/anra_optimizer.py` (`_is_muon_param` fixed to `p.dim() >= 2`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/learning_algorithms.py` (`HexCoreMuonV2`, `build_hexcore_optimizer`), `core/geometries.py` (`certified_spectral_clip_`)
+- **Integration & independent test protocol:** Drop `build_hexcore_optimizer(model, kind="certified_v2", ...)` into any PyTorch transformer/SSM trainer. Verify parameter partitioning via `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k muon` and `CE-25` guard via `test_parallel_scan_and_geometries.py -k ce25`.
+
+---
+
+#### `K-4.2` — Algebraic Quotient Deconvolution (`SQFL`) & `Koopman-SQFL`
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` (connected non-chaotic regimes) / `[FAILED-HYPOTHESIS]` (disconnected graphs `CE-22` or chaotic maps `CE-23`) *(Atlas IDs: `M16`, `M17`, `M23`)*
+- **What it does:** Recovers unknown latent operators directly from overlapping `L=2` composition observations ($M_{ab} = M_b M_a$) via algebraic deconvolution, or lifts nonlinear flows into finite polynomial Koopman observables before deconvolution.
+- **How it works:** Forms empirical transition matrices for observed primitives and pairs, solves $M_b = M_{ab} M_a^+$ across connected edges of the composition factor graph, and uses the recovered operators as a warm initialization or structural regularizer for neural training.
+- **Mathematical foundations:** Bilinear factor-graph identifiability; **Theorem 22 / `CE-22`** (disconnected bipartite factor graphs leave unidentifiable invertible gauges between components); **Theorem 23 / `CE-23`** (chaotic maps like logistic $r=3.9$ or $z^2+c$ possess continuous spectra with no finite-degree invariant Koopman subspace).
+- **Experimental evidence:**
+  - **Gen A (Cycles 6 & 7 `exp1`, `exp2`):** Faster bilinear convergence than pure SGD on connected linear monoids; `KL-SQFL` blew up on logistic map (`L10 = 17.72`).
+  - **Gen C (`NB1_FULL.json` GPU):** Connected `SQFL` deconvolution exact (`max_err = 9.54e-7`), `CE-22` disconnected witness caught (`true`). `Koopman-SQFL` depth-8 rollout achieved **`0.0190 ± 0.0263`** MSE on conjugable rational maps vs catastrophic **`4,410.29 ± 2,981.52`** MSE on chaotic logistic `r=3.9`.
+- **Limitations:** Strictly an **algebraic initializer / regularizer** for connected, linearizable or smoothly conjugable transitions—**not** a general replacement for backpropagation on raw perceptual or chaotic domains.
+- **Dependencies:** PyTorch / SciPy linear least squares; connected composition graph audit.
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/learning_algorithms.py` (`sqfl_quotient_deconvolve`, `KoopmanLiftedSQFL`)
+- **Integration & independent test protocol:** Run factor-graph connectivity check (`CE-22`) and Lyapunov/conjugacy check (`CE-23`) before invoking `SQFL`/`KoopmanLiftedSQFL`.
+
+---
+
+### Domain 5: Continual Learning, Memoryless Dormant Retention & Capacity Boundaries
+
+#### `K-5.1` — Memoryless Dormant-Subspace Retention (`MemorylessDSR-V2` + `CE-30` Cure)
+- **Epistemic Status:** `[PROVEN-MATH]` (exact invariance + contradiction ceiling) · `[EMPIRICAL-SPECIALIZED]` (orthogonal / moderate-overlap regimes) *(Atlas ID: `M21`)*
+- **What it does:** Prevents catastrophic forgetting of dormant past skills across hundreds of un-replayed updates with **zero replay buffers, zero episodic/information memory, and zero task IDs at inference**.
+- **How it works:** Eliminates **five distinct memoryless forgetting mechanisms** discovered across Cycles 4P and Gen C:
+  1. **Silent Weight-Decay Amnesia** ($(1-\eta\lambda)^T$ decay on dormant weights) → fixed by `activity_gated_wd` / `no_standard_wd` tagging.
+  2. **Cascading Representation Drift** (layer-1 updates shifting downstream inputs) → fixed by layer-by-layer right-nullspace projection $\Delta W_\ell \leftarrow \Delta W_\ell (I - Q_\ell^\top Q_\ell)$.
+  3. **Noise-Driven Nullspace Collapse** (raw Gram-Schmidt absorbing $\sigma=0.04$ jitter across all dims) → fixed by Principal-Energy Covariance Subspace Consolidation (keeping eigenvectors capturing target variance energy).
+  4. **Shared-Bias Logit Hijacking & Cosine-Norm Invariance Breakage** → fixed by bias-free Activation-Normalized readout $s \cdot W_2 (h / \|h\|_2)$.
+  5. **`CE-30` Adaptive Optimizer & Normalized-CSE Nullspace Leakage** (discovered in Gen C!) → `AdamW`'s coordinate-wise `exp_avg / sqrt(exp_avg_sq)` breaks nullspace invariance even with exact backward gradient hooks (`drift = 0.8728` vs `7.15e-7` SGD), and unprojected `CSE` hidden expansion shifts $\|h\|_2$ (`drift = 1.535`). Fixed in `MemorylessDSRLayerV2` via post-step `enforce_nullspace_invariance_()` snapshot restoration in the protected subspace + nullspace-projected new `w1` rows ($\ker(Q_1)$).
+- **Mathematical foundations:**
+  - **Theorem 26 & `CE-26` (`proof_c4_and_retention.py`):** Proves exact zero forgetting (`cascading_relu_memoryless_forgetting_sq = 0` vs naive `27812`) when new tasks have orthogonal/disjoint support, and proves the hard information-theoretic ceiling `CE-26`: identical inputs requiring contradictory labels without context have minimum squared error `2` (`<= 0.50` accuracy ceiling).
+  - **Theorem 19 (Rank Saturation Bound):** Once protected subspace rank $\operatorname{rank}(Q_1)$ reaches ambient dimension $d_{\text{in}}$, full-rank nullspace protection guarantees `0%` forgetting at the cost of `0%` plasticity (`new_acc = 0%`).
+- **Experimental evidence:**
+  - **Gen A (`P0`, 5 seeds, 6 blind tasks, 500 dormant steps):** `Memoryless_DSR_Full` achieved **`0.0000` dormant forgetting** (`1.0000` across all 6 tasks, 5/5 seeds, auto width `8 -> 12`) vs `Naive_AdamW` (`0.3000` forgetting), `EWC_Memoryless` (`0.0750`), `SharedSoftmax` (`0.1000`), and `Fixed_Nullspace_With_WD` (`0.1487` MSE vs `0.000060` NoWD).
+  - **Gen B (`R` campaign):** Completely untested (all 9 `R` jobs hit `GATED_PARENT_COMPETENCE` at `6.0%–6.5%` parent acc, and `scientific_worker.py` had 3 wiring bugs).
+  - **Gen C (`NB2_FULL.json` GPU, 3 seeds, 100% competent parent verified, 4 sequential tasks):**
+    - Confirmed Theorem 19 starkly: Full-rank `dsr_v2` achieved **`100.00%` old / `0.00%` forgetting** across all 3 regimes, **but froze plasticity** once `rank(Q1)` accumulated (`new_acc = 4.17%` on `orthogonal_low_rank`, `5.03%` on `moderate_overlap`, `0.00%` on `correlated_high_rank` at `rank=32`).
+- **Limitations:** Full-rank `Q1` freezes plasticity rapidly in multi-task streams unless paired with bounded-rank sketching (`K-5.2: LowRankSubspaceDSR`) or width expansion (`CSE`). Note explicitly: "memoryless" means **zero episodic data replay**, while storing compact $O(r \cdot d)$ orthonormal subspace bases $Q_\ell$.
+- **Dependencies:** Live post-parent activation capture, `no_standard_wd`, `enforce_nullspace_invariance_()` hook after every `AdamW` step.
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`MemorylessDSRLayer`, `CSEExpandableLinear`), `research/c4_priorities_and_retention/proof_c4_and_retention.py`, `exp_p0_memoryless_retention.mjs`
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/memory_dsr.py` (`MemorylessDSRLayerV2`)
+- **Integration & independent test protocol:** Always require a competent parent (`>= 85%` old accuracy) before measuring retention. Verify `CE-30` AdamW guard via `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k dsr`.
+
+---
+
+#### `K-5.2` — Bounded-Rank Spectral Sketch Retention (`LowRankSubspaceDSR`) — **Gen C Clear Breakthrough**
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` · `[PROMISING-NEURAL]` *(Atlas ID: `N03`)*
+- **What it does:** Solves full-rank `dsr_v2`'s plasticity freeze (`4.2%–5.0%` new acc) while maintaining near-zero replay-free forgetting—beating 64-sample experience replay on both orthogonal and moderately overlapping continual task streams.
+- **How it works:** Caps the consolidated orthonormal protection basis `Q1` strictly to the top-$r$ principal singular vectors (`max_rank ∈ {8, 16}` in ambient $d=32$) via spectral sketching, guaranteeing at least $d - r$ free orthogonal dimensions remain plastic for incoming tasks while `enforce_nullspace_invariance_()` protects the dominant task subspace against `AdamW` drift.
+- **Mathematical foundations:** Eckart-Young optimal rank-$r$ subspace approximation coupled to Theorem 19's exact plasticity-stability tradeoff: $\dim(\ker Q_1) \ge d - r > 0$.
+- **Experimental evidence (`NB2_FULL.json` GPU, 3 seeds, 4 sequential tasks, `100%` parent competence gate cleared):**
+  - **`orthogonal_low_rank`:**
+    - **`low_rank_dsr_16` & `low_rank_dsr_8`:** **`100.00%` old / `100.00%` new (`0.00%` forgetting, Harmonic = `1.0000`)** with **zero replay**!
+    - Baselines: `replay_64` (`87.15%` old / `100%` new, `12.85%` forget), `dsr_v2` (`100%` old / `4.17%` new), `ewc` (`2.78%` old, `97.22%` forget), `lora` (`0.69%` old, `99.31%` forget), `finetune_wd` (`0.52%` old, `99.48%` forget).
+  - **`moderate_overlap` (hard stress test):**
+    - **`low_rank_dsr_8`:** **`99.83% ± 0.30%` old / `96.35% ± 2.60%` new (`0.17%` forgetting, Harmonic = `0.9806`)** — beats **`replay_64`** (`81.42%` old, `18.58%` forget, Harmonic `0.8976`) with **zero replay buffer**!
+    - **`low_rank_dsr_16`:** **`100.00% ± 0.00%` old / `95.14% ± 2.62%` new (`0.00%` forgetting, Harmonic = `0.9751`)**.
+  - **`correlated_high_rank` (exact geometric boundary exposed):**
+    - When task covariance spans all 32 ambient dimensions, `low_rank_dsr_16` drops to `2.43%` old (`100%` new), `dsr_v2` locks at `100%` old / `0%` new, and `replay_64` leads (`38.37%` old / `100%` new, Harmonic `0.5546`).
+- **Limitations:** Strictly governed by intrinsic feature rank relative to ambient width $d$. When dense tasks saturate all $d$ dimensions (`correlated_high_rank`), subspace projection alone cannot protect all directions without either width expansion (`CSE`) or episodic replay.
+- **Dependencies:** Same as `MemorylessDSRLayerV2` (`no_standard_wd`, `enforce_nullspace_invariance_()`).
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/memory_dsr.py` (`LowRankSubspaceDSR`), `experiments/exp_nb2_interactions.py` (`run_continual_retention_suite`)
+- **Integration & independent test protocol:** **Top priority donor for immediate transfer** into Elendril/Transformer MLP or LoRA adapter layers (`rank = 0.25*d` to `0.5*d`). Test against `replay_64`, `ewc`, and `lora` on sequential reasoning splits after verifying parent competence `>= 85%`.
+
+---
+
+### Domain 6: Grounded Metacognition, Verification & Counterfactual Fault Localization
+
+#### `K-6.1` — No-Free-Lunch Internal Metacognition Theorem & `VerifierResidualStoppingController`
+- **Epistemic Status:** `[PROVEN-MATH]` (impossibility) · `[EMPIRICAL-SPECIALIZED]` · `[PROMISING-NEURAL]` *(Atlas IDs: `M20`, `N04`)*
+- **What it does:** Proves why internal confidence/entropy/contraction halting fails catastrophically on wrong stable attractors, and replaces it with a 4-action grounded controller `{CONTINUE, ANSWER, QUERY, ABSTAIN}` driven by partial external structural verifier residuals and gauge ambiguity.
+- **How it works:** Extracts `[log|F|, is_singleton, conflict_flag, verifier_residual, gauge_ambiguity]` from `PartialStructuralVerifier` and trains `VerifierResidualStoppingController` (`N04`) to decide whether to compute further, emit an answer, request an active query, or abstain.
+- **Mathematical foundations:**
+  - **Theorem 12 (`CE-14` `SWAP` Isometry):** An exact rational involution swaps the correct attractor with a wrong attractor while preserving **every** internal metric (norm, entropy, contraction rate, conservation residual) identically over $\mathbb{Q}$.
+  - **Theorem 18 (`CE-18`):** Partial verifiers still admit wrong fixed points inside $V \setminus S^*$; therefore stopping requires pairing partial verifiers with verifier-respecting gauge challengers.
+- **Experimental evidence:**
+  - **Gen A (Cycle 5 Audit):** Refuted Cycle 4's label-free `classify_halting_step` (`IMPROVING` emitted while accuracy dropped `100% -> 75%`).
+  - **Gen B (`mechanisms.md`):** Public-table verifier lifted raw accuracy `6.84% -> 15.61%` vs `5.68%` shifted-mask sham (`+9.93 pp`), though analytical random-ranking control scored `14.82%` (showing the gain came from public constraints rather than the unconverged model's top-4 shortlist).
+  - **Gen C (`NB2_FULL.json` GPU, 5 seeds):** `VerifierResidualStoppingController` (`N04`) hit **`100.00% ± 0.00%`** across all 3 stopping regimes vs `PureInternalStoppingController` (`CE-14`-blind):
+    - `ce18_adversarial`: **`100.00%`** vs `33.33%` (**`+66.67 pp`**)
+    - `clean`: **`100.00%`** vs `66.67%` (**`+33.33 pp`**)
+    - `noisy_logits`: **`100.00%`** vs `98.78%` (`+1.22 pp`)
+- **Limitations:** Operational safety is strictly bounded by verifier soundness and coverage (`CE-18`); never claim verified correctness when the partial verifier has unmonitored degrees of freedom.
+- **Dependencies:** Domain-appropriate `PartialStructuralVerifier` (symbolic checker, type/invariant checker, unit test runner, or public transition table).
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`classify_grounded_thinking_step`, `classify_metacognitive_action`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/metacognition.py` (`PartialStructuralVerifier`, `VerifierResidualStoppingController`, `PureInternalStoppingController`)
+- **Integration & independent test protocol:** Never use softmax entropy or state-delta norm alone as a halting/correctness certificate. Wire `VerifierResidualStoppingController` to any available partial checker and benchmark against both `PureInternal` and a shifted-mask sham (`NB2`).
+
+---
+
+#### `K-6.2` — $O(\log_2 L)$ Counterfactual Fault Bisection & Erasure-Masking Bound
+- **Epistemic Status:** `[PROVEN-MATH]` · `[ENGINEERED-CAPABILITY]` *(Atlas ID: `M20`)*
+- **What it does:** Localizes the exact first step $t^*$ where a multi-step reasoning trace diverged from a valid trajectory in $\lceil \log_2 L \rceil + 1$ queries, while explicitly flagging irreversible erasure masking (`CE-19`).
+- **How it works:** Performs binary search over trajectory prefixes comparing intermediate state invariants against counterfactual transitions (`counterfactual_bisection_localize`), returning `masked_at_end: true` when many-to-one state erasure collapses two distinct intermediate states onto the same final answer.
+- **Mathematical foundations:** Binary search optimality over monotone divergence predicates + **`CE-19` Erasure-Masking Theorem** (non-injective transitions destroy endpoint observability of upstream faults).
+- **Experimental evidence (`NB2_FULL.json` GPU):** Localized `found_step = 2 == true_first_divergence` in exact logarithmic query counts: **`4`** queries (`L=8`), **`5`** (`L=16`), **`6`** (`L=32`), **`7`** (`L=64`), and cleanly detected `CE-19` (`masked_at_end = true`, endpoint-only monitor fails in `1` query).
+- **Limitations:** Requires inspectable intermediate state representations or step checkpoints; endpoint-only monitoring cannot defeat `CE-19`.
+- **Dependencies:** Trajectory state checkpoints or deterministic step replay.
+- **Exact source implementation:**
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`localize_fault_bisection`)
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/core/metacognition.py` (`counterfactual_bisection_localize`)
+- **Integration & independent test protocol:** Use on long-horizon reasoning traces (`L >= 16`) to generate exact step-level error attribution rather than sparse terminal penalties. Verify via `python3 tests/test_hexcore_cycle6_pure.py` and `exp_nb2_interactions.py`.
+
+---
+
+### Domain 7: Representation-Independent Benchmarks, Verification Shields & Observatory
+
+#### `K-7.1` — `HEX-V3` Zero-Leakage 4-View Crossed Benchmark Suite
+- **Epistemic Status:** `[ENGINEERED-CAPABILITY]` *(Gen C + Hitchhiker anti-shortcut design)*
+- **What it does:** Evaluates genuine multi-hop compositional state tracking without surface shortcuts, renderer memorization, or train/test world leakage across 4 diverse computational families (`automata`, `register_alu`, `pointer_graph`, `dyck_stack`).
+- **How it works:** Generates crossed 4-view families `(world_A / world_B) × (renderer_1 / renderer_2)` where `world_edit` is guaranteed to flip the exact target answer while `renderer_edit` preserves semantics under different formatting; computes a **5-stage process funnel** (`valid_state`, `view_acc`, `world_responsive_rate`, `renderer_invariance`, `4-view joint`) plus `top_pred_concentration`, and exports exact `intermediate_states[0..L]` for future trajectory-supervised training.
+- **Experimental evidence (`NB1–NB4` GPU):** `audit_benchmark_integrity` verified **1,024/1,024 (100%)** public-oracle exactness and **0** canonical table overlaps across train/dev/confirm splits (after fixing `dyck_stack` overlap in commit `1fbd225`).
+- **Limitations:** Current `NB3/NB4` training loops only consume the final answer token, leaving `intermediate_states[0..L]` unused—a key `Gen C-V3` opportunity.
+- **Dependencies:** Pure Python + PyTorch collation.
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/benchmarks/identifiable_worlds.py` (`build_incontext_4view_family`, `audit_benchmark_integrity`, `stream_execution_batch`)
+- **Integration & independent test protocol:** Any branch claiming compositional reasoning gains must report the full 5-stage process funnel (never single-view accuracy alone, which majority-token collapse can inflate to `18%–25%`).
+
+---
+
+#### `K-7.2` — Palantiri Level-7 Scientific Observatory & Forensic Causal Switch Harness
+- **Epistemic Status:** `[ENGINEERED-CAPABILITY]` *(Palantiri `576322e9` + Gen C commit `395d52ec`)*
+- **What it does:** Prevents silent numerical, statistical, and experimental-custody failures via static FP16 AST audits, CPU Half-precision forward/backward emulation, Truth Firewall leak checks, paired McNemar / 4-view cluster bootstrap / Holm-Bonferroni correction, `ConfirmLock` split custody, and isolated frozen causal interventions (`run_frozen_causal_suite`).
+- **How it works:** Runs AST static inspection (`audit_fp16_autocast_source`) and CPU Half emulation before training, enforces strict split separation via `ConfirmLock`, isolates every runtime causal switch by traversing unique module objects (`_set_switch` / `_restore_switch`), and computes exact two-sided McNemar, 10,000-replicate paired family bootstrap, and Holm-Bonferroni adjusted p-values.
+- **Experimental evidence:** Caught and prevented FP16 scan bugs at preflight (`u0000` passed all 9 architectures), caught `DEF-10` (the `_set_switch` causal leak on `NB4` that had fabricated `30.99%` raw confirm accuracy), and enabled exact forensic rescoring of all **43 GPU checkpoints** (`31` NB3 + `12` NB4).
+- **Limitations:** Exact McNemar / paired bootstrap power still requires `>= 3` independent seeds and non-degenerate 4-view joint variance (`DEGENERATE_ZERO_VARIANCE` when both arms score `0/96`).
+- **Dependencies:** Pure Python + PyTorch (`anra_v5.planthir.studio` optional for standalone CLI shields).
+- **Exact source implementation:**
+  - `neon/hexcore-grand-discovery`: `research/neon_hexcore_program/observatory.py` (`run_preflight_shields`, `run_frozen_causal_suite`, `compute_process_funnel`, `paired_statistical_report`, `holm_adjust_map`), `anra_v5/planthir/studio.py`
+  - `neon/hexcore-grand-discovery`: `tools/analyze_gen_c_campaign.py`, `tools/rescore_nb4_graft_archive.py`
+- **Integration & independent test protocol:** Run `run_preflight_shields` before any GPU launch and `test_frozen_causal_suite_restores_all_switches_and_isolates_fibers` after modifying any model wrapper.
+
+---
+
+## 3. Transferable Donor Registry (`D01–D12`)
+
+Every donor below is ready for independent cross-branch reuse (zero full-branch merge required) with explicit readiness status based on the **latest Gen C GPU evidence**:
+
+| Donor ID | Symbol & Branch | Source Path | Readiness Tier | Best Target Architectures | Critical Prerequisite / Risk | Verification Command |
+|---|---|---|---|---|---|---|
+| **D01** | `LowRankSubspaceDSR` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/memory_dsr.py` | **READY NOW (Top GPU Winner)** | Elendril / Transformer MLP & LoRA adapters, continual policy heads | Tag `no_standard_wd`; call `enforce_nullspace_invariance_()` after `AdamW`; keep `max_rank < d` | `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py` |
+| **D02** | `associative_affine_scan` & `multiplicative_reset_scan` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/parallel_scan.py` | **READY NOW (Drop-In Kernel)** | Any RNN, SSM, Hexcore, or Hitchhiker state core | Keep per-head $d_h \le 16$; FP32 enforced internally | `pytest research/neon_hexcore_program/tests/test_parallel_scan_and_geometries.py` |
+| **D03** | `HexCoreMuonV2` & `certified_spectral_clip_` (`neon/hexcore-grand-discovery`, `anra-hexcore`) | `research/neon_hexcore_program/core/learning_algorithms.py`, `training/hexcore_muon.py` | **READY NOW (Drop-In Optimizer)** | `BaselineRoPE`, `PointerRoPE`, `QIOSv2`, `NeonCDCE`, SSMs | Keep embeds, readouts, & DSR layers on AdamW; domain cap $\tau \ge \sqrt{k}$ | `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k muon` |
+| **D04** | `VerifierResidualStoppingController` & `counterfactual_bisection_localize` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/metacognition.py` | **READY NOW (Tool/Agent Control)** | Tool-calling agents, Hitchhiker, Elendril verifiers | Requires genuine partial external verifier; bounded by `CE-18`/`CE-19` | `python -m research.neon_hexcore_program.experiments.exp_nb2_interactions --mode quick` |
+| **D05** | `ContractiveOperatorBank` (`Delta1`, `Polar`, `Signed-L1`, `DualFiber`) (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/geometries.py` | **READY NOW (Modular Core)** | Compositional state blocks, world models | Match geometry to task (Thm 13 / CE-16); never force merges into Polar $\ell_2$ | `pytest research/neon_hexcore_program/tests/test_parallel_scan_and_geometries.py` |
+| **D06** | `Palantiri L7 Observatory` + `HEX-V3` 4-View Suite (`neon/hexcore-grand-discovery`, `palantiri`) | `research/neon_hexcore_program/observatory.py`, `benchmarks/identifiable_worlds.py` | **READY NOW (Audit Infra)** | All An-Ra branches (`Elendril`, `Hitchhiker`, `Hexcore`, `Palantiri`) | Use repaired `_set_switch` (`395d52ec`) so switches never leak | `pytest research/neon_hexcore_program/tests/test_benchmarks_and_oracles.py` |
+| **D07** | `HexCore Curator` (`SNF`, `Hankel Q-rank`, `Sym-Twin VOI`, `RBA`) (`anra-hexcore`) | `training/hexcore_curator.py` | **READY NOW (Zero-Dep Diagnostic)** | Dataset curation & preflight identifiability checks | Applies to finite symbolic / linearizable structure | `python3 tests/test_hexcore_cycle5_pure.py && python3 tests/test_hexcore_cycle6_pure.py` |
+| **D08** | `repaired_continuous_sgrba` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/learning_algorithms.py` | **READY (Specialized)** | Continuous coordinate-invariant diagnostics | Assumes near-orthogonal coordinate gauges | `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k sgrba` |
+| **D09** | `ContextualDualConeExecutor` (`CDCE`) & `CDCEByteAdapter` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/contextual_compiler.py` | **CONDITIONAL (Needs Step Supervision / Competent Parent)** | Converged `Elendril X7` graft; trajectory-supervised hybrids | Do NOT train with final-token CE alone or graft onto unconverged parent (`NB4`) | `pytest research/neon_hexcore_program/tests/test_cdce_and_architectures.py` |
+| **D10** | `NonDilutedCognitiveRouter` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/contextual_compiler.py` | **CONDITIONAL (Needs Anti-Collapse Schedule)** | `QIOSv2`, `NeonCDCE`, dual-stream transformers | Remove early `alpha*(1-alpha)` polarization or warm-start `alpha=1` (`DEF-11`) | Log `alpha_mean` & `state_only` acc every eval |
+| **D11** | `PointerRoPEModel` + `log_p_unified` Graft Interface (`Elendril` + `neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/architectures/models.py`, `experiments/x7/models.py` | **READY (Elendril Trunk)** | Sequence-to-state readers, byte-level hybrids | Needs broad-fresh curriculum (`+20.22 pp`) and healthy `1/sqrt(d)` init | `pytest research/neon_hexcore_program/tests/test_cdce_and_architectures.py` |
+| **D12** | `ARCTStateBlock` + Runtime C4-01 Causal Switches (`anra-hexcore`) | `anra/core/hexcore_state.py`, `anra_brain.py` | **READY (Opt-In Production Hook)** | `CausalTransformerV2` (`use_hexcore=False` default preserved) | Pair with stream-isolated head (`CE-21`); never enable `allow_skip_slot` (`CE-27`) | `python3 tests/test_hexcore_c4_priorities_pure.py` |
+
+---
+
+## 4. Compatibility & Interference Map
+
+### A. Confirmed Synergies (Safe & Mutually Reinforcing)
+1. **`HexCoreMuonV2` / `certified_v2` + Any Transformer / State Architecture (`NB1`, `NB2`):** Additive `+2.43 to +3.13 pp` accuracy gain and `2×` lower cross-seed variance when embeddings, readouts, and DSR parameters stay on `AdamW`.
+2. **`LowRankSubspaceDSR` (`max_rank = 8..16`) + `AdamW` + `enforce_nullspace_invariance_()` (`NB2`):** Eliminates `CE-30` adaptive-optimizer leakage and unlocks `95%–100%` plasticity with `0.00%–0.17%` forgetting on orthogonal and moderately overlapping streams.
+3. **`DualFiber` (`Polar L2` ⊕ `Delta1`) + `associative_affine_scan` (`NB1`, `NB2`):** Combines signed continuous transport and nonnegative discrete merges at $O(\log_2 T)$ depth without Theorem 13 geometry collision (`cos0_pol1_nd1` peaked NB2 factorial at `25.35%`).
+4. **`PartialStructuralVerifier` + `VerifierResidualStoppingController` + `Symmetry-Twin VOI` (`NB1`, `NB2`):** Eliminates `CE-14` wrong-attractor halting (`+33.3 to +66.7 pp`) and queries only when ambiguity is cheap to resolve.
+5. **`Varied` Distractor Curriculum (`Point-7`, `NB1`) + `PointerRoPE` / `QIOSv2` / `NeonCDCE`:** Eliminates brittle L2 local basins (`73% -> 100%` across 10/10 seeds) and lifts worst-seed L10 floor.
+
+### B. Mutual Exclusions & Hard Incompatibilities (DO NOT COMBINE)
+| Incompatible Pairing | Severity | Exact Failure Mechanism | Safe Alternative |
+|---|---|---|---|
+| **Residual Additive `HexCoreStateBlock` + Standard Transformer Attention** | **CRITICAL** | `CE-10` / Thm 15: $\rho^{2(L-1)}$ gradient starvation; disabling Attention *raises* L10 (`0.40 -> 0.53`). | Stream-isolated `MST` / `AR-CT` + separate `state_head` (`K-3.1`). |
+| **`NonDilutedCognitiveRouter` Early Polarization (`0.05 * a * (1-a)`) + Slower Recurrent Core** | **CRITICAL** | `DEF-11` (`NB3`): Locks $\alpha \to 0.002–0.013$ (`100%` of checkpoints), starving `state_head` (`0` transport flips). | Warm-start `alpha = 1` or supervise `state_head` independently before unlocking $\alpha$. |
+| **`HexCoreMuon` on Embeddings / Readouts / `MemorylessDSR` + Global `1.5` Spectral Cap** | **CRITICAL** | `DEF-07` (`Gen B O` & `NB1`): Jumps init loss `233 -> 238`, stalls convergence (`58.1%` vs `99.7%` at step 100). | Use `HexCoreMuonV2` parameter routing (`AdamW` for embeds/heads/DSR) + domain cap $\ge 2.5$. |
+| **`AdamW` + `MemorylessDSR` Without Post-Step `enforce_nullspace_invariance_()`** | **CRITICAL** | `CE-30`: Adaptive coordinate rescaling leaks `0.8728` drift into protected nullspace. | Use `MemorylessDSRLayerV2` / `LowRankSubspaceDSR` (`K-5.1`, `K-5.2`). |
+| **Standard Weight Decay + Any Dormant Nullspace Retention Layer** | **CRITICAL** | Thm 26: Un-gated WD decays dormant weights as $(1-\eta\lambda)^T$ (`0.1487` MSE amnesia). | Tag `no_standard_wd` or enable `activity_gated_wd=True`. |
+| **Full-Rank `MemorylessDSR` + High-Rank Correlated Features (`rank -> d`)** | **HIGH** | Thm 19 (`NB2`): Total plasticity freeze (`new_acc = 0.00%–5.03%`). | Use `LowRankSubspaceDSR` (`max_rank <= 0.5*d`), `CSE` width expansion, or hybrid replay. |
+| **Polar $\ell_2$ ($\sigma_{\max} \le 1$) + Discrete $k$-to-$1$ State Merges** | **HIGH** | Thm 13: Exact merge has $\|P\|_2 = \sqrt{k} > 1$; causes truncation MSE (`0.244` vs `0.0003` for `Delta1`). | Route discrete merges to `Delta1` fiber and rotations to `Polar` fiber (`DualFiber`). |
+| **`StinespringCPTP` Density Transport + Signed Classical / $SO(3)$ Dynamics** | **HIGH** | `CE-15`: $\psi\psi^\top$ quotients out sign (`42%` sign acc) at $12\times$ FLOPs. | Use `PolarVectorStateBlock` (`O(d^2)`). |
+| **`AR-CT` Softmax `skip` Slot Enabled by Default** | **HIGH** | `CE-27`: Operators collapse `100%` onto `skip` and hijack `reset_gate` (`0.45–0.88`). | Hard-disable `allow_skip_slot=False`. |
+| **Purely Internal Halting Metric + Isomorphic Wrong Attractors** | **CRITICAL** | `CE-14` / Thm 12: `SWAP` isometry preserves all internal signals (`33.3%` acc on `ce18_adversarial`). | Pair with `PartialStructuralVerifier` (`N04`, `100%`). |
+| **Single Final-Token CE Only + Multi-Hop `L=1..3 -> L=16` Induction** | **HIGH** | `NB3`/`NB4`: Induces marginal token-bias collapse (`top_pred_conc = 0.77–1.00`, `<= 25.5%` confirm). | Supervise intermediate trajectory states `intermediate_states[0..L]`. |
+| **`CDCE` Grafting + Unconverged Parent (`< 80%` Base Competence)** | **HIGH** | `NB4`: Donor adapts into per-state logit bias offsets (`-2.08 pp`, `0%` joint), indistinguishable from sham bias. | Require `>= 80%` parent competence gate (e.g., Elendril `X7`) before grafting. |
+
+---
+
+## 5. Negative-Knowledge, Counterexample & Defect Registry
+
+*Rule: No future branch may re-propose a mechanism broken by an entry below without explicitly addressing its root mathematical or engineering cause.*
+
+### A. Complete Mathematical Counterexample Ledger (`CE-1` through `CE-30`)
+
+| ID | Target Broken | Gen | Root Cause & Quantitative Witness | Current Cure / Status |
+|---|---|---|---|---|
+| **CE-1..6** | Naive linear GD, WD, balanced rank, homotopy | A (C1) | Scale nullity ($\gamma^*=(L/k)^{1/(L+2)}$), nuclear rank sabotage, centralizer torsion, $-I$ capture | Resolved by contractive cones & SNF diagnostics |
+| **CE-7, 8** | Standalone `EndoPGC` on $C_4$ & noise $\sigma \ge 0.05$ | A (C2) | Centralizer reflection ambiguity; off-manifold noise blowup | Standalone PGC retired (`K-2.4`) |
+| **CE-9** | Undamped Muon / $\rho(A)<1$ on non-normal monoid | A (C2) | Transient Jordan norm explosion (`9.25e14`; $\|J_4^{15}\|_2=1754.9$ at $\rho=0.85$) | Contractive cones + Certified Spectral Guard (`K-4.1`) |
+| **CE-10** | Residual `HexCoreStateBlock` inside Transformer | A (C3) | $\rho^{2(L-1)}$ gradient starvation (`4.5e-7`); attention shortcut poisons L10 | Stream-isolated `MST`/`AR-CT` (`K-3.1`) |
+| **CE-11** | Complex/Quantum $C_4$ gauge on $S_4$ | A (C4) | Skew-conference $C_4^2=-I$ gives 0 $L=2$ loss & 0 odd-depth accuracy | Real Dual-Cone + odd-depth/SNF witnesses (`K-1.1`) |
+| **CE-12** | Standard ensemble QBC active learning | A (C4) | Collapsed ensemble prior yields `0` disagreement on hidden $C_4$ symmetry | `Symmetry-Twin` gauge challenger (`K-1.2`) |
+| **CE-13** | Unsegmented $L \ge 2$ primitive recovery | A (C5) | $\mathbb{Z}_4$ & nilpotent product collisions make factors unidentifiable | Explicit witness / SNF audit (`K-1.1`) |
+| **CE-14** | Label-free internal halting (`classify_halting_step`) | A (C5) | Exact $\mathbb{Q}$ `SWAP(p,1-p)` isometry preserves all internal trajectory metrics | `VerifierResidualStoppingController` (`K-6.1`) |
+| **CE-15** | `StinespringCPTP` on signed/$SO(3)$ dynamics | A (C5) | Density map $\psi\psi^\top$ erases sign (`42%` sign acc, $12\times$ FLOPs, `1860×` MSE) | `PolarVectorStateBlock` / `DualFiber` (`K-2.1`) |
+| **CE-16** | Nonnegative $\Delta_+$ / $\Delta_1$ on signed merges | A (C6) | Cone positivity excludes `-1`; signed $\ell_1$ needed (`0.077` vs `0.151` MSE in NB1) | Separate `signed_l1` fiber when signed merges occur |
+| **CE-17** | Unanchored symmetric `RBA` | A (C6) | $|\operatorname{Aut}|=8$ enforces `0.25` alignment floor without symmetry-breaking anchors | Anchor-guided `RBA` (`K-1.3`) |
+| **CE-18** | Incomplete partial verifier alone | A (C6) | Wrong attractors exist inside unmonitored subspace $V \setminus S^*$ | Pair verifier with verifier-respecting challengers (`K-6.1`) |
+| **CE-19** | Endpoint-only error localization | A (C6) | Many-to-one state erasure masks upstream step-2 fault at final step $L$ | Intermediate checkpoints + `counterfactual_bisection_localize` (`K-6.2`) |
+| **CE-20** | Sub-Hankel latent width $r < \operatorname{rank}(H)$ | A (C6) | Eckart-Young approximation floor makes exact realization impossible | Check `exact_hankel_rank_q` before sizing state dim (`K-1.1`) |
+| **CE-21** | Shared LM / State readout head (`lm_head`) | A (C7) | Shared projection leaks `1/262,145` LM interference into compositional state | Separate `S_lang` and `S_state` heads (`K-3.1`) |
+| **CE-22** | `SQFL` on disconnected composition graph | A (C7) | Disconnected bipartite `[3,2]` leaves unidentifiable component gauge | Connectivity check prior to `SQFL` (`K-4.2`) |
+| **CE-23** | `Koopman-SQFL` on chaotic maps (`r=3.9`, $z^2+c$) | A (C7) | No finite invariant polynomial subspace (`4,410` MSE at `L=8` in NB1) | Restrict Koopman lifting to non-chaotic conjugable flows (`K-4.2`) |
+| **CE-24** | Continuous `SG-RBA` on commuting $SO(2)^2$ | A (C7) | Unfixed eigenplane rotation; C7 2-anchor heuristic gave `0.6957` err | Repaired Procrustes `repaired_continuous_sgrba` (`0.0000` err in NB1, `K-1.3`) |
+| **CE-25** | Legacy `ones`-seeded 1-step spectral guard | A (C4P) | $W^\top\mathbf{1}=0$ hides $\sigma_{\max}=10$ (`0.0` reported → `4.35e11` `L=64` blowup) | Certified Hölder-SVD Guard (`K-4.1`, `100%` caught) |
+| **CE-26** | Memoryless DSR on contradictory identical inputs | A (C4P) | Deterministic contradiction without context enforces `0.50` accuracy ceiling (`err_sq >= 2`) | Irreducible limit; requires context token / task cue |
+| **CE-27** | Softmax `skip` slot in `AR-CT` | A (Pt7) | `100%` operator collapse onto `skip` + `reset_gate` hijacking (`0.45–0.88`) | Hard-disable `allow_skip_slot=False` (`K-3.1`) |
+| **CE-28** | Fixed-slot unlabeled distractors (`L <= 2`) | A (Pt7) | Distractors absorb hidden conjugation permutation $P \neq I$ | Token-anchored routing + `varied` distractor curriculum (`K-3.3`) |
+| **CE-29** | Static $K$-matrix operator bank on in-context worlds | **C (Gen C)** | Fixed $K=8$ global matrices cannot represent episode-specific rules ($|S_4|=24$, $|S_{16}|\approx 2\times 10^{13}$) | Contextual Dual-Cone Compiler (`CDCE`, `K-2.3`) |
+| **CE-30** | `AdamW` & unprojected `CSE` on `MemorylessDSR` | **C (Gen C)** | Coordinate-wise `exp_avg/sqrt(v)` leaks `0.8728` drift; unprojected `CSE` shifts $\|h\|_2$ (`1.535`) | `MemorylessDSRLayerV2` `enforce_nullspace_invariance_()` + $\ker(Q_1)$ CSE rows (`K-5.1`) |
+
+### B. Refuted Hypotheses & Dead Ends (`FH-01` through `FH-08`)
+- **`FH-01` (Universal Single-Geometry Contraction):** Refuted by Theorem 13, `CE-15`, `CE-16`, and NB1 8-Geometry GPU bakeoff. No single norm ball handles both orthogonal rotations and $k$-to-$1$ merges.
+- **`FH-02` (Residual Sidecar Composition in Transformers):** Refuted by `CE-10`, C4-01 causal intervention, and Gen B `0/6,144` flips. Adding a recurrent sidecar into an existing residual stream starves the recurrent core.
+- **`FH-03` (Label-Free Internal Confidence / Contraction Halting):** Refuted by Theorem 12 (`CE-14`), Cycle 5 audit (`100% -> 75%` labeled `IMPROVING`), and NB2 (`33.3%` vs `100%` verifier-grounded).
+- **`FH-04` (Full-Rank Nullspace Projection Alone Solves Continual Learning):** Refuted by Theorem 19 and NB2 GPU (`dsr_v2` froze plasticity to `0.0%–5.0%` new acc as `rank(Q1)` accumulated; requires bounded-rank `N03` or `CSE`).
+- **`FH-05` (Final-Token CE on `L=1..3` Induces Zero-Shot `L=16` Execution):** Refuted across all 5 architectures and 43 checkpoints in Gen C `NB3` and `NB4` (`<= 27.9%` dev, `<= 25.5%` confirm, `0%–2.8%` 4-view joint).
+- **`FH-06` (Unresidualized GRU Recurrence in Elendril `X2` / `HitchhikerHexcore` Without Step Supervision):** Refuted by Elendril `X2` (`U-k` `0.36%`) and Gen C `NB3` (`hitchhiker_hexcore` locked 100% onto `'A'` across all 7 runs).
+- **`FH-07` (Post-Hoc Algebraic `PGC` Fixes Neural Quasi-Involution Saddles):** Refuted by Theorem 9 (`aperiodic_n8` $\lambda_{\min} \ge 0.235$).
+- **`FH-08` (Finite-Degree `Koopman-SQFL` Handles Chaotic Maps):** Refuted by `CE-23` and NB1 GPU (`4,410` MSE at `L=8`).
+
+### C. Forensic Implementation & Experimental Defects Ledger (`DEF-01` through `DEF-12`)
+
+| Defect ID | Branch / Campaign | Exact Bug Discovered | Scientific Impact | Status |
+|---|---|---|---|---|
+| **DEF-01** | `anra-hexcore` (`training/anra_optimizer.py:25`) | `_is_muon_param` checked `p.dim() != 2`, excluding 3D/4D HexCore operator banks | Operator banks silently bypassed Muon & spectral guards | `[REPAIRED]` (`p.dim() < 2`) |
+| **DEF-02** | `anra-hexcore` (`hexcore_state.py:1109`) | `ARCTStateBlock` named cache methods `enable_cache` instead of `enable_state_cache` | Broke `CausalTransformerV2.enable_kv_cache()` | `[REPAIRED]` |
+| **DEF-03** | `anra-hexcore` (`hexcore_state.py:387`) | `StinespringCPTPStateBlock` sliced `inject[:, t, 0]` (5D → 3D crash) | Forward pass `RuntimeError` | `[REPAIRED]` |
+| **DEF-04** | `anra-hexcore` (Cycle 6 vs Cycle 7 `exp1`) | Cycle 7 omitted Cycle 6's `MirrorU` PRNG draw, shifting initialization trajectory | Reported `1.000` instead of faithful `0.7813` baseline | `[DOCUMENTED]` (raw files preserved) |
+| **DEF-05** | Gen B (`hexcore-grand-validation`) | Tied unscaled embedding init (`std=1.0`, `first_loss = 233..332`) + `0.58^t` reset decay | Locked native `S3/S9/S20` models into `~6%` constant-token collapse | `[REPAIRED]` in Gen C (`std <= 0.02`, `reset_bias = -4.0`) |
+| **DEF-06** | Gen B (`public_machine`) | `policy="random"` left `53.6%` automata transitions unidentifiable | Native Gen B benchmarks unsolvable even by an oracle | `[REPAIRED]` in Gen C (`HEX-V3` `1,024/1,024` exact) |
+| **DEF-07** | Gen B (`O-certified`) | Placed `MemorylessDSR.w1/w2` inside Muon at AdamW LR + global `1.5` cap | Spiked loss `233 -> 238`, caused `4.59%` vs `6.84%` AdamW | `[REPAIRED]` in Gen C (`HexCoreMuonV2`) |
+| **DEF-08** | Gen B (`scientific_worker.py` `R` arms) | `token_embed.mean(1)` feature mismatch + post-step projection + WD overwrite | Latent DSR failure (masked because parents failed 85% gate) | `[REPAIRED]` in Gen C (`MemorylessDSRLayerV2`) |
+| **DEF-09** | Gen B (`S` learning curves & cross-scale QIOS) | Overwrote single `curve_predictions.jsonl`; byte-identical QIOS preds across `S3/S9/S20` | Curve checkpoints unrescorable; cross-scale constant collapse | `[REPAIRED]` in Gen C (per-checkpoint hashes & archives) |
+| **DEF-10** | Gen C (`observatory.py::_set_switch` pre-`395d52ec`) | Iterated `[model, *model.modules()]`, leaking `disable_donor=True` / `disable_state_transport=True` into `confirm` | Fabricated fake `30.99%` raw confirm on `NB4` `graft_cdce` & shifted `qios_v2` `invert_router` by `-20.1 pp` | `[REPAIRED]` (`395d52ec`; all 43 checkpoints rescored) |
+| **DEF-11** | Gen C (`NB3` `NonDilutedCognitiveRouter`) | Symmetric `0.05 * alpha * (1 - alpha)` polarization locked `alpha < 0.05` in `100%` of 14 checkpoints | Suppressed `state_head` (`0` transport flips) on `QIOSv2` & `NeonCDCE` | `[OPEN]` — top `Gen C-V3` fix (`Q-P0.1`) |
+| **DEF-12** | Gen C (`build_notebooks.py` `x7_bridge`) | Packaged `experiments/x7/` without `experiments/x6/` | `x7_bridge` unavailable in NB4 (unused by `HEX-V3`, blocks direct `X7` graft) | `[OPEN]` — fix before `X7` Graft V3 (`Q-P1.1`) |
+
+---
+
+## 6. Prioritized Research Queue (`Q-P0` through `Q-P3`)
+
+Ordered strictly by **expected scientific information gain per GPU-hour** given all verified Gen A + Gen B + Gen C evidence:
+
+### `Q-P0` — Blocking Mechanistic Fixes (Immediate Next Iteration: `Gen C-V3`)
+1. **`Q-P0.1` — Cure Router Pathway Collapse (`DEF-11`):** Remove early `alpha * (1 - alpha)` polarization from `NonDilutedCognitiveRouter`; add a mandatory warm-start phase (`alpha = 1.0` pure state core) plus separate auxiliary loss/LR on `state_head`; gate OOD evaluation on verifying `alpha_mean ∈ [0.2, 0.9]` and non-zero `disable_state_transport` flip rates.
+2. **`Q-P0.2` — Intermediate Trajectory Supervision on `HEX-V3`:** `HEX-V3` already exports exact `intermediate_states[0..L]`. Replace single final-token cross-entropy with step-by-step intermediate state supervision across `t = 1..L` so `Delta1`, `DualFiber`, and `CDCE` receive $L\times$ denser credit assignment. **Falsification test:** Must break `>= 70%` 4-view joint at `L=8` and `>= 50%` at unseen `L=16` on `register_alu` & `automata` (where final-token CE stalled at `0%–2.8%`).
+3. **`Q-P0.3` — Promote `LowRankSubspaceDSR` (`D01`) into Real Transformer Adapters:** Move NB2's clearest winner (`100%` old / `95%–100%` new, `0.00%–0.17%` forgetting vs `replay_64` `81.4%`) from standalone MLPs into Transformer MLP/attention adapter blocks on sequential reasoning splits (parent competence strictly gated `>= 85%`), plus test **hybrid `LowRankSubspaceDSR + CSE` width growth** on `correlated_high_rank` where ambient width $d$ saturates.
+
+### `Q-P1` — High-Value Cross-Branch Transfers
+4. **`Q-P1.1` — Multi-Seed `CDCE` Graft onto Converged Elendril `X7` Parent:** Fix `build_notebooks.py` (`DEF-12`) to package `experiments/x6` + `experiments/x7`, then run the matched 4-arm quartet (`parent`, `graft_cdce`, `dense_ctrl`, `sham_ctrl`) across **3+ seeds** on a converged Elendril `X7` parent (`~82.9%` joint) targeting the `0/64` `C`-family compositional wall (`C01–C04, C07, C10`) with repaired frozen `disable_donor` evaluation and `ConfirmLock`.
+5. **`Q-P1.2` — Re-test `Y8` Cosine-vs-Dot Width Transition on a Converged `HitchhikerHexcore` Model:** Add residual skip connections + intermediate-state supervision to `HitchhikerHexcoreDecomposedModel` so it escapes the `18.06%` `'A'` majority basin first, then test `use_cosine ∈ {False, True}` across `S3` vs `S20` width scaling.
+6. **`Q-P1.3` — End-to-End Verifier-Guided Active Loop:** Couple `VerifierResidualStoppingController` (`D04`) + `Symmetry-Twin VOI` (`K-1.2`) to a live multi-step reasoning model on partially observable `HEX-V3` worlds with adversarial `CE-18` gaps and measure accuracy-per-query Pareto frontiers.
+
+### `Q-P2` — Deeper Foundational Open Problems
+7. **`Q-P2.1` — Joint Language-Modeling + Exact State Execution Without Interference:** Resolve why joint LM perplexity + compositional state training stalls in shared Transformer trunks (`exp3`: `26.25%` vs `C4-01..03`: `91.5%`), testing hard channel-partitioned attention masks + `NonDilutedCognitiveRouter` (`Q-P0.1`) + trajectory supervision (`Q-P0.2`).
+8. **`Q-P2.2` — Subspace Compression / Distillation Under Unbounded Continual Streams:** Extend `LowRankSubspaceDSR + CSE` with periodic subspace merging so width does not grow unboundedly across $T \gg 10$ sequential tasks.
+9. **`Q-P2.3` — General Nonlinear Representation Discovery Beyond Finite Markov States:** Extend `CDCE` and `repaired_continuous_sgrba` to non-Markovian content-addressable structures (arbitrary code ASTs, variable-length stacks/heaps, noisy natural-language state updates).
+
+### `Q-P3` — Explicitly Deprioritized / Retired Directions (Do Not Spend GPU Budget)
+- Multi-scale sweeps of `StinespringCPTPStateBlock` for general classical backbones (`CE-15`).
+- Standalone `EndoPGC` / Wedderburn canonicalization on neural transformers (`Thm 9`).
+- `Koopman-SQFL` on chaotic nonlinear dynamics (`CE-23`).
+- Full Cartesian products of mechanisms without pre-registered causal intervention probes (`COMPATIBILITY_MAP.json`).
+
+---
+
+## 7. Maintenance & Update Protocol (Mandatory for All Future Iterations)
+
+After **every** significant research iteration (proof, GPU run, forensic rescore, or cross-branch transfer):
+1. **Update Affected Entries:** Edit the corresponding `K-*`, `D*`, `CE-*`, `DEF-*`, or `Q-P*` entry in both `RESEARCH_KNOWLEDGE_REGISTRY.md` and `RESEARCH_KNOWLEDGE_REGISTRY.json`.
+2. **Never Delete Failed Runs:** Reclassify failed ideas to `[FAILED-HYPOTHESIS]` or `[IMPL-DEFECT]` with exact quantitative evidence and commit SHA.
+3. **Preserve Strict Generation Separation:** Never mix local CPU smoke checks (`local_qualification`) with multi-seed GPU confirmation runs (`OWNER_RUN_*`) or unverified theoretical claims.
+4. **Validate Integrity:** Run `python3 tests/test_research_knowledge_registry.py` before pushing.
+5. **Log Revision Below:** Append a one-line entry to the changelog table.
+
+### Registry Revision Changelog
+
+| Date | Revision | Branch / Anchor Commits | Summary of Knowledge Added or Reclassified |
+|---|---|---|---|
+| `2026-12-07` | `v1.0` | `anra-hexcore` (`5c2dfb20`, `7b6579e0`) + `neon/hexcore-grand-discovery` (`f368f75a`, `395d52ec`) | Initial unified cross-generation classification covering Gen A (`Cycles 1–7`, `C4-01..08`, `P0`, `Thm 1–27`, `CE-1..28`), Gen B (Codex Kaggle validation `B/D/E/F/G/O/R/S`), Gen C (`NB1–NB4` V2 GPU runs, 43 rescored checkpoints, `N01–N06`, `CE-29..30`, `DEF-01..12`), 12 transferable donors (`D01–D12`), compatibility map, negative-knowledge ledger, and `Q-P0..Q-P3` queue. |
