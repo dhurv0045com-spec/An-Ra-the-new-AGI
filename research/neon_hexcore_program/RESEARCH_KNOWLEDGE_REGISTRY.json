@@ -1,5 +1,5 @@
 {
-  "schema": "anra-knowledge-registry-v1.0",
+  "schema": "anra-knowledge-registry-v1.1",
   "last_updated": "2026-12-07",
   "canonical_markdown": "research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
   "repository": "dhurv0045com-spec/An-Ra-the-new-AGI",
@@ -137,6 +137,18 @@
             "research/xfactor_discovery_004/exp2_q2_wedderburn_exact.py"
           ],
           "key_evidence": "Standalone PGC refuted on non-normal monoids (Thm 9, lambda_min >= 0.235); Delta1 conservation retained as structural constraint only."
+        },
+        {
+          "id": "K-2.5",
+          "atlas_ids": ["N08"],
+          "title": "Trajectory-Supervised Contextual Delta_1 Compiler (TrajSup-CDCE / Theorem 29 / CE-32 Cure)",
+          "status": ["PROVEN-MATH", "EMPIRICAL-SPECIALIZED"],
+          "sources": [
+            "research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py",
+            "research/gen_c_v3_breakthroughs/exp2_trajectory_supervised_cdce_n08.mjs",
+            "research/gen_c_v3_breakthroughs/exp2_trajectory_supervised_cdce_n08.json"
+          ],
+          "key_evidence": "Exact Q proof (Thm 29/CE-32) + 5-seed 4-view crossed worlds: breaks Periodic_CE32_L6 wall from 0.00% (FinalTokenCE_CDCE & TrajSup_DenseMLP) to 67.50% L3 / 50.00% L16 / 49.50% L32 OOD 4-view joint across all 4 families."
         }
       ]
     },
@@ -188,6 +200,19 @@
             "research/hexcore-grand-validation/results/kaggle-review/historical.md"
           ],
           "key_evidence": "Gen B E-graft +4.83 pp (58.52% vs 53.69%, 1 seed); Gen C NB3 hitchhiker_hexcore stuck in 'A' basin (18.06%); NB4 S20 graft on unconverged parent -2.08 pp (p=0.2869)."
+        },
+        {
+          "id": "K-3.5",
+          "atlas_ids": ["N07"],
+          "title": "Decoupled Competence-Gated Non-Diluted Cognitive Router (DecoupledCompetenceRouter / Theorem 28 / CE-31 Cure)",
+          "status": ["PROVEN-MATH", "EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py",
+            "research/gen_c_v3_breakthroughs/exp1_cure_router_collapse_n07.mjs",
+            "research/gen_c_v3_breakthroughs/exp1_cure_router_collapse_n07.json"
+          ],
+          "key_evidence": "Exact Q proof (Thm 28/CE-31) + 5-seed NB3_FastShortcut_Collapse: rescues unseen L10 from 28.25% (alpha=0.0000, 0% flips) to 100.00% (alpha_comp=1.0000, alpha_ret=0.0001, 71.75% causal disState flips, 0/5 collapsed) with zero task labels."
         }
       ]
     },
@@ -245,6 +270,19 @@
             "research/neon_hexcore_program/experiments/exp_nb2_interactions.py"
           ],
           "key_evidence": "NB2 GPU winner: 100% old / 100% new (0% forget) on orthogonal_low_rank; 99.83-100% old / 95.14-96.35% new (0-0.17% forget) on moderate_overlap, beating replay_64 (81.42% old) with zero replay."
+        },
+        {
+          "id": "K-5.3",
+          "atlas_ids": ["N09"],
+          "title": "Generative-Sketch Nullspace-Projected Expandable DSR (GSNPExpandableDSRLayer / Theorem 30 / CE-33 Boundary)",
+          "status": ["PROVEN-MATH", "EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py",
+            "research/gen_c_v3_breakthroughs/exp3_gsnp_dsr_rank_escape_n09.mjs",
+            "research/gen_c_v3_breakthroughs/exp3_gsnp_dsr_rank_escape_n09.json"
+          ],
+          "key_evidence": "Exact Q proof (Thm 30/CE-33) + 5-seed 4-regime continual suite (d=32, 4 blind tasks, zero raw replay): 100.0% all-4 (0% forget, exp=0) on orthogonal/moderate; 100.0% all-4 (0% forget) on full-rank 32D correlated_high_rank and 99.38% all-4 on zero_mean_anisotropic_high_rank, beating replay_64 (98.80% / 98.60%) with zero raw replay."
         }
       ]
     },
@@ -314,22 +352,24 @@
     {"id": "D07", "symbol": "HexCore Curator (SNF/Hankel/VOI/RBA)", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "training/hexcore_curator.py"},
     {"id": "D08", "symbol": "repaired_continuous_sgrba", "readiness": "READY_SPECIALIZED", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/learning_algorithms.py"},
     {"id": "D09", "symbol": "ContextualDualConeExecutor & CDCEByteAdapter", "readiness": "CONDITIONAL", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/contextual_compiler.py"},
-    {"id": "D10", "symbol": "NonDilutedCognitiveRouter", "readiness": "CONDITIONAL", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/contextual_compiler.py"},
+    {"id": "D10", "symbol": "NonDilutedCognitiveRouter", "readiness": "SUPERSEDED_BY_D13", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/contextual_compiler.py"},
     {"id": "D11", "symbol": "PointerRoPEModel & log_p_unified Graft", "readiness": "READY_TRUNK", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/architectures/models.py"},
-    {"id": "D12", "symbol": "ARCTStateBlock & C4-01 Causal Switches", "readiness": "READY_OPT_IN", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"}
+    {"id": "D12", "symbol": "ARCTStateBlock & C4-01 Causal Switches", "readiness": "READY_OPT_IN", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D13", "symbol": "DecoupledCompetenceRouter (N07)", "readiness": "READY_OPT_IN", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D14", "symbol": "GSNPExpandableDSRLayer (N09)", "readiness": "READY_OPT_IN", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"}
   ],
-  "counterexamples_count": 30,
+  "counterexamples_count": 33,
   "refuted_hypotheses_count": 8,
   "defects_count": 12,
   "prioritized_queue": [
-    {"id": "Q-P0.1", "priority": "P0", "title": "Cure NonDilutedCognitiveRouter alpha->0 collapse (warm-start alpha=1, decouple state_head loss)"},
-    {"id": "Q-P0.2", "priority": "P0", "title": "Supervise intermediate_states[0..L] on HEX-V3 to break single-token CE L=16 wall"},
-    {"id": "Q-P0.3", "priority": "P0", "title": "Integrate LowRankSubspaceDSR (+ CSE hybrid) into real Transformer MLP/attention adapters"},
+    {"id": "Q-P0.1", "priority": "P0", "status": "SOLVED_GEN_C_V3_GPU_CONFIRM_NEXT", "title": "Cure router collapse via N07 DecoupledCompetenceRouter (D13); confirm in GPU NB3"},
+    {"id": "Q-P0.2", "priority": "P0", "status": "SOLVED_GEN_C_V3_GPU_CONFIRM_NEXT", "title": "Break CE-32 multi-hop wall via N08 TrajSup-CDCE; confirm on text-rendered HEX-V3 GPU"},
+    {"id": "Q-P0.3", "priority": "P0", "status": "SOLVED_GEN_C_V3_GPU_CONFIRM_NEXT", "title": "Break full-rank saturation via N09 GSNPExpandableDSRLayer (D14); deploy into Transformer adapters"},
     {"id": "Q-P1.1", "priority": "P1", "title": "Multi-seed CDCE graft quartet onto converged Elendril X7 parent (fix DEF-12 x6 packaging)"},
     {"id": "Q-P1.2", "priority": "P1", "title": "Re-test Y8 cosine-vs-dot width transition on converged HitchhikerHexcore with skip+step supervision"},
     {"id": "Q-P1.3", "priority": "P1", "title": "End-to-end VerifierResidualStopping + Symmetry-Twin VOI active reasoning loop"},
     {"id": "Q-P2.1", "priority": "P2", "title": "Joint LM perplexity + exact state execution without shared-trunk interference"},
-    {"id": "Q-P2.2", "priority": "P2", "title": "Subspace compression/distillation for unbounded continual streams"},
+    {"id": "Q-P2.2", "priority": "P2", "title": "Subspace compression/distillation & GMM sketches for unbounded multimodal continual streams"},
     {"id": "Q-P2.3", "priority": "P2", "title": "Non-Markovian content-addressable compilation beyond finite state spaces"}
   ]
 }
