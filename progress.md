@@ -588,3 +588,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-07 | Elendril | X7B Kaggle `tests.test_x7_objectives` Import Fix
 - Added `tests/__init__.py` and a file-relative `importlib.util` fallback in `tests/test_x7b_math.py` so `pytest` collection succeeds on Kaggle even when a third-party `tests` package exists on `sys.path`.
 - Verified `22 passed, 1 skipped` on `tests/test_x7b_*.py` and repinned `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `3c95026c05f019a40444c522960336ce7bfbda96`.
+
+### 2026-12-07 | Elendril | X7B Input Name Matching (`ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c`)
+- Updated `experiments/x7b/notebook.py` (`discover_kaggle_inputs`) and `experiments/x7b/launch.py` to accept `ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c`, `ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c.zip`, `X7_ALL_OUTPUTS.zip`, or any `.zip` containing `X7_VOLUME.json` under `/kaggle/input`.
+- Verified `22 passed, 1 skipped` on `tests/test_x7b_*.py` and repinned `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `b394bb1021790bb4b7aed71b7bea66b7e1eef61a`.
