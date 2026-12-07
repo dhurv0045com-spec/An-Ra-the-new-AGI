@@ -579,3 +579,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Replaced batch-dependent greedy inference for new X7B models with a fixed singleton execution shape after the Kaggle parity failure.
 - Kept the exact parity checks, added fresh broad CE controls and recorded Palantiri integration gaps and overrides.
 - Repinned the notebook after focused regression checks. Dual-T4 verification and research execution remain pending.
+
+### 2026-12-07 | Elendril | X7B Shallow-Clone & Dual-T4 Admission Fix
+- Fixed `experiments/x7b/launch.py:legacy_sources()` to shallow-fetch archived commit `57a6ed2b49b6de72478b2121c57037e315d3f188` when absent in `--depth 1` Kaggle clones.
+- Added `torch.cuda.set_device(dev)` in `experiments/x7b/admission.py:profile()`, guarded `device.index` in `experiments/x7b/worker.py`, and updated `PREFLIGHT_COMMANDS` in `experiments/x7b/notebook.py`.
+- Verified with Palantiri L7 (`doctor`/`calibrate`/`shield`), `97 passed, 1 skipped` locally (`tests/test_x7b_*.py tests/test_x7_*.py`), and `22 passed, 1 skipped` in an isolated `--depth 1` shallow clone before repinning `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `3a1d39e74e6ad6f1681725735ff0c2d8728a173a`.
