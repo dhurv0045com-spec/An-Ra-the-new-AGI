@@ -508,3 +508,9 @@ Published the partial-run report with 60 scale confirmations and 63 donor-depend
 ## 2026-12-03 | Codex | Strengthen Y8 owner report
 Verified matched training streams and paired family discordances; reranked frozen checkpoint edges under cosine scoring and quantified uncertainty in realized information-policy gains.
 Added an executable audit, compact follow-up measurements, and decision tests to the owner report.
+
+## 2026-12-07 | Codex | Y8B scaling worker controls
+Added registered scaling ladder, addressing and optimizer treatments, objective variants, verified donor expansion, repaired architecture arms, fresh matched traces, checkpoints, telemetry, dev curves, and drift metrics. Focused suite: 29 passed. Full CUDA campaign and owner archive-backed expansion remain pending.
+
+## 2026-12-07 | Codex | Assemble Y8B owner campaign
+Added development workers, staged selection, sealed scoring, profile and continuation entry points. Verified a 3,091-width archived-parent optimizer step, miniature archive resume and independent family rescoring. Owner GPU allocation and confirmation remain pending.
