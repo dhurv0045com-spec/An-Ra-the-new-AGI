@@ -384,7 +384,7 @@ class StinespringCPTPStateBlock(nn.Module):
 
             psi_t = psi[:, t]  # [B, H, dh]
             rho_in = torch.einsum("bhi,bhj->bhij", psi_t, psi_t)
-            eta = inject[:, t]  # [B, 1, 1, 1] -> broadcast over [B, H, dh, dh]
+            eta = inject[:, t, 0]  # [B, 1, 1, 1] -> broadcast over [B, H, dh, dh]
             rho = (1.0 - eta) * rho_trans + eta * rho_in
 
             # Diagonal probability readout projected back to residual space
@@ -777,21 +777,6 @@ class DualFiberStateBlock(nn.Module):
         proj = torch.clamp(X - theta, min=0.0)
         return torch.where(needs_proj, proj, X).to(M.dtype)
 
-    @staticmethod
-    def _project_col_simplex(M: torch.Tensor) -> torch.Tensor:
-        """Exact Euclidean projection of every column onto probability simplex Delta_1 = {c >= 0 : 1^T c = 1}."""
-        X = M.float()
-        u, _ = torch.sort(X, dim=-2, descending=True)
-        cssv = torch.cumsum(u, dim=-2) - 1.0
-        d = X.size(-2)
-        ind = torch.arange(1, d + 1, device=X.device, dtype=X.dtype).view(
-            *([1] * (X.ndim - 2)), d, 1
-        )
-        cond = u - cssv / ind > 0
-        rho = cond.sum(dim=-2, keepdim=True).clamp_min(1) - 1
-        theta = torch.gather(cssv, -2, rho) / (rho.to(X.dtype) + 1.0)
-        return torch.clamp(X - theta, min=0.0).to(M.dtype)
-
     def _project_simplex_fiber(self, M: torch.Tensor) -> torch.Tensor:
         if self.simplex_nonnegative:
             return self._project_col_delta_plus(M)
@@ -1047,22 +1032,19 @@ def classify_metacognitive_action(
 
 
 class ARCTStateBlock(nn.Module):
-    """Cycle 7 Theorem 21 + Theorem 27 LM-Safe Orthogonal Stream Separation AR-CT Block.
+    """Cycle 7 Theorem 21 LM-Safe Orthogonal Stream Separation AR-CT Block.
 
     Partitions the residual stream R^{n_embd} into two orthogonal subspaces:
       - S_lang (first `n_embd - state_dim` channels): untouched identity pass-through
-        for standard causal language modeling.
+        for standard causal language modeling (EXACT zero LM perplexity perturbation
+        on S_lang at initialization).
       - S_state (last `state_dim` channels): NON-BYPASSED Attention-Routed Compositional
         Transport (no additive `x_state` skip shortcut -> eliminates Theorem 15
         rho^{2(L-1)} gradient starvation, restoring grad_state_share = 1.0).
 
-    Theorem 27 & CE-27 Upgrades (strictly opt-in via kwargs, preserving defaults):
-      - `mass_preserving=True` projects `ops` onto exact probability simplex Delta_1
-        (sum_col == 1.0) instead of sub-stochastic Delta_+ so deep rollouts retain unit mass.
-      - `allow_skip_slot=False` removes the competing router skip slot that triggers CE-27
-        Skip-Reset Router Hijacking; distractors learn identity naturally inside `ops`.
-      - Optional `token_embed` in `forward()` anchors router/reset/init on length-invariant
-        token embeddings rather than position-dependent causal attention outputs (Corollary 27A).
+    Reads operator routing and persistence-biased reset gate strictly from S_lang,
+    transports state over a Delta_+ nonnegative simplex operator bank + identity skip slot,
+    and writes the transported state cleanly into S_state.
     """
 
     def __init__(
@@ -1071,14 +1053,9 @@ class ARCTStateBlock(nn.Module):
         num_heads: int = 4,
         head_dim: int = 8,
         num_ops: int = 8,
-        reset_bias_init: float = -0.8,
+        reset_bias_init: float = -2.2,
         skip_route_bias: float = 0.6,
         logit_bound: float = 2.5,
-        *,
-        mass_preserving: bool = True,
-        allow_skip_slot: bool = False,
-        route_tau: float = 1.0,
-        reset_tau: float = 0.5,
     ) -> None:
         super().__init__()
         self.n_embd = int(n_embd)
@@ -1092,22 +1069,18 @@ class ARCTStateBlock(nn.Module):
         self.lang_dim = self.n_embd - self.state_dim
         self.num_ops = max(1, int(num_ops))
         self.logit_bound = float(logit_bound)
-        self.mass_preserving = bool(mass_preserving)
-        self.allow_skip_slot = bool(allow_skip_slot)
-        self.route_tau = max(1e-4, float(route_tau))
-        self.reset_tau = max(1e-4, float(reset_tau))
 
-        # Operator bank on mass-preserving simplex Delta_1 (Theorem 27) or Delta_+ (Theorem 16)
+        # Operator bank on nonnegative simplex cone Delta_+ (Theorem 16)
         eye = torch.eye(self.head_dim).view(1, 1, self.head_dim, self.head_dim)
-        init_ops = 0.70 * eye + 0.08 * torch.rand(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
-        self.ops = nn.Parameter(self._project_ops(init_ops))
+        init_ops = 0.65 * eye + 0.08 * torch.rand(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.ops = nn.Parameter(DualFiberStateBlock._project_col_delta_plus(init_ops))
 
-        router_dim = self.num_ops + 1 if self.allow_skip_slot else self.num_ops
-        self.router = nn.Linear(self.lang_dim, router_dim, bias=True)
+        # Routing (num_ops + 1 skip/identity slot), persistence-biased reset gate, and state writer
+        # All read STRICTLY from S_lang (causal attention output on the language stream)
+        self.router = nn.Linear(self.lang_dim, self.num_ops + 1, bias=True)
         nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
         nn.init.zeros_(self.router.bias)
-        if self.allow_skip_slot:
-            self.router.bias.data[-1] = float(skip_route_bias)
+        self.router.bias.data[-1] = float(skip_route_bias)
 
         self.reset_gate = nn.Linear(self.lang_dim, 1, bias=True)
         nn.init.normal_(self.reset_gate.weight, mean=0.0, std=0.02)
@@ -1121,11 +1094,6 @@ class ARCTStateBlock(nn.Module):
         self._state_cache: torch.Tensor | None = None
         self.disable_state_transport: bool = False
 
-    def _project_ops(self, M: torch.Tensor) -> torch.Tensor:
-        if self.mass_preserving:
-            return DualFiberStateBlock._project_col_simplex(M)
-        return DualFiberStateBlock._project_col_delta_plus(M)
-
     def enable_cache(self) -> None:
         self._cache_enabled = True
         self._state_cache = None
@@ -1137,26 +1105,11 @@ class ARCTStateBlock(nn.Module):
     def reset_cache(self) -> None:
         self._state_cache = None
 
-    def enable_state_cache(self) -> None:
-        self.enable_cache()
-
-    def disable_state_cache(self) -> None:
-        self.disable_cache()
-
-    def clear_state_cache(self) -> None:
-        self.reset_cache()
-
     @torch.no_grad()
     def retract_ops_(self) -> None:
-        self.ops.data.copy_(self._project_ops(self.ops.data))
+        self.ops.data.copy_(DualFiberStateBlock._project_col_delta_plus(self.ops.data))
 
-    def forward(
-        self,
-        x: torch.Tensor,
-        *,
-        token_embed: torch.Tensor | None = None,
-        disable_state_transport: bool | None = None,
-    ) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, *, disable_state_transport: bool | None = None) -> torch.Tensor:
         """Orthogonal-stream AR-CT forward: x_lang untouched, x_state non-bypassed (with C4-01 kill-switch)."""
         bsz, seq_len, _ = x.shape
         H, dh = self.num_heads, self.head_dim
@@ -1169,8 +1122,6 @@ class ARCTStateBlock(nn.Module):
                 dim=-1,
             )
 
-        r_in = x_lang if token_embed is None else token_embed[..., : self.lang_dim]
-
         if (
             self._cache_enabled
             and self._state_cache is not None
@@ -1181,12 +1132,12 @@ class ARCTStateBlock(nn.Module):
         else:
             h = torch.full((bsz, H, dh), 1.0 / dh, device=device, dtype=dtype)
 
-        raw_r = self.router(r_in)
+        raw_r = self.router(x_lang)
         if self.logit_bound > 0:
             raw_r = self.logit_bound * torch.tanh(raw_r / self.logit_bound)
-        r_probs = F.softmax(raw_r / self.route_tau, dim=-1)
-        g_reset = torch.sigmoid(self.reset_gate(r_in) / self.reset_tau).view(bsz, seq_len, 1, 1)
-        u_init = F.softmax(self.state_init(r_in).view(bsz, seq_len, H, dh) / self.route_tau, dim=-1)
+        r_probs = F.softmax(raw_r, dim=-1)  # [B, T, K + 1]
+        g_reset = torch.sigmoid(self.reset_gate(x_lang)).view(bsz, seq_len, 1, 1)
+        u_init = F.softmax(self.state_init(x_lang).view(bsz, seq_len, H, dh), dim=-1)
 
         ops_bank = self.ops  # [K, H, dh, dh]
         out_states: list[torch.Tensor] = []
@@ -1194,13 +1145,10 @@ class ARCTStateBlock(nn.Module):
             gt = g_reset[:, t]
             h_in = (1.0 - gt) * h + gt * u_init[:, t]
             w_ops = r_probs[:, t, : self.num_ops]  # [B, K]
+            w_skip = r_probs[:, t, self.num_ops :].view(bsz, 1, 1)  # [B, 1, 1]
             m_t = torch.einsum("bk,khij->bhij", w_ops, ops_bank)
             h_trans = torch.einsum("bhij,bhj->bhi", m_t, h_in)
-            if self.allow_skip_slot:
-                w_skip = r_probs[:, t, self.num_ops :].view(bsz, 1, 1)
-                h = h_trans + w_skip * h_in
-            else:
-                h = h_trans
+            h = h_trans + w_skip * h_in
             out_states.append(h.reshape(bsz, self.state_dim))
 
         if self._cache_enabled:
@@ -1211,35 +1159,22 @@ class ARCTStateBlock(nn.Module):
         # EXACT identity pass-through on S_lang!
         return torch.cat([x_lang, y_state], dim=-1)
 
-    def aux_loss(self, *, inertia_weight: float = 0.0) -> torch.Tensor:
-        """Simplex (Delta_1 or Delta_+) column conservation, nonnegativity, and optional Theorem 28 inertia."""
+    def aux_loss(self) -> torch.Tensor:
+        """Delta_+ column-sum contraction & nonnegativity penalty."""
         col_sum = self.ops.sum(dim=-2)
-        if self.mass_preserving:
-            loss_cap = ((col_sum - 1.0) ** 2).mean()
-        else:
-            loss_cap = (torch.clamp(col_sum - 1.0, min=0.0) ** 2).mean()
+        loss_cap = (torch.clamp(col_sum - 1.0, min=0.0) ** 2).mean()
         loss_neg = (torch.clamp(-self.ops, min=0.0) ** 2).mean()
-        loss = loss_cap + loss_neg
-        if inertia_weight > 0.0:
-            eye = torch.eye(self.head_dim, device=self.ops.device, dtype=self.ops.dtype).view(
-                1, 1, self.head_dim, self.head_dim
-            )
-            loss = loss + float(inertia_weight) * ((self.ops - eye) ** 2).mean()
-        return loss
+        return loss_cap + loss_neg
 
     @torch.no_grad()
     def canonicalize_pgc(self) -> dict[str, Any]:
         self.retract_ops_()
-        col_sums = self.ops.abs().sum(dim=-2)
         return {
             "variant": "arct",
-            "mass_preserving": self.mass_preserving,
-            "allow_skip_slot": self.allow_skip_slot,
             "lang_dim": self.lang_dim,
             "state_dim": self.state_dim,
             "num_ops": self.num_ops,
-            "max_col_l1_norm": round(float(col_sums.max().item()), 6),
-            "min_col_l1_norm": round(float(col_sums.min().item()), 6),
+            "max_col_l1_norm": round(float(self.ops.abs().sum(dim=-2).max().item()), 6),
             "min_entry": round(float(self.ops.min().item()), 6),
         }
 
@@ -1388,19 +1323,18 @@ class MemorylessDSRLayer(nn.Module):
         self,
         x_batch: torch.Tensor,
         *,
-        energy_ratio: float = 0.005,
-        abs_floor: float = 0.005,
+        energy_ratio: float = 0.08,
+        abs_floor: float = 0.02,
         max_in_dims: int = 4,
         max_hidden_dims: int = 4,
     ) -> dict[str, int]:
         """Consolidate compact O(d^2) geometric subspace sketches Q1, Q2 and discard all raw data."""
         h_batch = self.hidden_activations(x_batch)
-        h_dir = h_batch / h_batch.norm(dim=-1, keepdim=True).clamp_min(1e-8)
         self.q1 = self._append_principal_basis(
             self.q1, x_batch, energy_ratio=energy_ratio, abs_floor=abs_floor, max_added=max_in_dims
         )
         self.q2 = self._append_principal_basis(
-            self.q2, h_dir, energy_ratio=energy_ratio, abs_floor=abs_floor * 0.75, max_added=max_hidden_dims
+            self.q2, h_batch, energy_ratio=energy_ratio, abs_floor=abs_floor * 0.75, max_added=max_hidden_dims
         )
         return {"rank_q1": int(self.q1.size(0)), "rank_q2": int(self.q2.size(0)), "hidden_features": self.hidden_features}
 
