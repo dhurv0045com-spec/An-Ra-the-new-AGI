@@ -1687,3 +1687,193 @@ def test_level7_multiturn_bellman_full_rng_hooks_and_custom_rescore(tmp_path: Pa
             rescore_fn=lambda _az, _rd: {"verified": False, "reason": "bad_receipt"},
             live_wall_clock_preemption=False,
         )
+
+
+def test_level7_write_json_safe_custom_optimizer_hooks_and_job_resolver(tmp_path: Path) -> None:
+    from anra_v5.palantiri import write_json_safe
+
+    assert {
+        "write_json_safe_helper",
+        "custom_optimizer_and_post_opt_hooks",
+        "dynamic_job_resolver_routing",
+    }.issubset(set(level_info()["capabilities"]))
+
+    # 1. write_json_safe atomically sanitizes & writes JSON to nested path (and returns Path)
+    out_json = tmp_path / "nested" / "sub" / "metrics.json"
+    written_p = write_json_safe(
+        out_json,
+        {"scalar": torch.tensor(2.5), "bad": float("nan"), "path": Path("x/y.bin"), "tags": {"a"}},
+    )
+    assert written_p == out_json and out_json.is_file()
+    parsed = json.loads(out_json.read_text(encoding="utf-8"))
+    assert parsed["scalar"] == 2.5 and parsed["bad"] is None and parsed["tags"] == ["a"]
+
+    out_json2 = tmp_path / "nested" / "facade.json"
+    assert Palantiri.write_json_safe(out_json2, {"ok": True}) == out_json2
+    assert json.loads(out_json2.read_text(encoding="utf-8")) == {"ok": True}
+
+    # 2. Custom optimizer_factory (omitting weight_decay) + pre_optimizer_step_hook + post_optimizer_step_hook
+    class _CustomNoDecayOpt(torch.optim.Optimizer):
+        def __init__(self, params, lr: float = 1e-2) -> None:
+            super().__init__(params, {"lr": lr})
+
+        @torch.no_grad()
+        def step(self, closure=None):
+            for group in self.param_groups:
+                lr_v = float(group["lr"])
+                for p in group["params"]:
+                    if p.grad is not None:
+                        p.add_(p.grad, alpha=-lr_v)
+            return None
+
+    m = nn.Linear(4, 2, bias=False)
+    with torch.no_grad():
+        m.weight.copy_(torch.tensor([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]]))
+    spec = GenericModelSpec("tiny_muon_mock", {"in": 4}, sum(p.numel() for p in m.parameters()), "tiny_muon_mock")
+    rec = GenericTrainRecipe(seed=7, total_updates=2, batch_size=4, micro_batch_size=4, lr=0.1, precision="fp32")
+    items = [(torch.tensor([1.0, 2.0, 3.0, 4.0]), i % 2) for i in range(4)]
+
+    def _lin_loss(mod: nn.Module, batch: list[tuple[torch.Tensor, int]], _r: GenericTrainRecipe) -> torch.Tensor:
+        xs = torch.stack([b[0] for b in batch])
+        ys = torch.tensor([b[1] for b in batch], dtype=torch.int64)
+        return F.cross_entropy(mod(xs), ys)
+
+    events: list[str] = []
+
+    def _pre_opt(tr_obj: GenericExperimentTrainer, meta: dict[str, Any]) -> None:
+        events.append(f"pre_opt:{meta['update']}")
+        for p in tr_obj.model.parameters():
+            if p.grad is not None:
+                with torch.no_grad():
+                    p.grad[:, -1] = 0.0  # pre-step subspace gradient projection
+
+    def _post_opt(tr_obj: GenericExperimentTrainer, meta: dict[str, Any]) -> None:
+        events.append(f"post_opt:{meta['update']}")
+        with torch.no_grad():
+            tr_obj.model.weight[:, -1] = 0.0  # CE-30 post-step invariance projection
+
+    def _post_step(_tr_obj: GenericExperimentTrainer, meta: dict[str, Any]) -> None:
+        events.append(f"post_step:{meta['update']}")
+
+    ckpt_root = tmp_path / "custom_opt_ckpt"
+    trainer = GenericExperimentTrainer(
+        backend_id="tiny_muon_mock",
+        model=m,
+        model_spec=spec,
+        recipe=rec,
+        loss_fn=_lin_loss,
+        items=items,
+        data_provenance={"dataset_name": "tiny"},
+        order_seed=7,
+        source_commit="c" * 40,
+        root=ckpt_root,
+        lineage="c",
+        device="cpu",
+        cpu_canary=True,
+        optimizer_factory=lambda mod, r: _CustomNoDecayOpt(mod.parameters(), lr=float(r.lr)),
+        pre_optimizer_step_hook=_pre_opt,
+        post_optimizer_step_hook=_post_opt,
+        post_step_hook=_post_step,
+    )
+    assert isinstance(trainer.optimizer, _CustomNoDecayOpt)
+    loop_res = trainer.train_loop(total_updates=1, save_final=True)
+    assert loop_res["updates_completed"] == 1
+    assert events == ["pre_opt:1", "post_opt:1", "post_step:1"]
+    assert torch.all(trainer.model.weight[:, -1] == 0.0)
+
+    # Resume with custom optimizer_factory and finish update 2
+    m2 = nn.Linear(4, 2, bias=False)
+    trainer2 = GenericExperimentTrainer(
+        backend_id="tiny_muon_mock",
+        model=m2,
+        model_spec=spec,
+        recipe=rec,
+        loss_fn=_lin_loss,
+        items=items,
+        data_provenance={"dataset_name": "tiny"},
+        order_seed=7,
+        source_commit="c" * 40,
+        root=ckpt_root,
+        lineage="c",
+        device="cpu",
+        cpu_canary=True,
+        resume=True,
+        optimizer_factory=lambda mod, r: _CustomNoDecayOpt(mod.parameters(), lr=float(r.lr)),
+        pre_optimizer_step_hook=_pre_opt,
+        post_optimizer_step_hook=_post_opt,
+        post_step_hook=_post_step,
+    )
+    trainer2.train_loop(total_updates=2, save_final=True)
+    assert events == ["pre_opt:1", "post_opt:1", "post_step:1", "pre_opt:2", "post_opt:2", "post_step:2"]
+    assert torch.all(trainer2.model.weight[:, -1] == 0.0)
+
+    # 3. CampaignOrchestrator.run_registered_plan(..., job_resolver=...) dynamic routing
+    from dataclasses import replace as dc_replace
+
+    seen_dispatch: dict[str, tuple[str, int, dict[str, Any]]] = {}
+
+    def _dyn_jobs() -> list[SessionJob]:
+        return [
+            SessionJob("G_DIAG", "ARCH_A", 7, 17, 2, extra={"objective": "ce"}),
+            SessionJob("G_FEEDBACK", "ARCH_A", 19, 29, 2, extra={"depends_on": ["G_DIAG"], "objective": "ce"}),
+        ]
+
+    def _dyn_runner(job: SessionJob, _wr: Path, _dev: str) -> dict[str, Any]:
+        seen_dispatch[job.job_id] = (job.architecture, int(job.updates), dict(job.extra))
+        rec_out: dict[str, Any] = {
+            "exit_code": 0,
+            "completed_updates": int(job.updates),
+            "eval_rows": 8,
+            "dataset_counts": {"eval": 8},
+        }
+        if job.job_id == "G_DIAG":
+            rec_out["recommended_action"] = "SWITCH_TO_ARCH_B"
+            rec_out["recommended_objective"] = "ortho_ce"
+            rec_out["recommended_updates"] = 4
+        return rec_out
+
+    def _resolve_job(job: SessionJob, completed_receipts: dict[str, Any]) -> SessionJob:
+        if job.job_id == "G_FEEDBACK":
+            diag = completed_receipts["G_DIAG"]
+            return dc_replace(
+                job,
+                architecture="ARCH_B" if diag["recommended_action"] == "SWITCH_TO_ARCH_B" else job.architecture,
+                updates=int(diag["recommended_updates"]),
+                extra={**dict(job.extra), "objective": str(diag["recommended_objective"])},
+            )
+        return job
+
+    orch_dyn = CampaignOrchestrator(
+        campaign_id="X8-DYN-ROUTE",
+        source_commit="d" * 40,
+        work_dir=tmp_path / "dyn_route",
+    )
+    res_dyn = orch_dyn.run_registered_plan(
+        _dyn_jobs(),
+        job_runner=_dyn_runner,
+        devices=("cuda:0", "cuda:1"),
+        measured_seconds_per_update=0.1,
+        job_resolver=_resolve_job,
+        live_wall_clock_preemption=False,
+    )
+    assert res_dyn["status"] == "COMPLETE"
+    assert seen_dispatch["G_FEEDBACK"] == ("ARCH_B", 4, {"depends_on": ["G_DIAG"], "objective": "ortho_ce"})
+    assert res_dyn["resolved_jobs"]["G_FEEDBACK"]["resolved"]["architecture"] == "ARCH_B"
+    assert res_dyn["resolved_jobs"]["G_FEEDBACK"]["resolved"]["updates"] == 4
+    assert (tmp_path / "dyn_route" / "RESOLVED_JOBS.json").is_file()
+
+    # Mismatched job_id returned by job_resolver must fail closed
+    orch_bad = CampaignOrchestrator(
+        campaign_id="X8-DYN-BAD",
+        source_commit="d" * 40,
+        work_dir=tmp_path / "dyn_bad",
+    )
+    with pytest.raises(ValueError, match="job_resolver must return a SessionJob with matching job_id"):
+        orch_bad.run_registered_plan(
+            [SessionJob("ONLY_J", "ARCH_A", 7, 17, 2)],
+            job_runner=_dyn_runner,
+            devices=("cuda:0",),
+            measured_seconds_per_update=0.1,
+            job_resolver=lambda j, _r: dc_replace(j, job_id="WRONG_ID"),
+            live_wall_clock_preemption=False,
+        )

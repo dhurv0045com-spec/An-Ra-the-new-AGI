@@ -382,6 +382,11 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Documented both `torch.bmm` FP16 autocast disabling and strictly causal `Conv1d` left-padding (`F.pad(..., (kernel_size - 1, 0))`, `padding=0`) across 3-way manuals (`orchestrator_agent.md`, `execution_agent.md`, `agent.md`).
 - Added `test_fp16_bmm_float_inputs_still_downcast_and_autocast_disabled_fix` (`tests/test_planthir_fp16_autocast_gate.py`) and verified FP16/manual/Level-7/tree suites, `shield`, and `doctor` on CPU (live GPU pending).
 
+### 2026-12-08 | Antigravity | Add write_json_safe, Custom Optimizer & Post-Opt Hooks, and Dynamic job_resolver
+- Added `write_json_safe` with Windows long-path atomic replacement (`execution.py`, `Palantiri.write_json_safe` in `studio.py`, `__init__.py`).
+- Added `optimizer_factory`, `pre_optimizer_step_hook`, and `post_optimizer_step_hook` across `GenericExperimentTrainer` and `BytePromptTrainer`, plus `job_resolver(job, completed_receipts)` dynamic routing (`RESOLVED_JOBS.json`) in `CampaignOrchestrator.run_registered_plan` (`runtime.py`).
+- Updated 3-way manuals, added `test_level7_write_json_safe_custom_optimizer_hooks_and_job_resolver` (`tests/test_planthir_level7.py`), and verified Level-7/manual/v2/tree suites, `shield`, and `doctor` on CPU (live GPU pending).
+
 ### 2026-12-06 | Antigravity (Neon) | Integrate GAUNTLET v1.0 Universal Evaluation Instrument
 - Ported branch-independent `gauntlet/` (`GAUNTLET.md`, `AGENT.md`, 57 versioned testers, reference adapters, diff planner, diagnostics, CLI), `tests/test_gauntlet_*.py`, and curated qualification report `Experiment Result/Gauntlet/V1_0_QUALIFICATION/` onto `palantiri`.
 - Updated `AGENTS.md`, `README.md`, `pyproject.toml`, and `.gitignore`; verified `python -m gauntlet list` and pytest on `palantiri` with zero training launched.

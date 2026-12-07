@@ -52,7 +52,7 @@ from .custody import (
     verify_split_disjointness,
 )
 from .design import validate_paired_arm_records_preflight
-from .execution import dump_json_safe, sanitize_for_json
+from .execution import dump_json_safe, sanitize_for_json, write_json_safe
 from .instrument import amp_autocast_context, validate_byte_decoder_resilience
 from .notebooks import build_pinned_kaggle_notebook, serialize_pinned_notebook, verify_pinned_notebook_bytes
 from .reporting import (
@@ -192,6 +192,9 @@ class GenericExperimentTrainer:
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        optimizer_factory: Callable[[nn.Module, Any], Any] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
         capture_full_rng_state: bool = False,
         scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
         restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
@@ -212,6 +215,9 @@ class GenericExperimentTrainer:
         self.items = tuple(items)
         self.order_seed = int(order_seed)
         self.post_step_hook = post_step_hook
+        self.optimizer_factory = optimizer_factory
+        self.pre_optimizer_step_hook = pre_optimizer_step_hook
+        self.post_optimizer_step_hook = post_optimizer_step_hook
         self.scaler_state_fn = scaler_state_fn
         self.restore_scaler_state_fn = restore_scaler_state_fn
         self.sampler_cursor_fn = sampler_cursor_fn
@@ -260,7 +266,11 @@ class GenericExperimentTrainer:
             "cuda",
             enabled=(self.device.type == "cuda" and prec in ("fp16", "amp", "float16")),
         )
-        self.optimizer = build_adamw_optimizer(self.model, lr=float(recipe.lr), torch_module=torch)
+        if optimizer_factory is not None:
+            self.optimizer = optimizer_factory(self.model, recipe)
+            validate_parameter_ownership(self.model, self.optimizer)
+        else:
+            self.optimizer = build_adamw_optimizer(self.model, lr=float(recipe.lr), torch_module=torch)
 
         # Build deterministic epoch-shuffled update plan
         self.plan: list[tuple[int, ...]] = []
@@ -299,6 +309,25 @@ class GenericExperimentTrainer:
                 }
             )
         )
+        if optimizer_factory is not None and not all(
+            "weight_decay" in g for g in getattr(self.optimizer, "param_groups", ())
+        ):
+            names_by_id = {id(p): name for name, p in self.model.named_parameters()}
+            opt_sha = digest(
+                {
+                    "optimizer_class": type(self.optimizer).__name__,
+                    "groups": [
+                        {
+                            "index": i,
+                            "keys": sorted(str(k) for k in g.keys() if k != "params"),
+                            "params": sorted(names_by_id[id(p)] for p in g.get("params", ())),
+                        }
+                        for i, g in enumerate(getattr(self.optimizer, "param_groups", ()))
+                    ],
+                }
+            )
+        else:
+            opt_sha = optimizer_group_receipt(self.model, self.optimizer)["sha256"]
         identities = IdentityBindings(
             IDENTITY_SCHEMA,
             source_commit,
@@ -307,7 +336,7 @@ class GenericExperimentTrainer:
             self.data_sha,
             self.data_sha,
             digest(self.metadata),
-            optimizer_group_receipt(self.model, self.optimizer)["sha256"],
+            opt_sha,
             digest([recipe.schedule, float(recipe.lr), int(recipe.total_updates)]),
             digest([recipe.sampling, self.order_seed]),
             sampler_spec_sha256=digest(self.plan),
@@ -477,6 +506,8 @@ class GenericExperimentTrainer:
         self,
         *,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
     ) -> dict[str, Any]:
         if self.faulted or self.state.complete:
             raise ValueError("complete or faulted trainer requires fresh restore")
@@ -506,6 +537,12 @@ class GenericExperimentTrainer:
             self.scaler.unscale_(self.optimizer)
         validate_parameter_ownership(self.model, self.optimizer)
         amp_overflow_skipped = False
+        active_pre_opt_hook = (
+            pre_optimizer_step_hook if pre_optimizer_step_hook is not None else self.pre_optimizer_step_hook
+        )
+        active_post_opt_hook = (
+            post_optimizer_step_hook if post_optimizer_step_hook is not None else self.post_optimizer_step_hook
+        )
         if self.scaler.is_enabled():
             norm = torch.nn.utils.clip_grad_norm_(
                 self.model.parameters(), float(self.recipe.clip), error_if_nonfinite=False
@@ -514,14 +551,36 @@ class GenericExperimentTrainer:
             if not math.isfinite(norm_val):
                 amp_overflow_skipped = True
                 norm_val = 0.0
+            opt_hook_meta = {
+                "update": u + 1,
+                "loss": float(acc_loss),
+                "pre_clip": float(norm_val),
+                "lr": float(lr),
+                "amp_overflow_skipped": bool(amp_overflow_skipped),
+            }
+            if active_pre_opt_hook is not None and not amp_overflow_skipped:
+                active_pre_opt_hook(self, dict(opt_hook_meta))
             self.scaler.step(self.optimizer)
             self.scaler.update()
+            if active_post_opt_hook is not None:
+                active_post_opt_hook(self, dict(opt_hook_meta))
         else:
             norm = torch.nn.utils.clip_grad_norm_(
                 self.model.parameters(), float(self.recipe.clip), error_if_nonfinite=True
             )
             norm_val = float(norm)
+            opt_hook_meta = {
+                "update": u + 1,
+                "loss": float(acc_loss),
+                "pre_clip": float(norm_val),
+                "lr": float(lr),
+                "amp_overflow_skipped": False,
+            }
+            if active_pre_opt_hook is not None:
+                active_pre_opt_hook(self, dict(opt_hook_meta))
             self.optimizer.step()
+            if active_post_opt_hook is not None:
+                active_post_opt_hook(self, dict(opt_hook_meta))
         if any(not torch.isfinite(p).all() for p in self.model.parameters()):
             raise FloatingPointError("nonfinite parameter after optimizer step")
 
@@ -603,6 +662,8 @@ class GenericExperimentTrainer:
         checkpoint_every: int = 0,
         save_final: bool = True,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
         post_train_hook: Callable[["GenericExperimentTrainer"], None] | None = None,
         prune_old: bool = True,
     ) -> dict[str, Any]:
@@ -616,7 +677,11 @@ class GenericExperimentTrainer:
         ckpt_interval = max(0, int(checkpoint_every))
         step_logs: list[dict[str, Any]] = []
         while self.state.global_update < target_u:
-            rec = self.step(post_step_hook=post_step_hook)
+            rec = self.step(
+                post_step_hook=post_step_hook,
+                pre_optimizer_step_hook=pre_optimizer_step_hook,
+                post_optimizer_step_hook=post_optimizer_step_hook,
+            )
             step_logs.append(rec)
             cur_u = int(self.state.global_update)
             if ckpt_interval > 0 and cur_u % ckpt_interval == 0:
@@ -1276,6 +1341,9 @@ class BytePromptTrainer(GenericExperimentTrainer):
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        optimizer_factory: Callable[[nn.Module, Any], Any] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
         capture_full_rng_state: bool = False,
         scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
         restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
@@ -1326,6 +1394,9 @@ class BytePromptTrainer(GenericExperimentTrainer):
             max_cpu_samples=max_cpu_samples,
             max_cpu_updates=max_cpu_updates,
             post_step_hook=post_step_hook,
+            optimizer_factory=optimizer_factory,
+            pre_optimizer_step_hook=pre_optimizer_step_hook,
+            post_optimizer_step_hook=post_optimizer_step_hook,
             capture_full_rng_state=capture_full_rng_state,
             scaler_state_fn=scaler_state_fn,
             restore_scaler_state_fn=restore_scaler_state_fn,
@@ -2325,6 +2396,7 @@ class CampaignOrchestrator:
         fail_on_resume_rejection: bool = True,
         stage_gates: Mapping[str, Callable[[Mapping[str, Any]], tuple[bool, str]]] | None = None,
         parent_checker: Callable[[SessionJob, set[str]], tuple[bool, str]] | None = None,
+        job_resolver: Callable[[SessionJob, Mapping[str, Mapping[str, Any]]], SessionJob] | None = None,
         live_wall_clock_preemption: bool = True,
         clock_fn: Callable[[], float] | None = None,
         u0000_smoke_fn: Callable[[str, SessionJob, Path], Mapping[str, Any] | bool] | None = None,
@@ -2599,6 +2671,7 @@ class CampaignOrchestrator:
                 "stage5_preflight_receipt": None,
                 "split_disjointness_receipt": None,
                 "production_preflight_receipt": None,
+                "resolved_jobs": {},
                 "byte_decoder_shield": None,
                 "completed_jobs": sorted(verified_completed),
                 "dispatched_devices": [],
@@ -2919,6 +2992,7 @@ class CampaignOrchestrator:
         )
 
         receipts_by_id: dict[str, dict[str, Any]] = {}
+        resolved_jobs: dict[str, dict[str, Any]] = {}
         imported_by_id = {str(r.get("job_id", "")): dict(r) for r in imported_receipts}
         for jid in sorted(verified_completed):
             if jid in imported_by_id:
@@ -3093,6 +3167,7 @@ class CampaignOrchestrator:
                 "stage5_preflight_receipt": stage5_preflight_receipt,
                 "split_disjointness_receipt": split_disjointness_receipt,
                 "production_preflight_receipt": production_preflight_receipt,
+                "resolved_jobs": resolved_jobs,
                 "byte_decoder_shield": byte_shield,
                 "completed_jobs": comp_jobs,
                 "dispatched_devices": sorted(d for d in dispatched_devices_set if d),
@@ -3267,7 +3342,56 @@ class CampaignOrchestrator:
                 worker_specs = []
                 for lane, job in enumerate(selected_jobs):
                     dev = str(device_list[lane])
-                    lane_job = job if job.device == dev else replace(job, device=dev)
+                    eff_job = job
+                    if job_resolver is not None:
+                        resolved = job_resolver(job, {k: dict(v) for k, v in receipts_by_id.items()})
+                        if not isinstance(resolved, SessionJob) or resolved.job_id != job.job_id:
+                            raise ValueError(
+                                f"job_resolver must return a SessionJob with matching job_id={job.job_id!r}, got {resolved!r}"
+                            )
+                        eff_job = resolved
+                        if eff_job != job:
+                            job_by_id[eff_job.job_id] = eff_job
+                            new_spec_sha = eff_job.extra.get("spec_sha256")
+                            if not new_spec_sha:
+                                new_spec_sha = digest(
+                                    {
+                                        "job_id": eff_job.job_id,
+                                        "architecture": eff_job.architecture,
+                                        "init_seed": int(eff_job.init_seed),
+                                        "order_seed": int(eff_job.order_seed),
+                                        "updates": int(eff_job.updates),
+                                        "session": eff_job.session,
+                                        "extra": {k: v for k, v in eff_job.extra.items() if k != "spec_sha256"},
+                                    }
+                                )
+                            reg_by_id[eff_job.job_id] = {
+                                "job_id": eff_job.job_id,
+                                "source_commit": str(eff_job.extra.get("source_commit") or self.source_commit),
+                                "spec_sha256": str(new_spec_sha),
+                                "updates": int(eff_job.updates),
+                                "architecture": eff_job.architecture,
+                                "init_seed": int(eff_job.init_seed),
+                                "order_seed": int(eff_job.order_seed),
+                            }
+                            resolved_jobs[eff_job.job_id] = {
+                                "original": {
+                                    "architecture": job.architecture,
+                                    "updates": int(job.updates),
+                                    "init_seed": int(job.init_seed),
+                                    "order_seed": int(job.order_seed),
+                                    "extra": dict(job.extra),
+                                },
+                                "resolved": {
+                                    "architecture": eff_job.architecture,
+                                    "updates": int(eff_job.updates),
+                                    "init_seed": int(eff_job.init_seed),
+                                    "order_seed": int(eff_job.order_seed),
+                                    "extra": dict(eff_job.extra),
+                                },
+                                "spec_sha256": str(new_spec_sha),
+                            }
+                    lane_job = eff_job if eff_job.device == dev else replace(eff_job, device=dev)
                     wroot = self.work_dir / "jobs" / lane_job.job_id
                     worker_specs.append(
                         WorkerJobSpec(
@@ -3276,6 +3400,11 @@ class CampaignOrchestrator:
                             command=tuple(cmd_builder(lane_job, wroot)),
                             device=dev,
                         )
+                    )
+                if resolved_jobs:
+                    write_json_safe(
+                        self.work_dir / "RESOLVED_JOBS.json",
+                        {"campaign_id": self.campaign_id, "resolved_jobs": resolved_jobs},
                     )
                 sched = IndependentWorkerScheduler(
                     coordinator_root=self.work_dir / f"wave_{wave_idx:03d}",
@@ -3415,6 +3544,7 @@ class CampaignOrchestrator:
                 "STAGE5_PREFLIGHT_RECEIPT.json",
                 "SPLIT_DISJOINTNESS_RECEIPT.json",
                 "PRODUCTION_PREFLIGHT_RECEIPT.json",
+                "RESOLVED_JOBS.json",
                 "CONFIRM_LOCK.json",
                 "REGISTERED_PLAN_STATUS.json",
             )

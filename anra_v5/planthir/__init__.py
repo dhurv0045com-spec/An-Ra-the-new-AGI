@@ -138,7 +138,7 @@ from .evidence import (
     write_tier1_summary,
     write_tier2_diagnostic_capsule,
 )
-from .execution import dump_json_safe, sanitize_for_json
+from .execution import dump_json_safe, sanitize_for_json, write_json_safe
 from .instrument import (
     ADVERSARIAL_BYTE_SEQUENCES,
     amp_autocast_context,
@@ -466,6 +466,7 @@ __all__ = [
     "verify_tier2_capsule",
     "verify_and_load_weights",
     "win_long_path",
+    "write_json_safe",
     "write_tier1_summary",
     "write_tier2_diagnostic_capsule",
 ]

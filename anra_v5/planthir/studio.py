@@ -27,7 +27,7 @@ from .custody import (
     verify_split_disjointness,
 )
 from .design import validate_paired_arm_records_preflight
-from .execution import dump_json_safe, sanitize_for_json
+from .execution import dump_json_safe, sanitize_for_json, write_json_safe
 from .instrument import (
     amp_autocast_context,
     audit_fp16_autocast_source,
@@ -111,6 +111,9 @@ def level_info() -> dict[str, Any]:
             "multiturn_bellman_evaluator",
             "full_rng_amp_sampler_cursor_hooks",
             "custom_analysis_rescore_hook",
+            "write_json_safe_helper",
+            "custom_optimizer_and_post_opt_hooks",
+            "dynamic_job_resolver_routing",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
@@ -662,6 +665,10 @@ class Palantiri:
     @staticmethod
     def dump_json_safe(obj: Any, *, indent: int | None = 2) -> str:
         return dump_json_safe(obj, indent=indent)
+
+    @staticmethod
+    def write_json_safe(path: Path | str, obj: Any, *, indent: int | None = 2, atomic: bool = True) -> Path:
+        return write_json_safe(path, obj, indent=indent, atomic=atomic)
 
     @staticmethod
     def validate_paired_arm_records(records: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
