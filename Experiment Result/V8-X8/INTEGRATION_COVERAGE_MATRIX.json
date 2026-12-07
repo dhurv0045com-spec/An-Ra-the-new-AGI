@@ -1,0 +1,154 @@
+{
+  "schema": "anra-x8-integration-coverage-matrix-v1",
+  "branch": "Elendril",
+  "platform_level": 7,
+  "registered_jobs": {
+    "total": 69,
+    "X8A": 39,
+    "X8B": 30,
+    "mandatory_original_s50": 9,
+    "hexcore_s50": 6
+  },
+  "honest_provenance": {
+    "cpu_engineering_and_micro_scale": "EXECUTED_AND_VERIFIED",
+    "gpu_s20_s50_training_and_sealed_confirm": "PENDING_OWNER_KAGGLE_2XT4"
+  },
+  "entries": [
+    {
+      "donor": "D13 / N07 DecoupledCompetenceRouter",
+      "weakness": "CE-31 router pathway collapse (alpha -> 0.002)",
+      "gauntlet_testers": ["CE31_N07_router_anti_starvation", "ROUTER_COLLAPSE", "BYPASSED_MECHANISM"],
+      "implementation": "experiments/x8/hexcore.py::DecoupledCompetenceRouter",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "D02 associative_affine_scan",
+      "weakness": "Sequential O(L) recurrence latency",
+      "gauntlet_testers": ["D02_associative_scan_parity"],
+      "implementation": "experiments/x8/hexcore.py::associative_affine_scan",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "D05 ContractiveOperatorBank (Thm 13)",
+      "weakness": "Spectral explosion in unconstrained recurrent transport",
+      "gauntlet_testers": ["THM13_contractive_cone_stability", "disable_contractive"],
+      "implementation": "experiments/x8/hexcore.py::ContractiveOperatorBank",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "N08 Trajectory-Supervised Learning + Bisection",
+      "weakness": "CE-32 terminal-only multi-hop identifiability wall",
+      "gauntlet_testers": ["CE32_N08_trajectory_and_bisection", "TERMINAL_UNIDENTIFIABILITY"],
+      "implementation": "experiments/x8/objectives.py::compute_x8_loss",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "D03 HexCoreMuonV2 + certified_spectral_clip_",
+      "weakness": "Spectral drift & optimizer conditioning",
+      "gauntlet_testers": ["qualify_pretrain", "test_hexcore_muon_v2_and_continual_n09_dsr_job"],
+      "implementation": "experiments/x8/hexcore.py::HexCoreMuonV2",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "D07 HexCoreCurator (SNF/Hankel/Counterfactuals/VOI)",
+      "weakness": "Unidentifiable data streams & support-confounded belief probes",
+      "gauntlet_testers": ["CE17_CE24_curator_identifiability", "verify_x8_split_custody"],
+      "implementation": "experiments/x8/data.py",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "D01 / D14 / N09 GSNPExpandableDSRLayer (Thm 30)",
+      "weakness": "Catastrophic forgetting & CE-30 full-rank DSR plasticity freeze",
+      "gauntlet_testers": ["CE30_N09_dsr_invariance_and_expansion", "CATASTROPHIC_FORGETTING"],
+      "implementation": "experiments/x8/hexcore.py::GSNPExpandableDSRLayer",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    },
+    {
+      "donor": "D04 VerifierResidualStoppingController",
+      "weakness": "CE-14 internal confidence halting collapse",
+      "gauntlet_testers": ["CE14_verifier_residual_stopping", "disable_stopping"],
+      "implementation": "experiments/x8/hexcore.py::VerifierResidualStoppingController",
+      "status": {
+        "mathematically_verified": true,
+        "independently_reproduced": true,
+        "implemented_in_elendril": true,
+        "engineering_qualified": true,
+        "trained_cpu_micro": true,
+        "trained_gpu_s20_s50": false,
+        "behaviorally_tested": true,
+        "independently_confirmed_sealed": false,
+        "integrated": true
+      }
+    }
+  ]
+}

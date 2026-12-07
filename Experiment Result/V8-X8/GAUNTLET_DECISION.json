@@ -1,0 +1,18 @@
+{
+  "auditable_preregistered_rules": true,
+  "auto_promoted_confirm": false,
+  "decision": {
+    "architecture": "H-INT+",
+    "corrective_arm": "G-N08-TRAJSUP-CURATOR",
+    "objective": "hexcore-combined",
+    "rationale": "Detected multi-hop/primitive deficit under terminal supervision; route to N08 trajectory supervision + Curator identifiable pairs.",
+    "recipe": "curator_identifiable",
+    "trigger_flag": "TERMINAL_UNIDENTIFIABILITY"
+  },
+  "flag_counts": {
+    "TERMINAL_UNIDENTIFIABILITY": 10
+  },
+  "schema": "anra-x8-gauntlet-v1",
+  "stage": "corrective_decision"
+}
+
