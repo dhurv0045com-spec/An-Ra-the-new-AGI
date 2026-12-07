@@ -1,0 +1,2262 @@
+{
+  "schema": "gen-c-v3-exp3-gsnp-dsr-rank-escape-n09-v2",
+  "in_dim": 32,
+  "num_tasks": 4,
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "regimes": {
+    "orthogonal_low_rank": {
+      "finetune_wd": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.3573,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0903,
+            "newAcc": 1,
+            "allTasksMean": 0.3177,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1111,
+            "newAcc": 1,
+            "allTasksMean": 0.3333,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1424,
+            "newAcc": 1,
+            "allTasksMean": 0.3568,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1667,
+            "newAcc": 1,
+            "allTasksMean": 0.375,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2049,
+            "newAcc": 1,
+            "allTasksMean": 0.4036,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "ewc": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.4505,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1632,
+            "newAcc": 1,
+            "allTasksMean": 0.3724,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2986,
+            "newAcc": 1,
+            "allTasksMean": 0.474,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2431,
+            "newAcc": 1,
+            "allTasksMean": 0.4323,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2118,
+            "newAcc": 1,
+            "allTasksMean": 0.4089,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.4201,
+            "newAcc": 1,
+            "allTasksMean": 0.5651,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "lora": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.25,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "replay_64": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 0.9984,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9965,
+            "newAcc": 1,
+            "allTasksMean": 0.9974,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9931,
+            "newAcc": 1,
+            "allTasksMean": 0.9948,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "dsr_v2": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 0.7396,
+          "mean_newAcc": 0,
+          "mean_forgetting": 0,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 32,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9583,
+            "newAcc": 0,
+            "allTasksMean": 0.7188,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9965,
+            "newAcc": 0,
+            "allTasksMean": 0.7474,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9861,
+            "newAcc": 0,
+            "allTasksMean": 0.7396,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9896,
+            "newAcc": 0,
+            "allTasksMean": 0.7422,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 0,
+            "allTasksMean": 0.75,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          }
+        ]
+      },
+      "low_rank_dsr_16": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 1,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 16,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          }
+        ]
+      },
+      "gsnp_expandable_dsr_n09": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 1,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 24,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 24,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 24,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 24,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 24,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 24,
+            "expansions": 0
+          }
+        ]
+      }
+    },
+    "moderate_overlap": {
+      "finetune_wd": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.3672,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0035,
+            "newAcc": 1,
+            "allTasksMean": 0.2526,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2222,
+            "newAcc": 1,
+            "allTasksMean": 0.4167,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1563,
+            "newAcc": 1,
+            "allTasksMean": 0.3672,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2535,
+            "newAcc": 1,
+            "allTasksMean": 0.4401,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1458,
+            "newAcc": 1,
+            "allTasksMean": 0.3594,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "ewc": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.4594,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2778,
+            "newAcc": 1,
+            "allTasksMean": 0.4583,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.3125,
+            "newAcc": 1,
+            "allTasksMean": 0.4844,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1597,
+            "newAcc": 1,
+            "allTasksMean": 0.3698,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2986,
+            "newAcc": 1,
+            "allTasksMean": 0.474,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.3472,
+            "newAcc": 1,
+            "allTasksMean": 0.5104,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "lora": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.25,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "replay_64": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 0.9995,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9965,
+            "newAcc": 1,
+            "allTasksMean": 0.9974,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "dsr_v2": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 1,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 20,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          }
+        ]
+      },
+      "low_rank_dsr_16": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 0.9953,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 16,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9688,
+            "newAcc": 1,
+            "allTasksMean": 0.9766,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          }
+        ]
+      },
+      "gsnp_expandable_dsr_n09": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 1,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 48,
+          "mean_rankQ1": 20,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 20,
+            "expansions": 0
+          }
+        ]
+      }
+    },
+    "correlated_high_rank": {
+      "finetune_wd": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.2849,
+          "mean_newAcc": 0.9979,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0243,
+            "newAcc": 1,
+            "allTasksMean": 0.2682,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0729,
+            "newAcc": 1,
+            "allTasksMean": 0.3047,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.1389,
+            "newAcc": 0.9896,
+            "allTasksMean": 0.3516,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "ewc": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.3875,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2535,
+            "newAcc": 1,
+            "allTasksMean": 0.4401,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2778,
+            "newAcc": 1,
+            "allTasksMean": 0.4583,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.2986,
+            "newAcc": 1,
+            "allTasksMean": 0.474,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0868,
+            "newAcc": 1,
+            "allTasksMean": 0.3151,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "lora": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.249,
+          "mean_newAcc": 0.9958,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 0.9896,
+            "allTasksMean": 0.2474,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 0.9896,
+            "allTasksMean": 0.2474,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "replay_64": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0.9896,
+          "mean_allTasksMean": 0.988,
+          "mean_newAcc": 0.9979,
+          "mean_forgetting": 0.0104,
+          "mean_harmonic": 0.9937,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0.9896,
+            "oldMeanAfter": 0.9931,
+            "newAcc": 1,
+            "allTasksMean": 0.9948,
+            "forgetting": 0.0104,
+            "harmonicOldNew": 0.9948,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0.9896,
+            "oldMeanAfter": 0.9861,
+            "newAcc": 1,
+            "allTasksMean": 0.9896,
+            "forgetting": 0.0104,
+            "harmonicOldNew": 0.9948,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0.9688,
+            "oldMeanAfter": 0.9688,
+            "newAcc": 0.9896,
+            "allTasksMean": 0.974,
+            "forgetting": 0.0313,
+            "harmonicOldNew": 0.9791,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9861,
+            "newAcc": 1,
+            "allTasksMean": 0.9896,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9896,
+            "newAcc": 1,
+            "allTasksMean": 0.9922,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "dsr_v2": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 0.4906,
+          "mean_newAcc": 0,
+          "mean_forgetting": 0,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 32,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6667,
+            "newAcc": 0,
+            "allTasksMean": 0.5,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6458,
+            "newAcc": 0,
+            "allTasksMean": 0.4844,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6493,
+            "newAcc": 0,
+            "allTasksMean": 0.487,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6458,
+            "newAcc": 0,
+            "allTasksMean": 0.4844,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6632,
+            "newAcc": 0,
+            "allTasksMean": 0.4974,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          }
+        ]
+      },
+      "low_rank_dsr_16": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0.7188,
+          "mean_allTasksMean": 0.6687,
+          "mean_newAcc": 0.9521,
+          "mean_forgetting": 0.2813,
+          "mean_harmonic": 0.8165,
+          "mean_finalH": 48,
+          "mean_rankQ1": 16,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0.5729,
+            "oldMeanAfter": 0.4618,
+            "newAcc": 0.9688,
+            "allTasksMean": 0.5885,
+            "forgetting": 0.4271,
+            "harmonicOldNew": 0.72,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0.7813,
+            "oldMeanAfter": 0.6146,
+            "newAcc": 1,
+            "allTasksMean": 0.7109,
+            "forgetting": 0.2188,
+            "harmonicOldNew": 0.8772,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0.7604,
+            "oldMeanAfter": 0.6632,
+            "newAcc": 0.9479,
+            "allTasksMean": 0.7344,
+            "forgetting": 0.2396,
+            "harmonicOldNew": 0.8439,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0.7292,
+            "oldMeanAfter": 0.566,
+            "newAcc": 0.9167,
+            "allTasksMean": 0.6536,
+            "forgetting": 0.2708,
+            "harmonicOldNew": 0.8122,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0.75,
+            "oldMeanAfter": 0.566,
+            "newAcc": 0.9271,
+            "allTasksMean": 0.6563,
+            "forgetting": 0.25,
+            "harmonicOldNew": 0.8292,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          }
+        ]
+      },
+      "gsnp_expandable_dsr_n09": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 1,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0,
+          "mean_harmonic": 1,
+          "mean_finalH": 144,
+          "mean_rankQ1": 32,
+          "mean_expansions": 3
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 144,
+            "rankQ1": 32,
+            "expansions": 3
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 144,
+            "rankQ1": 32,
+            "expansions": 3
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 144,
+            "rankQ1": 32,
+            "expansions": 3
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 144,
+            "rankQ1": 32,
+            "expansions": 3
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 144,
+            "rankQ1": 32,
+            "expansions": 3
+          }
+        ]
+      }
+    },
+    "zero_mean_anisotropic_high_rank": {
+      "finetune_wd": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.25,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "ewc": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.2578,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0278,
+            "newAcc": 1,
+            "allTasksMean": 0.2708,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0035,
+            "newAcc": 1,
+            "allTasksMean": 0.2526,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0.0208,
+            "newAcc": 1,
+            "allTasksMean": 0.2656,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "lora": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0,
+          "mean_allTasksMean": 0.25,
+          "mean_newAcc": 1,
+          "mean_forgetting": 1,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0,
+            "oldMeanAfter": 0,
+            "newAcc": 1,
+            "allTasksMean": 0.25,
+            "forgetting": 1,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "replay_64": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0.9896,
+          "mean_allTasksMean": 0.986,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0.0104,
+          "mean_harmonic": 0.9947,
+          "mean_finalH": 48,
+          "mean_rankQ1": 0,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9792,
+            "newAcc": 1,
+            "allTasksMean": 0.9844,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0.9688,
+            "oldMeanAfter": 0.9861,
+            "newAcc": 1,
+            "allTasksMean": 0.9896,
+            "forgetting": 0.0313,
+            "harmonicOldNew": 0.9841,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0.9792,
+            "oldMeanAfter": 0.9826,
+            "newAcc": 1,
+            "allTasksMean": 0.987,
+            "forgetting": 0.0208,
+            "harmonicOldNew": 0.9895,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9896,
+            "newAcc": 1,
+            "allTasksMean": 0.9922,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9688,
+            "newAcc": 1,
+            "allTasksMean": 0.9766,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 48,
+            "rankQ1": 0,
+            "expansions": 0
+          }
+        ]
+      },
+      "dsr_v2": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 1,
+          "mean_allTasksMean": 0.4964,
+          "mean_newAcc": 0,
+          "mean_forgetting": 0,
+          "mean_harmonic": 0,
+          "mean_finalH": 48,
+          "mean_rankQ1": 32,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6632,
+            "newAcc": 0,
+            "allTasksMean": 0.4974,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6597,
+            "newAcc": 0,
+            "allTasksMean": 0.4948,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6632,
+            "newAcc": 0,
+            "allTasksMean": 0.4974,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6632,
+            "newAcc": 0,
+            "allTasksMean": 0.4974,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.6597,
+            "newAcc": 0,
+            "allTasksMean": 0.4948,
+            "forgetting": 0,
+            "harmonicOldNew": 0,
+            "finalHiddenH": 48,
+            "rankQ1": 32,
+            "expansions": 0
+          }
+        ]
+      },
+      "low_rank_dsr_16": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0.9,
+          "mean_allTasksMean": 0.601,
+          "mean_newAcc": 0.9979,
+          "mean_forgetting": 0.1,
+          "mean_harmonic": 0.9457,
+          "mean_finalH": 48,
+          "mean_rankQ1": 16,
+          "mean_expansions": 0
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0.9167,
+            "oldMeanAfter": 0.4097,
+            "newAcc": 0.9896,
+            "allTasksMean": 0.5547,
+            "forgetting": 0.0833,
+            "harmonicOldNew": 0.9517,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0.8021,
+            "oldMeanAfter": 0.3056,
+            "newAcc": 1,
+            "allTasksMean": 0.4792,
+            "forgetting": 0.1979,
+            "harmonicOldNew": 0.8902,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 0.9271,
+            "oldMeanAfter": 0.6076,
+            "newAcc": 1,
+            "allTasksMean": 0.7057,
+            "forgetting": 0.0729,
+            "harmonicOldNew": 0.9622,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0.9167,
+            "oldMeanAfter": 0.4444,
+            "newAcc": 1,
+            "allTasksMean": 0.5833,
+            "forgetting": 0.0833,
+            "harmonicOldNew": 0.9565,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 0.9375,
+            "oldMeanAfter": 0.5764,
+            "newAcc": 1,
+            "allTasksMean": 0.6823,
+            "forgetting": 0.0625,
+            "harmonicOldNew": 0.9677,
+            "finalHiddenH": 48,
+            "rankQ1": 16,
+            "expansions": 0
+          }
+        ]
+      },
+      "gsnp_expandable_dsr_n09": {
+        "summary": {
+          "mean_parentAcc": 1,
+          "mean_oldTask0After": 0.9833,
+          "mean_allTasksMean": 0.9938,
+          "mean_newAcc": 1,
+          "mean_forgetting": 0.0167,
+          "mean_harmonic": 0.9915,
+          "mean_finalH": 112,
+          "mean_rankQ1": 32,
+          "mean_expansions": 2
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "parentAcc": 1,
+            "oldTask0After": 0.9583,
+            "oldMeanAfter": 0.9861,
+            "newAcc": 1,
+            "allTasksMean": 0.9896,
+            "forgetting": 0.0417,
+            "harmonicOldNew": 0.9787,
+            "finalHiddenH": 112,
+            "rankQ1": 32,
+            "expansions": 2
+          },
+          {
+            "seed": 19,
+            "parentAcc": 1,
+            "oldTask0After": 0.9792,
+            "oldMeanAfter": 0.9931,
+            "newAcc": 1,
+            "allTasksMean": 0.9948,
+            "forgetting": 0.0208,
+            "harmonicOldNew": 0.9895,
+            "finalHiddenH": 112,
+            "rankQ1": 32,
+            "expansions": 2
+          },
+          {
+            "seed": 41,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 1,
+            "newAcc": 1,
+            "allTasksMean": 1,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 112,
+            "rankQ1": 32,
+            "expansions": 2
+          },
+          {
+            "seed": 73,
+            "parentAcc": 1,
+            "oldTask0After": 0.9792,
+            "oldMeanAfter": 0.9931,
+            "newAcc": 1,
+            "allTasksMean": 0.9948,
+            "forgetting": 0.0208,
+            "harmonicOldNew": 0.9895,
+            "finalHiddenH": 112,
+            "rankQ1": 32,
+            "expansions": 2
+          },
+          {
+            "seed": 101,
+            "parentAcc": 1,
+            "oldTask0After": 1,
+            "oldMeanAfter": 0.9861,
+            "newAcc": 1,
+            "allTasksMean": 0.9896,
+            "forgetting": 0,
+            "harmonicOldNew": 1,
+            "finalHiddenH": 112,
+            "rankQ1": 32,
+            "expansions": 2
+          }
+        ]
+      }
+    }
+  }
+}

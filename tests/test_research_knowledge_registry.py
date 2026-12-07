@@ -36,7 +36,7 @@ def test_registry_required_sections_and_epistemic_taxonomy() -> None:
         "## 0. Cross-Branch Zero-Merge Access Protocol",
         "## 1. Epistemic Classification System",
         "## 2. Capability-Organized Knowledge Classification",
-        "## 3. Transferable Donor Registry (`D01–D12`)",
+        "## 3. Transferable Donor Registry (`D01–D14`)",
         "## 4. Compatibility & Interference Map",
         "## 5. Negative-Knowledge, Counterexample & Defect Registry",
         "## 6. Prioritized Research Queue (`Q-P0` through `Q-P3`)",
@@ -53,7 +53,7 @@ def test_every_discovery_has_8_structured_agent_fields() -> None:
     md = MD_PATH.read_text(encoding="utf-8")
     entries = re.split(r"(?=^#### `K-\d+\.\d+`)", md, flags=re.MULTILINE)
     discovery_blocks = [e for e in entries if e.startswith("#### `K-")]
-    assert len(discovery_blocks) >= 14, f"Expected >= 14 capability discoveries, found {len(discovery_blocks)}"
+    assert len(discovery_blocks) >= 17, f"Expected >= 17 capability discoveries, found {len(discovery_blocks)}"
 
     required_fields = [
         "**Epistemic Status:**",
@@ -79,17 +79,17 @@ def test_negative_knowledge_and_json_companion_consistency() -> None:
     md = MD_PATH.read_text(encoding="utf-8")
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
 
-    assert data["schema"] == "anra-knowledge-registry-v1.0"
+    assert data["schema"] == "anra-knowledge-registry-v1.1"
     assert len(data["capability_domains"]) == 7
-    assert len(data["transferable_donors"]) == 12
-    assert data["counterexamples_count"] == 30
+    assert len(data["transferable_donors"]) == 14
+    assert data["counterexamples_count"] == 33
     assert data["refuted_hypotheses_count"] == 8
     assert data["defects_count"] == 12
 
     for donor in data["transferable_donors"]:
         assert f"**{donor['id']}**" in md, f"Donor {donor['id']} missing from markdown table"
 
-    for ce_id in ["CE-9", "CE-10", "CE-14", "CE-15", "CE-25", "CE-26", "CE-29", "CE-30"]:
+    for ce_id in ["CE-9", "CE-10", "CE-14", "CE-15", "CE-25", "CE-26", "CE-29", "CE-30", "CE-31", "CE-32", "CE-33"]:
         assert f"**{ce_id}**" in md, f"Critical counterexample {ce_id} missing from ledger"
 
     for def_id in [f"DEF-{i:02d}" for i in range(1, 13)]:

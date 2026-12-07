@@ -1390,6 +1390,364 @@ class MemorylessDSRLayer(nn.Module):
         return True
 
 
+class DecoupledCompetenceRouter(nn.Module):
+    """Gen C-V3 N07 / Theorem 28 Decoupled Competence-Gated Non-Diluted Cognitive Router (Donor D13).
+
+    Eliminates DEF-11 / CE-31 Competitive Router Pathway Collapse (NB3's alpha -> 0.002 trap)
+    with ZERO task labels and ZERO route labels at train or inference by combining:
+      1. Logit-level non-diluted mixing: z_mix = (1 - alpha) * z_lang + alpha * z_state.
+      2. Stop-gradient router objective: trains gate alpha strictly on
+         (1 - alpha) * sg(z_lang) + alpha * sg(z_state) so polarization can never
+         starve the slower recurrent state pathway.
+      3. Competence-gated polarization: polarization penalty lam * E[alpha * (1 - alpha)]
+         stays strictly 0 until the unsupervised EMA of state-pathway wins clears threshold.
+      4. Unified Mixture + Confident-Error Residual-Augmented Supervision:
+         adds sg((1 - alpha) * (1 - p_lang(y)) * (1 - H(p_lang) / log K)) * CE(z_state, y).
+         - Untrained lang_head (high H) -> weight ~ 0 (zero early retrieval noise poisoning).
+         - Converged retrieval lang_head (p_lang(y) -> 1) -> weight ~ 0 (zero noise poisoning).
+         - Confidently wrong shortcut lang_head (multi-step comp, low H & p_lang(y) -> 0) ->
+           weight ~ 0.95 EVEN WHEN alpha == 0.0001!
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        *,
+        init_bias: float = 0.0,
+        polarization_weight: float = 0.02,
+        warmup_steps: int = 300,
+        competence_margin: float = 0.15,
+        min_state_win_ema: float = 0.04,
+        ema_decay: float = 0.92,
+    ) -> None:
+        super().__init__()
+        self.d_model = int(d_model)
+        self.polarization_weight = float(polarization_weight)
+        self.warmup_steps = int(warmup_steps)
+        self.competence_margin = float(competence_margin)
+        self.min_state_win_ema = float(min_state_win_ema)
+        self.ema_decay = float(ema_decay)
+
+        self.gate = nn.Linear(self.d_model, 1, bias=True)
+        nn.init.normal_(self.gate.weight, mean=0.0, std=0.04)
+        nn.init.constant_(self.gate.bias, float(init_bias))
+
+        self.register_buffer("ema_state_win_rate", torch.tensor(0.0, dtype=torch.float32))
+        self.register_buffer("step_count", torch.tensor(0, dtype=torch.long))
+
+    def forward(
+        self,
+        query_repr: torch.Tensor,
+        z_lang: torch.Tensor,
+        z_state: torch.Tensor,
+        *,
+        disable_attention: bool = False,
+        disable_state_transport: bool = False,
+        invert_router: bool = False,
+        force_alpha: float | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Logit-level non-diluted routing with C4-01 causal intervention kill-switches."""
+        if force_alpha is not None:
+            alpha = torch.full(
+                (*query_repr.shape[:-1], 1),
+                float(force_alpha),
+                device=query_repr.device,
+                dtype=z_lang.dtype,
+            )
+        else:
+            alpha = torch.sigmoid(self.gate(query_repr)).to(dtype=z_lang.dtype)
+        if invert_router:
+            alpha = 1.0 - alpha
+        lang_part = torch.zeros_like(z_lang) if disable_attention else z_lang
+        state_part = torch.zeros_like(z_state) if disable_state_transport else z_state
+        z_mix = (1.0 - alpha) * lang_part + alpha * state_part
+        return z_mix, alpha
+
+    @staticmethod
+    def _normalized_entropy(probs: torch.Tensor) -> torch.Tensor:
+        k = max(2, int(probs.size(-1)))
+        p = probs.clamp_min(1e-12)
+        return -(p * p.log()).sum(dim=-1) / math.log(k)
+
+    def decoupled_training_loss(
+        self,
+        z_lang: torch.Tensor,
+        z_state: torch.Tensor,
+        alpha: torch.Tensor,
+        targets: torch.Tensor,
+        *,
+        update_stats: bool = True,
+    ) -> tuple[torch.Tensor, dict[str, float]]:
+        """Compute N07 decoupled router + confident-error residual-augmented pathway loss."""
+        flat_lang = z_lang.reshape(-1, z_lang.size(-1))
+        flat_state = z_state.reshape(-1, z_state.size(-1))
+        flat_alpha = alpha.reshape(-1, 1)
+        flat_targets = targets.reshape(-1).long()
+
+        # 1. Stop-gradient mixture loss trains ONLY the router gate alpha
+        z_router_mix = (1.0 - flat_alpha) * flat_lang.detach() + flat_alpha * flat_state.detach()
+        router_ce = F.cross_entropy(z_router_mix, flat_targets)
+
+        # 2. Mixture loss with detached alpha trains both pathways cooperatively
+        alpha_det = flat_alpha.detach()
+        z_path_mix = (1.0 - alpha_det) * flat_lang + alpha_det * flat_state
+        path_mix_ce = F.cross_entropy(z_path_mix, flat_targets)
+
+        # 3. Self-calibrating Confident-Error Residual-Augmented Supervision (zero task labels!)
+        with torch.no_grad():
+            p_lang = F.softmax(flat_lang.float(), dim=-1)
+            p_state = F.softmax(flat_state.float(), dim=-1)
+            idx = torch.arange(flat_targets.size(0), device=flat_targets.device)
+            p_lang_y = p_lang[idx, flat_targets]
+            p_state_y = p_state[idx, flat_targets]
+            lang_conf = (1.0 - self._normalized_entropy(p_lang)).clamp(0.0, 1.0)
+            state_conf = (1.0 - self._normalized_entropy(p_state)).clamp(0.0, 1.0)
+            a_1d = alpha_det.squeeze(-1).float()
+
+            aux_state_w = ((1.0 - a_1d) * (1.0 - p_lang_y) * lang_conf).to(dtype=flat_lang.dtype)
+            aux_lang_w = (a_1d * (1.0 - p_state_y) * state_conf).to(dtype=flat_lang.dtype)
+
+            if update_stats and self.training:
+                win_rate = (p_state_y > (p_lang_y + self.competence_margin)).float().mean()
+                self.ema_state_win_rate.mul_(self.ema_decay).add_(win_rate, alpha=1.0 - self.ema_decay)
+                self.step_count.add_(1)
+
+        ce_state_vec = F.cross_entropy(flat_state, flat_targets, reduction="none")
+        ce_lang_vec = F.cross_entropy(flat_lang, flat_targets, reduction="none")
+        aux_state_loss = (aux_state_w * ce_state_vec).mean()
+        aux_lang_loss = (aux_lang_w * ce_lang_vec).mean()
+
+        # 4. Competence-gated polarization (strictly 0 until state pathway demonstrates wins!)
+        polar_active = (
+            int(self.step_count.item()) > self.warmup_steps
+            and float(self.ema_state_win_rate.item()) > self.min_state_win_ema
+        )
+        if polar_active and self.polarization_weight > 0.0:
+            polar_loss = self.polarization_weight * (flat_alpha * (1.0 - flat_alpha)).mean()
+        else:
+            polar_loss = flat_alpha.new_zeros(())
+
+        total_loss = router_ce + path_mix_ce + aux_state_loss + aux_lang_loss + polar_loss
+        stats = {
+            "router_ce": float(router_ce.detach().item()),
+            "path_mix_ce": float(path_mix_ce.detach().item()),
+            "aux_state_loss": float(aux_state_loss.detach().item()),
+            "aux_lang_loss": float(aux_lang_loss.detach().item()),
+            "polar_loss": float(polar_loss.detach().item()),
+            "ema_state_win_rate": float(self.ema_state_win_rate.item()),
+            "polar_active": 1.0 if polar_active else 0.0,
+        }
+        return total_loss, stats
+
+
+class GSNPExpandableDSRLayer(MemorylessDSRLayer):
+    """Gen C-V3 N09 / Theorem 30 Generative-Sketch Nullspace-Projected Expandable DSR (Donor D14).
+
+    Breaks NB2's ambient input-rank saturation ceiling (where rank(Sigma_t) = d leaves
+    linear Layer-1 nullspace ker(Q1) = {0}) with ZERO raw replay samples and ZERO task IDs
+    at inference:
+      1. Low-rank / moderate-overlap regimes (free variance in ker(Q1) >= threshold):
+         behaves as zero-growth MemorylessDSRLayer with CE-30 post-step nullspace invariance.
+      2. Full-rank saturation regimes (free variance in ker(Q1) < threshold — including
+         both shifted-mean AND zero-mean anisotropic full-rank tasks):
+         - Stores ONLY compact O(d^2) Gaussian moment sketches (mu_k, L_k) per task.
+         - Freezes existing w1 rows and appends fresh nonlinear neurons gated by exact
+           Cholesky Mahalanobis Gaussian log-likelihood ratio against prior sketches.
+         - Samples synthetic prior inputs x_tilde ~ N(mu_k, L_k L_k^T) to estimate the
+           expanded hidden-space protection basis Q2_exp (Generative Sketch Nullspace Projection).
+         - Enforces exact CE-30 post-AdamW snapshot invariance inside Q1 and Q2_exp.
+    """
+
+    def __init__(
+        self,
+        in_features: int,
+        hidden_features: int,
+        out_features: int,
+        *,
+        logit_scale: float = 8.0,
+        negative_slope: float = 0.0,
+        cholesky_ridge: float = 2e-2,
+        nll_temperature: float = 4.0,
+    ) -> None:
+        super().__init__(
+            in_features,
+            hidden_features,
+            out_features,
+            logit_scale=logit_scale,
+            negative_slope=negative_slope,
+        )
+        self.cholesky_ridge = float(cholesky_ridge)
+        self.nll_temperature = float(nll_temperature)
+        self.prior_sketches: list[dict[str, torch.Tensor]] = []
+        self.expanded_blocks: list[dict[str, Any]] = []
+        self._w1_snap: torch.Tensor | None = None
+        self._w2_snap: torch.Tensor | None = None
+
+    @torch.no_grad()
+    def _compute_gaussian_sketch(self, x_batch: torch.Tensor) -> dict[str, torch.Tensor]:
+        X = x_batch.detach().float().reshape(-1, self.in_features)
+        mu = X.mean(dim=0)
+        xc = X - mu
+        cov = (xc.t() @ xc) / max(1, X.size(0))
+        eye = torch.eye(self.in_features, device=X.device, dtype=torch.float32)
+        L = torch.linalg.cholesky(cov + self.cholesky_ridge * eye)
+        log_det_half = torch.log(torch.diagonal(L).clamp_min(1e-8)).sum()
+        return {"mu": mu, "L": L, "log_det_half": log_det_half}
+
+    @staticmethod
+    def _gaussian_sketch_nll(x: torch.Tensor, sketch: dict[str, torch.Tensor]) -> torch.Tensor:
+        """Exact Cholesky Mahalanobis Gaussian NLL: 0.5 * ||L^{-1}(x - mu)||^2 + sum log L_ii."""
+        orig_shape = x.shape[:-1]
+        X = x.float().reshape(-1, x.size(-1))
+        mu = sketch["mu"].to(device=X.device, dtype=torch.float32)
+        L = sketch["L"].to(device=X.device, dtype=torch.float32)
+        log_det_half = sketch["log_det_half"].to(device=X.device, dtype=torch.float32)
+        diff = (X - mu).t()  # [d, N]
+        y = torch.linalg.solve_triangular(L, diff, upper=False)  # [d, N]
+        maha_sq = (y * y).sum(dim=0)  # [N]
+        return (0.5 * maha_sq + log_det_half).reshape(*orig_shape)
+
+    def hidden_activations(self, x: torch.Tensor) -> torch.Tensor:
+        pre = F.linear(x, self.w1)
+        h = F.relu(pre) if self.negative_slope == 0.0 else F.leaky_relu(pre, negative_slope=self.negative_slope)
+        if not self.expanded_blocks:
+            return h
+        # Apply smooth Cholesky Mahalanobis novelty gates to expanded blocks (zero task IDs!)
+        gates = torch.ones_like(h)
+        with torch.no_grad():
+            for blk in self.expanded_blocks:
+                own_nll = self._gaussian_sketch_nll(x, blk["own_sketch"])
+                prior_nlls = [self._gaussian_sketch_nll(x, psk) for psk in blk["prior_sketches"]]
+                min_prior_nll = torch.stack(prior_nlls, dim=0).min(dim=0).values
+                margin = ((min_prior_nll - own_nll) / self.nll_temperature).clamp(-20.0, 20.0)
+                g = torch.sigmoid(margin).to(device=h.device, dtype=h.dtype).unsqueeze(-1)
+                gates[..., blk["start"] : blk["end"]] = g
+        return h * gates
+
+    @torch.no_grad()
+    def free_input_variance_ratio(self, x_batch: torch.Tensor) -> float:
+        """Fraction of x_batch energy remaining in the linear right-nullspace ker(Q1)."""
+        if self.q1.numel() == 0:
+            return 1.0
+        X = x_batch.detach().float().reshape(-1, self.in_features)
+        Q = self.q1.detach().float().to(device=X.device)
+        total = float((X * X).sum().item())
+        if total < 1e-12:
+            return 1.0
+        X_free = X - (X @ Q.t()) @ Q
+        free = float((X_free * X_free).sum().item())
+        return free / total
+
+    @torch.no_grad()
+    def check_rank_saturation_and_expand(
+        self,
+        x_new: torch.Tensor,
+        *,
+        free_var_threshold: float = 0.25,
+        extra_units: int = 32,
+        synth_samples_per_sketch: int = 120,
+        energy_keep: float = 0.995,
+    ) -> bool:
+        """Trigger Theorem 30 nonlinear hidden expansion + GSNP whenever linear ker(Q1) saturates."""
+        if self.q1.numel() == 0 or not self.prior_sketches:
+            return False
+        if self.free_input_variance_ratio(x_new) >= free_var_threshold:
+            return False
+
+        k = max(4, int(extra_units))
+        device, dtype = self.w1.device, self.w1.dtype
+        old_h = self.hidden_features
+        new_h = old_h + k
+
+        # Freeze all prior W1 rows and append fresh nonlinear capacity
+        self.frozen_hidden_prefix = old_h
+        new_w1_rows = torch.randn(k, self.in_features, device=device, dtype=dtype) * 0.25
+        new_w2_cols = torch.zeros(self.out_features, k, device=device, dtype=dtype)
+        self.w1 = nn.Parameter(torch.cat([self.w1.data, new_w1_rows], dim=0))
+        self.w2 = nn.Parameter(torch.cat([self.w2.data, new_w2_cols], dim=1))
+        self.hidden_features = new_h
+
+        # Register compact O(d^2) Cholesky Mahalanobis novelty gate for this new neuron block
+        own_sketch = self._compute_gaussian_sketch(x_new)
+        self.expanded_blocks.append(
+            {
+                "start": old_h,
+                "end": new_h,
+                "own_sketch": own_sketch,
+                "prior_sketches": list(self.prior_sketches),
+            }
+        )
+
+        # Generative Sketch Nullspace Projection (GSNP): ZERO raw replay samples!
+        synth_h_list: list[torch.Tensor] = []
+        for sk in self.prior_sketches:
+            mu = sk["mu"].to(device=device, dtype=torch.float32)
+            L = sk["L"].to(device=device, dtype=torch.float32)
+            z = torch.randn(synth_samples_per_sketch, self.in_features, device=device, dtype=torch.float32)
+            x_synth = (mu.unsqueeze(0) + z @ L.t()).to(dtype=dtype)
+            h_synth = self.hidden_activations(x_synth)
+            h_synth = h_synth / h_synth.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+            synth_h_list.append(h_synth.float())
+
+        H_all = torch.cat(synth_h_list, dim=0)
+        C2 = (H_all.t() @ H_all) / max(1, H_all.size(0))
+        evals, evecs = torch.linalg.eigh(C2)
+        order = torch.argsort(evals, descending=True)
+        evals = evals[order].clamp_min(0.0)
+        evecs = evecs[:, order]
+        total_tr = float(evals.sum().item())
+        max_rank = max(1, min(new_h - 12, old_h))
+        if total_tr > 1e-12:
+            cum = torch.cumsum(evals, dim=0) / total_tr
+            r = int((cum < energy_keep).sum().item()) + 1
+            r = max(1, min(r, max_rank))
+            self.q2 = evecs[:, :r].t().contiguous().to(device=device, dtype=dtype)
+        else:
+            self.q2 = torch.empty(0, new_h, device=device, dtype=dtype)
+
+        self._w1_snap = self.w1.data.clone()
+        self._w2_snap = self.w2.data.clone()
+        return True
+
+    @torch.no_grad()
+    def consolidate_subspace(
+        self,
+        x_batch: torch.Tensor,
+        *,
+        energy_ratio: float = 0.015,
+        abs_floor: float = 1e-4,
+        max_in_dims: int = 32,
+        max_hidden_dims: int = 16,
+    ) -> dict[str, int]:
+        """Store compact O(d^2) Gaussian sketch + consolidate Q1, Q2 + save CE-30 snapshots."""
+        self.prior_sketches.append(self._compute_gaussian_sketch(x_batch))
+        info = super().consolidate_subspace(
+            x_batch,
+            energy_ratio=energy_ratio,
+            abs_floor=abs_floor,
+            max_in_dims=min(max_in_dims, self.in_features),
+            max_hidden_dims=min(max_hidden_dims, max(1, self.hidden_features - 4)),
+        )
+        self._w1_snap = self.w1.data.clone()
+        self._w2_snap = self.w2.data.clone()
+        info["num_sketches"] = len(self.prior_sketches)
+        info["num_expansions"] = len(self.expanded_blocks)
+        return info
+
+    @torch.no_grad()
+    def enforce_nullspace_invariance_(self) -> None:
+        """CE-30 exact post-AdamW invariant restoration: guarantees ||Delta W_l Q_l^T|| == 0."""
+        if self._w1_snap is not None:
+            if self.frozen_hidden_prefix > 0:
+                self.w1.data[: self.frozen_hidden_prefix].copy_(self._w1_snap[: self.frozen_hidden_prefix])
+            elif self.q1.numel() > 0:
+                d1 = self._project_right_nullspace(self.w1.data - self._w1_snap, self.q1)
+                self.w1.data.copy_(self._w1_snap + d1)
+        if self._w2_snap is not None and self.q2.numel() > 0:
+            d2 = self._project_right_nullspace(self.w2.data - self._w2_snap, self.q2)
+            self.w2.data.copy_(self._w2_snap + d2)
+
+
 
 
 

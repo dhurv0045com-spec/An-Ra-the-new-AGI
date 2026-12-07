@@ -1,0 +1,36 @@
+{
+  "schema": "gen-c-v3-exact-q-proofs-v1",
+  "proofs": {
+    "theorem_28_ce31_router_collapse": {
+      "theorem": "Theorem 28 & CE-31 (Competitive Router Pathway Collapse & N07 Decoupled Cure)",
+      "initial_dL_dalpha_at_half": "3/8",
+      "coupled_state_grad_at_alpha_1pct": "101/20000",
+      "n07_state_grad_at_alpha_1pct": "1",
+      "state_gradient_starvation_ratio": "20000/101",
+      "ce31_trap_total_dL_dalpha_with_perfect_state": "391/10000",
+      "n07_escape_dL_dalpha_with_perfect_state": "-99/10000",
+      "verified": true
+    },
+    "theorem_29_ce32_trajectory_supervision": {
+      "theorem": "Theorem 29 & CE-32 (Terminal-Only Horizon Shortcut Wall vs N08 Trajectory Supervision)",
+      "terminal_L3_shortcut_sq_error": "0",
+      "unseen_L16_shortcut_accuracy": "0/3",
+      "unseen_L16_true_accuracy": "3/3",
+      "n08_step1_shortcut_penalty_sq": "6",
+      "verified": true
+    },
+    "theorem_30_ce33_nonlinear_rank_escape": {
+      "theorem": "Theorem 30 & CE-33 (Nonlinear Hidden-Expansion Escape from Input-Rank Saturation)",
+      "ambient_input_dim": 2,
+      "task1_input_rank": 2,
+      "linear_input_nullspace_dim": 0,
+      "expanded_hidden_dim": 4,
+      "expanded_hidden_nullspace_dim": 2,
+      "task1_forgetting_sq": "0",
+      "task2_error_sq": "0",
+      "ce33_identical_support_min_err_sq": "2",
+      "verified": true
+    }
+  },
+  "all_verified": true
+}
