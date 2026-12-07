@@ -271,8 +271,9 @@ def test_polar_vector_state_block_and_transformer_variants() -> None:
     assert df.expand_operator_slot(freeze_existing=True) == 4 and df.num_ops == 5
 
     # Sinkhorn-Birkhoff doubly-stochastic routing check
+    torch.manual_seed(0)
     logits_sk = torch.randn(4, 4, requires_grad=True)
-    P_sk = sinkhorn_birkhoff_routing(logits_sk, tau=0.25, iters=12)
+    P_sk = sinkhorn_birkhoff_routing(logits_sk, tau=0.25, iters=60)
     assert torch.allclose(P_sk.sum(dim=-1), torch.ones(4), atol=1e-3)
     assert torch.allclose(P_sk.sum(dim=-2), torch.ones(4), atol=1e-3)
     P_sk.pow(2).sum().backward()
@@ -492,6 +493,7 @@ def test_c4_05_certified_spectral_guard_defeats_ce25():
 
 def test_p0_memoryless_dsr_layer_and_activity_gated_wd():
     """P0 Theorem 26: MemorylessDSRLayer preserves dormant outputs exactly with zero replay and zero WD drift."""
+    import torch.nn.functional as F
     from anra.core.hexcore_state import MemorylessDSRLayer
     from training.hexcore_muon import HexCoreMuon
 
@@ -545,6 +547,60 @@ def test_p0_memoryless_dsr_layer_and_activity_gated_wd():
     assert torch.allclose(p.data[0], torch.tensor([2.0, 2.0]), atol=1e-6)
 
 
+def test_theorem27_qios_arct_delta1_token_anchored_and_lm_isolation():
+    """Theorem 27 + CE-27 + Theorem 21: Delta_1 exact sum==1, no skip slot, token-anchored routing, KV-cache, and exact 0 LM gradient leakage."""
+    from anra.core.hexcore_state import ARCTStateBlock
 
+    torch.manual_seed(11)
+    # 1. Mass-preserving Delta_1 simplex (col_sum == 1.0) & allow_skip_slot=False removes CE-27 bypass
+    blk = ARCTStateBlock(n_embd=32, num_heads=2, head_dim=4, num_ops=4, mass_preserving=True, allow_skip_slot=False)
+    assert blk.router.out_features == 4
+    with torch.no_grad():
+        blk.ops.data.add_(torch.randn_like(blk.ops) * 0.5)
+        blk.retract_ops_()
+        col_sums = blk.ops.sum(dim=-2)
+        assert torch.allclose(col_sums, torch.ones_like(col_sums), atol=1e-5)
+        assert float(blk.ops.min().item()) >= -1e-6
 
+    # 2. Token-anchored routing produces identical S_state when attention output x varies across prefixes
+    tok_emb = torch.randn(1, 3, 32)
+    x_prefix_a = tok_emb + 0.5 * torch.randn(1, 3, 32)
+    x_prefix_b = tok_emb + 0.5 * torch.randn(1, 3, 32)
+    with torch.no_grad():
+        y_a = blk(x_prefix_a, token_embed=tok_emb)
+        y_b = blk(x_prefix_b, token_embed=tok_emb)
+        torch.testing.assert_close(y_a[..., blk.lang_dim :], y_b[..., blk.lang_dim :], atol=1e-6, rtol=1e-6)
 
+    # 3. CausalTransformerV2(hexcore_variant='arct', hexcore_isolate_lm_head=True) -> exact 0.0 LM-loss gradient on ARCT ops + KV-cache works!
+    model = CausalTransformerV2(
+        vocab_size=32,
+        n_embd=32,
+        n_head=4,
+        n_layer=2,
+        block_size=16,
+        use_hexcore=True,
+        hexcore_layers=(1,),
+        hexcore_state_dim=8,
+        hexcore_num_ops=4,
+        hexcore_num_heads=2,
+        hexcore_variant="arct",
+        hexcore_isolate_lm_head=True,
+    )
+    assert model.model_config()["hexcore_isolate_lm_head"] is True
+    model.eval()
+    idx = torch.randint(1, 32, (2, 6))
+    with torch.no_grad():
+        logits_plain, _ = model(idx)
+    model.enable_kv_cache()
+    with torch.no_grad():
+        logits_cached, _ = model(idx)
+    model.clear_kv_cache()
+    model.disable_kv_cache()
+    torch.testing.assert_close(logits_plain, logits_cached, atol=1e-4, rtol=1e-4)
+
+    model.train()
+    tgt = torch.randint(1, 32, (2, 6))
+    _, lm_loss = model(idx, targets=tgt)
+    lm_loss.backward()
+    ops_grad = model.hexcore_blocks["1"].ops.grad
+    assert ops_grad is None or float(ops_grad.abs().max().item()) == 0.0

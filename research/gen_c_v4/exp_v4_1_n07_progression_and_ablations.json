@@ -1,0 +1,1900 @@
+{
+  "schema": "gen-c-v4-exp1-n07-progression-ablations-v2",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "progression_levels_1_to_3": {
+    "Level_1": {
+      "legacy_polarized": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 0.2475,
+        "mean_alphaRet": 0.0014,
+        "mean_alphaCompL10": 0.6432,
+        "mean_fracAlphaLt005": 0.2,
+        "mean_disStateFlipRate": 0.195,
+        "mean_invertFlipRate": 0.3212,
+        "mean_recoveredOpAcc": 0.35,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.33125,
+            "alphaRet": 0.0017309717047160338,
+            "alphaCompL10": 0.8892669647634266,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.29375,
+            "invertFlipRate": 0.29375,
+            "recoveredOpAcc": 0.6875
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.21875,
+            "alphaRet": 0.0007281831128155833,
+            "alphaCompL10": 0.03142098608148257,
+            "fracAlphaLt005": 1,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.63125,
+            "recoveredOpAcc": 0.3125
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.26875,
+            "alphaRet": 0.001391103454831059,
+            "alphaCompL10": 0.9456790316674647,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.6375,
+            "invertFlipRate": 0.6375,
+            "recoveredOpAcc": 0.125
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2,
+            "alphaRet": 0.0014088583736129939,
+            "alphaCompL10": 0.5875767612718757,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0,
+            "recoveredOpAcc": 0.3125
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.21875,
+            "alphaRet": 0.0018663514166478144,
+            "alphaCompL10": 0.7620437071113569,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.04375,
+            "invertFlipRate": 0.04375,
+            "recoveredOpAcc": 0.3125
+          }
+        ]
+      },
+      "n07_v3_raw": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 1,
+        "mean_alphaRet": 0.0026,
+        "mean_alphaCompL10": 0.9964,
+        "mean_fracAlphaLt005": 0,
+        "mean_disStateFlipRate": 0.77,
+        "mean_invertFlipRate": 0.77,
+        "mean_recoveredOpAcc": 1,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.002554814650628012,
+            "alphaCompL10": 0.9973172278030974,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.71875,
+            "invertFlipRate": 0.71875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.002224201101064878,
+            "alphaCompL10": 0.9935136501912348,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.78125,
+            "invertFlipRate": 0.78125,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.0022800685595784085,
+            "alphaCompL10": 0.9976855905768816,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.7625,
+            "invertFlipRate": 0.7625,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.0027706825602696853,
+            "alphaCompL10": 0.9967391708819919,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.8,
+            "invertFlipRate": 0.8,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.003049123254380435,
+            "alphaCompL10": 0.9968977114978683,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.7875,
+            "invertFlipRate": 0.7875,
+            "recoveredOpAcc": 1
+          }
+        ]
+      },
+      "n07_v4_logit_norm": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 1,
+        "mean_alphaRet": 0.0098,
+        "mean_alphaCompL10": 0.9847,
+        "mean_fracAlphaLt005": 0,
+        "mean_disStateFlipRate": 0.77,
+        "mean_invertFlipRate": 0.77,
+        "mean_recoveredOpAcc": 1,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.012471230070494374,
+            "alphaCompL10": 0.9857409565056606,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.71875,
+            "invertFlipRate": 0.71875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.01407333818377341,
+            "alphaCompL10": 0.986028607366839,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.78125,
+            "invertFlipRate": 0.78125,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.009573856550798846,
+            "alphaCompL10": 0.98561571094628,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.7625,
+            "invertFlipRate": 0.7625,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.004499905901386528,
+            "alphaCompL10": 0.9841713187539829,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.8,
+            "invertFlipRate": 0.8,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.008499355437522053,
+            "alphaCompL10": 0.9821186681787255,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.7875,
+            "invertFlipRate": 0.7875,
+            "recoveredOpAcc": 1
+          }
+        ]
+      }
+    },
+    "Level_2": {
+      "legacy_polarized": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 0.2225,
+        "mean_alphaRet": 0.0069,
+        "mean_alphaCompL10": 0.0817,
+        "mean_fracAlphaLt005": 0.685,
+        "mean_disStateFlipRate": 0.005,
+        "mean_invertFlipRate": 0.6575,
+        "mean_recoveredOpAcc": 0.725,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2625,
+            "alphaRet": 0.020148611430764154,
+            "alphaCompL10": 0.28207176166933257,
+            "fracAlphaLt005": 0.09375,
+            "disStateFlipRate": 0.025,
+            "invertFlipRate": 0.41875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2375,
+            "alphaRet": 0.003424488581873046,
+            "alphaCompL10": 0.015360399351533239,
+            "fracAlphaLt005": 0.96875,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.64375,
+            "recoveredOpAcc": 0.75
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.19375,
+            "alphaRet": 0.00241873683262856,
+            "alphaCompL10": 0.01884571017824366,
+            "fracAlphaLt005": 0.91875,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.75,
+            "recoveredOpAcc": 0.5
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2,
+            "alphaRet": 0.0023693787499327436,
+            "alphaCompL10": 0.010280686278177173,
+            "fracAlphaLt005": 0.9875,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.74375,
+            "recoveredOpAcc": 0.375
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.21875,
+            "alphaRet": 0.006336316019340349,
+            "alphaCompL10": 0.08186499331535795,
+            "fracAlphaLt005": 0.45625,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.73125,
+            "recoveredOpAcc": 1
+          }
+        ]
+      },
+      "n07_v3_raw": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 0.2237,
+        "mean_alphaRet": 0.0372,
+        "mean_alphaCompL10": 0.2384,
+        "mean_fracAlphaLt005": 0.065,
+        "mean_disStateFlipRate": 0.0063,
+        "mean_invertFlipRate": 0.46,
+        "mean_recoveredOpAcc": 1,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2625,
+            "alphaRet": 0.047727804869627674,
+            "alphaCompL10": 0.3745433208795318,
+            "fracAlphaLt005": 0.01875,
+            "disStateFlipRate": 0.025,
+            "invertFlipRate": 0.23125,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2375,
+            "alphaRet": 0.040510349538802205,
+            "alphaCompL10": 0.19038469046191933,
+            "fracAlphaLt005": 0.05,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.51875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.19375,
+            "alphaRet": 0.011520204255489632,
+            "alphaCompL10": 0.15588122493057247,
+            "fracAlphaLt005": 0.1875,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.61875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.20625,
+            "alphaRet": 0.038422979422239885,
+            "alphaCompL10": 0.24216765463914508,
+            "fracAlphaLt005": 0.04375,
+            "disStateFlipRate": 0.00625,
+            "invertFlipRate": 0.4875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.21875,
+            "alphaRet": 0.04796392039303173,
+            "alphaCompL10": 0.22879773894525263,
+            "fracAlphaLt005": 0.025,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.44375,
+            "recoveredOpAcc": 1
+          }
+        ]
+      },
+      "n07_v4_logit_norm": {
+        "mean_retAcc": 0.9938,
+        "mean_compL10Acc": 0.64,
+        "mean_alphaRet": 0.1064,
+        "mean_alphaCompL10": 0.5393,
+        "mean_fracAlphaLt005": 0.0025,
+        "mean_disStateFlipRate": 0.4225,
+        "mean_invertFlipRate": 0.6963,
+        "mean_recoveredOpAcc": 1,
+        "per_seed": [
+          {
+            "retAcc": 0.99375,
+            "compL10Acc": 0.68125,
+            "alphaRet": 0.1006104093811199,
+            "alphaCompL10": 0.5762095089953556,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.44375,
+            "invertFlipRate": 0.6875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 0.9875,
+            "compL10Acc": 0.625,
+            "alphaRet": 0.09824840277911497,
+            "alphaCompL10": 0.5004100710051798,
+            "fracAlphaLt005": 0.00625,
+            "disStateFlipRate": 0.3875,
+            "invertFlipRate": 0.64375,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 0.99375,
+            "compL10Acc": 0.7375,
+            "alphaRet": 0.13483215894963296,
+            "alphaCompL10": 0.5980666655760707,
+            "fracAlphaLt005": 0.00625,
+            "disStateFlipRate": 0.54375,
+            "invertFlipRate": 0.74375,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 0.99375,
+            "compL10Acc": 0.58125,
+            "alphaRet": 0.11513542508022108,
+            "alphaCompL10": 0.5014787489256218,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.38125,
+            "invertFlipRate": 0.71875,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.575,
+            "alphaRet": 0.08294584075718697,
+            "alphaCompL10": 0.5201668734651521,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.35625,
+            "invertFlipRate": 0.6875,
+            "recoveredOpAcc": 1
+          }
+        ]
+      }
+    },
+    "Level_3": {
+      "legacy_polarized": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 0.2775,
+        "mean_alphaRet": 0,
+        "mean_alphaCompL10": 0,
+        "mean_fracAlphaLt005": 1,
+        "mean_disStateFlipRate": 0,
+        "mean_invertFlipRate": 0.77,
+        "mean_recoveredOpAcc": 0.1625,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2625,
+            "alphaRet": 0.000049300646392815615,
+            "alphaCompL10": 0.00005494666282348925,
+            "fracAlphaLt005": 1,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.76875,
+            "recoveredOpAcc": 0.125
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.25,
+            "alphaRet": 0.00003973985098514458,
+            "alphaCompL10": 0.000037665788102375514,
+            "fracAlphaLt005": 1,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.76875,
+            "recoveredOpAcc": 0.1875
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.3,
+            "alphaRet": 0.000044983346838211905,
+            "alphaCompL10": 0.00003596165179661459,
+            "fracAlphaLt005": 1,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.7875,
+            "recoveredOpAcc": 0.1875
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.26875,
+            "alphaRet": 0.00003277392868755387,
+            "alphaCompL10": 0.00002789693252014987,
+            "fracAlphaLt005": 1,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.775,
+            "recoveredOpAcc": 0.1875
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.30625,
+            "alphaRet": 0.00004428723134592922,
+            "alphaCompL10": 0.00004233837303994594,
+            "fracAlphaLt005": 1,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.75,
+            "recoveredOpAcc": 0.125
+          }
+        ]
+      },
+      "n07_v3_raw": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 0.2863,
+        "mean_alphaRet": 0.0068,
+        "mean_alphaCompL10": 0.5039,
+        "mean_fracAlphaLt005": 0,
+        "mean_disStateFlipRate": 0.0087,
+        "mean_invertFlipRate": 0.0613,
+        "mean_recoveredOpAcc": 1,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.2625,
+            "alphaRet": 0.0011716290728142596,
+            "alphaCompL10": 0.3434621307979301,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.15625,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.25,
+            "alphaRet": 0.013138412712050223,
+            "alphaCompL10": 0.25798689257727503,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0.10625,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.3,
+            "alphaRet": 0.0049748050452565465,
+            "alphaCompL10": 0.6126424699942007,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.3125,
+            "alphaRet": 0.001974519667399375,
+            "alphaCompL10": 0.718913204834075,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.04375,
+            "invertFlipRate": 0.04375,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 0.30625,
+            "alphaRet": 0.012508177796428346,
+            "alphaCompL10": 0.5864274996503026,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0,
+            "invertFlipRate": 0,
+            "recoveredOpAcc": 1
+          }
+        ]
+      },
+      "n07_v4_logit_norm": {
+        "mean_retAcc": 1,
+        "mean_compL10Acc": 1,
+        "mean_alphaRet": 0.0057,
+        "mean_alphaCompL10": 0.9475,
+        "mean_fracAlphaLt005": 0,
+        "mean_disStateFlipRate": 0.7225,
+        "mean_invertFlipRate": 0.7225,
+        "mean_recoveredOpAcc": 1,
+        "per_seed": [
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.00958646216320556,
+            "alphaCompL10": 0.9536125462379401,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.7375,
+            "invertFlipRate": 0.7375,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.008091036236043962,
+            "alphaCompL10": 0.9393644915759642,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.75,
+            "invertFlipRate": 0.75,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.0009005872779022945,
+            "alphaCompL10": 0.897082483479098,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.7,
+            "invertFlipRate": 0.7,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.004393979931994026,
+            "alphaCompL10": 0.9762003274991627,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.73125,
+            "invertFlipRate": 0.73125,
+            "recoveredOpAcc": 1
+          },
+          {
+            "retAcc": 1,
+            "compL10Acc": 1,
+            "alphaRet": 0.005509507514328434,
+            "alphaCompL10": 0.9713066819136722,
+            "fracAlphaLt005": 0,
+            "disStateFlipRate": 0.69375,
+            "invertFlipRate": 0.69375,
+            "recoveredOpAcc": 1
+          }
+        ]
+      }
+    }
+  },
+  "progression_level_4_mixed_cognitive": {
+    "legacy_polarized": {
+      "RetrievalOnly": 1,
+      "CompOnly_L5": 1,
+      "RetThenComp_L5": 1,
+      "CompThenRet_L5": 1,
+      "Alternating_C5_R_C5": 1
+    },
+    "n07_v3_raw": {
+      "RetrievalOnly": 1,
+      "CompOnly_L5": 1,
+      "RetThenComp_L5": 1,
+      "CompThenRet_L5": 1,
+      "Alternating_C5_R_C5": 1
+    },
+    "n07_v4_logit_norm": {
+      "RetrievalOnly": 1,
+      "CompOnly_L5": 0.92,
+      "RetThenComp_L5": 0.914,
+      "CompThenRet_L5": 0.878,
+      "Alternating_C5_R_C5": 0.872
+    },
+    "per_seed": [
+      {
+        "legacy_polarized": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v3_raw": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v4_logit_norm": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 0.6,
+          "RetThenComp_L5": 0.57,
+          "CompThenRet_L5": 0.39,
+          "Alternating_C5_R_C5": 0.36
+        }
+      },
+      {
+        "legacy_polarized": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v3_raw": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v4_logit_norm": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        }
+      },
+      {
+        "legacy_polarized": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v3_raw": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v4_logit_norm": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        }
+      },
+      {
+        "legacy_polarized": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v3_raw": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v4_logit_norm": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        }
+      },
+      {
+        "legacy_polarized": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v3_raw": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        },
+        "n07_v4_logit_norm": {
+          "RetrievalOnly": 1,
+          "CompOnly_L5": 1,
+          "RetThenComp_L5": 1,
+          "CompThenRet_L5": 1,
+          "Alternating_C5_R_C5": 1
+        }
+      }
+    ]
+  },
+  "component_ablations_and_warmup": {
+    "legacy_polarized": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 0.2475,
+      "mean_alphaRet": 0.0014,
+      "mean_alphaCompL10": 0.6432,
+      "mean_fracAlphaLt005": 0.2,
+      "mean_disStateFlipRate": 0.195,
+      "mean_invertFlipRate": 0.3212,
+      "mean_recoveredOpAcc": 0.35,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.33125,
+          "alphaRet": 0.0017309717047160338,
+          "alphaCompL10": 0.8892669647634266,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.29375,
+          "invertFlipRate": 0.29375,
+          "recoveredOpAcc": 0.6875
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.21875,
+          "alphaRet": 0.0007281831128155833,
+          "alphaCompL10": 0.03142098608148257,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.63125,
+          "recoveredOpAcc": 0.3125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.26875,
+          "alphaRet": 0.001391103454831059,
+          "alphaCompL10": 0.9456790316674647,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.6375,
+          "invertFlipRate": 0.6375,
+          "recoveredOpAcc": 0.125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.2,
+          "alphaRet": 0.0014088583736129939,
+          "alphaCompL10": 0.5875767612718757,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0,
+          "recoveredOpAcc": 0.3125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.21875,
+          "alphaRet": 0.0018663514166478144,
+          "alphaCompL10": 0.7620437071113569,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.04375,
+          "invertFlipRate": 0.04375,
+          "recoveredOpAcc": 0.3125
+        }
+      ]
+    },
+    "stop_grad_only": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 0.2475,
+      "mean_alphaRet": 0.0014,
+      "mean_alphaCompL10": 0.6432,
+      "mean_fracAlphaLt005": 0.2,
+      "mean_disStateFlipRate": 0.195,
+      "mean_invertFlipRate": 0.3212,
+      "mean_recoveredOpAcc": 0.35,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.33125,
+          "alphaRet": 0.0017309717047160338,
+          "alphaCompL10": 0.8892669647634266,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.29375,
+          "invertFlipRate": 0.29375,
+          "recoveredOpAcc": 0.6875
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.21875,
+          "alphaRet": 0.0007281831128155833,
+          "alphaCompL10": 0.03142098608148257,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.63125,
+          "recoveredOpAcc": 0.3125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.26875,
+          "alphaRet": 0.001391103454831059,
+          "alphaCompL10": 0.9456790316674647,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.6375,
+          "invertFlipRate": 0.6375,
+          "recoveredOpAcc": 0.125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.2,
+          "alphaRet": 0.0014088583736129939,
+          "alphaCompL10": 0.5875767612718757,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0,
+          "recoveredOpAcc": 0.3125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.21875,
+          "alphaRet": 0.0018663514166478144,
+          "alphaCompL10": 0.7620437071113569,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.04375,
+          "invertFlipRate": 0.04375,
+          "recoveredOpAcc": 0.3125
+        }
+      ]
+    },
+    "comp_gated_polar_only": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 0.9988,
+      "mean_alphaRet": 0.0027,
+      "mean_alphaCompL10": 0.995,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.7688,
+      "mean_invertFlipRate": 0.7688,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0026019844405887737,
+          "alphaCompL10": 0.9969822301325358,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.002273819712268791,
+          "alphaCompL10": 0.9899371700093134,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.99375,
+          "alphaRet": 0.002315026620671138,
+          "alphaCompL10": 0.9968860220977355,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.75625,
+          "invertFlipRate": 0.75625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0030317302205922244,
+          "alphaCompL10": 0.996418846377946,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0033712939156171303,
+          "alphaCompL10": 0.9946243121046313,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "conf_err_residual_only_nopolar": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0026,
+      "mean_alphaCompL10": 0.9964,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.002554814650628012,
+          "alphaCompL10": 0.9973172278030974,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.002224201101064878,
+          "alphaCompL10": 0.9935136501912348,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0022800685595784085,
+          "alphaCompL10": 0.9976855905768816,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0027706825602696853,
+          "alphaCompL10": 0.9967391708819919,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0030618983177149732,
+          "alphaCompL10": 0.9968975708815547,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "conf_err_plus_immediate_polar": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0019,
+      "mean_alphaCompL10": 0.9951,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.001911350953637815,
+          "alphaCompL10": 0.9974412660722292,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0017052554698480976,
+          "alphaCompL10": 0.9898765313681022,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.001583507476741318,
+          "alphaCompL10": 0.9971243528628129,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0019141169440451745,
+          "alphaCompL10": 0.9965157601466224,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0023140785289985787,
+          "alphaCompL10": 0.9944779895792635,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "n07_asymmetric_aux": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0027,
+      "mean_alphaCompL10": 0.9966,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.002648529109335316,
+          "alphaCompL10": 0.9974330230619441,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0022985957888204686,
+          "alphaCompL10": 0.9938221191833746,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.002386246382497444,
+          "alphaCompL10": 0.9977915151605602,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0028680347654458814,
+          "alphaCompL10": 0.9968823147460938,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0031515298465478294,
+          "alphaCompL10": 0.9970433847194322,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "n07_v4_logit_norm_warmup_0": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0099,
+      "mean_alphaCompL10": 0.9848,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.012586753210504353,
+          "alphaCompL10": 0.9858211063661907,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.014097196171864102,
+          "alphaCompL10": 0.9859323553046122,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.009654987418016679,
+          "alphaCompL10": 0.9857467977871186,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.004549118135988492,
+          "alphaCompL10": 0.9844234463435079,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008632449377559798,
+          "alphaCompL10": 0.9822788861744807,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "n07_v4_logit_norm_warmup_300": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0098,
+      "mean_alphaCompL10": 0.9847,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.012471230070494374,
+          "alphaCompL10": 0.9857409565056606,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.01407333818377341,
+          "alphaCompL10": 0.986028607366839,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.009573856550798846,
+          "alphaCompL10": 0.98561571094628,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.004499905901386528,
+          "alphaCompL10": 0.9841713187539829,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008499355437522053,
+          "alphaCompL10": 0.9821186681787255,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "n07_v4_logit_norm_warmup_600": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0098,
+      "mean_alphaCompL10": 0.9847,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.012471230070494374,
+          "alphaCompL10": 0.9857409565056606,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.01407333818377341,
+          "alphaCompL10": 0.986028607366839,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.009573856550798846,
+          "alphaCompL10": 0.98561571094628,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.004499905901386528,
+          "alphaCompL10": 0.9841713187539829,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008499355437522053,
+          "alphaCompL10": 0.9821186681787255,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    }
+  },
+  "shortcut_fraction_sweep_ce35": {
+    "rho_0pct_passive": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 0.23,
+      "mean_alphaRet": 0.0044,
+      "mean_alphaCompL10": 0.0019,
+      "mean_fracAlphaLt005": 1,
+      "mean_disStateFlipRate": 0,
+      "mean_invertFlipRate": 0.7625,
+      "mean_recoveredOpAcc": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.28125,
+          "alphaRet": 0.005563794060296915,
+          "alphaCompL10": 0.0017842132991327513,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.775,
+          "recoveredOpAcc": 0
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.21875,
+          "alphaRet": 0.00598276322901093,
+          "alphaCompL10": 0.000996962065189271,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.81875,
+          "recoveredOpAcc": 0
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.2375,
+          "alphaRet": 0.0031144117438894206,
+          "alphaCompL10": 0.002486366399229928,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.7375,
+          "recoveredOpAcc": 0
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.2,
+          "alphaRet": 0.003469092257706295,
+          "alphaCompL10": 0.0016368883814880044,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.725,
+          "recoveredOpAcc": 0
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.2125,
+          "alphaRet": 0.0037379485177970765,
+          "alphaCompL10": 0.002471768970312499,
+          "fracAlphaLt005": 1,
+          "disStateFlipRate": 0,
+          "invertFlipRate": 0.75625,
+          "recoveredOpAcc": 0
+        }
+      ]
+    },
+    "rho_1pct_passive": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 0.565,
+      "mean_alphaRet": 0.0099,
+      "mean_alphaCompL10": 0.9118,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.6825,
+      "mean_invertFlipRate": 0.6825,
+      "mean_recoveredOpAcc": 0.65,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.013395698637639137,
+          "alphaCompL10": 0.9710271000341321,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.015676535253325984,
+          "alphaCompL10": 0.9760162358398932,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.28125,
+          "alphaRet": 0.005768168163534649,
+          "alphaCompL10": 0.8583492914157667,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.59375,
+          "invertFlipRate": 0.59375,
+          "recoveredOpAcc": 0.25
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.23125,
+          "alphaRet": 0.006290271854363235,
+          "alphaCompL10": 0.8181213007279915,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.58125,
+          "invertFlipRate": 0.58125,
+          "recoveredOpAcc": 0.125
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.3125,
+          "alphaRet": 0.008419999329307547,
+          "alphaCompL10": 0.9356819101558237,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7375,
+          "invertFlipRate": 0.7375,
+          "recoveredOpAcc": 0.875
+        }
+      ]
+    },
+    "rho_2pct_passive": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0111,
+      "mean_alphaCompL10": 0.983,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.012173417050712619,
+          "alphaCompL10": 0.9815368184311779,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.014490241884159299,
+          "alphaCompL10": 0.9765769299131366,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.00944121415286549,
+          "alphaCompL10": 0.9876429629733827,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.010469187384881517,
+          "alphaCompL10": 0.988249651657344,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008792682062825925,
+          "alphaCompL10": 0.9811889403294176,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "rho_4pct_passive": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0098,
+      "mean_alphaCompL10": 0.9847,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.012471230070494374,
+          "alphaCompL10": 0.9857409565056606,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.01407333818377341,
+          "alphaCompL10": 0.986028607366839,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.009573856550798846,
+          "alphaCompL10": 0.98561571094628,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.004499905901386528,
+          "alphaCompL10": 0.9841713187539829,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008499355437522053,
+          "alphaCompL10": 0.9821186681787255,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "rho_10pct_passive": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0068,
+      "mean_alphaCompL10": 0.9933,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.009170508803209467,
+          "alphaCompL10": 0.9903525810045242,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0105679366682116,
+          "alphaCompL10": 0.9939775395339545,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.006246094839196699,
+          "alphaCompL10": 0.99325884117795,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0037746331631985817,
+          "alphaCompL10": 0.993948436189499,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.004024793501403987,
+          "alphaCompL10": 0.9947863947028741,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "rho_25pct_passive": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 1,
+      "mean_alphaRet": 0.0062,
+      "mean_alphaCompL10": 0.9968,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.77,
+      "mean_invertFlipRate": 0.77,
+      "mean_recoveredOpAcc": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008499896734294186,
+          "alphaCompL10": 0.9970703830143661,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.00891384732655089,
+          "alphaCompL10": 0.996523685038494,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.004005357176791399,
+          "alphaCompL10": 0.9960414289731174,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7625,
+          "invertFlipRate": 0.7625,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.003792906363214908,
+          "alphaCompL10": 0.9973356073158464,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.00576835255318578,
+          "alphaCompL10": 0.9969429448940474,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    },
+    "rho_0pct_active_query_escape": {
+      "mean_retAcc": 1,
+      "mean_compL10Acc": 0.8525,
+      "mean_alphaRet": 0.0073,
+      "mean_alphaCompL10": 0.9952,
+      "mean_fracAlphaLt005": 0,
+      "mean_disStateFlipRate": 0.7688,
+      "mean_invertFlipRate": 0.7688,
+      "mean_recoveredOpAcc": 0.8375,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.008084180185458995,
+          "alphaCompL10": 0.9957801396036506,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.71875,
+          "invertFlipRate": 0.71875,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.009680431536381871,
+          "alphaCompL10": 0.9965530597324064,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.78125,
+          "invertFlipRate": 0.78125,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 0.2625,
+          "alphaRet": 0.006093677680029692,
+          "alphaCompL10": 0.9893433983730404,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.75625,
+          "invertFlipRate": 0.75625,
+          "recoveredOpAcc": 0.1875
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.006424310795569243,
+          "alphaCompL10": 0.9977155088198606,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.8,
+          "invertFlipRate": 0.8,
+          "recoveredOpAcc": 1
+        },
+        {
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0062911387024922275,
+          "alphaCompL10": 0.9967505701764686,
+          "fracAlphaLt005": 0,
+          "disStateFlipRate": 0.7875,
+          "invertFlipRate": 0.7875,
+          "recoveredOpAcc": 1
+        }
+      ]
+    }
+  },
+  "parity_fixture_n07_v3_raw": {
+    "normalize_logits": false,
+    "logit_norm_scale": 4,
+    "logit_norm_floor": 0.5,
+    "z_lang": [
+      [
+        2.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      [
+        0.1,
+        0,
+        -0.1,
+        0
+      ],
+      [
+        -0.5,
+        -0.5,
+        3,
+        -0.5
+      ],
+      [
+        -1,
+        2.2,
+        -0.5,
+        -0.2
+      ]
+    ],
+    "z_state": [
+      [
+        -0.4,
+        2,
+        -0.3,
+        -0.3
+      ],
+      [
+        -0.2,
+        0.1,
+        1.8,
+        -0.1
+      ],
+      [
+        0.2,
+        -0.1,
+        0.3,
+        -0.2
+      ],
+      [
+        -0.3,
+        -0.3,
+        -0.2,
+        2.4
+      ]
+    ],
+    "alpha": [
+      0.02,
+      0.25,
+      0.05,
+      0.1
+    ],
+    "targets": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "expected": {
+      "router_ce": 1.604180041642421,
+      "path_mix_ce": 1.604180041642421,
+      "aux_state_loss": 0.07546442785624652,
+      "aux_lang_loss": 0.01630902250922949,
+      "total_loss": 3.300133533650318,
+      "aux_state_w": [
+        0.5797460113381782,
+        0.001046028326955056,
+        0.05742729097484547,
+        0.45800307446965305
+      ],
+      "aux_lang_w": [
+        0.0019683545749951976,
+        0.023729216178554755,
+        0.0005157850937878673,
+        0.009175637472474945
+      ],
+      "d_total_d_alpha": [
+        -1.2148331443273106,
+        -0.3376463250289577,
+        0.07599783786544073,
+        -1.0437192507120074
+      ]
+    }
+  },
+  "parity_fixture_n07_v4_logit_norm": {
+    "normalize_logits": true,
+    "logit_norm_scale": 4,
+    "logit_norm_floor": 0.5,
+    "z_lang": [
+      [
+        2.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      [
+        0.1,
+        0,
+        -0.1,
+        0
+      ],
+      [
+        -0.5,
+        -0.5,
+        3,
+        -0.5
+      ],
+      [
+        -1,
+        2.2,
+        -0.5,
+        -0.2
+      ]
+    ],
+    "z_state": [
+      [
+        -0.4,
+        2,
+        -0.3,
+        -0.3
+      ],
+      [
+        -0.2,
+        0.1,
+        1.8,
+        -0.1
+      ],
+      [
+        0.2,
+        -0.1,
+        0.3,
+        -0.2
+      ],
+      [
+        -0.3,
+        -0.3,
+        -0.2,
+        2.4
+      ]
+    ],
+    "alpha": [
+      0.02,
+      0.25,
+      0.05,
+      0.1
+    ],
+    "targets": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "expected": {
+      "router_ce": 3.6498456846231297,
+      "path_mix_ce": 3.6498456846231297,
+      "aux_state_loss": 0.11163743342838686,
+      "aux_lang_loss": 0.0003385811473263669,
+      "total_loss": 7.411667383821972,
+      "aux_state_w": [
+        0.9761477542331967,
+        0.07100194642944237,
+        0.00043990876045561984,
+        0.8932488092381325
+      ],
+      "aux_lang_w": [
+        0.000015419976292876833,
+        0.0003478482025091988,
+        0.007207331545772296,
+        0.00006315543173372123
+      ],
+      "d_total_d_alpha": [
+        -4.280771961494894,
+        -1.099979608346634,
+        0.0010187786367550854,
+        -3.93435563640133
+      ]
+    }
+  }
+}

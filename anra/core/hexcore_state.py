@@ -384,7 +384,7 @@ class StinespringCPTPStateBlock(nn.Module):
 
             psi_t = psi[:, t]  # [B, H, dh]
             rho_in = torch.einsum("bhi,bhj->bhij", psi_t, psi_t)
-            eta = inject[:, t, 0]  # [B, 1, 1, 1] -> broadcast over [B, H, dh, dh]
+            eta = inject[:, t]  # [B, 1, 1, 1] -> broadcast over [B, H, dh, dh]
             rho = (1.0 - eta) * rho_trans + eta * rho_in
 
             # Diagonal probability readout projected back to residual space
@@ -777,6 +777,21 @@ class DualFiberStateBlock(nn.Module):
         proj = torch.clamp(X - theta, min=0.0)
         return torch.where(needs_proj, proj, X).to(M.dtype)
 
+    @staticmethod
+    def _project_col_simplex(M: torch.Tensor) -> torch.Tensor:
+        """Exact Euclidean projection of every column onto probability simplex Delta_1 = {c >= 0 : 1^T c = 1}."""
+        X = M.float()
+        u, _ = torch.sort(X, dim=-2, descending=True)
+        cssv = torch.cumsum(u, dim=-2) - 1.0
+        d = X.size(-2)
+        ind = torch.arange(1, d + 1, device=X.device, dtype=X.dtype).view(
+            *([1] * (X.ndim - 2)), d, 1
+        )
+        cond = u - cssv / ind > 0
+        rho = cond.sum(dim=-2, keepdim=True).clamp_min(1) - 1
+        theta = torch.gather(cssv, -2, rho) / (rho.to(X.dtype) + 1.0)
+        return torch.clamp(X - theta, min=0.0).to(M.dtype)
+
     def _project_simplex_fiber(self, M: torch.Tensor) -> torch.Tensor:
         if self.simplex_nonnegative:
             return self._project_col_delta_plus(M)
@@ -1032,7 +1047,7 @@ def classify_metacognitive_action(
 
 
 class ARCTStateBlock(nn.Module):
-    """Cycle 7 Theorem 21 LM-Safe Orthogonal Stream Separation AR-CT Block.
+    """Cycle 7 Theorem 21 + Theorem 27 LM-Safe Orthogonal Stream Separation AR-CT Block.
 
     Partitions the residual stream R^{n_embd} into two orthogonal subspaces:
       - S_lang (first `n_embd - state_dim` channels): untouched identity pass-through
@@ -1042,9 +1057,13 @@ class ARCTStateBlock(nn.Module):
         Transport (no additive `x_state` skip shortcut -> eliminates Theorem 15
         rho^{2(L-1)} gradient starvation, restoring grad_state_share = 1.0).
 
-    Reads operator routing and persistence-biased reset gate strictly from S_lang,
-    transports state over a Delta_+ nonnegative simplex operator bank + identity skip slot,
-    and writes the transported state cleanly into S_state.
+    Theorem 27 & CE-27 Upgrades (preserved alongside C4-01 causal switches & KV-cache aliases):
+      - `mass_preserving=True` projects `ops` onto exact probability simplex Delta_1
+        (sum_col == 1.0) instead of sub-stochastic Delta_+ so deep rollouts retain unit mass.
+      - `allow_skip_slot=False` removes the competing router skip slot that triggers CE-27
+        Skip-Reset Router Hijacking; distractors learn identity naturally inside `ops`.
+      - Optional `token_embed` in `forward()` anchors router/reset/init on length-invariant
+        token embeddings rather than position-dependent causal attention outputs (Corollary 27A).
     """
 
     def __init__(
@@ -1053,9 +1072,14 @@ class ARCTStateBlock(nn.Module):
         num_heads: int = 4,
         head_dim: int = 8,
         num_ops: int = 8,
-        reset_bias_init: float = -2.2,
+        reset_bias_init: float = -0.8,
         skip_route_bias: float = 0.6,
         logit_bound: float = 2.5,
+        *,
+        mass_preserving: bool = True,
+        allow_skip_slot: bool = False,
+        route_tau: float = 1.0,
+        reset_tau: float = 0.5,
     ) -> None:
         super().__init__()
         self.n_embd = int(n_embd)
@@ -1069,18 +1093,22 @@ class ARCTStateBlock(nn.Module):
         self.lang_dim = self.n_embd - self.state_dim
         self.num_ops = max(1, int(num_ops))
         self.logit_bound = float(logit_bound)
+        self.mass_preserving = bool(mass_preserving)
+        self.allow_skip_slot = bool(allow_skip_slot)
+        self.route_tau = max(1e-4, float(route_tau))
+        self.reset_tau = max(1e-4, float(reset_tau))
 
-        # Operator bank on nonnegative simplex cone Delta_+ (Theorem 16)
+        # Operator bank on mass-preserving simplex Delta_1 (Theorem 27) or Delta_+ (Theorem 16)
         eye = torch.eye(self.head_dim).view(1, 1, self.head_dim, self.head_dim)
-        init_ops = 0.65 * eye + 0.08 * torch.rand(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
-        self.ops = nn.Parameter(DualFiberStateBlock._project_col_delta_plus(init_ops))
+        init_ops = 0.70 * eye + 0.08 * torch.rand(self.num_ops, self.num_heads, self.head_dim, self.head_dim)
+        self.ops = nn.Parameter(self._project_ops(init_ops))
 
-        # Routing (num_ops + 1 skip/identity slot), persistence-biased reset gate, and state writer
-        # All read STRICTLY from S_lang (causal attention output on the language stream)
-        self.router = nn.Linear(self.lang_dim, self.num_ops + 1, bias=True)
+        router_dim = self.num_ops + 1 if self.allow_skip_slot else self.num_ops
+        self.router = nn.Linear(self.lang_dim, router_dim, bias=True)
         nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
         nn.init.zeros_(self.router.bias)
-        self.router.bias.data[-1] = float(skip_route_bias)
+        if self.allow_skip_slot:
+            self.router.bias.data[-1] = float(skip_route_bias)
 
         self.reset_gate = nn.Linear(self.lang_dim, 1, bias=True)
         nn.init.normal_(self.reset_gate.weight, mean=0.0, std=0.02)
@@ -1094,6 +1122,11 @@ class ARCTStateBlock(nn.Module):
         self._state_cache: torch.Tensor | None = None
         self.disable_state_transport: bool = False
 
+    def _project_ops(self, M: torch.Tensor) -> torch.Tensor:
+        if self.mass_preserving:
+            return DualFiberStateBlock._project_col_simplex(M)
+        return DualFiberStateBlock._project_col_delta_plus(M)
+
     def enable_cache(self) -> None:
         self._cache_enabled = True
         self._state_cache = None
@@ -1105,11 +1138,26 @@ class ARCTStateBlock(nn.Module):
     def reset_cache(self) -> None:
         self._state_cache = None
 
+    def enable_state_cache(self) -> None:
+        self.enable_cache()
+
+    def disable_state_cache(self) -> None:
+        self.disable_cache()
+
+    def clear_state_cache(self) -> None:
+        self.reset_cache()
+
     @torch.no_grad()
     def retract_ops_(self) -> None:
-        self.ops.data.copy_(DualFiberStateBlock._project_col_delta_plus(self.ops.data))
+        self.ops.data.copy_(self._project_ops(self.ops.data))
 
-    def forward(self, x: torch.Tensor, *, disable_state_transport: bool | None = None) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        *,
+        token_embed: torch.Tensor | None = None,
+        disable_state_transport: bool | None = None,
+    ) -> torch.Tensor:
         """Orthogonal-stream AR-CT forward: x_lang untouched, x_state non-bypassed (with C4-01 kill-switch)."""
         bsz, seq_len, _ = x.shape
         H, dh = self.num_heads, self.head_dim
@@ -1122,6 +1170,8 @@ class ARCTStateBlock(nn.Module):
                 dim=-1,
             )
 
+        r_in = x_lang if token_embed is None else token_embed[..., : self.lang_dim]
+
         if (
             self._cache_enabled
             and self._state_cache is not None
@@ -1132,12 +1182,12 @@ class ARCTStateBlock(nn.Module):
         else:
             h = torch.full((bsz, H, dh), 1.0 / dh, device=device, dtype=dtype)
 
-        raw_r = self.router(x_lang)
+        raw_r = self.router(r_in)
         if self.logit_bound > 0:
             raw_r = self.logit_bound * torch.tanh(raw_r / self.logit_bound)
-        r_probs = F.softmax(raw_r, dim=-1)  # [B, T, K + 1]
-        g_reset = torch.sigmoid(self.reset_gate(x_lang)).view(bsz, seq_len, 1, 1)
-        u_init = F.softmax(self.state_init(x_lang).view(bsz, seq_len, H, dh), dim=-1)
+        r_probs = F.softmax(raw_r / self.route_tau, dim=-1)
+        g_reset = torch.sigmoid(self.reset_gate(r_in) / self.reset_tau).view(bsz, seq_len, 1, 1)
+        u_init = F.softmax(self.state_init(r_in).view(bsz, seq_len, H, dh) / self.route_tau, dim=-1)
 
         ops_bank = self.ops  # [K, H, dh, dh]
         out_states: list[torch.Tensor] = []
@@ -1145,10 +1195,13 @@ class ARCTStateBlock(nn.Module):
             gt = g_reset[:, t]
             h_in = (1.0 - gt) * h + gt * u_init[:, t]
             w_ops = r_probs[:, t, : self.num_ops]  # [B, K]
-            w_skip = r_probs[:, t, self.num_ops :].view(bsz, 1, 1)  # [B, 1, 1]
             m_t = torch.einsum("bk,khij->bhij", w_ops, ops_bank)
             h_trans = torch.einsum("bhij,bhj->bhi", m_t, h_in)
-            h = h_trans + w_skip * h_in
+            if self.allow_skip_slot:
+                w_skip = r_probs[:, t, self.num_ops :].view(bsz, 1, 1)
+                h = h_trans + w_skip * h_in
+            else:
+                h = h_trans
             out_states.append(h.reshape(bsz, self.state_dim))
 
         if self._cache_enabled:
@@ -1159,22 +1212,35 @@ class ARCTStateBlock(nn.Module):
         # EXACT identity pass-through on S_lang!
         return torch.cat([x_lang, y_state], dim=-1)
 
-    def aux_loss(self) -> torch.Tensor:
-        """Delta_+ column-sum contraction & nonnegativity penalty."""
+    def aux_loss(self, *, inertia_weight: float = 0.0) -> torch.Tensor:
+        """Simplex (Delta_1 or Delta_+) column conservation, nonnegativity, and optional inertia."""
         col_sum = self.ops.sum(dim=-2)
-        loss_cap = (torch.clamp(col_sum - 1.0, min=0.0) ** 2).mean()
+        if self.mass_preserving:
+            loss_cap = ((col_sum - 1.0) ** 2).mean()
+        else:
+            loss_cap = (torch.clamp(col_sum - 1.0, min=0.0) ** 2).mean()
         loss_neg = (torch.clamp(-self.ops, min=0.0) ** 2).mean()
-        return loss_cap + loss_neg
+        loss = loss_cap + loss_neg
+        if inertia_weight > 0.0:
+            eye = torch.eye(self.head_dim, device=self.ops.device, dtype=self.ops.dtype).view(
+                1, 1, self.head_dim, self.head_dim
+            )
+            loss = loss + float(inertia_weight) * ((self.ops - eye) ** 2).mean()
+        return loss
 
     @torch.no_grad()
     def canonicalize_pgc(self) -> dict[str, Any]:
         self.retract_ops_()
+        col_sums = self.ops.abs().sum(dim=-2)
         return {
             "variant": "arct",
+            "mass_preserving": self.mass_preserving,
+            "allow_skip_slot": self.allow_skip_slot,
             "lang_dim": self.lang_dim,
             "state_dim": self.state_dim,
             "num_ops": self.num_ops,
-            "max_col_l1_norm": round(float(self.ops.abs().sum(dim=-2).max().item()), 6),
+            "max_col_l1_norm": round(float(col_sums.max().item()), 6),
+            "min_col_l1_norm": round(float(col_sums.min().item()), 6),
             "min_entry": round(float(self.ops.min().item()), 6),
         }
 
@@ -1323,18 +1389,19 @@ class MemorylessDSRLayer(nn.Module):
         self,
         x_batch: torch.Tensor,
         *,
-        energy_ratio: float = 0.08,
-        abs_floor: float = 0.02,
+        energy_ratio: float = 0.005,
+        abs_floor: float = 0.005,
         max_in_dims: int = 4,
         max_hidden_dims: int = 4,
     ) -> dict[str, int]:
-        """Consolidate compact O(d^2) geometric subspace sketches Q1, Q2 and discard all raw data."""
+        """Consolidate compact O(d^2) geometric subspace sketches Q1, Q2 on normalized readout directions."""
         h_batch = self.hidden_activations(x_batch)
+        h_dir = h_batch / h_batch.norm(dim=-1, keepdim=True).clamp_min(1e-8)
         self.q1 = self._append_principal_basis(
             self.q1, x_batch, energy_ratio=energy_ratio, abs_floor=abs_floor, max_added=max_in_dims
         )
         self.q2 = self._append_principal_basis(
-            self.q2, h_batch, energy_ratio=energy_ratio, abs_floor=abs_floor * 0.75, max_added=max_hidden_dims
+            self.q2, h_dir, energy_ratio=energy_ratio, abs_floor=abs_floor * 0.75, max_added=max_hidden_dims
         )
         return {"rank_q1": int(self.q1.size(0)), "rank_q2": int(self.q2.size(0)), "hidden_features": self.hidden_features}
 
@@ -1391,22 +1458,13 @@ class MemorylessDSRLayer(nn.Module):
 
 
 class DecoupledCompetenceRouter(nn.Module):
-    """Gen C-V3 N07 / Theorem 28 Decoupled Competence-Gated Non-Diluted Cognitive Router (Donor D13).
+    """Gen C-V3/V4 N07 / Theorem 28 & 32 Decoupled Competence-Gated Non-Diluted Cognitive Router (Donor D13).
 
     Eliminates DEF-11 / CE-31 Competitive Router Pathway Collapse (NB3's alpha -> 0.002 trap)
-    with ZERO task labels and ZERO route labels at train or inference by combining:
-      1. Logit-level non-diluted mixing: z_mix = (1 - alpha) * z_lang + alpha * z_state.
-      2. Stop-gradient router objective: trains gate alpha strictly on
-         (1 - alpha) * sg(z_lang) + alpha * sg(z_state) so polarization can never
-         starve the slower recurrent state pathway.
-      3. Competence-gated polarization: polarization penalty lam * E[alpha * (1 - alpha)]
-         stays strictly 0 until the unsupervised EMA of state-pathway wins clears threshold.
-      4. Unified Mixture + Confident-Error Residual-Augmented Supervision:
-         adds sg((1 - alpha) * (1 - p_lang(y)) * (1 - H(p_lang) / log K)) * CE(z_state, y).
-         - Untrained lang_head (high H) -> weight ~ 0 (zero early retrieval noise poisoning).
-         - Converged retrieval lang_head (p_lang(y) -> 1) -> weight ~ 0 (zero noise poisoning).
-         - Confidently wrong shortcut lang_head (multi-step comp, low H & p_lang(y) -> 0) ->
-           weight ~ 0.95 EVEN WHEN alpha == 0.0001!
+    with ZERO task labels and ZERO route labels at train or inference.
+    Note on supervision scope: avoids explicit route labels, while training competence
+    statistics use standard answer targets (not unsupervised). Supports Palantiri live
+    telemetry, controlled component ablation flags, and active shortcut-breaking query scoring.
     """
 
     def __init__(
@@ -1419,6 +1477,13 @@ class DecoupledCompetenceRouter(nn.Module):
         competence_margin: float = 0.15,
         min_state_win_ema: float = 0.04,
         ema_decay: float = 0.92,
+        use_stop_grad_router: bool = True,
+        use_confident_error_residual: bool = True,
+        use_competence_gated_polar: bool = True,
+        use_symmetric_aux: bool = True,
+        normalize_logits_for_routing: bool = True,
+        logit_norm_scale: float = 4.0,
+        logit_norm_floor: float = 0.5,
     ) -> None:
         super().__init__()
         self.d_model = int(d_model)
@@ -1427,13 +1492,30 @@ class DecoupledCompetenceRouter(nn.Module):
         self.competence_margin = float(competence_margin)
         self.min_state_win_ema = float(min_state_win_ema)
         self.ema_decay = float(ema_decay)
+        self.use_stop_grad_router = bool(use_stop_grad_router)
+        self.use_confident_error_residual = bool(use_confident_error_residual)
+        self.use_competence_gated_polar = bool(use_competence_gated_polar)
+        self.use_symmetric_aux = bool(use_symmetric_aux)
+        self.normalize_logits_for_routing = bool(normalize_logits_for_routing)
+        self.logit_norm_scale = float(logit_norm_scale)
+        self.logit_norm_floor = float(logit_norm_floor)
 
         self.gate = nn.Linear(self.d_model, 1, bias=True)
         nn.init.normal_(self.gate.weight, mean=0.0, std=0.04)
         nn.init.constant_(self.gate.bias, float(init_bias))
 
         self.register_buffer("ema_state_win_rate", torch.tensor(0.0, dtype=torch.float32))
+        self.register_buffer("ema_lang_win_rate", torch.tensor(0.0, dtype=torch.float32))
         self.register_buffer("step_count", torch.tensor(0, dtype=torch.long))
+        self._last_telemetry: dict[str, float] = {}
+
+    def _scale_logits(self, z: torch.Tensor) -> torch.Tensor:
+        """Soft-RMS centered logit normalization (cures DEF-16 without amplifying uniform noise)."""
+        if not self.normalize_logits_for_routing:
+            return z
+        zc = z.float() - z.float().mean(dim=-1, keepdim=True)
+        rms = zc.pow(2).mean(dim=-1, keepdim=True).add(self.logit_norm_floor ** 2).sqrt()
+        return (self.logit_norm_scale * (zc / rms)).to(dtype=z.dtype)
 
     def forward(
         self,
@@ -1458,8 +1540,8 @@ class DecoupledCompetenceRouter(nn.Module):
             alpha = torch.sigmoid(self.gate(query_repr)).to(dtype=z_lang.dtype)
         if invert_router:
             alpha = 1.0 - alpha
-        lang_part = torch.zeros_like(z_lang) if disable_attention else z_lang
-        state_part = torch.zeros_like(z_state) if disable_state_transport else z_state
+        lang_part = torch.zeros_like(z_lang) if disable_attention else self._scale_logits(z_lang)
+        state_part = torch.zeros_like(z_state) if disable_state_transport else self._scale_logits(z_state)
         z_mix = (1.0 - alpha) * lang_part + alpha * state_part
         return z_mix, alpha
 
@@ -1468,6 +1550,34 @@ class DecoupledCompetenceRouter(nn.Module):
         k = max(2, int(probs.size(-1)))
         p = probs.clamp_min(1e-12)
         return -(p * p.log()).sum(dim=-1) / math.log(k)
+
+    @torch.no_grad()
+    def propose_active_shortcut_query(
+        self,
+        z_lang: torch.Tensor,
+        z_state: torch.Tensor,
+        alpha: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Score unlabeled candidates for active shortcut-breaking acquisition (Gen C-V4 Sec 10).
+
+        Prioritizes examples where the fast language stream is high-confidence yet disagrees
+        sharply (symmetric JS divergence) with the state stream, or where router uncertainty
+        alpha*(1-alpha) peaks.
+        """
+        p_l = F.softmax(self._scale_logits(z_lang).float(), dim=-1).clamp_min(1e-12)
+        p_s = F.softmax(self._scale_logits(z_state).float(), dim=-1).clamp_min(1e-12)
+        m = 0.5 * (p_l + p_s)
+        js = 0.5 * ((p_l * (p_l.log() - m.log())).sum(dim=-1) + (p_s * (p_s.log() - m.log())).sum(dim=-1))
+        lang_conf = (1.0 - self._normalized_entropy(p_l)).clamp(0.0, 1.0)
+        score = js * (0.5 + 0.5 * lang_conf)
+        if alpha is not None:
+            a = alpha.float().squeeze(-1)
+            score = score + 0.25 * (a * (1.0 - a))
+        return score
+
+    def telemetry_snapshot(self) -> dict[str, float]:
+        """Return latest Palantiri training telemetry snapshot."""
+        return dict(self._last_telemetry)
 
     def decoupled_training_loss(
         self,
@@ -1479,21 +1589,27 @@ class DecoupledCompetenceRouter(nn.Module):
         update_stats: bool = True,
     ) -> tuple[torch.Tensor, dict[str, float]]:
         """Compute N07 decoupled router + confident-error residual-augmented pathway loss."""
-        flat_lang = z_lang.reshape(-1, z_lang.size(-1))
-        flat_state = z_state.reshape(-1, z_state.size(-1))
+        raw_lang = z_lang.reshape(-1, z_lang.size(-1))
+        raw_state = z_state.reshape(-1, z_state.size(-1))
+        flat_lang = self._scale_logits(raw_lang)
+        flat_state = self._scale_logits(raw_state)
         flat_alpha = alpha.reshape(-1, 1)
         flat_targets = targets.reshape(-1).long()
 
-        # 1. Stop-gradient mixture loss trains ONLY the router gate alpha
-        z_router_mix = (1.0 - flat_alpha) * flat_lang.detach() + flat_alpha * flat_state.detach()
-        router_ce = F.cross_entropy(z_router_mix, flat_targets)
+        # 1. Stop-gradient router loss vs coupled baseline (on scale-matched logits)
+        if self.use_stop_grad_router:
+            z_router_mix = (1.0 - flat_alpha) * flat_lang.detach() + flat_alpha * flat_state.detach()
+            router_ce = F.cross_entropy(z_router_mix, flat_targets)
+            alpha_det = flat_alpha.detach()
+            z_path_mix = (1.0 - alpha_det) * flat_lang + alpha_det * flat_state
+            path_mix_ce = F.cross_entropy(z_path_mix, flat_targets)
+        else:
+            z_coupled = (1.0 - flat_alpha) * flat_lang + flat_alpha * flat_state
+            router_ce = F.cross_entropy(z_coupled, flat_targets)
+            path_mix_ce = flat_alpha.new_zeros(())
+            alpha_det = flat_alpha.detach()
 
-        # 2. Mixture loss with detached alpha trains both pathways cooperatively
-        alpha_det = flat_alpha.detach()
-        z_path_mix = (1.0 - alpha_det) * flat_lang + alpha_det * flat_state
-        path_mix_ce = F.cross_entropy(z_path_mix, flat_targets)
-
-        # 3. Self-calibrating Confident-Error Residual-Augmented Supervision (zero task labels!)
+        # 2. Self-calibrating Confident-Error Residual-Augmented Supervision (zero route labels!)
         with torch.no_grad():
             p_lang = F.softmax(flat_lang.float(), dim=-1)
             p_state = F.softmax(flat_state.float(), dim=-1)
@@ -1508,20 +1624,32 @@ class DecoupledCompetenceRouter(nn.Module):
             aux_lang_w = (a_1d * (1.0 - p_state_y) * state_conf).to(dtype=flat_lang.dtype)
 
             if update_stats and self.training:
-                win_rate = (p_state_y > (p_lang_y + self.competence_margin)).float().mean()
-                self.ema_state_win_rate.mul_(self.ema_decay).add_(win_rate, alpha=1.0 - self.ema_decay)
+                win_s = (p_state_y > (p_lang_y + self.competence_margin)).float().mean()
+                win_l = (p_lang_y > (p_state_y + self.competence_margin)).float().mean()
+                self.ema_state_win_rate.mul_(self.ema_decay).add_(win_s, alpha=1.0 - self.ema_decay)
+                self.ema_lang_win_rate.mul_(self.ema_decay).add_(win_l, alpha=1.0 - self.ema_decay)
                 self.step_count.add_(1)
 
-        ce_state_vec = F.cross_entropy(flat_state, flat_targets, reduction="none")
-        ce_lang_vec = F.cross_entropy(flat_lang, flat_targets, reduction="none")
-        aux_state_loss = (aux_state_w * ce_state_vec).mean()
-        aux_lang_loss = (aux_lang_w * ce_lang_vec).mean()
+        if self.use_confident_error_residual:
+            ce_state_vec = F.cross_entropy(raw_state, flat_targets, reduction="none")
+            aux_state_loss = (aux_state_w * ce_state_vec).mean()
+            if self.use_symmetric_aux:
+                ce_lang_vec = F.cross_entropy(raw_lang, flat_targets, reduction="none")
+                aux_lang_loss = (aux_lang_w * ce_lang_vec).mean()
+            else:
+                aux_lang_loss = flat_alpha.new_zeros(())
+        else:
+            aux_state_loss = flat_alpha.new_zeros(())
+            aux_lang_loss = flat_alpha.new_zeros(())
 
-        # 4. Competence-gated polarization (strictly 0 until state pathway demonstrates wins!)
-        polar_active = (
-            int(self.step_count.item()) > self.warmup_steps
-            and float(self.ema_state_win_rate.item()) > self.min_state_win_ema
-        )
+        # 3. Competence-gated polarization (strictly 0 until state pathway demonstrates wins!)
+        if self.use_competence_gated_polar:
+            polar_active = (
+                int(self.step_count.item()) > self.warmup_steps
+                and float(self.ema_state_win_rate.item()) > self.min_state_win_ema
+            )
+        else:
+            polar_active = True
         if polar_active and self.polarization_weight > 0.0:
             polar_loss = self.polarization_weight * (flat_alpha * (1.0 - flat_alpha)).mean()
         else:
@@ -1534,29 +1662,187 @@ class DecoupledCompetenceRouter(nn.Module):
             "aux_state_loss": float(aux_state_loss.detach().item()),
             "aux_lang_loss": float(aux_lang_loss.detach().item()),
             "polar_loss": float(polar_loss.detach().item()),
+            "mean_alpha": float(flat_alpha.detach().mean().item()),
+            "mean_aux_state_w": float(aux_state_w.detach().mean().item()),
             "ema_state_win_rate": float(self.ema_state_win_rate.item()),
+            "ema_lang_win_rate": float(self.ema_lang_win_rate.item()),
             "polar_active": 1.0 if polar_active else 0.0,
         }
+        self._last_telemetry = stats
         return total_loss, stats
 
 
-class GSNPExpandableDSRLayer(MemorylessDSRLayer):
-    """Gen C-V3 N09 / Theorem 30 Generative-Sketch Nullspace-Projected Expandable DSR (Donor D14).
+class AdaptiveFiberCDCE(nn.Module):
+    """Gen C-V4 N08 / Theorem 29 & 33 Adaptive-Fiber Trajectory-Supervised Contextual Compiler (Donor D15).
 
-    Breaks NB2's ambient input-rank saturation ceiling (where rank(Sigma_t) = d leaves
-    linear Layer-1 nullspace ker(Q1) = {0}) with ZERO raw replay samples and ZERO task IDs
-    at inference:
-      1. Low-rank / moderate-overlap regimes (free variance in ker(Q1) >= threshold):
-         behaves as zero-growth MemorylessDSRLayer with CE-30 post-step nullspace invariance.
-      2. Full-rank saturation regimes (free variance in ker(Q1) < threshold — including
-         both shifted-mean AND zero-mean anisotropic full-rank tasks):
-         - Stores ONLY compact O(d^2) Gaussian moment sketches (mu_k, L_k) per task.
-         - Freezes existing w1 rows and appends fresh nonlinear neurons gated by exact
-           Cholesky Mahalanobis Gaussian log-likelihood ratio against prior sketches.
-         - Samples synthetic prior inputs x_tilde ~ N(mu_k, L_k L_k^T) to estimate the
-           expanded hidden-space protection basis Q2_exp (Generative Sketch Nullspace Projection).
-         - Enforces exact CE-30 post-AdamW snapshot invariance inside Q1 and Q2_exp.
+    Compiles contextual evidence into reusable contractive computational operators across
+    three certified geometric fibers — Delta_1 (mass-preserving discrete/merge transitions),
+    Polar-L2 (orthogonal rotations/reversible dynamics), and Signed-L1 (signed/parity transitions) —
+    with a learned per-context fiber gate, FP32-safe rollout execution, intermediate trajectory
+    export, and identifiability-matched sparse/full trajectory supervision loss.
     """
+
+    def __init__(
+        self,
+        ctx_dim: int,
+        state_dim: int,
+        num_ops: int,
+        *,
+        hidden_dim: int = 64,
+        fiber_mode: str = "adaptive",
+        step_loss_weight: float = 1.0,
+    ) -> None:
+        super().__init__()
+        self.ctx_dim = int(ctx_dim)
+        self.state_dim = int(state_dim)
+        self.num_ops = int(num_ops)
+        self.hidden_dim = int(hidden_dim)
+        self.fiber_mode = str(fiber_mode)  # "delta1", "polar_l2", "signed_l1", or "adaptive"
+        self.step_loss_weight = float(step_loss_weight)
+
+        self.ctx_encoder = nn.Sequential(
+            nn.Linear(self.ctx_dim, self.hidden_dim),
+            nn.SiLU(),
+            nn.Linear(self.hidden_dim, self.hidden_dim),
+            nn.SiLU(),
+        )
+        op_elems = self.num_ops * self.state_dim * self.state_dim
+        self.delta1_head = nn.Linear(self.hidden_dim, op_elems)
+        self.skew_head = nn.Linear(self.hidden_dim, op_elems)
+        self.signed_head = nn.Linear(self.hidden_dim, op_elems)
+        self.fiber_gate = nn.Linear(self.hidden_dim, 3)
+        self.readout_scale = nn.Parameter(torch.tensor(6.0, dtype=torch.float32))
+        self.disable_execution: bool = False
+
+    def compile_operators(self, ctx: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Compile context [B, ctx_dim] into certified contractive operator bank [B, K, S, S]."""
+        bsz = ctx.size(0)
+        h = self.ctx_encoder(ctx.float())
+        K, S = self.num_ops, self.state_dim
+
+        # Fiber 0: Delta_1 column-stochastic simplex (exact sum_i M_{ij} = 1, M_{ij} >= 0)
+        raw_d1 = self.delta1_head(h).view(bsz, K, S, S)
+        op_d1 = F.softmax(raw_d1, dim=-2)
+
+        # Fiber 1: Exact Cayley orthogonal O(S) (||M||_2 == 1, reversible rotations/permutations)
+        raw_sk = self.skew_head(h).view(bsz, K, S, S)
+        skew = 0.5 * (raw_sk - raw_sk.transpose(-1, -2))
+        eye = torch.eye(S, device=ctx.device, dtype=torch.float32).view(1, 1, S, S)
+        op_o2 = torch.linalg.solve(eye + skew, eye - skew)
+
+        # Fiber 2: Signed L1-contractive ball (||col||_1 <= 1)
+        raw_s1 = self.signed_head(h).view(bsz, K, S, S)
+        l1_norm = raw_s1.abs().sum(dim=-2, keepdim=True).clamp_min(1.0)
+        op_s1 = raw_s1 / l1_norm
+
+        if self.fiber_mode == "delta1":
+            fw = torch.tensor([1.0, 0.0, 0.0], device=ctx.device).view(1, 3).expand(bsz, 3)
+            return op_d1, fw
+        if self.fiber_mode == "polar_l2":
+            fw = torch.tensor([0.0, 1.0, 0.0], device=ctx.device).view(1, 3).expand(bsz, 3)
+            return op_o2, fw
+        if self.fiber_mode == "signed_l1":
+            fw = torch.tensor([0.0, 0.0, 1.0], device=ctx.device).view(1, 3).expand(bsz, 3)
+            return op_s1, fw
+
+        fw = F.softmax(self.fiber_gate(h), dim=-1)  # [B, 3]
+        w0 = fw[:, 0].view(bsz, 1, 1, 1)
+        w1 = fw[:, 1].view(bsz, 1, 1, 1)
+        w2 = fw[:, 2].view(bsz, 1, 1, 1)
+        ops = w0 * op_d1 + w1 * op_o2 + w2 * op_s1
+        return ops, fw
+
+    def forward(
+        self,
+        ctx: torch.Tensor,
+        s0: torch.Tensor,
+        op_seq: torch.Tensor,
+        *,
+        return_trajectory: bool = False,
+        disable_execution: bool | None = None,
+    ) -> dict[str, torch.Tensor]:
+        """Execute compiled operators over op_seq [B, L] starting from state s0 [B, S] in FP32."""
+        ops, fiber_weights = self.compile_operators(ctx)  # [B, K, S, S]
+        bsz, seq_len = op_seq.shape
+        s = s0.float()
+        skip = self.disable_execution if disable_execution is None else bool(disable_execution)
+        traj: list[torch.Tensor] = [s]
+        if not skip:
+            batch_idx = torch.arange(bsz, device=ctx.device)
+            for t in range(seq_len):
+                op_idx = op_seq[:, t].long()
+                m_t = ops[batch_idx, op_idx]  # [B, S, S]
+                s = torch.bmm(m_t, s.unsqueeze(-1)).squeeze(-1)
+                if return_trajectory:
+                    traj.append(s)
+        logits = self.readout_scale * s
+        out: dict[str, torch.Tensor] = {
+            "final_state": s,
+            "logits": logits,
+            "ops": ops,
+            "fiber_weights": fiber_weights,
+        }
+        if return_trajectory:
+            out["trajectory"] = torch.stack(traj, dim=1)  # [B, L+1, S]
+        return out
+
+    def trajectory_supervised_loss(
+        self,
+        out: dict[str, torch.Tensor],
+        final_targets: torch.Tensor,
+        *,
+        step_targets: torch.Tensor | None = None,
+        step_mask: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, dict[str, float]]:
+        """Terminal CE + optional full or sparse/identifiability-masked intermediate trajectory CE."""
+        term_loss = F.cross_entropy(out["logits"], final_targets.long())
+        if step_targets is None or "trajectory" not in out or self.step_loss_weight <= 0.0:
+            return term_loss, {"term_ce": float(term_loss.detach().item()), "step_ce": 0.0}
+
+        # trajectory[:, 1:, :] aligns with step_targets [B, L]
+        step_logits = self.readout_scale * out["trajectory"][:, 1:, :]  # [B, L, S]
+        per_step = F.cross_entropy(
+            step_logits.reshape(-1, self.state_dim),
+            step_targets.reshape(-1).long(),
+            reduction="none",
+        ).view_as(step_targets.float())
+        if step_mask is not None:
+            mask = step_mask.float()
+            step_loss = (per_step * mask).sum() / mask.sum().clamp_min(1.0)
+        else:
+            step_loss = per_step.mean()
+        total = term_loss + self.step_loss_weight * step_loss
+        return total, {
+            "term_ce": float(term_loss.detach().item()),
+            "step_ce": float(step_loss.detach().item()),
+        }
+
+
+class GSNPExpandableDSRLayer(MemorylessDSRLayer):
+    """Gen C-V3/V4 N09 / Theorem 30 & 31 Generative-Sketch Nullspace-Projected Expandable DSR (Donor D14).
+
+    Gen C-V4 Production Repairs & Upgrades (fixing DEF-13, DEF-14, DEF-15 + Sec 23 & 25):
+      1. Theorem 31 Blockwise-Normalized Residual Readout (fixes DEF-13):
+         Partitions hidden units into base block [0:base_h] and expanded blocks [s_b:e_b].
+         Normalizes each block independently so appending new neurons with W_{2,new} = 0
+         yields EXACT ||f_after(x) - f_before(x)||_inf == 0.000000 for ALL x!
+      2. Normalized Readout Subspace Consolidation (Sec 21):
+         Consolidates Q2 directly on the exact block-normalized readout vector u(x).
+      3. Optimizer-State Migration (fixes DEF-14):
+         `migrate_optimizer_state(optimizer, old_w1, old_w2)` migrates Adam/AdamW, SGD, and
+         HexCoreMuon state tensors in-place across arbitrary repeated expansions.
+      4. Complete Versioned Serialization (fixes DEF-15):
+         `get_extra_state()`/`set_extra_state()` + `export_adaptation_state()` /
+         `load_adaptation_state()` / `from_adaptation_state()` preserve dynamic widths,
+         block boundaries, sketches, protected bases, frozen prefix, and CE-30 snapshots.
+      5. Scalable Sketch Modes (Sec 23):
+         Supports `sketch_mode in {"full", "low_rank", "diagonal"}` (O(d^2), O(d*r), O(d))
+         with exact Woodbury low-rank Mahalanobis NLL and `memory_footprint_bytes()` accounting.
+      6. Autonomous Unknown-Boundary Regime Shift Detection (Sec 25):
+         `detect_regime_shift(x_batch)` flags new regimes without supplied task boundaries.
+    """
+
+    SERIALIZATION_VERSION: int = 2
 
     def __init__(
         self,
@@ -1568,6 +1854,9 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
         negative_slope: float = 0.0,
         cholesky_ridge: float = 2e-2,
         nll_temperature: float = 4.0,
+        sketch_mode: str = "full",
+        sketch_rank: int = 8,
+        blockwise_norm: bool = True,
     ) -> None:
         super().__init__(
             in_features,
@@ -1576,53 +1865,176 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
             logit_scale=logit_scale,
             negative_slope=negative_slope,
         )
+        if sketch_mode not in ("full", "low_rank", "diagonal"):
+            raise ValueError(f"Unsupported sketch_mode={sketch_mode!r}")
+        self.base_hidden_features = int(hidden_features)
         self.cholesky_ridge = float(cholesky_ridge)
         self.nll_temperature = float(nll_temperature)
-        self.prior_sketches: list[dict[str, torch.Tensor]] = []
+        self.sketch_mode = str(sketch_mode)
+        self.sketch_rank = max(1, min(int(sketch_rank), self.in_features))
+        self.blockwise_norm = bool(blockwise_norm)
+        self.block_ranges: list[tuple[int, int]] = [(0, self.base_hidden_features)]
+        self.prior_sketches: list[dict[str, torch.Tensor | str | float]] = []
         self.expanded_blocks: list[dict[str, Any]] = []
         self._w1_snap: torch.Tensor | None = None
         self._w2_snap: torch.Tensor | None = None
+        self._last_old_params: tuple[nn.Parameter, nn.Parameter] | None = None
 
     @torch.no_grad()
-    def _compute_gaussian_sketch(self, x_batch: torch.Tensor) -> dict[str, torch.Tensor]:
+    def _compute_gaussian_sketch(self, x_batch: torch.Tensor) -> dict[str, Any]:
         X = x_batch.detach().float().reshape(-1, self.in_features)
         mu = X.mean(dim=0)
         xc = X - mu
-        cov = (xc.t() @ xc) / max(1, X.size(0))
-        eye = torch.eye(self.in_features, device=X.device, dtype=torch.float32)
-        L = torch.linalg.cholesky(cov + self.cholesky_ridge * eye)
-        log_det_half = torch.log(torch.diagonal(L).clamp_min(1e-8)).sum()
-        return {"mu": mu, "L": L, "log_det_half": log_det_half}
+        n = max(1, X.size(0))
+        if self.sketch_mode == "diagonal":
+            var = (xc * xc).mean(dim=0) + self.cholesky_ridge
+            std = var.sqrt()
+            log_det_half = torch.log(std.clamp_min(1e-8)).sum()
+            sk: dict[str, Any] = {
+                "mode": "diagonal",
+                "mu": mu,
+                "var": var,
+                "std": std,
+                "log_det_half": log_det_half,
+            }
+        elif self.sketch_mode == "low_rank":
+            cov = (xc.t() @ xc) / n
+            evals, evecs = torch.linalg.eigh(cov)
+            order = torch.argsort(evals, descending=True)
+            r = min(self.sketch_rank, self.in_features)
+            top_vals = evals[order[:r]].clamp_min(0.0)
+            top_vecs = evecs[:, order[:r]]
+            # Low-rank factor U such that Sigma_approx = U U^T + ridge * I
+            U = top_vecs * top_vals.sqrt().unsqueeze(0)  # [d, r]
+            # Exact log|U U^T + ridge*I| via matrix determinant lemma
+            ridge = self.cholesky_ridge
+            cap = torch.eye(r, device=X.device, dtype=torch.float32) + (U.t() @ U) / ridge
+            L_cap = torch.linalg.cholesky(cap)
+            log_det_half = (
+                0.5 * self.in_features * math.log(ridge)
+                + torch.log(torch.diagonal(L_cap).clamp_min(1e-8)).sum()
+            )
+            sk = {
+                "mode": "low_rank",
+                "mu": mu,
+                "U": U,
+                "L_cap": L_cap,
+                "ridge": float(ridge),
+                "log_det_half": log_det_half,
+            }
+        else:
+            cov = (xc.t() @ xc) / n
+            eye = torch.eye(self.in_features, device=X.device, dtype=torch.float32)
+            L = torch.linalg.cholesky(cov + self.cholesky_ridge * eye)
+            log_det_half = torch.log(torch.diagonal(L).clamp_min(1e-8)).sum()
+            sk = {"mode": "full", "mu": mu, "L": L, "log_det_half": log_det_half}
+
+        # Calibrate in-distribution NLL mean/std for autonomous unknown-boundary shift detection
+        nll_in = self._gaussian_sketch_nll(X, sk)
+        sk["in_nll_mean"] = float(nll_in.mean().item())
+        sk["in_nll_std"] = float(nll_in.std(unbiased=False).clamp_min(0.5).item())
+        return sk
 
     @staticmethod
-    def _gaussian_sketch_nll(x: torch.Tensor, sketch: dict[str, torch.Tensor]) -> torch.Tensor:
-        """Exact Cholesky Mahalanobis Gaussian NLL: 0.5 * ||L^{-1}(x - mu)||^2 + sum log L_ii."""
+    def _gaussian_sketch_nll(x: torch.Tensor, sketch: dict[str, Any]) -> torch.Tensor:
+        """Exact Gaussian NLL for full Cholesky, Woodbury low-rank, or diagonal sketches."""
         orig_shape = x.shape[:-1]
         X = x.float().reshape(-1, x.size(-1))
+        mode = sketch.get("mode", "full")
         mu = sketch["mu"].to(device=X.device, dtype=torch.float32)
-        L = sketch["L"].to(device=X.device, dtype=torch.float32)
         log_det_half = sketch["log_det_half"].to(device=X.device, dtype=torch.float32)
-        diff = (X - mu).t()  # [d, N]
-        y = torch.linalg.solve_triangular(L, diff, upper=False)  # [d, N]
-        maha_sq = (y * y).sum(dim=0)  # [N]
+        diff = X - mu  # [N, d]
+
+        if mode == "diagonal":
+            var = sketch["var"].to(device=X.device, dtype=torch.float32)
+            maha_sq = ((diff * diff) / var).sum(dim=-1)
+        elif mode == "low_rank":
+            U = sketch["U"].to(device=X.device, dtype=torch.float32)  # [d, r]
+            L_cap = sketch["L_cap"].to(device=X.device, dtype=torch.float32)  # [r, r]
+            ridge = float(sketch["ridge"])
+            # Woodbury identity: (U U^T + ridge I)^{-1} v = (1/ridge) v - (1/ridge^2) U (I + U^T U / ridge)^{-1} U^T v
+            proj = (U.t() @ diff.t())  # [r, N]
+            y = torch.linalg.solve_triangular(L_cap, proj, upper=False)  # [r, N]
+            maha_sq = (diff * diff).sum(dim=-1) / ridge - (y * y).sum(dim=0) / (ridge * ridge)
+            maha_sq = maha_sq.clamp_min(0.0)
+        else:
+            L = sketch["L"].to(device=X.device, dtype=torch.float32)
+            y = torch.linalg.solve_triangular(L, diff.t(), upper=False)
+            maha_sq = (y * y).sum(dim=0)
+
         return (0.5 * maha_sq + log_det_half).reshape(*orig_shape)
 
-    def hidden_activations(self, x: torch.Tensor) -> torch.Tensor:
-        pre = F.linear(x, self.w1)
-        h = F.relu(pre) if self.negative_slope == 0.0 else F.leaky_relu(pre, negative_slope=self.negative_slope)
-        if not self.expanded_blocks:
-            return h
-        # Apply smooth Cholesky Mahalanobis novelty gates to expanded blocks (zero task IDs!)
-        gates = torch.ones_like(h)
+    @staticmethod
+    def _sample_from_sketch(sketch: dict[str, Any], n_samples: int, device: torch.device, dtype: torch.dtype) -> torch.Tensor:
+        mode = sketch.get("mode", "full")
+        mu = sketch["mu"].to(device=device, dtype=torch.float32)
+        d = mu.size(0)
+        if mode == "diagonal":
+            std = sketch["std"].to(device=device, dtype=torch.float32)
+            x_s = mu.unsqueeze(0) + torch.randn(n_samples, d, device=device) * std.unsqueeze(0)
+        elif mode == "low_rank":
+            U = sketch["U"].to(device=device, dtype=torch.float32)
+            r = U.size(1)
+            ridge_std = math.sqrt(float(sketch["ridge"]))
+            z_r = torch.randn(n_samples, r, device=device)
+            z_d = torch.randn(n_samples, d, device=device)
+            x_s = mu.unsqueeze(0) + z_r @ U.t() + ridge_std * z_d
+        else:
+            L = sketch["L"].to(device=device, dtype=torch.float32)
+            z = torch.randn(n_samples, d, device=device)
+            x_s = mu.unsqueeze(0) + z @ L.t()
+        return x_s.to(dtype=dtype)
+
+    def _compute_block_gates(self, x: torch.Tensor, dtype: torch.dtype) -> list[torch.Tensor]:
+        """Compute smooth novelty gates for each expanded block (zero task IDs)."""
+        gates: list[torch.Tensor] = []
         with torch.no_grad():
             for blk in self.expanded_blocks:
                 own_nll = self._gaussian_sketch_nll(x, blk["own_sketch"])
                 prior_nlls = [self._gaussian_sketch_nll(x, psk) for psk in blk["prior_sketches"]]
                 min_prior_nll = torch.stack(prior_nlls, dim=0).min(dim=0).values
                 margin = ((min_prior_nll - own_nll) / self.nll_temperature).clamp(-20.0, 20.0)
-                g = torch.sigmoid(margin).to(device=h.device, dtype=h.dtype).unsqueeze(-1)
-                gates[..., blk["start"] : blk["end"]] = g
-        return h * gates
+                g = torch.sigmoid(margin).to(device=x.device, dtype=dtype).unsqueeze(-1)
+                gates.append(g)
+        return gates
+
+    def readout_features(self, x: torch.Tensor) -> torch.Tensor:
+        """Exact normalized readout representation u(x) multiplied by W2 (Theorem 31)."""
+        pre = F.linear(x, self.w1)
+        h_raw = F.relu(pre) if self.negative_slope == 0.0 else F.leaky_relu(pre, negative_slope=self.negative_slope)
+        if not self.blockwise_norm:
+            # Legacy global normalization (kept only as explicit ablation control for CE-34)
+            h_gated = self._apply_gates_raw(x, h_raw)
+            return h_gated / h_gated.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+
+        # Theorem 31: Blockwise-Normalized Residual Readout -> exact 0.0 drift upon expansion!
+        parts: list[torch.Tensor] = []
+        b0_s, b0_e = self.block_ranges[0]
+        h0 = h_raw[..., b0_s:b0_e]
+        parts.append(h0 / h0.norm(dim=-1, keepdim=True).clamp_min(1e-8))
+        if self.expanded_blocks:
+            gates = self._compute_block_gates(x, h_raw.dtype)
+            for blk, g in zip(self.expanded_blocks, gates):
+                hb = h_raw[..., blk["start"] : blk["end"]]
+                hb_norm = hb / hb.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+                parts.append(g * hb_norm)
+        return torch.cat(parts, dim=-1)
+
+    def _apply_gates_raw(self, x: torch.Tensor, h_raw: torch.Tensor) -> torch.Tensor:
+        if not self.expanded_blocks:
+            return h_raw
+        gates = torch.ones_like(h_raw)
+        for blk, g in zip(self.expanded_blocks, self._compute_block_gates(x, h_raw.dtype)):
+            gates[..., blk["start"] : blk["end"]] = g
+        return h_raw * gates
+
+    def hidden_activations(self, x: torch.Tensor) -> torch.Tensor:
+        pre = F.linear(x, self.w1)
+        h_raw = F.relu(pre) if self.negative_slope == 0.0 else F.leaky_relu(pre, negative_slope=self.negative_slope)
+        return self._apply_gates_raw(x, h_raw)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.logit_scale * F.linear(self.readout_features(x), self.w2)
 
     @torch.no_grad()
     def free_input_variance_ratio(self, x_batch: torch.Tensor) -> float:
@@ -1639,6 +2051,37 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
         return free / total
 
     @torch.no_grad()
+    def detect_regime_shift(
+        self,
+        x_batch: torch.Tensor,
+        *,
+        z_threshold: float = 2.5,
+        free_var_threshold: float = 0.25,
+    ) -> dict[str, Any]:
+        """Autonomous unknown-boundary regime shift detector (Gen C-V4 Sec 25).
+
+        Returns whether `x_batch` represents a genuinely novel distribution relative to all
+        consolidated prior sketches (preventing runaway growth on noise or returning tasks).
+        """
+        if not self.prior_sketches:
+            return {"shift_detected": False, "needs_expansion": False, "min_z_score": 0.0, "free_var_ratio": 1.0}
+        z_scores: list[float] = []
+        for sk in self.prior_sketches:
+            nll = float(self._gaussian_sketch_nll(x_batch, sk).mean().item())
+            z = (nll - float(sk["in_nll_mean"])) / max(0.5, float(sk["in_nll_std"]))
+            z_scores.append(z)
+        min_z = min(z_scores)
+        free_var = self.free_input_variance_ratio(x_batch)
+        shift_detected = min_z > float(z_threshold)
+        needs_expansion = shift_detected and (free_var < float(free_var_threshold))
+        return {
+            "shift_detected": bool(shift_detected),
+            "needs_expansion": bool(needs_expansion),
+            "min_z_score": round(min_z, 4),
+            "free_var_ratio": round(free_var, 4),
+        }
+
+    @torch.no_grad()
     def check_rank_saturation_and_expand(
         self,
         x_new: torch.Tensor,
@@ -1647,8 +2090,9 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
         extra_units: int = 32,
         synth_samples_per_sketch: int = 120,
         energy_keep: float = 0.995,
+        optimizer: torch.optim.Optimizer | None = None,
     ) -> bool:
-        """Trigger Theorem 30 nonlinear hidden expansion + GSNP whenever linear ker(Q1) saturates."""
+        """Trigger Theorem 30 & 31 function-preserving nonlinear expansion + GSNP + optimizer migration."""
         if self.q1.numel() == 0 or not self.prior_sketches:
             return False
         if self.free_input_variance_ratio(x_new) >= free_var_threshold:
@@ -1658,16 +2102,19 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
         device, dtype = self.w1.device, self.w1.dtype
         old_h = self.hidden_features
         new_h = old_h + k
+        old_w1, old_w2 = self.w1, self.w2
 
-        # Freeze all prior W1 rows and append fresh nonlinear capacity
+        # Freeze all prior W1 rows and append fresh nonlinear capacity with exact zero W2 cols
         self.frozen_hidden_prefix = old_h
         new_w1_rows = torch.randn(k, self.in_features, device=device, dtype=dtype) * 0.25
         new_w2_cols = torch.zeros(self.out_features, k, device=device, dtype=dtype)
-        self.w1 = nn.Parameter(torch.cat([self.w1.data, new_w1_rows], dim=0))
-        self.w2 = nn.Parameter(torch.cat([self.w2.data, new_w2_cols], dim=1))
+        self.w1 = nn.Parameter(torch.cat([old_w1.data, new_w1_rows], dim=0))
+        self.w2 = nn.Parameter(torch.cat([old_w2.data, new_w2_cols], dim=1))
         self.hidden_features = new_h
+        self.block_ranges.append((old_h, new_h))
+        self._last_old_params = (old_w1, old_w2)
 
-        # Register compact O(d^2) Cholesky Mahalanobis novelty gate for this new neuron block
+        # Register compact novelty gate for this new neuron block
         own_sketch = self._compute_gaussian_sketch(x_new)
         self.expanded_blocks.append(
             {
@@ -1678,19 +2125,15 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
             }
         )
 
-        # Generative Sketch Nullspace Projection (GSNP): ZERO raw replay samples!
-        synth_h_list: list[torch.Tensor] = []
+        # Generative Sketch Nullspace Projection (GSNP) directly on exact readout_features u(x)!
+        synth_u_list: list[torch.Tensor] = []
         for sk in self.prior_sketches:
-            mu = sk["mu"].to(device=device, dtype=torch.float32)
-            L = sk["L"].to(device=device, dtype=torch.float32)
-            z = torch.randn(synth_samples_per_sketch, self.in_features, device=device, dtype=torch.float32)
-            x_synth = (mu.unsqueeze(0) + z @ L.t()).to(dtype=dtype)
-            h_synth = self.hidden_activations(x_synth)
-            h_synth = h_synth / h_synth.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-            synth_h_list.append(h_synth.float())
+            x_synth = self._sample_from_sketch(sk, synth_samples_per_sketch, device, dtype)
+            u_synth = self.readout_features(x_synth).float()
+            synth_u_list.append(u_synth)
 
-        H_all = torch.cat(synth_h_list, dim=0)
-        C2 = (H_all.t() @ H_all) / max(1, H_all.size(0))
+        U_all = torch.cat(synth_u_list, dim=0)
+        C2 = (U_all.t() @ U_all) / max(1, U_all.size(0))
         evals, evecs = torch.linalg.eigh(C2)
         order = torch.argsort(evals, descending=True)
         evals = evals[order].clamp_min(0.0)
@@ -1707,7 +2150,53 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
 
         self._w1_snap = self.w1.data.clone()
         self._w2_snap = self.w2.data.clone()
+
+        if optimizer is not None:
+            self.migrate_optimizer_state(optimizer, old_w1, old_w2)
         return True
+
+    @torch.no_grad()
+    def migrate_optimizer_state(
+        self,
+        optimizer: torch.optim.Optimizer,
+        old_w1: nn.Parameter | None = None,
+        old_w2: nn.Parameter | None = None,
+    ) -> dict[str, int]:
+        """DEF-14 repair: migrate AdamW / SGD / HexCoreMuon param groups & moment tensors across expansion."""
+        if old_w1 is None or old_w2 is None:
+            if self._last_old_params is None:
+                return {"migrated_params": 0}
+            old_w1, old_w2 = self._last_old_params
+
+        replacements = [(old_w1, self.w1, 0), (old_w2, self.w2, 1)]
+        migrated = 0
+        for old_p, new_p, expand_dim in replacements:
+            replaced_in_group = False
+            for group in optimizer.param_groups:
+                for idx, p in enumerate(group["params"]):
+                    if p is old_p:
+                        group["params"][idx] = new_p
+                        replaced_in_group = True
+            if replaced_in_group:
+                migrated += 1
+                old_state = optimizer.state.pop(old_p, None)
+                if old_state:
+                    new_state: dict[str, Any] = {}
+                    for k_name, v in old_state.items():
+                        if isinstance(v, torch.Tensor) and v.shape == old_p.shape:
+                            pad_shape = list(new_p.shape)
+                            pad_shape[expand_dim] = new_p.size(expand_dim) - old_p.size(expand_dim)
+                            zeros = torch.zeros(pad_shape, device=v.device, dtype=v.dtype)
+                            new_state[k_name] = torch.cat([v, zeros], dim=expand_dim)
+                        elif isinstance(v, torch.Tensor) and v.ndim == 1 and v.size(0) == old_p.size(0) and expand_dim == 0:
+                            zeros = torch.zeros(new_p.size(0) - old_p.size(0), device=v.device, dtype=v.dtype)
+                            new_state[k_name] = torch.cat([v, zeros], dim=0)
+                        elif isinstance(v, torch.Tensor):
+                            new_state[k_name] = v.clone()
+                        else:
+                            new_state[k_name] = v
+                    optimizer.state[new_p] = new_state
+        return {"migrated_params": migrated}
 
     @torch.no_grad()
     def consolidate_subspace(
@@ -1719,20 +2208,32 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
         max_in_dims: int = 32,
         max_hidden_dims: int = 16,
     ) -> dict[str, int]:
-        """Store compact O(d^2) Gaussian sketch + consolidate Q1, Q2 + save CE-30 snapshots."""
+        """Store compact sketch + consolidate Q1, Q2 on exact readout_features u(x) + save CE-30 snapshots."""
         self.prior_sketches.append(self._compute_gaussian_sketch(x_batch))
-        info = super().consolidate_subspace(
+        u_batch = self.readout_features(x_batch)
+        self.q1 = self._append_principal_basis(
+            self.q1,
             x_batch,
             energy_ratio=energy_ratio,
             abs_floor=abs_floor,
-            max_in_dims=min(max_in_dims, self.in_features),
-            max_hidden_dims=min(max_hidden_dims, max(1, self.hidden_features - 4)),
+            max_added=min(max_in_dims, self.in_features),
+        )
+        self.q2 = self._append_principal_basis(
+            self.q2,
+            u_batch,
+            energy_ratio=energy_ratio,
+            abs_floor=abs_floor * 0.75,
+            max_added=min(max_hidden_dims, max(1, self.hidden_features - 4)),
         )
         self._w1_snap = self.w1.data.clone()
         self._w2_snap = self.w2.data.clone()
-        info["num_sketches"] = len(self.prior_sketches)
-        info["num_expansions"] = len(self.expanded_blocks)
-        return info
+        return {
+            "rank_q1": int(self.q1.size(0)),
+            "rank_q2": int(self.q2.size(0)),
+            "hidden_features": self.hidden_features,
+            "num_sketches": len(self.prior_sketches),
+            "num_expansions": len(self.expanded_blocks),
+        }
 
     @torch.no_grad()
     def enforce_nullspace_invariance_(self) -> None:
@@ -1747,7 +2248,156 @@ class GSNPExpandableDSRLayer(MemorylessDSRLayer):
             d2 = self._project_right_nullspace(self.w2.data - self._w2_snap, self.q2)
             self.w2.data.copy_(self._w2_snap + d2)
 
+    @staticmethod
+    def _serialize_sketch(sk: dict[str, Any]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in sk.items():
+            out[k] = v.detach().cpu() if isinstance(v, torch.Tensor) else v
+        return out
 
+    @staticmethod
+    def _deserialize_sketch(sk: dict[str, Any], device: torch.device) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in sk.items():
+            out[k] = v.to(device=device) if isinstance(v, torch.Tensor) else v
+        return out
 
+    def get_extra_state(self) -> dict[str, Any]:
+        """DEF-15 repair: PyTorch native extra_state hook so state_dict() captures full adaptation state."""
+        return {
+            "version": self.SERIALIZATION_VERSION,
+            "in_features": self.in_features,
+            "base_hidden_features": self.base_hidden_features,
+            "hidden_features": self.hidden_features,
+            "out_features": self.out_features,
+            "logit_scale": self.logit_scale,
+            "negative_slope": self.negative_slope,
+            "cholesky_ridge": self.cholesky_ridge,
+            "nll_temperature": self.nll_temperature,
+            "sketch_mode": self.sketch_mode,
+            "sketch_rank": self.sketch_rank,
+            "blockwise_norm": self.blockwise_norm,
+            "frozen_hidden_prefix": self.frozen_hidden_prefix,
+            "block_ranges": list(self.block_ranges),
+            "prior_sketches": [self._serialize_sketch(s) for s in self.prior_sketches],
+            "expanded_blocks": [
+                {
+                    "start": int(b["start"]),
+                    "end": int(b["end"]),
+                    "own_sketch": self._serialize_sketch(b["own_sketch"]),
+                    "prior_sketches": [self._serialize_sketch(s) for s in b["prior_sketches"]],
+                }
+                for b in self.expanded_blocks
+            ],
+            "w1_snap": None if self._w1_snap is None else self._w1_snap.detach().cpu(),
+            "w2_snap": None if self._w2_snap is None else self._w2_snap.detach().cpu(),
+        }
 
+    def set_extra_state(self, state: dict[str, Any]) -> None:
+        """DEF-15 repair: restore all dynamic adaptation metadata, sketches, and snapshots cleanly."""
+        if not state:
+            return
+        device = self.w1.device
+        dtype = self.w1.dtype
+        self.base_hidden_features = int(state.get("base_hidden_features", self.base_hidden_features))
+        self.hidden_features = int(state.get("hidden_features", self.hidden_features))
+        self.logit_scale = float(state.get("logit_scale", self.logit_scale))
+        self.negative_slope = float(state.get("negative_slope", self.negative_slope))
+        self.cholesky_ridge = float(state.get("cholesky_ridge", self.cholesky_ridge))
+        self.nll_temperature = float(state.get("nll_temperature", self.nll_temperature))
+        self.sketch_mode = str(state.get("sketch_mode", self.sketch_mode))
+        self.sketch_rank = int(state.get("sketch_rank", self.sketch_rank))
+        self.blockwise_norm = bool(state.get("blockwise_norm", self.blockwise_norm))
+        self.frozen_hidden_prefix = int(state.get("frozen_hidden_prefix", 0))
+        self.block_ranges = [tuple(r) for r in state.get("block_ranges", [(0, self.hidden_features)])]
+        self.prior_sketches = [self._deserialize_sketch(s, device) for s in state.get("prior_sketches", [])]
+        self.expanded_blocks = [
+            {
+                "start": int(b["start"]),
+                "end": int(b["end"]),
+                "own_sketch": self._deserialize_sketch(b["own_sketch"], device),
+                "prior_sketches": [self._deserialize_sketch(s, device) for s in b["prior_sketches"]],
+            }
+            for b in state.get("expanded_blocks", [])
+        ]
+        w1s = state.get("w1_snap")
+        w2s = state.get("w2_snap")
+        self._w1_snap = None if w1s is None else w1s.to(device=device, dtype=dtype)
+        self._w2_snap = None if w2s is None else w2s.to(device=device, dtype=dtype)
 
+    def export_adaptation_state(self) -> dict[str, Any]:
+        """Full versioned checkpoint payload supporting fresh-process dynamic width reconstruction."""
+        return {
+            "extra": self.get_extra_state(),
+            "w1": self.w1.detach().cpu(),
+            "w2": self.w2.detach().cpu(),
+            "q1": self.q1.detach().cpu(),
+            "q2": self.q2.detach().cpu(),
+        }
+
+    @torch.no_grad()
+    def load_adaptation_state(
+        self,
+        payload: dict[str, Any],
+        *,
+        device: torch.device | str | None = None,
+        dtype: torch.dtype | None = None,
+    ) -> None:
+        """Restore dynamic hidden width, weights, buffers, sketches, and snapshots in-place."""
+        tgt_dev = self.w1.device if device is None else torch.device(device)
+        tgt_dtype = self.w1.dtype if dtype is None else dtype
+        self.w1 = nn.Parameter(payload["w1"].to(device=tgt_dev, dtype=tgt_dtype).clone())
+        self.w2 = nn.Parameter(payload["w2"].to(device=tgt_dev, dtype=tgt_dtype).clone())
+        self.q1 = payload["q1"].to(device=tgt_dev, dtype=tgt_dtype).clone()
+        self.q2 = payload["q2"].to(device=tgt_dev, dtype=tgt_dtype).clone()
+        self.set_extra_state(payload["extra"])
+
+    @classmethod
+    def from_adaptation_state(
+        cls,
+        payload: dict[str, Any],
+        *,
+        device: torch.device | str = "cpu",
+        dtype: torch.dtype = torch.float32,
+    ) -> "GSNPExpandableDSRLayer":
+        """Reconstruct an expanded GSNPExpandableDSRLayer from scratch in a fresh process."""
+        extra = payload["extra"]
+        layer = cls(
+            in_features=int(extra["in_features"]),
+            hidden_features=int(extra["base_hidden_features"]),
+            out_features=int(extra["out_features"]),
+            logit_scale=float(extra["logit_scale"]),
+            negative_slope=float(extra["negative_slope"]),
+            cholesky_ridge=float(extra["cholesky_ridge"]),
+            nll_temperature=float(extra["nll_temperature"]),
+            sketch_mode=str(extra["sketch_mode"]),
+            sketch_rank=int(extra["sketch_rank"]),
+            blockwise_norm=bool(extra["blockwise_norm"]),
+        )
+        layer.load_adaptation_state(payload, device=device, dtype=dtype)
+        return layer
+
+    def memory_footprint_bytes(self) -> dict[str, int]:
+        """Transparent memory accounting across parameters, bases, sketches, and snapshots (Sec 23)."""
+        def _tbytes(t: torch.Tensor | None) -> int:
+            return 0 if t is None else int(t.numel() * t.element_size())
+
+        param_bytes = _tbytes(self.w1) + _tbytes(self.w2)
+        basis_bytes = _tbytes(self.q1) + _tbytes(self.q2)
+        snap_bytes = _tbytes(self._w1_snap) + _tbytes(self._w2_snap)
+        sketch_bytes = 0
+        for sk in self.prior_sketches:
+            for v in sk.values():
+                if isinstance(v, torch.Tensor):
+                    sketch_bytes += _tbytes(v)
+        for blk in self.expanded_blocks:
+            for v in blk["own_sketch"].values():
+                if isinstance(v, torch.Tensor):
+                    sketch_bytes += _tbytes(v)
+        return {
+            "param_bytes": param_bytes,
+            "basis_bytes": basis_bytes,
+            "sketch_bytes": sketch_bytes,
+            "snapshot_bytes": snap_bytes,
+            "total_bytes": param_bytes + basis_bytes + sketch_bytes + snap_bytes,
+        }

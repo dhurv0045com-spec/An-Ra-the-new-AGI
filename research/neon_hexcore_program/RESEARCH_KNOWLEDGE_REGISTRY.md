@@ -2,9 +2,9 @@
 
 > **Canonical Path:** `research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md`  
 > **Machine-Readable Companion:** `research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.json`  
-> **Schema Version:** `anra-knowledge-registry-v1.0`  
-> **Last Updated:** `2026-12-07`  
-> **Living Document Mandate:** Update this registry after every significant theoretical proof, GPU campaign, forensic rescore, architecture graft, or defect discovery. Never overwrite or conceal failed runs, unsuccessful seeds, or refuted hypotheses—reclassify them explicitly.
+> **Schema Version:** `anra-knowledge-registry-v2.0`  
+> **Last Updated:** `2026-12-08`  
+> **Living Document Mandate:** Update this registry after every significant theoretical proof, GPU campaign, forensic rescore, architecture graft, or defect discovery. Never overwrite or conceal failed runs, unsuccessful seeds, or refuted hypotheses—reclassify them explicitly. Every entry enforces **one** `primary_status` tag plus separate structured `supporting_evidence`, `mathematical_validity`, `empirical_scope`, `implementation_maturity`, and `integration_readiness` metadata in the JSON companion.
 
 ---
 
@@ -35,8 +35,10 @@ curl -sL https://raw.githubusercontent.com/dhurv0045com-spec/An-Ra-the-new-AGI/a
 |---|---|---|---|
 | **Gen A** | Original Hexcore Research (Cycles 1–7, C4-01..C4-08, P0) | `anra-hexcore` (`41f0d143` / `5c2dfb20`) | Exact $\mathbb{R}/\mathbb{Q}$ theorems (`Thm 1–27`), counterexamples (`CE-1–28`), standalone algebraic & 5-seed synthetic benchmarks, opt-in production primitives. |
 | **Gen B** | Codex Independent GPU Validation & Kaggle Review | `anra-hexcore` (`7b6579e0`) | Independent CUDA evaluation across campaigns `B, D, E, F, G, O, R, S` (259 registered rows, 21 rescored endpoints, 9 gated retention jobs, 12 `S3` mechanism fits); exposed engineering/benchmark defects and dead-gate failures. |
-| **Gen C** | Neon Hexcore Reconstruction & V2 GPU Campaign (`NB1–NB4`) | `neon/hexcore-grand-discovery` (`f368f75a`, `395d52ec`) | Rebuilt `research/neon_hexcore_program/` stack (`N01–N06`), `CE-29`/`CE-30` discoveries, `HEX-V3` 4-view zero-leak benchmarks, 2×T4 GPU runs (`NB1–NB4`), forensic rescoring of 43 checkpoints, and Grand Synthesis. |
-| **Sibling** | Ecosystem Donors (`Elendril`, `Hitchhiker`, `Palantiri`) | `Elendril` (`5bbd30f4`), `hitchhiker` (`72288106`), `palantiri` (`576322e9`) | `PointerRoPE` + `X2/X4/X6/X7` grafts, `Y8` cosine key addressing & crossed 4-view diagnostics, Level-7 FP16 shields / Bellman DP / paired statistics / `ConfirmLock`. |
+| **Gen C** | Neon Hexcore Reconstruction & V2 GPU Campaign (`NB1–NB4`) | `neon/hexcore-grand-discovery` (`f368f75a`, `395d52ec`, `ca6f9f63`) | Rebuilt `research/neon_hexcore_program/` stack (`N01–N06`), `CE-29`/`CE-30` discoveries, `HEX-V3` 4-view zero-leak benchmarks, 2×T4 GPU runs (`NB1–NB4`), forensic rescoring of 43 checkpoints, and Grand Synthesis. |
+| **Gen C-V3** | Mechanistic Breakthrough Prototypes (`N07–N09`) | `anra-hexcore` (`fd35efd9`) | Exact $\mathbb{Q}$ `Thm 28–30` / `CE-31..33` + 5-seed JS prototypes for `N07`, `N08`, `N09`; later audited in Gen C-V4 for lifecycle defects (`DEF-13..15`) and logit-scale asymmetry (`DEF-16`). |
+| **Gen C-V4** | Scientific Completion, Regression/Lifecycle Repair & Unified Synergy | `anra-hexcore` (`gen-c-v4-head`) | Repaired all 7 commit-`5c2dfb20` regressions (`REG-01..07`) and 4 lifecycle/routing defects (`DEF-13..16`); proved `Thm 31–33` / `CE-34..36`; verified 5-seed `N07-v4`, `N08-v4` (`AdaptiveFiberCDCE`), `N09-v4` (`T=8` + compression + unknown boundaries), 8-cell Unified Synergy (`1.0000` ONLY for `N07+N08+N09`), exact `1e-10` JS–Python parity, Experiment Ledger, and Kaggle 2×T4 Campaigns A–C. |
+| **Sibling** | Ecosystem Donors (`Elendril`, `Hitchhiker`, `Palantiri`) | `Elendril` (`c1626853`), `hitchhiker` (`f101d7f4`), `palantiri` (`576322e9`) | `PointerRoPE` + `X7B` Session 1 (`belief-ce` S20 & 10-family DIAG), `Y8B` frozen 32-slot memory stress suite (`384/384` read/overwrite, `0/384` erasure), Level-7 FP16 shields / Bellman DP / paired statistics / `ConfirmLock`. |
 
 ---
 
@@ -187,20 +189,25 @@ Every entry in this registry carries **exactly one primary epistemic status tag*
 
 ---
 
-#### `K-2.5` — Trajectory-Supervised Contextual $\Delta_1$ Compiler (`TrajSup-CDCE` / `N08`) — **Gen C-V3 Breakthrough (`Q-P0.2`)**
-- **Epistemic Status:** `[PROVEN-MATH]` (Theorem 29 / `CE-32`) · `[EMPIRICAL-SPECIALIZED]` (5-seed crossed 4-view worlds up to `L=32`) *(Atlas ID: `N08`)*
-- **What it does:** Breaks the final-token CE multi-hop identifiability wall (`CE-32`) exposed in `NB3/NB4` by pairing in-context $\Delta_1$ operator compilation (`CDCE`) with step-by-step intermediate state trajectory supervision (`intermediate_states[1..L]`).
-- **How it works:** Compiles episode-specific transition tables from in-context rule encodings into column-stochastic $\Delta_1$ matrices and backpropagates cross-entropy across every intermediate rollout step `t = 1..L` instead of solely the terminal answer token `t = L`.
+#### `K-2.5` — Identifiability-Matched Adaptive-Fiber Contextual Compiler (`AdaptiveFiberCDCE` / `N08-v4`) — **Gen C-V3/V4 Breakthrough (`Q-P0.2`)**
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` *(Primary; Supporting: `[PROVEN-MATH]` Thm 29 & 33, `[ENGINEERED-CAPABILITY]` Donor `D15`; Readiness: `PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION`)*
+- **What it does:** Breaks the final-token CE multi-hop identifiability wall (`CE-32`) with minimal supervision via coprime intermediate steps ($\gcd(t, m) = 1$) and generalizes beyond fixed $\Delta_1$ simplex geometry via a 3-fiber contractive compiler (`delta1`, `polar_l2`, `signed_l1`).
+- **How it works:** Maintains three certified contractive operator fibers (`Delta_1` column-simplex, `Polar L2` Cayley orthogonal, `Signed-L1` spectral norm $\le 1$) blended by a learned fiber gate in FP32, trained with `trajectory_supervised_loss(op_ids, s0, targets, step_mask)` supporting full, sparse coprime, and active VOI masks.
 - **Mathematical foundations:**
-  - **Theorem 29 & `CE-32` (`proof_gen_c_v3_theorems.py`):** Exact $\mathbb{Q}$ proof over $\mathbb{Z}_3$ that `L=3`-only terminal CE admits a zero-loss identity shortcut (`I^3 = P^3`, `shortcut_L3_err = 0`) that collapses to **`0/3`** accuracy at unseen `L=16` (vs `3/3` for the true operator), whereas step-1 trajectory supervision strictly penalizes the identity shortcut (`n08_step1_sq_err = 6 > 0`).
-- **Experimental evidence (`exp2_trajectory_supervised_cdce_n08.json`, 5 seeds `[7, 19, 41, 73, 101]`, 4-view crossed `HEX-V3` worlds up to unseen `L=32`):**
-  - **`Mixed_L1_3` & `HardMultiHop_L3_4`:** `CDCE` achieves **`94.75%–100.0%`** view accuracy (**`88.5%–100.0%`** 4-view joint) at unseen `L=16, 32`, whereas `DenseMLP` fails completely (**`0.5%–4.5%`** 4-view joint) *even when given full trajectory supervision*—proving `CDCE` architecture is strictly necessary.
-  - **`Periodic_CE32_L6` (strictly `L=6` on order-dividing-6 permutations where $P^6 = I$):** `FinalTokenCE_CDCE` collapses to **`0.00%`** 4-view joint across `L=3, 16, 32` (exact empirical confirmation of `CE-32`), `TrajSup_DenseMLP` fails at **`0.00%`**, and **`TrajSup_CDCE_N08`** breaks through to **`80.38% / 67.50%`** (`L=3`), **`61.63% / 50.00%`** (`L=16`), and **`62.75% / 49.50%`** (`L=32`) OOD across all 4 families (`automata`, `register_alu`, `pointer_graph`, `dyck_stack`).
-- **Limitations:** Training exclusively on bijective periodic permutations (`Periodic_CE32_L6`) leaves a zero-shot OOD gap on non-bijective merge families (`62.75% / 49.50%` at `L=32`); full text-rendered `NB4` PyTorch GPU validation on `HEX-V3` remains the next confirmation gate.
-- **Dependencies:** `HEX-V3` `intermediate_states[0..L]` export + `CDCE` contextual compiler (`K-2.3`).
+  - **Theorem 29 & `CE-32` (`proof_gen_c_v3_theorems.py`):** Terminal-only `L=3/6` CE admits zero-loss periodic shortcuts (`I^6 = P^6`).
+  - **Theorem 33 & `CE-36` (`proof_gen_c_v4_theorems.py`):** Over $\mathbb{Z}_m$ ($m=6$) at $L=6$, querying step $t$ leaves exact ambiguity $\gcd(t, m)$ (`t=2 -> 2`, `t=3 -> 3`, `t=1 or 5 -> 1`), proving **identifiability structure—not raw label count—determines generalization**, with $6\times$ label savings over full trajectories.
+- **Experimental evidence (`exp_v4_2_n08_identifiability_and_baselines.json`, 5 seeds `[7, 19, 41, 73, 101]`):**
+  - **Matched Information Budget (`2.0 tgt/ex`) on `Periodic_CE32_L6`:** `final_only` (`1.0 tgt/ex`) = `17.7%` L32; **`non_coprime_step2` (`2.0 tgt/ex`) = `34.7%` L32**; **`sparse_coprime_step1` (`2.0 tgt/ex`) = `97.8%` L32** (`active_voi_ident = 96.8%`, `full_traj` at `6.0 tgt/ex` = `96.0%`). On `HardMultiHop_L3_4`: `sparse_coprime_step1` (`2.0 tgt/ex`) = **`94.7%` L32** vs `non_coprime_step2` (`2.0 tgt/ex`) = `35.8%`.
+  - **Unstructured Input Progression:** `explicit_matrix` (`97.8%` L32), `unordered_rule_records` (`100.0%`), `randomized_symbolic_desc` (`100.0%`), `partial_noisy_15pct` (`90.5%`).
+  - **Strong Baselines & Adaptive-Fiber Geometry (`L=16` MSE):**
+    - `DiscreteMerge`: `DirectTbl=0`, `TanhGRU=0.1427`, `FixedD1=0.0009`, **`AdaptiveFiber=0.0005`** (5/5 selects `delta1`).
+    - `SignedParity`: `DirectTbl=0.375`, `TanhGRU=0.1416`, `FixedD1=0.1898`, **`AdaptiveFiber=0.0066`** (auto-selects `signed_l1`).
+    - `OrthogonalSO2`: `DirectTbl=0.6145`, `TanhGRU=0.1124`, `FixedD1=0.3735`, **`AdaptiveFiber=0.000000`** (5/5 selects `polar_l2`).
+- **Limitations:** PyTorch `AdaptiveFiberCDCE` is statically & parity-verified locally; raw text-rendered GPU neural HEX-V3 validation awaits owner execution of Kaggle Campaign A (`GEN_C_V4_CAMPAIGN_A_QUALIFY_N07_N08_T4X2.ipynb`).
+- **Dependencies:** `AdaptiveFiberCDCE` in `anra/core/hexcore_state.py`, `HEX-V3` `intermediate_states[0..L]`.
 - **Exact source implementation:**
-  - `anra-hexcore`: `research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py`, `exp2_trajectory_supervised_cdce_n08.mjs`, `exp2_trajectory_supervised_cdce_n08.json`
-- **Integration & independent test protocol:** Enable step-wise CE over `HEX-V3` `intermediate_states[1..L]` inside `NeonCDCEModel` / `ElendrilHexcoreGraftWrapper` and verify 4-view joint accuracy at unseen `L=16, 32` via `python3 tests/test_gen_c_v3_pure.py`.
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`AdaptiveFiberCDCE`), `research/gen_c_v4/proof_gen_c_v4_theorems.py`, `exp_v4_2_n08_identifiability_and_baselines.mjs`
+- **Integration & independent test protocol:** Instantiate `AdaptiveFiberCDCE` and train with coprime `step_mask` (`t=1` + terminal); verify via `python3 -m unittest tests/test_gen_c_v4_pure.py` and `pytest tests/test_gen_c_v4_pytorch_runtime.py`.
 
 ---
 
@@ -265,24 +272,44 @@ Every entry in this registry carries **exactly one primary epistemic status tag*
 
 ---
 
-#### `K-3.5` — Decoupled Competence-Gated Non-Diluted Cognitive Router (`DecoupledCompetenceRouter` / `N07`) — **Gen C-V3 Breakthrough (`Q-P0.1`)**
-- **Epistemic Status:** `[PROVEN-MATH]` (Theorem 28 / `CE-31`) · `[EMPIRICAL-SPECIALIZED]` (5-seed `NB3_FastShortcut_Collapse` rescue) · `[ENGINEERED-CAPABILITY]` (opt-in Donor `D13`) *(Atlas ID: `N07`)*
-- **What it does:** Eliminates `DEF-11` / `CE-31` Competitive Router Pathway Collapse ($\alpha \to 0.002$) without task labels, route labels, or brittle hard-coded warm-start schedules.
-- **How it works:** Combines four mechanisms in `DecoupledCompetenceRouter`: (1) logit-level non-diluted mixing `z_mix = (1 - alpha) * z_lang + alpha * z_state`; (2) stop-gradient router objective `(1 - alpha) * sg(z_lang) + alpha * sg(z_state)`; (3) competence-gated polarization (strictly `0` until unsupervised EMA of `state_head` wins clears threshold); and (4) self-calibrating **Confident-Error Residual-Augmented Supervision** adding `sg((1 - alpha) * (1 - p_lang(y)) * (1 - H(p_lang)/log K)) * CE(z_state, y)`—suppressing retrieval noise when `lang_head` is either untrained (high entropy) or accurate (`p_lang(y) -> 1`) while delivering un-starved gradient (`~0.95`) whenever `lang_head` makes confident shortcut errors even at `alpha == 0.0001`.
+#### `K-3.5` — Logit-Normalized Decoupled Competence Router (`DecoupledCompetenceRouter` / `N07-v4`) — **Gen C-V3/V4 Breakthrough (`Q-P0.1`)**
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` *(Primary; Supporting: `[PROVEN-MATH]` Thm 28 & 32, `[ENGINEERED-CAPABILITY]` Donor `D13`; Readiness: `PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION`)*
+- **What it does:** Eliminates both `DEF-11` / `CE-31` Competitive Router Pathway Collapse ($\alpha \to 0.002$) AND Gen C-V4's newly discovered **`DEF-16` Logit-Scale Asymmetry Hijacking** ($\|z_{\text{lang}}\| \gg \|z_{\text{state}}\|$) without task labels or route labels, and exposes `propose_active_shortcut_query()` to escape `CE-35` at $\rho = 0\%$.
+- **How it works:** Combines five mechanisms in `DecoupledCompetenceRouter`: (1) Soft-RMS centered scale-invariant logit normalization `_scale_logits(z, scale=4.0, floor=0.5)` on the router mixture (eliminating `DEF-16` pushback on 96% shared-correct shortcuts without amplifying uniform initialization noise); (2) stop-gradient router objective `(1 - alpha) * sg(z_lang) + alpha * sg(z_state)`; (3) competence-gated polarization; (4) self-calibrating **Confident-Error Residual-Augmented Supervision** on clean raw pathway logits (uses standard answer targets during training, zero route labels); and (5) `propose_active_shortcut_query()` combining symmetric JS divergence, language confidence, and epistemic state entropy.
 - **Mathematical foundations:**
-  - **Theorem 28 & `CE-31` (`proof_gen_c_v3_theorems.py`):** Exact $\mathbb{Q}$ proof that NB3's coupled `0.05 * alpha * (1 - alpha)` penalty traps `alpha -> 0` (`total_dL_dalpha = +391/10000 > 0`) even against a 100%-perfect `state_head` when `lang_head` hits `0.90`, starving state gradients by `20000/101 ≈ 198×` at `alpha = 0.01`, whereas `N07` restores full gradient `1` and strictly escapes (`dL_dalpha = -99/10000 < 0`).
-- **Experimental evidence (`exp1_cure_router_collapse_n07.json`, 5 seeds `[7, 19, 41, 73, 101]`):**
-  - **`NB3_FastShortcut_Collapse` (faithful `AdamW` + fast `L=2` shortcut collapse regime):**
-    - `legacy_polarized_router` (NB3 exact): `L10 = 0.2825`, `alpha_comp = 0.0000`, `frac(alpha < 0.05) = 1.0000` (5/5 collapsed), `disStateFlip = 0.0000`.
-    - `coupled_nopolar_only` (proves removing polarization alone is insufficient): `L10 = 0.2825`, `alpha_comp = 0.0001`, `frac(alpha < 0.05) = 1.0000`, `disStateFlip = 0.0000`.
-    - `warmstart_then_polarized`: `L10 = 0.7913` (Retrieval noise poisons 1–2 seeds during warm-start).
-    - **`decoupled_competence_n07` (`N07`):** **`ret = 1.0000`, `L2 = 1.0000`, `L10 = 1.0000` (5/5 seeds)**, `alpha_ret = 0.0001`, `alpha_comp = 1.0000`, `frac(alpha < 0.05) = 0.0000`, **`disStateFlip = 0.7175`**.
-  - **`Mixed_L2_L3_20pct`:** Zero regression (`ret = 1.0000`, `L10 = 1.0000`, `alpha_ret = 0.0038`, `alpha_comp = 0.9991`).
-- **Limitations:** Requires at least a small fraction (`>= 4%`) of training examples where `lang_head`'s shortcut commits confident errors; full PyTorch GPU validation inside `NB3` `QIOSv2`/`NeonCDCE` remains pending.
-- **Dependencies:** Pure PyTorch (`DecoupledCompetenceRouter` in `anra/core/hexcore_state.py`), separate `z_lang` and `z_state` heads.
+  - **Theorem 28 & `CE-31` (`proof_gen_c_v3_theorems.py`):** `198×` starvation ratio under legacy coupled polarization.
+  - **Theorem 32 & `CE-35` (`proof_gen_c_v4_theorems.py`):** Exact $\mathbb{Q}$ general starvation threshold (`100×` signal amplification for any $\rho > 0$; premature polarization critical $\rho_c = 69/2000 = 3.45\%$ vs competence-gated $1/100 = 1.0\%$; exact observability barrier `CE-35` at $\rho = 0 \implies$ both coupled and passive N07 state signal $= 0$).
+- **Experimental evidence (`exp_v4_1_n07_progression_and_ablations.json`, 5 seeds `[7, 19, 41, 73, 101]`):**
+  - **Feature-Stripping Progression (Levels 1–4) & `DEF-16` Cure:**
+    - `Level 1` (engineered): `legacy = 24.8%` | `N07-v3 (raw) = 100.0%` | **`N07-v4 (Soft-RMS) = 100.0%`** (`opAcc = 1.000`, `flip = 0.770`).
+    - `Level 2` (noisy overlapping $\sigma=0.75$, no task bit): `legacy = 22.3%` | `N07-v3 (raw) = 22.4%` (`DEF-16` hijacked despite `opAcc=1.000`!) | **`N07-v4 (Soft-RMS) = 64.0%`** (`+41.6 pp`).
+    - `Level 3` (learned raw token query encoder, ZERO task-ID bits): `legacy = 27.8%` | `N07-v3 (raw) = 28.6%` (`DEF-16` hijacked despite `opAcc=1.000`!) | **`N07-v4 (Soft-RMS) = 100.0%`** (5/5 seeds, `+71.4 pp`, `flip = 0.723`).
+    - `Level 4` (5 mixed cognitive families at unseen `L=5`): `0.872–1.000` across all 5 families.
+  - **8-Arm Component Ablation:** `stop_grad_only` FAILS (`24.8%`), proving stop-grad alone is insufficient; `conf_err_residual_only_nopolar` = `100.0%`; `warmup ∈ {0, 300, 600}` ALL `100.0%` (zero warmup fragility).
+  - **CE-35 Sweep & Active Escape:** Passive `rho = 0% → 23.0%`, `1% → 56.5%`, `2%–25% → 100.0%`; **`rho = 0% + Active Shortcut Querying` → `85.3%`** (`+62.3 pp` escape!).
+  - **Exact JS–Python Parity:** Both `v3_raw` and `v4_logit_norm` fixtures match independent pure-Python recomputation to `< 1e-10`.
+- **Limitations:** Passive training requires $\rho \ge 1\%–2\%$ shortcut-breaking examples (`CE-35`), or an unlabeled pool for active querying; Transformer GPU Levels 5–6 validation awaits owner execution of Kaggle Campaign A.
+- **Dependencies:** `DecoupledCompetenceRouter` in `anra/core/hexcore_state.py`, separate `z_lang` and `z_state` heads.
 - **Exact source implementation:**
-  - `anra-hexcore`: `anra/core/hexcore_state.py` (`DecoupledCompetenceRouter`), `research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py`, `exp1_cure_router_collapse_n07.mjs`, `exp1_cure_router_collapse_n07.json`
-- **Integration & independent test protocol:** Drop `DecoupledCompetenceRouter` in place of `NonDilutedCognitiveRouter` and call `decoupled_training_loss(z_lang, z_state, alpha, targets)` during training. Verify via `python3 tests/test_gen_c_v3_pure.py`.
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`DecoupledCompetenceRouter`), `research/gen_c_v4/exp_v4_1_n07_progression_and_ablations.mjs`
+- **Integration & independent test protocol:** Drop `DecoupledCompetenceRouter` (`normalize_logits_for_routing=True`) in place of `NonDilutedCognitiveRouter`; verify via `python3 -m unittest tests/test_gen_c_v4_pure.py` and `pytest tests/test_gen_c_v4_pytorch_runtime.py`.
+
+---
+
+#### `K-3.6` — Unified Cognitive Synergy Principle (`N07 × N08 × N09` 8-Cell Matrix) — **Gen C-V4 Synthesis Result**
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` *(Primary; Supporting: `[PROVEN-MATH]`; Readiness: `PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION`)*
+- **What it does:** Demonstrates that routing (`N07`), identifiability-matched operator supervision (`N08`), and zero-replay continual expansion (`N09`) address **three strictly non-redundant barriers** that must be solved jointly for continual compositional intelligence.
+- **How it works:** Evaluates all $2^3 = 8$ mechanism subsets on a unified 2-phase benchmark combining fast `L=6` periodic identity shortcuts (`DEF-11`/`DEF-16`), order-6 periodic hidden worlds (`CE-32`/`CE-36`), and sequential World A → World B full-rank shift with zero raw replay (`CE-30`).
+- **Mathematical foundations:** Joint intersection of Theorems 28/32 (`N07`), Theorems 29/33 (`N08`), and Theorems 30/31 (`N09`).
+- **Experimental evidence (`exp_v4_4_unified_synergy_matrix.json`, 5 seeds `[7, 19, 41, 73, 101]`):**
+  - **`N07 + N08 + N09` (Unified):** `Ret = 1.0000`, `WorldA_L16_Ret = 1.0000`, `WorldB_L16 = 1.0000`, **`UnifiedHarmonic = 1.0000`** (5/5 seeds).
+  - **`N07 + N08` (missing N09):** Solves `WorldB_L16 = 1.0000` but catastrophically forgets `WorldA_L16_Ret = 0.0000` (`UnifiedH = 0.0000`).
+  - **All other 6 incomplete subsets (`None`, `N07`, `N08`, `N09`, `N07+N09`, `N08+N09`):** `UnifiedHarmonic = 0.0000` (`WorldA = 0.0000`, `WorldB = 0.0000`).
+- **Limitations:** Synthetic dual-world 6-state prototype; neural Transformer S20 end-to-end synergy replication is queued in Kaggle Campaign C.
+- **Dependencies:** `DecoupledCompetenceRouter`, `AdaptiveFiberCDCE`, `GSNPExpandableDSRLayer`.
+- **Exact source implementation:**
+  - `anra-hexcore`: `research/gen_c_v4/exp_v4_4_unified_synergy_matrix.mjs`, `exp_v4_4_unified_synergy_matrix.json`
+- **Integration & independent test protocol:** Run `node research/gen_c_v4/exp_v4_4_unified_synergy_matrix.mjs` or `python3 -m unittest tests/test_gen_c_v4_pure.py`; run Kaggle Campaign C for GPU neural confirmation.
 
 ---
 
@@ -412,22 +439,23 @@ Every entry in this registry carries **exactly one primary epistemic status tag*
 
 ---
 
-#### `K-5.3` — Generative-Sketch Nullspace-Projected Expandable DSR (`GSNPExpandableDSRLayer` / `N09`) — **Gen C-V3 Paradigm Breakthrough (`Q-P0.3`)**
-- **Epistemic Status:** `[PROVEN-MATH]` (Theorem 30 / `CE-33`) · `[EMPIRICAL-SPECIALIZED]` (5-seed 4-regime continual learning beats `replay_64` with zero raw replay) · `[ENGINEERED-CAPABILITY]` (opt-in Donor `D14`) *(Atlas ID: `N09`)*
-- **What it does:** Breaks `NB2`'s ambient input-rank saturation wall (`correlated_high_rank`, where `rank(Sigma_t) = d = 32` froze `dsr_v2` at `0%` plasticity and caused `low_rank_dsr_16` to suffer `28.1%` forgetting) with **zero raw replay samples** and **zero task IDs at inference**—even when all full-rank tasks share the **exact same zero mean** ($\mu_t \equiv 0$).
-- **How it works:** Maintains compact $O(d^2)$ Gaussian moment sketches $(\mu_k, L_k)$ (where $L_k L_k^\top = \Sigma_k + \epsilon I$) for each consolidated task. When incoming task energy remaining in linear $\ker(Q_1)$ drops below threshold (`free_var_ratio < 0.25`), freezes existing `w1` rows, appends fresh nonlinear ReLU units gated by exact **Cholesky Mahalanobis Gaussian NLL** ($\frac{1}{2}\|L_k^{-1}(x-\mu_k)\|_2^2 + \sum_i \log L_{k,ii}$) against prior sketches, samples synthetic prior inputs $\tilde{x} \sim \mathcal{N}(\mu_k, L_k L_k^\top)$ to estimate the expanded hidden protection basis $Q_{2,\text{exp}}$ (**Generative Sketch Nullspace Projection**), and enforces exact `CE-30` post-`AdamW` snapshot invariance.
+#### `K-5.3` — Blockwise-Normalized Expandable GSNP-DSR (`GSNPExpandableDSRLayer` / `N09-v4`) — **Gen C-V3/V4 Continual Breakthrough (`Q-P0.3`)**
+- **Epistemic Status:** `[EMPIRICAL-SPECIALIZED]` *(Primary; Supporting: `[PROVEN-MATH]` Thm 30 & 31, `[ENGINEERED-CAPABILITY]` Donor `D14`; Readiness: `PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION`)*
+- **What it does:** Breaks ambient input-rank saturation (`correlated_high_rank` & `zero_mean_anisotropic`) with **zero raw replay**, **zero task IDs at inference**, **exact `0.000000` expansion drift (Theorem 31)**, **complete optimizer-state migration (`DEF-14`)**, **full fresh-process checkpoint round-trip (`DEF-15`)**, compact `low_rank` sketches (`32%` RAM savings), and **unknown task-boundary detection (`detect_regime_shift`)**.
+- **How it works:** Replaces Gen C-V3's global hidden normalization (which caused `DEF-13` / `CE-34` output drift upon expansion) with **Theorem 31 Blockwise-Normalized Residual Readout** (`block_ranges` normalized per block independently so `W2_new = 0` gives mathematically exact `0` drift on all inputs); migrates AdamW/SGD/HexCoreMuon momentum & variance buffers cleanly via `migrate_optimizer_state()`; persists full dynamic topology + Gaussian sketches via versioned `get_extra_state()`/`export_adaptation_state()`/`from_adaptation_state()`; supports `sketch_mode in {"full", "low_rank", "diagonal"}` (exact Woodbury log-det & Mahalanobis precision for `low_rank`); and detects unseen regimes online via `detect_regime_shift()`.
 - **Mathematical foundations:**
-  - **Theorem 30 & `CE-33` (`proof_gen_c_v3_theorems.py`):** Exact $\mathbb{Q}$ proof (`d=2`) that full-rank Task 1 (`rank(Q1) = 2 = d`) leaves `linear_input_nullspace_dim = 0`, yet nonlinear ReLU hidden expansion (`H: 2 -> 4`) restores `expanded_hidden_nullspace_dim = 2 > 0`, achieving exact `0` Task-1 forgetting and exact `0` Task-2 error. Sharply bounded by **`CE-33`**: if $P_1(x) \equiv P_2(x)$ identically with contradictory labels, zero-task-ID separation has irreducible `min_err_sq = 2`.
-- **Experimental evidence (`exp3_gsnp_dsr_rank_escape_n09.json`, 5 seeds `[7, 19, 41, 73, 101]`, `d=32`, 4 sequential blind tasks, 7 methods, 4 regimes):**
-  - **`orthogonal_low_rank`:** **`all4 = 1.0000`, `old0 = 1.0000`, `new = 1.0000`, `forget = 0.0000`, `H = 1.0000`, `exp = 0`** (zero unnecessary expansion!).
-  - **`moderate_overlap`:** **`all4 = 1.0000`, `old0 = 1.0000`, `new = 1.0000`, `forget = 0.0000`, `H = 1.0000`, `exp = 0`**.
-  - **`correlated_high_rank` (`rank(Sigma_t) = 32 = d`):** **`all4 = 1.0000`, `old0 = 1.0000`, `new = 1.0000`, `forget = 0.0000`, `H = 1.0000`, `exp = 3`** — beats memoryful `replay_64` (`all4 = 0.9880`, `forget = 0.0104`) with **zero raw replay**, while `dsr_v2` freezes (`new = 0.0000`, `H = 0.0000`) and `low_rank_dsr_16` drops to `all4 = 0.6687` (`forget = 0.2813`).
-  - **`zero_mean_anisotropic_high_rank` ($\mu_0=\mu_1=\mu_2=\mu_3=0$, full-rank 32D):** **`all4 = 0.9938`, `old0 = 0.9833`, `new = 1.0000`, `forget = 0.0167`, `H = 0.9915`, `exp = 2`** — beats `replay_64` (`all4 = 0.9860`) with **zero raw replay** while `dsr_v2` freezes (`new = 0.0000`) and `finetune_wd`/`ewc`/`lora` suffer `100%` forgetting.
-- **Limitations:** Strictly bounded by `CE-33` (cannot separate strictly identical input distributions $P_1 \equiv P_2$ without task/context cues); single-Gaussian sketches assume unimodal task support per expansion (extendable to compact $K$-component GMM sketches for multimodal streams); full Transformer MLP/attention GPU validation remains next.
-- **Dependencies:** Pure PyTorch (`GSNPExpandableDSRLayer` subclassing `MemorylessDSRLayer` in `anra/core/hexcore_state.py`), `no_standard_wd`, `enforce_nullspace_invariance_()`.
+  - **Theorem 30 & `CE-33` (`proof_gen_c_v3_theorems.py`):** Nonlinear hidden expansion escapes `rank(Q1) = d` saturation; sharply bounded by `CE-33` ($P_1 \equiv P_2 \implies \text{err}^2 \ge 2$).
+  - **Theorem 31 & `CE-34` (`proof_gen_c_v4_theorems.py`):** Exact Pythagorean $\mathbb{Q}$ witness (`y_before = 3`): global normalization shrinks old outputs to `15/13` (`drift^2 = 576/169`), whereas blockwise normalization preserves `y_after = 3` (`drift^2 = 0` identically!).
+- **Experimental evidence (`exp_v4_3_n09_continual_deep_matrix.json`, 5 seeds `[7, 19, 41, 73, 101]`, `T=8` sequential blind tasks, zero raw replay):**
+  - **`correlated_full_rank` (`T=8`):** `n09_v3_legacy_globalnorm = 74.0%` avg8 (`50.6%` worst) → **`n09_v4_blockwise_full = 85.5%` avg8 (`65.0%` worst, `0.0000` fgt, `0.000000` drift)** → **`n09_v4_blockwise_lowrank8 = 88.0%` avg8 (`75.0%` worst, `0.0000` fgt, `88.7 KB` vs `129.9 KB` = `-32%` RAM!)**. Ablations: `expand_freeze_nogate = 55.6%` (`32.9%` fgt), `static_equal_cap_272 = 81.8%` (`19.7%` fgt), memoryful `equal_cap_272_replay16` upper bound = `93.4%` (`3.0%` fgt).
+  - **`zero_mean_anisotropic` (`T=8`, $\mu_t \equiv 0$):** `n09_v3_legacy_globalnorm = 56.1%` (`drift = 0.0100`) → **`n09_v4_blockwise_full = 72.0%` (`+15.9 pp`, `0.0009` fgt, `0.000000` drift)**; `n09_v4_blockwise_lowrank8 = 69.2%` (`0.0000` fgt); honest negative finding: `diagonal` sketch drops to `49.3%` because zero-mean anisotropy requires cross-feature covariance!
+  - **Unknown Task-Boundary Stream (`T0→T1→T0→T2→T1→T3`):** **`all4MeanAcc = 92.1%`**, **`3/3` true novel expansions**, **`0/2` false triggers on returning tasks**.
+  - **Exact JS–Python Parity:** `parity_fixture_n09` matches independent Python recomputation to `< 1e-10`.
+- **Limitations:** Strictly bounded by `CE-33`; `diagonal` sketches are unsuitable for zero-mean anisotropic correlation shifts (use `low_rank`); equal-capacity replay-16 outperforms replay-free when storing raw examples is allowed; neural Transformer FFN/adapter GPU confirmation awaits Kaggle Campaign B.
+- **Dependencies:** `GSNPExpandableDSRLayer` in `anra/core/hexcore_state.py`, `no_standard_wd`, `migrate_optimizer_state()`.
 - **Exact source implementation:**
-  - `anra-hexcore`: `anra/core/hexcore_state.py` (`GSNPExpandableDSRLayer`), `research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py`, `exp3_gsnp_dsr_rank_escape_n09.mjs`, `exp3_gsnp_dsr_rank_escape_n09.json`
-- **Integration & independent test protocol:** Drop `GSNPExpandableDSRLayer` into continual Transformer adapter or classification heads; call `check_rank_saturation_and_expand(x_new)` at task boundaries, `project_gradients_()` pre-step, `enforce_nullspace_invariance_()` post-`AdamW`, and `consolidate_subspace(x_task)` on completion. Verify via `python3 tests/test_gen_c_v3_pure.py`.
+  - `anra-hexcore`: `anra/core/hexcore_state.py` (`GSNPExpandableDSRLayer`), `research/gen_c_v4/proof_gen_c_v4_theorems.py`, `exp_v4_3_n09_continual_deep_matrix.mjs`
+- **Integration & independent test protocol:** Call `expand_novel_block(extra_units, optimizer=opt)` on regime shift, `project_gradients_()` pre-step, `enforce_nullspace_invariance_()` post-step, and `export_adaptation_state()`/`from_adaptation_state()` for checkpoints; verify via `tests/test_gen_c_v4_pure.py` and `tests/test_gen_c_v4_pytorch_runtime.py`.
 
 ---
 
@@ -500,9 +528,9 @@ Every entry in this registry carries **exactly one primary epistemic status tag*
 
 ---
 
-## 3. Transferable Donor Registry (`D01–D14`)
+## 3. Transferable Donor Registry (`D01–D15`)
 
-Every donor below is ready for independent cross-branch reuse (zero full-branch merge required) with explicit readiness status based on the **latest Gen C + Gen C-V3 evidence**:
+Every donor below is ready for independent cross-branch reuse (zero full-branch merge required) with **honest readiness classification** distinguishing GPU-confirmed modules from static/prototype-verified modules pending owner Kaggle GPU replication:
 
 | Donor ID | Symbol & Branch | Source Path | Readiness Tier | Best Target Architectures | Critical Prerequisite / Risk | Verification Command |
 |---|---|---|---|---|---|---|
@@ -511,15 +539,16 @@ Every donor below is ready for independent cross-branch reuse (zero full-branch 
 | **D03** | `HexCoreMuonV2` & `certified_spectral_clip_` (`neon/hexcore-grand-discovery`, `anra-hexcore`) | `research/neon_hexcore_program/core/learning_algorithms.py`, `training/hexcore_muon.py` | **READY NOW (Drop-In Optimizer)** | `BaselineRoPE`, `PointerRoPE`, `QIOSv2`, `NeonCDCE`, SSMs | Keep embeds, readouts, & DSR layers on AdamW; domain cap $\tau \ge \sqrt{k}$ | `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k muon` |
 | **D04** | `VerifierResidualStoppingController` & `counterfactual_bisection_localize` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/metacognition.py` | **READY NOW (Tool/Agent Control)** | Tool-calling agents, Hitchhiker, Elendril verifiers | Requires genuine partial external verifier; bounded by `CE-18`/`CE-19` | `python -m research.neon_hexcore_program.experiments.exp_nb2_interactions --mode quick` |
 | **D05** | `ContractiveOperatorBank` (`Delta1`, `Polar`, `Signed-L1`, `DualFiber`) (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/geometries.py` | **READY NOW (Modular Core)** | Compositional state blocks, world models | Match geometry to task (Thm 13 / CE-16); never force merges into Polar $\ell_2$ | `pytest research/neon_hexcore_program/tests/test_parallel_scan_and_geometries.py` |
-| **D06** | `Palantiri L7 Observatory` + `HEX-V3` 4-View Suite (`neon/hexcore-grand-discovery`, `palantiri`) | `research/neon_hexcore_program/observatory.py`, `benchmarks/identifiable_worlds.py` | **READY NOW (Audit Infra)** | All An-Ra branches (`Elendril`, `Hitchhiker`, `Hexcore`, `Palantiri`) | Use repaired `_set_switch` (`395d52ec`) so switches never leak | `pytest research/neon_hexcore_program/tests/test_benchmarks_and_oracles.py` |
+| **D06** | `Palantiri L7 Observatory` + `HEX-V3` 4-View Suite (`neon/hexcore-grand-discovery`, `palantiri`) | `research/neon_hexcore_program/observatory.py`, `benchmarks/identifiable_worlds.py` | **READY NOW (Audit Infra)** | All An-Ra branches (`Elendril`, `Hitchhiker`, `Hexcore`, `Palantiri`) | Use repaired `_set_switch` (`395d52ec`) + SHA-256 post-cohort lock | `pytest research/neon_hexcore_program/tests/test_benchmarks_and_oracles.py` |
 | **D07** | `HexCore Curator` (`SNF`, `Hankel Q-rank`, `Sym-Twin VOI`, `RBA`) (`anra-hexcore`) | `training/hexcore_curator.py` | **READY NOW (Zero-Dep Diagnostic)** | Dataset curation & preflight identifiability checks | Applies to finite symbolic / linearizable structure | `python3 tests/test_hexcore_cycle5_pure.py && python3 tests/test_hexcore_cycle6_pure.py` |
-| **D08** | `repaired_continuous_sgrba` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/learning_algorithms.py` | **READY (Specialized)** | Continuous coordinate-invariant diagnostics | Assumes near-orthogonal coordinate gauges | `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k sgrba` |
-| **D09** | `ContextualDualConeExecutor` (`CDCE`) & `CDCEByteAdapter` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/contextual_compiler.py` | **CONDITIONAL (Pair with `N08` Step Supervision / Competent Parent)** | Converged `Elendril X7` graft; trajectory-supervised hybrids | Do NOT train with final-token CE alone (`CE-32`) or graft onto unconverged parent (`NB4`) | `pytest research/neon_hexcore_program/tests/test_cdce_and_architectures.py` |
-| **D10** | `NonDilutedCognitiveRouter` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/contextual_compiler.py` | **SUPERSEDED BY `D13`** | Legacy `QIOSv2`, `NeonCDCE` | Early polarization causes `DEF-11`/`CE-31` collapse; upgrade to `D13` (`DecoupledCompetenceRouter`) | Log `alpha_mean` & `state_only` acc every eval |
-| **D11** | `PointerRoPEModel` + `log_p_unified` Graft Interface (`Elendril` + `neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/architectures/models.py`, `experiments/x7/models.py` | **READY (Elendril Trunk)** | Sequence-to-state readers, byte-level hybrids | Needs broad-fresh curriculum (`+20.22 pp`) and healthy `1/sqrt(d)` init | `pytest research/neon_hexcore_program/tests/test_cdce_and_architectures.py` |
-| **D12** | `ARCTStateBlock` + Runtime C4-01 Causal Switches (`anra-hexcore`) | `anra/core/hexcore_state.py`, `anra_brain.py` | **READY (Opt-In Production Hook)** | `CausalTransformerV2` (`use_hexcore=False` default preserved) | Pair with stream-isolated head (`CE-21`); never enable `allow_skip_slot` (`CE-27`) | `python3 tests/test_hexcore_c4_priorities_pure.py` |
-| **D13** | `DecoupledCompetenceRouter` (`N07`, `anra-hexcore`) | `anra/core/hexcore_state.py` | **READY (Opt-In `DEF-11` Cure)** | `QIOSv2`, `NeonCDCE`, any dual-pathway Attention + State hybrid | Call `decoupled_training_loss()`; keep `lang_head`/`state_head` separate (`CE-21`) | `python3 tests/test_gen_c_v3_pure.py` |
-| **D14** | `GSNPExpandableDSRLayer` (`N09`, `anra-hexcore`) | `anra/core/hexcore_state.py` | **READY (Full-Rank Continual Winner)** | Continual Transformer MLP/LoRA adapters & full-rank blind task streams | Tag `no_standard_wd`; call `check_rank_saturation_and_expand()` + `enforce_nullspace_invariance_()` (`CE-30`); bounded by `CE-33` | `python3 tests/test_gen_c_v3_pure.py` |
+| **D08** | `repaired_continuous_sgrba` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/learning_algorithms.py` | **READY_SPECIALIZED** | Continuous coordinate-invariant diagnostics | Assumes near-orthogonal coordinate gauges | `pytest research/neon_hexcore_program/tests/test_algorithms_dsr_metacog.py -k sgrba` |
+| **D09** | `ContextualDualConeExecutor` (`CDCE`) & `CDCEByteAdapter` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/contextual_compiler.py` | **CONDITIONAL (Pair with `N08` / Competent Parent)** | Converged `Elendril X7B` graft; trajectory-supervised hybrids | Do NOT train with final-token CE alone (`CE-32`) or graft onto unconverged parent (`NB4`) | `pytest research/neon_hexcore_program/tests/test_cdce_and_architectures.py` |
+| **D10** | `NonDilutedCognitiveRouter` (`neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/core/contextual_compiler.py` | **SUPERSEDED_BY_D13** | Legacy `QIOSv2`, `NeonCDCE` | Early polarization causes `DEF-11`/`CE-31` collapse; upgrade to `D13` (`DecoupledCompetenceRouter`) | Log `alpha_mean` & `state_only` acc every eval |
+| **D11** | `PointerRoPEModel` + `log_p_unified` Graft Interface (`Elendril` + `neon/hexcore-grand-discovery`) | `research/neon_hexcore_program/architectures/models.py`, `experiments/x7/models.py` | **READY_TRUNK** | Sequence-to-state readers, byte-level hybrids | Needs broad-fresh curriculum (`+20.22 pp`) and healthy `1/sqrt(d)` init | `pytest research/neon_hexcore_program/tests/test_cdce_and_architectures.py` |
+| **D12** | `ARCTStateBlock` + Runtime C4-01 Causal Switches (`REG-03..07` Repaired, `anra-hexcore`) | `anra/core/hexcore_state.py`, `anra_brain.py` | **OPT_IN_PYTORCH_STATIC_QUALIFIED** | `CausalTransformerV2` (`use_hexcore=False` default preserved) | Pair with stream-isolated head (`CE-21`); never enable `allow_skip_slot` (`CE-27`); Campaign C GPU replication queued | `python3 -m unittest tests/test_gen_c_v4_pure.py` |
+| **D13** | `DecoupledCompetenceRouter` (`N07-v4` Soft-RMS Logit-Normalized, `anra-hexcore`) | `anra/core/hexcore_state.py` | **PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION** | `QIOSv2`, `NeonCDCE`, any dual-pathway Attention + State hybrid | Cures `DEF-11` & `DEF-16`; requires $\rho \ge 1\%–2\%$ or `propose_active_shortcut_query()` (`CE-35`); Campaign A GPU queued | `python3 -m unittest tests/test_gen_c_v4_pure.py` |
+| **D14** | `GSNPExpandableDSRLayer` (`N09-v4` Thm-31 Blockwise + `DEF-13..15` Repaired, `anra-hexcore`) | `anra/core/hexcore_state.py` | **PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION** | Continual Transformer MLP/LoRA adapters & full-rank blind streams | Use `readout_norm_mode="blockwise"`, `sketch_mode="low_rank"`, `migrate_optimizer_state()`; Campaign B GPU queued | `python3 -m unittest tests/test_gen_c_v4_pure.py` |
+| **D15** | `AdaptiveFiberCDCE` (`N08-v4` `delta1`+`polar_l2`+`signed_l1` + Thm-33 Coprime TrajSup, `anra-hexcore`) | `anra/core/hexcore_state.py` | **PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION** | Multi-geometry world models (`DiscreteMerge`, `SignedParity`, `SO(2)`), text-rendered `HEX-V3` | Use coprime `step_mask` ($\gcd(t,m)=1$, Thm 33); Campaign A GPU queued | `python3 -m unittest tests/test_gen_c_v4_pure.py` |
 
 ---
 
@@ -584,19 +613,22 @@ Every donor below is ready for independent cross-branch reuse (zero full-branch 
 | **CE-30** | `AdamW` & unprojected `CSE` on `MemorylessDSR` | **C (Gen C)** | Coordinate-wise `exp_avg/sqrt(v)` leaks `0.8728` drift; unprojected `CSE` shifts $\|h\|_2$ (`1.535`) | `MemorylessDSRLayerV2` `enforce_nullspace_invariance_()` + $\ker(Q_1)$ CSE rows (`K-5.1`) |
 | **CE-31** | Coupled `0.05 * alpha * (1 - alpha)` router polarization | **C-V3** | Traps `alpha -> 0` (`+391/10000 > 0`) even vs 100%-perfect `state_head`; `198×` gradient starvation (`Thm 28`) | `DecoupledCompetenceRouter` (`N07` / `D13` / `K-3.5`, `1.0000` 5/5 seeds) |
 | **CE-32** | Terminal-only `L=3/6` CE on periodic operators | **C-V3** | `I^3 = P^3` (`P^6 = I`) achieves `0` terminal loss & `0/3` unseen `L=16` (`0.00%` 4-view joint in Exp 2) | `TrajSup-CDCE` (`N08` / `K-2.5`: `step1_sq_err = 6 > 0`, `67.5%` L3 / `49.5%` L32 OOD) |
-| **CE-33** | Zero-task-ID continual separation under $P_1 \equiv P_2$ | **C-V3** | Identical full input distributions with contradictory labels enforce `min_err_sq = 2` (`Thm 30`) | Sharp boundary; `GSNPExpandableDSRLayer` (`N09` / `D14` / `K-5.3`) solves all distinguishable full-rank & zero-mean anisotropic regimes (`99.4%–100%`) |
+| **CE-33** | Zero-task-ID continual separation under $P_1 \equiv P_2$ | **C-V3** | Identical full input distributions with contradictory labels enforce `min_err_sq = 2` (`Thm 30`) | Sharp boundary; `GSNPExpandableDSRLayer` (`N09-v4` / `D14` / `K-5.3`) solves all distinguishable full-rank & zero-mean anisotropic regimes |
+| **CE-34** | Global hidden normalization under dynamic width expansion | **C-V4** | Adding active `h_new` with `W2_new = 0` shrinks old logits from `3` to `15/13` (`drift^2 = 576/169`, `DEF-13`) | Theorem 31 **Blockwise-Normalized Readout** (`drift^2 = 0` identically in `GSNPExpandableDSRLayer` `N09-v4`) |
+| **CE-35** | Pure-shortcut observability barrier ($\rho = 0\%$) in passive routing | **C-V4** | When `lang` shortcut has `0%` error on training distribution, BOTH coupled & passive `N07` receive exact `0` state signal (`Thm 32`) | Active Shortcut Querying (`propose_active_shortcut_query()`, rescues `23.0% -> 85.3%` L10 at `rho = 0%`) |
+| **CE-36** | Non-coprime intermediate step supervision ($\gcd(t, m) > 1$) | **C-V4** | Over $\mathbb{Z}_6$ at `L=6`, step-2 leaves `2` indistinguishable ops (`34.7%` L32) and step-3 leaves `3` ops despite equal `2.0 tgt/ex` budget (`Thm 33`) | Coprime step supervision ($\gcd(t, m) = 1$, e.g., `t=1`: `97.8%` L32 at `3×` fewer labels than full traj) |
 
 ### B. Refuted Hypotheses & Dead Ends (`FH-01` through `FH-08`)
 - **`FH-01` (Universal Single-Geometry Contraction):** Refuted by Theorem 13, `CE-15`, `CE-16`, and NB1 8-Geometry GPU bakeoff. No single norm ball handles both orthogonal rotations and $k$-to-$1$ merges.
 - **`FH-02` (Residual Sidecar Composition in Transformers):** Refuted by `CE-10`, C4-01 causal intervention, and Gen B `0/6,144` flips. Adding a recurrent sidecar into an existing residual stream starves the recurrent core.
 - **`FH-03` (Label-Free Internal Confidence / Contraction Halting):** Refuted by Theorem 12 (`CE-14`), Cycle 5 audit (`100% -> 75%` labeled `IMPROVING`), and NB2 (`33.3%` vs `100%` verifier-grounded).
-- **`FH-04` (Full-Rank Nullspace Projection Alone Solves Continual Learning):** Refuted by Theorem 19 and NB2 GPU (`dsr_v2` froze plasticity to `0.0%–5.0%` new acc as `rank(Q1)` accumulated; requires bounded-rank `N03` or `CSE`).
+- **`FH-04` (Full-Rank Nullspace Projection Alone Solves Continual Learning):** Refuted by Theorem 19 and NB2 GPU (`dsr_v2` froze plasticity to `0.0%–5.0%` new acc as `rank(Q1)` accumulated; requires bounded-rank `N03` or `GSNPExpandableDSRLayer`).
 - **`FH-05` (Final-Token CE on `L=1..3` Induces Zero-Shot `L=16` Execution):** Refuted across all 5 architectures and 43 checkpoints in Gen C `NB3` and `NB4` (`<= 27.9%` dev, `<= 25.5%` confirm, `0%–2.8%` 4-view joint).
 - **`FH-06` (Unresidualized GRU Recurrence in Elendril `X2` / `HitchhikerHexcore` Without Step Supervision):** Refuted by Elendril `X2` (`U-k` `0.36%`) and Gen C `NB3` (`hitchhiker_hexcore` locked 100% onto `'A'` across all 7 runs).
 - **`FH-07` (Post-Hoc Algebraic `PGC` Fixes Neural Quasi-Involution Saddles):** Refuted by Theorem 9 (`aperiodic_n8` $\lambda_{\min} \ge 0.235$).
 - **`FH-08` (Finite-Degree `Koopman-SQFL` Handles Chaotic Maps):** Refuted by `CE-23` and NB1 GPU (`4,410` MSE at `L=8`).
 
-### C. Forensic Implementation & Experimental Defects Ledger (`DEF-01` through `DEF-12`)
+### C. Forensic Implementation & Experimental Defects Ledger (`DEF-01` through `DEF-16` & `REG-01` through `REG-07`)
 
 | Defect ID | Branch / Campaign | Exact Bug Discovered | Scientific Impact | Status |
 |---|---|---|---|---|
@@ -610,29 +642,34 @@ Every donor below is ready for independent cross-branch reuse (zero full-branch 
 | **DEF-08** | Gen B (`scientific_worker.py` `R` arms) | `token_embed.mean(1)` feature mismatch + post-step projection + WD overwrite | Latent DSR failure (masked because parents failed 85% gate) | `[REPAIRED]` in Gen C (`MemorylessDSRLayerV2`) |
 | **DEF-09** | Gen B (`S` learning curves & cross-scale QIOS) | Overwrote single `curve_predictions.jsonl`; byte-identical QIOS preds across `S3/S9/S20` | Curve checkpoints unrescorable; cross-scale constant collapse | `[REPAIRED]` in Gen C (per-checkpoint hashes & archives) |
 | **DEF-10** | Gen C (`observatory.py::_set_switch` pre-`395d52ec`) | Iterated `[model, *model.modules()]`, leaking `disable_donor=True` / `disable_state_transport=True` into `confirm` | Fabricated fake `30.99%` raw confirm on `NB4` `graft_cdce` & shifted `qios_v2` `invert_router` by `-20.1 pp` | `[REPAIRED]` (`395d52ec`; all 43 checkpoints rescored) |
-| **DEF-11** | Gen C (`NB3` `NonDilutedCognitiveRouter`) | Symmetric `0.05 * alpha * (1 - alpha)` polarization locked `alpha < 0.05` in `100%` of 14 checkpoints | Suppressed `state_head` (`0` transport flips) on `QIOSv2` & `NeonCDCE` | `[REPAIRED-THEOREM+5SEED]` (`N07` / `D13` `DecoupledCompetenceRouter`; GPU NB3 confirmation next) |
-| **DEF-12** | Gen C (`build_notebooks.py` `x7_bridge`) | Packaged `experiments/x7/` without `experiments/x6/` | `x7_bridge` unavailable in NB4 (unused by `HEX-V3`, blocks direct `X7` graft) | `[OPEN]` — fix before `X7` Graft V3 (`Q-P1.1`) |
+| **DEF-11** | Gen C (`NB3` `NonDilutedCognitiveRouter`) | Symmetric `0.05 * alpha * (1 - alpha)` polarization locked `alpha < 0.05` in `100%` of 14 checkpoints | Suppressed `state_head` (`0` transport flips) on `QIOSv2` & `NeonCDCE` | `[REPAIRED-PROTOTYPE]` (`N07-v4` / `D13`; Campaign A GPU confirmation queued) |
+| **DEF-12** | Gen C (`build_notebooks.py` `x7_bridge`) | Packaged `experiments/x7/` without `experiments/x6/` | `x7_bridge` unavailable in NB4 (blocks direct `X7` graft) | `[OPEN]` — fix before `X7` Graft V3 (`Q-P1.1`) |
+| **DEF-13** | Gen C-V3 (`GSNPExpandableDSRLayer`) | Global hidden-vector normalization shrunk old-task logits upon adding active new hidden units (`CE-34`) | Nonzero immediate expansion drift (`-11.6pp` to `-15.9pp` avg8 on 8 tasks) | `[REPAIRED]` in Gen C-V4 (Thm 31 blockwise readout, `0.000000` drift) |
+| **DEF-14** | Gen C-V3 (`GSNPExpandableDSRLayer`) | Dynamic `w1`/`w2` parameter replacement orphaned optimizer param-group references & AdamW `exp_avg`/`exp_avg_sq` | Silent training freeze or optimizer crash after expansion | `[REPAIRED]` in Gen C-V4 (`migrate_optimizer_state()` for AdamW/SGD/Muon) |
+| **DEF-15** | Gen C-V3 (`GSNPExpandableDSRLayer`) | `state_dict()` omitted dynamic block topology, frozen counts, and Gaussian sketch lists | Fresh-process checkpoint reload failed or corrupted routing | `[REPAIRED]` in Gen C-V4 (`get_extra_state()`/`export_adaptation_state()`/`from_adaptation_state()`) |
+| **DEF-16** | Gen C-V3 (`DecoupledCompetenceRouter` raw mixing) | Logit-scale asymmetry ($\|z_{\text{lang}}\| \gg \|z_{\text{state}}\|$) let 96% shared-correct shortcuts drown out `z_state` even at `opAcc=1.0` & `alpha=0.50` | Level 2 = `22.4%`, Level 3 = `28.6%` despite `100%` operator recovery | `[REPAIRED]` in Gen C-V4 (Soft-RMS logit norm `_scale_logits`, Level 3 = `100.0%`, Level 2 = `64.0%`) |
+| **REG-01..07** | `anra-hexcore` commit `5c2dfb20` (reverted `7b6579e0`) | 7 historical regressions: Stinespring batch slice (`REG-01`), DualFiber simplex helper (`REG-02`), AR-CT semantics/cache (`REG-03/04`), LM-head isolation (`REG-05`), DSR normalized hidden directions (`REG-06`), missing Thm 27 test (`REG-07`) | Broke multi-batch CPTP, KV-cache, LM isolation, and Theorem 27 integration test | `[REPAIRED]` in Gen C-V4 (`anra/core/hexcore_state.py`, `anra_brain.py`, `tests/test_hexcore_integration.py`) |
 
 ---
 
 ## 6. Prioritized Research Queue (`Q-P0` through `Q-P3`)
 
-Ordered strictly by **expected scientific information gain per GPU-hour** given all verified Gen A + Gen B + Gen C + Gen C-V3 evidence:
+Ordered strictly by **expected scientific information gain per GPU-hour** given all verified Gen A + Gen B + Gen C + Gen C-V3 + Gen C-V4 evidence:
 
-### `Q-P0` — Blocking Mechanistic Fixes (Gen C-V3 Exact Proofs & 5-Seed Mechanisms Verified; GPU Scale-Up Next)
-1. **`Q-P0.1` — Cure Router Pathway Collapse (`DEF-11` / `CE-31`) — `[SOLVED IN GEN C-V3; GPU NB3 RE-RUN NEXT]`:** Solved mathematically (`Theorem 28`) and across 5/5 seeds (`exp1_cure_router_collapse_n07.json`: `L10 28.25% -> 100.00%`, `alpha_comp 0.0000 -> 1.0000`, `disStateFlip 0.0000 -> 0.7175`) via `DecoupledCompetenceRouter` (`N07` / Donor `D13`). Next: drop `D13` into full PyTorch GPU `NB3` (`QIOSv2` & `NeonCDCE`).
-2. **`Q-P0.2` — Intermediate Trajectory Supervision on `HEX-V3` (`CE-32`) — `[SOLVED IN GEN C-V3; GPU NB4 TEXT RE-RUN NEXT]`:** Proven mathematically (`Theorem 29`) and verified across 5 seeds (`exp2_trajectory_supervised_cdce_n08.json`: `TrajSup_CDCE_N08` breaks `Periodic_CE32_L6` from `0.00%` to `67.5%` L3 / `49.5%` L32 4-view joint OOD across all 4 families while `DenseMLP` fails at `0%`). Next: wire `intermediate_states[1..L]` into full text-rendered `HEX-V3` GPU training.
-3. **`Q-P0.3` — Break Ambient Input-Rank Saturation Wall (`CE-33`) & Deploy into Transformer Adapters — `[SOLVED IN GEN C-V3; GPU TRANSFORMER ADAPTER NEXT]`:** Solved mathematically (`Theorem 30`) and across 5 seeds × 4 regimes (`exp3_gsnp_dsr_rank_escape_n09.json`) via `GSNPExpandableDSRLayer` (`N09` / Donor `D14`): achieves **`100.0%` all-4 (`0.0%` forget)** on `correlated_high_rank` and **`99.38%` all-4** on `zero_mean_anisotropic_high_rank`, beating `replay_64` with **zero raw replay**. Next: integrate `D14` into Transformer MLP/attention adapters on sequential reasoning splits (parent competence strictly gated `>= 85%`).
+### `Q-P0` — Owner Kaggle 2×T4 GPU Validation Campaigns (Source-Pinned & Ready to Launch)
+1. **`Q-P0.1` — Execute Campaign A (`GEN_C_V4_CAMPAIGN_A_QUALIFY_N07_N08_T4X2.ipynb`):** Run blocking PyTorch CUDA runtime + JS–PyTorch parity suite, then confirm Neural `N07-v4` (Transformer Levels 5–6 with C4-01 causal switches) and Neural `N08-v4` (`AdaptiveFiberCDCE` matched-budget coprime supervision on Periodic $\mathbb{Z}_6$ / HEX-V3).
+2. **`Q-P0.2` — Execute Campaign B (`GEN_C_V4_CAMPAIGN_B_N09_CONTINUAL_NEURAL_T4X2.ipynb`):** Validate `GSNPExpandableDSRLayer` (`N09-v4`) inside neural FFNs/adapters across 8–16 sequential tasks with equal-final-capacity controls, `low_rank` compression, unknown boundaries, `migrate_optimizer_state`, and fresh-process checkpoint round-trip.
+3. **`Q-P0.3` — Execute Campaign C (`GEN_C_V4_CAMPAIGN_C_CROSSBRANCH_ELENDRIL_HITCHHIKER_S20_T4X2.ipynb`):** 5-seed matched replication of historical Elendril R-Ref + AR-CT (with Dense & Sham-State controls), Hitchhiker Y8B + Elendril X7B hybrids, S3/S9/S20 unified synergy, and **SHA-256 locked post-cohort confirmation** (replacing invalidated NB4 confirm).
 
 ### `Q-P1` — High-Value Cross-Branch Transfers
-4. **`Q-P1.1` — Multi-Seed `CDCE` Graft onto Converged Elendril `X7` Parent:** Fix `build_notebooks.py` (`DEF-12`) to package `experiments/x6` + `experiments/x7`, then run the matched 4-arm quartet (`parent`, `graft_cdce`, `dense_ctrl`, `sham_ctrl`) across **3+ seeds** on a converged Elendril `X7` parent (`~82.9%` joint) targeting the `0/64` `C`-family compositional wall (`C01–C04, C07, C10`) with repaired frozen `disable_donor` evaluation and `ConfirmLock`.
-5. **`Q-P1.2` — Re-test `Y8` Cosine-vs-Dot Width Transition on a Converged `HitchhikerHexcore` Model:** Add residual skip connections + intermediate-state supervision to `HitchhikerHexcoreDecomposedModel` so it escapes the `18.06%` `'A'` majority basin first, then test `use_cosine ∈ {False, True}` across `S3` vs `S20` width scaling.
-6. **`Q-P1.3` — End-to-End Verifier-Guided Active Loop:** Couple `VerifierResidualStoppingController` (`D04`) + `Symmetry-Twin VOI` (`K-1.2`) to a live multi-step reasoning model on partially observable `HEX-V3` worlds with adversarial `CE-18` gaps and measure accuracy-per-query Pareto frontiers.
+4. **`Q-P1.1` — Multi-Seed `CDCE` Graft onto Converged Elendril `X7B` Parent:** Fix `build_notebooks.py` (`DEF-12`) to package `experiments/x6` + `experiments/x7`, then run matched 4-arm quartet targeting Elendril X7B's `0%–0.78%` 10-family DIAG wall.
+5. **`Q-P1.2` — Solve Hitchhiker `Y8B` Queried-Key Erasure (`0/384`) via Hybrid State Core:** Pair Hitchhiker's `384/384` clean KV reader with `N07-v4` + `AdaptiveFiberCDCE` to support non-monotonic key deletion and multi-step composition.
+6. **`Q-P1.3` — End-to-End Verifier-Guided Active Loop:** Couple `VerifierResidualStoppingController` (`D04`) + `Symmetry-Twin VOI` (`K-1.2`) + `propose_active_shortcut_query()` (`D13`).
 
 ### `Q-P2` — Deeper Foundational Open Problems
-7. **`Q-P2.1` — Joint Language-Modeling + Exact State Execution Without Interference:** Resolve why joint LM perplexity + compositional state training stalls in shared Transformer trunks (`exp3`: `26.25%` vs `C4-01..03`: `91.5%`), testing hard channel-partitioned attention masks + `DecoupledCompetenceRouter` (`D13`) + trajectory supervision (`N08`).
-8. **`Q-P2.2` — Subspace Compression / Distillation Under Unbounded Continual Streams:** Extend `GSNPExpandableDSRLayer` (`D14`) with periodic sketch/block distillation (or $K$-component GMM sketches) so width stays bounded across $T \gg 10$ multimodal sequential tasks.
-9. **`Q-P2.3` — General Nonlinear Representation Discovery Beyond Finite Markov States:** Extend `CDCE` and `repaired_continuous_sgrba` to non-Markovian content-addressable structures (arbitrary code ASTs, variable-length stacks/heaps, noisy natural-language state updates).
+7. **`Q-P2.1` — Joint Language-Modeling + Exact State Execution Without Interference:** Resolve shared-trunk interference using hard channel partitioning + `DecoupledCompetenceRouter` (`D13`) + coprime trajectory supervision (`D15`).
+8. **`Q-P2.2` — Subspace Compression / Distillation Under Unbounded Multimodal Streams ($T \gg 16$):** Extend `GSNPExpandableDSRLayer` (`D14`) with periodic block distillation or $K$-component GMM sketches.
+9. **`Q-P2.3` — Non-Markovian Content-Addressable Compilation Beyond Finite State Spaces:** Extend `AdaptiveFiberCDCE` and `repaired_continuous_sgrba` to variable-length code ASTs, stacks/heaps, and natural language.
 
 ### `Q-P3` — Explicitly Deprioritized / Retired Directions (Do Not Spend GPU Budget)
 - Multi-scale sweeps of `StinespringCPTPStateBlock` for general classical backbones (`CE-15`).
@@ -647,7 +684,7 @@ Ordered strictly by **expected scientific information gain per GPU-hour** given 
 After **every** significant research iteration (proof, GPU run, forensic rescore, or cross-branch transfer):
 1. **Update Affected Entries:** Edit the corresponding `K-*`, `D*`, `CE-*`, `DEF-*`, or `Q-P*` entry in both `RESEARCH_KNOWLEDGE_REGISTRY.md` and `RESEARCH_KNOWLEDGE_REGISTRY.json`.
 2. **Never Delete Failed Runs:** Reclassify failed ideas to `[FAILED-HYPOTHESIS]` or `[IMPL-DEFECT]` with exact quantitative evidence and commit SHA.
-3. **Preserve Strict Generation Separation:** Never mix local CPU smoke checks (`local_qualification`) with multi-seed GPU confirmation runs (`OWNER_RUN_*`) or unverified theoretical claims.
+3. **Preserve Strict Generation Separation:** Never mix local CPU/JS prototype verification with multi-seed GPU confirmation runs (`OWNER_RUN_*`) or unverified theoretical claims.
 4. **Validate Integrity:** Run `python3 tests/test_research_knowledge_registry.py` before pushing.
 5. **Log Revision Below:** Append a one-line entry to the changelog table.
 
@@ -656,4 +693,5 @@ After **every** significant research iteration (proof, GPU run, forensic rescore
 | Date | Revision | Branch / Anchor Commits | Summary of Knowledge Added or Reclassified |
 |---|---|---|---|
 | `2026-12-07` | `v1.0` | `anra-hexcore` (`5c2dfb20`, `7b6579e0`) + `neon/hexcore-grand-discovery` (`f368f75a`, `395d52ec`) | Initial unified cross-generation classification covering Gen A (`Cycles 1–7`, `C4-01..08`, `P0`, `Thm 1–27`, `CE-1..28`), Gen B (Codex Kaggle validation `B/D/E/F/G/O/R/S`), Gen C (`NB1–NB4` V2 GPU runs, 43 rescored checkpoints, `N01–N06`, `CE-29..30`, `DEF-01..12`), 12 transferable donors (`D01–D12`), compatibility map, negative-knowledge ledger, and `Q-P0..Q-P3` queue. |
-| `2026-12-07` | `v1.1` | `anra-hexcore` (`Gen C-V3`) + synced to `neon/hexcore-grand-discovery` | Added Gen C-V3 breakthroughs solving `Q-P0.1` (`N07` / `K-3.5` / `D13` `DecoupledCompetenceRouter`, `Thm 28`, `CE-31`: rescues `NB3` router collapse `28.25% -> 100.0%` across 5/5 seeds), `Q-P0.2` (`N08` / `K-2.5` `TrajSup-CDCE`, `Thm 29`, `CE-32`: breaks periodic `L=6` wall `0.0% -> 67.5%` L3 / `49.5%` L32 OOD 4-view joint), and `Q-P0.3` (`N09` / `K-5.3` / `D14` `GSNPExpandableDSRLayer`, `Thm 30`, `CE-33`: breaks full-rank 32D & zero-mean anisotropic continual walls at `100.0%` / `99.38%` all-4, beating `replay_64` with zero raw replay). |
+| `2026-12-07` | `v1.1` | `anra-hexcore` (`fd35efd9`) + synced to `neon/hexcore-grand-discovery` (`ca6f9f63`) | Added Gen C-V3 prototypes (`N07` / `K-3.5` / `D13`, `N08` / `K-2.5`, `N09` / `K-5.3` / `D14`, `Thm 28–30`, `CE-31..33`). |
+| `2026-12-08` | `v2.0` | `anra-hexcore` (`Gen C-V4`) + registry-only sync to `neon/hexcore-grand-discovery` | Upgraded schema to `v2.0` (single `primary_status` + orthogonal maturity/readiness fields); honestly reclassified `D12–D15` readiness tiers; added Donor `D15` (`AdaptiveFiberCDCE`), `K-3.6` (Unified 8-Cell Synergy `1.0000` ONLY for `N07+N08+N09`), `Thm 31–33`, `CE-34..36`, `DEF-13..16` (including `DEF-16` logit-scale asymmetry cured by `N07-v4` Soft-RMS), repaired `REG-01..07`, refreshed `Elendril` (`c1626853`) & `hitchhiker` (`f101d7f4`), and queued Kaggle 2×T4 Campaigns A–C (`Q-P0.1..0.3`). |

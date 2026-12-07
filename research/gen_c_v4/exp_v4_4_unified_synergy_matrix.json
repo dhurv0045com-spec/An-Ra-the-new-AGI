@@ -1,0 +1,316 @@
+{
+  "schema": "gen-c-v4-exp4-unified-synergy-matrix-v2",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "synergy_matrix": {
+    "None_Baseline": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 0,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N07_only": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 0,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N08_only": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 0,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N09_only": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 0,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N07_plus_N08": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 1,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N07_plus_N09": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 0,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N08_plus_N09": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 0,
+      "mean_worldB_L16": 0,
+      "mean_unifiedHarmonic": 0,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 0,
+          "worldB_L16": 0,
+          "unifiedHarmonic": 0
+        }
+      ]
+    },
+    "N07_N08_N09_Unified": {
+      "mean_retAcc": 1,
+      "mean_worldA_L16_ret": 1,
+      "mean_worldB_L16": 1,
+      "mean_unifiedHarmonic": 1,
+      "per_seed": [
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 1,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 1
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 1,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 1
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 1,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 1
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 1,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 1
+        },
+        {
+          "retAcc": 1,
+          "worldA_L16_ret": 1,
+          "worldB_L16": 1,
+          "unifiedHarmonic": 1
+        }
+      ]
+    }
+  }
+}
