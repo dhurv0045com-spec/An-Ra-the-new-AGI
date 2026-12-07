@@ -12,7 +12,19 @@ from experiments.x7b.math import (
     compute_x7b_objective_losses, measure_gradient_conflict,
     qualify_candidate_scoring,
 )
-from tests.test_x7_objectives import TinyTeacher
+try:
+    from tests.test_x7_objectives import TinyTeacher
+except ModuleNotFoundError:
+    import importlib.util
+    from pathlib import Path
+
+    _spec = importlib.util.spec_from_file_location(
+        "test_x7_objectives", Path(__file__).with_name("test_x7_objectives.py")
+    )
+    assert _spec is not None and _spec.loader is not None
+    _mod = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    TinyTeacher = _mod.TinyTeacher
 
 
 def test_batched_candidate_likelihood_matches_serial_and_preserves_gradients():
