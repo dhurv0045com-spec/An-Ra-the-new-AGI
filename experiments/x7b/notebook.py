@@ -37,7 +37,12 @@ def build_notebook(
             "--input", "/kaggle/input",
         ],
         inventory_command=["python", "-m", "experiments.x7b.launch", "--inventory"],
-        discover_kaggle_inputs=("X7_ALL_OUTPUTS.zip", "ELENDRIL_V8_X6_FULL.zip"),
+        discover_kaggle_inputs=(
+            "ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c",
+            "ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c.zip",
+            "X7_ALL_OUTPUTS.zip",
+            "ELENDRIL_V8_X6_FULL.zip",
+        ),
         mirror_outputs_to_working=True,
         preflight_commands=(
             ["python", "-m", "anra_v5.palantiri", "calibrate"],
