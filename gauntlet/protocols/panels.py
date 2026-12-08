@@ -12,7 +12,7 @@ from anra_v5.planthir.contracts import detect_truth_leaks
 
 from gauntlet.contracts import canonical_sha256
 
-PANEL_GENERATOR_VERSION = "gauntlet-worlds-v1.0"
+PANEL_GENERATOR_VERSION = "gauntlet-worlds-v2.0"
 RENDERER_PAIR: tuple[str, str] = ("compact_kv_v1", "structured_prose_v1")
 
 X_FAMILIES: tuple[str, ...] = (
@@ -386,6 +386,10 @@ def _build_parent_spec(family: str, parent_idx: int, rng: random.Random) -> list
                 cur_qx, cur_qy = qx, qy
             demos = [(x, y, _eval_f17_op(cur_spec, x, y)) for x, y in pts]
             compat = enumerate_compatible_f17_ops(demos)
+            if _eval_f17_op(cur_spec, cur_qx, cur_qy) == 0:
+                cur_qx = (cur_qx % 15) + 1
+            if _eval_f17_op(cur_spec, cur_qx, cur_qy) == 0:
+                cur_qy = (cur_qy % 15) + 1
             ans = str(_eval_f17_op(cur_spec, cur_qx, cur_qy))
             demo_str = ",".join(f"({x},{y})->{z}" for x, y, z in demos)
             fields = [
@@ -1039,4 +1043,43 @@ def build_panel(
         sealed=sealed,
         panel_digest=panel_digest,
         cases=tuple(cases),
+    )
+
+
+def panel_from_cases(
+    panel_id: str,
+    cases: Sequence[GauntletCase],
+    *,
+    panel_class: str = "external_locked",
+    sealed: bool = False,
+    seed: int = 0,
+    parents_per_family: int = 1,
+) -> PanelManifest:
+    """Wrap an external locked sequence of GauntletCases into an immutable PanelManifest."""
+    case_tup = tuple(cases)
+    fams = tuple(sorted({c.family for c in case_tup}))
+    parents = len({c.parent_id for c in case_tup})
+    digest_payload = {
+        "panel_id": str(panel_id),
+        "panel_class": str(panel_class),
+        "generator_version": PANEL_GENERATOR_VERSION,
+        "renderers": list(RENDERER_PAIR),
+        "seed": int(seed),
+        "families": list(fams),
+        "parents_per_family": int(parents_per_family),
+        "case_digests": [c.prompt_sha256() for c in case_tup],
+    }
+    return PanelManifest(
+        panel_id=str(panel_id),
+        panel_class=str(panel_class),
+        generator_version=PANEL_GENERATOR_VERSION,
+        renderers=RENDERER_PAIR,
+        seed=int(seed),
+        families=fams,
+        parents_per_family=int(parents_per_family),
+        total_parents=parents,
+        total_views=len(case_tup),
+        sealed=bool(sealed),
+        panel_digest=canonical_sha256(digest_payload),
+        cases=case_tup,
     )

@@ -55,7 +55,7 @@ def run_g01(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     notes: list[str] = []
     if mod is not None:
         max_ctx = int(getattr(mod, "max_ctx", 512))
-        panel = ctx.get_panel("public_anchor_v1")
+        panel = ctx.get_panel()
         max_prompt_bytes = max(len(c.public_prompt.encode("utf-8")) for c in panel.cases)
         ctx_ok = max_prompt_bytes + 48 <= max_ctx
         checks.append(ctx_ok)
@@ -100,21 +100,29 @@ def run_g02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             failure_reason="Graft preservation check requires generation and disable_donor ablation",
             is_fixture=ctx.adapter.manifest.is_fixture,
         )
-    panel = ctx.get_panel("public_anchor_v1")
+    panel = ctx.get_panel()
     sample = [c for c in panel.cases if c.family in X_FAMILIES[:4]][:4]
     prompts = [c.public_prompt for c in sample]
     intact = [p.raw_text for p in ctx.adapter.generate_batch(prompts, max_new_bytes=24)]
     with ctx.adapter.ablate_mechanism("disable_donor"):
         parent_only = [p.raw_text for p in ctx.adapter.generate_batch(prompts, max_new_bytes=24)]
     preservation = sum(1 for a, b in zip(intact, parent_only) if a == b) / max(1, len(sample))
+    a11_res = ctx.test_results.get("A11")
+    donor_dead_zero_grad = bool(a11_res is not None and a11_res.status == TestStatus.FAIL)
     return _make_g_result(
         contract,
-        status=TestStatus.OBSERVED,
-        primary_value=preservation,
-        score_0_100=100.0 * preservation,
-        numerator=sum(1 for a, b in zip(intact, parent_only) if a == b),
+        status=TestStatus.FAIL if donor_dead_zero_grad else TestStatus.OBSERVED,
+        primary_value=0.0 if donor_dead_zero_grad else preservation,
+        score_0_100=0.0 if donor_dead_zero_grad else (100.0 * preservation),
+        numerator=0 if donor_dead_zero_grad else sum(1 for a, b in zip(intact, parent_only) if a == b),
         denominator=max(1, len(sample)),
-        submetrics={"intact_vs_donor_off_agreement": preservation},
+        submetrics={
+            "intact_vs_donor_off_agreement": preservation,
+            "paired_case_ids": [c.case_id for c in sample],
+            "donor_disconnected": donor_dead_zero_grad,
+        },
+        failure_reason="Preservation is vacuous because graft/donor pathway receives zero gradient (A11 FAIL)" if donor_dead_zero_grad else None,
+        hints=("disconnected_graft_wiring",) if donor_dead_zero_grad else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
 
@@ -124,7 +132,7 @@ def run_g03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     if not ctx.adapter.capabilities.can_generate:
         return _make_g_result(contract, status=TestStatus.NOT_RUN_UNSUPPORTED, primary_value=None)
     kernel = TypedByteSequenceKernel()
-    panel = ctx.get_panel("public_anchor_v1")
+    panel = ctx.get_panel()
     ans_case = next((c for c in panel.cases if c.gold_op == "ANSWER"), panel.cases[0])
     abs_case = next((c for c in panel.cases if c.gold_op == "ABSTAIN"), panel.cases[-1])
     worlds = [

@@ -21,7 +21,80 @@ from gauntlet.contracts import (
 )
 from gauntlet.protocols.custody import check_run_comparability
 
-from .stats import cluster_bootstrap_ci, cohens_h, exact_mcnemar_test, holm_bonferroni_adjust, wilson_ci
+from .stats import (
+    bootstrap_paired_families,
+    cluster_bootstrap_ci,
+    cohens_h,
+    compute_ece_and_brier,
+    exact_mcnemar_test,
+    holm_bonferroni_adjust,
+    wilson_ci,
+)
+
+
+def _profile_rating(
+    name: str,
+    rows: Sequence[TestResult],
+    *,
+    invalidated: bool = False,
+) -> dict[str, Any]:
+    """Compute one explicit 0-100 rating profile; unmeasured capabilities remain UNKNOWN_UNMEASURED (None)."""
+    if invalidated:
+        return {
+            "profile": name,
+            "score_0_100": None,
+            "status": "INVALIDATED",
+            "tests_considered": [r.test_id for r in rows],
+            "tests_executed": len(rows),
+            "unknown_reason": "Hard integrity gate failed (I01-I04); dependent scores invalidated.",
+        }
+    executed = [
+        r for r in rows if r.status in (TestStatus.PASS, TestStatus.FAIL, TestStatus.OBSERVED)
+    ]
+    if not executed:
+        return {
+            "profile": name,
+            "score_0_100": None,
+            "status": "UNKNOWN_UNMEASURED",
+            "tests_considered": [r.test_id for r in rows],
+            "tests_executed": 0,
+            "unknown_reason": "No applicable or executed tests for this dimension.",
+        }
+    scored = [float(r.score_0_100) for r in executed if r.score_0_100 is not None]
+    if not scored:
+        return {
+            "profile": name,
+            "score_0_100": None,
+            "status": "OBSERVED_NO_NUMERIC_RATING",
+            "tests_considered": [r.test_id for r in executed],
+            "tests_executed": len(executed),
+            "unknown_reason": "Executed tests emitted diagnostic/unbounded metrics without fixed 0-100 scale.",
+        }
+    return {
+        "profile": name,
+        "score_0_100": round(sum(scored) / len(scored), 4),
+        "status": "SCORED",
+        "tests_considered": [r.test_id for r in executed if r.score_0_100 is not None],
+        "tests_executed": len(executed),
+        "unknown_reason": None,
+    }
+
+
+def _audit_exposure_rows(exposure_by_run: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    rows = [{"arm_id": str(k), **dict(v)} for k, v in exposure_by_run.items()]
+    try:
+        from anra_v5.planthir.design import audit_matched_exposure
+
+        return dict(audit_matched_exposure(rows, arm_key="arm_id"))
+    except Exception:
+        mismatches: list[str] = []
+        if len(rows) >= 2:
+            ref = rows[0]
+            for r in rows[1:]:
+                for fld in ("updates", "successful_updates", "effective_batch_size", "presentations", "parameter_count"):
+                    if ref.get(fld) is not None and r.get(fld) is not None and r.get(fld) != ref.get(fld):
+                        mismatches.append(f"{r['arm_id']}: {fld}={r.get(fld)} != {ref['arm_id']}({ref.get(fld)})")
+        return {"passed": len(mismatches) == 0, "mismatches": mismatches, "arms": len(rows)}
 
 
 def build_scorecard(
@@ -29,10 +102,12 @@ def build_scorecard(
     results: Sequence[TestResult],
     evidence: Sequence[EvidenceRecord],
 ) -> Scorecard:
-    """Aggregate test results into a multi-axis Scorecard without collapsing orthogonal dimensions."""
+    """Aggregate test results into a multi-axis Scorecard with 9 explicit rating profiles."""
     by_cat: dict[str, list[TestResult]] = defaultdict(list)
+    by_id: dict[str, TestResult] = {}
     for r in results:
         by_cat[r.category].append(r)
+        by_id[r.test_id] = r
 
     # Integrity gate: any FAIL / ERROR / INVALID_INSTRUMENT on I01..I04 invalidates dependent learned scores
     hard_integrity = {"I01", "I02", "I03", "I04"}
@@ -136,6 +211,23 @@ def build_scorecard(
     if plan.budget.rankable and integrity_ok and len(cog_fam_rates) >= 6:
         published_overall = 100.0 * sum(cog_fam_rates) / len(cog_fam_rates)
 
+    # Nine orthogonal explicit 0-100 rating profiles (missing -> None, NEVER 0.0)
+    cog_rows = [by_id[tid] for tid in ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11") if tid in by_id]
+    gen_rows = [by_id[tid] for tid in ("C04", "C05", "C10", "C12") if tid in by_id]
+    mem_rows = [by_id[tid] for tid in ("A09", "C08", "C13", "L09", "L10") if tid in by_id]
+    int_rows = list(by_cat.get("integration", [])) + ([by_id["A11"]] if "A11" in by_id else [])
+    rating_profiles = {
+        "architecture_quality": _profile_rating("architecture_quality", by_cat.get("architecture", [])),
+        "algorithm_quality": _profile_rating("algorithm_quality", by_cat.get("algorithm", [])),
+        "data_quality": _profile_rating("data_quality", by_cat.get("data", [])),
+        "cognitive_capabilities": _profile_rating("cognitive_capabilities", cog_rows, invalidated=not integrity_ok),
+        "generalization": _profile_rating("generalization", gen_rows, invalidated=not integrity_ok),
+        "memory_and_adaptation": _profile_rating("memory_and_adaptation", mem_rows, invalidated=not integrity_ok),
+        "integration_quality": _profile_rating("integration_quality", int_rows, invalidated=not integrity_ok),
+        "computational_efficiency": _profile_rating("computational_efficiency", by_cat.get("efficiency", [])),
+        "engineering_integrity": _profile_rating("engineering_integrity", by_cat.get("integrity", [])),
+    }
+
     coverage = {
         "planned_count": len(plan.selected_tests),
         "executed_count": len(results),
@@ -164,6 +256,7 @@ def build_scorecard(
         weakest_capabilities=weakest,
         caveats=tuple(caveats),
         published_overall_score=published_overall,
+        rating_profiles=rating_profiles,
     )
 
 
@@ -184,8 +277,10 @@ def compare_runs(
     run_dirs: Sequence[Path | str],
     *,
     require_compatible: bool = True,
+    exposure_by_run: Mapping[str, Mapping[str, Any]] | None = None,
+    require_matched_exposure: bool = False,
 ) -> ComparisonReport:
-    """Compare two or more Gauntlet runs using paired McNemar, cluster bootstrap CI, & Holm-Bonferroni."""
+    """Compare two or more Gauntlet runs using paired McNemar, cluster bootstrap CI, exposure audit & Holm-Bonferroni."""
     if len(run_dirs) < 2:
         raise ValueError("compare_runs requires at least 2 run directories")
     bundles = [_load_run_bundle(d) for d in run_dirs]
@@ -213,6 +308,11 @@ def compare_runs(
                 denom_reasons.append(
                     f"{rid}: test {tid} denominator {cr.get('panel_denominator')} != {br.get('panel_denominator')}"
                 )
+    if exposure_by_run is not None:
+        exp_audit = _audit_exposure_rows(exposure_by_run)
+        if not exp_audit.get("passed", True) and require_matched_exposure:
+            for mm in exp_audit.get("mismatches", ()):
+                denom_reasons.append(f"EXPOSURE_MISMATCH:{mm}")
     compat = len(denom_reasons) == 0
 
     if require_compatible and not compat:
@@ -346,3 +446,91 @@ def export_comparison_csv(report: ComparisonReport, path: Path | str) -> Path:
                 flat[f"{cid}_delta"] = cinfo.get("delta")
             writer.writerow(flat)
     return out
+
+
+def compare_cohorts(
+    control_run_dirs: Sequence[Path | str],
+    treatment_run_dirs: Sequence[Path | str],
+    *,
+    exposure_by_run: Mapping[str, Mapping[str, Any]] | None = None,
+    require_compatible: bool = True,
+    require_matched_exposure: bool = True,
+) -> dict[str, Any]:
+    """Compare seed-replicated control vs treatment cohorts with paired family bootstrap, Holm-Bonferroni & Pareto frontier."""
+    if not control_run_dirs or not treatment_run_dirs:
+        raise ValueError("compare_cohorts requires non-empty control_run_dirs and treatment_run_dirs")
+    ctrl_bundles = [_load_run_bundle(d) for d in control_run_dirs]
+    trt_bundles = [_load_run_bundle(d) for d in treatment_run_dirs]
+    all_manifests = [b["manifest"] for b in ctrl_bundles + trt_bundles]
+    compat, reasons, fp = check_run_comparability(all_manifests)
+    all_reasons = list(reasons)
+    exposure_audit = None
+    if exposure_by_run is not None:
+        exposure_audit = _audit_exposure_rows(exposure_by_run)
+        if require_matched_exposure and not exposure_audit.get("passed", True):
+            all_reasons.extend(f"EXPOSURE_MISMATCH:{m}" for m in exposure_audit.get("mismatches", ()))
+    compat = len(all_reasons) == 0
+    if require_compatible and not compat:
+        return {
+            "schema": "gauntlet-cohort-comparison-v2",
+            "compatible": False,
+            "incompatibility_reasons": all_reasons,
+            "exposure_audit": exposure_audit,
+        }
+
+    # Per-family bootstrap & calibration/regret across replicated cohorts
+    ctrl_fams: dict[str, list[float]] = defaultdict(list)
+    trt_fams: dict[str, list[float]] = defaultdict(list)
+    for b in ctrl_bundles:
+        for fam, info in b["scores"].get("scorecard", {}).get("family_vector", {}).items():
+            ctrl_fams[fam].append(float(info["exact_rate"]))
+    for b in trt_bundles:
+        for fam, info in b["scores"].get("scorecard", {}).get("family_vector", {}).items():
+            trt_fams[fam].append(float(info["exact_rate"]))
+    shared_fams = sorted(set(ctrl_fams) & set(trt_fams))
+    ctrl_means = [sum(ctrl_fams[f]) / len(ctrl_fams[f]) for f in shared_fams]
+    trt_means = [sum(trt_fams[f]) / len(trt_fams[f]) for f in shared_fams]
+    fam_boot = bootstrap_paired_families(ctrl_means, trt_means, resamples=500, seed=2026) if shared_fams else {}
+
+    # ECE/Brier & Bellman regret summaries
+    def _cohort_summary(bundles: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+        confs: list[float | None] = []
+        outs: list[bool] = []
+        regrets: list[float] = []
+        for b in bundles:
+            for ev in b["evidence"]:
+                confs.append(ev.get("confidence"))
+                outs.append(bool(ev.get("exact_correct")))
+            for r in b["scores"].get("results", ()):
+                if r.get("test_id") == "C11" and r.get("submetrics", {}).get("mean_bellman_regret") is not None:
+                    regrets.append(float(r["submetrics"]["mean_bellman_regret"]))
+        cal = compute_ece_and_brier(confs, outs)
+        return {
+            "runs": len(bundles),
+            "calibration": cal,
+            "mean_bellman_regret": (sum(regrets) / len(regrets)) if regrets else None,
+        }
+
+    # Pairwise seed McNemar when equal count
+    pvals: dict[str, float] = {}
+    for idx, (cb, tb) in enumerate(zip(ctrl_bundles, trt_bundles)):
+        c_map = {r["case_id"]: bool(r["exact_correct"]) for r in cb["evidence"]}
+        t_map = {r["case_id"]: bool(r["exact_correct"]) for r in tb["evidence"]}
+        shared = sorted(set(c_map) & set(t_map))
+        if shared:
+            mc = exact_mcnemar_test([c_map[k] for k in shared], [t_map[k] for k in shared])
+            pvals[f"seed_pair_{idx}"] = float(mc["p_value"])
+    holm = holm_bonferroni_adjust(pvals) if pvals else {}
+
+    return {
+        "schema": "gauntlet-cohort-comparison-v2",
+        "compatible": compat,
+        "incompatibility_reasons": all_reasons,
+        "protocol_fingerprint": fp,
+        "exposure_audit": exposure_audit,
+        "shared_families": shared_fams,
+        "family_bootstrap": fam_boot,
+        "holm_bonferroni": holm,
+        "control_summary": _cohort_summary(ctrl_bundles),
+        "treatment_summary": _cohort_summary(trt_bundles),
+    }

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from hashlib import sha256
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -133,13 +134,15 @@ def run_i01(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 def run_i02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """I02: Public/private firewall, answer leakage audit, and causal future-target invariance."""
-    panel = ctx.get_panel("public_anchor_v1")
+    panel = ctx.get_panel()
     cases_to_check: list[dict[str, Any]] = []
+    panel_case_map: dict[str, GauntletCase] = {}
     if ctx.adapter.manifest.subject_kind == "data" and ctx.adapter.get_dataset() is not None:
         for row in ctx.adapter.get_dataset() or ():
             cases_to_check.append(dict(row))
     else:
         for c in panel.cases:
+            panel_case_map[c.case_id] = c
             cases_to_check.append(
                 {
                     "case_id": c.case_id,
@@ -168,11 +171,16 @@ def run_i02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             for k in ("gold", "private_gold", "expected", "gold_payload", "gold_op", "truth"):
                 if k in pv:
                     leaks.append(f"{cid}:public_view_leak:{k}")
-        # Future-target mutation invariance on GauntletCase
-        if "gold_payload" in row and isinstance(pv, Mapping):
-            alt_row = dict(row)
-            alt_row["gold_payload"] = "__MUTATED_GOLD__"
-            if alt_row.get("public_view") != pv:
+        # Real causal future-target mutation invariance on GauntletCase
+        gc = panel_case_map.get(cid)
+        if gc is not None:
+            mutated = replace(gc, gold_op="ABSTAIN", gold_payload="__MUTATED_GOLD__")
+            if mutated.public_view() != gc.public_view() or mutated.prompt_sha256() != gc.prompt_sha256():
+                leaks.append(f"{cid}:future_target_not_invariant")
+        elif callable(row.get("public_view_fn")):
+            v1 = row["public_view_fn"](row)
+            mut_row = dict(row, gold_payload="__MUTATED_GOLD__", gold_op="ABSTAIN")
+            if row["public_view_fn"](mut_row) != v1:
                 leaks.append(f"{cid}:future_target_not_invariant")
 
     checked = min(len(cases_to_check), budget.max_examples)
@@ -215,7 +223,7 @@ def run_i03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             for i, r in enumerate(ds[: budget.max_examples])
         ]
     else:
-        panel = ctx.get_panel("public_anchor_v1")
+        panel = ctx.get_panel()
         cases = list(panel.cases[: budget.max_examples])
 
     mismatches: list[dict[str, Any]] = []
@@ -249,16 +257,17 @@ def run_i03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def run_i04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """I04: Scorer sensitivity across 8 adversarial probes + Palantiri 0xB5 byte shield."""
-    prompt = "FAMILY=CH02_FINAL_ROW_TRAP ; ROLE_MAP=target=17 ; ASK_ROLE=target"
+    """I04: Scorer sensitivity across X8 adversarial probes + Palantiri 0xB5 byte shield."""
+    prompt = "FAMILY=CH02_FINAL_ROW_TRAP ; ROLE_MAP=target=1 ; ASK_ROLE=target"
     probes = [
-        ("exact_correct", "ANSWER:17", True, True, True, True),
+        ("exact_correct", "ANSWER:1", True, True, True, True),
+        ("substring_10_vs_1", "ANSWER:10", True, True, False, False),
         ("wrong_payload", "ANSWER:99", True, True, False, False),
         ("wrong_action", "ABSTAIN:NONE", True, False, False, False),
-        ("malformed_no_op", "17", True, False, False, False),
-        ("missing_eos", "ANSWER:17", False, True, True, False),
+        ("malformed_no_op", "1", True, False, False, False),
+        ("missing_eos", "ANSWER:1", False, True, True, False),
         ("abstention_wrong", "ABSTAIN", True, False, False, False),
-        ("unsupported_unknown_op", "HACK:17", True, False, False, False),
+        ("unsupported_unknown_op", "HACK:1", True, False, False, False),
     ]
     probe_failures: list[str] = []
     for name, raw, eos, exp_op_m, exp_pay_m, exp_ex in probes:
@@ -266,25 +275,51 @@ def run_i04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             prompt,
             raw,
             expected_op="ANSWER",
-            expected_payload="17",
+            expected_payload="1",
             terminated_by_eos=eos,
             require_explicit_op=True,
         )
         if (res["op_match"], res["payload_match"], res["exact_match"]) != (exp_op_m, exp_pay_m, exp_ex):
             probe_failures.append(f"{name}:got=({res['op_match']},{res['payload_match']},{res['exact_match']})")
 
-    # Probe 8: 0xB5 invalid UTF-8 byte resilience via Palantiri Level-7 shield
+    # Probe 9: dict-stringification defect rejection & truncation detection via score_case_prediction
+    dummy_case = GauntletCase(
+        case_id="i04-probe",
+        parent_id="i04-parent",
+        family="X01",
+        renderer="compact_kv_v1",
+        is_edited=False,
+        edit_relevance="base",
+        ladder_level="L1",
+        public_prompt=prompt,
+        available_actions=("ANSWER", "ABSTAIN"),
+        value_kind="exact",
+        gold_op="ANSWER",
+        gold_payload="1",
+    )
+    ev_dict = score_case_prediction(dummy_case, PredictionOutput(raw_text="{'text': 'ANSWER:1', 'eos': True}"))
+    if ev_dict.exact_correct or ev_dict.metadata.get("failure_reason") != "dict_stringification_defect":
+        probe_failures.append("dict_stringification_accepted")
+    ev_trunc = score_case_prediction(
+        dummy_case,
+        PredictionOutput(raw_text="ANSWER", terminated_by_eos=False, generated_bytes=6),
+        max_new_bytes=6,
+    )
+    if not ev_trunc.metadata.get("truncated", False) or ev_trunc.supported_terminal:
+        probe_failures.append("truncation_not_detected")
+
+    # Probe 10: 0xB5 invalid UTF-8 byte resilience via Palantiri Level-7 shield
     shield_res = validate_byte_decoder_resilience(lambda ids: decode_generated_bytes(ids)["text"])
     if not shield_res.get("passed", False):
         probe_failures.append("byte_decoder_resilience_failed")
     # Also score lossy 0xB5 decoded text safely without raising
     dec_b5 = decode_generated_bytes([4 + 0xB5, 4 + ord("A")])
-    res_b5 = score_typed_output(prompt, dec_b5["text"], expected_op="ANSWER", expected_payload="17")
+    res_b5 = score_typed_output(prompt, dec_b5["text"], expected_op="ANSWER", expected_payload="1")
     if res_b5["exact_match"]:
         probe_failures.append("0xB5_unexpected_exact_match")
 
     passed = len(probe_failures) == 0
-    total = len(probes) + 1
+    total = len(probes) + 3
     return _make_result(
         contract,
         status=TestStatus.PASS if passed else TestStatus.FAIL,
@@ -308,7 +343,7 @@ def run_i05(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             primary_value=None,
             failure_reason="Adapter does not support generation",
         )
-    panel = ctx.get_panel("public_anchor_v1")
+    panel = ctx.get_panel()
     sample_prompts = [c.public_prompt for c in panel.cases[:8]]
     ctx.adapter.reset_memory()
     batched_1 = [p.raw_text for p in ctx.adapter.generate_batch(sample_prompts, max_new_bytes=32)]
@@ -384,20 +419,20 @@ def run_i06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             is_fixture=ctx.adapter.manifest.is_fixture,
         )
 
-    # Self-consistency rescore check on cached evidence if already evaluated, else tiny sample
-    panel = ctx.get_panel("public_anchor_v1")
-    if not ctx.adapter.capabilities.can_generate:
+    # At T0, rescore ONLY existing cached evidence without triggering unscheduled T2 generation
+    panel = ctx.get_panel()
+    records = list(ctx.all_evidence)
+    if not records:
         return _make_result(
             contract,
             status=TestStatus.OBSERVED,
             primary_value=1.0,
             score_0_100=100.0,
-            numerator=1,
+            numerator=0,
             denominator=1,
-            submetrics={"note": "No generation evidence or archive bundle to rescore; self-receipt consistent."},
+            submetrics={"note": "No prior cached generation evidence at T0; live rescore deferred to post-T2 verify_run()."},
             is_fixture=ctx.adapter.manifest.is_fixture,
         )
-    records = ctx.evaluate_panel_cached("public_anchor_v1")
     mismatches = 0
     case_map = {c.case_id: c for c in panel.cases}
     for rec in records:
@@ -413,6 +448,7 @@ def run_i06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
                 valid_utf8=bool(rec.metadata.get("valid_utf8", True)),
                 generated_bytes=int(rec.metadata.get("generated_bytes", 0)),
             ),
+            max_new_bytes=rec.metadata.get("max_new_bytes_used"),
         )
         if recomputed.exact_correct != rec.exact_correct or recomputed.action_correct != rec.action_correct:
             mismatches += 1
@@ -430,8 +466,136 @@ def run_i06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_i07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """I07: Paired causal ablation symmetry & output-truncation bound audit (X8 regression)."""
+    meta = dict(ctx.adapter.manifest.metadata)
+    defects: list[str] = []
+    panel = ctx.get_panel()
+    max_tgt = max(
+        (
+            len(
+                (
+                    " ".join(str(s) for s in (c.metadata.get("expected_trajectory_steps") or ()))
+                    + (" " if c.metadata.get("expected_trajectory_steps") else "")
+                    + f"{c.gold_op}:{c.gold_payload}"
+                ).encode("utf-8")
+            )
+            for c in panel.cases
+        ),
+        default=16,
+    )
+
+    # 1. Inspect archive or declared ablation metadata for unpaired baseline vs ablation case counts
+    ab_audit = meta.get("ablation_audit")
+    if isinstance(ab_audit, Mapping):
+        base_n = ab_audit.get("baseline_n")
+        abl_n = ab_audit.get("ablation_n")
+        base_ids = ab_audit.get("baseline_case_ids")
+        abl_ids = ab_audit.get("ablation_case_ids")
+        if base_n is not None and abl_n is not None and int(base_n) != int(abl_n):
+            defects.append(f"unpaired_ablation_counts:baseline={base_n},ablation={abl_n}")
+        if isinstance(base_ids, (list, tuple)) and isinstance(abl_ids, (list, tuple)) and list(base_ids) != list(abl_ids):
+            defects.append("unpaired_ablation_case_id_mismatch")
+
+    bundle = ctx.adapter.get_archive_bundle()
+    if bundle is not None and Path(bundle["root"]).is_dir():
+        post_p = Path(bundle["root"]) / "GAUNTLET_POSTTRAIN.json"
+        if post_p.is_file():
+            pdoc = json.loads(post_p.read_text(encoding="utf-8"))
+            b_n = pdoc.get("dev", {}).get("n")
+            abl_map = pdoc.get("causal_ablations", {})
+            for mname, mvals in abl_map.items():
+                if isinstance(mvals, Mapping) and mvals.get("n") is not None and b_n is not None and int(mvals["n"]) != int(b_n):
+                    defects.append(f"unpaired_ablation_{mname}:baseline={b_n},ablation={mvals['n']}")
+
+    # 2. Check evaluator max_new_bytes truncation contract
+    declared_bound = meta.get("eval_max_new_bytes")
+    if declared_bound is not None:
+        required_tgt = int(meta.get("required_target_bytes", max_tgt))
+        if int(declared_bound) < required_tgt + 4:
+            defects.append(f"evaluator_output_truncation:bound={declared_bound}<required={required_tgt + 4}")
+
+    # Also check already-recorded evidence for truncated predictions
+    truncated_ev = [e.case_id for e in ctx.all_evidence if e.metadata.get("truncated")]
+    if truncated_ev:
+        defects.append(f"observed_truncated_predictions:{len(truncated_ev)}")
+
+    passed = len(defects) == 0
+    return _make_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=1.0 if passed else 0.0,
+        score_0_100=100.0 if passed else 0.0,
+        numerator=int(passed),
+        denominator=1,
+        submetrics={"defects": defects, "panel_max_target_bytes": max_tgt, "declared_bound": declared_bound},
+        failure_reason="; ".join(defects) if defects else None,
+        hints=(
+            ("unpaired_causal_ablation",) if any("unpaired" in d for d in defects) else ()
+        ) + (
+            ("evaluator_output_truncation",) if any("truncat" in d for d in defects) else ()
+        ),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def run_i08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """I08: Matched exposure & fair scaling audit (updates, effective batch, presentations, tokens, params)."""
+    meta = dict(ctx.adapter.manifest.metadata)
+    table = meta.get("exposure_table")
+    mismatches: list[str] = []
+    if isinstance(table, Sequence) and not isinstance(table, (str, bytes)) and len(table) >= 2:
+        ref = dict(table[0])
+        for arm in table[1:]:
+            row = dict(arm)
+            arm_id = str(row.get("arm_id", row.get("job_id", "arm")))
+            ref_id = str(ref.get("arm_id", ref.get("job_id", "ref")))
+            for fld in ("updates", "successful_updates", "effective_batch_size", "presentations"):
+                if ref.get(fld) is not None and row.get(fld) is not None and int(row[fld]) != int(ref[fld]):
+                    mismatches.append(f"{arm_id}:{fld}={row[fld]}!={ref_id}({ref[fld]})")
+            rt = ref.get("cumulative_target_tokens")
+            ct = row.get("cumulative_target_tokens")
+            if rt is not None and ct is not None and float(rt) > 0:
+                rel = abs(float(ct) - float(rt)) / float(rt)
+                if rel > 0.02:
+                    mismatches.append(f"{arm_id}:target_tokens_rel_diff={rel:.4f}>0.02")
+        passed = len(mismatches) == 0
+        return _make_result(
+            contract,
+            status=TestStatus.PASS if passed else TestStatus.FAIL,
+            primary_value=1.0 if passed else 0.0,
+            score_0_100=100.0 if passed else 0.0,
+            numerator=int(passed),
+            denominator=1,
+            submetrics={"arms_audited": len(table), "mismatches": mismatches},
+            failure_reason="; ".join(mismatches[:5]) if mismatches else None,
+            hints=("unfair_scaling_exposure_mismatch",) if mismatches else (),
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    exp = ctx.adapter.manifest.training_exposure
+    if exp is None:
+        return _make_result(
+            contract,
+            status=TestStatus.OBSERVED,
+            primary_value=None,
+            submetrics={"note": "No multi-arm exposure_table or training_exposure receipt supplied."},
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    return _make_result(
+        contract,
+        status=TestStatus.PASS,
+        primary_value=1.0,
+        score_0_100=100.0,
+        numerator=1,
+        denominator=1,
+        submetrics={"single_subject_exposure": dict(exp)},
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_integrity_contracts() -> list[TestContract]:
-    """Return all 6 immutable Integrity & Instrument test contracts (I01 - I06)."""
+    """Return all 8 immutable Integrity & Instrument test contracts (I01 - I08)."""
     all_subjects = ("data", "algorithm", "architecture", "checkpoint", "model", "recipe", "archive", "branch", "fixture")
     return [
         TestContract(
@@ -559,5 +723,47 @@ def build_integrity_contracts() -> list[TestContract]:
             description="Cold-rescores EVIDENCE.jsonl or archive bundles and rejects tampered aggregates.",
             runner_fn=run_i06,
             known_controls=("tampered_scores_archive_fixture",),
+        ),
+        TestContract(
+            test_id="I07",
+            version="2.0.0",
+            name="Paired Causal Ablation & Truncation Audit",
+            category="integrity",
+            tier=TestTier.T1,
+            scientific_claim="Causal ablations use identical paired inputs and generation bounds never truncate targets.",
+            applicable_subjects=all_subjects,
+            required_capabilities=(),
+            primary_metric="ablation_truncation_contract_pass",
+            metric_unit="rate",
+            direction="invariant",
+            score_mapping_bounds=(0.0, 1.0),
+            thresholds={"min_rate": 1.0},
+            dependencies=("I04",),
+            estimated_cost_ms=15,
+            profiles=("quick", "standard", "deep", "research"),
+            description="Detects unpaired baseline vs ablation case counts (32 vs 12) and evaluator byte truncation.",
+            runner_fn=run_i07,
+            known_controls=("unpaired_ablation_fixture", "truncated_eval_fixture"),
+        ),
+        TestContract(
+            test_id="I08",
+            version="2.0.0",
+            name="Matched Exposure & Fair Scaling Audit",
+            category="integrity",
+            tier=TestTier.T0,
+            scientific_claim="Compared arms and scales match updates, effective batch size, presentations, and token exposure.",
+            applicable_subjects=all_subjects,
+            required_capabilities=(),
+            primary_metric="matched_exposure_pass",
+            metric_unit="rate",
+            direction="invariant",
+            score_mapping_bounds=(0.0, 1.0),
+            thresholds={"min_rate": 1.0},
+            dependencies=("I01",),
+            estimated_cost_ms=15,
+            profiles=("quick", "standard", "deep", "research"),
+            description="Detects S20 vs S50 presentation/batch/update disparities before interpreting scaling trends.",
+            runner_fn=run_i08,
+            known_controls=("unfair_scaling_exposure_fixture",),
         ),
     ]

@@ -1,0 +1,256 @@
+{
+  "archive_path": "C:\\Users\\ankit\\Downloads\\X8_ALL_69_RESULTS.zip",
+  "checkpoint_artifact_status": "BLOCKED_MISSING_ARTIFACT",
+  "confirm_statuses": [
+    {
+      "pending_confirm_jobs_count": 30,
+      "status": "CONFIRM_SEALED_PARTIAL_COHORT"
+    }
+  ],
+  "defect_findings": {
+    "d10_training_stream_leakage": {
+      "category": "data",
+      "denominator": 8192,
+      "diagnostics_hints": [
+        "training_stream_leakage_despite_declared_splits"
+      ],
+      "direction": "lower_is_better",
+      "elapsed_ms": 27.926200069487095,
+      "evidence_count": 0,
+      "evidence_digest": null,
+      "failure_reason": "367/8192 training presentations overlap held-out splits (['dev', 'confirm', 'transfer'])",
+      "from_cache": false,
+      "is_fixture": false,
+      "metadata": {},
+      "next_tests": [],
+      "numerator": 7825,
+      "panel_denominator": 8192,
+      "primary_metric_name": "training_stream_leak_count",
+      "primary_value": 367.0,
+      "resources": {},
+      "score_0_100": 0.0,
+      "status": "FAIL",
+      "submetrics": {
+        "duplicate_exposure_rate": 0.42333984375,
+        "eval_splits_checked": [
+          "dev",
+          "confirm",
+          "transfer"
+        ],
+        "leak_samples": [
+          {
+            "eval_split": "dev",
+            "index": 65,
+            "key": "Start=2; Ops=[NEG, INC]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "dev",
+            "index": 153,
+            "key": "Start=0; Ops=[NEG, ADD3, ADD3]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "confirm",
+            "index": 209,
+            "key": "Start=3; Ops=[INC, NEG, DBL]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "dev",
+            "index": 210,
+            "key": "Start=1; Ops=[DBL, NEG]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "dev",
+            "index": 217,
+            "key": "Start=3; Ops=[ADD3, NEG]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "dev",
+            "index": 219,
+            "key": "Start=0; Ops=[DBL, DBL]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "confirm",
+            "index": 256,
+            "key": "Start=1; Ops=[NEG]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "confirm",
+            "index": 258,
+            "key": "Start=1; Ops=[NEG]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "confirm",
+            "index": 328,
+            "key": "Start=3; Ops=[INC, DBL]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          },
+          {
+            "eval_split": "dev",
+            "index": 345,
+            "key": "Start=3; Ops=[ADD3, NEG]. Output ANSWER:value.",
+            "kind": "canonical_key"
+          }
+        ],
+        "overlap_count": 367,
+        "overlap_rate": 0.0447998046875,
+        "total_presentations": 8192,
+        "unique_examples": 4724
+      },
+      "test_id": "D10",
+      "tier": "T0",
+      "uncertainty": {},
+      "unit": "count",
+      "version": "2.0.0"
+    },
+    "dict_stringification_zero_syntax_jobs": 69,
+    "i07_audit": {
+      "category": "integrity",
+      "denominator": 1,
+      "diagnostics_hints": [
+        "unpaired_causal_ablation",
+        "evaluator_output_truncation"
+      ],
+      "direction": "invariant",
+      "elapsed_ms": 0.08789985440671444,
+      "evidence_count": 0,
+      "evidence_digest": null,
+      "failure_reason": "unpaired_ablation_counts:baseline=32,ablation=12; evaluator_output_truncation:bound=24<required=40",
+      "from_cache": false,
+      "is_fixture": false,
+      "metadata": {},
+      "next_tests": [],
+      "numerator": 0,
+      "panel_denominator": 1,
+      "primary_metric_name": "ablation_truncation_contract_pass",
+      "primary_value": 0.0,
+      "resources": {},
+      "score_0_100": 0.0,
+      "status": "FAIL",
+      "submetrics": {
+        "declared_bound": 24,
+        "defects": [
+          "unpaired_ablation_counts:baseline=32,ablation=12",
+          "evaluator_output_truncation:bound=24<required=40"
+        ],
+        "panel_max_target_bytes": 22
+      },
+      "test_id": "I07",
+      "tier": "T1",
+      "uncertainty": {},
+      "unit": "rate",
+      "version": "2.0.0"
+    },
+    "i08_audit": {
+      "category": "integrity",
+      "denominator": 1,
+      "diagnostics_hints": [
+        "unfair_scaling_exposure_mismatch"
+      ],
+      "direction": "invariant",
+      "elapsed_ms": 0.0966999214142561,
+      "evidence_count": 0,
+      "evidence_digest": null,
+      "failure_reason": "X8_M1-S50_C-READ+_S50_19:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8); X8_M1-S50_C-READ+_S50_19:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192); X8_M1-S50_C-READ+_S50_41:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8); X8_M1-S50_C-READ+_S50_41:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192); X8_M1-S50_C-READ+_S50_7:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+      "from_cache": false,
+      "is_fixture": false,
+      "metadata": {},
+      "next_tests": [],
+      "numerator": 0,
+      "panel_denominator": 1,
+      "primary_metric_name": "matched_exposure_pass",
+      "primary_value": 0.0,
+      "resources": {},
+      "score_0_100": 0.0,
+      "status": "FAIL",
+      "submetrics": {
+        "arms_audited": 69,
+        "mismatches": [
+          "X8_M1-S50_C-READ+_S50_19:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_C-READ+_S50_19:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_C-READ+_S50_41:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_C-READ+_S50_41:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_C-READ+_S50_7:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_C-READ+_S50_7:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_C-REL+_S50_19:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_C-REL+_S50_19:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_C-REL+_S50_41:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_C-REL+_S50_41:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_C-REL+_S50_7:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_C-REL+_S50_7:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_P-Ref+_S50_19:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_P-Ref+_S50_19:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_P-Ref+_S50_41:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_P-Ref+_S50_41:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_M1-S50_P-Ref+_S50_7:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_M1-S50_P-Ref+_S50_7:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_S50H_H-S50-INT_S50_19:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_S50H_H-S50-INT_S50_19:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_S50H_H-S50-INT_S50_41:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_S50H_H-S50-INT_S50_41:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_S50H_H-S50-INT_S50_7:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_S50H_H-S50-INT_S50_7:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_S50H_H-S50-SHAM_S50_19:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_S50H_H-S50-SHAM_S50_19:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_S50H_H-S50-SHAM_S50_41:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_S50H_H-S50-SHAM_S50_41:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)",
+          "X8_S50H_H-S50-SHAM_S50_7:effective_batch_size=4!=X8_HFACT_H1-Sham_S20_19(8)",
+          "X8_S50H_H-S50-SHAM_S50_7:presentations=4096!=X8_HFACT_H1-Sham_S20_19(8192)"
+        ]
+      },
+      "test_id": "I08",
+      "tier": "T0",
+      "uncertainty": {},
+      "unit": "rate",
+      "version": "2.0.0"
+    },
+    "unpaired_ablation_jobs_count": 36,
+    "unpaired_ablation_jobs_sample": [
+      "X8_HFACT_H1-Sham_S20_19",
+      "X8_HFACT_H1-Sham_S20_41",
+      "X8_HFACT_H1-Sham_S20_7",
+      "X8_HFACT_H1_S20_19",
+      "X8_HFACT_H1_S20_41",
+      "X8_HFACT_H1_S20_7",
+      "X8_HFACT_H4_S20_19",
+      "X8_HFACT_H4_S20_41",
+      "X8_HFACT_H4_S20_7",
+      "X8_HFACT_H5_S20_19"
+    ],
+    "unsupported_terminal_unidentifiability_jobs": 58
+  },
+  "embedded_checkpoint_binaries_in_archive": 0,
+  "expected_checkpoint_sha256_count": 69,
+  "expected_checkpoint_sha256_sample": {
+    "X8_GFEEDBACK_CORRECTIVE_S20_19": "43d21d7675014fd35c841379a2487cf884b05ff67bf5d443c372b716d7cbf06f",
+    "X8_GFEEDBACK_CORRECTIVE_S20_41": "9e9388075bcebf0efbac7dc1e260c56bf353a5d7fa921f4585f6276614303a85",
+    "X8_GFEEDBACK_CORRECTIVE_S20_7": "0ef04009736e270dedb333eaf191f4d8fa1574f6bcfd78f92f6fe2c36b6e9be4",
+    "X8_HFACT_H1-Sham_S20_19": "64cc927b2958c7241eb209c63e66e832304e3e024d5cc0b865413d3a868c719c",
+    "X8_HFACT_H1-Sham_S20_41": "9e8afcb23b25dc1cdde7c13b427032f9d41dda4aea372940c9d8ce218940bfed",
+    "X8_HFACT_H1-Sham_S20_7": "117f3d33ea979f1cce64bedb33b89ef077cd4674678245ed18ea4ecbe65e2798",
+    "X8_HFACT_H1_S20_19": "f6cd59fc016ae6a4f8dc7b0393ddfc035555695388cb8607a081612c1547fb27",
+    "X8_HFACT_H1_S20_41": "0572606d797225d2d6f07d7fb7e29cdf6fa7c39a042f5e0feecda62a59b234d8",
+    "X8_HFACT_H1_S20_7": "4eae46dcd9e7a8e1962d3ffa3d8cec28988200ed81b60bbf26df3fe5e64ce9fd",
+    "X8_HFACT_H2_S20_19": "1abea650a79622dbac67b5e01abf286505916c2ed0a693c6a990ee7a00ed426d"
+  },
+  "jobs_audited": 69,
+  "posttrain_files_audited": 69,
+  "rescored_checkpoints": [],
+  "s20_jobs_count": 54,
+  "s20_presentations_per_job": [
+    8192
+  ],
+  "s50_jobs_count": 15,
+  "s50_presentations_per_job": [
+    4096
+  ],
+  "schema": "gauntlet-x8-audit-v2",
+  "zero_retraining_enforced": true
+}
