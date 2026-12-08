@@ -78,13 +78,14 @@ def test_v2_single_primary_status_and_json_companion_consistency() -> None:
     md = MD_PATH.read_text(encoding="utf-8")
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
 
-    assert data["schema"] == "anra-knowledge-registry-v2.0"
+    assert data["schema"] == "anra-knowledge-registry-v2.1"
     assert len(data["capability_domains"]) == 7
     assert len(data["transferable_donors"]) == 15
-    assert data["counterexamples_count"] == 36
+    assert data["counterexamples_count"] == 41
     assert data["refuted_hypotheses_count"] == 8
-    assert data["defects_count"] == 16
+    assert data["defects_count"] == 22
     assert data["regressions_repaired_count"] == 7
+    assert data["gauntlet_hexcore_testers_count"] == 10
 
     valid_tags = set(data["epistemic_tags"])
     required_v2_fields = [
@@ -103,19 +104,20 @@ def test_v2_single_primary_status_and_json_companion_consistency() -> None:
         for entry in dom["entries"]:
             total_entries += 1
             for f in required_v2_fields:
-                assert f in entry, f"Entry {entry['id']} missing v2.0 field '{f}'"
+                assert f in entry, f"Entry {entry['id']} missing v2.1 field '{f}'"
             assert isinstance(entry["primary_status"], str), f"Entry {entry['id']} primary_status must be a single string"
             assert entry["primary_status"] in valid_tags, f"Invalid primary_status on {entry['id']}"
             assert isinstance(entry["supporting_evidence"], list)
-    assert total_entries == 23, f"Expected 23 entries in v2.0 JSON, got {total_entries}"
+    assert total_entries == 23, f"Expected 23 entries in v2.1 JSON, got {total_entries}"
     json_ids = {e["id"] for dom in data["capability_domains"] for e in dom["entries"]}
     md_ids = set(re.findall(r"^#### `(K-\d+\.\d+)`", md, flags=re.MULTILINE))
     assert json_ids == md_ids, f"MD/JSON capability ID mismatch: {json_ids ^ md_ids}"
 
     # Honest readiness check: prototype-only donors must NOT claim READY_NOW!
     donor_map = {d["id"]: d for d in data["transferable_donors"]}
-    for did in ("D13", "D14", "D15"):
+    for did in ("D03", "D13", "D14", "D15"):
         assert donor_map[did]["readiness"] == "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", f"{did} overclaimed readiness!"
+    assert donor_map["D01"]["readiness"] == "CONDITIONAL_LAYERWISE_ONLY"
     assert donor_map["D12"]["readiness"] == "OPT_IN_PYTORCH_STATIC_QUALIFIED"
 
     for donor in data["transferable_donors"]:
@@ -124,10 +126,11 @@ def test_v2_single_primary_status_and_json_companion_consistency() -> None:
     for ce_id in [
         "CE-9", "CE-10", "CE-14", "CE-15", "CE-25", "CE-26", "CE-29",
         "CE-30", "CE-31", "CE-32", "CE-33", "CE-34", "CE-35", "CE-36",
+        "CE-37", "CE-38", "CE-39", "CE-40", "CE-41",
     ]:
         assert f"**{ce_id}**" in md, f"Critical counterexample {ce_id} missing from ledger"
 
-    for def_id in [f"DEF-{i:02d}" for i in range(1, 17)]:
+    for def_id in [f"DEF-{i:02d}" for i in range(1, 23)]:
         assert f"**{def_id}**" in md, f"Defect {def_id} missing from defect ledger"
     assert "**REG-01..07**" in md, "Historical regression ledger missing from markdown"
 
@@ -141,4 +144,4 @@ if __name__ == "__main__":
     print("[PASS] test_every_discovery_has_8_structured_agent_fields")
     test_v2_single_primary_status_and_json_companion_consistency()
     print("[PASS] test_v2_single_primary_status_and_json_companion_consistency")
-    print("ALL RESEARCH KNOWLEDGE REGISTRY v2.0 INTEGRITY TESTS PASSED.")
+    print("ALL RESEARCH KNOWLEDGE REGISTRY v2.1 INTEGRITY TESTS PASSED.")

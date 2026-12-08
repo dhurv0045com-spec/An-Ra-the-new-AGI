@@ -1,0 +1,325 @@
+{
+  "pack": "gauntlet_hexcore_pack_v1",
+  "gauntlet_compat_commit": "e2c1bad",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "all_passed": true,
+  "contracts": [
+    {
+      "test_id": "HX01",
+      "category": "identifiability",
+      "title": "Operator Non-Identifiability & Parity Audit",
+      "tier": "T1",
+      "epistemic_ceiling": "PROVEN_MATH",
+      "description": "Detects algebraic / sign-parity non-identifiability via posterior version-space entropy.",
+      "catches_defects": [
+        "CE-24",
+        "CE-41"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX02",
+      "category": "routing",
+      "title": "Router Starvation, Logit-Scale Hijack & Optimizer-Receipt Integrity",
+      "tier": "T1",
+      "epistemic_ceiling": "PROVEN_MATH",
+      "description": "Detects convex-blend 80/20 collapse, log-prob scale hijack, and misattributed optimizer claims.",
+      "catches_defects": [
+        "DEF-16",
+        "DEF-17",
+        "CE-37"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX03",
+      "category": "causality",
+      "title": "Residual Bypass & C4-01 Causal Pathway Intervention Audit",
+      "tier": "T2",
+      "epistemic_ceiling": "EMPIRICAL_LOCAL",
+      "description": "Requires disabling the state pathway to cause genuine accuracy drop on multi-step comp tokens.",
+      "catches_defects": [
+        "DEF-18",
+        "CE-37"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX04",
+      "category": "generalization",
+      "title": "State Transport Continuity & Length-Extrapolation Audit",
+      "tier": "T2",
+      "epistemic_ceiling": "EMPIRICAL_LOCAL",
+      "description": "Verifies recurrent latent state transport extrapolates to 4x training depth autonomously.",
+      "catches_defects": [
+        "CE-40"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX05",
+      "category": "supervision",
+      "title": "Terminal-Supervision Weight No-Op & Eval Format Parity Audit",
+      "tier": "T0",
+      "epistemic_ceiling": "PROVEN_MATH",
+      "description": "Rejects zero-variance uniform token weighting (no-op) and train/eval format-shift traps.",
+      "catches_defects": [
+        "DEF-19",
+        "CE-40"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX06",
+      "category": "optimization",
+      "title": "Spectral Stability & CE-38 Periodic-Clip Breach Audit",
+      "tier": "T1",
+      "epistemic_ceiling": "PROVEN_MATH",
+      "description": "Verifies Weyl-certified amortization has 0 spectral violations while exposing periodic-K breaches.",
+      "catches_defects": [
+        "CE-25",
+        "CE-38"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX07",
+      "category": "continual_learning",
+      "title": "Subspace Saturation & Shared-Backbone Representation Drift Audit",
+      "tier": "T2",
+      "epistemic_ceiling": "EMPIRICAL_LOCAL",
+      "description": "Detects hidden-layer representation drift behind head-only nullspace invariance illusions.",
+      "catches_defects": [
+        "DEF-20",
+        "CE-39"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX08",
+      "category": "continual_learning",
+      "title": "Catastrophic Forgetting vs Plasticity & Equal-Capacity Baseline Audit",
+      "tier": "T2",
+      "epistemic_ceiling": "EMPIRICAL_LOCAL",
+      "description": "Requires continual-learning gains against strictly-larger replay while reporting peak plasticity.",
+      "catches_defects": [
+        "DEF-20",
+        "CE-39"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX09",
+      "category": "metacognition",
+      "title": "Invalid Internal-Only Stopping & Disconnected Halt-Logit Audit",
+      "tier": "T1",
+      "epistemic_ceiling": "PROVEN_MATH",
+      "description": "Enforces CE-14 adversarial abstention and rejects zeroed verifier residuals or disconnected logits.",
+      "catches_defects": [
+        "CE-14",
+        "DEF-22"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    },
+    {
+      "test_id": "HX10",
+      "category": "curation",
+      "title": "Split-Custody Integrity & Non-Degenerate Counterfactual Audit",
+      "tier": "T0",
+      "epistemic_ceiling": "PROVEN_MATH",
+      "description": "Enforces fail-closed SHA-256 split custody and y_a != y_b on 100% of counterfactual pairs.",
+      "catches_defects": [
+        "DEF-21",
+        "CE-41"
+      ],
+      "requires_gpu": false,
+      "requires_torch": false
+    }
+  ],
+  "outcomes": [
+    {
+      "test_id": "HX01",
+      "title": "Operator Non-Identifiability & Parity Audit",
+      "tier": "T1",
+      "status": "PASS",
+      "epistemic_status": "PROVEN_MATH",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "positive_probes_used": 4,
+        "positive_posterior_entropy_bits": 0.002749,
+        "planted_ambiguous_entropy_bits": 1.0
+      },
+      "failure_reasons": [],
+      "recommendation": "Require posterior version-space entropy -> 0 (or full-rank Hankel basis) before attributing generalization failures to architecture rather than data non-identifiability."
+    },
+    {
+      "test_id": "HX02",
+      "title": "Router Starvation, Logit-Scale Hijack & Optimizer-Receipt Integrity",
+      "tier": "T1",
+      "status": "PASS",
+      "epistemic_status": "PROVEN_MATH",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "x8_convex_expected_dL_dalpha": 0.238064,
+        "v5_residual_expected_dL_dalpha": -0.388067,
+        "def17_adamw_vs_muonv2_mismatch_caught": true
+      },
+      "failure_reasons": [],
+      "recommendation": "Reject any router where expected dL/dalpha > 0 on mixed syntax/comp batches when state is accurate on comp, and require GAUNTLET to cross-check logged `optimizer_class` against the report's claimed optimizer."
+    },
+    {
+      "test_id": "HX03",
+      "title": "Residual Bypass & C4-01 Causal Pathway Intervention Audit",
+      "tier": "T2",
+      "status": "PASS",
+      "epistemic_status": "EMPIRICAL_LOCAL",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "v5_causal_state_drop": 0.558002,
+        "v5_syntax_acc": 1,
+        "x8_causal_state_drop": 0.060287,
+        "x8_alpha_comp_misleading": 0.949866
+      },
+      "failure_reasons": [],
+      "recommendation": "Never accept high routing alpha as proof of causal computation; enforce C4-01 intervention (disable state pathway at inference) and require causal_drop >= 0.25 on held-out multi-step comp tokens."
+    },
+    {
+      "test_id": "HX04",
+      "title": "State Transport Continuity & Length-Extrapolation Audit",
+      "tier": "T2",
+      "status": "PASS",
+      "epistemic_status": "EMPIRICAL_LOCAL",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "n08_v5_xfer_L12_acc": 1,
+        "terminal_only_ce_xfer_L12_acc": 0.175
+      },
+      "failure_reasons": [],
+      "recommendation": "Evaluate every compositional model at >= 2x and 4x training depth under IDENTICAL autonomous prompt/output format (zero intermediate trace scaffolds at test time)."
+    },
+    {
+      "test_id": "HX05",
+      "title": "Terminal-Supervision Weight No-Op & Eval Format Parity Audit",
+      "tier": "T0",
+      "status": "PASS",
+      "epistemic_status": "PROVEN_MATH",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "x8_uniform_1p5x_weight_variance": 0.0,
+        "v5_nonuniform_weight_variance": 0.3125,
+        "x8_format_parity_reason": "FORMAT_PARITY_MISMATCH: train uses explicit trace tokens while autonomous eval does not",
+        "v5_format_parity_reason": "OK"
+      },
+      "failure_reasons": [],
+      "recommendation": "Add an automatic T0 pre-training lint rejecting any masked weighted-CE objective whose active-token weight variance is 0, and enforce strict prompt/output format parity across train, dev, and transfer."
+    },
+    {
+      "test_id": "HX06",
+      "title": "Spectral Stability & CE-38 Periodic-Clip Breach Audit",
+      "tier": "T1",
+      "status": "PASS",
+      "epistemic_status": "PROVEN_MATH",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "certified_quintic_ns_gain": 1.25,
+        "weyl_adversarial_violations": 0,
+        "weyl_s20_1000step_checks": 0,
+        "ce38_periodic16_violations": 30,
+        "ce38_periodic16_max_sigma": 4.75
+      },
+      "failure_reasons": [],
+      "recommendation": "Forbid uncertified periodic-K spectral clipping (CE-38); require Weyl upper-bound certification with c_NS = 1.25 and restrict spectral guards strictly to 2D recurrent/projection matrices."
+    },
+    {
+      "test_id": "HX07",
+      "title": "Subspace Saturation & Shared-Backbone Representation Drift Audit",
+      "tier": "T2",
+      "status": "PASS",
+      "epistemic_status": "EMPIRICAL_LOCAL",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "x8_head_only_dsr_trunk_drift": 10.049768,
+        "n09_v5_layerwise_adapter_trunk_drift": 0.028009,
+        "drift_reduction_factor": 358.8
+      },
+      "failure_reasons": [],
+      "recommendation": "Never accept output-head nullspace drift (e.g. 4.61e-9) as evidence of continual-learning protection without simultaneously measuring hidden-layer feature drift across ALL trainable trunk layers."
+    },
+    {
+      "test_id": "HX08",
+      "title": "Catastrophic Forgetting vs Plasticity & Equal-Capacity Baseline Audit",
+      "tier": "T2",
+      "status": "PASS",
+      "epistemic_status": "EMPIRICAL_LOCAL",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "v5_avg5": 0.597333,
+        "v5_forgetting": 0.000417,
+        "v5_peak_plasticity": 0.597333,
+        "v5_params": 1468,
+        "equal_cap_replay_avg5": 0.511,
+        "equal_cap_replay_forgetting": 0.3075,
+        "equal_cap_replay_params": 1500,
+        "x8_head_only_dsr_forgetting": 0.451667
+      },
+      "failure_reasons": [],
+      "recommendation": "Always report BOTH acquisition peak plasticity AND old-task forgetting against an equal-or-larger capacity replay baseline; flag any method that buys zero forgetting by freezing plasticity to chance."
+    },
+    {
+      "test_id": "HX09",
+      "title": "Invalid Internal-Only Stopping & Disconnected Halt-Logit Audit",
+      "tier": "T1",
+      "status": "PASS",
+      "epistemic_status": "PROVEN_MATH",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "ce14_first_action": "REVISE",
+        "ce14_post_revision_action": "ABSTAIN",
+        "evidence_gap_action": "QUERY_EVIDENCE",
+        "grounded_valid_action": "TERMINATE",
+        "planted_x8_zero_residual_action": "TERMINATE"
+      },
+      "failure_reasons": [],
+      "recommendation": "Fail any metacognitive claim where `struct_res` is identically zero or `halt_logit` is never connected to inference loop control flow; require CE-14 adversarial abstention rate == 1.0."
+    },
+    {
+      "test_id": "HX10",
+      "title": "Split-Custody Integrity & Non-Degenerate Counterfactual Audit",
+      "tier": "T0",
+      "status": "PASS",
+      "epistemic_status": "PROVEN_MATH",
+      "positive_check_passed": true,
+      "planted_defect_caught": true,
+      "metrics": {
+        "v5_counterfactual_pairs": 12,
+        "v5_degenerate_pairs": 0,
+        "ce41_dbl0_eq_neg0_confirmed": true,
+        "def21_eval_leak_blocked": true,
+        "exposure_digest_prefix": "996da20943bfade4"
+      },
+      "failure_reasons": [],
+      "recommendation": "Require every data-curation generator to pass `CanonicalSplitCustody` (zero train/eval hash overlap) and assert y_a != y_b on 100% of counterfactual pairs before GPU launch."
+    }
+  ]
+}

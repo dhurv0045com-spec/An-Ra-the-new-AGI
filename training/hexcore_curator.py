@@ -979,4 +979,257 @@ def continuous_sgrba_align(
     }
 
 
+# ==============================================================================
+# Gen C-V5 Curator v2: Zero-Leakage Custody, Non-Degenerate Counterfactuals,
+# and Online Hypothesis-Eliminating Adaptive Epistemic Selection (Theorem 38)
+# ==============================================================================
+
+class CanonicalSplitCustody:
+    """Fail-closed split custody & exposure ledger (fixes X8's split-leaky training generator).
+
+    Assigns every canonical problem key deterministically to 'train', 'dev', 'confirm', or 'transfer'
+    via SHA-256 without ever exposing held-out answers, rejects non-'train' training emissions, and
+    maintains a cryptographic exposure audit digest.
+    """
+
+    def __init__(
+        self,
+        *,
+        salt: str = "anra-hexcore-v5-custody",
+        train_ratio: float = 0.70,
+        dev_ratio: float = 0.15,
+        confirm_ratio: float = 0.15,
+        transfer_min_depth: int = 4,
+    ) -> None:
+        if abs((train_ratio + dev_ratio + confirm_ratio) - 1.0) > 1e-6:
+            raise ValueError("train_ratio + dev_ratio + confirm_ratio must equal 1.0")
+        self.salt = str(salt)
+        self.train_ratio = float(train_ratio)
+        self.dev_ratio = float(dev_ratio)
+        self.confirm_ratio = float(confirm_ratio)
+        self.transfer_min_depth = int(transfer_min_depth)
+        self._exposed_train_keys: list[str] = []
+        self._exposed_set: set[str] = set()
+        self.rejected_leaks: int = 0
+
+    def assign_bucket(self, canonical_key: str, *, depth: int = 1) -> str:
+        import hashlib
+
+        if int(depth) >= self.transfer_min_depth:
+            return "transfer"
+        digest = hashlib.sha256(f"{self.salt}|{canonical_key}".encode("utf-8")).digest()
+        val = int.from_bytes(digest[:8], "big") / float(1 << 64)
+        if val < self.train_ratio:
+            return "train"
+        if val < self.train_ratio + self.dev_ratio:
+            return "dev"
+        return "confirm"
+
+    def admit_train_example(self, canonical_key: str, *, depth: int = 1) -> bool:
+        bucket = self.assign_bucket(canonical_key, depth=depth)
+        if bucket != "train":
+            self.rejected_leaks += 1
+            return False
+        if canonical_key not in self._exposed_set:
+            self._exposed_set.add(canonical_key)
+        self._exposed_train_keys.append(canonical_key)
+        return True
+
+    def verify_disjoint(self, eval_keys_by_split: dict[str, Sequence[str]]) -> dict[str, Any]:
+        overlaps: dict[str, int] = {}
+        for split_name, keys in eval_keys_by_split.items():
+            if split_name == "train":
+                continue
+            ov = len(self._exposed_set.intersection(keys))
+            overlaps[split_name] = ov
+        return {
+            "disjoint": all(v == 0 for v in overlaps.values()),
+            "overlaps": overlaps,
+            "unique_train_exposed": len(self._exposed_set),
+            "total_train_emissions": len(self._exposed_train_keys),
+            "rejected_leaks": self.rejected_leaks,
+        }
+
+    def exposure_digest(self) -> str:
+        import hashlib
+
+        h = hashlib.sha256()
+        for k in self._exposed_train_keys:
+            h.update(k.encode("utf-8"))
+            h.update(b"\n")
+        return h.hexdigest()
+
+
+class AdaptiveEpistemicCurator:
+    """Gen C-V5 Reconstructed Curator (Theorem 38 / CE-41 cure, ZERO access to held-out answers).
+
+    Fixes all three X8 Curator weaknesses:
+      1. Enforces fail-closed `CanonicalSplitCustody` on EVERY emitted training example.
+      2. Eliminates degenerate counterfactual pairs (CE-41: verifies `y_a != y_b` strictly before emission!).
+      3. Connects exact algebra/hypothesis uncertainty directly to per-example selection:
+         maintains an explicit posterior/version-space over candidate operator hypotheses and selects
+         minimal distinguishing examples maximizing Expected Information Gain (EIG) + coverage +
+         online learning progress without ever inspecting held-out evaluation splits!
+    """
+
+    def __init__(
+        self,
+        alphabet: Sequence[str],
+        hypothesis_bank: Sequence[dict[str, Sequence[int]]],
+        *,
+        custody: CanonicalSplitCustody | None = None,
+        seed: int = 1337,
+    ) -> None:
+        if not hypothesis_bank:
+            raise ValueError("hypothesis_bank must contain at least one candidate hypothesis")
+        self.alphabet = tuple(str(a) for a in alphabet)
+        self.hypotheses: list[dict[str, tuple[int, ...]]] = [
+            {str(k): tuple(int(v) for v in mp) for k, mp in hyp.items()} for hyp in hypothesis_bank
+        ]
+        self.n_states = len(next(iter(self.hypotheses[0].values())))
+        self.posterior: list[float] = [1.0 / len(self.hypotheses)] * len(self.hypotheses)
+        self.custody = custody if custody is not None else CanonicalSplitCustody()
+        self.rng = random.Random(seed)
+        self.seen_words: list[tuple[str, ...]] = []
+        self.family_loss_ema: dict[str, float] = {}
+        self.family_prev_ema: dict[str, float] = {}
+
+    @staticmethod
+    def eval_hypothesis(hyp: dict[str, tuple[int, ...]], start: int, word: Sequence[str]) -> int:
+        cur = int(start)
+        for sym in word:
+            cur = hyp[sym][cur]
+        return cur
+
+    def candidate_eig_bits(self, start: int, word: Sequence[str]) -> float:
+        """Exact Expected Information Gain I(H; Y_{start, word}) in bits over current posterior."""
+        import math
+
+        buckets: dict[int, float] = {}
+        for p, hyp in zip(self.posterior, self.hypotheses):
+            if p <= 1e-15:
+                continue
+            y = self.eval_hypothesis(hyp, start, word)
+            buckets[y] = buckets.get(y, 0.0) + p
+        return -sum(pb * math.log2(pb) for pb in buckets.values() if pb > 1e-15)
+
+    def observe_outcome(
+        self,
+        start: int,
+        word: Sequence[str],
+        observed_final: int,
+        *,
+        noise_eps: float = 0.02,
+        family: str | None = None,
+        model_loss: float | None = None,
+    ) -> dict[str, Any]:
+        """Bayesian posterior update from training observation ONLY (never uses held-out eval!)."""
+        import math
+
+        unnorm: list[float] = []
+        consistent = 0
+        for p, hyp in zip(self.posterior, self.hypotheses):
+            pred = self.eval_hypothesis(hyp, start, word)
+            like = (1.0 - noise_eps) if pred == int(observed_final) else (noise_eps / max(1, self.n_states - 1))
+            if pred == int(observed_final):
+                consistent += 1
+            unnorm.append(p * like)
+        total = sum(unnorm)
+        if total > 0.0:
+            self.posterior = [u / total for u in unnorm]
+        self.seen_words.append(tuple(word))
+        if family is not None and model_loss is not None:
+            prev = self.family_loss_ema.get(family, float(model_loss))
+            self.family_prev_ema[family] = prev
+            self.family_loss_ema[family] = 0.8 * prev + 0.2 * float(model_loss)
+        ent = -sum(p * math.log2(p) for p in self.posterior if p > 1e-15)
+        return {"posterior_entropy_bits": round(ent, 6), "consistent_hypotheses": consistent}
+
+    def learning_progress(self, family: str) -> float:
+        if family not in self.family_loss_ema:
+            return 0.5
+        return max(0.0, self.family_prev_ema.get(family, self.family_loss_ema[family]) - self.family_loss_ema[family])
+
+    def select_next_train_examples(
+        self,
+        candidate_pool: Sequence[tuple[int, tuple[str, ...]]],
+        *,
+        k: int = 4,
+        cost_per_step: float = 0.25,
+    ) -> list[dict[str, Any]]:
+        """Select top-k strictly train-admitted examples maximizing EIG / cost + SNF novelty."""
+        scored: list[tuple[float, float, int, tuple[str, ...], str]] = []
+        seen_set = set(self.seen_words)
+        for start, word in candidate_pool:
+            canon = f"comp|{int(start)}|{'-'.join(word)}"
+            if self.custody.assign_bucket(canon, depth=len(word)) != "train":
+                continue
+            eig = self.candidate_eig_bits(start, word)
+            cost = 1.0 + cost_per_step * max(0, len(word) - 1)
+            novelty_bonus = 0.15 if tuple(word) not in seen_set else 0.0
+            score = (eig / cost) + novelty_bonus
+            scored.append((score, eig, int(start), tuple(word), canon))
+
+        scored.sort(key=lambda t: (-t[0], len(t[3]), t[4]))
+        selected: list[dict[str, Any]] = []
+        used_keys: set[str] = set()
+        for score, eig, start, word, canon in scored:
+            if canon in used_keys:
+                continue
+            if not self.custody.admit_train_example(canon, depth=len(word)):
+                continue
+            used_keys.add(canon)
+            selected.append(
+                {
+                    "canonical_key": canon,
+                    "start": start,
+                    "word": list(word),
+                    "depth": len(word),
+                    "eig_bits": round(eig, 6),
+                    "score": round(score, 6),
+                }
+            )
+            if len(selected) >= k:
+                break
+        return selected
+
+    def generate_non_degenerate_counterfactual_pair(
+        self,
+        true_ops: dict[str, Sequence[int]],
+        *,
+        depth: int = 2,
+        max_attempts: int = 128,
+    ) -> list[dict[str, Any]] | None:
+        """Emit a strictly train-custody-admitted counterfactual pair with GUARANTEED y_a != y_b (CE-41 cure)."""
+        ops = {str(k): tuple(int(v) for v in mp) for k, mp in true_ops.items()}
+        alpha = list(ops.keys())
+        n = len(ops[alpha[0]])
+        for _ in range(max_attempts):
+            start = self.rng.randrange(n)
+            prefix = tuple(self.rng.choice(alpha) for _ in range(max(0, int(depth) - 1)))
+            op_a, op_b = self.rng.sample(alpha, 2)
+            w_a = (*prefix, op_a)
+            w_b = (*prefix, op_b)
+            c_a = f"comp|{start}|{'-'.join(w_a)}"
+            c_b = f"comp|{start}|{'-'.join(w_b)}"
+            if (
+                self.custody.assign_bucket(c_a, depth=len(w_a)) != "train"
+                or self.custody.assign_bucket(c_b, depth=len(w_b)) != "train"
+            ):
+                continue
+            y_a = self.eval_hypothesis(ops, start, w_a)
+            y_b = self.eval_hypothesis(ops, start, w_b)
+            if y_a == y_b:
+                # Reject CE-41 degenerate pair with identical terminal answer!
+                continue
+            self.custody.admit_train_example(c_a, depth=len(w_a))
+            self.custody.admit_train_example(c_b, depth=len(w_b))
+            return [
+                {"canonical_key": c_a, "start": start, "word": list(w_a), "target": y_a},
+                {"canonical_key": c_b, "start": start, "word": list(w_b), "target": y_b},
+            ]
+        return None
+
+
+
 
