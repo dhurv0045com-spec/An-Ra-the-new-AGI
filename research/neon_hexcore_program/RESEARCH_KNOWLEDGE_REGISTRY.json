@@ -1,5 +1,5 @@
 {
-  "schema": "anra-knowledge-registry-v2.1",
+  "schema": "anra-knowledge-registry-v2.2",
   "last_updated": "2026-12-08",
   "canonical_markdown": "research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
   "repository": "dhurv0045com-spec/An-Ra-the-new-AGI",
@@ -49,7 +49,12 @@
     "gen_c_v5": {
       "label": "Gen C-V5 Independent Elendril V8-X8 Transfer Audit (84570d50), Neural Mechanism Reconstruction (N07-v5, N08-v5, N09-v5, HexCoreMuonV3, Curator v2, ExecutedMetacognitiveController), Thm 34-38, CE-37..41, DEF-17..22, GAUNTLET HX01-HX10 & Palantiri L8 RFC",
       "branch": "anra-hexcore",
-      "commits": ["gen-c-v5-head"]
+      "commits": ["6d97089"]
+    },
+    "gen_c_v6": {
+      "label": "Gen C-V6 Fundamental Unresolved Problems of AN-RA (Hitchhiker Y7/Y8/Y8B f101d7f4 synthesis, Four Invariance Laws, Thm 39-47, CE-42..50, 8 reference modules & 4 controlled 5-seed bridges)",
+      "branch": "anra-hexcore",
+      "commits": ["gen-c-v6-head"]
     },
     "siblings": {
       "elendril": "84570d50",
@@ -130,6 +135,27 @@
             "research/neon_hexcore_program/core/learning_algorithms.py"
           ],
           "key_evidence": "N02 repairs Cycle 7 exp4 2-anchor failure (0.6957 -> 0.000000 err on SO(2)xSO(2) at sigma=0, 0.0038 at sigma=0.01 in NB1 GPU)."
+        },
+        {
+          "id": "K-1.4",
+          "atlas_ids": [],
+          "title": "Law II: Four-Cell Counterfactual Orthogonalization, 1-Shot Syntax Quotient Inference & Active Information-Rank Sampling (Thm 41-42, 45)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Extend discrete convention quotient to continuous natural-language paraphrases"],
+          "known_limitations": "Discrete convention inference requires an entity lexer and finite structural syntax family; latent program execution uses training-time step supervision.",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_2_algorithm_acquisition_and_data_rank.mjs",
+            "research/gen_c_v6_foundations/exp_v6_3_representation_invariance_and_control.mjs"
+          ],
+          "key_evidence": "Exact Q/combinatorial Thm 41-42, 45 (CE-44..45, CE-48); 5-seed bridges: 4-cell latent program learner 1.000 vs 0.000 parity; flanked 1-demo syntax quotient 1.000 (0.00 ambiguity) vs 0.085 fixed surface & 0.757 bare-chain shift involution; active EIG 1.000 at N=8 vs 0.025 random fresh & 0.075 fixed low-rank."
         }
       ]
     },
@@ -400,6 +426,26 @@
             "research/neon_hexcore_program/core/learning_algorithms.py"
           ],
           "key_evidence": "NB1 GPU: connected SQFL max_err 9.54e-7, rational Koopman L8 MSE 0.0190 vs chaotic logistic r=3.9 blowup 4410.29 (CE-23); disconnected CE-22 caught."
+        },
+        {
+          "id": "K-4.3",
+          "atlas_ids": [],
+          "title": "Law I: muP-Bilinear Spectral Scaling, SFPE Zero-Drift Expansion & Effective-Rank Capacity Budgeting (Thm 39-40)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU 20M -> 1B Transformer validation with 1/sqrt(L) depth scaling"],
+          "known_limitations": "Verified in controlled bilinear/categorical bridges up to width 768; deep nonlinear 1B GPU confirmation remains pending.",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_1_scale_stability_and_sfpe.mjs"
+          ],
+          "key_evidence": "Exact Q Thm 39-40 / CE-42..43 proves 182.7x D^(3/2) AdamW bilinear shock & 99.9788% redundant nullspace at D=3091, V=64; 5-seed bridge reproduces Y8 collapse (w=768: 0.202, p_max=0.996) vs muP 1.000 across w=16..768; SFPE hits 0.000000 drift, 0.3713 step-1 grad, 1.000 old / 0.967 new vs 0.0000 sym-zero grad; 2 independent heads hit 1.000 at 6.4x fewer params than bloated single head (0.500)."
         }
       ]
     },
@@ -466,6 +512,26 @@
             "research/gen_c_v5_neural_bridge/exp_v5_3_n09_shared_backbone_continual.json"
           ],
           "key_evidence": "Exact Q Thm 36/CE-39 (head-only 0 drift yet 100% Task-0 error under trunk rotation vs 0/0 layerwise); 5-seed 5-task+multimodal shared-backbone bridge: N09-v5 (1468 params, 0 replay) achieves 0.597 avg5, 0.000 forgetting, 0.028 trunk drift, 4/4 unknown-boundary detections vs X8 head-only DSR (0.402 avg5, 0.452 forgetting, 10.050 drift) & strictly-larger replay16 (0.511 avg5, 0.307 forgetting, 1500 params+960 floats)."
+        },
+        {
+          "id": "K-5.4",
+          "atlas_ids": [],
+          "title": "Law IV: Consolidated Shared-Basis Continual Learning (CSB-CL) & Equivariant Bounded Meta-Learning (Thm 44, 47)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Task-ID-free deep nonlinear shared-basis routing & non-convex Transformer meta-learning"],
+          "known_limitations": "CSB-CL uses compact per-task coordinates alpha_t and respects the Eckart-Young irreducible conflict floor (0.9370 MSE on 16 orthogonal tasks in d=12); equivariant meta-learning verified on convex/ill-conditioned quadratic transfer axes.",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_4_continual_consolidation_and_meta_learning.mjs"
+          ],
+          "key_evidence": "Exact Q Thm 44 & 47 (CE-47, CE-50); 5-seed bridges: CSB-CL achieves 0.986 across 10 tasks in d=12 (0.802 5-step forward transfer, 2.8 free dims recovered) vs 0.240 static freeze (0.000 late-6) & 0.182 FT; equivariant bounded meta-rule beats Adam by 9.4x (unseen task), 21.3x (width 128), and 5.3x (ill-conditioned) while coordinate meta-optimizer diverges to 10000.0."
         }
       ]
     },
@@ -511,6 +577,26 @@
             "research/neon_hexcore_program/core/metacognition.py"
           ],
           "key_evidence": "NB2 GPU: localizes step-2 fault in 4/5/6/7 queries for L=8/16/32/64; cleanly flags CE-19 erasure masking."
+        },
+        {
+          "id": "K-6.3",
+          "atlas_ids": [],
+          "title": "Law III: Rollout-Calibrated Grounded POMDP Executive Control & Compositional Interface Contracts (Thm 43, 46)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Learning grounded partial verifiers in unstructured domains"],
+          "known_limitations": "Safety against confident wrong attractors remains bounded by partial verifier coverage (CE-18).",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_3_representation_invariance_and_control.mjs"
+          ],
+          "key_evidence": "Exact Q Thm 43 & 46 (CE-46, CE-49); 5-seed bridges: rollout-grounded POMDP achieves 1.000 acc, 0.000 false abstain, 1.000 CE-14 safe (+0.730 util) vs Y7 teacher-forced (0.489 false abstain, +0.351) & internal-conf-only (0.570 CE-14 safe, +0.143); contract-verified composition lifts E2E from 0.262 to 0.975."
         }
       ]
     },
@@ -575,9 +661,11 @@
     {"id": "D12", "symbol": "ARCTStateBlock & C4-01 Causal Switches (REG-03..07 Repaired)", "readiness": "OPT_IN_PYTORCH_STATIC_QUALIFIED", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
     {"id": "D13", "symbol": "ResidualCompetenceRouter (N07-v5 Thm 34 Soft-RMS Residual-Delta)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
     {"id": "D14", "symbol": "LayerwiseGSNPAdapter & GSNPExpandableDSRLayer (N09-v5 Thm 36 All-Layer)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
-    {"id": "D15", "symbol": "LatentInternalizedCDCE & AdaptiveFiberCDCE (N08-v5 Thm 37 Format-Invariant)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"}
+    {"id": "D15", "symbol": "LatentInternalizedCDCE & AdaptiveFiberCDCE (N08-v5 Thm 37 Format-Invariant)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D16", "symbol": "MuPBilinearConfig & SpectralFunctionPreservingExpander (Law I Thm 39-40)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
+    {"id": "D17", "symbol": "Gen C-V6 Foundations Suite (FourCell, QuotientInferencer, RolloutPOMDP, CSB-CL, ActiveRank, EquivariantMeta)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"}
   ],
-  "counterexamples_count": 41,
+  "counterexamples_count": 50,
   "refuted_hypotheses_count": 8,
   "defects_count": 22,
   "regressions_repaired_count": 7,
