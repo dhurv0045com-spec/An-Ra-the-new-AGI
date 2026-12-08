@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from dataclasses import replace
 import hashlib
 import json
+import random
 from pathlib import Path
 import subprocess
 import time
@@ -22,7 +22,11 @@ from anra_v5.palantiri import (
     export_session_archives,
     sanitize_for_json,
 )
-from experiments.x8.data import build_x8_split_catalog
+from experiments.x8.data import build_x8_split_catalog, make_voi_case
+from experiments.x8.feedback import (
+    EVIDENCE_SCHEMA, build_feedback_gate, duplicate_training_job, feedback_receipt_matches,
+    required_evidence, resolve_feedback_job,
+)
 from experiments.x8.gauntlet import (
     evaluate_complete_model,
     qualify_pretrain,
@@ -31,12 +35,14 @@ from experiments.x8.gauntlet import (
 )
 from experiments.x8.models import build_x8_model
 from experiments.x8.plan import X8JobSpec, build_x8_registry, registry_digest
-from experiments.x8.worker import run_x8_job
+from experiments.x8.worker import _spec_sha, run_x8_job
 
 
 def _write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(dump_json_safe(payload) + "\n", encoding="utf-8")
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(dump_json_safe(payload) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 def current_source_commit() -> str:
@@ -48,7 +54,10 @@ def current_source_commit() -> str:
 
 # Commits with identical model/objective/data/worker semantics whose verified checkpoints are reusable
 COMPATIBLE_SOURCE_COMMITS: frozenset[str] = frozenset(
-    {"15234f6eca9fcf874f527e25c9aff34c628396ff"}
+    {
+        "15234f6eca9fcf874f527e25c9aff34c628396ff",
+        "7b8c3f48f3e90c758d593ea437b8f9cff3b0b10f",
+    }
 )
 
 
@@ -56,6 +65,8 @@ def discover_prior_receipts(
     roots: list[Path],
     jobs: list[X8JobSpec],
     source_commit: str,
+    *,
+    checkpoint_paths: dict[str, Path] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Recover verified completed receipts from current output and attached prior Kaggle volumes."""
     valid_ids = {j.job_id for j in jobs}
@@ -80,6 +91,8 @@ def discover_prior_receipts(
             if hashlib.sha256(ckpt.read_bytes()).hexdigest() != rec.get("checkpoint_sha256"):
                 continue
             found[jid] = rec
+            if checkpoint_paths is not None:
+                checkpoint_paths[jid] = ckpt
     return found
 
 
@@ -266,12 +279,17 @@ def launch_full_campaign(
     else:
         lanes = ["cpu"]
 
+    corrective_ids = {job.job_id for job in all_jobs if job.dynamic_gauntlet_routed}
+    imported_corrective = {jid: receipts.pop(jid) for jid in sorted(corrective_ids & receipts.keys())}
     pending = [j for j in part_jobs if j.job_id not in receipts]
     errors: dict[str, str] = {}
     deferred: list[str] = []
     gauntlet_decision: dict[str, Any] | None = None
 
-    def _run_on_lane(job: X8JobSpec, lane: str) -> dict[str, Any]:
+    feedback_gate: dict[str, Any] | None = None
+    feedback_blockers: dict[str, str] = {}
+
+    def _run_on_lane(job: X8JobSpec, lane: str, decision_sha: str | None) -> dict[str, Any]:
         if lane.startswith("cuda:"):
             torch.cuda.set_device(torch.device(lane))
         return run_x8_job(
@@ -282,6 +300,7 @@ def launch_full_campaign(
             batch_size=8 if job.scale == "S20" else 4,
             lr=1e-4,
             strip_leaf_optimizer=True,
+            gauntlet_decision_sha256=decision_sha,
         )
 
     # 5. Dynamic dual-lane execution with dependency + GAUNTLET routing + wall-clock preemption
@@ -301,25 +320,35 @@ def launch_full_campaign(
                     remaining_pending.append(job)
                     continue
                 actual_job = job
+                decision_sha = None
                 if job.dynamic_gauntlet_routed:
-                    if gauntlet_decision is None:
-                        h_recs = [
-                            r
-                            for jid, r in receipts.items()
-                            if "HFACT" in jid or "HINT" in jid
-                        ]
-                        gauntlet_decision = recommend_corrective_action(h_recs)
-                        _write_json(out / "GAUNTLET_DECISION.json", gauntlet_decision)
-                    dspec = gauntlet_decision["decision"]
-                    actual_job = replace(
-                        job,
-                        architecture=dspec["architecture"],
-                        objective=dspec["objective"],
-                        recipe=dspec["recipe"],
-                        continual_mode="dsr_n09" if dspec["recipe"] == "continual_stream" else "",
-                    )
+                    if feedback_gate is None:
+                        feedback_gate = build_feedback_gate(all_jobs, receipts, recommend_corrective_action)
+                        _write_json(out / "GAUNTLET_HANDOFF.json", feedback_gate)
+                    if feedback_gate["status"] != "READY":
+                        feedback_blockers[job.job_id] = "GAUNTLET_EVIDENCE_NOT_QUALIFIED"
+                        remaining_pending.append(job)
+                        continue
+                    gauntlet_decision = feedback_gate["gauntlet_verdict"]
+                    _write_json(out / "GAUNTLET_DECISION.json", gauntlet_decision)
+                    actual_job = resolve_feedback_job(job, feedback_gate)
+                    decision_sha = feedback_gate["decision_sha256"]
+                    imported = imported_corrective.get(job.job_id)
+                    if imported is not None:
+                        imported_source = imported["source_commit"]
+                        if feedback_receipt_matches(imported, actual_job, feedback_gate, _spec_sha(actual_job, imported_source)):
+                            receipts[job.job_id] = imported
+                            continue
+                        feedback_blockers[job.job_id] = "LEGACY_OR_DIFFERENT_DECISION_PRESERVED"
+                        remaining_pending.append(job)
+                        continue
+                    duplicate = duplicate_training_job(actual_job, all_jobs)
+                    if duplicate is not None:
+                        feedback_blockers[job.job_id] = f"CORRECTIVE_DUPLICATES:{duplicate}"
+                        remaining_pending.append(job)
+                        continue
                 lane = free_lanes.pop(0)
-                fut = pool.submit(_run_on_lane, actual_job, lane)
+                fut = pool.submit(_run_on_lane, actual_job, lane, decision_sha)
                 active[fut] = (actual_job, lane)
                 dispatched_now = True
             pending = remaining_pending
@@ -357,6 +386,10 @@ def launch_full_campaign(
                 deferred = [j.job_id for j in pending]
                 break
 
+    if any(job.dynamic_gauntlet_routed for job in part_jobs) and feedback_gate is None:
+        feedback_gate = build_feedback_gate(all_jobs, receipts, recommend_corrective_action)
+        _write_json(out / "GAUNTLET_HANDOFF.json", feedback_gate)
+
     # 6. Complete-Cohort Sealed Confirmation Lock (NEVER open on PARTIAL!)
     all_required_ids = [j.job_id for j in all_jobs]
     pending_confirm = [jid for jid in all_required_ids if jid not in receipts]
@@ -378,7 +411,7 @@ def launch_full_campaign(
         confirm_splits = build_x8_split_catalog(per_split=32, seed=80801)
         confirm_results["confirm_split_count"] = len(confirm_splits["confirm"])
         confirm_results["lock_state"] = lock_state
-        confirm_results["status"] = "CONFIRM_UNLOCKED_AND_AUDITED" if confirm_opened else "CONFIRM_LOCK_DEFECT"
+        confirm_results["status"] = "CONFIRM_UNLOCKED_PENDING_SCORING" if confirm_opened else "CONFIRM_LOCK_DEFECT"
     else:
         confirm_results = {
             "status": "CONFIRM_SEALED_PARTIAL_COHORT",
@@ -403,6 +436,7 @@ def launch_full_campaign(
             "errors": errors,
             "confirm_opened": confirm_opened,
             "gauntlet_decision": gauntlet_decision,
+            "gauntlet_feedback_blockers": feedback_blockers,
             "elapsed_seconds": time.time() - t_start,
         }
     )
@@ -422,6 +456,66 @@ def launch_full_campaign(
     return final
 
 
+def audit_saved_feedback(input_dir: Path, output_dir: Path) -> dict[str, Any]:
+    """Re-score extracted historical evidence without updating weights or granting launch authority."""
+    if not input_dir.is_dir():
+        raise ValueError("Feedback audit requires an extracted input directory, not a ZIP.")
+    if output_dir.resolve().is_relative_to(input_dir.resolve()):
+        raise ValueError("Write feedback audit results outside the historical input directory.")
+    jobs = build_x8_registry("ALL")
+    expected = set(required_evidence(jobs))
+    panel_jobs = [j for j in jobs if j.job_id in expected]
+    paths: dict[str, Path] = {}
+    receipts = discover_prior_receipts(
+        [input_dir], panel_jobs, current_source_commit(), checkpoint_paths=paths,
+    )
+    splits = build_x8_split_catalog(per_split=32, seed=80801, trajectory_supervision=False)
+    rng = random.Random(90901)
+    voi = [make_voi_case(rng, index=i) for i in range(24)]
+    scores = {}
+    rescored = {}
+    errors = {}
+    for job in panel_jobs:
+        if job.job_id not in receipts:
+            continue
+        receipt = receipts[job.job_id]
+        try:
+            if receipt.get("spec") != job.to_dict():
+                raise ValueError("receipt job spec does not match the registered evidence job")
+            checkpoint = torch.load(paths[job.job_id], weights_only=True, map_location="cpu")
+            if (
+                checkpoint.get("spec") != job.to_dict()
+                or checkpoint.get("job_id") != job.job_id
+                or checkpoint.get("source_commit") != receipt["source_commit"]
+                or checkpoint.get("scale") != job.scale
+                or checkpoint.get("updates") != job.updates
+            ):
+                raise ValueError("checkpoint does not match its registered job and receipt")
+            model = build_x8_model(job.architecture, scale=job.scale, seed=job.seed)
+            model.load_state_dict(checkpoint["model_state_dict"], strict=True)
+            audit = evaluate_complete_model(
+                model, dev_cases=splits["dev"], transfer_cases=splits["transfer"], voi_cases=voi,
+            )
+            scores[job.job_id] = audit
+            rescored[job.job_id] = {
+                **receipt, "gauntlet_evidence_schema": EVIDENCE_SCHEMA, "flags": audit["flags"],
+                "replay_metrics": audit,
+            }
+        except Exception as exc:
+            errors[job.job_id] = f"{type(exc).__name__}: {exc}"
+    summary = {
+        "status": "AUDIT_ONLY_NO_TRAINING",
+        "original_receipts_modified": False,
+        "held_out_confirmation_scored": False,
+        "scientific_limit": "Historical development exposure is not corrected by rescoring.",
+        "gate": build_feedback_gate(jobs, rescored, recommend_corrective_action),
+        "scores": scores,
+        "errors": errors,
+    }
+    _write_json(output_dir / "GAUNTLET_FROZEN_REPLAY.json", summary)
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="V8-X8 HEXCORE + GAUNTLET Palantiri Campaign Launcher")
     parser.add_argument("--partition", default="ALL", choices=("X8A", "X8B", "ALL"))
@@ -429,10 +523,12 @@ def main() -> None:
     parser.add_argument("--input", type=Path, default=Path("/kaggle/input"))
     parser.add_argument("--minutes", type=float, default=600.0)
     parser.add_argument("--reserve-minutes", type=float, default=30.0)
-    parser.add_argument("--inventory", action="store_true")
-    parser.add_argument("--preflight-only", action="store_true")
-    parser.add_argument("--cpu-micro-campaign", action="store_true")
-    parser.add_argument("--full", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--inventory", action="store_true")
+    mode.add_argument("--preflight-only", action="store_true")
+    mode.add_argument("--cpu-micro-campaign", action="store_true")
+    mode.add_argument("--full", action="store_true")
+    mode.add_argument("--feedback-audit", action="store_true")
     parser.add_argument("--micro-updates", type=int, default=8)
     args = parser.parse_args()
 
@@ -458,6 +554,10 @@ def main() -> None:
     if args.cpu_micro_campaign:
         res = run_cpu_micro_campaign(args.output, updates=args.micro_updates)
         print(json.dumps({"status": "CPU_MICRO_CAMPAIGN_DONE", "completed_arms": res["completed_arms"]}))
+        return
+    if args.feedback_audit:
+        res = audit_saved_feedback(args.input, args.output)
+        print(json.dumps({"status": res["status"], "scored": len(res["scores"]), "gate": res["gate"]["status"], "errors": res["errors"]}))
         return
     if args.full:
         res = launch_full_campaign(

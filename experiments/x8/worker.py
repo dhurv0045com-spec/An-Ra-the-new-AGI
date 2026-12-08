@@ -20,6 +20,7 @@ from experiments.x8.data import (
     make_voi_case,
     x8_training_batch,
 )
+from experiments.x8.feedback import EVIDENCE_SCHEMA
 from experiments.x8.gauntlet import (
     diagnose_milestone,
     evaluate_complete_model,
@@ -82,6 +83,7 @@ def run_x8_job(
     batch_size: int = 8,
     lr: float = 1e-4,
     strip_leaf_optimizer: bool = True,
+    gauntlet_decision_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Execute one X8 job end-to-end: GAUNTLET pre-train -> train + milestones -> post-train causal audit."""
     t0 = time.perf_counter()
@@ -130,7 +132,7 @@ def run_x8_job(
     splits = build_x8_split_catalog(
         per_split=16 if scale == "tiny" else 32,
         seed=80801,
-        trajectory_supervision=traj_sup,
+        trajectory_supervision=False,  # shared scoring panel across objectives
     )
     import random as _random
 
@@ -259,6 +261,7 @@ def run_x8_job(
         "job_id": job.job_id,
         "source_commit": source_commit,
         "spec": job.to_dict(),
+        "gauntlet_decision_sha256": gauntlet_decision_sha256,
         "scale": scale,
         "updates": total_updates,
         "model_state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
@@ -281,6 +284,8 @@ def run_x8_job(
             "status": "COMPLETED",
             "source_commit": source_commit,
             "spec_sha256": _spec_sha(job, source_commit),
+            "gauntlet_decision_sha256": gauntlet_decision_sha256,
+            "gauntlet_evidence_schema": EVIDENCE_SCHEMA,
             "spec": job.to_dict(),
             "executed_scale": scale,
             "executed_updates": total_updates,

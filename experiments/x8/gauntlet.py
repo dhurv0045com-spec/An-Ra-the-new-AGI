@@ -345,7 +345,7 @@ def _evaluate_gold_logp_and_exact(
     model: nn.Module,
     cases: Sequence[Mapping[str, Any]],
     *,
-    max_new_bytes: int = 24,
+    max_new_bytes: int = 96,
 ) -> dict[str, Any]:
     """Compute teacher-forced mean gold log-likelihood and lossy-safe greedy exact match."""
     if not cases:
@@ -366,7 +366,7 @@ def _evaluate_gold_logp_and_exact(
         frac_low = float((out["router_alpha"] < 0.05).float().mean().item()) if "router_alpha" in out else 0.0
 
         prompts = [str(c["prompt"]) for c in cases]
-        bounds = [max(8, min(max_new_bytes, len(str(c["target"]).encode("utf-8")) + 6)) for c in cases]
+        bounds = [max_new_bytes] * len(cases)
         preds = model.generate_bytes_batch(prompts, max_new_bytes_list=bounds)
 
     exact = 0
@@ -375,8 +375,7 @@ def _evaluate_gold_logp_and_exact(
     for pred, case in zip(preds, cases):
         pred_s = str(pred).strip()
         target_s = str(case["target"]).strip()
-        final_ans = str(case.get("private_gold", {}).get("final_answer", target_s)).strip()
-        if pred_s == target_s or (final_ans and final_ans in pred_s):
+        if pred_s == target_s:
             exact += 1
         res = compute_public_structural_residual(pred_s)
         residuals.append(res)
@@ -468,13 +467,17 @@ def evaluate_complete_model(
         if model.use_dsr:
             modes.append("disable_dsr")
         probe_subset = list(dev_cases[:12])
-        base_lp = dev_res["mean_gold_logp"]
+        paired_baseline = _evaluate_gold_logp_and_exact(model, probe_subset)
+        base_lp = paired_baseline["mean_gold_logp"]
         for mode in modes:
             with model.ablate_mechanism(mode):
                 ab = _evaluate_gold_logp_and_exact(model, probe_subset)
             delta_lp = base_lp - ab["mean_gold_logp"]
-            delta_acc = dev_res["exact_acc"] - ab["exact_acc"]
+            delta_acc = paired_baseline["exact_acc"] - ab["exact_acc"]
             ablations[mode] = {
+                "n_paired": len(probe_subset),
+                "baseline_exact_acc": paired_baseline["exact_acc"],
+                "baseline_mean_gold_logp": base_lp,
                 "ablated_exact_acc": ab["exact_acc"],
                 "ablated_mean_gold_logp": ab["mean_gold_logp"],
                 "acc_drop": delta_acc,

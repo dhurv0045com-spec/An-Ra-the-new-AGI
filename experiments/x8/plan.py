@@ -155,7 +155,7 @@ def build_x8_registry(partition: str = "ALL") -> list[X8JobSpec]:
             )
 
     # 6. Stage G-FEEDBACK: Preregistered GAUNTLET Corrective Feedback Arm (1 x 3 = 3 jobs)
-    hint_deps = tuple(j.job_id for j in jobs if j.stage == "H-INT")
+    feedback_deps = tuple(j.job_id for j in jobs if j.stage in ("H-FACT", "H-INT"))
     for seed in X8_SEEDS:
         jobs.append(
             X8JobSpec(
@@ -170,7 +170,7 @@ def build_x8_registry(partition: str = "ALL") -> list[X8JobSpec]:
                 seed=seed,
                 updates=1024,
                 dynamic_gauntlet_routed=True,
-                depends_on=hint_deps,
+                depends_on=feedback_deps,
             )
         )
 

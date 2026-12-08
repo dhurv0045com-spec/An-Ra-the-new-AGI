@@ -76,7 +76,7 @@ def build_x8_notebook(
         preflight_commands=(
             ["python", "-m", "anra_v5.palantiri", "calibrate"],
             ["python", "-m", "anra_v5.palantiri", "shield"],
-            ["python", "-m", "pytest", "-q", "tests/test_x8_hexcore_gauntlet.py"],
+            ["python", "-m", "pytest", "-q", "tests/test_x8_hexcore_gauntlet.py", "tests/test_x8_feedback_bridge.py"],
             [
                 "python",
                 "-m",
@@ -97,6 +97,7 @@ def build_x8_notebook(
             "SESSION_STATUS.json",
             "GAUNTLET_PREFLIGHT.json",
             "GAUNTLET_DECISION.json",
+            "GAUNTLET_HANDOFF.json",
             "CONFIRM_STATUS.json",
         ),
     )

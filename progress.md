@@ -611,3 +611,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 
 ### 2026-12-08 | Elendril | V8-X8 Complete Everything-In-One Master Report
 - Published `Experiment Result/V8-X8/V8_X8_COMPLETE_MASTER_REPORT.md` (`51.6 KB`) consolidating all 15 X8 acceptance answers, `8/8` GAUNTLET negative-discovery metrics, live `GAUNTLET_DECISION` audit, `17`-arm CPU vs `69`-job GPU calibration, `23`-cohort + `10` paired bootstrap CI tables, full Integration Coverage Matrix, X9 roadmap, and the complete 69-row per-job GPU ledger.
+
+### 2026-12-09 | Gandalf | Gauntlet–Palantiri X8 evidence gate
+- Connected corrective dispatch and resume to qualified H-FACT/H-INT evidence, immutable decision hashes, and resolved job identity; duplicate corrections defer.
+- Corrected paired ablations and exact scoring, added a frozen-checkpoint replay, and stopped labeling an unscored confirmation as audited.
+- Nine targeted CPU tests and the audit-only CLI smoke test passed. Original owner artifacts unchanged; live checkpoint replay, clean holdout, and Kaggle validation remain pending.
