@@ -48,7 +48,7 @@ def _score_cognition_subset(
     *,
     extra_submetrics: dict[str, Any] | None = None,
 ) -> TestResult:
-    rows = ctx.evaluate_panel_cached("public_anchor_v1", families=families)
+    rows = ctx.evaluate_panel_cached(None, families=families)
     if not rows:
         return TestResult(
             test_id=contract.test_id,
@@ -68,6 +68,7 @@ def _score_cognition_subset(
     action_ok = sum(1 for r in rows if r.action_correct)
     payload_ok = sum(1 for r in rows if r.payload_correct)
     term_ok = sum(1 for r in rows if r.supported_terminal)
+    trunc_cnt = sum(1 for r in rows if r.metadata.get("truncated"))
 
     by_parent: dict[str, list[EvidenceRecord]] = defaultdict(list)
     for r in rows:
@@ -90,6 +91,8 @@ def _score_cognition_subset(
         "payload_accuracy": payload_ok / n,
         "exact_accuracy": rate,
         "supported_terminal_rate": term_ok / n,
+        "truncated_count": trunc_cnt,
+        "truncation_rate": trunc_cnt / n,
         "parent_joint_exact": joint_parents / max(1, len(by_parent)),
         "parent_clusters": len(by_parent),
         "ladder_profile": _stratify_ladder(rows, ctx.adapter.manifest.training_exposure),
@@ -167,7 +170,7 @@ def run_c08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 def run_c09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C09: Metacognition (abstention precision/recall, ECE & Brier score)."""
     rows = ctx.evaluate_panel_cached(
-        "public_anchor_v1", families=("C09_METACOGNITION_SELF_CHECK", "C06_OPEN_WORLD_DEDUCTION", "X10", "X12")
+        None, families=("C09_METACOGNITION_SELF_CHECK", "C06_OPEN_WORLD_DEDUCTION", "X10", "X12")
     )
     cal = compute_ece_and_brier([r.confidence for r in rows], [r.exact_correct for r in rows])
     abstain_gold = [r for r in rows if r.expected_op == "ABSTAIN"]
@@ -194,8 +197,8 @@ def run_c10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 def run_c11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C11: Closed-loop evidence acquisition & exact Bellman regret across X01 - X12."""
-    rows = ctx.evaluate_panel_cached("public_anchor_v1", families=X_FAMILIES)
-    panel = ctx.get_panel("public_anchor_v1")
+    rows = ctx.evaluate_panel_cached(None, families=X_FAMILIES)
+    panel = ctx.get_panel()
     case_map = {c.case_id: c for c in panel.cases}
     regrets: list[float] = []
     tool_costs: list[float] = []
@@ -223,7 +226,7 @@ def run_c11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C12: Counterfactual & representational robustness (4-view joint across all 22 families)."""
-    rows = ctx.evaluate_panel_cached("public_anchor_v1")
+    rows = ctx.evaluate_panel_cached(None)
     by_parent: dict[str, list[EvidenceRecord]] = defaultdict(list)
     for r in rows:
         by_parent[r.parent_id].append(r)
@@ -307,32 +310,38 @@ def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C13: Five learning modes reported strictly separately (no conflation across modes)."""
     # Mode 1: Frozen in-context (T2)
-    icl_rows = ctx.evaluate_panel_cached("public_anchor_v1", families=("C01_NOVEL_OP_INDUCTION",))
+    icl_rows = ctx.evaluate_panel_cached(None, families=("C01_NOVEL_OP_INDUCTION",))
     mode1 = sum(1 for r in icl_rows if r.exact_correct) / max(1, len(icl_rows))
 
     # Mode 2: Persistent state (T2 if supported)
     if ctx.adapter.capabilities.can_reset_memory:
         ctx.adapter.reset_memory()
-        panel = ctx.get_panel("public_anchor_v1")
+        panel = ctx.get_panel()
         mem_cases = [c for c in panel.cases if c.family == "C08_ADAPTIVE_MEMORY_REVISION"][:4]
-        preds = ctx.adapter.generate_batch([c.public_prompt for c in mem_cases], max_new_bytes=24, use_persistent_state=True)
+        preds = ctx.adapter.generate_batch([c.public_prompt for c in mem_cases], max_new_bytes=32, use_persistent_state=True)
+        from gauntlet.adapters.base import score_case_prediction
+
         mode2: dict[str, Any] = {
             "status": "OBSERVED",
-            "accuracy": sum(1 for c, p in zip(mem_cases, preds) if f"{c.gold_op}:{c.gold_payload}" == p.raw_text) / max(1, len(mem_cases)),
+            "accuracy": sum(1 for c, p in zip(mem_cases, preds) if score_case_prediction(c, p).exact_correct) / max(1, len(mem_cases)),
         }
         ctx.adapter.reset_memory()
     else:
         mode2 = {"status": "NOT_RUN_UNSUPPORTED", "accuracy": None}
 
-    # Mode 3: Cloned-weight adaptation (T3 only!)
+    # Mode 3: Cloned-weight adaptation (T3 only! Uses subject objective when provided)
     if budget.max_tier >= TestTier.T3 and ctx.adapter.capabilities.can_clone_for_t3 and ctx.adapter.capabilities.can_backward:
         clone = ctx.adapter.clone_isolated()
         m_clone = clone.get_torch_module()
         assert m_clone is not None
         from gauntlet.adapters.reference_model import compute_reference_objective_losses
 
+        subj_obj = ctx.adapter.get_objective_fn() if hasattr(ctx.adapter, "get_objective_fn") else None
+        obj_fn = subj_obj or compute_reference_objective_losses
+        obj_name = str(ctx.adapter.manifest.algorithm_id or "gauntlet-ce-v1") if subj_obj is not None else "gauntlet-ce-v1"
         m_clone.train()
-        opt = torch.optim.SGD(m_clone.parameters(), lr=1e-3)
+        opt_factory = ctx.adapter.get_optimizer_factory() if hasattr(ctx.adapter, "get_optimizer_factory") else None
+        opt = opt_factory(m_clone.parameters()) if opt_factory is not None else torch.optim.SGD(m_clone.parameters(), lr=1e-3)
         batch = {
             "cases": [
                 {
@@ -345,25 +354,51 @@ def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         for _ in range(min(3, budget.max_updates)):
             opt.zero_grad(set_to_none=True)
             with torch.enable_grad():
-                res_loss = compute_reference_objective_losses(m_clone, batch, objective="gauntlet-ce-v1", max_length=256)
+                res_loss = obj_fn(m_clone, batch, objective=obj_name, max_length=256)
                 loss = res_loss.get("total_loss_t", res_loss.get("total_loss"))
                 loss.backward()
             ctx.counters["backward_passes"] += 1
             opt.step()
             ctx.counters["updates_performed"] += 1
             losses.append(float(loss.detach().item()))
-        mode3: dict[str, Any] = {"status": "OBSERVED_T3_MICRO", "loss_before": losses[0], "loss_after": losses[-1]}
+        mode3: dict[str, Any] = {"status": "OBSERVED_T3_MICRO", "loss_before": losses[0], "loss_after": losses[-1], "used_subject_objective": subj_obj is not None}
     else:
         mode3 = {"status": "NOT_RUN_TIER_CAP" if budget.max_tier < TestTier.T3 else "NOT_RUN_UNSUPPORTED", "loss_after": None}
 
-    # Mode 4: Acquired-information retention (requires verified training exposure receipt)
-    if ctx.adapter.manifest.training_exposure and ctx.adapter.manifest.training_exposure.get("verified"):
-        mode4: dict[str, Any] = {"status": "OBSERVED", "retention_note": "Verified exposure present"}
+    # Mode 4: Acquired-information retention (actually evaluates prior_cases when provided!)
+    exp = ctx.adapter.manifest.training_exposure or {}
+    prior_cases = exp.get("prior_cases")
+    if exp.get("verified") and isinstance(prior_cases, Sequence) and prior_cases and ctx.adapter.capabilities.can_generate:
+        from gauntlet.protocols.panels import GauntletCase
+        from gauntlet.adapters.base import score_case_prediction
+
+        prior_gcases = [
+            GauntletCase(
+                case_id=str(r.get("case_id", f"prior-{i}")),
+                parent_id=str(r.get("parent_id", f"p-{i}")),
+                family=str(r.get("family", "PRIOR_TASK")),
+                renderer=str(r.get("renderer", "compact_kv_v1")),
+                is_edited=False,
+                edit_relevance="base",
+                ladder_level="L1",
+                public_prompt=str(r["prompt"]),
+                available_actions=("ANSWER", "ABSTAIN"),
+                value_kind="exact",
+                gold_op=str(r.get("gold_op", "ANSWER")),
+                gold_payload=str(r.get("gold_payload", "")),
+            )
+            for i, r in enumerate(prior_cases)
+        ]
+        preds_p = ctx.adapter.generate_batch([c.public_prompt for c in prior_gcases], max_new_bytes=32)
+        ok_p = sum(1 for c, p in zip(prior_gcases, preds_p) if score_case_prediction(c, p).exact_correct)
+        mode4: dict[str, Any] = {"status": "OBSERVED", "retention_accuracy": ok_p / len(prior_gcases), "n": len(prior_gcases)}
+    elif exp.get("verified"):
+        mode4 = {"status": "UNQUALIFIED", "reason": "Verified exposure present but lacks prior_cases retention probe"}
     else:
         mode4 = {"status": "UNQUALIFIED", "reason": "No verified acquisition exposure receipt"}
 
     # Mode 5: Cross-domain transfer (C10 language-math transfer)
-    c10_rows = ctx.evaluate_panel_cached("public_anchor_v1", families=("C10_LANGUAGE_MATH_TRANSFER",))
+    c10_rows = ctx.evaluate_panel_cached(None, families=("C10_LANGUAGE_MATH_TRANSFER",))
     mode5 = sum(1 for r in c10_rows if r.exact_correct) / max(1, len(c10_rows))
 
     return TestResult(

@@ -15,8 +15,10 @@ from .models import (
     DatasetAdapter,
     ObjectiveAlgorithmAdapter,
     PalantiriPolicyAdapter,
+    TorchByteModelAdapter,
     X7ModelAdapter,
     compute_module_weight_sha256,
+    save_checkpoint_for_gauntlet,
     save_x7_checkpoint_for_gauntlet,
 )
 from .oracles import (
@@ -59,6 +61,7 @@ __all__ = [
     "RandomBytePolicy",
     "SubjectAdapter",
     "SymbolicPolicyAdapter",
+    "TorchByteModelAdapter",
     "X7ModelAdapter",
     "batched_byte_candidate_scores",
     "build_branch_subject_manifest",
@@ -70,6 +73,7 @@ __all__ = [
     "get_default_objective_fn",
     "load_builtin_policy",
     "load_subject_from_manifest",
+    "save_checkpoint_for_gauntlet",
     "save_x7_checkpoint_for_gauntlet",
     "score_case_prediction",
     "swap_core_hidden_context",

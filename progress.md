@@ -577,3 +577,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-06 | Antigravity (Neon) | Integrate GAUNTLET v1.0 Universal Evaluation Instrument
 - Ported branch-independent `gauntlet/` (`GAUNTLET.md`, `AGENT.md`, 57 versioned testers, reference adapters, diff planner, diagnostics, CLI), `tests/test_gauntlet_*.py`, and curated qualification report `Experiment Result/Gauntlet/V1_0_QUALIFICATION/` onto `neon/hexcore-grand-discovery`.
 - Updated `AGENTS.md`, `README.md`, `pyproject.toml`, and `.gitignore`; verified `python -m gauntlet list --category integrity`, `13 passed in 36.70s` (`tests/test_gauntlet_*.py`), and `tests/test_elendril_tree.py` (3 pre-existing `test_planthir_*` failures untouched; zero training launched).
+
+### 2026-12-09 | Antigravity | Sync GAUNTLET v2.0.0 Universal Evaluation Subsystem
+- Synced `gauntlet/` v2.0.0 (`61` testers, `9` rating profiles, X8 regression suite, `audit-x8`, L8 contracts), `tests/test_gauntlet_*.py`, and `Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION/` from `Elendril` (`70309f78`).
+- Verified `19 passed` across all `tests/test_gauntlet_*.py` suites on `neon/hexcore-grand-discovery`.

@@ -404,17 +404,49 @@ def run_d07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             identifiable += 1
         else:
             ambiguous.append(f"{r.get('case_id')}:compat={len(compat)}")
+    # Check optional exact integer/rational incidence matrices (HEXCORE CE-17/CE-24)
+    intended = getattr(ctx.adapter, "intended_recipe", None) or ctx.adapter.manifest.metadata.get("intended_recipe") or {}
+    mat_rows = intended.get("operator_incidence")
+    mat_rank = None
+    mat_ok = True
+    if isinstance(mat_rows, Sequence) and mat_rows and isinstance(mat_rows[0], (list, tuple)):
+        from fractions import Fraction
+
+        grid = [[Fraction(x) for x in row] for row in mat_rows]
+        rank = 0
+        ncols = len(grid[0])
+        piv = 0
+        for col in range(ncols):
+            if piv >= len(grid):
+                break
+            sel = next((r for r in range(piv, len(grid)) if grid[r][col] != 0), None)
+            if sel is None:
+                continue
+            grid[piv], grid[sel] = grid[sel], grid[piv]
+            val = grid[piv][col]
+            grid[piv] = [v / val for v in grid[piv]]
+            for r in range(len(grid)):
+                if r != piv and grid[r][col] != 0:
+                    fac = grid[r][col]
+                    grid[r] = [grid[r][c] - fac * grid[piv][c] for c in range(ncols)]
+            piv += 1
+            rank += 1
+        mat_rank = rank
+        min_req = int(intended.get("min_hankel_rank", min(len(grid), ncols)))
+        mat_ok = rank >= min_req
     rate = identifiable / len(ind_rows)
-    passed = rate >= float(contract.thresholds.get("min_identifiable_rate", 1.0))
+    passed = (rate >= float(contract.thresholds.get("min_identifiable_rate", 1.0))) and mat_ok
+    if not mat_ok:
+        ambiguous.append(f"matrix_rank_deficient:{mat_rank}")
     return _make_d_result(
         contract,
         status=TestStatus.PASS if passed else TestStatus.FAIL,
-        primary_value=rate,
-        score_0_100=100.0 * rate,
+        primary_value=rate if mat_ok else 0.0,
+        score_0_100=100.0 * rate if mat_ok else 0.0,
         numerator=identifiable,
         denominator=len(ind_rows),
-        submetrics={"ambiguous_cases": ambiguous[:10], "total_induction_rows": len(ind_rows)},
-        failure_reason=f"{len(ambiguous)} ambiguous induction demos" if not passed else None,
+        submetrics={"ambiguous_cases": ambiguous[:10], "total_induction_rows": len(ind_rows), "hankel_rank_q": mat_rank},
+        failure_reason=f"{len(ambiguous)} ambiguous induction demos / rank issue" if not passed else None,
         hints=("ambiguous_induction_demonstrations",) if not passed else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
@@ -482,8 +514,90 @@ def run_d09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def _canonical_key(row: Mapping[str, Any]) -> str:
+    if row.get("canonical_key"):
+        return str(row["canonical_key"])
+    if row.get("structural_key"):
+        return str(row["structural_key"])
+    text = str(row.get("prompt") or row.get("public_prompt") or "").strip()
+    text = text.replace("Output trajectory then ANSWER:value.", "Output ANSWER:value.")
+    text = text.replace("Output trajectory then ANSWER:", "Output ANSWER:")
+    return " ".join(text.split())
+
+
+def run_d10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """D10: Audit ACTUAL sampled training exposure stream vs held-out evaluation splits (X8 leakage fix)."""
+    splits, _ = _extract_splits(ctx)
+    stream = ctx.adapter.get_training_stream()
+    if stream is None:
+        if "training_stream" in splits:
+            stream = splits["training_stream"]
+        elif "train" in splits:
+            stream = splits["train"]
+    eval_split_names = [s for s in splits if s.lower() in ("dev", "val", "confirm", "confirmation", "transfer", "test", "eval")]
+    if stream is None or not eval_split_names:
+        return _make_d_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Requires both training_stream/train and held-out evaluation splits",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    eval_by_prompt: dict[str, str] = {}
+    eval_by_key: dict[str, str] = {}
+    for sname in eval_split_names:
+        for row in splits[sname]:
+            pr = str(row.get("prompt") or row.get("public_prompt") or "").strip()
+            ck = _canonical_key(row).strip()
+            if pr:
+                eval_by_prompt[pr] = sname
+            if ck:
+                eval_by_key[ck] = sname
+
+    train_prompts: list[str] = []
+    train_keys: list[str] = []
+    leaks: list[dict[str, Any]] = []
+    for idx, trow in enumerate(stream):
+        pr = str(trow.get("prompt") or trow.get("public_prompt") or "").strip()
+        ck = _canonical_key(trow).strip()
+        train_prompts.append(pr)
+        train_keys.append(ck)
+        if pr in eval_by_prompt:
+            leaks.append({"index": idx, "kind": "exact_prompt", "eval_split": eval_by_prompt[pr]})
+        elif ck and ck in eval_by_key:
+            leaks.append({"index": idx, "kind": "canonical_key", "eval_split": eval_by_key[ck], "key": ck})
+
+    n_pres = len(train_prompts)
+    n_unique = len(set(train_prompts))
+    dup_rate = (n_pres - n_unique) / max(1, n_pres)
+    overlap_count = len(leaks)
+    overlap_rate = overlap_count / max(1, n_pres)
+    passed = overlap_count == 0 and n_pres > 0
+    return _make_d_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=float(overlap_count),
+        score_0_100=100.0 if passed else 0.0,
+        numerator=max(0, n_pres - overlap_count),
+        denominator=max(1, n_pres),
+        submetrics={
+            "total_presentations": n_pres,
+            "unique_examples": n_unique,
+            "duplicate_exposure_rate": dup_rate,
+            "eval_splits_checked": eval_split_names,
+            "overlap_count": overlap_count,
+            "overlap_rate": overlap_rate,
+            "leak_samples": leaks[:10],
+        },
+        failure_reason=f"{overlap_count}/{n_pres} training presentations overlap held-out splits ({eval_split_names})" if not passed else None,
+        hints=("training_stream_leakage_despite_declared_splits",) if not passed else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_data_contracts() -> list[TestContract]:
-    """Return all 9 immutable Data tester contracts (D01 - D09)."""
+    """Return all 10 immutable Data tester contracts (D01 - D10)."""
     subs = ("data", "recipe", "fixture")
     return [
         TestContract(
@@ -670,5 +784,26 @@ def build_data_contracts() -> list[TestContract]:
             profiles=("deep", "research"),
             description="Benchmarks anchor generation throughput and bytes per unique semantic parent.",
             runner_fn=run_d09,
+        ),
+        TestContract(
+            test_id="D10",
+            version="2.0.0",
+            name="Actual Training-Stream Leakage Audit",
+            category="data",
+            tier=TestTier.T0,
+            scientific_claim="Actual sampled training stream has zero prompt/structural overlap with held-out splits.",
+            applicable_subjects=subs,
+            required_capabilities=(),
+            primary_metric="training_stream_leak_count",
+            metric_unit="count",
+            direction="lower_is_better",
+            score_mapping_bounds=None,
+            thresholds={"max_leaks": 0},
+            dependencies=("D01",),
+            estimated_cost_ms=25,
+            profiles=("quick", "standard", "deep", "research"),
+            description="Audits actual training presentations (not merely catalogs) against dev/confirm/transfer splits.",
+            runner_fn=run_d10,
+            known_controls=("leaked_training_stream_fixture",),
         ),
     ]

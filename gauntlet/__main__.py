@@ -121,6 +121,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_run.add_argument("--cache-dir", default=None)
     p_run.add_argument("--resume", action="store_true")
     p_run.add_argument("--run-id", default=None)
+    p_run.add_argument("--panel", default="public_anchor_v1")
+    p_run.add_argument("--custody-dir", default=None)
+    p_run.add_argument("--cohort-id", default=None)
+    p_run.add_argument("--completed-jobs", default="", help="Comma-separated completed job IDs for sealed confirmation")
+    p_run.add_argument("--allow-repeated-access", action="store_true", default=False)
+    p_run.add_argument("--batch-size", type=int, default=16)
     p_run.add_argument("--out", required=True)
 
     p_cmp = sub.add_parser("compare", help="Compare two or more Gauntlet run directories")
@@ -129,7 +135,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_cmp.add_argument("--out", default=None)
     p_cmp.add_argument("--csv", default=None)
 
-    p_diag = sub.add_parser("diagnose", help="Inspect or re-run diagnostics on a Gauntlet run directory")
+    p_diag = sub.add_parser("diagnose", help="Recompute diagnostics on a Gauntlet run directory")
     p_diag.add_argument("--run", required=True)
     p_diag.add_argument("--profile", default="deep")
     p_diag.add_argument("--max-tier", default="T2")
@@ -138,6 +144,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_ver = sub.add_parser("verify", help="Independently cold-rescore and verify a Gauntlet run directory")
     p_ver.add_argument("--run", required=True)
     p_ver.add_argument("--strict", action="store_true", default=False)
+    p_ver.add_argument("--write-receipt", action="store_true", default=False)
+
+    p_x8 = sub.add_parser("audit-x8", help="Audit X8 69-job receipts, exposure parity, leakage & optional checkpoints")
+    p_x8.add_argument("--archive", required=True)
+    p_x8.add_argument("--checkpoints-zip", default=None)
+    p_x8.add_argument("--out", default=None)
 
     args = parser.parse_args(argv)
     reg = build_default_registry()
@@ -183,22 +195,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "run":
-        budget = build_budget_spec(args.profile, max_tier=args.max_tier, max_wall_seconds=args.budget_seconds)
+        budget = build_budget_spec(
+            args.profile,
+            max_tier=args.max_tier,
+            max_wall_seconds=args.budget_seconds,
+            batch_size=args.batch_size,
+        )
         adapter = _resolve_subject(args)
         req = [x.strip() for x in args.tests.split(",") if x.strip()] if args.tests else None
+        completed = [x.strip() for x in args.completed_jobs.split(",") if x.strip()]
         res = execute_gauntlet_run(
             adapter,
             budget=budget,
             out_dir=args.out,
             registry=reg,
+            panel_id=args.panel,
             requested_tests=req,
             cache_dir=args.cache_dir,
             resume=args.resume,
             run_id=args.run_id,
+            custody_dir=args.custody_dir,
+            cohort_id=args.cohort_id,
+            completed_job_ids=completed,
+            allow_repeated_access=args.allow_repeated_access,
         )
         summary = {
             "run_id": res["run_id"],
             "out_dir": res["out_dir"],
+            "verdict": res["verdict"].verdict,
             "integrity_gate_passed": res["scorecard"].integrity_gate_passed,
             "coverage": res["scorecard"].coverage,
             "published_overall_score": res["scorecard"].published_overall_score,
@@ -220,8 +244,61 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0 if (report.compatible or not args.require_compatible) else 2
 
     if args.command == "diagnose":
+        from gauntlet.runner import _deserialize_evidence, _deserialize_result
+        from gauntlet.scoring.scorecard import build_scorecard
+
         run_root = Path(args.run)
-        diag = json.loads((run_root / "DIAGNOSTICS.json").read_text(encoding="utf-8"))
+        manifest_raw = json.loads((run_root / "RUN_MANIFEST.json").read_text(encoding="utf-8"))
+        scores_raw = json.loads((run_root / "SCORES.json").read_text(encoding="utf-8"))
+        results_obj = [_deserialize_result(r) for r in scores_raw.get("results", ())]
+        ev_objs = []
+        ev_file = run_root / "EVIDENCE.jsonl"
+        if ev_file.is_file():
+            for ln in ev_file.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    ev_objs.append(_deserialize_evidence(json.loads(ln)))
+        sc_raw = scores_raw.get("scorecard", {})
+        from gauntlet.contracts import Scorecard
+
+        # Reconstruct lightweight Scorecard wrapper from stored + recomputed data
+        sc_obj = Scorecard(
+            schema=str(sc_raw.get("schema", "gauntlet-scorecard-v2")),
+            gauntlet_version=str(sc_raw.get("gauntlet_version", "2.0.0")),
+            scorer_version=str(sc_raw.get("scorer_version", "gauntlet-scorer-v2.0")),
+            profile=str(sc_raw.get("profile", "standard")),
+            rankable=bool(sc_raw.get("rankable", True)),
+            panel_id=str(sc_raw.get("panel_id", "public_anchor_v1")),
+            panel_digest=str(sc_raw.get("panel_digest", "")),
+            integrity_gate_passed=bool(sc_raw.get("integrity_gate_passed", True)),
+            integrity_failures=tuple(sc_raw.get("integrity_failures", ())),
+            coverage=dict(sc_raw.get("coverage", {})),
+            axes=dict(sc_raw.get("axes", {})),
+            family_vector=dict(sc_raw.get("family_vector", {})),
+            ladder_profile=dict(sc_raw.get("ladder_profile", {})),
+            strongest_capabilities=tuple(sc_raw.get("strongest_capabilities", ())),
+            weakest_capabilities=tuple(sc_raw.get("weakest_capabilities", ())),
+            caveats=tuple(sc_raw.get("caveats", ())),
+            published_overall_score=sc_raw.get("published_overall_score"),
+            rating_profiles=dict(sc_raw.get("rating_profiles", {})),
+        )
+        diag = diagnose_run(
+            run_id=str(manifest_raw.get("run_id", run_root.name)),
+            results=results_obj,
+            scorecard=sc_obj,
+            evidence=ev_objs,
+        )
+        followup_ids = sorted(
+            {
+                str(nt["test_id"])
+                for f in diag.get("findings", ())
+                for nt in f.get("discriminating_next_tests", ())
+                if str(nt.get("test_id", "")).strip() in {t.test_id for t in reg.list_tests()}
+            }
+        )
+        diag["recomputed"] = True
+        diag["requested_followup_profile"] = args.profile
+        diag["requested_followup_max_tier"] = args.max_tier
+        diag["recommended_followup_test_ids"] = followup_ids
         if args.out:
             out_p = Path(args.out)
             out_p.mkdir(parents=True, exist_ok=True)
@@ -230,11 +307,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "verify":
-        receipt = verify_run(args.run)
+        receipt = verify_run(args.run, write_receipt=args.write_receipt)
         print(serialize_json(receipt))
         if args.strict and not receipt.verified:
             return 2
         return 0 if receipt.verified else 1
+
+    if args.command == "audit-x8":
+        from gauntlet.x8_audit import audit_x8_campaign_archive
+
+        rep = audit_x8_campaign_archive(
+            args.archive,
+            checkpoints_zip=args.checkpoints_zip,
+            out_dir=args.out,
+        )
+        print(serialize_json(rep))
+        return 0
 
     return 1
 

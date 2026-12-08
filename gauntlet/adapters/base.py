@@ -5,6 +5,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from hashlib import sha256
+import re
 import time
 from typing import Any, Iterator, Mapping, Sequence
 
@@ -102,16 +103,110 @@ class SubjectAdapter:
     def get_checkpoint_payload(self) -> Mapping[str, Any] | None:
         return None
 
+    def get_mechanism_parameters(self) -> dict[str, Sequence[torch.nn.Parameter]]:
+        """Return mapping mechanism_name -> parameters for architecture-agnostic A02/A03 probing."""
+        return {}
 
-def score_case_prediction(case: GauntletCase, pred: PredictionOutput) -> EvidenceRecord:
-    """Score one public case prediction strictly via Palantiri's score_typed_output."""
+    def get_graft_parameters(self) -> Sequence[torch.nn.Parameter]:
+        """Return graft/donor parameters for architecture-agnostic A11 probing."""
+        return ()
+
+    def get_optimizer_factory(self) -> Any:
+        """Return optional optimizer constructor `(params, **kwargs) -> Optimizer` for L08."""
+        return None
+
+    def get_stopping_controller(self) -> Any:
+        """Return optional stopping controller / halt module for A13 coupling checks."""
+        return None
+
+    def get_training_stream(self) -> Sequence[Mapping[str, Any]] | None:
+        """Return actual sampled training presentations for D10 exposure-leakage auditing."""
+        return None
+
+
+_DICT_STRING_RE = re.compile(r"^\s*\{['\"](?:text|raw_text|op)['\"]\s*:")
+
+
+def _split_trajectory_prediction(raw_text: str) -> tuple[list[str], str]:
+    """Separate optional `STEPk:...` trajectory tokens from trailing `OP:PAYLOAD` decision."""
+    text = str(raw_text or "").strip()
+    if not text:
+        return [], ""
+    parts = text.split()
+    steps: list[str] = []
+    tail_idx = 0
+    for idx, tok in enumerate(parts):
+        if re.match(r"^STEP\d+:\S+$", tok):
+            steps.append(tok)
+            tail_idx = idx + 1
+        else:
+            break
+    tail = " ".join(parts[tail_idx:]).strip() if tail_idx < len(parts) else ""
+    return steps, tail
+
+
+def score_case_prediction(
+    case: GauntletCase,
+    pred: PredictionOutput,
+    *,
+    max_new_bytes: int | None = None,
+) -> EvidenceRecord:
+    """Score one public case prediction with strict typed semantic parsing (never substring matching)."""
+    raw_text = pred.raw_text if isinstance(pred.raw_text, str) else ""
+    expected_steps = list(case.metadata.get("expected_trajectory_steps", ()) or ())
+    full_target = f"{case.gold_op}:{case.gold_payload}" if case.gold_payload else case.gold_op
+    if expected_steps:
+        full_target = " ".join(str(s) for s in expected_steps) + " " + full_target
+    target_bytes = len(full_target.encode("utf-8"))
+    eff_bound = int(max_new_bytes) if max_new_bytes is not None else max(48, target_bytes + 16)
+
+    # Explicitly reject dict-stringified predictions (X8 Defect #1)
+    if not isinstance(pred.raw_text, str) or _DICT_STRING_RE.match(raw_text):
+        return EvidenceRecord(
+            case_id=case.case_id,
+            parent_id=case.parent_id,
+            family=case.family,
+            view_id="edit" if case.is_edited else "base",
+            renderer=case.renderer,
+            is_edited=case.is_edited,
+            edit_relevance=case.edit_relevance,
+            ladder_level=case.ladder_level,
+            prompt_sha256=case.prompt_sha256(),
+            raw_prediction=str(pred.raw_text),
+            parsed_op=None,
+            parsed_payload="",
+            expected_op=case.gold_op,
+            expected_payload=case.gold_payload,
+            action_correct=False,
+            payload_correct=False,
+            exact_correct=False,
+            supported_terminal=False,
+            terminated_by_eos=bool(pred.terminated_by_eos),
+            confidence=pred.confidence,
+            cost=0.0,
+            value_kind=case.value_kind,
+            metadata={
+                "failure_reason": "dict_stringification_defect",
+                "valid_syntax": False,
+                "final_answer_correct": False,
+                "trajectory_correct": False if expected_steps else None,
+                "partial_success": False,
+                "truncated": False,
+                "target_bytes": target_bytes,
+                "max_new_bytes_used": eff_bound,
+                "valid_utf8": bool(pred.valid_utf8),
+                "generated_bytes": int(pred.generated_bytes),
+            },
+        )
+
+    pred_steps, tail_text = _split_trajectory_prediction(raw_text) if expected_steps else ([], raw_text)
     scored = score_typed_output(
         case.public_prompt,
-        pred.raw_text,
+        tail_text if expected_steps else raw_text,
         expected_op=case.gold_op,
         expected_payload=case.gold_payload,
         value_kind=case.value_kind,
-        max_new_bytes=max(48, len(case.gold_payload.encode("utf-8")) + 24),
+        max_new_bytes=eff_bound,
         terminated_by_eos=pred.terminated_by_eos,
         allowed_ops=case.available_actions or ("ANSWER", "ABSTAIN", "QUERY", "RETRIEVE"),
         require_explicit_op=True,
@@ -119,8 +214,28 @@ def score_case_prediction(case: GauntletCase, pred: PredictionOutput) -> Evidenc
     )
     action_ok = bool(scored["op_match"])
     payload_ok = bool(scored["payload_match"])
-    exact_ok = bool(scored["exact_match"])
-    supported_terminal = bool(exact_ok and scored["valid_syntax"] and not scored["truncated"])
+    final_ok = bool(scored["exact_match"])
+    traj_ok: bool | None = None
+    if expected_steps:
+        traj_ok = pred_steps == [str(s) for s in expected_steps]
+        exact_ok = bool(final_ok and traj_ok)
+    else:
+        exact_ok = final_ok
+
+    gen_bytes = int(pred.generated_bytes or len(raw_text.encode("utf-8", errors="replace")))
+    truncated = bool(scored.get("truncated", False) or (not pred.terminated_by_eos and gen_bytes >= eff_bound))
+    bound_too_small = bool(eff_bound < target_bytes + 1)
+    if bound_too_small and not exact_ok:
+        truncated = True
+    valid_syntax = bool(scored["valid_syntax"])
+    supported_terminal = bool(exact_ok and valid_syntax and not truncated)
+    partial_success = bool((action_ok or final_ok or (traj_ok is True)) and not exact_ok)
+    failure_reason = scored.get("failure_reason")
+    if truncated and not failure_reason:
+        failure_reason = "output_truncated_by_eval_bound"
+    elif expected_steps and final_ok and not traj_ok and not failure_reason:
+        failure_reason = "trajectory_steps_mismatch"
+
     return EvidenceRecord(
         case_id=case.case_id,
         parent_id=case.parent_id,
@@ -131,7 +246,7 @@ def score_case_prediction(case: GauntletCase, pred: PredictionOutput) -> Evidenc
         edit_relevance=case.edit_relevance,
         ladder_level=case.ladder_level,
         prompt_sha256=case.prompt_sha256(),
-        raw_prediction=pred.raw_text,
+        raw_prediction=raw_text,
         parsed_op=scored["predicted_op"],
         parsed_payload=str(scored["predicted_canonical"] or ""),
         expected_op=case.gold_op,
@@ -145,10 +260,16 @@ def score_case_prediction(case: GauntletCase, pred: PredictionOutput) -> Evidenc
         cost=1.0 if (scored["predicted_op"] in ("QUERY", "RETRIEVE")) else 0.0,
         value_kind=case.value_kind,
         metadata={
-            "failure_reason": scored["failure_reason"],
-            "valid_syntax": scored["valid_syntax"],
-            "valid_utf8": pred.valid_utf8,
-            "generated_bytes": pred.generated_bytes,
+            "failure_reason": failure_reason,
+            "valid_syntax": valid_syntax,
+            "final_answer_correct": final_ok,
+            "trajectory_correct": traj_ok,
+            "partial_success": partial_success,
+            "truncated": truncated,
+            "target_bytes": target_bytes,
+            "max_new_bytes_used": eff_bound,
+            "valid_utf8": bool(pred.valid_utf8),
+            "generated_bytes": gen_bytes,
         },
     )
 
@@ -161,11 +282,20 @@ class EvaluatedContext:
         adapter: SubjectAdapter,
         panels: Mapping[str, PanelManifest],
         *,
+        primary_panel_id: str | None = None,
         batch_size: int = 16,
         max_examples: int = 2_000,
     ) -> None:
         self.adapter = adapter
         self.panels = dict(panels)
+        if primary_panel_id is not None:
+            self.primary_panel_id = str(primary_panel_id)
+        elif "public_anchor_v1" in self.panels:
+            self.primary_panel_id = "public_anchor_v1"
+        elif self.panels:
+            self.primary_panel_id = next(iter(self.panels))
+        else:
+            self.primary_panel_id = "public_anchor_v1"
         self.batch_size = max(1, int(batch_size))
         self.max_examples = max(1, int(max_examples))
         self.pre_weight_sha256 = adapter.weight_sha256()
@@ -180,26 +310,47 @@ class EvaluatedContext:
         }
         self.test_results: dict[str, Any] = {}
         self.all_evidence: list[EvidenceRecord] = []
+        self.challenge_evidence: list[EvidenceRecord] = []
 
-    def get_panel(self, panel_id: str = "public_anchor_v1") -> PanelManifest:
-        if panel_id not in self.panels:
-            raise KeyError(f"Panel {panel_id!r} not loaded in EvaluatedContext")
-        return self.panels[panel_id]
+    def get_panel(self, panel_id: str | None = None) -> PanelManifest:
+        eff_id = panel_id or self.primary_panel_id
+        if eff_id not in self.panels:
+            raise KeyError(f"Panel {eff_id!r} not loaded in EvaluatedContext")
+        return self.panels[eff_id]
 
     def evaluate_panel_cached(
         self,
-        panel_id: str = "public_anchor_v1",
+        panel_id: str | None = None,
         *,
         max_new_bytes: int = 48,
         families: Sequence[str] | None = None,
         eval_steps_override: int | None = None,
+        strict_max_new_bytes: bool = False,
     ) -> list[EvidenceRecord]:
         """Run batched generation once per (panel_id, max_new_bytes, steps) and reuse across C01..C12."""
-        panel = self.get_panel(panel_id)
+        eff_id = panel_id or self.primary_panel_id
+        panel = self.get_panel(eff_id)
+        cases = list(panel.cases[: self.max_examples])
+        if strict_max_new_bytes:
+            eff_bound = max(1, int(max_new_bytes))
+        else:
+            max_tgt = max(
+                (
+                    len(
+                        (
+                            " ".join(str(s) for s in (c.metadata.get("expected_trajectory_steps") or ()))
+                            + (" " if c.metadata.get("expected_trajectory_steps") else "")
+                            + f"{c.gold_op}:{c.gold_payload}"
+                        ).encode("utf-8")
+                    )
+                    for c in cases
+                ),
+                default=16,
+            )
+            eff_bound = max(int(max_new_bytes), max_tgt + 16)
         steps_tag = "default" if eval_steps_override is None else f"steps={int(eval_steps_override)}"
-        key = (f"{panel.panel_id}:{panel.panel_digest}", int(max_new_bytes), steps_tag)
+        key = (f"{panel.panel_id}:{panel.panel_digest}", eff_bound, steps_tag)
         if key not in self.inference_cache:
-            cases = list(panel.cases[: self.max_examples])
             records: list[EvidenceRecord] = []
             t0 = time.perf_counter()
             for start in range(0, len(cases), self.batch_size):
@@ -207,19 +358,22 @@ class EvaluatedContext:
                 prompts = [c.public_prompt for c in chunk]
                 preds = self.adapter.generate_batch(
                     prompts,
-                    max_new_bytes=max_new_bytes,
+                    max_new_bytes=eff_bound,
                     eval_steps_override=eval_steps_override,
                 )
                 for c, pred in zip(chunk, preds):
-                    rec = score_case_prediction(c, pred)
+                    rec = score_case_prediction(c, pred, max_new_bytes=eff_bound)
                     records.append(rec)
                     self.counters["inference_tokens"] += max(1, pred.generated_bytes)
                     self.counters["examples_evaluated"] += 1
             elapsed = (time.perf_counter() - t0) * 1000.0
             self.inference_cache[key] = records
             self.inference_timings_ms[key] = elapsed
-            if steps_tag == "default" and panel_id == "public_anchor_v1":
-                self.all_evidence = list(records)
+            if steps_tag == "default":
+                if eff_id == self.primary_panel_id:
+                    self.all_evidence = list(records)
+                elif eff_id == "challenge_probe_v1":
+                    self.challenge_evidence = list(records)
         rows = self.inference_cache[key]
         if families is not None:
             fam_set = set(families)

@@ -75,7 +75,7 @@ def run_e02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     """E02: Hardware/software profile, batch decode latency & tokens/sec throughput."""
     if not ctx.adapter.capabilities.can_generate:
         return _make_e_result(contract, status=TestStatus.NOT_RUN_UNSUPPORTED, primary_value=None)
-    panel = ctx.get_panel("public_anchor_v1")
+    panel = ctx.get_panel()
     prompts = [c.public_prompt for c in panel.cases[:8]]
     t0 = time.perf_counter()
     preds = ctx.adapter.generate_batch(prompts, max_new_bytes=24)
@@ -109,7 +109,7 @@ def run_e03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     """E03: Quality vs token/tool cost efficiency (stratified by hardware & profile)."""
     if not ctx.adapter.capabilities.can_generate:
         return _make_e_result(contract, status=TestStatus.NOT_RUN_UNSUPPORTED, primary_value=None)
-    rows = ctx.evaluate_panel_cached("public_anchor_v1")
+    rows = ctx.evaluate_panel_cached()
     exact = sum(1 for r in rows if r.exact_correct)
     tot_bytes = sum(max(1, int(r.metadata.get("generated_bytes", 1))) for r in rows)
     tot_tool_cost = sum(r.cost for r in rows)

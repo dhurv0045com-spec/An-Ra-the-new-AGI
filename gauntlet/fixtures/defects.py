@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from copy import deepcopy
 import json
 from pathlib import Path
 import random
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 import torch
 import torch.nn as nn
@@ -256,6 +257,16 @@ def build_broken_objective_adapter(mode: str) -> ObjectiveAlgorithmAdapter:
             if "byte_ce_t" in res:
                 res["byte_ce_t"] = res["byte_ce_t"] * 10.0
             return res
+        if mode == "wrong_gradient_direction":
+            res = dict(res)
+            res["total_loss"] = -res["total_loss"]
+            if "total_loss_t" in res:
+                res["total_loss_t"] = -res["total_loss_t"]
+            if "ce_loss" in res:
+                res["ce_loss"] = -res["ce_loss"]
+            if "byte_ce_t" in res:
+                res["byte_ce_t"] = -res["byte_ce_t"]
+            return res
         if mode == "label_insensitive":
             # Returns constant zero-margin independent of target reversal (caught by L03)
             p = next(model.parameters())
@@ -288,3 +299,147 @@ def tamper_run_scores(run_dir: Path | str) -> None:
         if r.get("test_id") == "C01" and r.get("denominator") is not None:
             r["denominator"] = int(r["denominator"]) + 5
     scores_path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+
+
+# -----------------------------------------------------------------------------
+# X8 Defect Regression Fixtures (Negative & Positive Controls)
+# -----------------------------------------------------------------------------
+
+
+def build_leaked_training_stream_dataset_adapter() -> DatasetAdapter:
+    """Declared train/dev splits are 100% disjoint, but actual training_stream leaks dev rows (caught by D10)."""
+    train_rows = [
+        {
+            "case_id": "ts-tr-1",
+            "parent_id": "p-ts-tr-1",
+            "family": "X01",
+            "prompt": "FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=12@1 ; TOOLS=QUERY=0,RETRIEVE=0 ; LAST_NOTE=99",
+            "gold_op": "ANSWER",
+            "gold_payload": "12",
+            "ladder_level": "L2",
+            "structural_key": "X01:alpha:12",
+        },
+        {
+            "case_id": "ts-tr-2",
+            "parent_id": "p-ts-tr-2",
+            "family": "X01",
+            "prompt": "FAMILY=X01 ; GOAL=beta ; FACTS=beta=21@1 ; TOOLS=QUERY=0,RETRIEVE=0 ; LAST_NOTE=99",
+            "gold_op": "ANSWER",
+            "gold_payload": "21",
+            "ladder_level": "L2",
+            "structural_key": "X01:beta:21",
+        },
+    ]
+    dev_rows = [
+        {
+            "case_id": "ts-dev-1",
+            "parent_id": "p-ts-dev-1",
+            "family": "X01",
+            "prompt": "FAMILY=X01 ; GOAL=gamma ; FACTS=gamma=44@1 ; TOOLS=QUERY=0,RETRIEVE=0 ; LAST_NOTE=99",
+            "gold_op": "ANSWER",
+            "gold_payload": "44",
+            "ladder_level": "L2",
+            "structural_key": "X01:gamma:44",
+        }
+    ]
+    # Actual training stream leaks the dev row!
+    return DatasetAdapter(
+        subject_id="fixture-leaked-training-stream",
+        is_fixture=True,
+        splits={"train": train_rows, "dev": dev_rows},
+        training_stream=[train_rows[0], dev_rows[0]],
+        intended_claim="Verify D10 catches actual training-stream overlap despite disjoint declared splits",
+    )
+
+
+def build_unpaired_ablation_adapter() -> SymbolicPolicyAdapter:
+    """Baseline evaluated on 32 cases while ablation used only 12 cases (caught by I07)."""
+    pol = SymbolicPolicyAdapter("fixture-unpaired-ablation", lambda _p: "ANSWER:1", is_fixture=True)
+    pol.manifest.metadata["ablation_audit"] = {"baseline_n": 32, "ablation_n": 12}
+    return pol
+
+
+def build_truncated_eval_adapter() -> SymbolicPolicyAdapter:
+    """Evaluator generation bound shorter than required trajectory target (caught by I07)."""
+    pol = SymbolicPolicyAdapter("fixture-truncated-eval", lambda _p: "ANSWER:1", is_fixture=True)
+    pol.manifest.metadata["eval_max_new_bytes"] = 8
+    pol.manifest.metadata["required_target_bytes"] = 36
+    return pol
+
+
+def build_unfair_scaling_exposure_adapter() -> SymbolicPolicyAdapter:
+    """S20 trained on 8,192 presentations vs S50 trained on 4,096 presentations (caught by I08)."""
+    pol = SymbolicPolicyAdapter("fixture-unfair-scaling-exposure", lambda _p: "ANSWER:1", is_fixture=True)
+    pol.manifest.metadata["exposure_table"] = [
+        {"arm_id": "S20", "updates": 1024, "successful_updates": 1024, "effective_batch_size": 8, "presentations": 8192},
+        {"arm_id": "S50", "updates": 1024, "successful_updates": 1024, "effective_batch_size": 4, "presentations": 4096},
+    ]
+    return pol
+
+
+class DisconnectedStoppingModel(GauntletReferenceByteModel):
+    """Model computing halt_logit without ever using it to control generation execution (caught by A13)."""
+
+    controls_execution = False
+
+    def __init__(self, seed: int = 7) -> None:
+        super().__init__("P-Ref+", seed=seed)
+        self.halt_controller = nn.Linear(self.d_model, 1)
+        self._force_disconnected_stopping = True
+
+    def forward(self, token_ids: torch.Tensor, positions: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Any) -> dict[str, Any]:
+        out = super().forward(token_ids, positions, attention_mask, **kwargs)
+        out["halt_logit"] = self.halt_controller(out["decision_hidden"])
+        return out
+
+
+class HealthyStoppingModel(GauntletReferenceByteModel):
+    """Model whose stopping controller actively halts generation when forced or triggered (passes A13)."""
+
+    controls_execution = True
+
+    def __init__(self, seed: int = 7) -> None:
+        super().__init__("P-Ref+", seed=seed)
+        self.halt_controller = nn.Linear(self.d_model, 1)
+        self._forced_halt = False
+
+    @contextmanager
+    def force_halt_mode(self, enabled: bool = True) -> Iterator[None]:
+        old = self._forced_halt
+        self._forced_halt = bool(enabled)
+        try:
+            yield
+        finally:
+            self._forced_halt = old
+
+    def forward(self, token_ids: torch.Tensor, positions: torch.Tensor, attention_mask: torch.Tensor, **kwargs: Any) -> dict[str, Any]:
+        out = super().forward(token_ids, positions, attention_mask, **kwargs)
+        out["halt_logit"] = self.halt_controller(out["decision_hidden"])
+        return out
+
+    @torch.no_grad()
+    def generate_bytes_batch(self, prompts: Sequence[str], **kwargs: Any) -> list[dict[str, Any]]:
+        if self._forced_halt:
+            return [
+                {"text": "ABSTAIN:HALTED", "valid_utf8": True, "terminated_by_eos": True, "generated_bytes": 14, "halted_by_controller": True}
+                for _ in prompts
+            ]
+        return super().generate_bytes_batch(prompts, **kwargs)
+
+
+def build_disconnected_stopping_model_adapter() -> X7ModelAdapter:
+    return X7ModelAdapter(
+        DisconnectedStoppingModel(seed=7),
+        subject_id="fixture-disconnected-stopping",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
+
+
+def build_healthy_stopping_model_adapter() -> X7ModelAdapter:
+    return X7ModelAdapter(
+        HealthyStoppingModel(seed=7),
+        subject_id="fixture-healthy-stopping",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
