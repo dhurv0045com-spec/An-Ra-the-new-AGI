@@ -11,7 +11,9 @@
   },
   "honest_provenance": {
     "cpu_engineering_and_micro_scale": "EXECUTED_AND_VERIFIED",
-    "gpu_s20_s50_training_and_sealed_confirm": "PENDING_OWNER_KAGGLE_2XT4"
+    "gpu_s20_s50_training_and_sealed_confirm": "69_OF_69_GPU_JOBS_COMPLETED_CONFIRM_LOCK_UNLOCK_PENDING",
+    "gpu_report": "GPU_CAMPAIGN_69_REPORT.md",
+    "gpu_metrics": "GPU_CAMPAIGN_69_METRICS.json"
   },
   "entries": [
     {
@@ -25,7 +27,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -42,7 +44,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -59,7 +61,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -76,7 +78,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -93,7 +95,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -110,7 +112,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -127,7 +129,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true
@@ -144,7 +146,7 @@
         "implemented_in_elendril": true,
         "engineering_qualified": true,
         "trained_cpu_micro": true,
-        "trained_gpu_s20_s50": false,
+        "trained_gpu_s20_s50": true,
         "behaviorally_tested": true,
         "independently_confirmed_sealed": false,
         "integrated": true

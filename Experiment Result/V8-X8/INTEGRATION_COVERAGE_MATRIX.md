@@ -4,11 +4,12 @@
 **Platform:** Palantiri / Planthir Level 7 (`anra-planthir-level7-v1`)  
 **Machine-Readable Evidence:**
 - [CPU_MICRO_CAMPAIGN.json](CPU_MICRO_CAMPAIGN.json) (`17` real CPU micro-scale trained cohorts, `8/8` GAUNTLET negative-discovery suite)
+- [GPU_CAMPAIGN_69_REPORT.md](GPU_CAMPAIGN_69_REPORT.md) & [GPU_CAMPAIGN_69_METRICS.json](GPU_CAMPAIGN_69_METRICS.json) (**`69 / 69` Kaggle 2×T4 GPU jobs completed**, `45,123.7 s` GPU lane-time)
 - [GAUNTLET_DECISION.json](GAUNTLET_DECISION.json) (live auditable GAUNTLET feedback decision)
 - [INTEGRATION_COVERAGE_MATRIX.json](INTEGRATION_COVERAGE_MATRIX.json) (structured coverage & status matrix)
 - [X8_EXECUTION_SPEC.md](../../research/x8/X8_EXECUTION_SPEC.md)
 
-> **Honest Provenance Boundary:** All engineering qualification, negative-discovery tests (`8/8`), Palantiri Level-7 CLI custody/replay (`CUSTODY_VERIFIED` / `REPLAY_VERIFIED`), and micro-scale training (`17` `tiny` cohorts, `6` updates each) were **actually executed on CPU (`cuda_device_count = 0`)**. Full `S20`/`S50` (`69` registered jobs across `X8A` and `X8B`) GPU training and sealed `confirm` opening remain **PENDING_OWNER_GPU** on Kaggle 2 × T4.
+> **Honest Provenance Boundary:** Both CPU micro-scale (`17` `tiny` cohorts) and full Kaggle 2 × T4 GPU training (**`69 / 69` jobs across `X8A` + `X8B`**, source `15234f6eca9fcf874f527e25c9aff34c628396ff`) are now **COMPLETED**. Only the post-completion `CONFIRM_LOCK.json` unlock pass (via fixed `X8B` commit `0238b336`) remains pending before unsealing `confirm`.
 
 ---
 
