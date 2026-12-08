@@ -36,6 +36,8 @@ def verify_header(root,source,protocol):
 
 def legacy_sources():
     # Lock every tracked package used by the historical worker including tokenizer and optimizer.
+    if subprocess.run(["git", "cat-file", "-e", f"{SOURCE}^{{commit}}"], capture_output=True).returncode != 0:
+        subprocess.run(["git", "fetch", "--depth", "1", "origin", SOURCE], check=False)
     roots=["experiments/x7","experiments/x6","experiments/x4","anra_v5"]+[p.name for p in Path(".").glob("v5_*") if p.is_dir() and not p.name.startswith("v5_runs")]
     delta=subprocess.run(["git","diff","--quiet",SOURCE,"HEAD","--",*roots])
     if delta.returncode:raise ValueError("Legacy source closure differs or archived commit unavailable")
@@ -144,10 +146,17 @@ def launch(root,inputs,minutes,source):
     write_json(root/"X7_VOLUME.json",header)
     with tempfile.TemporaryDirectory(prefix="x7b-input-") as tmp:
         folders=[p.parent for p in inputs.rglob("X7_VOLUME.json")]
-        archives=list(inputs.rglob("X7_ALL_OUTPUTS.zip"))
+        archives=[p for p in inputs.rglob("*.zip") if p.name in ("X7_ALL_OUTPUTS.zip","ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c.zip")]
+        if not archives and not folders:
+            for p in inputs.rglob("*.zip"):
+                if p.name=="ELENDRIL_V8_X6_FULL.zip":continue
+                try:
+                    with zipfile.ZipFile(p) as z:
+                        if any(Path(n).name=="X7_VOLUME.json" for n in z.namelist()):archives.append(p)
+                except zipfile.BadZipFile:continue
         if len(archives)>1:raise ValueError("Multiple original archives supplied")
         volumes=discover_and_extract_volumes(folders+archives,tmp,
-                expected_archive_sha256={str(p.resolve()):OWNER_SHA for p in archives},expected_sources=[source,SOURCE])
+                expected_archive_sha256={str(p.resolve()):OWNER_SHA for p in archives if p.name=="X7_ALL_OUTPUTS.zip"},expected_sources=[source,SOURCE])
         old=[];prior=[]
         for v in volumes:
             h=read(v/"X7_VOLUME.json")

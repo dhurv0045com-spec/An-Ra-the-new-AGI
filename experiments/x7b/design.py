@@ -109,8 +109,8 @@ def registry() -> list[JobSpec]:
                        if objective in ("pure-ce-x7b-v1", "action-choice-x7b-v1", "utility-choice-x7b-v1","adaptive-choice-x7b-v1")
                        else ("broad_fresh",))
             for recipe in recipes:
-                if objective=="pure-ce-x7b-v1" and recipe in ("broad_fresh","belief"):
-                    continue  # existing pure-ce and belief-ce provide this exact objective
+                if objective=="pure-ce-x7b-v1" and recipe=="belief":
+                    continue  # Existing belief-ce is a fresh fit on the same narrow exposure.
 
                 arm = f"{objective}-{recipe}"
                 jid = f"X7B_S2_{arm}_S20_{seed}"
@@ -199,7 +199,7 @@ def registry_digest_payload() -> str:
 
 def choose(receipts):
     candidates=[o for o in X7B_OBJECTIVES if o!="pure-ce-x7b-v1"]
-    baseline=[f"X7B_S2_pure-ce_S20_{s}" for s in SEEDS]
+    baseline=[f"X7B_S2_pure-ce-x7b-v1-broad_fresh_S20_{s}" for s in SEEDS]
     if not all(k in receipts for k in baseline):return None
     eligible=[]
     for obj in candidates:

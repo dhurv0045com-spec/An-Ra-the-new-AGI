@@ -49,6 +49,8 @@ def development_contrasts(jobs, scores):
     def control(j):
         stage,arm=j["stage"],j["arm"]
         if stage=="S2":
+            if j["recipe"]=="broad_fresh" and j["objective"].endswith("-x7b-v1"):
+                return "pure-ce-x7b-v1-broad_fresh"
             return {"belief":"belief-ce","episodes":"episodes-ce","broad_fresh":"pure-ce",
                     "broad_belief_mixed":"pure-ce-x7b-v1-broad_belief_mixed"}.get(j["recipe"])
         if stage=="TRACE":return "trace_unrelated"

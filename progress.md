@@ -573,3 +573,50 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-06 | Antigravity (Neon) | Make GAUNTLET branch-independent across repo branches
 - Added `gauntlet/adapters/reference_model.py` (`GauntletReferenceByteModel`, reference byte encodings, causal context swap, and reference objectives) and replaced hard top-level `experiments.*` imports across `gauntlet/` and `tests/test_gauntlet_*.py` with portable defaults plus dynamic optional `x7`/`x7b` checks.
 - Verified on `Elendril` (`13 passed in 52.43s` in `tests/test_gauntlet_*.py`; `19 passed in 37.88s` across tree, manual parity, Level-7, and X7B math suites).
+
+### 2026-12-06 | Codex | X7B Kaggle calibration hotfix
+- Diagnosed CUDA autocast rejecting probability-based BCE in the owner preflight.
+- Run the inherited calibration objective in FP32 and qualify it first, with device and job details on errors.
+- Added CPU and CUDA worker regressions and repinned the notebook. Live dual-T4 verification is pending.
+
+### 2026-12-07 | Codex | X7B CUDA rerun verification
+- Reproduced the Kaggle BCE autocast exception on RTX 4050 with PyTorch 2.14.1+cu126 and verified two successful S20 calibration updates after the fix.
+- Passed 32 tests, FP16 recovery parity, and S20/S50 candidate and generated-text parity on one CUDA device.
+- Verified the published notebook pin, 10 X7 checkpoints, and four X6 donor leaves. Kaggle dual-T4 qualification remains pending.
+
+### 2026-12-07 | Codex | X7B T4 decoding recovery
+- Replaced batch-dependent greedy inference for new X7B models with a fixed singleton execution shape after the Kaggle parity failure.
+- Kept the exact parity checks, added fresh broad CE controls and recorded Palantiri integration gaps and overrides.
+- Repinned the notebook after focused regression checks. Dual-T4 verification and research execution remain pending.
+
+### 2026-12-07 | Elendril | X7B Shallow-Clone & Dual-T4 Admission Fix
+- Fixed `experiments/x7b/launch.py:legacy_sources()` to shallow-fetch archived commit `57a6ed2b49b6de72478b2121c57037e315d3f188` when absent in `--depth 1` Kaggle clones.
+- Added `torch.cuda.set_device(dev)` in `experiments/x7b/admission.py:profile()`, guarded `device.index` in `experiments/x7b/worker.py`, and updated `PREFLIGHT_COMMANDS` in `experiments/x7b/notebook.py`.
+- Verified with Palantiri L7 (`doctor`/`calibrate`/`shield`), `97 passed, 1 skipped` locally (`tests/test_x7b_*.py tests/test_x7_*.py`), and `22 passed, 1 skipped` in an isolated `--depth 1` shallow clone before repinning `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `3a1d39e74e6ad6f1681725735ff0c2d8728a173a`.
+
+### 2026-12-07 | Elendril | X7B Kaggle `tests.test_x7_objectives` Import Fix
+- Added `tests/__init__.py` and a file-relative `importlib.util` fallback in `tests/test_x7b_math.py` so `pytest` collection succeeds on Kaggle even when a third-party `tests` package exists on `sys.path`.
+- Verified `22 passed, 1 skipped` on `tests/test_x7b_*.py` and repinned `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `3c95026c05f019a40444c522960336ce7bfbda96`.
+
+### 2026-12-07 | Elendril | X7B Input Name Matching (`ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c`)
+- Updated `experiments/x7b/notebook.py` (`discover_kaggle_inputs`) and `experiments/x7b/launch.py` to accept `ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c`, `ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c.zip`, `X7_ALL_OUTPUTS.zip`, or any `.zip` containing `X7_VOLUME.json` under `/kaggle/input`.
+- Verified `22 passed, 1 skipped` on `tests/test_x7b_*.py` and repinned `notebooks/ELENDRIL_V8_X7B_KAGGLE_T4X2.ipynb` to `b394bb1021790bb4b7aed71b7bea66b7e1eef61a`.
+
+### 2026-12-08 | Elendril | X7B Session 1 Results & Full Report
+- Recorded Session 1 Kaggle 2xT4 execution (`23/319` jobs completed cleanly with `0` errors, `18` gated `S5Q`, `276` budget-deferred) in `Experiment Result/V8-X7B/SESSION_01_REPORT.md` and `SESSION_01_METRICS.json`.
+- Key finding: `X7B_S2_belief-ce_S20` (seeds `7, 19, 41`) matched `action-margin-v2` and `adaptive-margin-v2` (`64/64` familiar, `12/20` novel costs, `8/32` novel priors & costs, `0.0` broad dev), showing training-support (`belief` vs `broad_fresh`) rather than margin objectives drove the earlier separation; `X7B_S2_grammar-ce-v2_S20_7` completed (`0.335938`), and `DIAG` seed-7 scored `3/384` on `C01` and `0/384` on `C02..C10`.
+
+### 2026-12-08 | Elendril | V8-X8 Deep Integration of HEXCORE & GAUNTLET
+- Implemented `experiments/x8/` (`hexcore.py`, `models.py`, `objectives.py`, `data.py`, `gauntlet.py`, `plan.py`, `worker.py`, `launch.py`, `module.py`, `notebook.py`) integrating HEXCORE `D01`–`D14` (`N07`/`N08`/`N09`, `ContractiveOperatorBank`, `associative_affine_scan`, `HexCoreMuonV2`, `GSNPExpandableDSRLayer`, `VerifierResidualStoppingController`, `Curator`) and active GAUNTLET qualification/feedback across `69` registered jobs (`X8A`: `39` incl. `9` mandatory original S50; `X8B`: `30` incl. `H7`, `N09` DSR, `6` HEXCORE S50, `G-FEEDBACK`).
+- Verified on CPU (`cuda_device_count=0`): `13 passed` (`test_x8_hexcore_gauntlet.py` + `test_planthir_level7.py`), `4/4 LEVEL7_SHIELD_PASS`, Palantiri CLI `CUSTODY_VERIFIED`/`REPLAY_VERIFIED` (`12/12 MATCHED`), and `17`-arm CPU micro-campaign (`Experiment Result/V8-X8/{INTEGRATION_COVERAGE_MATRIX.md,CPU_MICRO_CAMPAIGN.json}`); pinned `ELENDRIL_V8_X8A_KAGGLE_T4X2.ipynb` and `ELENDRIL_V8_X8B_KAGGLE_T4X2.ipynb` to `15234f6eca9fcf874f527e25c9aff34c628396ff`. Full S20/S50 GPU runs & sealed `confirm` await owner Kaggle 2×T4 launch.
+
+### 2026-12-08 | Elendril | V8-X8 ConfirmLock & Checkpoint Reuse Fix
+- Fixed `experiments/x8/launch.py` to use `ConfirmLock.seal(...)` + `ConfirmLock.unlock_if_ready(...)` (fixing the post-completion `AttributeError` after all 69/69 `X8A`+`X8B` jobs finished) and added `15234f6eca9fcf874f527e25c9aff34c628396ff` to `COMPATIBLE_SOURCE_COMMITS` so all 69 verified checkpoints reuse with zero retraining.
+- Verified `7 passed` (`tests/test_x8_hexcore_gauntlet.py`) and repinned `ELENDRIL_V8_X8A_KAGGLE_T4X2.ipynb` and `ELENDRIL_V8_X8B_KAGGLE_T4X2.ipynb`.
+
+### 2026-12-08 | Elendril | V8-X8 69/69 Kaggle 2xT4 GPU Results & Report
+- Extracted and verified all `69/69` `COMPLETED` X8 GPU job receipts (`45,123.7 s` / `12.53 h` across `X8A` `39` + `X8B` `30`) in `Experiment Result/V8-X8/GPU_CAMPAIGN_69_REPORT.md` and `GPU_CAMPAIGN_69_METRICS.json`, and updated `INTEGRATION_COVERAGE_MATRIX.{md,json}`.
+- Key GPU findings: Curator `H3` (`+9.38 pp` dev & xfer), `N08`+Curator `H6` (`31.2%` dev, `+25.00 pp`, seed 7 `40.6%`), live GAUNTLET `G-N07-RESCUE` (`5x` lift on `H-INT+` `4.2% -> 20.8%`, `9.4%` xfer), HEXCORE `S20` & `H-S50-INT` (`+7.29 pp` vs Sham) beating Original `50M` `S50`, `R2-DSR-N09` sole non-zero Task-0 retention (`5.6%` vs `0.0%` `FT`/`EWC`), and `HexCoreMuonV2` `11x–29x` clipping cost.
+
+### 2026-12-08 | Elendril | V8-X8 Complete Everything-In-One Master Report
+- Published `Experiment Result/V8-X8/V8_X8_COMPLETE_MASTER_REPORT.md` (`51.6 KB`) consolidating all 15 X8 acceptance answers, `8/8` GAUNTLET negative-discovery metrics, live `GAUNTLET_DECISION` audit, `17`-arm CPU vs `69`-job GPU calibration, `23`-cohort + `10` paired bootstrap CI tables, full Integration Coverage Matrix, X9 roadmap, and the complete 69-row per-job GPU ledger.

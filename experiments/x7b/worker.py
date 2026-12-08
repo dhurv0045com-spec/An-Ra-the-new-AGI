@@ -38,6 +38,12 @@ def synchronize(device):
         torch.cuda.synchronize(device)
 
 
+def use_fp16_objective(device: torch.device, objective: str) -> bool:
+    # The historical calibration objective consumes probabilities through BCELoss.
+    # CUDA autocast rejects that operator, so keep this objective in full precision.
+    return device.type == "cuda" and objective != "verify-calib-v2"
+
+
 def run_job(
     spec,
     job_id,
@@ -243,7 +249,8 @@ def run_job(
         if objective.endswith("-x7b-v1") and objective!="pure-ce-x7b-v1" and i in (0,256,512):
             from .math import measure_gradient_conflict
             # Evaluation mode and a forked RNG leave training randomness unchanged.
-            with torch.random.fork_rng(devices=[device.index] if device.type=="cuda" else []):
+            rng_devs = [device.index if device.index is not None else torch.cuda.current_device()] if device.type == "cuda" else []
+            with torch.random.fork_rng(devices=rng_devs):
                 model.eval()
                 probe=measure_gradient_conflict(model,cases[:micro],objective=objective,
                                                 gate_open=i>=256,max_length=model.max_ctx)
@@ -265,10 +272,11 @@ def run_job(
         lengths = [length(c) for c in cases]
         synchronize(device)
         begin = time.monotonic()
+        use_fp16 = use_fp16_objective(device, objective)
         for j in range(0, len(cases), micro):
             chunk = cases[j : j + micro]
             with torch.autocast(
-                device.type, dtype=torch.float16, enabled=device.type == "cuda"
+                device.type, dtype=torch.float16, enabled=use_fp16
             ):
                 if objective.endswith("-x7b-v1"):
                     from .math import compute_x7b_objective_losses

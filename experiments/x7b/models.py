@@ -6,12 +6,33 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from experiments.x7.models import X7CognitiveModel, build_x7_backbone_spec, build_x7_model
+from experiments.x7.models import X7CognitiveModel, build_x7_backbone_spec
 from experiments.x7.objectives import _encode
 from anra_v5.elendril.representation import UTF8
 
 
-class BindingRead(X7CognitiveModel):
+class X7BSerialDecode:
+    """Keep the greedy execution shape independent of the caller's batch layout."""
+
+    def generate_bytes_batch(self, prompts, *, max_new_bytes_list=None, **kwargs):
+        decode = super().generate_bytes_batch
+        if max_new_bytes_list is None:
+            bounds = [None] * len(prompts)
+        else:
+            bounds = list(max_new_bytes_list)
+            if len(bounds) != len(prompts):
+                raise ValueError("Each prompt must have one generation bound")
+        return [
+            decode([prompt], max_new_bytes_list=None if bound is None else [bound], **kwargs)[0]
+            for prompt, bound in zip(prompts, bounds, strict=True)
+        ]
+
+
+class X7BCognitiveModel(X7BSerialDecode, X7CognitiveModel):
+    """Frozen X7 network with a fixed-shape X7B generation policy."""
+
+
+class BindingRead(X7BCognitiveModel):
     """The treatment routes the first read into the second query; control holds that input fixed."""
     def __init__(self, architecture, scale, seed):
         super().__init__("P-Ref+", build_x7_backbone_spec(scale), seed=seed)
@@ -69,7 +90,7 @@ class BindingRead(X7CognitiveModel):
 def build_x7b_model(architecture,scale="S20",*,seed=7):
     if architecture in ("BindingRead","BindingRead-Parallel"):
         return BindingRead(architecture,scale,seed)
-    return build_x7_model(architecture,scale,seed=seed)
+    return X7BCognitiveModel(architecture, build_x7_backbone_spec(scale), seed=seed)
 
 
 @torch.inference_mode()

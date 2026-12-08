@@ -69,7 +69,7 @@ def profile_assignments():
             continue
         key=(j.arch,j.scale,j.objective,j.recipe,j.arm if j.stage in ("S1","S6") else "")
         out.setdefault(key,j)
-    return list(out.values())
+    return sorted(out.values(), key=lambda job: job.objective != "verify-calib-v2")
 
 
 def qualify_configuration(j,device,output,*,tiny=False):
@@ -114,7 +114,13 @@ def _lane(jobs,device,output,tiny=False):
     if not tiny:
         torch.cuda.set_device(device)
         torch.use_deterministic_algorithms(True,warn_only=True)
-    return [qualify_configuration(j,device,output,tiny=tiny) for j in jobs]
+    rows = []
+    for job in jobs:
+        try:
+            rows.append(qualify_configuration(job, device, output, tiny=tiny))
+        except Exception as error:
+            raise RuntimeError(f"Qualification failed on {device} for {job.id}: {error}") from error
+    return rows
 
 
 def profile(output,*,expected_source=None,allow_cpu_skip=False):
@@ -137,6 +143,7 @@ def profile(output,*,expected_source=None,allow_cpu_skip=False):
         rows=[r for fut in f for r in fut.result()]
     samples=[]
     for i,dev in enumerate(lanes):
+        torch.cuda.set_device(dev)
         if not verify_next_update(torch.device(dev)):raise RuntimeError("Recovery parity failed")
         m=build_x7b_model("P-Ref+","S20" if i==0 else "S50",seed=7).to(dev).eval()
         parity=qualify_candidate_scoring(m,"Evidence "+"z"*570,["ANSWER:4","ANSWER:142"],fp16=True)
@@ -144,16 +151,28 @@ def profile(output,*,expected_source=None,allow_cpu_skip=False):
         pairs=build_x7_paired_panel("dev",82071,1)
         prompts=[a["prompt"] for a,b in pairs]
         from experiments.x6.tasks import infer_x6_public_bound
-        reference=None;batch_times={}
-        for size in (1,8,16):
-            t=time.monotonic();texts=[]
-            for j in range(0,len(prompts),size):
-                chunk=prompts[j:j+size]
-                texts.extend(v["text"] for v in m.generate_bytes_batch(chunk,max_new_bytes_list=[infer_x6_public_bound(pr) for pr in chunk]))
-            torch.cuda.synchronize(dev);batch_times[str(size)]=time.monotonic()-t
-            if reference is None:reference=texts
-            if texts!=reference:raise ValueError("Production batched generation differs from serial")
-        samples.append(dict(device=dev,scoring=parity,evaluation_seconds=batch_times,public_views=len(prompts)))
+        reference = None
+        batch_times = {}
+        fields = ("text", "valid_utf8", "terminated_by_eos", "bound_bytes", "generated_bytes")
+        for size in (1, 8, 16):
+            t = time.monotonic()
+            outputs = []
+            for j in range(0, len(prompts), size):
+                chunk = prompts[j:j + size]
+                outputs.extend(m.generate_bytes_batch(
+                    chunk, max_new_bytes_list=[infer_x6_public_bound(p) for p in chunk],
+                ))
+            torch.cuda.synchronize(dev)
+            batch_times[str(size)] = time.monotonic() - t
+            observed = [tuple(row[field] for field in fields) for row in outputs]
+            if reference is None:
+                reference = observed
+            for index, (expected, actual) in enumerate(zip(reference, observed, strict=True)):
+                if actual != expected:
+                    raise ValueError(f"X7B singleton parity failed on {dev}, {m.d_model=}, "
+                                     f"{size=}, case {index}, {fields=}, {expected=}, {actual=}")
+        samples.append(dict(device=dev, scoring=parity, evaluation_seconds=batch_times, public_views=len(prompts),
+                            generation_policy="singleton-v1", parity="EXACT_DISCRETE_FIELDS"))
         del m
     result=dict(status="PASS",source=src,started_unix=started,admission=a,rows=rows,
                 production_parity=samples,session_preflight_seconds=time.time()-started)
@@ -167,8 +186,15 @@ def main() -> None:
     parser.add_argument("--source")
     parser.add_argument("--allow-cpu-skip", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(profile(args.output, expected_source=args.source,
-                             allow_cpu_skip=args.allow_cpu_skip), indent=2))
+    try:
+        result = profile(args.output, expected_source=args.source, allow_cpu_skip=args.allow_cpu_skip)
+    except Exception as error:
+        args.output.mkdir(parents=True, exist_ok=True)
+        write_json(args.output / "X7B_GPU_PROFILE.json", {
+            "status": "FAILED", "error_type": type(error).__name__, "error": str(error),
+        })
+        raise
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

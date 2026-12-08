@@ -156,5 +156,30 @@ def test_gpu_lane_qualification_and_notebook_gate():
     notebook = build_notebook("a" * 40, owner_authorized=False)
     validate_notebook(notebook)
     launch_cell = "".join(notebook["cells"][1]["source"])
+    preflight_cell = "".join(notebook["cells"][2]["source"])
     assert "SESSION_MINUTES = 300" in launch_cell
     assert "RESUME_INPUT" in launch_cell
+    assert "tests/test_x7b_campaign.py" in preflight_cell
+    assert preflight_cell.count("'doctor'") == 1
+
+
+def test_legacy_sources_fetches_archived_commit_in_shallow_clone(monkeypatch):
+    from experiments.x7b import launch as x7b_launch
+
+    calls = []
+
+    class _Res:
+        def __init__(self, rc):
+            self.returncode = rc
+
+    def _fake_run(cmd, **kwargs):
+        calls.append(cmd)
+        if cmd[:2] == ["git", "cat-file"]:
+            return _Res(1)
+        return _Res(0)
+
+    monkeypatch.setattr(x7b_launch.subprocess, "run", _fake_run)
+    x7b_launch.legacy_sources()
+    assert any(c[:4] == ["git", "fetch", "--depth", "1"] for c in calls)
+    assert any(c[:3] == ["git", "diff", "--quiet"] for c in calls)
+    assert "torch.cuda.set_device(dev)" in Path("experiments/x7b/admission.py").read_text(encoding="utf8")

@@ -58,3 +58,22 @@ def test_resume_at_interrupted_evaluation_preserves_exact_cpu_weights(tmp_path, 
         return torch.load(folder/(receipt["checkpoint"]+".pt"),map_location="cpu",weights_only=True)["model"]
     a,b=load(tmp_path/"control"),load(root)
     assert a.keys()==b.keys() and all(torch.equal(a[k],b[k]) for k in a)
+
+
+def test_calibration_preflight_uses_full_precision_and_runs_first(tmp_path):
+    from experiments.x7b.admission import profile_assignments, qualify_configuration
+    from experiments.x7b.worker import use_fp16_objective
+
+    job = profile_assignments()[0]
+    assert job.objective == "verify-calib-v2"
+    assert not use_fp16_objective(torch.device("cuda:0"), job.objective)
+    assert use_fp16_objective(torch.device("cuda:0"), "pure-ce")
+    assert qualify_configuration(job, "cpu", tmp_path, tiny=True)["successful_updates"] == 2
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA autocast backend required")
+def test_calibration_worker_completes_under_cuda_mixed_precision_policy(tmp_path):
+    from experiments.x7b.admission import profile_assignments, qualify_configuration
+
+    job = profile_assignments()[0]
+    assert qualify_configuration(job, "cuda:0", tmp_path, tiny=True)["successful_updates"] == 2

@@ -55,7 +55,7 @@ def evaluate_resumable(model, split, seed, per_family, *, device, folder, step,
         raise ValueError("Unknown or duplicate family")
     cache = Path(folder) / "eval-chunks" / str(step)
     cache.mkdir(parents=True, exist_ok=True)
-    identity = digest(["x7b-dev-v1", weight_identity(model), spec_hash, seed, step, per_family, batch_size])
+    identity = digest(["x7b-dev-singleton-v1", weight_identity(model), spec_hash, seed, step, per_family, batch_size])
     records = []
     longest = 0
     proxy = LengthBatches(model, batch_size)

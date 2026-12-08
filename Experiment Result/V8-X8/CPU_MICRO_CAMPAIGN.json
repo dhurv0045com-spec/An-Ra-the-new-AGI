@@ -1,0 +1,1399 @@
+{
+  "campaign": "X8_CPU_MICRO_EVIDENCE",
+  "completed_arms": 17,
+  "gauntlet_decision": {
+    "auditable_preregistered_rules": true,
+    "auto_promoted_confirm": false,
+    "decision": {
+      "architecture": "H-INT+",
+      "corrective_arm": "G-N08-TRAJSUP-CURATOR",
+      "objective": "hexcore-combined",
+      "rationale": "Detected multi-hop/primitive deficit under terminal supervision; route to N08 trajectory supervision + Curator identifiable pairs.",
+      "recipe": "curator_identifiable",
+      "trigger_flag": "TERMINAL_UNIDENTIFIABILITY"
+    },
+    "flag_counts": {
+      "TERMINAL_UNIDENTIFIABILITY": 10
+    },
+    "schema": "anra-x8-gauntlet-v1",
+    "stage": "corrective_decision"
+  },
+  "honest_scope": "CPU_TINY_MICRO_CAMPAIGN_NOT_GPU_S20_S50",
+  "negative_discovery_suite": {
+    "all_passed": true,
+    "passed_count": 8,
+    "schema": "anra-x8-gauntlet-v1",
+    "suite": "negative_discovery_and_invariants",
+    "tests": {
+      "CE14_verifier_residual_stopping": {
+        "gain": 0.5,
+        "passed": true,
+        "pure_internal_stopping_acc": 0.5,
+        "verifier_stopping_acc": 1.0
+      },
+      "CE17_CE24_curator_identifiability": {
+        "degenerate_matrix_rank": 1,
+        "operator_bank_audit": {
+          "full_rank_identifiable": true,
+          "hankel_rank_q": 3,
+          "operators": [
+            "INC",
+            "ADD3",
+            "DBL",
+            "NEG"
+          ],
+          "snf_invariant_factors": [
+            1,
+            1,
+            22
+          ]
+        },
+        "passed": true
+      },
+      "CE30_N09_dsr_invariance_and_expansion": {
+        "commit_t0": {
+          "expanded": false,
+          "free_variance_ratio": 1.0,
+          "num_expansions": 0,
+          "rank_q1": 8,
+          "rank_q2": 7
+        },
+        "commit_t1": {
+          "expanded": true,
+          "free_variance_ratio": 1.775374111774846e-14,
+          "num_expansions": 1,
+          "rank_q1": 8,
+          "rank_q2": 12
+        },
+        "enforced_drift": {
+          "drift_l1": 0.016710100695490837,
+          "drift_l2": 0.019943591207265854
+        },
+        "passed": true,
+        "post_step_subspace_drift": 4.609450598991316e-09
+      },
+      "CE31_N07_router_anti_starvation": {
+        "alpha_mean": 0.0010939879575744271,
+        "grad_ratio": 575.7063293067501,
+        "n07_state_grad_norm": 0.3220544159412384,
+        "n07_stats": {
+          "alpha_mean": 0.0010939879575744271,
+          "aux_lang_loss": 0.0020600976422429085,
+          "aux_state_loss": 1.7662031650543213,
+          "ema_state_win_rate": 0.03999999910593033,
+          "frac_alpha_lt_005": 1.0,
+          "path_mix_ce": 6.003395080566406,
+          "polar_active": 0.0,
+          "polar_loss": 0.0,
+          "router_ce": 6.003395080566406
+        },
+        "naive_state_grad_norm": 0.0005594074609689415,
+        "passed": true
+      },
+      "CE32_N08_trajectory_and_bisection": {
+        "bisection_result": {
+          "diverged": true,
+          "first_fault_step": 3,
+          "queries": 4
+        },
+        "ce19_erasure_blind_spot_confirmed": true,
+        "oracle_exact": true,
+        "passed": true,
+        "trajectory_rows": 4
+      },
+      "D02_associative_scan_parity": {
+        "max_backward_abs_error": 2.384185791015625e-07,
+        "max_forward_abs_error": 1.1920928955078125e-07,
+        "passed": true
+      },
+      "L7_lossy_byte_decoder_0xB5": {
+        "details": {
+          "cases": [
+            {
+              "case_id": "lone_continuation_0xB5",
+              "passed": true,
+              "text": "\ufffd",
+              "valid_utf8": false
+            },
+            {
+              "case_id": "truncated_2byte_0xC3",
+              "passed": true,
+              "text": "A\ufffd",
+              "valid_utf8": false
+            },
+            {
+              "case_id": "truncated_4byte_0xF0_0x9F",
+              "passed": true,
+              "text": "\ufffdB",
+              "valid_utf8": false
+            },
+            {
+              "case_id": "invalid_0xFF_0xFE",
+              "passed": true,
+              "text": "\ufffd\ufffd",
+              "valid_utf8": false
+            },
+            {
+              "case_id": "embedded_0xB5_with_answer",
+              "passed": true,
+              "text": "ANSWER:ok\ufffd!",
+              "valid_utf8": false
+            },
+            {
+              "case_id": "special_tokens_only",
+              "passed": true,
+              "text": "",
+              "valid_utf8": true
+            },
+            {
+              "case_id": "stop_newline_before_bad_byte",
+              "passed": true,
+              "text": "42",
+              "valid_utf8": true
+            },
+            {
+              "case_id": "empty_sequence",
+              "passed": true,
+              "text": "",
+              "valid_utf8": true
+            }
+          ],
+          "checked_cases": 8,
+          "defects": [],
+          "passed": true,
+          "schema": "anra-planthir-byte-decoder-shield-v1",
+          "status": "PASS",
+          "using_default_decoder": false
+        },
+        "passed": true
+      },
+      "THM13_contractive_cone_stability": {
+        "passed": true,
+        "polar_invariants": {
+          "contraction_cap": 0.95,
+          "geometry": "polar_l2",
+          "max_spectral_norm": 0.9498997926712036,
+          "num_ops": 4,
+          "passed": true,
+          "state_dim": 8
+        },
+        "polar_power8_spec": 0.6620821952819824,
+        "simplex_invariants": {
+          "contraction_cap": 0.95,
+          "geometry": "delta1",
+          "max_spectral_norm": 0.9615158438682556,
+          "num_ops": 4,
+          "passed": true,
+          "state_dim": 8
+        },
+        "unconstrained_power8_spec": 611568.5
+      }
+    },
+    "total_count": 8
+  },
+  "receipts": {
+    "X8_GFEEDBACK_G-N08-TRAJSUP-CURATOR_tiny_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.55144282749721,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.3049613563724858
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.249483380998884,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.003001909874159381
+        },
+        "disable_dsr": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.243525913783482,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0029555573412425318
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.252417791457403,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.005936320332678768
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.243506295340402,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0029751757843223814
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "6071947eba9c0d4d85c36cc7006a9228e520561e5c1d4527d7809c8cad57cb3c",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -5.246481471124724,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 82.3541812999174,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5339111685752869,
+        "aux_lang_loss": 0.6889784336090088,
+        "aux_state_loss": 0.7184956073760986,
+        "base_ce": 5.326967716217041,
+        "closure_loss": 0.1358669251203537,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-combined",
+        "path_mix_ce": 5.326967716217041,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.326967716217041,
+        "total_loss": 8.694698333740234,
+        "traj_ce": 5.314401149749756
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_GFEEDBACK_G-N08-TRAJSUP-CURATOR_tiny_7",
+      "parameters": 88034,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-INT+",
+        "cohort": "G-N08-TRAJSUP-CURATOR",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": true,
+        "job_id": "X8_GFEEDBACK_G-N08-TRAJSUP-CURATOR_tiny_7",
+        "objective": "hexcore-combined",
+        "partition": "X8B",
+        "profile_group": "tiny",
+        "recipe": "curator_identifiable",
+        "scale": "tiny",
+        "seed": 7,
+        "stage": "G-FEEDBACK",
+        "updates": 6
+      },
+      "spec_sha256": "f2ae01c48d0c6241491e51947eb8041811bdb3ef839d32915b22f6e4cfbe6d3c",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -5.262189152264836,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H1-Sham_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.548936196423452,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.6422347034868086
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.901223838876147,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.005477654060496384
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.912852995986238,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.006151503049594886
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.8479647855146215,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.05873670742202197
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "6e63769137293e1521a5531666ddb35b07c7162031ede477739dba8d0fb2832e",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.9067014929366435,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 13.733915199991316,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5105990171432495,
+        "base_ce": 5.3779616355896,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 5.3779616355896
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H1-Sham_S20_7",
+      "parameters": 75326,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-Ref+-Sham",
+        "cohort": "H1-Sham",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H1-Sham_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "broad_fresh",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "030af4b10569594e20dadbd6007a6d854728ba66040320ed19c8b196163f0f00",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.95213840432363,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H1_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.533284318556479,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.6405126368623435
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.874050315366972,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.01872136632716348
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.913461667682053,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.020689985987917048
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.835029252078555,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.057742429615580626
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "b0eda238b4306192866bebba674f3e4101014dfe29c61b707ce7e391d39bb99f",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.892771681694136,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 20.574618000071496,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5108904838562012,
+        "base_ce": 5.366031169891357,
+        "closure_loss": 0.13595794141292572,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 5.366031169891357
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H1_S20_7",
+      "parameters": 75326,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-Ref+",
+        "cohort": "H1",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H1_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "broad_fresh",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "4314a51d08915e6a8ac6b51c8713bc8bec07362c5fe549c5a62ea78916002508",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.938048062259203,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H2_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "c46a2180613865abd091843ad3245c57cd8c20918ecf4e861b03d48d700c47bd",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.896260669052864,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 10.927302700001746,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 5.382151126861572,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "n08-trajsup-ce",
+        "total_loss": 5.382151126861572,
+        "traj_ce": 5.382151126861572
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H2_S20_7",
+      "parameters": 60296,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "P-Ref+",
+        "cohort": "H2",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H2_S20_7",
+        "objective": "n08-trajsup-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "broad_fresh",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "24109e37be878c002195569189c04a2ac204b40c7995e1a5e106a6b995eeaa44",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.989887276081124,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H3_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "630cdc18e3b727a8d66009f189d3e5896d738561ea6c17cc2a69d8a10948c829",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.159764120023545,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 7.116517500020564,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 4.666469097137451,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 4.666469097137451
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H3_S20_7",
+      "parameters": 60296,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "P-Ref+",
+        "cohort": "H3",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H3_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "curator_identifiable",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "8fe67be8cfca7d06de4f9954b3c788e598b84dd0210cc8dcdbc372f4670baaf5",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.287988532079409,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H4_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.55295163109189,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.2910425159349517
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.270193554106212,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.008284438949273998
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.266248793829055,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.004339678672116598
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.254693167550223,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0072159476067152895
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "2a7e9528998ca5af581fe20b46bc36e47f337e1cbf8c686aa076d2cbac5bcc5e",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -5.261909115156938,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 34.7450638001319,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5324039459228516,
+        "aux_lang_loss": 0.7226653099060059,
+        "aux_state_loss": 0.7338908314704895,
+        "base_ce": 5.470136642456055,
+        "closure_loss": 0.13586057722568512,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-combined",
+        "path_mix_ce": 5.4701361656188965,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.4701361656188965,
+        "total_loss": 8.940275192260742,
+        "traj_ce": 5.470136642456055
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H4_S20_7",
+      "parameters": 75326,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-Ref+",
+        "cohort": "H4",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H4_S20_7",
+        "objective": "hexcore-combined",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "broad_fresh",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "ec6bdb4ede82273617e0c9ee2f4876607db46922fdc169a8b2592e62067c9271",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -5.277415265940657,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H5_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.529500138868979,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.8570749863646983
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.649052891162557,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.023372261341723544
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.6960689999641625,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.023643847459881684
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.634743786733085,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.03768136577119563
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "d1675b66aa2add6af6d10c94795ac8d054a09e3ffb5bfb17e4f8657e016d058c",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.672425152504281,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 20.291386800119653,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5127879977226257,
+        "base_ce": 4.993839263916016,
+        "closure_loss": 0.13594737648963928,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 4.993839263916016
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H5_S20_7",
+      "parameters": 75326,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-Ref+",
+        "cohort": "H5",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H5_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "curator_identifiable",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "cf2465237d6a42f6db6228124e7fcb913413a1536741a004a09e0b4453d516f9",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.743050353167808,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HFACT_H6_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "691b2db0c89a44b809bbbeb266b19f92770b6a52ecd829c63ff75386caf49806",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.55013540662858,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 10.978049699915573,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 4.779672145843506,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "n08-trajsup-ce",
+        "total_loss": 4.741504669189453,
+        "traj_ce": 4.741504669189453
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HFACT_H6_S20_7",
+      "parameters": 60296,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "P-Ref+",
+        "cohort": "H6",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HFACT_H6_S20_7",
+        "objective": "n08-trajsup-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "curator_identifiable",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-FACT",
+        "updates": 1024
+      },
+      "spec_sha256": "5009bc8232f10ea495b8eebcc69cfdb8ddd0f6156091ff9ff4c5a2cbc00336b5",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.671305338541667,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HINT_H-READ_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.555691673642113,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.31477435019773026
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.234451657249814,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.006465666194569231
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.243119739350819,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.002202415906435995
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.246870858328683,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.005953534884300282
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "f3ce3bd0c408a4ce135ed2b82f1b823bbdd31b3dd7ab4dafbdba0fc49cdb6206",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -5.240917323444383,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 39.88793949992396,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5275358557701111,
+        "aux_lang_loss": 0.6806827783584595,
+        "aux_state_loss": 0.7239954471588135,
+        "base_ce": 5.312140464782715,
+        "closure_loss": 0.1473238170146942,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-combined",
+        "path_mix_ce": 5.312140464782715,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.312140464782715,
+        "total_loss": 8.67258071899414,
+        "traj_ce": 5.301469326019287
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HINT_H-READ_S20_7",
+      "parameters": 80989,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-READ+",
+        "cohort": "H-READ",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HINT_H-READ_S20_7",
+        "objective": "hexcore-combined",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "curator_identifiable",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-INT",
+        "updates": 1024
+      },
+      "spec_sha256": "3fa95fa5247372388cf954bc6b9295ee97833d10520109f525e30793d271de77",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -5.256371083885733,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HINT_H-REL_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.564499627976191,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.30905324857090477
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.239827837262835,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.015618542142450842
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.249534970238095,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.005911409167191017
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.268674577985491,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.013228198580205408
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "95beec9be469705dbe2133cd94d29e2a60342a1b96e19adad8d54a6421e848af",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -5.255446379405286,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 39.28271759999916,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.48768094182014465,
+        "aux_lang_loss": 0.6312925815582275,
+        "aux_state_loss": 0.7913981676101685,
+        "base_ce": 5.309094429016113,
+        "closure_loss": 0.1375609040260315,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-combined",
+        "path_mix_ce": 5.3090949058532715,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.3090949058532715,
+        "total_loss": 8.676061630249023,
+        "traj_ce": 5.297487735748291
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HINT_H-REL_S20_7",
+      "parameters": 82502,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-REL+",
+        "cohort": "H-REL",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HINT_H-REL_S20_7",
+        "objective": "hexcore-combined",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "curator_identifiable",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-INT",
+        "updates": 1024
+      },
+      "spec_sha256": "7f2a798939112df27c9049bfd9c05186b52be508868c042cedd958fab3a140fc",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -5.280296248619003,
+      "voi_exact_acc": 0.0
+    },
+    "X8_HINT_H7_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.55144282749721,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.3049613563724858
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.249483380998884,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.003001909874159381
+        },
+        "disable_dsr": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.243525913783482,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0029555573412425318
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.252417791457403,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.005936320332678768
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.243506295340402,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0029751757843223814
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "419bacfa9f068f9372fc48e125c788f251dfca0361be3387784491921c6defbb",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -5.246481471124724,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 39.84676060010679,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5339111685752869,
+        "aux_lang_loss": 0.6889784336090088,
+        "aux_state_loss": 0.7184956073760986,
+        "base_ce": 5.326967716217041,
+        "closure_loss": 0.1358669251203537,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-combined",
+        "path_mix_ce": 5.326967716217041,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.326967716217041,
+        "total_loss": 8.694698333740234,
+        "traj_ce": 5.314401149749756
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_HINT_H7_S20_7",
+      "parameters": 88034,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-INT+",
+        "cohort": "H7",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_HINT_H7_S20_7",
+        "objective": "hexcore-combined",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "curator_identifiable",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "H-INT",
+        "updates": 1024
+      },
+      "spec_sha256": "4585fd362214042add80bbe3a1134c58c7ba9b08042020ff808a77d21d2a25ce",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -5.262189152264836,
+      "voi_exact_acc": 0.0
+    },
+    "X8_M1-S20_C-READ+_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "17b0bbdd9e0350bcc2f6ee04bfb8b77b09d754d7ebd097cf536b48d49a193ba7",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.5055868070419525,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 9.988219400169328,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 5.375515460968018,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 5.375515460968018
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_M1-S20_C-READ+_S20_7",
+      "parameters": 65959,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "C-READ+",
+        "cohort": "ORIG_S20",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_M1-S20_C-READ+_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "broad_fresh",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "M1-S20",
+        "updates": 1024
+      },
+      "spec_sha256": "1de81af84e401159ed23d6f25979aea9083d703d5cb60b1b36227cf801e96706",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.593505023276969,
+      "voi_exact_acc": 0.0
+    },
+    "X8_M1-S20_P-Ref+_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "2a9519c2522dcab85ec9422320b48024c49c7ec1b8404c034bfa44da81883ab2",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.510233421848245,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 7.8249178000260144,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 5.382151126861572,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 5.382151126861572
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_M1-S20_P-Ref+_S20_7",
+      "parameters": 60296,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "P-Ref+",
+        "cohort": "H0",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_M1-S20_P-Ref+_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8A",
+        "profile_group": "S20",
+        "recipe": "broad_fresh",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "M1-S20",
+        "updates": 1024
+      },
+      "spec_sha256": "f02b9db25121c91eda166bb5c781c332a8175c6ec6ccf7a329fc9e11460e1198",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.600295811483305,
+      "voi_exact_acc": 0.0
+    },
+    "X8_RMEM_R0-FT_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "0c1ada2c5114237e19bf3c092559be05b59905730787ebbbcbdfa63264b9fe94",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.18126438088613,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 15.80620490014553,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 5.967462062835693,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 5.967462062835693
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_RMEM_R0-FT_S20_7",
+      "parameters": 67471,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": 0.0,
+      "prior_retention_acc": 0.0,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "C-MEM+",
+        "cohort": "R0-FT",
+        "continual_mode": "ft",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_RMEM_R0-FT_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "continual_stream",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "R-MEM",
+        "updates": 1024
+      },
+      "spec_sha256": "04c2aad4a06f899d7e4970737f59f5b755faa970c6338467fd65dbd3d9637010",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.3142022955907535,
+      "voi_exact_acc": 0.0
+    },
+    "X8_RMEM_R1-EWC_S20_7": {
+      "causal_ablations": {},
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "681bdafe20729ef4bb8637bc0d6aff16d524f2adfc964cf7c9663d47ea709b80",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.181242642337328,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 16.38735540001653,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.0,
+        "base_ce": 5.967479705810547,
+        "closure_loss": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "pure-ce",
+        "total_loss": 5.967479705810547
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_RMEM_R1-EWC_S20_7",
+      "parameters": 67471,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": 0.0,
+      "prior_retention_acc": 0.0,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "C-MEM+",
+        "cohort": "R1-EWC",
+        "continual_mode": "ewc",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_RMEM_R1-EWC_S20_7",
+        "objective": "pure-ce",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "continual_stream",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "R-MEM",
+        "updates": 1024
+      },
+      "spec_sha256": "e908ad9d970f69a756ef319503d71da4b30ccb330f42bb258a7223a58849dc8d",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.314183065336045,
+      "voi_exact_acc": 0.0
+    },
+    "X8_RMEM_R2-DSR-N09_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.533056416642776,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.6705690417230414
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.866293810923165,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.003806436003430669
+        },
+        "disable_dsr": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.858227651053612,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.004259723866121945
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.884149113926319,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.021661739006584746
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -4.9417215049813645,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.07923413006163038
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "04eba9ca65a1daa18d730ca1249f89265ae710b3f514d28160e562b134d6cc07",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -4.862487374919734,
+      "device": "cpu",
+      "dsr_commits": [
+        {
+          "expanded": false,
+          "free_variance_ratio": 1.0,
+          "num_expansions": 0,
+          "rank_q1": 1,
+          "rank_q2": 1,
+          "step": 2,
+          "task_id": 0
+        },
+        {
+          "expanded": true,
+          "free_variance_ratio": 0.022337591275572777,
+          "num_expansions": 1,
+          "rank_q1": 2,
+          "rank_q2": 2,
+          "step": 4,
+          "task_id": 1
+        }
+      ],
+      "elapsed_seconds": 40.67862270004116,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.4852756857872009,
+        "aux_lang_loss": 0.7115353941917419,
+        "aux_state_loss": 0.8436658978462219,
+        "base_ce": 5.628098964691162,
+        "closure_loss": 0.13706843554973602,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-dsr-continual",
+        "path_mix_ce": 5.628098487854004,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.628098487854004,
+        "total_loss": 9.226601600646973
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_RMEM_R2-DSR-N09_S20_7",
+      "parameters": 98621,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": 0.0,
+      "prior_retention_acc": 0.0,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-MEM+",
+        "cohort": "R2-DSR-N09",
+        "continual_mode": "dsr_n09",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_RMEM_R2-DSR-N09_S20_7",
+        "objective": "hexcore-dsr-continual",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "continual_stream",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "R-MEM",
+        "updates": 1024
+      },
+      "spec_sha256": "7818a7af6165e3a8b3729bbd77b1bfa3925c0db194fb8e72ef355c74a4e55ca5",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -4.922803068814212,
+      "voi_exact_acc": 0.0
+    },
+    "X8_RMEM_R3-ACTIVE-VOI_S20_7": {
+      "causal_ablations": {
+        "disable_attention": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.5513051350911455,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.3066574074273243
+        },
+        "disable_contractive": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.248043968563988,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.0033962409001668803
+        },
+        "disable_dsr": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.241488502139137,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0031592255246843948
+        },
+        "disable_state_transport": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.2505071730840776,
+          "acc_drop": 0.0,
+          "gold_logp_drop": 0.005859445420256293
+        },
+        "invert_router": {
+          "ablated_exact_acc": 0.0,
+          "ablated_mean_gold_logp": -5.242226010277157,
+          "acc_drop": 0.0,
+          "gold_logp_drop": -0.0024217173866638575
+        }
+      },
+      "checkpoint_path": "leaf_model.pt",
+      "checkpoint_sha256": "8024e348620c4e9e390c08e7c217bea37ce527e303ad7232257a1dfec9808f83",
+      "dev_exact_acc": 0.0,
+      "dev_mean_gold_logp": -5.244647727663821,
+      "device": "cpu",
+      "dsr_commits": [],
+      "elapsed_seconds": 39.92570920009166,
+      "executed_scale": "tiny",
+      "executed_updates": 6,
+      "final_loss_metrics": {
+        "alpha_mean": 0.5317696332931519,
+        "aux_lang_loss": 0.6875603199005127,
+        "aux_state_loss": 0.723665177822113,
+        "base_ce": 5.306314468383789,
+        "closure_loss": 0.13587749004364014,
+        "ema_state_win_rate": 0.0,
+        "frac_alpha_lt_005": 0.0,
+        "objective": "hexcore-combined",
+        "path_mix_ce": 5.306314945220947,
+        "polar_active": 0.0,
+        "polar_loss": 0.0,
+        "router_ce": 5.306314945220947,
+        "total_loss": 8.663863182067871,
+        "traj_ce": 5.290283203125
+      },
+      "flags": [
+        "TERMINAL_UNIDENTIFIABILITY"
+      ],
+      "job_id": "X8_RMEM_R3-ACTIVE-VOI_S20_7",
+      "parameters": 88034,
+      "peak_vram_bytes": 0,
+      "prior_baseline_acc": null,
+      "prior_retention_acc": null,
+      "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+      "spec": {
+        "architecture": "H-INT+",
+        "cohort": "R3-ACTIVE-VOI",
+        "continual_mode": "",
+        "depends_on": [],
+        "dynamic_gauntlet_routed": false,
+        "job_id": "X8_RMEM_R3-ACTIVE-VOI_S20_7",
+        "objective": "hexcore-combined",
+        "partition": "X8B",
+        "profile_group": "S20",
+        "recipe": "curator_active_voi",
+        "scale": "S20",
+        "seed": 7,
+        "stage": "R-MEM",
+        "updates": 1024
+      },
+      "spec_sha256": "9d34917e7f23626aafbc3b4ae679095575d9a3a4f1ef51e6ddca2d8ea605310a",
+      "status": "COMPLETED",
+      "transfer_exact_acc": 0.0,
+      "transfer_mean_gold_logp": -5.2596577345722855,
+      "voi_exact_acc": 0.0
+    }
+  },
+  "source_commit": "c1626853dcb208c3e2387b31c1dad5709f5dae54",
+  "updates_per_arm": 6
+}
+
