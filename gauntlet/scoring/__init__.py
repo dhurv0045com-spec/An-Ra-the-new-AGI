@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .rescore import verify_run
-from .scorecard import build_scorecard, compare_runs, export_comparison_csv
+from .scorecard import build_scorecard, compare_cohorts, compare_runs, export_comparison_csv
 from .stats import (
     bootstrap_paired_families,
     cluster_bootstrap_ci,
@@ -19,6 +19,7 @@ __all__ = [
     "build_scorecard",
     "cluster_bootstrap_ci",
     "cohens_h",
+    "compare_cohorts",
     "compare_runs",
     "compute_ece_and_brier",
     "exact_mcnemar_test",

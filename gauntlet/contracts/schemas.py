@@ -10,10 +10,10 @@ from typing import Any, Callable, Mapping, Sequence
 
 from anra_v5.planthir.execution import dump_json_safe, sanitize_for_json
 
-GAUNTLET_VERSION = "1.0.0"
-SCHEMA_VERSION = "gauntlet-v1.0"
-SCORECARD_VERSION = "1.0.0"
-SCORER_VERSION = "gauntlet-scorer-v1.0"
+GAUNTLET_VERSION = "2.0.0"
+SCHEMA_VERSION = "gauntlet-v2.0"
+SCORECARD_VERSION = "2.0.0"
+SCORER_VERSION = "gauntlet-scorer-v2.0"
 
 
 class TestTier(str, Enum):
@@ -57,6 +57,7 @@ class TestStatus(str, Enum):
     INVALID_INSTRUMENT = "INVALID_INSTRUMENT"
     ERROR = "ERROR"
     PENDING_CONFIRMATION = "PENDING_CONFIRMATION"
+    SEALED_REPEATED_ACCESS = "SEALED_REPEATED_ACCESS"
 
 
 class EpistemicStatus(str, Enum):
@@ -178,6 +179,7 @@ class BudgetSpec:
     max_backward_passes: int = 64
     max_updates: int = 10
     max_workers: int = 1
+    batch_size: int = 16
     allow_t4_execution: bool = False
     rankable: bool = True
 
@@ -235,6 +237,52 @@ class TestContract:
                 "description": self.description,
                 "known_controls": list(self.known_controls),
             }
+        )
+
+    def make_result(
+        self,
+        *,
+        status: TestStatus,
+        primary_value: float | None,
+        score_0_100: float | None = None,
+        numerator: int | None = None,
+        denominator: int | None = None,
+        uncertainty: Mapping[str, Any] | None = None,
+        submetrics: Mapping[str, Any] | None = None,
+        evidence_count: int = 0,
+        evidence_digest: str | None = None,
+        resources: Mapping[str, Any] | None = None,
+        failure_reason: str | None = None,
+        diagnostics_hints: Sequence[str] = (),
+        next_tests: Sequence[str] = (),
+        is_fixture: bool = False,
+        metadata: Mapping[str, Any] | None = None,
+    ) -> "TestResult":
+        """Build a standardized TestResult bound to this contract's immutable metadata."""
+        return TestResult(
+            test_id=self.test_id,
+            version=self.version,
+            category=self.category,
+            tier=self.tier,
+            status=status,
+            primary_metric_name=self.primary_metric,
+            primary_value=primary_value,
+            unit=self.metric_unit,
+            direction=self.direction,
+            score_0_100=score_0_100,
+            numerator=numerator,
+            denominator=denominator,
+            panel_denominator=denominator,
+            uncertainty=dict(uncertainty or {}),
+            submetrics=dict(submetrics or {}),
+            evidence_count=evidence_count,
+            evidence_digest=evidence_digest,
+            resources=dict(resources or {}),
+            failure_reason=failure_reason,
+            diagnostics_hints=tuple(diagnostics_hints),
+            next_tests=tuple(next_tests),
+            is_fixture=is_fixture,
+            metadata=dict(metadata or {}),
         )
 
 
@@ -393,6 +441,7 @@ class Scorecard:
     weakest_capabilities: tuple[dict[str, Any], ...]
     caveats: tuple[str, ...]
     published_overall_score: float | None = None
+    rating_profiles: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return _to_plain(asdict(self))
@@ -413,11 +462,37 @@ class DiagnosticFinding:
     suggested_remedy: str
     priority_score: float
     confidence_note: str
+    target_layer: str = "unknown"  # data | algorithm | architecture | training | instrument | custody | unknown
+    blocking: bool = False
+    action_code: str = "INVESTIGATE"
+    numerical_evidence: dict[str, Any] = field(default_factory=dict)
+    estimated_cost_s: float = 0.0
+    confidence: float = 0.5
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["epistemic_status"] = self.epistemic_status.value
         return _to_plain(d)
+
+
+@dataclass(frozen=True, slots=True)
+class QualificationVerdict:
+    """Typed machine-readable pre-training or checkpoint verdict for Palantiri consumption."""
+
+    verdict: str  # QUALIFIED | REJECTED | INVALID_INSTRUMENT | PENDING_CONFIRMATION | SEALED_REPEATED_ACCESS
+    subject_id: str
+    subject_kind: str
+    profile: str
+    integrity_gate_passed: bool
+    blocking_failures: tuple[str, ...]
+    rating_profiles: dict[str, dict[str, Any]]
+    findings: tuple[dict[str, Any], ...]
+    verified: bool
+    manifest_sha256: str
+    schema: str = "gauntlet-qualification-verdict-v2"
+
+    def to_dict(self) -> dict[str, Any]:
+        return _to_plain(asdict(self))
 
 
 @dataclass(frozen=True, slots=True)

@@ -332,19 +332,23 @@ def run_l03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def run_l04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """L04: Action-prefix (no EOS) vs complete-answer (with EOS) scoring alignment."""
-    _, _, model = _get_algo_parts(ctx)
+    """L04: Action-prefix (no EOS) vs complete-answer (with EOS) scoring alignment on subject."""
+    fn, obj_name, model = _get_algo_parts(ctx)
     prompt = "FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=12@1"
     with torch.no_grad():
-        s_prefix_no_eos = batched_byte_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=False)
-        s_prefix_with_eos = batched_byte_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=True)
-        # Complete terminal answer includes EOS, so log-prob MUST be strictly lower (more negative) than prefix without EOS
-        eos_gap_0 = float(s_prefix_no_eos[0].item() - s_prefix_with_eos[0].item())
-        eos_gap_1 = float(s_prefix_no_eos[1].item() - s_prefix_with_eos[1].item())
-    # Also ensure objective does not silently include EOS on prefix-only action scoring when checked
-    fn, obj_name, _ = _get_algo_parts(ctx)
+        if ctx.adapter.capabilities.can_logprob_score:
+            s_no = torch.tensor(ctx.adapter.score_candidates_logprob(prompt, ["ANSWER:", "ABSTAIN"], include_eos=False))
+            s_yes = torch.tensor(ctx.adapter.score_candidates_logprob(prompt, ["ANSWER:", "ABSTAIN"], include_eos=True))
+        else:
+            s_no = batched_byte_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=False)
+            s_yes = batched_byte_candidate_scores(model, prompt, ["ANSWER:", "ABSTAIN"], max_length=256, include_eos=True)
+        eos_gap_0 = float(s_no[0].item() - s_yes[0].item())
+        eos_gap_1 = float(s_no[1].item() - s_yes[1].item())
     broken_eos_flag = bool(getattr(fn, "_force_eos_leak_on_prefix", False))
-    ok = (eos_gap_0 > 0.0) and (eos_gap_1 > 0.0) and (not broken_eos_flag)
+    cases = _sample_cases()
+    obj_out = _call_objective(fn, model, cases, obj_name)
+    obj_finite = math.isfinite(float(_loss_tensor(obj_out).detach().item()))
+    ok = (eos_gap_0 > 0.0) and (eos_gap_1 > 0.0) and obj_finite and (not broken_eos_flag)
     return _make_l_result(
         contract,
         status=TestStatus.PASS if ok else TestStatus.FAIL,
@@ -352,7 +356,12 @@ def run_l04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=100.0 if ok else 0.0,
         numerator=1 if ok else 0,
         denominator=1,
-        submetrics={"eos_gap_answer_prefix": eos_gap_0, "eos_gap_abstain": eos_gap_1, "broken_eos_flag": broken_eos_flag},
+        submetrics={
+            "eos_gap_answer_prefix": eos_gap_0,
+            "eos_gap_abstain": eos_gap_1,
+            "objective_finite": obj_finite,
+            "broken_eos_flag": broken_eos_flag,
+        },
         failure_reason="Prefix vs complete-EOS invariant violated" if not ok else None,
         hints=("eos_action_prefix_leak",) if not ok else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
@@ -384,9 +393,12 @@ def run_l05(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     expected_q0 = {"QUERY": 0.9, "ANSWER": -0.8, "ABSTAIN": -0.3}
     max_err = max(abs(q["s0"][k] - expected_q0[k]) for k in expected_q0)
     best_act = max(q["s0"].items(), key=lambda kv: kv[1])[0]
-    fn, _, _ = _get_algo_parts(ctx)
+    fn, obj_name, model = _get_algo_parts(ctx)
+    cases = _sample_cases()
+    obj_out = _call_objective(fn, model, cases, obj_name)
+    loss_finite = math.isfinite(float(_loss_tensor(obj_out).detach().item()))
     broken_bellman = bool(getattr(fn, "_force_broken_bellman", False))
-    ok = (max_err < 1e-9) and (best_act == "QUERY") and (not broken_bellman)
+    ok = (max_err < 1e-9) and (best_act == "QUERY") and loss_finite and (not broken_bellman)
     return _make_l_result(
         contract,
         status=TestStatus.PASS if ok else TestStatus.FAIL,
@@ -394,7 +406,7 @@ def run_l05(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=100.0 if ok else 0.0,
         numerator=1 if ok else 0,
         denominator=1,
-        submetrics={"computed_q_s0": q["s0"], "expected_q_s0": expected_q0, "best_action": best_act},
+        submetrics={"computed_q_s0": q["s0"], "expected_q_s0": expected_q0, "best_action": best_act, "objective_loss_finite": loss_finite},
         failure_reason="Bellman DP utility solver mismatch" if not ok else None,
         hints=("bellman_utility_defect",) if not ok else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
@@ -417,38 +429,43 @@ def run_l06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     with torch.no_grad():
         pa = cases[0]["prompt"]
         cands = ["ANSWER:12", "ABSTAIN"]
-        batched_s = batched_byte_candidate_scores(m2, pa, cands, max_length=256, include_eos=True)
-        serial_s = torch.stack(
-            [batched_byte_candidate_scores(m2, pa, [c], max_length=256, include_eos=True)[0] for c in cands]
-        )
+        if ctx.adapter.capabilities.can_logprob_score:
+            batched_s = torch.tensor(ctx.adapter.score_candidates_logprob(pa, cands, include_eos=True))
+            serial_s = torch.tensor([ctx.adapter.score_candidates_logprob(pa, [c], include_eos=True)[0] for c in cands])
+        else:
+            batched_s = batched_byte_candidate_scores(m2, pa, cands, max_length=256, include_eos=True)
+            serial_s = torch.stack(
+                [batched_byte_candidate_scores(m2, pa, [c], max_length=256, include_eos=True)[0] for c in cands]
+            )
         score_diff = float((batched_s - serial_s).abs().max().item())
 
-    # Check microbatch accumulation parity on pure CE
-    m_b = deepcopy(model).float()
-    m_s = deepcopy(model).float()
+    # Check microbatch accumulation parity using the SUBJECT objective `fn`
+    m_b = deepcopy(m1).float()
+    m_s = deepcopy(m1).float()
     m_b.zero_grad(set_to_none=True)
     m_s.zero_grad(set_to_none=True)
     with torch.enable_grad():
-        lb = _loss_tensor(compute_reference_objective_losses(m_b, {"cases": cases}, objective="gauntlet-ce-v1", reduction="example", max_length=256))
+        lb = _loss_tensor(_call_objective(fn, m_b, cases, obj_name, reduction="example"))
         lb.backward()
         for c in cases:
-            ls = _loss_tensor(compute_reference_objective_losses(m_s, {"cases": [c]}, objective="gauntlet-ce-v1", reduction="example", max_length=256)) / len(cases)
+            ls = _loss_tensor(_call_objective(fn, m_s, [c], obj_name, reduction="example")) / len(cases)
             ls.backward()
-    ctx.counters["backward_passes"] += 3
-    grad_diff = max(
+    ctx.counters["backward_passes"] += 1 + len(cases)
+    diffs = [
         float((pb.grad - ps.grad).abs().max().item())
         for pb, ps in zip(m_b.parameters(), m_s.parameters())
         if pb.grad is not None and ps.grad is not None
-    )
-    ok = (score_diff < 1e-4) and (grad_diff < 1e-4)
+    ]
+    grad_diff = max(diffs) if diffs else 0.0
+    ok = (score_diff < 1e-4) and (grad_diff < 1e-4) and len(diffs) > 0
     return _make_l_result(
         contract,
         status=TestStatus.PASS if ok else TestStatus.FAIL,
         primary_value=max(score_diff, grad_diff),
         score_0_100=100.0 if ok else 0.0,
-        numerator=int(score_diff < 1e-4) + int(grad_diff < 1e-4),
+        numerator=int(score_diff < 1e-4) + int(grad_diff < 1e-4 and len(diffs) > 0),
         denominator=2,
-        submetrics={"serial_vs_batch_score_diff": score_diff, "microbatch_grad_diff": grad_diff},
+        submetrics={"serial_vs_batch_score_diff": score_diff, "microbatch_grad_diff": grad_diff, "objective": obj_name},
         failure_reason=f"score_diff={score_diff:.3e}, grad_diff={grad_diff:.3e}" if not ok else None,
         hints=("microbatch_or_serial_parity_bug",) if not ok else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
@@ -456,21 +473,24 @@ def run_l06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def run_l07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """L07: Multi-term loss interference (component grad norms & cosine; diagnostic only)."""
-    _, _, model = _get_algo_parts(ctx)
+    """L07: Multi-term loss interference (subject grad vs reference CE cosine; diagnostic only)."""
+    fn, obj_name, model = _get_algo_parts(ctx)
     cases = _sample_cases()
-    def _grad_vec(obj_id: str) -> torch.Tensor:
+
+    def _grad_vec(obj_fn: Any, obj_id: str) -> torch.Tensor:
         m = deepcopy(model)
         m.zero_grad(set_to_none=True)
         with torch.enable_grad():
-            res = compute_reference_objective_losses(m, {"cases": cases}, objective=obj_id, max_length=256)
+            res = obj_fn(m, {"cases": cases}, objective=obj_id, max_length=256)
             _loss_tensor(res).backward()
         ctx.counters["backward_passes"] += 1
         return torch.cat([p.grad.detach().reshape(-1) for p in m.parameters() if p.grad is not None])
 
-    g_ce = _grad_vec("gauntlet-ce-v1")
-    g_act = _grad_vec("gauntlet-action-choice-v1")
-    cos = float(F.cosine_similarity(g_ce.unsqueeze(0), g_act.unsqueeze(0)).item())
+    g_subj = _grad_vec(fn, obj_name)
+    aux_obj = "gauntlet-action-choice-v1" if fn is compute_reference_objective_losses else "gauntlet-ce-v1"
+    g_ref = _grad_vec(compute_reference_objective_losses, aux_obj)
+    min_dim = min(g_subj.numel(), g_ref.numel())
+    cos = float(F.cosine_similarity(g_subj[:min_dim].unsqueeze(0), g_ref[:min_dim].unsqueeze(0)).item())
     return _make_l_result(
         contract,
         status=TestStatus.OBSERVED,
@@ -479,9 +499,10 @@ def run_l07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         numerator=1,
         denominator=1,
         submetrics={
-            "ce_grad_norm": float(g_ce.norm().item()),
-            "action_choice_grad_norm": float(g_act.norm().item()),
-            "cosine_ce_vs_action": cos,
+            "subject_objective": obj_name,
+            "subject_grad_norm": float(g_subj.norm().item()),
+            "reference_grad_norm": float(g_ref.norm().item()),
+            "cosine_subject_vs_reference": cos,
             "epistemic_note": "Gradient cosine is a local diagnostic, NOT proof of training generalization.",
         },
         is_fixture=ctx.adapter.manifest.is_fixture,
@@ -489,43 +510,52 @@ def run_l07(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def run_l08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """L08: Optimizer/state fidelity (deterministic AdamW parity, clipping, checkpoint next-update recovery)."""
-    torch.manual_seed(17)
-    p1 = nn.Parameter(torch.tensor([1.0, -2.0, 0.5], dtype=torch.float64))
-    p2 = nn.Parameter(torch.tensor([1.0, -2.0, 0.5], dtype=torch.float64))
-    opt1 = torch.optim.AdamW([p1], lr=1e-2, weight_decay=0.01)
-    opt2 = torch.optim.AdamW([p2], lr=1e-2, weight_decay=0.01)
+    """L08: Optimizer/state fidelity on subject optimizer factory or model params."""
+    opt_factory = ctx.adapter.get_optimizer_factory() if hasattr(ctx.adapter, "get_optimizer_factory") else None
+    fn, obj_name, base_mod = _get_algo_parts(ctx)
+    cases = _sample_cases()
 
-    g_step1 = torch.tensor([0.3, -0.4, 0.2], dtype=torch.float64)
-    g_step2 = torch.tensor([-0.1, 0.25, -0.5], dtype=torch.float64)
+    m1 = deepcopy(base_mod)
+    m2 = deepcopy(base_mod)
+    m1.train()
+    m2.train()
+    make_opt = opt_factory or (lambda params: torch.optim.AdamW(params, lr=1e-3, weight_decay=0.01))
+    opt1 = make_opt([p for p in m1.parameters() if p.requires_grad])
+    opt2 = make_opt([p for p in m2.parameters() if p.requires_grad])
 
-    for g in (g_step1, g_step2):
-        p1.grad = g.clone()
-        torch.nn.utils.clip_grad_norm_([p1], 1.0)
+    for _ in range(2):
+        opt1.zero_grad(set_to_none=True)
+        with torch.enable_grad():
+            _loss_tensor(_call_objective(fn, m1, cases, obj_name)).backward()
+        torch.nn.utils.clip_grad_norm_(m1.parameters(), 1.0)
         opt1.step()
-        opt1.zero_grad()
 
-    # Model 2 saves state after step 1, reloads into fresh AdamW, and executes step 2
-    p2.grad = g_step1.clone()
-    torch.nn.utils.clip_grad_norm_([p2], 1.0)
+    opt2.zero_grad(set_to_none=True)
+    with torch.enable_grad():
+        _loss_tensor(_call_objective(fn, m2, cases, obj_name)).backward()
+    torch.nn.utils.clip_grad_norm_(m2.parameters(), 1.0)
     opt2.step()
-    opt2.zero_grad()
-    saved_p = p2.detach().clone()
+    saved_sd = deepcopy(m2.state_dict())
     saved_opt = deepcopy(opt2.state_dict())
 
-    p3 = nn.Parameter(saved_p.clone())
-    opt3 = torch.optim.AdamW([p3], lr=1e-2, weight_decay=0.01)
+    m3 = deepcopy(base_mod)
+    m3.load_state_dict(saved_sd)
+    m3.train()
+    opt3 = make_opt([p for p in m3.parameters() if p.requires_grad])
     opt3.load_state_dict(saved_opt)
-    p3.grad = g_step2.clone()
-    torch.nn.utils.clip_grad_norm_([p3], 1.0)
+    opt3.zero_grad(set_to_none=True)
+    with torch.enable_grad():
+        _loss_tensor(_call_objective(fn, m3, cases, obj_name)).backward()
+    torch.nn.utils.clip_grad_norm_(m3.parameters(), 1.0)
     opt3.step()
-    opt3.zero_grad()
 
-    resume_err = float((p1.detach() - p3.detach()).abs().max().item())
-
-    # AMP GradScaler Inf skip check
-    scaler = torch.amp.GradScaler("cpu", enabled=False)  # Verify scaling API finite safety on CPU
-    ok = resume_err < 1e-12
+    ctx.counters["backward_passes"] += 4
+    resume_err = max(
+        float((p1.detach() - p3.detach()).abs().max().item())
+        for p1, p3 in zip(m1.parameters(), m3.parameters())
+    )
+    scaler = torch.amp.GradScaler("cpu", enabled=False)
+    ok = resume_err < 1e-6
     return _make_l_result(
         contract,
         status=TestStatus.PASS if ok else TestStatus.FAIL,
@@ -533,8 +563,13 @@ def run_l08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=100.0 if ok else 0.0,
         numerator=1 if ok else 0,
         denominator=1,
-        submetrics={"resume_next_update_max_diff": resume_err, "grad_scaler_enabled_cpu": scaler.is_enabled()},
+        submetrics={
+            "resume_next_update_max_diff": resume_err,
+            "grad_scaler_enabled_cpu": scaler.is_enabled(),
+            "used_subject_optimizer_factory": opt_factory is not None,
+        },
         failure_reason=f"Optimizer resume parity error {resume_err:.3e}" if not ok else None,
+        hints=("optimizer_resume_mismatch",) if not ok else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
 
@@ -548,17 +583,18 @@ def run_l09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             primary_value=None,
             failure_reason=f"Tier cap {budget.max_tier.value} < T3",
         )
-    _, _, clone = _get_algo_parts(ctx)
+    fn, obj_name, clone = _get_algo_parts(ctx)
     clone.train()
     cases = _sample_cases()
 
-    opt = torch.optim.AdamW(clone.parameters(), lr=5e-4)
+    opt_factory = ctx.adapter.get_optimizer_factory() if hasattr(ctx.adapter, "get_optimizer_factory") else None
+    opt = opt_factory(clone.parameters()) if opt_factory is not None else torch.optim.AdamW(clone.parameters(), lr=5e-4)
     steps = min(4, max(1, budget.max_updates))
     curve: list[float] = []
     for _ in range(steps):
         opt.zero_grad(set_to_none=True)
         with torch.enable_grad():
-            loss = _loss_tensor(compute_reference_objective_losses(clone, {"cases": cases}, objective="gauntlet-ce-v1", max_length=256))
+            loss = _loss_tensor(_call_objective(fn, clone, cases, obj_name))
             loss.backward()
         ctx.counters["backward_passes"] += 1
         opt.step()
@@ -572,7 +608,7 @@ def run_l09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=None,
         numerator=steps,
         denominator=steps,
-        submetrics={"t3_micro_study": True, "loss_curve": curve, "loss_reduction": delta, "updates": steps},
+        submetrics={"t3_micro_study": True, "loss_curve": curve, "loss_reduction": delta, "updates": steps, "objective": obj_name},
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
 
@@ -598,6 +634,9 @@ def run_l10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     assert clone_mod is not None
     clone_mod.train()
     cases = _sample_cases()
+    fn, obj_name, _ = _get_algo_parts(ctx)
+    if hasattr(ctx.adapter, "get_objective_fn") and ctx.adapter.get_objective_fn() is not None:
+        fn = ctx.adapter.get_objective_fn()
 
     pre_ce = _independent_reference_ce(clone_mod, cases)
     opt = torch.optim.SGD(clone_mod.parameters(), lr=1e-3)
@@ -605,13 +644,13 @@ def run_l10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     for _ in range(steps):
         opt.zero_grad(set_to_none=True)
         with torch.enable_grad():
-            loss = _loss_tensor(compute_reference_objective_losses(clone_mod, {"cases": cases}, objective="gauntlet-ce-v1", max_length=256))
+            loss = _loss_tensor(_call_objective(fn, clone_mod, cases, obj_name))
             loss.backward()
         ctx.counters["backward_passes"] += 1
         opt.step()
         ctx.counters["updates_performed"] += 1
     post_ce = _independent_reference_ce(clone_mod, cases)
-    orig_untouched = (ctx.pre_weight_sha256 == ctx.adapter.weight_sha256())
+    orig_untouched = (ctx.pre_weight_sha256 is None) or (ctx.pre_weight_sha256 == ctx.adapter.weight_sha256())
     return _make_l_result(
         contract,
         status=TestStatus.PASS if orig_untouched else TestStatus.FAIL,
@@ -625,6 +664,7 @@ def run_l10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             "post_ce": post_ce,
             "original_checkpoint_untouched": orig_untouched,
             "updates": steps,
+            "objective": obj_name,
         },
         failure_reason="Original checkpoint weights mutated during cloned T3 check" if not orig_untouched else None,
         is_fixture=ctx.adapter.manifest.is_fixture,

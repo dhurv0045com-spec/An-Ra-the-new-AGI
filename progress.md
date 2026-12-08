@@ -396,3 +396,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Added engineering controls: `DynamicLaneScheduler` (`scheduling_mode="dynamic"`, `allow_backfill`), 6-phase `CampaignTimingLedger` & `plan_notebook_sessions`, length-aware batched generation & resumable `ShardedEvaluationRunner`, honest `actual_runtime_receipt` & matched S20/S50 exposure audit, and 10/10 `run_level8_scientific_shield_suite`.
 - Upgraded `AGENTS.md`, `research/planthir/` forensics/integration/GAUNTLET feedback docs, and 3-way byte-identical manuals (`agent.md`, `orchestrator_agent.md`, `execution_agent.md`); updated Level-6/7/manual tests and added `tests/test_planthir_level8.py`.
 - Verified on CPU (`cuda_available: false`): 71/71 pytest cases pass (`test_planthir_level8/7/6`, manuals, FP16, Y4/X3, V2, declarative CLI, `test_elendril_tree`, `test_gauntlet_*`), plus `level`, `shield` (`5/5`), `scientific-shield` (`10/10`), `calibrate` (`all_detected`), `gauntlet-discover` (`57`); live GPU campaigns pending.
+
+### 2026-12-09 | Antigravity | Sync GAUNTLET v2.0.0 Universal Evaluation Subsystem & Verify L8 Bridge
+- Synced `gauntlet/` v2.0.0 (`61` testers, `9` rating profiles, X8 regression suite, `audit-x8`, Palantiri L8 `P0`/`P1`/`P2`/API items), `tests/test_gauntlet_*.py`, and `Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION/` without modifying `anra_v5/planthir/`.
+- Verified `42 passed` (`tests/test_planthir_level8.py`, `tests/test_planthir_level7.py`, `tests/test_planthir_two_agent_manuals.py`, `tests/test_gauntlet_*.py`) on `palantiri`.

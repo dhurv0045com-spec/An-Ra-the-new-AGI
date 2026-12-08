@@ -39,9 +39,10 @@ def diagnose_run(
         return f"DIAG-{idx:03d}"
 
     # 1. Hard instrument / integrity failures -> CONFIRMED_DEFECT
-    for tid in ("I01", "I02", "I03", "I04", "I05", "I06"):
+    for tid in ("I01", "I02", "I03", "I04", "I05", "I06", "I07", "I08"):
         r = by_id.get(tid)
         if r is not None and r.status in (TestStatus.FAIL, TestStatus.ERROR):
+            t_layer = "training" if tid == "I08" else ("custody" if tid in ("I01", "I06") else "instrument")
             findings.append(
                 DiagnosticFinding(
                     finding_id=_next_id(),
@@ -61,17 +62,23 @@ def diagnose_run(
                     suggested_remedy=f"Inspect {tid} submetrics ({list(r.submetrics.keys())[:5]}) and fix root invariant.",
                     priority_score=_priority(10.0, 10.0, 0.2),
                     confidence_note="Confirmed directly by deterministic integrity fixture.",
+                    target_layer=t_layer,
+                    blocking=True,
+                    action_code=f"FIX_{tid}",
+                    numerical_evidence=dict(r.submetrics),
+                    estimated_cost_s=0.2,
+                    confidence=1.0,
                 )
             )
 
     # 2. Data defects -> CONFIRMED_DEFECT
-    for tid in ("D01", "D02", "D05", "D06", "D07", "D08"):
+    for tid in ("D01", "D02", "D05", "D06", "D07", "D08", "D10"):
         r = by_id.get(tid)
         if r is not None and r.status == TestStatus.FAIL:
             findings.append(
                 DiagnosticFinding(
                     finding_id=_next_id(),
-                    severity="high",
+                    severity="critical" if tid == "D10" else "high",
                     epistemic_status=EpistemicStatus.CONFIRMED_DEFECT,
                     symptom=f"Data quality test {tid} failed: {r.failure_reason}",
                     evidence_ids=(tid,),
@@ -85,15 +92,44 @@ def diagnose_run(
                         },
                     ),
                     suggested_remedy=f"Repair flagged rows/splits in {tid} submetrics without training models.",
-                    priority_score=_priority(8.0, 8.0, 0.3),
+                    priority_score=_priority(9.0 if tid == "D10" else 8.0, 8.0, 0.3),
                     confidence_note="Confirmed directly on dataset records without model training.",
+                    target_layer="data",
+                    blocking=True,
+                    action_code=f"FIX_{tid}_DATA",
+                    numerical_evidence=dict(r.submetrics),
+                    estimated_cost_s=0.3,
+                    confidence=1.0,
                 )
             )
 
-    # 3. Disconnected mechanism / graft wiring -> CONFIRMED_DEFECT (distinguishing grad==0 vs learned non-use)
+    # 3. Disconnected mechanism / graft / stopping wiring -> CONFIRMED_DEFECT
     a02 = by_id.get("A02")
     a03 = by_id.get("A03")
     a11 = by_id.get("A11")
+    a13 = by_id.get("A13")
+    if a13 is not None and a13.status == TestStatus.FAIL:
+        findings.append(
+            DiagnosticFinding(
+                finding_id=_next_id(),
+                severity="critical",
+                epistemic_status=EpistemicStatus.CONFIRMED_DEFECT,
+                symptom=f"Stopping controller defect: {a13.failure_reason}",
+                evidence_ids=("A13",),
+                affected_locations=("model.stopping_controller",),
+                competing_hypotheses=("Halt signal is computed mathematically without controlling generation termination.",),
+                discriminating_next_tests=(),
+                suggested_remedy="Wire stopping_controller decision directly into generation termination loop.",
+                priority_score=_priority(9.5, 9.5, 0.2),
+                confidence_note="Confirmed directly by causal execution-control perturbation.",
+                target_layer="architecture",
+                blocking=True,
+                action_code="FIX_A13_STOPPING_COUPLING",
+                numerical_evidence=dict(a13.submetrics),
+                estimated_cost_s=0.2,
+                confidence=1.0,
+            )
+        )
     if a03 is not None and a03.status == TestStatus.FAIL:
         zero_grads = a03.submetrics.get("zero_mechanism_grads", [])
         findings.append(
@@ -117,6 +153,12 @@ def diagnose_run(
                 suggested_remedy="Wire mechanism feature directly into log_p_unified without .detach() or dead gating.",
                 priority_score=_priority(9.5, 9.5, 0.2),
                 confidence_note="Confirmed by exact backward pass gradient probe.",
+                target_layer="architecture",
+                blocking=True,
+                action_code="FIX_A03_DISCONNECTED_MECHANISM",
+                numerical_evidence=dict(a03.submetrics),
+                estimated_cost_s=0.2,
+                confidence=1.0,
             )
         )
     elif a11 is not None and a11.status == TestStatus.FAIL:
@@ -127,12 +169,18 @@ def diagnose_run(
                 epistemic_status=EpistemicStatus.CONFIRMED_DEFECT,
                 symptom=f"Graft integration defect: {a11.failure_reason}",
                 evidence_ids=("A11",),
-                affected_locations=("model._x7_donor",),
+                affected_locations=("model.graft_or_donor",),
                 competing_hypotheses=("Donor branch is disconnected from loss/output.",),
                 discriminating_next_tests=(),
                 suggested_remedy="Verify donor projection enters normalized logit sum and receives non-zero gradient.",
                 priority_score=_priority(9.5, 9.0, 0.2),
                 confidence_note="Confirmed by A11 forward + backward graft probe.",
+                target_layer="architecture",
+                blocking=True,
+                action_code="FIX_A11_DISCONNECTED_GRAFT",
+                numerical_evidence=dict(a11.submetrics),
+                estimated_cost_s=0.2,
+                confidence=1.0,
             )
         )
     elif a02 is not None and a02.status == TestStatus.FAIL and (a03 is None or a03.status == TestStatus.PASS):
@@ -178,6 +226,12 @@ def diagnose_run(
                     suggested_remedy="Cast attention scores and softmax to float32 inside autocast; verify causal mask.",
                     priority_score=_priority(9.0, 9.0, 0.2),
                     confidence_note="Confirmed directly by T1 forward/backward fixture.",
+                    target_layer="architecture",
+                    blocking=True,
+                    action_code=f"FIX_{tid}_ARCHITECTURE",
+                    numerical_evidence=dict(r.submetrics),
+                    estimated_cost_s=0.2,
+                    confidence=1.0,
                 )
             )
 
@@ -198,6 +252,12 @@ def diagnose_run(
                     suggested_remedy=f"Repair {tid} objective/scoring equation against independent reference.",
                     priority_score=_priority(9.5, 9.0, 0.2),
                     confidence_note="Confirmed by exact mathematical reference fixture.",
+                    target_layer="algorithm",
+                    blocking=True,
+                    action_code=f"FIX_{tid}_OBJECTIVE",
+                    numerical_evidence=dict(r.submetrics),
+                    estimated_cost_s=0.2,
+                    confidence=1.0,
                 )
             )
 
@@ -319,20 +379,50 @@ def diagnose_run(
             )
         )
 
-    # Also integrate Palantiri synthesize_scientific_interpretation summary
+    # Integrate Palantiri synthesize_scientific_interpretation with matching signature params
+    c12 = by_id.get("C12")
+    a07 = by_id.get("A07")
+    invariance_map = dict(c12.submetrics) if c12 is not None and c12.submetrics else None
+    depth_map = dict(a07.submetrics) if a07 is not None and a07.submetrics else None
+    surgical_map = {
+        r.test_id: {"status": r.status.value, "value": r.primary_value, "submetrics": dict(r.submetrics)}
+        for r in results
+        if r.test_id in ("A02", "A05", "A10", "A11", "A13")
+        and r.status in (TestStatus.PASS, TestStatus.FAIL, TestStatus.OBSERVED)
+    } or None
+    subgoal_map = (
+        {
+            "action_rate": sum(1 for e in evidence if e.action_correct) / len(evidence),
+            "payload_rate": sum(1 for e in evidence if e.payload_correct) / len(evidence),
+            "exact_rate": sum(1 for e in evidence if e.exact_correct) / len(evidence),
+            "n": len(evidence),
+        }
+        if evidence
+        else None
+    )
+    obs_metrics = {
+        r.test_id: float(r.primary_value)
+        for r in results
+        if r.primary_value is not None
+    } or None
     pal_report = synthesize_scientific_interpretation(
         experiment_id=run_id,
         instrument_validation={
             "passed": scorecard.integrity_gate_passed,
-            "kernel_id": "gauntlet-v1",
+            "kernel_id": "gauntlet-v2",
             "status": "PASS" if scorecard.integrity_gate_passed else "FAIL",
             "defects": [{"test_id": fid} for fid in scorecard.integrity_failures],
         },
+        subgoal_decomposition=subgoal_map,
+        invariance_counterfactuals=invariance_map,
+        surgical_ablation=surgical_map,
+        compute_depth_scaling=depth_map,
+        observed_metrics_for_falsifiers=obs_metrics,
     )
 
     findings.sort(key=lambda f: -f.priority_score)
     return {
-        "schema": "gauntlet-diagnostics-v1",
+        "schema": "gauntlet-diagnostics-v2",
         "run_id": run_id,
         "integrity_gate_passed": scorecard.integrity_gate_passed,
         "finding_count": len(findings),

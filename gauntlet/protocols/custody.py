@@ -12,7 +12,7 @@ from anra_v5.planthir.execution import dump_json_safe
 
 from gauntlet.contracts import BudgetSpec, TestTier, canonical_sha256
 
-PROTOCOL_VERSION = "gauntlet-protocol-v1.0"
+PROTOCOL_VERSION = "gauntlet-protocol-v2.0"
 
 PROFILE_CONFIGS: dict[str, dict[str, Any]] = {
     "quick": {
@@ -80,6 +80,7 @@ def build_budget_spec(
     max_backward_passes: int | None = None,
     max_updates: int | None = None,
     max_workers: int = 1,
+    batch_size: int = 16,
     allow_t4_execution: bool = False,
 ) -> BudgetSpec:
     """Construct a hard-enforced BudgetSpec from a named profile and optional overrides."""
@@ -109,6 +110,7 @@ def build_budget_spec(
         ),
         max_updates=int(max_updates if max_updates is not None else cfg["max_updates"]),
         max_workers=max(1, int(max_workers)),
+        batch_size=max(1, int(batch_size)),
         allow_t4_execution=bool(allow_t4_execution),
         rankable=bool(cfg["rankable"]),
     )
@@ -180,6 +182,14 @@ class SealedPanelCustody:
             "prior_cohort_hits": len(cohort_hits),
             "lock_sha256": rep.get("lock_sha256"),
         }
+        if hasattr(self._lock, "log_access"):
+            self._lock.log_access(
+                accessor_id=str(accessor_id),
+                cohort_id=str(cohort_id),
+                status=status,
+                allowed=allowed,
+                details={"reason": reason, "prior_cohort_hits": len(cohort_hits)},
+            )
         self.custody_dir.mkdir(parents=True, exist_ok=True)
         with self.access_log_path.open("a", encoding="utf-8") as fh:
             fh.write(dump_json_safe(event, indent=None))
@@ -191,14 +201,61 @@ class SealedPanelCustody:
             "lock_inspection": rep,
         }
 
+    def record_execution(
+        self,
+        *,
+        cohort_id: str,
+        completed_job_ids: Sequence[str],
+        evidence_sha256: str,
+        evaluated_checkpoints: Mapping[str, str],
+        cold_rescore_verified: bool,
+        panel_id: str = "sealed_confirm_v1",
+        report_sha256: str | None = None,
+        accessor_id: str = "gauntlet_runner",
+    ) -> dict[str, Any]:
+        """Record verifiable confirmation execution evidence so unlock alone cannot mark confirmation complete."""
+        if not cold_rescore_verified or not evidence_sha256:
+            raise ValueError("Confirmation execution cannot be recorded without verified cold rescore and evidence SHA-256")
+        if hasattr(self._lock, "record_confirmation_execution"):
+            return dict(
+                self._lock.record_confirmation_execution(
+                    completed_job_ids=list(completed_job_ids),
+                    confirmation_evidence_sha256=evidence_sha256,
+                    evaluated_checkpoints=dict(evaluated_checkpoints),
+                    cold_rescore_verified=bool(cold_rescore_verified),
+                    panel_id=str(panel_id),
+                    report_sha256=report_sha256,
+                    accessor_id=str(accessor_id),
+                    cohort_id=str(cohort_id),
+                )
+            )
+        receipt = {
+            "schema": "gauntlet-confirmation-execution-v2",
+            "cohort_id": str(cohort_id),
+            "completed_job_ids": sorted(str(x) for x in completed_job_ids),
+            "confirmation_evidence_sha256": str(evidence_sha256),
+            "evaluated_checkpoints": dict(evaluated_checkpoints),
+            "cold_rescore_verified": bool(cold_rescore_verified),
+            "panel_id": str(panel_id),
+            "report_sha256": report_sha256,
+        }
+        (self.custody_dir / f"CONFIRM_EXECUTION_{cohort_id}.json").write_text(
+            dump_json_safe(receipt, indent=2), encoding="utf-8"
+        )
+        return receipt
+
     def _read_access_log(self) -> list[dict[str, Any]]:
-        if not self.access_log_path.is_file():
-            return []
         rows: list[dict[str, Any]] = []
-        for line in self.access_log_path.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line:
-                rows.append(json.loads(line))
+        if hasattr(self._lock, "read_access_log"):
+            try:
+                rows.extend(dict(r) for r in self._lock.read_access_log())
+            except Exception:
+                pass
+        if self.access_log_path.is_file():
+            for line in self.access_log_path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line:
+                    rows.append(json.loads(line))
         return rows
 
 

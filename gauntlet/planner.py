@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import heapq
 from pathlib import Path
 import subprocess
 from typing import Any, Mapping, Sequence
@@ -18,7 +19,7 @@ from gauntlet.contracts import (
     canonical_sha256,
 )
 from gauntlet.protocols.custody import PROFILE_CONFIGS
-from gauntlet.protocols.panels import build_panel
+from gauntlet.protocols.panels import PanelManifest, build_panel
 from gauntlet.registry import TestRegistry
 
 
@@ -29,11 +30,11 @@ def classify_changed_paths(changed_paths: Sequence[str]) -> dict[str, Any]:
     for raw in changed_paths:
         p = str(raw).replace("\\", "/")
         low = p.lower()
-        if any(tok in low for tok in ("training_data/", "/data.py", "/tasks.py", "v5_data/", "gauntlet/data/")):
+        if any(tok in low for tok in ("training_data/", "/data.py", "/tasks.py", "v5_data/", "gauntlet/data/", "elendril/data")):
             dom = "data"
         elif any(tok in low for tok in ("objectives.py", "/math.py", "v5_objectives/", "optimizer.py", "gauntlet/algorithm/")):
             dom = "algorithm"
-        elif any(tok in low for tok in ("models.py", "v5_model/", "anra_brain.py", "gauntlet/architecture/")):
+        elif any(tok in low for tok in ("models.py", "v5_model/", "anra_brain.py", "gauntlet/architecture/", "elendril/v8/")):
             dom = "architecture"
         elif any(tok in low for tok in ("evaluation.py", "scoring.py", "gauntlet/cognition/", "gauntlet/scoring/")):
             dom = "model"
@@ -41,7 +42,7 @@ def classify_changed_paths(changed_paths: Sequence[str]) -> dict[str, Any]:
             dom = "checkpoint"
         elif low.endswith(".md") or low.startswith("docs/") or "experiment result/" in low:
             dom = "docs"
-        elif low.startswith("gauntlet/integrity/") or low.startswith("tests/"):
+        elif any(tok in low for tok in ("gauntlet/integrity/", "anra_v5/planthir/", "planthir/", "tests/")):
             dom = "integrity"
         else:
             dom = "integration"
@@ -125,6 +126,69 @@ def _expand_with_dependencies(
     return ordered
 
 
+def _toposort_cheapest_first(
+    eligible_ids: Sequence[str],
+    registry: TestRegistry,
+) -> list[TestContract]:
+    """Topological sort respecting all test dependencies, tie-breaking by (tier.rank, cost, test_id)."""
+    eligible_set = set(eligible_ids)
+    indeg: dict[str, int] = {tid: 0 for tid in eligible_set}
+    dependents: dict[str, list[str]] = {tid: [] for tid in eligible_set}
+    for tid in eligible_set:
+        c = registry.get(tid)
+        for dep in c.dependencies:
+            if dep in eligible_set:
+                indeg[tid] += 1
+                dependents[dep].append(tid)
+
+    heap: list[tuple[int, int, str]] = []
+    for tid, deg in indeg.items():
+        if deg == 0:
+            c = registry.get(tid)
+            heapq.heappush(heap, (c.tier.rank, c.estimated_cost_ms, c.test_id))
+
+    ordered: list[TestContract] = []
+    while heap:
+        _, _, tid = heapq.heappop(heap)
+        ordered.append(registry.get(tid))
+        for nxt in dependents[tid]:
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                nc = registry.get(nxt)
+                heapq.heappush(heap, (nc.tier.rank, nc.estimated_cost_ms, nc.test_id))
+
+    if len(ordered) < len(eligible_set):
+        seen = {c.test_id for c in ordered}
+        rem = [registry.get(t) for t in eligible_set - seen]
+        rem.sort(key=lambda c: (c.tier.rank, c.estimated_cost_ms, c.test_id))
+        ordered.extend(rem)
+    return ordered
+
+
+def _build_t4_spec_template(subject_id: str, allow_t4: bool) -> dict[str, Any]:
+    """Build a valid Palantiri Level-8 spec template when available, with clean fallback."""
+    try:
+        import anra_v5.planthir as pl
+
+        if hasattr(pl, "init_spec_template"):
+            spec = dict(pl.init_spec_template(backend_id="v8", canary=True))
+            clean_id = "".join(ch if ch.isalnum() or ch in ("-", "_") else "-" for ch in subject_id)[:24] or "SUBJECT"
+            spec["campaign_id"] = f"GAUNTLET-T4-{clean_id}"
+            spec["program"] = "GAUNTLET-T4"
+            exec_blk = dict(spec.get("execution", {}))
+            exec_blk["owner_authorized"] = bool(allow_t4)
+            spec["execution"] = exec_blk
+            return spec
+    except Exception:
+        pass
+    return {
+        "schema": "anra-planthir-spec-v1",
+        "program": "GAUNTLET-T4",
+        "subject_id": subject_id,
+        "owner_authorized": bool(allow_t4),
+    }
+
+
 def build_execution_plan(
     subject: SubjectManifest,
     budget: BudgetSpec,
@@ -133,10 +197,15 @@ def build_execution_plan(
     requested_tests: Sequence[str] | None = None,
     panel_id: str = "public_anchor_v1",
     diff_summary: Mapping[str, Any] | None = None,
+    external_panel: PanelManifest | None = None,
 ) -> ExecutionPlan:
     """Select applicable tests cheapest-first, explain every exclusion, and emit T4 proposals if needed."""
     prof_cfg = PROFILE_CONFIGS.get(budget.profile, PROFILE_CONFIGS["standard"])
-    panel = build_panel(panel_id, parents_per_family=int(prof_cfg["parents_per_family"]))
+    panel = (
+        external_panel
+        if external_panel is not None
+        else build_panel(panel_id, parents_per_family=int(prof_cfg["parents_per_family"]))
+    )
 
     req_set = {t.strip().upper() for t in requested_tests} if requested_tests else None
     all_contracts = registry.list_tests()
@@ -195,13 +264,12 @@ def build_execution_plan(
             continue
         candidates.append(c)
 
-    # Expand dependencies only within eligible set; if a dependency was excluded, keep order honest
+    # Expand dependencies within eligible set, then sort strictly topologically with cheapest-first tie-breaking
     selected_ids_raw = [c.test_id for c in candidates]
     expanded_ids = _expand_with_dependencies(selected_ids_raw, registry)
     eligible_set = {c.test_id for c in candidates}
-    final_contracts = [registry.get(tid) for tid in expanded_ids if tid in eligible_set]
-    # Cheapest-first ordering within dependency constraints (T0 -> T1 -> T2 -> T3, then cost)
-    final_contracts.sort(key=lambda c: (c.tier.rank, c.estimated_cost_ms, c.test_id))
+    ordered_eligible = [tid for tid in expanded_ids if tid in eligible_set]
+    final_contracts = _toposort_cheapest_first(ordered_eligible, registry)
     selected_tuple = tuple(c.test_id for c in final_contracts)
     est_ms = sum(c.estimated_cost_ms for c in final_contracts)
 
@@ -216,12 +284,7 @@ def build_execution_plan(
                 hypothesis=subject.intended_claim or "Matched treatment vs control training comparison",
                 required_arms=("control_baseline", "treatment_candidate"),
                 estimated_gpu_hours=1.5,
-                palantiri_spec_template={
-                    "schema": "anra-planthir-spec-v1",
-                    "program": "GAUNTLET-T4",
-                    "subject_id": subject.subject_id,
-                    "owner_authorized": bool(budget.allow_t4_execution),
-                },
+                palantiri_spec_template=_build_t4_spec_template(subject.subject_id, bool(budget.allow_t4_execution)),
                 owner_authorization_required=True,
             )
         )
