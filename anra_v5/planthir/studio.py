@@ -1,4 +1,4 @@
-"""Level-7 Front Door (`Palantiri`), read-only campaign dashboard status, and plugin scaffolder."""
+"""Level-8 Front Door (`Palantiri`), read-only campaign dashboard status, and plugin scaffolder."""
 
 from __future__ import annotations
 
@@ -10,7 +10,9 @@ from typing import Any, Mapping, Sequence
 from anra_v5.elendril.representation import UTF8
 
 from .archives import (
+    assert_exact_resume_capable,
     export_session_archives,
+    inspect_checkpoint_type,
     mirror_to_working_dir,
     prune_completed_job_artifacts,
     verify_and_load_weights,
@@ -18,6 +20,7 @@ from .archives import (
     win_long_path,
 )
 from .backend import get_backend, list_backends, load_backend_modules
+from .checkpoint_intelligence import CheckpointCatalog
 from .custody import (
     CampaignLedgerVerifier,
     ConfirmLock,
@@ -26,26 +29,33 @@ from .custody import (
     verify_production_split_disjointness,
     verify_split_disjointness,
 )
-from .design import validate_paired_arm_records_preflight
+from .design import audit_matched_exposure, validate_paired_arm_records_preflight
 from .execution import dump_json_safe, sanitize_for_json, write_json_safe
+from .gauntlet_bridge import GauntletBridge
 from .instrument import (
     amp_autocast_context,
     audit_fp16_autocast_source,
     run_level7_runtime_shield_suite,
+    run_level8_scientific_shield_suite,
     validate_byte_decoder_resilience,
     validate_end_to_end_lifecycle,
     validate_fp16_autocast_forward_backward,
 )
 from .notebooks import build_pinned_kaggle_notebook, verify_pinned_notebook_bytes
+from .obligations import ScientificObligationLedger
 from .reporting import render_campaign_dashboard, rescore_compact_analysis_archive
 from .resources import (
     audit_generator_scaling,
     estimate_production_preflight,
     measure_tensor_container_bytes,
+    plan_notebook_sessions,
 )
-from .runtime import build_x1_spec
+from .runtime import build_runtime_optimizer_receipt, build_x1_spec
 from .scoring import (
     MultiTurnBellmanKernelEvaluator,
+    ShardedEvaluationRunner,
+    batched_candidate_score,
+    batched_greedy_generate,
     decode_bytes_safe,
     decode_generated_bytes,
     infer_public_byte_bound,
@@ -53,26 +63,30 @@ from .scoring import (
     solve_bellman_dp,
 )
 
-PLANTHIR_LEVEL = 7
-PLANTHIR_LEVEL_NAME = "Level 7 — Zero-Late-Crash Pre-Flight, Adversarial Byte/AMP Shield & Crash-Safe Custody"
+PLANTHIR_LEVEL = 8
+PLANTHIR_LEVEL_NAME = (
+    "Level 8 — Native GAUNTLET Integration, Obligation Ledgers, Dynamic GPU Scheduling & Scientific Custody"
+)
 _VALID_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,48}$")
 
 
 def level_info() -> dict[str, Any]:
-    """Return Level-7 architecture metadata, subsystems, registered backends, capabilities, and quickstart CLI."""
+    """Return Level-8 architecture metadata, subsystems, registered backends, capabilities, and quickstart CLI."""
 
     return {
-        "schema": "anra-planthir-level7-v1",
+        "schema": "anra-planthir-level8-v1",
         "level": PLANTHIR_LEVEL,
         "name": PLANTHIR_LEVEL_NAME,
         "subsystems": {
-            "archives": "Streaming v6 archives, dependency-aware CheckpointStore collection/pruning, compacted weights-only verification, zero-copy hardlinks & win_long_path",
-            "custody": "ConfirmLock tamper-evident cross-session gate, CampaignLedgerVerifier & structural AST/graph/Horn split disjointness",
-            "notebooks": "Preflight-before-launch Kaggle 2xT4 notebook generator, try/finally crash mirror & byte verifier",
-            "reporting": "Analyst-first campaign reports, archive rescoring & live Markdown dashboard",
-            "runtime": "ExperimentModule, GenericExperimentTrainer (native AMP + full RNG/scaler/cursor hooks), BytePromptTrainer, CampaignOrchestrator",
-            "scoring": "Lossy 0xB5-safe byte decoding (`decode_lossy`/`decode_bytes_safe`), exact typed scoring, Bellman DP & MultiTurnBellmanKernelEvaluator",
-            "causal_science": "McNemar + Holm-Bonferroni statistics, linear+MLP probe manifolds, N-hop decomposition, convergence guard",
+            "archives": "Streaming v6 archives, 5 typed checkpoint classes + exact-resume enforcement, compaction protection, win_long_path",
+            "custody": "ConfirmLock execution-bound confirmation & access logs, CampaignLedgerVerifier & structural split disjointness",
+            "gauntlet_bridge": "Read-only independent GAUNTLET integration (discover, qualify, evaluate, compare, corrective routing, cold-rescored confirmation)",
+            "obligations": "Persistent cross-version ScientificObligationLedger separating training completion from scientific completion",
+            "notebooks": "Preflight-before-launch Kaggle 2xT4 notebook generator (determinism env, output_root mirroring, crash salvage) & multi-notebook planner",
+            "reporting": "Analyst-first campaign & integrated scientific reports, archive rescoring & live Level-8 dashboard",
+            "runtime": "ExperimentModule, GenericExperimentTrainer (explicit optimizers, honest receipts, token/update accounting), DynamicLaneScheduler, CampaignOrchestrator",
+            "scoring": "Length-aware batched greedy generation, candidate batching, EvaluationCache, resumable ShardedEvaluationRunner, typed scoring & Bellman DP",
+            "causal_science": "McNemar + Holm-Bonferroni, linear+MLP probe manifolds, N-hop decomposition, matched-exposure S20/S50 audit",
             "studio": "Unified Palantiri facade, read-only status dashboard & runnable plugin scaffolder",
         },
         "registered_backends": sorted(list_backends()),
@@ -114,13 +128,26 @@ def level_info() -> dict[str, Any]:
             "write_json_safe_helper",
             "custom_optimizer_and_post_opt_hooks",
             "dynamic_job_resolver_routing",
+            "native_gauntlet_bridge",
+            "scientific_obligation_ledger",
+            "dynamic_first_completed_gpu_scheduling",
+            "six_phase_timing_and_notebook_planner",
+            "batched_generation_and_sharded_eval",
+            "honest_runtime_optimizer_receipt",
+            "typed_checkpoints_and_exact_resume_guard",
+            "matched_exposure_s20_s50_audit",
+            "execution_bound_independent_confirmation",
+            "level8_scientific_shield_suite",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
             "python -m anra_v5.palantiri doctor",
             "python -m anra_v5.palantiri calibrate",
             "python -m anra_v5.palantiri shield",
+            "python -m anra_v5.palantiri scientific-shield",
+            "python -m anra_v5.palantiri gauntlet-discover",
             "python -m anra_v5.palantiri preflight --total-updates 1024 --num-jobs 12 --parallel-workers 2",
+            "python -m anra_v5.palantiri plan-notebooks --num-jobs 40 --updates 1024",
             "python -m anra_v5.palantiri status --work-root <dir>",
             "python -m anra_v5.palantiri verify-archive --archive <zip>",
             "python -m anra_v5.palantiri scaffold --name <backend_id> --out-dir <dir>",
@@ -157,6 +184,10 @@ def inspect_campaign_status(work_root: Path | str) -> dict[str, Any]:
         "REGISTERED_PLAN_STATUS.json",
         "COMPLETED_JOBS.json",
         "JOB_RECEIPTS.json",
+        "TIMING_BREAKDOWN.json",
+        "SCIENTIFIC_OBLIGATIONS.json",
+        "GAUNTLET_QUALIFICATION.json",
+        "CONFIRMATION_REPORT.json",
     )
     docs: dict[str, Any] = {}
     artifacts_present: list[str] = []
@@ -263,6 +294,13 @@ def inspect_campaign_status(work_root: Path | str) -> dict[str, Any]:
         "stage_gates": dict(s_gates.get("stage_gate_results") or r_stat.get("stage_gate_results") or {}),
         "u0000_smoke": u0,
         "confirm_lock": lock_report,
+        "training_complete": r_stat.get("training_complete", c_stat.get("training_complete")),
+        "scientifically_complete": r_stat.get("scientifically_complete", c_stat.get("scientifically_complete")),
+        "confirmation_executed": r_stat.get("confirmation_executed", c_stat.get("confirmation_executed")),
+        "obligation_report": docs.get("SCIENTIFIC_OBLIGATIONS.json") or r_stat.get("obligation_report"),
+        "timing_breakdown": docs.get("TIMING_BREAKDOWN.json") or r_stat.get("timing_breakdown"),
+        "gauntlet_qualification": docs.get("GAUNTLET_QUALIFICATION.json") or r_stat.get("gauntlet_qualification"),
+        "confirmation_receipt": docs.get("CONFIRMATION_REPORT.json") or r_stat.get("confirmation_receipt"),
         "archives": archives,
         "dispatch_audit": docs.get("DISPATCH_AUDIT.json"),
         "artifacts_present": artifacts_present,
@@ -279,7 +317,7 @@ def scaffold_experiment_module(
     overwrite: bool = False,
     include_verify_module: bool = False,
 ) -> dict[str, Any]:
-    """Generate a runnable, Level-6 compliant ExperimentModule package + pytest smoke test."""
+    """Generate a runnable, Level-8 compliant ExperimentModule package + pytest smoke test."""
 
     if not isinstance(name, str) or not _VALID_NAME_RE.fullmatch(name):
         raise ValueError(
@@ -303,7 +341,7 @@ def scaffold_experiment_module(
 
     win_long_path(pkg_dir).mkdir(parents=True, exist_ok=True)
     win_long_path(init_file).write_text(
-        f'"""Planthir Level-6 plugin package for `{name}`."""\n\n'
+        f'"""Planthir Level-8 plugin package for `{name}`."""\n\n'
         "from .module import BACKEND_ID, build_module, confirm_lock, register_planthir_backends\n\n"
         '__all__ = ["BACKEND_ID", "build_module", "confirm_lock", "register_planthir_backends"]\n',
         encoding="utf-8",
@@ -345,7 +383,7 @@ def scaffold_experiment_module(
     net_cls = "".join(part.capitalize() for part in name.split("_")) + "Net"
     mod_src = "\n".join(
         [
-            f'"""Planthir Level-6 ExperimentModule for `{name}`."""',
+            f'"""Planthir Level-8 ExperimentModule for `{name}`."""',
             "",
             "from __future__ import annotations",
             "",
@@ -453,7 +491,7 @@ def scaffold_experiment_module(
 
     test_src = "\n".join(
         [
-            f'"""Smoke test for scaffolded Level-6 module `{name}`."""',
+            f'"""Smoke test for scaffolded Level-8 module `{name}`."""',
             "",
             "from __future__ import annotations",
             "",
@@ -463,7 +501,7 @@ def scaffold_experiment_module(
             f"from {name}.module import BACKEND_ID, confirm_lock, register_planthir_backends",
             "",
             "",
-            f"def test_{name}_level6_scaffold(tmp_path: Path) -> None:",
+            f"def test_{name}_level8_scaffold(tmp_path: Path) -> None:",
             "    mod = register_planthir_backends()",
             "    assert mod.backend_id == BACKEND_ID",
             "    doc = planthir_doctor()",
@@ -492,7 +530,7 @@ def scaffold_experiment_module(
 
 
 class Palantiri:
-    """Unified Level-6 Front Door exposing experiment authoring, custody, status & verification."""
+    """Unified Level-8 Front Door exposing experiment authoring, GAUNTLET integration, obligations & custody."""
 
     level = PLANTHIR_LEVEL
     level_name = PLANTHIR_LEVEL_NAME
@@ -701,6 +739,54 @@ class Palantiri:
     @staticmethod
     def multiturn_evaluator(kernel: Any, **kwargs: Any) -> MultiTurnBellmanKernelEvaluator:
         return MultiTurnBellmanKernelEvaluator(kernel, **kwargs)
+
+    @staticmethod
+    def gauntlet_bridge() -> type[GauntletBridge]:
+        return GauntletBridge
+
+    @staticmethod
+    def obligations(ledger_path: Path | str, *, program: str = "AN-RA", source_commit: str | None = None) -> ScientificObligationLedger:
+        return ScientificObligationLedger(ledger_path, program=program, source_commit=source_commit)
+
+    @staticmethod
+    def scientific_shield() -> dict[str, Any]:
+        return run_level8_scientific_shield_suite()
+
+    @staticmethod
+    def audit_matched_exposure(arm_receipts: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
+        return audit_matched_exposure(arm_receipts, **kwargs)
+
+    @staticmethod
+    def plan_notebooks(**kwargs: Any) -> dict[str, Any]:
+        return plan_notebook_sessions(**kwargs)
+
+    @staticmethod
+    def batched_generate(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        return batched_greedy_generate(*args, **kwargs)
+
+    @staticmethod
+    def batched_candidate_score(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        return batched_candidate_score(*args, **kwargs)
+
+    @staticmethod
+    def sharded_eval(items: Sequence[Any], **kwargs: Any) -> dict[str, Any]:
+        return ShardedEvaluationRunner.run(items, **kwargs)
+
+    @staticmethod
+    def inspect_checkpoint_type(checkpoint_path: Path | str) -> dict[str, Any]:
+        return inspect_checkpoint_type(checkpoint_path)
+
+    @staticmethod
+    def assert_exact_resume_capable(checkpoint_path: Path | str) -> dict[str, Any]:
+        return assert_exact_resume_capable(checkpoint_path)
+
+    @staticmethod
+    def runtime_optimizer_receipt(model: Any, optimizer: Any, **kwargs: Any) -> dict[str, Any]:
+        return build_runtime_optimizer_receipt(model, optimizer, **kwargs)
+
+    @staticmethod
+    def inspect_pt_file(path: Path | str) -> dict[str, Any]:
+        return CheckpointCatalog.inspect_pt_file(path)
 
 
 __all__ = [

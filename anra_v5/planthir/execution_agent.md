@@ -1,9 +1,10 @@
 # Execution Agent Manual (`execution_agent.md`)
 
 > **Role:** Fast / High-Precision Experiment Builder & Execution Agent
-> **Platform Baseline:** **Planthir / Palantiri Level 7 (`PLANTHIR_LEVEL = 7`, schema `anra-planthir-level7-v1`)**
+> **Platform Baseline:** **Planthir / Palantiri Level 8 (`PLANTHIR_LEVEL = 8`, schema `anra-planthir-level8-v1`)**
+> **Canonical Workflow:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification -> Palantiri execution -> GAUNTLET measurement -> Diagnostic feedback -> Controlled correction -> Independent confirmation`
 > **Companion Manual:** [`orchestrator_agent.md`](orchestrator_agent.md) (for the Expensive Research Architect / Planner Agent)
-> **Infrastructure Reference:** [`agent.md`](agent.md) (`anra_v5.planthir` / `anra_v5.palantiri` / `anra_v5.planter`)
+> **Infrastructure & Judge References:** [`agent.md`](agent.md) (`anra_v5.planthir` / `anra_v5.palantiri` / `anra_v5.planter`) and [`gauntlet/AGENT.md`](gauntlet/AGENT.md) (`gauntlet/`)
 > **Mirrors:** Kept identically at root `execution_agent.md`, `anra_v5/planthir/execution_agent.md`, and `research/planthir/execution_agent.md`. Always follow root [`AGENTS.md`](AGENTS.md).
 
 ---
@@ -40,14 +41,16 @@ Your job is to convert that research specification into **10/10 genuine, verifie
 ### Step 1 — Preflight (`<30s`, Zero Wasted Turns)
 1. Confirm branch and clean tree (`git branch --show-current`, `git status -sb`).
 2. Read the Orchestrator specification completely. Do **not** waste turns reading unrelated historical campaigns.
-3. Run Level-7 platform self-checks:
+3. Run Level-8 platform & judge self-checks:
    ```bash
    python -m anra_v5.palantiri level
    python -m anra_v5.palantiri doctor
    python -m anra_v5.palantiri calibrate
    python -m anra_v5.palantiri shield
+   python -m anra_v5.palantiri scientific-shield
+   python -m anra_v5.palantiri gauntlet-discover
    ```
-   Confirm `PLANTHIR_LEVEL = 7`, `GREEN_SIGNAL`, `6/6` faults detected (plus `SHORTCUTS_REJECTED_AND_ORACLE_QUALIFIED`), and `5/5` `LEVEL7_SHIELD_PASS`.
+   Confirm `PLANTHIR_LEVEL = 8`, `GREEN_SIGNAL`, `6/6` faults detected (plus `SHORTCUTS_REJECTED_AND_ORACLE_QUALIFIED`), `5/5` `LEVEL7_SHIELD_PASS`, `10/10` `LEVEL8_SHIELD_PASS`, and `>= 57` GAUNTLET testers discovered. *(Never modify `gauntlet/` scoring rules to make an experiment pass.)*
 
 ### Step 2 — Choose Your Integration Path
 - **Path A — Declarative `spec.json` (`<50` lines):** Use when varying hyperparameters/arms on already-registered backends (`v8`, `x1_rd2`, `x1_s20`):
@@ -127,20 +130,30 @@ ExperimentModule(
 ).register()
 # CLI flag: python -m anra_v5.palantiri --backend-module experiments.<name>.module <subcmd> ...
 
-# 2. Trainers (native FP16/AMP GradScaler via precision="amp"|"fp16"), Recipes & X1 Spec Helper
-GenericTrainRecipe(seed=7, total_updates=4, batch_size=8, micro_batch_size=4, lr=0.001, clip=1.0, objective="ce", sampling="uniform", schedule="cosine", precision="fp32", eq_weight=0.0, cf_weight=0.0, cf_margin=0.5)
-GenericExperimentTrainer(*, backend_id, model, model_spec, recipe, loss_fn, items, data_provenance, order_seed, source_commit, root, lineage, device="cpu", cpu_canary=True, resume=False, max_cpu_params=100000, max_cpu_samples=32, max_cpu_updates=8, post_step_hook=None, optimizer_factory=None, pre_optimizer_step_hook=None, post_optimizer_step_hook=None, capture_full_rng_state=False, scaler_state_fn=None, restore_scaler_state_fn=None, sampler_cursor_fn=None, restore_sampler_cursor_fn=None, extra_rng_state_fn=None, restore_extra_rng_state_fn=None)
+# 2. Trainers (native FP16/AMP GradScaler via precision="amp"|"fp16"), Explicit Optimizers, Receipts & X1 Spec Helper
+GenericTrainRecipe(seed=7, total_updates=4, batch_size=8, micro_batch_size=4, lr=0.001, clip=1.0, objective="ce", sampling="uniform", schedule="cosine", precision="fp32", eq_weight=0.0, cf_weight=0.0, cf_margin=0.5, optimizer_name="adamw", optimizer_kwargs={}, matched_effective_batch_size=None, max_overflow_skip_rate=None)
+GenericExperimentTrainer(*, backend_id, model, model_spec, recipe, loss_fn, items, data_provenance, order_seed, source_commit, root, lineage, device="cpu", cpu_canary=True, resume=False, max_cpu_params=100000, max_cpu_samples=32, max_cpu_updates=8, post_step_hook=None, optimizer_factory=None, pre_optimizer_step_hook=None, post_optimizer_step_hook=None, capture_full_rng_state=False, scaler_state_fn=None, restore_scaler_state_fn=None, sampler_cursor_fn=None, restore_sampler_cursor_fn=None, extra_rng_state_fn=None, restore_extra_rng_state_fn=None, target_token_counter_fn=None, mechanism_state_fn=None, restore_mechanism_state_fn=None)
+trainer.actual_runtime_receipt()  # returns true optimizer_class/hparams, attempted vs successful updates, cumulative_target_tokens
+trainer.initialize_from_checkpoint(checkpoint_path, *, mode="parent_init"|"adaptation"|"architecture_migration", migration_fn=None, strict=True)
 trainer.train_loop(*, total_updates=None, checkpoint_every=0, save_final=True, post_step_hook=None, pre_optimizer_step_hook=None, post_optimizer_step_hook=None, post_train_hook=None, prune_old=True)
-BytePromptTrainer(samples, *, spec, recipe=None, source_commit, root, lineage, data_provenance, order_seed=None, device="cpu", cpu_canary=True, resume=False, post_step_hook=None, optimizer_factory=None, pre_optimizer_step_hook=None, post_optimizer_step_hook=None, capture_full_rng_state=False, scaler_state_fn=None, restore_scaler_state_fn=None, sampler_cursor_fn=None, restore_sampler_cursor_fn=None, extra_rng_state_fn=None, restore_extra_rng_state_fn=None)
+BytePromptTrainer(samples, *, spec, recipe=None, source_commit, root, lineage, data_provenance, order_seed=None, device="cpu", cpu_canary=True, resume=False, post_step_hook=None, optimizer_factory=None, pre_optimizer_step_hook=None, post_optimizer_step_hook=None, capture_full_rng_state=False, scaler_state_fn=None, restore_scaler_state_fn=None, sampler_cursor_fn=None, restore_sampler_cursor_fn=None, extra_rng_state_fn=None, restore_extra_rng_state_fn=None, target_token_counter_fn=None, mechanism_state_fn=None, restore_mechanism_state_fn=None)
+build_runtime_optimizer_receipt(model, optimizer, *, declared_name=None)
 build_x1_spec(architecture, *, cpu_canary=False, base_spec=None, width=None, layers=None, query_heads=None, kv_heads=None, ffn_width=None, context_length=None, pointer_dim=None, slot_dim=None, num_slots=None, slot_edge_hidden=None, agg_iterations=None, msg_iterations=None, recurrent_dim=None, max_sequence_length=None)
 
-# 3. Campaign Orchestration, Rollout & Verification (persists partial receipts on BaseException!)
+# 3. Campaign Orchestration, Dynamic GPU Scheduling, Batched Generation/Sharding & Verification
 orch = CampaignOrchestrator(*, campaign_id, source_commit, work_dir, max_minutes=330.0, reserve_minutes=45.0, min_disk_bytes=2*2**30, in_process_runner=None)
-orch.run_registered_plan(jobs, *, command_builder=None, job_runner=None, devices=("cuda:0", "cuda:1"), resume_input=None, measured_seconds_per_update=None, measured_seconds_per_update_by_group=None, profile_fn=None, per_job_disk_bytes=128*2**20, outer_remaining_minutes=None, inventory_only=False, fail_on_resume_rejection=True, stage_gates=None, parent_checker=None, job_resolver=None, live_wall_clock_preemption=True, clock_fn=None, u0000_smoke_fn=None, u0000_fp16_autocast_fn=None, require_u0000_fp16_autocast=False, byte_decode_fn=None, stage5_preflight_fn=None, split_disjointness_fn=None, production_preflight_fn=None, export_prefix=None, export_dir=None, write_full_zip=True, run_rescore=False, rescore_fn=None)
-orch.admit_slice(jobs, *, measured_seconds_per_update, per_job_disk_bytes, parallel_workers=2, outer_remaining_minutes=None, startup_overhead_seconds=0.0, export_reserve_bytes=0, per_job_seconds_per_update=None)
+orch.run_registered_plan(jobs, *, command_builder=None, job_runner=None, devices=("cuda:0", "cuda:1"), resume_input=None, measured_seconds_per_update=None, measured_seconds_per_update_by_group=None, profile_fn=None, per_job_disk_bytes=128*2**20, outer_remaining_minutes=None, inventory_only=False, fail_on_resume_rejection=True, stage_gates=None, parent_checker=None, job_resolver=None, live_wall_clock_preemption=True, clock_fn=None, u0000_smoke_fn=None, u0000_fp16_autocast_fn=None, require_u0000_fp16_autocast=False, byte_decode_fn=None, stage5_preflight_fn=None, split_disjointness_fn=None, production_preflight_fn=None, export_prefix=None, export_dir=None, write_full_zip=True, run_rescore=False, rescore_fn=None, confirm_lock_path=None, confirm_required_job_ids=(), prune_completed_checkpoints=False, strip_leaf_optimizers=False, allow_backfill=False, scheduling_mode="wave"|"dynamic", preserve_cross_campaign_resume=False, obligation_ledger=None, gauntlet_qualify_fn=None, confirmation_fn=None, require_confirmation_evidence=False)
+DynamicLaneScheduler(coordinator_root=..., max_parallel=2, in_process_runner=...).run_dynamic(devices=..., next_job_fn=..., on_complete_fn=...)
+orch.admit_slice(jobs, *, measured_seconds_per_update, per_job_disk_bytes, parallel_workers=2, outer_remaining_minutes=None, startup_overhead_seconds=0.0, export_reserve_bytes=0, per_job_seconds_per_update=None, allow_backfill=False, per_job_eval_seconds=None, per_job_disk_bytes_by_group=None)
 orch.reconcile_verified_resume(imported_receipts, registry_rows, *, required_archive_members=(), fail_on_rejection=False)
 orch.run_waves(jobs, *, command_builder, devices=("cuda:0", "cuda:1"), resume=False)
-batched_rollout(policy, kernel, worlds, *, batch_size=64, max_actions=4, verify_serial_parity_n=0, parity_atol=1e-4)
+batched_rollout(policy, kernel, worlds, *, batch_size=64, max_actions=4, verify_serial_parity_n=0, parity_atol=1e-4, forbid_singleton_fallback=False, length_aware=False)
+batched_greedy_generate(step_logits_fn, prompt_token_ids, *, max_new_tokens=..., eos_token_id=..., batch_size=32, length_aware=True, verify_parity_n=0, parity_atol=1e-4)
+batched_candidate_score(batch_score_fn, prompts, candidates_per_prompt, *, batch_size=32, length_aware=True)
+ShardedEvaluationRunner.run(items, *, evaluate_batch_fn, out_dir, subject_digest, panel_digest, shard_size=32, batch_size=16, resume=True, cache=EvaluationCache(...), forbid_singleton_fallback=True)
+CampaignTimingLedger(campaign_id=...)  # tracks init/training/evaluation/checkpoint/archive/idle -> TIMING_BREAKDOWN.json
+plan_notebook_sessions(jobs=..., seconds_per_update_by_group=..., eval_seconds_by_group=..., disk_bytes_by_group=...)
+measure_process_memory_bytes()  # returns 3-tuple: (current_rss_bytes, peak_rss_bytes, source_label)
 solve_bellman_dp(states, actions, transition_fn, reward_fn, *, terminal_fn=None, horizon=4, gamma=1.0, initial_state=None)
 MultiTurnBellmanKernelEvaluator(kernel, *, max_turns=6, bellman_value_fn=None, reward_fn=None, group_key_fn=None, render_key_fn=None, world_key_fn=None, enforce_observation_invariants=True, regret_tolerance=1e-8)
 verify_full_mode_dispatch(dispatch_fn, *, expected_job_ids, expected_seeds=(7, 19, 41), required_devices=("cuda:0", "cuda:1"), min_dataset_counts=None, tight_session_minutes=None, full_session_minutes=300.0, require_multi_session_resume=True, split_disjointness_fn=None, production_preflight_fn=None)
@@ -153,7 +166,10 @@ win_long_path(path)
 safe_extract_planthir_archive(zip_path, dest_dir)
 export_session_archives(source_root, output_dir, *, prefix, analysis_files=None, full_files=None, summary_files=None, evidence_files=None, status="COMPLETE", source_commit=None, summary_max_bytes=5*2**20, strict_summary_cap=False, write_full_zip=True)
 verify_session_archive(archive_path, *, max_bytes=None, expected_source_commit=None, require_sidecar_sha256=True, require_v6_manifest=True, required_members=())
-build_pinned_kaggle_notebook(*, source_commit, title, launch_command, owner_authorized=True, repo_url=None, campaign_mode="FULL", session_minutes=300, resume_input=None, inventory_command=None, discover_kaggle_inputs=(), mirror_outputs_to_working=False, preflight_canary_backend=None, preflight_commands=(), require_dual_gpu=False, preflight_cuda_canary=False, emit_file_links=False, backend_modules=())
+build_pinned_kaggle_notebook(*, source_commit, title, launch_command, owner_authorized=True, repo_url=None, campaign_mode="FULL", session_minutes=300, resume_input=None, inventory_command=None, discover_kaggle_inputs=(), mirror_outputs_to_working=False, preflight_canary_backend=None, preflight_commands=(), require_dual_gpu=False, preflight_cuda_canary=False, emit_file_links=False, backend_modules=(), output_root=None)
+inspect_checkpoint_type(checkpoint_path) / assert_exact_resume_capable(checkpoint_path) / write_typed_checkpoint_manifest(checkpoint_dir, checkpoint_type=...)
+CheckpointCatalog.inspect_pt_file(path)  # inspect standalone .pt files for SHA-256, tensors & exact_resume capability
+audit_matched_exposure(arm_receipts, *, require_equal_updates=True, require_equal_successful_updates=True, require_equal_effective_batch=True, max_overflow_skip_rate=0.05)
 verify_shared_backbone_and_head_overhead(control_model, treatment_model, *, backbone_prefix="core.", max_head_overhead_ratio=0.05, max_control_parity_ratio=None)
 
 # 5. Paired Stats & Reporting
@@ -167,13 +183,18 @@ summarize_diagnostic_coverage(worlds, *, target_families, seed_ids=(7, 19, 41))
 build_analyst_first_page_report(*, title, campaign_id, source_commit, decision_summary, control_arm, treatment_arm, paired_seed_bundle, ...)
 render_campaign_dashboard(status_payload)
 
-# 6. Level-7 Front Door, Runtime Shield, Lossy Byte Decode, JSON Sanitizer & Custody
-from anra_v5.palantiri import Palantiri, ConfirmLock, CampaignLedgerVerifier, verify_campaign_ledger, validate_fp16_autocast_forward_backward, validate_model_and_gradients
+# 6. Level-8 Native GAUNTLET Judge, Obligation Ledgers, Runtime Shield & Custody
+from anra_v5.palantiri import Palantiri, GauntletBridge, PreregisteredCorrectiveRule, ScientificObligationLedger, ScientificObligation, ObligationStatus, ObligationKind
+from anra_v5.palantiri import ConfirmLock, CampaignLedgerVerifier, verify_campaign_ledger, validate_fp16_autocast_forward_backward, validate_model_and_gradients
+from anra_v5.palantiri import inspect_checkpoint_type, assert_exact_resume_capable, write_typed_checkpoint_manifest, audit_matched_exposure, plan_notebook_sessions
 from anra_v5.palantiri import collect_minimal_checkpoint_files, prune_completed_job_artifacts, mirror_to_working_dir, verify_pinned_notebook_bytes, build_x1_spec
 from anra_v5.palantiri import TypedByteSequenceKernel, decode_generated_bytes, infer_public_byte_bound, score_typed_output, canonical_structural_hash, verify_split_disjointness
-from anra_v5.palantiri import sanitize_for_json, dump_json_safe, write_json_safe, validate_byte_decoder_resilience, validate_end_to_end_lifecycle, validate_paired_arm_records_preflight, run_level7_runtime_shield_suite
+from anra_v5.palantiri import sanitize_for_json, dump_json_safe, write_json_safe, validate_byte_decoder_resilience, validate_end_to_end_lifecycle, validate_paired_arm_records_preflight, run_level7_runtime_shield_suite, run_level8_scientific_shield_suite
 from anra_v5.palantiri import estimate_production_preflight, audit_generator_scaling, measure_tensor_container_bytes, verify_and_load_weights, decode_bytes_safe, solve_bellman_dp, MultiTurnBellmanKernelEvaluator
+Palantiri.gauntlet_bridge() / Palantiri.obligations(path, program=...) / Palantiri.scientific_shield() / Palantiri.audit_matched_exposure(...) / Palantiri.plan_notebooks(...)
+Palantiri.inspect_checkpoint_type(p) / Palantiri.assert_exact_resume_capable(p) / Palantiri.runtime_optimizer_receipt(m, opt) / Palantiri.inspect_pt_file(p)
 Palantiri.status(work_root) / Palantiri.dashboard(work_root) / Palantiri.scaffold(name, out_dir, include_verify_module=True)
+Palantiri.rescore(archive_zip, out_dir) / Palantiri.verify_ledger(...) / Palantiri.prune_job_artifacts(root, ...) / Palantiri.mirror_to_working(srcs, wd) / Palantiri.structural_hash(rec)
 Palantiri.preflight(**kwargs) / Palantiri.measure_tensor_bytes(obj) / Palantiri.audit_generator_scaling(gen_fn, target_size=40000) / Palantiri.verify_and_load_weights(ckpt_path) / Palantiri.decode_bytes_safe(ids) / Palantiri.solve_bellman_dp(...) / Palantiri.multiturn_evaluator(kernel, ...)
 Palantiri.runtime_shield() / Palantiri.validate_paired_arm_records(records, ...) / Palantiri.decode_lossy(ids) / Palantiri.decode_generated_bytes(ids) / Palantiri.validate_byte_decoder() / Palantiri.validate_lifecycle(policy, kernel, worlds) / Palantiri.sanitize_json(obj)
 Palantiri.score_typed_output(prompt, raw_output, ...) / Palantiri.verify_splits(splits) / Palantiri.verify_production_splits(builder, production_quota=...) / Palantiri.build_x1_spec(arch, cpu_canary=True/False) / Palantiri.validate_fp16_autocast(model, loss_fn) / Palantiri.amp_context(dev, use_amp=None) / Palantiri.audit_fp16_source(obj)

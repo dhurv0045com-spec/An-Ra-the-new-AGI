@@ -118,7 +118,18 @@ Building on the historical Level-5 cartridge above (`PLANTHIR_LEVEL = 7`, schema
   2. *FP16 Autocast Mask Guard:* `validate_fp16_autocast_forward_backward` catches `-1e9` `c10::Half` overflows in padded masked attention across CPU/CUDA autocast before Wave 0.
   3. *Strict Telemetry JSON Sanitization:* `sanitize_for_json` / `dump_json_safe` (`execution.py`) convert PyTorch `Tensor`, NumPy arrays/scalars, `Path`, `bytes`, `set`, and non-finite `NaN`/`Inf` floats to strict JSON cleanly.
   4. *Crash-Safe Archive Ordering & Partial Wave Custody:* `export_session_archives` commits `ANALYSIS`, `EVIDENCE`, and `FULL` archives **before** writing capped `SUMMARY.zip` (auto-compacting oversized `SUMMARY` when `strict_summary_cap=False`), `run_registered_plan` persists partial `JOB_RECEIPTS.json` / `COMPLETED_JOBS.json` / `PENDING_QUEUE.json` / `REGISTERED_PLAN_STATUS.json` on `BaseException`, and `build_pinned_kaggle_notebook` wraps launch + `/kaggle/working` mirroring in `try/except BaseException (CRASH_RECEIPT.json)/finally:`.
-  5. *Adversarial Verification CLI:* `python -m anra_v5.palantiri shield` (`run_level7_runtime_shield_suite()`, also wired as Check 7 in `doctor` and attached to `calibrate`) verifies all four runtime failure classes in one command.
+  5. *Adversarial Verification CLI:* `python -m anra_v5.palantiri shield` (`run_level7_runtime_shield_suite()`, also wired as Check 7 in `doctor` and attached to `calibrate`) verifies all five runtime failure classes (`0xB5` decode, FP16 `-1e9`, JSON sanitizer, archive ordering, and multi-stage paired-arm preflight) in one command.
+
+---
+
+## 7d. Level-8 Native GAUNTLET Integration, Obligation Ledgers & Scientific Custody (`PLANTHIR_LEVEL = 8`)
+
+Building on Level 7 (`schema = "anra-planthir-level8-v1"`), Level 8 converts the recurring empirical failures observed across X7, X7B, and X8 into permanent platform safeguards:
+
+- **Native GAUNTLET Bridge (`gauntlet_bridge.py`):** Permanent read-only integration (`GauntletBridge`) preserving evaluator independence while enabling tester discovery (`discover_testers`), pre-training qualification (`qualify_before_training`), frozen/intermediate checkpoint evaluation (`evaluate_checkpoint`), exposure-checked comparison (`compare_subjects`), preregistered corrective routing (`route_corrective_action`, `build_job_resolver`), cold-rescored independent confirmation (`execute_independent_confirmation`), and unified reporting (`build_scientific_report`).
+- **Persistent Scientific Obligation Ledger (`obligations.py`):** Cross-campaign `ScientificObligationLedger` with fail-closed `carry_forward_from()` crosswalks explicitly separating `training_complete` from `scientifically_complete`.
+- **Typed Checkpoints & Execution-Bound Confirmation (`archives.py`, `custody.py`):** Distinguishes `inference_only`, `exact_resume`, `parent_init`, `adaptation`, and `architecture_migration`, rejects weights-only exact resume via `assert_exact_resume_capable()`, adds `CheckpointCatalog.inspect_pt_file()`, adds `ConfirmLock.log_access()` + `require_confirmation_evidence=True` + `record_confirmation_execution()`, and preserves cross-campaign leaf optimizers when requested.
+- **Computational Efficiency & Honest Exposure (`scoring.py`, `scheduler.py`, `resources.py`, `design.py`, `runtime.py`):** Adds `LengthAwareBatcher`, `batched_greedy_generate`, `batched_candidate_score`, `EvaluationCache`, `ShardedEvaluationRunner`, `DynamicLaneScheduler` (`FIRST_COMPLETED` free-lane refill), `CampaignTimingLedger` (6 phases), `plan_notebook_sessions`, `audit_matched_exposure`, honest `build_runtime_optimizer_receipt()` + explicit trainer `optimizer_name`/`optimizer_kwargs`, attempted vs successful update accounting, exact target-token counting, and `run_level8_scientific_shield_suite()` (`10/10` shields, CLI `scientific-shield`).
 
 ---
 

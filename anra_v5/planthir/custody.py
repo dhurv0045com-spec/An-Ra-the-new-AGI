@@ -14,7 +14,7 @@ from anra_v5.elendril.codec import canonical
 
 from .archives import verify_session_archive, win_long_path
 from .design import canonical_structural_hash, verify_production_split_disjointness, verify_split_disjointness
-from .execution import _atomic_replace
+from .execution import _atomic_replace, dump_json_safe
 
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 _VALID_RECEIPT_STATUSES = frozenset({"COMPLETE", "COMPLETED", "VERIFIED", "OK", "SUCCEEDED"})
@@ -25,7 +25,7 @@ def _utc_now() -> str:
 
 
 def _lock_body_sha256(doc: Mapping[str, Any]) -> str:
-    body = {k: v for k, v in doc.items() if k not in ("status", "lock_sha256", "unlock_receipt")}
+    body = {k: v for k, v in doc.items() if k not in ("status", "lock_sha256", "unlock_receipt", "confirmation_receipt")}
     return sha256(canonical(body)).hexdigest()
 
 
@@ -42,10 +42,50 @@ def _atomic_write_json(path: Path, payload: Mapping[str, Any]) -> None:
 
 
 class ConfirmLock:
-    """Tamper-evident cross-session CONFIRM custody lock that opens ONLY when all prerequisite jobs verify."""
+    """Tamper-evident cross-session CONFIRM custody lock requiring complete cohort + real execution evidence."""
 
     def __init__(self, lock_path: Path | str) -> None:
         self.lock_path = Path(lock_path)
+
+    @property
+    def access_log_path(self) -> Path:
+        return self.lock_path.parent / f"{self.lock_path.stem}_ACCESS_LOG.jsonl"
+
+    def read_access_log(self) -> list[dict[str, Any]]:
+        lp = win_long_path(self.access_log_path)
+        if not lp.is_file():
+            return []
+        rows: list[dict[str, Any]] = []
+        for line in lp.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s:
+                rows.append(json.loads(s))
+        return rows
+
+    def log_access(
+        self,
+        *,
+        accessor_id: str,
+        cohort_id: str,
+        status: str,
+        allowed: bool,
+        details: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Append an immutable audit event for sealed confirmation panel access attempts."""
+
+        event: dict[str, Any] = {
+            "timestamp_utc": _utc_now(),
+            "accessor_id": str(accessor_id),
+            "cohort_id": str(cohort_id),
+            "status": str(status),
+            "allowed": bool(allowed),
+            "details": dict(details) if details is not None else {},
+        }
+        lp = win_long_path(self.access_log_path)
+        lp.parent.mkdir(parents=True, exist_ok=True)
+        with lp.open("a", encoding="utf-8") as fh:
+            fh.write(dump_json_safe(event, indent=None))
+        return event
 
     def seal(
         self,
@@ -124,6 +164,14 @@ class ConfirmLock:
             if not isinstance(u_rec, Mapping) or u_rec.get("original_lock_sha256") != stored_sha:
                 defects.append("CONFIRM_LOCK_INVALID_UNLOCK_RECEIPT")
         unlocked = (status == "UNLOCKED") and (not defects) and (not pending_confirm)
+        conf_rec = doc.get("confirmation_receipt")
+        conf_executed = bool(
+            isinstance(conf_rec, Mapping)
+            and bool(conf_rec.get("cold_rescore_verified"))
+            and _valid_declared_sha(conf_rec.get("confirmation_evidence_sha256"))
+            and isinstance(conf_rec.get("evaluated_checkpoints"), Mapping)
+            and bool(conf_rec.get("evaluated_checkpoints"))
+        )
         if defects:
             custody_status = "DEFECTS_DETECTED"
         elif unlocked:
@@ -140,6 +188,9 @@ class ConfirmLock:
             "status": status,
             "custody_status": custody_status,
             "unlocked": unlocked,
+            "confirmation_executed": conf_executed,
+            "confirmation_receipt": dict(conf_rec) if isinstance(conf_rec, Mapping) else None,
+            "access_count": len(self.read_access_log()),
             "lock_sha256": stored_sha,
             "required_job_ids": req_ids,
             "completed_required_jobs": completed_req,
@@ -153,13 +204,41 @@ class ConfirmLock:
         completed_job_ids: Sequence[str],
         *,
         reason: str = "ALL_PREREQUISITES_VERIFIED",
+        require_confirmation_evidence: bool = False,
+        confirmation_evidence_sha256: str | None = None,
+        evaluated_checkpoints: Mapping[str, str] | None = None,
+        cold_rescore_verified: bool = False,
     ) -> dict[str, Any]:
         rep = self.inspect(completed_job_ids)
         if not rep["exists"] or rep["defects"] or rep["pending_confirm_jobs"]:
             return {**rep, "unlocked": False}
 
+        if require_confirmation_evidence:
+            ev_map = {str(k): str(v) for k, v in (evaluated_checkpoints or {}).items()}
+            missing_evals = [j for j in rep["required_job_ids"] if not _valid_declared_sha(ev_map.get(j))]
+            if (
+                not cold_rescore_verified
+                or not _valid_declared_sha(confirmation_evidence_sha256)
+                or missing_evals
+            ):
+                return {
+                    **rep,
+                    "unlocked": False,
+                    "confirmation_executed": False,
+                    "defects": [*rep["defects"], "CONFIRMATION_EVIDENCE_REQUIRED"],
+                }
+
         lp = win_long_path(self.lock_path)
         doc = json.loads(lp.read_text(encoding="utf-8"))
+        changed = False
+        if require_confirmation_evidence:
+            doc["confirmation_receipt"] = {
+                "recorded_utc": _utc_now(),
+                "confirmation_evidence_sha256": str(confirmation_evidence_sha256),
+                "evaluated_checkpoints": {str(k): str(v) for k, v in (evaluated_checkpoints or {}).items()},
+                "cold_rescore_verified": bool(cold_rescore_verified),
+            }
+            changed = True
         if doc.get("status") != "UNLOCKED" or doc.get("unlock_receipt") is None:
             doc["status"] = "UNLOCKED"
             doc["unlock_receipt"] = {
@@ -168,7 +247,54 @@ class ConfirmLock:
                 "reason": str(reason),
                 "original_lock_sha256": doc.get("lock_sha256"),
             }
+            changed = True
+        if changed:
             _atomic_write_json(self.lock_path, doc)
+        return self.inspect(completed_job_ids)
+
+    def record_confirmation_execution(
+        self,
+        *,
+        completed_job_ids: Sequence[str],
+        confirmation_evidence_sha256: str,
+        evaluated_checkpoints: Mapping[str, str],
+        cold_rescore_verified: bool,
+        panel_id: str = "sealed_confirm_v1",
+        report_sha256: str | None = None,
+        accessor_id: str = "gauntlet_confirmation",
+        cohort_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Bind cryptographically verified held-out confirmation execution onto ConfirmLock."""
+
+        res = self.unlock_if_ready(
+            completed_job_ids,
+            reason="INDEPENDENT_CONFIRMATION_EXECUTED",
+            require_confirmation_evidence=True,
+            confirmation_evidence_sha256=confirmation_evidence_sha256,
+            evaluated_checkpoints=evaluated_checkpoints,
+            cold_rescore_verified=cold_rescore_verified,
+        )
+        if res.get("unlocked"):
+            lp = win_long_path(self.lock_path)
+            doc = json.loads(lp.read_text(encoding="utf-8"))
+            conf = dict(doc.get("confirmation_receipt") or {})
+            conf["panel_id"] = str(panel_id)
+            if report_sha256 is not None:
+                conf["report_sha256"] = str(report_sha256)
+            doc["confirmation_receipt"] = conf
+            _atomic_write_json(self.lock_path, doc)
+            res = self.inspect(completed_job_ids)
+        self.log_access(
+            accessor_id=accessor_id,
+            cohort_id=str(cohort_id or self.lock_path.parent.name),
+            status="GRANTED" if res.get("confirmation_executed") else "REJECTED",
+            allowed=bool(res.get("confirmation_executed")),
+            details={
+                "panel_id": str(panel_id),
+                "confirmation_evidence_sha256": confirmation_evidence_sha256,
+                "cold_rescore_verified": bool(cold_rescore_verified),
+            },
+        )
         return self.inspect(completed_job_ids)
 
 

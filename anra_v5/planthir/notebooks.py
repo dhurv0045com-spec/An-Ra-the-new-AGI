@@ -1,4 +1,4 @@
-"""Level-6 pinned Kaggle 2xT4 notebook generator (preflight-before-launch & zero-copy mirror) & verifier."""
+"""Level-8 pinned Kaggle 2xT4 notebook generator (preflight-before-launch & zero-copy mirror) & verifier."""
 
 from __future__ import annotations
 
@@ -19,11 +19,16 @@ def _launch_and_mirror_lines(
     mirror_outputs_to_working: bool,
     export_globs: list[str],
     use_globals_fallback: bool,
+    output_root: str | None = None,
 ) -> list[str]:
     pad = indent
     if use_globals_fallback:
         lines = [
             f"{pad}env_map = dict(globals().get('run_env') or os.environ)\n",
+            f"{pad}env_map.setdefault('PYTHONHASHSEED', '0')\n",
+            f"{pad}env_map.setdefault('OMP_NUM_THREADS', '1')\n",
+            f"{pad}env_map.setdefault('MKL_NUM_THREADS', '1')\n",
+            f"{pad}env_map.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')\n",
             f"{pad}if os.environ.get('PLANTHIR_BACKEND_MODULES'):\n",
             f"{pad}    env_map['PLANTHIR_BACKEND_MODULES'] = os.environ['PLANTHIR_BACKEND_MODULES']\n",
             f"{pad}env_map['PLANTHIR_CAMPAIGN_MODE'] = str(globals().get('CAMPAIGN_MODE', 'FULL'))\n",
@@ -34,6 +39,7 @@ def _launch_and_mirror_lines(
             f"{pad}launch_cmd = globals().get('LAUNCH_CMD', {cmd_args!r})\n",
             f"{pad}mirror_work = globals().get('MIRROR_WORKING', {bool(mirror_outputs_to_working)!r})\n",
             f"{pad}exp_globs = globals().get('EXPORT_GLOBS', {export_globs!r})\n",
+            f"{pad}out_root_cfg = globals().get('OUTPUT_ROOT', {output_root!r})\n",
         ]
     else:
         lines = [
@@ -44,6 +50,7 @@ def _launch_and_mirror_lines(
             f"{pad}launch_cmd = LAUNCH_CMD\n",
             f"{pad}mirror_work = MIRROR_WORKING\n",
             f"{pad}exp_globs = EXPORT_GLOBS\n",
+            f"{pad}out_root_cfg = OUTPUT_ROOT\n",
         ]
     lines.extend(
         [
@@ -59,18 +66,22 @@ def _launch_and_mirror_lines(
             f"{pad}    raise\n",
             f"{pad}finally:\n",
             f"{pad}    if mirror_work and Path('/kaggle/working').is_dir():\n",
-            f"{pad}        _mirror_pats = list(dict.fromkeys([*exp_globs, 'CRASH_RECEIPT.json', 'REGISTERED_PLAN_STATUS.json', 'CAMPAIGN_STATUS.json', 'JOB_RECEIPTS.json', 'PENDING_QUEUE.json']))\n",
-            f"{pad}        for pat in _mirror_pats:\n",
-            f"{pad}            for p in sorted(Path('.').glob(pat)):\n",
-            f"{pad}                if p.is_file():\n",
-            f"{pad}                    dst = Path('/kaggle/working') / p.name\n",
-            f"{pad}                    if p.resolve() != dst.resolve():\n",
-            f"{pad}                        if dst.exists():\n",
-            f"{pad}                            dst.unlink()\n",
-            f"{pad}                        try:\n",
-            f"{pad}                            os.link(p, dst)\n",
-            f"{pad}                        except OSError:\n",
-            f"{pad}                            shutil.copy2(p, dst)\n",
+            f"{pad}        _search_roots = [Path('.')] + ([Path(out_root_cfg)] if out_root_cfg else [])\n",
+            f"{pad}        _mirror_pats = list(dict.fromkeys([*exp_globs, 'CRASH_RECEIPT.json', 'REGISTERED_PLAN_STATUS.json', 'CAMPAIGN_STATUS.json', 'JOB_RECEIPTS.json', 'PENDING_QUEUE.json', 'TIMING_BREAKDOWN.json', 'SCIENTIFIC_OBLIGATIONS.json', 'CONFIRMATION_REPORT.json']))\n",
+            f"{pad}        for _sroot in _search_roots:\n",
+            f"{pad}            if not _sroot.exists():\n",
+            f"{pad}                continue\n",
+            f"{pad}            for pat in _mirror_pats:\n",
+            f"{pad}                for p in sorted(_sroot.glob(pat)):\n",
+            f"{pad}                    if p.is_file():\n",
+            f"{pad}                        dst = Path('/kaggle/working') / p.name\n",
+            f"{pad}                        if p.resolve() != dst.resolve():\n",
+            f"{pad}                            if dst.exists():\n",
+            f"{pad}                                dst.unlink()\n",
+            f"{pad}                            try:\n",
+            f"{pad}                                os.link(p, dst)\n",
+            f"{pad}                            except OSError:\n",
+            f"{pad}                                shutil.copy2(p, dst)\n",
         ]
     )
     return lines
@@ -98,6 +109,7 @@ def build_pinned_kaggle_notebook(
     emit_file_links: bool = False,
     backend_modules: Sequence[str] = (),
     preflight_cuda_canary: bool = False,
+    output_root: str | None = None,
 ) -> dict[str, Any]:
     """Generate a deterministic, pinned Kaggle 2xT4 `.ipynb` executing preflight gates BEFORE launch."""
 
@@ -129,12 +141,17 @@ def build_pinned_kaggle_notebook(
         f"RESUME_INPUT = {resume_input!r}\n",
         f"DISCOVER_INPUTS = {input_names!r}\n",
         f"MIRROR_WORKING = {bool(mirror_outputs_to_working)!r}\n",
+        f"OUTPUT_ROOT = {output_root!r}\n",
         f"EXPORT_GLOBS = {export_globs!r}\n",
         f"BACKEND_MODULES = {backend_mods!r}\n",
         f"INVENTORY_CMD = {inv_args!r}\n",
         f"LAUNCH_CMD = {cmd_args!r}\n",
         "from pathlib import Path\n",
         "import os, shutil, subprocess, sys\n",
+        "os.environ.setdefault('PYTHONHASHSEED', '0')\n",
+        "os.environ.setdefault('OMP_NUM_THREADS', '1')\n",
+        "os.environ.setdefault('MKL_NUM_THREADS', '1')\n",
+        "os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')\n",
         "if REPO_URL:\n",
         "    rp = Path(REPO_DIR)\n",
         "    if not (rp / '.git').exists():\n",
@@ -174,6 +191,7 @@ def build_pinned_kaggle_notebook(
                 mirror_outputs_to_working=mirror_outputs_to_working,
                 export_globs=export_globs,
                 use_globals_fallback=False,
+                output_root=output_root,
             )
         )
 
@@ -237,6 +255,7 @@ def build_pinned_kaggle_notebook(
                 mirror_outputs_to_working=mirror_outputs_to_working,
                 export_globs=export_globs,
                 use_globals_fallback=True,
+                output_root=output_root,
             )
         )
         cells.append({"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": gate_lines})

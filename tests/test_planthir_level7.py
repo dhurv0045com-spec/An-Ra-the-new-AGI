@@ -368,7 +368,7 @@ def test_level7_orchestrator_preflight_blocks_and_crash_partial_custody(tmp_path
 
 
 def test_level7_facade_cartridge_doctor_and_shield_cli(tmp_path: Path) -> None:
-    assert Palantiri.level == PLANTHIR_LEVEL == 7
+    assert Palantiri.level == PLANTHIR_LEVEL == 8
     assert "lossy_byte_decoding_shield" in level_info()["capabilities"]
     text_bad, ok_bad = Palantiri.decode_lossy([UTF8.bos_id, 4 + 0xB5, UTF8.eos_id])
     assert "\ufffd" in text_bad and ok_bad is False
@@ -396,7 +396,7 @@ def test_level7_facade_cartridge_doctor_and_shield_cli(tmp_path: Path) -> None:
     assert c_out["gates"]["gate1_instrument_integrity"]["checks"]["byte_decoder_shield"]["passed"] is True
 
     doc = planthir_doctor()
-    assert doc["platform_level"] == 7
+    assert doc["platform_level"] == 8
     assert doc["green_signal"] is True
     assert doc["checks"]["paired_comparison_preflight"]["passed"] is True
     assert doc["checks"]["paired_comparison_preflight"]["multi_stage_collision_detected"] is True
@@ -412,7 +412,7 @@ def test_level7_facade_cartridge_doctor_and_shield_cli(tmp_path: Path) -> None:
     shield_cli = json.loads(_run_cli(["shield"]).stdout)
     assert shield_cli["passed"] is True and shield_cli["passed_shields"] == 5
     lvl_cli = json.loads(_run_cli(["level"]).stdout)
-    assert lvl_cli["level"] == 7 and lvl_cli["schema"] == "anra-planthir-level7-v1"
+    assert lvl_cli["level"] == 8 and lvl_cli["schema"] == "anra-planthir-level8-v1"
 
 
 def test_level7_multi_stage_paired_arm_preflight_scoping_dedup_and_orchestrator(tmp_path: Path) -> None:

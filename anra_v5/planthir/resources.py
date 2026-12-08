@@ -16,7 +16,8 @@ from typing import Any
 
 import torch
 
-from .execution import _atomic_write, _sync_dir
+from .archives import win_long_path
+from .execution import _atomic_write, _sync_dir, write_json_safe
 
 
 class ResourceQuotaExceededError(RuntimeError):
@@ -896,7 +897,176 @@ def estimate_production_preflight(
     return report
 
 
+_TIMING_PHASES = (
+    "initialization_seconds",
+    "training_seconds",
+    "evaluation_seconds",
+    "checkpoint_seconds",
+    "archive_seconds",
+    "idle_seconds",
+)
+
+
+class CampaignTimingLedger:
+    """Explicit 6-phase wall-clock breakdown preventing unattributed X7/X7B residual blind spots."""
+
+    def __init__(self, *, campaign_id: str = "unknown") -> None:
+        self.campaign_id = str(campaign_id)
+        self._t0 = time.perf_counter()
+        self.phases: dict[str, float] = {k: 0.0 for k in _TIMING_PHASES}
+
+    def add(self, phase_name: str, seconds: float) -> None:
+        key = str(phase_name)
+        if not key.endswith("_seconds"):
+            key = f"{key}_seconds"
+        if key not in self.phases:
+            raise ValueError(f"unsupported timing phase {phase_name!r}; expected {_TIMING_PHASES}")
+        self.phases[key] = float(self.phases[key]) + max(0.0, float(seconds))
+
+    @contextmanager
+    def record_phase(self, phase_name: str) -> Iterator[None]:
+        start = time.perf_counter()
+        try:
+            yield
+        finally:
+            self.add(phase_name, time.perf_counter() - start)
+
+    def summary(self, *, total_wall_seconds: float | None = None) -> dict[str, Any]:
+        wall = max(0.0, float(time.perf_counter() - self._t0 if total_wall_seconds is None else total_wall_seconds))
+        measured = sum(self.phases.values())
+        residual = max(0.0, wall - measured)
+        return {
+            "schema": "anra-planthir-timing-breakdown-v1",
+            "campaign_id": self.campaign_id,
+            "total_wall_seconds": round(wall, 6),
+            "total_measured_phase_seconds": round(measured, 6),
+            "unattributed_residual_seconds": round(residual, 6),
+            "residual_fraction": round(residual / wall, 6) if wall > 0 else 0.0,
+            "phases_seconds": {k: round(v, 6) for k, v in self.phases.items()},
+        }
+
+    def write(self, path: Path | str, *, total_wall_seconds: float | None = None) -> Path:
+        return write_json_safe(path, self.summary(total_wall_seconds=total_wall_seconds), indent=2, atomic=True)
+
+
+def plan_notebook_sessions(
+    *,
+    jobs: Sequence[Any],
+    seconds_per_update_by_group: Mapping[str, float] | None = None,
+    default_seconds_per_update: float = 0.5,
+    eval_seconds_by_group: Mapping[str, float] | None = None,
+    default_eval_seconds: float = 0.0,
+    init_seconds_per_job: float = 5.0,
+    checkpoint_seconds_per_job: float = 2.0,
+    archive_overhead_seconds: float = 60.0,
+    parallel_workers: int = 2,
+    session_minutes: float = 660.0,
+    reserve_minutes: float = 45.0,
+    max_disk_bytes: int = 18 * 1024 * 1024 * 1024,
+    disk_bytes_by_group: Mapping[str, int] | None = None,
+    default_disk_bytes: int = 256 * 1024 * 1024,
+) -> dict[str, Any]:
+    """Forecast heterogeneous training/eval/checkpoint/disk requirements and decide 1 vs N Kaggle notebooks."""
+
+    spu_map = {str(k): float(v) for k, v in (seconds_per_update_by_group or {}).items()}
+    eval_map = {str(k): float(v) for k, v in (eval_seconds_by_group or {}).items()}
+    disk_map = {str(k): int(v) for k, v in (disk_bytes_by_group or {}).items()}
+    workers = max(1, int(parallel_workers))
+    usable_min_per_lane = max(1.0, float(session_minutes) - float(reserve_minutes) - float(archive_overhead_seconds) / 60.0)
+    usable_lane_seconds_total = usable_min_per_lane * 60.0 * workers
+
+    sessions: list[dict[str, Any]] = []
+    cur_jobs: list[str] = []
+    cur_lane_seconds = 0.0
+    cur_disk = 0
+    phase_totals = {
+        "initialization_seconds": 0.0,
+        "training_seconds": 0.0,
+        "evaluation_seconds": 0.0,
+        "checkpoint_seconds": 0.0,
+    }
+    total_disk = 0
+    total_lane_seconds = 0.0
+
+    for idx, j in enumerate(jobs):
+        if isinstance(j, Mapping):
+            jid = str(j.get("job_id", f"job_{idx}"))
+            extra = j.get("extra") if isinstance(j.get("extra"), Mapping) else {}
+            grp = str(extra.get("profile_group") or j.get("profile_group") or j.get("architecture", "default"))
+            upd = int(j.get("updates", 0))
+            ev_s = float(j.get("eval_seconds", extra.get("eval_seconds", eval_map.get(grp, default_eval_seconds))))
+            d_bytes = int(j.get("disk_bytes", extra.get("disk_bytes", disk_map.get(grp, default_disk_bytes))))
+        else:
+            jid = str(getattr(j, "job_id", f"job_{idx}"))
+            extra = getattr(j, "extra", {}) if isinstance(getattr(j, "extra", {}), Mapping) else {}
+            grp = str(extra.get("profile_group") or getattr(j, "architecture", "default"))
+            upd = int(getattr(j, "updates", 0))
+            ev_s = float(extra.get("eval_seconds", eval_map.get(grp, default_eval_seconds)))
+            d_bytes = int(extra.get("disk_bytes", disk_map.get(grp, default_disk_bytes)))
+
+        spu = float(spu_map.get(grp, default_seconds_per_update))
+        tr_s = max(0.0, float(upd) * spu)
+        j_init = float(init_seconds_per_job)
+        j_ckpt = float(checkpoint_seconds_per_job)
+        j_total_s = j_init + tr_s + ev_s + j_ckpt
+
+        phase_totals["initialization_seconds"] += j_init
+        phase_totals["training_seconds"] += tr_s
+        phase_totals["evaluation_seconds"] += ev_s
+        phase_totals["checkpoint_seconds"] += j_ckpt
+        total_disk += d_bytes
+        total_lane_seconds += j_total_s
+
+        exceeds_time = cur_jobs and (cur_lane_seconds + j_total_s > usable_lane_seconds_total)
+        exceeds_disk = cur_jobs and (cur_disk + d_bytes > int(max_disk_bytes))
+        if exceeds_time or exceeds_disk:
+            sessions.append(
+                {
+                    "session_index": len(sessions) + 1,
+                    "job_ids": list(cur_jobs),
+                    "job_count": len(cur_jobs),
+                    "projected_wall_minutes": round((cur_lane_seconds / workers) / 60.0, 3),
+                    "projected_disk_bytes": int(cur_disk),
+                }
+            )
+            cur_jobs = []
+            cur_lane_seconds = 0.0
+            cur_disk = 0
+
+        cur_jobs.append(jid)
+        cur_lane_seconds += j_total_s
+        cur_disk += d_bytes
+
+    if cur_jobs:
+        sessions.append(
+            {
+                "session_index": len(sessions) + 1,
+                "job_ids": list(cur_jobs),
+                "job_count": len(cur_jobs),
+                "projected_wall_minutes": round((cur_lane_seconds / workers) / 60.0, 3),
+                "projected_disk_bytes": int(cur_disk),
+            }
+        )
+
+    rec_n = max(1, len(sessions))
+    return {
+        "schema": "anra-planthir-notebook-session-plan-v1",
+        "total_jobs": len(jobs),
+        "parallel_workers": workers,
+        "usable_minutes_per_notebook": round(usable_min_per_lane, 3),
+        "max_disk_bytes": int(max_disk_bytes),
+        "single_notebook_feasible": rec_n <= 1,
+        "recommended_notebooks": rec_n,
+        "total_projected_lane_minutes": round(total_lane_seconds / 60.0, 3),
+        "total_projected_wall_minutes": round((total_lane_seconds / workers) / 60.0, 3),
+        "total_projected_disk_bytes": int(total_disk),
+        "phase_totals_seconds": {k: round(v, 3) for k, v in phase_totals.items()},
+        "sessions": sessions,
+    }
+
+
 __all__ = [
+    "CampaignTimingLedger",
     "ResourceMonitor",
     "ResourceQuota",
     "ResourceQuotaExceededError",
@@ -907,4 +1077,5 @@ __all__ = [
     "measure_free_disk_bytes",
     "measure_process_memory_bytes",
     "measure_tensor_container_bytes",
+    "plan_notebook_sessions",
 ]

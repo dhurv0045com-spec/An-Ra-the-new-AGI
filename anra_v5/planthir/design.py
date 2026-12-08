@@ -1912,6 +1912,131 @@ def holm_bonferroni_adjust(
     }
 
 
+def audit_matched_exposure(
+    arm_receipts: Sequence[Mapping[str, Any]],
+    *,
+    arm_key: str = "arm_id",
+    fallback_arm_keys: Sequence[str] = ("architecture",),
+    require_equal_updates: bool = True,
+    require_equal_successful_updates: bool = True,
+    require_equal_effective_batch: bool = True,
+    require_equal_target_tokens: bool = False,
+    max_relative_token_diff: float = 0.02,
+    max_overflow_skip_rate: float = 0.05,
+) -> dict[str, Any]:
+    """Audit equal-experience training exposure across arms/scales (catches S20 vs S50 budget or FP16 skip skew)."""
+
+    rows = [dict(r) for r in arm_receipts]
+    if not rows:
+        return {
+            "schema": "anra-planthir-matched-exposure-audit-v1",
+            "passed": False,
+            "status": "EMPTY_ARM_RECEIPTS",
+            "arm_summaries": {},
+            "mismatches": [{"code": "EMPTY_ARM_RECEIPTS", "detail": "No arm receipts supplied."}],
+        }
+
+    def _arm_name(row: Mapping[str, Any]) -> str:
+        val = row.get(arm_key)
+        if val not in (None, ""):
+            return str(val)
+        for fk in fallback_arm_keys:
+            fv = row.get(fk)
+            if fv not in (None, ""):
+                return str(fv)
+        return str(row.get("job_id", "unknown"))
+
+    arm_summaries: dict[str, dict[str, Any]] = {}
+    mismatches: list[dict[str, Any]] = []
+
+    for r in rows:
+        arm = _arm_name(r)
+        attempted = int(r.get("attempted_updates", r.get("completed_updates", r.get("updates", 0))))
+        successful = int(r.get("successful_updates", r.get("completed_updates", attempted)))
+        skipped = int(r.get("skipped_overflow_updates", max(0, attempted - successful)))
+        eff_batch = int(r.get("effective_batch_size", r.get("batch_size", 0)))
+        tgt_tok = int(r.get("cumulative_target_tokens", r.get("target_tokens", 0)))
+        skip_rate = float(skipped) / float(max(1, attempted)) if attempted > 0 else 0.0
+
+        ent = arm_summaries.setdefault(
+            arm,
+            {
+                "count": 0,
+                "attempted_updates": [],
+                "successful_updates": [],
+                "effective_batch_sizes": [],
+                "target_tokens": [],
+                "max_overflow_skip_rate": 0.0,
+            },
+        )
+        ent["count"] += 1
+        ent["attempted_updates"].append(attempted)
+        ent["successful_updates"].append(successful)
+        ent["effective_batch_sizes"].append(eff_batch)
+        ent["target_tokens"].append(tgt_tok)
+        ent["max_overflow_skip_rate"] = max(ent["max_overflow_skip_rate"], skip_rate)
+
+        if skip_rate > float(max_overflow_skip_rate):
+            mismatches.append(
+                {
+                    "code": "EXCESSIVE_OVERFLOW_SKIP_RATE",
+                    "arm": arm,
+                    "skip_rate": round(skip_rate, 6),
+                    "limit": float(max_overflow_skip_rate),
+                }
+            )
+
+    if len(arm_summaries) >= 2:
+        ref_att = [sum(v["attempted_updates"]) / len(v["attempted_updates"]) for v in arm_summaries.values()]
+        ref_suc = [sum(v["successful_updates"]) / len(v["successful_updates"]) for v in arm_summaries.values()]
+        ref_bs = [sum(v["effective_batch_sizes"]) / len(v["effective_batch_sizes"]) for v in arm_summaries.values()]
+        ref_tok = [sum(v["target_tokens"]) / len(v["target_tokens"]) for v in arm_summaries.values()]
+
+        if require_equal_updates and len(set(round(x, 6) for x in ref_att)) > 1:
+            mismatches.append(
+                {
+                    "code": "UNEQUAL_ATTEMPTED_UPDATES",
+                    "by_arm": {a: v["attempted_updates"] for a, v in arm_summaries.items()},
+                }
+            )
+        if require_equal_successful_updates and len(set(round(x, 6) for x in ref_suc)) > 1:
+            mismatches.append(
+                {
+                    "code": "UNEQUAL_SUCCESSFUL_UPDATES",
+                    "by_arm": {a: v["successful_updates"] for a, v in arm_summaries.items()},
+                }
+            )
+        if require_equal_effective_batch and len(set(round(x, 6) for x in ref_bs)) > 1:
+            mismatches.append(
+                {
+                    "code": "UNEQUAL_EFFECTIVE_BATCH_SIZE",
+                    "by_arm": {a: v["effective_batch_sizes"] for a, v in arm_summaries.items()},
+                }
+            )
+        if require_equal_target_tokens and any(t > 0 for t in ref_tok):
+            hi = max(ref_tok)
+            lo = min(ref_tok)
+            rel = (hi - lo) / float(max(1.0, hi))
+            if rel > float(max_relative_token_diff):
+                mismatches.append(
+                    {
+                        "code": "UNEQUAL_TARGET_TOKEN_EXPOSURE",
+                        "relative_diff": round(rel, 6),
+                        "limit": float(max_relative_token_diff),
+                        "by_arm": {a: v["target_tokens"] for a, v in arm_summaries.items()},
+                    }
+                )
+
+    passed = len(mismatches) == 0
+    return {
+        "schema": "anra-planthir-matched-exposure-audit-v1",
+        "passed": passed,
+        "status": "MATCHED_EXPOSURE_PASS" if passed else "MATCHED_EXPOSURE_FAILED",
+        "arm_summaries": arm_summaries,
+        "mismatches": mismatches,
+    }
+
+
 __all__ = [
     "ALLOWED_FACTOR_TYPES",
     "CohortClusterSpec",
@@ -1920,6 +2045,7 @@ __all__ = [
     "TypedContrastSpec",
     "TypedFactorSpec",
     "analyze_paired_seed_runs",
+    "audit_matched_exposure",
     "audit_typed_experimental_design",
     "bootstrap_paired_families",
     "build_paired_seed_observations",

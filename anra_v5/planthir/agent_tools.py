@@ -692,18 +692,28 @@ def planthir_spec_schema() -> dict[str, Any]:
             "execution": sorted(_EXECUTION_KEYS),
         },
         "cli_subcommands": [
+            "level",
+            "agent-info",
             "doctor",
+            "calibrate",
+            "shield",
+            "scientific-shield",
+            "gauntlet-discover",
+            "obligations",
+            "plan-notebooks",
+            "status",
+            "verify-archive",
+            "scaffold",
             "schema",
             "init",
             "validate",
+            "preflight",
             "run",
             "resume",
             "inspect-run",
             "verify-bundle",
             "replay-bundle",
             "explain-error",
-            "agent-info",
-            "calibrate",
             "historical-atlas",
             "rescore-archive",
         ],
@@ -1722,9 +1732,48 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["level7_runtime_shield"] = {"passed": False, "error": str(exc)}
 
+    # 8. Level-8 scientific shield (10/10 runtime + scientific integrity safeguards)
+    try:
+        from .instrument import run_level8_scientific_shield_suite
+
+        l8 = run_level8_scientific_shield_suite()
+        l8_ok = bool(l8.get("passed", False))
+        checks["level8_scientific_shield"] = {
+            "passed": l8_ok,
+            "passed_shields": int(l8.get("passed_shields", 0)),
+            "total_shields": int(l8.get("total_shields", 0)),
+            "shields": [
+                {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
+                for s in l8.get("shields", [])
+            ],
+        }
+        if not l8_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["level8_scientific_shield"] = {"passed": False, "error": str(exc)}
+
+    # 9. Native GAUNTLET integration read-only discovery check
+    try:
+        from .gauntlet_bridge import GauntletBridge
+
+        g_disc = GauntletBridge.discover_testers()
+        g_ok = int(g_disc.get("total_tests", 0)) >= 50
+        checks["gauntlet_integration"] = {
+            "passed": g_ok,
+            "gauntlet_version": g_disc.get("gauntlet_version"),
+            "scorer_version": g_disc.get("scorer_version"),
+            "registered_testers": int(g_disc.get("total_tests", 0)),
+        }
+        if not g_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["gauntlet_integration"] = {"passed": False, "error": str(exc)}
+
     return {
         "schema": "anra-planthir-doctor-v1",
-        "platform_level": 7,
+        "platform_level": 8,
         "green_signal": all_ok,
         "status": "GREEN_SIGNAL" if all_ok else "CHECK_FAILED",
         "mutates_files": False,
@@ -1738,7 +1787,7 @@ def agent_info() -> dict[str, Any]:
 
     return {
         "schema": "anra-planthir-agent-info-v1",
-        "platform_level": 7,
+        "platform_level": 8,
         "inputs": {
             "ExperimentCartridge": _fields(ExperimentCartridge),
             "CartridgeArmSpec": _fields(CartridgeArmSpec),
@@ -1759,6 +1808,10 @@ def agent_info() -> dict[str, Any]:
             "doctor": {"mutates_files": False, "trains": False},
             "calibrate": {"mutates_files": False, "trains": False},
             "shield": {"mutates_files": False, "trains": False},
+            "scientific-shield": {"mutates_files": False, "trains": False},
+            "gauntlet-discover": {"mutates_files": False, "trains": False},
+            "obligations": {"mutates_files": "unless --read-only", "trains": False},
+            "plan-notebooks": {"mutates_files": False, "trains": False},
             "status": {"mutates_files": False, "trains": False},
             "verify-archive": {"mutates_files": False, "trains": False},
             "scaffold": {"mutates_files": True, "trains": False},
@@ -1772,6 +1825,7 @@ def agent_info() -> dict[str, Any]:
             "verify-bundle": {"mutates_files": False, "trains": False},
             "replay-bundle": {"mutates_files": "only with --output", "trains": False},
             "explain-error": {"mutates_files": False, "trains": False},
+            "historical-atlas": {"mutates_files": "only with --output-json", "trains": False},
             "rescore-archive": {"mutates_files": True, "trains": False},
         },
         "legacy_commands": {
