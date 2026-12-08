@@ -1,0 +1,182 @@
+{
+  "suite": "HEXCORE Gen C-V6 Fundamental Unresolved Problems of AN-RA",
+  "theorems_range": "Theorems 39-47",
+  "counterexamples_range": "CE-42..CE-50",
+  "all_verified": true,
+  "theorems": [
+    {
+      "theorem": "Theorem 39 (Bilinear AdamW Width-Explosion Law, muP-Bilinear Spectral Invariance & Gauge-Redundancy Nullspace)",
+      "counterexample": "CE-42 (Constant-LR AdamW D^(3/2) Logit Shock & Softmax/Clamp Starvation at D=3091)",
+      "problems_addressed": [
+        "P1: Scale-Stable Learning",
+        "P6: Effective Parameter Utilization"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "y8_d64_to_D3136_exact_ratio": "343",
+        "y8_d96_to_D3091_linear_shock_ratio": 182.7,
+        "y8_d96_to_D3091_quad_shock_ratio": 5882.6,
+        "mup_linear_shocks_all_widths": {
+          "64": "1/10",
+          "256": "1/10",
+          "1024": "1/10",
+          "3136": "1/10"
+        },
+        "mup_quad_shocks_all_widths": {
+          "64": "1/100",
+          "256": "1/100",
+          "1024": "1/100",
+          "3136": "1/100"
+        },
+        "ce42_p_wrong_small_d96": 0.511755,
+        "ce42_p_wrong_large_D3091": 0.999815,
+        "ce42_softmax_jac_small_d96": 0.249862,
+        "ce42_softmax_jac_large_D3091": 0.000185,
+        "ce42_p_correct_2steps_D3091": 3.4408599380352146e-08,
+        "ce42_hits_1e7_clamp_zero_grad": true,
+        "p6_vocab_func_dim": 4096,
+        "p6_max_operator_rank": 64,
+        "p6_y8_large_addressing_params": 19309477,
+        "p6_redundant_nullspace_dim": 19305381,
+        "p6_redundant_param_percent": 99.9788
+      }
+    },
+    {
+      "theorem": "Theorem 40 (Asymmetric Zero-Product Spectral Function-Preserving Expansion, SFPE)",
+      "counterexample": "CE-43 (Symmetric Zero-Pad Dead-Gradient Symmetry Trap)",
+      "problems_addressed": [
+        "P2: Function-Preserving Expansion"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "ce43_sym_forward_preserved": true,
+        "ce43_sym_new_block_grad_sq": "0",
+        "sfpe_step0_forward_drift": "0",
+        "sfpe_step1_new_wq_grad_sq": "8",
+        "sfpe_step2_new_wk_grad_sq": "2"
+      }
+    },
+    {
+      "theorem": "Theorem 41 (4-Cell Counterfactual Orthogonalization Eliminates All Instruction-Ignoring & Parity Shortcuts)",
+      "counterexample": "CE-44 (Y8 1-Bit Twin Parity Shortcut Exact 1/2 Complete-Family Rate)",
+      "problems_addressed": [
+        "P3: Genuine Algorithm Acquisition"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "y8_1bit_twin_count": 24,
+        "ce44_parity_complete_family_rate_on_y8_twins": "1/2",
+        "four_cell_quartet_count": 10,
+        "parity_complete_family_rate_on_4cell": "0",
+        "max_possible_instruction_free_4cell_rate": "0"
+      }
+    },
+    {
+      "theorem": "Theorem 42 (Sharp Minimum Convention-Inference Bound & Unsegmented Shift-Involution Obstruction)",
+      "counterexample": "CE-45 (Zero-Shot Surface-Syntax Reversal Collapse & Bare-Chain Shift Involution)",
+      "problems_addressed": [
+        "P4: Representation-Independent Understanding"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "conventions_tested": 4,
+        "bare_chain_shift_involution_consistent": [
+          "FWD_LAST",
+          "REV_FIRST"
+        ],
+        "unsegmented_flanked_1demo_consistent_counts": {
+          "FWD_FIRST": 1,
+          "FWD_LAST": 1,
+          "REV_FIRST": 1,
+          "REV_LAST": 1
+        },
+        "unsegmented_flanked_unique_all": true,
+        "clause_segmented_2edge_unique_all": true,
+        "zero_shot_valid_functional_interpretations": 4,
+        "ce45_fixed_fwd_parser_on_rev_syntax_pred": "A",
+        "ce45_true_answer": "C"
+      }
+    },
+    {
+      "theorem": "Theorem 43 (Grounded On-Policy Rollout-Calibrated POMDP Executive Control)",
+      "counterexample": "CE-46 (Teacher-Forced Halting Boundary Collapse on Soft Rollout States)",
+      "problems_addressed": [
+        "P5: Learning to Control Thinking"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "ce46_teacher_continue_logit": "-5",
+        "ce46_teacher_halt_logit": "5",
+        "ce46_rollout_continue_logit_premature_halt": "1/2",
+        "utility_teacher_forced": "-1/5",
+        "utility_internal_confidence_only": "-1/5",
+        "utility_grounded_rollout_bayes": "18/25"
+      }
+    },
+    {
+      "theorem": "Theorem 44 (Shared-Basis Consolidation Capacity Recovery & Irreducible Conflict Lower Bound)",
+      "counterexample": "CE-47 (Static Orthogonal Nullspace Exhaustion at T = d/r)",
+      "problems_addressed": [
+        "P7: Continual Learning with Finite Capacity"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "ce47_nullspace_dim_after_2_rank2_tasks_in_d4": 0,
+        "csb_6_tasks_consolidated_rank_in_d4": 2,
+        "csb_recovered_free_dimensions": 2,
+        "irreducible_conflict_optimal_w": "2/3",
+        "irreducible_conflict_exact_mse": "14/9"
+      }
+    },
+    {
+      "theorem": "Theorem 45 (Effective Information Rank & Active EIG Sample-Efficiency Bound)",
+      "counterexample": "CE-48 (Fixed-Dataset Rank Underdetermination: Zero Train Loss with Arbitrary Transfer Error)",
+      "problems_addressed": [
+        "P8: Fundamental Principles of Data-Centric Learning"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "ce48_fixed_dataset_rank": 2,
+        "ce48_ambient_operator_rank": 4,
+        "ce48_shortcut_train_error": "0",
+        "ce48_shortcut_unseen_transfer_error": "4",
+        "coupon_collector_expected_samples_m8": "761/35",
+        "active_eig_exact_samples_m8": "8",
+        "active_over_random_exact_factor_m8": "761/280 (~2.7179x)"
+      }
+    },
+    {
+      "theorem": "Theorem 46 (Compositional Interface Contraction & Conflict-Free Gradient Projection Law)",
+      "counterexample": "CE-49 (100% Module A + 100% Module B -> 0% Naive Composition & Destructive Gradient Hijack)",
+      "problems_addressed": [
+        "P9: Compositional Cognitive Architecture"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "ce49_isolated_A_correct": true,
+        "ce49_isolated_B_oracle_correct": true,
+        "ce49_naive_composed_correct": false,
+        "contracted_composed_correct": true,
+        "ce49_naive_joint_grad_dot_gA": "-1",
+        "safe_projected_grad_dot_gA": "1",
+        "safe_projected_grad_dot_gB_orth": "1"
+      }
+    },
+    {
+      "theorem": "Theorem 47 (Equivariant Scale-Invariant Meta-Rule Generalization Across Permutations & Widths)",
+      "counterexample": "CE-50 (Coordinate-Specific Meta-Optimizer Divergence Under Task Permutation)",
+      "problems_addressed": [
+        "P10: Learning to Improve Learning"
+      ],
+      "verified": true,
+      "exact_metrics": {
+        "ce50_overfit_train_err": "0",
+        "ce50_overfit_test_perm_err_step1": "153/16",
+        "ce50_overfit_test_spectral_radius": "3",
+        "equivariant_meta_train_err": "0",
+        "equivariant_meta_test_perm_err": "0",
+        "equivariant_meta_unseen_width_d8_err": "0"
+      }
+    }
+  ]
+}

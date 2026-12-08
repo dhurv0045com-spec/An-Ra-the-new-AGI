@@ -1,0 +1,405 @@
+{
+  "experiment": "exp_v6_4_continual_consolidation_and_meta_learning",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "part_a1_shared_manifold_continual": {
+    "naive_ft": {
+      "summary": {
+        "avg_all_10_tasks": {
+          "mean": 0.182498,
+          "std": 0.060053
+        },
+        "avg_early_4_tasks": {
+          "mean": 0.075529,
+          "std": 0.092597
+        },
+        "avg_late_6_tasks": {
+          "mean": 0.253811,
+          "std": 0.060206
+        },
+        "late_task_5step_forward_transfer": {
+          "mean": 0.225486,
+          "std": 0.101946
+        },
+        "final_basis_rank": {
+          "mean": 1,
+          "std": 0
+        },
+        "recovered_free_dims": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "avg_all_10_tasks": 0.1860513534015661,
+          "avg_early_4_tasks": 0,
+          "avg_late_6_tasks": 0.3100855890026102,
+          "late_task_5step_forward_transfer": 0.39451142384139326,
+          "final_basis_rank": 1,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.27224742094623144,
+          "avg_early_4_tasks": 0.18225868859027383,
+          "avg_late_6_tasks": 0.33223990918353646,
+          "late_task_5step_forward_transfer": 0.08509768573329186,
+          "final_basis_rank": 1,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.2162803620147141,
+          "avg_early_4_tasks": 0.19538818034792743,
+          "avg_late_6_tasks": 0.2302084831259052,
+          "late_task_5step_forward_transfer": 0.26363727719854435,
+          "final_basis_rank": 1,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.1382906751416602,
+          "avg_early_4_tasks": 0,
+          "avg_late_6_tasks": 0.23048445856943373,
+          "late_task_5step_forward_transfer": 0.1922362625483599,
+          "final_basis_rank": 1,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.09962104267889293,
+          "avg_early_4_tasks": 0,
+          "avg_late_6_tasks": 0.16603507113148824,
+          "late_task_5step_forward_transfer": 0.19194665271889977,
+          "final_basis_rank": 1,
+          "recovered_free_dims": 0
+        }
+      ]
+    },
+    "static_freeze": {
+      "summary": {
+        "avg_all_10_tasks": {
+          "mean": 0.240184,
+          "std": 0.048453
+        },
+        "avg_early_4_tasks": {
+          "mean": 0.60046,
+          "std": 0.121133
+        },
+        "avg_late_6_tasks": {
+          "mean": 0,
+          "std": 0
+        },
+        "late_task_5step_forward_transfer": {
+          "mean": 0,
+          "std": 0
+        },
+        "final_basis_rank": {
+          "mean": 12,
+          "std": 0
+        },
+        "recovered_free_dims": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "avg_all_10_tasks": 0.2841090849722328,
+          "avg_early_4_tasks": 0.7102727124305821,
+          "avg_late_6_tasks": 0,
+          "late_task_5step_forward_transfer": 0,
+          "final_basis_rank": 12,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.18117667508100363,
+          "avg_early_4_tasks": 0.4529416877025091,
+          "avg_late_6_tasks": 0,
+          "late_task_5step_forward_transfer": 0,
+          "final_basis_rank": 12,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.2186765990461035,
+          "avg_early_4_tasks": 0.5466914976152588,
+          "avg_late_6_tasks": 0,
+          "late_task_5step_forward_transfer": 0,
+          "final_basis_rank": 12,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.30944658091430616,
+          "avg_early_4_tasks": 0.7736164522857654,
+          "avg_late_6_tasks": 0,
+          "late_task_5step_forward_transfer": 0,
+          "final_basis_rank": 12,
+          "recovered_free_dims": 0
+        },
+        {
+          "avg_all_10_tasks": 0.20751128775042565,
+          "avg_early_4_tasks": 0.518778219376064,
+          "avg_late_6_tasks": 0,
+          "late_task_5step_forward_transfer": 0,
+          "final_basis_rank": 12,
+          "recovered_free_dims": 0
+        }
+      ]
+    },
+    "csb_shared_basis": {
+      "summary": {
+        "avg_all_10_tasks": {
+          "mean": 0.986141,
+          "std": 0.006343
+        },
+        "avg_early_4_tasks": {
+          "mean": 0.97119,
+          "std": 0.01257
+        },
+        "avg_late_6_tasks": {
+          "mean": 0.996108,
+          "std": 0.002626
+        },
+        "late_task_5step_forward_transfer": {
+          "mean": 0.802371,
+          "std": 0.052176
+        },
+        "final_basis_rank": {
+          "mean": 9.2,
+          "std": 0.4
+        },
+        "recovered_free_dims": {
+          "mean": 2.8,
+          "std": 0.4
+        }
+      },
+      "per_seed": [
+        {
+          "avg_all_10_tasks": 0.9927412353876197,
+          "avg_early_4_tasks": 0.9852252814303989,
+          "avg_late_6_tasks": 0.9977518713591005,
+          "late_task_5step_forward_transfer": 0.8011221446190249,
+          "final_basis_rank": 9,
+          "recovered_free_dims": 3
+        },
+        {
+          "avg_all_10_tasks": 0.9897553281491869,
+          "avg_early_4_tasks": 0.9806474320235292,
+          "avg_late_6_tasks": 0.9958272588996255,
+          "late_task_5step_forward_transfer": 0.7603332726322887,
+          "final_basis_rank": 9,
+          "recovered_free_dims": 3
+        },
+        {
+          "avg_all_10_tasks": 0.9859097296673214,
+          "avg_early_4_tasks": 0.9681962820012853,
+          "avg_late_6_tasks": 0.997718694778012,
+          "late_task_5step_forward_transfer": 0.8238510954504301,
+          "final_basis_rank": 9,
+          "recovered_free_dims": 3
+        },
+        {
+          "avg_all_10_tasks": 0.9880289284996505,
+          "avg_early_4_tasks": 0.9728702427609639,
+          "avg_late_6_tasks": 0.9981347189921084,
+          "late_task_5step_forward_transfer": 0.8879195516839138,
+          "final_basis_rank": 9,
+          "recovered_free_dims": 3
+        },
+        {
+          "avg_all_10_tasks": 0.9742704390704989,
+          "avg_early_4_tasks": 0.9490120826293919,
+          "avg_late_6_tasks": 0.9911093433645706,
+          "late_task_5step_forward_transfer": 0.7386310253824812,
+          "final_basis_rank": 10,
+          "recovered_free_dims": 2
+        }
+      ]
+    }
+  },
+  "part_a2_irreducible_conflict_boundary": {
+    "summary": {
+      "irreducible_single_vector_mse": {
+        "mean": 0.937005,
+        "std": 0.014048
+      }
+    },
+    "per_seed": [
+      {
+        "irreducible_single_vector_mse": 0.9308196890454453
+      },
+      {
+        "irreducible_single_vector_mse": 0.9647641402096311
+      },
+      {
+        "irreducible_single_vector_mse": 0.9330387110462848
+      },
+      {
+        "irreducible_single_vector_mse": 0.9263037641557383
+      },
+      {
+        "irreducible_single_vector_mse": 0.9300999497048527
+      }
+    ]
+  },
+  "part_b_equivariant_meta_learning": {
+    "baseline_adam": {
+      "summary": {
+        "meta_train_loss": {
+          "mean": 0.116209,
+          "std": 0
+        },
+        "axis1_unseen_task_loss": {
+          "mean": 0.066024,
+          "std": 0.034113
+        },
+        "axis2_unseen_width128_loss": {
+          "mean": 0.132742,
+          "std": 0.038888
+        },
+        "axis3_unseen_illcond_loss": {
+          "mean": 0.021558,
+          "std": 0.003477
+        }
+      },
+      "per_seed": [
+        {
+          "meta_train_loss": 0.11620937877012925,
+          "axis1_unseen_task_loss": 0.03486720566802659,
+          "axis2_unseen_width128_loss": 0.13155331037778673,
+          "axis3_unseen_illcond_loss": 0.02140788910929219
+        },
+        {
+          "meta_train_loss": 0.11620937877012925,
+          "axis1_unseen_task_loss": 0.0450264416288792,
+          "axis2_unseen_width128_loss": 0.18692763382098265,
+          "axis3_unseen_illcond_loss": 0.017087076485574677
+        },
+        {
+          "meta_train_loss": 0.11620937877012925,
+          "axis1_unseen_task_loss": 0.12942647770727891,
+          "axis2_unseen_width128_loss": 0.14370387288450784,
+          "axis3_unseen_illcond_loss": 0.021455884043694192
+        },
+        {
+          "meta_train_loss": 0.11620937877012925,
+          "axis1_unseen_task_loss": 0.04768055518877748,
+          "axis2_unseen_width128_loss": 0.13582132016334342,
+          "axis3_unseen_illcond_loss": 0.02009228261840299
+        },
+        {
+          "meta_train_loss": 0.11620937877012925,
+          "axis1_unseen_task_loss": 0.07311798203148274,
+          "axis2_unseen_width128_loss": 0.06570327423718612,
+          "axis3_unseen_illcond_loss": 0.027745581602601394
+        }
+      ]
+    },
+    "unconstrained_coord_meta": {
+      "summary": {
+        "meta_train_loss": {
+          "mean": 0,
+          "std": 0
+        },
+        "axis1_unseen_task_loss": {
+          "mean": 10000,
+          "std": 0
+        },
+        "axis2_unseen_width128_loss": {
+          "mean": 10000,
+          "std": 0
+        },
+        "axis3_unseen_illcond_loss": {
+          "mean": 10000,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "meta_train_loss": 0,
+          "axis1_unseen_task_loss": 10000,
+          "axis2_unseen_width128_loss": 10000,
+          "axis3_unseen_illcond_loss": 10000
+        },
+        {
+          "meta_train_loss": 0,
+          "axis1_unseen_task_loss": 10000,
+          "axis2_unseen_width128_loss": 10000,
+          "axis3_unseen_illcond_loss": 10000
+        },
+        {
+          "meta_train_loss": 0,
+          "axis1_unseen_task_loss": 10000,
+          "axis2_unseen_width128_loss": 10000,
+          "axis3_unseen_illcond_loss": 10000
+        },
+        {
+          "meta_train_loss": 0,
+          "axis1_unseen_task_loss": 10000,
+          "axis2_unseen_width128_loss": 10000,
+          "axis3_unseen_illcond_loss": 10000
+        },
+        {
+          "meta_train_loss": 0,
+          "axis1_unseen_task_loss": 10000,
+          "axis2_unseen_width128_loss": 10000,
+          "axis3_unseen_illcond_loss": 10000
+        }
+      ]
+    },
+    "equivariant_bounded_meta": {
+      "summary": {
+        "meta_train_loss": {
+          "mean": 0,
+          "std": 0
+        },
+        "axis1_unseen_task_loss": {
+          "mean": 0.006986,
+          "std": 0.002889
+        },
+        "axis2_unseen_width128_loss": {
+          "mean": 0.006222,
+          "std": 0.000692
+        },
+        "axis3_unseen_illcond_loss": {
+          "mean": 0.004065,
+          "std": 0.004016
+        }
+      },
+      "per_seed": [
+        {
+          "meta_train_loss": 5.747937415116542e-9,
+          "axis1_unseen_task_loss": 0.01116092781537283,
+          "axis2_unseen_width128_loss": 0.0068531745967448454,
+          "axis3_unseen_illcond_loss": 0.01184431557154905
+        },
+        {
+          "meta_train_loss": 5.747937415116542e-9,
+          "axis1_unseen_task_loss": 0.004868093420817983,
+          "axis2_unseen_width128_loss": 0.006040829361396757,
+          "axis3_unseen_illcond_loss": 0.004010292669284315
+        },
+        {
+          "meta_train_loss": 5.747937415116542e-9,
+          "axis1_unseen_task_loss": 0.008083170318147287,
+          "axis2_unseen_width128_loss": 0.006500350008117638,
+          "axis3_unseen_illcond_loss": 0.0014139250849410489
+        },
+        {
+          "meta_train_loss": 5.747937415116542e-9,
+          "axis1_unseen_task_loss": 0.008018582208686719,
+          "axis2_unseen_width128_loss": 0.004956598099192297,
+          "axis3_unseen_illcond_loss": 0.0011872110979707588
+        },
+        {
+          "meta_train_loss": 5.747937415116542e-9,
+          "axis1_unseen_task_loss": 0.0027970595201930654,
+          "axis2_unseen_width128_loss": 0.006757975461061285,
+          "axis3_unseen_illcond_loss": 0.001870179906425429
+        }
+      ]
+    }
+  }
+}
