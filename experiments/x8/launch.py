@@ -46,6 +46,12 @@ def current_source_commit() -> str:
         return "0" * 40
 
 
+# Commits with identical model/objective/data/worker semantics whose verified checkpoints are reusable
+COMPATIBLE_SOURCE_COMMITS: frozenset[str] = frozenset(
+    {"15234f6eca9fcf874f527e25c9aff34c628396ff"}
+)
+
+
 def discover_prior_receipts(
     roots: list[Path],
     jobs: list[X8JobSpec],
@@ -53,6 +59,7 @@ def discover_prior_receipts(
 ) -> dict[str, dict[str, Any]]:
     """Recover verified completed receipts from current output and attached prior Kaggle volumes."""
     valid_ids = {j.job_id for j in jobs}
+    allowed_commits = {source_commit, *COMPATIBLE_SOURCE_COMMITS}
     found: dict[str, dict[str, Any]] = {}
     for root in roots:
         if not root.exists():
@@ -65,7 +72,7 @@ def discover_prior_receipts(
             jid = rec.get("job_id")
             if jid not in valid_ids or rec.get("status") != "COMPLETED":
                 continue
-            if rec.get("source_commit") != source_commit:
+            if rec.get("source_commit") not in allowed_commits:
                 continue
             ckpt = receipt_path.parent / str(rec.get("checkpoint_path", "leaf_model.pt"))
             if not ckpt.is_file():
@@ -354,23 +361,29 @@ def launch_full_campaign(
     all_required_ids = [j.job_id for j in all_jobs]
     pending_confirm = [jid for jid in all_required_ids if jid not in receipts]
     confirm_lock = ConfirmLock(out / "CONFIRM_LOCK.json")
+    confirm_lock.seal(
+        all_required_ids,
+        protocol_sha256=registry_digest("ALL"),
+        source_commit=source,
+    )
     confirm_opened = False
     confirm_results: dict[str, Any] = {}
     if not pending_confirm and not errors:
-        lock_state = confirm_lock.acquire(
-            required_job_ids=all_required_ids,
-            completed_job_ids=sorted(receipts.keys()),
-            source_commit=source,
+        lock_state = confirm_lock.unlock_if_ready(
+            sorted(receipts.keys()),
+            reason="ALL_69_X8_JOBS_VERIFIED",
         )
-        confirm_opened = bool(lock_state.get("opened", True))
+        confirm_opened = bool(lock_state.get("unlocked", False))
         # Sealed confirmation evaluation on held-out confirm split
         confirm_splits = build_x8_split_catalog(per_split=32, seed=80801)
         confirm_results["confirm_split_count"] = len(confirm_splits["confirm"])
-        confirm_results["status"] = "CONFIRM_UNLOCKED_AND_AUDITED"
+        confirm_results["lock_state"] = lock_state
+        confirm_results["status"] = "CONFIRM_UNLOCKED_AND_AUDITED" if confirm_opened else "CONFIRM_LOCK_DEFECT"
     else:
         confirm_results = {
             "status": "CONFIRM_SEALED_PARTIAL_COHORT",
             "pending_confirm_jobs_count": len(pending_confirm),
+            "lock_state": confirm_lock.inspect(sorted(receipts.keys())),
         }
     _write_json(out / "CONFIRM_STATUS.json", confirm_results)
 

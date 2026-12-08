@@ -166,3 +166,47 @@ def test_registry_partitions_gauntlet_feedback_and_notebooks():
     for part in ("X8A", "X8B"):
         nb = build_x8_notebook("b" * 40, partition=part)
         validate_x8_notebook(nb)
+
+
+def test_confirm_lock_unlock_and_compatible_receipt_recovery(tmp_path: Path):
+    import hashlib
+    from anra_v5.palantiri import ConfirmLock
+    from experiments.x8.launch import COMPATIBLE_SOURCE_COMMITS, discover_prior_receipts
+
+    all_jobs = build_x8_registry("ALL")
+    req_ids = [j.job_id for j in all_jobs]
+    lock = ConfirmLock(tmp_path / "CONFIRM_LOCK.json")
+    lock.seal(req_ids, protocol_sha256="p" * 64, source_commit="c" * 40)
+
+    # Partial cohort must stay sealed
+    partial = lock.unlock_if_ready(req_ids[:-1])
+    assert partial["unlocked"] is False
+    assert len(partial["pending_confirm_jobs"]) == 1
+
+    # Complete cohort must unlock cleanly
+    full = lock.unlock_if_ready(req_ids, reason="ALL_69_X8_JOBS_VERIFIED")
+    assert full["unlocked"] is True
+    assert full["pending_confirm_jobs"] == []
+
+    # Prior receipts from compatible commit 15234f6e must be recovered without retraining
+    prev_commit = next(iter(COMPATIBLE_SOURCE_COMMITS))
+    j0 = all_jobs[0]
+    jdir = tmp_path / "prior" / j0.job_id
+    jdir.mkdir(parents=True)
+    ckpt = jdir / "leaf_model.pt"
+    ckpt.write_bytes(b"fake-checkpoint-bytes")
+    sha = hashlib.sha256(ckpt.read_bytes()).hexdigest()
+    (jdir / "receipt.json").write_text(
+        json.dumps(
+            {
+                "job_id": j0.job_id,
+                "status": "COMPLETED",
+                "source_commit": prev_commit,
+                "checkpoint_path": "leaf_model.pt",
+                "checkpoint_sha256": sha,
+            }
+        ),
+        encoding="utf-8",
+    )
+    recovered = discover_prior_receipts([tmp_path / "prior"], all_jobs, "f" * 40)
+    assert j0.job_id in recovered
