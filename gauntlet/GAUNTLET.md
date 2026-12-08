@@ -1,16 +1,16 @@
-# GAUNTLET — Permanent Scientific Constitution (`GAUNTLET_VERSION = 1.0.0`)
+# GAUNTLET — Permanent Scientific Constitution (`GAUNTLET_VERSION = 2.0.0`)
 
 ## 1. Mission
-GAUNTLET is an independent, permanent, versioned scientific measuring instrument for AN-RA research on Elendril. It is NOT an experimental X-series branch, NOT a training campaign, and NOT an adaptive hyperparameter tuner. Its purpose is to judge architectures, learning algorithms, datasets, frozen checkpoints, complete models, experiment archives, and branch diffs against an invariant scoring contract and return:
+GAUNTLET is an independent, permanent, versioned scientific measuring instrument for AN-RA research across Elendril, HEXCORE, Hitchhiker, and Palantiri Level-8 (`anra_v5.planthir`). It is NOT an experimental X-series branch, NOT a training campaign, and NOT an adaptive hyperparameter tuner. Its purpose is to judge architectures, learning algorithms, datasets, frozen checkpoints, complete models, experiment archives, and branch diffs against an invariant scoring contract (`61` versioned testers across 7 categories and `9` explicit `0–100` rating profiles) and return:
 1. Reproducible numerical measurements with uncertainty bounds.
-2. Verified raw prediction and artifact custody.
-3. Evidence-backed fault diagnoses that explicitly separate confirmed defects from unresolved causes.
-4. The smallest discriminating next test worth running.
+2. Verified raw prediction and artifact custody (`SealedPanelCustody` + `EVIDENCE.jsonl`).
+3. Evidence-backed fault diagnoses with structured routing (`target_layer`, `blocking`, `action_code`, `numerical_evidence`, `confidence`) that explicitly separate confirmed defects from unresolved causes.
+4. The smallest discriminating next test worth running, or a schema-valid `T4ExperimentProposal` (`backend_id="v8"`, `canary=True`).
 
 ## 2. Separation of Responsibilities: Gauntlet vs Palantiri
-- **Palantiri (`anra_v5.palantiri` / `anra_v5.planthir`)** is the experiment execution, instrumentation, custody, checkpoint-store, and multi-GPU training orchestration platform.
-- **Gauntlet (`gauntlet/`)** is the stable test registry, intelligent diff-based test selector, adapter layer, invariant panel suite, multi-axis scorecard, diagnostic graph, and independent cold verifier.
-- Gauntlet reuses Palantiri Level-7 primitives (`detect_truth_leaks`, `score_typed_output`, `decode_generated_bytes`, `validate_byte_decoder_resilience`, `validate_fp16_autocast_forward_backward`, `validate_end_to_end_lifecycle`, `verify_split_disjointness`, `exact_mcnemar_test`, `holm_bonferroni_adjust`, `bootstrap_paired_families`, `ConfirmLock`, `CheckpointCatalog`, `dump_json_safe`, `measure_process_memory_bytes`, `synthesize_scientific_interpretation`) without duplicating them.
+- **Palantiri (`anra_v5.palantiri` / `anra_v5.planthir`)** is the experiment execution, instrumentation, custody (`ConfirmLock`), checkpoint-store (`CheckpointCatalog`), statistical tooling (`bootstrap_paired_families`, `holm_bonferroni_adjust`), and multi-GPU training orchestration platform.
+- **Gauntlet (`gauntlet/`)** is the stable `61`-tester registry, Kahn/heapq topological test selector (`TestPlanner`), adapter layer (`TorchByteModelAdapter`, `CheckpointArtifactAdapter`, `DatasetAdapter`, `PalantiriPolicyAdapter`, `ObjectiveAlgorithmAdapter`), invariant panel suite, `9`-profile scorecard, diagnostic graph, X8 archive auditor (`audit-x8`), and independent read-only cold verifier (`verify_run(..., write_receipt=False)`).
+- Gauntlet reuses Palantiri Level-7 and Level-8 primitives (`detect_truth_leaks`, `score_typed_output`, `decode_generated_bytes`, `validate_byte_decoder_resilience`, `validate_fp16_autocast_forward_backward`, `validate_end_to_end_lifecycle`, `verify_split_disjointness`, `exact_mcnemar_test`, `holm_bonferroni_adjust`, `bootstrap_paired_families`, `ConfirmLock`, `CheckpointCatalog`, `audit_matched_exposure`, `dump_json_safe`, `measure_process_memory_bytes`, `init_spec_template`, `synthesize_scientific_interpretation`) without duplicating them.
 - Gauntlet runs standalone via `python -m gauntlet ...` and never requires an active training campaign.
 
 ## 3. Five Execution Tiers (Strict Cost & Mutability Policy)
@@ -33,11 +33,13 @@ GAUNTLET is an independent, permanent, versioned scientific measuring instrument
 2. **`sealed_confirm_v1`**: separate seed epoch (`900001`), protected by `SealedPanelCustody` (`ConfirmLock` + `SEALED_ACCESS_LOG.jsonl`). Blocks incomplete cohorts (`PENDING_CONFIRMATION`) and flags repeated opens (`SEALED_REPEATED_ACCESS`). Never commit sealed gold answers into training corpora.
 3. **`challenge_probe_v1`**: rotating disjoint diagnostic probes (`CH01`–`CH05`) targeting operator identifiability, final-row traps, absent-from-input computation, memory override, and open-world metacognition gaps.
 
-## 6. Scoring & Comparability Contract
-- **Scorecard, never a single AGI number:** Engineering invariants (`PASS`/`FAIL`), data entropy (`bits`), efficiency (`params`, `tok/s`), and cognition (`0–100%` per family & 4-view joint) occupy separate axes.
-- **No renormalization after missing tests:** Missing or blocked tests remain `NOT_RUN_BUDGET`, `NOT_RUN_UNSUPPORTED`, `NOT_RUN_TIER_CAP`, or `BLOCKED_MISSING_ARTIFACT`.
+## 6. Scoring, 9 Rating Profiles & Comparability Contract
+- **61 Permanent Testers:** Integrity (`I01`–`I08`), Data (`D01`–`D10`), Architecture (`A01`–`A13`), Algorithm (`L01`–`L10`), Cognition (`C01`–`C13`), Integration (`G01`–`G04`), and Efficiency (`E01`–`E03`).
+- **9 Separate `0–100` Rating Profiles (`Scorecard.rating_profiles`):** `architecture_quality`, `algorithm_quality`, `data_quality`, `cognitive_capabilities`, `generalization`, `memory_and_adaptation`, `integration_quality`, `computational_efficiency`, and `engineering_integrity`. Unmeasured profiles stay `None` (`UNKNOWN_UNMEASURED`) — never coerced to `0.0`.
+- **X8 Regression Guarantees:** Strict typed parsing rejects dict-stringification and substring false positives (`ANSWER:10` vs `ANSWER:1`, `I04`); actual training-stream overlap against held-out splits fails even when declared catalogs look disjoint (`D10`); unpaired ablations & evaluator truncation are blocked (`I07`); unmatched S20/S50 exposure arms fail (`I08`); and disconnected stopping controllers are caught (`A13`).
+- **No renormalization after missing tests:** Missing or blocked tests remain `NOT_RUN_BUDGET`, `NOT_RUN_UNSUPPORTED`, `NOT_RUN_TIER_CAP`, `SEALED_REPEATED_ACCESS`, or `BLOCKED_MISSING_ARTIFACT`.
 - **Integrity gate:** Hard failures in `I01`–`I04` automatically mark dependent learned cognition/integration tests `INVALID_INSTRUMENT`.
-- **Comparability law (`gauntlet compare --require-compatible`):** Runs are comparable ONLY when `gauntlet_version`, `scorer_version`, `profile`, `rankable=True`, `panel_id`, `panel_digest`, and test denominators match identically. When a major benchmark version changes, retain the previous version and run a bridge on shared checkpoints.
+- **Comparability law (`gauntlet compare --require-compatible` & `compare_cohorts`):** Runs are comparable ONLY when `gauntlet_version`, `scorer_version`, `profile`, `rankable=True`, `panel_id`, `panel_digest`, and test denominators match identically, with matched-exposure audits attached (`I08`). When a major benchmark version changes, retain the previous version and run a bridge on shared checkpoints.
 
 ## 7. Epistemic Anti-Fabrication Law
 - **Source checks** prove engineering wiring, not learned competence.

@@ -1,7 +1,7 @@
-# GAUNTLET Agent Manual (`gauntlet/AGENT.md`)
+# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`)
 
-> Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET.
-> Companion constitution: [`GAUNTLET.md`](GAUNTLET.md). Platform manual: [`../agent.md`](../agent.md).
+> Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET (`61` testers, `9` rating profiles, `QualificationVerdict` gate).
+> Companion constitution: [`GAUNTLET.md`](GAUNTLET.md). Platform manual: [`../agent.md`](../agent.md). Palantiri L8 notes: [`docs/PALANTIRI_FEEDBACK.md`](docs/PALANTIRI_FEEDBACK.md).
 
 ---
 
@@ -78,15 +78,19 @@ python -m gauntlet verify --run /tmp/run_a --strict
 python -m gauntlet compare --runs /tmp/run_a /tmp/run_b --require-compatible --out /tmp/cmp --csv /tmp/cmp/table.csv
 ```
 
-### H. Archive / existing run independent rescore (`I06`)
+### H. Archive / existing run independent rescore (`I06`) & V8-X8 audit (`audit-x8`)
 ```bash
 python -m gauntlet run --subject archive --archive /tmp/run_a --profile standard --max-tier T0 --out /tmp/rescore_check
+python -m gauntlet verify --run /tmp/run_a --strict
+python -m gauntlet audit-x8 --archive path/to/X8_ALL_69_RESULTS.zip --out "Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION"
 ```
+*Note: `verify` defaults to read-only (`--write-receipt` is opt-in), and `audit-x8` reports `BLOCKED_MISSING_ARTIFACT` rather than retraining when `.pt` weights are absent.*
 
 ---
 
 ## 3. Hard Non-Negotiable Rules for Agents
-1. **Never fabricate causes:** If `DIAGNOSTICS.json` reports `OBSERVED_LIMITATION_CAUSE_UNKNOWN`, preserve that uncertainty and propose the next discriminating test (`A02`, `A03`, `A10`, `L09`, or `T4`).
+1. **Never fabricate causes:** If `DIAGNOSTICS.json` reports `OBSERVED_LIMITATION_CAUSE_UNKNOWN`, preserve that uncertainty and propose the next discriminating test (`A02`, `A03`, `A10`, `A13`, `L09`, or `T4`).
 2. **Never claim training competence from T0/T1/fixture passes.**
-3. **Never touch pinned running campaigns** (such as `experiments/x7b/` or active owner notebooks) unless explicitly instructed.
-4. **Keep raw artifacts (`EVIDENCE.jsonl`, `.pt`, `.zip`, `.gauntlet_cache/`) outside Git;** commit only curated Markdown and summary JSON under `Experiment Result/Gauntlet/`.
+3. **Respect X8 & L8 custody contracts:** Reject dict-stringification/substring scoring (`I04`), check actual training-stream overlap (`D10`), reject unpaired ablations/truncation (`I07`), check matched exposure (`I08`), and respect `SealedPanelCustody` (`--allow-repeated-access` only for intentional authorized re-runs).
+4. **Never touch pinned running campaigns** (such as `experiments/x7b/` or active owner notebooks) unless explicitly instructed.
+5. **Keep raw artifacts (`EVIDENCE.jsonl`, `.pt`, `.zip`, `.gauntlet_cache/`) outside Git;** commit only curated Markdown and summary JSON under `Experiment Result/Gauntlet/`.

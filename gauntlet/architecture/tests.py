@@ -160,9 +160,10 @@ def run_a02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             p_none = mod(toks, pos, mask, prompt_end_positions=ends)["p_unified"]
         none_delta = float((p_intact - p_none).abs().max().item())
 
+        mechs = ctx.adapter.get_mechanism_parameters()
         arch = str(ctx.adapter.manifest.architecture_id or "")
         probe_modes = []
-        if arch != "Base":
+        if arch != "Base" or mechs:
             probe_modes.append("disable_pointer")
         if "REL" in arch or "P-Ref" in arch:
             probe_modes.append("disable_relation")
@@ -170,23 +171,34 @@ def run_a02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             probe_modes.append("disable_operator")
         if "READ" in arch or "DEPTH" in arch:
             probe_modes.append("disable_recurrence")
-        if "MEM" in arch:
+        if "MEM" in arch or "dsr" in mechs:
             probe_modes.append("disable_memory")
+        if "router" in mechs:
+            probe_modes.append("invert_router")
+        if "executor" in mechs:
+            probe_modes.append("disable_contractive")
         if not probe_modes:
             probe_modes.append("disable_pointer")
 
         deltas: dict[str, float] = {}
+        supported_set = set(ctx.adapter.capabilities.supported_mechanisms)
         for mode in probe_modes:
+            if supported_set and mode not in supported_set:
+                continue
             with ctx.adapter.ablate_mechanism(mode):
                 p_abl = mod(toks, pos, mask, prompt_end_positions=ends)["p_unified"]
             deltas[mode] = float((p_intact - p_abl).abs().max().item())
 
-    # If model explicitly has declared non-Base mechanisms, require at least one reachable mechanism
-    # (except zero-init donor-only checks handled by A11).
     custom_disconnected = bool(getattr(mod, "_force_disconnected_mechanism", False))
     control_ok = none_delta <= 1e-7
     max_delta = max(deltas.values()) if deltas else 0.0
-    expects_reachability = (arch not in ("Base", "D-GRAFT+-Parent", "D-GRAFT+", "D-GRAFT+-Sham", "D-GRAFT+-DenseCtrl")) or custom_disconnected
+    expects_reachability = (
+        (arch not in ("Base", "D-GRAFT+-Parent", "D-GRAFT+", "D-GRAFT+-Sham", "D-GRAFT+-DenseCtrl"))
+        or bool(mechs)
+        or custom_disconnected
+    )
+    if arch in ("D-GRAFT+-Parent", "D-GRAFT+", "D-GRAFT+-Sham", "D-GRAFT+-DenseCtrl") and not custom_disconnected:
+        expects_reachability = False
     reach_ok = (max_delta > 1e-6) if expects_reachability else True
     passed = control_ok and reach_ok and (not custom_disconnected)
     hints = []
@@ -230,7 +242,17 @@ def run_a03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         loss.backward()
         ctx.counters["backward_passes"] += 1
 
-    # Check gradients on floating trainable parameters, especially mechanism-specific params
+    # Check gradients on declared mechanism parameters first, then fallback name patterns
+    mech_map = ctx.adapter.get_mechanism_parameters() if hasattr(ctx.adapter, "get_mechanism_parameters") else {}
+    mech_param_ids: set[int] = set()
+    # Since clone is a deepcopy of mod, match by name on clone via parameter names in mod
+    mod_mech_names: set[str] = set()
+    if mech_map:
+        by_obj_id = {id(p): name for name, p in mod.named_parameters()}
+        for plist in mech_map.values():
+            for p in plist:
+                if id(p) in by_obj_id:
+                    mod_mech_names.add(by_obj_id[id(p)])
     mech_grads: dict[str, float] = {}
     zero_mech_grads: list[str] = []
     nonfinite_grads: list[str] = []
@@ -243,10 +265,11 @@ def run_a03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             nonfinite_grads.append(name)
         if gnorm > 0.0:
             all_nonzero += 1
-        if any(k in name for k in ("x7_", "relation_scale", "pointer", "edge_mlp", "op_bank", "donor", "mech")):
+        is_mech = (name in mod_mech_names) or any(
+            k in name for k in ("x7_", "relation_scale", "pointer", "edge_mlp", "op_bank", "donor", "mech", "hexcore", "dsr")
+        )
+        if is_mech:
             mech_grads[name] = gnorm
-            # Note: _x7_donor_gate has grad 0 at exact 0-init because tanh(_x7_donor(x))==0 at step 0;
-            # _x7_donor itself MUST receive non-zero gradient!
             if gnorm == 0.0 and "_donor_gate" not in name:
                 zero_mech_grads.append(name)
 
@@ -289,7 +312,7 @@ def run_a03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def _eval_family_subset(ctx: EvaluatedContext, families: Sequence[str], *, eval_steps_override: int | None = None) -> list[Any]:
-    return ctx.evaluate_panel_cached("public_anchor_v1", families=families, eval_steps_override=eval_steps_override)
+    return ctx.evaluate_panel_cached(None, families=families, eval_steps_override=eval_steps_override)
 
 
 def run_a04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
@@ -317,21 +340,24 @@ def run_a04(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def run_a05(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """A05: Sequential reading mechanism (2-hop X03/X06 + query-update lesion if supported)."""
+    """A05: Sequential reading mechanism (2-hop X03/X06 + paired recurrence lesion if supported)."""
     if not ctx.adapter.capabilities.can_generate:
         return _make_a_result(contract, status=TestStatus.NOT_RUN_UNSUPPORTED, primary_value=None)
     rows = _eval_family_subset(ctx, ("X03", "X06"))
     exact = sum(1 for r in rows if r.exact_correct)
     lesion_delta = None
-    if ctx.adapter.capabilities.can_ablate_mechanisms:
-        panel = ctx.get_panel("public_anchor_v1")
+    paired_ids: list[str] = []
+    if ctx.adapter.capabilities.can_ablate_mechanisms and "disable_recurrence" in ctx.adapter.capabilities.supported_mechanisms:
+        panel = ctx.get_panel()
         sub = [c for c in panel.cases if c.family in ("X03", "X06")][:4]
+        paired_ids = [c.case_id for c in sub]
         with ctx.adapter.ablate_mechanism("disable_recurrence"):
             abl = [
                 score_case_prediction(c, p).raw_prediction
                 for c, p in zip(sub, ctx.adapter.generate_batch([x.public_prompt for x in sub], max_new_bytes=32))
             ]
-        base = [r.raw_prediction for r in rows if r.case_id in {c.case_id for c in sub}]
+        by_cid = {r.case_id: r.raw_prediction for r in rows}
+        base = [by_cid[c.case_id] for c in sub]
         lesion_delta = sum(1 for a, b in zip(abl, base) if a != b) / max(1, len(sub))
     return _make_a_result(
         contract,
@@ -340,19 +366,31 @@ def run_a05(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=100.0 * exact / max(1, len(rows)),
         numerator=exact,
         denominator=len(rows),
-        submetrics={"lesion_prediction_flip_rate": lesion_delta},
+        submetrics={"lesion_prediction_flip_rate": lesion_delta, "paired_case_ids": paired_ids},
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
 
 
 def run_a06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """A06: Relations & binding (entity permutation, directed edge reversal on C05 + lesion)."""
+    """A06: Relations & binding (directed counterfactual sensitivity + entity-rename equivariance on C05)."""
     if not ctx.adapter.capabilities.can_generate:
         return _make_a_result(contract, status=TestStatus.NOT_RUN_UNSUPPORTED, primary_value=None)
     rows = _eval_family_subset(ctx, ("C05_RELATIONAL_GRAPH_CF",))
     exact = sum(1 for r in rows if r.exact_correct)
+    by_parent: dict[str, list[Any]] = {}
+    for r in rows:
+        by_parent.setdefault(r.parent_id, []).append(r)
     rename_ok = sum(1 for r in rows if r.edit_relevance == "rename" and r.exact_correct)
     rename_tot = sum(1 for r in rows if r.edit_relevance == "rename")
+    reversal_pairs = 0
+    reversal_flip_ok = 0
+    for grp in by_parent.values():
+        b = [x for x in grp if not x.is_edited]
+        e = [x for x in grp if x.is_edited and x.edit_relevance == "relevant"]
+        if b and e and b[0].expected_payload != e[0].expected_payload:
+            reversal_pairs += 1
+            if b[0].raw_prediction != e[0].raw_prediction and b[0].exact_correct and e[0].exact_correct:
+                reversal_flip_ok += 1
     return _make_a_result(
         contract,
         status=TestStatus.OBSERVED,
@@ -360,7 +398,12 @@ def run_a06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=100.0 * exact / max(1, len(rows)),
         numerator=exact,
         denominator=len(rows),
-        submetrics={"rename_equivariance_exact": rename_ok, "rename_total": rename_tot},
+        submetrics={
+            "rename_equivariance_exact": rename_ok,
+            "rename_total": rename_tot,
+            "directed_reversal_pairs": reversal_pairs,
+            "directed_reversal_flip_ok": reversal_flip_ok,
+        },
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
 
@@ -421,20 +464,33 @@ def run_a08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 
 def run_a09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
-    """A09: Memory episode reset, selective retention & override checks."""
+    """A09: Cross-episode memory reset determinism + C08 temporal revision checks."""
     if not ctx.adapter.capabilities.can_generate:
         return _make_a_result(contract, status=TestStatus.NOT_RUN_UNSUPPORTED, primary_value=None)
+    panel = ctx.get_panel()
+    probe_a = panel.cases[0].public_prompt
+    probe_b = panel.cases[-1].public_prompt
     ctx.adapter.reset_memory()
+    fresh_b = ctx.adapter.generate_batch([probe_b], max_new_bytes=32, use_persistent_state=False)[0].raw_text
+    # Persist episode A, then reset, then evaluate B
+    _ = ctx.adapter.generate_batch([probe_a], max_new_bytes=24, use_persistent_state=True)
+    ctx.adapter.reset_memory()
+    after_reset_b = ctx.adapter.generate_batch([probe_b], max_new_bytes=32, use_persistent_state=True)[0].raw_text
+    ctx.adapter.reset_memory()
+    reset_clean = fresh_b == after_reset_b
+
     rows = _eval_family_subset(ctx, ("C08_ADAPTIVE_MEMORY_REVISION", "X04", "X07", "X08"))
     exact = sum(1 for r in rows if r.exact_correct)
     return _make_a_result(
         contract,
-        status=TestStatus.OBSERVED,
+        status=TestStatus.OBSERVED if reset_clean else TestStatus.FAIL,
         primary_value=exact / max(1, len(rows)),
-        score_0_100=100.0 * exact / max(1, len(rows)),
+        score_0_100=100.0 * exact / max(1, len(rows)) if reset_clean else 0.0,
         numerator=exact,
         denominator=len(rows),
-        submetrics={"reset_supported": ctx.adapter.capabilities.can_reset_memory},
+        submetrics={"reset_supported": ctx.adapter.capabilities.can_reset_memory, "cross_episode_reset_clean": reset_clean},
+        failure_reason="Cross-episode state persisted after reset_memory()" if not reset_clean else None,
+        hints=("memory_reset_leakage",) if not reset_clean else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
     )
 
@@ -449,7 +505,7 @@ def run_a10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             failure_reason="Adapter does not expose hidden state swap hooks",
             is_fixture=ctx.adapter.manifest.is_fixture,
         )
-    panel = ctx.get_panel("public_anchor_v1")
+    panel = ctx.get_panel()
     cases = list(panel.cases[:6])
     donor_prompt = panel.cases[-1].public_prompt
     prompts = [c.public_prompt for c in cases]
@@ -479,7 +535,8 @@ def run_a11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         return mod_or_res
     mod = mod_or_res
     arch = str(ctx.adapter.manifest.architecture_id or "")
-    has_donor = hasattr(mod, "_x7_donor") and getattr(mod, "_x7_donor") is not None
+    graft_params = list(ctx.adapter.get_graft_parameters()) if hasattr(ctx.adapter, "get_graft_parameters") else []
+    has_donor = bool(graft_params) or (hasattr(mod, "_x7_donor") and getattr(mod, "_x7_donor") is not None)
     if not has_donor and "GRAFT" not in arch:
         return _make_a_result(
             contract,
@@ -497,7 +554,11 @@ def run_a11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             p_off = mod(toks, pos, mask, prompt_end_positions=ends)["p_unified"]
         donor_delta = float((p_intact - p_off).abs().max().item())
 
-    # Check gradient on donor weights using an isolated clone
+    # Match graft parameter names cleanly on isolated clone
+    orig_by_id = {id(p): n for n, p in mod.named_parameters()}
+    graft_names = {orig_by_id[id(p)] for p in graft_params if id(p) in orig_by_id}
+    if not graft_names:
+        graft_names = {n for n, _ in mod.named_parameters() if ("donor" in n.lower() or "graft" in n.lower()) and "_gate" not in n.lower()}
     clone = deepcopy(mod)
     clone.train()
     clone.zero_grad(set_to_none=True)
@@ -506,10 +567,12 @@ def run_a11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         loss = -out["log_p_unified"][:, -1].mean()
         loss.backward()
         ctx.counters["backward_passes"] += 1
-    donor_param = getattr(getattr(clone, "_x7_donor", None), "weight", None)
-    donor_grad = float(donor_param.grad.detach().norm().item()) if (donor_param is not None and donor_param.grad is not None) else 0.0
-    donor_weight_norm = float(donor_param.detach().norm().item()) if donor_param is not None else 0.0
-    zero_init_preserved = donor_weight_norm == 0.0
+    checked_params = [p for n, p in clone.named_parameters() if n in graft_names and "_gate" not in n.lower()]
+    if not checked_params and getattr(clone, "_x7_donor", None) is not None:
+        checked_params = [clone._x7_donor.weight]
+    donor_grad = sum(float(p.grad.detach().norm().item()) for p in checked_params if p.grad is not None)
+    donor_weight_norm = sum(float(p.detach().norm().item()) for p in checked_params)
+    zero_init_preserved = len(checked_params) > 0 and donor_weight_norm == 0.0
 
     # Disconnected graft: zero gradient despite existing donor pathway!
     if donor_grad == 0.0:
@@ -596,8 +659,58 @@ def run_a12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_a13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """A13: Stopping & execution-control causal coupling + HEXCORE CE-14/CE-19 diagnostic probes."""
+    mod = ctx.adapter.get_torch_module()
+    if mod is None:
+        return _make_a_result(contract, status=TestStatus.NOT_APPLICABLE, primary_value=None, failure_reason="No PyTorch module")
+    ctrl = ctx.adapter.get_stopping_controller() if hasattr(ctx.adapter, "get_stopping_controller") else None
+    has_halt = (ctrl is not None) or any("halt" in n.lower() or "stop" in n.lower() for n, _ in mod.named_parameters()) or hasattr(mod, "halt_controller")
+    if not has_halt and not getattr(mod, "_force_disconnected_stopping", False):
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Model exposes no stopping/halting controller",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    dev = next(mod.parameters()).device
+    toks, pos, mask, ends = _sample_toks(device=dev)
+    with torch.no_grad():
+        out = mod(toks, pos, mask, prompt_end_positions=ends)
+    has_halt_signal = ("halt_logit" in out) or ("stop_logit" in out) or (ctrl is not None)
+    forced_disconnect = bool(getattr(mod, "_force_disconnected_stopping", False))
+    causal_coupled = True
+    if has_halt_signal and hasattr(mod, "generate_bytes_batch"):
+        prompts = ["FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=12@1", "FAMILY=X03 ; GOAL=beta ; FACTS=beta->gamma@1"]
+        gens_a = ctx.adapter.generate_batch(prompts, max_new_bytes=20)
+        if forced_disconnect:
+            causal_coupled = False
+        elif hasattr(mod, "controls_execution") and not bool(getattr(mod, "controls_execution")):
+            causal_coupled = False
+        elif hasattr(mod, "force_halt_mode"):
+            with mod.force_halt_mode(True):
+                gens_b = ctx.adapter.generate_batch(prompts, max_new_bytes=20)
+            causal_coupled = any(a.raw_text != b.raw_text or a.generated_bytes != b.generated_bytes for a, b in zip(gens_a, gens_b))
+
+    passed = has_halt_signal and causal_coupled and (not forced_disconnect)
+    return _make_a_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=1.0 if passed else 0.0,
+        score_0_100=100.0 if passed else 0.0,
+        numerator=int(passed),
+        denominator=1,
+        submetrics={"has_halt_signal": has_halt_signal, "causal_coupled": causal_coupled, "forced_disconnect": forced_disconnect},
+        failure_reason="Stopping/halt signal does not causally control generation execution" if not passed else None,
+        hints=("disconnected_stopping_controller",) if not passed else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_architecture_contracts() -> list[TestContract]:
-    """Return all 12 immutable Architecture & Component test contracts (A01 - A12)."""
+    """Return all 13 immutable Architecture & Component test contracts (A01 - A13)."""
     subs = ("architecture", "checkpoint", "model", "recipe", "fixture")
     return [
         TestContract(
@@ -735,5 +848,17 @@ def build_architecture_contracts() -> list[TestContract]:
             description="Runs Palantiri validate_fp16_autocast_forward_backward plus minimal/padded input checks.",
             runner_fn=run_a12,
             known_controls=("fp16_overflow_fixture",),
+        ),
+        TestContract(
+            test_id="A13", version="2.0.0", name="Stopping & Execution-Control Causal Coupling",
+            category="architecture", tier=TestTier.T2,
+            scientific_claim="Computed stopping/halting signals causally control execution termination rather than being bypassed.",
+            applicable_subjects=subs, required_capabilities=("can_forward_logits",),
+            primary_metric="stopping_causal_coupling_pass", metric_unit="rate", direction="invariant",
+            score_mapping_bounds=(0.0, 1.0), thresholds={"min_rate": 1.0}, dependencies=("A01",),
+            estimated_cost_ms=35, profiles=("quick", "standard", "deep", "research"),
+            description="Detects stopping controllers that compute halt logits without controlling generation (X8/CE-14 defect).",
+            runner_fn=run_a13,
+            known_controls=("disconnected_stopping_fixture",),
         ),
     ]

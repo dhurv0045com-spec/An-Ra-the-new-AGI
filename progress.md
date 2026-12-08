@@ -620,3 +620,9 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 
 ### 2026-12-08 | Elendril | V8-X8 Complete Everything-In-One Master Report
 - Published `Experiment Result/V8-X8/V8_X8_COMPLETE_MASTER_REPORT.md` (`51.6 KB`) consolidating all 15 X8 acceptance answers, `8/8` GAUNTLET negative-discovery metrics, live `GAUNTLET_DECISION` audit, `17`-arm CPU vs `69`-job GPU calibration, `23`-cohort + `10` paired bootstrap CI tables, full Integration Coverage Matrix, X9 roadmap, and the complete 69-row per-job GPU ledger.
+
+### 2026-12-09 | Antigravity | GAUNTLET v2.0.0 Universal Benchmark, X8 Audit & L8 Contracts
+- Upgraded `gauntlet/` from v1.0.0 to v2.0.0 (`61` testers `I01`-`I08`, `D01`-`D10`, `A01`-`A13`, `L01`-`L10`, `C01`-`C13`, `G01`-`G03`, `E01`-`E04`; `9` `0-100` `rating_profiles`; `QualificationVerdict`; `compare_cohorts`; `audit-x8`; Kahn/heapq planner; read-only `verify_run`).
+- Fixed all 8 confirmed X8 defects (`ANSWER:10` vs `ANSWER:1`/dict-string parsing, `D10` training-stream overlap, `I07` unpaired ablations/truncation, `I08` exposure scaling, `A13` stopping coupling, anti-fabrication) and all Palantiri L8 `P0`/`P1`/`P2`/API items without modifying `anra_v5/planthir/` or `experiments/x8/`.
+- Audited `X8_ALL_69_RESULTS.zip` (`Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION/`): detected `69` dict-string zero-syntax jobs, `367/8192` overlapping S20 presentations, `36` unpaired ablation jobs, `58` `TERMINAL_UNIDENTIFIABILITY` flags, `S20(8192)` vs `S50(4096)` mismatch, and `BLOCKED_MISSING_ARTIFACT` (0 `.pt` binaries).
+- Verified `42 passed` (`tests/test_gauntlet_*.py`, `test_planthir_two_agent_manuals.py`, `test_planthir_level7.py`, `test_x7b_math.py`, `test_x8_hexcore_gauntlet.py`; pre-existing upstream `tests/__init__.py` drift in `test_elendril_tree.py` untouched).
