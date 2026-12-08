@@ -1,0 +1,67 @@
+{
+  "experiment": "Gen C-V7 Exp 2: Unsupervised Coprime-Depth Operator Discovery (CD-N08) & CE-52 Boundary",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "z6_nonidentity_ops": 5,
+  "part_a_invertible_z6_zero_step_labels": {
+    "noncoprime_terminal_L3_L6": {
+      "L1": 0.2267,
+      "L2": 0.18,
+      "L3": 0.92,
+      "L5": 0.2267,
+      "L16": 0.2467,
+      "L32": 0.2267
+    },
+    "unshared_coprime_L2_L3": {
+      "L1": 0,
+      "L2": 1,
+      "L3": 1,
+      "L5": 0,
+      "L16": 0.2,
+      "L32": 0.2
+    },
+    "shared_coprime_L2_L3_raw": {
+      "L1": 0.66,
+      "L2": 0.78,
+      "L3": 0.8133,
+      "L5": 0.74,
+      "L16": 0.78,
+      "L32": 0.7533
+    },
+    "shared_coprime_L2_L3_birkhoff_cd_n08": {
+      "L1": 0.78,
+      "L2": 0.8333,
+      "L3": 0.9467,
+      "L5": 0.84,
+      "L16": 0.8933,
+      "L32": 0.8933
+    },
+    "bezout_transpose_cd_n08": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 1,
+      "L5": 1,
+      "L16": 1,
+      "L32": 1
+    }
+  },
+  "part_b_ce52_noninvertible_semigroup": {
+    "ce52_coprime_L2_L3_L5_no_L1": {
+      "L1": 0.6667,
+      "L2": 1,
+      "L3": 1,
+      "L16": 1
+    },
+    "ce52_with_L1_anchor": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 1,
+      "L16": 1
+    }
+  }
+}

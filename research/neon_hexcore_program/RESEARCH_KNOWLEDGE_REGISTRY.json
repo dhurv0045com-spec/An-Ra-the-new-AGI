@@ -1,5 +1,5 @@
 {
-  "schema": "anra-knowledge-registry-v2.2",
+  "schema": "anra-knowledge-registry-v2.3",
   "last_updated": "2026-12-08",
   "canonical_markdown": "research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
   "repository": "dhurv0045com-spec/An-Ra-the-new-AGI",
@@ -54,7 +54,12 @@
     "gen_c_v6": {
       "label": "Gen C-V6 Fundamental Unresolved Problems of AN-RA (Hitchhiker Y7/Y8/Y8B f101d7f4 synthesis, Four Invariance Laws, Thm 39-47, CE-42..50, 8 reference modules & 4 controlled 5-seed bridges)",
       "branch": "anra-hexcore",
-      "commits": ["gen-c-v6-head"]
+      "commits": ["f844c60"]
+    },
+    "gen_c_v7": {
+      "label": "Gen C-V7 Open Queue Breakthroughs (Q-P1.2 PDTAM & Recency-Sink Softmax Thm 48/CE-51, Q-P2.1 Unsupervised Coprime-Depth Bezout-Transpose Thm 49/49b/CE-52, Q-P2.2 Layerwise CSB-GSNP N09-v6 Thm 50/CE-53, Donors D18-D19 & GAUNTLET HX11-HX13)",
+      "branch": "anra-hexcore",
+      "commits": ["gen-c-v7-head"]
     },
     "siblings": {
       "elendril": "84570d50",
@@ -259,6 +264,48 @@
             "research/gen_c_v5_neural_bridge/exp_v5_2_n08_internalization_vs_trace.json"
           ],
           "key_evidence": "X8 GPU (84570d50) exposed DEF-19 (1.5x uniform weight no-op, exact Q 249/160==249/160) & CE-40 trace-format cliff (31.25% L3 -> 1.04% transfer). Gen C-V5 LatentInternalizedCDCE keeps identical autonomous terminal format with training-only coprime latent probe: 1.000 across L=3,5,6,8,12 vs 0.000 trace imitator & 0.175 terminal/X8-noop (5 seeds, local bridge; GPU S20/S50 pending)."
+        },
+        {
+          "id": "K-2.6",
+          "atlas_ids": [],
+          "title": "Projective Delta-Tombstone Associative Scan (PDTAM) & Recency-Sink Softmax Memory (Thm 48 / CE-51 / Q-P1.2 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU integration into Hitchhiker AvendiY6/Y8B KV-bank & fast-weight state blocks"],
+          "known_limitations": "Non-orthogonal dense keys incur O(eps^4) coherence perturbation without multi-pass refinement or key repulsion; Hitchhiker GPU replication pending.",
+          "latest_verification_commit": "gen-c-v7-head",
+          "sources": [
+            "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+            "research/gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+            "research/gen_c_v7_breakthroughs/exp_v7_1_nonmonotonic_memory_pdtam.mjs",
+            "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 48 & CE-51 (content-only tie_gap=0, null_mass=0; additive ghost diff^2=2; PDTAM O(log T) parallel==seq & multi-hop erasure); 5-seed bridge S={4,8,16,32}: Y8B baseline 0.4859 conflict / 0.000 erase & multihop -> Recency-Sink 1.0000, PDTAM ortho 1.0000 (0.0 par-seq diff), PDTAM dense (coh=0.2589) 0.9969 overall (1.0000 conflict/erase/multihop)."
+        },
+        {
+          "id": "K-2.7",
+          "atlas_ids": [],
+          "title": "Unsupervised Coprime-Depth Operator Discovery & Convex Bezout-Transpose Factorization (CD-N08 / Thm 49 & 49b / CE-52)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Extension of closed-form Bezout factorization to continuous latent Transformer states"],
+          "known_limitations": "Exact recovery without L=1 applies to invertible/group dynamics; non-invertible absorbing semigroups are strictly bounded by CE-52 (T1^L == T2^L for all L >= 2).",
+          "latest_verification_commit": "gen-c-v7-head",
+          "sources": [
+            "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+            "research/gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+            "research/gen_c_v7_breakthroughs/exp_v7_2_unsupervised_coprime_depth.mjs",
+            "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
+          ],
+          "key_evidence": "Exhaustive S_4 & Q Thm 49/49b (0/24 collisions, M^3 (M^2)^T == M) + CE-52 3-state absorbing witness; 5-seed Z_6 zero-step-label bridge: noncoprime L3/6 0.2267 L32, Birkhoff BPTT L2/3 0.8933 L32, Convex Bezout-Transpose CD-N08 1.0000 across L=1,2,3,5,16,32; CE-52 boundary verified (0.6667 vs 1.0000 with L=1)."
         }
       ]
     },
@@ -532,6 +579,27 @@
             "research/gen_c_v6_foundations/exp_v6_4_continual_consolidation_and_meta_learning.mjs"
           ],
           "key_evidence": "Exact Q Thm 44 & 47 (CE-47, CE-50); 5-seed bridges: CSB-CL achieves 0.986 across 10 tasks in d=12 (0.802 5-step forward transfer, 2.8 free dims recovered) vs 0.240 static freeze (0.000 late-6) & 0.182 FT; equivariant bounded meta-rule beats Adam by 9.4x (unseen task), 21.3x (width 128), and 5.3x (ill-conditioned) while coordinate meta-optimizer diverges to 10000.0."
+        },
+        {
+          "id": "K-5.5",
+          "atlas_ids": ["N09"],
+          "title": "Layerwise Shared-Basis Consolidating GSNP (LayerwiseCSBGSNPAdapter N09-v6 / Thm 50 / CE-53 / Q-P2.2 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU S20/S50 Transformer continual scaling & dynamic max_atoms growth under unbounded orthogonal novelty"],
+          "known_limitations": "Fixed max_atoms ceiling still saturates if unbounded streams continuously inject strictly orthogonal novel atoms (late8=0.7537 vs mid8=0.9102 after Task-12 shift); GPU confirmation pending.",
+          "latest_verification_commit": "gen-c-v7-head",
+          "sources": [
+            "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+            "research/gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+            "research/gen_c_v7_breakthroughs/exp_v7_3_layerwise_csb_gsnp_deep_continual.mjs",
+            "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 50 & CE-53 (0 layerwise drift vs 5/4 Layer-1 & 5 Layer-2 amplified drift in unfrozen shared LoRA); 5-seed T=20 tasks in 2-layer d=16 trunk (5x beyond static d/r=4): N09-v6 hits 0.8446 avg20, 0.0000 forgetting, 0.0000 Layer-1 drift, 2080 params (4.9x compression) vs static_gsnp4 (0.1904), replay (0.4632), unfrozen_shared_lora (0.6776), head_only_dsr (0.7550 at 5376 params)."
         }
       ]
     },
@@ -663,22 +731,24 @@
     {"id": "D14", "symbol": "LayerwiseGSNPAdapter & GSNPExpandableDSRLayer (N09-v5 Thm 36 All-Layer)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
     {"id": "D15", "symbol": "LatentInternalizedCDCE & AdaptiveFiberCDCE (N08-v5 Thm 37 Format-Invariant)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
     {"id": "D16", "symbol": "MuPBilinearConfig & SpectralFunctionPreservingExpander (Law I Thm 39-40)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
-    {"id": "D17", "symbol": "Gen C-V6 Foundations Suite (FourCell, QuotientInferencer, RolloutPOMDP, CSB-CL, ActiveRank, EquivariantMeta)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"}
+    {"id": "D17", "symbol": "Gen C-V6 Foundations Suite (FourCell, QuotientInferencer, RolloutPOMDP, CSB-CL, ActiveRank, EquivariantMeta)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
+    {"id": "D18", "symbol": "ProjectiveDeltaTombstoneMemory (PDTAM) & RecencySinkSoftmaxMemory (Thm 48 / Q-P1.2)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"},
+    {"id": "D19", "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & bezout_transpose_factorize (Thm 49b)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"}
   ],
-  "counterexamples_count": 50,
+  "counterexamples_count": 53,
   "refuted_hypotheses_count": 8,
   "defects_count": 22,
   "regressions_repaired_count": 7,
-  "gauntlet_hexcore_testers_count": 10,
+  "gauntlet_hexcore_testers_count": 13,
   "prioritized_queue": [
-    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8 P0/P1 contracts (OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX10 BEFORE any further GPU spend"},
+    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8 P0/P1 contracts (OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX13 BEFORE any further GPU spend"},
     {"id": "Q-P0.2", "priority": "P0", "status": "PROTOTYPE_V5_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Single focused S20 GPU verification of N07-v5 ResidualCompetenceRouter + N08-v5 LatentInternalizedCDCE + HexCoreMuonV3 Weyl Guard vs independent AdamW"},
-    {"id": "Q-P0.3", "priority": "P0", "status": "PROTOTYPE_V5_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Focused S20 multi-task continual run of N09-v5 LayerwiseGSNPAdapter vs equal-capacity replay & head-only DSR under Palantiri L8 DynamicCapacityProtocol"},
+    {"id": "Q-P0.3", "priority": "P0", "status": "PROTOTYPE_V7_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Focused S20 multi-task continual run of N09-v6 LayerwiseCSBGSNPAdapter (D19) vs equal-capacity replay & head-only DSR under Palantiri L8 DynamicCapacityProtocol"},
     {"id": "Q-P1.1", "priority": "P1", "status": "OPEN", "title": "Multi-seed CDCE graft quartet onto converged Elendril X7B parent (fix DEF-12 x6 packaging)"},
-    {"id": "Q-P1.2", "priority": "P1", "status": "OPEN", "title": "Solve Hitchhiker Y8B queried-key erasure (0/384) via hybrid AR-CT/AdaptiveFiber state core"},
+    {"id": "Q-P1.2", "priority": "P1", "status": "PROTOTYPE_V7_SOLVED_PENDING_HITCHHIKER_GPU_INTEGRATION", "title": "Integrate PDTAM / RecencySinkSoftmaxMemory (D18) into Hitchhiker Y8B to solve queried-key erasure (0/384) & conflict_last_write (221/384) on GPU"},
     {"id": "Q-P1.3", "priority": "P1", "status": "OPEN", "title": "End-to-end ExecutedMetacognitiveController + Symmetry-Twin VOI + Active Shortcut Querying loop"},
-    {"id": "Q-P2.1", "priority": "P2", "status": "OPEN", "title": "Unsupervised latent process discovery without training-time coprime step probes"},
-    {"id": "Q-P2.2", "priority": "P2", "status": "OPEN", "title": "High-plasticity sub-linear adapter growth for unbounded multimodal overlapping streams (T >> 16)"},
+    {"id": "Q-P2.1", "priority": "P2", "status": "GROUP_CASE_SOLVED_BY_THM49B_NONINVERTIBLE_OPEN", "title": "Extend unsupervised Coprime-Depth Bezout-Transpose (Thm 49b) from finite groups to continuous latent Transformer operators & bounded non-invertible semigroups (CE-52)"},
+    {"id": "Q-P2.2", "priority": "P2", "status": "PROTOTYPE_V7_SOLVED_PENDING_GPU_SCALING", "title": "Scale LayerwiseCSBGSNPAdapter (N09-v6 / D19) with dynamic SFPE basis expansion for unbounded orthogonal novelty on S20/S50 GPU"},
     {"id": "Q-P2.3", "priority": "P2", "status": "OPEN", "title": "Non-Markovian content-addressable compilation beyond finite state spaces"}
   ]
 }
