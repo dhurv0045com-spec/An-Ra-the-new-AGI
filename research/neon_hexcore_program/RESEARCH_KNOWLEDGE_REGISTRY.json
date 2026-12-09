@@ -1,0 +1,754 @@
+{
+  "schema": "anra-knowledge-registry-v2.3",
+  "last_updated": "2026-12-08",
+  "canonical_markdown": "research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
+  "repository": "dhurv0045com-spec/An-Ra-the-new-AGI",
+  "taxonomy_rule": "Every capability entry has EXACTLY ONE primary_status string plus separate structured supporting_evidence, mathematical_validity, empirical_scope, implementation_maturity, integration_readiness, outstanding_dependencies, known_limitations, and latest_verification_commit fields.",
+  "zero_merge_access": {
+    "primary_branches": [
+      "neon/hexcore-grand-discovery",
+      "anra-hexcore"
+    ],
+    "consumer_branches": [
+      "Elendril",
+      "hitchhiker",
+      "palantiri",
+      "anra-hexcore",
+      "neon/hexcore-grand-discovery",
+      "main"
+    ],
+    "git_show_cmd": "git show origin/neon/hexcore-grand-discovery:research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
+    "single_file_checkout_cmd": "git checkout origin/neon/hexcore-grand-discovery -- research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.json"
+  },
+  "provenance_generations": {
+    "gen_a": {
+      "label": "Original Hexcore Cycles 1-7, C4-01..C4-08, P0",
+      "branch": "anra-hexcore",
+      "commits": ["41f0d143", "5c2dfb20"]
+    },
+    "gen_b": {
+      "label": "Codex Independent GPU Validation & Kaggle Review",
+      "branch": "anra-hexcore",
+      "commits": ["7b6579e0"]
+    },
+    "gen_c": {
+      "label": "Neon Hexcore Reconstruction & V2 GPU Campaign (NB1-NB4)",
+      "branch": "neon/hexcore-grand-discovery",
+      "commits": ["395d52ec", "f368f75a", "ca6f9f63"]
+    },
+    "gen_c_v3": {
+      "label": "Gen C-V3 Mechanistic Prototypes (N07, N08, N09; Thm 28-30; CE-31..33)",
+      "branch": "anra-hexcore",
+      "commits": ["fd35efd9"]
+    },
+    "gen_c_v4": {
+      "label": "Gen C-V4 Scientific Completion, Regression Repair (REG-01..07), Lifecycle Repair (DEF-13..16), Thm 31-33, CE-34..36, Unified Synergy & Kaggle Campaigns A-C",
+      "branch": "anra-hexcore",
+      "commits": ["0dc200a"]
+    },
+    "gen_c_v5": {
+      "label": "Gen C-V5 Independent Elendril V8-X8 Transfer Audit (84570d50), Neural Mechanism Reconstruction (N07-v5, N08-v5, N09-v5, HexCoreMuonV3, Curator v2, ExecutedMetacognitiveController), Thm 34-38, CE-37..41, DEF-17..22, GAUNTLET HX01-HX10 & Palantiri L8 RFC",
+      "branch": "anra-hexcore",
+      "commits": ["6d97089"]
+    },
+    "gen_c_v6": {
+      "label": "Gen C-V6 Fundamental Unresolved Problems of AN-RA (Hitchhiker Y7/Y8/Y8B f101d7f4 synthesis, Four Invariance Laws, Thm 39-47, CE-42..50, 8 reference modules & 4 controlled 5-seed bridges)",
+      "branch": "anra-hexcore",
+      "commits": ["f844c60"]
+    },
+    "gen_c_v7": {
+      "label": "Gen C-V7 Open Queue Breakthroughs (Q-P1.2 PDTAM & Recency-Sink Softmax Thm 48/CE-51, Q-P2.1 Unsupervised Coprime-Depth Bezout-Transpose Thm 49/49b/CE-52, Q-P2.2 Layerwise CSB-GSNP N09-v6 Thm 50/CE-53, Donors D18-D19 & GAUNTLET HX11-HX13)",
+      "branch": "anra-hexcore",
+      "commits": ["gen-c-v7-head"]
+    },
+    "siblings": {
+      "elendril": "84570d50",
+      "hitchhiker": "f101d7f4",
+      "palantiri": "ca5bcef",
+      "gauntlet": "e2c1bad"
+    }
+  },
+  "epistemic_tags": [
+    "PROVEN-MATH",
+    "EMPIRICAL-SPECIALIZED",
+    "PROMISING-NEURAL",
+    "ENGINEERED-CAPABILITY",
+    "FAILED-HYPOTHESIS",
+    "IMPL-DEFECT",
+    "UNRESOLVED"
+  ],
+  "capability_domains": [
+    {
+      "id": "D1",
+      "name": "Algebraic Identifiability, Symmetry Discovery & Active Epistemic Querying",
+      "entries": [
+        {
+          "id": "K-1.1",
+          "atlas_ids": ["M01"],
+          "title": "Compositional Gauge Identifiability (CCGA, Parikh-SNF, Ambient Centralizer & Hankel Floor)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Applies to finite discrete or linearizable bilinear state transitions; synthetic preflight audit for NLP.",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "training/hexcore_curator.py",
+            "research/xfactor_discovery_005/proofA_identifiability_obstructions.py",
+            "research/neon_hexcore_program/benchmarks/identifiable_worlds.py"
+          ],
+          "key_evidence": "Exact Q-rank and SNF verified; exposed 53.6% unidentifiable edges in Gen B policy='random'; HEX-V3 oracle 1024/1024 exact."
+        },
+        {
+          "id": "K-1.2",
+          "atlas_ids": ["M02"],
+          "title": "Active Epistemic Gauge-Challenger & Reconstructed Curator v2 (CanonicalSplitCustody + AdaptiveEpistemicCurator)",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["PROVEN-MATH", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Scaling Bayesian version-space EIG to open-domain neural representations"],
+          "known_limitations": "Elendril X8 exposed split leakage (DEF-21) and 5/138 DBL(0)==NEG(0) degenerate counterfactuals (CE-41); Curator v2 repairs both with 0 leaks & 0 collisions, winning scarce budget N=4 (1.000 vs 0.724 random) and saturating at N>=8 once random covers generators.",
+          "latest_verification_commit": "gen-c-v5-head",
+          "sources": [
+            "training/hexcore_curator.py",
+            "research/gen_c_v5_neural_bridge/exp_v5_4_curator_and_metacognition.mjs",
+            "research/gen_c_v5_neural_bridge/proof_gen_c_v5_theorems.py"
+          ],
+          "key_evidence": "NB1 GPU matched Bellman DP; Gen C-V5 CanonicalSplitCustody + AdaptiveEpistemicCurator (Thm 38 / CE-41 cure) yields 0 leaks, 0 degenerate pairs, and 1.000 transfer at N=4 (vs 0.724 random & 0.721 leaky X8 curator)."
+        },
+        {
+          "id": "K-1.3",
+          "atlas_ids": ["M02", "N02"],
+          "title": "Relational Bisimulation Alignment (RBA & Repaired Procrustes Continuous SG-RBA)",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "PARTIAL_THEORY",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Non-orthogonal continuous gauge extension"],
+          "known_limitations": "Assumes near-orthogonal coordinate gauges and anchor trajectories.",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "training/hexcore_curator.py",
+            "research/neon_hexcore_program/core/learning_algorithms.py"
+          ],
+          "key_evidence": "N02 repairs Cycle 7 exp4 2-anchor failure (0.6957 -> 0.000000 err on SO(2)xSO(2) at sigma=0, 0.0038 at sigma=0.01 in NB1 GPU)."
+        },
+        {
+          "id": "K-1.4",
+          "atlas_ids": [],
+          "title": "Law II: Four-Cell Counterfactual Orthogonalization, 1-Shot Syntax Quotient Inference & Active Information-Rank Sampling (Thm 41-42, 45)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Extend discrete convention quotient to continuous natural-language paraphrases"],
+          "known_limitations": "Discrete convention inference requires an entity lexer and finite structural syntax family; latent program execution uses training-time step supervision.",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_2_algorithm_acquisition_and_data_rank.mjs",
+            "research/gen_c_v6_foundations/exp_v6_3_representation_invariance_and_control.mjs"
+          ],
+          "key_evidence": "Exact Q/combinatorial Thm 41-42, 45 (CE-44..45, CE-48); 5-seed bridges: 4-cell latent program learner 1.000 vs 0.000 parity; flanked 1-demo syntax quotient 1.000 (0.00 ambiguity) vs 0.085 fixed surface & 0.757 bare-chain shift involution; active EIG 1.000 at N=8 vs 0.025 random fresh & 0.075 fixed low-rank."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "Compositional State Geometries, Contractive Cones & Parallel Execution",
+      "entries": [
+        {
+          "id": "K-2.1",
+          "atlas_ids": ["M06", "M07", "M08", "M09", "M10", "M19"],
+          "title": "Metric Geometry Duality & 8-Geometry Contractive Operator Family",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_R_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "PRODUCTION_REPAIRED_PYTORCH",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "No single geometry solves both merges and orthogonal rotations (Thm 13); must route via DualFiber or AdaptiveFiberCDCE.",
+          "latest_verification_commit": "gen-c-v4-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/neon_hexcore_program/core/geometries.py"
+          ],
+          "key_evidence": "NB1 GPU 5-seed L=16 confirms Thm 13: delta1 0.0180 vs unconstrained 2.574 (max_spec=12.29) on discrete_merge; polar_l2 0.0519 on so_rotation; signed_l1 0.0774 on CE-16. Gen C-V4 repaired REG-01 & REG-02."
+        },
+        {
+          "id": "K-2.2",
+          "atlas_ids": ["N05"],
+          "title": "FP32-Safe O(log2 T) Parallel Associative Affine Scan",
+          "primary_status": "ENGINEERED-CAPABILITY",
+          "supporting_evidence": [],
+          "mathematical_validity": "EXACT_R_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Keep per-head state dimension <= 16 for GPU memory bandwidth.",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "research/neon_hexcore_program/core/parallel_scan.py"
+          ],
+          "key_evidence": "Replaces 21x slower Python loops; NB1 GPU forward parity 2.38e-7, backward parity 4.77e-7, passes FP16 AST & Half shields."
+        },
+        {
+          "id": "K-2.3",
+          "atlas_ids": ["N01"],
+          "title": "Contextual Dual-Cone Compiler-Executor (CDCE) & CDCEByteAdapter",
+          "primary_status": "PROMISING-NEURAL",
+          "supporting_evidence": ["ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "PARTIAL_THEORY",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "RESEARCH_PROTOTYPE",
+          "integration_readiness": "CONDITIONAL",
+          "outstanding_dependencies": ["Pair with N08 coprime trajectory supervision", "Competent >=80% parent before grafting"],
+          "known_limitations": "Fails zero-shot L16 under final-token CE alone (CE-32) or on unconverged parents (NB4).",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "research/neon_hexcore_program/core/contextual_compiler.py",
+            "research/neon_hexcore_program/architectures/models.py"
+          ],
+          "key_evidence": "Solves CE-29; beats baseline_rope in NB2 across all optimizers (peak 25.35%); causally active in NB4 (55-61% donor flips) but requires step supervision & competent parent."
+        },
+        {
+          "id": "K-2.4",
+          "atlas_ids": ["M03", "M04", "M05"],
+          "title": "Endomorphic Closure, Perron-Gauge Canonicalization (PGC) & Dual-Conservation",
+          "primary_status": "FAILED-HYPOTHESIS",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "REFUTED",
+          "empirical_scope": "EXACT_PYTHON_SYNTHETIC",
+          "implementation_maturity": "SUPERSEDED",
+          "integration_readiness": "SUPERSEDED",
+          "outstanding_dependencies": [],
+          "known_limitations": "Standalone PGC refuted on non-normal monoids (Thm 9, lambda_min >= 0.235); Delta1 conservation retained only structurally.",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "research/neon_hexcore_program/core/learning_algorithms.py",
+            "research/xfactor_discovery_004/exp2_q2_wedderburn_exact.py"
+          ],
+          "key_evidence": "Standalone PGC refuted on non-normal monoids (Thm 9, lambda_min >= 0.235); Delta1 conservation retained as structural constraint only."
+        },
+        {
+          "id": "K-2.5",
+          "atlas_ids": ["N08"],
+          "title": "Identifiability-Matched Adaptive-Fiber Contextual Compiler (AdaptiveFiberCDCE / Thm 29 & 33 / CE-32 & CE-36 Cure)",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["PROVEN-MATH", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["Owner Kaggle 2xT4 GPU Campaign A execution on raw text-rendered HEX-V3"],
+          "known_limitations": "PyTorch AdaptiveFiberCDCE runtime verified statically & via parity tests; GPU neural HEX-V3 confirmation pending Campaign A.",
+          "latest_verification_commit": "gen-c-v5-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v4/proof_gen_c_v4_theorems.py",
+            "research/gen_c_v5_neural_bridge/proof_gen_c_v5_theorems.py",
+            "research/gen_c_v5_neural_bridge/exp_v5_2_n08_internalization_vs_trace.mjs",
+            "research/gen_c_v5_neural_bridge/exp_v5_2_n08_internalization_vs_trace.json"
+          ],
+          "key_evidence": "X8 GPU (84570d50) exposed DEF-19 (1.5x uniform weight no-op, exact Q 249/160==249/160) & CE-40 trace-format cliff (31.25% L3 -> 1.04% transfer). Gen C-V5 LatentInternalizedCDCE keeps identical autonomous terminal format with training-only coprime latent probe: 1.000 across L=3,5,6,8,12 vs 0.000 trace imitator & 0.175 terminal/X8-noop (5 seeds, local bridge; GPU S20/S50 pending)."
+        },
+        {
+          "id": "K-2.6",
+          "atlas_ids": [],
+          "title": "Projective Delta-Tombstone Associative Scan (PDTAM) & Recency-Sink Softmax Memory (Thm 48 / CE-51 / Q-P1.2 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU integration into Hitchhiker AvendiY6/Y8B KV-bank & fast-weight state blocks"],
+          "known_limitations": "Non-orthogonal dense keys incur O(eps^4) coherence perturbation without multi-pass refinement or key repulsion; Hitchhiker GPU replication pending.",
+          "latest_verification_commit": "gen-c-v7-head",
+          "sources": [
+            "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+            "research/gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+            "research/gen_c_v7_breakthroughs/exp_v7_1_nonmonotonic_memory_pdtam.mjs",
+            "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 48 & CE-51 (content-only tie_gap=0, null_mass=0; additive ghost diff^2=2; PDTAM O(log T) parallel==seq & multi-hop erasure); 5-seed bridge S={4,8,16,32}: Y8B baseline 0.4859 conflict / 0.000 erase & multihop -> Recency-Sink 1.0000, PDTAM ortho 1.0000 (0.0 par-seq diff), PDTAM dense (coh=0.2589) 0.9969 overall (1.0000 conflict/erase/multihop)."
+        },
+        {
+          "id": "K-2.7",
+          "atlas_ids": [],
+          "title": "Unsupervised Coprime-Depth Operator Discovery & Convex Bezout-Transpose Factorization (CD-N08 / Thm 49 & 49b / CE-52)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Extension of closed-form Bezout factorization to continuous latent Transformer states"],
+          "known_limitations": "Exact recovery without L=1 applies to invertible/group dynamics; non-invertible absorbing semigroups are strictly bounded by CE-52 (T1^L == T2^L for all L >= 2).",
+          "latest_verification_commit": "gen-c-v7-head",
+          "sources": [
+            "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+            "research/gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+            "research/gen_c_v7_breakthroughs/exp_v7_2_unsupervised_coprime_depth.mjs",
+            "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
+          ],
+          "key_evidence": "Exhaustive S_4 & Q Thm 49/49b (0/24 collisions, M^3 (M^2)^T == M) + CE-52 3-state absorbing witness; 5-seed Z_6 zero-step-label bridge: noncoprime L3/6 0.2267 L32, Birkhoff BPTT L2/3 0.8933 L32, Convex Bezout-Transpose CD-N08 1.0000 across L=1,2,3,5,16,32; CE-52 boundary verified (0.6667 vs 1.0000 with L=1)."
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "Dual-Stream Cognitive Architecture, Mandatory Transport & Routing",
+      "entries": [
+        {
+          "id": "K-3.1",
+          "atlas_ids": ["M11", "M13", "M24"],
+          "title": "Residual Bypass Starvation Law & Mandatory State Transport (MST / AR-CT)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "PRODUCTION_REPAIRED_PYTORCH",
+          "integration_readiness": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+          "outstanding_dependencies": ["Multi-seed GPU replication with Sham-State controls in Campaign C"],
+          "known_limitations": "Historical commit 5c2dfb20 regressed AR-CT & LM-head isolation (REG-03..07); fully repaired in Gen C-V4.",
+          "latest_verification_commit": "gen-c-v4-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "anra_brain.py",
+            "tests/test_hexcore_integration.py"
+          ],
+          "key_evidence": "C4-01..04 MST +0.7262 main effect, 0.9150 L10; NB3 S3 qios_v2 beats baseline_rope (25.46% vs 18.29%, Holm p=0.0061); Gen C-V4 restored token_embed anchoring, KV-cache, LM isolation, and Thm 27 test."
+        },
+        {
+          "id": "K-3.2",
+          "atlas_ids": ["M12", "N06"],
+          "title": "Legacy Coupled Polarized Cognitive Router (NonDilutedCognitiveRouter)",
+          "primary_status": "IMPL-DEFECT",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "REFUTED",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "SUPERSEDED",
+          "integration_readiness": "SUPERSEDED",
+          "outstanding_dependencies": ["Superseded by K-3.5 / D13 DecoupledCompetenceRouter (N07-v4)"],
+          "known_limitations": "Suffers DEF-11 / CE-31 early polarization collapse (alpha < 0.05 in 14/14 NB3 checkpoints).",
+          "latest_verification_commit": "gen-c-v4-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/neon_hexcore_program/core/contextual_compiler.py"
+          ],
+          "key_evidence": "C4-03 separated retrieval/comp without fast shortcuts, but NB3 exposed irreversible alpha -> 0.002 collapse under fast shortcuts (DEF-11)."
+        },
+        {
+          "id": "K-3.3",
+          "atlas_ids": ["M22"],
+          "title": "Token-Anchored Routing, Training Basin Geometry (Point-7) & Distractor Robustness",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["PROMISING-NEURAL"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "PRODUCTION_REPAIRED_PYTORCH",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Repairs L2 convergence variance (100% 10/10 seeds), but does not alone induce OOD L10 without N08 trajectory identifiability.",
+          "latest_verification_commit": "gen-c-v4-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/neon_hexcore_program/experiments/exp_nb1_mechanisms.py"
+          ],
+          "key_evidence": "NB1 GPU 10-seed probe: varied distractors lift L2 from 73-77% to 100.00% (10/10 seeds) and L10 mean by +4.6 to +6.9 pp."
+        },
+        {
+          "id": "K-3.4",
+          "atlas_ids": ["M14"],
+          "title": "Cross-Branch Hybrids (Elendril X7B / PointerRoPE Grafts & Hitchhiker Y8B)",
+          "primary_status": "PROMISING-NEURAL",
+          "supporting_evidence": ["UNRESOLVED"],
+          "mathematical_validity": "PARTIAL_THEORY",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "RESEARCH_PROTOTYPE",
+          "integration_readiness": "CONDITIONAL",
+          "outstanding_dependencies": ["Owner Kaggle Campaign C 5-seed Elendril R-Ref & Hitchhiker Y8B hybrid replication"],
+          "known_limitations": "Elendril X7B belief-ce S20 hits 64/64 familiar but 0-0.78% 10-family DIAG; Hitchhiker Y8B hits 384/384 clean reads/overwrites but 0/384 erasure.",
+          "latest_verification_commit": "c1626853",
+          "sources": [
+            "research/neon_hexcore_program/architectures/models.py",
+            "notebooks/GEN_C_V4_CAMPAIGN_C_CROSSBRANCH_ELENDRIL_HITCHHIKER_S20_T4X2.ipynb"
+          ],
+          "key_evidence": "Gen B E-graft +4.83 pp (1 seed); Elendril X7B (c1626853) 64/64 familiar / 12/20 mid / 8/32 novel; Hitchhiker Y8B (f101d7f4) 384/384 clean 32-slot reads/overwrites, 221/384 appends, 0/384 erasure."
+        },
+        {
+          "id": "K-3.5",
+          "atlas_ids": ["N07"],
+          "title": "Residual-Delta Competence-Calibrated Router (ResidualCompetenceRouter N07-v5 / Thm 34 / CE-37 & DEF-16..18 Cure)",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["PROVEN-MATH", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["Focused GPU S20/S50 validation with Palantiri L8 OptimizerReceipt & C4-01 causal switches"],
+          "known_limitations": "X8 GPU (84570d50) collapsed to alpha~=0.005 due to CE-37 (80% syntax majority under convex blend: dL/da=+22/125>0), DEF-16 (log_p_unified scale hijack), DEF-17 (G-FEEDBACK actually ran MuonV2, not AdamW), and DEF-18 (0.2x LR damping). N07-v5 residual-delta + Soft-RMS reaches compL4=0.728 (causal drop 0.558 vs X8 0.060, syntax 1.000) in 5-seed mixed-token bridge, with honest remaining BPTT local minima; GPU confirmation pending.",
+          "latest_verification_commit": "gen-c-v5-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v5_neural_bridge/proof_gen_c_v5_theorems.py",
+            "research/gen_c_v5_neural_bridge/exp_v5_1_n07_neural_bridge_and_optimizers.mjs",
+            "research/gen_c_v5_neural_bridge/exp_v5_1_n07_neural_bridge_and_optimizers.json"
+          ],
+          "key_evidence": "Exact Q Thm 34/CE-37 proves residual-delta has 0 syntax pressure & lifts alpha (-12/25<0); 5-seed mixed-token bridge (85% syntax / 15% unseen L=4 comp, no oracle flag): N07-v5 hits 1.000 syntax, 0.728 compL4, 0.558 C4-01 causal drop vs X8 mismatch 0.254 compL4 / 0.060 drop (even at misleading alpha_comp=0.950)."
+        },
+        {
+          "id": "K-3.6",
+          "atlas_ids": ["N07", "N08", "N09"],
+          "title": "Unified Cognitive Synergy Principle (N07 x N08 x N09 8-Cell Matrix)",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["PROVEN-MATH"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "RESEARCH_PROTOTYPE",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["Owner Kaggle Campaign C end-to-end S20 GPU synergy run"],
+          "known_limitations": "Verified on 5-seed synthetic dual-world periodic continual benchmark; end-to-end Transformer GPU scaling queued in Campaign C.",
+          "latest_verification_commit": "gen-c-v4-head",
+          "sources": [
+            "research/gen_c_v4/exp_v4_4_unified_synergy_matrix.mjs",
+            "research/gen_c_v4/exp_v4_4_unified_synergy_matrix.json"
+          ],
+          "key_evidence": "5-seed 8-cell matrix presenting shortcut collapse + periodic L6 ambiguity + zero-replay continual shift: ONLY N07+N08+N09 achieves UnifiedHarmonic = 1.0000 (Ret=1.0, WorldA_L16_Ret=1.0, WorldB_L16=1.0); all 7 incomplete cells score UnifiedHarmonic = 0.0000."
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "Learning Algorithms, Algebraic Initialization & Certified Optimization",
+      "entries": [
+        {
+          "id": "K-4.1",
+          "atlas_ids": ["M18"],
+          "title": "HexCoreMuonV2 & Certified Holder-SVD Spectral Guard (CE-25 Repair)",
+          "primary_status": "PROMISING-NEURAL",
+          "supporting_evidence": ["PROVEN-MATH", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_R_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "PRODUCTION_REPAIRED_PYTORCH",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Keep embeddings, readouts, and DSR layers on AdamW; set spectral cap tau >= sqrt(k).",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "training/hexcore_muon.py",
+            "training/anra_optimizer.py",
+            "research/neon_hexcore_program/core/learning_algorithms.py"
+          ],
+          "key_evidence": "CE-25 100% caught (L=64 norm bounded to 1.000 vs 4.345e11); NB1 reproduces Gen B bug (58.1% vs 99.7% step-100); NB2 adds +2.43 to +3.13 pp over AdamW across all architectures."
+        },
+        {
+          "id": "K-4.2",
+          "atlas_ids": ["M16", "M17", "M23"],
+          "title": "Algebraic Quotient Deconvolution (SQFL) & Koopman-SQFL",
+          "primary_status": "FAILED-HYPOTHESIS",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "REFUTED",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "RESEARCH_PROTOTYPE",
+          "integration_readiness": "SUPERSEDED",
+          "outstanding_dependencies": [],
+          "known_limitations": "Chaotic nonlinear maps explode (CE-23: 4410 MSE at L=8); disconnected graphs fail (CE-22).",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "research/neon_hexcore_program/core/learning_algorithms.py"
+          ],
+          "key_evidence": "NB1 GPU: connected SQFL max_err 9.54e-7, rational Koopman L8 MSE 0.0190 vs chaotic logistic r=3.9 blowup 4410.29 (CE-23); disconnected CE-22 caught."
+        },
+        {
+          "id": "K-4.3",
+          "atlas_ids": [],
+          "title": "Law I: muP-Bilinear Spectral Scaling, SFPE Zero-Drift Expansion & Effective-Rank Capacity Budgeting (Thm 39-40)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU 20M -> 1B Transformer validation with 1/sqrt(L) depth scaling"],
+          "known_limitations": "Verified in controlled bilinear/categorical bridges up to width 768; deep nonlinear 1B GPU confirmation remains pending.",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_1_scale_stability_and_sfpe.mjs"
+          ],
+          "key_evidence": "Exact Q Thm 39-40 / CE-42..43 proves 182.7x D^(3/2) AdamW bilinear shock & 99.9788% redundant nullspace at D=3091, V=64; 5-seed bridge reproduces Y8 collapse (w=768: 0.202, p_max=0.996) vs muP 1.000 across w=16..768; SFPE hits 0.000000 drift, 0.3713 step-1 grad, 1.000 old / 0.967 new vs 0.0000 sym-zero grad; 2 independent heads hit 1.000 at 6.4x fewer params than bloated single head (0.500)."
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "Continual Learning, Memoryless Dormant Retention & Capacity Boundaries",
+      "entries": [
+        {
+          "id": "K-5.1",
+          "atlas_ids": ["M21"],
+          "title": "Memoryless Dormant-Subspace Retention (MemorylessDSR-V2 + CE-30 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "PRODUCTION_REPAIRED_PYTORCH",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Static full-rank protection freezes plasticity when rank(Q1) -> d (Thm 19); use K-5.2 or K-5.3 for full-rank streams. Gen C-V4 repaired REG-06.",
+          "latest_verification_commit": "gen-c-v4-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/c4_priorities_and_retention/proof_c4_and_retention.py",
+            "research/neon_hexcore_program/core/memory_dsr.py"
+          ],
+          "key_evidence": "C4P: 0.0000 forgetting across 500 dormant steps (5/5 seeds); Gen C CE-30 AdamW cure verified; NB2 confirms Thm 19 rank saturation freeze."
+        },
+        {
+          "id": "K-5.2",
+          "atlas_ids": ["N03"],
+          "title": "Bounded-Rank Spectral Sketch Retention (LowRankSubspaceDSR)",
+          "primary_status": "PROMISING-NEURAL",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "PARTIAL_THEORY",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Suffers forgetting when full-rank high-overlap tasks exceed max_rank (use K-5.3 N09-v4).",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "research/neon_hexcore_program/core/memory_dsr.py",
+            "research/neon_hexcore_program/experiments/exp_nb2_interactions.py"
+          ],
+          "key_evidence": "NB2 GPU winner: 100% old / 100% new (0% forget) on orthogonal_low_rank; 99.83-100% old / 95.14-96.35% new (0-0.17% forget) on moderate_overlap, beating replay_64 (81.42% old) with zero replay."
+        },
+        {
+          "id": "K-5.3",
+          "atlas_ids": ["N09"],
+          "title": "Layerwise Subspace-Protected Expandable Backbone Adapter (LayerwiseGSNPAdapter N09-v5 / Thm 36 / DEF-20 & CE-39 Cure)",
+          "primary_status": "EMPIRICAL-SPECIALIZED",
+          "supporting_evidence": ["PROVEN-MATH", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["Palantiri L8 DynamicCapacityProtocol + GPU S20/S50 multi-task continual run"],
+          "known_limitations": "X8 GPU (84570d50) suffered 75.0 pp forgetting under head-only N09 DSR despite 4.61e-9 head drift (CE-39 trunk rotation). N09-v5 layerwise adapters cut trunk drift 359x (10.05->0.028), hit 0.000 forgetting, and beat strictly larger replay16 (0.597 vs 0.511 avg5) with fewer params (1468 vs 1500+960 replay), but compact rank=4 adapters trade off peak single-task plasticity (0.597 vs 0.757 replay; 0.692 at rank=8) and remain bounded by CE-33.",
+          "latest_verification_commit": "gen-c-v5-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v5_neural_bridge/proof_gen_c_v5_theorems.py",
+            "research/gen_c_v5_neural_bridge/exp_v5_3_n09_shared_backbone_continual.mjs",
+            "research/gen_c_v5_neural_bridge/exp_v5_3_n09_shared_backbone_continual.json"
+          ],
+          "key_evidence": "Exact Q Thm 36/CE-39 (head-only 0 drift yet 100% Task-0 error under trunk rotation vs 0/0 layerwise); 5-seed 5-task+multimodal shared-backbone bridge: N09-v5 (1468 params, 0 replay) achieves 0.597 avg5, 0.000 forgetting, 0.028 trunk drift, 4/4 unknown-boundary detections vs X8 head-only DSR (0.402 avg5, 0.452 forgetting, 10.050 drift) & strictly-larger replay16 (0.511 avg5, 0.307 forgetting, 1500 params+960 floats)."
+        },
+        {
+          "id": "K-5.4",
+          "atlas_ids": [],
+          "title": "Law IV: Consolidated Shared-Basis Continual Learning (CSB-CL) & Equivariant Bounded Meta-Learning (Thm 44, 47)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Task-ID-free deep nonlinear shared-basis routing & non-convex Transformer meta-learning"],
+          "known_limitations": "CSB-CL uses compact per-task coordinates alpha_t and respects the Eckart-Young irreducible conflict floor (0.9370 MSE on 16 orthogonal tasks in d=12); equivariant meta-learning verified on convex/ill-conditioned quadratic transfer axes.",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_4_continual_consolidation_and_meta_learning.mjs"
+          ],
+          "key_evidence": "Exact Q Thm 44 & 47 (CE-47, CE-50); 5-seed bridges: CSB-CL achieves 0.986 across 10 tasks in d=12 (0.802 5-step forward transfer, 2.8 free dims recovered) vs 0.240 static freeze (0.000 late-6) & 0.182 FT; equivariant bounded meta-rule beats Adam by 9.4x (unseen task), 21.3x (width 128), and 5.3x (ill-conditioned) while coordinate meta-optimizer diverges to 10000.0."
+        },
+        {
+          "id": "K-5.5",
+          "atlas_ids": ["N09"],
+          "title": "Layerwise Shared-Basis Consolidating GSNP (LayerwiseCSBGSNPAdapter N09-v6 / Thm 50 / CE-53 / Q-P2.2 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU S20/S50 Transformer continual scaling & dynamic max_atoms growth under unbounded orthogonal novelty"],
+          "known_limitations": "Fixed max_atoms ceiling still saturates if unbounded streams continuously inject strictly orthogonal novel atoms (late8=0.7537 vs mid8=0.9102 after Task-12 shift); GPU confirmation pending.",
+          "latest_verification_commit": "gen-c-v7-head",
+          "sources": [
+            "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+            "research/gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+            "research/gen_c_v7_breakthroughs/exp_v7_3_layerwise_csb_gsnp_deep_continual.mjs",
+            "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 50 & CE-53 (0 layerwise drift vs 5/4 Layer-1 & 5 Layer-2 amplified drift in unfrozen shared LoRA); 5-seed T=20 tasks in 2-layer d=16 trunk (5x beyond static d/r=4): N09-v6 hits 0.8446 avg20, 0.0000 forgetting, 0.0000 Layer-1 drift, 2080 params (4.9x compression) vs static_gsnp4 (0.1904), replay (0.4632), unfrozen_shared_lora (0.6776), head_only_dsr (0.7550 at 5376 params)."
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "Grounded Metacognition, Verification & Counterfactual Fault Localization",
+      "entries": [
+        {
+          "id": "K-6.1",
+          "atlas_ids": ["M20", "N04"],
+          "title": "No-Free-Lunch Internal Metacognition & ExecutedMetacognitiveController (D04-v2 / DEF-22 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": ["Wire Palantiri L8 ClosedLoopReasonerProtocol into S20/S50 eval harness"],
+          "known_limitations": "X8 models.py:265 zeroed struct_res and never executed halt_logit (DEF-22). D04-v2 executes all 5 actions using inference-time signals only, but safety remains strictly bounded by partial verifier coverage (CE-18).",
+          "latest_verification_commit": "gen-c-v5-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/neon_hexcore_program/core/metacognition.py",
+            "research/gen_c_v5_neural_bridge/exp_v5_4_curator_and_metacognition.mjs"
+          ],
+          "key_evidence": "Thm 12/CE-14 exact SWAP isometry; NB2 GPU N04 100% vs 33.3%; Gen C-V5 ExecutedMetacognitiveController (Thm 38) lifts closed-loop utility to +0.754 (80.0% corr, 0.0% wrong, 20.0% abstain, 100.0% CE-14 safe) vs X8 disconnected (-0.386, 0% safe) and pure stability (+0.006, 0% safe)."
+        },
+        {
+          "id": "K-6.2",
+          "atlas_ids": ["M20"],
+          "title": "O(log2 L) Counterfactual Fault Bisection & Erasure-Masking Bound",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Requires inspectable intermediate states; endpoint-only monitoring cannot defeat CE-19 erasure.",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/neon_hexcore_program/core/metacognition.py"
+          ],
+          "key_evidence": "NB2 GPU: localizes step-2 fault in 4/5/6/7 queries for L=8/16/32/64; cleanly flags CE-19 erasure masking."
+        },
+        {
+          "id": "K-6.3",
+          "atlas_ids": [],
+          "title": "Law III: Rollout-Calibrated Grounded POMDP Executive Control & Compositional Interface Contracts (Thm 43, 46)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Learning grounded partial verifiers in unstructured domains"],
+          "known_limitations": "Safety against confident wrong attractors remains bounded by partial verifier coverage (CE-18).",
+          "latest_verification_commit": "gen-c-v6-head",
+          "sources": [
+            "research/gen_c_v6_foundations/hexcore_foundations.py",
+            "research/gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+            "research/gen_c_v6_foundations/exp_v6_3_representation_invariance_and_control.mjs"
+          ],
+          "key_evidence": "Exact Q Thm 43 & 46 (CE-46, CE-49); 5-seed bridges: rollout-grounded POMDP achieves 1.000 acc, 0.000 false abstain, 1.000 CE-14 safe (+0.730 util) vs Y7 teacher-forced (0.489 false abstain, +0.351) & internal-conf-only (0.570 CE-14 safe, +0.143); contract-verified composition lifts E2E from 0.262 to 0.975."
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "Representation-Independent Benchmarks, Verification Shields & Observatory",
+      "entries": [
+        {
+          "id": "K-7.1",
+          "atlas_ids": [],
+          "title": "HEX-V3 Zero-Leakage 4-View Crossed Benchmark Suite",
+          "primary_status": "ENGINEERED-CAPABILITY",
+          "supporting_evidence": [],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Synthetic symbolic worlds; complement with real code/language tasks.",
+          "latest_verification_commit": "395d52ec",
+          "sources": [
+            "research/neon_hexcore_program/benchmarks/identifiable_worlds.py"
+          ],
+          "key_evidence": "1024/1024 public oracle exact, 0 train/dev/confirm overlaps, 5-stage process funnel, exports intermediate_states[0..L]."
+        },
+        {
+          "id": "K-7.2",
+          "atlas_ids": [],
+          "title": "Palantiri Observatory, GAUNTLET HX01-HX10 Diagnostic Pack & Palantiri Level-8 Native Contracts",
+          "primary_status": "ENGINEERED-CAPABILITY",
+          "supporting_evidence": [],
+          "mathematical_validity": "PARTIAL_THEORY",
+          "empirical_scope": "MULTI_SEED_GPU_CONFIRMED",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": ["Implement Palantiri L8 P0/P1 contracts (OptimizerReceipt, DynamicCapacityProtocol, ClosedLoopReasonerProtocol)"],
+          "known_limitations": "HX01-HX10 T0/T1/T2 checks catch wiring/algebraic/bridge defects pre-GPU, but require paired T3/T4 GPU tests for full S20/S50 convergence.",
+          "latest_verification_commit": "gen-c-v5-head",
+          "sources": [
+            "research/neon_hexcore_program/observatory.py",
+            "research/gen_c_v5_neural_bridge/gauntlet_hexcore_pack.py",
+            "research/gen_c_v5_neural_bridge/GAUNTLET_AGENT_FEEDBACK.md",
+            "research/gen_c_v5_neural_bridge/PALANTIRI_L8_FEEDBACK_AND_SPEC.md"
+          ],
+          "key_evidence": "Caught DEF-10 switch leak & FP16 bugs; Gen C-V5 contributed permanent 10-tester GAUNTLET v1.0 pack (HX01-HX10: 10/10 PASS with dual-gate planted-defect detection catching DEF-16..22 & CE-14/37..41) + Palantiri L8 ca5bcef RFC."
+        }
+      ]
+    }
+  ],
+  "transferable_donors": [
+    {"id": "D01", "symbol": "LowRankSubspaceDSR (Keep ONLY inside Layerwise N09-v5)", "readiness": "CONDITIONAL_LAYERWISE_ONLY", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/memory_dsr.py"},
+    {"id": "D02", "symbol": "associative_affine_scan", "readiness": "READY_NOW", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/parallel_scan.py"},
+    {"id": "D03", "symbol": "HexCoreMuonV3 & WeylAmortizedSpectralGuard (Thm 35; supersedes X8-slow V2)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "training/hexcore_muon.py"},
+    {"id": "D04", "symbol": "ExecutedMetacognitiveController & VerifierResidualStoppingController (D04-v2)", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D05", "symbol": "ContractiveOperatorBank", "readiness": "CONDITIONAL", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/geometries.py"},
+    {"id": "D06", "symbol": "Palantiri L7 Observatory + GAUNTLET HX01-HX10 Pack + HEX-V3", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "research/gen_c_v5_neural_bridge/gauntlet_hexcore_pack.py"},
+    {"id": "D07", "symbol": "Curator v2 (CanonicalSplitCustody + AdaptiveEpistemicCurator + SNF/Hankel)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "training/hexcore_curator.py"},
+    {"id": "D08", "symbol": "repaired_continuous_sgrba", "readiness": "READY_SPECIALIZED", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/learning_algorithms.py"},
+    {"id": "D09", "symbol": "ContextualDualConeExecutor & CDCEByteAdapter", "readiness": "CONDITIONAL", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/contextual_compiler.py"},
+    {"id": "D10", "symbol": "NonDilutedCognitiveRouter", "readiness": "SUPERSEDED_BY_D13", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/contextual_compiler.py"},
+    {"id": "D11", "symbol": "PointerRoPEModel & log_p_unified Graft", "readiness": "READY_TRUNK", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/architectures/models.py"},
+    {"id": "D12", "symbol": "ARCTStateBlock & C4-01 Causal Switches (REG-03..07 Repaired)", "readiness": "OPT_IN_PYTORCH_STATIC_QUALIFIED", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D13", "symbol": "ResidualCompetenceRouter (N07-v5 Thm 34 Soft-RMS Residual-Delta)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D14", "symbol": "LayerwiseGSNPAdapter & GSNPExpandableDSRLayer (N09-v5 Thm 36 All-Layer)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D15", "symbol": "LatentInternalizedCDCE & AdaptiveFiberCDCE (N08-v5 Thm 37 Format-Invariant)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D16", "symbol": "MuPBilinearConfig & SpectralFunctionPreservingExpander (Law I Thm 39-40)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
+    {"id": "D17", "symbol": "Gen C-V6 Foundations Suite (FourCell, QuotientInferencer, RolloutPOMDP, CSB-CL, ActiveRank, EquivariantMeta)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
+    {"id": "D18", "symbol": "ProjectiveDeltaTombstoneMemory (PDTAM) & RecencySinkSoftmaxMemory (Thm 48 / Q-P1.2)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"},
+    {"id": "D19", "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & bezout_transpose_factorize (Thm 49b)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"}
+  ],
+  "counterexamples_count": 53,
+  "refuted_hypotheses_count": 8,
+  "defects_count": 22,
+  "regressions_repaired_count": 7,
+  "gauntlet_hexcore_testers_count": 13,
+  "prioritized_queue": [
+    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8 P0/P1 contracts (OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX13 BEFORE any further GPU spend"},
+    {"id": "Q-P0.2", "priority": "P0", "status": "PROTOTYPE_V5_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Single focused S20 GPU verification of N07-v5 ResidualCompetenceRouter + N08-v5 LatentInternalizedCDCE + HexCoreMuonV3 Weyl Guard vs independent AdamW"},
+    {"id": "Q-P0.3", "priority": "P0", "status": "PROTOTYPE_V7_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Focused S20 multi-task continual run of N09-v6 LayerwiseCSBGSNPAdapter (D19) vs equal-capacity replay & head-only DSR under Palantiri L8 DynamicCapacityProtocol"},
+    {"id": "Q-P1.1", "priority": "P1", "status": "OPEN", "title": "Multi-seed CDCE graft quartet onto converged Elendril X7B parent (fix DEF-12 x6 packaging)"},
+    {"id": "Q-P1.2", "priority": "P1", "status": "PROTOTYPE_V7_SOLVED_PENDING_HITCHHIKER_GPU_INTEGRATION", "title": "Integrate PDTAM / RecencySinkSoftmaxMemory (D18) into Hitchhiker Y8B to solve queried-key erasure (0/384) & conflict_last_write (221/384) on GPU"},
+    {"id": "Q-P1.3", "priority": "P1", "status": "OPEN", "title": "End-to-end ExecutedMetacognitiveController + Symmetry-Twin VOI + Active Shortcut Querying loop"},
+    {"id": "Q-P2.1", "priority": "P2", "status": "GROUP_CASE_SOLVED_BY_THM49B_NONINVERTIBLE_OPEN", "title": "Extend unsupervised Coprime-Depth Bezout-Transpose (Thm 49b) from finite groups to continuous latent Transformer operators & bounded non-invertible semigroups (CE-52)"},
+    {"id": "Q-P2.2", "priority": "P2", "status": "PROTOTYPE_V7_SOLVED_PENDING_GPU_SCALING", "title": "Scale LayerwiseCSBGSNPAdapter (N09-v6 / D19) with dynamic SFPE basis expansion for unbounded orthogonal novelty on S20/S50 GPU"},
+    {"id": "Q-P2.3", "priority": "P2", "status": "OPEN", "title": "Non-Markovian content-addressable compilation beyond finite state spaces"}
+  ]
+}
