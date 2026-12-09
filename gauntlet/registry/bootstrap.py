@@ -1,4 +1,4 @@
-"""Default registry construction registering all 61 Gauntlet testers."""
+"""Default registry construction registering all 67 Gauntlet testers."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .catalog import TestRegistry
 
 
 def build_default_registry() -> TestRegistry:
-    """Create and populate the canonical Gauntlet v2.0 registry (61 versioned testers)."""
+    """Create and populate the canonical Gauntlet v2.0 registry (67 versioned testers)."""
     reg = TestRegistry()
     reg.register_many(build_integrity_contracts())
     reg.register_many(build_data_contracts())

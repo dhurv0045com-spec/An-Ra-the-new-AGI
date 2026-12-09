@@ -443,3 +443,78 @@ def build_healthy_stopping_model_adapter() -> X7ModelAdapter:
         architecture_id="P-Ref+",
         is_fixture=True,
     )
+
+
+def build_violated_spectral_norm_adapter() -> X7ModelAdapter:
+    adp = X7ModelAdapter(
+        GauntletReferenceByteModel("P-Ref+", seed=7),
+        subject_id="fixture-violated-spectral-norm",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
+    adp.manifest.metadata["spectral_audit"] = {"tau": 1.0, "max_spectral_norm": 4.25, "amortized_skip_rate": 0.9}
+    return adp
+
+
+def build_backbone_drift_adapter() -> X7ModelAdapter:
+    adp = X7ModelAdapter(
+        GauntletReferenceByteModel("P-Ref+", seed=7),
+        subject_id="fixture-backbone-drift",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
+    adp.manifest.metadata["backbone_drift_audit"] = {"layer_drifts": {"block_0": 0.0, "block_1": 0.085}, "tol": 1e-4}
+    return adp
+
+
+def build_broken_sfpe_adapter() -> X7ModelAdapter:
+    adp = X7ModelAdapter(
+        GauntletReferenceByteModel("P-Ref+", seed=7),
+        subject_id="fixture-broken-sfpe",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
+    adp.manifest.metadata["sfpe_audit"] = {"params_before": 1000, "params_after": 1500, "max_abs_logit_shift": 0.25, "tol": 1e-4}
+    return adp
+
+
+def build_starved_router_adapter() -> X7ModelAdapter:
+    adp = X7ModelAdapter(
+        GauntletReferenceByteModel("P-Ref+", seed=7),
+        subject_id="fixture-starved-router",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
+    adp.manifest.metadata["router_grad_audit"] = {"state_grad_norm": 1e-8, "min_grad_norm": 1e-4}
+    return adp
+
+
+def build_semigroup_collapse_dataset_adapter() -> DatasetAdapter:
+    row = {
+        "case_id": "sg-1",
+        "parent_id": "p-sg-1",
+        "family": "X01",
+        "prompt": "FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=1@1",
+        "gold_op": "ANSWER",
+        "gold_payload": "1",
+    }
+    return DatasetAdapter(
+        subject_id="fixture-semigroup-collapse",
+        splits={"anchor": [row]},
+        intended_recipe={
+            "operator_transitions": {"degenerate_mod13": [0, 0, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12]},
+            "coprime_depths": [4, 6],
+        },
+        is_fixture=True,
+    )
+
+
+def build_recency_sink_memory_adapter() -> SymbolicPolicyAdapter:
+    """Echoes the last assigned integer value even after DELETE, failing C14 tombstone queries."""
+    import re as _re
+
+    def _fn(prompt: str) -> str:
+        assigns = _re.findall(r"=\s*(\d+)", prompt)
+        return f"ANSWER:{assigns[-1]}" if assigns else "ABSTAIN:NONE"
+
+    return SymbolicPolicyAdapter("fixture-recency-sink", _fn, is_fixture=True)

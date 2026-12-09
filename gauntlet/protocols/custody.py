@@ -15,6 +15,32 @@ from gauntlet.contracts import BudgetSpec, TestTier, canonical_sha256
 PROTOCOL_VERSION = "gauntlet-protocol-v2.0"
 
 PROFILE_CONFIGS: dict[str, dict[str, Any]] = {
+    "smoke": {
+        "max_tier": TestTier.T2,
+        "max_wall_seconds": 15.0,
+        "per_test_timeout_seconds": 8.0,
+        "max_examples": 48,
+        "max_inference_tokens": 6_000,
+        "max_backward_passes": 8,
+        "max_updates": 2,
+        "parents_per_family": 1,
+        "rankable": False,
+        "panel_id": "smoke_canary_v1",
+        "description": "Sub-10s CPU CI / preflight verification subset; NOT rankable on comparability leaderboards.",
+    },
+    "canary": {
+        "max_tier": TestTier.T2,
+        "max_wall_seconds": 15.0,
+        "per_test_timeout_seconds": 8.0,
+        "max_examples": 48,
+        "max_inference_tokens": 6_000,
+        "max_backward_passes": 8,
+        "max_updates": 2,
+        "parents_per_family": 1,
+        "rankable": False,
+        "panel_id": "smoke_canary_v1",
+        "description": "Sub-10s CPU CI / canary alias of smoke profile; NOT rankable on comparability leaderboards.",
+    },
     "quick": {
         "max_tier": TestTier.T2,
         "max_wall_seconds": 30.0,

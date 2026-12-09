@@ -410,3 +410,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Fixed `anra_v5.{palantiri,planthir,planter}` `__all__` export symmetry (`ScientificObligation*`, `ObligationKind/Status`, `PreregisteredCorrectiveRule`) and added standardized `GenerationTelemetryRecord` / `normalize_generation_output` / `generate_telemetry_batch` (`scoring.py`).
 - Added `GauntletBridge.build_external_panel` + list/dict coercion (`gauntlet_bridge.py`), `audit_zip_binary_members` + post-export `FULL.zip` verification (`archives.py`), zip-aware `CheckpointCatalog.inspect_zip_archive`/`from_paths` (`checkpoint_intelligence.py`), and `sys.executable` subprocess normalization (`notebooks.py`, `scheduler.py`).
 - Updated 3-way manuals and `tests/test_planthir_level8.py`; verified `65 passed` (`test_planthir_*`, `test_elendril_tree`, `test_gauntlet_v2_x8_and_l8_contracts`, `cuda_available: false`) and zero edits under `gauntlet/`.
+
+### 2026-12-09 | Antigravity | Sync X9A GAUNTLET Feedback Fixes & 6 Native HEXCORE Testers
+- Synced `gauntlet/` (`2.0.0`, `67` testers incl. `A14`–`A17`, `D11`, `C14`, `with_checkpoint`, eager `value_kind`, `"smoke"`/`"canary"` profiles, `build_external_panel`) and `tests/test_gauntlet_*.py` without modifying `anra_v5/planthir/`.
+- Verified `34 passed` (`tests/test_planthir_level8.py`, `tests/test_gauntlet_*.py`) on `palantiri`.
