@@ -638,3 +638,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-10 | Antigravity | X9A pre-launch fixes (CODE_SHA=3fa9e4a5)
 - Replaced X8 substring scorer with GAUNTLET v2 screening; selective ZIP checkpoint extraction + arch loaders; removed 8-checkpoint cap (budget-aware).
 - Per-process RNG isolation, measured admission, safe interrupt/resume, optimizer ownership migration for SFPE/CSB-GSNP; 54 jobs preserved.
+
+### 2026-12-10 | ChatGPT | X9A owner-input launch corrections
+- Registered six exact owner-attached input display names and normalized Kaggle slugs; historical screening now stages one archive checkpoint at a time, deduplicates and rejects partial state-dict loading.
+- Fixed dual-device qualification test cardinality, wired X9A FULL resume discovery, included elapsed preparation in the runtime deadline and increased conservative export storage estimates; preserved all 54 research jobs.
+- Source inspection only; full regression and dual-T4 qualification remain pending in the owner notebook.

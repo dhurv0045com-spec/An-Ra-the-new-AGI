@@ -323,7 +323,9 @@ def test_production_config_qualification_covers_all_unique_x9a_sigs() -> None:
     qual = qualify_production_configs(jobs)
     assert qual["passed"] is True, qual
     assert qual["unique_config_count"] == len(expected_sigs)
-    assert len(qual["results"]) == len(expected_sigs)
+    assert len(qual["results"]) == len(expected_sigs) * len(qual["devices_qualified"])
+    for device in qual["devices_qualified"]:
+        assert sum(r["device"] == device for r in qual["results"]) == len(expected_sigs)
     assert all(r["passed"] for r in qual["results"])
     if not torch.cuda.is_available():
         assert qual["pending_dual_t4_preflight"] is True

@@ -62,9 +62,15 @@ def build_x9a_notebook(
             "ELENDRIL_V8_X9A_FULL.zip",
             "ELENDRIL_V8_X8A_FULL.zip",
             "ELENDRIL_V8_X8B_FULL.zip",
-            "X8_ALL_69_RESULTS.zip",
-            "ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c",
+            "ELENDRIL_V8_X6_FULL.zip",
             "X7_ALL_OUTPUTS.zip",
+            "X8_ALL_69_RESULTS.zip",
+            "ELENDRIL_V8_X6_KAGGLE_T45",
+            "ELENDRIL_V8_X7_KAGGLE_T4X27",
+            "ELENDRIL_V715_S20_KAGGLE_T4X2",
+            "ELENDRIL_V8_X2_KAGGLE_T4X2 (3)",
+            "ELENDRIL_V8_X8A_KAGGLE_T4X2",
+            "ELENDRIL_V8_X8B_KAGGLE_T4X2",
         ),
         mirror_outputs_to_working=True,
         working_export_globs=(
@@ -96,6 +102,10 @@ def build_x9a_notebook(
         ),
         require_dual_gpu=True,
     )
+    notebook["cells"][1]["source"][:0] = [
+        "import os, time\n",
+        "os.environ.setdefault('X9A_SESSION_STARTED_EPOCH', str(time.time()))\n",
+    ]
     return notebook
 
 

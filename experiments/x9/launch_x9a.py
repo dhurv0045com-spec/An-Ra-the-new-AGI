@@ -413,13 +413,14 @@ def _admit_with_orchestrator(
         sj = replace(j.to_session_job(source_commit=source_commit), updates=rem_u)
         session_jobs.append(sj)
         per_job_spu[j.job_id] = float(measured_spu_by_scale.get(eff_scale, next(iter(measured_spu_by_scale.values()))))
-        disk_by_group[j.scale] = 160 * 1024 * 1024 if eff_scale == "S20" else 80 * 1024 * 1024
+        # Exact-resume optimizer state plus a second copy in the FULL export.
+        disk_by_group[j.scale] = (512 if eff_scale == "S20" else 256) * 1024 * 1024
 
     default_spu = float(next(iter(measured_spu_by_scale.values())))
     plan = orch.admit_slice(
         session_jobs,
         measured_seconds_per_update=default_spu,
-        per_job_disk_bytes=80 * 1024 * 1024,
+        per_job_disk_bytes=256 * 1024 * 1024,
         parallel_workers=parallel_workers,
         per_job_seconds_per_update=per_job_spu,
         per_job_disk_bytes_by_group=disk_by_group,
@@ -581,6 +582,10 @@ def run_campaign(
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     src_commit = current_source_commit()
+    started_epoch = time.time()
+    if mode == "full":
+        started_epoch = float(os.environ.get("X9A_SESSION_STARTED_EPOCH", started_epoch))
+    campaign_deadline_epoch = started_epoch + max(0.0, float(max_minutes) - float(reserve_minutes)) * 60.0
 
     all_jobs = build_x9_registry("X9A")
     if mode == "cpu_canary":
@@ -614,12 +619,12 @@ def run_campaign(
     eff_hist_budget = float(
         hist_budget_seconds
         if hist_budget_seconds is not None
-        else min(600.0, max(30.0, float(max_minutes) * 60.0 * 0.12))
+        else min(2700.0, max(30.0, float(max_minutes) * 60.0 * 0.12))
     )
     hist_screen = screen_historical_checkpoints(
         hist_inv,
         extract_root=out / "historical_extracted",
-        budget_seconds=eff_hist_budget,
+        budget_seconds=min(eff_hist_budget, max(0.0, campaign_deadline_epoch - time.time())),
         device=screen_dev,
         eval_out_dir=out / "historical_gauntlet_eval",
         run_full_gauntlet_t2=(mode != "cpu_canary"),
@@ -638,12 +643,13 @@ def run_campaign(
     pending: dict[str, X9JobSpec] = {j.job_id: j for j in selected_jobs if j.job_id not in receipts}
     scales_to_profile = sorted({str(scale_override or j.scale) for j in pending.values()}) if pending else []
     measured_spu = profile_scale_latency(scales_to_profile, dev_lanes[0]) if scales_to_profile else {"S9": 0.1}
+    remaining_minutes = max(0.0, float(max_minutes) - (time.time() - started_epoch) / 60.0)
     admission_plan = _admit_with_orchestrator(
-        list(pending.values()),
+        list(pending.values()) if remaining_minutes > float(reserve_minutes) else [],
         interrupted_receipts,
         output_dir=out,
         source_commit=src_commit,
-        max_minutes=max_minutes,
+        max_minutes=max(remaining_minutes, float(reserve_minutes) + 0.05),
         reserve_minutes=reserve_minutes,
         parallel_workers=len(dev_lanes),
         measured_spu_by_scale=measured_spu,
@@ -657,8 +663,8 @@ def run_campaign(
     for d_id in deferred_ids:
         pending.pop(d_id, None)
 
-    deadline = time.monotonic() + max(0.05, float(max_minutes) - float(reserve_minutes)) * 60.0
-    deadline_epoch = time.time() + max(0.05, float(max_minutes) - float(reserve_minutes)) * 60.0
+    deadline_epoch = campaign_deadline_epoch
+    deadline = time.monotonic() + max(0.0, deadline_epoch - time.time())
     routing_log: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
     preempted = bool(deferred_ids)
@@ -896,6 +902,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     devs = [d.strip() for d in args.devices.split(",") if d.strip()] if args.devices else None
+
+    if args.full:
+        input_root = Path(args.kaggle_input_root)
+        if input_root.is_dir():
+            args.resume_input.extend(
+                str(p) for p in sorted(input_root.rglob("ELENDRIL_V8_X9A_FULL.zip"))
+            )
+        explicit_resume = os.environ.get("PLANTHIR_RESUME_INPUT")
+        if explicit_resume:
+            args.resume_input.append(explicit_resume)
+        args.resume_input = list(dict.fromkeys(args.resume_input))
 
     if args.preflight_only:
         rep = run_preflight(args.output, kaggle_input_root=args.kaggle_input_root, devices=devs)

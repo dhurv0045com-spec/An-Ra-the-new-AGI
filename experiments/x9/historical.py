@@ -6,6 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import re
+import shutil
+import tempfile
 from typing import Any, Mapping, Sequence
 import types
 import zipfile
@@ -25,19 +28,21 @@ from gauntlet.adapters.base import PredictionOutput, score_case_prediction
 from gauntlet.protocols.panels import build_panel
 
 KNOWN_HISTORICAL_SOURCES: tuple[str, ...] = (
+    "ELENDRIL_V8_X6_KAGGLE_T45",
+    "ELENDRIL_V8_X7_KAGGLE_T4X27",
+    "ELENDRIL_V715_S20_KAGGLE_T4X2",
+    "ELENDRIL_V8_X2_KAGGLE_T4X2 (3)",
     "ELENDRIL_V8_X8A_KAGGLE_T4X2",
     "ELENDRIL_V8_X8B_KAGGLE_T4X2",
-    "ELENDRIL_V8_X6_FULL.zip",
-    "X7_ALL_OUTPUTS.zip",
-    "ELENDRIL_V8_X7_KAGGLE_T4X288937eff1c",
-    "ELENDRIL_V8_X2_KAGGLE_T4X2",
-    "ELENDRIL_V715_S20_KAGGLE_T4X2",
-    "ELENDRIL_V7_KAGGLE_T4X2",
-    "ELENDRIL_V6_KAGGLE_T4X2",
 )
 
 WEIGHT_EXTENSIONS = {".pt", ".pth", ".safetensors", ".ckpt"}
 METADATA_NAMES = {"receipt.json", "spec.json", "manifest.json", "job_receipt.json"}
+
+
+def _source_key(value: str) -> str:
+    # Kaggle mounts display names as lower-case, hyphenated slugs.
+    return re.sub(r"[^a-z0-9]", "", value.lower())
 
 
 def _sha256_file(path: Path) -> str:
@@ -188,8 +193,13 @@ def discover_and_inventory_historical_inputs(input_root: str | Path) -> dict[str
         elif p.name == "receipt.json":
             receipts_count += 1
 
-    joined_paths = " ".join([w["path"] for w in unique_weights] + [a["path"] for a in archives]).lower()
-    missing = [s for s in KNOWN_HISTORICAL_SOURCES if s.lower().replace(".zip", "") not in joined_paths]
+    observed_paths = [w["path"] for w in unique_weights] + [a["path"] for a in archives]
+    # Match directory slugs, not only an archive filename. Discovery itself is content-based.
+    source_matches = {
+        name: [p for p in observed_paths if _source_key(name) in _source_key(p)]
+        for name in KNOWN_HISTORICAL_SOURCES
+    }
+    missing = [name for name, matches in source_matches.items() if not matches]
 
     return sanitize_for_json(
         {
@@ -201,6 +211,7 @@ def discover_and_inventory_historical_inputs(input_root: str | Path) -> dict[str
             "archives": archives,
             "receipts_count": receipts_count,
             "missing_known_sources": missing,
+            "attached_source_matches": source_matches,
         }
     )
 
@@ -324,7 +335,8 @@ def load_historical_model(
         if k in model_sd and isinstance(v, torch.Tensor) and tuple(v.shape) == tuple(model_sd[k].shape)
     }
     matched_ratio = float(len(filtered_sd) / max(1, len(model_sd)))
-    if matched_ratio < 0.75:
+    # A partially loaded model is not a historical checkpoint evaluation.
+    if len(filtered_sd) != len(model_sd) or len(filtered_sd) != len(sd):
         return None, {
             "status": "INCOMPATIBLE_STATE_DICT",
             "matched_keys": len(filtered_sd),
@@ -332,7 +344,7 @@ def load_historical_model(
             "matched_ratio": matched_ratio,
         }
 
-    incomp = model.load_state_dict(filtered_sd, strict=False)
+    incomp = model.load_state_dict(filtered_sd, strict=True)
     _normalize_generate_method(model)
     model.to(device)
     model.eval()
@@ -382,23 +394,101 @@ def screen_historical_checkpoints(
     run_full_gauntlet_t2: bool = True,
 ) -> dict[str, Any]:
     """Selectively extract ZIP weights and evaluate all compatible checkpoints via GAUNTLET v2 under time budget."""
-    candidates = extract_historical_checkpoints_from_archives(inventory, extract_root)
-    ordered = _prioritize_diverse_candidates(candidates)
+    # Inventory archive members without extracting them all. Only stage the current
+    # checkpoint, then release disk space before considering the next one.
+    t0 = time.monotonic()
+    ext_root = Path(extract_root)
+    ext_root.mkdir(parents=True, exist_ok=True)
+    ordered = _prioritize_diverse_candidates(inventory.get("unique_weight_files", ()))
+    archive_queues = []
+    for archive in inventory.get("archives", ()):
+        if not archive.get("has_weights"):
+            continue
+        with zipfile.ZipFile(str(archive["path"])) as zf:
+            members = [
+                i for i in zf.infolist()
+                if not i.is_dir()
+                and Path(i.filename).suffix.lower() in WEIGHT_EXTENSIONS
+                and ".." not in Path(i.filename).parts
+                and not Path(i.filename).is_absolute()
+            ]
+        archive_queues.append([
+            {"archive_path": str(archive["path"]), "member": i.filename,
+             "bytes": i.file_size, "job_id": Path(i.filename).parent.name}
+            for i in members
+        ])
+    # Interleave mounted files and different archives to avoid spending the entire
+    # historical budget on a single old campaign.
+    queues = [ordered] + archive_queues
+    ordered = []
+    for offset in range(max((len(q) for q in queues), default=0)):
+        for q in queues:
+            if offset < len(q):
+                ordered.append(q[offset])
     panel = build_panel("public_anchor_v1")
     anchor_cases = list(panel.cases[:12])
     out_base = Path(eval_out_dir) if eval_out_dir is not None else (Path(extract_root) / "gauntlet_screen")
     out_base.mkdir(parents=True, exist_ok=True)
 
-    t0 = time.monotonic()
     screened: list[dict[str, Any]] = []
     skipped_for_budget = 0
+    seen_shas: set[str] = set()
+    duplicate_count = 0
 
     for idx, item in enumerate(ordered):
         if idx > 0 and (time.monotonic() - t0) >= float(budget_seconds):
             skipped_for_budget = len(ordered) - idx
             break
         jid = str(item.get("job_id", f"hist_{idx}"))
+        staging = None
+        model = None
+        adapter = None
         try:
+            if "archive_path" in item:
+                # Maintain a conservative free-space reserve; no bulk unpacking.
+                if shutil.disk_usage(ext_root).free < int(item["bytes"]) + 2 * 1024**3:
+                    screened.append({"status": "DEFERRED_STORAGE", "job_id": jid,
+                                     "required_bytes": int(item["bytes"])})
+                    continue
+                staging = tempfile.TemporaryDirectory(prefix="one-checkpoint-", dir=ext_root)
+                stage = Path(staging.name)
+                member = str(item["member"])
+                target = stage / Path(member).name
+                with zipfile.ZipFile(str(item["archive_path"])) as zf:
+                    with zf.open(member) as reader, target.open("wb") as writer:
+                        shutil.copyfileobj(reader, writer, length=1024 * 1024)
+                    for meta_name in ("receipt.json", "spec.json", "JOB_RECEIPT.json", "job_receipt.json"):
+                        meta_member = str(Path(member).parent / meta_name)
+                        try:
+                            info = zf.getinfo(meta_member)
+                        except KeyError:
+                            continue
+                        if info.file_size <= 16 * 1024**2:
+                            (stage / meta_name).write_bytes(zf.read(meta_member))
+                sha = _sha256_file(target)
+                if sha in seen_shas:
+                    duplicate_count += 1
+                    continue
+                item = _extract_weight_record(
+                    target, sha, origin_archive=f"{Path(str(item['archive_path'])).name}:{member}"
+                )
+                jid = str(item.get("job_id", jid))
+            sha = str(item.get("sha256", ""))
+            if sha in seen_shas:
+                duplicate_count += 1
+                continue
+            if sha:
+                seen_shas.add(sha)
+            # If the owner archive contains a checkpoint receipt, reject hash mismatches.
+            for rec_name in ("receipt.json", "JOB_RECEIPT.json", "job_receipt.json"):
+                rec_path = Path(str(item["path"])).parent / rec_name
+                if not rec_path.is_file():
+                    continue
+                rec = json.loads(rec_path.read_text(encoding="utf-8"))
+                expected = rec.get("checkpoint_sha256")
+                if expected and Path(str(rec.get("checkpoint_path", Path(str(item["path"])).name))).name == Path(str(item["path"])).name:
+                    if str(expected) != sha:
+                        raise ValueError("Historical checkpoint SHA-256 differs from its receipt")
             model, load_info = load_historical_model(item, device=device)
             if model is None:
                 screened.append({"job_id": jid, "sha256": item.get("sha256"), **load_info})
@@ -454,17 +544,23 @@ def screen_historical_checkpoints(
                     **t2_payload,
                 }
             )
-            del model
-            if str(device).startswith("cuda") and torch.cuda.is_available():
-                torch.cuda.empty_cache()
         except Exception as exc:
             screened.append({"status": "ERROR", "job_id": jid, "error": f"{type(exc).__name__}: {exc}"})
+        finally:
+            adapter = None
+            model = None
+            if str(device).startswith("cuda") and torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            if staging is not None:
+                staging.cleanup()
 
     return sanitize_for_json(
         {
             "schema": "anra-x9-historical-screening-v2",
             "scorer": "gauntlet_v2_strict",
-            "total_unique_candidates": len(ordered),
+            "total_unique_candidates": len(ordered) - duplicate_count,
+            "candidate_count_is_upper_bound": skipped_for_budget > 0,
+            "duplicate_checkpoints_skipped": duplicate_count,
             "screened_count": len(screened),
             "skipped_for_budget": skipped_for_budget,
             "budget_exhausted": skipped_for_budget > 0,
