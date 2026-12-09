@@ -116,6 +116,9 @@ def export_session_archives(
     include_v6_manifest: bool | None = None,
     write_full_zip: bool = True,
     strict_summary_cap: bool = False,
+    required_binary_members: Sequence[str] | Mapping[str, str] = (),
+    min_full_binary_members: int = 0,
+    write_binary_audit_json: bool = False,
 ) -> dict[str, Any]:
     """Export streaming SHA-256 session bundles (writing FULL/EVIDENCE/ANALYSIS before capped SUMMARY)."""
 
@@ -243,6 +246,7 @@ def export_session_archives(
         archive_paths["evidence"] = str(e_zip)
         archive_hashes["evidence"] = e_sha
 
+    full_zip_binary_audit: dict[str, Any] | None = None
     if write_full_zip:
         f_zip = out / f"{prefix}_FULL.zip"
         f_sha = _write_zip(f_zip, f_map)
@@ -250,6 +254,30 @@ def export_session_archives(
         final_status["full_zip_sha256"] = f_sha
         archive_paths["full"] = str(f_zip)
         archive_hashes["full"] = f_sha
+        if required_binary_members or int(min_full_binary_members) > 0 or write_binary_audit_json:
+            if isinstance(required_binary_members, Mapping):
+                req_spec: Sequence[str] | Mapping[str, str] = {
+                    _validate_arc_name(k): str(v) for k, v in required_binary_members.items()
+                }
+            else:
+                req_map: dict[str, str] = {}
+                for raw_mem in required_binary_members:
+                    norm_m = _validate_arc_name(raw_mem)
+                    if norm_m in f_map:
+                        req_map[norm_m] = _stream_file_sha256(win_long_path(f_map[norm_m]))
+                    else:
+                        req_map[norm_m] = ""
+                req_spec = {k: v for k, v in req_map.items() if v} if all(req_map.values()) else list(req_map.keys())
+            full_zip_binary_audit = audit_zip_binary_members(
+                f_zip,
+                required_binary_members=req_spec,
+                min_binary_count=int(min_full_binary_members),
+            )
+            final_status["full_zip_binary_count"] = full_zip_binary_audit["binary_member_count"]
+            if write_binary_audit_json:
+                win_long_path(out / "FULL_ZIP_BINARY_AUDIT.json").write_text(
+                    dump_json_safe(full_zip_binary_audit), encoding="utf-8"
+                )
 
     summary_compacted = False
     summary_omitted_for_cap: list[str] = []
@@ -305,9 +333,87 @@ def export_session_archives(
         "summary_entries": sorted(used_summary_files) if used_summary_files is not None else [],
         "evidence_entries": sorted(evidence_files) if evidence_files is not None else [],
         "full_entries": sorted(f_map) if write_full_zip else [],
+        "full_zip_binary_audit": full_zip_binary_audit,
     }
     win_long_path(out / "DELIVERY_RECEIPT.json").write_text(dump_json_safe(receipt), encoding="utf-8")
     return receipt
+
+
+_BINARY_WEIGHT_SUFFIXES: tuple[str, ...] = (".pt", ".pth", ".ckpt", ".safetensors")
+_BINARY_WEIGHT_FILENAMES: frozenset[str] = frozenset({"model.bin", "model_fp16.bin", "optimizer.bin"})
+
+
+def _is_binary_checkpoint_member(name: str) -> bool:
+    low = str(name).lower()
+    fname = PurePosixPath(low).name
+    return low.endswith(_BINARY_WEIGHT_SUFFIXES) or fname in _BINARY_WEIGHT_FILENAMES
+
+
+def audit_zip_binary_members(
+    archive_path: Path | str,
+    *,
+    required_binary_members: Sequence[str] | Mapping[str, str] = (),
+    min_binary_count: int = 0,
+) -> dict[str, Any]:
+    """Post-write binary checkpoint member audit verifying existence, non-empty size, and exact SHA-256."""
+
+    zp = Path(archive_path)
+    lp = win_long_path(zp)
+    if not lp.is_file():
+        raise FileNotFoundError(f"session archive not found for binary audit: {zp}")
+
+    expected_sha: dict[str, str] = {}
+    required_names: list[str] = []
+    if isinstance(required_binary_members, Mapping):
+        for k, v in required_binary_members.items():
+            kn = str(k).replace("\\", "/").lstrip("/")
+            required_names.append(kn)
+            if v:
+                expected_sha[kn] = str(v).strip().lower()
+    else:
+        required_names = [str(k).replace("\\", "/").lstrip("/") for k in required_binary_members]
+
+    req_set = set(required_names)
+    audited_members: dict[str, dict[str, Any]] = {}
+    binary_names: list[str] = []
+    with zipfile.ZipFile(lp, "r") as zf:
+        present = {info.filename for info in zf.infolist() if not info.filename.endswith("/")}
+        for m in sorted(required_names):
+            if m not in present:
+                raise ValueError(f"MISSING_BINARY_ARCHIVE_MEMBER:{m}")
+        targets = sorted(n for n in present if _is_binary_checkpoint_member(n) or n in req_set)
+        for name in targets:
+            h = sha256()
+            size = 0
+            with zf.open(name, "r") as mf:
+                while chunk := mf.read(1024 * 1024):
+                    h.update(chunk)
+                    size += len(chunk)
+            if size <= 0:
+                raise ValueError(f"BINARY_ARCHIVE_EMPTY_MEMBER:{name}")
+            digest_hex = h.hexdigest()
+            if name in expected_sha and expected_sha[name] != digest_hex:
+                raise ValueError(
+                    f"BINARY_ARCHIVE_SHA256_MISMATCH:{name}:expected={expected_sha[name]}:actual={digest_hex}"
+                )
+            rec = {"byte_size": int(size), "sha256": digest_hex}
+            audited_members[name] = rec
+            if _is_binary_checkpoint_member(name):
+                binary_names.append(name)
+
+    if len(binary_names) < int(min_binary_count):
+        raise ValueError(
+            f"INSUFFICIENT_BINARY_MEMBERS: found {len(binary_names)} < min_binary_count={int(min_binary_count)}"
+        )
+
+    return {
+        "schema": "anra-planthir-zip-binary-audit-v1",
+        "verified": True,
+        "archive_path": str(zp),
+        "binary_member_count": len(binary_names),
+        "binary_members": binary_names,
+        "members": audited_members,
+    }
 
 
 def verify_session_archive(
@@ -318,6 +424,8 @@ def verify_session_archive(
     require_sidecar_sha256: bool = True,
     require_v6_manifest: bool = True,
     required_members: Sequence[str] = (),
+    required_binary_members: Sequence[str] | Mapping[str, str] = (),
+    min_binary_members: int = 0,
 ) -> dict[str, Any]:
     """Fail-closed verifier for `export_session_archives` ZIPs (`SUMMARY`/`EVIDENCE`/`ANALYSIS`/`FULL`)."""
 
@@ -395,6 +503,14 @@ def verify_session_archive(
                 f"SESSION_ARCHIVE_SOURCE_COMMIT_MISMATCH: expected {expected_source_commit}, got {v6_info.get('source')}"
             )
 
+    binary_audit: dict[str, Any] | None = None
+    if required_binary_members or int(min_binary_members) > 0:
+        binary_audit = audit_zip_binary_members(
+            zp,
+            required_binary_members=required_binary_members,
+            min_binary_count=int(min_binary_members),
+        )
+
     return {
         "schema": "anra-planthir-session-archive-verify-v1",
         "verified": True,
@@ -408,6 +524,7 @@ def verify_session_archive(
         "campaign_status": v6_info.get("campaign_status") if v6_info else None,
         "member_count": len(names),
         "members": sorted(names),
+        "binary_audit": binary_audit,
     }
 
 
@@ -963,6 +1080,7 @@ __all__ = [
     "CHECKPOINT_TYPE_MANIFEST_NAME",
     "CHECKPOINT_TYPE_MANIFEST_SCHEMA",
     "assert_exact_resume_capable",
+    "audit_zip_binary_members",
     "collect_minimal_checkpoint_files",
     "export_session_archives",
     "inspect_checkpoint_type",

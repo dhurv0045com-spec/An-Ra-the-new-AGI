@@ -243,6 +243,119 @@ class GauntletBridge:
         }
 
     @staticmethod
+    def build_external_panel(
+        panel_id: str,
+        cases: Sequence[Any],
+        *,
+        panel_class: str = "public_anchor",
+        sealed: bool = False,
+        seed: int = 0,
+        renderers: tuple[str, str] = ("compact_kv_v1", "structured_prose_v1"),
+    ) -> Any:
+        """Build a valid GAUNTLET v2.0.0 `PanelManifest` from domain-specific `dict`/`Mapping` or `GauntletCase` items."""
+
+        from gauntlet.contracts import canonical_sha256
+        from gauntlet.protocols.panels import GauntletCase, PANEL_GENERATOR_VERSION, PanelManifest
+
+        built: list[GauntletCase] = []
+        for idx, item in enumerate(cases):
+            if isinstance(item, GauntletCase):
+                built.append(item)
+                continue
+            if not isinstance(item, Mapping):
+                raise TypeError(f"external_panel case[{idx}] must be Mapping or GauntletCase, got {type(item).__name__}")
+            cid = str(item.get("case_id", f"{panel_id}_{idx:04d}"))
+            pid = str(item.get("parent_id", cid))
+            fam = str(item.get("family", item.get("task_family", "EXTERNAL")))
+            rend = str(item.get("renderer", renderers[0] if renderers else "compact_kv_v1"))
+            prompt = str(item.get("public_prompt", item.get("prompt", "")))
+            actions = tuple(str(a) for a in (item.get("available_actions") or ("ANSWER", "ABSTAIN")))
+            qvals_raw = item.get("gold_q_values")
+            qvals = {str(k): float(v) for k, v in qvals_raw.items()} if isinstance(qvals_raw, Mapping) else {}
+            meta_raw = item.get("metadata")
+            meta = dict(sanitize_for_json(meta_raw)) if isinstance(meta_raw, Mapping) else {}
+            built.append(
+                GauntletCase(
+                    case_id=cid,
+                    parent_id=pid,
+                    family=fam,
+                    renderer=rend,
+                    is_edited=bool(item.get("is_edited", False)),
+                    edit_relevance=str(item.get("edit_relevance", "base")),
+                    ladder_level=str(item.get("ladder_level", "L1")),
+                    public_prompt=prompt,
+                    available_actions=actions,
+                    value_kind=str(item.get("value_kind", "exact")),
+                    gold_op=str(item.get("gold_op", "ANSWER")),
+                    gold_payload=str(item.get("gold_payload", "")),
+                    gold_q_values=qvals,
+                    structural_key=str(item.get("structural_key", pid)),
+                    metadata=meta,
+                )
+            )
+
+        families = tuple(sorted({c.family for c in built})) or ("EXTERNAL",)
+        total_parents = len({c.parent_id for c in built})
+        parents_per_fam = max(1, total_parents // max(1, len(families))) if total_parents else 0
+        rend_pair = tuple(dict.fromkeys(c.renderer for c in built))
+        used_renderers: tuple[str, str] = (
+            (rend_pair[0], rend_pair[1])
+            if len(rend_pair) >= 2
+            else (rend_pair[0] if len(rend_pair) == 1 else renderers[0], renderers[1] if len(renderers) > 1 else renderers[0])
+        )
+        digest_val = canonical_sha256(
+            {
+                "panel_id": str(panel_id),
+                "panel_class": str(panel_class),
+                "generator_version": PANEL_GENERATOR_VERSION,
+                "sealed": bool(sealed),
+                "seed": int(seed),
+                "cases": [
+                    {
+                        "case_id": c.case_id,
+                        "parent_id": c.parent_id,
+                        "family": c.family,
+                        "renderer": c.renderer,
+                        "prompt_sha256": c.prompt_sha256(),
+                        "gold_op": c.gold_op,
+                        "gold_payload": c.gold_payload,
+                    }
+                    for c in built
+                ],
+            }
+        )
+        return PanelManifest(
+            panel_id=str(panel_id),
+            panel_class=str(panel_class),
+            generator_version=PANEL_GENERATOR_VERSION,
+            renderers=used_renderers,
+            seed=int(seed),
+            families=families,
+            parents_per_family=int(parents_per_fam),
+            total_parents=int(total_parents),
+            total_views=len(built),
+            sealed=bool(sealed),
+            panel_digest=digest_val,
+            cases=tuple(built),
+        )
+
+    @staticmethod
+    def _coerce_external_panel(external_panel: Any, *, default_panel_id: str = "external_panel_v1") -> Any:
+        if external_panel is None or hasattr(external_panel, "panel_id"):
+            return external_panel
+        if isinstance(external_panel, Mapping) and "cases" in external_panel:
+            return GauntletBridge.build_external_panel(
+                str(external_panel.get("panel_id", default_panel_id)),
+                external_panel["cases"],
+                panel_class=str(external_panel.get("panel_class", "public_anchor")),
+                sealed=bool(external_panel.get("sealed", False)),
+                seed=int(external_panel.get("seed", 0)),
+            )
+        if isinstance(external_panel, Sequence) and not isinstance(external_panel, (str, bytes, bytearray)):
+            return GauntletBridge.build_external_panel(default_panel_id, external_panel)
+        return external_panel
+
+    @staticmethod
     def qualify_before_training(
         adapter: Any,
         *,
@@ -265,6 +378,7 @@ class GauntletBridge:
         from gauntlet.runner import execute_gauntlet_run
         from gauntlet.scoring import verify_run
 
+        resolved_panel = GauntletBridge._coerce_external_panel(external_panel)
         mod = adapter.get_torch_module() if hasattr(adapter, "get_torch_module") else None
         was_training = bool(mod.training) if isinstance(mod, torch.nn.Module) else None
         out_root = Path(out_dir)
@@ -279,13 +393,13 @@ class GauntletBridge:
                 adapter,
                 budget=budget,
                 out_dir=out_root,
-                panel_id=(external_panel.panel_id if external_panel is not None else "public_anchor_v1"),
-                external_panel=external_panel,
+                panel_id=(resolved_panel.panel_id if resolved_panel is not None else "public_anchor_v1"),
+                external_panel=resolved_panel,
                 requested_tests=requested_tests,
                 cache_dir=cache_dir,
                 resume=resume,
             )
-            ver = verify_run(out_root, external_panel=external_panel, write_receipt=write_verify_receipt)
+            ver = verify_run(out_root, external_panel=resolved_panel, write_receipt=write_verify_receipt)
         finally:
             if isinstance(mod, torch.nn.Module) and was_training is not None:
                 mod.train(was_training)
@@ -362,6 +476,7 @@ class GauntletBridge:
         from gauntlet.runner import execute_gauntlet_run
         from gauntlet.scoring import verify_run
 
+        resolved_panel = GauntletBridge._coerce_external_panel(external_panel, default_panel_id=str(panel_id))
         mod = adapter.get_torch_module() if hasattr(adapter, "get_torch_module") else None
         was_training = bool(mod.training) if isinstance(mod, torch.nn.Module) else None
         out_root = Path(out_dir)
@@ -376,8 +491,8 @@ class GauntletBridge:
                 adapter,
                 budget=budget,
                 out_dir=out_root,
-                panel_id=(external_panel.panel_id if external_panel is not None else panel_id),
-                external_panel=external_panel,
+                panel_id=(resolved_panel.panel_id if resolved_panel is not None else panel_id),
+                external_panel=resolved_panel,
                 requested_tests=requested_tests,
                 cache_dir=cache_dir,
                 resume=resume,
@@ -387,7 +502,7 @@ class GauntletBridge:
                 completed_job_ids=completed_job_ids,
                 allow_repeated_access=allow_repeated_access,
             )
-            ver = verify_run(out_root, external_panel=external_panel, write_receipt=write_verify_receipt)
+            ver = verify_run(out_root, external_panel=resolved_panel, write_receipt=write_verify_receipt)
         finally:
             if isinstance(mod, torch.nn.Module) and was_training is not None:
                 mod.train(was_training)

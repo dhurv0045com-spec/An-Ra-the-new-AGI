@@ -11,6 +11,7 @@ from anra_v5.elendril.representation import UTF8
 
 from .archives import (
     assert_exact_resume_capable,
+    audit_zip_binary_members,
     export_session_archives,
     inspect_checkpoint_type,
     mirror_to_working_dir,
@@ -58,7 +59,9 @@ from .scoring import (
     batched_greedy_generate,
     decode_bytes_safe,
     decode_generated_bytes,
+    generate_telemetry_batch,
     infer_public_byte_bound,
+    normalize_generation_output,
     score_typed_output,
     solve_bellman_dp,
 )
@@ -805,6 +808,26 @@ class Palantiri:
     @staticmethod
     def migrate_optimizer_state(optimizer: Any, model: Any, **kwargs: Any) -> dict[str, Any]:
         return migrate_optimizer_state(optimizer, model, **kwargs)
+
+    @staticmethod
+    def gauntlet_build_external_panel(panel_id: str, cases: Sequence[Any], **kwargs: Any) -> Any:
+        return GauntletBridge.build_external_panel(panel_id, cases, **kwargs)
+
+    @staticmethod
+    def audit_zip_binary_members(archive_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        return audit_zip_binary_members(archive_path, **kwargs)
+
+    @staticmethod
+    def inspect_zip_archive(zip_path: Path | str) -> dict[str, Any]:
+        return CheckpointCatalog.inspect_zip_archive(zip_path)
+
+    @staticmethod
+    def normalize_generation_output(raw: Any) -> Any:
+        return normalize_generation_output(raw)
+
+    @staticmethod
+    def generate_telemetry_batch(model: Any, prompts: Sequence[str], **kwargs: Any) -> list[Any]:
+        return generate_telemetry_batch(model, prompts, **kwargs)
 
 
 __all__ = [

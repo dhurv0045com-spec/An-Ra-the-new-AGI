@@ -1125,3 +1125,155 @@ def test_level8_manual_sync_and_gauntlet_feedback_docs() -> None:
         txt = root_b.decode("utf-8")
         assert "PLANTHIR_LEVEL = 8" in txt
         assert "Independent confirmation" in txt
+
+
+def test_level8_x9a_feedback_exports_telemetry_external_panel_zip_audit_and_sys_executable(tmp_path: Path) -> None:
+    from anra_v5.palantiri import (
+        CheckpointCatalog,
+        GenerationTelemetryRecord,
+        ObligationKind,
+        ObligationStatus,
+        PreregisteredCorrectiveRule,
+        ScientificObligation,
+        ScientificObligationLedger,
+        audit_zip_binary_members,
+        export_session_archives,
+        extract_generation_text,
+        generate_telemetry_batch,
+        normalize_generation_output,
+        verify_session_archive,
+    )
+    from gauntlet.adapters.models import TorchByteModelAdapter
+    from gauntlet.adapters.reference_model import build_gauntlet_model
+
+    # 1. Namespace export symmetry between anra_v5.palantiri, anra_v5.planthir, and anra_v5.planter
+    for sym in (
+        "ScientificObligationLedger",
+        "ScientificObligation",
+        "ObligationKind",
+        "ObligationStatus",
+        "PreregisteredCorrectiveRule",
+        "GenerationTelemetryRecord",
+        "audit_zip_binary_members",
+    ):
+        assert hasattr(pal, sym) and hasattr(pla, sym) and hasattr(plt_pkg, sym)
+
+    # 2. Standardized GenerationTelemetryRecord across str, dict, PredictionOutput-like, and model batch
+    rec_str = normalize_generation_output("ANSWER:7")
+    rec_dict = normalize_generation_output({"text": "ANSWER:7", "mean_token_prob": 0.9, "seq_log_prob": -0.2, "valid_utf8": True})
+    assert isinstance(rec_str, GenerationTelemetryRecord) and rec_str.text == "ANSWER:7"
+    assert rec_dict.mean_token_prob == pytest.approx(0.9) and extract_generation_text(rec_dict) == "ANSWER:7"
+
+    class _StrGenModel:
+        def generate_bytes_batch(self, prompts: Sequence[str]) -> list[str]:
+            return [f"ANSWER:{i}" for i, _ in enumerate(prompts)]
+
+    t_rows = generate_telemetry_batch(_StrGenModel(), ["p0", "p1"])
+    assert [r.text for r in t_rows] == ["ANSWER:0", "ANSWER:1"]
+
+    # 3. GauntletBridge.build_external_panel + list[dict] auto-coercion in qualify_before_training / evaluate_checkpoint
+    custom_cases = [
+        {"case_id": "x9_c0", "family": "MOD13", "prompt": "MOD13: 2+11=?", "gold_payload": "0"},
+        {"case_id": "x9_c1", "family": "MOD13", "public_prompt": "MOD13: 3+1=?", "gold_payload": "4"},
+    ]
+    panel_obj = Palantiri.gauntlet_build_external_panel("x9_mod13_panel", custom_cases)
+    assert panel_obj.panel_id == "x9_mod13_panel" and panel_obj.total_views == 2
+
+    m_ext = build_gauntlet_model("Base", scale="tiny", seed=7)
+    ad_ext = TorchByteModelAdapter(m_ext, subject_id="x9_ext", is_fixture=True)
+    v_ext = GauntletBridge.qualify_before_training(
+        ad_ext,
+        out_dir=tmp_path / "qual_ext",
+        profile="quick",
+        max_tier="T1",
+        requested_tests=("I01", "C01"),
+        external_panel=custom_cases,
+    )
+    assert v_ext.verdict == "QUALIFIED"
+    ev_ext = GauntletBridge.evaluate_checkpoint(
+        ad_ext,
+        out_dir=tmp_path / "eval_ext",
+        profile="quick",
+        max_tier="T2",
+        requested_tests=("I01", "C01"),
+        external_panel={"panel_id": "x9_dict_panel", "cases": custom_cases},
+    )
+    assert ev_ext["passed"] is True
+
+    # 4. Post-export FULL.zip binary weight audit & CheckpointCatalog zip-aware classification
+    src_dir = tmp_path / "src_files"
+    src_dir.mkdir(parents=True, exist_ok=True)
+    rep_f = src_dir / "REPORT.md"
+    rep_f.write_text("# Report\n", encoding="utf-8")
+    ckpt_pt = src_dir / "model_s7.pt"
+    torch.save({"architecture": "Base", "model_state_dict": m_ext.state_dict()}, ckpt_pt)
+    bin_model = src_dir / "model.bin"
+    bin_model.write_bytes(b"weights-payload")
+    bin_opt = src_dir / "optimizer.bin"
+    bin_opt.write_bytes(b"opt-payload")
+
+    exp_res = export_session_archives(
+        src_dir,
+        tmp_path / "exports",
+        prefix="ELENDRIL_X9A",
+        analysis_files={"REPORT.md": rep_f},
+        full_files={
+            "REPORT.md": rep_f,
+            "checkpoints/job0/model_s7.pt": ckpt_pt,
+        },
+        summary_files={"REPORT.md": rep_f},
+        source_commit="f" * 40,
+        required_binary_members=("checkpoints/job0/model_s7.pt",),
+        min_full_binary_members=1,
+        write_binary_audit_json=True,
+    )
+    assert exp_res["full_zip_binary_audit"]["verified"] is True
+    assert (tmp_path / "exports" / "FULL_ZIP_BINARY_AUDIT.json").is_file()
+    ver_full = verify_session_archive(
+        exp_res["archives"]["full"],
+        expected_source_commit="f" * 40,
+        required_binary_members=("checkpoints/job0/model_s7.pt",),
+        min_binary_members=1,
+    )
+    assert ver_full["binary_audit"]["binary_member_count"] == 1
+
+    # Missing binary member fails closed cleanly
+    with pytest.raises(ValueError, match="INSUFFICIENT_BINARY_MEMBERS"):
+        audit_zip_binary_members(exp_res["archives"]["analysis"], min_binary_count=1)
+
+    cat_zips = CheckpointCatalog.from_paths([tmp_path / "exports"])
+    by_name = {d["archive_name"]: d for d in cat_zips.archive_classifications}
+    assert by_name["ELENDRIL_X9A_FULL.zip"]["archive_classification"] == "WEIGHTS_ARCHIVE"
+    assert by_name["ELENDRIL_X9A_FULL.zip"]["checkpoint_type"] == "inference_only"
+    assert by_name["ELENDRIL_X9A_ANALYSIS.zip"]["archive_classification"] == "NO_WEIGHTS_ARCHIVE"
+
+    exact_zip = tmp_path / "exact_bundle.zip"
+    import zipfile as _zf
+    with _zf.ZipFile(exact_zip, "w") as zf:
+        zf.writestr("checkpoints/m/objects/abc/model.bin", b"w")
+        zf.writestr("checkpoints/m/objects/abc/optimizer.bin", b"o")
+        zf.writestr("checkpoints/m/objects/abc/rng.bin", b"r")
+        zf.writestr("checkpoints/m/objects/abc/cursor.json", "{}")
+    ex_info = Palantiri.inspect_zip_archive(exact_zip)
+    assert ex_info["archive_classification"] == "WEIGHTS_ARCHIVE"
+    assert ex_info["checkpoint_type"] == "exact_resume" and ex_info["exact_resume_capable"] is True
+
+    # 5. sys.executable normalization in notebooks & scheduler
+    nb = build_pinned_kaggle_notebook(
+        source_commit="f" * 40,
+        title="X9 SysExec",
+        launch_command="python -m experiments.x9.launch_x9a",
+        inventory_command="python -m experiments.x9.inv",
+        preflight_commands=["python -m anra_v5.palantiri doctor"],
+    )
+    joined_nb = "".join("".join(c["source"]) for c in nb["cells"])
+    assert joined_nb.count("sys.executable") >= 3
+
+    from anra_v5.planthir.scheduler import IndependentWorkerScheduler, WorkerJobSpec
+    seen_cmd: list[str] = []
+    sched = IndependentWorkerScheduler(
+        coordinator_root=tmp_path / "sched_sysexec",
+        in_process_runner=lambda _j, _env, cmd: seen_cmd.extend(cmd) or 0,
+    )
+    sched.run([WorkerJobSpec(worker_id="w_py", work_root=tmp_path / "w_py", command=("python", "-c", "print(1)"), device="cpu")])
+    assert seen_cmd[0] == sys.executable
