@@ -581,3 +581,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-09 | Antigravity | Sync GAUNTLET v2.0.0 Universal Evaluation Subsystem
 - Synced `gauntlet/` v2.0.0 (`61` testers, `9` rating profiles, X8 regression suite, `audit-x8`, L8 contracts), `tests/test_gauntlet_*.py`, and `Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION/` from `Elendril` (`70309f78`).
 - Verified `19 passed` across all `tests/test_gauntlet_*.py` suites on `neon/hexcore-grand-discovery`.
+
+### 2026-12-09 | Antigravity | Sync Palantiri Level 8 & GAUNTLET v2.0.0 Bridge Upgrades
+- Synced `anra_v5/planthir/` Level 8 (`7b6fbc0f`), `migrate_optimizer_state` + `allow_frozen` (`v5_training/{checkpoint,checkpoint_lock,optimizer}.py`), `anra_v5/elendril/representation.py` (`decode_bytes_safe`), 3-way manuals, and Level 6–8 tests from `palantiri` without altering `gauntlet/`.
+- Verified `29 passed` (`test_planthir_level8.py`, `test_planthir_level7.py`, `test_planthir_two_agent_manuals.py`, `test_gauntlet_v2_x8_and_l8_contracts.py`) and `10/10` `LEVEL8_SHIELD_PASS` on CPU (`cuda_available: false`).

@@ -511,6 +511,50 @@ class CheckpointCatalog:
     def records(self) -> tuple[CheckpointRecord, ...]:
         return tuple(self._records)
 
+    @staticmethod
+    def inspect_pt_file(path: Path | str) -> dict[str, Any]:
+        """Inspect a standalone `.pt` file (SHA-256, size, tensor counts, and Level-8 checkpoint type)."""
+
+        from .archives import inspect_checkpoint_type
+
+        p = Path(path)
+        lp = win_long_path(p)
+        if not lp.is_file():
+            raise FileNotFoundError(f"checkpoint .pt file not found: {p}")
+        h = sha256()
+        with lp.open("rb") as fh:
+            while chunk := fh.read(1024 * 1024):
+                h.update(chunk)
+        type_info = inspect_checkpoint_type(p)
+        raw = torch.load(lp, map_location="cpu", weights_only=False)
+        top_keys: list[str] = []
+        state_dict_obj: Mapping[str, Any] = {}
+        if isinstance(raw, Mapping):
+            top_keys = sorted(str(k) for k in raw.keys())
+            for cand_key in ("model_state_dict", "state_dict", "model"):
+                if isinstance(raw.get(cand_key), Mapping):
+                    state_dict_obj = raw[cand_key]
+                    break
+            if not state_dict_obj and all(isinstance(v, torch.Tensor) for v in raw.values()):
+                state_dict_obj = raw
+        tensor_count = sum(1 for v in state_dict_obj.values() if isinstance(v, torch.Tensor))
+        param_numel = sum(int(v.numel()) for v in state_dict_obj.values() if isinstance(v, torch.Tensor))
+        return {
+            "schema": "anra-planthir-pt-inspection-v1",
+            "path": str(p),
+            "byte_size": int(os.path.getsize(lp)),
+            "file_sha256": h.hexdigest(),
+            "checkpoint_type": type_info["checkpoint_type"],
+            "exact_resume_capable": type_info["exact_resume_capable"],
+            "components": type_info["components"],
+            "missing_exact_resume_components": type_info["missing_exact_resume_components"],
+            "top_level_keys": top_keys,
+            "tensor_count": tensor_count,
+            "parameter_numel": param_numel,
+            "architecture": raw.get("architecture") if isinstance(raw, Mapping) else None,
+            "global_update": raw.get("global_update", raw.get("step")) if isinstance(raw, Mapping) else None,
+        }
+
     @classmethod
     def discover_checkpoints(
         cls,

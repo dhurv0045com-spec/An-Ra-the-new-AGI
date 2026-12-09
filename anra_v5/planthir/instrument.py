@@ -2491,6 +2491,165 @@ def run_level7_runtime_shield_suite() -> dict[str, Any]:
     }
 
 
+def run_level8_scientific_shield_suite() -> dict[str, Any]:
+    """Run all 5 Level-7 runtime shields PLUS 5 adversarial Level-8 scientific integrity shields (10/10)."""
+
+    from .archives import assert_exact_resume_capable, write_typed_checkpoint_manifest
+    from .custody import ConfirmLock
+    from .design import audit_matched_exposure
+    from .obligations import ObligationKind, ObligationStatus, ScientificObligation, ScientificObligationLedger
+    from .runtime import GenericModelSpec, GenericTrainRecipe, GenericExperimentTrainer
+
+    l7 = run_level7_runtime_shield_suite()
+    cases: list[dict[str, Any]] = [dict(c) for c in l7.get("shields", [])]
+
+    with tempfile.TemporaryDirectory(prefix="l8_shield_", ignore_cleanup_errors=True) as tmp_dir:
+        tmp = Path(tmp_dir)
+
+        # 6. ConfirmLock refuses unlock when require_confirmation_evidence=True without cold-rescored eval receipt
+        lock = ConfirmLock(tmp / "confirm" / "CONFIRM_LOCK.json")
+        lock.seal(["j1", "j2"])
+        no_ev_unlock = lock.unlock_if_ready(["j1", "j2"], require_confirmation_evidence=True)
+        lock_only_unlocked = lock.unlock_if_ready(["j1", "j2"])
+        lock_only_confirmed = bool(lock_only_unlocked.get("confirmation_executed", False))
+        cases.append(
+            {
+                "shield_id": "confirmation_requires_actual_execution",
+                "passed": bool(
+                    no_ev_unlock["unlocked"] is False
+                    and "CONFIRMATION_EVIDENCE_REQUIRED" in no_ev_unlock.get("defects", ())
+                    and lock_only_unlocked["unlocked"] is True
+                    and lock_only_confirmed is False
+                ),
+                "empty_evidence_unlock_rejected": no_ev_unlock["unlocked"] is False,
+                "lock_only_not_marked_confirmed": lock_only_confirmed is False,
+            }
+        )
+
+        # 7. Matched exposure catches S20 vs S50 unequal updates and silent FP16 GradScaler overflow skips
+        bad_exposure = audit_matched_exposure(
+            [
+                {"arm_id": "S20", "attempted_updates": 2048, "successful_updates": 2048, "effective_batch_size": 16},
+                {"arm_id": "S50", "attempted_updates": 2048, "successful_updates": 1650, "effective_batch_size": 16},
+            ]
+        )
+        ok_exposure = audit_matched_exposure(
+            [
+                {"arm_id": "S20", "attempted_updates": 2048, "successful_updates": 2048, "effective_batch_size": 16},
+                {"arm_id": "S50", "attempted_updates": 2048, "successful_updates": 2048, "effective_batch_size": 16},
+            ]
+        )
+        cases.append(
+            {
+                "shield_id": "matched_exposure_s20_s50_guard",
+                "passed": bool(bad_exposure["passed"] is False and ok_exposure["passed"] is True),
+                "skew_detected": bad_exposure["passed"] is False,
+                "matched_passed": ok_exposure["passed"] is True,
+            }
+        )
+
+        # 8. Optimizer identity honesty: custom SGD with weight_decay is NEVER mislabeled as AdamW
+        m_opt = torch.nn.Linear(4, 2, bias=False)
+        spec_opt = GenericModelSpec("TINY", {"w": 4}, 8, "l8_shield")
+        rec_opt = GenericTrainRecipe(seed=7, total_updates=1, batch_size=2, micro_batch_size=2, optimizer_name="sgd", optimizer_kwargs={"weight_decay": 0.01})
+        tr_opt = GenericExperimentTrainer(
+            backend_id="l8_shield",
+            model=m_opt,
+            model_spec=spec_opt,
+            recipe=rec_opt,
+            loss_fn=lambda mod, chunk, _r: mod(torch.ones((len(chunk), 4))).pow(2).mean(),
+            items=[{"id": i} for i in range(4)],
+            data_provenance={"dataset_name": "tiny"},
+            order_seed=7,
+            source_commit="0" * 40,
+            root=tmp / "opt_ckpt",
+            lineage="m",
+            device="cpu",
+            cpu_canary=True,
+        )
+        rt_rec = tr_opt.actual_runtime_receipt()
+        cases.append(
+            {
+                "shield_id": "optimizer_identity_honesty",
+                "passed": bool(
+                    rt_rec["optimizer"]["optimizer_class"] == "SGD"
+                    and rt_rec["optimizer"]["declared_name"] == "sgd"
+                    and rt_rec["optimizer"]["groups"][0]["hyperparameters"].get("weight_decay") == 0.01
+                ),
+                "reported_optimizer_class": rt_rec["optimizer"]["optimizer_class"],
+            }
+        )
+
+        # 9. Inference-only checkpoint strictly rejected for exact training continuation
+        inf_dir = tmp / "inf_only_ckpt"
+        write_typed_checkpoint_manifest(
+            inf_dir,
+            checkpoint_type="inference_only",
+            optimizer_included=False,
+            rng_included=False,
+            cursor_included=False,
+        )
+        inf_rejected = False
+        try:
+            assert_exact_resume_capable(inf_dir)
+        except ValueError as exc:
+            inf_rejected = "WEIGHTS_ONLY_CANNOT_EXACT_RESUME" in str(exc)
+        cases.append(
+            {
+                "shield_id": "weights_only_exact_resume_rejection",
+                "passed": inf_rejected,
+                "rejected": inf_rejected,
+            }
+        )
+
+        # 10. Obligation ledger rejects "69/69 jobs trained => scientifically complete" when obligations remain open
+        led = ScientificObligationLedger(tmp / "obligations.json", program="X8-SHIELD")
+        led.register(
+            ScientificObligation(
+                obligation_id="OB-1",
+                program="X8-SHIELD",
+                title="Matched exposure comparison",
+                kind=ObligationKind.EXPOSURE_MATCHED_COMPARISON.value,
+                status=ObligationStatus.COMPLETED.value,
+                required_job_ids=("j1",),
+                resolution_note="done",
+            )
+        )
+        led.register(
+            ScientificObligation(
+                obligation_id="OB-2",
+                program="X8-SHIELD",
+                title="Sealed confirmation evaluation",
+                kind=ObligationKind.CONFIRMATION_EVALUATION.value,
+                status=ObligationStatus.PENDING.value,
+                required_job_ids=("j2",),
+            )
+        )
+        comp = led.evaluate_completion(completed_job_ids=["j1", "j2"], total_registered_jobs=2)
+        cases.append(
+            {
+                "shield_id": "obligation_ledger_distinguishes_training_vs_science",
+                "passed": bool(
+                    comp["training_complete"] is True
+                    and comp["scientifically_complete"] is False
+                    and comp["unresolved_obligation_ids"] == ["OB-2"]
+                ),
+                "training_complete": comp["training_complete"],
+                "scientifically_complete": comp["scientifically_complete"],
+            }
+        )
+
+    passed = all(c["passed"] for c in cases)
+    return {
+        "schema": "anra-planthir-level8-scientific-shield-v1",
+        "passed": passed,
+        "status": "LEVEL8_SHIELD_PASS" if passed else "LEVEL8_SHIELD_FAILED",
+        "total_shields": len(cases),
+        "passed_shields": sum(1 for c in cases if c["passed"]),
+        "shields": cases,
+    }
+
+
 __all__ = [
     "ADVERSARIAL_BYTE_SEQUENCES",
     "amp_autocast_context",
@@ -2498,6 +2657,7 @@ __all__ = [
     "audit_sampled_strata",
     "run_fault_injection_suite",
     "run_level7_runtime_shield_suite",
+    "run_level8_scientific_shield_suite",
     "run_scientific_shortcut_calibration",
     "score_crossover_panel",
     "validate_byte_decoder_resilience",

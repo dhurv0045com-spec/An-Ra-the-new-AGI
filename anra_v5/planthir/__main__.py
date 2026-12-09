@@ -10,8 +10,10 @@ import sys
 from typing import Any, Sequence
 
 from .backend import load_backend_modules
+from .gauntlet_bridge import GauntletBridge
+from .obligations import ScientificObligationLedger
 from .reporting import rescore_compact_analysis_archive
-from .resources import estimate_production_preflight
+from .resources import estimate_production_preflight, plan_notebook_sessions
 from .studio import inspect_campaign_status, level_info, scaffold_experiment_module
 from .archives import verify_session_archive
 
@@ -30,7 +32,11 @@ from .agent_tools import (
 )
 from .cartridge import CartridgeRunner
 from .evidence import DEFAULT_RESULT_ZIP_MAX_BYTES, resolve_published_generation, verify_result_bundle
-from .instrument import run_fault_injection_suite, run_level7_runtime_shield_suite
+from .instrument import (
+    run_fault_injection_suite,
+    run_level7_runtime_shield_suite,
+    run_level8_scientific_shield_suite,
+)
 from .registry import build_historical_atlas
 from .replay import ReplayVerificationError, build_custody_receipt, independent_replay_bundle
 from .validation_study import (
@@ -123,7 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_lvl = sub.add_parser("level", help="Print Level-7 platform architecture, subsystems, backends, and quickstart CLI.")
+    p_lvl = sub.add_parser("level", help="Print Level-8 platform architecture, subsystems, backends, and quickstart CLI.")
     p_ai = sub.add_parser("agent-info", help="Print read-only contract derived from dataclasses and registered backends.")
     p_doc = sub.add_parser("doctor", help="Run fast read-only binding & installation integrity self-check (`green_signal`).")
     p_sch = sub.add_parser("schema", help="Print strict anra-planthir-spec-v1 data-only JSON schema.")
@@ -139,10 +145,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_var.add_argument("--no-sidecar", action="store_true", default=False)
     p_var.add_argument("--no-v6-manifest", action="store_true", default=False)
 
-    p_scaf = sub.add_parser("scaffold", help="Generate a runnable Level-7 ExperimentModule plugin package and smoke test.")
+    p_scaf = sub.add_parser("scaffold", help="Generate a runnable Level-8 ExperimentModule plugin package and smoke test.")
     p_scaf.add_argument("--name", required=True)
     p_scaf.add_argument("--out-dir", required=True)
     p_scaf.add_argument("--overwrite", action="store_true", default=False)
+    p_scaf.add_argument("--include-verify-module", action="store_true", default=False)
 
     p_init = sub.add_parser("init", help="Generate a valid canary anra-planthir-spec-v1 JSON template.")
     p_init.add_argument("--backend", default="x1_rd2", help="Registered backend ID (e.g. v8, x1_rd2, x1_s20, or custom).")
@@ -227,7 +234,33 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--code", required=True)
 
     sub.add_parser("calibrate", help="Run the 6-fault controlled instrument calibration suite + Level-7 shield on CPU.")
-    sub.add_parser("shield", help="Run the adversarial Level-7 runtime shield suite (0xB5 byte decode, FP16 -1e9, JSON sanitizer, archive caps).")
+    p_shd = sub.add_parser("shield", help="Run adversarial Level-7 runtime or Level-8 scientific shield suite.")
+    p_shd.add_argument("--level", type=int, choices=(7, 8), default=7, help="Shield suite level (7 runtime shields or 8 scientific shields).")
+    sub.add_parser("scientific-shield", help="Run all 10 Level-8 scientific & runtime integrity shields on CPU.")
+
+    p_gd = sub.add_parser("gauntlet-discover", help="Discover registered GAUNTLET testers read-only.")
+    p_gd.add_argument("--category", default=None)
+    p_gd.add_argument("--tier", default=None)
+    p_gd.add_argument("--subject-kind", default=None)
+    p_gd.add_argument("--profile", default=None)
+
+    p_ob = sub.add_parser("obligations", help="Evaluate a persistent ScientificObligationLedger JSON file read-only.")
+    p_ob.add_argument("--ledger", required=True)
+    p_ob.add_argument("--completed-job", dest="completed_jobs", action="append", default=[])
+    p_ob.add_argument("--confirmed-job", dest="confirmed_jobs", action="append", default=[])
+    p_ob.add_argument("--total-jobs", type=int, default=None)
+    p_ob.add_argument("--confirmation-executed", action="store_true", default=False)
+
+    p_pn = sub.add_parser("plan-notebooks", help="Plan single vs multi-notebook Kaggle sessions under wall-clock and disk budgets.")
+    p_pn.add_argument("--num-jobs", type=int, default=12)
+    p_pn.add_argument("--updates", type=int, default=1024)
+    p_pn.add_argument("--seconds-per-update", type=float, default=0.5)
+    p_pn.add_argument("--eval-seconds", type=float, default=60.0)
+    p_pn.add_argument("--per-job-disk-mb", type=float, default=256.0)
+    p_pn.add_argument("--parallel-workers", type=int, default=2)
+    p_pn.add_argument("--session-minutes", type=float, default=660.0)
+    p_pn.add_argument("--reserve-minutes", type=float, default=45.0)
+    p_pn.add_argument("--max-disk-gb", type=float, default=18.0)
 
     p_atlas = sub.add_parser("historical-atlas", help="Print historical AN-RA version registry summary.")
     p_atlas.add_argument("--output-json", default=None)
@@ -280,7 +313,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "scaffold":
         try:
-            res = scaffold_experiment_module(args.name, args.out_dir, overwrite=bool(args.overwrite))
+            res = scaffold_experiment_module(
+                args.name,
+                args.out_dir,
+                overwrite=bool(args.overwrite),
+                include_verify_module=bool(args.include_verify_module),
+            )
             _emit(res)
             return 0
         except (ValueError, FileExistsError) as exc:
@@ -527,9 +565,62 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0 if report["all_detected"] else 1
 
     if args.command == "shield":
-        report = run_level7_runtime_shield_suite()
+        report = run_level8_scientific_shield_suite() if int(getattr(args, "level", 7)) >= 8 else run_level7_runtime_shield_suite()
         _emit(report)
         return 0 if report["passed"] else 1
+
+    if args.command == "scientific-shield":
+        report = run_level8_scientific_shield_suite()
+        _emit(report)
+        return 0 if report["passed"] else 1
+
+    if args.command == "gauntlet-discover":
+        rep = GauntletBridge.discover_testers(
+            category=args.category,
+            tier=args.tier,
+            subject_kind=args.subject_kind,
+            profile=args.profile,
+        )
+        _emit(rep)
+        return 0
+
+    if args.command == "obligations":
+        try:
+            led = ScientificObligationLedger(args.ledger)
+            confirmed_ids = (
+                list(args.confirmed_jobs)
+                if args.confirmed_jobs
+                else (list(args.completed_jobs) if args.confirmation_executed else [])
+            )
+            rep = led.evaluate_completion(
+                completed_job_ids=list(args.completed_jobs),
+                total_registered_jobs=args.total_jobs,
+                confirmed_job_ids=confirmed_ids,
+                confirmation_executed=bool(args.confirmation_executed),
+            )
+            _emit(rep)
+            return 0 if rep["scientifically_complete"] else 1
+        except Exception as exc:
+            _emit({"scientifically_complete": False, "error": type(exc).__name__, "detail": str(exc)})
+            return 1
+
+    if args.command == "plan-notebooks":
+        jobs = [
+            {"job_id": f"job_{idx:03d}", "updates": int(args.updates), "architecture": "default"}
+            for idx in range(max(1, int(args.num_jobs)))
+        ]
+        rep = plan_notebook_sessions(
+            jobs=jobs,
+            default_seconds_per_update=float(args.seconds_per_update),
+            default_eval_seconds=float(args.eval_seconds),
+            parallel_workers=int(args.parallel_workers),
+            session_minutes=float(args.session_minutes),
+            reserve_minutes=float(args.reserve_minutes),
+            max_disk_bytes=int(round(float(args.max_disk_gb) * float(1024**3))),
+            default_disk_bytes=int(round(float(args.per_job_disk_mb) * 1024.0 * 1024.0)),
+        )
+        _emit(rep)
+        return 0
 
     if args.command == "historical-atlas":
         report = build_historical_atlas(output_json=Path(args.output_json) if args.output_json else None)

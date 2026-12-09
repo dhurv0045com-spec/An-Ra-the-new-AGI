@@ -294,6 +294,17 @@ class Tokenizer:
         except UnicodeDecodeError:
             return raw.decode("utf-8", errors=safe_errors), False
 
+    def decode_bytes_safe(
+        self,
+        ids: Iterable[Any],
+        *,
+        strip_special: bool = True,
+        errors: str = "replace",
+    ) -> str:
+        """Convenience wrapper around `decode_lossy` returning only the decoded `str`."""
+        text, _ = self.decode_lossy(ids, strip_special=strip_special, errors=errors)
+        return text
+
     def incremental_encoder(self, *, max_tokens: int = MAX_TEXT_BYTES) -> IncrementalEncoder:
         return IncrementalEncoder(self, max_tokens=max_tokens)
 
