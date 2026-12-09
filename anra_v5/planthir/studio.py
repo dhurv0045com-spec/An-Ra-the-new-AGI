@@ -50,7 +50,7 @@ from .resources import (
     measure_tensor_container_bytes,
     plan_notebook_sessions,
 )
-from .runtime import build_runtime_optimizer_receipt, build_x1_spec
+from .runtime import build_runtime_optimizer_receipt, build_x1_spec, migrate_optimizer_state
 from .scoring import (
     MultiTurnBellmanKernelEvaluator,
     ShardedEvaluationRunner,
@@ -138,6 +138,8 @@ def level_info() -> dict[str, Any]:
             "matched_exposure_s20_s50_audit",
             "execution_bound_independent_confirmation",
             "level8_scientific_shield_suite",
+            "gauntlet_v2_rating_profiles_and_cohorts",
+            "dynamic_optimizer_migration_and_partial_freeze",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
@@ -787,6 +789,22 @@ class Palantiri:
     @staticmethod
     def inspect_pt_file(path: Path | str) -> dict[str, Any]:
         return CheckpointCatalog.inspect_pt_file(path)
+
+    @staticmethod
+    def gauntlet_compare_cohorts(
+        control_run_dirs: Sequence[Path | str],
+        treatment_run_dirs: Sequence[Path | str],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return GauntletBridge.compare_cohorts(control_run_dirs, treatment_run_dirs, **kwargs)
+
+    @staticmethod
+    def gauntlet_audit_x8_archive(archive_zip: Path | str, **kwargs: Any) -> dict[str, Any]:
+        return GauntletBridge.audit_x8_archive(archive_zip, **kwargs)
+
+    @staticmethod
+    def migrate_optimizer_state(optimizer: Any, model: Any, **kwargs: Any) -> dict[str, Any]:
+        return migrate_optimizer_state(optimizer, model, **kwargs)
 
 
 __all__ = [

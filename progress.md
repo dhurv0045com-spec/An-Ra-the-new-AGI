@@ -400,3 +400,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-09 | Antigravity | Sync GAUNTLET v2.0.0 Universal Evaluation Subsystem & Verify L8 Bridge
 - Synced `gauntlet/` v2.0.0 (`61` testers, `9` rating profiles, X8 regression suite, `audit-x8`, Palantiri L8 `P0`/`P1`/`P2`/API items), `tests/test_gauntlet_*.py`, and `Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION/` without modifying `anra_v5/planthir/`.
 - Verified `42 passed` (`tests/test_planthir_level8.py`, `tests/test_planthir_level7.py`, `tests/test_planthir_two_agent_manuals.py`, `tests/test_gauntlet_*.py`) on `palantiri`.
+
+### 2026-12-09 | Antigravity | Upgrade Palantiri Level 8 for GAUNTLET v2.0.0, Partial Freeze & Dynamic Migration
+- Upgraded `GauntletBridge` & `Palantiri` (`gauntlet_bridge.py`, `studio.py`, `__init__.py`) for GAUNTLET v2.0.0 (`61` testers, `9` `rating_profiles`, `QualificationVerdict`, `compare_cohorts`, `audit_x8_archive`, structured `action_code`/`target_layer`/`blocking` routing, read-only `verify_run`, `external_panel`/`batch_size`).
+- Ported `allow_frozen=True` partial-freeze ownership (`v5_training/optimizer.py`, `runtime.py`) and added `migrate_optimizer_state(...)` for dynamic parameter expansion without resetting surviving optimizer state.
+- Updated GAUNTLET docs, 3-way manuals, and `tests/test_planthir_level8.py`; verified `77 passed` (`test_planthir_*`, `test_elendril_tree`, `test_gauntlet_*`, `cuda_available: false`) with zero edits under `gauntlet/`.

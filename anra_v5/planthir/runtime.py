@@ -191,10 +191,11 @@ def build_runtime_optimizer_receipt(
     optimizer: torch.optim.Optimizer,
     *,
     declared_name: str | None = None,
+    allow_frozen: bool = False,
 ) -> dict[str, Any]:
     """Capture the actual runtime optimizer class and exact param-group hyperparameters (never hardcode AdamW)."""
 
-    validate_parameter_ownership(model, optimizer)
+    validate_parameter_ownership(model, optimizer, allow_frozen=allow_frozen)
     names_by_id = {id(p): name for name, p in model.named_parameters()}
     groups: list[dict[str, Any]] = []
     for idx, grp in enumerate(getattr(optimizer, "param_groups", ())):
@@ -222,8 +223,92 @@ def build_runtime_optimizer_receipt(
         "group_count": len(groups),
         "groups": groups,
     }
+    if allow_frozen:
+        body["allow_frozen"] = True
+        body["frozen_parameter_names"] = sorted(
+            name for name, p in model.named_parameters() if not p.requires_grad
+        )
     body["sha256"] = digest(body)
     return body
+
+
+def migrate_optimizer_state(
+    optimizer: Any,
+    model: nn.Module,
+    *,
+    added_param_names: Sequence[str] = (),
+    frozen_param_names: Sequence[str] = (),
+    group_resolver: Callable[[str, nn.Parameter], Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Incrementally migrate optimizer groups & state during dynamic capacity expansion/freezing without losing active states."""
+
+    named = dict(model.named_parameters())
+    frozen_set = {str(n) for n in frozen_param_names if str(n).strip()}
+    for n, p in named.items():
+        if not p.requires_grad:
+            frozen_set.add(n)
+    frozen_ids = {id(named[n]) for n in frozen_set if n in named}
+
+    names_by_id = {id(p): n for n, p in named.items()}
+    removed_names: list[str] = []
+    surviving_groups: list[dict[str, Any]] = []
+    default_hparams: dict[str, Any] = {}
+    if getattr(optimizer, "param_groups", None):
+        first_grp = optimizer.param_groups[0]
+        default_hparams = {str(k): v for k, v in first_grp.items() if k != "params"}
+
+    state_dict = getattr(optimizer, "state", {})
+    for grp in list(getattr(optimizer, "param_groups", ())):
+        kept_params = []
+        for p in list(grp.get("params", ())):
+            pid = id(p)
+            if pid in frozen_ids:
+                p.requires_grad_(False)
+                if pid in state_dict or p in state_dict:
+                    state_dict.pop(p, None)
+                removed_names.append(names_by_id.get(pid, f"param_{pid}"))
+            else:
+                kept_params.append(p)
+        grp["params"] = kept_params
+        if kept_params:
+            surviving_groups.append(grp)
+    if surviving_groups:
+        optimizer.param_groups[:] = surviving_groups
+
+    existing_ids = {
+        id(p)
+        for grp in getattr(optimizer, "param_groups", ())
+        for p in grp.get("params", ())
+    }
+    target_add_names = [str(n) for n in added_param_names if str(n).strip()]
+    added_done: list[str] = []
+    for name in target_add_names:
+        if name not in named:
+            raise KeyError(f"UNKNOWN_ADDED_PARAM:{name}")
+        p = named[name]
+        if id(p) in existing_ids:
+            continue
+        p.requires_grad_(True)
+        grp_cfg = dict(group_resolver(name, p)) if group_resolver is not None else dict(default_hparams)
+        grp_cfg["params"] = [p]
+        optimizer.add_param_group(grp_cfg)
+        existing_ids.add(id(p))
+        added_done.append(name)
+
+    preserved_state_count = sum(
+        1
+        for grp in getattr(optimizer, "param_groups", ())
+        for p in grp.get("params", ())
+        if p in state_dict and len(state_dict[p]) > 0
+    )
+    active_count = sum(len(grp.get("params", ())) for grp in getattr(optimizer, "param_groups", ()))
+    return {
+        "schema": "anra-planthir-optimizer-migration-v1",
+        "removed_param_names": sorted(set(removed_names)),
+        "added_param_names": added_done,
+        "active_param_count": int(active_count),
+        "preserved_state_param_count": int(preserved_state_count),
+    }
 
 
 def _count_target_tokens(chunk: Sequence[Any]) -> int:
@@ -277,6 +362,7 @@ class GenericExperimentTrainer:
         max_cpu_params: int = 100_000,
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
+        allow_frozen: bool = False,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
         optimizer_factory: Callable[[nn.Module, Any], Any] | None = None,
         pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
@@ -298,6 +384,7 @@ class GenericExperimentTrainer:
             recipe.validate()
 
         self.backend_id = str(backend_id)
+        self.allow_frozen = bool(allow_frozen)
         self.model_spec = model_spec
         self.recipe = recipe
         self.loss_fn = loss_fn
@@ -374,24 +461,30 @@ class GenericExperimentTrainer:
             and opt_name_decl.lower() == "adamw"
             and not opt_kwargs_decl
         )
+        trainable_params = [p for p in self.model.parameters() if not self.allow_frozen or p.requires_grad]
         if optimizer_factory is not None:
             self.optimizer = optimizer_factory(self.model, recipe)
-            validate_parameter_ownership(self.model, self.optimizer)
+            validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
         elif use_default_v5_adamw:
-            self.optimizer = build_adamw_optimizer(self.model, lr=float(recipe.lr), torch_module=torch)
+            self.optimizer = build_adamw_optimizer(
+                self.model,
+                lr=float(recipe.lr),
+                torch_module=torch,
+                allow_frozen=self.allow_frozen,
+            )
         else:
             low_opt = opt_name_decl.lower()
             if low_opt == "adamw":
-                self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=float(recipe.lr), **opt_kwargs_decl)
+                self.optimizer = torch.optim.AdamW(trainable_params, lr=float(recipe.lr), **opt_kwargs_decl)
             elif low_opt == "adam":
-                self.optimizer = torch.optim.Adam(self.model.parameters(), lr=float(recipe.lr), **opt_kwargs_decl)
+                self.optimizer = torch.optim.Adam(trainable_params, lr=float(recipe.lr), **opt_kwargs_decl)
             elif low_opt == "sgd":
-                self.optimizer = torch.optim.SGD(self.model.parameters(), lr=float(recipe.lr), **opt_kwargs_decl)
+                self.optimizer = torch.optim.SGD(trainable_params, lr=float(recipe.lr), **opt_kwargs_decl)
             else:
                 raise ValueError(
                     f"unknown optimizer_name {opt_name_decl!r} without optimizer_factory"
                 )
-            validate_parameter_ownership(self.model, self.optimizer)
+            validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
 
         # Build deterministic epoch-shuffled update plan
         self.plan: list[tuple[int, ...]] = []
@@ -434,9 +527,10 @@ class GenericExperimentTrainer:
             self.model,
             self.optimizer,
             declared_name=opt_name_decl,
+            allow_frozen=self.allow_frozen,
         )
         if use_default_v5_adamw:
-            opt_sha = optimizer_group_receipt(self.model, self.optimizer)["sha256"]
+            opt_sha = optimizer_group_receipt(self.model, self.optimizer, allow_frozen=self.allow_frozen)["sha256"]
         else:
             opt_sha = self.actual_optimizer_receipt["sha256"]
         identities = IdentityBindings(
@@ -672,7 +766,9 @@ class GenericExperimentTrainer:
 
         if self.scaler.is_enabled():
             self.scaler.unscale_(self.optimizer)
-        validate_parameter_ownership(self.model, self.optimizer)
+        validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
+        if self.allow_frozen and any(p.grad is not None for p in self.model.parameters() if not p.requires_grad):
+            raise ValueError("frozen parameter has a gradient")
         amp_overflow_skipped = False
         active_pre_opt_hook = (
             pre_optimizer_step_hook if pre_optimizer_step_hook is not None else self.pre_optimizer_step_hook
@@ -1639,6 +1735,7 @@ class BytePromptTrainer(GenericExperimentTrainer):
         max_cpu_params: int = 100_000,
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
+        allow_frozen: bool = False,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
         optimizer_factory: Callable[[nn.Module, Any], Any] | None = None,
         pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
@@ -4605,6 +4702,7 @@ __all__ = [
     "export_session_archives",
     "frame_byte_prompt_sample",
     "infer_public_byte_bound",
+    "migrate_optimizer_state",
     "mirror_to_working_dir",
     "normalize_typed_value",
     "parse_typed_output_envelope",

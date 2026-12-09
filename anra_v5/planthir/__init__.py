@@ -266,6 +266,7 @@ from .runtime import (
     build_x1_spec,
     compute_ce_and_pair_margin_terms,
     frame_byte_prompt_sample,
+    migrate_optimizer_state,
     verify_full_mode_dispatch,
     verify_shared_backbone_and_head_overhead,
 )
@@ -450,6 +451,7 @@ __all__ = [
     "locate_checkpoint_store_root",
     "LogitsPolicy",
     "measure_tensor_container_bytes",
+    "migrate_optimizer_state",
     "mirror_to_working_dir",
     "normalize_typed_value",
     "package_three_tier_evidence",

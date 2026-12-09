@@ -183,16 +183,16 @@ summarize_diagnostic_coverage(worlds, *, target_families, seed_ids=(7, 19, 41))
 build_analyst_first_page_report(*, title, campaign_id, source_commit, decision_summary, control_arm, treatment_arm, paired_seed_bundle, ...)
 render_campaign_dashboard(status_payload)
 
-# 6. Level-8 Native GAUNTLET Judge, Obligation Ledgers, Runtime Shield & Custody
-from anra_v5.palantiri import Palantiri, GauntletBridge, PreregisteredCorrectiveRule, ScientificObligationLedger, ScientificObligation, ObligationStatus, ObligationKind
+# 6. Level-8 Native GAUNTLET v2.0.0 Judge, Obligation Ledgers, Runtime Shield & Custody
+from anra_v5.palantiri import Palantiri, GauntletBridge, PreregisteredCorrectiveRule, ScientificObligationLedger, ScientificObligation, ObligationStatus, ObligationKind, migrate_optimizer_state
 from anra_v5.palantiri import ConfirmLock, CampaignLedgerVerifier, verify_campaign_ledger, validate_fp16_autocast_forward_backward, validate_model_and_gradients
 from anra_v5.palantiri import inspect_checkpoint_type, assert_exact_resume_capable, write_typed_checkpoint_manifest, audit_matched_exposure, plan_notebook_sessions
 from anra_v5.palantiri import collect_minimal_checkpoint_files, prune_completed_job_artifacts, mirror_to_working_dir, verify_pinned_notebook_bytes, build_x1_spec
 from anra_v5.palantiri import TypedByteSequenceKernel, decode_generated_bytes, infer_public_byte_bound, score_typed_output, canonical_structural_hash, verify_split_disjointness
 from anra_v5.palantiri import sanitize_for_json, dump_json_safe, write_json_safe, validate_byte_decoder_resilience, validate_end_to_end_lifecycle, validate_paired_arm_records_preflight, run_level7_runtime_shield_suite, run_level8_scientific_shield_suite
 from anra_v5.palantiri import estimate_production_preflight, audit_generator_scaling, measure_tensor_container_bytes, verify_and_load_weights, decode_bytes_safe, solve_bellman_dp, MultiTurnBellmanKernelEvaluator
-Palantiri.gauntlet_bridge() / Palantiri.obligations(path, program=...) / Palantiri.scientific_shield() / Palantiri.audit_matched_exposure(...) / Palantiri.plan_notebooks(...)
-Palantiri.inspect_checkpoint_type(p) / Palantiri.assert_exact_resume_capable(p) / Palantiri.runtime_optimizer_receipt(m, opt) / Palantiri.inspect_pt_file(p)
+Palantiri.gauntlet_bridge() / Palantiri.gauntlet_compare_cohorts(...) / Palantiri.gauntlet_audit_x8_archive(...) / Palantiri.obligations(path, program=...) / Palantiri.scientific_shield() / Palantiri.audit_matched_exposure(...) / Palantiri.plan_notebooks(...)
+Palantiri.inspect_checkpoint_type(p) / Palantiri.assert_exact_resume_capable(p) / Palantiri.runtime_optimizer_receipt(m, opt) / Palantiri.migrate_optimizer_state(opt, m, ...) / Palantiri.inspect_pt_file(p)
 Palantiri.status(work_root) / Palantiri.dashboard(work_root) / Palantiri.scaffold(name, out_dir, include_verify_module=True)
 Palantiri.rescore(archive_zip, out_dir) / Palantiri.verify_ledger(...) / Palantiri.prune_job_artifacts(root, ...) / Palantiri.mirror_to_working(srcs, wd) / Palantiri.structural_hash(rec)
 Palantiri.preflight(**kwargs) / Palantiri.measure_tensor_bytes(obj) / Palantiri.audit_generator_scaling(gen_fn, target_size=40000) / Palantiri.verify_and_load_weights(ckpt_path) / Palantiri.decode_bytes_safe(ids) / Palantiri.solve_bellman_dp(...) / Palantiri.multiturn_evaluator(kernel, ...)

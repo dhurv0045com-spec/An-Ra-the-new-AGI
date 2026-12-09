@@ -72,6 +72,8 @@ class GauntletQualificationVerdict:
     next_tests: tuple[dict[str, Any], ...]
     verified: bool
     manifest_sha256: str
+    rating_profiles: dict[str, dict[str, Any]] = field(default_factory=dict)
+    gauntlet_version: str = ""
     schema: str = "anra-planthir-gauntlet-qualification-v1"
 
     def to_dict(self) -> dict[str, Any]:
@@ -81,9 +83,11 @@ class GauntletQualificationVerdict:
             "subject_id": self.subject_id,
             "subject_kind": self.subject_kind,
             "profile": self.profile,
+            "gauntlet_version": self.gauntlet_version,
             "run_dir": self.run_dir,
             "integrity_gate_passed": self.integrity_gate_passed,
             "blocking_failures": list(self.blocking_failures),
+            "rating_profiles": dict(sanitize_for_json(self.rating_profiles)),
             "findings": list(self.findings),
             "next_tests": list(self.next_tests),
             "verified": self.verified,
@@ -101,6 +105,9 @@ class PreregisteredCorrectiveRule:
     trigger_test_ids: tuple[str, ...] = ()
     trigger_epistemic_statuses: tuple[str, ...] = ()
     trigger_symptom_substring: str | None = None
+    trigger_action_codes: tuple[str, ...] = ()
+    trigger_target_layers: tuple[str, ...] = ()
+    require_blocking: bool = False
     target_job_ids: tuple[str, ...] = ()
     rationale: str = ""
     max_triggers: int = 1
@@ -113,6 +120,9 @@ class PreregisteredCorrectiveRule:
             "trigger_test_ids": list(self.trigger_test_ids),
             "trigger_epistemic_statuses": list(self.trigger_epistemic_statuses),
             "trigger_symptom_substring": self.trigger_symptom_substring,
+            "trigger_action_codes": list(self.trigger_action_codes),
+            "trigger_target_layers": list(self.trigger_target_layers),
+            "require_blocking": bool(self.require_blocking),
             "target_job_ids": list(self.target_job_ids),
             "rationale": str(self.rationale),
             "max_triggers": int(self.max_triggers),
@@ -242,8 +252,13 @@ class GauntletBridge:
         requested_tests: Sequence[str] | None = None,
         blocking_test_ids: Sequence[str] | None = None,
         budget_seconds: float = 30.0,
+        batch_size: int = 16,
+        external_panel: Any = None,
+        cache_dir: Path | str | None = None,
+        resume: bool = False,
+        write_verify_receipt: bool = False,
     ) -> GauntletQualificationVerdict:
-        """Run pre-training GAUNTLET integrity/data/architecture/algorithm qualification without mutating model mode."""
+        """Run pre-training GAUNTLET qualification using v2.0.0 contracts, rating profiles & read-only verification."""
 
         from gauntlet.contracts import TestStatus
         from gauntlet.protocols.custody import build_budget_spec
@@ -253,16 +268,24 @@ class GauntletBridge:
         mod = adapter.get_torch_module() if hasattr(adapter, "get_torch_module") else None
         was_training = bool(mod.training) if isinstance(mod, torch.nn.Module) else None
         out_root = Path(out_dir)
-        budget = build_budget_spec(profile=profile, max_tier=max_tier, max_wall_seconds=float(budget_seconds))
+        budget = build_budget_spec(
+            profile=profile,
+            max_tier=max_tier,
+            max_wall_seconds=float(budget_seconds),
+            batch_size=max(1, int(batch_size)),
+        )
         try:
             run_out = execute_gauntlet_run(
                 adapter,
                 budget=budget,
                 out_dir=out_root,
-                panel_id="public_anchor_v1",
+                panel_id=(external_panel.panel_id if external_panel is not None else "public_anchor_v1"),
+                external_panel=external_panel,
                 requested_tests=requested_tests,
+                cache_dir=cache_dir,
+                resume=resume,
             )
-            ver = verify_run(out_root, write_receipt=True)
+            ver = verify_run(out_root, external_panel=external_panel, write_receipt=write_verify_receipt)
         finally:
             if isinstance(mod, torch.nn.Module) and was_training is not None:
                 mod.train(was_training)
@@ -304,6 +327,8 @@ class GauntletBridge:
             next_tests=tuple(next_tests),
             verified=bool(ver.verified),
             manifest_sha256=sha256(canonical(run_out["manifest"].to_dict())).hexdigest(),
+            rating_profiles=dict(sanitize_for_json(getattr(scorecard, "rating_profiles", {}) or {})),
+            gauntlet_version=str(getattr(scorecard, "gauntlet_version", "")),
         )
         write_json_safe(out_root / "GAUNTLET_QUALIFICATION.json", verdict.to_dict(), indent=2, atomic=True)
         return verdict
@@ -318,10 +343,20 @@ class GauntletBridge:
         max_tier: str = "T2",
         requested_tests: Sequence[str] | None = None,
         budget_seconds: float = 120.0,
+        batch_size: int = 16,
+        panel_id: str = "public_anchor_v1",
+        external_panel: Any = None,
+        cache_dir: Path | str | None = None,
+        resume: bool = False,
+        custody_dir: Path | str | None = None,
+        cohort_id: str | None = None,
+        completed_job_ids: Sequence[str] = (),
+        allow_repeated_access: bool = False,
         include_challenge_panel: bool = False,
         verify_strict: bool = True,
+        write_verify_receipt: bool = False,
     ) -> dict[str, Any]:
-        """Evaluate an intermediate or complete trained checkpoint via GAUNTLET while restoring model mode."""
+        """Evaluate an intermediate or complete trained checkpoint via GAUNTLET v2.0.0 while preserving model mode."""
 
         from gauntlet.protocols.custody import build_budget_spec
         from gauntlet.runner import execute_gauntlet_run
@@ -330,23 +365,36 @@ class GauntletBridge:
         mod = adapter.get_torch_module() if hasattr(adapter, "get_torch_module") else None
         was_training = bool(mod.training) if isinstance(mod, torch.nn.Module) else None
         out_root = Path(out_dir)
-        budget = build_budget_spec(profile=profile, max_tier=max_tier, max_wall_seconds=float(budget_seconds))
+        budget = build_budget_spec(
+            profile=profile,
+            max_tier=max_tier,
+            max_wall_seconds=float(budget_seconds),
+            batch_size=max(1, int(batch_size)),
+        )
         try:
             run_out = execute_gauntlet_run(
                 adapter,
                 budget=budget,
                 out_dir=out_root,
-                panel_id="public_anchor_v1",
+                panel_id=(external_panel.panel_id if external_panel is not None else panel_id),
+                external_panel=external_panel,
                 requested_tests=requested_tests,
+                cache_dir=cache_dir,
+                resume=resume,
                 include_challenge_panel=include_challenge_panel,
+                custody_dir=custody_dir,
+                cohort_id=cohort_id,
+                completed_job_ids=completed_job_ids,
+                allow_repeated_access=allow_repeated_access,
             )
-            ver = verify_run(out_root, write_receipt=True)
+            ver = verify_run(out_root, external_panel=external_panel, write_receipt=write_verify_receipt)
         finally:
             if isinstance(mod, torch.nn.Module) and was_training is not None:
                 mod.train(was_training)
 
         manifest = run_out["manifest"]
         scorecard = run_out["scorecard"]
+        g_verdict = run_out.get("verdict")
         defects: list[str] = []
         if manifest.weights_mutated:
             defects.append("CHECKPOINT_WEIGHTS_MUTATED")
@@ -362,9 +410,12 @@ class GauntletBridge:
             "out_dir": str(out_root),
             "subject_id": str(adapter.manifest.subject_id),
             "profile": str(profile),
+            "gauntlet_version": str(getattr(scorecard, "gauntlet_version", "")),
             "weights_mutated": bool(manifest.weights_mutated),
             "integrity_gate_passed": bool(scorecard.integrity_gate_passed),
             "published_overall_score": scorecard.published_overall_score,
+            "rating_profiles": dict(sanitize_for_json(getattr(scorecard, "rating_profiles", {}) or {})),
+            "verdict": g_verdict.to_dict() if hasattr(g_verdict, "to_dict") else sanitize_for_json(g_verdict),
             "verified": bool(ver.verified),
             "defects": defects,
             "passed": not defects,
@@ -389,7 +440,12 @@ class GauntletBridge:
 
         from gauntlet.scoring import compare_runs, export_comparison_csv
 
-        report = compare_runs(run_dirs, require_compatible=require_compatible)
+        report = compare_runs(
+            run_dirs,
+            require_compatible=require_compatible,
+            exposure_by_run=exposure_by_run,
+            require_matched_exposure=require_matched_exposure,
+        )
         exposure_audit: dict[str, Any] | None = None
         defects: list[str] = list(report.incompatibility_reasons)
         compatible = bool(report.compatible)
@@ -399,7 +455,8 @@ class GauntletBridge:
             exposure_audit = audit_matched_exposure(rows, arm_key="arm_id")
             if require_matched_exposure and not exposure_audit["passed"]:
                 compatible = False
-                defects.append("MATCHED_EXPOSURE_VIOLATION")
+                if "MATCHED_EXPOSURE_VIOLATION" not in defects:
+                    defects.append("MATCHED_EXPOSURE_VIOLATION")
                 if require_compatible:
                     raise ValueError(
                         f"MATCHED_EXPOSURE_VIOLATION: {exposure_audit['mismatches']}"
@@ -420,6 +477,71 @@ class GauntletBridge:
         return payload
 
     @staticmethod
+    def compare_cohorts(
+        control_run_dirs: Sequence[Path | str],
+        treatment_run_dirs: Sequence[Path | str],
+        *,
+        exposure_by_run: Mapping[str, Mapping[str, Any]] | None = None,
+        require_compatible: bool = True,
+        require_matched_exposure: bool = True,
+        out_dir: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Compare seed-replicated control vs treatment cohorts via GAUNTLET v2.0.0 `compare_cohorts` & matched exposure."""
+
+        from gauntlet.scoring import compare_cohorts as _gauntlet_compare_cohorts
+
+        report = _gauntlet_compare_cohorts(
+            control_run_dirs,
+            treatment_run_dirs,
+            exposure_by_run=exposure_by_run,
+            require_compatible=require_compatible,
+            require_matched_exposure=require_matched_exposure,
+        )
+        exposure_audit: dict[str, Any] | None = None
+        compatible = bool(report.get("compatible", False))
+        defects: list[str] = list(report.get("incompatibility_reasons", ()))
+        if exposure_by_run is not None:
+            rows = [{"arm_id": str(k), **dict(v)} for k, v in exposure_by_run.items()]
+            exposure_audit = audit_matched_exposure(rows, arm_key="arm_id")
+            if require_matched_exposure and not exposure_audit["passed"]:
+                compatible = False
+                if "MATCHED_EXPOSURE_VIOLATION" not in defects:
+                    defects.append("MATCHED_EXPOSURE_VIOLATION")
+                if require_compatible:
+                    raise ValueError(
+                        f"MATCHED_EXPOSURE_VIOLATION: {exposure_audit['mismatches']}"
+                    )
+
+        payload = {
+            "schema": "anra-planthir-gauntlet-cohort-comparison-v1",
+            "compatible": compatible,
+            "defects": defects,
+            "cohort_report": dict(sanitize_for_json(report)),
+            "exposure_audit": exposure_audit,
+        }
+        if out_dir is not None:
+            write_json_safe(Path(out_dir) / "GAUNTLET_COHORT_COMPARISON.json", payload, indent=2, atomic=True)
+        return payload
+
+    @staticmethod
+    def audit_x8_archive(
+        archive_zip: Path | str,
+        *,
+        checkpoints_zip: Path | str | None = None,
+        out_dir: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Run GAUNTLET v2.0.0 zero-retraining X8 campaign archive audit (`audit-x8`)."""
+
+        from gauntlet.x8_audit import audit_x8_campaign_archive
+
+        rep = audit_x8_campaign_archive(
+            archive_zip,
+            checkpoints_zip=checkpoints_zip,
+            out_dir=out_dir,
+        )
+        return dict(sanitize_for_json(rep))
+
+    @staticmethod
     def route_corrective_action(
         diagnostics_payload: Mapping[str, Any],
         *,
@@ -427,7 +549,7 @@ class GauntletBridge:
         triggered_counts: Mapping[str, int] | None = None,
         target_job_id: str | None = None,
     ) -> dict[str, Any]:
-        """Match GAUNTLET diagnostic findings strictly against preregistered corrective rules."""
+        """Match GAUNTLET diagnostic findings (v1 & v2 action_code/target_layer/blocking) against preregistered rules."""
 
         counts = dict(triggered_counts or {})
         findings = [dict(f) for f in diagnostics_payload.get("findings", ())]
@@ -440,6 +562,9 @@ class GauntletBridge:
             ev_ids = {str(x).upper() for x in f.get("evidence_ids", ())}
             ep_status = str(f.get("epistemic_status", ""))
             symptom = str(f.get("symptom", "")).lower()
+            action_code = str(f.get("action_code", "")).upper()
+            target_layer = str(f.get("target_layer", "")).lower()
+            is_blocking = bool(f.get("blocking", False))
 
             for rule in rules:
                 if rule.target_job_ids and target_job_id is not None and target_job_id not in rule.target_job_ids:
@@ -455,13 +580,23 @@ class GauntletBridge:
                 s_ok = (not rule.trigger_symptom_substring) or (
                     rule.trigger_symptom_substring.lower() in symptom
                 )
-                if t_ok and e_ok and s_ok:
+                a_ok = (not rule.trigger_action_codes) or (
+                    action_code in {str(x).upper() for x in rule.trigger_action_codes}
+                )
+                l_ok = (not rule.trigger_target_layers) or (
+                    target_layer in {str(x).lower() for x in rule.trigger_target_layers}
+                )
+                b_ok = (not rule.require_blocking) or is_blocking
+                if t_ok and e_ok and s_ok and a_ok and l_ok and b_ok:
                     counts[rule.rule_id] = int(counts.get(rule.rule_id, 0)) + 1
                     matched_actions.append(
                         {
                             "rule_id": rule.rule_id,
                             "action_id": rule.action_id,
                             "finding_id": f.get("finding_id"),
+                            "action_code": f.get("action_code"),
+                            "target_layer": f.get("target_layer"),
+                            "blocking": is_blocking,
                             "evidence_ids": list(f.get("evidence_ids", ())),
                             "epistemic_status": ep_status,
                             "rationale": rule.rationale,
@@ -902,8 +1037,15 @@ class GauntletBridge:
         if checkpoint_evaluations:
             md_lines.extend(["", "## GAUNTLET Checkpoint Evaluations", ""])
             for ce in checkpoint_evaluations:
+                rp = ce.get("rating_profiles") if isinstance(ce.get("rating_profiles"), Mapping) else {}
+                rp_str = ", ".join(
+                    f"{k}={rp[k].get('rating')}"
+                    for k in sorted(rp)
+                    if isinstance(rp.get(k), Mapping) and rp[k].get("rating") is not None
+                )
                 md_lines.append(
                     f"- `{ce.get('subject_id')}` ({ce.get('stage')}): `passed={ce.get('passed')}`, score=`{ce.get('published_overall_score')}`"
+                    + (f", profiles=[{rp_str}]" if rp_str else "")
                 )
         if confirmation_receipt is not None:
             md_lines.extend(

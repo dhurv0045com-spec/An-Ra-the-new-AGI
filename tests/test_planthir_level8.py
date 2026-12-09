@@ -102,6 +102,8 @@ def test_level8_facade_doctor_cli_and_scientific_shield(tmp_path: Path) -> None:
         "matched_exposure_s20_s50_audit",
         "execution_bound_independent_confirmation",
         "level8_scientific_shield_suite",
+        "gauntlet_v2_rating_profiles_and_cohorts",
+        "dynamic_optimizer_migration_and_partial_freeze",
     }.issubset(set(info["capabilities"]))
 
     sh8 = run_level8_scientific_shield_suite()
@@ -114,7 +116,8 @@ def test_level8_facade_doctor_cli_and_scientific_shield(tmp_path: Path) -> None:
     assert doc["checks"]["level7_runtime_shield"]["passed_shields"] == 5
     assert doc["checks"]["level8_scientific_shield"]["passed_shields"] == 10
     assert doc["checks"]["gauntlet_integration"]["passed"] is True
-    assert doc["checks"]["gauntlet_integration"]["registered_testers"] >= 57
+    assert doc["checks"]["gauntlet_integration"]["registered_testers"] >= 61
+    assert doc["checks"]["gauntlet_integration"]["gauntlet_version"] == "2.0.0"
 
     lvl = json.loads(_run_cli(["level"]).stdout)
     assert lvl["level"] == 8 and lvl["schema"] == "anra-planthir-level8-v1"
@@ -176,6 +179,9 @@ def test_level8_gauntlet_bridge_qualify_evaluate_compare_diagnose_and_planted_de
         requested_tests=("I01", "A01", "A12"),
     )
     assert v_ok.verdict == "QUALIFIED"
+    assert v_ok.gauntlet_version == "2.0.0"
+    assert len(v_ok.rating_profiles) == 9
+    assert not (tmp_path / "qual_ok" / "VERIFICATION_RECEIPT.json").is_file()
     assert m_a.training is True
 
     ev_a = GauntletBridge.evaluate_checkpoint(
@@ -187,6 +193,9 @@ def test_level8_gauntlet_bridge_qualify_evaluate_compare_diagnose_and_planted_de
         requested_tests=("I01", "C01", "C09"),
     )
     assert ev_a["passed"] is True and ev_a["weights_mutated"] is False
+    assert ev_a["gauntlet_version"] == "2.0.0" and len(ev_a["rating_profiles"]) == 9
+    assert ev_a["verdict"]["verdict"] == "QUALIFIED"
+    assert not (tmp_path / "eval_a" / "VERIFICATION_RECEIPT.json").is_file()
     assert m_a.training is True  # Restored automatically for intermediate training hooks
 
     m_b = build_gauntlet_model("P-Ref+", scale="tiny", seed=19)
@@ -224,7 +233,21 @@ def test_level8_gauntlet_bridge_qualify_evaluate_compare_diagnose_and_planted_de
             },
         )
 
-    # Diagnostic routing preserves OBSERVED_LIMITATION_CAUSE_UNKNOWN and routes preregistered rules
+    # Cohort comparison (GAUNTLET v2.0.0 compare_cohorts + matched exposure)
+    cohort_cmp = Palantiri.gauntlet_compare_cohorts(
+        [tmp_path / "eval_a"],
+        [tmp_path / "eval_b"],
+        out_dir=tmp_path / "cohort_cmp",
+        require_compatible=True,
+        exposure_by_run={
+            "base_s7": {"attempted_updates": 16, "successful_updates": 16, "effective_batch_size": 8},
+            "pref_s19": {"attempted_updates": 16, "successful_updates": 16, "effective_batch_size": 8},
+        },
+    )
+    assert cohort_cmp["compatible"] is True
+    assert (tmp_path / "cohort_cmp" / "GAUNTLET_COHORT_COMPARISON.json").is_file()
+
+    # Diagnostic routing preserves OBSERVED_LIMITATION_CAUSE_UNKNOWN and routes preregistered v1 + v2 rules
     diag_payload = {
         "findings": [
             {
@@ -232,12 +255,18 @@ def test_level8_gauntlet_bridge_qualify_evaluate_compare_diagnose_and_planted_de
                 "epistemic_status": "OBSERVED_LIMITATION_CAUSE_UNKNOWN",
                 "symptom": "Low accuracy without lesion trace",
                 "evidence_ids": ["C01"],
+                "target_layer": "unknown",
+                "blocking": False,
+                "action_code": "INVESTIGATE",
             },
             {
                 "finding_id": "DIAG-002",
                 "epistemic_status": "CONFIRMED_DEFECT",
                 "symptom": "Attention projection drift",
                 "evidence_ids": ["A03"],
+                "target_layer": "architecture",
+                "blocking": True,
+                "action_code": "FIX_MECHANISM_WIRING",
             },
         ]
     }
@@ -247,6 +276,9 @@ def test_level8_gauntlet_bridge_qualify_evaluate_compare_diagnose_and_planted_de
             action_id="ENABLE_ORTHO_PROJ",
             trigger_test_ids=("A03",),
             trigger_epistemic_statuses=("CONFIRMED_DEFECT",),
+            trigger_action_codes=("FIX_MECHANISM_WIRING",),
+            trigger_target_layers=("architecture",),
+            require_blocking=True,
             job_patch={"architecture": "ORTHO_TRT", "updates": 4, "extra": {"objective": "ortho_ce"}},
             rationale="Switch to orthogonalized wiring on A03 failure",
         )
@@ -679,6 +711,56 @@ def test_level8_trainer_honest_optimizer_exposure_exact_resume_and_migration(tmp
     prov = tr_mig.initialize_from_checkpoint(pt_inf, mode="architecture_migration", migration_fn=_expand_fn)
     assert prov["mode"] == "architecture_migration"
     assert torch.allclose(m_wide.fc.weight[:, :4], m_full.fc.weight)
+
+    # 5. Partial freeze (allow_frozen=True) & dynamic capacity migration (migrate_optimizer_state)
+    class _ExpandableToy(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            torch.manual_seed(7)
+            self.base = nn.Linear(4, 2, bias=False)
+            self.frozen_head = nn.Linear(2, 2, bias=False)
+            self.frozen_head.weight.requires_grad_(False)
+            self.adapter = nn.Linear(4, 2, bias=False)
+            with torch.no_grad():
+                self.adapter.weight.zero_()
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            return self.frozen_head(self.base(x)) + self.adapter(x)
+
+    m_exp = _ExpandableToy()
+    m_exp.adapter.weight.requires_grad_(False)
+    spec_exp = GenericModelSpec("EXP_TOY", {"w": 4}, sum(p.numel() for p in m_exp.parameters()), "l8_test")
+    tr_exp = GenericExperimentTrainer(
+        backend_id="l8_test",
+        model=m_exp,
+        model_spec=spec_exp,
+        recipe=GenericTrainRecipe(seed=7, total_updates=4, batch_size=2, micro_batch_size=2, lr=0.05),
+        loss_fn=_loss,
+        items=items,
+        data_provenance={"dataset_name": "toy_exp"},
+        order_seed=11,
+        source_commit="d" * 40,
+        root=tmp_path / "exp_store",
+        lineage="m",
+        device="cpu",
+        cpu_canary=True,
+        allow_frozen=True,
+    )
+    assert tr_exp.actual_runtime_receipt()["optimizer"].get("allow_frozen") is True
+    tr_exp.step()
+    base_state_before = dict(tr_exp.optimizer.state[m_exp.base.weight])
+    assert len(base_state_before) > 0
+
+    mig_rep = Palantiri.migrate_optimizer_state(
+        tr_exp.optimizer,
+        m_exp,
+        added_param_names=("adapter.weight",),
+        frozen_param_names=(),
+    )
+    assert mig_rep["added_param_names"] == ["adapter.weight"]
+    assert mig_rep["preserved_state_param_count"] == 1
+    assert tr_exp.optimizer.state[m_exp.base.weight]["step"] == base_state_before["step"]
+    tr_exp.step()
 
 
 def test_level8_batched_generation_candidate_batching_sharded_eval_and_singleton_guard(tmp_path: Path) -> None:

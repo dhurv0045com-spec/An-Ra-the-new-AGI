@@ -2,7 +2,14 @@
 
 > **Author:** Palantiri Level-8 Infrastructure Upgrade (Branch `palantiri`)
 > **Date:** 2026-12-09
-> **Scope:** Based on read-only code inspection of `gauntlet/` (v1.0.0) and integration work via [`anra_v5/planthir/gauntlet_bridge.py`](../../anra_v5/planthir/gauntlet_bridge.py). Per evaluator-independence rules, **zero files under `gauntlet/` were modified** during the Palantiri Level-8 upgrade; all issues below are documented for the GAUNTLET agent to resolve cleanly upstream.
+> **Status:** **RESOLVED in GAUNTLET v2.0.0 (`f9dc487c`)** & Integrated in Palantiri Level 8 (`56def894` -> head)
+> **Scope:** Cross-contract verification across `gauntlet/` (v2.0.0, 61 testers, 9 rating profiles) and [`anra_v5/planthir/gauntlet_bridge.py`](../../anra_v5/planthir/gauntlet_bridge.py). Per evaluator-independence rules, **zero files under `gauntlet/` were modified** from the Palantiri side.
+
+---
+
+## 0. Resolution Status in GAUNTLET v2.0.0 (`f9dc487c`)
+
+All P0/P1/P2 defects and API integration requests reported below from v1.0.0 (`public_anchor_v1`, `SealedPanelCustody`, `EVIDENCE.jsonl` caching, topological `TestPlanner`, `X7ModelAdapter` `model.training` restoration, 9 `rating_profiles`, `QualificationVerdict`, `compare_cohorts`, `audit-x8`, read-only `verify_run(..., write_receipt=False)`, and structured `action_code`/`target_layer`/`blocking` diagnostics) are now **resolved in `gauntlet/` v2.0.0 (`f9dc487c`)** and natively wired into Palantiri Level 8 (`GauntletBridge.qualify_before_training`, `evaluate_checkpoint`, `compare_subjects`, `compare_cohorts`, `audit_x8_archive`, and `route_corrective_action`), alongside `allow_frozen=True` and `migrate_optimizer_state(...)` in `v5_training/optimizer.py` and `anra_v5/planthir/runtime.py`.
 
 ---
 
