@@ -201,10 +201,15 @@ def build_execution_plan(
 ) -> ExecutionPlan:
     """Select applicable tests cheapest-first, explain every exclusion, and emit T4 proposals if needed."""
     prof_cfg = PROFILE_CONFIGS.get(budget.profile, PROFILE_CONFIGS["standard"])
+    eff_panel_id = (
+        str(prof_cfg["panel_id"])
+        if external_panel is None and panel_id == "public_anchor_v1" and "panel_id" in prof_cfg
+        else panel_id
+    )
     panel = (
         external_panel
         if external_panel is not None
-        else build_panel(panel_id, parents_per_family=int(prof_cfg["parents_per_family"]))
+        else build_panel(eff_panel_id, parents_per_family=int(prof_cfg["parents_per_family"]))
     )
 
     req_set = {t.strip().upper() for t in requested_tests} if requested_tests else None

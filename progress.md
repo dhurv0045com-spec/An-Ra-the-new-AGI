@@ -643,3 +643,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Registered six exact owner-attached input display names and normalized Kaggle slugs; historical screening now stages one archive checkpoint at a time, deduplicates and rejects partial state-dict loading.
 - Fixed dual-device qualification test cardinality, wired X9A FULL resume discovery, included elapsed preparation in the runtime deadline and increased conservative export storage estimates; preserved all 54 research jobs.
 - Source inspection only; full regression and dual-T4 qualification remain pending in the owner notebook.
+
+### 2026-12-09 | Antigravity | Address V8-X9A GAUNTLET Feedback & 6 Native HEXCORE Testers
+- Upgraded `gauntlet/` (`2.0.0`, `67` testers): added `SubjectAdapter.with_checkpoint(...)`, eager `GauntletCase.__post_init__` `value_kind` validation, sub-10s `"smoke"`/`"canary"` profiles (`smoke_canary_v1`), and `build_external_panel(panel_id, cases)` (`I03` external-gold self-check + `C12` rating fallback).
+- Promoted `6` Gen C-V5/V6/V7 mechanisms (`HX02`, `HX06`, `HX07`/`HX13`, `HX09`, `HX11`, `HX12`) to native testers `A14`–`A17`, `D11`, and `C14` with diagnostics, `rating_profiles`, and defect fixtures.
+- Verified `25 passed` (`tests/test_gauntlet_*.py` including `test_gauntlet_x9a_feedback_and_hx_native.py`) with zero warnings on `Elendril`.

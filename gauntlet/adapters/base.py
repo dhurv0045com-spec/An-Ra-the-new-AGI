@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+import copy
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
+from pathlib import Path
 import re
 import time
 from typing import Any, Iterator, Mapping, Sequence
@@ -122,6 +124,51 @@ class SubjectAdapter:
     def get_training_stream(self) -> Sequence[Mapping[str, Any]] | None:
         """Return actual sampled training presentations for D10 exposure-leakage auditing."""
         return None
+
+    def get_spectral_controller(self) -> Any:
+        """Return optional spectral/Weyl guard controller for A14 auditing."""
+        return None
+
+    def get_layerwise_representations(self, prompts: Sequence[str]) -> Mapping[str, Any] | None:
+        """Return optional intermediate layer representations or drift audit for A15."""
+        return None
+
+    def expand_capacity(self) -> Mapping[str, Any] | None:
+        """Return optional SFPE before/after capacity-expansion probe bundle for A16."""
+        return None
+
+    def get_router_module(self) -> Any:
+        """Return optional router module for A17 state-stream gradient flow checks."""
+        return None
+
+    def with_checkpoint(
+        self,
+        checkpoint_path: Path | str,
+        checkpoint_sha256: str | None = None,
+        *,
+        subject_kind: str = "checkpoint",
+        subject_id: str | None = None,
+        metadata_updates: Mapping[str, Any] | None = None,
+    ) -> "SubjectAdapter":
+        """Return a shallow clone bound to a new frozen SubjectManifest without mutating self."""
+        ckpt_p = Path(checkpoint_path)
+        sha_val = checkpoint_sha256
+        if sha_val is None and ckpt_p.is_file():
+            sha_val = sha256(ckpt_p.read_bytes()).hexdigest()
+        meta = dict(self.manifest.metadata)
+        if metadata_updates:
+            meta.update(dict(metadata_updates))
+        new_manifest = replace(
+            self.manifest,
+            subject_id=str(subject_id) if subject_id is not None else self.manifest.subject_id,
+            subject_kind=str(subject_kind),
+            checkpoint_path=str(ckpt_p),
+            checkpoint_sha256=sha_val,
+            metadata=meta,
+        )
+        cloned = copy.copy(self)
+        cloned.manifest = new_manifest
+        return cloned
 
 
 _DICT_STRING_RE = re.compile(r"^\s*\{['\"](?:text|raw_text|op)['\"]\s*:")

@@ -379,6 +379,64 @@ def diagnose_run(
             )
         )
 
+    # HEXCORE Gen C-V5/V6/V7 native mechanism diagnostics (A14-A17, D11, C14)
+    hx_defect_specs = (
+        ("A14", "architecture", "FIX_A14_SPECTRAL_BOUND", "model.spectral_guard", "Weyl-amortized spectral norm exceeds tau bound."),
+        ("A15", "architecture", "FIX_A15_BACKBONE_DRIFT", "model.backbone_layers", "Intermediate backbone layers drifted on frozen task."),
+        ("A16", "architecture", "FIX_A16_SFPE_EXPANSION", "model.capacity_expansion", "Capacity expansion failed strict function preservation."),
+        ("A17", "architecture", "FIX_A17_ROUTER_STARVATION", "model.competence_router", "State-stream gradient starved under confidence scale skew."),
+        ("D11", "data", "FIX_D11_OPERATOR_BIJECTIVITY", "data.operator_transitions", "Operator bank exhibits CE-52 semigroup collapse or non-coprime depths."),
+    )
+    for h_tid, h_layer, h_code, h_loc, h_hyp in hx_defect_specs:
+        hr = by_id.get(h_tid)
+        if hr is not None and hr.status == TestStatus.FAIL:
+            findings.append(
+                DiagnosticFinding(
+                    finding_id=_next_id(),
+                    severity="high",
+                    epistemic_status=EpistemicStatus.CONFIRMED_DEFECT,
+                    symptom=f"{h_tid} failed: {hr.failure_reason or h_hyp}",
+                    evidence_ids=(h_tid,),
+                    affected_locations=(h_loc,),
+                    competing_hypotheses=(h_hyp,),
+                    discriminating_next_tests=(),
+                    suggested_remedy=f"Repair {h_loc} to satisfy {h_tid} contract.",
+                    priority_score=_priority(8.5, 8.5, 0.3),
+                    confidence_note=f"Confirmed directly by native {h_tid} mechanism probe.",
+                    target_layer=h_layer,
+                    blocking=True,
+                    action_code=h_code,
+                    numerical_evidence=dict(hr.submetrics),
+                    estimated_cost_s=0.3,
+                    confidence=1.0,
+                )
+            )
+    c14 = by_id.get("C14")
+    if c14 is not None and "recency_sink_memory_failure" in c14.diagnostics_hints:
+        findings.append(
+            DiagnosticFinding(
+                finding_id=_next_id(),
+                severity="high",
+                epistemic_status=EpistemicStatus.LOCALIZED_MECHANISM_BOTTLENECK,
+                symptom="C14 detected deleted-key recency-sink leakage on PDTAM tombstone queries.",
+                evidence_ids=("C14",),
+                affected_locations=("model.dynamic_memory",),
+                competing_hypotheses=(
+                    "Memory module behaves as a monotonic recency sink without explicit tombstone erasure.",
+                ),
+                discriminating_next_tests=(),
+                suggested_remedy="Use explicit DELETE tombstone masking rather than recency overwrite heuristics.",
+                priority_score=_priority(8.0, 8.0, 0.3),
+                confidence_note="Confirmed directly on C14 SET->OVERWRITE->DELETE->QUERY probe.",
+                target_layer="architecture",
+                blocking=False,
+                action_code="FIX_C14_TOMBSTONE_MEMORY",
+                numerical_evidence=dict(c14.submetrics),
+                estimated_cost_s=0.3,
+                confidence=0.95,
+            )
+        )
+
     # Integrate Palantiri synthesize_scientific_interpretation with matching signature params
     c12 = by_id.get("C12")
     a07 = by_id.get("A07")

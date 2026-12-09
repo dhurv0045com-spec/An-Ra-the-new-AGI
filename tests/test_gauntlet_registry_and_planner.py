@@ -13,21 +13,21 @@ from gauntlet.registry import build_default_registry
 from gauntlet.runner import execute_gauntlet_run
 
 
-def test_registry_contains_all_61_versioned_tests() -> None:
+def test_registry_contains_all_67_versioned_tests() -> None:
     reg = build_default_registry()
-    assert len(reg) == 61
+    assert len(reg) == 67
     ids = set(reg.all_ids())
     expected = (
         {f"I{i:02d}" for i in range(1, 9)}
-        | {f"D{i:02d}" for i in range(1, 11)}
-        | {f"A{i:02d}" for i in range(1, 14)}
+        | {f"D{i:02d}" for i in range(1, 12)}
+        | {f"A{i:02d}" for i in range(1, 18)}
         | {f"L{i:02d}" for i in range(1, 11)}
-        | {f"C{i:02d}" for i in range(1, 14)}
+        | {f"C{i:02d}" for i in range(1, 15)}
         | {f"G{i:02d}" for i in range(1, 4)}
         | {f"E{i:02d}" for i in range(1, 5)}
     )
     assert ids == expected
-    assert len(reg.coverage_matrix()) == 61
+    assert len(reg.coverage_matrix()) == 67
 
 
 def test_diff_planner_routes_data_only_and_objective_only_without_training() -> None:

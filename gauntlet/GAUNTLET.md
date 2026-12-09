@@ -1,7 +1,7 @@
 # GAUNTLET — Permanent Scientific Constitution (`GAUNTLET_VERSION = 2.0.0`)
 
 ## 1. Mission
-GAUNTLET is an independent, permanent, versioned scientific measuring instrument for AN-RA research across Elendril, HEXCORE, Hitchhiker, and Palantiri Level-8 (`anra_v5.planthir`). It is NOT an experimental X-series branch, NOT a training campaign, and NOT an adaptive hyperparameter tuner. Its purpose is to judge architectures, learning algorithms, datasets, frozen checkpoints, complete models, experiment archives, and branch diffs against an invariant scoring contract (`61` versioned testers across 7 categories and `9` explicit `0–100` rating profiles) and return:
+GAUNTLET is an independent, permanent, versioned scientific measuring instrument for AN-RA research across Elendril, HEXCORE, Hitchhiker, and Palantiri Level-8 (`anra_v5.planthir`). It is NOT an experimental X-series branch, NOT a training campaign, and NOT an adaptive hyperparameter tuner. Its purpose is to judge architectures, learning algorithms, datasets, frozen checkpoints, complete models, experiment archives, and branch diffs against an invariant scoring contract (`67` versioned testers across 7 categories and `9` explicit `0–100` rating profiles) and return:
 1. Reproducible numerical measurements with uncertainty bounds.
 2. Verified raw prediction and artifact custody (`SealedPanelCustody` + `EVIDENCE.jsonl`).
 3. Evidence-backed fault diagnoses with structured routing (`target_layer`, `blocking`, `action_code`, `numerical_evidence`, `confidence`) that explicitly separate confirmed defects from unresolved causes.
@@ -9,7 +9,7 @@ GAUNTLET is an independent, permanent, versioned scientific measuring instrument
 
 ## 2. Separation of Responsibilities: Gauntlet vs Palantiri
 - **Palantiri (`anra_v5.palantiri` / `anra_v5.planthir`)** is the experiment execution, instrumentation, custody (`ConfirmLock`), checkpoint-store (`CheckpointCatalog`), statistical tooling (`bootstrap_paired_families`, `holm_bonferroni_adjust`), and multi-GPU training orchestration platform.
-- **Gauntlet (`gauntlet/`)** is the stable `61`-tester registry, Kahn/heapq topological test selector (`TestPlanner`), adapter layer (`TorchByteModelAdapter`, `CheckpointArtifactAdapter`, `DatasetAdapter`, `PalantiriPolicyAdapter`, `ObjectiveAlgorithmAdapter`), invariant panel suite, `9`-profile scorecard, diagnostic graph, X8 archive auditor (`audit-x8`), and independent read-only cold verifier (`verify_run(..., write_receipt=False)`).
+- **Gauntlet (`gauntlet/`)** is the stable `67`-tester registry, Kahn/heapq topological test selector (`TestPlanner`), adapter layer (`TorchByteModelAdapter`, `CheckpointArtifactAdapter`, `DatasetAdapter`, `PalantiriPolicyAdapter`, `ObjectiveAlgorithmAdapter`, with `SubjectAdapter.with_checkpoint(...)`), invariant panel suite (`build_external_panel(...)`), `9`-profile scorecard, diagnostic graph, X8 archive auditor (`audit-x8`), and independent read-only cold verifier (`verify_run(..., write_receipt=False)`).
 - Gauntlet reuses Palantiri Level-7 and Level-8 primitives (`detect_truth_leaks`, `score_typed_output`, `decode_generated_bytes`, `validate_byte_decoder_resilience`, `validate_fp16_autocast_forward_backward`, `validate_end_to_end_lifecycle`, `verify_split_disjointness`, `exact_mcnemar_test`, `holm_bonferroni_adjust`, `bootstrap_paired_families`, `ConfirmLock`, `CheckpointCatalog`, `audit_matched_exposure`, `dump_json_safe`, `measure_process_memory_bytes`, `init_spec_template`, `synthesize_scientific_interpretation`) without duplicating them.
 - Gauntlet runs standalone via `python -m gauntlet ...` and never requires an active training campaign.
 
@@ -18,23 +18,26 @@ GAUNTLET is an independent, permanent, versioned scientific measuring instrument
 |---|---|---|---|
 | **T0** | Read-only | Static manifests, schema, leakage, duplicates, lineage, hash & cold-rescore checks | Forward/backward passes, weight modification, training |
 | **T1** | Disposable tiny tensors | Deterministic analytic/math fixtures, exact oracle checks, tiny forward/backward gradient & FP16 checks | Training S20/S50 models; mutating subject checkpoints |
-| **T2** | Frozen weights | Load checkpoint once, run batched inference once into `EvaluatedContext`, score `C01`–`C13`, run frozen interventions | Updating checkpoint weights (verified via pre/post SHA-256) |
+| **T2** | Frozen weights | Load checkpoint once, run batched inference once into `EvaluatedContext`, score `C01`–`C14`, run frozen interventions | Updating checkpoint weights (verified via pre/post SHA-256) |
 | **T3** | Isolated clone only | Opt-in bounded micro-adaptation (`<= budget.max_updates`), pre/post retention probes (`L09`, `L10`, `C13` Mode 3) | Mixing T3 scores with frozen T2 scores; mutating original weights |
 | **T4** | Matched scientific training | Preregistered `T4ExperimentProposal` or owner-authorized Palantiri run | Silent auto-escalation from T0–T3 to T4 |
 
 ## 4. Profiles & Rankability Law
-- **`quick`**: fast triage (`parents_per_family=1`), explicitly `rankable=False`. Never cite `quick` as a leaderboard rank.
+- **`smoke` / `canary`**: sub-10s CPU CI / preflight subset (`smoke_canary_v1`, 4 families × 4 views = 16 cases, still `verified == True` & `weights_mutated == False`), explicitly `rankable=False`.
+- **`quick`**: fast triage (`parents_per_family=1`), explicitly `rankable=False`. Never cite `quick`, `smoke`, or `canary` as a leaderboard rank.
 - **`standard`**: stable comparable anchor (`parents_per_family=2`, `rankable=True`). Default for cross-checkpoint comparison.
 - **`deep`**: full diagnostics, challenge probes, interventions, and opt-in T3 (`parents_per_family=4`, `rankable=True`).
 - **`research`**: emits preregistered `T4ExperimentProposal` specs alongside `deep` checks (`owner_authorization_required=True`).
 
-## 5. Three Panel Classes & Leakage Control
+## 5. Panel Classes, Custom External Panels & Leakage Control
 1. **`public_anchor_v1`**: reproducible developer anchor spanning all 22 historical Elendril families (`X01`–`X12`, `C01`–`C10`) with 4 views per parent (`base/edit` x `compact_kv_v1/structured_prose_v1`). Disjoint from X4–X7B training seeds.
-2. **`sealed_confirm_v1`**: separate seed epoch (`900001`), protected by `SealedPanelCustody` (`ConfirmLock` + `SEALED_ACCESS_LOG.jsonl`). Blocks incomplete cohorts (`PENDING_CONFIRMATION`) and flags repeated opens (`SEALED_REPEATED_ACCESS`). Never commit sealed gold answers into training corpora.
-3. **`challenge_probe_v1`**: rotating disjoint diagnostic probes (`CH01`–`CH05`) targeting operator identifiability, final-row traps, absent-from-input computation, memory override, and open-world metacognition gaps.
+2. **`smoke_canary_v1`**: fast 4-family (`SMOKE_FAMILIES`) 16-case subset for `smoke` / `canary` CPU CI profiles.
+3. **`sealed_confirm_v1`**: separate seed epoch (`900001`), protected by `SealedPanelCustody` (`ConfirmLock` + `SEALED_ACCESS_LOG.jsonl`). Blocks incomplete cohorts (`PENDING_CONFIRMATION`) and flags repeated opens (`SEALED_REPEATED_ACCESS`). Never commit sealed gold answers into training corpora.
+4. **`challenge_probe_v1`**: rotating disjoint diagnostic probes (`CH01`–`CH05`) targeting operator identifiability, final-row traps, absent-from-input computation, memory override, and open-world metacognition gaps.
+5. **Custom External Panels (`build_external_panel(panel_id, cases)`):** wraps domain-specific `GauntletCase` or dict rows (eagerly validating `value_kind in {"exact", "tokens", "grid", "rational_unit"}`) into a hash-verified `PanelManifest` eligible for native `verify_run`, `Scorecard`, and `rating_profiles`.
 
 ## 6. Scoring, 9 Rating Profiles & Comparability Contract
-- **61 Permanent Testers:** Integrity (`I01`–`I08`), Data (`D01`–`D10`), Architecture (`A01`–`A13`), Algorithm (`L01`–`L10`), Cognition (`C01`–`C13`), Integration (`G01`–`G04`), and Efficiency (`E01`–`E03`).
+- **67 Permanent Testers:** Integrity (`I01`–`I08`), Data (`D01`–`D11`), Architecture (`A01`–`A17`), Algorithm (`L01`–`L10`), Cognition (`C01`–`C14`), Integration (`G01`–`G03`), and Efficiency (`E01`–`E04`). Includes native Gen C-V5/V6/V7 mechanisms (`A14` Weyl spectral bound, `A15` layerwise backbone drift, `A16` SFPE expansion, `A17` router gradient skew, `D11` coprime-depth/semigroup bijectivity, `C14` PDTAM tombstone memory).
 - **9 Separate `0–100` Rating Profiles (`Scorecard.rating_profiles`):** `architecture_quality`, `algorithm_quality`, `data_quality`, `cognitive_capabilities`, `generalization`, `memory_and_adaptation`, `integration_quality`, `computational_efficiency`, and `engineering_integrity`. Unmeasured profiles stay `None` (`UNKNOWN_UNMEASURED`) — never coerced to `0.0`.
 - **X8 Regression Guarantees:** Strict typed parsing rejects dict-stringification and substring false positives (`ANSWER:10` vs `ANSWER:1`, `I04`); actual training-stream overlap against held-out splits fails even when declared catalogs look disjoint (`D10`); unpaired ablations & evaluator truncation are blocked (`I07`); unmatched S20/S50 exposure arms fail (`I08`); and disconnected stopping controllers are caught (`A13`).
 - **No renormalization after missing tests:** Missing or blocked tests remain `NOT_RUN_BUDGET`, `NOT_RUN_UNSUPPORTED`, `NOT_RUN_TIER_CAP`, `SEALED_REPEATED_ACCESS`, or `BLOCKED_MISSING_ARTIFACT`.

@@ -30,3 +30,10 @@ All P0, P1, P2, and API integration items requested by Palantiri Level-8 (`resea
    - `Scorecard.rating_profiles` publishes 9 explicit 0–100 ratings (preserving `UNKNOWN_UNMEASURED` as `None` rather than coercing missing evidence to `0`): `architecture_quality`, `algorithm_quality`, `data_quality`, `cognitive_capabilities`, `generalization`, `memory_and_adaptation`, `integration_quality`, `computational_efficiency`, and `engineering_integrity`.
    - `compare_cohorts(...)` uses `bootstrap_paired_families` and `holm_bonferroni_adjust` with calibration and regret summaries; `compare_runs(...)` attaches matched-exposure warnings when budgets differ.
    - `DiagnosticFinding` populates `target_layer`, `blocking`, `action_code`, `numerical_evidence`, `estimated_cost_s`, and `confidence`, and `synthesize_scientific_interpretation` accepts both L7 and L8 structured payloads.
+
+## V8-X9A Feedback Resolution (`2.0.0`, `67` Testers)
+- **Immutable Adapter Binding:** Added `SubjectAdapter.with_checkpoint(checkpoint_path, checkpoint_sha256=None, ...)` returning a shallow clone with updated frozen `SubjectManifest` (`dataclasses.replace`).
+- **Eager Schema Validation:** `GauntletCase.__post_init__` rejects unsupported `value_kind` values at instantiation (`SUPPORTED_VALUE_KINDS = {"exact", "tokens", "grid", "rational_unit"}`).
+- **Sub-10s CPU CI Profiles:** Added `"smoke"` and `"canary"` profiles routing to `smoke_canary_v1` (4 families x 4 views = `16` cases) with `verified == True`, `weights_mutated == False`, and `integrity_gate_passed == True`.
+- **Custom Domain Panel Constructor:** Exported `build_external_panel(panel_id, cases)` from `gauntlet.protocols` (plus `C12` cognitive fallback so custom panels populate `family_vector`, `rating_profiles`, and `verify_run`).
+- **6 Native HEXCORE Gen C-V5/V6/V7 Testers:** Added `A14` (Weyl spectral efficiency & norm invariant), `A15` (layerwise backbone drift), `A16` (SFPE capacity expansion logit preservation), `A17` (router gradient flow under confidence skew), `D11` (coprime-depth & CE-52 semigroup bijectivity), and `C14` (non-monotonic PDTAM tombstone memory).
