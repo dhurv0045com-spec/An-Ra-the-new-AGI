@@ -634,3 +634,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-09 | Antigravity | Implement & Ship AN-RA V8-X9A (`ELENDRIL_V8_X9A_KAGGLE_T4X2.ipynb`, `CODE_SHA=a248bc73`)
 - Built `experiments/x9/` (`54`-job X9A discovery registry, `19/19` HEXCORE `D01`–`D19` donors, invented `X9-ELMOL`, `13/13` `HX01`–`HX13`, `7/7` `REG_X8` guards, `X9SubjectAdapter` + `GauntletBridge` dynamic `G-CORR` routing, matched `effective_batch=16`, and verified binary `.pt` `ELENDRIL_V8_X9A_FULL.zip` custody).
 - Verified locally on CPU (`7/7` `tests/test_x9a_discovery.py`, Palantiri L8 `doctor`/`shield`/`scientific-shield`, `init->validate->run->verify-bundle->replay-bundle` `REPLAY_VERIFIED`, clean `git archive` `54`-job inventory, and pinned notebook byte parity); full 54-job Kaggle 2xT4 GPU training pending.
+
+### 2026-12-10 | Antigravity | X9A pre-launch fixes (CODE_SHA=3fa9e4a5)
+- Replaced X8 substring scorer with GAUNTLET v2 screening; selective ZIP checkpoint extraction + arch loaders; removed 8-checkpoint cap (budget-aware).
+- Per-process RNG isolation, measured admission, safe interrupt/resume, optimizer ownership migration for SFPE/CSB-GSNP; 54 jobs preserved.
