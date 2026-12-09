@@ -85,7 +85,13 @@ def test_noop_ablation_is_paired(monkeypatch):
     assert result["causal_ablations"]["disable_state_transport"]["gold_logp_drop"] == 0.0
 
 
-def test_exact_scorer_rejects_wrong_prefix(monkeypatch):
+@pytest.mark.parametrize("outputs, error", [
+    ([{"text": "ANSWER:11"}, {"text": "ANSWER:1"}], None),
+    ([{"text": "ANSWER:1", "valid_utf8": False}, {"text": "ANSWER:1", "valid_utf8": True}], None),
+    ([{"text": "ANSWER:1"}], "one decoder result per case"),
+    ([{"text": "ANSWER:1"}, {"text": None}], "requires a string text field"),
+])
+def test_exact_scorer_validates_decoder_contract(monkeypatch, outputs, error):
     import torch
 
     class Dummy(torch.nn.Module):
@@ -98,7 +104,7 @@ def test_exact_scorer_rejects_wrong_prefix(monkeypatch):
 
         def generate_bytes_batch(self, prompts, *, max_new_bytes_list):
             assert max_new_bytes_list == [96, 96]
-            return ["ANSWER:11", "ANSWER:1"]
+            return outputs
 
     # Actual scorer, just stub token encoding to isolate the generated-output check.
     ids = torch.ones((2, 2), dtype=torch.long)
@@ -106,7 +112,16 @@ def test_exact_scorer_rejects_wrong_prefix(monkeypatch):
     monkeypatch.setattr(gauntlet, "_encode", lambda *args, **kwargs: (ids, mask, ids, mask, ids[:, 0]))
     cases = [{"prompt": "same request", "target": "ANSWER:1",
               "private_gold": {"final_answer": "ANSWER:1"}}] * 2
-    assert gauntlet._evaluate_gold_logp_and_exact(Dummy(), cases)["exact_acc"] == 0.5
+    model = Dummy()
+    if error:
+        with pytest.raises(ValueError, match=error):
+            gauntlet._evaluate_gold_logp_and_exact(model, cases)
+        assert model.training
+        return
+    score = gauntlet._evaluate_gold_logp_and_exact(model, cases, include_predictions=True)
+    assert score["exact_acc"] == 0.5
+    assert [row["exact"] for row in score["predictions"]] == [False, True]
+    assert model.training
 
 
 @pytest.mark.parametrize("missing,legacy", [(True, False), (False, True), (False, False)])
@@ -172,3 +187,71 @@ def test_saved_evidence_replays_without_training(tmp_path, monkeypatch):
     assert list(result["scores"]) == [job.job_id]
     assert not result["errors"]
     assert receipt.read_bytes() == original
+
+
+def test_real_x8_decoder_and_scorer_contract_on_cpu(monkeypatch):
+    import torch
+
+    from anra_v5.elendril.representation import UTF8
+    from experiments.x8.data import make_compositional_case
+    from experiments.x8.models import build_x8_model
+
+    model = build_x8_model("P-Ref+", scale="tiny", seed=7)
+    target = "ANSWER:1"
+    answer_tokens = [*UTF8.encode(target), UTF8.eos_id]
+
+    def fixed_logits(ids, *args, prompt_end_positions, **kwargs):
+        offsets = (torch.arange(ids.shape[1])[None, :] - prompt_end_positions[:, None]).clamp(0, len(answer_tokens) - 1)
+        next_ids = torch.tensor(answer_tokens)[offsets]
+        lp = torch.full((*ids.shape, model.vocab_size), -100.0)
+        lp.scatter_(-1, next_ids.unsqueeze(-1), 0.0)
+        return {"log_p_unified": lp, "uncertainties": torch.zeros((len(ids), 2)), "telemetry": {}}
+
+    # Use production tokenization and generation; only the model logits are controlled.
+    monkeypatch.setattr(model, "forward", fixed_logits)
+    case = make_compositional_case(start=0, ops=["INC"], trajectory_supervision=False, case_id="oracle-1")
+    result = gauntlet._evaluate_gold_logp_and_exact(model, [case], include_predictions=True)
+    assert result["exact_acc"] == result["valid_syntax_rate"] == 1.0
+    assert result["predictions"][0]["prediction"] == target
+    assert result["predictions"][0]["terminated_by_eos"] is True
+
+
+def test_frozen_replay_scores_real_tiny_checkpoint(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    from dataclasses import replace
+
+    import torch
+
+    from experiments.x8.data import build_x8_split_catalog
+    from experiments.x8.models import build_x8_model
+
+    original = next(j for j in build_x8_registry() if j.stage == "H-FACT")
+    job = replace(original, scale="tiny")
+    rec = evidence(job)
+    inp = tmp_path / "input"
+    inp.mkdir()
+    cp = inp / "leaf_model.pt"
+    model = build_x8_model(job.architecture, scale=job.scale, seed=job.seed)
+    torch.save(
+        {"job_id": job.job_id, "spec": job.to_dict(), "source_commit": rec["source_commit"],
+         "scale": job.scale, "updates": job.updates, "model_state_dict": model.state_dict()},
+        cp,
+    )
+    rec["checkpoint_sha256"] = hashlib.sha256(cp.read_bytes()).hexdigest()
+    (inp / "receipt.json").write_text(json.dumps(rec))
+    monkeypatch.setattr(launch, "build_x8_registry", lambda *_: [job])
+    monkeypatch.setattr(launch, "current_source_commit", lambda: rec["source_commit"])
+    monkeypatch.setattr(launch, "build_x8_split_catalog",
+                        lambda **kw: build_x8_split_catalog(**{**kw, "per_split": 1}))
+    actual_score = gauntlet._evaluate_gold_logp_and_exact
+    monkeypatch.setattr(gauntlet, "_evaluate_gold_logp_and_exact",
+                        lambda *a, **kw: actual_score(*a, max_new_bytes=8, **kw))
+    monkeypatch.setattr(launch, "run_x8_job", lambda *a, **kw: pytest.fail("unexpected training"))
+
+    result = launch.audit_saved_feedback(inp, tmp_path / "audit")
+    assert result["errors"] == {}
+    assert result["gate"]["status"] == "READY"
+    dev = result["scores"][job.job_id]["dev"]
+    assert dev["n"] == len(dev["predictions"]) == 1
+    assert isinstance(dev["predictions"][0]["prediction"], str)

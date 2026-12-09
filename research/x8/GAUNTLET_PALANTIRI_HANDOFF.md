@@ -30,8 +30,9 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.x8.launch \
 ```
 
 The replay checks checkpoint file hashes, embedded job metadata, and strict
-state-dict loading. The resulting `GAUNTLET_FROZEN_REPLAY.json` is a read-only
-audit of the H-FACT and H-INT cohort; it does not authorize additional fits or
+state-dict loading. It also saves per-case text, expected answers, and decoder
+termination details. The resulting `GAUNTLET_FROZEN_REPLAY.json` is a read-only
+audit of the 30 H-FACT and H-INT decision inputs from both partitions; it does not authorize additional fits or
 overwrite the original receipts. It does not run confirmation or repair prior
 training contamination. Keep the existing 69 checkpoint artifacts separate and
 do not run the full campaign merely to get corrected scores.

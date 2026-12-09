@@ -495,6 +495,7 @@ def audit_saved_feedback(input_dir: Path, output_dir: Path) -> dict[str, Any]:
             model.load_state_dict(checkpoint["model_state_dict"], strict=True)
             audit = evaluate_complete_model(
                 model, dev_cases=splits["dev"], transfer_cases=splits["transfer"], voi_cases=voi,
+                include_predictions=True,
             )
             scores[job.job_id] = audit
             rescored[job.job_id] = {

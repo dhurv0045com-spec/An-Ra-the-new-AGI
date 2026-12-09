@@ -9,7 +9,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from experiments.x8.plan import X8JobSpec
 
-EVIDENCE_SCHEMA = "x8-common-answer-paired-ablation-v1"
+EVIDENCE_SCHEMA = "x8-common-answer-paired-ablation-v2"
 DECISION_SCHEMA = "x8-palantiri-gauntlet-decision-v1"
 
 

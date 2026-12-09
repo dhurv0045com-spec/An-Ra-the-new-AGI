@@ -346,6 +346,7 @@ def _evaluate_gold_logp_and_exact(
     cases: Sequence[Mapping[str, Any]],
     *,
     max_new_bytes: int = 96,
+    include_predictions: bool = False,
 ) -> dict[str, Any]:
     """Compute teacher-forced mean gold log-likelihood and lossy-safe greedy exact match."""
     if not cases:
@@ -354,36 +355,51 @@ def _evaluate_gold_logp_and_exact(
     ctx = int(getattr(model, "max_ctx", 640))
     was_training = model.training
     model.eval()
-    with torch.no_grad():
-        ids, eligible, pos, mask, ends = _encode(cases, max_length=ctx, device=device)
-        out = model(ids, pos, mask, prompt_end_positions=ends)
-        lp = out["log_p_unified"][:, :-1].float()
-        tgt = ids[:, 1:].long()
-        el = eligible[:, 1:].bool()
-        tok_lp = lp.gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
-        mean_logp = float((tok_lp * el.float()).sum().item() / el.float().sum().clamp_min(1.0).item())
-        alpha_mean = float(out["router_alpha"].mean().item()) if "router_alpha" in out else 0.0
-        frac_low = float((out["router_alpha"] < 0.05).float().mean().item()) if "router_alpha" in out else 0.0
+    try:
+        with torch.no_grad():
+            ids, eligible, pos, mask, ends = _encode(cases, max_length=ctx, device=device)
+            out = model(ids, pos, mask, prompt_end_positions=ends)
+            lp = out["log_p_unified"][:, :-1].float()
+            tgt = ids[:, 1:].long()
+            el = eligible[:, 1:].bool()
+            tok_lp = lp.gather(-1, tgt.unsqueeze(-1)).squeeze(-1)
+            mean_logp = float((tok_lp * el.float()).sum().item() / el.float().sum().clamp_min(1.0).item())
+            alpha_mean = float(out["router_alpha"].mean().item()) if "router_alpha" in out else 0.0
+            frac_low = float((out["router_alpha"] < 0.05).float().mean().item()) if "router_alpha" in out else 0.0
 
-        prompts = [str(c["prompt"]) for c in cases]
-        bounds = [max_new_bytes] * len(cases)
-        preds = model.generate_bytes_batch(prompts, max_new_bytes_list=bounds)
+            prompts = [str(c["prompt"]) for c in cases]
+            bounds = [max_new_bytes] * len(cases)
+            preds = model.generate_bytes_batch(prompts, max_new_bytes_list=bounds)
+    finally:
+        model.train(was_training)
 
     exact = 0
     syntax_ok = 0
     residuals = []
-    for pred, case in zip(preds, cases):
-        pred_s = str(pred).strip()
+    if not isinstance(preds, (list, tuple)) or len(preds) != len(cases):
+        raise ValueError("Gauntlet requires exactly one decoder result per case")
+    predictions = []
+    for i, (pred, case) in enumerate(zip(preds, cases, strict=True)):
+        if not isinstance(pred, Mapping) or not isinstance(pred.get("text"), str):
+            raise ValueError(f"Gauntlet decoder result {i} requires a string text field")
+        pred_s = pred["text"].strip()
         target_s = str(case["target"]).strip()
-        if pred_s == target_s:
+        is_exact = pred_s == target_s and pred.get("valid_utf8") is not False
+        if is_exact:
             exact += 1
         res = compute_public_structural_residual(pred_s)
         residuals.append(res)
         if res == 0.0:
             syntax_ok += 1
 
-    if was_training:
-        model.train()
+        if include_predictions:
+            predictions.append({
+                "case_id": case.get("case_id", i), "prediction": pred_s, "gold": target_s,
+                "exact": is_exact, "structural_residual": res,
+                "valid_utf8": pred.get("valid_utf8"), "terminated_by_eos": pred.get("terminated_by_eos"),
+                "bound_bytes": pred.get("bound_bytes"), "generated_bytes": pred.get("generated_bytes"),
+            })
+
     n = len(cases)
     return {
         "n": n,
@@ -393,6 +409,7 @@ def _evaluate_gold_logp_and_exact(
         "mean_structural_residual": sum(residuals) / n,
         "alpha_mean": alpha_mean,
         "frac_alpha_lt_005": frac_low,
+        **({"predictions": predictions} if include_predictions else {}),
     }
 
 
@@ -451,13 +468,15 @@ def evaluate_complete_model(
     transfer_cases: Sequence[Mapping[str, Any]],
     voi_cases: Sequence[Mapping[str, Any]],
     prior_cases: Sequence[Mapping[str, Any]] | None = None,
+    include_predictions: bool = False,
 ) -> dict[str, Any]:
     """Post-training GAUNTLET complete-model behavioral, causal ablation, and efficiency audit."""
     t0 = time.perf_counter()
-    dev_res = _evaluate_gold_logp_and_exact(model, dev_cases)
-    transfer_res = _evaluate_gold_logp_and_exact(model, transfer_cases)
-    voi_res = _evaluate_gold_logp_and_exact(model, voi_cases)
-    prior_res = _evaluate_gold_logp_and_exact(model, prior_cases) if prior_cases else None
+    kwargs = {"include_predictions": True} if include_predictions else {}
+    dev_res = _evaluate_gold_logp_and_exact(model, dev_cases, **kwargs)
+    transfer_res = _evaluate_gold_logp_and_exact(model, transfer_cases, **kwargs)
+    voi_res = _evaluate_gold_logp_and_exact(model, voi_cases, **kwargs)
+    prior_res = _evaluate_gold_logp_and_exact(model, prior_cases, **kwargs) if prior_cases else None
 
     # Causal ablation battery on HEXCORE models (verifies mechanism actually drives output!)
     ablations: dict[str, Any] = {}

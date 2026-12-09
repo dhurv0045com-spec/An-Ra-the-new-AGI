@@ -616,3 +616,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Connected corrective dispatch and resume to qualified H-FACT/H-INT evidence, immutable decision hashes, and resolved job identity; duplicate corrections defer.
 - Corrected paired ablations and exact scoring, added a frozen-checkpoint replay, and stopped labeling an unscored confirmation as audited.
 - Nine targeted CPU tests and the audit-only CLI smoke test passed. Original owner artifacts unchanged; live checkpoint replay, clean holdout, and Kaggle validation remain pending.
+
+### 2026-12-09 | Gandalf | Gauntlet production decoder replay
+- Use decoded text rather than the raw result dictionary; reject missing/malformed results and bump the evidence contract so stale scores cannot drive new feedback.
+- Replay records each answer and its termination metadata. CPU regressions exercised the real decoder and a tiny frozen checkpoint end to end.
+- Original owner weights, held-out confirmation, and Elendril remain untouched.
