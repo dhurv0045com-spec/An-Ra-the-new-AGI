@@ -296,7 +296,15 @@ def test_historical_strict_gauntlet_extraction_and_unbounded_screening(tmp_path:
         run_full_gauntlet_t2=False,
     )
     assert res["scorer"] == "gauntlet_v2_strict"
+    # The fixture has 11 loose files AND 11 identical ZIP members. A full
+    # pass must resolve all 22 references to exactly 11 byte identities.
+    assert res["candidate_reference_count"] == 22
+    assert res["references_examined"] == 22
     assert res["total_unique_candidates"] == 11
+    assert res["unique_checkpoint_hashes_observed"] == 11
+    assert res["duplicate_checkpoints_skipped"] == 11
+    assert res["unresolved_identity_reference_count"] == 0
+    assert res["candidate_count_is_upper_bound"] is False
     assert res["screened_count"] == 11  # Proves the old 8-checkpoint limit is gone
     screened_ok = [r for r in res["results"] if r.get("status") == "SCREENED"]
     incompat = [r for r in res["results"] if r.get("status") == "INCOMPATIBLE_STATE_DICT"]
@@ -314,7 +322,39 @@ def test_historical_strict_gauntlet_extraction_and_unbounded_screening(tmp_path:
     )
     assert tight["budget_exhausted"] is True
     assert tight["screened_count"] == 1
-    assert tight["skipped_for_budget"] == 10
+    # A short budget leaves the duplicate identity of unread ZIP members
+    # unknown. Report physical references instead of inventing a unique count.
+    assert tight["skipped_for_budget_unit"] == "physical_checkpoint_references"
+    assert tight["candidate_reference_count"] == 22
+    assert tight["references_examined"] == 1
+    assert tight["skipped_for_budget"] == 21
+    assert tight["unique_checkpoint_hashes_observed"] == 1
+    assert tight["unresolved_identity_reference_count"] == 21
+    assert tight["candidate_count_is_upper_bound"] is True
+    assert tight["duplicate_checkpoints_skipped"] == 0
+
+    # Exercise an actual ZIP-only checkpoint: mixed inputs can otherwise
+    # satisfy the full-pass assertions entirely from the loose copies.
+    zip_only = {**inv, "unique_weight_files": []}
+    zip_tight = screen_historical_checkpoints(
+        zip_only, extract_root=tmp_path / "zip_only",
+        budget_seconds=0.0001, device="cpu", run_full_gauntlet_t2=False,
+    )
+    assert zip_tight["candidate_reference_count"] == 11
+    assert zip_tight["screened_count"] == 1
+    assert zip_tight["skipped_for_budget"] == 10
+    assert zip_tight["results"][0]["status"] == "SCREENED"
+    assert zip_tight["results"][0]["origin_archive"].startswith("HIST_MULTI_ARCHIVE.zip:")
+    assert not list((tmp_path / "zip_only").glob("one-checkpoint-*"))
+
+    exhausted = screen_historical_checkpoints(
+        zip_only, extract_root=tmp_path / "zero_budget",
+        budget_seconds=0.0, device="cpu", run_full_gauntlet_t2=False,
+    )
+    assert exhausted["references_examined"] == 0
+    assert exhausted["screened_count"] == 0
+    assert exhausted["skipped_for_budget"] == 11
+    assert exhausted["candidate_count_is_upper_bound"] is True
 
 
 def test_production_config_qualification_covers_all_unique_x9a_sigs() -> None:

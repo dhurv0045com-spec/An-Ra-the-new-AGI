@@ -393,7 +393,13 @@ def screen_historical_checkpoints(
     eval_out_dir: str | Path | None = None,
     run_full_gauntlet_t2: bool = True,
 ) -> dict[str, Any]:
-    """Selectively extract ZIP weights and evaluate all compatible checkpoints via GAUNTLET v2 under time budget."""
+    """Lazily screen checkpoint references with SHA-256 deduplication.
+
+    Budget counts refer to physical file/archive references, not unique models.
+    Unread archive members cannot be counted as unique or duplicate without
+    hashing their contents. Report exact unique counts only once resolved.
+    A positive budget allows one initial screening attempt; zero allows none.
+    """
     # Inventory archive members without extracting them all. Only stage the current
     # checkpoint, then release disk space before considering the next one.
     t0 = time.monotonic()
@@ -436,7 +442,7 @@ def screen_historical_checkpoints(
     duplicate_count = 0
 
     for idx, item in enumerate(ordered):
-        if idx > 0 and (time.monotonic() - t0) >= float(budget_seconds):
+        if float(budget_seconds) <= 0 or (idx > 0 and (time.monotonic() - t0) >= float(budget_seconds)):
             skipped_for_budget = len(ordered) - idx
             break
         jid = str(item.get("job_id", f"hist_{idx}"))
@@ -554,13 +560,19 @@ def screen_historical_checkpoints(
             if staging is not None:
                 staging.cleanup()
 
+    unresolved_identities = len(ordered) - duplicate_count - len(seen_shas)
     return sanitize_for_json(
         {
             "schema": "anra-x9-historical-screening-v2",
             "scorer": "gauntlet_v2_strict",
+            "candidate_reference_count": len(ordered),
+            "references_examined": len(ordered) - skipped_for_budget,
             "total_unique_candidates": len(ordered) - duplicate_count,
-            "candidate_count_is_upper_bound": skipped_for_budget > 0,
+            "unique_checkpoint_hashes_observed": len(seen_shas),
+            "unresolved_identity_reference_count": unresolved_identities,
+            "candidate_count_is_upper_bound": unresolved_identities > 0,
             "duplicate_checkpoints_skipped": duplicate_count,
+            "skipped_for_budget_unit": "physical_checkpoint_references",
             "screened_count": len(screened),
             "skipped_for_budget": skipped_for_budget,
             "budget_exhausted": skipped_for_budget > 0,

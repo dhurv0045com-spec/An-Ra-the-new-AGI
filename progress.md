@@ -652,3 +652,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-10 | Antigravity | Sync V8-X9A Palantiri Level-8 Feedback Upgrades
 - Synced `anra_v5/planthir/` X9A feedback upgrades (`aa0ce683`: `anra_v5.{palantiri,planthir,planter}` `__all__` symmetry, `GenerationTelemetryRecord` / `generate_telemetry_batch`, `GauntletBridge.build_external_panel` + list/dict coercion, `audit_zip_binary_members`, `CheckpointCatalog.inspect_zip_archive`/`from_paths`, `sys.executable` subprocess normalization) and 3-way manuals without altering `gauntlet/`.
 - Verified `test_planthir_level8.py`, `test_planthir_two_agent_manuals.py`, `test_gauntlet_v2_x8_and_l8_contracts.py`, `test_x9a_discovery.py` (passed in batch), plus `6/6` solo (`12.02s`) on `test_gauntlet_x9a_feedback_and_hx_native.py` (`cuda_available: false`).
+
+### 2026-12-10 | ChatGPT | X9A lazy historical budget accounting
+- Corrected the mixed loose/ZIP checkpoint regression (22 physical references, 11 distinct hashes after a full pass); report unresolved identities separately and do not screen when budget is zero.
+- Added full deduplication, tight-budget, ZIP-only staging/cleanup and zero-budget assertions; preserved strict scoring, all 54 jobs and the existing notebook unchanged.
+- Source inspection and focused accounting verification; full repository and dual-T4 execution pending.
