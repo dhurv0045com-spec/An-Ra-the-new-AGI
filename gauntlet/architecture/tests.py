@@ -709,6 +709,229 @@ def run_a13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_a14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """A14 (HX06): Weyl-amortized spectral efficiency vs exact spectral clipping norm invariant."""
+    ctrl = ctx.adapter.get_spectral_controller() if hasattr(ctx.adapter, "get_spectral_controller") else None
+    audit = ctx.adapter.manifest.metadata.get("spectral_audit")
+    mod = ctx.adapter.get_torch_module()
+
+    tau: float | None = None
+    skip_rate: float | None = None
+    max_norm: float | None = None
+    if isinstance(ctrl, Mapping):
+        tau = float(ctrl["tau"]) if ctrl.get("tau") is not None else None
+        skip_rate = float(ctrl["amortized_skip_rate"]) if ctrl.get("amortized_skip_rate") is not None else None
+        if ctrl.get("max_spectral_norm") is not None:
+            max_norm = float(ctrl["max_spectral_norm"])
+    elif ctrl is not None:
+        tau = float(getattr(ctrl, "tau")) if getattr(ctrl, "tau", None) is not None else None
+        skip_rate = float(getattr(ctrl, "amortized_skip_rate")) if getattr(ctrl, "amortized_skip_rate", None) is not None else None
+        if getattr(ctrl, "max_spectral_norm", None) is not None:
+            max_norm = float(getattr(ctrl, "max_spectral_norm"))
+    elif isinstance(audit, Mapping):
+        tau = float(audit["tau"]) if audit.get("tau") is not None else None
+        skip_rate = float(audit["amortized_skip_rate"]) if audit.get("amortized_skip_rate") is not None else None
+        if audit.get("max_spectral_norm") is not None:
+            max_norm = float(audit["max_spectral_norm"])
+
+    if max_norm is None and mod is not None:
+        norms: list[float] = []
+        with torch.no_grad():
+            for m in mod.modules():
+                if isinstance(m, torch.nn.Linear):
+                    norms.append(float(torch.linalg.matrix_norm(m.weight.detach().float(), ord=2).item()))
+        if norms:
+            max_norm = max(norms)
+
+    if max_norm is None:
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="No spectral controller, audit metadata, or Linear layers to measure",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    if tau is None:
+        return _make_a_result(
+            contract,
+            status=TestStatus.OBSERVED,
+            primary_value=max_norm,
+            score_0_100=None,
+            submetrics={"max_spectral_norm": max_norm, "amortized_skip_rate": skip_rate},
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    tol = 1e-3
+    ok = max_norm <= tau + tol
+    return _make_a_result(
+        contract,
+        status=TestStatus.PASS if ok else TestStatus.FAIL,
+        primary_value=max_norm,
+        score_0_100=100.0 if ok else 0.0,
+        numerator=int(ok),
+        denominator=1,
+        submetrics={
+            "max_spectral_norm": max_norm,
+            "tau": tau,
+            "tol": tol,
+            "amortized_skip_rate": skip_rate,
+            "within_weyl_invariant": ok,
+        },
+        failure_reason=f"Spectral norm {max_norm:.4f} exceeds tau+tol={tau + tol:.4f}" if not ok else None,
+        hints=("spectral_norm_invariant_violated",) if not ok else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def run_a15(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """A15 (HX07/HX13): Layerwise backbone representation preservation vs output-head-only drift."""
+    prompts = ("FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=12@1", "FAMILY=X08 ; GOAL=k ; OPS=SET k=3")
+    rep = ctx.adapter.get_layerwise_representations(prompts) if hasattr(ctx.adapter, "get_layerwise_representations") else None
+    if rep is None:
+        rep = ctx.adapter.manifest.metadata.get("backbone_drift_audit")
+    if not isinstance(rep, Mapping):
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Adapter provides no layerwise backbone representations or drift audit",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    tol = float(rep.get("tol", 1e-4))
+    layer_drifts: list[float] = []
+    raw_drifts = rep.get("layer_drifts")
+    if isinstance(raw_drifts, Mapping):
+        layer_drifts = [float(v) for v in raw_drifts.values()]
+    elif isinstance(raw_drifts, Sequence) and not isinstance(raw_drifts, (str, bytes)):
+        layer_drifts = [float(v) for v in raw_drifts]
+    elif rep.get("max_layer_drift") is not None:
+        layer_drifts = [float(rep["max_layer_drift"])]
+    elif isinstance(rep.get("before"), Sequence) and isinstance(rep.get("after"), Sequence):
+        for b, a in zip(rep["before"], rep["after"]):
+            bt = torch.as_tensor(b, dtype=torch.float32)
+            at = torch.as_tensor(a, dtype=torch.float32)
+            layer_drifts.append(float((bt - at).abs().max().item()))
+    if not layer_drifts:
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Backbone drift payload contained no comparable layers",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    max_drift = max(layer_drifts)
+    ok = max_drift <= tol
+    return _make_a_result(
+        contract,
+        status=TestStatus.PASS if ok else TestStatus.FAIL,
+        primary_value=max_drift,
+        score_0_100=100.0 if ok else 0.0,
+        numerator=sum(1 for d in layer_drifts if d <= tol),
+        denominator=len(layer_drifts),
+        submetrics={"max_layer_drift": max_drift, "tol": tol, "layers_checked": len(layer_drifts)},
+        failure_reason=f"Layerwise backbone drift {max_drift:.3e} > tol={tol:.3e}" if not ok else None,
+        hints=("backbone_layer_drift",) if not ok else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def run_a16(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """A16 (HX09): Function-preserving capacity expansion (SFPE) check."""
+    probe = ctx.adapter.expand_capacity() if hasattr(ctx.adapter, "expand_capacity") else None
+    if probe is None:
+        probe = ctx.adapter.manifest.metadata.get("sfpe_audit")
+    if not isinstance(probe, Mapping):
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Adapter exposes no capacity expansion / SFPE hook",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    tol = float(probe.get("tol", 1e-4))
+    p_before = int(probe.get("params_before", 0))
+    p_after = int(probe.get("params_after", 0))
+    shift = probe.get("max_abs_logit_shift")
+    if shift is None and probe.get("before_logits") is not None and probe.get("after_logits") is not None:
+        lb = torch.as_tensor(probe["before_logits"], dtype=torch.float32)
+        la = torch.as_tensor(probe["after_logits"], dtype=torch.float32)
+        shift = float((lb - la).abs().max().item())
+    shift_val = float(shift) if shift is not None else float("nan")
+    expanded = p_after > p_before
+    preserved = bool(shift is not None and shift_val <= tol)
+    ok = expanded and preserved
+    return _make_a_result(
+        contract,
+        status=TestStatus.PASS if ok else TestStatus.FAIL,
+        primary_value=shift_val if shift is not None else None,
+        score_0_100=100.0 if ok else 0.0,
+        numerator=int(expanded) + int(preserved),
+        denominator=2,
+        submetrics={"params_before": p_before, "params_after": p_after, "max_abs_logit_shift": shift_val, "tol": tol},
+        failure_reason=f"SFPE violated (expanded={expanded}, max_abs_logit_shift={shift_val})" if not ok else None,
+        hints=("sfpe_function_preservation_violated",) if not ok else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
+def run_a17(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """A17 (HX02): Router competence gradient flow under confidence scale skew."""
+    router = ctx.adapter.get_router_module() if hasattr(ctx.adapter, "get_router_module") else None
+    audit = ctx.adapter.manifest.metadata.get("router_grad_audit")
+    min_grad = float((audit or {}).get("min_grad_norm", 1e-4)) if isinstance(audit, Mapping) else 1e-4
+    grad_norm: float | None = None
+
+    if router is not None and isinstance(router, torch.nn.Module):
+        import copy
+
+        r_clone = copy.deepcopy(router)
+        r_clone.train()
+        r_clone.zero_grad(set_to_none=True)
+        d = getattr(r_clone, "d_state", 8)
+        log_p = (torch.randn(2, d) * 20.0).detach().requires_grad_(True)  # Extreme confidence scale skew
+        state = (torch.randn(2, d) * 0.1).detach().requires_grad_(True)
+        with torch.enable_grad():
+            try:
+                out = r_clone(log_p, state)
+            except TypeError:
+                out = r_clone(state)
+            if isinstance(out, Mapping):
+                loss = sum((v.float().square().mean() for v in out.values() if isinstance(v, torch.Tensor)), torch.tensor(0.0))
+            elif isinstance(out, (tuple, list)):
+                loss = out[0].float().square().mean()
+            else:
+                loss = out.float().square().mean()
+            loss.backward()
+        ctx.counters["backward_passes"] += 1
+        grad_norm = float(state.grad.detach().norm().item()) if state.grad is not None else 0.0
+    elif isinstance(audit, Mapping) and audit.get("state_grad_norm") is not None:
+        grad_norm = float(audit["state_grad_norm"])
+
+    if grad_norm is None:
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Adapter exposes no router module or router_grad_audit metadata",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    ok = grad_norm > min_grad
+    return _make_a_result(
+        contract,
+        status=TestStatus.PASS if ok else TestStatus.FAIL,
+        primary_value=grad_norm,
+        score_0_100=100.0 if ok else 0.0,
+        numerator=int(ok),
+        denominator=1,
+        submetrics={"state_grad_norm": grad_norm, "min_grad_norm": min_grad},
+        failure_reason=f"Router state-stream gradient starved under confidence skew ({grad_norm:.3e} <= {min_grad:.3e})" if not ok else None,
+        hints=("router_gradient_starvation",) if not ok else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_architecture_contracts() -> list[TestContract]:
     """Return all 13 immutable Architecture & Component test contracts (A01 - A13)."""
     subs = ("architecture", "checkpoint", "model", "recipe", "fixture")
@@ -720,7 +943,7 @@ def build_architecture_contracts() -> list[TestContract]:
             applicable_subjects=subs, required_capabilities=("can_forward_logits",),
             primary_metric="architectural_invariant_rate", metric_unit="rate", direction="invariant",
             score_mapping_bounds=(0.0, 1.0), thresholds={"min_rate": 1.0}, dependencies=("I01",),
-            estimated_cost_ms=30, profiles=("quick", "standard", "deep", "research"),
+            estimated_cost_ms=30, profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Checks output shapes, dtypes, probability sum==1, parameter counts, and causal mask invariance.",
             runner_fn=run_a01,
         ),
@@ -743,7 +966,7 @@ def build_architecture_contracts() -> list[TestContract]:
             applicable_subjects=subs, required_capabilities=("can_forward_logits", "can_backward"),
             primary_metric="nonzero_gradient_param_count", metric_unit="count", direction="higher_is_better",
             score_mapping_bounds=None, thresholds={"min_nonzero": 1}, dependencies=("A01",),
-            estimated_cost_ms=50, profiles=("quick", "standard", "deep", "research"),
+            estimated_cost_ms=50, profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Runs isolated backward + 1-step SGD check without mutating subject weights.",
             runner_fn=run_a03,
             known_controls=("disconnected_mechanism_fixture",),
@@ -844,7 +1067,7 @@ def build_architecture_contracts() -> list[TestContract]:
             applicable_subjects=subs, required_capabilities=("can_forward_logits", "can_backward"),
             primary_metric="robustness_pass_rate", metric_unit="rate", direction="invariant",
             score_mapping_bounds=(0.0, 1.0), thresholds={"min_rate": 1.0}, dependencies=("A01",),
-            estimated_cost_ms=45, profiles=("quick", "standard", "deep", "research"),
+            estimated_cost_ms=45, profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Runs Palantiri validate_fp16_autocast_forward_backward plus minimal/padded input checks.",
             runner_fn=run_a12,
             known_controls=("fp16_overflow_fixture",),
@@ -860,5 +1083,53 @@ def build_architecture_contracts() -> list[TestContract]:
             description="Detects stopping controllers that compute halt logits without controlling generation (X8/CE-14 defect).",
             runner_fn=run_a13,
             known_controls=("disconnected_stopping_fixture",),
+        ),
+        TestContract(
+            test_id="A14", version="2.0.0", name="Weyl-Amortized Spectral Efficiency & Norm Invariant",
+            category="architecture", tier=TestTier.T1,
+            scientific_claim="Spectral regularization maintains ||W||_2 <= tau + tol regardless of amortized step skipping.",
+            applicable_subjects=subs, required_capabilities=(),
+            primary_metric="max_spectral_norm", metric_unit="norm", direction="invariant",
+            score_mapping_bounds=(0.0, 1.0), thresholds={}, dependencies=("I01",),
+            estimated_cost_ms=25, profiles=("standard", "deep", "research"),
+            description="Audits Weyl-amortized spectral controllers vs exact clipping invariant (HX06).",
+            runner_fn=run_a14,
+            known_controls=("violated_spectral_norm_fixture",),
+        ),
+        TestContract(
+            test_id="A15", version="2.0.0", name="Layerwise Backbone Representation Preservation",
+            category="architecture", tier=TestTier.T2,
+            scientific_claim="Intermediate transformer backbone representations experience zero drift on frozen continual tasks.",
+            applicable_subjects=subs, required_capabilities=(),
+            primary_metric="max_layer_drift", metric_unit="delta", direction="lower_is_better",
+            score_mapping_bounds=(0.0, 1.0), thresholds={"max_drift": 1e-4}, dependencies=("I01",),
+            estimated_cost_ms=30, profiles=("standard", "deep", "research"),
+            description="Verifies layerwise backbone preservation vs output-head-only drift (HX07/HX13).",
+            runner_fn=run_a15,
+            known_controls=("backbone_drift_fixture",),
+        ),
+        TestContract(
+            test_id="A16", version="2.0.0", name="Function-Preserving Capacity Expansion (SFPE)",
+            category="architecture", tier=TestTier.T1,
+            scientific_claim="Capacity expansion increases parameter count while preserving frozen probe logits within tolerance.",
+            applicable_subjects=subs, required_capabilities=(),
+            primary_metric="max_abs_logit_shift", metric_unit="delta", direction="lower_is_better",
+            score_mapping_bounds=(0.0, 1.0), thresholds={"max_shift": 1e-4}, dependencies=("I01",),
+            estimated_cost_ms=30, profiles=("standard", "deep", "research"),
+            description="Audits strict function-preserving expansion logit invariance (HX09).",
+            runner_fn=run_a16,
+            known_controls=("broken_sfpe_expansion_fixture",),
+        ),
+        TestContract(
+            test_id="A17", version="2.0.0", name="Router Competence Gradient Flow Under Skew",
+            category="architecture", tier=TestTier.T1,
+            scientific_claim="Dual-stream competence routing preserves non-starving state gradients under extreme confidence skew.",
+            applicable_subjects=subs, required_capabilities=(),
+            primary_metric="state_grad_norm", metric_unit="norm", direction="higher_is_better",
+            score_mapping_bounds=(0.0, 1.0), thresholds={"min_grad_norm": 1e-4}, dependencies=("I01",),
+            estimated_cost_ms=25, profiles=("standard", "deep", "research"),
+            description="Checks state-stream gradient magnitude under skewed log_p confidence scales (HX02).",
+            runner_fn=run_a17,
+            known_controls=("starved_router_fixture",),
         ),
     ]

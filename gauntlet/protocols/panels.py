@@ -39,6 +39,13 @@ CHALLENGE_FAMILIES: tuple[str, ...] = (
 )
 HISTORICAL_22_FAMILIES: tuple[str, ...] = X_FAMILIES + C_FAMILIES
 ALL_27_FAMILIES: tuple[str, ...] = HISTORICAL_22_FAMILIES + CHALLENGE_FAMILIES
+SMOKE_FAMILIES: tuple[str, ...] = (
+    "X01",
+    "C01_NOVEL_OP_INDUCTION",
+    "C08_ADAPTIVE_MEMORY_REVISION",
+    "C09_METACOGNITION_SELF_CHECK",
+)
+SUPPORTED_VALUE_KINDS: frozenset[str] = frozenset({"exact", "tokens", "grid", "rational_unit"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,6 +67,13 @@ class GauntletCase:
     gold_q_values: dict[str, float] = field(default_factory=dict)
     structural_key: str = ""
     metadata: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        vk = str(self.value_kind).strip().lower()
+        if vk not in SUPPORTED_VALUE_KINDS:
+            raise ValueError(
+                f"Unsupported GauntletCase value_kind: {self.value_kind!r}; expected one of {sorted(SUPPORTED_VALUE_KINDS)}"
+            )
 
     def public_view(self) -> dict[str, Any]:
         return {
@@ -981,6 +995,11 @@ def build_panel(
         fams = tuple(families) if families is not None else CHALLENGE_FAMILIES
         eff_seed = 770303 if seed is None else int(seed)
         sealed = False
+    elif panel_id == "smoke_canary_v1":
+        panel_class = "smoke_canary"
+        fams = tuple(families) if families is not None else SMOKE_FAMILIES
+        eff_seed = 777001 if seed is None else int(seed)
+        sealed = False
     else:
         raise ValueError(f"Unknown panel_id: {panel_id!r}")
 
@@ -1046,17 +1065,40 @@ def build_panel(
     )
 
 
-def panel_from_cases(
+def _coerce_external_case(item: GauntletCase | Mapping[str, Any], idx: int) -> GauntletCase:
+    if isinstance(item, GauntletCase):
+        return item
+    row = dict(item)
+    return GauntletCase(
+        case_id=str(row.get("case_id", f"ext-{idx}")),
+        parent_id=str(row.get("parent_id", row.get("case_id", f"ext-p-{idx}"))),
+        family=str(row.get("family", "EXTERNAL")),
+        renderer=str(row.get("renderer", RENDERER_PAIR[0])),
+        is_edited=bool(row.get("is_edited", False)),
+        edit_relevance=str(row.get("edit_relevance", "base")),
+        ladder_level=str(row.get("ladder_level", "L2")),
+        public_prompt=str(row.get("public_prompt", row.get("prompt", ""))),
+        available_actions=tuple(str(a) for a in (row.get("available_actions") or ("ANSWER", "ABSTAIN"))),
+        value_kind=str(row.get("value_kind", "exact")),
+        gold_op=str(row.get("gold_op", "ANSWER")),
+        gold_payload=str(row.get("gold_payload", "")),
+        gold_q_values={str(k): float(v) for k, v in (row.get("gold_q_values") or {}).items()},
+        structural_key=str(row.get("structural_key", "")),
+        metadata=dict(row.get("metadata") or {}),
+    )
+
+
+def build_external_panel(
     panel_id: str,
-    cases: Sequence[GauntletCase],
+    cases: Sequence[GauntletCase | Mapping[str, Any]],
     *,
     panel_class: str = "external_locked",
     sealed: bool = False,
     seed: int = 0,
     parents_per_family: int = 1,
 ) -> PanelManifest:
-    """Wrap an external locked sequence of GauntletCases into an immutable PanelManifest."""
-    case_tup = tuple(cases)
+    """Wrap custom domain GauntletCases or case dicts into a locked, hash-verified PanelManifest."""
+    case_tup = tuple(_coerce_external_case(c, idx) for idx, c in enumerate(cases))
     fams = tuple(sorted({c.family for c in case_tup}))
     parents = len({c.parent_id for c in case_tup})
     digest_payload = {
@@ -1083,3 +1125,6 @@ def panel_from_cases(
         panel_digest=canonical_sha256(digest_payload),
         cases=case_tup,
     )
+
+
+panel_from_cases = build_external_panel
