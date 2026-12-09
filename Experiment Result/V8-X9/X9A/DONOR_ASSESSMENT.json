@@ -1,0 +1,198 @@
+{
+  "base_commit": "5844acfb16e7c56b6516a20f0e08701584e89979",
+  "donor_count": 19,
+  "donors": [
+    {
+      "id": "D01",
+      "readiness": "CONDITIONAL_LAYERWISE_ONLY",
+      "symbol": "LowRankSubspaceDSR",
+      "tier": "T1"
+    },
+    {
+      "id": "D02",
+      "readiness": "READY_NOW",
+      "symbol": "associative_affine_scan",
+      "tier": "T1"
+    },
+    {
+      "id": "D03",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "HexCoreMuonV3 & WeylAmortizedSpectralGuard",
+      "tier": "T4"
+    },
+    {
+      "id": "D04",
+      "readiness": "READY_NOW",
+      "symbol": "ExecutedMetacognitiveController & VerifierResidualStopping",
+      "tier": "T4"
+    },
+    {
+      "id": "D05",
+      "readiness": "CONDITIONAL",
+      "symbol": "ContractiveOperatorBank",
+      "tier": "T4"
+    },
+    {
+      "id": "D06",
+      "readiness": "READY_NOW",
+      "symbol": "Palantiri L8 Bridge + GAUNTLET HX01-HX13 Pack",
+      "tier": "T2"
+    },
+    {
+      "id": "D07",
+      "readiness": "READY_SPECIALIZED",
+      "symbol": "CuratorV2 (CanonicalSplit + SNF/Hankel + ActiveRank)",
+      "tier": "T4"
+    },
+    {
+      "id": "D08",
+      "readiness": "READY_SPECIALIZED",
+      "symbol": "repaired_continuous_sgrba",
+      "tier": "T1"
+    },
+    {
+      "id": "D09",
+      "readiness": "CONDITIONAL",
+      "symbol": "ContextualDualConeExecutor (HexCoreStateExecutor)",
+      "tier": "T4"
+    },
+    {
+      "id": "D10",
+      "readiness": "SUPERSEDED_BY_D13",
+      "symbol": "NonDilutedCognitiveRouter (Superseded by D13 N07-v5)",
+      "tier": "T1"
+    },
+    {
+      "id": "D11",
+      "readiness": "READY_TRUNK",
+      "symbol": "PointerRoPE / X7BCognitiveModel Trunk",
+      "tier": "T4"
+    },
+    {
+      "id": "D12",
+      "readiness": "READY_OPT_IN",
+      "symbol": "ARCT & C4-01 Causal Switches",
+      "tier": "T2"
+    },
+    {
+      "id": "D13",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "ResidualCompetenceRouter (N07-v5 Thm 34 Soft-RMS)",
+      "tier": "T4"
+    },
+    {
+      "id": "D14",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "GSNPExpandableDSRLayer & Layerwise GSNP (N09-v5)",
+      "tier": "T4"
+    },
+    {
+      "id": "D15",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "LatentInternalizedCDCE (N08-v5 Thm 37)",
+      "tier": "T4"
+    },
+    {
+      "id": "D16",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "MuPBilinearConfig & SpectralFunctionPreservingExpander",
+      "tier": "T4"
+    },
+    {
+      "id": "D17",
+      "readiness": "READY_SPECIALIZED",
+      "symbol": "GenC-V6 Foundations (FourCell/Quotient/MetaEquiv)",
+      "tier": "T4"
+    },
+    {
+      "id": "D18",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "ProjectiveDeltaTombstoneMemory (PDTAM, Thm 48)",
+      "tier": "T4"
+    },
+    {
+      "id": "D19",
+      "readiness": "READY_FOR_GPU_REPLICATION",
+      "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & Bezout-Transpose (Thm 49b)",
+      "tier": "T4"
+    }
+  ],
+  "schema": "anra-x9a-donor-assessment-v1",
+  "tier1_verification": {
+    "all_passed": true,
+    "checks": {
+      "D01_D14": {
+        "num_expansions": 1,
+        "passed": true
+      },
+      "D02": {
+        "max_abs_err": 5.960464477539063e-08,
+        "passed": true
+      },
+      "D03": {
+        "passed": true,
+        "spec": 1.078269600868225,
+        "telemetry": {
+          "clip_events": 0,
+          "exact_checks": 2,
+          "optimizer": "HexCoreMuonV3",
+          "skip_ratio": 0.8,
+          "total_checks": 10,
+          "weyl_skips": 8
+        }
+      },
+      "D04": {
+        "bad": "REVISE",
+        "ok": "ANSWER",
+        "passed": true
+      },
+      "D05": {
+        "max_spec": 0.9499495029449463,
+        "passed": true
+      },
+      "D07": {
+        "passed": true,
+        "snf": [
+          1,
+          2
+        ],
+        "voi": "QUERY"
+      },
+      "D13_N07v5": {
+        "alpha_mean": 0.01798621006309986,
+        "passed": true,
+        "state_grad_norm": 0.6521872282028198
+      },
+      "D16_SFPE": {
+        "passed": true,
+        "preservation_diff": 0.0
+      },
+      "D17": {
+        "loss": 0.0,
+        "passed": true
+      },
+      "D18_PDTAM": {
+        "mean_pres": 0.018365614116191864,
+        "passed": true
+      },
+      "D19_CSB_BEZOUT": {
+        "bezout_err": 0.0,
+        "coprime": {
+          "bezout_coeffs": [
+            -1,
+            1
+          ],
+          "depths": [
+            2,
+            3
+          ],
+          "gcd": 1,
+          "identifiable": true
+        },
+        "passed": true
+      }
+    },
+    "donors_registered": 19,
+    "schema": "anra-x9-donor-tier1-v1"
+  }
+}

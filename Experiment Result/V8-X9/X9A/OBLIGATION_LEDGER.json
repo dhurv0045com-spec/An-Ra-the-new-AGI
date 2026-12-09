@@ -1,0 +1,285 @@
+{
+  "history": [
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_CURATOR_V2",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_N07V5_SHAM",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_ELMOL_SHAM",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_PDTAM_MEMORY",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_CSB_GSNP_CONTINUAL",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_MUONV3_PARITY",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "X9A_OB_S20_BRIDGES",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "CARRY_X8_WEIGHT_CUSTODY",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "action": "REGISTER",
+      "obligation_id": "CARRY_X7B_CONFIRMATION_HANDOFF",
+      "program": "ELENDRIL-V8-X9A",
+      "status": "PENDING",
+      "timestamp_utc": "2026-12-09T17:49:31Z"
+    }
+  ],
+  "obligations": [
+    {
+      "blocking_reason": null,
+      "kind": "CARRIED_FORWARD",
+      "obligation_id": "CARRY_X7B_CONFIRMATION_HANDOFF",
+      "origin_program": "V8-X7B",
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "historical_inventory",
+        "handoff_manifest"
+      ],
+      "required_job_ids": [],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "Reconcile historical X7/X7B/X8 artifacts and freeze X9A_TO_X9B_HANDOFF.json for sealed confirmation in X9B",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "CARRIED_FORWARD",
+      "obligation_id": "CARRY_X8_WEIGHT_CUSTODY",
+      "origin_program": "V8-X8",
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "full_zip_binary_audit"
+      ],
+      "required_job_ids": [],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "Cure X8 missing-weights archive defect and verify binary checkpoints inside X9A_FULL.zip",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "CONTROL_ARM",
+      "obligation_id": "X9A_OB_CSB_GSNP_CONTINUAL",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "continual_retention_score"
+      ],
+      "required_job_ids": [
+        "X9A_DISC_A12_S9_7",
+        "X9A_DISC_A12_S9_19",
+        "X9A_DISC_A12-FT_S9_7",
+        "X9A_DISC_A12-FT_S9_19"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "D19 Layerwise CSB-GSNP limits continual forgetting vs naive fine-tune (A12 vs A12-FT)",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "PRIMARY_HYPOTHESIS",
+      "obligation_id": "X9A_OB_CURATOR_V2",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "matched_exposure",
+        "dev_comp_accuracy"
+      ],
+      "required_job_ids": [
+        "X9A_DISC_A01_S9_7",
+        "X9A_DISC_A01_S9_19",
+        "X9A_DISC_A02_S9_7",
+        "X9A_DISC_A02_S9_19"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "D07 Curator v2 beats ordinary broad_fresh at matched S9 exposure (A02 vs A01)",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "CAUSAL_INTERVENTION",
+      "obligation_id": "X9A_OB_ELMOL_SHAM",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "c4_01_causal_drop",
+        "dev_comp_accuracy",
+        "param_parity"
+      ],
+      "required_job_ids": [
+        "X9A_DISC_A18_S9_7",
+        "X9A_DISC_A18_S9_19",
+        "X9A_DISC_A18-Sham_S9_7",
+        "X9A_DISC_A18-Sham_S9_19"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "Invented X9-ELMOL outperforms matched X9-ELMOL-Sham with positive causal drop (A18 vs A18-Sham)",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "EXPOSURE_MATCHED_COMPARISON",
+      "obligation_id": "X9A_OB_MUONV3_PARITY",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "optimizer_receipt",
+        "step_ms"
+      ],
+      "required_job_ids": [
+        "X9A_DISC_A15-AdamW_S9_7",
+        "X9A_DISC_A15-AdamW_S9_19",
+        "X9A_DISC_A15-MuonV3_S9_7",
+        "X9A_DISC_A15-MuonV3_S9_19"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "D03 Weyl-amortized HexCoreMuonV3 improves optimization speed/score vs AdamW (A15-MuonV3 vs A15-AdamW)",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "SHAM_CONTROL",
+      "obligation_id": "X9A_OB_N07V5_SHAM",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "c4_01_causal_drop",
+        "param_parity"
+      ],
+      "required_job_ids": [
+        "X9A_DISC_A05_S9_7",
+        "X9A_DISC_A05_S9_19",
+        "X9A_DISC_A05-Sham_S9_7",
+        "X9A_DISC_A05-Sham_S9_19"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "D13 N07-v5 residual competence routing beats matched sham (A05 vs A05-Sham)",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "CONTROL_ARM",
+      "obligation_id": "X9A_OB_PDTAM_MEMORY",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "dynamic_memory_accuracy"
+      ],
+      "required_job_ids": [
+        "X9A_DISC_A10_S9_7",
+        "X9A_DISC_A10_S9_19",
+        "X9A_DISC_A11_S9_7",
+        "X9A_DISC_A11_S9_19"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "D18 PDTAM projective delta memory outperforms equal-capacity RecencySink (A10 vs A11)",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    },
+    {
+      "blocking_reason": null,
+      "kind": "EXPOSURE_MATCHED_COMPARISON",
+      "obligation_id": "X9A_OB_S20_BRIDGES",
+      "origin_program": null,
+      "parent_obligation_id": null,
+      "program": "ELENDRIL-V8-X9A",
+      "replacement_justification": null,
+      "replacement_obligation_id": null,
+      "required_evidence_keys": [
+        "matched_exposure",
+        "handoff_manifest"
+      ],
+      "required_job_ids": [
+        "X9A_BRIDGE_B-S20-Ref_S20_7",
+        "X9A_BRIDGE_B-S20-Triplet_S20_7",
+        "X9A_BRIDGE_B-S20-ELMOL_S20_7"
+      ],
+      "resolution_evidence_sha256": null,
+      "resolution_note": "",
+      "status": "PENDING",
+      "title": "S20 bridges verify S9->S20 transfer across Reference, Triplet, and X9-ELMOL",
+      "updated_utc": "2026-12-09T17:49:31Z"
+    }
+  ],
+  "program": "ELENDRIL-V8-X9A",
+  "schema": "anra-planthir-obligation-ledger-v1",
+  "source_commit": "5844acfb16e7c56b6516a20f0e08701584e89979",
+  "updated_utc": "2026-12-09T17:49:31Z"
+}

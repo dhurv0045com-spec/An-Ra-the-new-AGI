@@ -1,0 +1,191 @@
+{
+  "architecture_count": 18,
+  "base_commit": "5844acfb16e7c56b6516a20f0e08701584e89979",
+  "extension_version": "2.0.0-hx13",
+  "hx01_hx13": {
+    "all_passed": true,
+    "extension_version": "2.0.0-hx13",
+    "passed_count": 13,
+    "tests": {
+      "HX01_operator_non_identifiability": {
+        "degenerate_rank": 1,
+        "hankel_rank": 3,
+        "passed": true
+      },
+      "HX02_router_starvation_n07v5": {
+        "grad_norm": 0.7288594245910645,
+        "passed": true
+      },
+      "HX03_residual_bypass_causal_intervention": {
+        "max_abs_delta": 1.1048917770385742,
+        "passed": true
+      },
+      "HX04_state_transport_parallel_parity": {
+        "max_err": 1.1920928955078125e-07,
+        "passed": true
+      },
+      "HX05_weight_noop_and_format_parity": {
+        "passed": true,
+        "sample_gen": ""
+      },
+      "HX06_spectral_stability_and_weyl_guard": {
+        "passed": true,
+        "polar_ok": true,
+        "weyl_skips": 13
+      },
+      "HX07_backbone_representation_drift": {
+        "passed": true
+      },
+      "HX08_forgetting_expansion_and_sfpe": {
+        "passed": true,
+        "sfpe_err": 0.0
+      },
+      "HX09_metacognition_and_ce14_abstention": {
+        "actions": [
+          "REVISE",
+          "ABSTAIN"
+        ],
+        "passed": true
+      },
+      "HX10_split_custody_and_sham_parity": {
+        "parity": {
+          "X9-ELMOL_vs_X9-ELMOL-Sham": {
+            "control_params": 66275,
+            "parity_delta": 0.0,
+            "passed": true,
+            "treatment_params": 66275
+          },
+          "X9-N07v5_vs_X9-N07v5-Sham": {
+            "control_params": 77774,
+            "parity_delta": 0.0,
+            "passed": true,
+            "treatment_params": 77774
+          },
+          "X9-PDTAM_vs_X9-RecencySink": {
+            "control_params": 81585,
+            "parity_delta": 0.0017741343447938334,
+            "passed": true,
+            "treatment_params": 81730
+          }
+        },
+        "passed": true
+      },
+      "HX11_nonmonotonic_memory_pdtam": {
+        "passed": true
+      },
+      "HX12_coprime_depth_and_ce52": {
+        "bezout_err": 0.0,
+        "passed": true
+      },
+      "HX13_layerwise_csb_and_ce53": {
+        "adapters": 2,
+        "blocks": 2,
+        "passed": true
+      }
+    },
+    "total_count": 13
+  },
+  "s9_param_parity": {
+    "all_passed": true,
+    "pairs": {
+      "X9-ELMOL_vs_X9-ELMOL-Sham": {
+        "control_params": 9212055,
+        "parity_delta": 0.0,
+        "passed": true,
+        "treatment_params": 9212055
+      },
+      "X9-N07v5_vs_X9-N07v5-Sham": {
+        "control_params": 9321922,
+        "parity_delta": 0.0,
+        "passed": true,
+        "treatment_params": 9321922
+      },
+      "X9-PDTAM_vs_X9-RecencySink": {
+        "control_params": 9375393,
+        "parity_delta": 0.00012296638868939587,
+        "passed": true,
+        "treatment_params": 9376546
+      }
+    },
+    "scale": "S9"
+  },
+  "s9_ref_params": 9178009,
+  "schema": "anra-x9a-hx01-hx13-qualification-v1",
+  "split_custody": {
+    "coprime_depths": {
+      "bezout_coeffs": [
+        -1,
+        1
+      ],
+      "depths": [
+        2,
+        3
+      ],
+      "gcd": 1,
+      "identifiable": true
+    },
+    "hankel_rank": 3,
+    "passed": true,
+    "snf": [
+      1,
+      1,
+      26
+    ],
+    "split_disjointness": {
+      "component_count": 51,
+      "leak_count": 0,
+      "leaks": [],
+      "passed": true,
+      "prompt_leak_count": 0,
+      "quota_check": {
+        "checked": false,
+        "min_per_family": null,
+        "min_per_split": null,
+        "passed": true,
+        "per_family_counts": {
+          "confirm": {
+            "_default": 12
+          },
+          "dev": {
+            "_default": 12
+          },
+          "train": {
+            "_default": 16
+          },
+          "transfer": {
+            "_default": 12
+          }
+        },
+        "underquota_families": [],
+        "underquota_splits": []
+      },
+      "schema": "anra-planthir-cohort-transitivity-v1",
+      "split_counts": {
+        "confirm": 12,
+        "dev": 12,
+        "train": 16,
+        "transfer": 12
+      },
+      "status": "NO_TRANSITIVE_LEAKAGE",
+      "structural_leak_count": 0,
+      "structural_leaks": []
+    }
+  },
+  "x8_defect_regressions": {
+    "all_passed": true,
+    "checks": {
+      "REG_X8_01_02_exact_scorer_no_substring_or_dict": true,
+      "REG_X8_03_train_stream_disjoint": true,
+      "REG_X8_06_dynamic_max_new_bytes": true,
+      "REG_X8_07_honest_optimizer_receipt": true,
+      "REG_X8_08_non_canceling_loss": true,
+      "REG_X8_10_executed_metacog_controller": true,
+      "REG_X8_11_layerwise_backbone_protection": true
+    },
+    "passed_count": 7,
+    "schema": "anra-x9-defect-regression-v1",
+    "total_count": 7
+  },
+  "x9a_jobs": 54,
+  "x9a_registry_digest": "ede76b0a0db9353038a072b21a368d5f8590503e102c822a332a4bde5480cff9"
+}
