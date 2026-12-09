@@ -8,8 +8,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from anra_v5.planthir import migrate_optimizer_state
 from experiments.x7.objectives import _encode
 from experiments.x9.donors import HexCoreMuonV3, compute_public_structural_residual, four_cell_invariance_loss
+from v5_training.optimizer import validate_parameter_ownership
 
 X9_OBJECTIVES: tuple[str, ...] = (
     "pure-ce",
@@ -158,12 +160,12 @@ def build_x9_optimizer(
     lr: float = 1e-4,
     weight_decay: float = 0.01,
 ) -> torch.optim.Optimizer:
-    """Explicitly construct AdamW or HexCoreMuonV3 (fixes X8 Defect #7 silent optimizer swap)."""
+    """Explicitly construct AdamW or HexCoreMuonV3 with strict trainable-parameter ownership validation."""
     name = str(optimizer_name).strip().lower()
     if name == "adamw":
-        return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
-    if name == "muon_v3":
-        # Separate 2D matrix weights from embeddings / 1D biases / LayerNorms
+        trainable = [p for p in model.parameters() if p.requires_grad]
+        opt: torch.optim.Optimizer = torch.optim.AdamW(trainable, lr=lr, weight_decay=weight_decay)
+    elif name == "muon_v3":
         muon_params, adam_params = [], []
         for pname, p in model.named_parameters():
             if not p.requires_grad:
@@ -177,8 +179,71 @@ def build_x9_optimizer(
             groups.append({"params": muon_params, "use_muon": True, "allow_spectral_guard": True, "lr": lr, "muon_lr": lr})
         if adam_params:
             groups.append({"params": adam_params, "use_muon": False, "allow_spectral_guard": False, "lr": lr})
-        return HexCoreMuonV3(groups, lr=lr, weight_decay=weight_decay, weyl_refresh_every=24)
-    raise ValueError(f"Unsupported optimizer_name: {optimizer_name!r}; expected 'adamw' or 'muon_v3'")
+        opt = HexCoreMuonV3(groups, lr=lr, weight_decay=weight_decay, weyl_refresh_every=24)
+    else:
+        raise ValueError(f"Unsupported optimizer_name: {optimizer_name!r}; expected 'adamw' or 'muon_v3'")
+    validate_parameter_ownership(model, opt, allow_frozen=True)
+    return opt
+
+
+def sync_optimizer_ownership(
+    optimizer: torch.optim.Optimizer,
+    model: nn.Module,
+    *,
+    optimizer_name: str = "adamw",
+    lr: float = 1e-4,
+    weight_decay: float = 0.01,
+) -> dict[str, Any]:
+    """Prune replaced/dead parameters and register newly expanded/trainable parameters cleanly."""
+    live_named = dict(model.named_parameters())
+    live_ids = {id(p) for p in live_named.values()}
+
+    # 1. Remove any replaced Parameter objects no longer present in model.named_parameters()
+    pruned_stale = 0
+    surviving_groups = []
+    for grp in list(optimizer.param_groups):
+        kept = []
+        for p in list(grp.get("params", ())):
+            if id(p) in live_ids:
+                kept.append(p)
+            else:
+                pruned_stale += 1
+                optimizer.state.pop(p, None)
+        grp["params"] = kept
+        if kept:
+            surviving_groups.append(grp)
+    if surviving_groups:
+        optimizer.param_groups[:] = surviving_groups
+
+    # 2. Identify newly trainable parameters not yet owned by optimizer
+    owned_ids = {id(p) for grp in optimizer.param_groups for p in grp.get("params", ())}
+    added_names = [name for name, p in live_named.items() if p.requires_grad and id(p) not in owned_ids]
+
+    opt_kind = str(optimizer_name).strip().lower()
+    base_defaults = dict(getattr(optimizer, "defaults", {}))
+
+    def _group_resolver(name: str, p: nn.Parameter) -> dict[str, Any]:
+        cfg = dict(base_defaults)
+        cfg.setdefault("lr", float(lr))
+        cfg.setdefault("weight_decay", float(weight_decay))
+        if opt_kind == "muon_v3":
+            is_muon = p.ndim == 2 and min(p.shape) >= 8 and max(p.shape) <= 4096 and "embedding" not in name
+            cfg["use_muon"] = bool(is_muon)
+            cfg["allow_spectral_guard"] = bool(is_muon)
+        return cfg
+
+    mig_receipt = migrate_optimizer_state(
+        optimizer,
+        model,
+        added_param_names=added_names,
+        group_resolver=_group_resolver,
+    )
+    validate_parameter_ownership(model, optimizer, allow_frozen=True)
+    return {
+        **mig_receipt,
+        "pruned_stale_param_count": pruned_stale,
+        "ownership_verified": True,
+    }
 
 
 def build_runtime_optimizer_receipt(optimizer: torch.optim.Optimizer) -> dict[str, Any]:

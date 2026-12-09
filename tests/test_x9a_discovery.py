@@ -34,7 +34,7 @@ from experiments.x9.hx_pack import (
     run_hx01_hx13_suite,
     run_x8_defect_regression_suite,
 )
-from experiments.x9.launch_x9a import current_source_commit, run_campaign, run_preflight
+from experiments.x9.launch_x9a import current_source_commit, qualify_production_configs, run_campaign, run_preflight
 from experiments.x9.models import (
     X9_ALL_ARCHITECTURES,
     build_x9_model,
@@ -233,3 +233,289 @@ def test_x9a_notebook_ast_and_byte_parity(tmp_path: Path) -> None:
     info = write_and_verify_x9a_notebook(commit, output_path=nb_path)
     assert info["byte_check"]["match"] is True
     assert verify_pinned_notebook_bytes(nb_path, nb)["match"] is True
+
+
+def test_historical_strict_gauntlet_extraction_and_unbounded_screening(tmp_path: Path) -> None:
+    from experiments.x6.models import build_x6_model
+    from experiments.x7.models import build_x7_backbone_spec
+    from experiments.x7b.models import X7BCognitiveModel
+    from experiments.x8.models import build_x8_model
+    from experiments.x9 import historical as hist_mod
+    from experiments.x9.historical import screen_historical_checkpoints
+
+    # 1. Verify _evaluate_gold_logp_and_exact is completely purged from historical.py
+    hist_src = Path(hist_mod.__file__).read_text(encoding="utf-8")
+    assert "_evaluate_gold_logp_and_exact" not in hist_src
+
+    # 2. Build WEIGHTS_ARCHIVE zip with 10 diverse checkpoints (> old 8 cap) + 1 incompatible checkpoint
+    archive_path = tmp_path / "HIST_MULTI_ARCHIVE.zip"
+    specs = [
+        ("x9_s9ref", "X9-S9-Ref", "tiny", build_x9_model("X9-S9-Ref", scale="tiny", seed=7)),
+        ("x9_elmol", "X9-ELMOL", "tiny", build_x9_model("X9-ELMOL", scale="tiny", seed=19)),
+        ("x8_hint", "H-INT+", "tiny", build_x8_model("H-INT+", scale="tiny", seed=7)),
+        ("x8_href", "H-Ref+", "tiny", build_x8_model("H-Ref+", scale="tiny", seed=19)),
+        ("x7_pref", "P-Ref+", "tiny", X7BCognitiveModel("P-Ref+", build_x7_backbone_spec("tiny"), seed=7)),
+        ("x7_cmem", "C-MEM+", "tiny", X7BCognitiveModel("C-MEM+", build_x7_backbone_spec("tiny"), seed=19)),
+        ("x6_rref", "R-Ref", "tiny", build_x6_model("R-Ref", scale="tiny", seed=7)),
+        ("x6_pref", "P-Ref", "tiny", build_x6_model("P-Ref", scale="tiny", seed=19)),
+        ("x9_pdtam", "X9-PDTAM", "tiny", build_x9_model("X9-PDTAM", scale="tiny", seed=7)),
+        ("x9_metacog", "X9-Metacog", "tiny", build_x9_model("X9-Metacog", scale="tiny", seed=19)),
+    ]
+    tmp_files = tmp_path / "stage_pt"
+    tmp_files.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive_path, "w") as zf:
+        for idx, (jid, arch, scale, mod) in enumerate(specs):
+            pt = tmp_files / f"{jid}.pt"
+            torch.save(
+                {
+                    "architecture": arch,
+                    "scale": scale,
+                    "model_state_dict": mod.state_dict(),
+                    "optimizer_state_dict": {"state": {}},
+                    "rng_state": {"torch_cpu": torch.get_rng_state()},
+                },
+                pt,
+            )
+            zf.write(pt, arcname=f"jobs/{jid}/checkpoint.pt")
+            zf.writestr(
+                f"jobs/{jid}/receipt.json",
+                json.dumps({"job_id": jid, "architecture": arch, "scale": scale, "source_commit": f"{idx:040x}"}),
+            )
+        # Add 1 incompatible state-dict checkpoint that must be rejected cleanly
+        bad_pt = tmp_files / "bad.pt"
+        torch.save({"architecture": "X9-S9-Ref", "scale": "tiny", "model_state_dict": {"bogus": torch.zeros(2)}}, bad_pt)
+        zf.write(bad_pt, arcname="jobs/bad_job/checkpoint.pt")
+        zf.writestr("jobs/bad_job/receipt.json", json.dumps({"job_id": "bad_job", "architecture": "X9-S9-Ref", "scale": "tiny"}))
+
+    inv = discover_and_inventory_historical_inputs(tmp_path)
+    res = screen_historical_checkpoints(
+        inv,
+        extract_root=tmp_path / "extracted",
+        budget_seconds=120.0,
+        device="cpu",
+        run_full_gauntlet_t2=False,
+    )
+    assert res["scorer"] == "gauntlet_v2_strict"
+    assert res["total_unique_candidates"] == 11
+    assert res["screened_count"] == 11  # Proves the old 8-checkpoint limit is gone
+    screened_ok = [r for r in res["results"] if r.get("status") == "SCREENED"]
+    incompat = [r for r in res["results"] if r.get("status") == "INCOMPATIBLE_STATE_DICT"]
+    assert len(screened_ok) == 10
+    assert len(incompat) == 1
+    assert all(r["checkpoint_class"] == "exact_resume" for r in screened_ok)
+
+    # 3. Verify budget-aware early stopping on tight budget
+    tight = screen_historical_checkpoints(
+        inv,
+        extract_root=tmp_path / "extracted_tight",
+        budget_seconds=0.0001,
+        device="cpu",
+        run_full_gauntlet_t2=False,
+    )
+    assert tight["budget_exhausted"] is True
+    assert tight["screened_count"] == 1
+    assert tight["skipped_for_budget"] == 10
+
+
+def test_production_config_qualification_covers_all_unique_x9a_sigs() -> None:
+    jobs = build_x9_registry("X9A")
+    expected_sigs = {(j.architecture, j.scale, j.objective, j.optimizer, j.recipe, j.continual_mode) for j in jobs}
+    qual = qualify_production_configs(jobs)
+    assert qual["passed"] is True, qual
+    assert qual["unique_config_count"] == len(expected_sigs)
+    assert len(qual["results"]) == len(expected_sigs)
+    assert all(r["passed"] for r in qual["results"])
+    if not torch.cuda.is_available():
+        assert qual["pending_dual_t4_preflight"] is True
+        assert qual["cuda_production_qualified"] is False
+
+
+def test_worker_rng_isolation_and_concurrent_determinism(tmp_path: Path) -> None:
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+    from experiments.x9.launch_x9a import _run_x9_job_process_entry
+    from experiments.x9.worker import run_x9_job
+
+    job = [j for j in build_x9_registry("X9A") if j.job_id == "X9A_DISC_A18_S9_7"][0]
+    commit = current_source_commit()
+
+    # 1. Caller RNG state must remain strictly untouched by run_x9_job (fork_rng protection)
+    torch.manual_seed(424242)
+    rng_before = torch.get_rng_state().clone()
+    seq_res = run_x9_job(
+        job,
+        tmp_path / "seq",
+        "cpu",
+        source_commit=commit,
+        scale_override="tiny",
+        updates_override=2,
+        eval_per_panel=4,
+        run_gauntlet_qual=False,
+        run_gauntlet_eval=False,
+    )
+    assert torch.equal(rng_before, torch.get_rng_state())
+
+    # 2. Concurrent spawned worker processes produce bit-exact weights & identical final_loss
+    mp_ctx = multiprocessing.get_context("spawn")
+    common = {
+        "job": job,
+        "device_str": "cpu",
+        "source_commit": commit,
+        "scale_override": "tiny",
+        "updates_override": 2,
+        "eval_per_panel": 4,
+        "run_gauntlet_qual": False,
+        "run_gauntlet_eval": False,
+    }
+    with ProcessPoolExecutor(max_workers=2, mp_context=mp_ctx) as pool:
+        f1 = pool.submit(_run_x9_job_process_entry, {**common, "work_dir": tmp_path / "par1"})
+        f2 = pool.submit(_run_x9_job_process_entry, {**common, "work_dir": tmp_path / "par2"})
+        p1, p2 = f1.result(), f2.result()
+
+    assert seq_res["rng_isolated"] is True
+    assert abs(float(p1["final_loss"]) - float(seq_res["final_loss"])) <= 1e-7
+    assert abs(float(p2["final_loss"]) - float(seq_res["final_loss"])) <= 1e-7
+    sd_seq = torch.load(Path(str(seq_res["checkpoint_abs_path"])), map_location="cpu", weights_only=False)["model_state_dict"]
+    for label, res_x in (("par1", p1), ("par2", p2)):
+        sd_x = torch.load(Path(str(res_x["checkpoint_abs_path"])), map_location="cpu", weights_only=False)["model_state_dict"]
+        for k in sd_seq:
+            assert torch.equal(sd_seq[k], sd_x[k]), f"{label} weight drift at {k}"
+
+
+def test_dynamic_expansion_and_continual_optimizer_ownership() -> None:
+    from experiments.x9.objectives import sync_optimizer_ownership
+    from v5_training.optimizer import validate_parameter_ownership
+
+    cases = x9_training_batch(7, 0, recipe="curator_v2", batch_size=2)
+    for opt_name in ("adamw", "muon_v3"):
+        # 1. SFPE expansion retains exact ownership and trains new parameters
+        m_sfpe = build_x9_model("X9-SFPE", scale="tiny", seed=7)
+        assert m_sfpe.sfpe.extra_in.weight.requires_grad is False
+        assert m_sfpe.sfpe.extra_out.weight.requires_grad is False
+        opt = build_x9_optimizer(m_sfpe, optimizer_name=opt_name, lr=1e-3, weight_decay=0.0)
+        validate_parameter_ownership(m_sfpe, opt, allow_frozen=True)
+
+        assert m_sfpe.expand_capacity_preserving_() is True
+        mig = sync_optimizer_ownership(opt, m_sfpe, optimizer_name=opt_name, lr=1e-3, weight_decay=0.0)
+        assert mig["ownership_verified"] is True
+        assert any("sfpe.extra_out.weight" in n for n in mig["added_param_names"])
+        validate_parameter_ownership(m_sfpe, opt, allow_frozen=True)
+
+        before_w = m_sfpe.sfpe.extra_out.weight.detach().clone()
+        opt.zero_grad(set_to_none=True)
+        loss, _ = compute_x9_loss(m_sfpe, cases, objective="n07v5-residual-ce")
+        loss.backward()
+        assert m_sfpe.sfpe.extra_out.weight.grad is not None
+        opt.step()
+        assert float((m_sfpe.sfpe.extra_out.weight - before_w).abs().max().item()) > 0.0
+
+        # 2. CSB-GSNP task consolidation prunes replaced active_coeffs and owns new ones
+        m_csb = build_x9_model("X9-CSB-GSNP", scale="tiny", seed=7)
+        opt_c = build_x9_optimizer(m_csb, optimizer_name=opt_name, lr=1e-3, weight_decay=0.0)
+        validate_parameter_ownership(m_csb, opt_c, allow_frozen=True)
+        loss_c1, _ = compute_x9_loss(m_csb, cases, objective="csb-gsnp-continual")
+        loss_c1.backward()
+        opt_c.step()
+
+        assert m_csb.consolidate_continual_task_() == 1
+        mig_c = sync_optimizer_ownership(opt_c, m_csb, optimizer_name=opt_name, lr=1e-3, weight_decay=0.0)
+        assert mig_c["ownership_verified"] is True
+        assert mig_c["pruned_stale_param_count"] == len(m_csb.csb_adapters)
+        assert len(mig_c["added_param_names"]) == len(m_csb.csb_adapters)
+        validate_parameter_ownership(m_csb, opt_c, allow_frozen=True)
+
+        opt_c.zero_grad(set_to_none=True)
+        loss_c2, _ = compute_x9_loss(m_csb, cases, objective="csb-gsnp-continual")
+        loss_c2.backward()
+        assert m_csb.csb_adapters[0].active_coeffs.grad is not None
+        opt_c.step()
+
+
+def test_measured_admission_safe_interruption_and_verified_continuation(tmp_path: Path) -> None:
+    from experiments.x9.worker import run_x9_job
+
+    jobs = build_x9_registry("X9A")
+    sfpe_job = [j for j in jobs if j.job_id == "X9A_DISC_A14_S9_7"][0]
+    csb_job = [j for j in jobs if j.job_id == "X9A_DISC_A12_S9_7"][0]
+    commit = current_source_commit()
+
+    # Compare uninterrupted 4-update run vs interrupted at 2 + resumed to 4
+    for tag, j in (("sfpe", sfpe_job), ("csb", csb_job)):
+        unint_dir = tmp_path / f"{tag}_unint"
+        full_rec = run_x9_job(
+            j,
+            unint_dir,
+            "cpu",
+            source_commit=commit,
+            scale_override="tiny",
+            updates_override=4,
+            eval_per_panel=4,
+            run_gauntlet_qual=False,
+            run_gauntlet_eval=False,
+        )
+        res_dir = tmp_path / f"{tag}_res"
+        part_rec = run_x9_job(
+            j,
+            res_dir,
+            "cpu",
+            source_commit=commit,
+            scale_override="tiny",
+            updates_override=4,
+            eval_per_panel=4,
+            run_gauntlet_qual=False,
+            run_gauntlet_eval=False,
+            interrupt_after_updates=3,
+        )
+        assert part_rec["status"] == "INTERRUPTED"
+        assert part_rec["completed_updates"] == 3
+        cont_rec = run_x9_job(
+            j,
+            res_dir,
+            "cpu",
+            source_commit=commit,
+            scale_override="tiny",
+            updates_override=4,
+            eval_per_panel=4,
+            run_gauntlet_qual=False,
+            run_gauntlet_eval=False,
+        )
+        assert cont_rec["status"] == "COMPLETED"
+        assert cont_rec["resumed_from_interrupted"] is True
+        assert abs(float(cont_rec["final_loss"]) - float(full_rec["final_loss"])) <= 1e-6
+
+    # Also test launch_x9a full campaign interruption + zip export + resume continuation end-to-end
+    ses1 = tmp_path / "ses1"
+    s1 = run_campaign(
+        output_dir=ses1,
+        mode="cpu_canary",
+        devices=["cpu"],
+        scale_override="tiny",
+        updates_override=2,
+        max_jobs=1,
+        eval_per_panel=4,
+        kaggle_input_root=tmp_path / "empty_input",
+        interrupt_after_updates=1,
+    )
+    assert len(s1["interrupted_jobs"]) == 1
+    assert s1["completed_jobs"] == 0
+    assert (ses1 / "RUNTIME_ADMISSION_PLAN.json").is_file()
+    assert s1["full_zip_binary_audit"]["passed"] is True
+    assert s1["full_zip_binary_audit"]["verified_checkpoints"] == 1
+
+    ses2 = tmp_path / "ses2"
+    s2 = run_campaign(
+        output_dir=ses2,
+        mode="cpu_canary",
+        resume_inputs=[ses1 / "ELENDRIL_V8_X9A_FULL.zip"],
+        devices=["cpu"],
+        scale_override="tiny",
+        updates_override=2,
+        max_jobs=1,
+        eval_per_panel=4,
+        kaggle_input_root=tmp_path / "empty_input",
+    )
+    assert s2["completed_jobs"] == 1
+    assert s2["interrupted_jobs"] == []
+    rec2 = json.loads((ses2 / "jobs" / "X9A_DISC_A01_S9_7" / "receipt.json").read_text(encoding="utf-8"))
+    assert rec2["resumed_from_interrupted"] is True
+    assert s2["full_zip_binary_audit"]["passed"] is True

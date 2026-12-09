@@ -237,7 +237,7 @@ class X9CognitiveModel(X7BCognitiveModel):
         )
         self.mem_to_logits = (
             nn.Linear(self.d_model, self.vocab_size, bias=False)
-            if (self.uses_pdtam or self.uses_recency_sink)
+            if (self.uses_pdtam or self.uses_recency_sink or self.uses_layerwise_csb)
             else None
         )
         self.recency_sink = (

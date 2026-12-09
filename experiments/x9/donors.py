@@ -558,9 +558,11 @@ class SpectralFunctionPreservingExpander(nn.Module):
         self.proj_out = nn.Linear(hidden_dim, in_dim)
         self.extra_in = nn.Linear(in_dim, max(8, hidden_dim // 4))
         self.extra_out = nn.Linear(max(8, hidden_dim // 4), in_dim)
-        # Function-preserving zero-output initialization for expansion branch
+        # Function-preserving zero-output initialization; frozen until midpoint expansion
         nn.init.zeros_(self.extra_out.weight)
         nn.init.zeros_(self.extra_out.bias)
+        self.extra_in.requires_grad_(False)
+        self.extra_out.requires_grad_(False)
         self.expanded = False
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -578,6 +580,8 @@ class SpectralFunctionPreservingExpander(nn.Module):
         nn.init.normal_(self.extra_in.weight, std=0.02)
         nn.init.zeros_(self.extra_out.weight)
         nn.init.zeros_(self.extra_out.bias)
+        self.extra_in.requires_grad_(True)
+        self.extra_out.requires_grad_(True)
         self.expanded = True
         return True
 
