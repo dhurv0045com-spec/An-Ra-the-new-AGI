@@ -14,7 +14,7 @@ import time
 import uuid
 from typing import Any, Iterator
 
-from v5_training.checkpoint_lock import checkpoint_writer
+from v5_training.checkpoint_lock import _win_long_path, checkpoint_writer
 
 
 def sanitize_for_json(obj: Any) -> Any:
@@ -74,6 +74,27 @@ def dump_json_safe(obj: Any, *, indent: int | None = 2) -> str:
     return json.dumps(sanitize_for_json(obj), indent=indent, sort_keys=True, allow_nan=False) + "\n"
 
 
+def write_json_safe(
+    path: Path | str,
+    obj: Any,
+    *,
+    indent: int | None = 2,
+    atomic: bool = True,
+) -> Path:
+    """Sanitize `obj` via `dump_json_safe` and atomically write strict UTF-8 JSON to `path`."""
+
+    target = Path(path)
+    lp_target = _win_long_path(target)
+    lp_parent = _win_long_path(target.parent)
+    lp_parent.mkdir(parents=True, exist_ok=True)
+    raw = dump_json_safe(obj, indent=indent).encode("utf-8")
+    if atomic:
+        _atomic_write(target, raw)
+    else:
+        lp_target.write_bytes(raw)
+    return target
+
+
 def _json_bytes(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
@@ -92,10 +113,12 @@ def _atomic_replace(src: str | Path, dst: str | Path) -> None:
     if os.name != "nt":
         os.replace(src, dst)
         return
+    src_fs = _win_long_path(Path(src))
+    dst_fs = _win_long_path(Path(dst))
     last_exc: PermissionError | None = None
     for attempt in range(6):
         try:
-            os.replace(src, dst)
+            os.replace(src_fs, dst_fs)
             return
         except PermissionError as exc:
             last_exc = exc
@@ -105,18 +128,21 @@ def _atomic_replace(src: str | Path, dst: str | Path) -> None:
 
 
 def _atomic_write(path: Path, content: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    lp_path = _win_long_path(path)
+    lp_parent = _win_long_path(path.parent)
+    lp_parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=lp_parent)
     try:
         with os.fdopen(fd, "wb") as handle:
             handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())
-        _atomic_replace(name, path)
+        _atomic_replace(name, lp_path)
         _sync_dir(path.parent)
     finally:
-        if os.path.exists(name):
-            os.unlink(name)
+        lp_tmp = _win_long_path(Path(name))
+        if lp_tmp.exists():
+            lp_tmp.unlink(missing_ok=True)
 
 
 def _timestamp() -> str:

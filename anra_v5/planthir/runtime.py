@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from dataclasses import asdict, dataclass, field, replace
 from hashlib import sha256
 import json
@@ -32,13 +33,16 @@ from v5_training.state import CURSOR_SCHEMA, IDENTITY_SCHEMA, CursorState, Ident
 
 from .archives import (
     _stream_file_sha256,
+    assert_exact_resume_capable,
     collect_minimal_checkpoint_files,
     export_session_archives,
     mirror_to_working_dir,
     prune_completed_job_artifacts,
     safe_extract_planthir_archive,
+    verify_and_load_weights,
     verify_session_archive,
     win_long_path,
+    write_typed_checkpoint_manifest,
 )
 from .backend import BACKEND_CONTRACT_VERSION, BackendCapabilities, register_backend
 from .contracts import EnvironmentKernel, ObservablePolicy, UniversalAction, UniversalObservation
@@ -47,11 +51,14 @@ from .custody import (
     ConfirmLock,
     canonical_structural_hash,
     verify_campaign_ledger,
+    verify_production_split_disjointness,
     verify_split_disjointness,
 )
-from .execution import dump_json_safe, sanitize_for_json
-from .instrument import validate_byte_decoder_resilience
+from .design import audit_matched_exposure, validate_paired_arm_records_preflight
+from .execution import dump_json_safe, sanitize_for_json, write_json_safe
+from .instrument import amp_autocast_context, validate_byte_decoder_resilience
 from .notebooks import build_pinned_kaggle_notebook, serialize_pinned_notebook, verify_pinned_notebook_bytes
+from .obligations import ScientificObligationLedger
 from .reporting import (
     build_analyst_first_page_report,
     build_verification_matrix,
@@ -59,8 +66,8 @@ from .reporting import (
     render_campaign_results_markdown,
     rescore_compact_analysis_archive,
 )
-from .resources import measure_free_disk_bytes
-from .scheduler import IndependentWorkerScheduler, WorkerJobSpec
+from .resources import CampaignTimingLedger, measure_free_disk_bytes
+from .scheduler import DynamicLaneScheduler, IndependentWorkerScheduler, WorkerJobSpec
 from .scoring import (
     TypedByteSequenceKernel,
     decode_generated_bytes,
@@ -88,6 +95,10 @@ class GenericTrainRecipe:
     eq_weight: float = 0.0
     cf_weight: float = 0.0
     cf_margin: float = 0.5
+    optimizer_name: str = "adamw"
+    optimizer_kwargs: dict[str, Any] = field(default_factory=dict)
+    matched_effective_batch_size: int | None = None
+    max_overflow_skip_rate: float | None = None
     extra_config: dict[str, Any] = field(default_factory=dict)
 
     def validate(self) -> None:
@@ -98,10 +109,20 @@ class GenericTrainRecipe:
             raise ValueError("GenericTrainRecipe seed/total_updates out of bounds")
         if not (1 <= self.micro_batch_size <= self.batch_size <= 4096):
             raise ValueError("GenericTrainRecipe micro_batch_size/batch_size out of bounds")
+        if self.matched_effective_batch_size is not None and int(self.batch_size) != int(self.matched_effective_batch_size):
+            raise ValueError(
+                f"MATCHED_EFFECTIVE_BATCH_MISMATCH: batch_size={self.batch_size} != matched_effective_batch_size={self.matched_effective_batch_size}"
+            )
         if not math.isfinite(self.lr) or self.lr <= 0 or not math.isfinite(self.clip) or self.clip <= 0:
             raise ValueError("GenericTrainRecipe lr/clip must be finite and positive")
         if any(not math.isfinite(v) or v < 0 for v in (self.eq_weight, self.cf_weight, self.cf_margin)):
             raise ValueError("GenericTrainRecipe weights/margin must be finite and nonnegative")
+        if self.max_overflow_skip_rate is not None and (
+            not math.isfinite(float(self.max_overflow_skip_rate)) or not (0.0 <= float(self.max_overflow_skip_rate) <= 1.0)
+        ):
+            raise ValueError("GenericTrainRecipe.max_overflow_skip_rate must lie in [0, 1]")
+        if not str(self.optimizer_name).strip():
+            raise ValueError("GenericTrainRecipe.optimizer_name must be non-empty")
         if self.schedule not in ("cosine", "constant"):
             raise ValueError(f"unsupported schedule: {self.schedule!r}")
         if str(self.precision).lower() not in ("fp32", "fp16", "amp", "float16", "bf16", "bfloat16"):
@@ -165,6 +186,159 @@ def _compute_loss_from_fn(
     return scaled, float(raw_loss.detach().item() * scale)
 
 
+def build_runtime_optimizer_receipt(
+    model: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    *,
+    declared_name: str | None = None,
+    allow_frozen: bool = False,
+) -> dict[str, Any]:
+    """Capture the actual runtime optimizer class and exact param-group hyperparameters (never hardcode AdamW)."""
+
+    validate_parameter_ownership(model, optimizer, allow_frozen=allow_frozen)
+    names_by_id = {id(p): name for name, p in model.named_parameters()}
+    groups: list[dict[str, Any]] = []
+    for idx, grp in enumerate(getattr(optimizer, "param_groups", ())):
+        hparams = {
+            str(k): sanitize_for_json(v)
+            for k, v in sorted(grp.items())
+            if k != "params"
+        }
+        p_names = sorted(names_by_id[id(p)] for p in grp.get("params", ()))
+        p_numel = sum(int(p.numel()) for p in grp.get("params", ()))
+        groups.append(
+            {
+                "index": idx,
+                "hyperparameters": hparams,
+                "parameter_names": p_names,
+                "parameter_count": len(p_names),
+                "parameter_numel": p_numel,
+            }
+        )
+    body: dict[str, Any] = {
+        "schema": "anra-planthir-runtime-optimizer-receipt-v1",
+        "declared_name": str(declared_name) if declared_name is not None else type(optimizer).__name__,
+        "optimizer_class": type(optimizer).__name__,
+        "optimizer_module": type(optimizer).__module__,
+        "group_count": len(groups),
+        "groups": groups,
+    }
+    if allow_frozen:
+        body["allow_frozen"] = True
+        body["frozen_parameter_names"] = sorted(
+            name for name, p in model.named_parameters() if not p.requires_grad
+        )
+    body["sha256"] = digest(body)
+    return body
+
+
+def migrate_optimizer_state(
+    optimizer: Any,
+    model: nn.Module,
+    *,
+    added_param_names: Sequence[str] = (),
+    frozen_param_names: Sequence[str] = (),
+    group_resolver: Callable[[str, nn.Parameter], Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Incrementally migrate optimizer groups & state during dynamic capacity expansion/freezing without losing active states."""
+
+    named = dict(model.named_parameters())
+    frozen_set = {str(n) for n in frozen_param_names if str(n).strip()}
+    for n, p in named.items():
+        if not p.requires_grad:
+            frozen_set.add(n)
+    frozen_ids = {id(named[n]) for n in frozen_set if n in named}
+
+    names_by_id = {id(p): n for n, p in named.items()}
+    removed_names: list[str] = []
+    surviving_groups: list[dict[str, Any]] = []
+    default_hparams: dict[str, Any] = {}
+    if getattr(optimizer, "param_groups", None):
+        first_grp = optimizer.param_groups[0]
+        default_hparams = {str(k): v for k, v in first_grp.items() if k != "params"}
+
+    state_dict = getattr(optimizer, "state", {})
+    for grp in list(getattr(optimizer, "param_groups", ())):
+        kept_params = []
+        for p in list(grp.get("params", ())):
+            pid = id(p)
+            if pid in frozen_ids:
+                p.requires_grad_(False)
+                if pid in state_dict or p in state_dict:
+                    state_dict.pop(p, None)
+                removed_names.append(names_by_id.get(pid, f"param_{pid}"))
+            else:
+                kept_params.append(p)
+        grp["params"] = kept_params
+        if kept_params:
+            surviving_groups.append(grp)
+    if surviving_groups:
+        optimizer.param_groups[:] = surviving_groups
+
+    existing_ids = {
+        id(p)
+        for grp in getattr(optimizer, "param_groups", ())
+        for p in grp.get("params", ())
+    }
+    target_add_names = [str(n) for n in added_param_names if str(n).strip()]
+    added_done: list[str] = []
+    for name in target_add_names:
+        if name not in named:
+            raise KeyError(f"UNKNOWN_ADDED_PARAM:{name}")
+        p = named[name]
+        if id(p) in existing_ids:
+            continue
+        p.requires_grad_(True)
+        grp_cfg = dict(group_resolver(name, p)) if group_resolver is not None else dict(default_hparams)
+        grp_cfg["params"] = [p]
+        optimizer.add_param_group(grp_cfg)
+        existing_ids.add(id(p))
+        added_done.append(name)
+
+    preserved_state_count = sum(
+        1
+        for grp in getattr(optimizer, "param_groups", ())
+        for p in grp.get("params", ())
+        if p in state_dict and len(state_dict[p]) > 0
+    )
+    active_count = sum(len(grp.get("params", ())) for grp in getattr(optimizer, "param_groups", ()))
+    return {
+        "schema": "anra-planthir-optimizer-migration-v1",
+        "removed_param_names": sorted(set(removed_names)),
+        "added_param_names": added_done,
+        "active_param_count": int(active_count),
+        "preserved_state_param_count": int(preserved_state_count),
+    }
+
+
+def _count_target_tokens(chunk: Sequence[Any]) -> int:
+    """Best-effort exact target token counter across TokenSample, dicts, and custom items."""
+
+    total = 0
+    for item in chunk:
+        if hasattr(item, "eligible"):
+            elig = getattr(item, "eligible")
+            if isinstance(elig, torch.Tensor):
+                total += int(elig.bool().sum().item())
+                continue
+            if isinstance(elig, Sequence):
+                total += sum(1 for x in elig if bool(x))
+                continue
+        if isinstance(item, Mapping):
+            if "target_tokens" in item:
+                total += int(item["target_tokens"])
+                continue
+            lm = item.get("loss_mask", item.get("eligible"))
+            if isinstance(lm, torch.Tensor):
+                total += int(lm.bool().sum().item())
+                continue
+            if isinstance(lm, Sequence):
+                total += sum(1 for x in lm if bool(x))
+                continue
+        total += 1
+    return total
+
+
 class GenericExperimentTrainer:
     """Reusable PyTorch trainer with CheckpointStore custody, microbatch normalization, and u0000 deduplication."""
 
@@ -188,7 +362,21 @@ class GenericExperimentTrainer:
         max_cpu_params: int = 100_000,
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
+        allow_frozen: bool = False,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        optimizer_factory: Callable[[nn.Module, Any], Any] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        capture_full_rng_state: bool = False,
+        scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
+        restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
+        sampler_cursor_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_sampler_cursor_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        extra_rng_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_extra_rng_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        target_token_counter_fn: Callable[[Sequence[Any]], int] | None = None,
+        mechanism_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_mechanism_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
     ) -> None:
         if not items:
             raise ValueError("GenericExperimentTrainer requires non-empty training items")
@@ -196,12 +384,51 @@ class GenericExperimentTrainer:
             recipe.validate()
 
         self.backend_id = str(backend_id)
+        self.allow_frozen = bool(allow_frozen)
         self.model_spec = model_spec
         self.recipe = recipe
         self.loss_fn = loss_fn
         self.items = tuple(items)
         self.order_seed = int(order_seed)
         self.post_step_hook = post_step_hook
+        self.optimizer_factory = optimizer_factory
+        self.pre_optimizer_step_hook = pre_optimizer_step_hook
+        self.post_optimizer_step_hook = post_optimizer_step_hook
+        self.scaler_state_fn = scaler_state_fn
+        self.restore_scaler_state_fn = restore_scaler_state_fn
+        self.sampler_cursor_fn = sampler_cursor_fn
+        self.restore_sampler_cursor_fn = restore_sampler_cursor_fn
+        self.extra_rng_state_fn = extra_rng_state_fn
+        self.restore_extra_rng_state_fn = restore_extra_rng_state_fn
+        self.target_token_counter_fn = target_token_counter_fn
+        self.mechanism_state_fn = mechanism_state_fn
+        self.restore_mechanism_state_fn = restore_mechanism_state_fn
+        self.capture_full_rng_state = bool(
+            capture_full_rng_state
+            or any(
+                fn is not None
+                for fn in (
+                    scaler_state_fn,
+                    restore_scaler_state_fn,
+                    sampler_cursor_fn,
+                    restore_sampler_cursor_fn,
+                    extra_rng_state_fn,
+                    restore_extra_rng_state_fn,
+                    mechanism_state_fn,
+                    restore_mechanism_state_fn,
+                )
+            )
+        )
+        self.restored_sampler_cursor: Any = None
+        self.restored_scaler_state: dict[str, Any] | None = None
+        self.restored_extra_rng_state: Any = None
+        self.restored_mechanism_state: Any = None
+        self.attempted_updates: int = 0
+        self.successful_updates: int = 0
+        self.skipped_overflow_updates: int = 0
+        self.cumulative_examples: int = 0
+        self.cumulative_target_tokens: int = 0
+        self.initialization_provenance: dict[str, Any] | None = None
         self.device = torch.device(device)
         param_count = sum(int(p.numel()) for p in model.parameters())
 
@@ -227,7 +454,37 @@ class GenericExperimentTrainer:
             "cuda",
             enabled=(self.device.type == "cuda" and prec in ("fp16", "amp", "float16")),
         )
-        self.optimizer = build_adamw_optimizer(self.model, lr=float(recipe.lr), torch_module=torch)
+        opt_name_decl = str(getattr(recipe, "optimizer_name", "adamw")).strip() or "adamw"
+        opt_kwargs_decl = dict(getattr(recipe, "optimizer_kwargs", {}) or {})
+        use_default_v5_adamw = (
+            optimizer_factory is None
+            and opt_name_decl.lower() == "adamw"
+            and not opt_kwargs_decl
+        )
+        trainable_params = [p for p in self.model.parameters() if not self.allow_frozen or p.requires_grad]
+        if optimizer_factory is not None:
+            self.optimizer = optimizer_factory(self.model, recipe)
+            validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
+        elif use_default_v5_adamw:
+            self.optimizer = build_adamw_optimizer(
+                self.model,
+                lr=float(recipe.lr),
+                torch_module=torch,
+                allow_frozen=self.allow_frozen,
+            )
+        else:
+            low_opt = opt_name_decl.lower()
+            if low_opt == "adamw":
+                self.optimizer = torch.optim.AdamW(trainable_params, lr=float(recipe.lr), **opt_kwargs_decl)
+            elif low_opt == "adam":
+                self.optimizer = torch.optim.Adam(trainable_params, lr=float(recipe.lr), **opt_kwargs_decl)
+            elif low_opt == "sgd":
+                self.optimizer = torch.optim.SGD(trainable_params, lr=float(recipe.lr), **opt_kwargs_decl)
+            else:
+                raise ValueError(
+                    f"unknown optimizer_name {opt_name_decl!r} without optimizer_factory"
+                )
+            validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
 
         # Build deterministic epoch-shuffled update plan
         self.plan: list[tuple[int, ...]] = []
@@ -266,6 +523,16 @@ class GenericExperimentTrainer:
                 }
             )
         )
+        self.actual_optimizer_receipt = build_runtime_optimizer_receipt(
+            self.model,
+            self.optimizer,
+            declared_name=opt_name_decl,
+            allow_frozen=self.allow_frozen,
+        )
+        if use_default_v5_adamw:
+            opt_sha = optimizer_group_receipt(self.model, self.optimizer, allow_frozen=self.allow_frozen)["sha256"]
+        else:
+            opt_sha = self.actual_optimizer_receipt["sha256"]
         identities = IdentityBindings(
             IDENTITY_SCHEMA,
             source_commit,
@@ -274,43 +541,165 @@ class GenericExperimentTrainer:
             self.data_sha,
             self.data_sha,
             digest(self.metadata),
-            optimizer_group_receipt(self.model, self.optimizer)["sha256"],
+            opt_sha,
             digest([recipe.schedule, float(recipe.lr), int(recipe.total_updates)]),
             digest([recipe.sampling, self.order_seed]),
             sampler_spec_sha256=digest(self.plan),
         )
         self.store = CheckpointStore(Path(root), lineage, payload_validator=self.validate_payloads)
         self.parent = self.store.latest_sha256()
+        self.faulted = False
+        self.published_update = 0
         self.state = TrainingState.initial(
             lineage_id=lineage,
             token_budget=int(recipe.total_updates) * int(recipe.batch_size),
             tokens_per_update=int(recipe.batch_size),
             cursor=CursorState(CURSOR_SCHEMA, self.data_sha, 0, 0, 0),
-            rng_state_sha256=sha256(self.rng_bytes()).hexdigest(),
+            rng_state_sha256=sha256(b"").hexdigest(),
             curriculum_phase=f"{self.backend_id}-{spec_canon.get('architecture', 'custom')}",
             identities=identities,
         )
-        self.faulted = False
-        self.published_update = 0
+        self.state = replace(self.state, rng_state_sha256=sha256(self.rng_bytes()).hexdigest())
 
         if resume:
             if self.parent is None:
                 raise ValueError("no committed checkpoint to resume")
+            assert_exact_resume_capable(self.store.lineage_root / "objects" / str(self.parent))
             state, payloads = self.store.restore(self.parent)
             self.model.load_state_dict(_load(payloads["model.bin"]), strict=True)
             self.optimizer.load_state_dict(_load(payloads["optimizer.bin"]))
-            if self.scaler.is_enabled():
-                sched_doc = json.loads(payloads["scheduler.json"])
-                if sched_doc.get("scaler"):
-                    self.scaler.load_state_dict(sched_doc["scaler"])
-            self.rng.set_state(torch.tensor(list(payloads["rng.bin"]), dtype=torch.uint8))
+            sched_doc = json.loads(payloads["scheduler.json"])
+            self.attempted_updates = int(sched_doc.get("attempted_updates", state.global_update))
+            self.successful_updates = int(sched_doc.get("successful_updates", state.global_update))
+            self.skipped_overflow_updates = int(sched_doc.get("skipped_overflow_updates", 0))
+            self.cumulative_examples = int(sched_doc.get("cumulative_examples", state.cumulative_tokens))
+            self.cumulative_target_tokens = int(sched_doc.get("cumulative_target_tokens", state.cumulative_tokens))
+            if "mechanism_state" in sched_doc and sched_doc["mechanism_state"] is not None:
+                self.restored_mechanism_state = sched_doc["mechanism_state"]
+                if self.restore_mechanism_state_fn is not None:
+                    self.restore_mechanism_state_fn(self, self.restored_mechanism_state)
+            self._restore_rng_and_auxiliary_bytes(payloads["rng.bin"], sched_doc)
             self.state = replace(state)
             self.published_update = state.global_update
         elif self.parent is not None:
             raise ValueError("existing checkpoint lineage requires explicit resume=True")
 
+    def _capture_scaler_state(self) -> dict[str, Any]:
+        if self.scaler_state_fn is not None:
+            return dict(sanitize_for_json(self.scaler_state_fn(self)))
+        if self.scaler.is_enabled():
+            return dict(sanitize_for_json(self.scaler.state_dict()))
+        return {}
+
+    def _restore_rng_and_auxiliary_bytes(self, raw_rng: bytes, sched_doc: Mapping[str, Any]) -> None:
+        restored_full = False
+        if raw_rng[:1] == b"{":
+            try:
+                doc = json.loads(raw_rng.decode("utf-8"))
+                if isinstance(doc, Mapping) and doc.get("schema") == "anra-planthir-full-rng-state-v1":
+                    restored_full = True
+                    local_b = base64.b64decode(doc["local_torch_rng_b64"])
+                    self.rng.set_state(torch.tensor(list(local_b), dtype=torch.uint8))
+                    torch_cpu_b = base64.b64decode(doc["torch_cpu_rng_b64"])
+                    torch.set_rng_state(torch.tensor(list(torch_cpu_b), dtype=torch.uint8))
+                    cuda_all = doc.get("torch_cuda_rng_all_b64")
+                    if isinstance(cuda_all, list) and torch.cuda.is_available():
+                        torch.cuda.set_rng_state_all(
+                            [torch.tensor(list(base64.b64decode(s)), dtype=torch.uint8) for s in cuda_all]
+                        )
+                    py_st = doc.get("python_random_state")
+                    if isinstance(py_st, list) and len(py_st) == 3:
+                        random.setstate((int(py_st[0]), tuple(int(x) for x in py_st[1]), py_st[2]))
+                    np_st = doc.get("numpy_random_state")
+                    if isinstance(np_st, list) and len(np_st) == 5:
+                        try:
+                            import numpy as np  # type: ignore
+
+                            arr = np.frombuffer(base64.b64decode(np_st[1]), dtype=np.uint32).copy()
+                            np.random.set_state((str(np_st[0]), arr, int(np_st[2]), int(np_st[3]), float(np_st[4])))
+                        except Exception:
+                            pass
+                    sc_state = doc.get("scaler_state")
+                    if isinstance(sc_state, Mapping) and sc_state:
+                        self.restored_scaler_state = dict(sc_state)
+                        if self.restore_scaler_state_fn is not None:
+                            self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                        elif self.scaler.is_enabled():
+                            self.scaler.load_state_dict(dict(sc_state))
+                    elif sched_doc.get("scaler"):
+                        self.restored_scaler_state = dict(sched_doc["scaler"])
+                        if self.restore_scaler_state_fn is not None:
+                            self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                        elif self.scaler.is_enabled():
+                            self.scaler.load_state_dict(dict(sched_doc["scaler"]))
+                    cursor_val = doc.get("sampler_cursor", sched_doc.get("sampler_cursor"))
+                    if cursor_val is not None:
+                        self.restored_sampler_cursor = cursor_val
+                        if self.restore_sampler_cursor_fn is not None:
+                            self.restore_sampler_cursor_fn(self, cursor_val)
+                    extra_val = doc.get("extra_rng_state")
+                    if extra_val is not None:
+                        self.restored_extra_rng_state = extra_val
+                        if self.restore_extra_rng_state_fn is not None:
+                            self.restore_extra_rng_state_fn(self, extra_val)
+                    mech_val = doc.get("mechanism_state", sched_doc.get("mechanism_state"))
+                    if mech_val is not None:
+                        self.restored_mechanism_state = mech_val
+                        if self.restore_mechanism_state_fn is not None:
+                            self.restore_mechanism_state_fn(self, mech_val)
+            except (UnicodeDecodeError, ValueError, KeyError, TypeError):
+                restored_full = False
+        if not restored_full:
+            if sched_doc.get("scaler"):
+                self.restored_scaler_state = dict(sched_doc["scaler"])
+                if self.restore_scaler_state_fn is not None:
+                    self.restore_scaler_state_fn(self, self.restored_scaler_state)
+                elif self.scaler.is_enabled():
+                    self.scaler.load_state_dict(dict(sched_doc["scaler"]))
+            self.rng.set_state(torch.tensor(list(raw_rng), dtype=torch.uint8))
+
     def rng_bytes(self) -> bytes:
-        return bytes(self.rng.get_state().tolist())
+        local_raw = bytes(self.rng.get_state().tolist())
+        if not self.capture_full_rng_state:
+            return local_raw
+        torch_cpu_raw = bytes(torch.get_rng_state().tolist())
+        cuda_b64: list[str] | None = None
+        if torch.cuda.is_available():
+            cuda_b64 = [
+                base64.b64encode(bytes(st.tolist())).decode("ascii")
+                for st in torch.cuda.get_rng_state_all()
+            ]
+        py_ver, py_inner, py_gauss = random.getstate()
+        np_state_payload: list[Any] | None = None
+        try:
+            import numpy as np  # type: ignore
+
+            kind, keys, pos, has_gauss, cached_gauss = np.random.get_state()
+            np_state_payload = [
+                str(kind),
+                base64.b64encode(keys.astype(np.uint32, copy=False).tobytes()).decode("ascii"),
+                int(pos),
+                int(has_gauss),
+                float(cached_gauss),
+            ]
+        except Exception:
+            np_state_payload = None
+        cursor_val = sanitize_for_json(self.sampler_cursor_fn(self)) if self.sampler_cursor_fn is not None else None
+        extra_val = sanitize_for_json(self.extra_rng_state_fn(self)) if self.extra_rng_state_fn is not None else None
+        mech_val = sanitize_for_json(self.mechanism_state_fn(self)) if self.mechanism_state_fn is not None else None
+        payload = {
+            "schema": "anra-planthir-full-rng-state-v1",
+            "local_torch_rng_b64": base64.b64encode(local_raw).decode("ascii"),
+            "torch_cpu_rng_b64": base64.b64encode(torch_cpu_raw).decode("ascii"),
+            "torch_cuda_rng_all_b64": cuda_b64,
+            "python_random_state": [int(py_ver), [int(x) for x in py_inner], py_gauss],
+            "numpy_random_state": np_state_payload,
+            "scaler_state": self._capture_scaler_state(),
+            "sampler_cursor": cursor_val,
+            "extra_rng_state": extra_val,
+            "mechanism_state": mech_val,
+        }
+        return canonical(payload)
 
     def learning_rate(self, update: int) -> float:
         if self.recipe.schedule == "constant":
@@ -340,6 +729,8 @@ class GenericExperimentTrainer:
         self,
         *,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
     ) -> dict[str, Any]:
         if self.faulted or self.state.complete:
             raise ValueError("complete or faulted trainer requires fresh restore")
@@ -354,11 +745,18 @@ class GenericExperimentTrainer:
         chosen = [self.items[i] for i in self.plan[u]]
         micro = max(1, min(len(chosen), int(self.recipe.micro_batch_size)))
         acc_loss = 0.0
-        amp_dev_type = "cuda" if self.device.type == "cuda" else "cpu"
+        step_target_tokens = 0
+        grad_accum_steps = 0
         for start in range(0, len(chosen), micro):
             chunk = chosen[start : start + micro]
+            grad_accum_steps += 1
+            step_target_tokens += (
+                int(self.target_token_counter_fn(chunk))
+                if self.target_token_counter_fn is not None
+                else _count_target_tokens(chunk)
+            )
             scale = float(len(chunk)) / float(max(1, len(chosen)))
-            with torch.amp.autocast(device_type=amp_dev_type, dtype=self.amp_dtype, enabled=self.amp_enabled):
+            with amp_autocast_context(self.device, use_amp=self.amp_enabled, dtype=self.amp_dtype):
                 scaled_loss, scalar = _compute_loss_from_fn(self.loss_fn, self.model, chunk, self.recipe, scale)
             if self.scaler.is_enabled():
                 self.scaler.scale(scaled_loss).backward()
@@ -368,8 +766,16 @@ class GenericExperimentTrainer:
 
         if self.scaler.is_enabled():
             self.scaler.unscale_(self.optimizer)
-        validate_parameter_ownership(self.model, self.optimizer)
+        validate_parameter_ownership(self.model, self.optimizer, allow_frozen=self.allow_frozen)
+        if self.allow_frozen and any(p.grad is not None for p in self.model.parameters() if not p.requires_grad):
+            raise ValueError("frozen parameter has a gradient")
         amp_overflow_skipped = False
+        active_pre_opt_hook = (
+            pre_optimizer_step_hook if pre_optimizer_step_hook is not None else self.pre_optimizer_step_hook
+        )
+        active_post_opt_hook = (
+            post_optimizer_step_hook if post_optimizer_step_hook is not None else self.post_optimizer_step_hook
+        )
         if self.scaler.is_enabled():
             norm = torch.nn.utils.clip_grad_norm_(
                 self.model.parameters(), float(self.recipe.clip), error_if_nonfinite=False
@@ -378,22 +784,67 @@ class GenericExperimentTrainer:
             if not math.isfinite(norm_val):
                 amp_overflow_skipped = True
                 norm_val = 0.0
+            opt_hook_meta = {
+                "update": u + 1,
+                "loss": float(acc_loss),
+                "pre_clip": float(norm_val),
+                "lr": float(lr),
+                "amp_overflow_skipped": bool(amp_overflow_skipped),
+            }
+            if active_pre_opt_hook is not None and not amp_overflow_skipped:
+                active_pre_opt_hook(self, dict(opt_hook_meta))
             self.scaler.step(self.optimizer)
             self.scaler.update()
+            if active_post_opt_hook is not None:
+                active_post_opt_hook(self, dict(opt_hook_meta))
         else:
             norm = torch.nn.utils.clip_grad_norm_(
                 self.model.parameters(), float(self.recipe.clip), error_if_nonfinite=True
             )
             norm_val = float(norm)
+            opt_hook_meta = {
+                "update": u + 1,
+                "loss": float(acc_loss),
+                "pre_clip": float(norm_val),
+                "lr": float(lr),
+                "amp_overflow_skipped": False,
+            }
+            if active_pre_opt_hook is not None:
+                active_pre_opt_hook(self, dict(opt_hook_meta))
             self.optimizer.step()
+            if active_post_opt_hook is not None:
+                active_post_opt_hook(self, dict(opt_hook_meta))
         if any(not torch.isfinite(p).all() for p in self.model.parameters()):
             raise FloatingPointError("nonfinite parameter after optimizer step")
+
+        self.attempted_updates += 1
+        if amp_overflow_skipped:
+            self.skipped_overflow_updates += 1
+        else:
+            self.successful_updates += 1
+        self.cumulative_examples += len(chosen)
+        self.cumulative_target_tokens += step_target_tokens
+        max_skip = getattr(self.recipe, "max_overflow_skip_rate", None)
+        if max_skip is not None and self.attempted_updates >= 2:
+            cur_rate = float(self.skipped_overflow_updates) / float(self.attempted_updates)
+            if cur_rate > float(max_skip):
+                raise FloatingPointError(
+                    f"AMP_OVERFLOW_SKIP_RATE_EXCEEDED:{cur_rate:.4f}>{float(max_skip):.4f}"
+                )
 
         step_meta: dict[str, Any] = {
             "update": u + 1,
             "loss": float(acc_loss),
             "pre_clip": float(norm_val),
             "lr": float(lr),
+            "attempted_updates": self.attempted_updates,
+            "successful_updates": self.successful_updates,
+            "skipped_overflow_updates": self.skipped_overflow_updates,
+            "step_target_tokens": step_target_tokens,
+            "cumulative_target_tokens": self.cumulative_target_tokens,
+            "effective_batch_size": len(chosen),
+            "micro_batch_size": micro,
+            "grad_accum_steps": grad_accum_steps,
         }
         if self.amp_enabled:
             step_meta["amp_overflow_skipped"] = bool(amp_overflow_skipped)
@@ -423,14 +874,31 @@ class GenericExperimentTrainer:
     def save(self, *, inject_crash_at: str | None = None, prune_old: bool = True) -> str:
         if self.faulted or self.state.global_update <= self.published_update:
             raise ValueError("cannot publish faulted or repeated update")
-        state = replace(self.state, parent_checkpoint_sha256=self.parent)
+        rng_payload = self.rng_bytes()
+        state = replace(
+            self.state,
+            parent_checkpoint_sha256=self.parent,
+            rng_state_sha256=sha256(rng_payload).hexdigest(),
+        )
+        sched_payload: dict[str, Any] = {
+            "metadata": self.metadata,
+            "scaler": self._capture_scaler_state(),
+            "attempted_updates": int(self.attempted_updates),
+            "successful_updates": int(self.successful_updates),
+            "skipped_overflow_updates": int(self.skipped_overflow_updates),
+            "cumulative_examples": int(self.cumulative_examples),
+            "cumulative_target_tokens": int(self.cumulative_target_tokens),
+            "actual_runtime_receipt": self.actual_runtime_receipt(),
+        }
+        if self.sampler_cursor_fn is not None:
+            sched_payload["sampler_cursor"] = sanitize_for_json(self.sampler_cursor_fn(self))
+        if self.mechanism_state_fn is not None:
+            sched_payload["mechanism_state"] = sanitize_for_json(self.mechanism_state_fn(self))
         payloads = {
             "model.bin": _dump({k: v.detach().cpu() for k, v in self.model.state_dict().items()}),
             "optimizer.bin": _dump(self.optimizer.state_dict()),
-            "rng.bin": self.rng_bytes(),
-            "scheduler.json": canonical(
-                {"metadata": self.metadata, "scaler": (self.scaler.state_dict() if self.scaler.is_enabled() else {})}
-            ),
+            "rng.bin": rng_payload,
+            "scheduler.json": canonical(sched_payload),
             "cursor.json": canonical(asdict(state.cursor)),
             "ledger.json": canonical(dict(state.tokens_by_source)),
             "training_state.json": canonical(state.canonical()),
@@ -449,7 +917,101 @@ class GenericExperimentTrainer:
         self.published_update = state.global_update
         self.state = state
         self.faulted = False
+        if inject_crash_at is None:
+            write_typed_checkpoint_manifest(
+                self.store.lineage_root,
+                checkpoint_type="exact_resume",
+                model_sha256=sha256(payloads["model.bin"]).hexdigest(),
+                global_update=int(state.global_update),
+                optimizer_included=True,
+                scaler_included=self.scaler.is_enabled(),
+                rng_included=True,
+                cursor_included=True,
+                mechanism_state_included=bool(self.mechanism_state_fn is not None),
+                parent_checkpoint_sha256=state.parent_checkpoint_sha256,
+                source_architecture=str(self.metadata.get("architecture", "custom")),
+                target_architecture=str(self.metadata.get("architecture", "custom")),
+                metadata={"object_sha256": self.parent, "optimizer": self.actual_optimizer_receipt.get("optimizer_class")},
+            )
         return self.parent
+
+    def actual_runtime_receipt(self) -> dict[str, Any]:
+        """Return honest runtime configuration and exposure accounting (actual, never merely intended)."""
+
+        eff_b = int(self.recipe.batch_size)
+        mic_b = max(1, min(eff_b, int(self.recipe.micro_batch_size)))
+        accum = math.ceil(eff_b / float(mic_b))
+        return {
+            "schema": "anra-planthir-runtime-receipt-v1",
+            "backend_id": self.backend_id,
+            "architecture": str(self.metadata.get("architecture", "custom")),
+            "precision_intended": str(self.recipe.precision),
+            "amp_enabled": bool(self.amp_enabled),
+            "scaler_enabled": bool(self.scaler.is_enabled()),
+            "optimizer": dict(self.actual_optimizer_receipt),
+            "optimizer_spec_sha256": self.state.identities.optimizer_spec_sha256,
+            "effective_batch_size": eff_b,
+            "micro_batch_size": mic_b,
+            "grad_accum_steps": accum,
+            "attempted_updates": int(self.attempted_updates),
+            "successful_updates": int(self.successful_updates),
+            "skipped_overflow_updates": int(self.skipped_overflow_updates),
+            "overflow_skip_rate": round(float(self.skipped_overflow_updates) / float(max(1, self.attempted_updates)), 6),
+            "cumulative_examples": int(self.cumulative_examples),
+            "cumulative_target_tokens": int(self.cumulative_target_tokens),
+            "initialization_provenance": self.initialization_provenance,
+            "runtime": dict(self.runtime),
+        }
+
+    def initialize_from_checkpoint(
+        self,
+        checkpoint_path: Path | str,
+        *,
+        mode: str = "parent_init",
+        migration_fn: Callable[[nn.Module, Mapping[str, torch.Tensor]], Mapping[str, torch.Tensor]] | None = None,
+        strict: bool = True,
+    ) -> dict[str, Any]:
+        """Load weights for parent initialization, adaptation, or architectural expansion with explicit provenance."""
+
+        mode_norm = str(mode).strip().lower()
+        if mode_norm not in ("parent_init", "adaptation", "architecture_migration"):
+            raise ValueError(
+                f"invalid initialization mode {mode!r}; expected ('parent_init', 'adaptation', 'architecture_migration')"
+            )
+        p = Path(checkpoint_path)
+        lp = win_long_path(p)
+        if lp.is_file():
+            raw = torch.load(lp, map_location="cpu", weights_only=False)
+            if isinstance(raw, Mapping):
+                for ck in ("model_state_dict", "state_dict", "model"):
+                    if isinstance(raw.get(ck), Mapping):
+                        sd_raw = dict(raw[ck])
+                        break
+                else:
+                    sd_raw = dict(raw)
+            else:
+                raise TypeError(f"unsupported checkpoint payload type at {p}")
+            ckpt_sha = _stream_file_sha256(p)
+        else:
+            verified = verify_and_load_weights(p, map_location="cpu", weights_only=True, deserialize=True)
+            sd_raw = dict(verified["state_dict"])
+            ckpt_sha = str(verified["model_sha256"])
+
+        sd_target = dict(migration_fn(self.model, sd_raw)) if migration_fn is not None else sd_raw
+        eff_strict = False if (migration_fn is not None and mode_norm == "architecture_migration" and strict is True) else bool(strict)
+        incompat = self.model.load_state_dict(sd_target, strict=eff_strict)
+        self.model.to(self.device)
+        prov = {
+            "schema": "anra-planthir-init-provenance-v1",
+            "mode": mode_norm,
+            "source_checkpoint_path": str(p),
+            "source_checkpoint_sha256": ckpt_sha,
+            "missing_keys": list(incompat.missing_keys),
+            "unexpected_keys": list(incompat.unexpected_keys),
+            "loaded_key_count": len(sd_target),
+        }
+        self.initialization_provenance = prov
+        return prov
 
     def train_loop(
         self,
@@ -458,6 +1020,8 @@ class GenericExperimentTrainer:
         checkpoint_every: int = 0,
         save_final: bool = True,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
         post_train_hook: Callable[["GenericExperimentTrainer"], None] | None = None,
         prune_old: bool = True,
     ) -> dict[str, Any]:
@@ -471,7 +1035,11 @@ class GenericExperimentTrainer:
         ckpt_interval = max(0, int(checkpoint_every))
         step_logs: list[dict[str, Any]] = []
         while self.state.global_update < target_u:
-            rec = self.step(post_step_hook=post_step_hook)
+            rec = self.step(
+                post_step_hook=post_step_hook,
+                pre_optimizer_step_hook=pre_optimizer_step_hook,
+                post_optimizer_step_hook=post_optimizer_step_hook,
+            )
             step_logs.append(rec)
             cur_u = int(self.state.global_update)
             if ckpt_interval > 0 and cur_u % ckpt_interval == 0:
@@ -502,28 +1070,28 @@ class GenericExperimentTrainer:
         shared_backbone_dir: Path | str | None = None,
         backbone_prefix: str = "core.",
     ) -> Path:
-        """Persist inference milestone weights with optional u0000 shared-backbone deduplication."""
+        """Persist inference milestone weights with optional u0000 shared-backbone deduplication and win_long_path."""
 
         mdir = Path(milestones_dir)
-        mdir.mkdir(parents=True, exist_ok=True)
+        win_long_path(mdir).mkdir(parents=True, exist_ok=True)
         sd = {k: v.detach().cpu() for k, v in self.model.state_dict().items()}
         out_dir = mdir / f"u{int(update):04d}"
-        out_dir.mkdir(parents=True, exist_ok=True)
+        win_long_path(out_dir).mkdir(parents=True, exist_ok=True)
 
         if int(update) == 0 and shared_backbone_dir is not None and any(k.startswith(backbone_prefix) for k in sd):
             sb_dir = Path(shared_backbone_dir)
-            sb_dir.mkdir(parents=True, exist_ok=True)
+            win_long_path(sb_dir).mkdir(parents=True, exist_ok=True)
             core_keys = {k: v for k, v in sd.items() if k.startswith(backbone_prefix)}
             head_keys = {k: v for k, v in sd.items() if not k.startswith(backbone_prefix)}
             bb_bytes = _dump(core_keys)
             bb_sha = sha256(bb_bytes).hexdigest()
             bb_path = sb_dir / f"init_backbone_s{self.recipe.seed}_{bb_sha[:12]}.bin"
-            if not bb_path.exists():
+            if not win_long_path(bb_path).exists():
                 tmp_bb = bb_path.with_suffix(f".{os.getpid()}.tmp")
-                tmp_bb.write_bytes(bb_bytes)
-                os.replace(tmp_bb, bb_path)
+                win_long_path(tmp_bb).write_bytes(bb_bytes)
+                os.replace(win_long_path(tmp_bb), win_long_path(bb_path))
             head_bytes = _dump(head_keys)
-            (out_dir / "head_weights.bin").write_bytes(head_bytes)
+            win_long_path(out_dir / "head_weights.bin").write_bytes(head_bytes)
             meta = {
                 "schema": "anra-planthir-inference-milestone-v1",
                 "resume_capable": False,
@@ -533,11 +1101,24 @@ class GenericExperimentTrainer:
                 "head_weights_file": "head_weights.bin",
                 "head_weights_sha256": sha256(head_bytes).hexdigest(),
             }
-            (out_dir / "milestone_weights_manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            win_long_path(out_dir / "milestone_weights_manifest.json").write_text(
+                json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            write_typed_checkpoint_manifest(
+                out_dir,
+                checkpoint_type="inference_only",
+                model_sha256=meta["head_weights_sha256"],
+                global_update=0,
+                optimizer_included=False,
+                scaler_included=False,
+                rng_included=False,
+                cursor_included=False,
+                metadata={"milestone_dedup": True, "shared_backbone_sha256": bb_sha},
+            )
             return out_dir
 
         w_bytes = _dump(sd)
-        (out_dir / "model_inference.bin").write_bytes(w_bytes)
+        win_long_path(out_dir / "model_inference.bin").write_bytes(w_bytes)
         meta = {
             "schema": "anra-planthir-inference-milestone-v1",
             "resume_capable": False,
@@ -545,7 +1126,20 @@ class GenericExperimentTrainer:
             "weights_file": "model_inference.bin",
             "weights_sha256": sha256(w_bytes).hexdigest(),
         }
-        (out_dir / "milestone_weights_manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        win_long_path(out_dir / "milestone_weights_manifest.json").write_text(
+            json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        write_typed_checkpoint_manifest(
+            out_dir,
+            checkpoint_type="inference_only",
+            model_sha256=meta["weights_sha256"],
+            global_update=int(update),
+            optimizer_included=False,
+            scaler_included=False,
+            rng_included=False,
+            cursor_included=False,
+            metadata={"milestone": True},
+        )
         return out_dir
 
 
@@ -564,8 +1158,10 @@ def batched_rollout(
     max_actions: int = 4,
     verify_serial_parity_n: int = 0,
     parity_atol: float = 1e-4,
+    forbid_singleton_fallback: bool = False,
+    length_aware: bool = False,
 ) -> list[dict[str, Any]]:
-    """Execute episodes in lockstep batches (`policy.propose_batch`), with optional serial parity verification."""
+    """Execute episodes in lockstep batches (`policy.propose_batch`), rejecting disguised singleton loops when requested."""
 
     if callable(getattr(policy, "reset_episode", None)):
         policy.reset_episode()  # type: ignore[attr-defined]
@@ -574,12 +1170,24 @@ def batched_rollout(
     batched_trace: list[list[tuple[str, str | None, float]]] = [[] for _ in worlds]
     done = [_state_is_terminal(st) for st in states]
     batch_fn = getattr(policy, "propose_batch", None)
+    if forbid_singleton_fallback and len(worlds) > 1 and not callable(batch_fn):
+        raise ValueError(
+            "SINGLETON_FALLBACK_FORBIDDEN: policy lacks propose_batch() for multi-world batched_rollout"
+        )
+    singleton_used = not callable(batch_fn)
 
     for _step in range(max_actions):
         active_indices = [i for i, d in enumerate(done) if not d]
         if not active_indices:
             break
         obs_list = [kernel.observe(states[i]) for i in active_indices]
+        if length_aware and len(obs_list) > 1:
+            paired = sorted(
+                zip(active_indices, obs_list),
+                key=lambda pair: (-len(getattr(pair[1], "rendered_text", "")), pair[0]),
+            )
+            active_indices = [p[0] for p in paired]
+            obs_list = [p[1] for p in paired]
         if callable(batch_fn):
             props = []
             for start in range(0, len(obs_list), max(1, int(batch_size))):
@@ -628,6 +1236,7 @@ def batched_rollout(
                 "actions": acts,
                 "correct": bool(ver.get("correct", False)),
                 "verification": ver,
+                "singleton_fallback_used": singleton_used,
             }
         )
     return results
@@ -1126,7 +1735,21 @@ class BytePromptTrainer(GenericExperimentTrainer):
         max_cpu_params: int = 100_000,
         max_cpu_samples: int = 32,
         max_cpu_updates: int = 8,
+        allow_frozen: bool = False,
         post_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        optimizer_factory: Callable[[nn.Module, Any], Any] | None = None,
+        pre_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        post_optimizer_step_hook: Callable[["GenericExperimentTrainer", dict[str, Any]], None] | None = None,
+        capture_full_rng_state: bool = False,
+        scaler_state_fn: Callable[["GenericExperimentTrainer"], Mapping[str, Any]] | None = None,
+        restore_scaler_state_fn: Callable[["GenericExperimentTrainer", Mapping[str, Any]], None] | None = None,
+        sampler_cursor_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_sampler_cursor_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        extra_rng_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_extra_rng_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
+        target_token_counter_fn: Callable[[Sequence[Any]], int] | None = None,
+        mechanism_state_fn: Callable[["GenericExperimentTrainer"], Any] | None = None,
+        restore_mechanism_state_fn: Callable[["GenericExperimentTrainer", Any], None] | None = None,
     ) -> None:
         spec.assert_valid()
         rcp = recipe if recipe is not None else GenericTrainRecipe()
@@ -1170,6 +1793,19 @@ class BytePromptTrainer(GenericExperimentTrainer):
             max_cpu_samples=max_cpu_samples,
             max_cpu_updates=max_cpu_updates,
             post_step_hook=post_step_hook,
+            optimizer_factory=optimizer_factory,
+            pre_optimizer_step_hook=pre_optimizer_step_hook,
+            post_optimizer_step_hook=post_optimizer_step_hook,
+            capture_full_rng_state=capture_full_rng_state,
+            scaler_state_fn=scaler_state_fn,
+            restore_scaler_state_fn=restore_scaler_state_fn,
+            sampler_cursor_fn=sampler_cursor_fn,
+            restore_sampler_cursor_fn=restore_sampler_cursor_fn,
+            extra_rng_state_fn=extra_rng_state_fn,
+            restore_extra_rng_state_fn=restore_extra_rng_state_fn,
+            target_token_counter_fn=target_token_counter_fn,
+            mechanism_state_fn=mechanism_state_fn,
+            restore_mechanism_state_fn=restore_mechanism_state_fn,
         )
 
 
@@ -1668,15 +2304,57 @@ class CampaignOrchestrator:
         self.min_disk_bytes = int(min_disk_bytes)
         self.in_process_runner = in_process_runner
 
-    def prepare(self, jobs: Sequence[SessionJob]) -> dict[str, Any]:
-        doc = {
+    def preflight_paired_arm_records(
+        self,
+        jobs: Sequence[SessionJob],
+        *,
+        arm_key: str = "arm_id",
+        fallback_arm_keys: Sequence[str] = ("architecture",),
+        require_unique_without_scope: bool = False,
+        fail_on_collision: bool = False,
+    ) -> dict[str, Any]:
+        """Validate paired-contrast arm uniqueness/scoping across the full campaign job ledger before training."""
+
+        records = [asdict(j) for j in jobs]
+        return validate_paired_arm_records_preflight(
+            records,
+            arm_key=arm_key,
+            fallback_arm_keys=fallback_arm_keys,
+            require_unique_without_scope=require_unique_without_scope,
+            fail_on_collision=fail_on_collision,
+        )
+
+    def prepare(
+        self,
+        jobs: Sequence[SessionJob],
+        *,
+        check_paired_uniqueness: bool = True,
+        require_unique_without_scope: bool = False,
+        fail_on_arm_collision: bool = False,
+    ) -> dict[str, Any]:
+        job_dicts = [asdict(j) for j in jobs]
+        doc: dict[str, Any] = {
             "schema": "anra-planthir-campaign-manifest-v1",
             "campaign_id": self.campaign_id,
             "source_commit": self.source_commit,
             "job_count": len(jobs),
-            "jobs": [asdict(j) for j in jobs],
+            "jobs": job_dicts,
         }
+        paired_pf: dict[str, Any] | None = None
+        if check_paired_uniqueness:
+            paired_pf = validate_paired_arm_records_preflight(
+                job_dicts,
+                require_unique_without_scope=require_unique_without_scope,
+                fail_on_collision=False,
+            )
+            doc["paired_arm_preflight"] = paired_pf
         (self.work_dir / "PREPARED_MANIFEST.json").write_text(dump_json_safe(doc), encoding="utf-8")
+        if paired_pf is not None and fail_on_arm_collision and not bool(paired_pf.get("passed", False)):
+            validate_paired_arm_records_preflight(
+                job_dicts,
+                require_unique_without_scope=require_unique_without_scope,
+                fail_on_collision=True,
+            )
         return doc
 
     def admit(
@@ -1732,8 +2410,11 @@ class CampaignOrchestrator:
         startup_overhead_seconds: float = 0.0,
         export_reserve_bytes: int = 0,
         per_job_seconds_per_update: Mapping[str, float] | None = None,
+        allow_backfill: bool = False,
+        per_job_eval_seconds: Mapping[str, float] | None = None,
+        per_job_disk_bytes_by_group: Mapping[str, int] | None = None,
     ) -> dict[str, Any]:
-        """Greedily pack the largest whole-job prefix fitting dual wall clocks and disk reserves."""
+        """Pack jobs fitting dual wall clocks and disk reserves (prefix or non-blocking backfill)."""
         if float(measured_seconds_per_update) <= 0.0:
             raise ValueError("measured_seconds_per_update must be positive (supply warmed profile timing)")
         if int(per_job_disk_bytes) <= 0:
@@ -1750,9 +2431,10 @@ class CampaignOrchestrator:
         lane_secs = [0.0 for _ in range(n_workers)]
         admitted_ids: list[str] = []
         deferred_ids: list[str] = []
+        cur_disk = int(export_reserve_bytes)
         packing_stopped = False
         for job in jobs:
-            if packing_stopped:
+            if packing_stopped and not allow_backfill:
                 deferred_ids.append(job.job_id)
                 continue
             job_spu = (
@@ -1762,20 +2444,33 @@ class CampaignOrchestrator:
             )
             if not math.isfinite(job_spu) or job_spu <= 0.0:
                 raise ValueError(f"per_job_seconds_per_update[{job.job_id!r}] must be positive, got {job_spu!r}")
+            grp = str(job.extra.get("profile_group") or job.architecture)
+            ev_sec = (
+                float(per_job_eval_seconds[job.job_id])
+                if per_job_eval_seconds is not None and job.job_id in per_job_eval_seconds
+                else float(job.extra.get("eval_seconds", 0.0))
+            )
+            j_disk = (
+                int(per_job_disk_bytes_by_group[grp])
+                if per_job_disk_bytes_by_group is not None and grp in per_job_disk_bytes_by_group
+                else int(job.extra.get("disk_bytes", per_job_disk_bytes))
+            )
             cand_lanes = list(lane_secs)
             min_lane = min(range(n_workers), key=lambda idx: cand_lanes[idx])
-            cand_lanes[min_lane] += float(startup_overhead_seconds) + int(job.updates) * job_spu
+            cand_lanes[min_lane] += float(startup_overhead_seconds) + int(job.updates) * job_spu + max(0.0, ev_sec)
             cand_minutes = max(cand_lanes) / 60.0
-            cand_disk = (len(admitted_ids) + 1) * int(per_job_disk_bytes) + int(export_reserve_bytes)
+            cand_disk = cur_disk + j_disk
             if cand_minutes <= usable_minutes and (free_disk - cand_disk) >= self.min_disk_bytes:
                 lane_secs = cand_lanes
+                cur_disk = cand_disk
                 admitted_ids.append(job.job_id)
             else:
-                packing_stopped = True
+                if not allow_backfill:
+                    packing_stopped = True
                 deferred_ids.append(job.job_id)
 
         est_minutes = (max(lane_secs) / 60.0) if admitted_ids else 0.0
-        est_disk = len(admitted_ids) * int(per_job_disk_bytes) + int(export_reserve_bytes)
+        est_disk = cur_disk
         plan = {
             "schema": "anra-planthir-session-admission-plan-v1",
             "campaign_id": self.campaign_id,
@@ -1896,6 +2591,13 @@ class CampaignOrchestrator:
         devices: Sequence[str] = ("cuda:0", "cuda:1"),
         resume: bool = False,
     ) -> dict[str, Any]:
+        """Dispatch jobs in parallel waves across `devices`.
+
+        `command_builder` receives `(job, wroot)` where `wroot` is the worker
+        directory `Path` (never a device string) and `job.device` is synchronized to
+        the assigned lane device; `IndependentWorkerScheduler` also injects
+        `PLANTHIR_ASSIGNED_DEVICE` and `PLANTHIR_VISIBLE_CUDA_DEVICE` into worker env.
+        """
         done_file = self.work_dir / "COMPLETED_JOBS.json"
         completed: set[str] = set()
         if resume and done_file.is_file():
@@ -1909,12 +2611,13 @@ class CampaignOrchestrator:
             worker_specs = []
             for lane, job in enumerate(chunk):
                 dev = str(devices[lane])
-                wroot = self.work_dir / "jobs" / job.job_id
+                lane_job = job if job.device == dev else replace(job, device=dev)
+                wroot = self.work_dir / "jobs" / lane_job.job_id
                 worker_specs.append(
                     WorkerJobSpec(
-                        worker_id=job.job_id,
+                        worker_id=lane_job.job_id,
                         work_root=wroot,
-                        command=tuple(command_builder(job, wroot)),
+                        command=tuple(command_builder(lane_job, wroot)),
                         device=dev,
                     )
                 )
@@ -2112,6 +2815,7 @@ class CampaignOrchestrator:
         fail_on_resume_rejection: bool = True,
         stage_gates: Mapping[str, Callable[[Mapping[str, Any]], tuple[bool, str]]] | None = None,
         parent_checker: Callable[[SessionJob, set[str]], tuple[bool, str]] | None = None,
+        job_resolver: Callable[[SessionJob, Mapping[str, Mapping[str, Any]]], SessionJob] | None = None,
         live_wall_clock_preemption: bool = True,
         clock_fn: Callable[[], float] | None = None,
         u0000_smoke_fn: Callable[[str, SessionJob, Path], Mapping[str, Any] | bool] | None = None,
@@ -2119,6 +2823,8 @@ class CampaignOrchestrator:
         require_u0000_fp16_autocast: bool = False,
         byte_decode_fn: Callable[[Sequence[int]], Any] | None = None,
         stage5_preflight_fn: Callable[[Path], Mapping[str, Any] | bool] | None = None,
+        split_disjointness_fn: Callable[[Path], Mapping[str, Any] | bool] | None = None,
+        production_preflight_fn: Callable[[Path], Mapping[str, Any] | bool] | None = None,
         export_prefix: str | None = None,
         export_dir: Path | str | None = None,
         extra_summary_files: Mapping[str, Path | str] | None = None,
@@ -2128,15 +2834,31 @@ class CampaignOrchestrator:
         summary_max_bytes: int = 5 * 1024 * 1024,
         write_full_zip: bool = True,
         run_rescore: bool = False,
+        rescore_fn: Callable[[Path, Path], Mapping[str, Any]] | None = None,
         confirm_lock_path: Path | str | None = None,
         confirm_required_job_ids: Sequence[str] = (),
         prune_completed_checkpoints: bool = False,
         strip_leaf_optimizers: bool = False,
+        check_paired_arm_uniqueness: bool = True,
+        require_unique_arms_without_scope: bool = False,
+        fail_on_paired_arm_collision: bool = False,
+        allow_backfill: bool = False,
+        scheduling_mode: str = "wave",
+        preserve_cross_campaign_resume: bool = False,
+        obligation_ledger: ScientificObligationLedger | None = None,
+        gauntlet_qualify_fn: Callable[[], Mapping[str, Any]] | None = None,
+        confirmation_fn: Callable[[Sequence[str], Mapping[str, Mapping[str, Any]]], Mapping[str, Any]] | None = None,
+        require_confirmation_evidence: bool = False,
     ) -> dict[str, Any]:
         """Execute a full registered multi-job campaign with resume, profiling, gating, 2-GPU preemption, and export."""
 
+        timing_ledger = CampaignTimingLedger(campaign_id=self.campaign_id)
+        t_init_start = time.perf_counter()
         clock = clock_fn or time.monotonic
         t_start = float(clock())
+        sched_mode = str(scheduling_mode).strip().lower()
+        if sched_mode not in ("wave", "dynamic"):
+            raise ValueError(f"unsupported scheduling_mode {scheduling_mode!r}; expected ('wave', 'dynamic')")
         eff_max_minutes = (
             min(self.max_minutes, float(outer_remaining_minutes))
             if outer_remaining_minutes is not None
@@ -2157,7 +2879,12 @@ class CampaignOrchestrator:
         if not inventory_only and command_builder is None and job_runner is None and self.in_process_runner is None:
             raise ValueError("run_registered_plan requires command_builder, job_runner, or in_process_runner")
 
-        prepared = self.prepare(job_list)
+        prepared = self.prepare(
+            job_list,
+            check_paired_uniqueness=check_paired_arm_uniqueness,
+            require_unique_without_scope=require_unique_arms_without_scope,
+            fail_on_arm_collision=fail_on_paired_arm_collision,
+        )
         registry_rows: list[dict[str, Any]] = []
         for job in job_list:
             spec_sha = job.extra.get("spec_sha256")
@@ -2343,11 +3070,13 @@ class CampaignOrchestrator:
             startup_overhead_seconds=startup_overhead_seconds,
             export_reserve_bytes=export_reserve_bytes,
             per_job_seconds_per_update=(per_job_spu or None),
+            allow_backfill=allow_backfill,
         )
         admitted_ids = list(admission_plan["admitted_job_ids"])
         admitted_set = set(admitted_ids)
         admitted_jobs = [j for j in remaining_jobs if j.job_id in admitted_set]
         deferred_ids = list(admission_plan["deferred_pending_job_ids"])
+        deferred_ids_set = set(deferred_ids)
 
         if inventory_only:
             inv_doc = {
@@ -2357,6 +3086,7 @@ class CampaignOrchestrator:
                 "source_commit": self.source_commit,
                 "work_dir": str(self.work_dir),
                 "prepared": prepared,
+                "paired_arm_preflight": prepared.get("paired_arm_preflight"),
                 "resume_receipt": resume_receipt,
                 "admission_plan": admission_plan,
                 "admitted_job_ids": admitted_ids,
@@ -2372,6 +3102,9 @@ class CampaignOrchestrator:
                 "preemption_reason": None,
                 "u0000_smoke_receipt": None,
                 "stage5_preflight_receipt": None,
+                "split_disjointness_receipt": None,
+                "production_preflight_receipt": None,
+                "resolved_jobs": {},
                 "byte_decoder_shield": None,
                 "completed_jobs": sorted(verified_completed),
                 "dispatched_devices": [],
@@ -2413,7 +3146,22 @@ class CampaignOrchestrator:
 
         byte_shield: dict[str, Any] | None = None
         stage5_preflight_receipt: dict[str, Any] | None = None
+        split_disjointness_receipt: dict[str, Any] | None = None
+        production_preflight_receipt: dict[str, Any] | None = None
+        gauntlet_qual_receipt: dict[str, Any] | None = None
+        confirmation_receipt_doc: dict[str, Any] | None = None
         u0000_smoke_receipt: dict[str, Any] | None = None
+        if admitted_jobs and gauntlet_qualify_fn is not None:
+            raw_gq = gauntlet_qualify_fn()
+            gq_doc = (
+                raw_gq.to_dict()
+                if hasattr(raw_gq, "to_dict")
+                else dict(sanitize_for_json(raw_gq))
+            )
+            gauntlet_qual_receipt = gq_doc
+            write_json_safe(self.work_dir / "GAUNTLET_QUALIFICATION.json", gq_doc)
+            if str(gq_doc.get("verdict", "")).upper() != "QUALIFIED":
+                raise RuntimeError(f"GAUNTLET_QUALIFICATION_FAILED:{gq_doc}")
         if admitted_jobs:
             byte_shield = validate_byte_decoder_resilience(decode_fn=byte_decode_fn)
             if not bool(byte_shield.get("passed", False)):
@@ -2561,6 +3309,102 @@ class CampaignOrchestrator:
                         raise RuntimeError(f"STAGE5_PREFLIGHT_FAILED:{s5_detail}") from s5_err
                     raise RuntimeError(f"STAGE5_PREFLIGHT_FAILED:{s5_detail}")
 
+        if split_disjointness_fn is not None and admitted_jobs:
+            with tempfile.TemporaryDirectory(prefix="sdp_", ignore_cleanup_errors=True) as sd_tmp:
+                sd_dir = Path(sd_tmp) / "split_disjointness"
+                sd_dir.mkdir(parents=True, exist_ok=True)
+                sd_err: BaseException | None = None
+                try:
+                    raw_sd = split_disjointness_fn(sd_dir)
+                    if isinstance(raw_sd, Mapping):
+                        sd_passed = bool(raw_sd.get("passed", True))
+                        sd_detail = dict(raw_sd)
+                        sd_detail.setdefault("passed", sd_passed)
+                    else:
+                        sd_passed = bool(raw_sd)
+                        sd_detail = {"passed": sd_passed}
+                except BaseException as exc:
+                    sd_passed = False
+                    sd_err = exc
+                    sd_detail = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+                split_disjointness_receipt = {
+                    "schema": "anra-planthir-split-disjointness-preflight-v1",
+                    "campaign_id": self.campaign_id,
+                    **sd_detail,
+                }
+                if u0000_smoke_receipt is None:
+                    u0000_smoke_receipt = {
+                        "schema": "anra-planthir-u0000-smoke-v1",
+                        "campaign_id": self.campaign_id,
+                        "passed": bool(sd_passed and (byte_shield is None or byte_shield.get("passed"))),
+                        "byte_decoder_shield": byte_shield,
+                        "fp16_autocast_checked": False,
+                        "architectures": {},
+                    }
+                else:
+                    u0000_smoke_receipt["passed"] = bool(u0000_smoke_receipt.get("passed", True) and sd_passed)
+                u0000_smoke_receipt["split_disjointness_preflight"] = split_disjointness_receipt
+                (self.work_dir / "U0000_SMOKE_RECEIPT.json").write_text(
+                    dump_json_safe(u0000_smoke_receipt),
+                    encoding="utf-8",
+                )
+                (self.work_dir / "SPLIT_DISJOINTNESS_RECEIPT.json").write_text(
+                    dump_json_safe(split_disjointness_receipt),
+                    encoding="utf-8",
+                )
+                if not sd_passed:
+                    if sd_err is not None:
+                        raise RuntimeError(f"SPLIT_DISJOINTNESS_PREFLIGHT_FAILED:{sd_detail}") from sd_err
+                    raise RuntimeError(f"SPLIT_DISJOINTNESS_PREFLIGHT_FAILED:{sd_detail}")
+
+        if production_preflight_fn is not None and admitted_jobs:
+            with tempfile.TemporaryDirectory(prefix="ppf_", ignore_cleanup_errors=True) as pf_tmp:
+                pf_dir = Path(pf_tmp) / "production_preflight"
+                pf_dir.mkdir(parents=True, exist_ok=True)
+                pf_err: BaseException | None = None
+                try:
+                    raw_pf = production_preflight_fn(pf_dir)
+                    if isinstance(raw_pf, Mapping):
+                        pf_passed = bool(raw_pf.get("passed", True))
+                        pf_detail = dict(raw_pf)
+                        pf_detail.setdefault("passed", pf_passed)
+                    else:
+                        pf_passed = bool(raw_pf)
+                        pf_detail = {"passed": pf_passed}
+                except BaseException as exc:
+                    pf_passed = False
+                    pf_err = exc
+                    pf_detail = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+                production_preflight_receipt = {
+                    "schema": "anra-planthir-production-preflight-hook-v1",
+                    "campaign_id": self.campaign_id,
+                    **pf_detail,
+                }
+                if u0000_smoke_receipt is None:
+                    u0000_smoke_receipt = {
+                        "schema": "anra-planthir-u0000-smoke-v1",
+                        "campaign_id": self.campaign_id,
+                        "passed": bool(pf_passed and (byte_shield is None or byte_shield.get("passed"))),
+                        "byte_decoder_shield": byte_shield,
+                        "fp16_autocast_checked": False,
+                        "architectures": {},
+                    }
+                else:
+                    u0000_smoke_receipt["passed"] = bool(u0000_smoke_receipt.get("passed", True) and pf_passed)
+                u0000_smoke_receipt["production_preflight"] = production_preflight_receipt
+                (self.work_dir / "U0000_SMOKE_RECEIPT.json").write_text(
+                    dump_json_safe(u0000_smoke_receipt),
+                    encoding="utf-8",
+                )
+                (self.work_dir / "PRODUCTION_PREFLIGHT_RECEIPT.json").write_text(
+                    dump_json_safe(production_preflight_receipt),
+                    encoding="utf-8",
+                )
+                if not pf_passed:
+                    if pf_err is not None:
+                        raise RuntimeError(f"PRODUCTION_PREFLIGHT_FAILED:{pf_detail}") from pf_err
+                    raise RuntimeError(f"PRODUCTION_PREFLIGHT_FAILED:{pf_detail}")
+
         def _job_deps(j: SessionJob) -> tuple[str, ...]:
             raw: list[str] = []
             for p_key in ("parent_job_id", "adaptation_parent_id"):
@@ -2594,6 +3438,7 @@ class CampaignOrchestrator:
         )
 
         receipts_by_id: dict[str, dict[str, Any]] = {}
+        resolved_jobs: dict[str, dict[str, Any]] = {}
         imported_by_id = {str(r.get("job_id", "")): dict(r) for r in imported_receipts}
         for jid in sorted(verified_completed):
             if jid in imported_by_id:
@@ -2609,12 +3454,14 @@ class CampaignOrchestrator:
         waves: list[dict[str, Any]] = []
         blocked_jobs: list[dict[str, Any]] = []
         blocked_ids: set[str] = set()
+        deferred_waiting_parent_ids: set[str] = set()
         stage_gate_results: dict[str, dict[str, Any]] = {}
         gated_locked_job_ids: list[str] = []
         locked_ids: set[str] = set()
         unlocked_stages: set[str] = set()
         wall_clock_preempted = False
         preemption_reason: str | None = None
+        timing_ledger.add("initialization", time.perf_counter() - t_init_start)
 
         pending_queue_path = self.work_dir / "PENDING_QUEUE.json"
         reg_status_path = self.work_dir / "REGISTERED_PLAN_STATUS.json"
@@ -2701,6 +3548,8 @@ class CampaignOrchestrator:
             error_msg: str | None = None,
             confirm_lock_report: dict[str, Any] | None = None,
             pruned_summary: dict[str, Any] | None = None,
+            obligation_report: dict[str, Any] | None = None,
+            timing_summary: dict[str, Any] | None = None,
         ) -> tuple[str, dict[str, Any]]:
             obs_seeds = sorted({int(job_by_id[jid].init_seed) for jid in comp_jobs if jid in job_by_id})
             ds_counts: dict[str, int] = {}
@@ -2727,15 +3576,33 @@ class CampaignOrchestrator:
                 if (not pend_jobs and not failed_job_ids and not blocked_jobs and not wall_clock_preempted)
                 else "PARTIAL"
             )
+            train_complete = not pend_jobs and not failed_job_ids and not blocked_jobs and not wall_clock_preempted and (len(comp_jobs) >= len(job_list))
+            conf_executed = bool(
+                (isinstance(confirmation_receipt_doc, Mapping) and confirmation_receipt_doc.get("status") == "CONFIRMED" and confirmation_receipt_doc.get("cold_rescore_verified") is True)
+                or (isinstance(confirm_lock_report, Mapping) and confirm_lock_report.get("confirmation_executed") is True)
+            )
+            if obligation_report is not None:
+                sci_complete = bool(obligation_report.get("scientifically_complete", False))
+            elif require_confirmation_evidence or confirmation_fn is not None:
+                sci_complete = bool(train_complete and conf_executed)
+            else:
+                sci_complete = bool(train_complete)
+
             c_doc: dict[str, Any] = {
                 "schema": "anra-planthir-campaign-status-v1",
                 "campaign_id": self.campaign_id,
                 "status": camp_status,
+                "training_complete": train_complete,
+                "scientifically_complete": sci_complete,
+                "confirmation_executed": conf_executed,
                 "total_jobs": len(job_list),
                 "completed_count": len(comp_jobs),
                 "completed_jobs": comp_jobs,
                 "waves": waves,
                 "confirm_lock": confirm_lock_report,
+                "confirmation_receipt": confirmation_receipt_doc,
+                "obligation_report": obligation_report,
+                "timing_breakdown": timing_summary,
                 "pruned_artifacts": pruned_summary,
             }
             if error_msg is not None:
@@ -2745,15 +3612,21 @@ class CampaignOrchestrator:
             s_doc: dict[str, Any] = {
                 "schema": "anra-planthir-registered-plan-status-v1",
                 "status": camp_status,
+                "training_complete": train_complete,
+                "scientifically_complete": sci_complete,
+                "confirmation_executed": conf_executed,
+                "scheduling_mode": sched_mode,
                 "campaign_id": self.campaign_id,
                 "source_commit": self.source_commit,
                 "work_dir": str(self.work_dir),
                 "total_jobs": len(job_list),
                 "prepared": prepared,
+                "paired_arm_preflight": prepared.get("paired_arm_preflight"),
                 "resume_receipt": resume_receipt,
                 "admission_plan": admission_plan,
                 "admitted_job_ids": admitted_ids,
                 "deferred_pending_job_ids": pend_jobs,
+                "deferred_waiting_parent_job_ids": sorted(deferred_waiting_parent_ids),
                 "dispatched_job_ids": dispatched_job_ids,
                 "newly_executed_job_ids": succeeded_this_session,
                 "failed_job_ids": failed_job_ids,
@@ -2765,6 +3638,10 @@ class CampaignOrchestrator:
                 "preemption_reason": preemption_reason,
                 "u0000_smoke_receipt": u0000_smoke_receipt,
                 "stage5_preflight_receipt": stage5_preflight_receipt,
+                "split_disjointness_receipt": split_disjointness_receipt,
+                "production_preflight_receipt": production_preflight_receipt,
+                "gauntlet_qualification": gauntlet_qual_receipt,
+                "resolved_jobs": resolved_jobs,
                 "byte_decoder_shield": byte_shield,
                 "completed_jobs": comp_jobs,
                 "dispatched_devices": sorted(d for d in dispatched_devices_set if d),
@@ -2773,6 +3650,9 @@ class CampaignOrchestrator:
                 "pending_queue_path": str(pending_queue_path),
                 "waves": waves,
                 "confirm_lock": confirm_lock_report,
+                "confirmation_receipt": confirmation_receipt_doc,
+                "obligation_report": obligation_report,
+                "timing_breakdown": timing_summary,
                 "pruned_artifacts": pruned_summary,
                 "export_receipt": None,
                 "archive_verifications": {},
@@ -2824,16 +3704,115 @@ class CampaignOrchestrator:
             pending_admitted = list(admitted_jobs)
             wave_idx = 0
             n_devs = max(1, len(device_list))
-            while pending_admitted:
-                # 1. Fixed-point check: quarantine any job whose upstream parent is missing, failed, or blocked.
+
+            def _apply_job_resolver(job: SessionJob) -> SessionJob:
+                if job_resolver is None:
+                    return job
+                resolved = job_resolver(job, {k: dict(v) for k, v in receipts_by_id.items()})
+                if not isinstance(resolved, SessionJob) or resolved.job_id != job.job_id:
+                    raise ValueError(
+                        f"job_resolver must return a SessionJob with matching job_id={job.job_id!r}, got {resolved!r}"
+                    )
+                if resolved != job:
+                    job_by_id[resolved.job_id] = resolved
+                    new_spec_sha = resolved.extra.get("spec_sha256")
+                    if not new_spec_sha:
+                        new_spec_sha = digest(
+                            {
+                                "job_id": resolved.job_id,
+                                "architecture": resolved.architecture,
+                                "init_seed": int(resolved.init_seed),
+                                "order_seed": int(resolved.order_seed),
+                                "updates": int(resolved.updates),
+                                "session": resolved.session,
+                                "extra": {k: v for k, v in resolved.extra.items() if k != "spec_sha256"},
+                            }
+                        )
+                    reg_by_id[resolved.job_id] = {
+                        "job_id": resolved.job_id,
+                        "source_commit": str(resolved.extra.get("source_commit") or self.source_commit),
+                        "spec_sha256": str(new_spec_sha),
+                        "updates": int(resolved.updates),
+                        "architecture": resolved.architecture,
+                        "init_seed": int(resolved.init_seed),
+                        "order_seed": int(resolved.order_seed),
+                    }
+                    resolved_jobs[resolved.job_id] = {
+                        "original": {
+                            "architecture": job.architecture,
+                            "updates": int(job.updates),
+                            "init_seed": int(job.init_seed),
+                            "order_seed": int(job.order_seed),
+                            "extra": dict(job.extra),
+                        },
+                        "resolved": {
+                            "architecture": resolved.architecture,
+                            "updates": int(resolved.updates),
+                            "init_seed": int(resolved.init_seed),
+                            "order_seed": int(resolved.order_seed),
+                            "extra": dict(resolved.extra),
+                        },
+                        "spec_sha256": str(new_spec_sha),
+                    }
+                    write_json_safe(
+                        self.work_dir / "RESOLVED_JOBS.json",
+                        {"campaign_id": self.campaign_id, "resolved_jobs": resolved_jobs},
+                    )
+                return resolved
+
+            def _record_worker_outcome(w: Mapping[str, Any]) -> None:
+                wid = str(w["worker_id"])
+                dispatched_job_ids.append(wid)
+                dispatched_devices_set.add(str(w.get("device", "")))
+                worker_by_id[wid] = dict(w)
+                if w.get("status") == "SUCCEEDED":
+                    completed_set.add(wid)
+                    if wid not in succeeded_this_session:
+                        succeeded_this_session.append(wid)
+                    job = job_by_id[wid]
+                    reg_row = reg_by_id[wid]
+                    per_job_path = self.work_dir / "jobs" / wid / "JOB_RECEIPT.json"
+                    if per_job_path.is_file():
+                        j_rec = dict(json.loads(per_job_path.read_text(encoding="utf-8")))
+                    else:
+                        j_rec = {
+                            "job_id": wid,
+                            "source_commit": reg_row["source_commit"],
+                            "spec_sha256": reg_row["spec_sha256"],
+                            "architecture": job.architecture,
+                            "init_seed": int(job.init_seed),
+                            "order_seed": int(job.order_seed),
+                            "device": str(w.get("device", job.device)),
+                            "completed_updates": int(job.updates),
+                            "eval_rows": max(1, int(job.extra.get("eval_rows", 1))),
+                            "dataset_counts": dict(job.extra.get("dataset_counts", {})),
+                        }
+                        per_job_path.parent.mkdir(parents=True, exist_ok=True)
+                        per_job_path.write_text(dump_json_safe(j_rec), encoding="utf-8")
+                    receipts_by_id[wid] = j_rec
+                else:
+                    if wid not in failed_job_ids:
+                        failed_job_ids.append(wid)
+                done_file.write_text(
+                    dump_json_safe({"completed_jobs": sorted(completed_set)}),
+                    encoding="utf-8",
+                )
+
+            def _prune_blocked_and_deferred(active_ids: set[str] = frozenset()) -> None:  # type: ignore[assignment]
+                nonlocal pending_admitted
                 while True:
-                    newly_blocked = False
+                    newly_removed = False
                     still_pending: list[SessionJob] = []
-                    pending_id_set = {pj.job_id for pj in pending_admitted}
+                    pending_id_set = {pj.job_id for pj in pending_admitted} | set(active_ids)
                     for pj in pending_admitted:
                         deps = _job_deps(pj)
                         req_paths = _job_req_paths(pj)
                         missing_deps = [d for d in deps if d not in completed_set]
+                        deferred_deps = [d for d in missing_deps if d in deferred_ids_set]
+                        if deferred_deps:
+                            deferred_waiting_parent_ids.add(pj.job_id)
+                            newly_removed = True
+                            continue
                         missing_paths = [rp for rp in req_paths if not win_long_path(rp).exists()]
                         unresolvable = [d for d in missing_deps if d not in pending_id_set]
                         block_reason: str | None = None
@@ -2855,149 +3834,205 @@ class CampaignOrchestrator:
                                 }
                             )
                             blocked_ids.add(pj.job_id)
-                            newly_blocked = True
+                            newly_removed = True
                         else:
                             still_pending.append(pj)
                     pending_admitted = still_pending
-                    if not newly_blocked:
+                    if not newly_removed:
                         break
 
-                if not pending_admitted:
-                    break
-
-                # 2. Separate ready ungated vs stage-gated jobs.
-                ungated_ready: list[SessionJob] = []
-                gated_ready: list[SessionJob] = []
-                for pj in pending_admitted:
-                    deps = _job_deps(pj)
-                    if not all(d in completed_set for d in deps):
-                        continue
-                    s_key = str(pj.extra.get("stage") or pj.session)
-                    if stage_gates is not None and s_key in stage_gates and s_key not in unlocked_stages:
-                        gated_ready.append(pj)
-                    else:
-                        ungated_ready.append(pj)
-
-                selected_jobs: list[SessionJob] = []
-                if ungated_ready:
-                    selected_jobs = ungated_ready[:n_devs]
-                elif gated_ready and stage_gates is not None:
-                    target_stage = str(gated_ready[0].extra.get("stage") or gated_ready[0].session)
-                    live_ctx = {
-                        "campaign_id": self.campaign_id,
-                        "source_commit": self.source_commit,
-                        "work_dir": str(self.work_dir),
-                        "completed_jobs": sorted(completed_set),
-                        "receipts_by_id": dict(receipts_by_id),
-                        "failed_job_ids": list(failed_job_ids),
-                        "blocked_jobs": list(blocked_jobs),
-                        "stage": target_stage,
-                    }
-                    g_ok, g_reason = stage_gates[target_stage](live_ctx)
-                    if bool(g_ok):
-                        unlocked_stages.add(target_stage)
-                        stage_gate_results[target_stage] = {"status": "UNLOCKED", "reason": str(g_reason)}
-                        stage_jobs = [pj for pj in gated_ready if str(pj.extra.get("stage") or pj.session) == target_stage]
-                        selected_jobs = stage_jobs[:n_devs]
-                    else:
-                        stage_gate_results[target_stage] = {"status": "GATED_LOCKED", "reason": str(g_reason)}
-                        next_pending: list[SessionJob] = []
-                        for pj in pending_admitted:
-                            if str(pj.extra.get("stage") or pj.session) == target_stage:
-                                gated_locked_job_ids.append(pj.job_id)
-                                locked_ids.add(pj.job_id)
-                            else:
-                                next_pending.append(pj)
-                        pending_admitted = next_pending
-                        continue
-                else:
-                    for pj in pending_admitted:
-                        blocked_jobs.append(
-                            {
-                                "job_id": pj.job_id,
-                                "architecture": pj.architecture,
-                                "status": "BLOCKED_MISSING_PARENT",
-                                "reason": "UNSATISFIED_DEPENDENCY_AFTER_UPSTREAM_COMPLETION",
-                            }
-                        )
-                        blocked_ids.add(pj.job_id)
-                    pending_admitted = []
-                    break
-
-                # 3. Live inter-wave wall-clock reserve preemption check before dispatching the next wave.
-                if live_wall_clock_preemption:
-                    elapsed_min = max(0.0, (float(clock()) - t_start) / 60.0)
-                    rem_min = eff_max_minutes - elapsed_min
-                    if rem_min <= self.reserve_minutes:
-                        wall_clock_preempted = True
-                        preemption_reason = (
-                            f"WALL_CLOCK_RESERVE_REACHED:rem={rem_min:.2f}m<=reserve={self.reserve_minutes:.2f}m"
-                        )
-                        break
-
-                selected_ids = {sj.job_id for sj in selected_jobs}
-                worker_specs = []
-                for lane, job in enumerate(selected_jobs):
-                    dev = str(device_list[lane])
-                    wroot = self.work_dir / "jobs" / job.job_id
-                    worker_specs.append(
-                        WorkerJobSpec(
-                            worker_id=job.job_id,
-                            work_root=wroot,
-                            command=tuple(cmd_builder(job, wroot)),
-                            device=dev,
-                        )
-                    )
-                sched = IndependentWorkerScheduler(
-                    coordinator_root=self.work_dir / f"wave_{wave_idx:03d}",
-                    max_parallel=len(worker_specs),
+            if sched_mode == "dynamic":
+                dyn_sched = DynamicLaneScheduler(
+                    coordinator_root=self.work_dir / "dynamic_waves",
+                    max_parallel=n_devs,
                     in_process_runner=self.in_process_runner,
                 )
-                rec = sched.run(worker_specs)
-                waves.append(rec)
-                wave_idx += 1
 
-                raw_workers = rec.get("workers", [])
-                w_iter = raw_workers.values() if isinstance(raw_workers, Mapping) else raw_workers
-                for w in w_iter:
-                    wid = str(w["worker_id"])
-                    dispatched_job_ids.append(wid)
-                    dispatched_devices_set.add(str(w.get("device", "")))
-                    worker_by_id[wid] = dict(w)
-                    if w.get("status") == "SUCCEEDED":
-                        completed_set.add(wid)
-                        if wid not in succeeded_this_session:
-                            succeeded_this_session.append(wid)
-                        job = job_by_id[wid]
-                        reg_row = reg_by_id[wid]
-                        per_job_path = self.work_dir / "jobs" / wid / "JOB_RECEIPT.json"
-                        if per_job_path.is_file():
-                            j_rec = dict(json.loads(per_job_path.read_text(encoding="utf-8")))
-                        else:
-                            j_rec = {
-                                "job_id": wid,
-                                "source_commit": reg_row["source_commit"],
-                                "spec_sha256": reg_row["spec_sha256"],
-                                "architecture": job.architecture,
-                                "init_seed": int(job.init_seed),
-                                "order_seed": int(job.order_seed),
-                                "device": str(w.get("device", job.device)),
-                                "completed_updates": int(job.updates),
-                                "eval_rows": max(1, int(job.extra.get("eval_rows", 1))),
-                                "dataset_counts": dict(job.extra.get("dataset_counts", {})),
+                def _next_dynamic_job(dev: str, active_ids: set[str]) -> WorkerJobSpec | None:
+                    nonlocal pending_admitted, wall_clock_preempted, preemption_reason
+                    if live_wall_clock_preemption:
+                        elapsed_min = max(0.0, (float(clock()) - t_start) / 60.0)
+                        rem_min = eff_max_minutes - elapsed_min
+                        if rem_min <= self.reserve_minutes:
+                            wall_clock_preempted = True
+                            preemption_reason = (
+                                f"WALL_CLOCK_RESERVE_REACHED:rem={rem_min:.2f}m<=reserve={self.reserve_minutes:.2f}m"
+                            )
+                            return None
+                    while pending_admitted:
+                        _prune_blocked_and_deferred(active_ids)
+                        if not pending_admitted:
+                            return None
+                        ready_job: SessionJob | None = None
+                        gated_ready: list[SessionJob] = []
+                        for pj in pending_admitted:
+                            deps = _job_deps(pj)
+                            if not all(d in completed_set for d in deps):
+                                continue
+                            s_key = str(pj.extra.get("stage") or pj.session)
+                            if stage_gates is not None and s_key in stage_gates and s_key not in unlocked_stages:
+                                gated_ready.append(pj)
+                            else:
+                                ready_job = pj
+                                break
+                        if ready_job is not None:
+                            pending_admitted = [pj for pj in pending_admitted if pj.job_id != ready_job.job_id]
+                            eff_job = _apply_job_resolver(ready_job)
+                            lane_job = eff_job if eff_job.device == dev else replace(eff_job, device=dev)
+                            wroot = self.work_dir / "jobs" / lane_job.job_id
+                            return WorkerJobSpec(
+                                worker_id=lane_job.job_id,
+                                work_root=wroot,
+                                command=tuple(cmd_builder(lane_job, wroot)),
+                                device=dev,
+                            )
+                        if gated_ready and stage_gates is not None and not active_ids:
+                            target_stage = str(gated_ready[0].extra.get("stage") or gated_ready[0].session)
+                            live_ctx = {
+                                "campaign_id": self.campaign_id,
+                                "source_commit": self.source_commit,
+                                "work_dir": str(self.work_dir),
+                                "completed_jobs": sorted(completed_set),
+                                "receipts_by_id": dict(receipts_by_id),
+                                "failed_job_ids": list(failed_job_ids),
+                                "blocked_jobs": list(blocked_jobs),
+                                "stage": target_stage,
                             }
-                            per_job_path.parent.mkdir(parents=True, exist_ok=True)
-                            per_job_path.write_text(dump_json_safe(j_rec), encoding="utf-8")
-                        receipts_by_id[wid] = j_rec
-                    else:
-                        if wid not in failed_job_ids:
-                            failed_job_ids.append(wid)
+                            g_ok, g_reason = stage_gates[target_stage](live_ctx)
+                            if bool(g_ok):
+                                unlocked_stages.add(target_stage)
+                                stage_gate_results[target_stage] = {"status": "UNLOCKED", "reason": str(g_reason)}
+                                continue
+                            stage_gate_results[target_stage] = {"status": "GATED_LOCKED", "reason": str(g_reason)}
+                            next_pending: list[SessionJob] = []
+                            for pj in pending_admitted:
+                                if str(pj.extra.get("stage") or pj.session) == target_stage:
+                                    gated_locked_job_ids.append(pj.job_id)
+                                    locked_ids.add(pj.job_id)
+                                else:
+                                    next_pending.append(pj)
+                            pending_admitted = next_pending
+                            continue
+                        return None
+                    return None
 
-                done_file.write_text(
-                    dump_json_safe({"completed_jobs": sorted(completed_set)}),
-                    encoding="utf-8",
-                )
-                pending_admitted = [pj for pj in pending_admitted if pj.job_id not in selected_ids]
+                with timing_ledger.record_phase("training"):
+                    dyn_rec = dyn_sched.run_dynamic(
+                        devices=device_list,
+                        next_job_fn=_next_dynamic_job,
+                        on_complete_fn=_record_worker_outcome,
+                    )
+                timing_ledger.add("idle", float(dyn_rec.get("total_idle_seconds", 0.0)))
+                waves.append(dyn_rec)
+            else:
+                while pending_admitted:
+                    # 1. Fixed-point check: isolate deferred waiting parents vs missing/failed/blocked parents.
+                    _prune_blocked_and_deferred()
+
+                    if not pending_admitted:
+                        break
+
+                    # 2. Separate ready ungated vs stage-gated jobs.
+                    ungated_ready: list[SessionJob] = []
+                    gated_ready: list[SessionJob] = []
+                    for pj in pending_admitted:
+                        deps = _job_deps(pj)
+                        if not all(d in completed_set for d in deps):
+                            continue
+                        s_key = str(pj.extra.get("stage") or pj.session)
+                        if stage_gates is not None and s_key in stage_gates and s_key not in unlocked_stages:
+                            gated_ready.append(pj)
+                        else:
+                            ungated_ready.append(pj)
+
+                    selected_jobs: list[SessionJob] = []
+                    if ungated_ready:
+                        selected_jobs = ungated_ready[:n_devs]
+                    elif gated_ready and stage_gates is not None:
+                        target_stage = str(gated_ready[0].extra.get("stage") or gated_ready[0].session)
+                        live_ctx = {
+                            "campaign_id": self.campaign_id,
+                            "source_commit": self.source_commit,
+                            "work_dir": str(self.work_dir),
+                            "completed_jobs": sorted(completed_set),
+                            "receipts_by_id": dict(receipts_by_id),
+                            "failed_job_ids": list(failed_job_ids),
+                            "blocked_jobs": list(blocked_jobs),
+                            "stage": target_stage,
+                        }
+                        g_ok, g_reason = stage_gates[target_stage](live_ctx)
+                        if bool(g_ok):
+                            unlocked_stages.add(target_stage)
+                            stage_gate_results[target_stage] = {"status": "UNLOCKED", "reason": str(g_reason)}
+                            stage_jobs = [pj for pj in gated_ready if str(pj.extra.get("stage") or pj.session) == target_stage]
+                            selected_jobs = stage_jobs[:n_devs]
+                        else:
+                            stage_gate_results[target_stage] = {"status": "GATED_LOCKED", "reason": str(g_reason)}
+                            next_pending = []
+                            for pj in pending_admitted:
+                                if str(pj.extra.get("stage") or pj.session) == target_stage:
+                                    gated_locked_job_ids.append(pj.job_id)
+                                    locked_ids.add(pj.job_id)
+                                else:
+                                    next_pending.append(pj)
+                            pending_admitted = next_pending
+                            continue
+                    else:
+                        for pj in pending_admitted:
+                            blocked_jobs.append(
+                                {
+                                    "job_id": pj.job_id,
+                                    "architecture": pj.architecture,
+                                    "status": "BLOCKED_MISSING_PARENT",
+                                    "reason": "UNSATISFIED_DEPENDENCY_AFTER_UPSTREAM_COMPLETION",
+                                }
+                            )
+                            blocked_ids.add(pj.job_id)
+                        pending_admitted = []
+                        break
+
+                    # 3. Live inter-wave wall-clock reserve preemption check before dispatching the next wave.
+                    if live_wall_clock_preemption:
+                        elapsed_min = max(0.0, (float(clock()) - t_start) / 60.0)
+                        rem_min = eff_max_minutes - elapsed_min
+                        if rem_min <= self.reserve_minutes:
+                            wall_clock_preempted = True
+                            preemption_reason = (
+                                f"WALL_CLOCK_RESERVE_REACHED:rem={rem_min:.2f}m<=reserve={self.reserve_minutes:.2f}m"
+                            )
+                            break
+
+                    selected_ids = {sj.job_id for sj in selected_jobs}
+                    worker_specs = []
+                    for lane, job in enumerate(selected_jobs):
+                        dev = str(device_list[lane])
+                        eff_job = _apply_job_resolver(job)
+                        lane_job = eff_job if eff_job.device == dev else replace(eff_job, device=dev)
+                        wroot = self.work_dir / "jobs" / lane_job.job_id
+                        worker_specs.append(
+                            WorkerJobSpec(
+                                worker_id=lane_job.job_id,
+                                work_root=wroot,
+                                command=tuple(cmd_builder(lane_job, wroot)),
+                                device=dev,
+                            )
+                        )
+                    sched = IndependentWorkerScheduler(
+                        coordinator_root=self.work_dir / f"wave_{wave_idx:03d}",
+                        max_parallel=len(worker_specs),
+                        in_process_runner=self.in_process_runner,
+                    )
+                    with timing_ledger.record_phase("training"):
+                        rec = sched.run(worker_specs)
+                    waves.append(rec)
+                    wave_idx += 1
+
+                    raw_workers = rec.get("workers", [])
+                    w_iter = raw_workers.values() if isinstance(raw_workers, Mapping) else raw_workers
+                    for w in w_iter:
+                        _record_worker_outcome(w)
+
+                    pending_admitted = [pj for pj in pending_admitted if pj.job_id not in selected_ids]
         except BaseException as exc:
             interrupt_label = "INTERRUPTED" if isinstance(exc, KeyboardInterrupt) else "FAILED"
             p_comp, p_pend = _write_queue_and_receipts()
@@ -3015,59 +4050,107 @@ class CampaignOrchestrator:
 
         pruned_summary: dict[str, Any] | None = None
         if prune_completed_checkpoints:
-            total_removed = 0
-            total_freed = 0
-            pruned_jobs = 0
-            preserved_optimizer_jobs: list[str] = []
-            compacted_leaf_jobs: list[str] = []
-            for jid in completed_jobs:
-                jdir = self.work_dir / "jobs" / jid
-                if jdir.is_dir():
-                    job_obj = job_by_id.get(jid)
-                    child_ids = children_by_parent.get(jid, [])
-                    rec_u = receipts_by_id.get(jid, {}).get("completed_updates")
-                    completed_u = int(rec_u) if rec_u is not None else None
-                    raw_full_u = job_obj.extra.get("full_job_updates", job_obj.updates) if job_obj is not None else None
-                    target_full_u = int(raw_full_u) if raw_full_u is not None else None
-                    must_preserve = (
-                        bool(job_obj.extra.get("preserve_final_optimizer", False)) if job_obj is not None else False
-                    ) or bool(child_ids) or (
-                        completed_u is not None and target_full_u is not None and completed_u < target_full_u
-                    )
-                    pr = prune_completed_job_artifacts(
-                        jdir,
-                        keep_latest=True,
-                        keep_milestones=True,
-                        strip_final_optimizer=bool(strip_leaf_optimizers),
-                        preserve_final_optimizer=must_preserve,
-                        child_job_ids=child_ids,
-                        completed_updates=completed_u,
-                        full_job_updates=target_full_u,
-                    )
-                    total_removed += int(pr["removed_files"])
-                    total_freed += int(pr["freed_bytes"])
-                    pruned_jobs += 1
-                    if pr.get("optimizer_preserved"):
-                        preserved_optimizer_jobs.append(jid)
-                    if pr.get("optimizer_stripped"):
-                        compacted_leaf_jobs.append(jid)
-            pruned_summary = {
-                "pruned_jobs": pruned_jobs,
-                "removed_files": total_removed,
-                "freed_bytes": total_freed,
-                "preserved_optimizer_jobs": preserved_optimizer_jobs,
-                "compacted_leaf_jobs": compacted_leaf_jobs,
-            }
+            with timing_ledger.record_phase("checkpoint"):
+                total_removed = 0
+                total_freed = 0
+                pruned_jobs = 0
+                preserved_optimizer_jobs: list[str] = []
+                compacted_leaf_jobs: list[str] = []
+                for jid in completed_jobs:
+                    jdir = self.work_dir / "jobs" / jid
+                    if jdir.is_dir():
+                        job_obj = job_by_id.get(jid)
+                        child_ids = children_by_parent.get(jid, [])
+                        rec_u = receipts_by_id.get(jid, {}).get("completed_updates")
+                        completed_u = int(rec_u) if rec_u is not None else None
+                        raw_full_u = job_obj.extra.get("full_job_updates", job_obj.updates) if job_obj is not None else None
+                        target_full_u = int(raw_full_u) if raw_full_u is not None else None
+                        must_preserve = (
+                            bool(job_obj.extra.get("preserve_final_optimizer", False)) if job_obj is not None else False
+                        ) or bool(child_ids) or bool(preserve_cross_campaign_resume) or (
+                            completed_u is not None and target_full_u is not None and completed_u < target_full_u
+                        )
+                        pr = prune_completed_job_artifacts(
+                            jdir,
+                            keep_latest=True,
+                            keep_milestones=True,
+                            strip_final_optimizer=bool(strip_leaf_optimizers),
+                            preserve_final_optimizer=must_preserve,
+                            preserve_cross_campaign_resume=bool(preserve_cross_campaign_resume),
+                            child_job_ids=child_ids,
+                            completed_updates=completed_u,
+                            full_job_updates=target_full_u,
+                        )
+                        total_removed += int(pr["removed_files"])
+                        total_freed += int(pr["freed_bytes"])
+                        pruned_jobs += 1
+                        if pr.get("optimizer_preserved"):
+                            preserved_optimizer_jobs.append(jid)
+                        if pr.get("optimizer_stripped"):
+                            compacted_leaf_jobs.append(jid)
+                pruned_summary = {
+                    "pruned_jobs": pruned_jobs,
+                    "removed_files": total_removed,
+                    "freed_bytes": total_freed,
+                    "preserved_optimizer_jobs": preserved_optimizer_jobs,
+                    "compacted_leaf_jobs": compacted_leaf_jobs,
+                }
 
         confirm_lock_report: dict[str, Any] | None = None
+        if confirmation_fn is not None:
+            can_confirm = (
+                confirm_lock_obj is None
+                or not confirm_lock_obj.inspect(completed_jobs).get("pending_confirm_jobs")
+            )
+            if can_confirm:
+                with timing_ledger.record_phase("evaluation"):
+                    raw_conf = confirmation_fn(completed_jobs, {k: dict(v) for k, v in receipts_by_id.items()})
+                confirmation_receipt_doc = (
+                    raw_conf.to_dict()
+                    if hasattr(raw_conf, "to_dict")
+                    else dict(sanitize_for_json(raw_conf))
+                )
+                write_json_safe(self.work_dir / "CONFIRMATION_REPORT.json", confirmation_receipt_doc)
+
         if confirm_lock_obj is not None:
-            confirm_lock_report = confirm_lock_obj.unlock_if_ready(completed_jobs)
+            if require_confirmation_evidence or confirmation_receipt_doc is not None:
+                c_doc_map = confirmation_receipt_doc or {}
+                confirm_lock_report = confirm_lock_obj.unlock_if_ready(
+                    completed_jobs,
+                    require_confirmation_evidence=bool(require_confirmation_evidence),
+                    confirmation_evidence_sha256=c_doc_map.get("evidence_sha256"),
+                    evaluated_checkpoints=c_doc_map.get("evaluated_checkpoints"),
+                    cold_rescore_verified=bool(c_doc_map.get("cold_rescore_verified", False)),
+                )
+            else:
+                confirm_lock_report = confirm_lock_obj.unlock_if_ready(completed_jobs)
+
+        obligation_report: dict[str, Any] | None = None
+        if obligation_ledger is not None:
+            confirmed_ids = sorted((confirmation_receipt_doc or {}).get("evaluated_checkpoints", {}).keys())
+            conf_ok = bool(
+                (confirmation_receipt_doc or {}).get("cold_rescore_verified") is True
+                and (confirmation_receipt_doc or {}).get("status") == "CONFIRMED"
+            )
+            obligation_report = obligation_ledger.evaluate_completion(
+                completed_job_ids=completed_jobs,
+                total_registered_jobs=len(job_list),
+                confirmed_job_ids=confirmed_ids,
+                confirmation_executed=conf_ok,
+                verified_evidence={"confirmation_report": confirmation_receipt_doc} if conf_ok else {},
+            )
+            write_json_safe(self.work_dir / "SCIENTIFIC_OBLIGATIONS.json", obligation_report)
+
+        timing_summary = timing_ledger.summary()
+        timing_ledger.write(self.work_dir / "TIMING_BREAKDOWN.json", total_wall_seconds=timing_summary["total_wall_seconds"])
 
         campaign_status, status_doc = _write_status_artifacts(
             completed_jobs,
             all_pending,
             confirm_lock_report=confirm_lock_report,
             pruned_summary=pruned_summary,
+            obligation_report=obligation_report,
+            timing_summary=timing_summary,
         )
 
         if export_prefix is not None:
@@ -3084,7 +4167,14 @@ class CampaignOrchestrator:
                 "STAGE_GATES.json",
                 "U0000_SMOKE_RECEIPT.json",
                 "STAGE5_PREFLIGHT_RECEIPT.json",
+                "SPLIT_DISJOINTNESS_RECEIPT.json",
+                "PRODUCTION_PREFLIGHT_RECEIPT.json",
+                "GAUNTLET_QUALIFICATION.json",
+                "RESOLVED_JOBS.json",
                 "CONFIRM_LOCK.json",
+                "CONFIRMATION_REPORT.json",
+                "SCIENTIFIC_OBLIGATIONS.json",
+                "TIMING_BREAKDOWN.json",
                 "REGISTERED_PLAN_STATUS.json",
             )
             core_files = {name: self.work_dir / name for name in core_names if (self.work_dir / name).is_file()}
@@ -3113,20 +4203,24 @@ class CampaignOrchestrator:
                 **all_job_files,
                 **{str(k): Path(v) for k, v in (extra_full_files or {}).items()},
             }
-            export_receipt = export_session_archives(
-                self.work_dir,
-                out_dir,
-                prefix=str(export_prefix),
-                summary_files=summary_files,
-                evidence_files=evidence_files,
-                analysis_files=analysis_files,
-                full_files=full_files,
-                status=campaign_status,
-                source_commit=self.source_commit,
-                summary_max_bytes=summary_max_bytes,
-                include_v6_manifest=True,
-                write_full_zip=write_full_zip,
-            )
+            with timing_ledger.record_phase("archive"):
+                export_receipt = export_session_archives(
+                    self.work_dir,
+                    out_dir,
+                    prefix=str(export_prefix),
+                    summary_files=summary_files,
+                    evidence_files=evidence_files,
+                    analysis_files=analysis_files,
+                    full_files=full_files,
+                    status=campaign_status,
+                    source_commit=self.source_commit,
+                    summary_max_bytes=summary_max_bytes,
+                    include_v6_manifest=True,
+                    write_full_zip=write_full_zip,
+                )
+            timing_summary = timing_ledger.summary()
+            timing_ledger.write(self.work_dir / "TIMING_BREAKDOWN.json", total_wall_seconds=timing_summary["total_wall_seconds"])
+            status_doc["timing_breakdown"] = timing_summary
             expected_export_commit = export_receipt["final_status"]["source_commit"]
             archive_verifications = {
                 kind: verify_session_archive(
@@ -3139,11 +4233,30 @@ class CampaignOrchestrator:
                 for kind, arch_p in sorted(export_receipt["archives"].items())
             }
             rescore_receipt = None
-            if run_rescore and "METRICS.json" in analysis_files and "analysis" in export_receipt["archives"]:
-                rescore_receipt = rescore_compact_analysis_archive(
-                    export_receipt["archives"]["analysis"],
-                    out_dir / "rescored_report",
-                )
+            if "analysis" in export_receipt["archives"]:
+                if rescore_fn is not None:
+                    rescore_receipt = dict(
+                        rescore_fn(
+                            Path(export_receipt["archives"]["analysis"]),
+                            out_dir / "rescored_report",
+                        )
+                    )
+                    rescore_receipt.setdefault("verified", True)
+                    win_long_path(self.work_dir / "RESCORE_RECEIPT.json").write_text(
+                        dump_json_safe(rescore_receipt),
+                        encoding="utf-8",
+                    )
+                    if rescore_receipt.get("verified") is False:
+                        status_doc["export_receipt"] = export_receipt
+                        status_doc["archive_verifications"] = archive_verifications
+                        status_doc["rescore_receipt"] = rescore_receipt
+                        reg_status_path.write_text(dump_json_safe(status_doc), encoding="utf-8")
+                        raise RuntimeError(f"RESCORE_ARCHIVE_FAILED:{rescore_receipt}")
+                elif run_rescore and "METRICS.json" in analysis_files:
+                    rescore_receipt = rescore_compact_analysis_archive(
+                        export_receipt["archives"]["analysis"],
+                        out_dir / "rescored_report",
+                    )
             status_doc["export_receipt"] = export_receipt
             status_doc["archive_verifications"] = archive_verifications
             status_doc["rescore_receipt"] = rescore_receipt
@@ -3239,6 +4352,8 @@ def verify_full_mode_dispatch(
     full_session_minutes: float = 300.0,
     work_root: Path | str | None = None,
     require_multi_session_resume: bool = True,
+    split_disjointness_fn: Callable[[], Mapping[str, Any] | bool] | None = None,
+    production_preflight_fn: Callable[[], Mapping[str, Any] | bool] | None = None,
     raise_on_failure: bool = True,
 ) -> dict[str, Any]:
     """Verify FULL-mode multi-GPU job dispatch, uncompressed dataset denominators, and tight-session overflow/resume."""
@@ -3249,7 +4364,43 @@ def verify_full_mode_dispatch(
     min_counts = {str(k): int(v) for k, v in dict(min_dataset_counts or {}).items()}
     defects: list[str] = []
 
-    def _run_suite(root_path: Path) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    def _run_suite(
+        root_path: Path,
+    ) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any] | None, dict[str, Any] | None]:
+        sd_summary: dict[str, Any] | None = None
+        if split_disjointness_fn is not None:
+            try:
+                raw_sd = split_disjointness_fn()
+                if isinstance(raw_sd, Mapping):
+                    sd_passed = bool(raw_sd.get("passed", True))
+                    sd_summary = dict(raw_sd)
+                    sd_summary.setdefault("passed", sd_passed)
+                else:
+                    sd_passed = bool(raw_sd)
+                    sd_summary = {"passed": sd_passed}
+            except Exception as exc:
+                sd_passed = False
+                sd_summary = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+            if not sd_passed:
+                defects.append(f"PRODUCTION_SPLIT_DISJOINTNESS_FAILED:{sd_summary}")
+
+        pf_summary: dict[str, Any] | None = None
+        if production_preflight_fn is not None:
+            try:
+                raw_pf = production_preflight_fn()
+                if isinstance(raw_pf, Mapping):
+                    pf_passed = bool(raw_pf.get("passed", True))
+                    pf_summary = dict(raw_pf)
+                    pf_summary.setdefault("passed", pf_passed)
+                else:
+                    pf_passed = bool(raw_pf)
+                    pf_summary = {"passed": pf_passed}
+            except Exception as exc:
+                pf_passed = False
+                pf_summary = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+            if not pf_passed:
+                defects.append(f"PRODUCTION_PREFLIGHT_FAILED:{pf_summary}")
+
         full_dir = root_path / "full_pass"
         full_dir.mkdir(parents=True, exist_ok=True)
         res_full = dispatch_fn(full_dir, session_minutes=float(full_session_minutes), resume_input=None)
@@ -3340,15 +4491,15 @@ def verify_full_mode_dispatch(
                 "resume_source": str(resume_src),
             }
 
-        return full_summary, resume_summary
+        return full_summary, resume_summary, sd_summary, pf_summary
 
     if work_root is not None:
         rp = Path(work_root)
         rp.mkdir(parents=True, exist_ok=True)
-        full_summary, resume_summary = _run_suite(rp)
+        full_summary, resume_summary, sd_summary, pf_summary = _run_suite(rp)
     else:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-            full_summary, resume_summary = _run_suite(Path(tmp))
+            full_summary, resume_summary, sd_summary, pf_summary = _run_suite(Path(tmp))
 
     passed = len(defects) == 0
     if not passed and raise_on_failure:
@@ -3359,6 +4510,8 @@ def verify_full_mode_dispatch(
         "defects": defects,
         "full_pass": full_summary,
         "multi_session_resume": resume_summary,
+        "split_disjointness": sd_summary,
+        "production_preflight": pf_summary,
     }
 
 
@@ -3538,6 +4691,7 @@ __all__ = [
     "batched_rollout",
     "build_analyst_first_page_report",
     "build_pinned_kaggle_notebook",
+    "build_runtime_optimizer_receipt",
     "build_verification_matrix",
     "build_x1_spec",
     "canonical_structural_hash",
@@ -3548,6 +4702,7 @@ __all__ = [
     "export_session_archives",
     "frame_byte_prompt_sample",
     "infer_public_byte_bound",
+    "migrate_optimizer_state",
     "mirror_to_working_dir",
     "normalize_typed_value",
     "parse_typed_output_envelope",
@@ -3563,6 +4718,7 @@ __all__ = [
     "verify_campaign_ledger",
     "verify_full_mode_dispatch",
     "verify_pinned_notebook_bytes",
+    "verify_production_split_disjointness",
     "verify_session_archive",
     "verify_shared_backbone_and_head_overhead",
     "verify_split_disjointness",

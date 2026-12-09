@@ -341,19 +341,25 @@ def rescore_compact_analysis_archive(
 
 
 def render_campaign_dashboard(status_payload: Mapping[str, Any]) -> str:
-    """Render a scannable Level-7 Markdown campaign status dashboard from `inspect_campaign_status`."""
+    """Render a scannable Level-8 Markdown campaign status dashboard from `inspect_campaign_status`."""
 
     counts = status_payload.get("counts", {})
     lock_info = status_payload.get("confirm_lock") or {}
     smoke_info = status_payload.get("u0000_smoke") or {}
     stage_gates = status_payload.get("stage_gates") or {}
     archives = status_payload.get("archives") or {}
+    ob_rep = status_payload.get("obligation_report")
 
     lines = [
-        f"# Palantiri Level-7 Campaign Dashboard (`{status_payload.get('campaign_id', 'unknown')}`)",
+        f"# Palantiri Level-8 Campaign Dashboard (`{status_payload.get('campaign_id', 'unknown')}`)",
         "",
         f"- **Work root:** `{status_payload.get('work_root', '')}`",
-        f"- **Campaign status:** `{status_payload.get('status', 'UNKNOWN')}`",
+        f"- **Campaign status:** `{status_payload.get('status', 'UNKNOWN')}`"
+        + (
+            f" | **Training complete:** `{status_payload.get('training_complete')}` | **Scientifically complete:** `{status_payload.get('scientifically_complete')}` | **Confirmation executed:** `{status_payload.get('confirmation_executed')}`"
+            if status_payload.get("training_complete") is not None
+            else ""
+        ),
         (
             f"- **Jobs:** total=`{counts.get('total', 0)}`, "
             f"completed=`{counts.get('completed', 0)}`, "

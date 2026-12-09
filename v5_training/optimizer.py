@@ -39,10 +39,14 @@ def _named_parameters(model: Any) -> list[tuple[str, Any]]:
     return list(model.named_parameters())
 
 
-def validate_parameter_ownership(model: Any, optimizer: Any) -> None:
-    """Require that optimizer groups own every model parameter exactly once."""
+def validate_parameter_ownership(model: Any, optimizer: Any, *, allow_frozen: bool = False) -> None:
+    """Own every eligible parameter exactly once, excluding frozen ones only by opt-in."""
 
-    model_parameters = [parameter for _, parameter in _named_parameters(model)]
+    model_parameters = [
+        parameter
+        for _, parameter in _named_parameters(model)
+        if not allow_frozen or parameter.requires_grad
+    ]
     optimizer_parameters = [
         parameter
         for group in optimizer.param_groups
@@ -60,10 +64,10 @@ def validate_parameter_ownership(model: Any, optimizer: Any) -> None:
         raise ValueError(f"optimizer parameter ownership mismatch; missing={missing}, extra={extra}")
 
 
-def optimizer_group_receipt(model: Any, optimizer: Any) -> dict[str, object]:
+def optimizer_group_receipt(model: Any, optimizer: Any, *, allow_frozen: bool = False) -> dict[str, object]:
     """Return a canonical, name-ordered receipt of optimizer group ownership."""
 
-    validate_parameter_ownership(model, optimizer)
+    validate_parameter_ownership(model, optimizer, allow_frozen=allow_frozen)
     names_by_id = {id(parameter): name for name, parameter in _named_parameters(model)}
     groups: list[dict[str, object]] = []
     for index, group in enumerate(optimizer.param_groups):
@@ -93,6 +97,11 @@ def optimizer_group_receipt(model: Any, optimizer: Any) -> dict[str, object]:
         "parameter_count": sum(int(group["parameter_count"]) for group in groups),
         "parameter_numel": sum(int(group["parameter_numel"]) for group in groups),
     }
+    if allow_frozen:
+        receipt["frozen_parameter_names"] = sorted(
+            name for name, parameter in _named_parameters(model) if not parameter.requires_grad
+        )
+        receipt["ownership_policy"] = "trainable_only"
     receipt["sha256"] = hashlib.sha256(_canonical_json(receipt)).hexdigest()
     return receipt
 
@@ -117,6 +126,7 @@ def build_adamw_optimizer(
     *,
     lr: float = PEAK_LEARNING_RATE,
     torch_module: Any | None = None,
+    allow_frozen: bool = False,
 ) -> Any:
     """Build the specification-mandated AdamW optimizer for ``model``.
 
@@ -134,8 +144,12 @@ def build_adamw_optimizer(
     named = _named_parameters(model)
     if not named:
         raise ValueError("model has no parameters")
-    if any(not parameter.requires_grad for _, parameter in named):
+    if not allow_frozen and any(not parameter.requires_grad for _, parameter in named):
         raise ValueError("all model parameters must be trainable")
+    if allow_frozen:
+        named = [(name, parameter) for name, parameter in named if parameter.requires_grad]
+        if not named:
+            raise ValueError("model has no trainable parameters")
     decay = [
         (name, parameter)
         for name, parameter in named
@@ -158,7 +172,7 @@ def build_adamw_optimizer(
         eps=EPSILON,
         weight_decay=WEIGHT_DECAY,
     )
-    validate_parameter_ownership(model, optimizer)
+    validate_parameter_ownership(model, optimizer, allow_frozen=allow_frozen)
     return optimizer
 
 
