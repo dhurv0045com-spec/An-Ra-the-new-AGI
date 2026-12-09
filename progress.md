@@ -630,3 +630,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-09 | Antigravity | Sync Palantiri Level 8 & GAUNTLET v2.0.0 Bridge Upgrades
 - Synced `anra_v5/planthir/` Level 8 (`7b6fbc0f`), shared `v5_training/{checkpoint,checkpoint_lock,optimizer}.py` (`allow_frozen`, `migrate_optimizer_state`, `_win_long_path`), `anra_v5/elendril/representation.py` (`decode_bytes_safe`), 3-way manuals, and Level 6–8 tests from `palantiri` without modifying `gauntlet/` (removing obsolete `tests/test_planthir_replay_blocker_regression.py`).
 - Verified `36 passed` (`test_planthir_level8.py`, `test_planthir_level7.py`, `test_planthir_two_agent_manuals.py`, `test_gauntlet_v2_x8_and_l8_contracts.py`, `test_x8_hexcore_gauntlet.py`) and `10/10` `LEVEL8_SHIELD_PASS` on CPU (`cuda_available: false`).
+
+### 2026-12-09 | Antigravity | Implement & Ship AN-RA V8-X9A (`ELENDRIL_V8_X9A_KAGGLE_T4X2.ipynb`, `CODE_SHA=a248bc73`)
+- Built `experiments/x9/` (`54`-job X9A discovery registry, `19/19` HEXCORE `D01`–`D19` donors, invented `X9-ELMOL`, `13/13` `HX01`–`HX13`, `7/7` `REG_X8` guards, `X9SubjectAdapter` + `GauntletBridge` dynamic `G-CORR` routing, matched `effective_batch=16`, and verified binary `.pt` `ELENDRIL_V8_X9A_FULL.zip` custody).
+- Verified locally on CPU (`7/7` `tests/test_x9a_discovery.py`, Palantiri L8 `doctor`/`shield`/`scientific-shield`, `init->validate->run->verify-bundle->replay-bundle` `REPLAY_VERIFIED`, clean `git archive` `54`-job inventory, and pinned notebook byte parity); full 54-job Kaggle 2xT4 GPU training pending.
