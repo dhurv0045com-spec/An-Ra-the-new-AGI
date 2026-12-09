@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -12,9 +13,22 @@ import stat
 from typing import Any, Mapping, Sequence
 import zipfile
 
+import torch
+from v5_training.checkpoint import CheckpointStore
+
 from anra_v5.elendril.codec import canonical
 
-from .execution import _atomic_replace, dump_json_safe
+from .execution import _atomic_replace, dump_json_safe, write_json_safe
+
+CHECKPOINT_TYPES = (
+    "inference_only",
+    "exact_resume",
+    "parent_init",
+    "adaptation",
+    "architecture_migration",
+)
+CHECKPOINT_TYPE_MANIFEST_SCHEMA = "anra-planthir-typed-checkpoint-v1"
+CHECKPOINT_TYPE_MANIFEST_NAME = "CHECKPOINT_TYPE_MANIFEST.json"
 
 _SAFE_ARCHIVE_MEMBER_MAX_BYTES = 512 * 1024 * 1024
 _SAFE_ARCHIVE_MAX_FILES = 10_000
@@ -513,6 +527,7 @@ def prune_completed_job_artifacts(
     keep_milestones: bool = True,
     strip_final_optimizer: bool = False,
     preserve_final_optimizer: bool = True,
+    preserve_cross_campaign_resume: bool = False,
     child_job_ids: Sequence[str] = (),
     completed_updates: int | None = None,
     full_job_updates: int | None = None,
@@ -527,6 +542,8 @@ def prune_completed_job_artifacts(
     preservation_reasons: list[str] = []
     if preserve_final_optimizer:
         preservation_reasons.append("EXPLICIT_PRESERVE_FINAL_OPTIMIZER")
+    if preserve_cross_campaign_resume:
+        preservation_reasons.append("CROSS_CAMPAIGN_EXACT_RESUME_PRESERVED")
     child_list = sorted({str(c).strip() for c in child_job_ids if str(c).strip()})
     if child_list:
         preservation_reasons.append(f"HAS_DOWNSTREAM_CHILDREN:{','.join(child_list)}")
@@ -536,6 +553,7 @@ def prune_completed_job_artifacts(
     can_strip_opt = bool(strip_final_optimizer) and not preservation_reasons
     compaction_receipts: list[dict[str, Any]] = []
     optimizer_stripped = False
+    already_compacted = False
 
     if not lp_root.exists():
         return {
@@ -543,6 +561,7 @@ def prune_completed_job_artifacts(
             "removed_files": 0,
             "freed_bytes": 0,
             "optimizer_stripped": False,
+            "already_compacted": False,
             "optimizer_preserved": bool(preservation_reasons) or not strip_final_optimizer,
             "preservation_reasons": preservation_reasons,
             "compaction_receipts": compaction_receipts,
@@ -578,8 +597,11 @@ def prune_completed_job_artifacts(
                     continue
                 if can_strip_opt:
                     opt_file = win_long_path(child / "optimizer.bin")
+                    rec_path = child / "COMPACTION_RECEIPT.json"
+                    lp_rec = win_long_path(rec_path)
                     if opt_file.is_file():
                         opt_bytes = int(os.path.getsize(opt_file))
+                        opt_sha = _stream_file_sha256(opt_file)
                         opt_file.unlink(missing_ok=True)
                         freed_bytes += opt_bytes
                         removed_files += 1
@@ -588,26 +610,137 @@ def prune_completed_job_artifacts(
                             "schema": "anra-planthir-leaf-compaction-v1",
                             "object_sha": child.name,
                             "stripped_components": ["optimizer.bin"],
+                            "optimizer_sha256": opt_sha,
                             "inference_and_weights_only": True,
                             "freed_bytes": opt_bytes,
                         }
-                        rec_path = child / "COMPACTION_RECEIPT.json"
                         tmp_rec = child / f".tmp-COMPACTION_RECEIPT-{os.getpid()}.json"
                         win_long_path(tmp_rec).write_text(
                             json.dumps(rec, indent=2, sort_keys=True) + "\n", encoding="utf-8"
                         )
                         _atomic_replace(tmp_rec, rec_path)
+                        write_typed_checkpoint_manifest(
+                            lin_dir,
+                            checkpoint_type="inference_only",
+                            optimizer_included=False,
+                            scaler_included=False,
+                            rng_included=(win_long_path(child / "rng.bin")).is_file(),
+                            cursor_included=(win_long_path(child / "cursor.json")).is_file(),
+                            metadata={"compacted_from": "exact_resume", "object_sha": child.name},
+                        )
                         compaction_receipts.append(rec)
+                    elif lp_rec.is_file():
+                        already_compacted = True
+                        try:
+                            existing_rec = json.loads(lp_rec.read_text(encoding="utf-8"))
+                            if isinstance(existing_rec, dict):
+                                compaction_receipts.append(existing_rec)
+                        except Exception:
+                            pass
 
     return {
         "job_root": str(root),
         "removed_files": removed_files,
         "freed_bytes": freed_bytes,
         "optimizer_stripped": optimizer_stripped,
-        "optimizer_preserved": (not optimizer_stripped) and (bool(preservation_reasons) or not strip_final_optimizer),
+        "already_compacted": already_compacted,
+        "optimizer_preserved": (not optimizer_stripped) and (not already_compacted) and (bool(preservation_reasons) or not strip_final_optimizer),
         "preservation_reasons": preservation_reasons,
         "compaction_receipts": compaction_receipts,
     }
+
+
+def verify_and_load_weights(
+    checkpoint_path: Path | str,
+    *,
+    lineage_id: str | None = None,
+    checkpoint_sha256: str | None = None,
+    map_location: Any = "cpu",
+    weights_only: bool = True,
+    deserialize: bool = True,
+) -> dict[str, Any]:
+    """Strictly verify SHA-256 manifest/components of full or compacted weights-only checkpoints and load weights."""
+
+    target = Path(checkpoint_path)
+    lp_target = win_long_path(target)
+    if not lp_target.exists():
+        raise FileNotFoundError(f"checkpoint path not found: {target}")
+
+    resolved_lineage = lineage_id
+    resolved_sha = checkpoint_sha256
+    store_root: Path | None = None
+
+    manifest_direct = lp_target / "manifest.json"
+    if manifest_direct.is_file() and (lp_target.parent.name == "objects"):
+        # Direct `.../objects/<sha256>` directory
+        lin_dir = target.parent.parent
+        store_root = lin_dir.parent
+        manifest_doc = json.loads(manifest_direct.read_text(encoding="utf-8"))
+        manifest_lineage = str(manifest_doc.get("lineage_id", "")).strip()
+        if resolved_lineage is None:
+            resolved_lineage = manifest_lineage
+        elif resolved_lineage != manifest_lineage:
+            raise ValueError(f"lineage mismatch: expected {resolved_lineage!r}, manifest has {manifest_lineage!r}")
+        if resolved_sha is None:
+            resolved_sha = target.name
+    elif (lp_target / "objects").is_dir() or (lp_target / "LATEST").is_file():
+        # Lineage directory
+        store_root = target.parent
+        if resolved_lineage is None:
+            resolved_lineage = target.name
+    else:
+        # CheckpointStore root directory containing `<lineage_id>/LATEST`
+        candidates = [
+            c.name
+            for c in sorted(lp_target.iterdir(), key=lambda p: p.name)
+            if c.is_dir() and ((c / "LATEST").is_file() or (c / "objects").is_dir())
+        ]
+        if resolved_lineage is not None:
+            store_root = target
+        elif len(candidates) == 1:
+            resolved_lineage = candidates[0]
+            store_root = target
+        elif not candidates:
+            raise ValueError(f"no checkpoint lineage found under store root: {target}")
+        else:
+            raise ValueError(f"multiple checkpoint lineages under {target}: {candidates}; pass lineage_id=...")
+
+    assert resolved_lineage is not None and store_root is not None
+    store = CheckpointStore(store_root, lineage_id=resolved_lineage)
+    target_sha = store.latest_sha256() if resolved_sha is None else str(resolved_sha)
+    if target_sha is None:
+        raise ValueError(f"no committed checkpoint SHA found for lineage {resolved_lineage!r}")
+
+    state, payloads = store.restore(target_sha, allow_compacted_weights_only=True)
+    obj_dir = win_long_path(store.objects / target_sha)
+    comp_path = obj_dir / "COMPACTION_RECEIPT.json"
+    compacted = comp_path.is_file() and ("optimizer.bin" not in payloads)
+    comp_rec = json.loads(comp_path.read_text(encoding="utf-8")) if compacted else None
+
+    model_bytes = payloads["model.bin"]
+    model_sha256 = sha256(model_bytes).hexdigest()
+    state_dict = (
+        torch.load(io.BytesIO(model_bytes), map_location=map_location, weights_only=weights_only)
+        if deserialize
+        else None
+    )
+
+    out: dict[str, Any] = {
+        "schema": "anra-planthir-verified-weights-v1",
+        "verified": True,
+        "checkpoint_sha256": target_sha,
+        "lineage_id": resolved_lineage,
+        "compacted_weights_only": compacted,
+        "global_update": int(state.global_update),
+        "state": state.canonical(),
+        "model_sha256": model_sha256,
+        "model_byte_size": len(model_bytes),
+        "state_dict": state_dict,
+        "compaction_receipt": comp_rec,
+    }
+    if not deserialize:
+        out["model_bytes"] = model_bytes
+    return out
 
 
 def mirror_to_working_dir(src_paths: Sequence[Path | str], working_dir: Path | str) -> list[dict[str, str]]:
@@ -643,12 +776,201 @@ def mirror_to_working_dir(src_paths: Sequence[Path | str], working_dir: Path | s
     return records
 
 
+def write_typed_checkpoint_manifest(
+    checkpoint_dir: Path | str,
+    *,
+    checkpoint_type: str,
+    model_sha256: str | None = None,
+    global_update: int = 0,
+    optimizer_included: bool = False,
+    scaler_included: bool = False,
+    rng_included: bool = False,
+    cursor_included: bool = False,
+    mechanism_state_included: bool = False,
+    parent_checkpoint_sha256: str | None = None,
+    source_architecture: str | None = None,
+    target_architecture: str | None = None,
+    metadata: Mapping[str, Any] | None = None,
+) -> Path:
+    """Persist explicit typed checkpoint capability manifest (`inference_only` vs `exact_resume` etc.)."""
+
+    ctype = str(checkpoint_type).strip().lower()
+    if ctype not in CHECKPOINT_TYPES:
+        raise ValueError(f"unsupported checkpoint_type {checkpoint_type!r}; expected {CHECKPOINT_TYPES}")
+    if ctype == "exact_resume" and not (optimizer_included and rng_included and cursor_included):
+        raise ValueError("EXACT_RESUME_REQUIRES_OPTIMIZER_RNG_AND_CURSOR")
+    cdir = Path(checkpoint_dir)
+    exact_capable = bool(ctype == "exact_resume" and optimizer_included and rng_included and cursor_included)
+    body: dict[str, Any] = {
+        "schema": CHECKPOINT_TYPE_MANIFEST_SCHEMA,
+        "checkpoint_type": ctype,
+        "exact_resume_capable": exact_capable,
+        "global_update": int(global_update),
+        "model_sha256": str(model_sha256) if model_sha256 is not None else None,
+        "components": {
+            "model": True,
+            "optimizer": bool(optimizer_included),
+            "scaler": bool(scaler_included),
+            "rng": bool(rng_included),
+            "cursor": bool(cursor_included),
+            "mechanism_state": bool(mechanism_state_included),
+        },
+        "parent_checkpoint_sha256": str(parent_checkpoint_sha256) if parent_checkpoint_sha256 is not None else None,
+        "source_architecture": str(source_architecture) if source_architecture is not None else None,
+        "target_architecture": str(target_architecture) if target_architecture is not None else None,
+        "metadata": dict(metadata) if metadata is not None else {},
+    }
+    body["manifest_sha256"] = sha256(canonical(body)).hexdigest()
+    return write_json_safe(cdir / CHECKPOINT_TYPE_MANIFEST_NAME, body, indent=2, atomic=True)
+
+
+def inspect_checkpoint_type(checkpoint_path: Path | str) -> dict[str, Any]:
+    """Classify a checkpoint directory or standalone `.pt` file into Level-8 typed capabilities."""
+
+    target = Path(checkpoint_path)
+    lp = win_long_path(target)
+    if not lp.exists():
+        raise FileNotFoundError(f"checkpoint path not found: {target}")
+
+    defects: list[str] = []
+    manifest_doc: dict[str, Any] | None = None
+    components = {
+        "model": False,
+        "optimizer": False,
+        "scaler": False,
+        "rng": False,
+        "cursor": False,
+        "mechanism_state": False,
+    }
+    ctype = "inference_only"
+
+    if lp.is_dir():
+        cmanifest = lp / CHECKPOINT_TYPE_MANIFEST_NAME
+        comp_rec = lp / "COMPACTION_RECEIPT.json"
+        if (lp / "milestone_weights_manifest.json").is_file():
+            manifest_doc = json.loads((lp / "milestone_weights_manifest.json").read_text(encoding="utf-8"))
+            ctype = "inference_only"
+            components["model"] = True
+        elif cmanifest.is_file() and not ((lp / "objects").is_dir() or (lp / "LATEST").is_file() or (lp / "manifest.json").is_file()):
+            manifest_doc = json.loads(cmanifest.read_text(encoding="utf-8"))
+            ctype = str(manifest_doc.get("checkpoint_type", "inference_only"))
+            comp_raw = manifest_doc.get("components")
+            if isinstance(comp_raw, Mapping):
+                for k in components:
+                    components[k] = bool(comp_raw.get(k, False))
+        else:
+            # Resolve CheckpointStore root, lineage dir, or objects/<sha> dir
+            lin_dir = target
+            obj_dir = target
+            if lp.parent.name == "objects" and (lp / "manifest.json").is_file():
+                lin_dir = target.parent.parent
+            elif (lp / "LATEST").is_file() and (lp / "objects").is_dir():
+                sha = (lp / "LATEST").read_text(encoding="ascii", errors="ignore").strip()
+                if sha:
+                    obj_dir = target / "objects" / sha
+            elif (lp / "objects").is_dir():
+                objs = sorted([d for d in win_long_path(target / "objects").iterdir() if d.is_dir()], key=lambda p: p.name)
+                if objs:
+                    obj_dir = target / "objects" / objs[-1].name
+            else:
+                lin_cands = [
+                    c for c in sorted(lp.iterdir(), key=lambda p: p.name)
+                    if c.is_dir() and ((c / "LATEST").is_file() or (c / "objects").is_dir())
+                ]
+                if len(lin_cands) == 1:
+                    lin_dir = target / lin_cands[0].name
+                    if (lin_cands[0] / "LATEST").is_file():
+                        sha = (lin_cands[0] / "LATEST").read_text(encoding="ascii", errors="ignore").strip()
+                        if sha:
+                            obj_dir = lin_dir / "objects" / sha
+            lp_obj = win_long_path(obj_dir)
+            lp_lin = win_long_path(lin_dir)
+            comp_rec = lp_obj / "COMPACTION_RECEIPT.json"
+            for cand_m in (lp_obj / CHECKPOINT_TYPE_MANIFEST_NAME, lp_lin / CHECKPOINT_TYPE_MANIFEST_NAME):
+                if cand_m.is_file():
+                    manifest_doc = json.loads(cand_m.read_text(encoding="utf-8"))
+                    break
+            has_comp = comp_rec.is_file()
+            components["model"] = (lp_obj / "model.bin").is_file() or (lp_obj / "model_fp16.bin").is_file()
+            components["optimizer"] = (lp_obj / "optimizer.bin").is_file() and not has_comp
+            components["rng"] = (lp_obj / "rng.bin").is_file()
+            components["cursor"] = (lp_obj / "cursor.json").is_file()
+            if (lp_obj / "scheduler.json").is_file():
+                try:
+                    sched = json.loads((lp_obj / "scheduler.json").read_text(encoding="utf-8"))
+                    components["scaler"] = bool(sched.get("scaler"))
+                    components["mechanism_state"] = sched.get("mechanism_state") is not None
+                except Exception:
+                    pass
+            if has_comp or not (components["model"] and components["optimizer"] and components["rng"] and components["cursor"]):
+                ctype = "inference_only"
+            elif manifest_doc is not None and manifest_doc.get("checkpoint_type") in CHECKPOINT_TYPES:
+                ctype = str(manifest_doc["checkpoint_type"])
+            else:
+                ctype = "exact_resume"
+    else:
+        payload = torch.load(lp, map_location="cpu", weights_only=False)
+        if isinstance(payload, Mapping):
+            manifest_raw = payload.get("checkpoint_type_manifest")
+            if isinstance(manifest_raw, Mapping):
+                manifest_doc = dict(manifest_raw)
+            components["model"] = any(
+                k in payload for k in ("model_state_dict", "state_dict", "model")
+            ) or all(isinstance(v, torch.Tensor) for v in payload.values())
+            components["optimizer"] = "optimizer_state_dict" in payload or "optimizer" in payload
+            components["scaler"] = "scaler_state_dict" in payload or "scaler" in payload
+            components["rng"] = any(k in payload for k in ("rng_state", "python_rng", "cpu_rng", "rng"))
+            components["cursor"] = any(k in payload for k in ("cursor", "state", "global_update", "step"))
+            components["mechanism_state"] = "mechanism_state" in payload
+            decl = payload.get("checkpoint_type")
+            if isinstance(decl, str) and decl in CHECKPOINT_TYPES:
+                ctype = decl
+            elif components["model"] and components["optimizer"] and components["rng"] and components["cursor"]:
+                ctype = "exact_resume"
+            else:
+                ctype = "inference_only"
+
+    missing_exact = [k for k in ("model", "optimizer", "rng", "cursor") if not components.get(k, False)]
+    exact_capable = bool(ctype == "exact_resume" and not missing_exact)
+    if ctype == "exact_resume" and missing_exact:
+        defects.append(f"EXACT_RESUME_MISSING_COMPONENTS:{missing_exact}")
+    return {
+        "schema": "anra-planthir-checkpoint-type-inspection-v1",
+        "path": str(target),
+        "checkpoint_type": ctype,
+        "exact_resume_capable": exact_capable,
+        "components": components,
+        "missing_exact_resume_components": missing_exact,
+        "defects": defects,
+        "manifest": manifest_doc,
+    }
+
+
+def assert_exact_resume_capable(checkpoint_path: Path | str) -> dict[str, Any]:
+    """Fail closed if a checkpoint is inference-only/compacted or missing exact-resume state."""
+
+    info = inspect_checkpoint_type(checkpoint_path)
+    if not info["exact_resume_capable"] or info["checkpoint_type"] == "inference_only":
+        raise ValueError(
+            f"WEIGHTS_ONLY_CANNOT_EXACT_RESUME: checkpoint at {checkpoint_path} has "
+            f"type={info['checkpoint_type']!r}, missing={info['missing_exact_resume_components']}"
+        )
+    return info
+
+
 __all__ = [
+    "CHECKPOINT_TYPES",
+    "CHECKPOINT_TYPE_MANIFEST_NAME",
+    "CHECKPOINT_TYPE_MANIFEST_SCHEMA",
+    "assert_exact_resume_capable",
     "collect_minimal_checkpoint_files",
     "export_session_archives",
+    "inspect_checkpoint_type",
     "mirror_to_working_dir",
     "prune_completed_job_artifacts",
     "safe_extract_planthir_archive",
+    "verify_and_load_weights",
     "verify_session_archive",
     "win_long_path",
+    "write_typed_checkpoint_manifest",
 ]

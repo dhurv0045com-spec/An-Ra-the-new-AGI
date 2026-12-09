@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, as_completed, wait
 from dataclasses import asdict, dataclass, field
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -167,6 +168,14 @@ class IndependentWorkerScheduler:
         log_path = log_dir / f"{job.worker_id}.log"
         cmd = list(job.resolved_command())
         env = dict(os.environ)
+        env.setdefault("PYTHONHASHSEED", "0")
+        env.setdefault("OMP_NUM_THREADS", "1")
+        env.setdefault("MKL_NUM_THREADS", "1")
+        env.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        env.setdefault(
+            "PLANTHIR_WORKER_RNG_SEED",
+            str(int(sha256(str(job.worker_id).encode("utf-8")).hexdigest()[:8], 16)),
+        )
         env.update({str(k): str(v) for k, v in job.env.items()})
         env["PLANTHIR_WORKER_ID"] = job.worker_id
         env["PLANTHIR_ASSIGNED_DEVICE"] = str(job.device)
@@ -317,6 +326,115 @@ class IndependentWorkerScheduler:
         return receipt
 
 
+class DynamicLaneScheduler(IndependentWorkerScheduler):
+    """FIRST_COMPLETED free-lane refill GPU scheduler eliminating lockstep wave barriers."""
+
+    def run_dynamic(
+        self,
+        *,
+        devices: Sequence[str],
+        next_job_fn: Callable[[str, set[str]], WorkerJobSpec | None],
+        on_complete_fn: Callable[[dict[str, Any]], None] | None = None,
+    ) -> dict[str, Any]:
+        log_dir = self.coordinator_root / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        dev_list = [str(d) for d in devices if str(d).strip()]
+        if not dev_list:
+            raise ValueError("DynamicLaneScheduler.run_dynamic requires at least one device lane")
+
+        t0 = time.perf_counter()
+        lane_active: dict[str, float] = {d: 0.0 for d in dev_list}
+        lane_last_free: dict[str, float] = {d: t0 for d in dev_list}
+        lane_idle: dict[str, float] = {d: 0.0 for d in dev_list}
+        free_lanes = list(dev_list)
+        in_flight: dict[Future[dict[str, Any]], tuple[str, WorkerJobSpec, float]] = {}
+        ordered_results: list[dict[str, Any]] = []
+        seen_roots: set[Path] = set()
+
+        with ThreadPoolExecutor(max_workers=len(dev_list)) as pool:
+            def _fill_lanes() -> None:
+                while free_lanes:
+                    dev = free_lanes[0]
+                    active_ids = {spec.worker_id for _d, spec, _st in in_flight.values()}
+                    nxt = next_job_fn(dev, active_ids)
+                    if nxt is None:
+                        break
+                    free_lanes.pop(0)
+                    wroot = Path(nxt.work_root).resolve()
+                    if wroot in seen_roots:
+                        raise ValueError(f"duplicate worker work_root scheduled in dynamic run: {wroot}")
+                    seen_roots.add(wroot)
+                    now = time.perf_counter()
+                    lane_idle[dev] += max(0.0, now - lane_last_free[dev])
+                    job_dev = nxt if nxt.device == dev else WorkerJobSpec(
+                        worker_id=nxt.worker_id,
+                        work_root=nxt.work_root,
+                        command=nxt.command,
+                        spec_path=nxt.spec_path,
+                        device=dev,
+                        canary=nxt.canary,
+                        env=nxt.env,
+                        timeout_seconds=nxt.timeout_seconds,
+                    )
+                    fut = pool.submit(self._run_one, job_dev, log_dir=log_dir)
+                    in_flight[fut] = (dev, job_dev, now)
+
+            _fill_lanes()
+            while in_flight:
+                done, _ = wait(in_flight.keys(), return_when=FIRST_COMPLETED)
+                for fut in done:
+                    dev, _spec, started = in_flight.pop(fut)
+                    finished = time.perf_counter()
+                    lane_active[dev] += max(0.0, finished - started)
+                    lane_last_free[dev] = finished
+                    free_lanes.append(dev)
+                    res = fut.result()
+                    ordered_results.append(res)
+                    if on_complete_fn is not None:
+                        on_complete_fn(res)
+                _fill_lanes()
+
+        end_t = time.perf_counter()
+        for dev in free_lanes:
+            lane_idle[dev] += max(0.0, end_t - lane_last_free[dev])
+
+        succeeded = [r["worker_id"] for r in ordered_results if r["status"] == "SUCCEEDED"]
+        failed = [r["worker_id"] for r in ordered_results if r["status"] != "SUCCEEDED"]
+        if len(succeeded) == len(ordered_results):
+            overall = "COMPLETE"
+        elif succeeded:
+            overall = "PARTIAL_FAILURE"
+        else:
+            overall = "FAILED"
+
+        total_act = sum(lane_active.values())
+        total_idl = sum(lane_idle.values())
+        util = (total_act / (total_act + total_idl)) if (total_act + total_idl) > 0 else 0.0
+        receipt = {
+            "schema": "anra-planthir-dynamic-scheduler-receipt-v1",
+            "status": overall,
+            "coordinator_root": str(self.coordinator_root),
+            "total_workers": len(ordered_results),
+            "succeeded_count": len(succeeded),
+            "failed_count": len(failed),
+            "succeeded_workers": succeeded,
+            "failed_workers": failed,
+            "total_wall_seconds": round(float(end_t - t0), 6),
+            "lane_active_seconds": {k: round(v, 6) for k, v in lane_active.items()},
+            "lane_idle_seconds": {k: round(v, 6) for k, v in lane_idle.items()},
+            "total_idle_seconds": round(total_idl, 6),
+            "utilization_ratio": round(util, 6),
+            "workers": ordered_results,
+        }
+        receipt_path = self.coordinator_root / "DYNAMIC_SCHEDULER_RECEIPT.json"
+        _atomic_write(
+            receipt_path,
+            (json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8"),
+        )
+        _sync_dir(self.coordinator_root)
+        return receipt
+
+
 def run_scheduled_workers(
     jobs: Sequence[WorkerJobSpec],
     *,
@@ -332,6 +450,7 @@ def run_scheduled_workers(
 
 
 __all__ = [
+    "DynamicLaneScheduler",
     "IndependentWorkerScheduler",
     "WorkerJobSpec",
     "run_scheduled_workers",

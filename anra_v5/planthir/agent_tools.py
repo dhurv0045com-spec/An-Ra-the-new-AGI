@@ -692,18 +692,28 @@ def planthir_spec_schema() -> dict[str, Any]:
             "execution": sorted(_EXECUTION_KEYS),
         },
         "cli_subcommands": [
+            "level",
+            "agent-info",
             "doctor",
+            "calibrate",
+            "shield",
+            "scientific-shield",
+            "gauntlet-discover",
+            "obligations",
+            "plan-notebooks",
+            "status",
+            "verify-archive",
+            "scaffold",
             "schema",
             "init",
             "validate",
+            "preflight",
             "run",
             "resume",
             "inspect-run",
             "verify-bundle",
             "replay-bundle",
             "explain-error",
-            "agent-info",
-            "calibrate",
             "historical-atlas",
             "rescore-archive",
         ],
@@ -1483,6 +1493,62 @@ _ERROR_CATALOG: dict[str, dict[str, Any]] = {
         "meaning": "Running with `device='cuda'` requires a clean git tracked working tree matching `source_commit`.",
         "remediation": ["Commit tracked edits (`git commit ...`), set `source_commit` to `HEAD`, and retry CUDA run."],
     },
+    "ORIGINAL_PREDICTION_MISMATCH": {
+        "meaning": "Independent bundle replay disagreed with archived reference predictions/observations on one or more cohort cases.",
+        "remediation": [
+            "Inspect `mismatch_reasons`, `mismatch_counts_by_reason`, `mismatches`, `triage_hints`, and `pythonhashseed` emitted by `replay-bundle`.",
+            "Pin `PYTHONHASHSEED=0` across training and replay subprocesses, eliminate unordered set/dict rendering nondeterminism, and verify `policy.reset_episode()` + `eval()` mode.",
+        ],
+    },
+    "SPLIT_DISJOINTNESS_VIOLATION": {
+        "meaning": "Cross-split leak detected across IDs, cohort/base ancestors, exact rendered prompts, or canonical structural hashes.",
+        "remediation": [
+            "Separate world generation domains/seeds cleanly per split and verify with `verify_production_split_disjointness(..., production_quota=...)` at >= production quota.",
+        ],
+    },
+    "UNDERQUOTA_SPLIT_DISJOINTNESS_CHECK": {
+        "meaning": "Split-disjointness audit ran below the required production quota (e.g. canary per_family=2 instead of production per_family=8).",
+        "remediation": [
+            "Pass `min_per_family >= production_quota` to `verify_split_disjointness(...)` or use `verify_production_split_disjointness(builder, production_quota=...)` in Gate 1 / preflight.",
+        ],
+    },
+    "PREPACK_VRAM_BLOAT": {
+        "meaning": "Prepacked tensor payload or per-worker prepack mask footprint exceeds max_prepack_bytes_per_worker.",
+        "remediation": [
+            "Construct causal/attention masks lazily per micro-batch or compact CPU uint8/bool prepacks instead of pre-allocating gigabytes of dense masks per worker.",
+            "Measure containers with `Palantiri.measure_tensor_bytes(payload)` and re-run `python -m anra_v5.palantiri preflight ...`.",
+        ],
+    },
+    "WORKER_VRAM_BUDGET_EXCEEDED": {
+        "meaning": "Estimated per-worker VRAM (model states + activations + prepacked buffers + CUDA overhead) exceeds max_vram_bytes_per_worker.",
+        "remediation": [
+            "Reduce micro_batch_size/seq_len/prepack footprint or enable AMP fp16/gradient accumulation before cloud export.",
+        ],
+    },
+    "GENERATOR_SUPERLINEAR_SCALING": {
+        "meaning": "Dataset/world generator timing exhibits superlinear/O(N^2) scaling across probe sizes (projected production build time risks session stall).",
+        "remediation": [
+            "Replace O(N^2) list/pair scans with O(N) hash-set indexing and verify via `Palantiri.audit_generator_scaling(..., target_size=40000)`.",
+        ],
+    },
+    "GENERATOR_WALL_BUDGET_EXCEEDED": {
+        "meaning": "Projected generator wall-clock time at production target_size exceeds max_projected_seconds.",
+        "remediation": [
+            "Vectorize or parallelize world synthesis, eliminate O(N^2) candidate retries, and re-run `audit_generator_scaling`.",
+        ],
+    },
+    "WALL_CLOCK_BUDGET_EXCEEDED": {
+        "meaning": "Projected full-schedule training + generator wall-clock minutes exceed usable session budget (max_session_minutes - reserve_minutes).",
+        "remediation": [
+            "Split waves across sessions with `CampaignOrchestrator.run_registered_plan` (`PENDING_QUEUE.json` + `RESUME_INPUT`) or adjust parallel_workers / session_minutes.",
+        ],
+    },
+    "DISK_BUDGET_EXCEEDED": {
+        "meaning": "Projected total job disk footprint exceeds max_disk_bytes.",
+        "remediation": [
+            "Enable `prune_completed_checkpoints=True`, coarse `ckpt_every`, `strip_leaf_optimizers=True`, and `collect_minimal_checkpoint_files` (`LATEST`-only archives).",
+        ],
+    },
 }
 
 
@@ -1625,10 +1691,19 @@ def planthir_doctor() -> dict[str, Any]:
 
         pf = run_paired_comparison_preflight()
         pf_ok = bool(pf.get("passed", False))
+        ms_fx = pf.get("multi_stage_collision_fixture") or {}
         checks["paired_comparison_preflight"] = {
             "passed": pf_ok,
             "complete_pairs": pf["complete_fixture"]["complete_pair_count"],
             "dropped_pair_detected": len(pf["dropped_arm_fixture"]["missing_pairs"]) == 1,
+            "multi_stage_collision_detected": (
+                ms_fx.get("unscoped_preflight", {}).get("status") == "COLLIDING_ARM_SEED_KEYS"
+            ),
+            "multi_stage_scoped_disambiguated": (
+                ms_fx.get("scoped_preflight", {}).get("status") == "SCOPED_ARM_SEED_KEYS_UNIQUE"
+                and ms_fx.get("scoped_bundle", {}).get("complete_pair_count")
+                == pf["complete_fixture"]["complete_pair_count"]
+            ),
         }
         if not pf_ok:
             all_ok = False
@@ -1657,9 +1732,48 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["level7_runtime_shield"] = {"passed": False, "error": str(exc)}
 
+    # 8. Level-8 scientific shield (10/10 runtime + scientific integrity safeguards)
+    try:
+        from .instrument import run_level8_scientific_shield_suite
+
+        l8 = run_level8_scientific_shield_suite()
+        l8_ok = bool(l8.get("passed", False))
+        checks["level8_scientific_shield"] = {
+            "passed": l8_ok,
+            "passed_shields": int(l8.get("passed_shields", 0)),
+            "total_shields": int(l8.get("total_shields", 0)),
+            "shields": [
+                {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
+                for s in l8.get("shields", [])
+            ],
+        }
+        if not l8_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["level8_scientific_shield"] = {"passed": False, "error": str(exc)}
+
+    # 9. Native GAUNTLET integration read-only discovery check
+    try:
+        from .gauntlet_bridge import GauntletBridge
+
+        g_disc = GauntletBridge.discover_testers()
+        g_ok = int(g_disc.get("total_tests", 0)) >= 50
+        checks["gauntlet_integration"] = {
+            "passed": g_ok,
+            "gauntlet_version": g_disc.get("gauntlet_version"),
+            "scorer_version": g_disc.get("scorer_version"),
+            "registered_testers": int(g_disc.get("total_tests", 0)),
+        }
+        if not g_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["gauntlet_integration"] = {"passed": False, "error": str(exc)}
+
     return {
         "schema": "anra-planthir-doctor-v1",
-        "platform_level": 7,
+        "platform_level": 8,
         "green_signal": all_ok,
         "status": "GREEN_SIGNAL" if all_ok else "CHECK_FAILED",
         "mutates_files": False,
@@ -1673,7 +1787,7 @@ def agent_info() -> dict[str, Any]:
 
     return {
         "schema": "anra-planthir-agent-info-v1",
-        "platform_level": 7,
+        "platform_level": 8,
         "inputs": {
             "ExperimentCartridge": _fields(ExperimentCartridge),
             "CartridgeArmSpec": _fields(CartridgeArmSpec),
@@ -1694,18 +1808,24 @@ def agent_info() -> dict[str, Any]:
             "doctor": {"mutates_files": False, "trains": False},
             "calibrate": {"mutates_files": False, "trains": False},
             "shield": {"mutates_files": False, "trains": False},
+            "scientific-shield": {"mutates_files": False, "trains": False},
+            "gauntlet-discover": {"mutates_files": False, "trains": False},
+            "obligations": {"mutates_files": "unless --read-only", "trains": False},
+            "plan-notebooks": {"mutates_files": False, "trains": False},
             "status": {"mutates_files": False, "trains": False},
             "verify-archive": {"mutates_files": False, "trains": False},
             "scaffold": {"mutates_files": True, "trains": False},
             "schema": {"mutates_files": False, "trains": False},
             "init": {"mutates_files": "only with --out", "trains": False},
             "validate": {"mutates_files": False, "trains": False},
+            "preflight": {"mutates_files": "only with --output", "trains": False},
             "run": {"mutates_files": True, "trains": True},
             "resume": {"mutates_files": True, "trains": True},
             "inspect-run": {"mutates_files": False, "trains": False},
             "verify-bundle": {"mutates_files": False, "trains": False},
             "replay-bundle": {"mutates_files": "only with --output", "trains": False},
             "explain-error": {"mutates_files": False, "trains": False},
+            "historical-atlas": {"mutates_files": "only with --output-json", "trains": False},
             "rescore-archive": {"mutates_files": True, "trains": False},
         },
         "legacy_commands": {

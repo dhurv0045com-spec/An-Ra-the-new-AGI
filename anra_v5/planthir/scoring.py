@@ -1,18 +1,25 @@
-"""Level-6 exact typed grammar / byte-sequence scoring, public shape bounds & TypedByteSequenceKernel."""
+"""Level-8 exact typed grammar scoring, batched generation, candidate batching, caching & sharded eval."""
 
 from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from fractions import Fraction
+from hashlib import sha256
 import json
 import operator
+from pathlib import Path
 import re
+import time
 from typing import Any, Callable, Mapping, Sequence
+
+import torch
 
 from anra_v5.elendril.representation import SpecialToken, UTF8
 
+from .archives import win_long_path
 from .contracts import UniversalAction, UniversalObservation
+from .execution import write_json_safe
 
 _ALLOWED_DEFAULT_OPS: tuple[str, ...] = ("ANSWER", "ABSTAIN", "QUERY", "RETRIEVE")
 _RATIONAL_UNIT_RE = re.compile(
@@ -705,11 +712,738 @@ def decode_generated_bytes(
     }
 
 
+def decode_bytes_safe(
+    token_ids: Iterable[Any],
+    *,
+    strip_special: bool = True,
+    errors: str = "replace",
+) -> str:
+    """Decode byte/symbol token IDs lossily into a typed `str` (discarding the cleanliness bool)."""
+
+    return UTF8.decode_bytes_safe(token_ids, strip_special=strip_special, errors=errors)
+
+
+def solve_bellman_dp(
+    states: Sequence[Any],
+    actions: Sequence[Any] | Callable[[Any], Sequence[Any]],
+    transition_fn: Callable[[Any, Any], Any],
+    reward_fn: Callable[[Any, Any, Any], float],
+    *,
+    terminal_fn: Callable[[Any], bool] | None = None,
+    horizon: int = 4,
+    gamma: float = 1.0,
+    initial_state: Any = None,
+) -> dict[str, Any]:
+    """Solve finite-horizon deterministic or stochastic Bellman optimality by exact backward induction."""
+
+    if isinstance(horizon, bool) or int(horizon) < 0:
+        raise ValueError(f"horizon must be a non-negative integer, got {horizon!r}")
+    h = int(horizon)
+    state_list = list(states)
+    if not state_list:
+        raise ValueError("solve_bellman_dp requires at least one state")
+    state_set = set(state_list)
+
+    def _actions_for(s: Any) -> list[Any]:
+        return list(actions(s)) if callable(actions) else list(actions)
+
+    def _transitions(res: Any) -> list[tuple[Any, float]]:
+        if isinstance(res, Mapping):
+            return [(ns, float(p)) for ns, p in res.items()]
+        if (
+            isinstance(res, (list, tuple))
+            and len(res) > 0
+            and all(
+                isinstance(item, (list, tuple))
+                and len(item) == 2
+                and isinstance(item[1], (int, float))
+                and not isinstance(item[1], bool)
+                and item[0] in state_set
+                for item in res
+            )
+        ):
+            return [(item[0], float(item[1])) for item in res]
+        return [(res, 1.0)]
+
+    values_by_step: list[dict[Any, float]] = [{} for _ in range(h + 1)]
+    policy_by_step: list[dict[Any, Any]] = [{} for _ in range(h)]
+    for s in state_list:
+        values_by_step[h][s] = 0.0
+
+    for t in range(h - 1, -1, -1):
+        for s in state_list:
+            if terminal_fn is not None and bool(terminal_fn(s)):
+                values_by_step[t][s] = 0.0
+                policy_by_step[t][s] = None
+                continue
+            avail = _actions_for(s)
+            if not avail:
+                raise ValueError(f"solve_bellman_dp: empty action set for non-terminal state {s!r}")
+            best_q: float | None = None
+            best_a: Any = None
+            for act in avail:
+                dist = _transitions(transition_fn(s, act))
+                q_val = 0.0
+                for next_s, prob in dist:
+                    rew = float(reward_fn(s, act, next_s))
+                    next_v = float(values_by_step[t + 1][next_s]) if next_s in values_by_step[t + 1] else 0.0
+                    q_val += float(prob) * (rew + float(gamma) * next_v)
+                if best_q is None or q_val > best_q:
+                    best_q = q_val
+                    best_a = act
+            assert best_q is not None
+            values_by_step[t][s] = float(best_q)
+            policy_by_step[t][s] = best_a
+
+    if initial_state is not None and initial_state not in values_by_step[0]:
+        raise KeyError(f"initial_state {initial_state!r} not present in states")
+
+    return {
+        "schema": "anra-planthir-bellman-dp-v1",
+        "horizon": h,
+        "gamma": float(gamma),
+        "values_by_step": values_by_step,
+        "policy_by_step": policy_by_step,
+        "initial_state": initial_state,
+        "optimal_value": float(values_by_step[0][initial_state]) if initial_state is not None else None,
+        "optimal_first_action": (
+            policy_by_step[0].get(initial_state) if (initial_state is not None and h > 0) else None
+        ),
+    }
+
+
+class MultiTurnBellmanKernelEvaluator:
+    """Evaluate stateful multi-turn EnvironmentKernels against Bellman optimal values and joint group endpoints."""
+
+    def __init__(
+        self,
+        kernel: Any,
+        *,
+        max_turns: int = 6,
+        bellman_value_fn: Callable[[Mapping[str, Any]], float | Mapping[str, Any]] | None = None,
+        reward_fn: Callable[[Mapping[str, Any], Sequence[tuple[str, str | None]], Mapping[str, Any]], float] | None = None,
+        group_key_fn: Callable[[Mapping[str, Any], int], str] | None = None,
+        render_key_fn: Callable[[Mapping[str, Any]], str] | None = None,
+        world_key_fn: Callable[[Mapping[str, Any], int], str] | None = None,
+        enforce_observation_invariants: bool = True,
+        regret_tolerance: float = 1e-8,
+    ) -> None:
+        if int(max_turns) < 1:
+            raise ValueError(f"max_turns must be >= 1, got {max_turns!r}")
+        self.kernel = kernel
+        self.max_turns = int(max_turns)
+        self.bellman_value_fn = bellman_value_fn
+        self.reward_fn = reward_fn
+        self.group_key_fn = group_key_fn
+        self.render_key_fn = render_key_fn
+        self.world_key_fn = world_key_fn
+        self.enforce_observation_invariants = bool(enforce_observation_invariants)
+        self.regret_tolerance = float(regret_tolerance)
+
+    @staticmethod
+    def _is_terminal(state: Any) -> bool:
+        if isinstance(state, Mapping):
+            return bool(state.get("terminal", False))
+        return bool(getattr(state, "terminal", False))
+
+    @staticmethod
+    def _normalize_action(raw: Any) -> tuple[str, str | None]:
+        if isinstance(raw, UniversalAction):
+            return str(raw.operation), raw.argument
+        if isinstance(raw, (tuple, list)) and len(raw) >= 2:
+            return str(raw[0]), (None if raw[1] is None else str(raw[1]))
+        return str(raw), None
+
+    def evaluate_episode(
+        self,
+        policy: Any,
+        world: Mapping[str, Any],
+        *,
+        index: int = 0,
+    ) -> dict[str, Any]:
+        if callable(getattr(policy, "reset_episode", None)):
+            policy.reset_episode()
+        state = self.kernel.initial_state(world)
+        actions: list[tuple[str, str | None]] = []
+        turns: list[dict[str, Any]] = []
+
+        for turn_idx in range(self.max_turns):
+            if self._is_terminal(state):
+                break
+            obs = self.kernel.observe(state)
+            if self.enforce_observation_invariants and isinstance(obs, UniversalObservation):
+                violations = obs.validate_invariants()
+                if violations:
+                    raise ValueError(f"OBSERVATION_INVARIANT_VIOLATION:{violations}")
+            raw_act = policy.propose_with_telemetry(obs) if hasattr(policy, "propose_with_telemetry") else policy(obs)
+            op, arg = self._normalize_action(raw_act)
+            actions.append((op, arg))
+            turns.append(
+                {
+                    "turn": turn_idx,
+                    "operation": op,
+                    "argument": arg,
+                    "obs_id": getattr(obs, "obs_id", f"{index}:s{turn_idx}"),
+                }
+            )
+            state = self.kernel.step(state, op, arg)
+
+        verification = dict(self.kernel.verify(world, actions))
+        correct = bool(verification.get("correct", False))
+        if self.reward_fn is not None:
+            realized_return = float(self.reward_fn(world, actions, verification))
+        elif verification.get("reward") is not None:
+            realized_return = float(verification["reward"])
+        elif verification.get("return") is not None:
+            realized_return = float(verification["return"])
+        else:
+            realized_return = 1.0 if correct else 0.0
+
+        optimal_value: float | None = None
+        if self.bellman_value_fn is not None:
+            bv = self.bellman_value_fn(world)
+            if isinstance(bv, Mapping):
+                optimal_value = float(bv["optimal_value"]) if bv.get("optimal_value") is not None else None
+            else:
+                optimal_value = float(bv)
+        elif verification.get("optimal_value") is not None:
+            optimal_value = float(verification["optimal_value"])
+
+        bellman_regret: float | None = None
+        if optimal_value is not None:
+            raw_regret = optimal_value - realized_return
+            bellman_regret = 0.0 if abs(raw_regret) <= self.regret_tolerance else max(0.0, raw_regret)
+
+        group_key = (
+            str(self.group_key_fn(world, index))
+            if self.group_key_fn is not None
+            else str(
+                world.get("joint_group_id")
+                or world.get("pair_group_id")
+                or world.get("group_id")
+                or world.get("cohort_id")
+                or world.get("world_id")
+                or f"g_{index}"
+            )
+        )
+        world_key = (
+            str(self.world_key_fn(world, index))
+            if self.world_key_fn is not None
+            else str(world.get("base_world_id") or world.get("world_id") or f"w_{index}")
+        )
+        render_key = (
+            str(self.render_key_fn(world))
+            if self.render_key_fn is not None
+            else str(world.get("render_id") or world.get("render_mode") or world.get("representation") or "default")
+        )
+
+        return {
+            "world_id": str(world.get("world_id") or world.get("task_id") or f"w_{index}"),
+            "group_key": group_key,
+            "world_key": world_key,
+            "render_key": render_key,
+            "correct": correct,
+            "actions": actions,
+            "turns": turns,
+            "turn_count": len(actions),
+            "terminal": self._is_terminal(state),
+            "realized_return": realized_return,
+            "optimal_value": optimal_value,
+            "bellman_regret": bellman_regret,
+            "verification": verification,
+        }
+
+    def evaluate(
+        self,
+        policy: Any,
+        worlds: Sequence[Mapping[str, Any]],
+        *,
+        expected_group_size: int | None = None,
+    ) -> dict[str, Any]:
+        world_list = list(worlds)
+        episodes = [self.evaluate_episode(policy, w, index=i) for i, w in enumerate(world_list)]
+
+        groups_map: dict[str, list[dict[str, Any]]] = {}
+        for ep in episodes:
+            groups_map.setdefault(ep["group_key"], []).append(ep)
+
+        groups: dict[str, dict[str, Any]] = {}
+        incomplete_groups: list[str] = []
+        joint_correct_count = 0
+        for gkey, members in sorted(groups_map.items()):
+            size_ok = expected_group_size is None or len(members) == int(expected_group_size)
+            if not size_ok:
+                incomplete_groups.append(gkey)
+            all_correct = all(bool(m["correct"]) for m in members) and size_ok
+            if all_correct:
+                joint_correct_count += 1
+            distinct_w = sorted({m["world_key"] for m in members})
+            distinct_r = sorted({m["render_key"] for m in members})
+            regrets_g = [float(m["bellman_regret"]) for m in members if m["bellman_regret"] is not None]
+            groups[gkey] = {
+                "group_key": gkey,
+                "size": len(members),
+                "size_ok": size_ok,
+                "joint_correct": all_correct,
+                "episode_accuracy": (sum(1 for m in members if m["correct"]) / float(len(members))) if members else 0.0,
+                "distinct_worlds": distinct_w,
+                "distinct_renders": distinct_r,
+                "mean_return": (sum(float(m["realized_return"]) for m in members) / float(len(members))) if members else 0.0,
+                "max_bellman_regret": max(regrets_g) if regrets_g else None,
+            }
+
+        n_ep = len(episodes)
+        n_grp = len(groups)
+        regrets = [float(ep["bellman_regret"]) for ep in episodes if ep["bellman_regret"] is not None]
+        return {
+            "schema": "anra-planthir-multiturn-bellman-eval-v1",
+            "episode_count": n_ep,
+            "group_count": n_grp,
+            "expected_group_size": expected_group_size,
+            "incomplete_groups": incomplete_groups,
+            "episode_accuracy": (sum(1 for ep in episodes if ep["correct"]) / float(n_ep)) if n_ep else 0.0,
+            "joint_endpoint_rate": (joint_correct_count / float(n_grp)) if n_grp else 0.0,
+            "mean_return": (sum(float(ep["realized_return"]) for ep in episodes) / float(n_ep)) if n_ep else 0.0,
+            "mean_bellman_regret": (sum(regrets) / float(len(regrets))) if regrets else None,
+            "max_bellman_regret": max(regrets) if regrets else None,
+            "zero_regret_rate": (sum(1 for r in regrets if r <= self.regret_tolerance) / float(len(regrets))) if regrets else None,
+            "mean_turns": (sum(int(ep["turn_count"]) for ep in episodes) / float(n_ep)) if n_ep else 0.0,
+            "distinct_worlds": sorted({ep["world_key"] for ep in episodes}),
+            "distinct_renders": sorted({ep["render_key"] for ep in episodes}),
+            "groups": groups,
+            "episodes": episodes,
+        }
+
+
+class LengthAwareBatcher:
+    """Group variable-length prompts/items by descending length and restore exact original order."""
+
+    def __init__(
+        self,
+        items: Sequence[Any],
+        *,
+        length_fn: Callable[[Any], int] | None = None,
+        batch_size: int = 32,
+        length_aware: bool = True,
+    ) -> None:
+        self.items = list(items)
+        self.batch_size = max(1, int(batch_size))
+        self.length_aware = bool(length_aware)
+        self.length_fn = length_fn or (lambda x: len(x) if hasattr(x, "__len__") else 0)
+
+    def iter_batches(self) -> Iterable[tuple[list[int], list[Any]]]:
+        n = len(self.items)
+        if n == 0:
+            return
+        indices = list(range(n))
+        if self.length_aware:
+            indices.sort(key=lambda idx: (-int(self.length_fn(self.items[idx])), idx))
+        for start in range(0, n, self.batch_size):
+            b_idx = indices[start : start + self.batch_size]
+            yield b_idx, [self.items[i] for i in b_idx]
+
+    @staticmethod
+    def scatter_results(total: int, batch_pairs: Sequence[tuple[list[int], Sequence[Any]]]) -> list[Any]:
+        out: list[Any] = [None] * int(total)
+        for b_idx, b_vals in batch_pairs:
+            if len(b_idx) != len(b_vals):
+                raise ValueError(f"batch output length mismatch: {len(b_idx)} != {len(b_vals)}")
+            for orig_i, val in zip(b_idx, b_vals):
+                out[orig_i] = val
+        return out
+
+
+def batched_greedy_generate(
+    step_logits_fn: Callable[[torch.Tensor, torch.Tensor], torch.Tensor],
+    prompt_token_ids: Sequence[Sequence[int]],
+    *,
+    max_new_tokens: int,
+    eos_token_id: int,
+    pad_token_id: int = 0,
+    batch_size: int = 32,
+    length_aware: bool = True,
+    verify_parity_n: int = 0,
+    parity_atol: float = 1e-4,
+    semantic_normalizer: Callable[[Sequence[int]], str] | None = None,
+) -> dict[str, Any]:
+    """Genuine vectorized batched autoregressive greedy generation with early EOS stopping & parity guard."""
+
+    t0 = time.perf_counter()
+    prompts = [[int(t) for t in p] for p in prompt_token_ids]
+    max_steps = max(1, int(max_new_tokens))
+    norm_fn = semantic_normalizer or (lambda seq: str(decode_generated_bytes(seq, strip_whitespace=False)["raw_text"]))
+
+    if not prompts:
+        return {
+            "schema": "anra-planthir-batched-generation-v1",
+            "generated_ids": [],
+            "decoded_texts": [],
+            "batch_size": max(1, int(batch_size)),
+            "length_aware": bool(length_aware),
+            "num_batches": 0,
+            "eval_seconds": 0.0,
+            "parity_report": None,
+        }
+
+    batcher = LengthAwareBatcher(prompts, length_fn=len, batch_size=batch_size, length_aware=length_aware)
+    scattered_ids: list[tuple[list[int], list[list[int]]]] = []
+    scattered_logits: list[tuple[list[int], list[torch.Tensor]]] = []
+    num_batches = 0
+
+    def _run_batch(batch_seqs: Sequence[Sequence[int]]) -> tuple[list[list[int]], list[torch.Tensor]]:
+        bsz = len(batch_seqs)
+        lens = [len(s) for s in batch_seqs]
+        max_len = max(lens)
+        cur = torch.full((bsz, max_len), int(pad_token_id), dtype=torch.long)
+        mask = torch.zeros((bsz, max_len), dtype=torch.long)
+        for i, seq in enumerate(batch_seqs):
+            L = len(seq)
+            cur[i, :L] = torch.tensor(seq, dtype=torch.long)
+            mask[i, :L] = 1
+
+        next_pos = torch.tensor(lens, dtype=torch.long)
+        finished = torch.zeros((bsz,), dtype=torch.bool)
+        emitted_rows: list[list[int]] = [[] for _ in range(bsz)]
+        first_step_logits: torch.Tensor | None = None
+
+        with torch.no_grad():
+            for step in range(max_steps):
+                logits_all = step_logits_fn(cur, mask)
+                if logits_all.ndim != 3 or logits_all.shape[0] != bsz:
+                    raise ValueError(
+                        f"step_logits_fn must return [B, T, V] for B={bsz}, got shape={tuple(logits_all.shape)}"
+                    )
+                last_idx = (next_pos - 1).clamp(min=0)
+                step_l = logits_all[torch.arange(bsz, device=logits_all.device), last_idx, :].detach().cpu().float()
+                if step == 0:
+                    first_step_logits = step_l.clone()
+                next_tok = torch.argmax(step_l, dim=-1)
+                for i in range(bsz):
+                    if not finished[i]:
+                        emitted_rows[i].append(int(next_tok[i].item()))
+                newly_finished = finished | (next_tok == int(eos_token_id))
+                if bool(newly_finished.all().item()) or step + 1 >= max_steps:
+                    break
+                finished = newly_finished
+                # Expand padded buffer by 1 token only when at capacity
+                need_cols = int(next_pos.max().item()) + 1
+                if need_cols > cur.shape[1]:
+                    cur = torch.cat([cur, torch.full((bsz, 1), int(pad_token_id), dtype=torch.long, device=cur.device)], dim=1)
+                    mask = torch.cat([mask, torch.zeros((bsz, 1), dtype=torch.long, device=mask.device)], dim=1)
+                for i in range(bsz):
+                    if not finished[i]:
+                        pos_i = int(next_pos[i].item())
+                        cur[i, pos_i] = int(next_tok[i].item())
+                        mask[i, pos_i] = 1
+                        next_pos[i] = pos_i + 1
+        assert first_step_logits is not None
+        return emitted_rows, [first_step_logits[i] for i in range(bsz)]
+
+    for b_idx, b_prompts in batcher.iter_batches():
+        num_batches += 1
+        b_gen, b_log = _run_batch(b_prompts)
+        scattered_ids.append((b_idx, b_gen))
+        scattered_logits.append((b_idx, b_log))
+
+    generated_ids = LengthAwareBatcher.scatter_results(len(prompts), scattered_ids)
+    batched_logits = LengthAwareBatcher.scatter_results(len(prompts), scattered_logits)
+    decoded_texts = [norm_fn(seq) for seq in generated_ids]
+
+    parity_report: dict[str, Any] | None = None
+    if int(verify_parity_n) > 0:
+        n_check = min(int(verify_parity_n), len(prompts))
+        max_abs_diff = 0.0
+        semantic_mismatches = 0
+        for idx_c in range(n_check):
+            s_gen, s_log = _run_batch([prompts[idx_c]])
+            diff = float(torch.max(torch.abs(batched_logits[idx_c] - s_log[0])).item())
+            max_abs_diff = max(max_abs_diff, diff)
+            if norm_fn(s_gen[0]) != decoded_texts[idx_c]:
+                semantic_mismatches += 1
+        parity_report = {
+            "checked": n_check,
+            "max_abs_diff": max_abs_diff,
+            "parity_atol": float(parity_atol),
+            "semantic_mismatches": semantic_mismatches,
+            "passed": bool(max_abs_diff <= float(parity_atol) and semantic_mismatches == 0),
+        }
+        if not parity_report["passed"]:
+            raise ValueError(
+                f"BATCHED_GENERATION_PARITY_FAILED: max_abs_diff={max_abs_diff:.6g} (atol={parity_atol}), "
+                f"semantic_mismatches={semantic_mismatches}"
+            )
+
+    return {
+        "schema": "anra-planthir-batched-generation-v1",
+        "generated_ids": generated_ids,
+        "decoded_texts": decoded_texts,
+        "batch_size": max(1, int(batch_size)),
+        "length_aware": bool(length_aware),
+        "num_batches": num_batches,
+        "eval_seconds": round(float(time.perf_counter() - t0), 6),
+        "parity_report": parity_report,
+    }
+
+
+def batched_candidate_score(
+    batch_score_fn: Callable[[Sequence[tuple[Any, Any]]], Sequence[float]],
+    prompts: Sequence[Any],
+    candidates_per_prompt: Sequence[Sequence[Any]],
+    *,
+    batch_size: int = 32,
+    length_aware: bool = True,
+) -> dict[str, Any]:
+    """Flatten `(prompt, candidate)` pairs into length-sorted batches and reconstruct argmax winners."""
+
+    if len(prompts) != len(candidates_per_prompt):
+        raise ValueError(f"prompts and candidates_per_prompt length mismatch: {len(prompts)} != {len(candidates_per_prompt)}")
+    t0 = time.perf_counter()
+    flat_pairs: list[tuple[Any, Any]] = []
+    owners: list[tuple[int, int]] = []
+    for p_idx, (prompt, cands) in enumerate(zip(prompts, candidates_per_prompt)):
+        for c_idx, cand in enumerate(cands):
+            flat_pairs.append((prompt, cand))
+            owners.append((p_idx, c_idx))
+
+    batcher = LengthAwareBatcher(
+        flat_pairs,
+        length_fn=lambda pair: (len(pair[0]) if hasattr(pair[0], "__len__") else 0)
+        + (len(pair[1]) if hasattr(pair[1], "__len__") else 0),
+        batch_size=batch_size,
+        length_aware=length_aware,
+    )
+    batch_outputs: list[tuple[list[int], list[float]]] = []
+    num_batches = 0
+    for b_idx, b_pairs in batcher.iter_batches():
+        num_batches += 1
+        scores = [float(s) for s in batch_score_fn(b_pairs)]
+        batch_outputs.append((b_idx, scores))
+
+    flat_scores = LengthAwareBatcher.scatter_results(len(flat_pairs), batch_outputs)
+    per_prompt_scores: list[list[float]] = [[] for _ in prompts]
+    for (p_idx, _c_idx), sc in zip(owners, flat_scores):
+        per_prompt_scores[p_idx].append(float(sc))
+
+    best_indices: list[int] = []
+    best_candidates: list[Any] = []
+    for cands, scs in zip(candidates_per_prompt, per_prompt_scores):
+        if not cands:
+            best_indices.append(-1)
+            best_candidates.append(None)
+        else:
+            b_i = max(range(len(scs)), key=lambda i: scs[i])
+            best_indices.append(b_i)
+            best_candidates.append(cands[b_i])
+
+    return {
+        "schema": "anra-planthir-candidate-batch-score-v1",
+        "scores": per_prompt_scores,
+        "best_indices": best_indices,
+        "best_candidates": best_candidates,
+        "total_pairs": len(flat_pairs),
+        "num_batches": num_batches,
+        "eval_seconds": round(float(time.perf_counter() - t0), 6),
+    }
+
+
+class EvaluationCache:
+    """Content-addressed disk cache keyed on `(subject_digest, panel_digest, scorer_version, shard_id)`."""
+
+    def __init__(self, cache_dir: Path | str) -> None:
+        self.cache_dir = Path(cache_dir)
+        win_long_path(self.cache_dir).mkdir(parents=True, exist_ok=True)
+
+    @staticmethod
+    def make_key(
+        *,
+        subject_digest: str,
+        panel_digest: str,
+        scorer_version: str,
+        shard_id: str,
+    ) -> str:
+        raw = json.dumps(
+            {
+                "subject_digest": str(subject_digest),
+                "panel_digest": str(panel_digest),
+                "scorer_version": str(scorer_version),
+                "shard_id": str(shard_id),
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        return sha256(raw.encode("utf-8")).hexdigest()
+
+    def get(self, key: str) -> Any | None:
+        p = win_long_path(self.cache_dir / f"{key}.json")
+        if not p.is_file():
+            return None
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(doc, Mapping) and doc.get("cache_key") == key:
+                return doc.get("payload")
+        except Exception:
+            return None
+        return None
+
+    def put(self, key: str, payload: Any) -> Path:
+        return write_json_safe(
+            self.cache_dir / f"{key}.json",
+            {"schema": "anra-planthir-eval-cache-v1", "cache_key": key, "payload": payload},
+            indent=2,
+            atomic=True,
+        )
+
+
+class ShardedEvaluationRunner:
+    """Resumable length-aware sharded evaluator with disk caching and singleton anti-bypass guard."""
+
+    @staticmethod
+    def run(
+        items: Sequence[Any],
+        *,
+        evaluate_batch_fn: Callable[[Sequence[Any]], Sequence[Any]],
+        out_dir: Path | str,
+        subject_digest: str,
+        panel_digest: str,
+        scorer_version: str = "v1",
+        shard_size: int = 32,
+        batch_size: int = 16,
+        length_fn: Callable[[Any], int] | None = None,
+        resume: bool = True,
+        cache: EvaluationCache | None = None,
+        max_shards: int | None = None,
+        forbid_singleton_fallback: bool = True,
+    ) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        if forbid_singleton_fallback and int(batch_size) <= 1 and len(items) > 1:
+            raise ValueError(
+                "SINGLETON_FALLBACK_FORBIDDEN: batch_size<=1 on multi-item evaluation is prohibited when forbid_singleton_fallback=True"
+            )
+        out_root = Path(out_dir)
+        win_long_path(out_root).mkdir(parents=True, exist_ok=True)
+        sh_size = max(1, int(shard_size))
+        b_size = max(1, int(batch_size))
+        total = len(items)
+        shard_slices = [list(items[s : s + sh_size]) for s in range(0, total, sh_size)]
+        total_shards = len(shard_slices)
+
+        index_path = out_root / "SHARD_INDEX.json"
+        lp_index = win_long_path(index_path)
+        completed_shards: dict[str, dict[str, Any]] = {}
+        if resume and lp_index.is_file():
+            try:
+                old_idx = json.loads(lp_index.read_text(encoding="utf-8"))
+                if (
+                    old_idx.get("subject_digest") == str(subject_digest)
+                    and old_idx.get("panel_digest") == str(panel_digest)
+                    and old_idx.get("scorer_version") == str(scorer_version)
+                ):
+                    completed_shards = dict(old_idx.get("shards", {}))
+            except Exception:
+                completed_shards = {}
+
+        cache_hits = 0
+        cache_misses = 0
+        shards_processed_now = 0
+        all_results: list[Any] = []
+
+        for s_idx, shard_items in enumerate(shard_slices):
+            sid = f"shard_{s_idx:04d}"
+            shard_file = out_root / f"{sid}.json"
+            lp_sf = win_long_path(shard_file)
+            loaded_payload: list[Any] | None = None
+
+            if resume and sid in completed_shards and lp_sf.is_file():
+                expected_sha = completed_shards[sid].get("sha256")
+                raw_txt = lp_sf.read_text(encoding="utf-8")
+                if sha256(raw_txt.encode("utf-8")).hexdigest() == expected_sha:
+                    loaded_payload = json.loads(raw_txt).get("results")
+                    cache_hits += 1
+
+            if loaded_payload is None and cache is not None:
+                ck = cache.make_key(
+                    subject_digest=subject_digest,
+                    panel_digest=panel_digest,
+                    scorer_version=scorer_version,
+                    shard_id=sid,
+                )
+                cached_val = cache.get(ck)
+                if isinstance(cached_val, list) and len(cached_val) == len(shard_items):
+                    loaded_payload = cached_val
+                    cache_hits += 1
+                    write_json_safe(shard_file, {"shard_id": sid, "results": loaded_payload}, indent=2, atomic=True)
+                    sh_sha = sha256(win_long_path(shard_file).read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+                    completed_shards[sid] = {"sha256": sh_sha, "count": len(loaded_payload), "from_cache": True}
+
+            if loaded_payload is None:
+                if max_shards is not None and shards_processed_now >= int(max_shards):
+                    break
+                shards_processed_now += 1
+                cache_misses += 1
+                batcher = LengthAwareBatcher(shard_items, length_fn=length_fn, batch_size=b_size, length_aware=True)
+                b_out: list[tuple[list[int], list[Any]]] = []
+                for b_idx, b_items in batcher.iter_batches():
+                    b_res = list(evaluate_batch_fn(b_items))
+                    b_out.append((b_idx, b_res))
+                loaded_payload = LengthAwareBatcher.scatter_results(len(shard_items), b_out)
+                write_json_safe(shard_file, {"shard_id": sid, "results": loaded_payload}, indent=2, atomic=True)
+                sh_sha = sha256(win_long_path(shard_file).read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+                completed_shards[sid] = {"sha256": sh_sha, "count": len(loaded_payload), "from_cache": False}
+                if cache is not None:
+                    ck = cache.make_key(
+                        subject_digest=subject_digest,
+                        panel_digest=panel_digest,
+                        scorer_version=scorer_version,
+                        shard_id=sid,
+                    )
+                    cache.put(ck, loaded_payload)
+
+            all_results.extend(loaded_payload)
+
+        done_count = len(completed_shards)
+        complete = done_count == total_shards
+        write_json_safe(
+            index_path,
+            {
+                "schema": "anra-planthir-shard-index-v1",
+                "subject_digest": str(subject_digest),
+                "panel_digest": str(panel_digest),
+                "scorer_version": str(scorer_version),
+                "total_items": total,
+                "total_shards": total_shards,
+                "completed_shards": done_count,
+                "complete": complete,
+                "shards": completed_shards,
+            },
+            indent=2,
+            atomic=True,
+        )
+        return {
+            "schema": "anra-planthir-sharded-eval-v1",
+            "complete": complete,
+            "completed_shards": done_count,
+            "total_shards": total_shards,
+            "cache_hits": cache_hits,
+            "cache_misses": cache_misses,
+            "eval_seconds": round(float(time.perf_counter() - t0), 6),
+            "results": all_results,
+            "index_path": str(index_path),
+        }
+
+
 __all__ = [
+    "EvaluationCache",
+    "LengthAwareBatcher",
+    "MultiTurnBellmanKernelEvaluator",
+    "ShardedEvaluationRunner",
     "TypedByteSequenceKernel",
+    "batched_candidate_score",
+    "batched_greedy_generate",
+    "decode_bytes_safe",
     "decode_generated_bytes",
     "infer_public_byte_bound",
     "normalize_typed_value",
     "parse_typed_output_envelope",
     "score_typed_output",
+    "solve_bellman_dp",
 ]

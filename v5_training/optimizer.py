@@ -42,8 +42,11 @@ def _named_parameters(model: Any) -> list[tuple[str, Any]]:
 def validate_parameter_ownership(model: Any, optimizer: Any, *, allow_frozen: bool = False) -> None:
     """Own every eligible parameter exactly once, excluding frozen ones only by opt-in."""
 
-    model_parameters = [parameter for _, parameter in _named_parameters(model)
-                        if not allow_frozen or parameter.requires_grad]
+    model_parameters = [
+        parameter
+        for _, parameter in _named_parameters(model)
+        if not allow_frozen or parameter.requires_grad
+    ]
     optimizer_parameters = [
         parameter
         for group in optimizer.param_groups
@@ -95,7 +98,9 @@ def optimizer_group_receipt(model: Any, optimizer: Any, *, allow_frozen: bool = 
         "parameter_numel": sum(int(group["parameter_numel"]) for group in groups),
     }
     if allow_frozen:
-        receipt["frozen_parameter_names"] = sorted(name for name, p in _named_parameters(model) if not p.requires_grad)
+        receipt["frozen_parameter_names"] = sorted(
+            name for name, parameter in _named_parameters(model) if not parameter.requires_grad
+        )
         receipt["ownership_policy"] = "trainable_only"
     receipt["sha256"] = hashlib.sha256(_canonical_json(receipt)).hexdigest()
     return receipt
