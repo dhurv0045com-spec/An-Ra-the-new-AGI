@@ -513,6 +513,12 @@ Added an executable audit, compact follow-up measurements, and decision tests to
 Ported branch-independent `gauntlet/` (`GAUNTLET.md`, `AGENT.md`, 57 versioned testers, reference adapters, diff planner, diagnostics, CLI), `tests/test_gauntlet_*.py`, and curated qualification report `Experiment Result/Gauntlet/V1_0_QUALIFICATION/` onto `hitchhiker`.
 Updated `AGENTS.md`, `README.md`, `pyproject.toml`, and `.gitignore`; verified `python -m gauntlet list` and pytest on `hitchhiker` with zero training launched.
 
+## 2026-12-07 | Codex | Y8B scaling worker controls
+Added registered scaling ladder, addressing and optimizer treatments, objective variants, verified donor expansion, repaired architecture arms, fresh matched traces, checkpoints, telemetry, dev curves, and drift metrics. Focused suite: 29 passed. Full CUDA campaign and owner archive-backed expansion remain pending.
+
+## 2026-12-07 | Codex | Assemble Y8B owner campaign
+Added development workers, staged selection, sealed scoring, profile and continuation entry points. Verified a 3,091-width archived-parent optimizer step, miniature archive resume and independent family rescoring. Owner GPU allocation and confirmation remain pending.
+
 ### 2026-12-09 | Antigravity | Sync GAUNTLET v2.0.0 Universal Evaluation Subsystem
 - Synced `gauntlet/` v2.0.0 (`61` testers, `9` rating profiles, X8 regression suite, `audit-x8`, L8 contracts), `tests/test_gauntlet_*.py`, and `Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION/` from `Elendril` (`70309f78`).
 - Verified `27 passed` (`tests/test_gauntlet_*.py`, `test_planthir_two_agent_manuals.py`, `test_planthir_level7.py`) on `hitchhiker`.
