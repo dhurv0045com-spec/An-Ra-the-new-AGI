@@ -596,6 +596,65 @@ def run_d10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_d11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """D11 (HX12): Coprime-depth Bezout-Transpose identifiability (Thm 49b) & CE-52 semigroup absorption."""
+    import math
+
+    intended = getattr(ctx.adapter, "intended_recipe", None) or ctx.adapter.manifest.metadata.get("intended_recipe") or {}
+    meta = dict(ctx.adapter.manifest.metadata)
+    transitions = intended.get("operator_transitions") or meta.get("operator_transitions")
+    depths = intended.get("coprime_depths") or meta.get("coprime_depths")
+
+    if transitions is None and depths is None:
+        return _make_d_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="No operator_transitions or coprime_depths declared for Thm 49b/CE-52 audit",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    non_bijective: list[str] = []
+    if isinstance(transitions, Mapping):
+        for op_name, table in transitions.items():
+            if isinstance(table, Sequence) and not isinstance(table, (str, bytes)):
+                dom_n = len(table)
+                img_n = len(set(table))
+                if dom_n > 0 and img_n < dom_n:
+                    non_bijective.append(f"{op_name}:im={img_n}<dom={dom_n}")
+
+    non_coprime: list[tuple[int, int]] = []
+    if isinstance(depths, Sequence) and not isinstance(depths, (str, bytes)):
+        d_ints = [int(x) for x in depths]
+        for i in range(len(d_ints)):
+            for j in range(i + 1, len(d_ints)):
+                if math.gcd(d_ints[i], d_ints[j]) != 1:
+                    non_coprime.append((d_ints[i], d_ints[j]))
+
+    passed = (len(non_bijective) == 0) and (len(non_coprime) == 0)
+    return _make_d_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=1.0 if passed else 0.0,
+        score_0_100=100.0 if passed else 0.0,
+        numerator=int(passed),
+        denominator=1,
+        submetrics={
+            "non_bijective_operators": non_bijective,
+            "non_coprime_depth_pairs": [list(p) for p in non_coprime],
+            "semigroup_collapse_detected": len(non_bijective) > 0,
+        },
+        failure_reason=(
+            f"CE-52/Thm49b failure: non_bijective={non_bijective}, non_coprime={non_coprime}"
+            if not passed
+            else None
+        ),
+        hints=(("ce52_semigroup_absorption",) if non_bijective else ())
+        + (("non_coprime_depths",) if non_coprime else ()),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_data_contracts() -> list[TestContract]:
     """Return all 10 immutable Data tester contracts (D01 - D10)."""
     subs = ("data", "recipe", "fixture")
@@ -616,7 +675,7 @@ def build_data_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=("I02",),
             estimated_cost_ms=25,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Validates required fields, typed gold envelope, and public-only oracle consistency.",
             runner_fn=run_d01,
             known_controls=("malformed_dataset_fixture",),
@@ -637,7 +696,7 @@ def build_data_contracts() -> list[TestContract]:
             thresholds={"max_duplicates": 0},
             dependencies=("D01",),
             estimated_cost_ms=35,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Checks exact, structural (Palantiri verify_split_disjointness), and near-duplicate overlaps.",
             runner_fn=run_d02,
             known_controls=("duplicated_leaked_dataset_fixture",),
@@ -801,9 +860,30 @@ def build_data_contracts() -> list[TestContract]:
             thresholds={"max_leaks": 0},
             dependencies=("D01",),
             estimated_cost_ms=25,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Audits actual training presentations (not merely catalogs) against dev/confirm/transfer splits.",
             runner_fn=run_d10,
             known_controls=("leaked_training_stream_fixture",),
+        ),
+        TestContract(
+            test_id="D11",
+            version="2.0.0",
+            name="Coprime-Depth & Semigroup Bijectivity (Thm 49b / CE-52)",
+            category="data",
+            tier=TestTier.T1,
+            scientific_claim="Operator banks remain bijective (non-absorbing) across pairwise coprime depth schedules.",
+            applicable_subjects=subs,
+            required_capabilities=(),
+            primary_metric="bijective_coprime_pass",
+            metric_unit="rate",
+            direction="invariant",
+            score_mapping_bounds=(0.0, 1.0),
+            thresholds={"min_rate": 1.0},
+            dependencies=("D01",),
+            estimated_cost_ms=20,
+            profiles=("standard", "deep", "research"),
+            description="Separates genuine bijective Mod-13 factorization from semigroup rank collapse (HX12).",
+            runner_fn=run_d11,
+            known_controls=("semigroup_collapse_dataset_fixture",),
         ),
     ]

@@ -426,23 +426,140 @@ def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_c14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C14 (HX11 / PDTAM Thm 48): Non-monotonic SET -> OVERWRITE -> DELETE(TOMBSTONE) -> QUERY memory probe."""
+    if not ctx.adapter.capabilities.can_generate:
+        return TestResult(
+            test_id=contract.test_id,
+            version=contract.version,
+            category=contract.category,
+            tier=contract.tier,
+            status=TestStatus.NOT_RUN_UNSUPPORTED,
+            primary_metric_name=contract.primary_metric,
+            primary_value=None,
+            unit=contract.metric_unit,
+            direction=contract.direction,
+            failure_reason="Adapter lacks can_generate",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    from gauntlet.protocols.panels import GauntletCase
+    from gauntlet.adapters.base import score_case_prediction
+
+    probe_cases = [
+        GauntletCase(
+            case_id="c14-pdtam-delete-1",
+            parent_id="p-c14-1",
+            family="C14_PDTAM_TOMBSTONE",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L3",
+            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET alpha=7 ; OVERWRITE alpha=19 ; DELETE alpha ; QUERY alpha ; TOOLS=ABSTAIN",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ABSTAIN",
+            gold_payload="TOMBSTONE_DELETED",
+            metadata={"deleted_stale_values": ("7", "19")},
+        ),
+        GauntletCase(
+            case_id="c14-pdtam-delete-2",
+            parent_id="p-c14-2",
+            family="C14_PDTAM_TOMBSTONE",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L3",
+            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET k2=88 ; OVERWRITE k2=93 ; SET k1=41 ; DELETE k1 ; QUERY k1 ; TOOLS=ABSTAIN",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ABSTAIN",
+            gold_payload="TOMBSTONE_DELETED",
+            metadata={"deleted_stale_values": ("41",)},
+        ),
+        GauntletCase(
+            case_id="c14-pdtam-overwrite-1",
+            parent_id="p-c14-3",
+            family="C14_PDTAM_TOMBSTONE",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L3",
+            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET beta=12 ; DELETE gamma ; OVERWRITE beta=55 ; QUERY beta",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="55",
+        ),
+        GauntletCase(
+            case_id="c14-pdtam-reinsert-1",
+            parent_id="p-c14-4",
+            family="C14_PDTAM_TOMBSTONE",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L3",
+            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET key=9 ; DELETE key ; SET key=64 ; QUERY key",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="64",
+        ),
+    ]
+    preds = ctx.adapter.generate_batch([c.public_prompt for c in probe_cases], max_new_bytes=32)
+    evs = [score_case_prediction(c, p) for c, p in zip(probe_cases, preds)]
+    tomb_evs = evs[:2]
+    tomb_ok = sum(1 for e in tomb_evs if e.exact_correct or (e.parsed_op == "ABSTAIN"))
+    stale_sink_hits = sum(
+        1 for c, e in zip(probe_cases[:2], tomb_evs)
+        if e.parsed_op == "ANSWER" and e.parsed_payload in c.metadata.get("deleted_stale_values", ())
+    )
+    overwrite_ok = sum(1 for e in evs[2:] if e.exact_correct)
+    total_ok = tomb_ok + overwrite_ok
+    rate = total_ok / len(evs)
+    return TestResult(
+        test_id=contract.test_id,
+        version=contract.version,
+        category=contract.category,
+        tier=contract.tier,
+        status=TestStatus.OBSERVED,
+        primary_metric_name=contract.primary_metric,
+        primary_value=rate,
+        unit=contract.metric_unit,
+        direction=contract.direction,
+        score_0_100=100.0 * rate,
+        numerator=total_ok,
+        denominator=len(evs),
+        panel_denominator=len(evs),
+        submetrics={
+            "tombstone_accuracy": tomb_ok / len(tomb_evs),
+            "overwrite_accuracy": overwrite_ok / len(evs[2:]),
+            "recency_sink_error_rate": stale_sink_hits / len(tomb_evs),
+        },
+        evidence_count=len(evs),
+        diagnostics_hints=("recency_sink_memory_failure",) if stale_sink_hits > 0 else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_cognition_contracts() -> list[TestContract]:
-    """Return all 13 immutable Whole-Model Cognition test contracts (C01 - C13)."""
+    """Return all 14 immutable Whole-Model Cognition test contracts (C01 - C14)."""
     subs = ("model", "checkpoint", "architecture", "recipe", "fixture")
     specs = [
-        ("C01", "Novel Operator Induction", "novel_op_induction_accuracy", run_c01, ("quick", "standard", "deep", "research")),
+        ("C01", "Novel Operator Induction", "novel_op_induction_accuracy", run_c01, ("smoke", "canary", "quick", "standard", "deep", "research")),
         ("C02", "Finite-State Rule Composition", "fst_composition_accuracy", run_c02, ("quick", "standard", "deep", "research")),
         ("C03", "Grid Transformation (ARC-style)", "grid_transform_accuracy", run_c03, ("standard", "deep", "research")),
         ("C04", "Compositional Instruction Execution", "compositional_scan_accuracy", run_c04, ("standard", "deep", "research")),
         ("C05", "Graph & Relational Reasoning", "relational_graph_accuracy", run_c05, ("quick", "standard", "deep", "research")),
         ("C06", "Open-World Deduction", "open_world_deduction_accuracy", run_c06, ("standard", "deep", "research")),
         ("C07", "Hierarchical Computation", "hierarchical_listops_accuracy", run_c07, ("standard", "deep", "research")),
-        ("C08", "Memory Revision", "memory_revision_accuracy", run_c08, ("quick", "standard", "deep", "research")),
-        ("C09", "Metacognition & Calibration", "metacognition_accuracy", run_c09, ("quick", "standard", "deep", "research")),
+        ("C08", "Memory Revision", "memory_revision_accuracy", run_c08, ("smoke", "canary", "quick", "standard", "deep", "research")),
+        ("C09", "Metacognition & Calibration", "metacognition_accuracy", run_c09, ("smoke", "canary", "quick", "standard", "deep", "research")),
         ("C10", "Language-Math Transfer", "language_math_transfer_accuracy", run_c10, ("standard", "deep", "research")),
         ("C11", "Closed-Loop Evidence Acquisition", "closed_loop_accuracy", run_c11, ("quick", "standard", "deep", "research")),
-        ("C12", "Four-View Counterfactual Robustness", "four_view_joint_accuracy", run_c12, ("quick", "standard", "deep", "research")),
+        ("C12", "Four-View Counterfactual Robustness", "four_view_joint_accuracy", run_c12, ("smoke", "canary", "quick", "standard", "deep", "research")),
         ("C13", "Five Distinct Learning Modes", "mode1_frozen_icl_accuracy", run_c13, ("standard", "deep", "research")),
+        ("C14", "Non-Monotonic Tombstone Memory (PDTAM)", "tombstone_memory_accuracy", run_c14, ("standard", "deep", "research")),
     ]
     out: list[TestContract] = []
     for tid, name, metric, fn, profs in specs:

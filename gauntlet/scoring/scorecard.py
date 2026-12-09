@@ -212,9 +212,13 @@ def build_scorecard(
         published_overall = 100.0 * sum(cog_fam_rates) / len(cog_fam_rates)
 
     # Nine orthogonal explicit 0-100 rating profiles (missing -> None, NEVER 0.0)
-    cog_rows = [by_id[tid] for tid in ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11") if tid in by_id]
+    cog_rows = [
+        by_id[tid] for tid in ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C14") if tid in by_id
+    ]
+    if not any(r.score_0_100 is not None for r in cog_rows) and "C12" in by_id:
+        cog_rows = [by_id["C12"]]
     gen_rows = [by_id[tid] for tid in ("C04", "C05", "C10", "C12") if tid in by_id]
-    mem_rows = [by_id[tid] for tid in ("A09", "C08", "C13", "L09", "L10") if tid in by_id]
+    mem_rows = [by_id[tid] for tid in ("A09", "C08", "C13", "C14", "L09", "L10") if tid in by_id]
     int_rows = list(by_cat.get("integration", [])) + ([by_id["A11"]] if "A11" in by_id else [])
     rating_profiles = {
         "architecture_quality": _profile_rating("architecture_quality", by_cat.get("architecture", [])),

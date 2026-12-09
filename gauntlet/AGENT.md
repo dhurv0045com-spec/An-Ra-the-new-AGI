@@ -1,6 +1,6 @@
 # GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`)
 
-> Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET (`61` testers, `9` rating profiles, `QualificationVerdict` gate).
+> Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET (`67` testers, `9` rating profiles, `smoke`/`canary` CI profile, `QualificationVerdict` gate).
 > Companion constitution: [`GAUNTLET.md`](GAUNTLET.md). Platform manual: [`../agent.md`](../agent.md). Palantiri L8 notes: [`docs/PALANTIRI_FEEDBACK.md`](docs/PALANTIRI_FEEDBACK.md).
 
 ---

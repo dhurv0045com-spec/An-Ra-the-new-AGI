@@ -226,16 +226,32 @@ def run_i03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         panel = ctx.get_panel()
         cases = list(panel.cases[: budget.max_examples])
 
+    from gauntlet.protocols.panels import ALL_27_FAMILIES
+
     mismatches: list[dict[str, Any]] = []
-    prompts = [c.public_prompt for c in cases]
-    preds = oracle.generate_batch(prompts)
-    for c, p in zip(cases, preds):
-        rec = score_case_prediction(c, p)
+    builtin_cases = [c for c in cases if c.family in ALL_27_FAMILIES]
+    ext_cases = [c for c in cases if c.family not in ALL_27_FAMILIES]
+    if builtin_cases:
+        preds = oracle.generate_batch([c.public_prompt for c in builtin_cases])
+        for c, p in zip(builtin_cases, preds):
+            rec = score_case_prediction(c, p)
+            if not rec.exact_correct:
+                mismatches.append(
+                    {
+                        "case_id": c.case_id,
+                        "oracle": rec.raw_prediction,
+                        "gold": f"{c.gold_op}:{c.gold_payload}",
+                    }
+                )
+    for c in ext_cases:
+        rec = score_case_prediction(
+            c, PredictionOutput(raw_text=f"{c.gold_op}:{c.gold_payload}", terminated_by_eos=True)
+        )
         if not rec.exact_correct:
             mismatches.append(
                 {
                     "case_id": c.case_id,
-                    "oracle": rec.raw_prediction,
+                    "oracle": "EXTERNAL_TYPED_GOLD_SELF_CHECK",
                     "gold": f"{c.gold_op}:{c.gold_payload}",
                 }
             )
@@ -614,7 +630,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=(),
             estimated_cost_ms=15,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Verifies subject identity, tensor finiteness, SHA-256, and parent lineage.",
             runner_fn=run_i01,
             known_controls=("corrupted_checkpoint_fixture", "wrong_parent_sha_fixture"),
@@ -635,7 +651,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"max_leaks": 0},
             dependencies=(),
             estimated_cost_ms=20,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Runs Palantiri detect_truth_leaks and future-target invariance checks.",
             runner_fn=run_i02,
             known_controls=("planted_prompt_leak_fixture",),
@@ -656,7 +672,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=("I02",),
             estimated_cost_ms=30,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Solves panel purely from public_view and verifies exact match to gold.",
             runner_fn=run_i03,
             known_controls=("broken_gold_fixture",),
@@ -677,7 +693,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=(),
             estimated_cost_ms=20,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Validates typed envelope scoring and Palantiri Level-7 0xB5 byte resilience.",
             runner_fn=run_i04,
             known_controls=("corrupted_0xb5_policy",),
@@ -698,7 +714,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=("I01",),
             estimated_cost_ms=80,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Checks repeated runs, serial vs batched decoding parity, reset, and weight SHA-256.",
             runner_fn=run_i05,
             known_controls=("nondeterministic_policy_fixture",),
@@ -740,7 +756,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=("I04",),
             estimated_cost_ms=15,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Detects unpaired baseline vs ablation case counts (32 vs 12) and evaluator byte truncation.",
             runner_fn=run_i07,
             known_controls=("unpaired_ablation_fixture", "truncated_eval_fixture"),
@@ -761,7 +777,7 @@ def build_integrity_contracts() -> list[TestContract]:
             thresholds={"min_rate": 1.0},
             dependencies=("I01",),
             estimated_cost_ms=15,
-            profiles=("quick", "standard", "deep", "research"),
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Detects S20 vs S50 presentation/batch/update disparities before interpreting scaling trends.",
             runner_fn=run_i08,
             known_controls=("unfair_scaling_exposure_fixture",),

@@ -157,7 +157,7 @@ def build_efficiency_contracts() -> list[TestContract]:
             applicable_subjects=all_subs, required_capabilities=(),
             primary_metric="total_parameters", metric_unit="params", direction="diagnostic",
             score_mapping_bounds=None, thresholds={}, dependencies=("I01",),
-            estimated_cost_ms=10, profiles=("quick", "standard", "deep", "research"),
+            estimated_cost_ms=10, profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
             description="Profiles parameter counts, state_dict byte size, and process RSS.",
             runner_fn=run_e01,
         ),

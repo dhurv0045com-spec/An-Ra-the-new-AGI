@@ -526,3 +526,7 @@ Added development workers, staged selection, sealed scoring, profile and continu
 ### 2026-12-09 | Antigravity | Sync Palantiri Level 8 & GAUNTLET v2.0.0 Bridge Upgrades
 - Synced `anra_v5/planthir/` Level 8 (`7b6fbc0f`), shared `v5_training/{checkpoint,checkpoint_lock,optimizer}.py` (`allow_frozen=True`, `migrate_optimizer_state`, `_win_long_path`), `anra_v5/elendril/representation.py` (`decode_bytes_safe`), 3-way manuals, and Level 6–8 tests from `palantiri` without altering `gauntlet/`.
 - Verified `57 passed` (`test_planthir_level8.py`, `test_planthir_level7.py`, `test_planthir_two_agent_manuals.py`, `test_gauntlet_v2_x8_and_l8_contracts.py`, `test_avendi_y7.py`) and `10/10` `LEVEL8_SHIELD_PASS` on CPU (`cuda_available: false`).
+
+### 2026-12-09 | Antigravity | Sync X9A GAUNTLET Feedback Fixes & 6 Native HEXCORE Testers
+- Synced `gauntlet/` (`2.0.0`, `67` testers incl. `A14`–`A17`, `D11`, `C14`, `with_checkpoint`, eager `value_kind`, `"smoke"`/`"canary"` profiles, `build_external_panel`) and `tests/test_gauntlet_*.py` from `Elendril` (`a8027bd4`).
+- Verified `25 passed` across `tests/test_gauntlet_*.py` on `hitchhiker`.
