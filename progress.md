@@ -589,3 +589,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-09 | Antigravity | Sync X9A GAUNTLET Feedback Fixes & 6 Native HEXCORE Testers
 - Synced `gauntlet/` (`2.0.0`, `67` testers incl. `A14`–`A17`, `D11`, `C14`, `with_checkpoint`, eager `value_kind`, `"smoke"`/`"canary"` profiles, `build_external_panel`) and `tests/test_gauntlet_*.py` from `Elendril` (`a8027bd4`).
 - Verified `25 passed` across `tests/test_gauntlet_*.py` on `neon/hexcore-grand-discovery`.
+
+### 2026-12-10 | Antigravity | Sync V8-X9A Palantiri Level-8 Feedback Upgrades
+- Synced `anra_v5/planthir/` X9A feedback upgrades (`aa0ce683`: export symmetry, `GenerationTelemetryRecord` / `generate_telemetry_batch`, `GauntletBridge.build_external_panel` + list/dict coercion, `audit_zip_binary_members`, `CheckpointCatalog.inspect_zip_archive`/`from_paths`, `sys.executable` subprocess normalization) and 3-way manuals without altering `gauntlet/`.
+- Verified `test_planthir_level8.py`, `test_planthir_two_agent_manuals.py`, `test_gauntlet_v2_x8_and_l8_contracts.py`, and `6/6` solo (`14.43s`) on `test_gauntlet_x9a_feedback_and_hx_native.py` (`cuda_available: false`).

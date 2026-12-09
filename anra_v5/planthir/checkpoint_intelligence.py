@@ -502,14 +502,122 @@ def _restore_compact_fp16_object(
 
 
 class CheckpointCatalog:
-    """Discover, filter, diff, and restore historical checkpoints for counterfactual probing."""
+    """Discover, filter, diff, classify archives, and restore historical checkpoints for counterfactual probing."""
 
-    def __init__(self, records: Sequence[CheckpointRecord] = ()) -> None:
+    def __init__(
+        self,
+        records: Sequence[CheckpointRecord] = (),
+        *,
+        archive_classifications: Sequence[Mapping[str, Any]] = (),
+    ) -> None:
         self._records: list[CheckpointRecord] = list(records)
+        self._archive_classifications: tuple[dict[str, Any], ...] = tuple(dict(a) for a in archive_classifications)
 
     @property
     def records(self) -> tuple[CheckpointRecord, ...]:
         return tuple(self._records)
+
+    @property
+    def archive_classifications(self) -> tuple[dict[str, Any], ...]:
+        return self._archive_classifications
+
+    @staticmethod
+    def inspect_zip_archive(zip_path: Path | str) -> dict[str, Any]:
+        """Classify a `.zip` bundle as WEIGHTS_ARCHIVE vs NO_WEIGHTS_ARCHIVE and inference_only vs exact_resume."""
+
+        zp = Path(zip_path)
+        lp = win_long_path(zp)
+        if not lp.is_file():
+            raise FileNotFoundError(f"zip archive not found: {zp}")
+
+        h_zip = sha256()
+        with lp.open("rb") as fh:
+            while chunk := fh.read(1024 * 1024):
+                h_zip.update(chunk)
+
+        binary_suffixes = (".pt", ".pth", ".ckpt", ".safetensors")
+        weight_bins = {"model.bin", "model_fp16.bin"}
+        with zipfile.ZipFile(lp, "r") as zf:
+            members = sorted(info.filename for info in zf.infolist() if not info.filename.endswith("/"))
+
+        binary_members = [
+            m
+            for m in members
+            if m.lower().endswith(binary_suffixes) or PurePosixPath(m.lower()).name in weight_bins
+        ]
+        has_optimizer = any(PurePosixPath(m.lower()).name == "optimizer.bin" for m in members)
+        has_compaction = any(PurePosixPath(m.upper()).name == "COMPACTION_RECEIPT.JSON" for m in members)
+        has_rng = any(PurePosixPath(m.lower()).name == "rng.bin" for m in members)
+        has_cursor = any(PurePosixPath(m.lower()).name == "cursor.json" for m in members)
+        has_bundle_manifest = any(PurePosixPath(m.upper()).name == "BUNDLE_MANIFEST.JSON" for m in members)
+
+        has_weights = len(binary_members) > 0
+        archive_class = "WEIGHTS_ARCHIVE" if has_weights else "NO_WEIGHTS_ARCHIVE"
+        if not has_weights:
+            ctype = "none"
+            exact_capable = False
+        elif has_optimizer and not has_compaction and ((has_rng and has_cursor) or any(PurePosixPath(m.lower()).name in weight_bins for m in binary_members)):
+            ctype = "exact_resume"
+            exact_capable = True
+        else:
+            ctype = "inference_only"
+            exact_capable = False
+
+        return {
+            "schema": "anra-planthir-zip-classification-v1",
+            "path": str(zp),
+            "archive_name": zp.name,
+            "byte_size": int(os.path.getsize(lp)),
+            "archive_sha256": h_zip.hexdigest(),
+            "archive_classification": archive_class,
+            "checkpoint_type": ctype,
+            "exact_resume_capable": exact_capable,
+            "binary_member_count": len(binary_members),
+            "binary_members": binary_members,
+            "has_optimizer": has_optimizer,
+            "has_compaction_receipt": has_compaction,
+            "has_bundle_manifest": has_bundle_manifest,
+            "member_count": len(members),
+        }
+
+    @classmethod
+    def classify_archives(cls, paths: Sequence[Path | str]) -> list[dict[str, Any]]:
+        """Discover and classify `.zip` archives under any mix of file and directory paths."""
+
+        zip_paths: list[Path] = []
+        seen: set[str] = set()
+        for raw in paths:
+            p = Path(raw)
+            lp = win_long_path(p)
+            if not lp.exists():
+                continue
+            if lp.is_file() and p.suffix.lower() == ".zip":
+                norm = os.path.normcase(os.path.abspath(str(p)))
+                if norm not in seen:
+                    seen.add(norm)
+                    zip_paths.append(p)
+            elif lp.is_dir():
+                for zcand in sorted(lp.rglob("*.zip")):
+                    if zcand.is_file():
+                        plain = Path(_strip_win_long_prefix(zcand))
+                        norm = os.path.normcase(os.path.abspath(str(plain)))
+                        if norm not in seen:
+                            seen.add(norm)
+                            zip_paths.append(plain)
+        return [cls.inspect_zip_archive(zp) for zp in zip_paths]
+
+    @classmethod
+    def from_paths(
+        cls,
+        paths: Sequence[Path | str],
+        *,
+        include_all_generations: bool = False,
+    ) -> "CheckpointCatalog":
+        """Build a unified `CheckpointCatalog` from checkpoint stores AND `.zip` archives under `paths`."""
+
+        cat = cls.discover_checkpoints(paths, include_all_generations=include_all_generations)
+        zips = cls.classify_archives(paths)
+        return cls(cat.records, archive_classifications=zips)
 
     @staticmethod
     def inspect_pt_file(path: Path | str) -> dict[str, Any]:
