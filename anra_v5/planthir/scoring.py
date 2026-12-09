@@ -1431,8 +1431,105 @@ class ShardedEvaluationRunner:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class GenerationTelemetryRecord:
+    """Typed generation & log-probability telemetry record eliminating str-vs-dict ambiguity."""
+
+    text: str
+    mean_token_prob: float | None = None
+    seq_log_prob: float | None = None
+    valid_utf8: bool = True
+    terminated_by_eos: bool = True
+    generated_bytes: int | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "text": self.text,
+            "mean_token_prob": self.mean_token_prob,
+            "seq_log_prob": self.seq_log_prob,
+            "valid_utf8": bool(self.valid_utf8),
+            "terminated_by_eos": bool(self.terminated_by_eos),
+            "generated_bytes": (
+                int(self.generated_bytes)
+                if self.generated_bytes is not None
+                else len(self.text.encode("utf-8", errors="replace"))
+            ),
+            "metadata": dict(self.metadata),
+        }
+
+
+def normalize_generation_output(raw: Any) -> GenerationTelemetryRecord:
+    """Normalize `str`, `bytes`, `PredictionOutput`, `GenerationTelemetryRecord`, or legacy `dict` into a typed record."""
+
+    if isinstance(raw, GenerationTelemetryRecord):
+        return raw
+    if isinstance(raw, str):
+        return GenerationTelemetryRecord(text=raw, generated_bytes=len(raw.encode("utf-8", errors="replace")))
+    if isinstance(raw, (bytes, bytearray)):
+        txt = bytes(raw).decode("utf-8", errors="replace")
+        return GenerationTelemetryRecord(text=txt, valid_utf8=(b"\xef\xbf\xbd" not in txt.encode("utf-8")), generated_bytes=len(raw))
+    if isinstance(raw, Mapping):
+        if "text" in raw:
+            txt = str(raw["text"])
+        elif "raw_text" in raw:
+            txt = str(raw["raw_text"])
+        else:
+            raise KeyError("generation mapping must contain 'text' or 'raw_text'")
+        mtp = raw.get("mean_token_prob")
+        slp = raw.get("seq_log_prob")
+        gb = raw.get("generated_bytes")
+        return GenerationTelemetryRecord(
+            text=txt,
+            mean_token_prob=(float(mtp) if mtp is not None else None),
+            seq_log_prob=(float(slp) if slp is not None else None),
+            valid_utf8=bool(raw.get("valid_utf8", True)),
+            terminated_by_eos=bool(raw.get("terminated_by_eos", True)),
+            generated_bytes=(int(gb) if gb is not None else len(txt.encode("utf-8", errors="replace"))),
+            metadata={str(k): v for k, v in raw.items() if k not in {"text", "raw_text", "mean_token_prob", "seq_log_prob", "valid_utf8", "terminated_by_eos", "generated_bytes"}},
+        )
+    if hasattr(raw, "raw_text"):
+        txt = str(getattr(raw, "raw_text"))
+        conf = getattr(raw, "confidence", None)
+        return GenerationTelemetryRecord(
+            text=txt,
+            mean_token_prob=(float(conf) if conf is not None else None),
+            valid_utf8=bool(getattr(raw, "valid_utf8", True)),
+            terminated_by_eos=bool(getattr(raw, "terminated_by_eos", True)),
+            generated_bytes=int(getattr(raw, "generated_bytes", len(txt.encode("utf-8", errors="replace")))),
+        )
+    if hasattr(raw, "text"):
+        txt = str(getattr(raw, "text"))
+        return GenerationTelemetryRecord(text=txt, generated_bytes=len(txt.encode("utf-8", errors="replace")))
+    txt = str(raw)
+    return GenerationTelemetryRecord(text=txt, generated_bytes=len(txt.encode("utf-8", errors="replace")))
+
+
+def extract_generation_text(raw: Any) -> str:
+    """Safely extract clean `str` text from any generation output (`str`, `GenerationTelemetryRecord`, `Mapping`, etc.)."""
+
+    return normalize_generation_output(raw).text
+
+
+def generate_telemetry_batch(
+    model: Any,
+    prompts: Sequence[str],
+    **kwargs: Any,
+) -> list[GenerationTelemetryRecord]:
+    """Call `model.generate_telemetry_batch` if present, else normalize `model.generate_bytes_batch` cleanly."""
+
+    if hasattr(model, "generate_telemetry_batch") and callable(model.generate_telemetry_batch):
+        rows = model.generate_telemetry_batch(list(prompts), **kwargs)
+    elif hasattr(model, "generate_bytes_batch") and callable(model.generate_bytes_batch):
+        rows = model.generate_bytes_batch(list(prompts), **kwargs)
+    else:
+        raise TypeError(f"{type(model).__name__} must implement generate_telemetry_batch() or generate_bytes_batch()")
+    return [normalize_generation_output(r) for r in rows]
+
+
 __all__ = [
     "EvaluationCache",
+    "GenerationTelemetryRecord",
     "LengthAwareBatcher",
     "MultiTurnBellmanKernelEvaluator",
     "ShardedEvaluationRunner",
@@ -1441,7 +1538,10 @@ __all__ = [
     "batched_greedy_generate",
     "decode_bytes_safe",
     "decode_generated_bytes",
+    "extract_generation_text",
+    "generate_telemetry_batch",
     "infer_public_byte_bound",
+    "normalize_generation_output",
     "normalize_typed_value",
     "parse_typed_output_envelope",
     "score_typed_output",

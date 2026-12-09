@@ -648,3 +648,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Upgraded `gauntlet/` (`2.0.0`, `67` testers): added `SubjectAdapter.with_checkpoint(...)`, eager `GauntletCase.__post_init__` `value_kind` validation, sub-10s `"smoke"`/`"canary"` profiles (`smoke_canary_v1`), and `build_external_panel(panel_id, cases)` (`I03` external-gold self-check + `C12` rating fallback).
 - Promoted `6` Gen C-V5/V6/V7 mechanisms (`HX02`, `HX06`, `HX07`/`HX13`, `HX09`, `HX11`, `HX12`) to native testers `A14`–`A17`, `D11`, and `C14` with diagnostics, `rating_profiles`, and defect fixtures.
 - Verified `25 passed` (`tests/test_gauntlet_*.py` including `test_gauntlet_x9a_feedback_and_hx_native.py`) with zero warnings on `Elendril`.
+
+### 2026-12-10 | Antigravity | Sync V8-X9A Palantiri Level-8 Feedback Upgrades
+- Synced `anra_v5/planthir/` X9A feedback upgrades (`aa0ce683`: `anra_v5.{palantiri,planthir,planter}` `__all__` symmetry, `GenerationTelemetryRecord` / `generate_telemetry_batch`, `GauntletBridge.build_external_panel` + list/dict coercion, `audit_zip_binary_members`, `CheckpointCatalog.inspect_zip_archive`/`from_paths`, `sys.executable` subprocess normalization) and 3-way manuals without altering `gauntlet/`.
+- Verified `test_planthir_level8.py`, `test_planthir_two_agent_manuals.py`, `test_gauntlet_v2_x8_and_l8_contracts.py`, `test_x9a_discovery.py` (passed in batch), plus `6/6` solo (`12.02s`) on `test_gauntlet_x9a_feedback_and_hx_native.py` (`cuda_available: false`).

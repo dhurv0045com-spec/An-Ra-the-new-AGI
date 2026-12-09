@@ -167,6 +167,8 @@ class IndependentWorkerScheduler:
         t0 = time.perf_counter()
         log_path = log_dir / f"{job.worker_id}.log"
         cmd = list(job.resolved_command())
+        if cmd and str(cmd[0]) in ("python", "python3"):
+            cmd[0] = sys.executable
         env = dict(os.environ)
         env.setdefault("PYTHONHASHSEED", "0")
         env.setdefault("OMP_NUM_THREADS", "1")
