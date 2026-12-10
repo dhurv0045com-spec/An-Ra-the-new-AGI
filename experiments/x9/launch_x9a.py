@@ -167,12 +167,21 @@ def qualify_production_configs(
 
                 model.eval()
                 gen = model.generate_bytes_batch([str(cases[0]["prompt"])], max_new_bytes_list=[16])
+                mc_ok = True
+                if hasattr(model, "execute_metacognitive_inference"):
+                    mc = model.execute_metacognitive_inference(
+                        str(cases[0]["prompt"]),
+                        max_steps=1,
+                        max_new_bytes=8,
+                    )
+                    mc_ok = isinstance(mc, Mapping) and len(mc.get("actions", ())) >= 1
                 peak_vram = int(torch.cuda.max_memory_allocated(dev)) if use_amp else 0
                 ok = (
                     bool(torch.isfinite(loss))
                     and isinstance(gen, list)
                     and len(gen) == 1
                     and isinstance(gen[0], str)
+                    and mc_ok
                 )
                 results.append(
                     {
@@ -830,11 +839,35 @@ def run_campaign(
                 note=f"All {len(ob.required_job_ids)} required X9A jobs completed and archived.",
             )
 
+    verified_evidence: dict[str, Any] = {
+        "historical_inventory": hist_inv,
+        "handoff_manifest": handoff,
+        "handoff_sha256": handoff_sha,
+        "full_zip_binary_audit": full_zip_audit,
+        "param_parity": {
+            "S9": bool(x9_parameter_parity_report("S9").get("all_passed", False)),
+            "S20": bool(x9_parameter_parity_report("S20").get("all_passed", False)),
+        },
+    }
+    if exposure_audits:
+        verified_evidence["matched_exposure"] = exposure_audits
+    for ev_key in (
+        "dev_comp_accuracy",
+        "c4_01_causal_drop",
+        "dynamic_memory_accuracy",
+        "continual_retention_score",
+        "optimizer_receipt",
+        "step_ms",
+    ):
+        ev_map = {jid: rec[ev_key] for jid, rec in receipts.items() if ev_key in rec}
+        if ev_map:
+            verified_evidence[ev_key] = ev_map
+
     ob_summary = ledger.evaluate_completion(
         completed_job_ids=sorted(receipts.keys()),
         total_registered_jobs=len(all_jobs),
         confirmation_executed=False,
-        verified_evidence={"full_zip_binary_audit": full_zip_audit, "handoff_sha256": handoff_sha},
+        verified_evidence=verified_evidence,
     )
 
     final_status = sanitize_for_json(

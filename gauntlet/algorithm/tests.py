@@ -125,6 +125,7 @@ def _sample_cases() -> list[dict[str, Any]]:
 def _independent_reference_ce(model: nn.Module, cases: Sequence[Mapping[str, Any]], reduction: str = "example") -> float:
     """Independent scalar reference cross-entropy over eligible target bytes (incl. EOS)."""
     model.eval()
+    dev = next((p.device for p in model.parameters()), torch.device("cpu"))
     per_ex: list[float] = []
     tot_nll = 0.0
     tot_tok = 0
@@ -133,9 +134,9 @@ def _independent_reference_ce(model: nn.Module, cases: Sequence[Mapping[str, Any
             ids, elig, end = encode_byte_prompt_and_target(
                 str(c["prompt"]), str(c["private_gold"]["typed_target"]), max_length=256
             )
-            toks = torch.tensor([ids], dtype=torch.long)
+            toks = torch.tensor([ids], dtype=torch.long, device=dev)
             pos, mask = packed_layout(torch.zeros_like(toks), torch_module=torch)
-            ends = torch.tensor([end], dtype=torch.long)
+            ends = torch.tensor([end], dtype=torch.long, device=dev)
             logp = model(toks, pos, mask, prompt_end_positions=ends)["log_p_unified"][0]
             ex_nll = 0.0
             ex_cnt = 0

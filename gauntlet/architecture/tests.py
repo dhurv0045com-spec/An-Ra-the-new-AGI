@@ -888,16 +888,17 @@ def run_a17(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         r_clone = copy.deepcopy(router)
         r_clone.train()
         r_clone.zero_grad(set_to_none=True)
+        r_dev = next((p.device for p in r_clone.parameters()), torch.device("cpu"))
         d = getattr(r_clone, "d_state", 8)
-        log_p = (torch.randn(2, d) * 20.0).detach().requires_grad_(True)  # Extreme confidence scale skew
-        state = (torch.randn(2, d) * 0.1).detach().requires_grad_(True)
+        log_p = (torch.randn(2, d, device=r_dev) * 20.0).detach().requires_grad_(True)  # Extreme confidence scale skew
+        state = (torch.randn(2, d, device=r_dev) * 0.1).detach().requires_grad_(True)
         with torch.enable_grad():
             try:
                 out = r_clone(log_p, state)
             except TypeError:
                 out = r_clone(state)
             if isinstance(out, Mapping):
-                loss = sum((v.float().square().mean() for v in out.values() if isinstance(v, torch.Tensor)), torch.tensor(0.0))
+                loss = sum((v.float().square().mean() for v in out.values() if isinstance(v, torch.Tensor)), torch.tensor(0.0, device=r_dev))
             elif isinstance(out, (tuple, list)):
                 loss = out[0].float().square().mean()
             else:

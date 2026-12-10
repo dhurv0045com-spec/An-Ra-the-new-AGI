@@ -561,3 +561,83 @@ def test_measured_admission_safe_interruption_and_verified_continuation(tmp_path
     rec2 = json.loads((ses2 / "jobs" / "X9A_DISC_A01_S9_7" / "receipt.json").read_text(encoding="utf-8"))
     assert rec2["resumed_from_interrupted"] is True
     assert s2["full_zip_binary_audit"]["passed"] is True
+
+
+def test_metacog_controller_matches_module_device_and_meta_safe(monkeypatch: pytest.MonkeyPatch) -> None:
+    from experiments.x8.hexcore import VerifierResidualStoppingController as X8StoppingController
+    from experiments.x9.donors import ExecutedMetacognitiveController
+
+    ctrl = ExecutedMetacognitiveController()
+    seen_devices: list[tuple[torch.device, ...]] = []
+    orig_forward = ctrl.stopping.forward
+
+    def _spy_forward(res_t: torch.Tensor, p_t: torch.Tensor, m_t: torch.Tensor, e_t: torch.Tensor) -> torch.Tensor:
+        seen_devices.append((res_t.device, p_t.device, m_t.device, e_t.device))
+        return orig_forward(res_t, p_t, m_t, e_t)
+
+    monkeypatch.setattr(ctrl.stopping, "forward", _spy_forward)
+    action = ctrl.decide_action(
+        structural_residual=0.0,
+        top1_prob=0.9,
+        margin=0.8,
+        norm_entropy=0.1,
+        step_idx=0,
+        max_steps=3,
+    )
+    assert action in ExecutedMetacognitiveController.ACTIONS
+    expected_dev = next(ctrl.stopping.parameters()).device
+    assert seen_devices and all(d == expected_dev for d in seen_devices[0])
+
+    # Move stopping controller to 'meta' device and pass CPU tensors: forward must align to module device cleanly.
+    meta_stop = X8StoppingController().to("meta")
+    out_meta = meta_stop(
+        torch.tensor([0.0]),
+        torch.tensor([0.9]),
+        torch.tensor([0.8]),
+        torch.tensor([0.1]),
+    )
+    assert out_meta.device.type == "meta"
+
+
+def test_preflight_qualify_exercises_metacog_and_obligation_evidence_keys(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import experiments.x9.launch_x9a as lx
+
+    metacog_calls: list[str] = []
+    jobs = build_x9_registry("X9A")
+    sample_jobs = [j for j in jobs if j.job_id in ("X9A_DISC_A01_S9_7", "X9A_DISC_A18_S9_7")]
+    orig_build_x9_model = lx.build_x9_model
+
+    def _tracked_build(arch: str, scale: str = "S9", *, seed: int = 7):
+        m = orig_build_x9_model(arch, scale=scale, seed=seed)
+        if hasattr(m, "execute_metacognitive_inference"):
+            orig_mc = m.execute_metacognitive_inference
+
+            def _wrapped_mc(prompt: str, **kwargs):
+                metacog_calls.append(arch)
+                return orig_mc(prompt, **kwargs)
+
+            m.execute_metacognitive_inference = _wrapped_mc  # type: ignore[method-assign]
+        return m
+
+    monkeypatch.setattr(lx, "build_x9_model", _tracked_build)
+    qual = qualify_production_configs(sample_jobs, devices=["cpu"])
+    assert qual["passed"] is True, qual
+    assert len(metacog_calls) == len(sample_jobs)
+
+    res = run_campaign(
+        output_dir=tmp_path / "ob_canary",
+        mode="cpu_canary",
+        devices=["cpu"],
+        scale_override="tiny",
+        updates_override=1,
+        max_jobs=1,
+        eval_per_panel=4,
+        kaggle_input_root=tmp_path / "empty_input",
+        hist_budget_seconds=5.0,
+    )
+    ob = res["obligation_completion"]
+    assert not any("CARRY_X7B_CONFIRMATION_HANDOFF" in d for d in ob.get("defects", ())), ob
+    assert not any("OBLIGATION_MISSING_EVIDENCE:X9A_" in d for d in ob.get("defects", ())), ob

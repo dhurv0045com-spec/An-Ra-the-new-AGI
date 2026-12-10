@@ -622,10 +622,11 @@ class ExecutedMetacognitiveController(nn.Module):
     ) -> str:
         """Select action strictly from public structural & uncertainty signals (zero oracle truth)."""
         with torch.no_grad():
-            res_t = torch.tensor([structural_residual], dtype=torch.float32)
-            p_t = torch.tensor([top1_prob], dtype=torch.float32)
-            m_t = torch.tensor([margin], dtype=torch.float32)
-            e_t = torch.tensor([norm_entropy], dtype=torch.float32)
+            dev = next(self.stopping.parameters()).device
+            res_t = torch.tensor([structural_residual], dtype=torch.float32, device=dev)
+            p_t = torch.tensor([top1_prob], dtype=torch.float32, device=dev)
+            m_t = torch.tensor([margin], dtype=torch.float32, device=dev)
+            e_t = torch.tensor([norm_entropy], dtype=torch.float32, device=dev)
             halt_logit = float(self.stopping(res_t, p_t, m_t, e_t).item())
 
         if structural_residual > 0.5:

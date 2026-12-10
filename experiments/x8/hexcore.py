@@ -823,19 +823,17 @@ class VerifierResidualStoppingController(nn.Module):
         margin: torch.Tensor,
         norm_entropy: torch.Tensor,
     ) -> torch.Tensor:
-        with torch.amp.autocast(_fp32_dev(top1_prob), enabled=False):
-            feats = torch.stack(
-                [
-                    structural_residual.float(),
-                    top1_prob.float(),
-                    margin.float(),
-                    norm_entropy.float(),
-                ],
-                dim=-1,
-            )
+        dev = self.net[0].weight.device
+        dev_type = "cuda" if dev.type == "cuda" else "cpu"
+        with torch.amp.autocast(dev_type, enabled=False):
+            res_f = structural_residual.to(device=dev, dtype=torch.float32)
+            p_f = top1_prob.to(device=dev, dtype=torch.float32)
+            m_f = margin.to(device=dev, dtype=torch.float32)
+            e_f = norm_entropy.to(device=dev, dtype=torch.float32)
+            feats = torch.stack([res_f, p_f, m_f, e_f], dim=-1)
             # Grounded safety clamp: if structural residual > 0.5, strongly suppress halt logit
             raw = self.net(feats).squeeze(-1)
-            return raw - 8.0 * (structural_residual.float() > 0.5).float()
+            return raw - 8.0 * (res_f > 0.5).float()
 
 
 class PureInternalStoppingController(nn.Module):
