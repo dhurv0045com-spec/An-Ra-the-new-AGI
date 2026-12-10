@@ -657,3 +657,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Corrected the mixed loose/ZIP checkpoint regression (22 physical references, 11 distinct hashes after a full pass); report unresolved identities separately and do not screen when budget is zero.
 - Added full deduplication, tight-budget, ZIP-only staging/cleanup and zero-budget assertions; preserved strict scoring, all 54 jobs and the existing notebook unchanged.
 - Source inspection and focused accounting verification; full repository and dual-T4 execution pending.
+
+### 2026-12-10 | Antigravity | Audit ELENDRIL_V8_X2_PARENT_CHECKPOINTS.zip (`4.60 GiB`, 6 S20 Parents)
+- Verified `84/84` manifest SHA-256 hashes, `6/6` `u2368==LATEST` & Run 3 exact SHA-256 matches, `3/3` paired init backbones, finite `AdamW` step-`2368` `exact_resume` states, and `R-noedge` vs `F-cap` (`+496,224` pointer/slot params, higher `F-cap` backbone drift).
+- Verified `strict=True` live CPU evaluation (`72` balanced episodes × `6` models, `0` mutation: `R-noedge` `70.83%` vs `F-cap` `23.15%`) and published `Experiment Result/V8-X2/PARENT_CHECKPOINTS_{REPORT.md,AUDIT.json}`.
