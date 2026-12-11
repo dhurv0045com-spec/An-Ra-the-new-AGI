@@ -1,0 +1,86 @@
+{
+  "checkpoints": {
+    "A01_s19": {
+      "architecture": "X9-S9-Ref",
+      "checkpoint_bytes": 110230619,
+      "checkpoint_sha256": "a0e63c2ae99a268d22da481838a0b88d3bd08553a88d99d34a66cc0283afc521",
+      "job_id": "X9A_DISC_A01_S9_19",
+      "objective": "pure-ce",
+      "parameter_count": 9178009,
+      "pre_eval_param_sha256": "a84587677c15ee19ad8d748a739d5203934cacf38e458a629877f3cba4ca6a2f",
+      "recipe": "broad_fresh",
+      "scale": "S9",
+      "seed": 19,
+      "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+    },
+    "A01_s7": {
+      "architecture": "X9-S9-Ref",
+      "checkpoint_bytes": 110230619,
+      "checkpoint_sha256": "8a7dd5ea88c767670072baecfb558735c419ea92f720c06ddcd82157ecd53fff",
+      "job_id": "X9A_DISC_A01_S9_7",
+      "objective": "pure-ce",
+      "parameter_count": 9178009,
+      "pre_eval_param_sha256": "a3296347eb4d1d2a6493e9bb570dd034b9541cd5e1981b2e536a33065f82dec6",
+      "recipe": "broad_fresh",
+      "scale": "S9",
+      "seed": 7,
+      "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+    },
+    "A13_s19": {
+      "architecture": "X9-Metacog",
+      "checkpoint_bytes": 111983219,
+      "checkpoint_sha256": "235f4c8a1063a7146b00c8b896616dad936c7bf0a462a26045832a9af5b6e83f",
+      "job_id": "X9A_DISC_A13_S9_19",
+      "objective": "metacog-executed-rl-ce",
+      "parameter_count": 9321922,
+      "pre_eval_param_sha256": "f5b0138d70575ccafcb04247d0c2a3f601130196234e030949bc8c96ffba7790",
+      "recipe": "metacog_voi_active",
+      "scale": "S9",
+      "seed": 19,
+      "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+    },
+    "A13_s7": {
+      "architecture": "X9-Metacog",
+      "checkpoint_bytes": 111983219,
+      "checkpoint_sha256": "3bcf43747da260eee7fe815a659d7b73cb3cb5961ef9049c8e7353aff40eb570",
+      "job_id": "X9A_DISC_A13_S9_7",
+      "objective": "metacog-executed-rl-ce",
+      "parameter_count": 9321922,
+      "pre_eval_param_sha256": "3243c0a10b7b9d73f3ddf28ddab33ec9ff41bf139a0d7c090988790dcf416b1e",
+      "recipe": "metacog_voi_active",
+      "scale": "S9",
+      "seed": 7,
+      "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+    }
+  },
+  "dev_96_reproduction": {
+    "oneshot_s19": 31,
+    "oneshot_s7": 39,
+    "step0_parity_192_of_192": {
+      "seed_19": true,
+      "seed_7": true
+    },
+    "stock_full_shipped_s19": 39,
+    "stock_full_shipped_s7": 36,
+    "stock_full_strict_no_fallback_s19": 34,
+    "stock_full_strict_no_fallback_s7": 36
+  },
+  "git_head": "f833bbe297c607399d62f70b09ac4889eb7f0fb4",
+  "old_12_regression": {
+    "seed_19": {
+      "oneshot_correct": 12,
+      "step0_parity_12_of_12": true,
+      "stock_correct": 12,
+      "worker_accuracy": 1.0
+    },
+    "seed_7": {
+      "oneshot_correct": 11,
+      "step0_parity_12_of_12": true,
+      "stock_correct": 8,
+      "worker_accuracy": 0.6666666666666666
+    }
+  },
+  "schema": "anra-x9a-a13-stage1-reproduction-v1",
+  "source_commit": "863774e4193749490fb024c36959250e69d132f2",
+  "stage1_passed": true
+}

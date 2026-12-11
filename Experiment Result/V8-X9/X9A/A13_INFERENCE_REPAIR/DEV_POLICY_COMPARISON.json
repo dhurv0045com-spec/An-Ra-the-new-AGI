@@ -1,0 +1,841 @@
+{
+  "dev_summaries": {
+    "A01_oneshot_s19": {
+      "by_difficulty": {
+        "close_call": 0.0,
+        "easy": 0.0
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.0,
+        "Query<->Abstain": 0.0,
+        "Query<->Answer": 0.0
+      },
+      "failed_pairs_count": 96,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 1.0,
+      "malformed_first_rate": 1.0,
+      "mean_decoded_bytes": 16.0,
+      "mean_fallback_aware_regret": 1.280833333333331,
+      "mean_forward_calls": 16.0,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 1.280833333333331,
+      "mean_wall_ms": 551.7357500000002,
+      "pair_accuracy": 0.0,
+      "pair_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pairs_both_correct": 0,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 64
+        }
+      },
+      "policy": "A01_oneshot",
+      "prompt_accuracy": 0.0,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "A01_oneshot_s7": {
+      "by_difficulty": {
+        "close_call": 0.0,
+        "easy": 0.0
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.0,
+        "Query<->Abstain": 0.0,
+        "Query<->Answer": 0.0
+      },
+      "failed_pairs_count": 96,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 1.0,
+      "malformed_first_rate": 1.0,
+      "mean_decoded_bytes": 7.234375,
+      "mean_fallback_aware_regret": 1.280833333333331,
+      "mean_forward_calls": 8.03125,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 1.280833333333331,
+      "mean_wall_ms": 273.9349999999999,
+      "pair_accuracy": 0.0,
+      "pair_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "pairs_both_correct": 0,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "count": 64
+        }
+      },
+      "policy": "A01_oneshot",
+      "prompt_accuracy": 0.0,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "conf_retry_4cand_s19": {
+      "by_difficulty": {
+        "close_call": 0.5,
+        "easy": 0.4375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.46875,
+        "Query<->Abstain": 0.78125,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 51,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.541666666666667,
+      "mean_fallback_aware_regret": 0.04296875000000002,
+      "mean_forward_calls": 1.0416666666666667,
+      "mean_steps": 1.0416666666666667,
+      "mean_utility_regret": 0.04296875000000002,
+      "mean_wall_ms": 110.026515625,
+      "pair_accuracy": 0.46875,
+      "pair_accuracy_ci95": [
+        0.375,
+        0.5625
+      ],
+      "pairs_both_correct": 45,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 1.0,
+          "correct": 64,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.3125,
+          "correct": 10,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.78125,
+          "correct": 50,
+          "count": 64
+        }
+      },
+      "policy": "conf_retry_4cand",
+      "prompt_accuracy": 0.7135416666666666,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 24
+    },
+    "conf_retry_4cand_s7": {
+      "by_difficulty": {
+        "close_call": 0.3541666666666667,
+        "easy": 0.4375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.25,
+        "Query<->Abstain": 0.8125,
+        "Query<->Answer": 0.125
+      },
+      "failed_pairs_count": 58,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 7.166666666666667,
+      "mean_fallback_aware_regret": 0.043125,
+      "mean_forward_calls": 1.109375,
+      "mean_steps": 1.109375,
+      "mean_utility_regret": 0.043125,
+      "mean_wall_ms": 113.06776562499999,
+      "pair_accuracy": 0.3958333333333333,
+      "pair_accuracy_ci95": [
+        0.3020833333333333,
+        0.4895833333333333
+      ],
+      "pairs_both_correct": 38,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.9375,
+          "correct": 60,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.1875,
+          "correct": 6,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.4375,
+          "correct": 14,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.71875,
+          "correct": 46,
+          "count": 64
+        }
+      },
+      "policy": "conf_retry_4cand",
+      "prompt_accuracy": 0.65625,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 3,
+      "vs_oneshot_wrong_to_correct": 2
+    },
+    "invalid_only_retry_s19": {
+      "by_difficulty": {
+        "close_call": 0.2708333333333333,
+        "easy": 0.375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.21875,
+        "Query<->Abstain": 0.59375,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 65,
+      "forced_fallback_rate": 0.171875,
+      "malformed_final_rate": 0.171875,
+      "malformed_first_rate": 0.171875,
+      "mean_decoded_bytes": 7.286458333333333,
+      "mean_fallback_aware_regret": 0.041666666666666664,
+      "mean_forward_calls": 8.458333333333334,
+      "mean_steps": 1.171875,
+      "mean_utility_regret": 0.23072916666666665,
+      "mean_wall_ms": 338.6380364583334,
+      "pair_accuracy": 0.3229166666666667,
+      "pair_accuracy_ci95": [
+        0.22916666666666666,
+        0.4166666666666667
+      ],
+      "pairs_both_correct": 31,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.78125,
+          "correct": 50,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.28125,
+          "correct": 9,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.21875,
+          "correct": 7,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.734375,
+          "correct": 47,
+          "count": 64
+        }
+      },
+      "policy": "invalid_only_retry",
+      "prompt_accuracy": 0.5885416666666666,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "invalid_only_retry_s7": {
+      "by_difficulty": {
+        "close_call": 0.375,
+        "easy": 0.4375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.25,
+        "Query<->Abstain": 0.8125,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 57,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.354166666666667,
+      "mean_fallback_aware_regret": 0.0434375,
+      "mean_forward_calls": 7.354166666666667,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 0.0434375,
+      "mean_wall_ms": 297.15618229166665,
+      "pair_accuracy": 0.40625,
+      "pair_accuracy_ci95": [
+        0.3125,
+        0.5
+      ],
+      "pairs_both_correct": 39,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.9375,
+          "correct": 60,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.15625,
+          "correct": 5,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.765625,
+          "correct": 49,
+          "count": 64
+        }
+      },
+      "policy": "invalid_only_retry",
+      "prompt_accuracy": 0.6614583333333334,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "invalid_only_then_4cand_s19": {
+      "by_difficulty": {
+        "close_call": 0.4791666666666667,
+        "easy": 0.4166666666666667
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.4375,
+        "Query<->Abstain": 0.75,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 53,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.171875,
+      "mean_decoded_bytes": 7.458333333333333,
+      "mean_fallback_aware_regret": 0.04125000000000001,
+      "mean_forward_calls": 7.411458333333333,
+      "mean_steps": 1.171875,
+      "mean_utility_regret": 0.04125000000000001,
+      "mean_wall_ms": 315.1488124999999,
+      "pair_accuracy": 0.4479166666666667,
+      "pair_accuracy_ci95": [
+        0.3541666666666667,
+        0.5416666666666666
+      ],
+      "pairs_both_correct": 43,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 1.0,
+          "correct": 64,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.28125,
+          "correct": 9,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.765625,
+          "correct": 49,
+          "count": 64
+        }
+      },
+      "policy": "invalid_only_then_4cand",
+      "prompt_accuracy": 0.703125,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 22
+    },
+    "invalid_only_then_4cand_s7": {
+      "by_difficulty": {
+        "close_call": 0.375,
+        "easy": 0.4375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.25,
+        "Query<->Abstain": 0.8125,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 57,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.354166666666667,
+      "mean_fallback_aware_regret": 0.0434375,
+      "mean_forward_calls": 7.354166666666667,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 0.0434375,
+      "mean_wall_ms": 304.75893229166667,
+      "pair_accuracy": 0.40625,
+      "pair_accuracy_ci95": [
+        0.3125,
+        0.5
+      ],
+      "pairs_both_correct": 39,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.9375,
+          "correct": 60,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.15625,
+          "correct": 5,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.765625,
+          "correct": 49,
+          "count": 64
+        }
+      },
+      "policy": "invalid_only_then_4cand",
+      "prompt_accuracy": 0.6614583333333334,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "legal_4cand_decoder_s19": {
+      "by_difficulty": {
+        "close_call": 0.4791666666666667,
+        "easy": 0.4166666666666667
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.4375,
+        "Query<->Abstain": 0.75,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 53,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.255208333333333,
+      "mean_fallback_aware_regret": 0.04125000000000001,
+      "mean_forward_calls": 1.0,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 0.04125000000000001,
+      "mean_wall_ms": 97.61246875000002,
+      "pair_accuracy": 0.4479166666666667,
+      "pair_accuracy_ci95": [
+        0.3541666666666667,
+        0.5416666666666666
+      ],
+      "pairs_both_correct": 43,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 1.0,
+          "correct": 64,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.28125,
+          "correct": 9,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.765625,
+          "correct": 49,
+          "count": 64
+        }
+      },
+      "policy": "legal_4cand_decoder",
+      "prompt_accuracy": 0.703125,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 22
+    },
+    "legal_4cand_decoder_s7": {
+      "by_difficulty": {
+        "close_call": 0.375,
+        "easy": 0.4375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.25,
+        "Query<->Abstain": 0.8125,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 57,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.354166666666667,
+      "mean_fallback_aware_regret": 0.0434375,
+      "mean_forward_calls": 1.0,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 0.0434375,
+      "mean_wall_ms": 100.93603124999997,
+      "pair_accuracy": 0.40625,
+      "pair_accuracy_ci95": [
+        0.3125,
+        0.5
+      ],
+      "pairs_both_correct": 39,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.9375,
+          "correct": 60,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.15625,
+          "correct": 5,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.765625,
+          "correct": 49,
+          "count": 64
+        }
+      },
+      "policy": "legal_4cand_decoder",
+      "prompt_accuracy": 0.6614583333333334,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "oneshot_s19": {
+      "by_difficulty": {
+        "close_call": 0.2708333333333333,
+        "easy": 0.375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.21875,
+        "Query<->Abstain": 0.59375,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 65,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.171875,
+      "malformed_first_rate": 0.171875,
+      "mean_decoded_bytes": 6.239583333333333,
+      "mean_fallback_aware_regret": 0.23072916666666665,
+      "mean_forward_calls": 7.239583333333333,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 0.23072916666666665,
+      "mean_wall_ms": 284.52582812499986,
+      "pair_accuracy": 0.3229166666666667,
+      "pair_accuracy_ci95": [
+        0.22916666666666666,
+        0.4166666666666667
+      ],
+      "pairs_both_correct": 31,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.78125,
+          "correct": 50,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.28125,
+          "correct": 9,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.21875,
+          "correct": 7,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.734375,
+          "correct": 47,
+          "count": 64
+        }
+      },
+      "policy": "oneshot",
+      "prompt_accuracy": 0.5885416666666666,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "oneshot_s7": {
+      "by_difficulty": {
+        "close_call": 0.375,
+        "easy": 0.4375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.25,
+        "Query<->Abstain": 0.8125,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 57,
+      "forced_fallback_rate": 0.0,
+      "malformed_final_rate": 0.0,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.354166666666667,
+      "mean_fallback_aware_regret": 0.0434375,
+      "mean_forward_calls": 7.354166666666667,
+      "mean_steps": 1.0,
+      "mean_utility_regret": 0.0434375,
+      "mean_wall_ms": 287.1679218749999,
+      "pair_accuracy": 0.40625,
+      "pair_accuracy_ci95": [
+        0.3125,
+        0.5
+      ],
+      "pairs_both_correct": 39,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.9375,
+          "correct": 60,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.15625,
+          "correct": 5,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.765625,
+          "correct": 49,
+          "count": 64
+        }
+      },
+      "policy": "oneshot",
+      "prompt_accuracy": 0.6614583333333334,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 0
+    },
+    "stock_full_s19": {
+      "by_difficulty": {
+        "close_call": 0.3333333333333333,
+        "easy": 0.375
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.3125,
+        "Query<->Abstain": 0.59375,
+        "Query<->Answer": 0.15625
+      },
+      "failed_pairs_count": 62,
+      "forced_fallback_rate": 0.08854166666666667,
+      "malformed_final_rate": 0.08854166666666667,
+      "malformed_first_rate": 0.171875,
+      "mean_decoded_bytes": 8.114583333333334,
+      "mean_fallback_aware_regret": 0.05114583333333333,
+      "mean_forward_calls": 10.65625,
+      "mean_steps": 1.2708333333333333,
+      "mean_utility_regret": 0.14854166666666666,
+      "mean_wall_ms": 432.79812499999997,
+      "pair_accuracy": 0.3541666666666667,
+      "pair_accuracy_ci95": [
+        0.2604166666666667,
+        0.4479166666666667
+      ],
+      "pairs_both_correct": 34,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.78125,
+          "correct": 50,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.28125,
+          "correct": 9,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.34375,
+          "correct": 11,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.734375,
+          "correct": 47,
+          "count": 64
+        }
+      },
+      "policy": "stock_full",
+      "prompt_accuracy": 0.609375,
+      "seed": 19,
+      "vs_oneshot_correct_to_wrong": 0,
+      "vs_oneshot_wrong_to_correct": 4
+    },
+    "stock_full_s7": {
+      "by_difficulty": {
+        "close_call": 0.3541666666666667,
+        "easy": 0.3958333333333333
+      },
+      "by_pair_type": {
+        "Answer<->Abstain": 0.25,
+        "Query<->Abstain": 0.75,
+        "Query<->Answer": 0.125
+      },
+      "failed_pairs_count": 60,
+      "forced_fallback_rate": 0.010416666666666666,
+      "malformed_final_rate": 0.020833333333333332,
+      "malformed_first_rate": 0.0,
+      "mean_decoded_bytes": 6.6875,
+      "mean_fallback_aware_regret": 0.06276041666666664,
+      "mean_forward_calls": 8.760416666666666,
+      "mean_steps": 1.0364583333333333,
+      "mean_utility_regret": 0.07421874999999996,
+      "mean_wall_ms": 359.3040572916666,
+      "pair_accuracy": 0.375,
+      "pair_accuracy_ci95": [
+        0.28125,
+        0.46875
+      ],
+      "pairs_both_correct": 36,
+      "pairs_total": 96,
+      "per_action": {
+        "ABSTAIN": {
+          "accuracy": 0.9375,
+          "correct": 60,
+          "count": 64
+        },
+        "ANSWER:A": {
+          "accuracy": 0.15625,
+          "correct": 5,
+          "count": 32
+        },
+        "ANSWER:B": {
+          "accuracy": 0.40625,
+          "correct": 13,
+          "count": 32
+        },
+        "QUERY": {
+          "accuracy": 0.71875,
+          "correct": 46,
+          "count": 64
+        }
+      },
+      "policy": "stock_full",
+      "prompt_accuracy": 0.6458333333333334,
+      "seed": 7,
+      "vs_oneshot_correct_to_wrong": 3,
+      "vs_oneshot_wrong_to_correct": 0
+    }
+  },
+  "locked_tau_for_conf_retry_4cand": 0.4,
+  "nominated_policy": "conf_retry_4cand",
+  "nomination_ranking": [
+    {
+      "mean_pair_acc": 0.432292,
+      "min_seed_pair_acc": 0.395833,
+      "policy": "conf_retry_4cand"
+    },
+    {
+      "mean_pair_acc": 0.427083,
+      "min_seed_pair_acc": 0.40625,
+      "policy": "legal_4cand_decoder"
+    },
+    {
+      "mean_pair_acc": 0.427083,
+      "min_seed_pair_acc": 0.40625,
+      "policy": "invalid_only_then_4cand"
+    },
+    {
+      "mean_pair_acc": 0.364583,
+      "min_seed_pair_acc": 0.322917,
+      "policy": "invalid_only_retry"
+    }
+  ],
+  "schema": "anra-x9a-a13-dev-comparison-v1",
+  "tau_sweep": [
+    {
+      "mean_pair_acc": 0.421875,
+      "retry_rate_s19": 0.0,
+      "retry_rate_s7": 0.015625,
+      "seed19_pair_acc": 0.4479166666666667,
+      "seed7_pair_acc": 0.3958333333333333,
+      "tau": 0.05
+    },
+    {
+      "mean_pair_acc": 0.421875,
+      "retry_rate_s19": 0.0,
+      "retry_rate_s7": 0.020833333333333332,
+      "seed19_pair_acc": 0.4479166666666667,
+      "seed7_pair_acc": 0.3958333333333333,
+      "tau": 0.1
+    },
+    {
+      "mean_pair_acc": 0.421875,
+      "retry_rate_s19": 0.0,
+      "retry_rate_s7": 0.020833333333333332,
+      "seed19_pair_acc": 0.4479166666666667,
+      "seed7_pair_acc": 0.3958333333333333,
+      "tau": 0.15
+    },
+    {
+      "mean_pair_acc": 0.4270833333333333,
+      "retry_rate_s19": 0.020833333333333332,
+      "retry_rate_s7": 0.0625,
+      "seed19_pair_acc": 0.4583333333333333,
+      "seed7_pair_acc": 0.3958333333333333,
+      "tau": 0.25
+    },
+    {
+      "mean_pair_acc": 0.43229166666666663,
+      "retry_rate_s19": 0.041666666666666664,
+      "retry_rate_s7": 0.109375,
+      "seed19_pair_acc": 0.46875,
+      "seed7_pair_acc": 0.3958333333333333,
+      "tau": 0.4
+    }
+  ]
+}
