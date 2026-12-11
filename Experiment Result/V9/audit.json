@@ -1,0 +1,235 @@
+{
+  "archive": "247f9311985283528dfedbd2c9ad5ac44fae1a92b424584477abd918c2ea611a",
+  "cpu_threads": 2,
+  "elapsed_s": 28.187000000005355,
+  "prompt_panel": "ca16f901f6cdc5b87e2cf64365122c1a467f4826bf3a6d003ec15d7619126a96",
+  "seeds": {
+    "19": {
+      "checkpoint": "235f4c8a1063a7146b00c8b896616dad936c7bf0a462a26045832a9af5b6e83f",
+      "lineage": {
+        "checkpoint_sha256": [
+          "01d3df944ff0615c7d1dc23d78e2b5e9126bf88d5fb18f4570d208a8762bf696",
+          "f92bc01cd5a37f573b29c7471b428dce73a9367126ef1c8c7d7ca3559164bd4d"
+        ],
+        "common": {
+          "architecture": "X9-Triplet",
+          "completed_updates": 384,
+          "grad_accum": 2,
+          "microbatch": 8,
+          "objective": "n07v5-residual-ce",
+          "optimizer": "muon_v3",
+          "recipe": "curator_v2",
+          "scale": "S9",
+          "seed": 19,
+          "source_commit": "863774e4193749490fb024c36959250e69d132f2",
+          "target_tokens": 50613
+        },
+        "jobs": [
+          "X9A_DISC_A15-MuonV3_S9_19",
+          "X9A_GCORR_2_S9_19"
+        ],
+        "length": [
+          {
+            "accuracy": 0.25,
+            "correct": 3,
+            "count": 12,
+            "struct_valid_rate": 1.0
+          },
+          {
+            "accuracy": 0.25,
+            "correct": 3,
+            "count": 12,
+            "struct_valid_rate": 1.0
+          }
+        ],
+        "relative_state_l2": 4.4520779952993596e-05
+      },
+      "param_sha256": "f5b0138d70575ccafcb04247d0c2a3f601130196234e030949bc8c96ffba7790",
+      "rows_sha256": "94d9eb709a52edf371ff1905e884ef73d3702623e4c0bf73f8987fb2561811d3",
+      "summary": {
+        "boundary": {
+          "both_correct": 11,
+          "mean_query_change": 0.18927887928509068,
+          "query_rises": 16,
+          "same": 13
+        },
+        "by_cost": {
+          "104": {
+            "actions": {
+              "ABSTAIN": 4,
+              "ANSWER:A": 3,
+              "ANSWER:B": 4,
+              "QUERY": 5
+            },
+            "correct": 11
+          },
+          "194": {
+            "actions": {
+              "ABSTAIN": 4,
+              "ANSWER:A": 5,
+              "ANSWER:B": 5,
+              "QUERY": 2
+            },
+            "correct": 14
+          },
+          "4": {
+            "actions": {
+              "ABSTAIN": 4,
+              "ANSWER:A": 3,
+              "ANSWER:B": 4,
+              "QUERY": 5
+            },
+            "correct": 5
+          },
+          "94": {
+            "actions": {
+              "ABSTAIN": 4,
+              "ANSWER:A": 5,
+              "ANSWER:B": 5,
+              "QUERY": 2
+            },
+            "correct": 14
+          }
+        },
+        "cents_high": {
+          "both_correct": 11,
+          "mean_query_change": -0.189544455347194,
+          "query_rises": 0,
+          "same": 13
+        },
+        "cents_low": {
+          "both_correct": 3,
+          "mean_query_change": -0.19189998600870967,
+          "query_rises": 0,
+          "same": 13
+        },
+        "units_high": {
+          "both_correct": 14,
+          "mean_query_change": -0.0002655760621032976,
+          "query_rises": 2,
+          "same": 16
+        },
+        "units_low": {
+          "both_correct": 0,
+          "mean_query_change": -0.002621106723618983,
+          "query_rises": 2,
+          "same": 16
+        }
+      }
+    },
+    "7": {
+      "checkpoint": "3bcf43747da260eee7fe815a659d7b73cb3cb5961ef9049c8e7353aff40eb570",
+      "lineage": {
+        "checkpoint_sha256": [
+          "805ef5c9ec79c5b0fa1c881d140a1bb93ba2d1964d7309c0fafd29a9678472bb",
+          "76f072c14f98951a116ee50b76c8d568d5b4f14807e9ab9330821ea138fa7f49"
+        ],
+        "common": {
+          "architecture": "X9-Triplet",
+          "completed_updates": 384,
+          "grad_accum": 2,
+          "microbatch": 8,
+          "objective": "n07v5-residual-ce",
+          "optimizer": "muon_v3",
+          "recipe": "curator_v2",
+          "scale": "S9",
+          "seed": 7,
+          "source_commit": "863774e4193749490fb024c36959250e69d132f2",
+          "target_tokens": 50620
+        },
+        "jobs": [
+          "X9A_DISC_A15-MuonV3_S9_7",
+          "X9A_GCORR_1_S9_7"
+        ],
+        "length": [
+          {
+            "accuracy": 0.25,
+            "correct": 3,
+            "count": 12,
+            "struct_valid_rate": 1.0
+          },
+          {
+            "accuracy": 0.25,
+            "correct": 3,
+            "count": 12,
+            "struct_valid_rate": 1.0
+          }
+        ],
+        "relative_state_l2": 4.1708761913423196e-05
+      },
+      "param_sha256": "3243c0a10b7b9d73f3ddf28ddab33ec9ff41bf139a0d7c090988790dcf416b1e",
+      "rows_sha256": "67d9f30d4ea7f3e8c6311c1d270678a3673a8c7fd74dcf0f9dcf67f805d03abe",
+      "summary": {
+        "boundary": {
+          "both_correct": 6,
+          "mean_query_change": 0.4213184275649837,
+          "query_rises": 16,
+          "same": 8
+        },
+        "by_cost": {
+          "104": {
+            "actions": {
+              "ABSTAIN": 4,
+              "ANSWER:A": 2,
+              "ANSWER:B": 2,
+              "QUERY": 8
+            },
+            "correct": 6
+          },
+          "194": {
+            "actions": {
+              "ABSTAIN": 6,
+              "ANSWER:A": 5,
+              "ANSWER:B": 5
+            },
+            "correct": 14
+          },
+          "4": {
+            "actions": {
+              "ABSTAIN": 4,
+              "ANSWER:A": 2,
+              "ANSWER:B": 2,
+              "QUERY": 8
+            },
+            "correct": 8
+          },
+          "94": {
+            "actions": {
+              "ABSTAIN": 6,
+              "ANSWER:A": 5,
+              "ANSWER:B": 5
+            },
+            "correct": 14
+          }
+        },
+        "cents_high": {
+          "both_correct": 6,
+          "mean_query_change": -0.4212764547672805,
+          "query_rises": 0,
+          "same": 8
+        },
+        "cents_low": {
+          "both_correct": 8,
+          "mean_query_change": -0.4159929676898173,
+          "query_rises": 0,
+          "same": 8
+        },
+        "units_high": {
+          "both_correct": 14,
+          "mean_query_change": 4.197279770323803e-05,
+          "query_rises": 16,
+          "same": 16
+        },
+        "units_low": {
+          "both_correct": 0,
+          "mean_query_change": 0.005325459875166416,
+          "query_rises": 16,
+          "same": 16
+        }
+      }
+    }
+  },
+  "source": "863774e4193749490fb024c36959250e69d132f2",
+  "task": "d9412dd27a0dc77d9fb4218c9455ba6eaa54245e4cb7a601f96972735c188eb1",
+  "torch": "2.14.0+cpu"
+}

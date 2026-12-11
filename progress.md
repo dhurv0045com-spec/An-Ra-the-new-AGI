@@ -676,3 +676,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 - Built [`tools/a13_inference_repair.py`](tools/a13_inference_repair.py) against frozen `863774e4` weights (`cuda_available=False`, `mutated=False`) without touching `experiments/x8`, `experiments/x9`, notebooks, inputs, or X9B launchers.
 - Stage 1 reproduced old-12 stock (`8/12`, `12/12`), old-12 one-shot (`11/12`, `12/12`), Dev-96 shipped stock (`36/96`, `39/96`; `34/96` fallback-strict s19), Dev-96 one-shot (`39/96`, `31/96`), and exact `192/192` step-0 parity.
 - Locked a fresh 96-pair Confirmation panel (`b52b9a3b02f0...`, `0` overlap with training or published Dev `(p_eff, cost)` tuples): `legal_4cand_decoder` eliminated malformed outputs (`15.6% -> 0.0%`, `1.0` forward call/prompt) scoring `21.9%` (s7) and `16.7%` (s19); Dev-nominated `conf_retry_4cand` (`tau_dev=0.4`) scored `19.8%` (s7) and `13.5%` (s19), losing to simpler `legal_4cand_decoder` and confirming `A13` remains out of X9B (`Experiment Result/V8-X9/X9A/A13_INFERENCE_REPAIR/`).
+
+### 2026-12-12 | Codex | V9 frozen cost interventions
+- Audited X9A halt targets and Muon lineage. Both A13 seeds missed every 0.04/1.04 follow-up pair. Price capping failed to generalize.
+- Added factorized neural readouts, active rule identification, replay tools, GAUNTLET checks and V9 program. 16 targeted CPU tests passed. GPU work pending.

@@ -1,0 +1,96 @@
+{
+  "cpu_threads": 2,
+  "elapsed_s": 13.48399999999674,
+  "seeds": {
+    "19": {
+      "param_sha256": "f5b0138d70575ccafcb04247d0c2a3f601130196234e030949bc8c96ffba7790",
+      "policies": {
+        "94": {
+          "aa_actions": {
+            "ABSTAIN": 36,
+            "ANSWER:A": 12,
+            "ANSWER:B": 8,
+            "QUERY": 8
+          },
+          "aa_pairs": 20,
+          "correct": 140,
+          "edited": 89,
+          "gains": 33,
+          "losses": 0,
+          "pairs": 49
+        },
+        "95": {
+          "aa_actions": {
+            "ABSTAIN": 40,
+            "ANSWER:A": 12,
+            "ANSWER:B": 4,
+            "QUERY": 8
+          },
+          "aa_pairs": 16,
+          "correct": 136,
+          "edited": 88,
+          "gains": 29,
+          "losses": 0,
+          "pairs": 45
+        },
+        "None": {
+          "aa_actions": {
+            "ANSWER:A": 1,
+            "ANSWER:B": 4,
+            "QUERY": 59
+          },
+          "aa_pairs": 0,
+          "correct": 78,
+          "edited": 0,
+          "gains": 0,
+          "losses": 0,
+          "pairs": 16
+        }
+      },
+      "unique_inferences": 32
+    },
+    "7": {
+      "param_sha256": "3243c0a10b7b9d73f3ddf28ddab33ec9ff41bf139a0d7c090988790dcf416b1e",
+      "policies": {
+        "94": {
+          "aa_actions": {
+            "ABSTAIN": 48,
+            "ANSWER:A": 8,
+            "ANSWER:B": 8
+          },
+          "aa_pairs": 16,
+          "correct": 144,
+          "edited": 89,
+          "gains": 34,
+          "losses": 0,
+          "pairs": 55
+        },
+        "95": {
+          "aa_actions": {
+            "ABSTAIN": 48,
+            "ANSWER:A": 8,
+            "ANSWER:B": 8
+          },
+          "aa_pairs": 16,
+          "correct": 144,
+          "edited": 88,
+          "gains": 34,
+          "losses": 0,
+          "pairs": 55
+        },
+        "None": {
+          "aa_actions": {
+            "QUERY": 64
+          },
+          "aa_pairs": 0,
+          "correct": 78,
+          "edited": 0,
+          "gains": 0,
+          "losses": 0,
+          "pairs": 21
+        }
+      },
+      "unique_inferences": 32
+    }
+  }
+}

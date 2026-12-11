@@ -1,0 +1,40 @@
+{
+  "19": {
+    "confirm_aa": {
+      "ANSWER:A": 1,
+      "ANSWER:B": 4,
+      "QUERY": 59
+    },
+    "overlap": [
+      "P(A)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.94. Decide.",
+      "P(B)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.94. Decide."
+    ],
+    "training": {
+      "halt_target_counts": {
+        "1": 6144
+      },
+      "unique_sha": "c03a98b9323d20db01fd66e4f68f4dcd530057bce32748a974cb79421f02491c",
+      "unique_voi": 56,
+      "voi_rows": 3072
+    }
+  },
+  "7": {
+    "confirm_aa": {
+      "QUERY": 64
+    },
+    "overlap": [
+      "P(A)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.94. Decide.",
+      "P(B)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.94. Decide."
+    ],
+    "training": {
+      "halt_target_counts": {
+        "1": 6144
+      },
+      "unique_sha": "c03a98b9323d20db01fd66e4f68f4dcd530057bce32748a974cb79421f02491c",
+      "unique_voi": 56,
+      "voi_rows": 3072
+    }
+  },
+  "same_panel_digest_after_gold_edit": true,
+  "same_task_after_gold_edit": false
+}
