@@ -414,3 +414,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-09 | Antigravity | Sync X9A GAUNTLET Feedback Fixes & 6 Native HEXCORE Testers
 - Synced `gauntlet/` (`2.0.0`, `67` testers incl. `A14`–`A17`, `D11`, `C14`, `with_checkpoint`, eager `value_kind`, `"smoke"`/`"canary"` profiles, `build_external_panel`) and `tests/test_gauntlet_*.py` without modifying `anra_v5/planthir/`.
 - Verified `34 passed` (`tests/test_planthir_level8.py`, `tests/test_gauntlet_*.py`) on `palantiri`.
+
+
+### 2026-12-12 | Codex | V9 specialist research
+- Separate completed jobs from independent replication groups. See research/v9/REPLICATION_ACCOUNTING.md for evidence, scope and proposed acceptance tests. Markdown only.
