@@ -18,7 +18,7 @@ V8-X9A executed the full **54-job discovery cohort** (`44` S9 discovery fits + `
 2. **Curator v2 (`D07`) Strongly Outperforms Broad-Fresh (`A02` vs `A01`):** At strictly matched S9 exposure (`384` updates × batch `16`), `curator_v2` lifted `dev_comp` from **`0.000` -> `0.167`** (`+16.7 pp` paired mean across seeds 7 & 19) on `X9-S9-Ref` (`Pure CE`).
 3. **N07-v5 Residual Competence Routing (`D13`) Is Causally Active (`A05` vs `A05-Sham`, `A07`):** `X9-N07v5` doubled `dev_comp` over its parameter-matched Sham (**`0.167`** vs **`0.083`**) with **`+0.125`** C4-01 causal ablation drop (vs `0.000` for Sham). Pairing N07-v5 with `n08_latent_curriculum` (`A07`) achieved the lowest N07 loss (`0.088`) and highest S9 C4-01 causal drop (**`+0.188`**).
 4. **Weyl-Amortized `HexCoreMuonV3` (`D03`) Delivers a `6×` Length-Transfer Gain (`A15-MuonV3` vs `A15-AdamW` + `G-CORR-1/2`):** On `X9-Triplet`, `muon_v3` achieved **`0.250`** `transfer_length` on both seeds (`7` & `19`) vs **`0.042`** for `AdamW` (**`+20.8 pp`**), while the Weyl guard safely skipped **`93.3%`** of exact SVD spectral checks (`20,628–20,821` of `22,214`). Critically, both GAUNTLET-routed `G-CORR-1` and `G-CORR-2` jobs selected `X9-Triplet + muon_v3` and **independently replicated `0.250` length transfer on both seeds** (at a `~30.8%` step-time cost vs AdamW: `674.8` vs `516.0 ms/upd`).
-5. **Executed Metacognition (`D04-v2`) Achieves `83.3%` VOI Accuracy (`A13`):** With `metacog-executed-rl-ce` training the stopping controller, `X9-Metacog` reached **`0.833`** `metacog_voi` accuracy (`1.000` on seed 19; `0.667` on seed 7 with genuine `COMPUTE_MORE` steps, mean steps `1.25`, `8.3%` `ABSTAIN`) compared to `0.000–0.083` across non-metacognitive arms.
+5. **Executed Metacognition (`D04-v2`) Reached `83.3%` In-Distribution VOI (`A13`), Refuted Out-of-Distribution (`BOTH_FAIL_KEEP_A13_OUT_OF_X9B`):** On the 12-prompt `metacog_voi` panel, `A13` reached **`0.833`** (`8/12` seed 7, `12/12` seed 19), but post-run audit revealed all `12/12` prompts appeared verbatim in both training streams (`56` unique prompts total). On a locked **96-pair (`192`-prompt, `0`-overlap)** counterfactual panel (see Section 10), `A13_full` failed the `60%` pair floor (**`37.5%`** seed 7, **`40.6%`** seed 19) and missed the `+10 pp` controller lift gate (`-3.1 pp` seed 7, `+8.3 pp` seed 19 syntax-only `'ANSTAIN'` repair).
 6. **SFPE Capacity Expansion (`D09`) Achieves Exact `0.0` Logit Drift (`A14`):** Mid-training expansion fired cleanly with `sfpe_function_preservation_max_diff = 0.0` on both seeds and `1` verified optimizer ownership migration each (`dev_comp = 0.125`, `c4_drop = +0.125`).
 7. **Honest Falsifications / Negative Results (Zero Selective Reporting):**
    - **PDTAM (`A10`) vs RecencySink (`A11`):** Equal-capacity `X9-RecencySink` outperformed `X9-PDTAM` on `dynamic_memory` (**`0.292`** vs **`0.208`**) while running **`4.28×` faster** (`136.1` vs `583.1 ms/upd`).
@@ -254,13 +254,59 @@ Generated strictly from `dev` metrics (`confirm_panel_used = False`):
 - **Selected Algorithms:** `['pure-ce+adamw', 'metacog-executed-rl-ce+adamw', 'n07v5-residual-ce+adamw']`
 - **Selected Data Strategies:** `['curator_v2', 'n08_latent_curriculum']`
 - **Selected Memory Candidate:** `X9-RecencySink` (empirically beat PDTAM on both accuracy and speed)
-- **Selected Metacog Candidate:** `X9-Metacog` (`83.3%` VOI accuracy)
+- **Selected Metacog Candidate:** `X9-Metacog` (`83.3%` VOI accuracy on original 12-prompt panel — **disqualified from X9B promotion** after failing frozen zero-overlap counterfactual verification in Section 10)
 - **Selected Triplets:**
   - `X9A_BRIDGE_B-S20-Triplet_S20_19` — `X9-Triplet` + `n07v5-residual-ce` + `adamw` + `curator_v2` (`dev_comp=0.167`)
   - `X9A_DISC_A15-MuonV3_S9_19` — `X9-Triplet` + `n07v5-residual-ce` + `muon_v3` + `curator_v2` (`dev_comp=0.083`)
 
 ### Concrete X9B Engineering & Experimental Recommendations Derived from X9A
-1. **Promote `curator_v2` + `n07v5-residual-ce` + `HexCoreMuonV3` + `ExecutedMetacognitiveController`:** This combines the four independently replicated X9A winners (`+16.7 pp` Curator v2, `+12.5–18.8%` N07-v5 causal drop, `6×` length transfer from `HexCoreMuonV3` across `A15` and `G-CORR-1/2`, and `83.3%` VOI from `X9-Metacog`).
+1. **Promote `curator_v2` + `n07v5-residual-ce` + `HexCoreMuonV3` (Exclude `A13 / X9-Metacog`):** This combines the three independently verified X9A winners (`+16.7 pp` Curator v2, `+12.5–18.8%` N07-v5 causal drop, and `6×` length transfer from `HexCoreMuonV3` across `A15` and `G-CORR-1/2`). Based on Section 10 (`BOTH_FAIL_KEEP_A13_OUT_OF_X9B`), `A13` is kept **out** of the X9B stack.
 2. **Scale-Conditioned Training Horizon (`768+` updates at S20/S50):** S9 (`384` updates) reached low loss (`0.088–0.188`) cleanly, leaving clear headroom for S20/S50 confirmation scaling and longer coprime/length generalization.
 3. **Redesign Continual Protection (`CSB-GSNP`) Before X9B Continual Claims:** `A12` showed clean `Active -> Consolidated` projection mechanics and higher transfer (`0.125`), yet still lost Task-0 exact-match retention (`0.500 -> 0.000`). Interleaving replay (`curator_v2` rehearsal) with nullspace locking is needed.
 4. **Audit & Calibrate `L04` + X9 External GAUNTLET Panel:** Fix the spurious `L04` zero-gap trigger (`eos_gap=0.0`) and wire `build_x9_eval_panels` into `GauntletBridge.build_external_panel` so `rating_profiles` produce granular non-null `0–100` domain scores across all 9 axes in X9B.
+
+---
+
+## 10. Frozen-Checkpoint Counterfactual Verification of A13 (`X9-Metacog`)
+
+Because `metacog_voi_active` generates only **`56` unique VOI prompts** per seed (`7` priors × `4` gaps × `2` symbols), post-campaign audit showed that **all `12/12`** prompts in the original `metacog_voi` panel (`seed=90901`) appeared verbatim inside both Seed 7 and Seed 19 training streams. We therefore ran a locked, zero-overlap counterfactual evaluation on the frozen `863774e4` checkpoints (`X9A_DISC_A13_S9_7`, `X9A_DISC_A13_S9_19`, `X9A_DISC_A01_S9_7`, `X9A_DISC_A01_S9_19`, zero weight mutation) using **96 paired counterfactual threshold flips** (`32` `Query↔Answer`, `32` `Query↔Abstain`, `32` `Answer↔Abstain`; `192` unique prompts; `0` prompt or `(p, cost)` overlap with training; locked decode cap `16` bytes; invalid output utility `-1.0`).
+
+### 10.1 Gate 0 & Locked Decision Gate Verdict
+- **Gate 0 Replay (`metacog_voi` 12 prompts):** Seed 7 = **`8/12`** (`66.7%`, `mean_steps=1.25`), Seed 19 = **`12/12`** (`100.0%`, `mean_steps=1.00`) — exact reproduction confirmed (`12/12` train-stream overlap).
+- **Locked Gate Thresholds:** Both seeds `pair_accuracy >= 60.0%` AND `A13_full - A13_oneshot >= +10.0 pp` on each seed.
+- **Verdict:** **`BOTH_FAIL_KEEP_A13_OUT_OF_X9B`** (`full_meets_60pct_both_seeds = False`, `lift_meets_10pp_both_seeds = False`).
+
+### 10.2 Two-Seed Counterfactual Scorecard (`96` Pairs = `192` Prompts)
+
+| Arm | Seed | Pair Acc (95% Pair CI) | Q↔A | Q↔Abs | A↔Abs | Easy | Close | Prompt Acc | Mean Util Loss | Override Rate | Mean Steps | Wall ms/prompt |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `A13_full` | 7 | **37.5%** (`36/96`) `[28.1%, 46.9%]` | 12.5% | 75.0% | 25.0% | 39.6% | 35.4% | 64.6% | 0.0628 | 2.1% | 1.04 | 355.8 |
+| `A13_full` | 19 | **40.6%** (`39/96`) `[31.2%, 50.0%]` | 15.6% | 68.8% | 37.5% | 41.7% | 39.6% | 66.7% | 0.0511 | 18.2% | 1.27 | 449.1 |
+| `A13_oneshot` | 7 | **40.6%** (`39/96`) `[31.2%, 50.0%]` | 15.6% | 81.2% | 25.0% | 43.8% | 37.5% | 66.1% | 0.0434 | 0.0% | 1.00 | 293.0 |
+| `A13_oneshot` | 19 | **32.3%** (`31/96`) `[22.9%, 41.7%]` | 15.6% | 59.4% | 21.9% | 37.5% | 27.1% | 58.9% | 0.2307 | 0.0% | 1.00 | 289.8 |
+| `A01_ref` | 7 | **0.0%** (`0/96`) `[0.0%, 0.0%]` | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 33.3% | 0.1808 | 100.0% | 3.00 | 836.7 |
+| `A01_ref` | 19 | **0.0%** (`0/96`) `[0.0%, 0.0%]` | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 33.3% | 0.1808 | 100.0% | 3.00 | 1011.5 |
+
+#### Per-Action Accuracy
+
+| Arm | Seed | `ANSWER:A` | `ANSWER:B` | `QUERY` | `ABSTAIN` | Invalid Output Rate |
+|---|---:|---:|---:|---:|---:|---:|
+| `A13_full` | 7 | 15.6% (`5/32`) | 40.6% (`13/32`) | 71.9% (`46/64`) | 93.8% (`60/64`) | 1.0% |
+| `A13_full` | 19 | 28.1% (`9/32`) | 34.4% (`11/32`) | 73.4% (`47/64`) | 95.3% (`61/64`) | 0.0% |
+| `A13_oneshot` | 7 | 15.6% (`5/32`) | 40.6% (`13/32`) | 76.6% (`49/64`) | 93.8% (`60/64`) | 0.0% |
+| `A13_oneshot` | 19 | 28.1% (`9/32`) | 21.9% (`7/32`) | 73.4% (`47/64`) | 78.1% (`50/64`) | 17.2% |
+| `A01_ref` | 7 | 0.0% (`0/32`) | 0.0% (`0/32`) | 0.0% (`0/64`) | 100.0% (`64/64`) | 0.0% |
+| `A01_ref` | 19 | 0.0% (`0/32`) | 0.0% (`0/32`) | 0.0% (`0/64`) | 100.0% (`64/64`) | 0.0% |
+
+### 10.3 Controller Attribution & Failure Analysis
+- **Seed 7 (`−3.1 pp` lift, `95%` pair CI `[-7.3 pp, +0.0 pp]`, `full_only=0, oneshot_only=3`):** `A13_oneshot` scored higher than `A13_full` (`40.6%` vs `37.5%`). On the 3 pairs (`QA_31`, `QB_06`, `QB_07`) where the controller intervened, step-0 decoding was already correct and `COMPUTE_MORE`/`REVISE` overwrote it into `ANSWER:1` or `ABSTAIN`.
+- **Seed 19 (`+8.3 pp` lift, `95%` pair CI `[+3.1 pp, +14.6 pp]`, `full_only=8, oneshot_only=0`):** Still below `+10.0 pp`. All `+8.3 pp` came from catching malformed `'ANSTAIN'` step-0 strings (`17.2% -> 0.0%` invalid rate via `structural_residual > 0.5 -> REVISE -> ABSTAIN`/`ANSWER:B`), not improved prior/cost boundary sensitivity (`easy = 41.7%` vs `close_call = 39.6%`).
+- **`A01_ref` (`0/96`):** Untrained on VOI prompts; invalid step-0 outputs always trigger `REVISE -> REVISE -> ABSTAIN` (`100%` override, `3.00` steps).
+- **Dominant Failure Modes:** `A13_full` Seed 7 failed `60/96` pairs (`28/32 Q↔A`, `8/32 Q↔Abs`, `24/32 A↔Abs` — over-predicting `ABSTAIN` on `A↔Abs` and `QUERY` on `Q↔A`). `A13_full` Seed 19 failed `57/96` pairs (`27/32 Q↔A`, `10/32 Q↔Abs`, `20/32 A↔Abs` — over-predicting `QUERY` on both `Q↔A` and high-cost `A↔Abs`).
+
+### 10.4 Full Counterfactual Evidence Artifacts
+- Complete pair-by-pair failed tables (`60 + 57` & `57 + 65` pairs): [`A13_COUNTERFACTUAL/A13_COUNTERFACTUAL_SCORECARD.md`](A13_COUNTERFACTUAL/A13_COUNTERFACTUAL_SCORECARD.md)
+- Machine scorecard & bootstrap CIs: [`A13_COUNTERFACTUAL/TWO_SEED_SCORECARD.json`](A13_COUNTERFACTUAL/TWO_SEED_SCORECARD.json)
+- Palantiri-locked 96-pair panel & overlap audit: [`A13_COUNTERFACTUAL/LOCKED_PANEL_AND_PROTOCOL.json`](A13_COUNTERFACTUAL/LOCKED_PANEL_AND_PROTOCOL.json)
+- Gate 0 replay receipt (`8/12`, `12/12`): [`A13_COUNTERFACTUAL/GATE0_REPLAY_RECEIPT.json`](A13_COUNTERFACTUAL/GATE0_REPLAY_RECEIPT.json)
+- Per-case GAUNTLET rows (`1,152` rows): [`A13_COUNTERFACTUAL/GAUNTLET_PER_CASE_ROWS.jsonl`](A13_COUNTERFACTUAL/GAUNTLET_PER_CASE_ROWS.jsonl)

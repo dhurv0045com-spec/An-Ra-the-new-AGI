@@ -6698,5 +6698,359 @@
       "checkpoint_bytes": 110634387,
       "checkpoint_sha256": "eb1e7c67e28d3f0a029755bfabed2defdb5f1ed64e0fdf9c3d14e074ec5d7f22"
     }
-  ]
+  ],
+  "a13_counterfactual_audit": {
+    "schema": "anra-x9a-a13-counterfactual-scorecard-v1",
+    "panel_sha256": "3ba391b9fbede30300d244f2c05caab9e70a8fbe50407a552251b7fd68816024",
+    "gauntlet_panel_digest": "58c9b7176c9df07d2f16974393b94fa43108ab0c3a378286bce55909de51bf1d",
+    "training_stream_overlap_audit": {
+      "new_panel_pc_overlaps": 0,
+      "new_panel_prompt_overlaps": 0,
+      "original_12_panel_seed19_prompt_overlap": 12,
+      "original_12_panel_seed7_prompt_overlap": 12,
+      "seed_19_unique_voi_prompts": 56,
+      "seed_7_unique_voi_prompts": 56
+    },
+    "gate0_replay": {
+      "passed": true,
+      "seed_19": 12,
+      "seed_7": 8
+    },
+    "weights_mutated_any": false,
+    "verdict": "BOTH_FAIL_KEEP_A13_OUT_OF_X9B",
+    "gate_checks": {
+      "full_meets_60pct_both_seeds": false,
+      "lift_meets_10pp_both_seeds": false,
+      "s19_controller_lift": 0.08333333333333331,
+      "s19_full_pair_acc": 0.40625,
+      "s19_oneshot_pair_acc": 0.3229166666666667,
+      "s7_controller_lift": -0.03125,
+      "s7_full_pair_acc": 0.375,
+      "s7_oneshot_pair_acc": 0.40625
+    },
+    "paired_controller_lift": {
+      "seed_19": {
+        "both_fail_pairs": 57,
+        "both_pass_pairs": 31,
+        "ci95_high": 0.14583333333333334,
+        "ci95_low": 0.03125,
+        "full_only_pairs": 8,
+        "mean": 0.08333333333333333,
+        "n_units": 96,
+        "oneshot_only_pairs": 0
+      },
+      "seed_7": {
+        "both_fail_pairs": 57,
+        "both_pass_pairs": 36,
+        "ci95_high": 0.0,
+        "ci95_low": -0.07291666666666667,
+        "full_only_pairs": 0,
+        "mean": -0.03125,
+        "n_units": 96,
+        "oneshot_only_pairs": 3
+      }
+    },
+    "arm_summaries": {
+      "A01_ref_s19": {
+        "arm": "A01_ref",
+        "by_difficulty": {
+          "close_call": 0.0,
+          "easy": 0.0
+        },
+        "by_pair_type": {
+          "Answer<->Abstain": 0.0,
+          "Query<->Abstain": 0.0,
+          "Query<->Answer": 0.0
+        },
+        "controller_override_rate": 1.0,
+        "failed_pairs_count": 96,
+        "invalid_output_rate": 0.0,
+        "mean_steps": 3.0,
+        "mean_utility_loss": 0.18083333333333326,
+        "mean_wall_seconds": 1.0114661927083335,
+        "pair_accuracy": 0.0,
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "pairs_both_correct": 0,
+        "pairs_total": 96,
+        "per_action_accuracy": {
+          "ABSTAIN": {
+            "accuracy": 1.0,
+            "correct": 64,
+            "count": 64
+          },
+          "ANSWER:A": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "count": 32
+          },
+          "ANSWER:B": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "count": 32
+          },
+          "QUERY": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "count": 64
+          }
+        },
+        "prompt_accuracy": 0.3333333333333333,
+        "seed": 19,
+        "total_wall_seconds": 194.20150900000004
+      },
+      "A01_ref_s7": {
+        "arm": "A01_ref",
+        "by_difficulty": {
+          "close_call": 0.0,
+          "easy": 0.0
+        },
+        "by_pair_type": {
+          "Answer<->Abstain": 0.0,
+          "Query<->Abstain": 0.0,
+          "Query<->Answer": 0.0
+        },
+        "controller_override_rate": 1.0,
+        "failed_pairs_count": 96,
+        "invalid_output_rate": 0.0,
+        "mean_steps": 3.0,
+        "mean_utility_loss": 0.18083333333333326,
+        "mean_wall_seconds": 0.8367455572916661,
+        "pair_accuracy": 0.0,
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "pairs_both_correct": 0,
+        "pairs_total": 96,
+        "per_action_accuracy": {
+          "ABSTAIN": {
+            "accuracy": 1.0,
+            "correct": 64,
+            "count": 64
+          },
+          "ANSWER:A": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "count": 32
+          },
+          "ANSWER:B": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "count": 32
+          },
+          "QUERY": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "count": 64
+          }
+        },
+        "prompt_accuracy": 0.3333333333333333,
+        "seed": 7,
+        "total_wall_seconds": 160.6551469999999
+      },
+      "A13_full_s19": {
+        "arm": "A13_full",
+        "by_difficulty": {
+          "close_call": 0.3958333333333333,
+          "easy": 0.4166666666666667
+        },
+        "by_pair_type": {
+          "Answer<->Abstain": 0.375,
+          "Query<->Abstain": 0.6875,
+          "Query<->Answer": 0.15625
+        },
+        "controller_override_rate": 0.18229166666666666,
+        "failed_pairs_count": 57,
+        "invalid_output_rate": 0.0,
+        "mean_steps": 1.2708333333333333,
+        "mean_utility_loss": 0.051145833333333314,
+        "mean_wall_seconds": 0.4490739635416667,
+        "pair_accuracy": 0.40625,
+        "pair_accuracy_ci95": [
+          0.3125,
+          0.5
+        ],
+        "pairs_both_correct": 39,
+        "pairs_total": 96,
+        "per_action_accuracy": {
+          "ABSTAIN": {
+            "accuracy": 0.953125,
+            "correct": 61,
+            "count": 64
+          },
+          "ANSWER:A": {
+            "accuracy": 0.28125,
+            "correct": 9,
+            "count": 32
+          },
+          "ANSWER:B": {
+            "accuracy": 0.34375,
+            "correct": 11,
+            "count": 32
+          },
+          "QUERY": {
+            "accuracy": 0.734375,
+            "correct": 47,
+            "count": 64
+          }
+        },
+        "prompt_accuracy": 0.6666666666666666,
+        "seed": 19,
+        "total_wall_seconds": 86.222201
+      },
+      "A13_full_s7": {
+        "arm": "A13_full",
+        "by_difficulty": {
+          "close_call": 0.3541666666666667,
+          "easy": 0.3958333333333333
+        },
+        "by_pair_type": {
+          "Answer<->Abstain": 0.25,
+          "Query<->Abstain": 0.75,
+          "Query<->Answer": 0.125
+        },
+        "controller_override_rate": 0.020833333333333332,
+        "failed_pairs_count": 60,
+        "invalid_output_rate": 0.010416666666666666,
+        "mean_steps": 1.0364583333333333,
+        "mean_utility_loss": 0.06276041666666661,
+        "mean_wall_seconds": 0.3558000781249999,
+        "pair_accuracy": 0.375,
+        "pair_accuracy_ci95": [
+          0.28125,
+          0.46875
+        ],
+        "pairs_both_correct": 36,
+        "pairs_total": 96,
+        "per_action_accuracy": {
+          "ABSTAIN": {
+            "accuracy": 0.9375,
+            "correct": 60,
+            "count": 64
+          },
+          "ANSWER:A": {
+            "accuracy": 0.15625,
+            "correct": 5,
+            "count": 32
+          },
+          "ANSWER:B": {
+            "accuracy": 0.40625,
+            "correct": 13,
+            "count": 32
+          },
+          "QUERY": {
+            "accuracy": 0.71875,
+            "correct": 46,
+            "count": 64
+          }
+        },
+        "prompt_accuracy": 0.6458333333333334,
+        "seed": 7,
+        "total_wall_seconds": 68.31361499999998
+      },
+      "A13_oneshot_s19": {
+        "arm": "A13_oneshot",
+        "by_difficulty": {
+          "close_call": 0.2708333333333333,
+          "easy": 0.375
+        },
+        "by_pair_type": {
+          "Answer<->Abstain": 0.21875,
+          "Query<->Abstain": 0.59375,
+          "Query<->Answer": 0.15625
+        },
+        "controller_override_rate": 0.0,
+        "failed_pairs_count": 65,
+        "invalid_output_rate": 0.171875,
+        "mean_steps": 1.0,
+        "mean_utility_loss": 0.2307291666666668,
+        "mean_wall_seconds": 0.28983605208333324,
+        "pair_accuracy": 0.3229166666666667,
+        "pair_accuracy_ci95": [
+          0.22916666666666666,
+          0.4166666666666667
+        ],
+        "pairs_both_correct": 31,
+        "pairs_total": 96,
+        "per_action_accuracy": {
+          "ABSTAIN": {
+            "accuracy": 0.78125,
+            "correct": 50,
+            "count": 64
+          },
+          "ANSWER:A": {
+            "accuracy": 0.28125,
+            "correct": 9,
+            "count": 32
+          },
+          "ANSWER:B": {
+            "accuracy": 0.21875,
+            "correct": 7,
+            "count": 32
+          },
+          "QUERY": {
+            "accuracy": 0.734375,
+            "correct": 47,
+            "count": 64
+          }
+        },
+        "prompt_accuracy": 0.5885416666666666,
+        "seed": 19,
+        "total_wall_seconds": 55.648521999999986
+      },
+      "A13_oneshot_s7": {
+        "arm": "A13_oneshot",
+        "by_difficulty": {
+          "close_call": 0.375,
+          "easy": 0.4375
+        },
+        "by_pair_type": {
+          "Answer<->Abstain": 0.25,
+          "Query<->Abstain": 0.8125,
+          "Query<->Answer": 0.15625
+        },
+        "controller_override_rate": 0.0,
+        "failed_pairs_count": 57,
+        "invalid_output_rate": 0.0,
+        "mean_steps": 1.0,
+        "mean_utility_loss": 0.04343749999999997,
+        "mean_wall_seconds": 0.2929795364583335,
+        "pair_accuracy": 0.40625,
+        "pair_accuracy_ci95": [
+          0.3125,
+          0.5
+        ],
+        "pairs_both_correct": 39,
+        "pairs_total": 96,
+        "per_action_accuracy": {
+          "ABSTAIN": {
+            "accuracy": 0.9375,
+            "correct": 60,
+            "count": 64
+          },
+          "ANSWER:A": {
+            "accuracy": 0.15625,
+            "correct": 5,
+            "count": 32
+          },
+          "ANSWER:B": {
+            "accuracy": 0.40625,
+            "correct": 13,
+            "count": 32
+          },
+          "QUERY": {
+            "accuracy": 0.765625,
+            "correct": 49,
+            "count": 64
+          }
+        },
+        "prompt_accuracy": 0.6614583333333334,
+        "seed": 7,
+        "total_wall_seconds": 56.252071000000036
+      }
+    }
+  }
 }

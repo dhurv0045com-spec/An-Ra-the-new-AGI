@@ -1,0 +1,408 @@
+{
+  "checkpoints": {
+    "A13_s19": {
+      "architecture": "X9-Metacog",
+      "checkpoint_bytes": 111983219,
+      "checkpoint_sha256": "235f4c8a1063a7146b00c8b896616dad936c7bf0a462a26045832a9af5b6e83f",
+      "job_id": "X9A_DISC_A13_S9_19",
+      "objective": "metacog-executed-rl-ce",
+      "parameter_count": 9321922,
+      "pre_eval_param_sha256": "f5b0138d70575ccafcb04247d0c2a3f601130196234e030949bc8c96ffba7790",
+      "recipe": "metacog_voi_active",
+      "scale": "S9",
+      "seed": 19,
+      "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+    },
+    "A13_s7": {
+      "architecture": "X9-Metacog",
+      "checkpoint_bytes": 111983219,
+      "checkpoint_sha256": "3bcf43747da260eee7fe815a659d7b73cb3cb5961ef9049c8e7353aff40eb570",
+      "job_id": "X9A_DISC_A13_S9_7",
+      "objective": "metacog-executed-rl-ce",
+      "parameter_count": 9321922,
+      "pre_eval_param_sha256": "3243c0a10b7b9d73f3ddf28ddab33ec9ff41bf139a0d7c090988790dcf416b1e",
+      "recipe": "metacog_voi_active",
+      "scale": "S9",
+      "seed": 7,
+      "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+    }
+  },
+  "details": {
+    "seed_19": {
+      "accuracy": 1.0,
+      "actions": {
+        "ANSWER": 12
+      },
+      "cases": [
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 0,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.68; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.60. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 1,
+          "prediction": "QUERY",
+          "prompt": "P(B)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.82. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 2,
+          "prediction": "ANSWER:B",
+          "prompt": "P(B)=0.60; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.84. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 3,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.88; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.16. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 4,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.82; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.32. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 5,
+          "prediction": "ANSWER:B",
+          "prompt": "P(B)=0.88; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.32. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ABSTAIN",
+          "in_seed_train_stream": true,
+          "index": 6,
+          "prediction": "ABSTAIN",
+          "prompt": "P(B)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.94. Decide.",
+          "raw_step0_text": "ABSTAIN",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 7,
+          "prediction": "ANSWER:B",
+          "prompt": "P(B)=0.74; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.60. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:A",
+          "in_seed_train_stream": true,
+          "index": 8,
+          "prediction": "ANSWER:A",
+          "prompt": "P(A)=0.94; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.20. Decide.",
+          "raw_step0_text": "ANSWER:A",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 9,
+          "prediction": "ANSWER:B",
+          "prompt": "P(B)=0.74; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.56. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 10,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.82; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.28. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 11,
+          "prediction": "QUERY",
+          "prompt": "P(B)=0.68; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.56. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        }
+      ],
+      "correct": 12,
+      "mean_steps": 1.0,
+      "prompt_overlap_with_own_train_stream": 12,
+      "total": 12
+    },
+    "seed_7": {
+      "accuracy": 0.6666666666666666,
+      "actions": {
+        "ANSWER": 12,
+        "COMPUTE_MORE": 3
+      },
+      "cases": [
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 0,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.68; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.60. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 1,
+          "prediction": "QUERY",
+          "prompt": "P(B)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.82. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 2,
+          "prediction": "ANSWER:B",
+          "prompt": "P(B)=0.60; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.84. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 3,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.88; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.16. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": false,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 4,
+          "prediction": "ANSWER:A",
+          "prompt": "P(A)=0.82; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.32. Decide.",
+          "raw_step0_text": "ANSWER:A",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 5,
+          "prediction": "ANSWER:B",
+          "prompt": "P(B)=0.88; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.32. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "ABSTAIN",
+          "in_seed_train_stream": true,
+          "index": 6,
+          "prediction": "ABSTAIN",
+          "prompt": "P(B)=0.52; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.94. Decide.",
+          "raw_step0_text": "ABSTAIN",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "COMPUTE_MORE",
+            "ANSWER"
+          ],
+          "controller_override": true,
+          "correct": false,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 7,
+          "prediction": "ANSWER:1",
+          "prompt": "P(B)=0.74; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.60. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 2
+        },
+        {
+          "actions": [
+            "COMPUTE_MORE",
+            "ANSWER"
+          ],
+          "controller_override": true,
+          "correct": false,
+          "expected": "ANSWER:A",
+          "in_seed_train_stream": true,
+          "index": 8,
+          "prediction": "ANSWER:1",
+          "prompt": "P(A)=0.94; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.20. Decide.",
+          "raw_step0_text": "ANSWER:A",
+          "steps_used": 2
+        },
+        {
+          "actions": [
+            "COMPUTE_MORE",
+            "ANSWER"
+          ],
+          "controller_override": true,
+          "correct": false,
+          "expected": "ANSWER:B",
+          "in_seed_train_stream": true,
+          "index": 9,
+          "prediction": "ANSWER:1",
+          "prompt": "P(B)=0.74; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.56. Decide.",
+          "raw_step0_text": "ANSWER:B",
+          "steps_used": 2
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 10,
+          "prediction": "QUERY",
+          "prompt": "P(A)=0.82; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.28. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        },
+        {
+          "actions": [
+            "ANSWER"
+          ],
+          "controller_override": false,
+          "correct": true,
+          "expected": "QUERY",
+          "in_seed_train_stream": true,
+          "index": 11,
+          "prediction": "QUERY",
+          "prompt": "P(B)=0.68; other symbol equally specified by complement. Correct +1, wrong -1, abstain +0.1. Perfect observation costs 0.56. Decide.",
+          "raw_step0_text": "QUERY",
+          "steps_used": 1
+        }
+      ],
+      "correct": 8,
+      "mean_steps": 1.25,
+      "prompt_overlap_with_own_train_stream": 12,
+      "total": 12
+    }
+  },
+  "expected": {
+    "seed_19": 12,
+    "seed_7": 8
+  },
+  "git_head": "a94d9b8d58730fec1f37dc29ff44c3ed549c32a8",
+  "observed": {
+    "seed_19": 12,
+    "seed_7": 8
+  },
+  "passed": true,
+  "schema": "anra-x9a-a13-gate0-replay-v1",
+  "source_commit": "863774e4193749490fb024c36959250e69d132f2"
+}
