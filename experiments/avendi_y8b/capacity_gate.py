@@ -13,7 +13,7 @@ from .surface import TypedExecutor,family,tensor_batch
 def choose_tier(rows,ev):
     pools=defaultdict(list)
     for k,r in rows.items():
-        if r['worker']=='surface' and r['width']==96:
+        if r['worker']=='surface' and 'route' not in r and r['width']==96:
             for f in ev.json(k,'surface.json'):
                 tier=(f['entities'],f['relations'],f['depth'])
                 pools[tier].append(f['answers']==f['predictions'])
@@ -32,7 +32,7 @@ def evaluate(tier,rows,ev,device,folder):
     raw=[]
     n,k,d=tier
     for key,row in rows.items():
-        if row['worker']!='surface' or row['width'] not in (96,3091):
+        if row['worker']!='surface' or 'route' in row or row['width'] not in (96,3091):
             continue
         size,seed=row['width'],row['seed']
         model=TypedExecutor(size).to(device)

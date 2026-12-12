@@ -538,3 +538,8 @@ Added development workers, staged selection, sealed scoring, profile and continu
 
 ### 2026-12-12 | Codex | V9 specialist research
 - Audit external panel identity and paired price interventions. See gauntlet/docs/V9_SEMANTIC_CUSTODY.md for evidence, scope and proposed acceptance tests. Markdown only.
+
+### 2026-12-12 | Codex | Reconstruct V8-Y8B
+Replaced dispatch, resumption and donor custody. Added verified foundation, 465-job plan, matched addressing, replay, strategy, historical and typed routing probes.
+Verified 73 CPU tests, fresh Palantiri replay, Gauntlet reference verification and three Y7 development parity checks. No owner holdouts opened.
+Full dual-T4 execution, production confirmation and performance remain pending.

@@ -1,3 +1,5 @@
+> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](research/avendi/Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. Owner GPU qualification remains pending.
+
 # Avendi V8-Y2, AN-RA V8-Y1 & Hitchhiker — Elendril mechanism investigation
 
 **2026-12-06.** [GAUNTLET Universal Evaluation](gauntlet/AGENT.md) ([constitution](gauntlet/GAUNTLET.md), `python -m gauntlet --help`).

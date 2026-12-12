@@ -1,3 +1,5 @@
+> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. Owner GPU qualification remains pending.
+
 # Avendi V8-Y8B execution contract
 
 Branch `hitchhiker`. The immutable historical source is `8fcfd9c3788a4ea6398c7e666ff69bf0ff3579fd`. The reviewed owner report is commit `722881066bf1dac582985f8b9951bdb23edbc92d`. The owner mandate is preserved in [AVENDI_V8_Y8B.md](AVENDI_V8_Y8B.md).

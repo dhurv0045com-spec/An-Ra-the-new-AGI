@@ -104,3 +104,19 @@ def test_fixed_semantic_graphs_can_be_re_rendered_across_grammars(tmp_path):
         "G0_arrow", "G1_bracket", "G2_json", "G3_english", "G4_table",
         "G5_prose_rev", "G6_yaml", "G7_parenthetical", "G8_csv"
     }
+
+
+def test_replay_all_seeds_and_fractions(tmp_path):
+    for job in learning.jobs():
+        if job["arm"].startswith("replay_"):
+            result = learning.run({**job, "canary": True}, tmp_path / job["id"], "cpu")
+            assert result["status"] == "COMPLETE"
+            assert result["replayed"] == {"replay_0": 0, "replay_35": 11, "replay_50": 16}[job["arm"]]
+            assert result["fresh_draws"] + result["replayed"] == 32
+
+
+def test_strategy_dispatch(tmp_path):
+    for job in learning.jobs():
+        if job["arm"].startswith("strategy_") and job["seed"] == 7:
+            result = learning.run({**job, "canary": True}, tmp_path / job["id"], "cpu")
+            assert result["episodes"][0]["chosen"][job["arm"]]

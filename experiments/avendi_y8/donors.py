@@ -83,7 +83,13 @@ def _pinned_archive(path: str | Path, *, expected_name: str | None = None) -> Pa
 def load_named_weights(archive: str | Path, lineage: str, *, expected_updates: int | None = None,
                        expected_source: str | None = None) -> tuple[dict[str, torch.Tensor], dict[str, Any]]:
     """Verify a named LATEST manifest and model payload, then load weights only."""
-    path = _pinned_archive(archive)
+    path = Path(archive)
+    subset = path.name in {"subset-" + Y7_FULL, "subset-AVENDI_Y4_FULL.zip"}
+    if subset:
+        from experiments.avendi_y8b.foundation import verify_subset
+        verify_subset(path)
+    else:
+        path = _pinned_archive(archive)
     with zipfile.ZipFile(path) as zf:
         names = zf.namelist()
         if len(names) != len(set(names)):
@@ -122,7 +128,7 @@ def load_named_weights(archive: str | Path, lineage: str, *, expected_updates: i
     if not isinstance(weights, dict) or not weights or not all(isinstance(k, str) for k in weights):
         raise DonorError(f"{lineage}: model payload is not a state_dict")
     return weights, {
-        "archive": str(path), "archive_sha256": ARCHIVE_PINS[path.name],
+        "archive": str(path), "archive_sha256": sha256_file(path) if subset else ARCHIVE_PINS[path.name],
         "lineage": lineage, "updates": updates, "source_commit": source,
         "checkpoint_sha256": digest, "model_sha256": record["sha256"],
         "model_spec_sha256": identities.get("model_spec_sha256"),
@@ -211,7 +217,11 @@ def _summary_parity(actual: dict[str, Any], expected: dict[str, Any]) -> dict[st
 
 
 def _saved_dev_result(archive: str | Path, job_id: str) -> dict[str, Any]:
-    path = _pinned_archive(archive, expected_name=Y7_FULL)
+    if Path(archive).name == "subset-" + Y7_FULL:
+        from experiments.avendi_y8b.foundation import verify_subset
+        path = verify_subset(Path(archive))
+    else:
+        path = _pinned_archive(archive, expected_name=Y7_FULL)
     with zipfile.ZipFile(path) as zf:
         member = f"dev/{job_id}.json"
         if member not in zf.namelist():

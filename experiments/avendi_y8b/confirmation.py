@@ -39,21 +39,10 @@ def independent(rows, families):
 class Evidence:
     def __init__(self,root,inputs):
         self.root = root
-        self.shards = {}
-        for path in inputs.rglob('AVENDI_Y8B_*_FULL.zip'):
-            with zipfile.ZipFile(path) as z:
-                for key in json.loads(z.read('SESSION.json'))['local_completed']:
-                    self.shards[key]=path
-
     @contextmanager
     def member(self,key,name):
-        local = self.root/'jobs'/key/name
-        if local.is_file():
-            with local.open('rb') as f:
-                yield f
-        else:
-            with zipfile.ZipFile(self.shards[key]) as z, z.open(f'jobs/{key}/{name}') as f:
-                yield f
+        with (self.root/'jobs'/key/name).open('rb') as f:
+            yield f
 
     def json(self,key,name):
         with self.member(key,name) as f:
@@ -83,7 +72,7 @@ def select(rows,receipts,ev):
     for name,entries in sorted(by_arm.items()):
         if sorted(x[1] for x in entries)!=[7,19,41]:
             continue
-        utility = (sum(x[2] for x in entries),-sum(x[3] for x in entries))
+        utility = (sum(x[2] for x in entries),name)
         arch = name[0]
         if arch not in winners or utility>winners[arch][0]:
             winners[arch]=(utility,[x[0] for x in entries])
@@ -125,8 +114,9 @@ def score_completed(rows,receipts,ident,root,inputs,device):
         for split in ('confirm','transfer'):
             episodes = build_executor_episodes(cfg['seed']+8831001,128,split,complete_only=True)
             preds,_ = _score(model,episodes,mode='locked',arm=key,seed=cfg['seed'],split=split)
-            fam = independent(preds,128)
-            write(folder/(key+'-'+split+'.json'),preds)
+            path=folder/(key+'-'+split+'.json')
+            write(path,preds)
+            fam = independent(json.loads(path.read_text()),128)
             record = {'families':128,'complete':sum(fam.values()),'outcomes':fam,'seed':cfg['seed']}
             paired.setdefault(split,{})[key] = record
         del model
@@ -146,4 +136,4 @@ def score_completed(rows,receipts,ident,root,inputs,device):
                                     interval=bootstrap_paired_families(a,b,resamples=4000))
             if key!=ref:
                 pvalues[label]=test['p_value']
-    write(folder/'scores.json',{'selected':selected,'records':paired,'paired_vs_native_large':contrasts,'holm':holm_bonferroni_adjust(pvalues)})
+    write(folder/'scores.json',{'selected':selected,'records':paired,'paired_vs_native_large':contrasts,'holm':holm_bonferroni_adjust(pvalues) if pvalues else {}})

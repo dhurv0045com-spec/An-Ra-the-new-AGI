@@ -1,0 +1,301 @@
+{
+  "AVENDI_Y7_Y4_Y5_FULL.zip": {
+    "members": {
+      "CAMPAIGN.json": [
+        1160,
+        "3299a48415d4ac60dc8d91af64430cb51673f7fbfb4ce5d666d59b34aad41be2"
+      ],
+      "weights/X1-crossed-s7/LATEST": [
+        65,
+        "4a7992a9ff8e052f0305dc4193aa56e4a505c7cb54821b4e20bdcd902ae9e171"
+      ],
+      "weights/X1-crossed-s7/objects/44f48de171de82dfadd99bb6db16ef3e4a5a25e7df253a8c0393dfdb98c3b724/manifest.json": [
+        2649,
+        "44f48de171de82dfadd99bb6db16ef3e4a5a25e7df253a8c0393dfdb98c3b724"
+      ],
+      "weights/X1-crossed-s7/objects/44f48de171de82dfadd99bb6db16ef3e4a5a25e7df253a8c0393dfdb98c3b724/model.bin": [
+        170940,
+        "3ca8e786bc273f8de924a8332de452a46d321cf12b9cda61fba55ba4ee534b8a"
+      ],
+      "weights/X4-voi-s7/LATEST": [
+        65,
+        "f03b09c900686be15b1a8f166b717916f96111aa2eceb78d2a9d7c6744a703e4"
+      ],
+      "weights/X4-voi-s7/objects/268a07421fcde6d6ee854645b276b0c11e6c0bf920ecfcd8f78ad5324e017a6f/manifest.json": [
+        2633,
+        "268a07421fcde6d6ee854645b276b0c11e6c0bf920ecfcd8f78ad5324e017a6f"
+      ],
+      "weights/X4-voi-s7/objects/268a07421fcde6d6ee854645b276b0c11e6c0bf920ecfcd8f78ad5324e017a6f/model.bin": [
+        5197,
+        "53d10f245a9b95cef56632041d5c26b15fc89f199c24cece55c9cee754b8d097"
+      ],
+      "weights/X1-crossed-s19/LATEST": [
+        65,
+        "e23b1da22bb55fe59313db8a6e45a877c3a6cd32641473ca3891cae692b3d7ad"
+      ],
+      "weights/X1-crossed-s19/objects/bbe9f6f327e009f813784c8fbee267124af2554c95490db1330f70d8d999c5a2/manifest.json": [
+        2651,
+        "bbe9f6f327e009f813784c8fbee267124af2554c95490db1330f70d8d999c5a2"
+      ],
+      "weights/X1-crossed-s19/objects/bbe9f6f327e009f813784c8fbee267124af2554c95490db1330f70d8d999c5a2/model.bin": [
+        170940,
+        "acb4aefbb95633523e87b9468a6d1706d6521974ce3c639fef199916c2412b3f"
+      ],
+      "weights/X4-voi-s19/LATEST": [
+        65,
+        "4152e3c87c2af57292ff99ed06d7ed7e3db1c2647c10aa5bdde67370e79c2aa1"
+      ],
+      "weights/X4-voi-s19/objects/1bc9d73eb4471eae24173f3153045f671eca3774e1885433fbc758f58f7c1783/manifest.json": [
+        2635,
+        "1bc9d73eb4471eae24173f3153045f671eca3774e1885433fbc758f58f7c1783"
+      ],
+      "weights/X4-voi-s19/objects/1bc9d73eb4471eae24173f3153045f671eca3774e1885433fbc758f58f7c1783/model.bin": [
+        5197,
+        "3266001308b5d232c06fb3c713b01a8b59cd7b25f2eefb104c95cdfa2ac816e7"
+      ],
+      "weights/X1-crossed-s41/LATEST": [
+        65,
+        "7af31954577bb557cc765f03af7ce27ac8218f68bbd4b51c74d2e295fe8c311a"
+      ],
+      "weights/X1-crossed-s41/objects/cee247b4cc24dc476a30317cf3f020b35e15e03afa1ddf594fd986d7a2be9178/manifest.json": [
+        2651,
+        "cee247b4cc24dc476a30317cf3f020b35e15e03afa1ddf594fd986d7a2be9178"
+      ],
+      "weights/X1-crossed-s41/objects/cee247b4cc24dc476a30317cf3f020b35e15e03afa1ddf594fd986d7a2be9178/model.bin": [
+        170940,
+        "f763ec4942655b0d6f333ce4a9761608c4a6eb54e02d01a8ade07d4881e78b56"
+      ],
+      "weights/X4-voi-s41/LATEST": [
+        65,
+        "797d9564da14696b8bfed2aaca28f06eed681c2ac8aecb3bd0c53d59fccbeaaf"
+      ],
+      "weights/X4-voi-s41/objects/35c68d6fca09b5f91aa7067a688a6e4e35b9116f2e28fec39233a05cabfa319f/manifest.json": [
+        2635,
+        "35c68d6fca09b5f91aa7067a688a6e4e35b9116f2e28fec39233a05cabfa319f"
+      ],
+      "weights/X4-voi-s41/objects/35c68d6fca09b5f91aa7067a688a6e4e35b9116f2e28fec39233a05cabfa319f/model.bin": [
+        5197,
+        "ded2508eaedfe41881f7e87d7a4618682ca429ba6b01e6f7e7f603f4ddbea6f2"
+      ],
+      "dev/X1-crossed-s7.json": [
+        4049511,
+        "699b2eaf17ca108d487ed4f67c52c17d72d3e1aa19aa0a47b26b43340301ad76"
+      ],
+      "dev/X2-engineered-s7.json": [
+        1736109,
+        "1c56d93d5fc982be3e88108f7c070e61d12152c3e4a2f705f025bdddca1c13da"
+      ],
+      "dev/X4-voi-s7.json": [
+        19640,
+        "c06f063ae55a022d0e30af4fb402b7282a548539001ee6c57ea01e8a744e4ab7"
+      ],
+      "dev/X1-crossed-s19.json": [
+        4049445,
+        "dbfc9409fffe9e1f31de79d4046f6444b0910f37d3d019d8f32fe9f7516da3ee"
+      ],
+      "dev/X2-engineered-s19.json": [
+        1736012,
+        "051ee97bfa6ce2a5f279044c6b50e614b8c11c32790442320fdc30330aa4a79c"
+      ],
+      "dev/X4-voi-s19.json": [
+        19632,
+        "05ce1b819228aa4be7e14903e9d88339862ec0416a9f0873a9d36c4bd8e475dd"
+      ],
+      "dev/X1-crossed-s41.json": [
+        4049236,
+        "e9d8b8a89c4c9338d3d7b5ab772209d17af3ce4afea79a4bf2c9ba40692ae6b5"
+      ],
+      "dev/X2-engineered-s41.json": [
+        1736044,
+        "e04722bfc3986e03b079819bd8bc23eaeef6120411c5071d76ba67de8ad8a1f2"
+      ],
+      "dev/X4-voi-s41.json": [
+        19632,
+        "00ab7d2b4db58da0a001909387b3644385053f43ad5e8ec6059ef5d02cfefc7d"
+      ],
+      "weights/R1-demo-s7/LATEST": [
+        65,
+        "5c0691bef76c18fbc7cd14ded860ce3b053f4489b6c5006921489b3cfd442ca1"
+      ],
+      "weights/R1-demo-s7/objects/c7aa9768344db938f89334bd5371b6e940c27f877863687e80c7f4854163f35b/manifest.json": [
+        2641,
+        "c7aa9768344db938f89334bd5371b6e940c27f877863687e80c7f4854163f35b"
+      ],
+      "weights/R1-demo-s7/objects/c7aa9768344db938f89334bd5371b6e940c27f877863687e80c7f4854163f35b/model.bin": [
+        26173733,
+        "d4964aa154247282983ce38bea0d9d8eb8cd005fc35a6a0f018f9f089c6078bf"
+      ],
+      "weights/X2-learned_evidence-s7/LATEST": [
+        65,
+        "ebfaa1e9471a464a96ca995d388e01f59ea7ba76ce6b49dccb8b33d039237e5a"
+      ],
+      "weights/X2-learned_evidence-s7/objects/041c3e4b9645f5675ebac5de8f594aea932dc73d8a4c0a4d7636e82e1749ee44/manifest.json": [
+        2661,
+        "041c3e4b9645f5675ebac5de8f594aea932dc73d8a4c0a4d7636e82e1749ee44"
+      ],
+      "weights/X2-learned_evidence-s7/objects/041c3e4b9645f5675ebac5de8f594aea932dc73d8a4c0a4d7636e82e1749ee44/model.bin": [
+        170940,
+        "20cfe9ab814e69ee30a56ae0086aeaf01246816d9327da3aa20d8b1f2b17d2fe"
+      ],
+      "weights/R1-demo-s19/LATEST": [
+        65,
+        "1020e6ffcc00162cb0e36d042d74108d654ebf3d8e54efa55ed569ec06946bb5"
+      ],
+      "weights/R1-demo-s19/objects/5955ccb16800d23357a7bb7912279d9e270382d6b3a36785a78a17c57d0bbbb1/manifest.json": [
+        2643,
+        "5955ccb16800d23357a7bb7912279d9e270382d6b3a36785a78a17c57d0bbbb1"
+      ],
+      "weights/R1-demo-s19/objects/5955ccb16800d23357a7bb7912279d9e270382d6b3a36785a78a17c57d0bbbb1/model.bin": [
+        26173733,
+        "df22391e1b1edd7b127db262efdd1093b58d0187e75b6d471fee1e4d99515d70"
+      ],
+      "weights/X2-learned_evidence-s19/LATEST": [
+        65,
+        "04ba187e218f16170c5a855a0ac9a435f4e4a87e8710a8e0055bef0ef27348b5"
+      ],
+      "weights/X2-learned_evidence-s19/objects/ddcc8be1d467131da0a0b99c7ebc9349776ce3e1ac952c232a7edf9d10742410/manifest.json": [
+        2663,
+        "ddcc8be1d467131da0a0b99c7ebc9349776ce3e1ac952c232a7edf9d10742410"
+      ],
+      "weights/X2-learned_evidence-s19/objects/ddcc8be1d467131da0a0b99c7ebc9349776ce3e1ac952c232a7edf9d10742410/model.bin": [
+        170940,
+        "d00f80a6cba918bd7f13c2f74fe5cd5919c250117cce1c2fea9bca155355c697"
+      ],
+      "weights/R1-demo-s41/LATEST": [
+        65,
+        "663e8b4225bfb978fa23e4bc41daba9c7bb78aadf94533f6378aca74b7a69263"
+      ],
+      "weights/R1-demo-s41/objects/451c4fda313716596256640ef9715b4b54d461619fbab88b58f266697874d8ab/manifest.json": [
+        2643,
+        "451c4fda313716596256640ef9715b4b54d461619fbab88b58f266697874d8ab"
+      ],
+      "weights/R1-demo-s41/objects/451c4fda313716596256640ef9715b4b54d461619fbab88b58f266697874d8ab/model.bin": [
+        26173733,
+        "24238e751ad8ab99dee62b329e1890794869cef627602c7ff083819001e0c106"
+      ],
+      "weights/X2-learned_evidence-s41/LATEST": [
+        65,
+        "6e75410378d0a0fea70ee7977fde5f289ecfcf17309f7bafab6f3aa478a19d49"
+      ],
+      "weights/X2-learned_evidence-s41/objects/d4226aff6dd21f7dfe894a252ebda42a0b9f56b3908202ba39c6af08effa3faf/manifest.json": [
+        2663,
+        "d4226aff6dd21f7dfe894a252ebda42a0b9f56b3908202ba39c6af08effa3faf"
+      ],
+      "weights/X2-learned_evidence-s41/objects/d4226aff6dd21f7dfe894a252ebda42a0b9f56b3908202ba39c6af08effa3faf/model.bin": [
+        170940,
+        "423666b95dcd9a16bf65cde643950bd12a5f06e53cbe9b73840ede18fa51f1b1"
+      ]
+    },
+    "sha256": "f82c4f127d5efc222701c34545ef98e23f87713c34805ec436ff9008aab14674"
+  },
+  "AVENDI_Y8_FULL.zip": {
+    "members": {
+      "CAMPAIGN.json": [
+        18925,
+        "8411827550629762b0d9bf57ce5fb1516deba4c82d3b83381e226efe500d1428"
+      ],
+      "jobs/scale-categorical-7-small-exposure/result.json": [
+        1364,
+        "0f7e606d4b7609de109b1a2068decf9dad3fe3189d95235187a89d39bb6f011e"
+      ],
+      "jobs/scale-categorical-7-small-exposure/frozen.pt": [
+        105449,
+        "c98cdf648c0d2919aa856282c50a2c1a6485b94d93197508679c839022773f04"
+      ],
+      "jobs/scale-categorical-7-large-exposure/result.json": [
+        1386,
+        "50f7ff00bbb578149225451941aa9a6d5ee9d5a6b14f4bc066805c1e9787bca1"
+      ],
+      "jobs/scale-categorical-7-large-exposure/frozen.pt": [
+        77244777,
+        "d7d247e6f66911d49369f1f8e1685b40f3ea20c0e6443e121b3c897aa485c9e0"
+      ],
+      "jobs/mechanism-y8.memory.learned_retrieval-7/weights.pt": [
+        50521,
+        "0086be8cd98de6aa2838029318abd2068183731e056e2072a9d9bd3d8f1ec140"
+      ],
+      "jobs/scale-categorical-19-small-exposure/result.json": [
+        1367,
+        "f44ec208e5e16531146f38a4c373fb177e0bdf3c2ee7bb04d427c076f73a6b1f"
+      ],
+      "jobs/scale-categorical-19-small-exposure/frozen.pt": [
+        105449,
+        "a6eafb961f1a49dd19c36821d575ceec3fa190239d72255e7a2f937b2910dad5"
+      ],
+      "jobs/scale-categorical-19-large-exposure/result.json": [
+        1391,
+        "df5bcb72c437148cec96145819e4a3298ce898270d804317ab815b0b399f9bd0"
+      ],
+      "jobs/scale-categorical-19-large-exposure/frozen.pt": [
+        77244777,
+        "bd9e41c86e75370bc3d72a800e1a1982dea8bab898bce38a5a195471bf1b1c48"
+      ],
+      "jobs/mechanism-y8.memory.learned_retrieval-19/weights.pt": [
+        50521,
+        "b60f3d29b5e0e26c406b0b03a87f86c22d43d5cad13bfcbc00ade7587a2aac29"
+      ],
+      "jobs/scale-categorical-41-small-exposure/result.json": [
+        1368,
+        "8aa3314143bfae92afb0b0d414f34127c987420d6e892d36937e4dde74628ffe"
+      ],
+      "jobs/scale-categorical-41-small-exposure/frozen.pt": [
+        105449,
+        "801e9e872f9102806ead44730677d2ff1500eab3fd781faf3fabdb656d8123ed"
+      ],
+      "jobs/scale-categorical-41-large-exposure/result.json": [
+        1387,
+        "b4ce9e16ff8d73f844b3680b5e3a416ef1fdceb81c80d258ccd6713c43df9cec"
+      ],
+      "jobs/scale-categorical-41-large-exposure/frozen.pt": [
+        77244777,
+        "971215faed78ca3b980f1161e3e277248efe1adb1d4af5f877c734b225406974"
+      ],
+      "jobs/mechanism-y8.memory.learned_retrieval-41/weights.pt": [
+        50521,
+        "bdfc48854ed6834fa561d2f685b08ba2a80078d93cd58fb095bcc34b5e06eb18"
+      ]
+    },
+    "sha256": "49a33ecb6c50d69a7d6599dcd98cb0de8914636eebad80e6217d6cd4953dabdc"
+  },
+  "AVENDI_Y4_FULL.zip": {
+    "sha256": "7d006b2e72c18ed5a763d873cb23c5bba053e6ce8426c79ad13cb1857c2bb4a1",
+    "members": {
+      "ckpts/y4-A-ce-s7/LATEST": [
+        65,
+        "4623ea4ed0bbbff7955f2a2e31666f581e58f017330a7a7bf4fea6f64f69179b"
+      ],
+      "ckpts/y4-A-ce-s7/objects/d93eede923c24bbd085dfb50e41962a6db8ab2c94b75dc2221c13805dd98141f/manifest.json": [
+        2641,
+        "d93eede923c24bbd085dfb50e41962a6db8ab2c94b75dc2221c13805dd98141f"
+      ],
+      "ckpts/y4-A-ce-s7/objects/d93eede923c24bbd085dfb50e41962a6db8ab2c94b75dc2221c13805dd98141f/model.bin": [
+        12895931,
+        "2ceb693c626f9e653b59ce6c8d1fa8fead68072ff600c4bb3fa647005af5305d"
+      ],
+      "ckpts/y4-A-ce-s19/LATEST": [
+        65,
+        "2f31a9fbd97f8327986bbfdec261791eb00571fe74531540669ec58057c7c27e"
+      ],
+      "ckpts/y4-A-ce-s19/objects/64f5e63f9787c161b36c42c4fe1e032bc85f67449dd481931dd01379ca50cae9/manifest.json": [
+        2643,
+        "64f5e63f9787c161b36c42c4fe1e032bc85f67449dd481931dd01379ca50cae9"
+      ],
+      "ckpts/y4-A-ce-s19/objects/64f5e63f9787c161b36c42c4fe1e032bc85f67449dd481931dd01379ca50cae9/model.bin": [
+        12895931,
+        "86e264ff281a2d06cf1e5a5991aae0f47739da920ce3dde522ead791559a5c1f"
+      ],
+      "ckpts/y4-A-ce-s41/LATEST": [
+        65,
+        "f1b26c151de82e66f7ea587e12560dece195b3bffe38361ab7c03e558608a4d9"
+      ],
+      "ckpts/y4-A-ce-s41/objects/8b246884abc36c1a137560703b3b2bc392edaec46b236a6172aca6b106d8b828/manifest.json": [
+        2643,
+        "8b246884abc36c1a137560703b3b2bc392edaec46b236a6172aca6b106d8b828"
+      ],
+      "ckpts/y4-A-ce-s41/objects/8b246884abc36c1a137560703b3b2bc392edaec46b236a6172aca6b106d8b828/model.bin": [
+        12895931,
+        "f4f76c0deb4f97754de27cac37a0da30ae0f8fcf2a7b6363fbbe79deddb8272e"
+      ]
+    }
+  }
+}

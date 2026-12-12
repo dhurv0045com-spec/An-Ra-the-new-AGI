@@ -36,7 +36,7 @@ def jobs() -> list[dict[str, Any]]:
         for arm in arms:
             for seed in SEEDS:
                 rows.append({"id": f"Y8B-{package}-{arm}-{seed}", "package": package,
-                             "arm": arm, "seed": seed, "version": 1})
+                             "arm": arm, "seed": seed, "version": 2 if arm.startswith(("replay_", "strategy_")) else 1})
     return rows
 
 
@@ -94,7 +94,7 @@ def _backward_solve(regs: dict[str, int], ops: list[tuple], query: str) -> int:
 
 
 def program_cases(seed: int, families: int, *, min_ops: int = 3, max_ops: int = 7,
-                  query_values: str = "abcd") -> list[dict[str, Any]]:
+                  query_values: str = "abcd", panel: str = "train") -> list[dict[str, Any]]:
     """Four matched interventions crossing input parity and answer change.
 
     Registers e and f are reserved. A final XOR combines the current query
@@ -104,7 +104,18 @@ def program_cases(seed: int, families: int, *, min_ops: int = 3, max_ops: int = 
     """
     rng = random.Random(seed); rows = []
     for fi in range(families):
-        regs, ops, _ = _program_family(rng, rng.randint(min_ops, max_ops))
+        # Partition by the operation skeleton, invariant to register renaming,
+        # input bits and sibling order. All variants stay on one side.
+        if panel not in ("train","dev","test"):
+            raise ValueError(panel)
+        for attempt in range(1000):
+            regs, ops, _ = _program_family(rng, rng.randint(min_ops, max_ops))
+            skeleton = [op[0] for op in ops]
+            bucket = hashlib.sha256(json.dumps(skeleton).encode()).digest()[0] % 10
+            if min_ops==max_ops==1 or ("test" if bucket==0 else "dev" if bucket==1 else "train")==panel:
+                break
+        else:
+            raise ValueError("no program satisfies split")
         query = rng.choice(query_values)
         ops = [*ops, ("xor", query, "f")]
         base_answer, _ = _interpret(regs, ops, query)
@@ -198,12 +209,11 @@ def _program_worker(job: dict[str, Any], output: Path, device: str) -> dict[str,
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.002)
     steps = 2 if job.get("canary") else 800
     loss_trace = []
+    replay_pool = []
+    replayed = 0
     seen_families: set[str] = set()
     for step in range(steps):
         if job["package"] == "D" and arm == "fresh":
-            train = program_cases(seed + 100003 * (step + 1), 8 if canary else 128)
-        if job["package"] == "D" and arm.startswith("replay_"):
-            replay_fraction=int(arm.split("_",1)[1])/100.0
             train = program_cases(seed + 100003 * (step + 1), 8 if canary else 128)
         if arm == "primitive":
             pool = [r for r in train if len(r["operations"]) == 2]
@@ -221,8 +231,17 @@ def _program_worker(job: dict[str, Any], output: Path, device: str) -> dict[str,
             eligible = [r for r in pool if len(r["operations"]) <= max_depth]
             batch = rng.choices(eligible or pool, k=16)
         elif job["package"] == "D" and arm.startswith("replay_"):
-            count=int(round(16*replay_fraction)); fresh=program_cases(seed+31337*(step+1),8 if canary else 32)
-            batch=(rng.choices(fresh,k=16-count) if count<16 else []) + (rng.choices(replay_pool,k=count) if count else [])
+            # Warm up with fresh examples. Match the cumulative target across
+            # batches, including warmup, without sampling the current batch.
+            percent = int(arm.split("_")[1])
+            target = (16 * (step + 1) * percent + 50) // 100
+            count = target - replayed if replay_pool else 0
+            fresh = program_cases(seed + 31337 * (step + 1), 8 if canary else 32)
+            new = rng.choices(fresh, k=16-count)
+            batch = new + (rng.choices(replay_pool, k=count) if count else [])
+            replay_pool.extend(new)
+            replayed += count
+            train = replay_pool
         elif job["package"] == "D" and arm == "adaptive":
             probe = rng.sample(pool, min(64, len(pool)))
             with torch.no_grad():
@@ -253,7 +272,7 @@ def _program_worker(job: dict[str, Any], output: Path, device: str) -> dict[str,
             batch = rng.choices(probe, weights=weights, k=16)
         else: batch = rng.choices(pool, k=16)
         for r in batch:
-            identity={k:v for k,v in r.items() if k != "trajectory"}
+            identity={k:r[k] for k in ("registers","operations","query")}
             seen_families.add(hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest())
         logits, hidden = forward(batch)
         y = torch.tensor([r["expected"] for r in batch], device=dev)
@@ -278,17 +297,20 @@ def _program_worker(job: dict[str, Any], output: Path, device: str) -> dict[str,
             probs = logits.softmax(-1).view(-1, 4, 2)
             # Pair-level consistency is measured against the explicit answer
             # change condition and does not assume that answers stay invariant.
-            observed_change = (probs[:, 1:].argmax(-1) != probs[:, :1].argmax(-1)).float().mean(-1)
-            required_change = torch.tensor([r["answer_changed"] for r in batch[::4]], device=dev, dtype=torch.float32)
+            observed_change = 1-(probs[:, 1:]*probs[:, :1]).sum(-1)
+            required_change = torch.tensor([r["answer_changed"] for r in batch], device=dev, dtype=torch.float32).view(-1,4)[:,1:]
             loss = loss + 0.1 * nn.functional.binary_cross_entropy(observed_change.clamp(1e-5, 1-1e-5), required_change)
-        optimizer.zero_grad(set_to_none=True); loss.backward(); optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
+        optimizer.step()
         if step % max(1, steps//8) == 0: loss_trace.append(float(loss.detach().cpu()))
 
     test = (subroutine_cases(seed+12031,128 if not canary else 2,blocks=2) if arm=="subroutines" else
             program_cases(seed + 12031, 128 if not canary else 2,
                          min_ops=8 if arm in ("depth", "composition") else 3,
                          max_ops=12 if arm in ("depth", "composition") else 7,
-                         query_values="d" if arm == "binding" else "abcd"))
+                         query_values="d" if arm == "binding" else "abcd", panel="test"))
     with torch.no_grad():
         pred = []
         for start in range(0, len(test), 32): pred.extend(forward(test[start:start+32])[0].argmax(-1).cpu().tolist())
@@ -321,6 +343,8 @@ def _program_worker(job: dict[str, Any], output: Path, device: str) -> dict[str,
             "cases": len(test), "families": max(r["family"] for r in test)+1,
             "complete_families": family_ok, "case_accuracy": sum(r["predicted"] == r["expected"] for r in test)/len(test),
             "shortcut_accuracy": shortcuts, "updates": steps, "loss_trace": loss_trace,
+            **({"replayed": replayed, "fresh_draws": len(replay_pool)}
+               if arm.startswith("replay_") else {}),
             "unique_presentations": len(seen_families),
             "lesion_summary":lesion_summary,
             "claim_limit": "small recurrent probe; development measurements do not establish general program learning"}
@@ -362,13 +386,13 @@ def _strategy_worker(job: dict[str, Any], output: Path, device: str) -> dict[str
             if aux: loss=loss+.25*torch.stack(aux).mean()
         if strategy=="counterfactual":
             probs=logits.softmax(-1).view(-1,4,2)
-            change=(probs[:,1:].argmax(-1)!=probs[:,:1].argmax(-1)).float().mean(-1)
-            want=torch.tensor([r["answer_changed"] for r in batch[::4]],device=dev,dtype=torch.float32)
+            change=1-(probs[:,1:]*probs[:,:1]).sum(-1)
+            want=torch.tensor([r["answer_changed"] for r in batch],device=dev,dtype=torch.float32).view(-1,4)[:,1:]
             loss=loss+.1*nn.functional.binary_cross_entropy(change.clamp(1e-5,1-1e-5),want)
         if strategy=="corrective":
             # Use true model errors from this batch as a differentiable focal weight.
             per=nn.functional.cross_entropy(logits,y,reduction="none")
-            loss=(per*(1+torch.exp(-per.detach()))).mean()
+            loss=(per*(2-torch.exp(-per.detach()))).mean()
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
         return float(loss.detach().cpu())
     @torch.no_grad()
@@ -378,7 +402,7 @@ def _strategy_worker(job: dict[str, Any], output: Path, device: str) -> dict[str
         return sum(int(p==r["expected"]) for p,r in zip(preds,rows))/len(rows)
 
     base=create(); initial=copy.deepcopy(base.state_dict()); select_train=program_cases(seed+1103,32)
-    select_dev=program_cases(seed+2207,32)
+    select_dev=program_cases(seed+2207,32,panel="dev")
     selection=[]
     # One bounded update per candidate; score on separate development families.
     for strategy in strategies:
@@ -389,12 +413,12 @@ def _strategy_worker(job: dict[str, Any], output: Path, device: str) -> dict[str
     models={name:create() for name in ("strategy_selector","strategy_best_fixed","strategy_random")}
     for model in models.values(): model.load_state_dict(initial)
     opts={name:torch.optim.AdamW(model.parameters(),lr=.002) for name,model in models.items()}
-    episodes=[]; last_selected=fixed; turns=1 if canary else 3; updates=2 if canary else 16
+    episodes=[]; last_selected=fixed; turns=2 if canary else 3; updates=2 if canary else 16
     for ep in range(turns):
         task_seed=seed+50000+ep*997
         train=program_cases(task_seed,16 if canary else 96)
-        devrows=program_cases(task_seed+101,8 if canary else 32)
-        evaluation=program_cases(task_seed+202,8 if canary else 32)
+        devrows=program_cases(task_seed+101,8 if canary else 32,panel="dev")
+        evaluation=program_cases(task_seed+202,8 if canary else 32,panel="test")
         candidate_scores=[]
         if ep>0:
             selector=models["strategy_selector"]
@@ -666,6 +690,8 @@ def run(job: dict[str, Any], output: Path, device: str) -> dict[str, Any]:
         raise ValueError(f"unregistered Y8B job {job.get('id')}")
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     package = job["package"]
+    if package == "A" and job["arm"].startswith("strategy_"):
+        return _strategy_worker(job, output, device)
     if package in ("P", "A"): return _program_worker(job, output, device)
     if package in ("D", "A"): return _data_or_algorithm_worker(job, output, device)
     if package == "R": return _reader_worker(job, output, device)

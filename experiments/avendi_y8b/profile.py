@@ -40,6 +40,19 @@ def main():
     args=p.parse_args()
     if not args.device.startswith('cuda'):
         raise ValueError('owner hardware profiling requires CUDA')
+    from anra_v5.elendril.training import configure_device
+    from tempfile import TemporaryDirectory
+    from . import learning
+    device=configure_device(args.device)
+    torch.cuda.set_device(device)
+    torch.zeros(1,device=device).add_(1)
+    torch.cuda.synchronize(device)
+    with TemporaryDirectory() as work:
+        for row in learning.jobs():
+            if row['version']==2 and row['seed']==7:
+                learning.run(dict(row,canary=True),Path(work)/row['id'],device)
+    # Production uses FP32 with deterministic data seeds. Probe the same kernels.
+    torch.use_deterministic_algorithms(False)
     batch=_episode_batch(74311,2,'train')
     from .architectures import ARMS
     groups=[('reference',w,'small') for w in scaling.WIDTHS]

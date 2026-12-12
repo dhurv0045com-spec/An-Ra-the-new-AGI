@@ -25,7 +25,7 @@ def resolve(row,ledger,evidence):
     records=[(ledger[k],evidence.json(k,'RESULT.json')) for k in required(row,ledger)]
     def score(pair):
         r,observed=pair
-        return (observed['dev_metrics']['complete_family_accuracy'],-observed['elapsed_seconds'],r['id'])
+        return (observed['dev_metrics']['complete_family_accuracy'],r['id'])
     base=dict(id=row['id'],stage=row['stage'],split='dev',width=3091,seed=row['seed'],
               updates=512,families=128,dev_families=128,batch_size=16,treatment='reference',data_mode='fresh',objective='endpoint_loss')
     ladder=sorted((r['width'],v['dev_metrics']['complete_family_accuracy']) for r,v in records if r['stage']=='I1_ladder')

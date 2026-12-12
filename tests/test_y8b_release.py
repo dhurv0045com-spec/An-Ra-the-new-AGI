@@ -4,7 +4,7 @@ import zipfile
 import pytest
 import torch
 
-from experiments.avendi_y8b import campaign, confirmation, recovery, release, surface
+from experiments.avendi_y8b import campaign, confirmation, release, surface
 from experiments.avendi_y8b.architectures import ARMS, build
 from experiments.avendi_y8.scale import _episode_batch, _answer_loss
 
@@ -23,22 +23,6 @@ def test_pinned_release_contains_independent_resume_guard():
 def test_partial_cohort_never_selects():
     with pytest.raises(ValueError,match='complete'):
         confirmation.select({'missing':{}},{},None)
-
-
-def test_restore_partial_latest(tmp_path):
-    inputs=tmp_path/'in'
-    inputs.mkdir()
-    ident={'source':'abc','protocol':'xyz'}
-    for step in (8,16):
-        with zipfile.ZipFile(inputs/f'AVENDI_Y8B_{step}_FULL.zip','w') as z:
-            z.writestr('SESSION.json',json.dumps({'identity':ident}))
-            z.writestr('jobs/test/test.json',json.dumps({'update':step}))
-            z.writestr('jobs/test/test.pt',str(step))
-    root=tmp_path/'restore'
-    assert recovery.restore_partial(inputs,root,ident,{'test':{}},{})=={'test':16}
-    assert (root/'jobs/test/test.pt').read_bytes()==b'16'
-    with pytest.raises(ValueError,match='foreign'):
-        recovery.restore_partial(inputs,root,{}, {'test':{}},{})
 
 
 @pytest.mark.parametrize('arm',list(ARMS))

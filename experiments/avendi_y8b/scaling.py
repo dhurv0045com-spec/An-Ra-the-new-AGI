@@ -73,23 +73,23 @@ class TemperatureExecutor(AddressingExecutor):
         if treatment == "learned_temperature":
             self.log_temperature = nn.Parameter(torch.tensor(0.0))
 
+    def address(self, q, k):
+        t = self.treatment
+        if t in {"key_norm","qk_norm","qknorm_lr1e4","cosine","cosine_log"}:
+            k = F.normalize(k,dim=-1,eps=1e-8)
+        if t in {"qk_norm","qknorm_lr1e4","cosine","cosine_log"}:
+            q = F.normalize(q,dim=-1,eps=1e-8)
+        gain = math.sqrt(96) if t in {"cosine","cosine_log"} else 1/math.sqrt(self.width)
+        if t=="learned_temperature":
+            gain = gain / (math.log(10)*self.log_temperature.tanh()).exp()
+        return (q @ k.transpose(-1,-2)) * gain * {"temperature_0_5":2,"temperature_2":.5}.get(t,1.)
+
     def _step(self, cur, edge_k, edge_v_oh, edge_mask):
-        if self.treatment not in {"key_norm", "qk_norm", "temperature_0_5", "temperature_2", "learned_temperature", "qknorm_lr1e4"}:
+        if self.treatment not in {"key_norm","qk_norm","temperature_0_5","temperature_2","learned_temperature","qknorm_lr1e4","cosine","cosine_log"} or not edge_k.shape[1]:
             return super()._step(cur, edge_k, edge_v_oh, edge_mask)
         q = self.q_proj(self._state_emb(cur)).float().unsqueeze(1)
-        all_emb = self.emb.weight[:self.vocab_size].float()
-        k = self.k_proj(torch.matmul(edge_k.float(), all_emb).to(self.k_proj.weight.dtype)).float()
-        if edge_k.shape[1] == 0:
-            return cur, cur.new_full((cur.shape[0],), -10.0), self._to_logits(cur)
-        if self.treatment in {"key_norm", "qk_norm"}:
-            k = F.normalize(k, dim=-1, eps=1e-8)
-        if self.treatment in {"qk_norm", "qknorm_lr1e4"}:
-            q = F.normalize(q, dim=-1, eps=1e-8)
-        logits = torch.bmm(q, k.transpose(1, 2)).squeeze(1) / math.sqrt(self.width)
-        if self.treatment == "temperature_0_5": logits = logits / 0.5
-        if self.treatment == "temperature_2": logits = logits / 2.0
-        if self.treatment == "learned_temperature":
-            logits = logits / (math.log(10)*self.log_temperature.tanh()).exp()
+        k = self.k_proj(edge_k.float() @ self.emb.weight[:self.vocab_size].float()).float()
+        logits = self.address(q,k).squeeze(1)
         logits = logits.masked_fill(~edge_mask, -1e9)
         attn = torch.softmax(logits, -1) * edge_mask.float()
         attn = attn / attn.sum(-1, keepdim=True).clamp_min(1e-9)
@@ -128,35 +128,27 @@ def jobs() -> list[dict[str, Any]]:
         rows.append(job)
     for width in WIDTHS:
         for seed in SEEDS: add("I1_ladder", "endpoint_loss", width, seed)
-    for treatment in ("key_norm", "qk_norm", "temperature_0_5", "temperature_2","learned_temperature", "direct_matrix"):
-        for width in (96, 384, 1536, 3091):
-            for seed in SEEDS: add("I2_addressing", treatment, width, seed)
-    for treatment in ("lr_3e5", "lr_1e4", "lr_3e4", "lr_1e3", "lr_3e3", "group_clip"):
-        for width in (96, 384, 1536, 3091):
-            for seed in SEEDS: add("I3_optimization", treatment, width, seed)
-    for treatment in ("init_orthogonal", "warmup_cosine"):
-        for width in (96, 384, 1536, 3091):
-            for seed in SEEDS: add("I3_optimization", treatment, width, seed)
-    for width in (96,384,1536,3091):
-        for seed in SEEDS: add("I3_optimization","reference",width,seed,optimizer_rule="width_aware")
-    for treatment in ("endpoint_loss", "logspace_loss", "edge_loss", "intermediate_loss"):
-        for width in (96, 384, 1536, 3091):
-            for seed in SEEDS: add("I4_loss", treatment, width, seed)
-    for objective in ("combined_loss","sham_edge","sham_intermediate"):
-        for seed in SEEDS: add("I4_loss",objective,3091,seed,objective=objective)
     for seed in SEEDS:
-        add("I3_optimization","long_schedule",3091,seed,updates=2048)
+        for t in ("qk_norm","cosine","direct_matrix","learned_temperature"):
+            add("I2_addressing",t,3091,seed)
+        for t in ("lr_1e4","lr_3e3","group_clip","init_orthogonal","warmup_cosine"):
+            add("I3_optimization",t,3091,seed)
+        add("I3_optimization","reference",3091,seed,optimizer_rule="width_aware")
+        for t in ("logspace_loss","edge_loss","intermediate_loss","combined_loss","sham_edge","sham_intermediate"):
+            add("I4_loss",t,3091,seed,objective=t)
+        for width in WIDTHS:
+            add("I5_interaction","cosine_log",width,seed,objective="logspace_loss")
     for treatment in ("expanded_frozen", "expanded_unfrozen","expanded_gradual"):
         for seed in SEEDS: add("I6_expansion", treatment, 96, seed, target_width=3091, archive="AVENDI_Y8_FULL.zip",
                                source_job_id=f"scale-categorical-{seed}-small-exposure")
-    for seed in SEEDS: add("I5_interaction", "qknorm_lr1e4", 1536, seed)
+
     for treatment in ("multihead", "continuous", "hybrid", "transformer"):
         for seed in SEEDS:
             if treatment == "transformer":
                 add("I7_architecture", treatment, 512, seed, size="large")
                 add("I7_architecture", treatment, 128, seed, size="small")
             else:
-                add("I7_architecture", treatment, 384, seed, size="small")
+                add("I7_architecture", treatment, 96, seed, size="small")
                 add("I7_architecture", treatment, Y8_LARGE_WIDTHS[treatment], seed, size="large")
     # Matched compute companion is explicitly runtime-budgeted; updates are capped
     # at a profiled budget and recorded rather than inferred from equal updates.
@@ -225,11 +217,9 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
         archive_path = Path(str(job.get("archive", "")))
         if not archive_path.is_file():
             raise FileNotFoundError("function-preserving expansion requires the verified AVENDI_Y8_FULL.zip")
-        from experiments.avendi_y8b.frozen import _donor, ARCHIVE_SHA256
-        with archive_path.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        if digest != ARCHIVE_SHA256:
-            raise ValueError("function-preserving source archive digest mismatch")
+        from .frozen import _donor
+        from .foundation import verify_subset
+        verify_subset(archive_path)
         with ZipFile(archive_path) as zf:
             small, source_receipt, _, _ = _donor(zf, seed, "small", str(dev))
         if source_receipt.get("width") != width or source_receipt.get("metrics", {}).get("rows_seen") != 8192:
@@ -266,6 +256,8 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
         prior = torch.load(checkpoint, map_location=dev, weights_only=True)
         if prior.get("job_id") != job["id"] or prior.get("config_hash") != _config_hash(job):
             raise ValueError("checkpoint provenance does not match registered job")
+        if prior.get("resume_kind")=="inference_only":
+            raise ValueError("finished inference checkpoint cannot resume optimizer")
         model.load_state_dict(prior["model"]); opt.load_state_dict(prior["optimizer"]); start = int(prior["update"])
         train_seconds = float(prior.get("train_seconds",0.0))
         if start > int(job.get("updates",512)):
@@ -277,7 +269,7 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
     data_mode = str(job.get("data_mode", "fixed"))
     if data_mode not in {"fixed", "fresh"}: raise ValueError("data_mode must be fixed or fresh")
     episodes = _episode_batch(seed, families, "train", data=data_mode)
-    eval_episodes = _episode_batch(seed + 900_001, int(job.get("dev_families",128)), "dev")
+    eval_episodes = _episode_batch(seed + 740_001, int(job.get("dev_families",128)), "dev")
     from experiments.avendi_y8.scale import _score
     current_rows, current_metrics = _score(model, eval_episodes, mode="y8b_scaling", arm=treatment, seed=seed, split="dev")
     initial_rows = prior.get("initial_rows",current_rows)
@@ -327,7 +319,9 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
             for hook in frozen_core_hooks:
                 hook.remove()
             frozen_core_hooks.clear()
+        model.train()
         loss = training_loss(batch)
+        if not torch.isfinite(loss): raise FloatingPointError("nonfinite loss")
         loss.backward()
         measurement = telemetry_begin(model) if update + 1 in MILESTONES else None
         if treatment == "group_clip":
@@ -338,6 +332,7 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
                 rnorm=float(torch.nn.utils.clip_grad_norm_(rest,1.0)); grad_norms.append(rnorm); clip_events += int(rnorm>1)
         else:
             norm=float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0));grad_norms.append(norm);clip_events += int(norm>1)
+        if not all(math.isfinite(x) for x in grad_norms[-3:]): raise FloatingPointError("nonfinite gradient")
         opt.step(); loss_value = float(loss.detach())
         if dev.type == "cuda": torch.cuda.synchronize(dev)
         train_seconds += time.perf_counter()-step_started
@@ -399,8 +394,8 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
               "predictions":str(predictions_path),"mean_unclipped_grad_norm":sum(grads)/len(grads) if grads else None,
               "clip_events":clip_events,"clip_event_rate":clip_events/max(1,(end_update-start)*(3 if treatment=="group_clip" else 1)),
               "elapsed_seconds":elapsed,"synchronized_train_seconds":train_seconds,
-              "seconds_per_update":train_seconds/max(1,end_update-start),
-              "examples_times_parameters_proxy":float((end_update-start)*int(job.get("batch_size",16))*sum(p.numel() for p in model.parameters())),
+              "seconds_per_update":train_seconds/max(1,end_update),
+              "examples_times_parameters_proxy":float(end_update*int(job.get("batch_size",16))*sum(p.numel() for p in model.parameters())),
               "peak_cuda_memory_bytes":torch.cuda.max_memory_allocated(dev) if dev.type == "cuda" else None,
               "device":str(dev),"checkpoint":str(checkpoint),"checkpoint_sha256":_sha256(checkpoint),
               "limitations":["CPU execution is engineering evidence only","compute matching uses wall-time caps and does not equalize accelerator FLOPs"]}
@@ -444,16 +439,14 @@ def addressing_diagnostics(model: nn.Module, episodes: list[dict[str, Any]]) -> 
             qi=ENT_TO_IDX[query]; ki=torch.tensor([ENT_TO_IDX[k] for k in keys],device=emb.device)
             q=model.q_proj(emb[qi]).float(); k=model.k_proj(emb[ki]).float()
             treatment=getattr(model,"treatment","reference")
-            if treatment in {"key_norm","qk_norm","qknorm_lr1e4"}: k=F.normalize(k,dim=-1,eps=1e-8)
-            if treatment in {"qk_norm","qknorm_lr1e4"}: q=F.normalize(q,dim=-1,eps=1e-8)
-            score=(k @ q)/math.sqrt(model.width)
-            if treatment=="temperature_0_5": score=score/0.5
-            elif treatment=="temperature_2": score=score/2
+            if not isinstance(model,TemperatureExecutor):
+                return {"available":False,"reason":"noncanonical scoring path"}
+            score=model.address(q[None],k).squeeze(0)
             if treatment=="direct_matrix": score=model.relation_scores[qi,ki]
-            target=graph[query]
+            target=query
             correct=[j for j,key in enumerate(keys) if key==target]
             if not correct: continue
-            target_score=score[correct].max(); sorted_score=torch.sort(score,descending=True).values
+            target_score=score[correct].max()
             rank=1+int((score>target_score).sum())
             p=torch.softmax(score,0); ranks.append(rank); probs.append(float(p[correct].sum()))
             margins.append(float(target_score-(score[torch.arange(len(keys),device=score.device)!=correct[0]].max() if len(keys)>1 else target_score)))

@@ -49,6 +49,8 @@ def categorical_loss(model, batch, objective):
     for t in range(int(depth.max())):
         active = depth > t
         scores = torch.bmm(state.exp().unsqueeze(1),score_table).squeeze(1)
+        if getattr(model,"treatment",None)=="cosine_log":
+            scores=model.address((state.exp() @ queries)[:,None],keys).squeeze(1)
         nxt = log_destinations(scores,dst,valid,vocab,state)
         state = torch.where(active[:,None],nxt,state)
         target = ids[:,t+1]

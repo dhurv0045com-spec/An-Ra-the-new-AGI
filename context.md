@@ -1,3 +1,5 @@
+> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](research/avendi/Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. Owner GPU qualification remains pending.
+
 # Avendi V8-Y4, V8-Y2, AN-RA V8-Y1 & Hitchhiker context
 
 **2026-11-27.** [Y5 foundation campaign](research/avendi/Y5_FOUNDATION.md) and [owner readiness and launch](research/avendi/Y5_READINESS.md).
