@@ -700,3 +700,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-12 | Codex | Combined V9 owner report
 - Verified the 110-fit FULL, replayed recorded scores, regenerated exposure hashes and checked all final weights. Reproduced 3,200 validation actions on ten frozen models.
 - Full reached 27.66% vs 23.13% for free and missed the capability gate. Published paired diagnostics, post-hoc interventions and next controls. Nine regression tests passed.
+
+### 2026-12-12 | Codex | V9.1 matched price and utility study
+Implemented 80 required fits, 25 locked evaluations and 30 budget-dependent S20 extensions with Palantiri, recovery, archive replay and matched interventions.
+59 targeted tests passed, followed by nine V9.1 passes after hardening restart probes. Generated all training schedules and checked S9/S20 CPU inference.
+GPU canaries and scientific results remain pending owner execution.
