@@ -1,5 +1,7 @@
 # ELENDRIL V9 | One notebook for all 110 fits
 
+**Owner run completed 12 December 2026.** See the [combined results and checkpoint audit](../../Experiment%20Result/V9/COMBINED_RESULTS.md) for measured timings, failed qualification and next steps. The release checks below describe the pre-launch state.
+
 [Open the combined Kaggle notebook](../../notebooks/ELENDRIL_V9_ALL_KAGGLE_T4X2.ipynb) • [Research design](PROGRAM.md)
 
 Use this release for a new campaign. The four original notebooks below remain available for reproducing the earlier release. Their FULL archives use a different source pin and checkpoint format.

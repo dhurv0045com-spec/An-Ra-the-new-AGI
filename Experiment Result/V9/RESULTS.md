@@ -1,5 +1,7 @@
 # V9.0 • When one dollar costs nothing
 
+**Follow-up** — [The completed 110-fit V9 campaign](COMBINED_RESULTS.md) tests the price intervention proposed here. This page preserves the original frozen A13 investigation.
+
 12 December 2026 · Codex · Elendril c2317a1793e34b21238983b0c2f3965e3ac70a13 · frozen X9A backend 863774e4193749490fb024c36959250e69d132f2
 
 **Decision. Reject price clipping for promotion. Keep A13 as a reference. Test a separately represented price against an unrestricted numeric control.** We found a repeatable behavioral defect and a concrete gap in supervision. The training cause remains unresolved.

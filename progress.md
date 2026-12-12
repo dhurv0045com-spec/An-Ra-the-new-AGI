@@ -696,3 +696,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-12 | Codex | Combined V9 Kaggle release
 - Verified the single notebook against a fresh GitHub checkout at 66c9cfbe. Disabled-mode execution passed all public checks, with no GPU jobs launched.
 - Added combined launch and FULL recovery instructions while keeping the previous four notebooks available.
+
+### 2026-12-12 | Codex | Combined V9 owner report
+- Verified the 110-fit FULL, replayed recorded scores, regenerated exposure hashes and checked all final weights. Reproduced 3,200 validation actions on ten frozen models.
+- Full reached 27.66% vs 23.13% for free and missed the capability gate. Published paired diagnostics, post-hoc interventions and next controls. Nine regression tests passed.
