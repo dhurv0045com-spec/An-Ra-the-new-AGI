@@ -684,3 +684,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-12 | Codex | V9 campaign implementation and recovery
 - Added 110 registered fits across four shards, independent Bellman replay, 37 matched comparisons, locked confirmation and Palantiri admission, checkpoint and delivery checks.
 - 45 targeted tests and 2 X9 regressions passed. Checked full-size S9/S20 inference and synthetic four-shard recovery on CPU. Owner GPU research remains pending.
+
+### 2026-12-12 | Codex | V9 owner release
+- Generated four T4×2 notebooks pinned to 2d677fc2. All four disabled-mode dry runs passed a real GitHub checkout, Palantiri doctor and public panel checks.
+- Documented handoff archives and qualification in research/v9/LAUNCH.md. No T4 qualification or study results claimed.
