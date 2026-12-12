@@ -3189,3 +3189,109 @@ class FactoredVoCActionHead(nn.Module):
         return (loss_pair * valid_mask).sum() / valid_mask.sum().clamp_min(1.0)
 
 
+class DifferentiableTombstoneStackGraphBlock(nn.Module):
+    """Gen C-V9 Donor D22 — Non-Markovian Differentiable Tombstone Stack & KV-Graph Block.
+
+    Solves Q-P2.3 & Theorem 56 (CE-59A Hankel rank floor, CE-59B Pop-Ghost interference,
+    and CE-60 Gauntlet 2.1 stale-evidence mirage) with vectorized, horizon-independent
+    differentiable associative tombstone masking:
+      - Every earlier slot i is associatively superseded by any later slot j > i sharing
+        the same normalized key (whether an overwrite or an explicit tombstone delete):
+            log_alive_i = sum_{j > i} log_sigmoid(beta_mask * (mask_tau - <k_i, k_j>))
+      - Explicit tombstone slots suppress earlier matching keys AND contribute zero live
+        value mass themselves; unseen or deleted keys route cleanly to the null sink.
+      - Zero linear recency drift at arbitrary horizon M, FP32 logits for mixed precision.
+    Opt-in module; preserves `use_hexcore=False` default in `anra_brain.py`.
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        d_key: int = 32,
+        *,
+        init_beta: float = 20.0,
+        init_beta_mask: float = 100.0,
+        init_mask_tau: float = 0.85,
+        init_null_threshold: float = 0.72,
+    ) -> None:
+        super().__init__()
+        self.d_model = int(d_model)
+        self.d_key = max(4, int(d_key))
+        self.q_proj = nn.Linear(self.d_model, self.d_key, bias=False)
+        self.k_proj = nn.Linear(self.d_model, self.d_key, bias=False)
+        self.v_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        self.out_proj = nn.Linear(self.d_model, self.d_model, bias=False)
+        nn.init.orthogonal_(self.q_proj.weight)
+        nn.init.orthogonal_(self.k_proj.weight)
+        nn.init.orthogonal_(self.v_proj.weight)
+        nn.init.zeros_(self.out_proj.weight)
+
+        beta_raw = math.log(math.expm1(max(1e-4, float(init_beta)))) if init_beta < 20.0 else float(init_beta)
+        beta_mask_raw = (
+            math.log(math.expm1(max(1e-4, float(init_beta_mask))))
+            if init_beta_mask < 20.0
+            else float(init_beta_mask)
+        )
+        self.beta_raw = nn.Parameter(torch.tensor(beta_raw, dtype=torch.float32))
+        self.beta_mask_raw = nn.Parameter(torch.tensor(beta_mask_raw, dtype=torch.float32))
+        self.mask_tau = nn.Parameter(torch.tensor(float(init_mask_tau), dtype=torch.float32))
+        self.null_threshold = nn.Parameter(torch.tensor(float(init_null_threshold), dtype=torch.float32))
+
+    def forward(
+        self,
+        queries: torch.Tensor,
+        mem_keys: torch.Tensor,
+        mem_values: torch.Tensor,
+        tombstone_mask: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Vectorized horizon-independent associative tombstone KV readout.
+
+        Args:
+            queries: [B, Q, d_model]
+            mem_keys: [B, M, d_model]
+            mem_values: [B, M, d_model]
+            tombstone_mask: optional [B, M] bool/float (1.0 = tombstone delete slot)
+        Returns:
+            (readout [B, Q, d_model], live_mass [B, Q])
+        """
+        bsz, q_len, _ = queries.shape
+        m_len = mem_keys.size(1)
+        device, orig_dtype = queries.device, queries.dtype
+
+        q = F.normalize(self.q_proj(queries).float(), dim=-1, eps=1e-6)
+        k = F.normalize(self.k_proj(mem_keys).float(), dim=-1, eps=1e-6)
+        v = self.v_proj(mem_values).float()
+
+        beta = F.softplus(self.beta_raw).to(device=device)
+        beta_mask = F.softplus(self.beta_mask_raw).to(device=device)
+        mask_tau = self.mask_tau.to(device=device)
+
+        # Pairwise slot similarity [B, M, M]; strictly upper-triangular j > i supersedes slot i
+        kk_sim = torch.einsum("bid,bjd->bij", k, k)
+        future_mask = torch.triu(
+            torch.ones(m_len, m_len, device=device, dtype=torch.bool),
+            diagonal=1,
+        ).unsqueeze(0)  # [1, M, M]
+        log_keep = F.logsigmoid(beta_mask * (mask_tau - kk_sim))
+        log_alive = torch.where(future_mask, log_keep, torch.zeros_like(log_keep)).sum(dim=-1)  # [B, M]
+
+        if tombstone_mask is not None:
+            is_tomb = tombstone_mask.float().to(device=device).clamp(0.0, 1.0)  # [B, M]
+            # Tombstone slots themselves are dead (cannot be read as live values)
+            log_alive = log_alive + torch.log((1.0 - is_tomb).clamp(min=1e-12))
+
+        sim = torch.einsum("bqd,bmd->bqm", q, k)
+        mem_logits = beta * sim + log_alive.unsqueeze(1)  # [B, Q, M]
+        null_logit = (beta * self.null_threshold.to(device=device)).view(1, 1, 1).expand(bsz, q_len, 1)
+
+        all_logits = torch.cat([null_logit, mem_logits], dim=-1)  # [B, Q, 1 + M]
+        weights = F.softmax(all_logits, dim=-1)
+        live_w = weights[..., 1:]  # [B, Q, M]
+
+        live_mass = live_w.sum(dim=-1)  # [B, Q]
+        readout = torch.einsum("bqm,bmd->bqd", live_w, v)
+        return self.out_proj(readout.to(orig_dtype)), live_mass.to(orig_dtype)
+
+
+
+

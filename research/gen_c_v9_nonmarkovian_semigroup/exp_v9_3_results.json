@@ -1,0 +1,131 @@
+{
+  "experiment": "exp_v9_3_replication_accounting_and_pseudoreplication",
+  "theorem": "Theorem 57 & CE-61 (Palantiri V9 REPLICATION_ACCOUNTING)",
+  "seeds": [
+    41,
+    73,
+    109,
+    151,
+    197
+  ],
+  "n_trials_per_seed": 2000,
+  "nominal_alpha": 0.05,
+  "cluster_pseudoreplication_mean": {
+    "a15_gcorr_n2_m2": {
+      "rho_0.0": {
+        "n": 2,
+        "m": 2,
+        "rho": 0,
+        "n_eff_exact": 4,
+        "vif_exact": 1,
+        "se_underestimation_exact": 1,
+        "empirical_var_over_naive_var_mean": 1.0222231041589669,
+        "naive_z_fpr_mean": 0.0541,
+        "cluster_corrected_z_fpr_mean": 0.0541,
+        "naive_empirical_t_fpr_mean": 0.0477,
+        "cluster_level_t_fpr_mean": 0.0509
+      },
+      "rho_0.5": {
+        "n": 2,
+        "m": 2,
+        "rho": 0.5,
+        "n_eff_exact": 2.6666666666666665,
+        "vif_exact": 1.5,
+        "se_underestimation_exact": 1.224744871391589,
+        "empirical_var_over_naive_var_mean": 1.5061339869822665,
+        "naive_z_fpr_mean": 0.10640000000000001,
+        "cluster_corrected_z_fpr_mean": 0.0507,
+        "naive_empirical_t_fpr_mean": 0.10940000000000001,
+        "cluster_level_t_fpr_mean": 0.0507
+      },
+      "rho_0.9": {
+        "n": 2,
+        "m": 2,
+        "rho": 0.9,
+        "n_eff_exact": 2.1052631578947367,
+        "vif_exact": 1.9,
+        "se_underestimation_exact": 1.378404875209022,
+        "empirical_var_over_naive_var_mean": 1.9123681829017936,
+        "naive_z_fpr_mean": 0.15919999999999998,
+        "cluster_corrected_z_fpr_mean": 0.047099999999999996,
+        "naive_empirical_t_fpr_mean": 0.2254,
+        "cluster_level_t_fpr_mean": 0.042
+      },
+      "rho_1.0": {
+        "n": 2,
+        "m": 2,
+        "rho": 1,
+        "n_eff_exact": 2,
+        "vif_exact": 2,
+        "se_underestimation_exact": 1.4142135623730951,
+        "empirical_var_over_naive_var_mean": 2.0076591050147017,
+        "naive_z_fpr_mean": 0.1657,
+        "cluster_corrected_z_fpr_mean": 0.051500000000000004,
+        "naive_empirical_t_fpr_mean": 0.3266,
+        "cluster_level_t_fpr_mean": 0.0487
+      }
+    },
+    "cluster_n4_m3": {
+      "rho_0.0": {
+        "n": 4,
+        "m": 3,
+        "rho": 0,
+        "n_eff_exact": 12,
+        "vif_exact": 1,
+        "se_underestimation_exact": 1,
+        "empirical_var_over_naive_var_mean": 1.0011229300793842,
+        "naive_z_fpr_mean": 0.0503,
+        "cluster_corrected_z_fpr_mean": 0.0503,
+        "naive_empirical_t_fpr_mean": 0.0492,
+        "cluster_level_t_fpr_mean": 0.04989999999999999
+      },
+      "rho_0.5": {
+        "n": 4,
+        "m": 3,
+        "rho": 0.5,
+        "n_eff_exact": 6,
+        "vif_exact": 2,
+        "se_underestimation_exact": 1.4142135623730951,
+        "empirical_var_over_naive_var_mean": 2.035014005869196,
+        "naive_z_fpr_mean": 0.16620000000000001,
+        "cluster_corrected_z_fpr_mean": 0.054000000000000006,
+        "naive_empirical_t_fpr_mean": 0.1822,
+        "cluster_level_t_fpr_mean": 0.04780000000000001
+      },
+      "rho_0.9": {
+        "n": 4,
+        "m": 3,
+        "rho": 0.9,
+        "n_eff_exact": 4.285714285714286,
+        "vif_exact": 2.8,
+        "se_underestimation_exact": 1.6733200530681511,
+        "empirical_var_over_naive_var_mean": 2.8292089919147854,
+        "naive_z_fpr_mean": 0.24359999999999998,
+        "cluster_corrected_z_fpr_mean": 0.051000000000000004,
+        "naive_empirical_t_fpr_mean": 0.3035,
+        "cluster_level_t_fpr_mean": 0.0496
+      },
+      "rho_1.0": {
+        "n": 4,
+        "m": 3,
+        "rho": 1,
+        "n_eff_exact": 4,
+        "vif_exact": 3,
+        "se_underestimation_exact": 1.7320508075688772,
+        "empirical_var_over_naive_var_mean": 2.9813577885239075,
+        "naive_z_fpr_mean": 0.2539,
+        "cluster_corrected_z_fpr_mean": 0.048299999999999996,
+        "naive_empirical_t_fpr_mean": 0.334,
+        "cluster_level_t_fpr_mean": 0.0499
+      }
+    }
+  },
+  "a13_dedup_cache_audit": {
+    "eval_rows_total": 88,
+    "unique_prompt_evaluations": 32,
+    "cache_hits": 56,
+    "compute_savings_fraction": 0.6363636363636364,
+    "reported_effective_independent_items": 32,
+    "inflated_n_prevented": true
+  }
+}
