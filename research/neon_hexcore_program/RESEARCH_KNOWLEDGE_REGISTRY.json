@@ -1,5 +1,5 @@
 {
-  "schema": "anra-knowledge-registry-v2.4",
+  "schema": "anra-knowledge-registry-v2.5",
   "last_updated": "2026-12-12",
   "canonical_markdown": "research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
   "repository": "dhurv0045com-spec/An-Ra-the-new-AGI",
@@ -64,13 +64,18 @@
     "gen_c_v8": {
       "label": "Gen C-V8 Policy Observability (DEF-23 Cure), Factored VoC (D20), Double-Bank CRN Advantage (D21a, DEF-24/CE-55 Cure), Multi-Sensor Shared-Budget Bellman DP (D21b, CE-56 Cure), Variable-Stake Distractor-Invariant Transfer (Thm 54/CE-57) & GAUNTLET HX14-HX16",
       "branch": "anra-hexcore",
-      "commits": ["gen-c-v8-head"]
+      "commits": ["20309f2"]
+    },
+    "gen_c_v9": {
+      "label": "Gen C-V9 Group-Catalyzed Semigroup Recovery (Thm 55/CE-58), Non-Markovian Pointer-Tombstone DTSG-Core & Gauntlet 2.1 Stale-Evidence Mirage Cure (Thm 56/CE-59..60, D22), Palantiri V9 6-Identity Replication Accounting Ledger (Thm 57/CE-61, D23) & GAUNTLET HX17-HX19",
+      "branch": "anra-hexcore",
+      "commits": ["gen-c-v9-head"]
     },
     "siblings": {
-      "elendril": "767eb7a",
-      "hitchhiker": "f101d7f4",
-      "palantiri": "ca5bcef",
-      "gauntlet": "e2c1bad",
+      "elendril": "19a3e69",
+      "hitchhiker": "41de50d",
+      "palantiri": "386c26f",
+      "gauntlet": "ceec62e",
       "codex_v9_handoff": "da7b8f7"
     }
   },
@@ -332,6 +337,49 @@
             "research/gen_c_v7_breakthroughs/gauntlet_hexcore_v7_pack.py"
           ],
           "key_evidence": "Exhaustive S_4 & Q Thm 49/49b (0/24 collisions, M^3 (M^2)^T == M) + CE-52 3-state absorbing witness; 5-seed Z_6 zero-step-label bridge: noncoprime L3/6 0.2267 L32, Birkhoff BPTT L2/3 0.8933 L32, Convex Bezout-Transpose CD-N08 1.0000 across L=1,2,3,5,16,32; CE-52 boundary verified (0.6667 vs 1.0000 with L=1)."
+        },
+        {
+          "id": "K-2.8",
+          "atlas_ids": [],
+          "title": "Group-Catalyzed Semigroup Recovery & Purely-Singular Boundary (Thm 55 / CE-58 / Donor D22a)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_SPECIALIZED",
+          "outstanding_dependencies": ["Extension of group catalysis to continuous latent Transformer states"],
+          "known_limitations": "Requires at least one invertible catalyst G observed at coprime depths alongside G^k T; purely singular alphabets (CE-58) remain algebraically unidentifiable from L>=2 words alone.",
+          "latest_verification_commit": "gen-c-v9-head",
+          "sources": [
+            "research/gen_c_v9_nonmarkovian_semigroup/hexcore_dtsg_and_semigroup.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/proof_gen_c_v9_theorems.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/exp_v9_1_group_catalyzed_semigroup_recovery.mjs",
+            "research/gen_c_v9_nonmarkovian_semigroup/gauntlet_hexcore_v9_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 55 & CE-58 (exact T1/T2 recovery from G^2, G^3, G*T with zero L=1 or step labels; 100% L=2..4 collision on purely-singular CE-58); 5-seed exp_v9_1: no-catalyst GD 10.0% L=1 & 42.5% cross-comp (H*T)^4 vs group_catalyzed_d22a 100.0% L=1 & 100.0% (H*T)^4 across sigma in {0.00, 0.05, 0.15}; HX17 dual-gate PASS."
+        },
+        {
+          "id": "K-2.9",
+          "atlas_ids": [],
+          "title": "Non-Markovian Pointer-Tombstone Stack-Graph Compilation & Gauntlet 2.1 Relevant-Edit Responsiveness (DTSG-Core / Thm 56 / CE-59..60 / Donor D22)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["End-to-end GPU S20/S50 replication over raw text-encoded Gauntlet 2.1 prompts"],
+          "known_limitations": "Not yet GPU-validated on full S20/S50 text-encoded LLM backbones; requires learned key/query projections trained end-to-end on real text prompts.",
+          "latest_verification_commit": "gen-c-v9-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/hexcore_dtsg_and_semigroup.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/proof_gen_c_v9_theorems.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/exp_v9_2_non_markovian_stack_graph_dtsg.mjs",
+            "research/gen_c_v9_nonmarkovian_semigroup/gauntlet_hexcore_v9_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 56 & CE-59A/B, CE-60 (depth-3 binary LIFO Hankel rank 8, Pop-Ghost w=0.832>0.5, stale mirage 75% view / 0% rel-edit) + horizon-independent associative tombstone F.logsigmoid margin inequality (3.9e-5 deleted live mass, 0.9996 live stack mass); 5-seed exp_v9_2: DTSG-Core (soft beta=12 & exact) 100.0% across stack depths 4..32, shuffled 2/4/8-hop graphs, key deletion & Gauntlet 2.1 4-view panel vs 0.0% fixed-dim d=8 stack h>=16 & 0.0% stale mirage rel-edit; HX18 dual-gate PASS."
         }
       ]
     },
@@ -778,7 +826,28 @@
             "research/gen_c_v5_neural_bridge/GAUNTLET_AGENT_FEEDBACK.md",
             "research/gen_c_v5_neural_bridge/PALANTIRI_L8_FEEDBACK_AND_SPEC.md"
           ],
-          "key_evidence": "Caught DEF-10 switch leak & FP16 bugs; Gen C-V5 contributed permanent 10-tester GAUNTLET v1.0 pack (HX01-HX10: 10/10 PASS with dual-gate planted-defect detection catching DEF-16..22 & CE-14/37..41) + Palantiri L8 ca5bcef RFC."
+          "key_evidence": "Caught DEF-10 switch leak & FP16 bugs; Gen C-V5..V9 contributed permanent 19-tester GAUNTLET pack (HX01-HX19: 19/19 PASS with dual-gate planted-defect detection; 6 already promoted in Palantiri GAUNTLET v2.0.0 ceec62e) + Palantiri L8/V9 specs."
+        },
+        {
+          "id": "K-7.3",
+          "atlas_ids": [],
+          "title": "Palantiri V9 6-Identity Replication Accounting & Cluster Effective Sample Size (Thm 57 / CE-61 / Donor D23)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["ENGINEERED-CAPABILITY", "EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "READY_NOW",
+          "outstanding_dependencies": [],
+          "known_limitations": "Pure evaluation and experimental-custody accounting infrastructure; prevents statistical false positives without changing model weights.",
+          "latest_verification_commit": "gen-c-v9-head",
+          "sources": [
+            "research/gen_c_v9_nonmarkovian_semigroup/hexcore_replication_ledger.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/proof_gen_c_v9_theorems.py",
+            "research/gen_c_v9_nonmarkovian_semigroup/exp_v9_3_replication_accounting_and_pseudoreplication.mjs",
+            "research/gen_c_v9_nonmarkovian_semigroup/gauntlet_hexcore_v9_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 57 & CE-61 (A15/G-CORR n=2,m=2,rho=1 exact VIF=2, SE underestimation sqrt(2)=1.4142x, n_eff=2); 5-seed Monte Carlo exp_v9_3: naive z-FPR 0.166 (3.3x) & empirical t-FPR 0.327 (6.5x) restored to 0.052/0.049; A13 dedup cache saves 63.64% compute (32/88) with inflated_n_prevented=true; Donor D23 passes 5/5 Palantiri V9 specialist acceptance fixtures in HX19."
         }
       ]
     }
@@ -789,7 +858,7 @@
     {"id": "D03", "symbol": "HexCoreMuonV3 & WeylAmortizedSpectralGuard (Thm 35; supersedes X8-slow V2)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "training/hexcore_muon.py"},
     {"id": "D04", "symbol": "ExecutedMetacognitiveController & VerifierResidualStoppingController (D04-v2)", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
     {"id": "D05", "symbol": "ContractiveOperatorBank", "readiness": "CONDITIONAL", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/geometries.py"},
-    {"id": "D06", "symbol": "Palantiri L7 Observatory + GAUNTLET HX01-HX10 Pack + HEX-V3", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "research/gen_c_v5_neural_bridge/gauntlet_hexcore_pack.py"},
+    {"id": "D06", "symbol": "Palantiri L7 Observatory + GAUNTLET HX01-HX19 Packs + HEX-V3", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "research/gen_c_v9_nonmarkovian_semigroup/gauntlet_hexcore_v9_pack.py"},
     {"id": "D07", "symbol": "Curator v2 (CanonicalSplitCustody + AdaptiveEpistemicCurator + SNF/Hankel)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "training/hexcore_curator.py"},
     {"id": "D08", "symbol": "repaired_continuous_sgrba", "readiness": "READY_SPECIALIZED", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/learning_algorithms.py"},
     {"id": "D09", "symbol": "ContextualDualConeExecutor & CDCEByteAdapter", "readiness": "CONDITIONAL", "branch": "neon/hexcore-grand-discovery", "path": "research/neon_hexcore_program/core/contextual_compiler.py"},
@@ -804,22 +873,24 @@
     {"id": "D18", "symbol": "ProjectiveDeltaTombstoneMemory (PDTAM) & RecencySinkSoftmaxMemory (Thm 48 / Q-P1.2)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"},
     {"id": "D19", "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & bezout_transpose_factorize (Thm 49b)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"},
     {"id": "D20", "symbol": "FactoredVoCActionHead & StrictPublicMetacognitivePolicy (Thm 51/53, DEF-23/CE-54 Cure)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
-    {"id": "D21", "symbol": "DoubleBankCRNAdvantageEstimator, BellmanMultiSensorVoCPlanner & VariableStakeUnitIdentifier (Thm 52/53b/54, DEF-24/CE-55..57 Cure)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v8_decision_voc/hexcore_voc_controller.py"}
+    {"id": "D21", "symbol": "DoubleBankCRNAdvantageEstimator, BellmanMultiSensorVoCPlanner & VariableStakeUnitIdentifier (Thm 52/53b/54, DEF-24/CE-55..57 Cure)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v8_decision_voc/hexcore_voc_controller.py"},
+    {"id": "D22", "symbol": "DifferentiableTombstoneStackGraphCore, group_catalyzed_semigroup_recover & DifferentiableTombstoneStackGraphBlock (Thm 55-56, CE-58..60 Cure)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v9_nonmarkovian_semigroup/hexcore_dtsg_and_semigroup.py"},
+    {"id": "D23", "symbol": "ReplicationAccountingLedger & CanonicalReceipt (Thm 57, CE-61, Palantiri V9 386c26f 6-Identity Ledger)", "readiness": "READY_NOW", "branch": "anra-hexcore", "path": "research/gen_c_v9_nonmarkovian_semigroup/hexcore_replication_ledger.py"}
   ],
-  "counterexamples_count": 57,
+  "counterexamples_count": 61,
   "refuted_hypotheses_count": 8,
   "defects_count": 24,
   "regressions_repaired_count": 7,
-  "gauntlet_hexcore_testers_count": 16,
+  "gauntlet_hexcore_testers_count": 19,
   "prioritized_queue": [
-    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8 P0/P1 contracts (OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX16 BEFORE any further GPU spend"},
+    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_V9_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8/V9 contracts (ReplicationAccountingLedger D23, OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX19 BEFORE any further GPU spend"},
     {"id": "Q-P0.2", "priority": "P0", "status": "PROTOTYPE_V5_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Single focused S20 GPU verification of N07-v5 ResidualCompetenceRouter + N08-v5 LatentInternalizedCDCE + HexCoreMuonV3 Weyl Guard vs independent AdamW"},
     {"id": "Q-P0.3", "priority": "P0", "status": "PROTOTYPE_V7_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Focused S20 multi-task continual run of N09-v6 LayerwiseCSBGSNPAdapter (D19) vs equal-capacity replay & head-only DSR under Palantiri L8 DynamicCapacityProtocol"},
     {"id": "Q-P1.1", "priority": "P1", "status": "OPEN", "title": "Multi-seed CDCE graft quartet onto converged Elendril X7B parent (fix DEF-12 x6 packaging)"},
     {"id": "Q-P1.2", "priority": "P1", "status": "PROTOTYPE_V7_SOLVED_PENDING_HITCHHIKER_GPU_INTEGRATION", "title": "Integrate PDTAM / RecencySinkSoftmaxMemory (D18) into Hitchhiker Y8B to solve queried-key erasure (0/384) & conflict_last_write (221/384) on GPU"},
-    {"id": "Q-P1.3", "priority": "P1", "status": "PROTOTYPE_V8_COMPLETE_PENDING_GPU_REPLICATION", "title": "End-to-end GPU S9/S20 replication of FactoredVoCActionHead (D20), DoubleBankCRN (D21a) & BellmanMultiSensorVoC (D21b) over raw text-token backbones"},
-    {"id": "Q-P2.1", "priority": "P2", "status": "GROUP_CASE_SOLVED_BY_THM49B_NONINVERTIBLE_OPEN", "title": "Extend unsupervised Coprime-Depth Bezout-Transpose (Thm 49b) from finite groups to continuous latent Transformer operators & bounded non-invertible semigroups (CE-52)"},
+    {"id": "Q-P1.3", "priority": "P1", "status": "PROTOTYPE_V9_COMPLETE_PENDING_GPU_REPLICATION", "title": "End-to-end GPU S9/S20 replication of FactoredVoCActionHead (D20), DoubleBankCRN (D21a), BellmanMultiSensorVoC (D21b) & DTSG-Core (D22) over raw text-token backbones"},
+    {"id": "Q-P2.1", "priority": "P2", "status": "GROUP_AND_CATALYZED_SEMIGROUPS_SOLVED_PURE_SINGULAR_AND_CONTINUOUS_OPEN", "title": "Extend unsupervised Bezout-Transpose (Thm 49b) & Group-Catalyzed Semigroup Recovery (Thm 55 / D22a) to continuous latent Transformer states (bounded by purely-singular CE-58)"},
     {"id": "Q-P2.2", "priority": "P2", "status": "PROTOTYPE_V7_SOLVED_PENDING_GPU_SCALING", "title": "Scale LayerwiseCSBGSNPAdapter (N09-v6 / D19) with dynamic SFPE basis expansion for unbounded orthogonal novelty on S20/S50 GPU"},
-    {"id": "Q-P2.3", "priority": "P2", "status": "OPEN", "title": "Non-Markovian content-addressable compilation beyond finite state spaces"}
+    {"id": "Q-P2.3", "priority": "P2", "status": "PROTOTYPE_V9_SOLVED_PENDING_GPU_TEXT_REPLICATION", "title": "Scale DTSG-Core (Thm 56 / D22) non-Markovian pointer-tombstone stack-graph compilation to end-to-end raw-text ASTs, heaps & Gauntlet 2.1 on S20/S50 GPU"}
   ]
 }
