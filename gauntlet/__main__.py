@@ -21,7 +21,6 @@ from gauntlet.adapters import (
     load_subject_from_manifest,
 )
 from gauntlet.contracts import TestTier, serialize_json
-from gauntlet.diagnostics import diagnose_run
 from gauntlet.planner import analyze_git_diff, build_execution_plan
 from gauntlet.protocols import build_budget_spec, build_panel
 from gauntlet.registry import build_default_registry
@@ -68,21 +67,29 @@ def _resolve_subject(args: argparse.Namespace) -> Any:
     if kind == "architecture":
         arch = getattr(args, "arch", None) or "Base"
         scale = getattr(args, "scale", None) or "tiny"
-        return X7ModelAdapter(build_gauntlet_model(arch, scale, seed=7), architecture_id=arch, is_fixture=True)
+        return X7ModelAdapter(
+            build_gauntlet_model(arch, scale, seed=7), architecture_id=arch, is_fixture=True
+        )
     if kind == "archive":
         if not getattr(args, "archive", None):
             raise SystemExit("--archive <dir> is required for --subject archive")
         from gauntlet.adapters import ArchiveReceiptAdapter
 
         return ArchiveReceiptAdapter(args.archive)
-    raise SystemExit(f"Cannot resolve subject {kind!r}; provide --manifest, --checkpoint, --policy, or supported kind")
+    raise SystemExit(
+        f"Cannot resolve subject {kind!r}; provide --manifest, --checkpoint, --policy, or supported kind"
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="gauntlet", description="GAUNTLET Universal AN-RA Evaluation Instrument")
+    parser = argparse.ArgumentParser(
+        prog="gauntlet", description="GAUNTLET Universal AN-RA Evaluation Instrument"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_disc = sub.add_parser("discover", help="Discover local checkpoints, archives, modules & built-in subjects")
+    p_disc = sub.add_parser(
+        "discover", help="Discover local checkpoints, archives, modules & built-in subjects"
+    )
     p_disc.add_argument("--root", default=".")
 
     p_list = sub.add_parser("list", help="List registered Gauntlet tests")
@@ -104,6 +111,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_plan.add_argument("--profile", default="standard")
     p_plan.add_argument("--max-tier", default=None)
     p_plan.add_argument("--tests", default=None, help="Comma-separated test IDs")
+    p_plan.add_argument("--archive", default=None)
+    p_plan.add_argument("--scale", default="tiny")
+    p_plan.add_argument("--panel", default="public_anchor_v1")
     p_plan.add_argument("--out", default=None)
 
     p_run = sub.add_parser("run", help="Execute a Gauntlet evaluation plan")
@@ -124,9 +134,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_run.add_argument("--panel", default="public_anchor_v1")
     p_run.add_argument("--custody-dir", default=None)
     p_run.add_argument("--cohort-id", default=None)
-    p_run.add_argument("--completed-jobs", default="", help="Comma-separated completed job IDs for sealed confirmation")
+    p_run.add_argument(
+        "--completed-jobs", default="", help="Comma-separated completed job IDs for sealed confirmation"
+    )
     p_run.add_argument("--allow-repeated-access", action="store_true", default=False)
     p_run.add_argument("--batch-size", type=int, default=16)
+    p_run.add_argument(
+        "--strict", action="store_true", help="Exit 2 for incomplete or rejected executions"
+    )
     p_run.add_argument("--out", required=True)
 
     p_cmp = sub.add_parser("compare", help="Compare two or more Gauntlet run directories")
@@ -141,17 +156,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_diag.add_argument("--max-tier", default="T2")
     p_diag.add_argument("--out", default=None)
 
-    p_ver = sub.add_parser("verify", help="Independently cold-rescore and verify a Gauntlet run directory")
+    p_ver = sub.add_parser(
+        "verify", help="Independently cold-rescore and verify a Gauntlet run directory"
+    )
     p_ver.add_argument("--run", required=True)
+    p_ver.add_argument("--digest", help="Expected bundle SHA-256 kept separately from the run")
     p_ver.add_argument("--strict", action="store_true", default=False)
     p_ver.add_argument("--write-receipt", action="store_true", default=False)
 
-    p_x8 = sub.add_parser("audit-x8", help="Audit X8 69-job receipts, exposure parity, leakage & optional checkpoints")
+    p_x8 = sub.add_parser(
+        "audit-x8", help="Audit X8 69-job receipts, exposure parity, leakage & optional checkpoints"
+    )
     p_x8.add_argument("--archive", required=True)
     p_x8.add_argument("--checkpoints-zip", default=None)
     p_x8.add_argument("--out", default=None)
 
+    check = sub.add_parser(
+        "selfcheck", help="Verify the public oracle, shortcut controls and stale evidence injection"
+    )
+    check.add_argument("--out", help="Optional JSON report path")
     args = parser.parse_args(argv)
+    if args.command == "selfcheck":
+        from gauntlet.selfcheck import selfcheck
+
+        summary = selfcheck()
+        txt = serialize_json(summary)
+        if args.out:
+            Path(args.out).write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0 if summary["passed"] else 2
     reg = build_default_registry()
 
     if args.command == "discover":
@@ -187,7 +220,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             subject = _resolve_subject(args).manifest
         req = [x.strip() for x in args.tests.split(",") if x.strip()] if args.tests else None
-        plan = build_execution_plan(subject, budget, reg, requested_tests=req, diff_summary=diff_summary)
+        plan = build_execution_plan(
+            subject,
+            budget,
+            reg,
+            requested_tests=req,
+            include_dependencies=True,
+            panel_id=args.panel,
+            diff_summary=diff_summary,
+        )
         txt = serialize_json(plan)
         if args.out:
             Path(args.out).write_text(txt, encoding="utf-8")
@@ -211,6 +252,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             registry=reg,
             panel_id=args.panel,
             requested_tests=req,
+            include_dependencies=True,
             cache_dir=args.cache_dir,
             resume=args.resume,
             run_id=args.run_id,
@@ -227,9 +269,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             "coverage": res["scorecard"].coverage,
             "published_overall_score": res["scorecard"].published_overall_score,
             "finding_count": res["diagnostics"]["finding_count"],
+            "verified": res["verdict"].verified,
+            "blocking_failures": res["verdict"].blocking_failures,
+            "bundle_sha256": json.loads((Path(args.out) / "BUNDLE.json").read_bytes())["digest"],
+            "review": json.loads((Path(args.out) / "REVIEW.json").read_bytes()),
         }
         print(serialize_json(summary))
-        return 0
+        measured = {r.test_id for r in res["results"] if r.status.value in ("PASS", "OBSERVED")}
+        missed = {k.upper() for k in req or ()} - measured
+        return (
+            2
+            if args.strict
+            and (
+                summary["verdict"] != "QUALIFIED" or missed or summary["review"]["unavailable_requests"]
+            )
+            else 0
+        )
 
     if args.command == "compare":
         report = compare_runs(args.runs, require_compatible=args.require_compatible)
@@ -244,49 +299,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0 if (report.compatible or not args.require_compatible) else 2
 
     if args.command == "diagnose":
-        from gauntlet.runner import _deserialize_evidence, _deserialize_result
-        from gauntlet.scoring.scorecard import build_scorecard
-
-        run_root = Path(args.run)
-        manifest_raw = json.loads((run_root / "RUN_MANIFEST.json").read_text(encoding="utf-8"))
-        scores_raw = json.loads((run_root / "SCORES.json").read_text(encoding="utf-8"))
-        results_obj = [_deserialize_result(r) for r in scores_raw.get("results", ())]
-        ev_objs = []
-        ev_file = run_root / "EVIDENCE.jsonl"
-        if ev_file.is_file():
-            for ln in ev_file.read_text(encoding="utf-8").splitlines():
-                if ln.strip():
-                    ev_objs.append(_deserialize_evidence(json.loads(ln)))
-        sc_raw = scores_raw.get("scorecard", {})
-        from gauntlet.contracts import Scorecard
-
-        # Reconstruct lightweight Scorecard wrapper from stored + recomputed data
-        sc_obj = Scorecard(
-            schema=str(sc_raw.get("schema", "gauntlet-scorecard-v2")),
-            gauntlet_version=str(sc_raw.get("gauntlet_version", "2.0.0")),
-            scorer_version=str(sc_raw.get("scorer_version", "gauntlet-scorer-v2.0")),
-            profile=str(sc_raw.get("profile", "standard")),
-            rankable=bool(sc_raw.get("rankable", True)),
-            panel_id=str(sc_raw.get("panel_id", "public_anchor_v1")),
-            panel_digest=str(sc_raw.get("panel_digest", "")),
-            integrity_gate_passed=bool(sc_raw.get("integrity_gate_passed", True)),
-            integrity_failures=tuple(sc_raw.get("integrity_failures", ())),
-            coverage=dict(sc_raw.get("coverage", {})),
-            axes=dict(sc_raw.get("axes", {})),
-            family_vector=dict(sc_raw.get("family_vector", {})),
-            ladder_profile=dict(sc_raw.get("ladder_profile", {})),
-            strongest_capabilities=tuple(sc_raw.get("strongest_capabilities", ())),
-            weakest_capabilities=tuple(sc_raw.get("weakest_capabilities", ())),
-            caveats=tuple(sc_raw.get("caveats", ())),
-            published_overall_score=sc_raw.get("published_overall_score"),
-            rating_profiles=dict(sc_raw.get("rating_profiles", {})),
-        )
-        diag = diagnose_run(
-            run_id=str(manifest_raw.get("run_id", run_root.name)),
-            results=results_obj,
-            scorecard=sc_obj,
-            evidence=ev_objs,
-        )
+        receipt = verify_run(args.run)
+        if not receipt.verified:
+            print(serialize_json(receipt))
+            return 2
+        diag = json.loads((Path(args.run) / "DIAGNOSTICS.json").read_bytes())
         followup_ids = sorted(
             {
                 str(nt["test_id"])
@@ -302,12 +319,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.out:
             out_p = Path(args.out)
             out_p.mkdir(parents=True, exist_ok=True)
-            (out_p / "DIAGNOSTICS.json").write_text(serialize_json(diag), encoding="utf-8")
+            name = "FOLLOWUP.json" if out_p.resolve() == Path(args.run).resolve() else "DIAGNOSTICS.json"
+            (out_p / name).write_text(serialize_json(diag), encoding="utf-8")
         print(serialize_json(diag))
         return 0
 
     if args.command == "verify":
-        receipt = verify_run(args.run, write_receipt=args.write_receipt)
+        receipt = verify_run(args.run, write_receipt=args.write_receipt, expected_digest=args.digest)
         print(serialize_json(receipt))
         if args.strict and not receipt.verified:
             return 2

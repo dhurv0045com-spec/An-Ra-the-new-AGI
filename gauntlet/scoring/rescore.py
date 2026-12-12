@@ -1,204 +1,308 @@
-"""Independent cold rescore and verification receipt generator (I06 / gauntlet verify)."""
+"""Read-only, fail-closed evidence validation. Never executes a submitted model."""
 
 from __future__ import annotations
 
-from collections import defaultdict
-from datetime import datetime, timezone
 import json
+from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
-from typing import Any
+from types import SimpleNamespace
 
 from gauntlet.adapters.base import PredictionOutput, score_case_prediction
-from gauntlet.contracts import VerificationReceipt, canonical_sha256, serialize_json
+from gauntlet.contracts import (
+    GAUNTLET_VERSION,
+    SCORER_VERSION,
+    AdapterCapabilities,
+    BudgetSpec,
+    ExecutionPlan,
+    SubjectManifest,
+    TestTier,
+    VerificationReceipt,
+    canonical_sha256,
+    serialize_json,
+)
 from gauntlet.protocols.custody import PROFILE_CONFIGS
-from gauntlet.protocols.panels import PanelManifest, X_FAMILIES, build_panel
+from gauntlet.protocols.panels import build_panel, task_digest
+
+FILES = (
+    "RUN_MANIFEST.json",
+    "SCORES.json",
+    "EVIDENCE.jsonl",
+    "DIAGNOSTICS.json",
+    "RESOURCE_USAGE.json",
+    "REPORT.md",
+    "REVIEW.json",
+)
 
 
-def verify_run(
-    run_dir: Path | str,
-    *,
-    external_panel: PanelManifest | None = None,
-    write_receipt: bool = False,
-) -> VerificationReceipt:
-    """Independently re-verify manifest digests, non-mutation, denominators, and cold rescore of EVIDENCE.jsonl."""
-    root = Path(run_dir)
-    required = ("RUN_MANIFEST.json", "SCORES.json", "DIAGNOSTICS.json", "RESOURCE_USAGE.json", "REPORT.md")
-    missing = [name for name in required if not (root / name).is_file()]
-    if missing:
-        receipt = VerificationReceipt(
-            schema="gauntlet-verification-receipt-v2",
-            run_id=root.name,
-            verified=False,
-            rescore_matches=False,
-            manifest_digest_valid=False,
-            checkpoint_non_mutated=None,
-            denominator_mismatches=(),
-            score_mismatches=(),
-            missing_artifacts=tuple(missing),
-            warnings=("Missing required run artifacts",),
-            verified_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+def inventory(root):
+    return {name: sha256((root / name).read_bytes()).hexdigest() for name in FILES}
+
+
+def _unique(pairs):
+    result = {}
+    for k, v in pairs:
+        if k in result:
+            raise ValueError(f"Duplicate JSON key {k}")
+        result[k] = v
+    return result
+
+
+def _invalid(token):
+    raise ValueError(f"Invalid JSON number {token}")
+
+
+def parse(raw):
+    return json.loads(raw, object_pairs_hook=_unique, parse_constant=_invalid)
+
+
+def _prediction(row):
+    meta = row["metadata"]
+    confidence = row["confidence"]
+    if confidence is not None and (type(confidence) not in (int, float) or not 0 <= confidence <= 1):
+        raise ValueError("Invalid confidence")
+    if (
+        not isinstance(row["raw_prediction"], str)
+        or type(row["terminated_by_eos"]) is not bool
+        or type(meta["valid_utf8"]) is not bool
+        or type(meta["generated_bytes"]) is not int
+        or meta["generated_bytes"] < 0
+        or type(meta["max_new_bytes_used"]) is not int
+        or meta["max_new_bytes_used"] < 1
+    ):
+        raise ValueError("Invalid generation metadata")
+    return PredictionOutput(
+        raw_text=row["raw_prediction"],
+        terminated_by_eos=row["terminated_by_eos"],
+        valid_utf8=meta["valid_utf8"],
+        generated_bytes=meta["generated_bytes"],
+        confidence=confidence,
+    )
+
+
+def _compare_result(raw, expected):
+    fields = (
+        "primary_value",
+        "score_0_100",
+        "panel_denominator",
+        "numerator",
+        "denominator",
+        "evidence_count",
+        "submetrics",
+        "uncertainty",
+        "status",
+    )
+    doc = expected.to_dict()
+    if canonical_sha256([raw[k] for k in fields]) != canonical_sha256([doc[k] for k in fields]):
+        raise ValueError(f"{raw['test_id']} cold result mismatch")
+
+
+def _check(root, external_panel, failures, denominators, warnings):
+    from gauntlet.diagnostics import diagnose_run
+    from gauntlet.registry import build_default_registry
+    from gauntlet.runner import _deserialize_result
+
+    from .decision import summarize
+    from .scorecard import build_scorecard
+
+    def read(name):
+        return parse((root / name).read_text(encoding="utf8"))
+
+    manifest = read("RUN_MANIFEST.json")
+    scores = read("SCORES.json")
+    resources = read("RESOURCE_USAGE.json")
+    plan = manifest["plan"]
+    budget = plan["budget"]
+    if manifest["scorer_version"] != SCORER_VERSION or manifest["gauntlet_version"] != GAUNTLET_VERSION:
+        raise ValueError("Scorer mismatch. Verify historical archives at their original Git pin")
+    body = {
+        k: plan[k]
+        for k in (
+            "gauntlet_version",
+            "budget",
+            "panel_id",
+            "panel_digest",
+            "selected_tests",
+            "excluded_tests",
         )
-        return receipt
-
-    manifest = json.loads((root / "RUN_MANIFEST.json").read_text(encoding="utf-8"))
-    scores = json.loads((root / "SCORES.json").read_text(encoding="utf-8"))
-    plan = manifest.get("plan", {})
-    budget = plan.get("budget", {})
-    run_id = str(manifest.get("run_id", root.name))
-
-    # 1. Verify plan_digest integrity
-    plan_body = {
-        "gauntlet_version": plan.get("gauntlet_version"),
-        "subject_digest": canonical_sha256(manifest.get("subject", {})),
-        "budget": budget,
-        "panel_id": plan.get("panel_id"),
-        "panel_digest": plan.get("panel_digest"),
-        "selected_tests": plan.get("selected_tests", []),
-        "excluded_tests": plan.get("excluded_tests", []),
     }
-    manifest_digest_valid = canonical_sha256(plan_body) == plan.get("panel_digest") or canonical_sha256(plan_body) == plan.get("plan_digest")
-    manifest_digest_valid = canonical_sha256(plan_body) == plan.get("plan_digest")
-
-    # 2. Verify weights_mutated invariant
-    pre_sha = manifest.get("pre_checkpoint_sha256")
-    post_sha = manifest.get("post_checkpoint_sha256")
-    ckpt_non_mutated = None if (pre_sha is None and post_sha is None) else (pre_sha == post_sha and not manifest.get("weights_mutated", False))
-
-    # 3. Cold rescore EVIDENCE.jsonl against panel & SCORES.json
-    denom_mismatches: list[str] = []
-    score_mismatches: list[str] = []
-    warnings: list[str] = []
-
-    ev_path = root / "EVIDENCE.jsonl"
-    evidence: list[dict[str, Any]] = []
-    if ev_path.is_file():
-        for line in ev_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                evidence.append(json.loads(line))
-
-    panel_id = str(plan.get("panel_id", "public_anchor_v1"))
-    prof_cfg = PROFILE_CONFIGS.get(str(budget.get("profile", "standard")), PROFILE_CONFIGS["standard"])
+    body["subject_digest"] = canonical_sha256(manifest["subject"])
+    if (
+        canonical_sha256(body) != plan["plan_digest"]
+        or plan["subject"] != manifest["subject"]
+        or plan["gauntlet_version"] != GAUNTLET_VERSION
+        or plan["plan_id"] != "plan-" + plan["plan_digest"][:12]
+        or resources["run_id"] != manifest["run_id"]
+        or scores["run_id"] != manifest["run_id"]
+        or resources["budget"] != budget
+    ):
+        raise ValueError("Manifest, budget or plan identity mismatch")
+    pre, post = manifest["pre_checkpoint_sha256"], manifest["post_checkpoint_sha256"]
+    if manifest["weights_mutated"] is not False or pre != post:
+        failures.append("Checkpoint changed")
+    subject = SubjectManifest(
+        **{
+            **manifest["subject"],
+            "capabilities": AdapterCapabilities(**manifest["subject"]["capabilities"]),
+        }
+    )
+    spec = BudgetSpec(**{**budget, "max_tier": TestTier(budget["max_tier"])})
+    frozen = ExecutionPlan(**{**plan, "budget": spec, "subject": subject})
+    if spec.rankable != PROFILE_CONFIGS[spec.profile]["rankable"]:
+        raise ValueError("Invalid profile rankability")
     panel = (
         external_panel
         if external_panel is not None
-        else build_panel(panel_id, parents_per_family=int(prof_cfg["parents_per_family"]))
-    )
-    if plan.get("panel_digest") and panel.panel_digest != plan.get("panel_digest"):
-        score_mismatches.append(f"panel_digest_mismatch:rebuilt={panel.panel_digest},recorded={plan.get('panel_digest')}")
-    case_map = {c.case_id: c for c in panel.cases}
-    if any(str(r.get("case_id", "")).startswith("challenge_probe_v1::") for r in evidence):
-        ch_panel = build_panel("challenge_probe_v1", parents_per_family=1)
-        for c in ch_panel.cases:
-            case_map.setdefault(c.case_id, c)
-
-    if evidence:
-        rescored_by_fam: dict[str, list[bool]] = defaultdict(list)
-        rescored_primary_by_fam: dict[str, list[bool]] = defaultdict(list)
-        rescored_by_parent_primary: dict[str, list[bool]] = defaultdict(list)
-        for rec in evidence:
-            cid = str(rec.get("case_id", ""))
-            c = case_map.get(cid)
-            if c is None:
-                score_mismatches.append(f"unknown_case_in_evidence:{cid}")
-                continue
-            meta = rec.get("metadata", {}) or {}
-            recomputed = score_case_prediction(
-                c,
-                PredictionOutput(
-                    raw_text=str(rec.get("raw_prediction", "")),
-                    terminated_by_eos=bool(rec.get("terminated_by_eos", True)),
-                    valid_utf8=bool(meta.get("valid_utf8", True)),
-                    generated_bytes=int(meta.get("generated_bytes", 0)),
-                ),
-                max_new_bytes=meta.get("max_new_bytes_used"),
-            )
-            if recomputed.exact_correct != bool(rec.get("exact_correct")):
-                score_mismatches.append(f"case_exact_mismatch:{cid}")
-            rescored_by_fam[c.family].append(recomputed.exact_correct)
-            if not cid.startswith("challenge_probe_v1::"):
-                rescored_primary_by_fam[c.family].append(recomputed.exact_correct)
-                rescored_by_parent_primary[c.parent_id].append(recomputed.exact_correct)
-
-        # Compare family_vector in SCORES.json against cold-rescored family counts
-        sc_doc = scores.get("scorecard", {})
-        recorded_fams = sc_doc.get("family_vector", {})
-        for fam, info in recorded_fams.items():
-            re_list = rescored_by_fam.get(fam, [])
-            if len(re_list) != int(info.get("n", -1)):
-                denom_mismatches.append(f"{fam}:expected_n={len(re_list)},recorded={info.get('n')}")
-            elif sum(re_list) != int(info.get("exact_correct", -1)):
-                score_mismatches.append(f"{fam}:expected_ok={sum(re_list)},recorded={info.get('exact_correct')}")
-
-        # Compare C01..C12 test numerators/denominators when present
-        fam_map = {
-            "C01": ("C01_NOVEL_OP_INDUCTION",),
-            "C02": ("C02_FST_RULE_COMPOSITION",),
-            "C03": ("C03_GRID_TRANSFORM_ARC",),
-            "C04": ("C04_COMPOSITIONAL_SCAN",),
-            "C05": ("C05_RELATIONAL_GRAPH_CF",),
-            "C06": ("C06_OPEN_WORLD_DEDUCTION",),
-            "C07": ("C07_HIERARCHICAL_LISTOPS",),
-            "C08": ("C08_ADAPTIVE_MEMORY_REVISION",),
-            "C09": ("C09_METACOGNITION_SELF_CHECK",),
-            "C10": ("C10_LANGUAGE_MATH_TRANSFER",),
-            "C11": X_FAMILIES,
-        }
-        for r in scores.get("results", ()):
-            tid = str(r.get("test_id"))
-            if r.get("status") != "OBSERVED":
-                continue
-            if tid in fam_map:
-                re_list = [ok for f in fam_map[tid] for ok in rescored_primary_by_fam.get(f, [])]
-                if len(re_list) != int(r.get("denominator") or 0):
-                    denom_mismatches.append(f"{tid}:expected_denom={len(re_list)},recorded={r.get('denominator')}")
-                elif sum(re_list) != int(r.get("numerator") or 0):
-                    score_mismatches.append(f"{tid}:expected_num={sum(re_list)},recorded={r.get('numerator')}")
-            elif tid == "C12":
-                joint_ok = sum(1 for grp in rescored_by_parent_primary.values() if all(grp))
-                n_par = len(rescored_by_parent_primary)
-                if n_par != int(r.get("denominator") or 0):
-                    denom_mismatches.append(f"C12:expected_denom={n_par},recorded={r.get('denominator')}")
-                elif joint_ok != int(r.get("numerator") or 0):
-                    score_mismatches.append(f"C12:expected_num={joint_ok},recorded={r.get('numerator')}")
-
-        # Verify integrity_gate_passed and published_overall_score consistency
-        hard_fail = any(
-            str(r.get("test_id")) in {"I01", "I02", "I03", "I04"}
-            and str(r.get("status")) in {"FAIL", "ERROR", "INVALID_INSTRUMENT"}
-            for r in scores.get("results", ())
+        else build_panel(
+            plan["panel_id"], parents_per_family=PROFILE_CONFIGS[spec.profile]["parents_per_family"]
         )
-        if bool(sc_doc.get("integrity_gate_passed", True)) == hard_fail:
-            score_mismatches.append("integrity_gate_passed_inconsistent_with_results")
-        if sc_doc.get("published_overall_score") is not None and rescored_by_fam:
-            rates = [sum(v) / len(v) for v in rescored_by_fam.values() if v]
-            expected_overall = 100.0 * sum(rates) / len(rates) if rates else None
-            if expected_overall is not None and abs(float(sc_doc["published_overall_score"]) - expected_overall) > 1e-4:
-                score_mismatches.append(
-                    f"published_overall_score:expected={expected_overall:.6f},recorded={sc_doc['published_overall_score']}"
-                )
-    else:
-        warnings.append("No EVIDENCE.jsonl rows (expected for T0/T1-only or blocked runs).")
-
-    verified = (
-        manifest_digest_valid
-        and (ckpt_non_mutated is not False)
-        and (len(denom_mismatches) == 0)
-        and (len(score_mismatches) == 0)
-        and (len(missing) == 0)
     )
+    if (
+        panel.panel_id != plan["panel_id"]
+        or panel.panel_digest != plan["panel_digest"]
+        or task_digest(panel) != manifest["environment"]["task_sha256"]
+    ):
+        raise ValueError("Panel identity or task contents changed")
+    cases = {c.case_id: c for c in panel.cases}
+    ids = set(cases)
+    extra = set()
+    if manifest["environment"].get("challenge_sha256"):
+        challenge = build_panel("challenge_probe_v1", parents_per_family=1)
+        if task_digest(challenge) != manifest["environment"]["challenge_sha256"]:
+            raise ValueError("Challenge identity mismatch")
+        extra = {c.case_id for c in challenge.cases}
+        if extra & ids:
+            raise ValueError("Challenge case collision")
+        cases.update({c.case_id: c for c in challenge.cases})
+    rows = [
+        parse(line)
+        for line in (root / "EVIDENCE.jsonl").read_text(encoding="utf8").splitlines()
+        if line.strip()
+    ]
+    evidence = {}
+    for row in rows:
+        cid = row["case_id"]
+        if cid not in cases or cid in evidence:
+            raise ValueError("Duplicate or unregistered case " + cid)
+        record = score_case_prediction(
+            cases[cid], _prediction(row), max_new_bytes=row["metadata"]["max_new_bytes_used"]
+        )
+        if canonical_sha256(record.to_dict()) != canonical_sha256(row):
+            raise ValueError("Cold evidence mismatch " + cid)
+        evidence[cid] = record
+    raw = scores["results"]
+    if [r["test_id"] for r in raw] != plan["selected_tests"] or len(set(plan["selected_tests"])) != len(
+        raw
+    ):
+        raise ValueError("Test inventory mismatch")
+    primary = [evidence[c.case_id] for c in panel.cases if c.case_id in evidence]
+    if primary and [r.case_id for r in primary] != [c.case_id for c in panel.cases[: spec.max_examples]]:
+        denominators.append("Primary prediction inventory mismatch")
+    if extra.intersection(evidence) and not extra.issubset(evidence):
+        denominators.append("Incomplete challenge evidence")
+    if not primary:
+        warnings.append("No primary predictions. No behavioral measurement verified.")
+    registry = build_default_registry()
+    fake = SimpleNamespace(manifest=subject, capabilities=subject.capabilities)
+    ctx = SimpleNamespace(
+        adapter=fake,
+        get_panel=lambda: panel,
+        evaluate_panel_cached=lambda _, families=None: [
+            r for r in primary if not families or r.family in families
+        ],
+    )
+    for item in raw:
+        tid = item["test_id"]
+        contract = registry.get(tid)
+        if (
+            item["version"] != contract.version
+            or item["category"] != contract.category
+            or item["tier"] != contract.tier.value
+            or contract.tier.rank > spec.max_tier.rank
+        ):
+            raise ValueError("Contract mismatch " + tid)
+        missing = sorted(set(contract.dependencies) - set(plan["selected_tests"]))
+        if item["metadata"].get("missing_prerequisites", []) != missing and item["status"] not in (
+            "SEALED_REPEATED_ACCESS",
+            "PENDING_CONFIRMATION",
+        ):
+            raise ValueError("Unreported prerequisite gap " + tid)
+        if item["status"] != "OBSERVED":
+            continue
+        if tid in {f"C{i:02}" for i in range(1, 13)}:
+            if not primary:
+                raise ValueError("Missing panel predictions " + tid)
+            if tid == "C01":
+                trace = iter(item["submetrics"]["shot_probe_evidence"])
+                fake.generate_batch = lambda *a, **kw: [_prediction(next(trace))]
+            _compare_result(item, contract.runner_fn(ctx, contract, spec))
+        if tid == "C14":
+            from gauntlet.cognition.tests import memory_probes, memory_score
+
+            probes = [
+                score_case_prediction(c, _prediction(r), max_new_bytes=32)
+                for c, r in zip(memory_probes(), item["submetrics"]["probe_evidence"], strict=True)
+            ]
+            _compare_result(item, memory_score(contract, probes, subject.is_fixture))
+    results = [_deserialize_result(r) for r in raw]
+    card = build_scorecard(frozen, results, list(evidence.values()))
+    if canonical_sha256(card.to_dict()) != canonical_sha256(scores["scorecard"]):
+        failures.append("Scorecard mismatch")
+    if summarize(frozen, results, card, panel, list(evidence.values())) != read("REVIEW.json"):
+        failures.append("Review mismatch")
+    diag = diagnose_run(
+        run_id=manifest["run_id"], results=results, scorecard=card, evidence=list(evidence.values())
+    )
+    if canonical_sha256(diag) != canonical_sha256(read("DIAGNOSTICS.json")):
+        failures.append("Diagnostics mismatch")
+    return manifest["run_id"], None if pre is None and post is None else pre == post
+
+
+def verify_run(run_dir, *, external_panel=None, write_receipt=False, expected_digest=None):
+    root = Path(run_dir)
+    failures, denominators, warnings = [], [], []
+    missing = tuple(n for n in (*FILES, "BUNDLE.json") if not (root / n).is_file())
+    valid = False
+    run_id = root.name
+    unchanged = None
+    try:
+        if not missing:
+            doc = parse((root / "BUNDLE.json").read_text(encoding="utf8"))
+            current = inventory(root)
+            if doc["files"] != current or doc["digest"] != canonical_sha256(current):
+                failures.append("Bundle content digest mismatch")
+            if expected_digest is not None and expected_digest != canonical_sha256(current):
+                failures.append("External digest mismatch")
+            run_id, unchanged = _check(root, external_panel, failures, denominators, warnings)
+            valid = not failures
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        AttributeError,
+        OSError,
+        ArithmeticError,
+        StopIteration,
+        AssertionError,
+        RecursionError,
+        RuntimeError,
+    ) as exc:
+        failures.append(f"{type(exc).__name__}: {exc}")
+    ok = valid and not denominators and not missing
     receipt = VerificationReceipt(
-        schema="gauntlet-verification-receipt-v2",
+        schema="gauntlet-verification-receipt-v2.1",
         run_id=run_id,
-        verified=verified,
-        rescore_matches=(len(denom_mismatches) == 0 and len(score_mismatches) == 0),
-        manifest_digest_valid=manifest_digest_valid,
-        checkpoint_non_mutated=ckpt_non_mutated,
-        denominator_mismatches=tuple(denom_mismatches),
-        score_mismatches=tuple(score_mismatches),
-        missing_artifacts=tuple(missing),
+        verified=ok,
+        rescore_matches=ok,
+        manifest_digest_valid=valid,
+        checkpoint_non_mutated=unchanged,
+        denominator_mismatches=tuple(denominators),
+        score_mismatches=tuple(failures),
+        missing_artifacts=missing,
         warnings=tuple(warnings),
         verified_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     )
-    if write_receipt:
-        (root / "VERIFICATION_RECEIPT.json").write_text(serialize_json(receipt), encoding="utf-8")
+    if write_receipt and root.is_dir():
+        (root / "VERIFICATION_RECEIPT.json").write_text(serialize_json(receipt), encoding="utf8")
     return receipt

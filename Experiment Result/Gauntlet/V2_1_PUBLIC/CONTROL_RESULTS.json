@@ -1,0 +1,105 @@
+{
+  "failures": [],
+  "panels": {
+    "public_anchor_v1": {
+      "controls": {
+        "abstain": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        },
+        "last_row": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 2,
+          "replay": true
+        },
+        "oracle": {
+          "c14_accuracy": 1.0,
+          "correct_parents": 44,
+          "correct_views": 176,
+          "replay": true
+        },
+        "random": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        },
+        "shortcut": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        }
+      },
+      "health": {
+        "duplicate_views": 0,
+        "identical_twins": [],
+        "irrelevant_label_changed": [],
+        "parents": 44,
+        "relevant_label_unchanged": [],
+        "unique_prompts": 176,
+        "unpaired_parents": [],
+        "views": 176
+      },
+      "task_sha256": "ddb97301dd3e41b2a6b91924e85e0fe6054a712055603b385401beb4cc437668"
+    },
+    "transfer_v1": {
+      "controls": {
+        "abstain": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        },
+        "last_row": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        },
+        "oracle": {
+          "c14_accuracy": 1.0,
+          "correct_parents": 64,
+          "correct_views": 256,
+          "replay": true
+        },
+        "random": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        },
+        "shortcut": {
+          "c14_accuracy": 0.0,
+          "correct_parents": 0,
+          "correct_views": 0,
+          "replay": true
+        },
+        "stale": {
+          "c14_accuracy": 1.0,
+          "correct_parents": 32,
+          "correct_views": 192,
+          "replay": true
+        }
+      },
+      "health": {
+        "duplicate_views": 0,
+        "identical_twins": [],
+        "irrelevant_label_changed": [],
+        "parents": 64,
+        "relevant_label_unchanged": [],
+        "unique_prompts": 256,
+        "unpaired_parents": [],
+        "views": 256
+      },
+      "task_sha256": "80e5d004d1b9bdce485d405a00613032a8e4b95254544380372a8f24934c62f6"
+    }
+  },
+  "passed": true,
+  "schema": "gauntlet-selfcheck-v1",
+  "scope": "Public fixture checks only. Stale evidence is a paired input intervention.",
+  "scorer": "gauntlet-scorer-v2.1"
+}

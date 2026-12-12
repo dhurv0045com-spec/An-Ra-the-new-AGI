@@ -238,6 +238,7 @@ def execute_gauntlet_run(
     panel_id: str = "public_anchor_v1",
     external_panel: PanelManifest | None = None,
     requested_tests: Sequence[str] | None = None,
+    include_dependencies: bool = False,
     cache_dir: Path | str | None = None,
     resume: bool = False,
     run_id: str | None = None,
@@ -256,10 +257,13 @@ def execute_gauntlet_run(
             budget,
             reg,
             requested_tests=requested_tests,
+            include_dependencies=include_dependencies,
             panel_id=external_panel.panel_id if external_panel is not None else panel_id,
             external_panel=external_panel,
         )
 
+    if plan.subject.digest()!=adapter.manifest.digest() or plan.budget!=budget:
+        raise ValueError("Execution plan does not match subject or budget")
     out_root = Path(out_dir)
     out_root.mkdir(parents=True, exist_ok=True)
     effective_run_id = run_id or f"{adapter.manifest.subject_id}-{plan.plan_id[:10]}"
@@ -270,14 +274,37 @@ def execute_gauntlet_run(
         if external_panel is not None
         else build_panel(plan.panel_id, parents_per_family=int(prof_cfg["parents_per_family"]))
     )
+    from gauntlet.protocols.panels import task_digest
+    from gauntlet.scoring.decision import disposition, summarize
+    from gauntlet.scoring.rescore import inventory, verify_run
+    if plan.panel_digest!=primary_panel.panel_digest or plan.panel_id!=primary_panel.panel_id:
+        raise ValueError("Execution plan does not match panel")
+    task_sha = task_digest(primary_panel)
+    challenge_sha = None
     panels = {primary_panel.panel_id: primary_panel}
-    if include_challenge_panel or budget.profile == "deep":
+    if primary_panel.panel_id != "challenge_probe_v1" and (include_challenge_panel or budget.profile == "deep"):
         panels["challenge_probe_v1"] = build_panel("challenge_probe_v1", parents_per_family=1)
+        challenge_sha = task_digest(panels["challenge_probe_v1"])
+    def seal_files(results,scorecard,records):
+        review = summarize(plan,results,scorecard,primary_panel,records)
+        _atomic_write_text(out_root/"REVIEW.json",serialize_json(review))
+        report_path=out_root/"REPORT.md"
+        section=["","## Decision review", "",f"Primary panel has {review['evidence_rows']} of {review['health']['views']} views.",
+                 f"Eligible for scientific review = {review['eligible_for_review']}. No automatic promotion.",""]
+        section.extend(f"- {w}" for w in review["warnings"])
+        _atomic_write_text(report_path,report_path.read_text(encoding="utf8")+"\n".join(section)+"\n")
+        files=inventory(out_root)
+        _atomic_write_text(out_root/"BUNDLE.json",serialize_json({"files":files,"digest":canonical_sha256(files)}))
+        return verify_run(out_root,external_panel=primary_panel)
 
     # P0-2: Enforce SealedPanelCustody whenever panel.sealed is True
     active_custody = custody or (SealedPanelCustody(custody_dir) if custody_dir is not None else None)
     if primary_panel.sealed:
         eff_cohort = cohort_id or effective_run_id
+        if active_custody is not None and active_custody.lock_path.is_file():
+            lock=json.loads(active_custody.lock_path.read_text(encoding="utf8"))
+            if lock["protocol_sha256"]!=primary_panel.panel_digest:
+                raise ValueError("Custody lock does not cover this panel")
         if active_custody is None:
             custody_res = {"status": "PENDING_CONFIRMATION", "allowed": False, "reason": "Sealed panel requested without custody/custody_dir"}
         else:
@@ -312,7 +339,7 @@ def execute_gauntlet_run(
                 created_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 subject=adapter.manifest,
                 plan=plan,
-                environment={"platform": platform.platform(), "python": platform.python_version(), "torch": torch.__version__, "cuda_available": torch.cuda.is_available()},
+                environment={"task_sha256":task_sha,"challenge_sha256":challenge_sha,"platform": platform.platform(), "python": platform.python_version(), "torch": torch.__version__, "cuda_available": torch.cuda.is_available()},
                 pre_checkpoint_sha256=adapter.weight_sha256(),
                 post_checkpoint_sha256=adapter.weight_sha256(),
                 weights_mutated=False,
@@ -337,6 +364,7 @@ def execute_gauntlet_run(
             _atomic_write_text(out_root / "DIAGNOSTICS.json", serialize_json(diagnostics))
             _atomic_write_text(out_root / "RESOURCE_USAGE.json", serialize_json(resource_usage))
             _atomic_write_text(out_root / "REPORT.md", _render_report_md(manifest, scorecard, diagnostics, blocked_res, resource_usage))
+            seal_files(blocked_res,scorecard,[])
             return {
                 "run_id": effective_run_id,
                 "out_dir": str(out_root),
@@ -357,22 +385,41 @@ def execute_gauntlet_run(
         batch_size=budget.batch_size,
         max_examples=budget.max_examples,
     )
-    cache_root = Path(cache_dir) if cache_dir is not None else None
+    # Only deterministic, identified subjects may reuse persisted inference.
+    safe_cache = adapter.manifest.adapter_id in {"exact-oracle-policy","family-shortcut-policy",
+        "last-row-copy-policy","random-byte-policy","always-abstain-policy"}
+    safe_cache = safe_cache and not primary_panel.sealed
+    cache_root = Path(cache_dir) if cache_dir is not None and safe_cache else None
+    identity = canonical_sha256([plan.plan_digest,task_sha,challenge_sha,SCORER_VERSION,
+                                 ctx.pre_weight_sha256,adapter.manifest.digest()])
     if cache_root is not None:
         cache_root.mkdir(parents=True, exist_ok=True)
+
+    primary_ids={c.case_id for c in primary_panel.cases}
+    def restore(rows):
+        _merge_evidence(ctx.all_evidence,[r for r in rows if r.case_id in primary_ids])
+        _merge_evidence(ctx.challenge_evidence,[r for r in rows if r.case_id not in primary_ids])
 
     # Load partial results AND restored evidence if resuming (P0-3)
     partial_path = out_root / ".partial_results.json"
     prior_by_id: dict[str, tuple[TestResult, list[EvidenceRecord]]] = {}
     if resume and partial_path.is_file():
         loaded_partial = json.loads(partial_path.read_text(encoding="utf-8"))
-        for entry in loaded_partial:
+        if (not isinstance(loaded_partial,dict) or loaded_partial.get("identity")!=identity
+            or loaded_partial.get("digest")!=canonical_sha256(loaded_partial.get("rows"))
+            or (not safe_cache and (ctx.pre_weight_sha256 is None or primary_panel.sealed))):
+            raise ValueError("Untrusted or incompatible partial evaluation")
+        for index,entry in enumerate(loaded_partial["rows"]):
             if isinstance(entry, Mapping) and "result" in entry:
                 res_obj = _deserialize_result(entry["result"])
                 evs = [_deserialize_evidence(e) for e in entry.get("evidence", ())]
             else:
                 res_obj = _deserialize_result(entry)
                 evs = []
+            if index>=len(plan.selected_tests) or res_obj.test_id!=plan.selected_tests[index]:
+                raise ValueError("Partial evaluation is not a plan prefix")
+            if res_obj.status in (TestStatus.NOT_RUN_BUDGET,TestStatus.ERROR):
+                break
             prior_by_id[res_obj.test_id] = (res_obj, evs)
 
     prior_threads = torch.get_num_threads()
@@ -386,7 +433,7 @@ def execute_gauntlet_run(
     results: list[TestResult] = []
     partial_payload: list[dict[str, Any]] = []
     hard_integrity_failed = False
-    subj_digest = adapter.manifest.digest()
+    subj_digest = identity
     challenge_panel_loaded = "challenge_probe_v1" in panels
 
     try:
@@ -394,7 +441,7 @@ def execute_gauntlet_run(
             contract = reg.get(tid)
             if tid in prior_by_id:
                 res, evs = prior_by_id[tid]
-                _merge_evidence(ctx.all_evidence, evs)
+                restore(evs)
                 results.append(res)
                 ctx.test_results[tid] = res
                 partial_payload.append({"result": res.to_dict(), "evidence": [e.to_dict() for e in evs]})
@@ -407,11 +454,13 @@ def execute_gauntlet_run(
             budget_reason: str | None = None
             if elapsed_total >= budget.max_wall_seconds:
                 budget_reason = f"Wall budget exhausted ({elapsed_total:.2f}s >= {budget.max_wall_seconds:.2f}s)"
+            elif budget.max_examples==0 and "can_generate" in contract.required_capabilities:
+                budget_reason = "No generation examples permitted"
             elif ctx.counters["examples_evaluated"] > budget.max_examples:
                 budget_reason = f"Example budget exhausted ({ctx.counters['examples_evaluated']} > {budget.max_examples})"
-            elif budget.max_inference_tokens > 0 and ctx.counters["inference_tokens"] >= budget.max_inference_tokens and contract.category in ("cognition", "integration", "efficiency"):
+            elif ctx.counters["inference_tokens"] >= budget.max_inference_tokens and ("can_generate" in contract.required_capabilities or contract.category in ("cognition", "integration", "efficiency")):
                 budget_reason = f"Inference token budget exhausted ({ctx.counters['inference_tokens']} >= {budget.max_inference_tokens})"
-            elif budget.max_backward_passes > 0 and ctx.counters["backward_passes"] >= budget.max_backward_passes and "can_backward" in contract.required_capabilities:
+            elif ctx.counters["backward_passes"] >= budget.max_backward_passes and "can_backward" in contract.required_capabilities:
                 budget_reason = f"Backward pass budget exhausted ({ctx.counters['backward_passes']} >= {budget.max_backward_passes})"
             elif contract.tier == TestTier.T3 and (
                 budget.max_updates <= 0 or ctx.counters["updates_performed"] >= budget.max_updates * 3
@@ -459,13 +508,16 @@ def execute_gauntlet_run(
             cpath = (cache_root / f"{ckey}.json") if cache_root is not None else None
             if cpath is not None and cpath.is_file():
                 cached_doc = json.loads(cpath.read_text(encoding="utf-8"))
+                if cached_doc.get("key")!=ckey or cached_doc.get("digest")!=canonical_sha256(cached_doc.get("payload")):
+                    raise ValueError("Invalid cache shard")
+                cached_doc=cached_doc["payload"]
                 if isinstance(cached_doc, Mapping) and "result" in cached_doc:
                     res = _deserialize_result(cached_doc["result"])
                     cached_evs = [_deserialize_evidence(e) for e in cached_doc.get("evidence", ())]
                 else:
                     res = _deserialize_result(cached_doc)
                     cached_evs = []
-                _merge_evidence(ctx.all_evidence, cached_evs)
+                restore(cached_evs)
                 ctx.counters["cache_hits"] += 1
                 results.append(res)
                 ctx.test_results[tid] = res
@@ -504,9 +556,9 @@ def execute_gauntlet_run(
                 hard_integrity_failed = True
             shard_doc = {"result": res.to_dict(), "evidence": [e.to_dict() for e in new_evs]}
             if cpath is not None and res.status != TestStatus.ERROR:
-                _atomic_write_text(cpath, serialize_json(shard_doc))
+                _atomic_write_text(cpath, serialize_json({"key":ckey,"digest":canonical_sha256(shard_doc),"payload":shard_doc}))
             partial_payload.append(shard_doc)
-            _atomic_write_text(partial_path, serialize_json(partial_payload))
+            _atomic_write_text(partial_path,serialize_json({"identity":identity,"rows":partial_payload,"digest":canonical_sha256(partial_payload)}))
     finally:
         try:
             torch.set_num_threads(prior_threads)
@@ -519,6 +571,10 @@ def execute_gauntlet_run(
         ctx.pre_weight_sha256 is not None and post_sha is not None and ctx.pre_weight_sha256 != post_sha
     )
 
+    for i,r in enumerate(results):
+        missing=sorted(set(reg.get(r.test_id).dependencies)-set(plan.selected_tests))
+        if missing:
+            results[i]=replace(r,metadata={**r.metadata,"missing_prerequisites":missing})
     combined_evidence = list(ctx.all_evidence)
     _merge_evidence(combined_evidence, ctx.challenge_evidence)
 
@@ -555,6 +611,7 @@ def execute_gauntlet_run(
         subject=adapter.manifest,
         plan=plan,
         environment={
+            "task_sha256":task_sha,"challenge_sha256":challenge_sha,
             "platform": platform.platform(),
             "python": platform.python_version(),
             "torch": torch.__version__,
@@ -596,16 +653,8 @@ def execute_gauntlet_run(
     if partial_path.is_file():
         partial_path.unlink(missing_ok=True)
 
-    blocking_failures = tuple(
-        f"{r.test_id}:{r.status.value}"
-        for r in results
-        if r.status in (TestStatus.FAIL, TestStatus.ERROR, TestStatus.INVALID_INSTRUMENT)
-    )
-    verdict_str = (
-        "INVALID_INSTRUMENT"
-        if not scorecard.integrity_gate_passed
-        else ("REJECTED" if blocking_failures or weights_mutated else "QUALIFIED")
-    )
+    vr = seal_files(results,scorecard,combined_evidence)
+    verdict_str,blocking_failures=disposition(plan,results,scorecard,weights_mutated,vr.verified)
     verdict = QualificationVerdict(
         verdict=verdict_str,
         subject_id=adapter.manifest.subject_id,
@@ -615,12 +664,11 @@ def execute_gauntlet_run(
         blocking_failures=blocking_failures,
         rating_profiles=scorecard.rating_profiles,
         findings=tuple(diagnostics.get("findings", ())),
-        verified=True,
+        verified=vr.verified,
         manifest_sha256=canonical_sha256(manifest.to_dict()),
     )
 
-    if primary_panel.sealed and active_custody is not None:
-        from gauntlet.scoring.rescore import verify_run
+    if primary_panel.sealed and active_custody is not None and vr.verified and verdict_str=="QUALIFIED" and len(ctx.all_evidence)==len(primary_panel.cases):
 
         vr = verify_run(out_root, external_panel=primary_panel, write_receipt=True)
         ev_sha = canonical_sha256(ev_lines)

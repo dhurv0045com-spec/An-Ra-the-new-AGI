@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -66,7 +67,7 @@ PROFILE_CONFIGS: dict[str, dict[str, Any]] = {
         "description": "Stable comparable anchor suite across compatible checkpoints.",
     },
     "deep": {
-        "max_tier": TestTier.T3,
+        "max_tier": TestTier.T2,
         "max_wall_seconds": 600.0,
         "per_test_timeout_seconds": 60.0,
         "max_examples": 4_096,
@@ -78,7 +79,7 @@ PROFILE_CONFIGS: dict[str, dict[str, Any]] = {
         "description": "Full diagnostics, interventions, challenge probes, and opt-in T3 probes.",
     },
     "research": {
-        "max_tier": TestTier.T4,
+        "max_tier": TestTier.T2,
         "max_wall_seconds": 1_800.0,
         "per_test_timeout_seconds": 120.0,
         "max_examples": 8_192,
@@ -110,6 +111,9 @@ def build_budget_spec(
     allow_t4_execution: bool = False,
 ) -> BudgetSpec:
     """Construct a hard-enforced BudgetSpec from a named profile and optional overrides."""
+    for limit in (max_wall_seconds,per_test_timeout_seconds,max_examples,max_inference_tokens,max_backward_passes,max_updates):
+        if limit is not None and (not math.isfinite(limit) or limit<0):
+            raise ValueError("Resource limits must be finite and nonnegative")
     key = str(profile).strip().lower()
     if key not in PROFILE_CONFIGS:
         raise ValueError(f"Unknown Gauntlet profile {profile!r}; expected {tuple(PROFILE_CONFIGS)}")

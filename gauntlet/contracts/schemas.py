@@ -12,8 +12,8 @@ from anra_v5.planthir.execution import dump_json_safe, sanitize_for_json
 
 GAUNTLET_VERSION = "2.0.0"
 SCHEMA_VERSION = "gauntlet-v2.0"
-SCORECARD_VERSION = "2.0.0"
-SCORER_VERSION = "gauntlet-scorer-v2.0"
+SCORECARD_VERSION = "2.1.0"
+SCORER_VERSION = "gauntlet-scorer-v2.1"
 
 
 class TestTier(str, Enum):

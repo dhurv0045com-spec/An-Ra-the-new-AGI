@@ -709,3 +709,12 @@ GPU canaries and scientific results remain pending owner execution.
 ### 2026-12-12 | Codex | Single V9.1 notebook release
 Pinned the 600-minute T4×2 notebook to 048e551d718e991de0567a2ac63cc8bfba9f9e36 and documented owner launch and recovery.
 Validated nbformat and bytes, fetched the pin and ran every cell with authorization off. Palantiri L8 doctor returned green. No local campaign or GPU qualification.
+
+### 2026-12-12 | Codex | Gauntlet public benchmark and evidence audit
+Reproduced false verification, budget, memory and few-shot defects. Added scorer 2.1 replay, review gates, seed pairing and recovery checks.
+Added transfer_v1 and selfcheck. Public controls passed on 44 anchor and 64 transfer problems. Injected stale evidence scored 192/256 views and 32/64 complete problems.
+The 56-test Gauntlet, Palantiri and V9 suite passed, followed by 18 focused passes including two additional tests. No owner training campaign or scientific promotion.
+
+### 2026-12-12 | Codex | Gauntlet release verification
+Ten selected X8, X9A and V9 compatibility tests passed. A CLI regression verified in-place follow-up leaves the original bundle unchanged.
+Replayed the 11 public fixture checks and matched the archived summary. Attribution of any trained-model failure remains open.

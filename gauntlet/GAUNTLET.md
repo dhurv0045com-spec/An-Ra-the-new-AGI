@@ -1,5 +1,15 @@
 # GAUNTLET — Permanent Scientific Constitution (`GAUNTLET_VERSION = 2.0.0`)
 
+## Reading scorer 2.1 results
+
+The registry API remains 2.0.0. Scorer 2.1 and scorecard 2.1.0 are a new evidence boundary. Use the producing commit for older archives. Run the same weights on both versions before attributing a score shift to learning. [Operator commands](AGENT.md) and [public validation report](../Experiment%20Result/Gauntlet/V2_1_PUBLIC/REPORT.md) describe the current contract.
+
+Separate the decisions. Verification checks bundle consistency and recorded predictions. Qualification covers test execution. Review eligibility also checks evidence coverage, panel quality and provenance. Scientific promotion requires a separate decision. Profile rankability describes the budget. A scorecard can still be unrankable under that budget.
+
+The `transfer_v1` public diagnostic has 16 underlying problems per family at standard settings. Each has two evidence states in two renderers. Half the problems require a response change. Half require the same answer. Families test 4–6 edge graph traversal, key-specific overwrites and deletion, dictionary composition, and decisions across information-price thresholds. The sensor task evaluates the first action under known utilities. Neither that task nor the public panel demonstrates interactive learning. Keep these scores separate from the historical macro.
+
+Report marginal and all-views accuracy together. Use the latter for paired parent McNemar tests with Holm adjustment across candidates. Renderer-specific pairs in the change tables are descriptive. Paired family and seed bootstraps answer different questions. A seed interval is withheld below three pairs. Frozen public panels cannot establish unseen-world transfer. Publicly reconstructable confirmation seeds provide access accounting only. A confidential evaluation requires independently held cases.
+
 ## 1. Mission
 GAUNTLET is an independent, permanent, versioned scientific measuring instrument for AN-RA research across Elendril, HEXCORE, Hitchhiker, and Palantiri Level-8 (`anra_v5.planthir`). It is NOT an experimental X-series branch, NOT a training campaign, and NOT an adaptive hyperparameter tuner. Its purpose is to judge architectures, learning algorithms, datasets, frozen checkpoints, complete models, experiment archives, and branch diffs against an invariant scoring contract (`67` versioned testers across 7 categories and `9` explicit `0–100` rating profiles) and return:
 1. Reproducible numerical measurements with uncertainty bounds.

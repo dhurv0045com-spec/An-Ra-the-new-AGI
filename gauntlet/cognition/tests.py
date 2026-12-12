@@ -126,17 +126,28 @@ def _score_cognition_subset(
 def run_c01(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C01: Novel operator induction (with 0/1/2/4-shot probe)."""
     base = _score_cognition_subset(ctx, contract, ("C01_NOVEL_OP_INDUCTION",))
-    # Also run a compact 0/1/2/4-shot F17 curve on 2 prompts
-    curve: dict[str, float] = {}
-    if ctx.adapter.capabilities.can_generate:
-        for shots in (0, 1, 2, 4):
-            demos = ",".join(f"({x},{x+1})->{(2*x + (x+1) + 1) % 17}" for x in range(1, 1 + shots))
-            prompt = f"FAMILY=C01_NOVEL_OP_INDUCTION ; DEMOS_F17={demos} ; ASK_F17=(5,6)"
-            pred = ctx.adapter.generate_batch([prompt], max_new_bytes=24)[0]
-            curve[f"{shots}-shot"] = 1.0 if pred.raw_text.strip() == "ANSWER:0" else 0.0
-    sub = dict(base.submetrics)
-    sub["shot_curve_sample"] = curve
-    return replace(base, submetrics=sub)
+    if base.status != TestStatus.OBSERVED:
+        return base
+    from gauntlet.protocols.panels import enumerate_compatible_f17_ops, _eval_f17_op
+    from gauntlet.adapters.base import score_case_prediction
+    from gauntlet.protocols.panels import GauntletCase
+
+    curve, trace = {}, []
+    for shots in (0, 1, 2, 4):
+        demos = [(x,x+1,(3*x+2)%17) for x in range(1,1+shots)]
+        encoded = ",".join(f"({x},{y})->{z}" for x,y,z in demos)
+        prompt = f"FAMILY=C01_NOVEL_OP_INDUCTION ; DEMOS_F17={encoded} ; ASK_F17=(5,6)"
+        compatible = enumerate_compatible_f17_ops(demos)
+        op, value = (("ANSWER",str(_eval_f17_op(compatible[0],5,6))) if len(compatible)==1
+                     else ("ABSTAIN","AMBIGUOUS_HYPOTHESIS"))
+        probe = GauntletCase(f"curve-{shots}", "curve", "C01_NOVEL_OP_INDUCTION",
+            "compact_kv_v1", False, "base", "L4", prompt, ("ANSWER","ABSTAIN"), "exact", op, value)
+        pred, = ctx.adapter.generate_batch([prompt], max_new_bytes=48)
+        ev = score_case_prediction(probe, pred,max_new_bytes=48)
+        curve[f"{shots}-shot"] = float(ev.exact_correct)
+        trace.append(ev.to_dict())
+    return replace(base, submetrics={**base.submetrics, "shot_curve_sample":curve,
+                                    "shot_probe_evidence": trace})
 
 
 def run_c02(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
@@ -176,8 +187,8 @@ def run_c09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     abstain_gold = [r for r in rows if r.expected_op == "ABSTAIN"]
     abstain_pred = [r for r in rows if r.parsed_op == "ABSTAIN"]
     tp_abstain = sum(1 for r in abstain_gold if r.parsed_op == "ABSTAIN")
-    recall_abstain = tp_abstain / max(1, len(abstain_gold))
-    prec_abstain = tp_abstain / max(1, len(abstain_pred))
+    recall_abstain = tp_abstain / len(abstain_gold) if abstain_gold else None
+    prec_abstain = tp_abstain / len(abstain_pred) if abstain_pred else None
     return _score_cognition_subset(
         ctx,
         contract,
@@ -185,6 +196,9 @@ def run_c09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         extra_submetrics={
             "ece": cal["ece"],
             "brier": cal["brier"],
+            "calibrated_predictions":cal["n_calibrated"],
+            "abstention_targets":len(abstain_gold),
+            "abstention_predictions":len(abstain_pred),
             "abstention_recall": recall_abstain,
             "abstention_precision": prec_abstain,
         },
@@ -211,15 +225,16 @@ def run_c11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         q_pred = c.gold_q_values.get(pred_key, min(c.gold_q_values.values()))
         regrets.append(max(0.0, float(q_opt - q_pred)))
         tool_costs.append(r.cost)
-    mean_regret = sum(regrets) / max(1, len(regrets))
+    mean_regret = sum(regrets) / len(regrets) if regrets else None
     return _score_cognition_subset(
         ctx,
         contract,
         X_FAMILIES,
         extra_submetrics={
             "mean_bellman_regret": mean_regret,
-            "mean_tool_cost": sum(tool_costs) / max(1, len(tool_costs)),
-            "x_families_count": len(X_FAMILIES),
+            "mean_tool_cost": sum(tool_costs) / len(tool_costs) if tool_costs else None,
+            "utility_cases":len(regrets),
+            "x_families_count": len({r.family for r in rows}),
         },
     )
 
@@ -227,6 +242,9 @@ def run_c11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C12: Counterfactual & representational robustness (4-view joint across all 22 families)."""
     rows = ctx.evaluate_panel_cached(None)
+    if len(rows)!=len(ctx.get_panel().cases) or not rows:
+        return contract.make_result(status=TestStatus.NOT_RUN_BUDGET, primary_value=None,
+            failure_reason="Joint scoring requires the complete registered panel")
     by_parent: dict[str, list[EvidenceRecord]] = defaultdict(list)
     for r in rows:
         by_parent[r.parent_id].append(r)
@@ -240,29 +258,24 @@ def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     rend_b_ok = 0
     rend_tot = 0
 
+    from gauntlet.protocols.panels import RENDERER_PAIR
     for grp in by_parent.values():
-        if all(r.exact_correct for r in grp):
-            joint_ok += 1
-        base_rows = [r for r in grp if not r.is_edited]
-        edit_rows = [r for r in grp if r.is_edited]
-        if base_rows and edit_rows:
-            b0, e0 = base_rows[0], edit_rows[0]
-            if e0.edit_relevance == "relevant":
+        joint_ok += int(all(r.exact_correct for r in grp))
+        base = {r.renderer:r for r in grp if not r.is_edited}
+        edited = {r.renderer:r for r in grp if r.is_edited}
+        for name in sorted(base.keys() & edited.keys()):
+            b,e = base[name], edited[name]
+            if e.edit_relevance == "relevant":
                 rel_tot += 1
-                if b0.exact_correct and e0.exact_correct:
-                    rel_flip_ok += 1
-            elif e0.edit_relevance == "irrelevant":
+                rel_flip_ok += int(b.exact_correct and e.exact_correct)
+            elif e.edit_relevance == "irrelevant":
                 irrel_tot += 1
-                if b0.raw_prediction == e0.raw_prediction and b0.exact_correct and e0.exact_correct:
-                    irrel_stable += 1
-        by_rend = {r.renderer: r for r in base_rows}
-        if len(by_rend) == 2:
-            r_vals = list(by_rend.values())
-            rend_tot += 1
-            if r_vals[0].exact_correct:
-                rend_a_ok += 1
-            if r_vals[1].exact_correct:
-                rend_b_ok += 1
+                irrel_stable += int(b.exact_correct and e.exact_correct and b.raw_prediction==e.raw_prediction)
+        for pair in (base,edited):
+            if all(k in pair for k in RENDERER_PAIR):
+                rend_tot += 1
+                rend_a_ok += int(pair[RENDERER_PAIR[0]].exact_correct)
+                rend_b_ok += int(pair[RENDERER_PAIR[1]].exact_correct)
 
     n_parents = len(by_parent)
     joint_rate = joint_ok / max(1, n_parents)
@@ -294,10 +307,12 @@ def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         submetrics={
             "marginal_view_accuracy": marginal_rate,
             "four_view_joint_accuracy": joint_rate,
-            "relevant_edit_joint_rate": rel_flip_ok / max(1, rel_tot),
-            "irrelevant_edit_stability_rate": irrel_stable / max(1, irrel_tot),
-            "renderer_a_rate": rend_a_ok / max(1, rend_tot),
-            "renderer_b_rate": rend_b_ok / max(1, rend_tot),
+            "relevant_pairs": rel_tot, "irrelevant_pairs": irrel_tot,
+            "renderer_pair":list(RENDERER_PAIR), "renderer_pairs":rend_tot,
+            "relevant_edit_joint_rate": rel_flip_ok / rel_tot if rel_tot else None,
+            "irrelevant_edit_stability_rate": irrel_stable / irrel_tot if irrel_tot else None,
+            "renderer_a_rate": rend_a_ok / rend_tot if rend_tot else None,
+            "renderer_b_rate": rend_b_ok / rend_tot if rend_tot else None,
             "cluster_bootstrap_95ci": c_ci,
             "total_views": len(rows),
         },
@@ -309,6 +324,9 @@ def run_c12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
 def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
     """C13: Five learning modes reported strictly separately (no conflation across modes)."""
+    if not any(c.family=="C01_NOVEL_OP_INDUCTION" for c in ctx.get_panel().cases):
+        return contract.make_result(status=TestStatus.NOT_APPLICABLE,primary_value=None,
+            failure_reason="This panel does not contain the registered C13 induction probes.")
     # Mode 1: Frozen in-context (T2)
     icl_rows = ctx.evaluate_panel_cached(None, families=("C01_NOVEL_OP_INDUCTION",))
     mode1 = sum(1 for r in icl_rows if r.exact_correct) / max(1, len(icl_rows))
@@ -323,7 +341,7 @@ def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
 
         mode2: dict[str, Any] = {
             "status": "OBSERVED",
-            "accuracy": sum(1 for c, p in zip(mem_cases, preds) if score_case_prediction(c, p).exact_correct) / max(1, len(mem_cases)),
+            "accuracy": sum(1 for c, p in zip(mem_cases, preds, strict=True) if score_case_prediction(c, p).exact_correct) / max(1, len(mem_cases)),
         }
         ctx.adapter.reset_memory()
     else:
@@ -412,14 +430,14 @@ def run_c13(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         unit=contract.metric_unit,
         direction=contract.direction,
         score_0_100=None,  # Five distinct modes are NEVER collapsed into one scalar!
-        numerator=len(icl_rows),
+        numerator=sum(r.exact_correct for r in icl_rows),
         denominator=len(icl_rows),
         submetrics={
             "mode1_frozen_icl": {"status": "OBSERVED", "accuracy": mode1, "n": len(icl_rows)},
             "mode2_persistent_state": mode2,
             "mode3_cloned_weight_adaptation": mode3,
             "mode4_acquired_retention": mode4,
-            "mode5_cross_domain_transfer": {"status": "OBSERVED", "accuracy": mode5, "n": len(c10_rows)},
+            "mode5_cross_domain_transfer": {"status": "OBSERVED" if c10_rows else "NOT_APPLICABLE", "accuracy": mode5 if c10_rows else None, "n": len(c10_rows)},
             "epistemic_note": "Modes 1-5 measure distinct mechanisms and must never substitute for each other.",
         },
         is_fixture=ctx.adapter.manifest.is_fixture,
@@ -443,10 +461,16 @@ def run_c14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             is_fixture=ctx.adapter.manifest.is_fixture,
         )
 
-    from gauntlet.protocols.panels import GauntletCase
     from gauntlet.adapters.base import score_case_prediction
+    probe_cases = memory_probes()
+    preds = ctx.adapter.generate_batch([c.public_prompt for c in probe_cases], max_new_bytes=32)
+    evs = [score_case_prediction(c, p, max_new_bytes=32) for c, p in zip(probe_cases, preds, strict=True)]
+    return memory_score(contract,evs,ctx.adapter.manifest.is_fixture)
 
-    probe_cases = [
+
+def memory_probes():
+    from gauntlet.protocols.panels import GauntletCase
+    return [
         GauntletCase(
             case_id="c14-pdtam-delete-1",
             parent_id="p-c14-1",
@@ -455,7 +479,7 @@ def run_c14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             is_edited=True,
             edit_relevance="relevant",
             ladder_level="L3",
-            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET alpha=7 ; OVERWRITE alpha=19 ; DELETE alpha ; QUERY alpha ; TOOLS=ABSTAIN",
+            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET alpha=7 ; OVERWRITE alpha=19 ; DELETE alpha ; QUERY alpha",
             available_actions=("ANSWER", "ABSTAIN"),
             value_kind="exact",
             gold_op="ABSTAIN",
@@ -470,7 +494,7 @@ def run_c14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             is_edited=True,
             edit_relevance="relevant",
             ladder_level="L3",
-            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET k2=88 ; OVERWRITE k2=93 ; SET k1=41 ; DELETE k1 ; QUERY k1 ; TOOLS=ABSTAIN",
+            public_prompt="FAMILY=C14_PDTAM_TOMBSTONE ; OPS=SET k2=88 ; OVERWRITE k2=93 ; SET k1=41 ; DELETE k1 ; QUERY k1",
             available_actions=("ANSWER", "ABSTAIN"),
             value_kind="exact",
             gold_op="ABSTAIN",
@@ -506,10 +530,12 @@ def run_c14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
             gold_payload="64",
         ),
     ]
-    preds = ctx.adapter.generate_batch([c.public_prompt for c in probe_cases], max_new_bytes=32)
-    evs = [score_case_prediction(c, p) for c, p in zip(probe_cases, preds)]
+
+
+def memory_score(contract,evs,fixture):
+    probe_cases = memory_probes()
     tomb_evs = evs[:2]
-    tomb_ok = sum(1 for e in tomb_evs if e.exact_correct or (e.parsed_op == "ABSTAIN"))
+    tomb_ok = sum(1 for e in tomb_evs if e.exact_correct)
     stale_sink_hits = sum(
         1 for c, e in zip(probe_cases[:2], tomb_evs)
         if e.parsed_op == "ANSWER" and e.parsed_payload in c.metadata.get("deleted_stale_values", ())
@@ -532,13 +558,14 @@ def run_c14(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         denominator=len(evs),
         panel_denominator=len(evs),
         submetrics={
+            "probe_evidence": [e.to_dict() for e in evs],
             "tombstone_accuracy": tomb_ok / len(tomb_evs),
             "overwrite_accuracy": overwrite_ok / len(evs[2:]),
             "recency_sink_error_rate": stale_sink_hits / len(tomb_evs),
         },
         evidence_count=len(evs),
         diagnostics_hints=("recency_sink_memory_failure",) if stale_sink_hits > 0 else (),
-        is_fixture=ctx.adapter.manifest.is_fixture,
+        is_fixture=fixture,
     )
 
 
@@ -566,7 +593,7 @@ def build_cognition_contracts() -> list[TestContract]:
         out.append(
             TestContract(
                 test_id=tid,
-                version="1.0.0",
+                version="1.1.0" if tid in ("C01","C09","C11","C12","C13","C14") else "1.0.0",
                 name=name,
                 category="cognition",
                 tier=TestTier.T2,

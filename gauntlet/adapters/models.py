@@ -606,6 +606,8 @@ class DatasetAdapter(SubjectAdapter):
             is_fixture=is_fixture,
             metadata={
                 "split_counts": {k: len(v) for k, v in self.splits.items()},
+                "dataset_digest": canonical_sha256(self.splits),
+                "stream_digest": canonical_sha256(training_stream) if not callable(training_stream) else None,
                 "intended_recipe": self.intended_recipe,
                 "has_training_stream": training_stream is not None,
             },

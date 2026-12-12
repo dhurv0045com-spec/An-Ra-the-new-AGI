@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import replace
 from hashlib import sha256
 import json
-from dataclasses import replace
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -229,8 +228,10 @@ def run_i03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     from gauntlet.protocols.panels import ALL_27_FAMILIES
 
     mismatches: list[dict[str, Any]] = []
-    builtin_cases = [c for c in cases if c.family in ALL_27_FAMILIES]
-    ext_cases = [c for c in cases if c.family not in ALL_27_FAMILIES]
+    from gauntlet.protocols.transfer import FAMILIES
+    solved = ALL_27_FAMILIES + FAMILIES
+    builtin_cases = [c for c in cases if c.family in solved]
+    ext_cases = [c for c in cases if c.family not in solved]
     if builtin_cases:
         preds = oracle.generate_batch([c.public_prompt for c in builtin_cases])
         for c, p in zip(builtin_cases, preds):
@@ -265,7 +266,8 @@ def run_i03(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         score_0_100=100.0 * ok / max(1, n),
         numerator=ok,
         denominator=n,
-        submetrics={"mismatches": mismatches[:10]},
+        submetrics={"mismatches": mismatches[:10], "public_solver_cases": len(builtin_cases),
+                    "typed_gold_self_checks": len(ext_cases)},
         failure_reason=f"{len(mismatches)}/{n} oracle-gold disagreements" if mismatches else None,
         hints=("oracle_gold_disagreement",) if mismatches else (),
         is_fixture=ctx.adapter.manifest.is_fixture,
@@ -441,11 +443,8 @@ def run_i06(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     if not records:
         return _make_result(
             contract,
-            status=TestStatus.OBSERVED,
-            primary_value=1.0,
-            score_0_100=100.0,
-            numerator=0,
-            denominator=1,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
             submetrics={"note": "No prior cached generation evidence at T0; live rescore deferred to post-T2 verify_run()."},
             is_fixture=ctx.adapter.manifest.is_fixture,
         )

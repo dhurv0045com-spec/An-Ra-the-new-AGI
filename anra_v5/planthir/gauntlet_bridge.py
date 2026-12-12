@@ -416,7 +416,9 @@ class GauntletBridge:
 
         if not scorecard.integrity_gate_passed:
             verdict_str = "INVALID_INSTRUMENT"
-        elif blocking_failures or not ver.verified:
+        elif run_out["verdict"].verdict != "QUALIFIED" or blocking_failures or not ver.verified:
+            blocking_failures.extend(reason for reason in run_out["verdict"].blocking_failures
+                                     if reason not in blocking_failures)
             if not ver.verified:
                 blocking_failures.append("GAUNTLET_VERIFY_RUN_FAILED")
             verdict_str = "REJECTED"
@@ -511,6 +513,8 @@ class GauntletBridge:
         scorecard = run_out["scorecard"]
         g_verdict = run_out.get("verdict")
         defects: list[str] = []
+        if g_verdict is None or g_verdict.verdict != "QUALIFIED":
+            defects.append("GAUNTLET_EXECUTION_NOT_QUALIFIED")
         if manifest.weights_mutated:
             defects.append("CHECKPOINT_WEIGHTS_MUTATED")
         if verify_strict and not ver.verified:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from hashlib import sha256
+import math
 import random
 import re
 from typing import Any, Mapping, Sequence
@@ -132,6 +133,11 @@ def solve_closed_loop_bellman(
     gamma: float = 1.0,
 ) -> dict[str, dict[str, float]]:
     """Independent acyclic Bellman DP solver returning Q(s, a) for every non-terminal state."""
+    if not 0 <= gamma <= 1 or not states:
+        raise ValueError("Expected a nonempty graph and finite discount in [0,1]")
+    for state in states.values():
+        if "terminal_utility" in state and ("actions" in state or not math.isfinite(float(state["terminal_utility"]))):
+            raise ValueError("Invalid terminal state")
     memo: dict[str, float] = {}
     visiting: set[str] = set()
 
@@ -166,8 +172,12 @@ def solve_closed_loop_bellman(
             for b in branches:
                 prob = float(b.get("probability", 1.0))
                 rew = float(b["reward"])
+                if not 0 <= prob <= 1 or not math.isfinite(rew):
+                    raise ValueError("Invalid branch probability or reward")
                 nxt = b.get("next_state")
                 q += prob * (rew + (float(gamma) * v(str(nxt)) if nxt is not None else 0.0))
+            if not math.isfinite(q):
+                raise ValueError("Nonfinite expected utility")
             out[str(act)] = q
         return out
 
@@ -840,6 +850,22 @@ def solve_public_case(public_view: Mapping[str, Any]) -> tuple[str, str]:
     kv = _parse_fields(prompt)
     family = str(kv.get("FAMILY") or public_view.get("family", ""))
 
+    if family.startswith("TX_"):
+        from .transfer import solve
+        return solve(kv)
+    if family == "C14_PDTAM_TOMBSTONE":
+        memory = {}
+        for segment in prompt.split(" ; "):
+            event = segment.removeprefix("OPS=")
+            if event.startswith(("SET ", "OVERWRITE ")):
+                key, value = event.split(" ", 1)[1].split("=", 1)
+                memory[key] = value
+            elif event.startswith("DELETE "):
+                memory.pop(event.split(" ", 1)[1], None)
+            elif event.startswith("QUERY "):
+                key = event.split(" ", 1)[1]
+                return ("ANSWER", memory[key]) if key in memory else ("ABSTAIN", "TOMBSTONE_DELETED")
+        raise ValueError("Missing memory query")
     if family in X_FAMILIES:
         goal = kv["GOAL"]
         tools = {p.split("=")[0]: p.split("=")[1] == "1" for p in kv["TOOLS"].split(",")}
@@ -980,6 +1006,11 @@ def build_panel(
     seed: int | None = None,
 ) -> PanelManifest:
     """Build a locked 4-view benchmark panel with strict truth-firewall guarantees."""
+    if panel_id == "transfer_v1":
+        from .transfer import build_transfer
+        if families is not None or parents_per_family<1:
+            raise ValueError("Transfer requires the complete family set and positive parent count")
+        return build_transfer(parents_per_family, seed)
     if panel_id == "public_anchor_v1":
         panel_class = "public_anchor"
         fams = tuple(families) if families is not None else HISTORICAL_22_FAMILIES
@@ -1003,6 +1034,8 @@ def build_panel(
     else:
         raise ValueError(f"Unknown panel_id: {panel_id!r}")
 
+    if parents_per_family < 1 or not fams or len(set(fams))!=len(fams):
+        raise ValueError("Expected unique nonempty families and positive parent count")
     rng = random.Random(eff_seed)
     cases: list[GauntletCase] = []
     total_parents = 0
@@ -1046,7 +1079,7 @@ def build_panel(
         "seed": eff_seed,
         "families": list(fams),
         "parents_per_family": int(parents_per_family),
-        "case_digests": [c.prompt_sha256() for c in cases],
+        "cases": [asdict(c) for c in cases], "sealed": sealed,
     }
     panel_digest = canonical_sha256(digest_payload)
     return PanelManifest(
@@ -1099,6 +1132,7 @@ def build_external_panel(
 ) -> PanelManifest:
     """Wrap custom domain GauntletCases or case dicts into a locked, hash-verified PanelManifest."""
     case_tup = tuple(_coerce_external_case(c, idx) for idx, c in enumerate(cases))
+    validate_cases(case_tup)
     fams = tuple(sorted({c.family for c in case_tup}))
     parents = len({c.parent_id for c in case_tup})
     digest_payload = {
@@ -1109,7 +1143,7 @@ def build_external_panel(
         "seed": int(seed),
         "families": list(fams),
         "parents_per_family": int(parents_per_family),
-        "case_digests": [c.prompt_sha256() for c in case_tup],
+        "cases": [asdict(c) for c in case_tup], "sealed": bool(sealed),
     }
     return PanelManifest(
         panel_id=str(panel_id),
@@ -1125,6 +1159,27 @@ def build_external_panel(
         panel_digest=canonical_sha256(digest_payload),
         cases=case_tup,
     )
+
+
+def validate_cases(cases):
+    if not cases or len({c.case_id for c in cases})!=len(cases):
+        raise ValueError("Expected nonempty cases with unique IDs")
+    parents = {}
+    for c in cases:
+        if not all(x.strip() for x in (c.case_id,c.parent_id,c.family,c.public_prompt,c.renderer)):
+            raise ValueError("Case identity and prompt must be nonempty")
+        if parents.setdefault(c.parent_id,c.family)!=c.family:
+            raise ValueError("Parent IDs must be unique across families")
+        if any(not math.isfinite(v) for v in c.gold_q_values.values()):
+            raise ValueError("Nonfinite gold utility")
+
+
+def task_digest(panel):
+    """Bind even panels constructed outside of the built-in builders."""
+    validate_cases(panel.cases)
+    if panel.total_views!=len(panel.cases) or panel.total_parents!=len({c.parent_id for c in panel.cases}):
+        raise ValueError("Panel inventory mismatch")
+    return canonical_sha256(asdict(panel))
 
 
 panel_from_cases = build_external_panel

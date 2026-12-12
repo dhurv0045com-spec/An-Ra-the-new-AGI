@@ -1,5 +1,13 @@
 # Palantiri Level-8 Integration Notes (Resolved in GAUNTLET v2.0.0)
 
+## 2026-12-12 | Scorer 2.1 update
+
+The bridge now rejects incomplete selected checks or failed replay. A T1 preflight can qualify its T1 subset while excluding a requested T2 probe. Inspect `REVIEW.json.unavailable_requests` and make missing campaign obligations blocking before launch. Preserve `BUNDLE.json`, its seven listed artifacts and an independently recorded digest. A notebook should export the receipt even on interruption. A historical snapshot cannot be upgraded by changing its version string.
+
+Use a unique run ID per arm and seed. Do not pair by directory order. Keep exposure evidence with the run. Replay validates recorded outputs and reconstructed metrics. It does not rerun a checkpoint or independently establish training history.
+
+## Original 2.0 integration record
+
 Status: **RESOLVED in `gauntlet` v2.0.0** (`SCHEMA_VERSION="gauntlet-v2.0"`, `SCORER_VERSION="gauntlet-scorer-v2.0"`, `PROTOCOL_VERSION="gauntlet-protocol-v2.0"`).
 
 All P0, P1, P2, and API integration items requested by Palantiri Level-8 (`research/planthir/GAUNTLET_INTEGRATION_GUIDE.md` and `GAUNTLET_FEEDBACK.md`) have been implemented natively in `gauntlet/` without modifying `anra_v5/planthir/`:

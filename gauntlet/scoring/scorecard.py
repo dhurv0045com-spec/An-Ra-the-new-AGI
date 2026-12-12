@@ -48,9 +48,23 @@ def _profile_rating(
             "tests_executed": len(rows),
             "unknown_reason": "Hard integrity gate failed (I01-I04); dependent scores invalidated.",
         }
-    executed = [
-        r for r in rows if r.status in (TestStatus.PASS, TestStatus.FAIL, TestStatus.OBSERVED)
-    ]
+    from .decision import INCOMPLETE
+
+    if any(
+        r.status in INCOMPLETE or r.status in (TestStatus.ERROR, TestStatus.INVALID_INSTRUMENT)
+        for r in rows
+    ):
+        return {
+            "profile": name,
+            "score_0_100": None,
+            "status": "INCOMPLETE",
+            "tests_considered": [r.test_id for r in rows],
+            "tests_executed": sum(
+                r.status in (TestStatus.OBSERVED, TestStatus.PASS, TestStatus.FAIL) for r in rows
+            ),
+            "unknown_reason": "An included test is missing, blocked or invalid.",
+        }
+    executed = [r for r in rows if r.status in (TestStatus.PASS, TestStatus.FAIL, TestStatus.OBSERVED)]
     if not executed:
         return {
             "profile": name,
@@ -80,21 +94,88 @@ def _profile_rating(
     }
 
 
-def _audit_exposure_rows(exposure_by_run: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
-    rows = [{"arm_id": str(k), **dict(v)} for k, v in exposure_by_run.items()]
-    try:
+def _exposure(manifest, table):
+    return (table or {}).get(
+        manifest["run_id"], (table or {}).get(manifest["subject"]["subject_id"], {})
+    )
+
+
+def _comparison_inputs(dirs, table, required, external_panel):
+    from .rescore import verify_run
+
+    bundles, problems = [], []
+    for d in dirs:
+        receipt = verify_run(d, external_panel=external_panel)
+        if not receipt.verified:
+            problems.append(
+                f"UNVERIFIED:{d}: {receipt.missing_artifacts or receipt.score_mismatches or receipt.denominator_mismatches}"
+            )
+            continue
+        b = _load_run_bundle(d)
+        root = Path(d)
+        review = json.loads((root / "REVIEW.json").read_bytes())
+        if review["unavailable_requests"]:
+            problems.append(f"UNAVAILABLE_REQUESTS:{d}")
+        if review["health"]["duplicate_views"]:
+            problems.append(f"DUPLICATE_PROMPTS:{d}")
+        if any(review["health"][key] for key in ("relevant_label_unchanged","irrelevant_label_changed")):
+            problems.append(f"INVALID_EDIT:{d}")
+        if not review["complete_panel"]:
+            problems.append(f"INCOMPLETE_PANEL:{d}")
+        if not b["scores"]["scorecard"]["integrity_gate_passed"]:
+            problems.append(f"INVALID_INSTRUMENT:{d}")
+        for r in b["scores"]["results"]:
+            if r["status"] not in ("PASS", "FAIL", "OBSERVED", "NOT_APPLICABLE"):
+                problems.append(f"{d}:{r['test_id']}:{r['status']}")
+        bundles.append(b)
+    if problems:
+        return [], problems, None
+
+    def identity(b):
+        env = b["manifest"]["environment"]
+        return (
+            env["task_sha256"],
+            env["challenge_sha256"],
+            b["manifest"]["plan"]["budget"],
+            [
+                (r["test_id"], r["version"], r["panel_denominator"], r["status"] == "NOT_APPLICABLE")
+                for r in b["scores"]["results"]
+            ],
+            {r["case_id"] for r in b["evidence"]},
+        )
+
+    reference = identity(bundles[0])
+    if any(identity(b) != reference for b in bundles[1:]):
+        problems.append("MISMATCHED_TASK_TESTS_OR_DENOMINATORS")
+    audit = None
+    if table is not None or (
+        required and any(not b["manifest"]["subject"]["is_fixture"] for b in bundles)
+    ):
         from anra_v5.planthir.design import audit_matched_exposure
 
-        return dict(audit_matched_exposure(rows, arm_key="arm_id"))
-    except Exception:
-        mismatches: list[str] = []
-        if len(rows) >= 2:
-            ref = rows[0]
-            for r in rows[1:]:
-                for fld in ("updates", "successful_updates", "effective_batch_size", "presentations", "parameter_count"):
-                    if ref.get(fld) is not None and r.get(fld) is not None and r.get(fld) != ref.get(fld):
-                        mismatches.append(f"{r['arm_id']}: {fld}={r.get(fld)} != {ref['arm_id']}({ref.get(fld)})")
-        return {"passed": len(mismatches) == 0, "mismatches": mismatches, "arms": len(rows)}
+        rows = []
+        for i, b in enumerate(bundles):
+            m = b["manifest"]
+            row = _exposure(m, table)
+            fields = ("attempted_updates", "successful_updates", "effective_batch_size")
+            if (
+                any(type(row.get(f)) is not int or row[f] <= 0 for f in fields)
+                or row["successful_updates"] > row["attempted_updates"]
+            ):
+                problems.append(f"MISSING_OR_INVALID_EXPOSURE:{m['run_id']}")
+            rows.append({**row, "arm_id": str(i)})
+        if not problems:
+            audit = dict(audit_matched_exposure(rows, arm_key="arm_id"))
+            if required and not audit["passed"]:
+                problems.append(f"EXPOSURE_MISMATCH:{audit['mismatches']}")
+    return bundles, problems, audit
+
+
+def _parent_outcomes(bundle):
+    grouped = defaultdict(list)
+    for r in bundle["evidence"]:
+        grouped[r["parent_id"]].append(bool(r["exact_correct"]))
+    return {k: all(values) for k, values in grouped.items()}
 
 
 def build_scorecard(
@@ -103,6 +184,8 @@ def build_scorecard(
     evidence: Sequence[EvidenceRecord],
 ) -> Scorecard:
     """Aggregate test results into a multi-axis Scorecard with 9 explicit rating profiles."""
+    from .decision import MEASURED, INCOMPLETE
+
     by_cat: dict[str, list[TestResult]] = defaultdict(list)
     by_id: dict[str, TestResult] = {}
     for r in results:
@@ -114,12 +197,21 @@ def build_scorecard(
     integrity_failures = tuple(
         r.test_id
         for r in results
-        if r.test_id in hard_integrity and r.status in (TestStatus.FAIL, TestStatus.ERROR, TestStatus.INVALID_INSTRUMENT)
+        if r.test_id in hard_integrity
+        and r.status in (TestStatus.FAIL, TestStatus.ERROR, TestStatus.INVALID_INSTRUMENT)
     )
     integrity_ok = len(integrity_failures) == 0
 
     axes: dict[str, dict[str, Any]] = {}
-    for cat in ("integrity", "data", "architecture", "algorithm", "cognition", "integration", "efficiency"):
+    for cat in (
+        "integrity",
+        "data",
+        "architecture",
+        "algorithm",
+        "cognition",
+        "integration",
+        "efficiency",
+    ):
         rows = by_cat.get(cat, [])
         if not rows:
             axes[cat] = {"executed": 0, "status": "NOT_RUN", "summary": None}
@@ -127,10 +219,15 @@ def build_scorecard(
         passed = sum(1 for r in rows if r.status == TestStatus.PASS)
         failed = sum(1 for r in rows if r.status == TestStatus.FAIL)
         errored = sum(1 for r in rows if r.status == TestStatus.ERROR)
-        scored_vals = [r.score_0_100 for r in rows if r.score_0_100 is not None and r.status in (TestStatus.PASS, TestStatus.FAIL, TestStatus.OBSERVED)]
+        scored_vals = [
+            r.score_0_100
+            for r in rows
+            if r.score_0_100 is not None
+            and r.status in (TestStatus.PASS, TestStatus.FAIL, TestStatus.OBSERVED)
+        ]
         mean_score = (sum(scored_vals) / len(scored_vals)) if scored_vals else None
         axes[cat] = {
-            "executed": len(rows),
+            "executed": sum(r.status in MEASURED or r.status == TestStatus.ERROR for r in rows),
             "passed": passed,
             "failed": failed,
             "errored": errored,
@@ -184,7 +281,12 @@ def build_scorecard(
 
     # Strongest / weakest capabilities among numeric-scored tests
     ranked_caps = [
-        {"test_id": r.test_id, "category": r.category, "score_0_100": float(r.score_0_100), "value": r.primary_value}
+        {
+            "test_id": r.test_id,
+            "category": r.category,
+            "score_0_100": float(r.score_0_100),
+            "value": r.primary_value,
+        }
         for r in results
         if r.score_0_100 is not None and r.category in ("cognition", "architecture", "data", "algorithm")
     ]
@@ -196,24 +298,67 @@ def build_scorecard(
     if not plan.budget.rankable:
         caveats.append(f"Profile {plan.budget.profile!r} is non-rankable (quick triage only).")
     if not integrity_ok:
-        caveats.append(f"Hard integrity failure on {list(integrity_failures)}: dependent learned metrics invalidated.")
+        caveats.append(
+            f"Hard integrity failure on {list(integrity_failures)}: dependent learned metrics invalidated."
+        )
     if plan.subject.is_fixture:
-        caveats.append("Subject is marked is_fixture=True: scores verify the instrument, not trained AGI research.")
+        caveats.append(
+            "Subject is marked is_fixture=True: scores verify the instrument, not trained AGI research."
+        )
     if plan.subject.unknown_reasons:
         caveats.append(f"Unknown provenance fields: {sorted(plan.subject.unknown_reasons)}")
-    not_run = [r.test_id for r in results if r.status in (TestStatus.NOT_RUN_BUDGET, TestStatus.NOT_RUN_TIER_CAP, TestStatus.NOT_RUN_UNSUPPORTED, TestStatus.BLOCKED_MISSING_ARTIFACT)]
+    not_run = [
+        r.test_id
+        for r in results
+        if r.status
+        in (
+            TestStatus.NOT_RUN_BUDGET,
+            TestStatus.NOT_RUN_TIER_CAP,
+            TestStatus.NOT_RUN_UNSUPPORTED,
+            TestStatus.BLOCKED_MISSING_ARTIFACT,
+        )
+    ]
     if not_run:
         caveats.append(f"Skipped/blocked tests: {not_run}")
 
-    # Optional overall cognition macro score ONLY on rankable profile with valid integrity & >= 6 family rates
-    cog_fam_rates = [v["exact_rate"] for v in family_vector.values()]
+    # Preserve the historical 22-family macro only for complete anchor runs.
+    from gauntlet.protocols.panels import HISTORICAL_22_FAMILIES
+
+    cog_fam_rates = [
+        family_vector[f]["exact_rate"] for f in HISTORICAL_22_FAMILIES if f in family_vector
+    ]
+    anchor = plan.panel_id in ("public_anchor_v1", "sealed_confirm_v1")
+    full_checks = all(
+        t in by_id and by_id[t].status == TestStatus.PASS for t in ("I01", "I02", "I03", "I04", "I05")
+    )
+    full_tests = all(
+        f"C{i:02}" in by_id and by_id[f"C{i:02}"].status == TestStatus.OBSERVED for i in range(1, 13)
+    )
     published_overall = None
-    if plan.budget.rankable and integrity_ok and len(cog_fam_rates) >= 6:
+    from gauntlet.protocols.custody import PROFILE_CONFIGS
+
+    expected_views = 4 * int(PROFILE_CONFIGS[plan.budget.profile]["parents_per_family"])
+    distinct_prompts = len({ev.prompt_sha256 for ev in evidence}) == len(evidence)
+    if (
+        anchor
+        and "I03" in by_id
+        and not by_id["I03"].submetrics.get("typed_gold_self_checks")
+        and distinct_prompts
+        and all(family_vector.get(f, {}).get("n") == expected_views for f in HISTORICAL_22_FAMILIES)
+        and plan.budget.rankable
+        and integrity_ok
+        and full_checks
+        and full_tests
+        and len(cog_fam_rates) == len(HISTORICAL_22_FAMILIES)
+        and not any(r.status in INCOMPLETE or r.status == TestStatus.ERROR for r in results)
+    ):
         published_overall = 100.0 * sum(cog_fam_rates) / len(cog_fam_rates)
 
     # Nine orthogonal explicit 0-100 rating profiles (missing -> None, NEVER 0.0)
     cog_rows = [
-        by_id[tid] for tid in ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C14") if tid in by_id
+        by_id[tid]
+        for tid in ("C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C14")
+        if tid in by_id
     ]
     if not any(r.score_0_100 is not None for r in cog_rows) and "C12" in by_id:
         cog_rows = [by_id["C12"]]
@@ -224,17 +369,27 @@ def build_scorecard(
         "architecture_quality": _profile_rating("architecture_quality", by_cat.get("architecture", [])),
         "algorithm_quality": _profile_rating("algorithm_quality", by_cat.get("algorithm", [])),
         "data_quality": _profile_rating("data_quality", by_cat.get("data", [])),
-        "cognitive_capabilities": _profile_rating("cognitive_capabilities", cog_rows, invalidated=not integrity_ok),
+        "cognitive_capabilities": _profile_rating(
+            "cognitive_capabilities", cog_rows, invalidated=not integrity_ok
+        ),
         "generalization": _profile_rating("generalization", gen_rows, invalidated=not integrity_ok),
-        "memory_and_adaptation": _profile_rating("memory_and_adaptation", mem_rows, invalidated=not integrity_ok),
-        "integration_quality": _profile_rating("integration_quality", int_rows, invalidated=not integrity_ok),
-        "computational_efficiency": _profile_rating("computational_efficiency", by_cat.get("efficiency", [])),
+        "memory_and_adaptation": _profile_rating(
+            "memory_and_adaptation", mem_rows, invalidated=not integrity_ok
+        ),
+        "integration_quality": _profile_rating(
+            "integration_quality", int_rows, invalidated=not integrity_ok
+        ),
+        "computational_efficiency": _profile_rating(
+            "computational_efficiency", by_cat.get("efficiency", [])
+        ),
         "engineering_integrity": _profile_rating("engineering_integrity", by_cat.get("integrity", [])),
     }
 
     coverage = {
         "planned_count": len(plan.selected_tests),
-        "executed_count": len(results),
+        "executed_count": sum(r.status in MEASURED or r.status == TestStatus.ERROR for r in results),
+        "measured_count": sum(r.status in MEASURED for r in results),
+        "incomplete_count": sum(r.status in INCOMPLETE for r in results),
         "excluded_count": len(plan.excluded_tests),
         "passed_count": sum(1 for r in results if r.status == TestStatus.PASS),
         "failed_count": sum(1 for r in results if r.status == TestStatus.FAIL),
@@ -247,7 +402,14 @@ def build_scorecard(
         gauntlet_version=GAUNTLET_VERSION,
         scorer_version=SCORER_VERSION,
         profile=plan.budget.profile,
-        rankable=plan.budget.rankable,
+        rankable=bool(
+            published_overall is not None
+            and not plan.subject.is_fixture
+            and plan.subject.checkpoint_sha256
+            and (plan.subject.training_exposure or {}).get("verified")
+            and not plan.subject.unknown_reasons
+            and not any(r.status == TestStatus.FAIL for r in results)
+        ),
         panel_id=plan.panel_id,
         panel_digest=plan.panel_digest,
         integrity_gate_passed=integrity_ok,
@@ -274,6 +436,12 @@ def _load_run_bundle(run_dir: Path | str) -> dict[str, Any]:
         for line in ev_path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 evidence.append(json.loads(line))
+    # Optional challenge results are diagnostics, outside the primary inference family.
+    if manifest["environment"].get("challenge_sha256"):
+        from gauntlet.protocols.panels import build_panel
+
+        excluded = {c.case_id for c in build_panel("challenge_probe_v1", parents_per_family=1).cases}
+        evidence = [ev for ev in evidence if ev["case_id"] not in excluded]
     return {"dir": str(root), "manifest": manifest, "scores": scores, "evidence": evidence}
 
 
@@ -283,11 +451,26 @@ def compare_runs(
     require_compatible: bool = True,
     exposure_by_run: Mapping[str, Mapping[str, Any]] | None = None,
     require_matched_exposure: bool = False,
+    external_panel=None,
 ) -> ComparisonReport:
     """Compare two or more Gauntlet runs using paired McNemar, cluster bootstrap CI, exposure audit & Holm-Bonferroni."""
     if len(run_dirs) < 2:
         raise ValueError("compare_runs requires at least 2 run directories")
-    bundles = [_load_run_bundle(d) for d in run_dirs]
+    bundles, problems, _ = _comparison_inputs(
+        run_dirs, exposure_by_run, require_matched_exposure, external_panel
+    )
+    if problems:
+        return ComparisonReport(
+            "gauntlet-comparison-v1",
+            False,
+            tuple(problems),
+            "",
+            (),
+            {},
+            {},
+            [],
+            ("No inference on incompatible evidence.",),
+        )
     manifests = [b["manifest"] for b in bundles]
     compat, reasons, fp = check_run_comparability(manifests)
 
@@ -295,31 +478,11 @@ def compare_runs(
     base_id = str(base["manifest"]["run_id"])
     cand_ids = tuple(str(b["manifest"]["run_id"]) for b in bundles[1:])
 
-    # Also verify shared test denominators match across compared runs
-    base_tests = {r["test_id"]: r for r in base["scores"].get("results", ())}
     denom_reasons = list(reasons)
-    for b in bundles[1:]:
-        rid = str(b["manifest"]["run_id"])
-        cand_tests = {r["test_id"]: r for r in b["scores"].get("results", ())}
-        for tid, br in base_tests.items():
-            cr = cand_tests.get(tid)
-            if (
-                cr is not None
-                and br.get("panel_denominator") is not None
-                and cr.get("panel_denominator") is not None
-                and br.get("panel_denominator") != cr.get("panel_denominator")
-            ):
-                denom_reasons.append(
-                    f"{rid}: test {tid} denominator {cr.get('panel_denominator')} != {br.get('panel_denominator')}"
-                )
-    if exposure_by_run is not None:
-        exp_audit = _audit_exposure_rows(exposure_by_run)
-        if not exp_audit.get("passed", True) and require_matched_exposure:
-            for mm in exp_audit.get("mismatches", ()):
-                denom_reasons.append(f"EXPOSURE_MISMATCH:{mm}")
-    compat = len(denom_reasons) == 0
-
-    if require_compatible and not compat:
+    if len(set(cand_ids)) != len(cand_ids) or base_id in cand_ids:
+        denom_reasons.append("DUPLICATE_CANDIDATE_RUN_ID")
+    base_tests = {r["test_id"]: r for r in base["scores"]["results"]}
+    if denom_reasons:
         return ComparisonReport(
             schema="gauntlet-comparison-v1",
             compatible=False,
@@ -329,7 +492,9 @@ def compare_runs(
             protocol_fingerprint=fp,
             paired_tests={},
             per_test_deltas=[],
-            caveats=("Comparison blocked under require_compatible=True due to instrument/denominator mismatch.",),
+            caveats=(
+                "Comparison blocked by incompatible evidence or run identities.",
+            ),
         )
 
     # Build paired case-level comparison against baseline
@@ -342,7 +507,9 @@ def compare_runs(
         if shared_ids:
             b_vec = [bool(base_ev[k]["exact_correct"]) for k in shared_ids]
             c_vec = [bool(cand_ev[k]["exact_correct"]) for k in shared_ids]
-            mcnemar = exact_mcnemar_test(b_vec, c_vec)
+            base_parent, cand_parent = _parent_outcomes(base), _parent_outcomes(b)
+            keys = sorted(base_parent)
+            mcnemar = exact_mcnemar_test([base_parent[p] for p in keys], [cand_parent[p] for p in keys])
             # Parent-cluster paired deltas
             by_parent_b: dict[str, list[bool]] = defaultdict(list)
             by_parent_c: dict[str, list[bool]] = defaultdict(list)
@@ -364,6 +531,15 @@ def compare_runs(
                 "delta_rate": p1 - p0,
                 "cohens_h": cohens_h(p1, p0),
                 "mcnemar": mcnemar,
+                "inferential_unit": "all views correct per semantic parent",
+                "parents": len(keys),
+                "parents_gained": sum(cand_parent[p] and not base_parent[p] for p in keys),
+                "parents_lost": sum(base_parent[p] and not cand_parent[p] for p in keys),
+                "joint_delta_95ci": cluster_bootstrap_ci(
+                    [int(cand_parent[p]) - int(base_parent[p]) for p in keys],
+                    n_resamples=2000,
+                    seed=2026,
+                ),
                 "parent_cluster_delta_95ci": p_boot,
             }
         else:
@@ -396,7 +572,9 @@ def compare_runs(
         per_test_deltas.append(row)
 
     # Apply Holm-Bonferroni across paired candidate p-values
-    pvals = {rid: float(info["mcnemar"]["p_value"]) for rid, info in paired_tests.items() if "mcnemar" in info}
+    pvals = {
+        rid: float(info["mcnemar"]["p_value"]) for rid, info in paired_tests.items() if "mcnemar" in info
+    }
     if pvals:
         adj = holm_bonferroni_adjust(pvals)
         adj_p = adj.get("adjusted_p_values", {})
@@ -459,22 +637,53 @@ def compare_cohorts(
     exposure_by_run: Mapping[str, Mapping[str, Any]] | None = None,
     require_compatible: bool = True,
     require_matched_exposure: bool = True,
+    external_panel=None,
 ) -> dict[str, Any]:
-    """Compare seed-replicated control vs treatment cohorts with paired family bootstrap, Holm-Bonferroni & Pareto frontier."""
+    """Compare seed-aligned cohorts. Family and seed uncertainty are distinct."""
     if not control_run_dirs or not treatment_run_dirs:
         raise ValueError("compare_cohorts requires non-empty control_run_dirs and treatment_run_dirs")
-    ctrl_bundles = [_load_run_bundle(d) for d in control_run_dirs]
-    trt_bundles = [_load_run_bundle(d) for d in treatment_run_dirs]
-    all_manifests = [b["manifest"] for b in ctrl_bundles + trt_bundles]
-    compat, reasons, fp = check_run_comparability(all_manifests)
-    all_reasons = list(reasons)
-    exposure_audit = None
-    if exposure_by_run is not None:
-        exposure_audit = _audit_exposure_rows(exposure_by_run)
-        if require_matched_exposure and not exposure_audit.get("passed", True):
-            all_reasons.extend(f"EXPOSURE_MISMATCH:{m}" for m in exposure_audit.get("mismatches", ()))
-    compat = len(all_reasons) == 0
-    if require_compatible and not compat:
+    n = len(control_run_dirs)
+    combined, all_reasons, exposure_audit = _comparison_inputs(
+        [*control_run_dirs, *treatment_run_dirs],
+        exposure_by_run,
+        require_matched_exposure,
+        external_panel,
+    )
+    ctrl_bundles, trt_bundles = combined[:n], combined[n:]
+    if n != len(treatment_run_dirs):
+        all_reasons.append("UNEQUAL_COHORT_SIZES")
+    seed_ids = []
+    if not all_reasons:
+        _, reasons, fp = check_run_comparability([b["manifest"] for b in combined])
+        all_reasons.extend(reasons)
+
+        def keyed(group):
+            pairs = {}
+            for b in group:
+                m = b["manifest"]
+                seed = m["subject"]["metadata"].get("seed")
+                claimed = _exposure(m, exposure_by_run).get("seed")
+                if seed is not None and claimed is not None and seed != claimed:
+                    all_reasons.append("CONFLICTING_SEED")
+                if seed is None:
+                    seed = claimed
+                if seed is None and n == 1 and m["subject"]["is_fixture"]:
+                    seed = "fixture"
+                if (type(seed) is not int and not (seed == "fixture" and n == 1 and m["subject"]["is_fixture"])) or seed in pairs:
+                    all_reasons.append("MISSING_OR_DUPLICATE_SEED")
+                    continue
+                pairs[seed] = b
+            return pairs
+
+        left, right = keyed(ctrl_bundles), keyed(trt_bundles)
+        if left.keys() != right.keys():
+            all_reasons.append("UNMATCHED_SEEDS")
+        if not all_reasons:
+            seed_ids = sorted(left)
+            ctrl_bundles = [left[k] for k in seed_ids]
+            trt_bundles = [right[k] for k in seed_ids]
+    compat = not all_reasons
+    if not compat:
         return {
             "schema": "gauntlet-cohort-comparison-v2",
             "compatible": False,
@@ -491,10 +700,13 @@ def compare_cohorts(
     for b in trt_bundles:
         for fam, info in b["scores"].get("scorecard", {}).get("family_vector", {}).items():
             trt_fams[fam].append(float(info["exact_rate"]))
-    shared_fams = sorted(set(ctrl_fams) & set(trt_fams))
+    primary_families = {e["family"] for e in ctrl_bundles[0]["evidence"]}
+    shared_fams = sorted(set(ctrl_fams) & set(trt_fams) & primary_families)
     ctrl_means = [sum(ctrl_fams[f]) / len(ctrl_fams[f]) for f in shared_fams]
     trt_means = [sum(trt_fams[f]) / len(trt_fams[f]) for f in shared_fams]
-    fam_boot = bootstrap_paired_families(ctrl_means, trt_means, resamples=500, seed=2026) if shared_fams else {}
+    fam_boot = (
+        bootstrap_paired_families(ctrl_means, trt_means, resamples=500, seed=2026) if shared_fams else {}
+    )
 
     # ECE/Brier & Bellman regret summaries
     def _cohort_summary(bundles: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
@@ -506,7 +718,10 @@ def compare_cohorts(
                 confs.append(ev.get("confidence"))
                 outs.append(bool(ev.get("exact_correct")))
             for r in b["scores"].get("results", ()):
-                if r.get("test_id") == "C11" and r.get("submetrics", {}).get("mean_bellman_regret") is not None:
+                if (
+                    r.get("test_id") == "C11"
+                    and r.get("submetrics", {}).get("mean_bellman_regret") is not None
+                ):
                     regrets.append(float(r["submetrics"]["mean_bellman_regret"]))
         cal = compute_ece_and_brier(confs, outs)
         return {
@@ -515,15 +730,16 @@ def compare_cohorts(
             "mean_bellman_regret": (sum(regrets) / len(regrets)) if regrets else None,
         }
 
-    # Pairwise seed McNemar when equal count
+    # Per-seed, all-views comparisons. Never treat views as independent trials.
     pvals: dict[str, float] = {}
-    for idx, (cb, tb) in enumerate(zip(ctrl_bundles, trt_bundles)):
-        c_map = {r["case_id"]: bool(r["exact_correct"]) for r in cb["evidence"]}
-        t_map = {r["case_id"]: bool(r["exact_correct"]) for r in tb["evidence"]}
+    seed_deltas = []
+    for idx, (cb, tb) in enumerate(zip(ctrl_bundles, trt_bundles, strict=True)):
+        c_map, t_map = _parent_outcomes(cb), _parent_outcomes(tb)
         shared = sorted(set(c_map) & set(t_map))
         if shared:
             mc = exact_mcnemar_test([c_map[k] for k in shared], [t_map[k] for k in shared])
             pvals[f"seed_pair_{idx}"] = float(mc["p_value"])
+            seed_deltas.append(sum(int(t_map[k]) - int(c_map[k]) for k in shared) / len(shared))
     holm = holm_bonferroni_adjust(pvals) if pvals else {}
 
     return {
@@ -532,6 +748,12 @@ def compare_cohorts(
         "incompatibility_reasons": all_reasons,
         "protocol_fingerprint": fp,
         "exposure_audit": exposure_audit,
+        "matched_seeds": seed_ids,
+        "joint_deltas_by_seed": dict(zip(map(str, seed_ids), seed_deltas, strict=True)),
+        "seed_bootstrap_95ci": cluster_bootstrap_ci(seed_deltas, n_resamples=2000)
+        if len(seed_deltas) >= 3
+        else None,
+        "seed_pair_unit": "all views correct per semantic parent",
         "shared_families": shared_fams,
         "family_bootstrap": fam_boot,
         "holm_bonferroni": holm,

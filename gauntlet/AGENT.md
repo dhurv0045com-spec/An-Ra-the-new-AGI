@@ -1,5 +1,23 @@
 # GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`)
 
+## Start here for scorer 2.1
+
+From the repository root, run `python -m gauntlet selfcheck`. This takes no model, uses only public fixtures, and returns nonzero on a failed control. See the [measured controls](../Experiment%20Result/Gauntlet/V2_1_PUBLIC/REPORT.md).
+
+For a transparent dry run, substitute a new output directory outside Git.
+
+```bash
+python -m gauntlet plan --subject model --policy oracle --panel transfer_v1 --tests I01,I02,I03,I04,I05,C12
+python -m gauntlet run --subject model --policy oracle --panel transfer_v1 --tests I01,I02,I03,I04,I05,C12 --strict --out ../gauntlet-example
+python -m gauntlet verify --run ../gauntlet-example --strict
+```
+
+1. Replace `--policy oracle` with the candidate's `--checkpoint` or `--manifest`. Check the adapter, declared exposure and weight digest. A fixture can solve the entire public panel and supplies no learned evidence.
+2. Save the printed `bundle_sha256` separately with your job receipt. Supply it to `verify --digest HEX` after transport. A hash stored only beside the files cannot authenticate their origin.
+3. Read `REVIEW.json` first. Check coverage and warnings, then inspect `family.*.changes`. Read `REPORT.md` for tests and `DIAGNOSTICS.json` for competing explanations. A zero denominator is unknown.
+4. CLI test selection includes prerequisites. Python callers can pass `include_dependencies=True` to the planner or runner. Exact subsets remain available for registered Palantiri jobs. `QUALIFIED` covers the selected, eligible tests only. Use `run --strict` to fail if explicit requests went unmeasured. A successful verification can describe an incomplete run.
+5. Run the historical anchor separately. Keep exposure, test selection, budgets and task digests matched. For paired training comparisons call `compare_cohorts` with one row per run ID containing integer `seed`, `attempted_updates`, `successful_updates` and `effective_batch_size`. Treat unverified training provenance as unresolved. For custom cases retain the source panel and pass `external_panel=panel` when verifying or comparing.
+
 > Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET (`67` testers, `9` rating profiles, `smoke`/`canary` CI profile, `QualificationVerdict` gate).
 > Companion constitution: [`GAUNTLET.md`](GAUNTLET.md). Platform manual: [`../agent.md`](../agent.md). Palantiri L8 notes: [`docs/PALANTIRI_FEEDBACK.md`](docs/PALANTIRI_FEEDBACK.md).
 
