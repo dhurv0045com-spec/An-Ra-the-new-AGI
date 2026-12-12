@@ -1,4 +1,25 @@
-# ELENDRIL V9 | Four-session Kaggle release
+# ELENDRIL V9 | One notebook for all 110 fits
+
+[Open the combined Kaggle notebook](../../notebooks/ELENDRIL_V9_ALL_KAGGLE_T4X2.ipynb) • [Research design](PROGRAM.md)
+
+Use this release for a new campaign. The four original notebooks below remain available for reproducing the earlier release. Their FULL archives use a different source pin and checkpoint format.
+
+1. Import **ELENDRIL_V9_ALL_KAGGLE_T4X2.ipynb** into Kaggle. Turn Internet on. Start without inputs. The default `OWNER_AUTHORIZED = False` runs the pinned checkout, Palantiri doctor and public checks only.
+2. Select **T4 ×2**, change `OWNER_AUTHORIZED = True`, then Save Version with Run All. Each stage checks both GPUs, reloads canary checkpoints, and admits work against the same 660-minute clock. The scheduler reserves the last 35 minutes for exports. A1 → A2 → B1 → B2 advances automatically after verification. The 11 hours are a planning budget. Actual throughput, disk availability and export duration can require another session.
+3. Under Output → **V9**, check `FINAL_STATUS.json`. Require `delivery_verified`, `status = COMPLETE`, 110 completed IDs, zero pending confirmations and `study_complete = true`. A successful notebook exit can also indicate a valid PARTIAL delivery. In that case attach the previous saved output containing **ELENDRIL_V9_FULL.zip** to the same notebook in a fresh session. Set `RESUME_INPUT` to its exact path only if multiple archives match. No other input is required.
+4. Keep the FULL and its checksum. Return **ELENDRIL_V9_ANALYSIS.zip** and **FINAL_STATUS.json** for review. Each stage replaces the prior verified pair of archives. The FULL carries final model weights and receipts for all completed fits, plus the latest exact training checkpoint for every interrupted fit. Completed optimizer states are retired after verification. The `progress/` directory holds individual new receipts. Receipts alone cannot restore training. Abrupt VM loss can lose work since the last saved FULL.
+5. Source `66c9cfbea832cd97a3a7b433afb86075e39cbb10`. Notebook SHA-256 `2b0f96db673ff38a67927fd1097cdc58e68d925b09108cea21dea1f31d73e31c`. Rebuild and rescore from the source commit with
+
+```bash
+python -B -m experiments.v9.notebook 66c9cfbea832cd97a3a7b433afb86075e39cbb10 --combined
+python -B -m experiments.v9.rescore ELENDRIL_V9_ANALYSIS.zip 66c9cfbea832cd97a3a7b433afb86075e39cbb10
+```
+
+The scientific registry, thresholds and five seeds are unchanged. Fifty CPU tests passed, including identical final weights after an interrupted tiny-model update and a simulated 110-fit campaign resumed twice. The exact combined notebook passed a fresh GitHub checkout and disabled-mode run. GPU qualification and research execution are pending.
+
+---
+
+# Earlier release | Four separate notebooks
 
 **Owner decision, 12 December 2026** — Proceed to two-T4 qualification. All four notebooks default to public checks only. No GPU measurement or capability finding yet. The first authorized launch profiles the pending configurations, reloads a checkpoint on each lane and proceeds into training if admission succeeds.
 
