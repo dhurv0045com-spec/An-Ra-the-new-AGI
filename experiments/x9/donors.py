@@ -70,6 +70,14 @@ def _fp32_dev(t: torch.Tensor) -> str:
 # =============================================================================
 
 
+def _class_ce(logits, labels, reduction="mean"):
+    """Unweighted class CE without CUDA NLL reduction under strict determinism."""
+    if logits.is_cuda and torch.are_deterministic_algorithms_enabled():
+        losses = -logits.float().log_softmax(-1).gather(1, labels[:, None]).flatten()
+        return losses if reduction == "none" else losses.mean()
+    return F.cross_entropy(logits, labels, reduction=reduction)
+
+
 class ResidualCompetenceRouter(nn.Module):
     """Gen C-V5 N07-v5 Residual-Delta Competence-Calibrated Router (cures X8 alpha->0.005 & DEF-16)."""
 
@@ -168,7 +176,7 @@ class ResidualCompetenceRouter(nn.Module):
 
             # 1. Router gate trains solely on detached calibrated streams (no state starvation)
             z_router = z_l.detach() + flat_a * d_s.detach()
-            router_ce = F.cross_entropy(z_router, flat_t)
+            router_ce = _class_ce(z_router, flat_t)
 
             # 2. State residual stream learns directly where language stream errs (weighted + floor)
             with torch.no_grad():
@@ -178,7 +186,7 @@ class ResidualCompetenceRouter(nn.Module):
                 err_weight = self.state_error_floor + (1.0 - self.state_error_floor) * (1.0 - p_lang_y)
 
             z_state_aug = z_l.detach() + d_s
-            ce_state_vec = F.cross_entropy(z_state_aug, flat_t, reduction="none")
+            ce_state_vec = _class_ce(z_state_aug, flat_t, reduction="none")
             state_res_ce = (err_weight * ce_state_vec).mean()
 
             # 3. Gentle syntax-token quiescence only when language stream is already confident & right
@@ -188,12 +196,12 @@ class ResidualCompetenceRouter(nn.Module):
 
             # 4. Cooperative combined mixture loss (detached alpha)
             z_coop = z_l + flat_a.detach() * d_s
-            coop_ce = F.cross_entropy(z_coop, flat_t)
+            coop_ce = _class_ce(z_coop, flat_t)
 
             if update_stats and self.training:
                 with torch.no_grad():
                     self.ema_alpha_mean.mul_(0.9).add_(flat_a.mean(), alpha=0.1)
-                    gain = F.cross_entropy(z_l, flat_t) - F.cross_entropy(z_state_aug, flat_t)
+                    gain = _class_ce(z_l, flat_t) - _class_ce(z_state_aug, flat_t)
                     self.ema_state_gain.mul_(0.9).add_(gain, alpha=0.1)
 
             total = 0.4 * coop_ce + 0.35 * router_ce + 0.25 * state_res_ce + quiescence

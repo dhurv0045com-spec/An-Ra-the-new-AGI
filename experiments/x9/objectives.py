@@ -43,6 +43,7 @@ def compute_x9_loss(
     *,
     objective: str = "pure-ce",
     max_length: int | None = None,
+    stop_gradient: bool = False,
 ) -> tuple[torch.Tensor, dict[str, Any]]:
     """Compute X9 objective loss cleanly without algebraic scalar cancellation."""
     if objective not in X9_OBJECTIVES:
@@ -137,6 +138,8 @@ def compute_x9_loss(
     if objective == "metacog-executed-rl-ce" and hasattr(model, "metacog"):
         # Calibrate stopping controller against observed prompt-end token probability & valid format signal
         end_p = out["p_unified"][torch.arange(ids.shape[0], device=ids.device), ends]
+        if stop_gradient:
+            end_p = end_p.detach()
         top2 = torch.topk(end_p, k=2, dim=-1).values
         res_vec = torch.tensor(
             [compute_public_structural_residual(str(c.get("target", ""))) for c in cases],
@@ -146,6 +149,7 @@ def compute_x9_loss(
         ent = -(end_p * end_p.clamp_min(1e-12).log()).sum(dim=-1) / 5.545
         halt_logits = model.metacog.stopping(res_vec, top2[:, 0], top2[:, 0] - top2[:, 1], ent)
         halt_targets = (res_vec < 0.5).float()
+        metrics["halt_targets"] = int(halt_targets.sum().item())
         stop_loss = F.binary_cross_entropy_with_logits(halt_logits, halt_targets)
         metrics["stopping_bce"] = float(stop_loss.detach().item())
         total = total + 0.15 * stop_loss

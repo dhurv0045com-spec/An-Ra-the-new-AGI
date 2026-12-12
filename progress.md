@@ -680,3 +680,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-12 | Codex | V9 frozen cost interventions
 - Audited X9A halt targets and Muon lineage. Both A13 seeds missed every 0.04/1.04 follow-up pair. Price capping failed to generalize.
 - Added factorized neural readouts, active rule identification, replay tools, GAUNTLET checks and V9 program. 16 targeted CPU tests passed. GPU work pending.
+
+### 2026-12-12 | Codex | V9 campaign implementation and recovery
+- Added 110 registered fits across four shards, independent Bellman replay, 37 matched comparisons, locked confirmation and Palantiri admission, checkpoint and delivery checks.
+- 45 targeted tests and 2 X9 regressions passed. Checked full-size S9/S20 inference and synthetic four-shard recovery on CPU. Owner GPU research remains pending.

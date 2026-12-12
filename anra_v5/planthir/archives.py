@@ -119,6 +119,7 @@ def export_session_archives(
     required_binary_members: Sequence[str] | Mapping[str, str] = (),
     min_full_binary_members: int = 0,
     write_binary_audit_json: bool = False,
+    stored_binaries: bool = False,
 ) -> dict[str, Any]:
     """Export streaming SHA-256 session bundles (writing FULL/EVIDENCE/ANALYSIS before capped SUMMARY)."""
 
@@ -168,7 +169,8 @@ def export_session_archives(
                         lp = win_long_path(src_path)
                         f_size = int(os.path.getsize(lp))
                         f_sha = _stream_file_sha256(lp)
-                        zf.write(lp, arcname=norm_arc)
+                        compression = zipfile.ZIP_STORED if stored_binaries and _is_binary_checkpoint_member(norm_arc) else None
+                        zf.write(lp, arcname=norm_arc, compress_type=compression)
                         file_records.append({"name": norm_arc, "byte_size": f_size, "sha256": f_sha})
                     readme_bytes = (
                         f"# Elendril / Planthir Results ({prefix})\n\n"

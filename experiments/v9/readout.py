@@ -7,17 +7,19 @@ from torch.nn import functional as F
 
 from anra_v5.elendril.representation import SpecialToken, UTF8
 from v5_model.core import packed_layout
+from experiments.x9.donors import _class_ce
 
 ACTIONS = ("QUERY", "ABSTAIN", "ANSWER:A", "ANSWER:B")
-PRICE = re.compile(r"(?<=Perfect observation costs )([0-9]{1,3})\.([0-9]{2})(?=\. Decide\.\Z)")
+PRICE = re.compile(r"(?<=Perfect observation costs )(?:([0-9]{1,3})\.([0-9]{2})|([0-9]{1,5}) cents)(?=\. Decide\.\Z)")
 
 
 def factor(prompt):
     match = PRICE.search(prompt)
     if not match or prompt.count("Perfect observation costs ") != 1:
         raise ValueError("Expected one X9 perfect-observation price")
-    whole, cents = map(int, match.groups())
-    return PRICE.sub("<PRICE>", prompt), 100*whole+cents
+    whole, cents, explicit = match.groups()
+    amount = int(explicit) if explicit is not None else 100*int(whole)+int(cents)
+    return PRICE.sub("<PRICE>", prompt), amount
 
 
 class PriceReadout(nn.Module):
@@ -77,4 +79,4 @@ def paired_loss(logits, targets, margin=0.25):
         raise ValueError("Each pair must cross the decision boundary")
     other = targets.view(-1, 2).flip(1).flatten()
     diff = logits.gather(1, targets[:, None]) - logits.gather(1, other[:, None])
-    return F.cross_entropy(logits, targets) + F.relu(margin - diff).mean()
+    return _class_ce(logits, targets) + F.relu(margin - diff).mean()
