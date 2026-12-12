@@ -1,0 +1,119 @@
+{
+  "experiment": "exp_v8_3_variable_stake_unit_transfer_and_controls",
+  "seeds": [
+    41,
+    73,
+    109,
+    151,
+    197
+  ],
+  "offer_counts": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "identifiability_curves": {
+    "fixed_prize_active": {
+      "offers_0": {
+        "unique_rules": 0,
+        "unit_mae_cents": 50.25
+      },
+      "offers_1": {
+        "unique_rules": 0,
+        "unit_mae_cents": 32.79
+      },
+      "offers_2": {
+        "unique_rules": 0,
+        "unit_mae_cents": 24.19
+      },
+      "offers_4": {
+        "unique_rules": 0,
+        "unit_mae_cents": 17.61
+      },
+      "offers_8": {
+        "unique_rules": 89,
+        "unit_mae_cents": 15.6
+      }
+    },
+    "variable_stake_random": {
+      "offers_0": {
+        "unique_rules": 0,
+        "unit_mae_cents": 50.25
+      },
+      "offers_1": {
+        "unique_rules": 0,
+        "unit_mae_cents": 36.84
+      },
+      "offers_2": {
+        "unique_rules": 0,
+        "unit_mae_cents": 27.02
+      },
+      "offers_4": {
+        "unique_rules": 0.2,
+        "unit_mae_cents": 15.33
+      },
+      "offers_8": {
+        "unique_rules": 0,
+        "unit_mae_cents": 11.23
+      }
+    },
+    "variable_stake_active_bisection": {
+      "offers_0": {
+        "unique_rules": 0,
+        "unit_mae_cents": 50.25
+      },
+      "offers_1": {
+        "unique_rules": 0,
+        "unit_mae_cents": 25.12
+      },
+      "offers_2": {
+        "unique_rules": 0,
+        "unit_mae_cents": 12.56
+      },
+      "offers_4": {
+        "unique_rules": 0,
+        "unit_mae_cents": 3.13
+      },
+      "offers_8": {
+        "unique_rules": 201,
+        "unit_mae_cents": 0
+      }
+    }
+  },
+  "neural_transfer_bridge": {
+    "no_context_control": {
+      "unseen_transfer_acc": 0.5432,
+      "inferred_unit_mae_cents": 55.24
+    },
+    "shuffled_outcome_control": {
+      "unseen_transfer_acc": 0.6752,
+      "inferred_unit_mae_cents": 34.49
+    },
+    "fixed_prize_transfer": {
+      "unseen_transfer_acc": 0.7328,
+      "inferred_unit_mae_cents": 17.24
+    },
+    "neural_unreg_distractor_shift": {
+      "unseen_transfer_acc": 0.736,
+      "inferred_unit_mae_cents": 12.21
+    },
+    "neural_invariant_variable_stake": {
+      "unseen_transfer_acc": 0.9472,
+      "inferred_unit_mae_cents": 2.68
+    },
+    "neural_invariant_distractor_shift": {
+      "unseen_transfer_acc": 0.9232,
+      "inferred_unit_mae_cents": 2.8
+    },
+    "neural_invariant_conv_reversal": {
+      "unseen_transfer_acc": 0.944,
+      "inferred_unit_mae_cents": 2.78
+    },
+    "exact_bisection_ceiling": {
+      "unseen_transfer_acc": 1,
+      "inferred_unit_mae_cents": 0
+    }
+  }
+}

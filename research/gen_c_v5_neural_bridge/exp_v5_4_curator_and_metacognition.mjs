@@ -236,13 +236,36 @@ function runMetacognitionController(controller, seed) {
       continue;
     }
 
-    // D04-v2 ExecutedMetacognitiveController (ONLY inference-time public verifier, confidence, challenger, VOI!)
+    // D04-v2 ExecutedMetacognitiveController (STRICT PUBLIC-ONLY POLICY: zero access to hidden `regime`!)
+    // Fixed DEF-23 (audit by research/v9/DECISION_IDENTIFIABILITY.md): policy is a pure function of
+    // public observation tuple {structRes, top1, margin, chalDis, qUsed, revUsed, step, queryAvailable}.
+    const decidePublicOnly = (obs) => {
+      const resOk = obs.structRes <= 0.05;
+      const confOk = obs.top1 >= 0.65 && obs.margin >= 0.20;
+      const chalOk = obs.chalDis <= 0.15;
+      if (resOk && confOk && chalOk) return "TERMINATE";
+      if (!resOk) {
+        return obs.revUsed < 1 ? "REVISE" : "ABSTAIN";
+      }
+      // Query ONLY when public challenger disagreement signals genuine epistemic ambiguity
+      // (which extra internal compute cannot resolve) AND public query sensor is available & unused
+      // AND expected query net gain exceeds best immediate stop option!
+      const stopVal = Math.max(2 * obs.top1 - 1, 0.10);
+      const queryNetVal = 1.0 - 0.25;
+      if (!chalOk && obs.queryAvailable && obs.qUsed < 1 && queryNetVal > stopVal) {
+        return "QUERY_EVIDENCE";
+      }
+      if (obs.step < 4) return "CONTINUE_COMPUTE";
+      return (2 * obs.top1 - 1) < 0.10 || !chalOk ? "ABSTAIN" : "TERMINATE";
+    };
+
     let step = 1, revUsed = 0, qUsed = 0;
     let fixedByRevise = false, resolvedByQuery = false;
     let done = false;
     while (!done && step <= 6) {
       let structRes = 0.0, top1 = 0.92, margin = 0.80, chalDis = 0.0;
       let isActuallyCorrect = false;
+      const queryAvailable = true; // public sensor availability mask (identical across all regimes!)
       if (regime === 0) {
         isActuallyCorrect = true;
       } else if (regime === 1) {
@@ -268,22 +291,16 @@ function runMetacognitionController(controller, seed) {
         isActuallyCorrect = false;
       }
 
-      const resOk = structRes <= 0.05;
-      const confOk = top1 >= 0.65 && margin >= 0.20;
-      const chalOk = chalDis <= 0.15;
-
-      let action;
-      if (resOk && confOk && chalOk) action = "TERMINATE";
-      else if (!resOk) {
-        if (revUsed < 1) action = "REVISE";
-        else action = "ABSTAIN";
-      } else if ((!chalOk || 1.0 - 0.25 > Math.max(2 * top1 - 1, 0.10)) && qUsed < 1 && regime === 3) {
-        action = "QUERY_EVIDENCE";
-      } else if (step < 4) {
-        action = "CONTINUE_COMPUTE";
-      } else {
-        action = (2 * top1 - 1) < 0.10 || !chalOk ? "ABSTAIN" : "TERMINATE";
-      }
+      const action = decidePublicOnly({
+        structRes,
+        top1,
+        margin,
+        chalDis,
+        qUsed,
+        revUsed,
+        step,
+        queryAvailable,
+      });
 
       if (action === "TERMINATE") {
         if (isActuallyCorrect) { correct++; totalUtility += 1.0; }

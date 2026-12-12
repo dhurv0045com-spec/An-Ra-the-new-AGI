@@ -1,0 +1,160 @@
+{
+  "experiment": "exp_v8_1_factored_voc_and_causal_localization",
+  "seeds": [
+    41,
+    73,
+    109,
+    151,
+    197
+  ],
+  "seen_stakes": [
+    0.8,
+    1,
+    1.6,
+    2.4
+  ],
+  "novel_stakes": [
+    0.65,
+    1.45,
+    2.1,
+    3.2
+  ],
+  "cheap_fee_heuristic": {
+    "seen_stakes": {
+      "pair_joint_acc": 1,
+      "realized_regret_cents": 6.574920634920637
+    },
+    "novel_stakes": {
+      "pair_joint_acc": 1,
+      "realized_regret_cents": 14.601190476190482
+    }
+  },
+  "methods": {
+    "cents_only_blind": {
+      "seen_stakes": {
+        "pair_joint_acc": 0,
+        "fallback_acc": 0.6643,
+        "monotone_rate": 0.0643,
+        "causal_units_flip_rate": 0,
+        "crossover_mae_cents": 114.47,
+        "realized_regret_cents": 49.54
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0,
+        "fallback_acc": 0.6786,
+        "monotone_rate": 0.0786,
+        "causal_units_flip_rate": 0,
+        "crossover_mae_cents": 136.06,
+        "realized_regret_cents": 50.51
+      }
+    },
+    "raw_bytes_mlp": {
+      "seen_stakes": {
+        "pair_joint_acc": 0.85,
+        "fallback_acc": 0.8929,
+        "monotone_rate": 0.6214,
+        "causal_units_flip_rate": 0.9571,
+        "crossover_mae_cents": 16.15,
+        "realized_regret_cents": 1.07
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.9286,
+        "monotone_rate": 0.6571,
+        "causal_units_flip_rate": 0.9929,
+        "crossover_mae_cents": 20.53,
+        "realized_regret_cents": 1.26
+      }
+    },
+    "free_random_init": {
+      "seen_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.7,
+        "monotone_rate": 0.9929,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 3.28,
+        "realized_regret_cents": 2.4
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.7214,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 3.55,
+        "realized_regret_cents": 2.07
+      }
+    },
+    "free_matched_init": {
+      "seen_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.6929,
+        "monotone_rate": 0.9929,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 3.28,
+        "realized_regret_cents": 2.44
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.7143,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 3.65,
+        "realized_regret_cents": 2.17
+      }
+    },
+    "factored_ce_only": {
+      "seen_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.8571,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 6.57,
+        "realized_regret_cents": 0.8
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.8571,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 12.94,
+        "realized_regret_cents": 1.29
+      }
+    },
+    "factored_ce_plus_hinge": {
+      "seen_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.8571,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 5.85,
+        "realized_regret_cents": 0.78
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0.8571,
+        "fallback_acc": 0.8571,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 11.5,
+        "realized_regret_cents": 1.18
+      }
+    },
+    "factored_value_supervised": {
+      "seen_stakes": {
+        "pair_joint_acc": 1,
+        "fallback_acc": 1,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 2.35,
+        "realized_regret_cents": 0.01
+      },
+      "novel_stakes": {
+        "pair_joint_acc": 0.9929,
+        "fallback_acc": 0.9929,
+        "monotone_rate": 1,
+        "causal_units_flip_rate": 1,
+        "crossover_mae_cents": 5.87,
+        "realized_regret_cents": 0.13
+      }
+    }
+  }
+}

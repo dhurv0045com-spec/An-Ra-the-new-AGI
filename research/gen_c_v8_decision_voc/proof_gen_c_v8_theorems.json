@@ -1,0 +1,52 @@
+{
+  "suite": "HEXCORE Gen C-V8 Exact Proofs (Theorems 51\u201354, CE-54..CE-57)",
+  "all_verified": true,
+  "count": 4,
+  "results": [
+    {
+      "theorem": "Theorem 51 (Strict Policy Observability & Minimax Identical-z Regret Floor) & CE-54",
+      "verified": true,
+      "ev_best_no_query": "1/5",
+      "ev_query_cheap": "24/25",
+      "ev_query_exp": "-1/25",
+      "gap_a_cheap": "19/25",
+      "gap_b_exp": "6/25",
+      "minimax_regret_floor": "3/25",
+      "minimax_regret_float": 0.12
+    },
+    {
+      "theorem": "Theorem 52 (Double-Bank CRN Unbiasedness & DEF-24/CE-55 Optimism Proof)",
+      "verified": true,
+      "crn_var": "0",
+      "indep_var": "2",
+      "ce55_single_bank_max_optimism_bias": "1/4",
+      "double_bank_crossfit_bias": "0"
+    },
+    {
+      "theorem": "Theorem 53 (Factored Single-Crossing VoC & CE-56 Multi-Sensor Bellman Concavity)",
+      "verified": true,
+      "budget_B": "37/100",
+      "v_stop": "1/5",
+      "v_s1_only": "14/25",
+      "v_s2_only": "57/100",
+      "myopic_oneshot_winner": "S2",
+      "bellman_first_action": "S1",
+      "v_both_unconditional": "53/100",
+      "v_bellman_conditional_s1_then_s2": "1527/2500",
+      "bellman_gain_over_best_oneshot": "51/1250",
+      "optimal_branch_choices": [
+        "STOP",
+        "BUY_S2"
+      ]
+    },
+    {
+      "theorem": "Theorem 54 (Variable-Stake Binary-Search Identifiability & CE-57 Fixed-Prize Ceiling)",
+      "verified": true,
+      "total_rules": 201,
+      "ce57_fixed_prize_unique_rules": 90,
+      "ce57_fixed_prize_indistinguishable_tail": 111,
+      "variable_stake_unique_rules": 201,
+      "variable_stake_max_offers": 8
+    }
+  ]
+}

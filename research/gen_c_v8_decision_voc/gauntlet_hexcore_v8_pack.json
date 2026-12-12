@@ -1,0 +1,56 @@
+{
+  "suite": "GAUNTLET HEXCORE V8 Pack (HX14\u2013HX16)",
+  "passed_count": 3,
+  "total_count": 3,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "HX14",
+      "tier": "T1",
+      "name": "Policy Observability Falsifier (DEF-23)",
+      "falsifier_caught": true,
+      "verifier_passed": true,
+      "passed": true,
+      "metrics": {
+        "leaky_tv": 1.0,
+        "clean_tv": 0.0,
+        "clean_action_query_available": "QUERY_EVIDENCE",
+        "clean_action_query_unavailable": "CONTINUE_COMPUTE"
+      }
+    },
+    {
+      "id": "HX15",
+      "tier": "T1",
+      "name": "Single-Class BCE (DEF-24) & Double-Bank CRN Optimism (CE-55)",
+      "falsifier_caught": true,
+      "verifier_passed": true,
+      "passed": true,
+      "metrics": {
+        "def24_single_class_rejected": true,
+        "ce55_single_bank_null_bias": 0.25,
+        "d21_double_bank_null_bias": 0.0,
+        "balanced_batch_passed": true
+      }
+    },
+    {
+      "id": "HX16",
+      "tier": "T2",
+      "name": "Factored VoC Calibration, Causal Swap & Multi-Sensor Bellman (CE-54/CE-56)",
+      "falsifier_caught": true,
+      "verifier_passed": true,
+      "passed": true,
+      "metrics": {
+        "ce54_blind_minimax_regret": 0.12,
+        "ce56_myopic_first_action": "QUERY_S2",
+        "ce56_myopic_val": 0.57,
+        "d21_bellman_first_action": "QUERY_S1",
+        "d21_bellman_val": 0.6108,
+        "d20_novel_monotone_rate": 1.0,
+        "d20_novel_fallback_acc": 1.0,
+        "d20_novel_crossover_mae": 5.3e-05,
+        "d20_novel_mean_regret": 0.0,
+        "d20_causal_units_flip": true
+      }
+    }
+  ]
+}

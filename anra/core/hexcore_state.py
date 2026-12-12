@@ -3084,3 +3084,108 @@ class ExecutedMetacognitiveController:
             "trace": trace,
         }
 
+
+class FactoredVoCActionHead(nn.Module):
+    """Gen C-V8 Donor D20 — Single-Crossing Factored Value-of-Computation Action Head.
+
+    Addresses V9/V9.1 decision-identifiability findings (Theorems 51 & 53, CE-54):
+      - Enforces exact single-crossing monotonicity in query fee `c`:
+            s_QUERY(h, c)    = b_QUERY(h) - softplus(fee_slope_raw) * c
+            s_a(h, c)        = b_a(h)   for a in {ABSTAIN, ANSWER_A, ANSWER_B}
+      - Supports direct pre-fee expected-value supervision (`[R, R_abs, (2p-1)R, -(2p-1)R]`),
+        strict opposite-label matched-crossing hinge (rejecting same-label broken pairs),
+        exact closed-form crossover fee `c*(h)`, and causal units-swap evaluation.
+    Opt-in module; preserves `use_hexcore=False` default in `anra_brain.py`.
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        *,
+        num_fallbacks: int = 3,
+        init_fee_slope: float = 1.0,
+    ) -> None:
+        super().__init__()
+        self.d_model = int(d_model)
+        self.num_fallbacks = max(1, int(num_fallbacks))
+        self.base_head = nn.Linear(self.d_model, 1 + self.num_fallbacks)
+        nn.init.normal_(self.base_head.weight, mean=0.0, std=0.02)
+        nn.init.zeros_(self.base_head.bias)
+        # Inverse softplus so softplus(fee_slope_raw) == init_fee_slope at initialization
+        slope = max(1e-4, float(init_fee_slope))
+        raw_val = math.log(math.expm1(slope)) if slope < 20.0 else slope
+        self.fee_slope_raw = nn.Parameter(torch.tensor(raw_val, dtype=torch.float32))
+
+    @property
+    def fee_slope(self) -> torch.Tensor:
+        return F.softplus(self.fee_slope_raw)
+
+    def pre_fee_scores(self, h: torch.Tensor) -> torch.Tensor:
+        """Return pre-fee action scores [..., 1 + num_fallbacks] (index 0 is QUERY)."""
+        return self.base_head(h)
+
+    def forward(self, h: torch.Tensor, fee: torch.Tensor) -> torch.Tensor:
+        """Compute factored single-crossing action logits [..., 1 + num_fallbacks]."""
+        base = self.pre_fee_scores(h)
+        fee_t = fee.to(device=base.device, dtype=base.dtype)
+        while fee_t.ndim < base.ndim - 1:
+            fee_t = fee_t.unsqueeze(-1)
+        alpha = self.fee_slope.to(device=base.device, dtype=base.dtype)
+        q_logit = base[..., :1] - alpha * fee_t.unsqueeze(-1)
+        return torch.cat([q_logit, base[..., 1:]], dim=-1)
+
+    def crossover_fee(self, h: torch.Tensor) -> torch.Tensor:
+        """Closed-form single-crossing breakeven fee c*(h) = (b_Q - max_{a!=Q} b_a) / alpha."""
+        base = self.pre_fee_scores(h)
+        best_fallback = base[..., 1:].max(dim=-1).values
+        alpha = self.fee_slope.to(device=base.device, dtype=base.dtype).clamp_min(1e-6)
+        return (base[..., 0] - best_fallback) / alpha
+
+    def value_calibrated_loss(
+        self,
+        h: torch.Tensor,
+        fee: torch.Tensor,
+        target_pre_fee_values: torch.Tensor,
+        *,
+        action_targets: torch.Tensor | None = None,
+        ce_weight: float = 0.25,
+        slope_anchor_weight: float = 0.25,
+    ) -> torch.Tensor:
+        """Pre-fee expected-value MSE + unit-slope calibration + optional CE loss."""
+        base = self.pre_fee_scores(h)
+        loss = F.mse_loss(base, target_pre_fee_values.to(device=base.device, dtype=base.dtype))
+        if slope_anchor_weight > 0.0:
+            loss = loss + float(slope_anchor_weight) * (self.fee_slope - 1.0).pow(2)
+        if action_targets is not None and ce_weight > 0.0:
+            logits = self.forward(h, fee)
+            loss = loss + float(ce_weight) * F.cross_entropy(
+                logits.reshape(-1, logits.size(-1)),
+                action_targets.reshape(-1).long(),
+            )
+        return loss
+
+    def matched_crossing_hinge_loss(
+        self,
+        h: torch.Tensor,
+        fee_a: torch.Tensor,
+        want_query_a: torch.Tensor,
+        fee_b: torch.Tensor,
+        want_query_b: torch.Tensor,
+        *,
+        margin: float = 0.1,
+    ) -> torch.Tensor:
+        """Apply paired crossing hinge STRICTLY on opposite-label pairs (fixes V9 broken-pair bug)."""
+        valid_mask = (want_query_a.bool() != want_query_b.bool()).to(dtype=h.dtype)
+        if float(valid_mask.sum().item()) <= 0.0:
+            return h.new_tensor(0.0)
+        base = self.pre_fee_scores(h)
+        best_fall = base[..., 1:].max(dim=-1).values
+        alpha = self.fee_slope.to(device=base.device, dtype=base.dtype)
+        sign_a = torch.where(want_query_a.bool(), 1.0, -1.0).to(dtype=base.dtype)
+        sign_b = torch.where(want_query_b.bool(), 1.0, -1.0).to(dtype=base.dtype)
+        m_a = (base[..., 0] - alpha * fee_a.to(dtype=base.dtype)) - best_fall
+        m_b = (base[..., 0] - alpha * fee_b.to(dtype=base.dtype)) - best_fall
+        loss_pair = F.relu(float(margin) - sign_a * m_a) + F.relu(float(margin) - sign_b * m_b)
+        return (loss_pair * valid_mask).sum() / valid_mask.sum().clamp_min(1.0)
+
+
