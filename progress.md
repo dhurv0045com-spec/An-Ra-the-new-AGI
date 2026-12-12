@@ -552,3 +552,6 @@ Owner-side dual-T4 qualification is still required.
 Verified both extracted source subsets from owner files and the 465-job dependency closure without Y4 or an extra pack.
 Added a separately identified 393-job procedural mode with same-seed ladder parents and new retrieval training. 29 targeted CPU tests passed, two unrelated tests deselected.
 Real dual-T4 execution remains pending.
+
+### 2026-12-12 | Codex | Publish dual-mode notebook
+Pinned the original Y8B notebook path to the independent-mode source. Verified generated cells and local notebook equality.
