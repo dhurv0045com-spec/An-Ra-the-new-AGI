@@ -19,7 +19,23 @@ from .plan import BY_ID
 from .train import create, fit, identity, load, verified_slot
 
 
-def record(job, root, source, device, *, tiny=False, deadline=float("inf"), profile=False):
+def weight_path(root, job):
+    return root/("nominees" if job.nominee else "weights")/f"{job.id}.pt"
+
+
+def compact(root, job, receipt, source, tiny=False):
+    """Retire optimizer slots only after a durable, replayable result and final model."""
+    check_record(job, receipt, source, tiny)
+    if (_stream_file_sha256(weight_path(root, job)) != receipt["weights"]
+            or (job.nominee and receipt["weights"] != receipt["nominee"])):
+        raise ValueError(f"Final weights mismatch for {job.id}")
+    folder = root/"jobs"/job.id
+    for slot in ("slot0", "slot1"):
+        for name in ("CHECKPOINT_TYPE_MANIFEST.json", "state.pt"):
+            (folder/slot/name).unlink(missing_ok=True)
+
+
+def record(job, root, source, device, *, tiny=False, deadline=float("inf"), profile=False, combined=False):
     start = time.time()
     folder = root/"jobs"/job.id
     if device.type == "cuda":
@@ -52,11 +68,19 @@ def record(job, root, source, device, *, tiny=False, deadline=float("inf"), prof
                    optimizer="AdamW", optimizer_ownership_verified=True, elapsed=time.time()-start,
                    p90=timings[int(.9*len(timings))], device=str(device),
                    physical=os.environ.get("CUDA_VISIBLE_DEVICES"), profile=profile, reload_verified=profile)
-    if job.nominee and not profile:
-        receipt["nominee"] = _atomic_save_torch(root/"nominees"/f"{job.id}.pt",
-                                                 {"spec": spec, "model": model.state_dict()})
+    if (job.nominee or combined) and not profile:
+        digest = _atomic_save_torch(weight_path(root, job), {"spec": spec, "model": model.state_dict()})
+        if job.nominee:
+            receipt["nominee"] = digest
+        if combined:
+            receipt["weights"] = digest
     receipt["digest"] = canonical_sha256(receipt)
     write_json_safe(root/"receipts"/f"{job.id}.json", receipt)
+    if combined and not profile:
+        saved = load(root/"receipts"/f"{job.id}.json")
+        compact(root, job, saved, source, tiny)
+        if os.environ.get("V9_PROGRESS_DIR"):
+            write_json_safe(Path(os.environ["V9_PROGRESS_DIR"])/f"{job.id}.json", saved)
     return receipt
 
 
@@ -93,7 +117,7 @@ def confirm(job, root, source, device, tiny=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("profile", "train", "confirm"))
+    parser.add_argument("mode", choices=("profile", "train", "chain", "confirm"))
     parser.add_argument("root", type=Path)
     parser.add_argument("source")
     parser.add_argument("deadline", type=float)
@@ -116,12 +140,13 @@ def main():
                     raise RuntimeError("No matching confirmation authorization")
                 confirm(job, args.root, args.source, device)
             else:
-                record(job, args.root, args.source, device, deadline=args.deadline, profile=args.mode=="profile")
+                record(job, args.root, args.source, device, deadline=args.deadline,
+                       profile=args.mode=="profile", combined=args.mode=="chain")
             print(args.mode, jid, "returned", flush=True)
         except Exception:
             traceback.print_exc()
             failed.append(jid)
-            if args.mode != "train":
+            if args.mode not in ("train", "chain") or (args.mode == "chain" and len(failed) >= 2):
                 raise
         finally:
             gc.collect()

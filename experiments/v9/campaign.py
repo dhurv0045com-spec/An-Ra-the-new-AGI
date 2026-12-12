@@ -1,4 +1,4 @@
-"""Owner-run V9 campaign. Each invocation processes one resumable shard."""
+"""Owner-run V9 campaign. Run one shard or the full sequence under a shared clock."""
 import argparse
 import os
 from pathlib import Path
@@ -99,7 +99,7 @@ def lanes(mode, root, session, source, devices, deadline, jobs, plan=None):
     return [r["stderr_tail"] or r["status"] for r in receipt["workers"] if r["exit_code"]]
 
 
-def admit(root, session, source, pending, slots, profiles, deadline, dest):
+def admit(root, session, source, pending, slots, profiles, deadline, dest, *, combined=False):
     orchestrator = CampaignOrchestrator(campaign_id="V9", source_commit=source, work_dir=session,
         max_minutes=max(0, (deadline-time.time())/60), reserve_minutes=0, min_disk_bytes=2*1024**3)
     jobs, speed, evaluation = [], {}, {}
@@ -112,26 +112,33 @@ def admit(root, session, source, pending, slots, profiles, deadline, dest):
         speed[j.id] = 1.3*profile["p90"]
         evaluation[j.id] = 1.3*profile["eval_seconds"]+15
     used = sum(p.stat().st_size for p in root.rglob("*.pt"))
+    disk = {"S9": 400<<20, "S20": 820<<20}
+    reserve = used+(640<<20)
+    if combined:
+        # Completed fits keep weights only (live and staged ZIP). Two workers
+        # can each hold two optimizer generations and an in-flight write.
+        disk = {"S9": 84<<20, "S20": 164<<20}
+        reserve += (768 if pending[0].scale == "S9" else 1536)<<20
     plan = orchestrator.admit_slice(jobs, measured_seconds_per_update=max(speed.values()),
-        per_job_disk_bytes=500<<20, per_job_disk_bytes_by_group={"S9": 400<<20, "S20": 820<<20},
+        per_job_disk_bytes=500<<20, per_job_disk_bytes_by_group=disk,
         per_job_seconds_per_update=speed, per_job_eval_seconds=evaluation, parallel_workers=2,
         available_disk_bytes=min(shutil.disk_usage(root).free, shutil.disk_usage(dest).free),
-        export_reserve_bytes=used+(640<<20), startup_overhead_seconds=2)
+        export_reserve_bytes=reserve, startup_overhead_seconds=2)
     plan["seconds"] = {j.job_id: 2 + j.updates*speed[j.job_id] + evaluation[j.job_id] for j in jobs}
     return plan
 
 
-def run(name, source, root, dest, inputs, deadline):
+def run(name, source, root, dest, inputs, deadline, *, combined=False):
     devices = hardware()
     dest.mkdir(parents=True, exist_ok=True)
-    if not root.exists():
+    if not combined and not root.exists():
         archive = locate(name, inputs, os.environ.get("PLANTHIR_RESUME_INPUT"))
         if archive:
             print("Verifying prior FULL", archive, flush=True)
             restore(archive, root, name, source)
     root.mkdir(parents=True, exist_ok=True)
     bind(root, source, False)
-    receipts, slots = inspect(root, name, source)
+    receipts, slots = inspect(root, name, source, combined=combined)
     ledger(root, receipts, None, source)
     pending = [j for j in scope(name) if j.id not in receipts]
     session = root/"sessions"/f"{name}-{uuid4().hex[:12]}"
@@ -162,12 +169,13 @@ def run(name, source, root, dest, inputs, deadline):
                 failures.append("Both GPU lanes must pass canaries")
             write_json_safe(session/"CANARIES.json", profiles)
         if not failures:
-            plan = admit(root, session, source, pending, slots, profiles, deadline, dest)
+            plan = admit(root, session, source, pending, slots, profiles, deadline, dest, combined=combined)
             admitted = [BY_ID[j] for j in plan["admitted_job_ids"]]
             print("Admitted", len(admitted), "of", len(pending), flush=True)
             if admitted:
-                failures = lanes("train", root, session, source, devices, deadline, admitted, plan)
-    receipts, _ = inspect(root, name, source)
+                failures = lanes("chain" if combined else "train", root, session, source, devices,
+                                 deadline, admitted, plan)
+    receipts, _ = inspect(root, name, source, combined=combined)
     if pending and not failures and not all(j.id in receipts for j in pending):
         print("Incomplete shard. Resume from this FULL before advancing.", flush=True)
     if not failures and name == "B2" and set(receipts) == set(BY_ID) and deadline-time.time() > 180:
@@ -176,7 +184,7 @@ def run(name, source, root, dest, inputs, deadline):
         todo = [j for j in NOMINEES if not (root/"confirmation"/f"{j.id}.json").exists()]
         if todo:
             failures = lanes("confirm", root, session, source, devices, deadline, todo)
-    outcome = export(root, dest, name, source, failures=failures)
+    outcome = export(root, dest, name, source, failures=failures, combined=combined)
     print(name, outcome["status"], len(outcome["completed"]), "of 110. Pending:", outcome["pending"])
     if failures:
         print("Worker errors. Keep the verified partial archive:", failures)
@@ -186,7 +194,7 @@ def run(name, source, root, dest, inputs, deadline):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=PARTS, required=True)
+    parser.add_argument("--part", choices=(*PARTS, "ALL"), required=True)
     parser.add_argument("--source", required=True)
     parser.add_argument("--launch", action="store_true")
     args = parser.parse_args()
@@ -201,10 +209,14 @@ def main():
         raise ValueError("Expected 60–660 session minutes")
     deadline = float(os.environ["V9_STARTED"]) + (budget-35)*60
     base = Path("/tmp")/f"anra-v9-{args.part}-{head[:12]}"
-    dest = Path("/kaggle/working")/f"V9{args.part}"
+    dest = Path("/kaggle/working")/("V9" if args.part == "ALL" else f"V9{args.part}")
     with run_session(base/"invocation", dict(source=head, part=args.part, protocol=PROTOCOL),
                      resume=(base/"invocation/RUN_IDENTITY.json").exists()):
         dest.mkdir(parents=True, exist_ok=True)
+        if args.part == "ALL":
+            from .combined import sequence
+            os.environ["V9_PROGRESS_DIR"] = str(dest/"progress")
+            return sequence(head, base/"work", dest, Path("/kaggle/input"), deadline, run)
         write_json_safe(dest/"FINAL_STATUS.json", {"status": "RUNNING", "delivery_verified": False})
         run(args.part, head, base/"work", dest, Path("/kaggle/input"), deadline)
 

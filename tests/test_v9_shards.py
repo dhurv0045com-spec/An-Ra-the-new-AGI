@@ -77,3 +77,58 @@ def test_four_shards_110_receipts_recovery_and_confirmation(tmp_path):
     assert not load(root/"PRIMARY.json")["eligible_for_review"]
     with pytest.raises(ValueError):
         verify(archive, SOURCE, tiny=False)
+
+
+def test_one_clock_resume_mid_stage_and_confirmation(tmp_path, monkeypatch):
+    from experiments.v9.combined import sequence, FULL
+    from experiments.v9.worker import weight_path, compact
+    from experiments.v9.delivery import inspect
+    monkeypatch.delenv("PLANTHIR_RESUME_INPUT", raising=False)
+    calls, trained = [], set()
+    deadline = float("inf")
+
+    def stage(name, source, root, dest, inputs, end, *, combined):
+        assert combined and end == deadline
+        calls.append(name)
+        bind(root, source, True)
+        records, slots = inspect(root, name, source, True, combined=True)
+        for j in scope(name):
+            if j.id in records:
+                continue
+            assert j.id not in trained
+            fixture(root, j)
+            path = weight_path(root, j)
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(j.id.encode())
+            file = root/"receipts"/f"{j.id}.json"
+            rec = load(file)
+            rec.pop("digest")
+            rec["weights"] = rec["checkpoint"]
+            rec["digest"] = canonical_sha256(rec)
+            write_json_safe(file, rec)
+            compact(root, j, rec, source, True)
+            trained.add(j.id)
+            if name == "A2" and len(trained) == 44:
+                break
+        if name == "B2" and calls.count(name) == 2:
+            items = panel("confirm", False, True)
+            for j in NOMINEES:
+                evidence = dict(task=canonical_sha256(items), actions=["QUERY"]*8)
+                write_json_safe(root/"confirmation"/f"{j.id}.json", dict(
+                    weights=sha256(j.id.encode()).hexdigest(), evidence=evidence,
+                    metrics=replay(j, evidence, True, "confirm")))
+        return export(root, dest, name, source, tiny=True, combined=True)
+
+    inputs = tmp_path/"empty"
+    for n, count in enumerate((44, 110, 110)):
+        dest = tmp_path/f"output{n}"
+        result = sequence(SOURCE, tmp_path/f"work{n}", dest, inputs, deadline, stage, tiny=True)
+        assert result["status"] == ("COMPLETE" if n == 2 else "PARTIAL")
+        assert len(result["completed"]) == count and len(result["pending"]) == 110-count
+        assert len(result["pending_confirmation"]) == (0 if n == 2 else 10)
+        assert not result["study_complete"]  # Synthetic fixtures never qualify.
+        with ZipFile(dest/FULL) as z:
+            assert len([p for p in z.namelist() if p.endswith(".pt")]) == count
+        assert verify(dest/"ELENDRIL_V9_ANALYSIS.zip", SOURCE, True)["responses_rescored"] == count
+        inputs = dest
+    assert calls == ["A1", "A2", "A2", "B1", "B2", "B2"]

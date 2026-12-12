@@ -28,6 +28,13 @@ def verify(path, source, tiny=False):
             raise ValueError("Incompatible evidence")
         ids = set(index["completed"])
         expected = previous(part) | {j.id for j in scope(part)}
+        if index.get("combined"):
+            if (set(index["pending"]) != set(BY_ID)-ids or
+                    (index["stage_complete"] and ids != expected) or
+                    (index["status"] == "COMPLETE" and
+                     (part != "B2" or not index["stage_complete"] or index["pending_confirmation"]
+                      or not index["obligations"]["scientifically_complete"] or index["failures"]))):
+                raise ValueError("Inconsistent combined delivery")
         if (not previous(part).issubset(ids) or not ids.issubset(expected)
                 or (index["status"] == "COMPLETE" and ids != expected)
                 or {p for p in archive.namelist() if p.startswith("receipts/")} !=

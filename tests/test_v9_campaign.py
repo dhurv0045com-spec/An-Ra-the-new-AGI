@@ -156,3 +156,57 @@ def test_budgeted_lane_assignment_and_failure(tmp_path, monkeypatch):
 
     monkeypatch.setattr(IndependentWorkerScheduler, "run", capture)
     assert lanes("train", tmp_path, tmp_path, SOURCE, ["3","7"], time.time()+60, jobs, plan) == ["timeout"]
+
+
+def test_combined_checkpoint_and_final_weight_recovery(tmp_path, monkeypatch):
+    from experiments.v9.combined import sequence, FULL, locate as find_full, start
+    from experiments.v9.worker import weight_path
+    monkeypatch.delenv("PLANTHIR_RESUME_INPUT", raising=False)
+    monkeypatch.setenv("V9_PROGRESS_DIR", str(tmp_path/"progress"))
+    first, second = scope("A1")[:2]
+    reference, history = fit(second, tmp_path/"control", SOURCE, CPU, tiny=True)
+
+    def interrupt(part, source, root, dest, inputs, deadline, *, combined):
+        bind(root, source, True)
+        record(first, root, source, CPU, tiny=True, combined=True)
+        assert fit(second, root/"jobs"/second.id, source, CPU, tiny=True, stop_after=1) is None
+        return export(root, dest, part, source, tiny=True, combined=combined)
+
+    out = tmp_path/"out"
+    result = sequence(SOURCE, tmp_path/"work", out, tmp_path/"empty", 0, interrupt, tiny=True)
+    assert result["status"] == "PARTIAL" and list(result["active_slots"]) == [second.id]
+    assert (tmp_path/"progress"/f"{first.id}.json").is_file()
+    with ZipFile(out/FULL) as archive:
+        states = [p for p in archive.namelist() if p.endswith("state.pt")]
+        assert len(states) == 1 and second.id in states[0]
+    fresh = tmp_path/"recovered"
+    assert start(fresh, SOURCE, tmp_path/"new", out, True) == 0
+    frozen = torch.load(weight_path(fresh, first), map_location="cpu", weights_only=True)
+    assert frozen["spec"] == identity(first, SOURCE, True)
+    rec = record(second, fresh, SOURCE, CPU, tiny=True, combined=True)
+    assert [r["loss"] for r in rec["history"]] == [r["loss"] for r in history]
+    recovered = torch.load(weight_path(fresh, second), map_location="cpu", weights_only=True)
+    assert all(torch.equal(t, recovered["model"][k]) for k,t in reference.state_dict().items())
+    weight_path(fresh, first).write_bytes(b"corrupt")
+    with pytest.raises(ValueError, match="changed final weights"):
+        inspect(fresh, "A1", SOURCE, True, combined=True)
+    other = tmp_path/"other"
+    other.mkdir()
+    (other/"ELENDRIL_V9A1_FULL.zip").touch()
+    with pytest.raises(ValueError, match="silent restart"):
+        find_full(other, tmp_path/"new")
+    (other/FULL).touch()
+    with pytest.raises(ValueError, match="Multiple"):
+        find_full(tmp_path, tmp_path/"new")
+
+
+def test_combined_dry_budget_exports_no_jobs(tmp_path, monkeypatch):
+    from experiments.v9 import campaign
+    from experiments.v9.combined import sequence, FULL
+    monkeypatch.delenv("PLANTHIR_RESUME_INPUT", raising=False)
+    monkeypatch.setattr(campaign, "hardware", lambda: ["0", "1"])
+    monkeypatch.setattr(campaign, "lanes", lambda *a: pytest.fail("Expired launch"))
+    dest = tmp_path/"out"
+    result = sequence(SOURCE, tmp_path/"run", dest, tmp_path/"input", 0, campaign.run)
+    assert result["status"] == "PARTIAL" and len(result["pending"]) == 110
+    assert result["part"] == "A1" and result["delivery_verified"] and (dest/FULL).is_file()

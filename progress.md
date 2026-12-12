@@ -688,3 +688,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-12 | Codex | V9 owner release
 - Generated four T4×2 notebooks pinned to 2d677fc2. All four disabled-mode dry runs passed a real GitHub checkout, Palantiri doctor and public panel checks.
 - Documented handoff archives and qualification in research/v9/LAUNCH.md. No T4 qualification or study results claimed.
+
+### 2026-12-12 | Codex | One-clock V9 campaign
+- Combined all 110 fits and ten confirmation evaluations under one admission clock. Preserved final weights per completed fit, exact slots for interrupted jobs and verified stage exports.
+- 50 targeted CPU tests passed, including recovery after 44 simulated fits, pending confirmation at 110 and bitwise tiny-model continuation from the combined FULL.
