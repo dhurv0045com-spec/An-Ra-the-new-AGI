@@ -1,6 +1,6 @@
 {
-  "schema": "anra-knowledge-registry-v2.3",
-  "last_updated": "2026-12-08",
+  "schema": "anra-knowledge-registry-v2.4",
+  "last_updated": "2026-12-12",
   "canonical_markdown": "research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md",
   "repository": "dhurv0045com-spec/An-Ra-the-new-AGI",
   "taxonomy_rule": "Every capability entry has EXACTLY ONE primary_status string plus separate structured supporting_evidence, mathematical_validity, empirical_scope, implementation_maturity, integration_readiness, outstanding_dependencies, known_limitations, and latest_verification_commit fields.",
@@ -59,13 +59,19 @@
     "gen_c_v7": {
       "label": "Gen C-V7 Open Queue Breakthroughs (Q-P1.2 PDTAM & Recency-Sink Softmax Thm 48/CE-51, Q-P2.1 Unsupervised Coprime-Depth Bezout-Transpose Thm 49/49b/CE-52, Q-P2.2 Layerwise CSB-GSNP N09-v6 Thm 50/CE-53, Donors D18-D19 & GAUNTLET HX11-HX13)",
       "branch": "anra-hexcore",
-      "commits": ["gen-c-v7-head"]
+      "commits": ["d98281b"]
+    },
+    "gen_c_v8": {
+      "label": "Gen C-V8 Policy Observability (DEF-23 Cure), Factored VoC (D20), Double-Bank CRN Advantage (D21a, DEF-24/CE-55 Cure), Multi-Sensor Shared-Budget Bellman DP (D21b, CE-56 Cure), Variable-Stake Distractor-Invariant Transfer (Thm 54/CE-57) & GAUNTLET HX14-HX16",
+      "branch": "anra-hexcore",
+      "commits": ["gen-c-v8-head"]
     },
     "siblings": {
-      "elendril": "84570d50",
+      "elendril": "767eb7a",
       "hitchhiker": "f101d7f4",
       "palantiri": "ca5bcef",
-      "gauntlet": "e2c1bad"
+      "gauntlet": "e2c1bad",
+      "codex_v9_handoff": "da7b8f7"
     }
   },
   "epistemic_tags": [
@@ -161,6 +167,26 @@
             "research/gen_c_v6_foundations/exp_v6_3_representation_invariance_and_control.mjs"
           ],
           "key_evidence": "Exact Q/combinatorial Thm 41-42, 45 (CE-44..45, CE-48); 5-seed bridges: 4-cell latent program learner 1.000 vs 0.000 parity; flanked 1-demo syntax quotient 1.000 (0.00 ambiguity) vs 0.085 fixed surface & 0.757 bare-chain shift involution; active EIG 1.000 at N=8 vs 0.025 random fresh & 0.075 fixed low-rank."
+        },
+        {
+          "id": "K-1.5",
+          "atlas_ids": [],
+          "title": "Variable-Stake Active Unit Acquisition & Counterfactual Distractor-Invariant Neural Transfer (Thm 54, CE-57)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["End-to-end raw text-token BPE/byte Transformer replication on S9/S20 GPU"],
+          "known_limitations": "Neural bridge uses structured offer-history summary features; unregularized encoders degrade under 5x OOD price distractors (0.736) unless trained with counterfactual distractor-invariance regularization (0.923).",
+          "latest_verification_commit": "gen-c-v8-head",
+          "sources": [
+            "research/gen_c_v8_decision_voc/hexcore_voc_controller.py",
+            "research/gen_c_v8_decision_voc/proof_gen_c_v8_theorems.py",
+            "research/gen_c_v8_decision_voc/exp_v8_3_variable_stake_unit_transfer_and_controls.mjs"
+          ],
+          "key_evidence": "Exact Thm 54 & CE-57: fixed prize R=100 caps identifiability at 90/201 (111 tail rules u>=90 indistinguishable) vs variable-stake bisection 201/201 in <=8 offers (shared-schedule random 0/201 at k=8); 5-seed unseen-stake & w in {2,3,4} neural bridge: 0.947 clean, 0.923 under 5x OOD distractors (vs 0.736 unreg), 0.944 after convention reversal vs 0.543 no-context & 0.675 shuffled-outcome controls."
         }
       ]
     },
@@ -665,6 +691,49 @@
             "research/gen_c_v6_foundations/exp_v6_3_representation_invariance_and_control.mjs"
           ],
           "key_evidence": "Exact Q Thm 43 & 46 (CE-46, CE-49); 5-seed bridges: rollout-grounded POMDP achieves 1.000 acc, 0.000 false abstain, 1.000 CE-14 safe (+0.730 util) vs Y7 teacher-forced (0.489 false abstain, +0.351) & internal-conf-only (0.570 CE-14 safe, +0.143); contract-verified composition lifts E2E from 0.262 to 0.975."
+        },
+        {
+          "id": "K-6.4",
+          "atlas_ids": [],
+          "title": "Policy Observability (DEF-23 Cure), Factored Single-Crossing VoC (D20) & Causal Units-Swap Localization (Thm 51, 53, CE-54)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED", "ENGINEERED-CAPABILITY"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU S9/S20 raw-token replication over BPE/byte price strings"],
+          "known_limitations": "Single-query linear fee subtraction is provably suboptimal under 2+ imperfect sensors with a shared budget (CE-56; use K-6.5); monotonicity alone (CE-only) does not guarantee calibration.",
+          "latest_verification_commit": "gen-c-v8-head",
+          "sources": [
+            "anra/core/hexcore_state.py",
+            "research/gen_c_v8_decision_voc/hexcore_voc_controller.py",
+            "research/gen_c_v8_decision_voc/proof_gen_c_v8_theorems.py",
+            "research/gen_c_v8_decision_voc/exp_v8_1_factored_voc_and_causal_localization.mjs",
+            "research/gen_c_v8_decision_voc/gauntlet_hexcore_v8_pack.py"
+          ],
+          "key_evidence": "Repaired DEF-23 (exp_v5_4 regime===3 leak); exact Q Thm 51/CE-54 (3/25=0.12 minimax floor on identical-z cents-only); 5-seed novel-stake bridge: factored_value_supervised (D20) hits 0.993 novel pair/fallback, 1.000 mono, 5.87c crossover MAE, 0.13c regret (10x below factored_ce_only 1.29c & 112x below cheap_fee_heuristic 14.60c) & 1.000 causal units-swap flip; HX14 & HX16 dual-gate PASS."
+        },
+        {
+          "id": "K-6.5",
+          "atlas_ids": [],
+          "title": "Double-Bank CRN Advantage Estimation (D21a, DEF-24/CE-55 Cure) & Multi-Sensor Shared-Budget Bellman VoC (D21b, CE-56 Cure)",
+          "primary_status": "PROVEN-MATH",
+          "supporting_evidence": ["EMPIRICAL-SPECIALIZED"],
+          "mathematical_validity": "EXACT_Q_PROVEN",
+          "empirical_scope": "MULTI_SEED_JS_PROTOTYPE",
+          "implementation_maturity": "INFRA_VERIFIED",
+          "integration_readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+          "outstanding_dependencies": ["GPU S20/S50 multi-turn text-tool sequential inquiry replication"],
+          "known_limitations": "Exact Bellman DP grows exponentially in sensor count without value function approximation; neural TD replication in real text-tool loops pending GPU runs.",
+          "latest_verification_commit": "gen-c-v8-head",
+          "sources": [
+            "research/gen_c_v8_decision_voc/hexcore_voc_controller.py",
+            "research/gen_c_v8_decision_voc/proof_gen_c_v8_theorems.py",
+            "research/gen_c_v8_decision_voc/exp_v8_2_double_bank_crn_and_two_sensor_bellman.mjs",
+            "research/gen_c_v8_decision_voc/gauntlet_hexcore_v8_pack.py"
+          ],
+          "key_evidence": "Exact Q Thm 52/CE-55 (single-bank E[max(D1,D2)]=+1/4 optimism vs double-bank CRN 0; DEF-24 dBCE/dh<0) & Thm 53b/CE-56 (myopic linear picks S2=57/100 vs exact Bellman S1->cond S2=1527/2500=0.6108); 5-seed exp_v8_2: D21a cuts null optimism +0.2580->+0.0100 (acc 0.908, balGate 1.00 vs 0.00 DEF-24); neural Bellman TD hits EV 59.93c & 1.000 reversal 1st-action acc vs 0.000 myopic linear & -5.60c stale-obs control; HX15 & HX16 dual-gate PASS."
         }
       ]
     },
@@ -733,20 +802,22 @@
     {"id": "D16", "symbol": "MuPBilinearConfig & SpectralFunctionPreservingExpander (Law I Thm 39-40)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
     {"id": "D17", "symbol": "Gen C-V6 Foundations Suite (FourCell, QuotientInferencer, RolloutPOMDP, CSB-CL, ActiveRank, EquivariantMeta)", "readiness": "READY_SPECIALIZED", "branch": "anra-hexcore", "path": "research/gen_c_v6_foundations/hexcore_foundations.py"},
     {"id": "D18", "symbol": "ProjectiveDeltaTombstoneMemory (PDTAM) & RecencySinkSoftmaxMemory (Thm 48 / Q-P1.2)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"},
-    {"id": "D19", "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & bezout_transpose_factorize (Thm 49b)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"}
+    {"id": "D19", "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & bezout_transpose_factorize (Thm 49b)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py"},
+    {"id": "D20", "symbol": "FactoredVoCActionHead & StrictPublicMetacognitivePolicy (Thm 51/53, DEF-23/CE-54 Cure)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "anra/core/hexcore_state.py"},
+    {"id": "D21", "symbol": "DoubleBankCRNAdvantageEstimator, BellmanMultiSensorVoCPlanner & VariableStakeUnitIdentifier (Thm 52/53b/54, DEF-24/CE-55..57 Cure)", "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION", "branch": "anra-hexcore", "path": "research/gen_c_v8_decision_voc/hexcore_voc_controller.py"}
   ],
-  "counterexamples_count": 53,
+  "counterexamples_count": 57,
   "refuted_hypotheses_count": 8,
-  "defects_count": 22,
+  "defects_count": 24,
   "regressions_repaired_count": 7,
-  "gauntlet_hexcore_testers_count": 13,
+  "gauntlet_hexcore_testers_count": 16,
   "prioritized_queue": [
-    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8 P0/P1 contracts (OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX13 BEFORE any further GPU spend"},
+    {"id": "Q-P0.1", "priority": "P0", "status": "READY_FOR_PALANTIRI_L8_AND_GAUNTLET_INTEGRATION", "title": "Wire Palantiri L8 P0/P1 contracts (OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX16 BEFORE any further GPU spend"},
     {"id": "Q-P0.2", "priority": "P0", "status": "PROTOTYPE_V5_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Single focused S20 GPU verification of N07-v5 ResidualCompetenceRouter + N08-v5 LatentInternalizedCDCE + HexCoreMuonV3 Weyl Guard vs independent AdamW"},
     {"id": "Q-P0.3", "priority": "P0", "status": "PROTOTYPE_V7_COMPLETE_PENDING_FOCUSED_GPU_TEST", "title": "Focused S20 multi-task continual run of N09-v6 LayerwiseCSBGSNPAdapter (D19) vs equal-capacity replay & head-only DSR under Palantiri L8 DynamicCapacityProtocol"},
     {"id": "Q-P1.1", "priority": "P1", "status": "OPEN", "title": "Multi-seed CDCE graft quartet onto converged Elendril X7B parent (fix DEF-12 x6 packaging)"},
     {"id": "Q-P1.2", "priority": "P1", "status": "PROTOTYPE_V7_SOLVED_PENDING_HITCHHIKER_GPU_INTEGRATION", "title": "Integrate PDTAM / RecencySinkSoftmaxMemory (D18) into Hitchhiker Y8B to solve queried-key erasure (0/384) & conflict_last_write (221/384) on GPU"},
-    {"id": "Q-P1.3", "priority": "P1", "status": "OPEN", "title": "End-to-end ExecutedMetacognitiveController + Symmetry-Twin VOI + Active Shortcut Querying loop"},
+    {"id": "Q-P1.3", "priority": "P1", "status": "PROTOTYPE_V8_COMPLETE_PENDING_GPU_REPLICATION", "title": "End-to-end GPU S9/S20 replication of FactoredVoCActionHead (D20), DoubleBankCRN (D21a) & BellmanMultiSensorVoC (D21b) over raw text-token backbones"},
     {"id": "Q-P2.1", "priority": "P2", "status": "GROUP_CASE_SOLVED_BY_THM49B_NONINVERTIBLE_OPEN", "title": "Extend unsupervised Coprime-Depth Bezout-Transpose (Thm 49b) from finite groups to continuous latent Transformer operators & bounded non-invertible semigroups (CE-52)"},
     {"id": "Q-P2.2", "priority": "P2", "status": "PROTOTYPE_V7_SOLVED_PENDING_GPU_SCALING", "title": "Scale LayerwiseCSBGSNPAdapter (N09-v6 / D19) with dynamic SFPE basis expansion for unbounded orthogonal novelty on S20/S50 GPU"},
     {"id": "Q-P2.3", "priority": "P2", "status": "OPEN", "title": "Non-Markovian content-addressable compilation beyond finite state spaces"}
