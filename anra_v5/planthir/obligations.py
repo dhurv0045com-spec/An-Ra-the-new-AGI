@@ -347,8 +347,12 @@ class ScientificObligationLedger:
         confirmed_job_ids: Sequence[str] = (),
         confirmation_executed: bool = False,
         verified_evidence: Mapping[str, Any] | None = None,
+        delivery_verified: bool | None = None,
+        replication_receipts: Sequence[Mapping[str, Any]] | None = None,
+        replication_estimand: str = "INDEPENDENT_REPLICATION",
+        min_independent_groups: int | None = None,
     ) -> dict[str, Any]:
-        """Strictly separate training completion from scientific completion."""
+        """Strictly separate training completion, delivery, obligation resolution, and independent replication."""
 
         done_set = {str(x) for x in completed_job_ids if str(x).strip()}
         confirm_set = {str(x) for x in confirmed_job_ids if str(x).strip()}
@@ -388,24 +392,52 @@ class ScientificObligationLedger:
 
         unresolved = sorted(set(unresolved))
         missing_confirm = sorted(set(missing_confirm))
-        scientifically_complete = (
+        scientific_obligations_resolved = (
             len(self.obligations) > 0
             and not unresolved
             and not missing_confirm
             and not defects
         )
-        return {
+        resolved_delivery = (
+            bool(delivery_verified)
+            if delivery_verified is not None
+            else bool(ev_map.get("delivery_verified", False))
+        )
+
+        rep_summary: dict[str, Any] | None = None
+        if replication_receipts is not None:
+            from .replication import count_independent_replication_groups
+
+            rep_summary = count_independent_replication_groups(
+                replication_receipts,
+                estimand=replication_estimand,
+            )
+            independent_eligible = bool(rep_summary.get("independent_replication_eligible", False))
+            if min_independent_groups is not None:
+                independent_eligible = independent_eligible and (
+                    int(rep_summary.get("independent_replication_groups", 0)) >= int(min_independent_groups)
+                )
+        else:
+            independent_eligible = bool(scientific_obligations_resolved and confirmation_executed)
+
+        out: dict[str, Any] = {
             "schema": OBLIGATION_LEDGER_SCHEMA,
             "program": self.program,
             "total_obligations": len(self.obligations),
             "counts_by_status": counts,
             "training_complete": bool(training_complete),
-            "scientifically_complete": bool(scientifically_complete),
+            "delivery_verified": bool(resolved_delivery),
+            "scientific_obligations_resolved": bool(scientific_obligations_resolved),
+            "independent_replication_eligible": bool(independent_eligible),
+            "scientifically_complete": bool(scientific_obligations_resolved),
             "unresolved_obligation_ids": unresolved,
             "missing_confirmation_obligations": missing_confirm,
             "defects": defects,
             "obligations": [self.obligations[k].to_dict() for k in sorted(self.obligations)],
         }
+        if rep_summary is not None:
+            out["replication_accounting"] = rep_summary
+        return out
 
 
 __all__ = [

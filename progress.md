@@ -418,3 +418,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 
 ### 2026-12-12 | Codex | V9 specialist research
 - Separate completed jobs from independent replication groups. See research/v9/REPLICATION_ACCOUNTING.md for evidence, scope and proposed acceptance tests. Markdown only.
+
+### 2026-12-12 | Antigravity | Upgrade Palantiri Level 8 with V9 Replication Accounting & Lineage Custody
+- Implemented `anra_v5/planthir/replication.py` (`ScientificReceiptLineage` 6 separable identities, `AttemptReservationLedger` atomic reserve + single-CAS winner selection + crash reconciliation, `count_independent_replication_groups`, `recompute_replication_accounting_from_receipts`, `compute_correlated_mean_variance`, `validate_exact_continuation_lineage`) from `research/v9/REPLICATION_ACCOUNTING.md`.
+- Wired hooks into `obligations.py`, `gauntlet_bridge.py` (`classify_resolved_job`, `build_job_resolver`, `execute_independent_confirmation` task/decoder commitments), `scoring.py` (`derive_effective_support`, `make_observation_key`), `archives.py` (LF-matched `REPLICATION_ACCOUNTING.json`), `agent_tools.py` (`replication_accounting_guard`), `__init__.py`, and 3-way manuals.
+- Verified on CPU (`cuda_available: false`, zero edits under `gauntlet/`): `6 passed` in `tests/test_planthir_v9_replication_accounting.py`, `37 passed` in Level 6–8 / manual / GAUNTLET contract tests, and `anra_v5.palantiri doctor` `GREEN_SIGNAL`.

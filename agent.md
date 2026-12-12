@@ -304,3 +304,11 @@ All CLI subcommands emit strict JSON (`0` = valid/verified, `1` = error). Deprec
   $env:PYTHONPATH = "."
   python -m anra_v5.planthir doctor
   ```
+
+---
+
+## 7. V9 Replication Accounting, Lineage Custody & Effective Support
+
+- **Separate Completed Jobs from Independent Draws:** Use `ScientificReceiptLineage` (`TreatmentIdentity`, `StochasticAncestryIdentity`, `SamplingIdentity`, `EvaluationIdentity`, `ExecutionIdentity`, `SelectionIdentity`), `comparison_key_for_estimand`, `count_independent_replication_groups`, `compute_correlated_mean_variance`, and `recompute_replication_accounting_from_receipts` (`anra_v5.planthir.replication` / `anra_v5.palantiri`). Same-seed/same-stream G-CORR or retry reruns contribute repeatability observations, **not** new independent replication draws; missing anchors resolve cleanly as `UNKNOWN_DEPENDENCE` (blocking only the affected claim).
+- **Atomic Reservation & Immutable Attempt CAS:** Reserve work via `AttemptReservationLedger` (`reserve`, `publish_attempt`, `select_winning_attempt`, `reconcile_interrupted_attempts`) so concurrent workers or crash-resumed attempts never double-bill updates and losing valid retries are preserved as repeatability observations with full spent vs. avoided GPU-hour accounting. Wire `GauntletBridge.classify_resolved_job` / `build_job_resolver(..., reservation_ledger=...)` and pass `task_commitment` + `decoder_id` to `GauntletBridge.execute_independent_confirmation`.
+- **Obligations, Effective Support & Archive Parity:** Pass `replication_receipts` / `delivery_verified` to `ScientificObligationLedger.evaluate_completion` to keep `training_complete`, `delivery_verified`, `scientific_obligations_resolved`, and `independent_replication_eligible` distinct; use `derive_effective_support` + `EvaluationCache.make_observation_key` so deduplicated inference never shrinks sample denominators; and pass `replication_accounting` to `export_session_archives` so notebook output, `_ANALYSIS.zip`, and `_FULL.zip` carry the exact SHA-256-matched `REPLICATION_ACCOUNTING.json`.
