@@ -705,3 +705,7 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 Implemented 80 required fits, 25 locked evaluations and 30 budget-dependent S20 extensions with Palantiri, recovery, archive replay and matched interventions.
 59 targeted tests passed, followed by nine V9.1 passes after hardening restart probes. Generated all training schedules and checked S9/S20 CPU inference.
 GPU canaries and scientific results remain pending owner execution.
+
+### 2026-12-12 | Codex | Single V9.1 notebook release
+Pinned the 600-minute T4×2 notebook to 048e551d718e991de0567a2ac63cc8bfba9f9e36 and documented owner launch and recovery.
+Validated nbformat and bytes, fetched the pin and ran every cell with authorization off. Palantiri L8 doctor returned green. No local campaign or GPU qualification.
