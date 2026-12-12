@@ -543,3 +543,7 @@ Added development workers, staged selection, sealed scoring, profile and continu
 Replaced dispatch, resumption and donor custody. Added verified foundation, 465-job plan, matched addressing, replay, strategy, historical and typed routing probes.
 Verified 73 CPU tests, fresh Palantiri replay, Gauntlet reference verification and three Y7 development parity checks. No owner holdouts opened.
 Full dual-T4 execution, production confirmation and performance remain pending.
+
+### 2026-12-12 | Codex | Pin the replacement owner notebook
+Regenerated AVENDI_V8_Y8B_T4X2.ipynb against b41a650c. Verified builder equality, syntax, launch settings and miniature export/restart at that commit.
+Owner-side dual-T4 qualification is still required.
