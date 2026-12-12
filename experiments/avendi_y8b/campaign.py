@@ -40,6 +40,52 @@ def registry():
     return rows
 
 
+def independent(rows):
+    """Register fresh parents before any training. Never invent historical parity."""
+    plan={}
+    for key,row in rows.items():
+        donor=needs(row)
+        if donor==intake.Y7_FULL:
+            continue
+        item=dict(row)
+        if donor==intake.Y8_FULL:
+            item['origin']='fresh'
+            if item.get('task')=='memory':
+                item['updates']=512
+            else:
+                width=3091 if item.get('size')=='large' else 96
+                item['fresh_parent']=f"scale-I1_ladder-endpoint_loss-w{width}-s{item['seed']}"
+                if item.get('stage')=='I6_expansion':
+                    item.pop('archive',None)
+                    item['source_job_id']=item['fresh_parent']
+        plan[key]=item
+    return plan
+
+
+def choose_plan(rows,root,mount):
+    # A continuation always keeps its original protocol even if the mount changes.
+    prior=root/'identity.json'
+    paths=continuations(mount)
+    if prior.exists() or paths:
+        if prior.exists():
+            ident=read(prior)
+        else:
+            with foundation.reader(paths[0]) as get,get('Y8B_INDEX.json') as f:
+                ident=json.load(f)['identity']
+        if ident['protocol']==digest(rows):
+            return rows
+        fresh=independent(rows)
+        if ident['protocol']!=digest(fresh):
+            raise ValueError('unknown continuation protocol')
+        return fresh
+    markers=[foundation.NAME]
+    for name in (intake.Y7_FULL,intake.Y8_FULL):
+        markers.extend((name,Path(name).stem,foundation.subset(name)))
+    if any(next(mount.rglob(name),None) is not None for name in markers):
+        return rows
+    return independent(rows)
+
+
 def identity(rows):
     return {'source':source(),'protocol':digest(rows)}
 
@@ -66,6 +112,12 @@ def worker(row,root,inputs,device,ident):
         if torch.load(leaf,map_location='cpu',weights_only=True).get('resume_kind')=='inference_only':
             leaf.unlink()
     job = dict(row)
+    if row.get('fresh_parent'):
+        key=row['fresh_parent']
+        parent=registry()[key]
+        folder=root/'jobs'/key
+        receipt=validate_done(folder,parent,ident)
+        job['parent_sha']=receipt['files'][key+'.pt']
     if row['worker'] in ('iterations','reader_execution'):
         job['inputs']=str(inputs)
     donor = needs(row)
@@ -79,6 +131,8 @@ def worker(row,root,inputs,device,ident):
     module = importlib.import_module('.'+row['worker'],__package__)
     tic = time.monotonic()
     result = module.run(job,work,device)
+    if row.get('origin')=='fresh':
+        result=dict(result,origin='fresh',fresh_parent=row.get('fresh_parent'),parent_sha=job.get('parent_sha'))
     if device.startswith('cuda'):
         torch.cuda.synchronize(device)
     if result.get('status') in ('FAILED','ERROR'):
@@ -105,6 +159,8 @@ def worker(row,root,inputs,device,ident):
 
 
 def needs(row):
+    if row.get('origin')=='fresh':
+        return None
     if row['worker'] in ('control','adaptation','historical'):
         return intake.Y7_FULL
     if row['worker'] in ('drift','reader_execution','crossover') or row.get('stage')=='I6_expansion' or row.get('task')=='memory':
@@ -119,6 +175,8 @@ def eligible(rows, done, failed, donors):
         parents = iterations.required(r,rows) if r['worker']=='iterations' else []
         if r['worker'] in ('control','adaptation','historical') and r.get('arm')!='parity':
             parents += [f'history-parity-{i}' for i in (7,19,41)]
+        if r.get('fresh_parent'):
+            parents.append(r['fresh_parent'])
         if r.get('parent'):
             parents.append(r['parent'])
         donor = needs(r)
@@ -143,12 +201,17 @@ def eligible(rows, done, failed, donors):
     return sorted(ready,key=priority),blocked
 
 
-def restore(mount,root,ident,rows):
+def continuations(mount):
     # One cumulative allocation. Only copy indexed, hash-verified members.
     paths=list(mount.rglob('AVENDI_Y8B_RUN_FULL.zip'))
     paths += [p.parent for p in mount.rglob('Y8B_INDEX.json') if not p.parent.name.upper().endswith(('_ANALYSIS','_EVIDENCE','_SUMMARY')) and (p.parent/'SESSION.json').exists()]
     if len(paths)>1:
         raise ValueError('attach just the latest Y8B RUN FULL')
+    return paths
+
+
+def restore(mount,root,ident,rows):
+    paths=continuations(mount)
     if not paths:
         return
     path=paths[0]
@@ -188,7 +251,8 @@ def export(root,output,ident,rows,done,failed,blocked,reason):
     pending=sorted(rows.keys()-done.keys())
     scored=(root/'confirmation/scores.json').is_file()
     gated=[k for k in done if read(root/'jobs'/k/'RESULT.json').get('status')=='GATED']
-    summary=dict(gated=gated,identity=ident,registered=len(rows),local_completed=sorted(done),pending=pending,
+    mode='fresh' if any(r.get('origin')=='fresh' for r in rows.values()) else 'historical'
+    summary=dict(mode=mode,gated=gated,identity=ident,registered=len(rows),local_completed=sorted(done),pending=pending,
                  failed=failed,blocked=blocked,stop=reason,confirmation='SCORED' if scored else 'SEALED_OR_INCOMPLETE',
                  status='PARTIAL' if pending or failed or not scored else 'TRAINING_AND_SCORING_COMPLETE')
     write(root/'SESSION.json',summary)
@@ -211,7 +275,8 @@ def dispatch(root,inputs,output,minutes):
     if torch.cuda.device_count()<2:
         raise RuntimeError('Select T4 x2')
     root.mkdir(parents=True,exist_ok=True)
-    rows=registry()
+    rows=choose_plan(registry(),root,inputs)
+    print('V8-Y8B registered jobs:',len(rows),flush=True)
     ident=identity(rows)
     meta=root/'identity.json'
     if meta.exists() and read(meta)!=ident:
@@ -316,7 +381,7 @@ def notebook(commit):
         launch_command=cmd+' --root '+base+' --output /kaggle/working',
         inventory_command=cmd+' --inventory',require_dual_gpu=True,mirror_outputs_to_working=True,
         preflight_cuda_canary=True,backend_modules=('experiments.avendi_y8b.plugin',),preflight_canary_backend='avendi_y8b')
-    nb['cells'][0]['source'].append("\nUse Internet and two T4 GPUs. Optional Y8 FULL folders or AVENDI_Y8B_FOUNDATION.zip. Continue with just the latest AVENDI_Y8B_RUN_FULL.zip. Check SESSION.json for failed and pending work.\n")
+    nb['cells'][0]['source'].append("\nUse Internet and two T4 GPUs. Attach the existing Y8 FULL folders for 465 jobs. No input selects 393 jobs with fresh procedural training. Do not add a second copy. Continue with just the latest AVENDI_Y8B_RUN_FULL.zip. Check SESSION.json for failed and pending work.\n")
     first=next(c for c in nb['cells'] if c['cell_type']=='code')
     first['source']=['import os, time\n', 'os.environ["CUBLAS_WORKSPACE_CONFIG"]=":4096:8"\n',
         'os.environ["Y8B_DEADLINE"]=str(time.time()+660*60)\n',
@@ -341,6 +406,7 @@ def main():
     if a.inventory:
         print(json.dumps(rows,indent=2))
     elif a.worker:
+        rows=choose_plan(rows,a.root,a.inputs)
         if not a.device.startswith('cuda'):
             raise ValueError('production workers require Kaggle CUDA')
         try:

@@ -1,12 +1,11 @@
 """Cross learned parsing with a frozen Y8 executor; report missing query and graph failures."""
-import zipfile
 from pathlib import Path
 import torch
 from experiments.avendi_y4.models import ENT_TO_IDX, IDX_TO_ENT
 from experiments.avendi_y7.tasks import walk_functional_graph
 from experiments.avendi_y8.campaign import write
 from .confirmation import Evidence
-from .frozen import _donor
+from .frozen import executor_parent
 
 
 def jobs():
@@ -18,8 +17,7 @@ def run(job,output,device):
     output=Path(output)
     ev=Evidence(output.parents[1],Path(job['inputs']))
     rows=ev.json(job['parent'],'predictions.json')
-    with zipfile.ZipFile(job['archive']) as z:
-        model,_,cp,_=_donor(z,job['seed'],'small',device)
+    model,_,cp,_=executor_parent(job,output,'small',device)
     raw=[]
     with torch.no_grad():
         for offset in range(0,len(rows),32):

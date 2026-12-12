@@ -64,6 +64,32 @@ def _donor(zf: ZipFile, seed: int, size: str, device: str):
     return model, result, sha256(raw).hexdigest(), prefix + result["predictions"]
 
 
+def executor_parent(job, output, size, device):
+    """Load a historical model or the completed same-seed fresh ladder model."""
+    if job.get('origin')!='fresh':
+        with ZipFile(job['archive']) as z:
+            return _donor(z,job['seed'],size,device)
+    from .scaling import _model
+    key=job['fresh_parent']
+    width=96 if size=='small' else 3091
+    if key!=f"scale-I1_ladder-endpoint_loss-w{width}-s{job['seed']}":
+        raise ValueError('incompatible fresh parent')
+    folder=Path(output).parent/key
+    result=json.loads((folder/'RESULT.json').read_text())
+    cp=folder/(key+'.pt')
+    with cp.open('rb') as stream:
+        digest=file_digest(stream,'sha256').hexdigest()
+    if digest!=job['parent_sha'] or result['checkpoint_sha256']!=digest:
+        raise ValueError('fresh checkpoint digest mismatch')
+    state=torch.load(cp,map_location='cpu',weights_only=True)
+    if (result['status']!='COMPLETED' or state['job_id']!=key or state['update']!=512
+            or result['width']!=width or result['seed']!=job['seed'] or result['rows_seen']!=8192):
+        raise ValueError('incomplete fresh parent')
+    model=_model(width,job['seed'],'endpoint_loss')
+    model.load_state_dict(state['model'],strict=True)
+    return model.to(device).eval(),dict(width=width,metrics=result),digest,None
+
+
 def _tables(model):
     """Precompute frozen per-entity address logits for each intervention."""
     tables = getattr(model, "_frozen_score_tables", None)

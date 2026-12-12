@@ -17,7 +17,6 @@ import time
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Mapping
-from zipfile import ZipFile
 
 import torch
 from torch import nn
@@ -214,14 +213,8 @@ def run(job: Mapping[str, Any], output: Path, device: str) -> dict[str, Any]:
         target_width = int(job.get("target_width", 3091))
         if target_width <= width:
             raise ValueError("expanded job target_width must exceed its source width")
-        archive_path = Path(str(job.get("archive", "")))
-        if not archive_path.is_file():
-            raise FileNotFoundError("function-preserving expansion requires the verified AVENDI_Y8_FULL.zip")
-        from .frozen import _donor
-        from .foundation import verify_subset
-        verify_subset(archive_path)
-        with ZipFile(archive_path) as zf:
-            small, source_receipt, _, _ = _donor(zf, seed, "small", str(dev))
+        from .frozen import executor_parent
+        small,source_receipt,_,_=executor_parent(job,output,"small",dev)
         if source_receipt.get("width") != width or source_receipt.get("metrics", {}).get("rows_seen") != 8192:
             raise ValueError("historical donor width or exposure does not match registered expansion source")
         small.eval()

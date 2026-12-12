@@ -547,3 +547,8 @@ Full dual-T4 execution, production confirmation and performance remain pending.
 ### 2026-12-12 | Codex | Pin the replacement owner notebook
 Regenerated AVENDI_V8_Y8B_T4X2.ipynb against b41a650c. Verified builder equality, syntax, launch settings and miniature export/restart at that commit.
 Owner-side dual-T4 qualification is still required.
+
+### 2026-12-12 | Codex | Independent Y8B training
+Verified both extracted source subsets from owner files and the 465-job dependency closure without Y4 or an extra pack.
+Added a separately identified 393-job procedural mode with same-seed ladder parents and new retrieval training. 29 targeted CPU tests passed, two unrelated tests deselected.
+Real dual-T4 execution remains pending.

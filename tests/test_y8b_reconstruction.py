@@ -197,3 +197,48 @@ def test_incompatible_checkpoint_rejected(tmp_path):
     scaling.run(job,tmp_path,'cpu')
     with pytest.raises(ValueError,match='provenance'):
         scaling.run(dict(job,seed=19),tmp_path,'cpu')
+
+
+def test_both_plans_close_and_resume(tmp_path):
+    rows=c.registry()
+    mount=tmp_path/'input'
+    mount.mkdir()
+    fresh=c.choose_plan(rows,tmp_path,mount)
+    assert len(fresh)==393 and all(c.needs(r) is None for r in fresh.values())
+    for name in (c.intake.Y7_FULL,c.intake.Y8_FULL):
+        (mount/'y8-full'/Path(name).stem).mkdir(parents=True)
+    assert c.choose_plan(rows,tmp_path,mount)==rows and len(rows)==465
+    for plan,donors in [(fresh,{}),(rows,{c.intake.Y7_FULL:'VERIFIED_SUBSET',c.intake.Y8_FULL:'VERIFIED_SUBSET'})]:
+        done={}
+        while True:
+            ready,blocked=c.eligible(plan,done,{},donors)
+            if not ready:
+                break
+            done.update(dict.fromkeys(ready))
+        assert not blocked and len(done)==len(plan)
+    c.write(tmp_path/'identity.json',c.identity(fresh))
+    assert c.choose_plan(rows,tmp_path,mount)==fresh
+
+
+def test_fresh_memory_and_parent_identity(tmp_path):
+    from experiments.avendi_y8b import frozen
+    plan=c.independent(c.registry())
+    row=dict(plan['C-memory-7'],updates=2,families=1)
+    c.worker(row,tmp_path,tmp_path,'cpu',c.identity(plan))
+    out=tmp_path/'jobs'/row['id']
+    assert c.read(out/'RESULT.json')['origin']=='fresh'
+    assert len(torch.load(out/'fresh_memory.pt',weights_only=True)['train'])==2
+    job=plan['S-drift-w96-zero-7']
+    key=job['fresh_parent']
+    folder=tmp_path/'jobs'/key
+    folder.mkdir()
+    checkpoint=folder/(key+'.pt')
+    # Synthetic checkpoint fixture only, never a development receipt.
+    model=scaling._model(96,7,'endpoint_loss')
+    torch.save(dict(job_id=key,model=model.state_dict(),update=512),checkpoint)
+    sha=c.sha(checkpoint)
+    c.write(folder/'RESULT.json',dict(checkpoint_sha256=sha,seed=7,width=96,rows_seen=8192,status='COMPLETED'))
+    loaded,_,_,_=frozen.executor_parent(dict(job,parent_sha=sha),out,'small','cpu')
+    torch.testing.assert_close(loaded.emb.weight,model.emb.weight)
+    with pytest.raises(ValueError,match='digest'):
+        frozen.executor_parent(dict(job,parent_sha='bad'),out,'small','cpu')

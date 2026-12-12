@@ -123,8 +123,15 @@ def acquisition(job, output, device):
 def frozen_memory(job, output, device):
     seed = job['seed']
     member = f'jobs/mechanism-y8.memory.learned_retrieval-{seed}/weights.pt'
-    with zipfile.ZipFile(job['archive']) as z:
-        state = torch.load(io.BytesIO(z.read(member)), map_location=device, weights_only=True)
+    if job.get('origin')=='fresh':
+        from experiments.avendi_y8.mechanisms import run_job
+        member='fresh_memory.pt'
+        run_job('y8.memory.learned_retrieval',seed,device,canary=False,
+                output_path=str(output/member),steps=job['updates'],evaluate=False)
+        state=torch.load(output/member,map_location=device,weights_only=True)
+    else:
+        with zipfile.ZipFile(job['archive']) as z:
+            state = torch.load(io.BytesIO(z.read(member)), map_location=device, weights_only=True)
     if state['seed'] != seed or state['arm'] != 'y8.memory.learned_retrieval':
         raise ValueError('memory checkpoint identity mismatch')
     state = state['state_dict']

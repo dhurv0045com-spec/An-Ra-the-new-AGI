@@ -1,7 +1,6 @@
 """Frozen, same-case interventions. Never consume a sealed or archived transfer panel."""
-import zipfile
 import torch
-from .frozen import _donor, _score_panel, _paired_family
+from .frozen import executor_parent, _score_panel, _paired_family
 from experiments.avendi_y8.scale import _episode_batch
 from experiments.avendi_y8.campaign import write
 
@@ -14,8 +13,7 @@ def jobs():
 @torch.no_grad()
 def run(job,output,device):
     seed=job['seed']
-    with zipfile.ZipFile(job['archive']) as z:
-        model, _, sha, _ = _donor(z,seed,job['size'],device)
+    model,_,sha,_=executor_parent(job,output,job['size'],device)
     panel=_episode_batch(seed+879023,job.get('families',128),'dev')
     results={}
     baseline,_=_score_panel(model,panel,'native')

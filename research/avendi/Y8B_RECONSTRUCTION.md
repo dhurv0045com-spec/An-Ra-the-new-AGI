@@ -8,13 +8,19 @@ Import [the notebook](../../notebooks/AVENDI_V8_Y8B_T4X2.ipynb), enable Internet
 
 | Situation | Action |
 | --- | --- |
-| Fresh run without donors | 294 rows are initially runnable. Unavailable donors block only dependents. Full confirmation waits for the registered cohort. |
+| Existing Y8 FULL with both extracted folders | All 465 jobs are reachable if checks and parent jobs pass. No separate foundation upload is required. Y4 adds optional comparisons outside the 465. |
+| No inputs | Automatically select the 393-job independent protocol. It generates procedural training examples and trains its own parent models. 297 jobs are initially eligible. The other 96 wait for their prerequisites. |
+| Partial or corrupt historical inputs | Recognized historical folders select the historical protocol. Failed verification blocks affected jobs. The campaign never replaces a rejected checkpoint with a fresh model under the same protocol. |
 | Continuing | Attach just the most recent AVENDI_Y8B_RUN_FULL.zip or its extracted output folder. It carries cumulative jobs, the donor subsets already admitted, optimizer checkpoints for interrupted scaling runs, diagnostics and lock state. Add missing donors if previously unavailable. |
 | Reviewing | Start with RUN_SUMMARY and RUN_ANALYSIS. Use RUN_EVIDENCE for predictions and traces. SESSION.json lists completed, pending, gated, blocked and failed work. A successful Kaggle exit may represent a partial session. |
 | Worker fails | Inspect failures/<id>.json and runtime wave logs in the export. A fresh allocation retries unfinished work. A source change requires requalification and a new cohort. Never mix pre-reconstruction shards. |
 | GPU process killed without export | Recover the last successful export. A hard platform kill can lose work since that export. There is no external persistence service. |
 
 The foundation pack is a selection of byte-verified inputs. The source-controlled historical.json pins sizes and SHA-256 values derived from the original whole-archive-verified downloads. It includes six categorical models and their result records, three retrieval models, Y7 X1/X2/X4/reader pointers, manifests, weights and parity records, and optional Y4 byte baselines when available. No optimizer continuation is inferred from these historical weights. The loader accepts only exact pinned subset membership. Folder intake hashes the required files, leaving unrelated files unused. Extracted continuation verifies the internal index and job receipts. These checks detect accidental corruption and do not authenticate an adversary who can rewrite all hashes. Only attach owner-controlled outputs.
+
+### Independent mode
+
+The no-input plan has digest ee2a6af59a8a00cc9ae50aa0d14690e95f137237d925c9c45566826f24bac633. It excludes 36 historical, 18 stopping-control and 18 continual-adaptation jobs that require original Y7 evidence. It trains three new retrieval models and uses 512-update, 8,192-presentation categorical ladder checkpoints for 81 expansion, drift, crossover and reader-integration jobs. These measure newly trained parents. They cannot establish historical replay parity. The plan is fixed before training and restored by protocol digest. SESSION.json identifies the mode. Never pool the two protocols as independent replications. Start in a clean Kaggle session to change modes. Older exports continue with their original pinned notebook.
 
 ## Findings that changed the design
 

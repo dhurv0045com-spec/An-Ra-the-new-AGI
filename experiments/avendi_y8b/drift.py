@@ -1,10 +1,8 @@
 """One identical update from the same learned score operator at every width."""
 from pathlib import Path
-from zipfile import ZipFile
-import hashlib
 import torch
 from experiments.avendi_y8.scale import _answer_loss,_episode_batch,_score
-from .frozen import _donor
+from .frozen import executor_parent
 from .scaling import WIDTHS,_model,expand_frozen
 
 
@@ -20,8 +18,7 @@ def matrix(model):
 
 
 def run(job,output:Path,device):
-    with ZipFile(job['archive']) as z:
-        parent,_,ckpt,_=_donor(z,job['seed'],'small',device)
+    parent,_,ckpt,_=executor_parent(job,output,'small',device)
     w=job['width']
     model=parent if w==96 else _model(w,job['seed'],'reference').to(device)
     if w!=96:
