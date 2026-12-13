@@ -1,5 +1,15 @@
 # ELENDRIL
 
+**Latest owner result · V9.1 · 13 December 2026**
+
+[Start here for the next agent](context.md) · [Detailed study report](Experiment%20Result/V9.1/REPORT.md) · [Verified metrics](Experiment%20Result/V9.1/metrics.json) · [Registered design](research/v91/PROGRAM.md)
+
+Value supervision raised paired decision accuracy from **50.99% to 57.79%** across five frozen seeds. It also reduced abstention recall by 30.10 percentage points and increased expected regret. **No promotion.** The next question is whether separately learning the best alternative to buying information can preserve the gain while reducing costly errors on unfamiliar stakes.
+
+The owner archive passed replay for 80/80 required fits, 12/30 optional fits and 25/25 frozen evaluations. Two unfinished optional fits have recovery state. The [review tool](tools/v91_owner_review.py) reproduces the evidence. [Gauntlet 2.1](gauntlet/AGENT.md) provides public development controls for future work.
+
+## Research lineage
+
 ELENDRIL studies cumulative, resource-efficient learning through one neural cognitive loop. Completed V7.1 and S8/S20 owner studies show narrow evidence dependence with brittle generalization and substantial seed variation. Historical implementations and ELD-DEV-001–004 evidence remain preserved. The [V7.17 owner study](Experiment%20Result/V7.17/README.md) demonstrates a matched lower-LR improvement while novel chain tasks still fail. Underlying causes of the remaining grounding/composition failure are unresolved; [the registered investigation](research/v7.17/README.md) separates initialization/order effects from capacity claims.
 
 - [Current state](docs/CURRENT_STATE.md), [handoff](docs/HANDOFF.md) and [cognitive kernel](docs/COGNITIVE_KERNEL.md)

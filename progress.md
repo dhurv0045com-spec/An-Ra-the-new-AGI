@@ -718,3 +718,8 @@ The 56-test Gauntlet, Palantiri and V9 suite passed, followed by 18 focused pass
 ### 2026-12-12 | Codex | Gauntlet release verification
 Ten selected X8, X9A and V9 compatibility tests passed. A CLI regression verified in-place follow-up leaves the original bundle unchanged.
 Replayed the 11 public fixture checks and matched the archived summary. Attribution of any trained-model failure remains open.
+
+### 2026-12-13 | Codex | V9.1 owner results and handoff
+Verified FULL archive and replayed 92 completed fits and 25 confirmation evaluations. Two optional fits have active recovery slots.
+Value gained 6.80 joint points versus Numeric but lost 30.10 abstention points and increased expected regret. Three of six gates passed. No promotion.
+Published curated metrics, error decomposition, reproduction tool and README/context handoff. No new training or weight inference.

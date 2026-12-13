@@ -2,7 +2,7 @@
 
 [Notebook](../../notebooks/ELENDRIL_V91_KAGGLE_T4X2.ipynb) · [Study and decision rules](PROGRAM.md) · [Palantiri feedback](PALANTIRI_FEEDBACK.md)
 
-**Ready for owner qualification.** GPU timing, AMP stability, available space and scientific results are unverified until the Kaggle run.
+**Owner run reviewed 13 December 2026.** [V9.1 results](../../Experiment%20Result/V9.1/REPORT.md) cover the completed required study and 12 optional fits. The commands below preserve the original launch and recovery procedure.
 
 1. Import the .ipynb into a new Kaggle notebook. Enable Internet for the pinned GitHub checkout. The first run needs no dataset or previous weights. Do not attach V9 outputs.
 2. Run All with `OWNER_AUTHORIZED = False`. Expect the Palantiri doctor, 110 registered fits, then `Preflight finished. Zero research jobs launched.` The flag is in the first code cell.
