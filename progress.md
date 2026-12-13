@@ -555,3 +555,10 @@ Real dual-T4 execution remains pending.
 
 ### 2026-12-12 | Codex | Publish dual-mode notebook
 Pinned the original Y8B notebook path to the independent-mode source. Verified generated cells and local notebook equality.
+
+### 2026-12-13 | Codex | Review owner V8-Y8B evidence
+Verified the supplied archives, rescored 186 development and 42 held-out prediction sets and checked the locked capacity counts.
+Recorded expansion preservation, failed added-capacity gate and new program shortcut controls. Trained weights were not supplied.
+
+### 2026-12-13 | Codex | Publish Y8B owner handoff
+Linked the owner report, verified metrics and replay instructions from README and context. Distinguished historical qualification from GPU findings and open hypotheses.

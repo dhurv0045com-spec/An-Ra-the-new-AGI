@@ -1,6 +1,6 @@
 # V8-Y8B | Hitchhiker reconstruction
 
-This is the active protocol. It supersedes the previous execution contract and local launcher variants. The owner experiment has **no new GPU result yet**. Engineering checks are listed in [qualification](Y8B_QUALIFICATION.md). See the [prior evidence audit](Y8B_LEGACY_AUDIT.md) and [branch inventory](Y8B_RECOVERY_INVENTORY.md).
+This is the active protocol. It supersedes the previous execution contract and local launcher variants. [The owner run completed all 465 jobs on 2026-12-13](../../Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md). Engineering checks are listed in [qualification](Y8B_QUALIFICATION.md). See the [prior evidence audit](Y8B_LEGACY_AUDIT.md) and [branch inventory](Y8B_RECOVERY_INVENTORY.md).
 
 ## Run and recover
 

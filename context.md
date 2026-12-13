@@ -1,6 +1,37 @@
-> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](research/avendi/Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. Owner GPU qualification remains pending.
+# Hitchhiker research handoff
 
-# Avendi V8-Y4, V8-Y2, AN-RA V8-Y1 & Hitchhiker context
+## V8-Y8B owner results · 2026-12-13
+
+**465/465 jobs completed on Kaggle T4 ×2.** All registered jobs finished with zero failures, blocks or gates. No continuation is needed. The [detailed report](Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md) and [verified counts and hashes](Experiment%20Result/Avendi-V8-Y8B/owner-run/verified.json) are the current evidence.
+
+| Categorical model | Confirmation | Transfer |
+| --- | ---: | ---: |
+| Small, 25,232 parameters | 384/384 | 384/384 |
+| Large, 19,310,037 parameters trained from scratch with the original recipe | 16/384 | 11/384 |
+| Large, expanded from the trained small model | 384/384 | 384/384 |
+
+Each count pools three seeds with 128 graph families each. A family passes only when all eight versions are correct. **Expansion preserved the small model’s solution.** On the separate typed capacity test the small model won 182/384 to 133/384. The larger model lost on every seed.
+
+### Reconstruct the run
+
+* The notebook release was `41de50d2`. It ran [source c5c25f9d](https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI/tree/c5c25f9dbcb334c9eba92f54052da9fcbd1f5ea0/experiments/avendi_y8b). The [protocol](research/avendi/Y8B_RECONSTRUCTION.md) identifies the historical plan. The separate 393-job input-free mode has no results from this run.
+* The two extracted folders were `AVENDI_Y8_FULL` and `AVENDI_Y7_Y4_Y5_FULL`. Both verified. Standalone Y4 was absent and affects only optional comparisons. The foundation pack contains historical parents. Preserve RUN_FULL privately for new checkpoint inference. The supplied evidence omits 372 weight files.
+* From the repository root run `python tools/verify_y8b_owner_run.py "<archive-directory>"` with Python 3.11 or later. Use the exact three names and digests in verified.json. The verifier checks receipts, panel matching, public graph walks, 186 development sets, 42 held-out sets and the two post-hoc program controls. It does not rerun trained models.
+* The lock opened after 465 completions. Keep the 43,008 held-out predictions as historical evidence. Use fresh seeds and panels for the next decision. The earlier [CPU qualification](research/avendi/Y8B_QUALIFICATION.md) and [frozen audit](Experiment%20Result/Avendi-V8-Y8B/RESULTS.md) describe earlier stages.
+
+### What to test next
+
+1. **Separate training stability from capacity.** Native development totals at widths 96, 192, 384, 768, 1536 and 3091 were 384, 384, 384, 307, 181 and 10 out of 384. The expanded model began at perfect development accuracy. Its parent already had 8,192 presentations. A deterministic tie-break selected it over fresh repairs. Do not count the tied repairs as confirmed.
+2. **Preregister the four fresh comparisons.** Cross native and fixed-gain cosine addressing with learning rates 0.001 and 0.0001. Keep exposures matched. Score every arm on new families. Log first-edge rank, entropy and per-hop state drift. Naive normalization had perfect measured first-edge rank but zero complete families. The attention distribution was too diffuse for reliable traversal.
+3. **Require a harder capacity win.** Compare widths 96 and 3091 on matched typed tasks. Shuffle the same curriculum examples to isolate order. Small curriculum reached 2,151/2,304 development families. The locked capacity result above concerns the joint scorer, a different comparison.
+4. **Repair evaluation before claiming program learning.** An initial queried bit XOR register f scored 211/384 while local supervision scored 151/384. Randomize the final operation and include the shortcut and an interpreter oracle. Add an explicit absent-memory output before interpreting the relevant-deletion failure.
+5. **Investigate transfer.** Relation binding dropped from 93.4% on long familiar syntax to 1.6% on long unseen syntax. Separate parser errors from executor errors. Measure new-context acquisition alongside forgetting because freezing left both newest contexts at zero.
+
+The [owner report](Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md) contains per-seed results, control comparisons, statistical limits and the recommended experiment. No new training or rerun is implied by this handoff.
+
+## Earlier campaigns and historical plans
+
+The dated entries below preserve previous decisions. References to upcoming runs apply to their original dates.
 
 **2026-11-27.** [Y5 foundation campaign](research/avendi/Y5_FOUNDATION.md) and [owner readiness and launch](research/avendi/Y5_READINESS.md).
 

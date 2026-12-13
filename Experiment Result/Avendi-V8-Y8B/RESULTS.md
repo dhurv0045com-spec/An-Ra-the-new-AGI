@@ -1,6 +1,8 @@
 # Y8B release and evidence
 
-## What has actually run
+**2026-12-13** · [Completed 465-job GPU run and scientific conclusions](owner-run/RESULTS.md) · [Verified metrics](owner-run/verified.json)
+
+## Earlier intake and frozen evaluations
 
 The immutable Y8, Y7 and Y4 archives passed their pinned SHA-256 checks. Of the historical 63 pending jobs, 57 name the available Y7 donor, three name the available Y4 archive and three name the missing optional Y6 archive. A present file establishes input availability. Historical stage gates and learned outcomes still require execution. See [intake evidence](INTAKE.json).
 

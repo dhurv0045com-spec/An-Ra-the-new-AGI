@@ -1,4 +1,4 @@
-> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. Owner GPU qualification remains pending.
+> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. [The owner run completed all 465 jobs on 2026-12-13](../../Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md).
 
 # Avendi V8-Y8B execution contract
 

@@ -1,6 +1,6 @@
 # V8-Y8B qualification record | 2026-12-12
 
-**Disposition** Published for owner-side T4 qualification. Full training, GPU timing, the production lock and scientific confirmation remain pending. No historical measurement below counts as a new scaling result.
+[The owner run completed all 465 jobs on 2026-12-13](../../Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md). This document records the earlier preflight checks. No historical measurement below counts as a new scaling result.
 
 ## Actual executions
 

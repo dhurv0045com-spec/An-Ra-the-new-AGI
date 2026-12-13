@@ -1,6 +1,24 @@
-> **V8-Y8B | 2026-12-12**  See the [active reconstruction and Run All instructions](research/avendi/Y8B_RECONSTRUCTION.md). Earlier launch instructions are historical. Owner GPU qualification remains pending.
+# Hitchhiker | AN-RA and Avendi
 
-# Avendi V8-Y2, AN-RA V8-Y1 & Hitchhiker — Elendril mechanism investigation
+## V8-Y8B owner results · 2026-12-13
+
+**465/465 jobs completed on Kaggle T4 ×2.** All registered jobs finished with zero failures, blocks or gates. No continuation is needed. The [detailed report](Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md) and [verified counts and hashes](Experiment%20Result/Avendi-V8-Y8B/owner-run/verified.json) are the current evidence.
+
+| Categorical model | Confirmation | Transfer |
+| --- | ---: | ---: |
+| Small, 25,232 parameters | 384/384 | 384/384 |
+| Large, 19,310,037 parameters trained from scratch with the original recipe | 16/384 | 11/384 |
+| Large, expanded from the trained small model | 384/384 | 384/384 |
+
+Each count pools three seeds with 128 graph families each. A family passes only when all eight versions are correct. **Expansion preserved the small model’s solution.** On the separate typed capacity test the small model won 182/384 to 133/384. The larger model lost on every seed.
+
+The next study should test two training changes on fresh held-out families. A learning rate of 0.0001 and fixed-gain cosine addressing each reached 384/384 on development data. Only one categorical winner advanced through selection, so both repairs still need independent confirmation.
+
+[Next-agent handoff](context.md) · [Experiment design and recovery](research/avendi/Y8B_RECONSTRUCTION.md) · [Pinned notebook](notebooks/AVENDI_V8_Y8B_T4X2.ipynb) · [Evidence verifier](tools/verify_y8b_owner_run.py)
+
+## Earlier campaigns and historical plans
+
+The dated entries below preserve previous decisions. References to upcoming runs apply to their original dates.
 
 **2026-12-06.** [GAUNTLET Universal Evaluation](gauntlet/AGENT.md) ([constitution](gauntlet/GAUNTLET.md), `python -m gauntlet --help`).
 
