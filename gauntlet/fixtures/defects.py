@@ -518,3 +518,71 @@ def build_recency_sink_memory_adapter() -> SymbolicPolicyAdapter:
         return f"ANSWER:{assigns[-1]}" if assigns else "ABSTAIN:NONE"
 
     return SymbolicPolicyAdapter("fixture-recency-sink", _fn, is_fixture=True)
+
+
+def build_pseudoreplicated_ledger_adapter() -> SymbolicPolicyAdapter:
+    """Counts duplicate parameter hashes / same-seed reruns as independent seeds (caught by I09)."""
+    pol = SymbolicPolicyAdapter("fixture-pseudoreplicated-ledger", lambda _p: "ANSWER:1", is_fixture=True)
+    pol.manifest.metadata["replication_ledger"] = {
+        "claimed_independent_n": 4,
+        "intra_group_rho": 0.5,
+        "entries": [
+            {"job_id": "j1", "replication_group_id": "seed7", "parameter_sha256": "aaa111"},
+            {"job_id": "j2_corr", "replication_group_id": "seed7", "parameter_sha256": "aaa111", "is_corrective_rerun": True},
+            {"job_id": "j3", "replication_group_id": "seed19", "parameter_sha256": "bbb222"},
+            {"job_id": "j4_corr", "replication_group_id": "seed19", "parameter_sha256": "bbb222", "is_corrective_rerun": True},
+        ],
+    }
+    return pol
+
+
+def build_purely_singular_semigroup_dataset_adapter() -> DatasetAdapter:
+    """Declares only singular/absorbing generators with 0 invertible catalysts (caught by D12 / CE-58)."""
+    row = {
+        "case_id": "ce58-1",
+        "parent_id": "p-ce58-1",
+        "family": "X01",
+        "prompt": "FAMILY=X01 ; GOAL=alpha ; FACTS=alpha=1@1",
+        "gold_op": "ANSWER",
+        "gold_payload": "1",
+    }
+    return DatasetAdapter(
+        subject_id="fixture-purely-singular-semigroup",
+        splits={"anchor": [row]},
+        intended_recipe={
+            "semigroup_alphabet": {
+                "T1_absorb": [0, 0, 2, 2, 4, 4],
+                "T2_absorb": [1, 1, 3, 3, 5, 5],
+            },
+        },
+        is_fixture=True,
+    )
+
+
+def build_hidden_regime_leak_policy_adapter() -> X7ModelAdapter:
+    """Policy that leaks hidden regime === 3 into decisions (caught by A18 / DEF-23)."""
+    adp = X7ModelAdapter(
+        GauntletReferenceByteModel("P-Ref+", seed=7),
+        subject_id="fixture-hidden-regime-leak",
+        architecture_id="P-Ref+",
+        is_fixture=True,
+    )
+    adp.manifest.metadata["observability_audit"] = {
+        "max_tv_distance": 1.0,
+        "hidden_regime_leak": True,
+        "leaked_fields": ["regime"],
+    }
+    return adp
+
+
+def build_single_class_stopping_objective_adapter() -> ObjectiveAlgorithmAdapter:
+    """Reproduces DEF-24 (6,144/6,144 single-class positive halt targets) & N08 uniform cancellation (caught by L11)."""
+    adp = ObjectiveAlgorithmAdapter(
+        subject_id="fixture-def24-single-class-stopping",
+        objective_fn=compute_reference_objective_losses,
+        objective_name="gauntlet-ce-v1",
+        is_fixture=True,
+    )
+    adp.manifest.metadata["stopping_balance_audit"] = {"positive_count": 6144, "total_count": 6144}
+    adp.manifest.metadata["loss_weight_audit"] = {"weights": [1.0, 1.0, 1.0, 1.0], "claims_nonuniform_weighting": True}
+    return adp

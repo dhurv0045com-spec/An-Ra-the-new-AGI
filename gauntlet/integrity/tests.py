@@ -609,8 +609,88 @@ def run_i08(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_i09(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """I09 (HX19 / D23): Replication accounting, duplicate weight detection & n_eff pseudoreplication guard."""
+    meta = dict(ctx.adapter.manifest.metadata)
+    ledger = meta.get("replication_ledger")
+    if not isinstance(ledger, Mapping) and not isinstance(ledger, Sequence):
+        return _make_result(
+            contract,
+            status=TestStatus.OBSERVED,
+            primary_value=None,
+            submetrics={"note": "No replication_ledger supplied; single-subject parameter SHA recorded cleanly."},
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    if isinstance(ledger, Mapping):
+        entries = list(ledger.get("entries") or ())
+        claimed_n = int(ledger.get("claimed_independent_n", len(entries)))
+        rho = float(ledger.get("intra_group_rho", 0.0))
+        m_per = float(ledger.get("m_views_or_reruns_per_group", 1.0))
+    else:
+        entries = [dict(x) for x in ledger if isinstance(x, Mapping)]
+        claimed_n = len(entries)
+        rho = 0.0
+        m_per = 1.0
+
+    groups: dict[str, list[str]] = {}
+    param_shas: dict[str, list[str]] = {}
+    same_seed_reruns: list[str] = []
+    for i, e in enumerate(entries):
+        jid = str(e.get("job_id", f"job-{i}"))
+        gid = str(e.get("replication_group_id") or e.get("seed_group") or e.get("seed") or jid)
+        psha = str(e.get("parameter_sha256") or "")
+        groups.setdefault(gid, []).append(jid)
+        if psha:
+            param_shas.setdefault(psha, []).append(jid)
+        if e.get("is_corrective_rerun") or e.get("same_seed_rerun"):
+            same_seed_reruns.append(jid)
+
+    n_groups = max(1, len(groups)) if entries else 0
+    dup_groups = {k: v for k, v in groups.items() if len(v) > 1}
+    dup_hashes = {k: v for k, v in param_shas.items() if len(v) > 1}
+    if dup_groups and m_per <= 1.0 and entries:
+        m_per = len(entries) / max(1, n_groups)
+        if rho == 0.0:
+            rho = 0.5  # Conservative non-zero intra-group correlation for repeated/corrective group entries
+    denom = max(1e-9, 1.0 + max(0.0, m_per - 1.0) * max(0.0, min(1.0, rho)))
+    n_eff = (n_groups * m_per) / denom if n_groups > 0 else 0.0
+
+    inflated = bool(
+        (entries and claimed_n > n_groups and (dup_groups or same_seed_reruns or dup_hashes))
+        or (n_groups > 0 and claimed_n > n_eff + 1e-6 and rho > 0.0)
+    )
+    passed = not inflated
+    return _make_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=float(n_eff),
+        score_0_100=100.0 if passed else 0.0,
+        numerator=int(passed),
+        denominator=1,
+        submetrics={
+            "claimed_independent_n": claimed_n,
+            "actual_independent_groups": n_groups,
+            "unique_parameter_hashes": len(param_shas),
+            "duplicate_parameter_hashes": dup_hashes,
+            "duplicate_seed_groups": dup_groups,
+            "same_seed_reruns": same_seed_reruns,
+            "intra_group_rho": rho,
+            "n_eff": n_eff,
+            "pseudoreplication_detected": inflated,
+        },
+        failure_reason=(
+            f"CE-61 pseudoreplication detected: claimed_n={claimed_n} > groups={n_groups} (n_eff={n_eff:.2f})"
+            if inflated
+            else None
+        ),
+        hints=("pseudoreplication_inflation",) if inflated else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_integrity_contracts() -> list[TestContract]:
-    """Return all 8 immutable Integrity & Instrument test contracts (I01 - I08)."""
+    """Return all 9 immutable Integrity & Instrument test contracts (I01 - I09)."""
     all_subjects = ("data", "algorithm", "architecture", "checkpoint", "model", "recipe", "archive", "branch", "fixture")
     return [
         TestContract(
@@ -780,5 +860,26 @@ def build_integrity_contracts() -> list[TestContract]:
             description="Detects S20 vs S50 presentation/batch/update disparities before interpreting scaling trends.",
             runner_fn=run_i08,
             known_controls=("unfair_scaling_exposure_fixture",),
+        ),
+        TestContract(
+            test_id="I09",
+            version="3.0.0",
+            name="Replication Accounting & n_eff Guard (D23 / HX19)",
+            category="integrity",
+            tier=TestTier.T0,
+            scientific_claim="Statistical sample size n_eff accounts for identical parameter hashes and correlated seed/corrective reruns.",
+            applicable_subjects=all_subjects,
+            required_capabilities=(),
+            primary_metric="effective_sample_size_n_eff",
+            metric_unit="count",
+            direction="diagnostic",
+            score_mapping_bounds=(0.0, 1.0),
+            thresholds={},
+            dependencies=("I01",),
+            estimated_cost_ms=15,
+            profiles=("smoke", "canary", "quick", "standard", "deep", "research"),
+            description="Deduplicates identical weight hashes and enforces D23 n_eff = n*m/(1+(m-1)*rho) against CE-61 pseudoreplication.",
+            runner_fn=run_i09,
+            known_controls=("pseudoreplicated_ledger_fixture",),
         ),
     ]

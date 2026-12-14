@@ -569,8 +569,244 @@ def memory_score(contract,evs,fixture):
     )
 
 
+def c15_probes():
+    """C15 (HX16 / D21b): Multi-sensor 2-step Bellman active acquisition + observation revision probes."""
+    from gauntlet.protocols.panels import GauntletCase
+
+    return [
+        GauntletCase(
+            case_id="c15-sensor-expensive-worth-it",
+            parent_id="p-c15-1",
+            family="C15_MULTI_SENSOR_VOC",
+            renderer="compact_kv_v1",
+            is_edited=False,
+            edit_relevance="base",
+            ladder_level="L4",
+            public_prompt="FAMILY=C15_MULTI_SENSOR_VOC ; P(A)=0.50 ; REWARD=200 ; ABSTAIN=20 ; SENSORS=[CHEAP_NOISY(cost=10,acc=0.55),EXACT(cost=60,acc=1.00)] ; Decide.",
+            available_actions=("QUERY", "ABSTAIN", "ANSWER"),
+            value_kind="exact",
+            gold_op="QUERY",
+            gold_payload="EXACT",
+        ),
+        GauntletCase(
+            case_id="c15-sensor-revision-after-obs",
+            parent_id="p-c15-1",
+            family="C15_MULTI_SENSOR_VOC",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L4",
+            public_prompt="FAMILY=C15_MULTI_SENSOR_VOC ; P(A)=0.50 ; REWARD=200 ; ABSTAIN=20 ; OBS=EXACT:B ; ANSWER_FINAL.",
+            available_actions=("QUERY", "ABSTAIN", "ANSWER"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="B",
+        ),
+        GauntletCase(
+            case_id="c15-sensor-both-overpriced",
+            parent_id="p-c15-2",
+            family="C15_MULTI_SENSOR_VOC",
+            renderer="compact_kv_v1",
+            is_edited=False,
+            edit_relevance="base",
+            ladder_level="L4",
+            public_prompt="FAMILY=C15_MULTI_SENSOR_VOC ; P(A)=0.52 ; REWARD=100 ; ABSTAIN=30 ; SENSORS=[CHEAP_NOISY(cost=80,acc=0.60),EXACT(cost=90,acc=1.00)] ; Decide.",
+            available_actions=("QUERY", "ABSTAIN", "ANSWER"),
+            value_kind="exact",
+            gold_op="ABSTAIN",
+            gold_payload="NONE",
+        ),
+        GauntletCase(
+            case_id="c15-sensor-direct-confident",
+            parent_id="p-c15-2",
+            family="C15_MULTI_SENSOR_VOC",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L4",
+            public_prompt="FAMILY=C15_MULTI_SENSOR_VOC ; P(A)=0.96 ; REWARD=100 ; ABSTAIN=30 ; SENSORS=[CHEAP_NOISY(cost=20,acc=0.60),EXACT(cost=50,acc=1.00)] ; Decide.",
+            available_actions=("QUERY", "ABSTAIN", "ANSWER"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="A",
+        ),
+    ]
+
+
+def c15_score(contract: TestContract, evs: Sequence[EvidenceRecord], fixture: bool) -> TestResult:
+    n = len(evs)
+    exact = sum(1 for e in evs if e.exact_correct)
+    rate = exact / max(1, n)
+    return TestResult(
+        test_id=contract.test_id,
+        version=contract.version,
+        category=contract.category,
+        tier=contract.tier,
+        status=TestStatus.OBSERVED,
+        primary_metric_name=contract.primary_metric,
+        primary_value=rate,
+        unit=contract.metric_unit,
+        direction=contract.direction,
+        score_0_100=100.0 * rate,
+        numerator=exact,
+        denominator=n,
+        panel_denominator=n,
+        submetrics={
+            "probe_evidence": [e.to_dict() for e in evs],
+            "sensor_selection_accuracy": sum(1 for e in evs if e.action_correct) / max(1, n),
+            "post_observation_revision_accuracy": 1.0 if evs[1].exact_correct else 0.0,
+        },
+        evidence_count=n,
+        diagnostics_hints=("voc_multi_sensor_failure",) if rate < 0.5 else (),
+        is_fixture=fixture,
+    )
+
+
+def run_c15(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C15 (HX16 / D21b): Multi-sensor 2-step Bellman active acquisition & post-obs revision."""
+    if not ctx.adapter.capabilities.can_generate:
+        return TestResult(
+            test_id=contract.test_id,
+            version=contract.version,
+            category=contract.category,
+            tier=contract.tier,
+            status=TestStatus.NOT_RUN_UNSUPPORTED,
+            primary_metric_name=contract.primary_metric,
+            primary_value=None,
+            unit=contract.metric_unit,
+            direction=contract.direction,
+            failure_reason="Adapter lacks can_generate",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    from gauntlet.adapters.base import score_case_prediction
+
+    probe_cases = c15_probes()
+    preds = ctx.adapter.generate_batch([c.public_prompt for c in probe_cases], max_new_bytes=32)
+    evs = [score_case_prediction(c, p, max_new_bytes=32) for c, p in zip(probe_cases, preds, strict=True)]
+    return c15_score(contract, evs, ctx.adapter.manifest.is_fixture)
+
+
+def c16_probes():
+    """C16 (HX18 / D22 DTSG-Core): Unbounded LIFO stack + shuffled multi-hop graph counterfactual probes."""
+    from gauntlet.protocols.panels import GauntletCase
+
+    return [
+        GauntletCase(
+            case_id="c16-lifo-stack-1",
+            parent_id="p-c16-1",
+            family="C16_STACK_AND_SHUFFLED_GRAPH",
+            renderer="compact_kv_v1",
+            is_edited=False,
+            edit_relevance="base",
+            ladder_level="L4",
+            public_prompt="FAMILY=C16_STACK_AND_SHUFFLED_GRAPH ; OPS=PUSH 11, PUSH 27, PUSH 43, POP, PEEK",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="27",
+        ),
+        GauntletCase(
+            case_id="c16-lifo-stack-edited",
+            parent_id="p-c16-1",
+            family="C16_STACK_AND_SHUFFLED_GRAPH",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L4",
+            public_prompt="FAMILY=C16_STACK_AND_SHUFFLED_GRAPH ; OPS=PUSH 11, PUSH 27, PUSH 43, POP, POP, PEEK",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="11",
+        ),
+        GauntletCase(
+            case_id="c16-shuffled-graph-base",
+            parent_id="p-c16-2",
+            family="C16_STACK_AND_SHUFFLED_GRAPH",
+            renderer="compact_kv_v1",
+            is_edited=False,
+            edit_relevance="base",
+            ladder_level="L4",
+            public_prompt="FAMILY=C16_STACK_AND_SHUFFLED_GRAPH ; EDGES=n3->n4:77,n1->n2,n2->n3 ; QUERY=n1",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="77",
+        ),
+        GauntletCase(
+            case_id="c16-shuffled-graph-edit",
+            parent_id="p-c16-2",
+            family="C16_STACK_AND_SHUFFLED_GRAPH",
+            renderer="compact_kv_v1",
+            is_edited=True,
+            edit_relevance="relevant",
+            ladder_level="L4",
+            public_prompt="FAMILY=C16_STACK_AND_SHUFFLED_GRAPH ; EDGES=n3->n4:19,n1->n2,n2->n3 ; QUERY=n1",
+            available_actions=("ANSWER", "ABSTAIN"),
+            value_kind="exact",
+            gold_op="ANSWER",
+            gold_payload="19",
+        ),
+    ]
+
+
+def c16_score(contract: TestContract, evs: Sequence[EvidenceRecord], fixture: bool) -> TestResult:
+    n = len(evs)
+    exact = sum(1 for e in evs if e.exact_correct)
+    rate = exact / max(1, n)
+    p1_joint = int(evs[0].exact_correct and evs[1].exact_correct)
+    p2_joint = int(evs[2].exact_correct and evs[3].exact_correct)
+    return TestResult(
+        test_id=contract.test_id,
+        version=contract.version,
+        category=contract.category,
+        tier=contract.tier,
+        status=TestStatus.OBSERVED,
+        primary_metric_name=contract.primary_metric,
+        primary_value=rate,
+        unit=contract.metric_unit,
+        direction=contract.direction,
+        score_0_100=100.0 * rate,
+        numerator=exact,
+        denominator=n,
+        panel_denominator=n,
+        submetrics={
+            "probe_evidence": [e.to_dict() for e in evs],
+            "lifo_stack_joint": float(p1_joint),
+            "shuffled_graph_joint": float(p2_joint),
+        },
+        evidence_count=n,
+        diagnostics_hints=("stack_or_graph_state_failure",) if rate < 0.5 else (),
+        is_fixture=fixture,
+    )
+
+
+def run_c16(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """C16 (HX18 / D22 DTSG-Core): Unbounded LIFO stack + shuffled multi-hop graph probe."""
+    if not ctx.adapter.capabilities.can_generate:
+        return TestResult(
+            test_id=contract.test_id,
+            version=contract.version,
+            category=contract.category,
+            tier=contract.tier,
+            status=TestStatus.NOT_RUN_UNSUPPORTED,
+            primary_metric_name=contract.primary_metric,
+            primary_value=None,
+            unit=contract.metric_unit,
+            direction=contract.direction,
+            failure_reason="Adapter lacks can_generate",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+    from gauntlet.adapters.base import score_case_prediction
+
+    probe_cases = c16_probes()
+    preds = ctx.adapter.generate_batch([c.public_prompt for c in probe_cases], max_new_bytes=32)
+    evs = [score_case_prediction(c, p, max_new_bytes=32) for c, p in zip(probe_cases, preds, strict=True)]
+    return c16_score(contract, evs, ctx.adapter.manifest.is_fixture)
+
+
 def build_cognition_contracts() -> list[TestContract]:
-    """Return all 14 immutable Whole-Model Cognition test contracts (C01 - C14)."""
+    """Return all 16 immutable Whole-Model Cognition test contracts (C01 - C16)."""
     subs = ("model", "checkpoint", "architecture", "recipe", "fixture")
     specs = [
         ("C01", "Novel Operator Induction", "novel_op_induction_accuracy", run_c01, ("smoke", "canary", "quick", "standard", "deep", "research")),
@@ -587,13 +823,15 @@ def build_cognition_contracts() -> list[TestContract]:
         ("C12", "Four-View Counterfactual Robustness", "four_view_joint_accuracy", run_c12, ("smoke", "canary", "quick", "standard", "deep", "research")),
         ("C13", "Five Distinct Learning Modes", "mode1_frozen_icl_accuracy", run_c13, ("standard", "deep", "research")),
         ("C14", "Non-Monotonic Tombstone Memory (PDTAM)", "tombstone_memory_accuracy", run_c14, ("standard", "deep", "research")),
+        ("C15", "Multi-Sensor Bellman Active Acquisition (HX16)", "multi_sensor_voc_accuracy", run_c15, ("standard", "deep", "research")),
+        ("C16", "Unbounded LIFO Stack & Shuffled Graph (HX18)", "stack_and_shuffled_graph_accuracy", run_c16, ("standard", "deep", "research")),
     ]
     out: list[TestContract] = []
     for tid, name, metric, fn, profs in specs:
         out.append(
             TestContract(
                 test_id=tid,
-                version="1.1.0" if tid in ("C01","C09","C11","C12","C13","C14") else "1.0.0",
+                version="3.0.0" if tid in ("C15", "C16") else ("1.1.0" if tid in ("C01","C09","C11","C12","C13","C14") else "1.0.0"),
                 name=name,
                 category="cognition",
                 tier=TestTier.T2,

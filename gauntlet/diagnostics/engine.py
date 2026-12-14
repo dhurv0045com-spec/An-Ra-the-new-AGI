@@ -379,13 +379,17 @@ def diagnose_run(
             )
         )
 
-    # HEXCORE Gen C-V5/V6/V7 native mechanism diagnostics (A14-A17, D11, C14)
+    # HEXCORE Gen C-V5/V6/V7/V8/V9 native mechanism diagnostics (A14-A18, D11-D12, I09, L11, C14-C16)
     hx_defect_specs = (
+        ("I09", "custody", "FIX_I09_REPLICATION_ACCOUNTING", "custody.replication_ledger", "CE-61 pseudoreplication or duplicate parameter hash counted as independent."),
         ("A14", "architecture", "FIX_A14_SPECTRAL_BOUND", "model.spectral_guard", "Weyl-amortized spectral norm exceeds tau bound."),
         ("A15", "architecture", "FIX_A15_BACKBONE_DRIFT", "model.backbone_layers", "Intermediate backbone layers drifted on frozen task."),
         ("A16", "architecture", "FIX_A16_SFPE_EXPANSION", "model.capacity_expansion", "Capacity expansion failed strict function preservation."),
         ("A17", "architecture", "FIX_A17_ROUTER_STARVATION", "model.competence_router", "State-stream gradient starved under confidence scale skew."),
+        ("A18", "architecture", "FIX_A18_POLICY_OBSERVABILITY", "model.policy_interface", "DEF-23 hidden-state policy leak (TV > 0 under identical public observation)."),
+        ("L11", "algorithm", "FIX_L11_STOPPING_BALANCE", "algorithm.stopping_objective", "DEF-24 single-class stopping collapse or N08 uniform weight cancellation."),
         ("D11", "data", "FIX_D11_OPERATOR_BIJECTIVITY", "data.operator_transitions", "Operator bank exhibits CE-52 semigroup collapse or non-coprime depths."),
+        ("D12", "data", "FIX_D12_CATALYST_BARRIER", "data.semigroup_alphabet", "CE-58 purely-singular semigroup alphabet lacks an invertible catalyst."),
     )
     for h_tid, h_layer, h_code, h_loc, h_hyp in hx_defect_specs:
         hr = by_id.get(h_tid)

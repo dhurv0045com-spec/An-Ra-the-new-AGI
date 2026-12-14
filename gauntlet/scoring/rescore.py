@@ -244,6 +244,22 @@ def _check(root, external_panel, failures, denominators, warnings):
                 for c, r in zip(memory_probes(), item["submetrics"]["probe_evidence"], strict=True)
             ]
             _compare_result(item, memory_score(contract, probes, subject.is_fixture))
+        if tid == "C15":
+            from gauntlet.cognition.tests import c15_probes, c15_score
+
+            probes = [
+                score_case_prediction(c, _prediction(r), max_new_bytes=32)
+                for c, r in zip(c15_probes(), item["submetrics"]["probe_evidence"], strict=True)
+            ]
+            _compare_result(item, c15_score(contract, probes, subject.is_fixture))
+        if tid == "C16":
+            from gauntlet.cognition.tests import c16_probes, c16_score
+
+            probes = [
+                score_case_prediction(c, _prediction(r), max_new_bytes=32)
+                for c, r in zip(c16_probes(), item["submetrics"]["probe_evidence"], strict=True)
+            ]
+            _compare_result(item, c16_score(contract, probes, subject.is_fixture))
     results = [_deserialize_result(r) for r in raw]
     card = build_scorecard(frozen, results, list(evidence.values()))
     if canonical_sha256(card.to_dict()) != canonical_sha256(scores["scorecard"]):

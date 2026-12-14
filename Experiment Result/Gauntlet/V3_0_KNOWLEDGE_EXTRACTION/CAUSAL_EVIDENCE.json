@@ -1,0 +1,101 @@
+{
+  "count": 5,
+  "interventions": [
+    {
+      "action_flip_rate_under_mute": 0.625,
+      "caveat": "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation.",
+      "checkpoint_id": "core-value-223",
+      "clean_joint_accuracy": 0.25,
+      "clean_mean_regret_cents": 7.575000000000001,
+      "evidence_level": "DIRECTIONAL_CAUSAL_INTERVENTION",
+      "joint_drop_under_mute": 0.2142857142857143,
+      "muted_joint_accuracy": 0.03571428571428571,
+      "muted_mean_regret_cents": 64.23571428571428,
+      "regret_increase_under_mute": 56.66071428571428,
+      "sham_control": {
+        "action_flip_rate": 0.5535714285714286,
+        "joint_accuracy": 0.03571428571428571,
+        "mean_regret_cents": 49.42857142857141
+      },
+      "status": "MEASURED",
+      "treatment": "core:value"
+    },
+    {
+      "action_flip_rate_under_mute": 0.21428571428571427,
+      "caveat": "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation.",
+      "checkpoint_id": "core-numeric-223",
+      "clean_joint_accuracy": 0.0,
+      "clean_mean_regret_cents": 18.39285714285715,
+      "evidence_level": "MECHANISTIC_SENSITIVITY",
+      "joint_drop_under_mute": 0.0,
+      "muted_joint_accuracy": 0.0,
+      "muted_mean_regret_cents": 43.42142857142854,
+      "regret_increase_under_mute": 25.028571428571393,
+      "sham_control": {
+        "action_flip_rate": 0.17857142857142858,
+        "joint_accuracy": 0.03571428571428571,
+        "mean_regret_cents": 36.032142857142865
+      },
+      "status": "MEASURED",
+      "treatment": "core:numeric"
+    },
+    {
+      "action_flip_rate_under_mute": 0.0,
+      "caveat": "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation.",
+      "checkpoint_id": "core-sham-223",
+      "clean_joint_accuracy": 0.03571428571428571,
+      "clean_mean_regret_cents": 37.21071428571428,
+      "evidence_level": "MECHANISTIC_SENSITIVITY",
+      "joint_drop_under_mute": 0.0,
+      "muted_joint_accuracy": 0.03571428571428571,
+      "muted_mean_regret_cents": 37.21071428571428,
+      "regret_increase_under_mute": 0.0,
+      "sham_control": {
+        "action_flip_rate": 0.05357142857142857,
+        "joint_accuracy": 0.03571428571428571,
+        "mean_regret_cents": 34.19642857142857
+      },
+      "status": "MEASURED",
+      "treatment": "core:sham"
+    },
+    {
+      "action_flip_rate_under_mute": 0.5714285714285714,
+      "caveat": "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation.",
+      "checkpoint_id": "rep1-value-1223",
+      "clean_joint_accuracy": 0.39285714285714285,
+      "clean_mean_regret_cents": 11.5125,
+      "evidence_level": "DIRECTIONAL_CAUSAL_INTERVENTION",
+      "joint_drop_under_mute": 0.25,
+      "muted_joint_accuracy": 0.14285714285714285,
+      "muted_mean_regret_cents": 19.25714285714286,
+      "regret_increase_under_mute": 7.7446428571428605,
+      "sham_control": {
+        "action_flip_rate": 0.5535714285714286,
+        "joint_accuracy": 0.25,
+        "mean_regret_cents": 17.817857142857143
+      },
+      "status": "MEASURED",
+      "treatment": "rep1:value"
+    },
+    {
+      "action_flip_rate_under_mute": 0.25,
+      "caveat": "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation.",
+      "checkpoint_id": "rep1-numeric-1223",
+      "clean_joint_accuracy": 0.03571428571428571,
+      "clean_mean_regret_cents": 16.914285714285707,
+      "evidence_level": "DIRECTIONAL_CAUSAL_INTERVENTION",
+      "joint_drop_under_mute": -0.07142857142857142,
+      "muted_joint_accuracy": 0.10714285714285714,
+      "muted_mean_regret_cents": 16.571428571428573,
+      "regret_increase_under_mute": -0.34285714285713453,
+      "sham_control": {
+        "action_flip_rate": 0.26785714285714285,
+        "joint_accuracy": 0.10714285714285714,
+        "mean_regret_cents": 16.076785714285716
+      },
+      "status": "MEASURED",
+      "treatment": "rep1:numeric"
+    }
+  ],
+  "schema": "gauntlet-causal-evidence-v3"
+}

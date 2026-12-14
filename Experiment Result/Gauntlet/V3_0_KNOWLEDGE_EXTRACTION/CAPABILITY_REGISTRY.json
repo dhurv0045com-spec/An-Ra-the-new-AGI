@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "capability_id": "CAP-AUX-VALUE-HEAD",
+      "integration_recommendation": "Retain auxiliary utility head ONLY alongside explicit abstention & regret calibration.",
+      "known_confounds": [
+        "Trade-off: lower abstention recall & higher mean regret vs Numeric on seen/unseen stakes."
+      ],
+      "mechanism": "Auxiliary Value Head (Utility(mode='value'))",
+      "source_branch": "Elendril (experiments/v91/model.py)",
+      "status": "DEMONSTRABLY_IMPROVES",
+      "supporting_experiments": [
+        "core-value-223"
+      ]
+    },
+    {
+      "capability_id": "CAP-BYTE-VALUE-REPRESENTATION",
+      "integration_recommendation": "Candidate replacement for separate unmasked float numeric branch.",
+      "known_confounds": [
+        "Requires testing post-observation Step-2 revision and decimal-padding invariance."
+      ],
+      "mechanism": "Unified Byte Stream + Utility Supervision (core:byte_value)",
+      "source_branch": "Elendril (experiments/v91/model.py)",
+      "status": "TRANSFERS_SUCCESSFULLY",
+      "supporting_experiments": [
+        "core-byte_value-223",
+        "core-byte_value-251"
+      ]
+    },
+    {
+      "capability_id": "CAP-RAW-BYTE-CORE",
+      "integration_recommendation": "Preserve as clean control baseline before claiming specialized numerical modules help.",
+      "known_confounds": [
+        "Observed seen-vs-unseen stake generalization degradation in V9.1; verify against all 5 seeds."
+      ],
+      "mechanism": "Unaugmented Byte Decision Core (core:raw)",
+      "source_branch": "Elendril (experiments/v91/model.py)",
+      "status": "WORTH_INVESTIGATING",
+      "supporting_experiments": [
+        "core-raw-223"
+      ]
+    },
+    {
+      "capability_id": "CAP-A13-EXECUTED-METACOG",
+      "integration_recommendation": "DO NOT INTEGRATE. Guarded permanently by I09, A18, L11, C01-C16.",
+      "known_confounds": [
+        "Memorized training catalog + halted class imbalance + stale evidence shortcut."
+      ],
+      "mechanism": "A13 ExecutedMetacognitiveController / S20 Curator Split",
+      "source_branch": "Elendril (X8 / X9A historical discovery)",
+      "status": "REFUTED",
+      "supporting_experiments": [
+        "X9A_DISC_A05-Sham_S9_19"
+      ]
+    },
+    {
+      "capability_id": "CAP-HEXCORE-D20-D23-TESTERS",
+      "integration_recommendation": "Active in permanent GAUNTLET v3.0 73-tester suite.",
+      "known_confounds": [
+        "Analytical mathematical barriers & synthetic unit verification; neural learnability tested separately."
+      ],
+      "mechanism": "Policy Observability, Two-Class Stopping Balance, Bellman Acquisition, Semigroup Barrier, DTSG Stack, D23 n_eff",
+      "source_branch": "HEXCORE / GAUNTLET v3.0 (A18, L11, C15, D12, C16, I09)",
+      "status": "INDEPENDENTLY_CONFIRMED",
+      "supporting_experiments": [
+        "gauntlet/selfcheck.py",
+        "tests/test_gauntlet_v3_knowledge_extraction.py"
+      ]
+    }
+  ],
+  "entries_count": 5,
+  "findings_count_linked": 3,
+  "schema": "gauntlet-capability-registry-v3"
+}

@@ -18,8 +18,8 @@ python -m gauntlet verify --run ../gauntlet-example --strict
 4. CLI test selection includes prerequisites. Python callers can pass `include_dependencies=True` to the planner or runner. Exact subsets remain available for registered Palantiri jobs. `QUALIFIED` covers the selected, eligible tests only. Use `run --strict` to fail if explicit requests went unmeasured. A successful verification can describe an incomplete run.
 5. Run the historical anchor separately. Keep exposure, test selection, budgets and task digests matched. For paired training comparisons call `compare_cohorts` with one row per run ID containing integer `seed`, `attempted_updates`, `successful_updates` and `effective_batch_size`. Treat unverified training provenance as unresolved. For custom cases retain the source panel and pass `external_panel=panel` when verifying or comparing.
 
-> Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET (`67` testers, `9` rating profiles, `smoke`/`canary` CI profile, `QualificationVerdict` gate).
-> Companion constitution: [`GAUNTLET.md`](GAUNTLET.md). Platform manual: [`../agent.md`](../agent.md). Palantiri L8 notes: [`docs/PALANTIRI_FEEDBACK.md`](docs/PALANTIRI_FEEDBACK.md).
+> Permanent self-contained operating procedure for any AI agent evaluating AN-RA subjects with GAUNTLET (`GAUNTLET_ENGINE_VERSION = 3.0.0`, `GAUNTLET_VERSION = 2.0.0`, `73` permanent native testers, `9` rating profiles, `18`-axis v3 cognitive profiles, `smoke`/`canary` CI profile, `QualificationVerdict` gate).
+> Companion constitution: [`GAUNTLET.md`](GAUNTLET.md). Platform manual: [`../agent.md`](../agent.md). Specs: [`docs/GAUNTLET_MASTER_SPEC.md`](docs/GAUNTLET_MASTER_SPEC.md).
 
 ---
 
@@ -103,6 +103,14 @@ python -m gauntlet verify --run /tmp/run_a --strict
 python -m gauntlet audit-x8 --archive path/to/X8_ALL_69_RESULTS.zip --out "Experiment Result/Gauntlet/V2_0_X8_QUALIFICATION"
 ```
 *Note: `verify` defaults to read-only (`--write-receipt` is opt-in), and `audit-x8` reports `BLOCKED_MISSING_ARTIFACT` rather than retraining when `.pt` weights are absent.*
+
+### I. Universal Knowledge Extraction, Checkpoint Inventory & Incremental Research Atlas (`gauntlet v3`)
+```bash
+python -m gauntlet inventory --archives path/to/ELENDRIL_V91_FULL.zip path/to/ELENDRIL_V9_FULL.zip --out /tmp/inventory.json
+python -m gauntlet extract --archives path/to/V91_FULL.zip path/to/V9_FULL.zip path/to/X9A_FULL.zip --out "Experiment Result/Gauntlet/V3_0_KNOWLEDGE_EXTRACTION" --max-eval-models 16
+python -m gauntlet atlas --atlas-path "Experiment Result/Gauntlet/V3_0_KNOWLEDGE_EXTRACTION/RESEARCH_ATLAS.json" --summary
+```
+*Supported `extract --mode` values: `full`, `inventory`, `qualify`, `screen`, `benchmark`, `deep_diagnostics`, `historical_compare`, `report`, `resume`. Never launches model training.*
 
 ---
 

@@ -175,6 +175,33 @@ def main(argv: Sequence[str] | None = None) -> int:
         "selfcheck", help="Verify the public oracle, shortcut controls and stale evidence injection"
     )
     check.add_argument("--out", help="Optional JSON report path")
+
+    p_ext = sub.add_parser(
+        "extract",
+        help="Run GAUNTLET v3 Knowledge Extraction across X9A, V9, V9.1 or directory archives (zero training)",
+    )
+    p_ext.add_argument("--archives", nargs="+", required=True, help="Archive .zip files or checkpoint directories")
+    p_ext.add_argument("--out", required=True, help="Output directory for 13 JSON deliverables and Markdown reports")
+    p_ext.add_argument("--mode", default="full", help="full | inventory | qualify | screen | benchmark | deep_diagnostics | historical_compare | report | resume")
+    p_ext.add_argument("--max-eval-models", type=int, default=16, help="Max non-duplicate checkpoints to hydrate on local compute (0 = all)")
+    p_ext.add_argument("--pairs-per-stake", type=int, default=6)
+    p_ext.add_argument("--cache-dir", default=".gauntlet_cache/v3_extract")
+    p_ext.add_argument("--no-resume", action="store_true", default=False)
+    p_ext.add_argument("--time-budget", type=float, default=300.0)
+    p_ext.add_argument("--atlas-path", default=None)
+
+    p_inv = sub.add_parser(
+        "inventory",
+        help="Inspect checkpoint archives, verify canonical parameter SHA-256 hashes, and detect duplicates",
+    )
+    p_inv.add_argument("--archives", nargs="+", required=True)
+    p_inv.add_argument("--out", default=None)
+    p_inv.add_argument("--include-slot-states", action="store_true", default=False)
+
+    p_atl = sub.add_parser("atlas", help="Inspect or summarize an incremental ModelResearchAtlas JSON")
+    p_atl.add_argument("--atlas-path", required=True)
+    p_atl.add_argument("--summary", action="store_true", default=True)
+
     args = parser.parse_args(argv)
     if args.command == "selfcheck":
         from gauntlet.selfcheck import selfcheck
@@ -340,6 +367,55 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_dir=args.out,
         )
         print(serialize_json(rep))
+        return 0
+
+    if args.command == "extract":
+        from gauntlet.v3.campaign import run_knowledge_extraction_campaign
+
+        res = run_knowledge_extraction_campaign(
+            args.archives,
+            out_dir=args.out,
+            mode=args.mode,
+            max_eval_models=args.max_eval_models,
+            cache_dir=args.cache_dir,
+            resume=not args.no_resume,
+            pairs_per_stake=args.pairs_per_stake,
+            time_budget_s=args.time_budget,
+            atlas_path=args.atlas_path,
+        )
+        print(serialize_json(res["final_status"]))
+        return 0
+
+    if args.command == "inventory":
+        from gauntlet.v3.custody import inspect_checkpoint_archive, merge_inventories
+
+        invs = [inspect_checkpoint_archive(a, include_slot_states=args.include_slot_states) for a in args.archives]
+        merged = merge_inventories(invs)
+        txt = serialize_json(merged)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0
+
+    if args.command == "atlas":
+        from gauntlet.v3.atlas import ModelResearchAtlas
+
+        atl = ModelResearchAtlas(args.atlas_path)
+        st = atl.state
+        summary = {
+            "schema": st.get("schema"),
+            "atlas_digest": st.get("atlas_digest"),
+            "updated_at": st.get("updated_at"),
+            "campaigns_count": len(st.get("campaigns", ())),
+            "checkpoints_count": len(st.get("checkpoints", {})),
+            "unique_parameter_hashes": len(st.get("unique_parameter_hashes", {})),
+            "profiles_count": len(st.get("profiles", {})),
+            "findings_count": len(st.get("findings", ())),
+            "capability_registry_count": len(st.get("capability_registry", ())),
+        }
+        print(serialize_json(summary))
         return 0
 
     return 1

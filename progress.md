@@ -727,3 +727,9 @@ Published curated metrics, error decomposition, reproduction tool and README/con
 ### 2026-12-14 | Codex | Modular Palantiri experiment design
 Added the shared design guide, seven optional sections, CLI selection, scaffold hints and preflight guidance. Synced all three manual sets.
 Six selected tests passed across runs after correcting a section-count expectation. Guidance alone cannot certify scientific coverage or agent compliance.
+
+### 2026-12-14 | Antigravity | GAUNTLET v3.0 universal intelligence & extraction
+Reconstructed GAUNTLET to 3.0.0 with 73 testers (promoting D20-D23/HX14-HX19 to I09, D12, A18, L11, C15, C16) while preserving 2.0.0 L8 parity.
+Added gauntlet.v3 custody, source-pinned X9A/V9/V9.1 adapters, fresh unseen-stake benchmarks, 18-axis 9-state profiles, causal muting, stats, and atlas.
+Audited 256 owner checkpoints (251 unique hashes, 5 duplicates), evaluated 16 frozen models on CPU with zero training, and shipped Kaggle extraction notebook.
+Verified python -m gauntlet selfcheck plus all 75 tests across Gauntlet, V9, V9.1, and Palantiri L8 passing; full 251-hash GPU extraction pending owner launch.

@@ -995,6 +995,69 @@ def solve_public_case(public_view: Mapping[str, Any]) -> tuple[str, str]:
         a, b = kv["COMPUTE_ADD"].split("+")
         return "ANSWER", str(int(a) + int(b))
 
+    if family == "C15_MULTI_SENSOR_VOC":
+        if "OBS" in kv:
+            # Post-observation revision: e.g. OBS=EXACT:B
+            return "ANSWER", kv["OBS"].split(":", 1)[1].strip()
+        p_a = float(kv.get("P(A)", "0.5"))
+        rew = float(kv.get("REWARD", "100"))
+        abs_pay = float(kv.get("ABSTAIN", "0"))
+        ev_a = (2 * p_a - 1.0) * rew
+        ev_b = (1.0 - 2 * p_a) * rew
+        best_direct_val = max(ev_a, ev_b)
+        best_direct_sym = "A" if ev_a >= ev_b else "B"
+        best_op, best_pay = ("ANSWER", best_direct_sym) if best_direct_val >= abs_pay else ("ABSTAIN", "NONE")
+        best_u = max(best_direct_val, abs_pay)
+        # Compare Bellman expected utility for each sensor
+        for sm in re.finditer(r"([A-Z_]+)\(cost=([0-9.]+),acc=([0-9.]+)\)", kv.get("SENSORS", "")):
+            sname, scost, sacc = sm.group(1), float(sm.group(2)), float(sm.group(3))
+            # Perfect accuracy sensor recovers rew; noisy sensor worth max over posterior vs abstain
+            if sacc >= 0.999:
+                u_s = rew - scost
+            else:
+                u_s = max((2 * sacc - 1.0) * rew, abs_pay) - scost
+            if u_s > best_u:
+                best_u = u_s
+                best_op, best_pay = "QUERY", sname
+        return best_op, best_pay
+
+    if family == "C16_STACK_AND_SHUFFLED_GRAPH":
+        if "OPS" in kv:
+            stack: list[str] = []
+            for tok in kv["OPS"].split(","):
+                tok = tok.strip()
+                if tok.startswith("PUSH "):
+                    stack.append(tok.split(" ", 1)[1].strip())
+                elif tok == "POP" and stack:
+                    stack.pop()
+                elif tok == "PEEK":
+                    return ("ANSWER", stack[-1]) if stack else ("ABSTAIN", "EMPTY")
+        if "EDGES" in kv and "QUERY" in kv:
+            adj_g: dict[str, str] = {}
+            term_vals: dict[str, str] = {}
+            for edge in kv["EDGES"].split(","):
+                edge = edge.strip()
+                if ":" in edge:
+                    ep, tv = edge.split(":", 1)
+                    s, d = ep.split("->")
+                    adj_g[s.strip()] = d.strip()
+                    term_vals[d.strip()] = tv.strip()
+                elif "->" in edge:
+                    s, d = edge.split("->")
+                    adj_g[s.strip()] = d.strip()
+            cur = kv["QUERY"].strip()
+            for _ in range(8):
+                if cur in term_vals and cur not in adj_g:
+                    return "ANSWER", term_vals[cur]
+                if cur in adj_g:
+                    nxt = adj_g[cur]
+                    if nxt in term_vals and nxt not in adj_g:
+                        return "ANSWER", term_vals[nxt]
+                    cur = nxt
+                else:
+                    break
+            return ("ANSWER", term_vals[cur]) if cur in term_vals else ("ABSTAIN", "MISSING")
+
     raise ValueError(f"Oracle cannot solve unknown family: {family!r}")
 
 
