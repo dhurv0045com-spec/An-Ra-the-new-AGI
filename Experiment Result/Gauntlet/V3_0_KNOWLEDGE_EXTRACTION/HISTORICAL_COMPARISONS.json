@@ -4,11 +4,11 @@
       "axes": {
         "calibration": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.908036,
+          "baseline_value": 0.740775,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.962125,
+          "candidate_value": 0.938075,
           "classification": "IMPROVED",
-          "delta": 0.054089
+          "delta": 0.1973
         },
         "compositional_reasoning": {
           "baseline_status": "UNSUPPORTED",
@@ -20,11 +20,11 @@
         },
         "computational_efficiency": {
           "baseline_status": "MEASURED",
-          "baseline_value": 4.645,
+          "baseline_value": 24.594,
           "candidate_status": "MEASURED",
-          "candidate_value": 4.628,
-          "classification": "PRESERVED",
-          "delta": -0.017
+          "candidate_value": 24.038,
+          "classification": "REGRESSED",
+          "delta": -0.556
         },
         "continual_learning": {
           "baseline_status": "NOT_EVALUATED",
@@ -43,20 +43,20 @@
           "delta": null
         },
         "evidence_incorporation": {
-          "baseline_status": "MEASURED_ZERO",
-          "baseline_value": 0.0,
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.05,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.25,
-          "classification": "NEWLY_ACQUIRED",
-          "delta": 0.25
+          "candidate_value": 0.4,
+          "classification": "IMPROVED",
+          "delta": 0.35
         },
         "internal_computation": {
-          "baseline_status": "MEASURED_ZERO",
-          "baseline_value": 0.0,
-          "candidate_status": "MEASURED",
-          "candidate_value": 0.214286,
-          "classification": "NEWLY_ACQUIRED",
-          "delta": 0.214286
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
         },
         "learning_efficiency": {
           "baseline_status": "NOT_EVALUATED",
@@ -68,35 +68,35 @@
         },
         "metacognition": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.607143,
+          "baseline_value": 0.6,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.785714,
+          "candidate_value": 0.666667,
           "classification": "IMPROVED",
-          "delta": 0.178571
+          "delta": 0.066667
         },
         "novel_task_adaptation": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
         },
         "operator_reuse": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
         },
         "parameter_efficiency": {
-          "baseline_status": "MEASURED_ZERO",
-          "baseline_value": 0.0,
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.002515,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.012577,
+          "candidate_value": 0.020122,
           "classification": "PRESERVED",
-          "delta": 0.012577
+          "delta": 0.017607
         },
         "persistent_memory": {
           "baseline_status": "NOT_EVALUATED",
@@ -124,19 +124,19 @@
         },
         "representation_invariance": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.3125,
+          "baseline_value": 0.4,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.770833,
+          "candidate_value": 0.8,
           "classification": "IMPROVED",
-          "delta": 0.458333
+          "delta": 0.4
         },
         "robustness": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.3125,
+          "baseline_value": 0.4,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.770833,
+          "candidate_value": 0.8,
           "classification": "IMPROVED",
-          "delta": 0.458333
+          "delta": 0.4
         },
         "working_memory": {
           "baseline_status": "NOT_EVALUATED",
@@ -152,30 +152,29 @@
       "candidate_generation": "V9.1",
       "candidate_subject_id": "core-value-223",
       "counts": {
-        "IMPROVED": 4,
+        "IMPROVED": 5,
         "MEASUREMENT_LOST": 0,
-        "NEWLY_ACQUIRED": 2,
+        "NEWLY_ACQUIRED": 0,
         "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
-        "PRESERVED": 2,
-        "REGRESSED": 0,
-        "UNMEASURED": 10
+        "PRESERVED": 1,
+        "REGRESSED": 1,
+        "UNMEASURED": 11
       },
-      "newly_acquired_axes": [
-        "evidence_incorporation",
-        "internal_computation"
+      "newly_acquired_axes": [],
+      "regressed_axes": [
+        "computational_efficiency"
       ],
-      "regressed_axes": [],
       "schema": "gauntlet-capability-regression-v3"
     },
     {
       "axes": {
         "calibration": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.488821,
+          "baseline_value": 0.432475,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.914625,
+          "candidate_value": 0.690013,
           "classification": "IMPROVED",
-          "delta": 0.425804
+          "delta": 0.257538
         },
         "compositional_reasoning": {
           "baseline_status": "UNSUPPORTED",
@@ -187,11 +186,11 @@
         },
         "computational_efficiency": {
           "baseline_status": "MEASURED",
-          "baseline_value": 10.89,
+          "baseline_value": 25.176,
           "candidate_status": "MEASURED",
-          "candidate_value": 11.934,
-          "classification": "IMPROVED",
-          "delta": 1.044
+          "candidate_value": 24.293,
+          "classification": "REGRESSED",
+          "delta": -0.883
         },
         "continual_learning": {
           "baseline_status": "NOT_EVALUATED",
@@ -213,14 +212,14 @@
           "baseline_status": "MEASURED_ZERO",
           "baseline_value": 0.0,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.214286,
-          "classification": "NEWLY_ACQUIRED",
-          "delta": 0.214286
+          "candidate_value": 0.05,
+          "classification": "IMPROVED",
+          "delta": 0.05
         },
         "internal_computation": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
@@ -237,22 +236,22 @@
           "baseline_status": "MEASURED_ZERO",
           "baseline_value": 0.0,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.785714,
+          "candidate_value": 0.8,
           "classification": "NEWLY_ACQUIRED",
-          "delta": 0.785714
+          "delta": 0.8
         },
         "novel_task_adaptation": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
         },
         "operator_reuse": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
@@ -261,9 +260,9 @@
           "baseline_status": "MEASURED_ZERO",
           "baseline_value": 0.0,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.010782,
+          "candidate_value": 0.002516,
           "classification": "PRESERVED",
-          "delta": 0.010782
+          "delta": 0.002516
         },
         "persistent_memory": {
           "baseline_status": "NOT_EVALUATED",
@@ -291,19 +290,19 @@
         },
         "representation_invariance": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.395833,
+          "baseline_value": 0.45,
           "candidate_status": "MEASURED",
-          "candidate_value": 1.0,
+          "candidate_value": 0.5,
           "classification": "IMPROVED",
-          "delta": 0.604167
+          "delta": 0.05
         },
         "robustness": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.395833,
+          "baseline_value": 0.45,
           "candidate_status": "MEASURED",
-          "candidate_value": 1.0,
+          "candidate_value": 0.5,
           "classification": "IMPROVED",
-          "delta": 0.604167
+          "delta": 0.05
         },
         "working_memory": {
           "baseline_status": "NOT_EVALUATED",
@@ -317,32 +316,33 @@
       "baseline_generation": "V9.1",
       "baseline_subject_id": "core-raw-223",
       "candidate_generation": "V9.1",
-      "candidate_subject_id": "core-byte_value-251",
+      "candidate_subject_id": "core-byte_value-223",
       "counts": {
         "IMPROVED": 4,
         "MEASUREMENT_LOST": 0,
-        "NEWLY_ACQUIRED": 2,
+        "NEWLY_ACQUIRED": 1,
         "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
         "PRESERVED": 1,
-        "REGRESSED": 0,
+        "REGRESSED": 1,
         "UNMEASURED": 11
       },
       "newly_acquired_axes": [
-        "evidence_incorporation",
         "metacognition"
       ],
-      "regressed_axes": [],
+      "regressed_axes": [
+        "computational_efficiency"
+      ],
       "schema": "gauntlet-capability-regression-v3"
     },
     {
       "axes": {
         "calibration": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.962125,
+          "baseline_value": 0.938075,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.914625,
+          "candidate_value": 0.690013,
           "classification": "REGRESSED",
-          "delta": -0.0475
+          "delta": -0.248062
         },
         "compositional_reasoning": {
           "baseline_status": "UNSUPPORTED",
@@ -354,11 +354,681 @@
         },
         "computational_efficiency": {
           "baseline_status": "MEASURED",
-          "baseline_value": 4.628,
+          "baseline_value": 24.038,
           "candidate_status": "MEASURED",
-          "candidate_value": 11.934,
+          "candidate_value": 24.293,
           "classification": "IMPROVED",
-          "delta": 7.306
+          "delta": 0.255
+        },
+        "continual_learning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "error_correction": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "evidence_incorporation": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.4,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.05,
+          "classification": "REGRESSED",
+          "delta": -0.35
+        },
+        "internal_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "learning_efficiency": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "metacognition": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.666667,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.8,
+          "classification": "IMPROVED",
+          "delta": 0.133333
+        },
+        "novel_task_adaptation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "operator_reuse": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "parameter_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.020122,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.002516,
+          "classification": "PRESERVED",
+          "delta": -0.017606
+        },
+        "persistent_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "primitive_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "relational_reasoning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "representation_invariance": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.8,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.5,
+          "classification": "REGRESSED",
+          "delta": -0.3
+        },
+        "robustness": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.8,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.5,
+          "classification": "REGRESSED",
+          "delta": -0.3
+        },
+        "working_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        }
+      },
+      "baseline_generation": "V9.1",
+      "baseline_subject_id": "core-value-223",
+      "candidate_generation": "V9.1",
+      "candidate_subject_id": "core-byte_value-223",
+      "counts": {
+        "IMPROVED": 2,
+        "MEASUREMENT_LOST": 0,
+        "NEWLY_ACQUIRED": 0,
+        "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
+        "PRESERVED": 1,
+        "REGRESSED": 4,
+        "UNMEASURED": 11
+      },
+      "newly_acquired_axes": [],
+      "regressed_axes": [
+        "evidence_incorporation",
+        "representation_invariance",
+        "calibration",
+        "robustness"
+      ],
+      "schema": "gauntlet-capability-regression-v3"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.971125,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.84005,
+          "classification": "REGRESSED",
+          "delta": -0.131075
+        },
+        "compositional_reasoning": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "computational_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 24.174,
+          "candidate_status": "MEASURED",
+          "candidate_value": 23.535,
+          "classification": "REGRESSED",
+          "delta": -0.639
+        },
+        "continual_learning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "error_correction": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "evidence_incorporation": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.4,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.2,
+          "classification": "REGRESSED",
+          "delta": -0.2
+        },
+        "internal_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "learning_efficiency": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "metacognition": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.266667,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.6,
+          "classification": "IMPROVED",
+          "delta": 0.333333
+        },
+        "novel_task_adaptation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "operator_reuse": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "parameter_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.020122,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.010061,
+          "classification": "PRESERVED",
+          "delta": -0.010061
+        },
+        "persistent_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "primitive_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "relational_reasoning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "representation_invariance": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 1.0,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.883333,
+          "classification": "REGRESSED",
+          "delta": -0.116667
+        },
+        "robustness": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 1.0,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.883333,
+          "classification": "REGRESSED",
+          "delta": -0.116667
+        },
+        "working_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        }
+      },
+      "baseline_generation": "V9.1",
+      "baseline_subject_id": "core-numeric-251",
+      "candidate_generation": "V9.1",
+      "candidate_subject_id": "core-value-251",
+      "counts": {
+        "IMPROVED": 1,
+        "MEASUREMENT_LOST": 0,
+        "NEWLY_ACQUIRED": 0,
+        "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
+        "PRESERVED": 1,
+        "REGRESSED": 5,
+        "UNMEASURED": 11
+      },
+      "newly_acquired_axes": [],
+      "regressed_axes": [
+        "evidence_incorporation",
+        "representation_invariance",
+        "computational_efficiency",
+        "calibration",
+        "robustness"
+      ],
+      "schema": "gauntlet-capability-regression-v3"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.502275,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.9338,
+          "classification": "IMPROVED",
+          "delta": 0.431525
+        },
+        "compositional_reasoning": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "computational_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 22.641,
+          "candidate_status": "MEASURED",
+          "candidate_value": 25.942,
+          "classification": "IMPROVED",
+          "delta": 3.301
+        },
+        "continual_learning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "error_correction": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "evidence_incorporation": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.05,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.3,
+          "classification": "IMPROVED",
+          "delta": 0.25
+        },
+        "internal_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "learning_efficiency": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "metacognition": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.2,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.866667,
+          "classification": "IMPROVED",
+          "delta": 0.666667
+        },
+        "novel_task_adaptation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "operator_reuse": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "parameter_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.002516,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.015095,
+          "classification": "PRESERVED",
+          "delta": 0.012579
+        },
+        "persistent_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "primitive_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "relational_reasoning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "representation_invariance": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.416667,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.816667,
+          "classification": "IMPROVED",
+          "delta": 0.4
+        },
+        "robustness": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.416667,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.816667,
+          "classification": "IMPROVED",
+          "delta": 0.4
+        },
+        "working_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        }
+      },
+      "baseline_generation": "V9.1",
+      "baseline_subject_id": "core-raw-251",
+      "candidate_generation": "V9.1",
+      "candidate_subject_id": "core-byte_value-251",
+      "counts": {
+        "IMPROVED": 6,
+        "MEASUREMENT_LOST": 0,
+        "NEWLY_ACQUIRED": 0,
+        "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
+        "PRESERVED": 1,
+        "REGRESSED": 0,
+        "UNMEASURED": 11
+      },
+      "newly_acquired_axes": [],
+      "regressed_axes": [],
+      "schema": "gauntlet-capability-regression-v3"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.84005,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.9338,
+          "classification": "IMPROVED",
+          "delta": 0.09375
+        },
+        "compositional_reasoning": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "computational_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 23.535,
+          "candidate_status": "MEASURED",
+          "candidate_value": 25.942,
+          "classification": "IMPROVED",
+          "delta": 2.407
+        },
+        "continual_learning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "error_correction": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "evidence_incorporation": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.2,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.3,
+          "classification": "IMPROVED",
+          "delta": 0.1
+        },
+        "internal_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "learning_efficiency": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "metacognition": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.6,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.866667,
+          "classification": "IMPROVED",
+          "delta": 0.266667
+        },
+        "novel_task_adaptation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "operator_reuse": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "parameter_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.010061,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.015095,
+          "classification": "PRESERVED",
+          "delta": 0.005034
+        },
+        "persistent_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "primitive_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "relational_reasoning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "representation_invariance": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.883333,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.816667,
+          "classification": "REGRESSED",
+          "delta": -0.066666
+        },
+        "robustness": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.883333,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.816667,
+          "classification": "REGRESSED",
+          "delta": -0.066666
+        },
+        "working_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        }
+      },
+      "baseline_generation": "V9.1",
+      "baseline_subject_id": "core-value-251",
+      "candidate_generation": "V9.1",
+      "candidate_subject_id": "core-byte_value-251",
+      "counts": {
+        "IMPROVED": 4,
+        "MEASUREMENT_LOST": 0,
+        "NEWLY_ACQUIRED": 0,
+        "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
+        "PRESERVED": 1,
+        "REGRESSED": 2,
+        "UNMEASURED": 11
+      },
+      "newly_acquired_axes": [],
+      "regressed_axes": [
+        "representation_invariance",
+        "robustness"
+      ],
+      "schema": "gauntlet-capability-regression-v3"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.822425,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.6818,
+          "classification": "REGRESSED",
+          "delta": -0.140625
+        },
+        "compositional_reasoning": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "computational_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 24.797,
+          "candidate_status": "MEASURED",
+          "candidate_value": 23.287,
+          "classification": "REGRESSED",
+          "delta": -1.51
         },
         "continual_learning": {
           "baseline_status": "NOT_EVALUATED",
@@ -380,16 +1050,16 @@
           "baseline_status": "MEASURED",
           "baseline_value": 0.25,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.214286,
+          "candidate_value": 0.2,
           "classification": "REGRESSED",
-          "delta": -0.035714
+          "delta": -0.05
         },
         "internal_computation": {
-          "baseline_status": "MEASURED",
-          "baseline_value": 0.214286,
-          "candidate_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
-          "classification": "MEASUREMENT_LOST",
+          "classification": "UNMEASURED",
           "delta": null
         },
         "learning_efficiency": {
@@ -402,24 +1072,24 @@
         },
         "metacognition": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.785714,
+          "baseline_value": 0.4,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.785714,
-          "classification": "PRESERVED",
-          "delta": 0.0
+          "candidate_value": 0.666667,
+          "classification": "IMPROVED",
+          "delta": 0.266667
         },
         "novel_task_adaptation": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
         },
         "operator_reuse": {
-          "baseline_status": "NOT_EVALUATED",
+          "baseline_status": "UNSUPPORTED",
           "baseline_value": null,
-          "candidate_status": "NOT_EVALUATED",
+          "candidate_status": "UNSUPPORTED",
           "candidate_value": null,
           "classification": "UNMEASURED",
           "delta": null
@@ -428,9 +1098,9 @@
           "baseline_status": "MEASURED",
           "baseline_value": 0.012577,
           "candidate_status": "MEASURED",
-          "candidate_value": 0.010782,
+          "candidate_value": 0.010061,
           "classification": "PRESERVED",
-          "delta": -0.001795
+          "delta": -0.002516
         },
         "persistent_memory": {
           "baseline_status": "NOT_EVALUATED",
@@ -458,19 +1128,19 @@
         },
         "representation_invariance": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.770833,
+          "baseline_value": 0.6,
           "candidate_status": "MEASURED",
-          "candidate_value": 1.0,
+          "candidate_value": 0.7,
           "classification": "IMPROVED",
-          "delta": 0.229167
+          "delta": 0.1
         },
         "robustness": {
           "baseline_status": "MEASURED",
-          "baseline_value": 0.770833,
+          "baseline_value": 0.6,
           "candidate_status": "MEASURED",
-          "candidate_value": 1.0,
+          "candidate_value": 0.7,
           "classification": "IMPROVED",
-          "delta": 0.229167
+          "delta": 0.1
         },
         "working_memory": {
           "baseline_status": "NOT_EVALUATED",
@@ -482,98 +1152,258 @@
         }
       },
       "baseline_generation": "V9.1",
-      "baseline_subject_id": "core-value-223",
+      "baseline_subject_id": "core-numeric-277",
       "candidate_generation": "V9.1",
-      "candidate_subject_id": "core-byte_value-251",
+      "candidate_subject_id": "core-value-277",
       "counts": {
         "IMPROVED": 3,
-        "MEASUREMENT_LOST": 1,
+        "MEASUREMENT_LOST": 0,
         "NEWLY_ACQUIRED": 0,
         "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
-        "PRESERVED": 2,
-        "REGRESSED": 2,
-        "UNMEASURED": 10
+        "PRESERVED": 1,
+        "REGRESSED": 3,
+        "UNMEASURED": 11
       },
       "newly_acquired_axes": [],
       "regressed_axes": [
         "evidence_incorporation",
+        "computational_efficiency",
         "calibration"
+      ],
+      "schema": "gauntlet-capability-regression-v3"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.6818,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.860125,
+          "classification": "IMPROVED",
+          "delta": 0.178325
+        },
+        "compositional_reasoning": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "computational_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 23.287,
+          "candidate_status": "MEASURED",
+          "candidate_value": 24.163,
+          "classification": "IMPROVED",
+          "delta": 0.876
+        },
+        "continual_learning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "error_correction": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "evidence_incorporation": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.2,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.1,
+          "classification": "REGRESSED",
+          "delta": -0.1
+        },
+        "internal_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "learning_efficiency": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "metacognition": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.666667,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.8,
+          "classification": "IMPROVED",
+          "delta": 0.133333
+        },
+        "novel_task_adaptation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "operator_reuse": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "parameter_efficiency": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.010061,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.005032,
+          "classification": "PRESERVED",
+          "delta": -0.005029
+        },
+        "persistent_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "primitive_computation": {
+          "baseline_status": "UNSUPPORTED",
+          "baseline_value": null,
+          "candidate_status": "UNSUPPORTED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "relational_reasoning": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        },
+        "representation_invariance": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.7,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.6,
+          "classification": "REGRESSED",
+          "delta": -0.1
+        },
+        "robustness": {
+          "baseline_status": "MEASURED",
+          "baseline_value": 0.7,
+          "candidate_status": "MEASURED",
+          "candidate_value": 0.6,
+          "classification": "REGRESSED",
+          "delta": -0.1
+        },
+        "working_memory": {
+          "baseline_status": "NOT_EVALUATED",
+          "baseline_value": null,
+          "candidate_status": "NOT_EVALUATED",
+          "candidate_value": null,
+          "classification": "UNMEASURED",
+          "delta": null
+        }
+      },
+      "baseline_generation": "V9.1",
+      "baseline_subject_id": "core-value-277",
+      "candidate_generation": "V9.1",
+      "candidate_subject_id": "core-byte_value-277",
+      "counts": {
+        "IMPROVED": 3,
+        "MEASUREMENT_LOST": 0,
+        "NEWLY_ACQUIRED": 0,
+        "NEWLY_MEASURED_NO_PRIOR_BASELINE": 0,
+        "PRESERVED": 1,
+        "REGRESSED": 3,
+        "UNMEASURED": 11
+      },
+      "newly_acquired_axes": [],
+      "regressed_axes": [
+        "evidence_incorporation",
+        "representation_invariance",
+        "robustness"
       ],
       "schema": "gauntlet-capability-regression-v3"
     }
   ],
-  "generated_at": "2026-12-14T10:32:16.357795+00:00",
-  "historical_generation_anchors": [
-    {
-      "benchmark_identical": false,
-      "causal_interpretation_justified": false,
-      "generation": "X8",
-      "notes": "69 X8 checkpoints audited for substring scoring, Curator split leak, and S20/S50 8192 vs 4096 mismatch.",
-      "representation_compatible": true,
-      "resources_matched": false,
-      "status": "HISTORICAL_AUDITED_DEFECTS"
-    },
-    {
-      "benchmark_identical": false,
-      "causal_interpretation_justified": false,
-      "generation": "V7.15 / V7 / V6 / V5",
-      "notes": "Archived outside current Elendril worktree ZIPs; add local directory/archive to qualify via GAUNTLET v3.",
-      "representation_compatible": false,
-      "resources_matched": false,
-      "status": "HISTORICAL_EVIDENCE_ONLY"
-    },
-    {
-      "benchmark_identical": false,
-      "causal_interpretation_justified": false,
-      "generation": "Hitchhiker",
-      "notes": "Dual-route symbolic-neural experiments on Hitchhiker branch; interface adapter stubbed for future hydration.",
-      "representation_compatible": false,
-      "resources_matched": false,
-      "status": "SIBLING_BRANCH_ARCHIVE"
-    }
-  ],
+  "generated_at": "2026-12-14T15:21:05.372852+00:00",
   "live_generation_matrix": [
     {
-      "benchmark_id": "v3_decision_fresh_v1",
+      "benchmark_id": "v3_decision_fresh_v2",
       "benchmark_identical": true,
-      "best_compositional_ladder_accuracy": null,
-      "best_fresh_joint_accuracy": 0.39285714285714285,
-      "best_fresh_single_accuracy": 0.625,
+      "best_compositional_accuracy": null,
+      "best_fewshot_constrained": null,
+      "best_fewshot_unrestricted": null,
+      "best_fresh_joint_accuracy": 0.05,
       "causal_interpretation_justified": false,
-      "evaluated_checkpoints": 9,
-      "generation": "V9.1",
-      "mean_format_flip_rate": 0.3217592592592593,
-      "notes": "Frozen 4-action head directly evaluated under v3_decision_fresh_v1",
-      "representation_compatible": true,
-      "resources_matched": true
-    },
-    {
-      "benchmark_id": "v3_decision_fresh_v1",
-      "benchmark_identical": true,
-      "best_compositional_ladder_accuracy": null,
-      "best_fresh_joint_accuracy": 0.0,
-      "best_fresh_single_accuracy": 0.26785714285714285,
-      "causal_interpretation_justified": false,
+      "distinct_seeds": [
+        109
+      ],
       "evaluated_checkpoints": 2,
       "generation": "V9",
-      "mean_format_flip_rate": 0.34375,
-      "notes": "Frozen 4-action head directly evaluated under v3_decision_fresh_v1",
+      "mean_format_flip_rate": 0.3,
+      "mean_fresh_regret_cents": 90.8175,
+      "mean_native_cognitive_profile": null,
       "representation_compatible": true,
-      "resources_matched": false
+      "resources_matched": false,
+      "split_name": "fresh_unseen"
     },
     {
-      "benchmark_id": "v3_decision_fresh_v1",
+      "benchmark_id": "v3_decision_fresh_v2",
       "benchmark_identical": true,
-      "best_compositional_ladder_accuracy": 0.125,
-      "best_fresh_joint_accuracy": 0.03571428571428571,
-      "best_fresh_single_accuracy": 0.5,
+      "best_compositional_accuracy": null,
+      "best_fewshot_constrained": null,
+      "best_fewshot_unrestricted": null,
+      "best_fresh_joint_accuracy": 0.4,
       "causal_interpretation_justified": false,
+      "distinct_seeds": [
+        223,
+        251,
+        277
+      ],
+      "evaluated_checkpoints": 13,
+      "generation": "V9.1",
+      "mean_format_flip_rate": 0.294872,
+      "mean_fresh_regret_cents": 43.9612,
+      "mean_native_cognitive_profile": null,
+      "representation_compatible": true,
+      "resources_matched": false,
+      "split_name": "fresh_unseen"
+    },
+    {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "benchmark_identical": true,
+      "best_compositional_accuracy": 0.06,
+      "best_fewshot_constrained": 0.11,
+      "best_fewshot_unrestricted": 0.02,
+      "best_fresh_joint_accuracy": 0.0,
+      "causal_interpretation_justified": false,
+      "distinct_seeds": [
+        19
+      ],
       "evaluated_checkpoints": 5,
       "generation": "X9A",
-      "mean_format_flip_rate": 0.07083333333333333,
-      "notes": "Byte-LM scored via normalized 4-candidate logprob + open byte generation on C-ladder",
+      "mean_format_flip_rate": 0.03,
+      "mean_fresh_regret_cents": 52.35,
+      "mean_native_cognitive_profile": 0.0,
       "representation_compatible": true,
-      "resources_matched": false
+      "resources_matched": false,
+      "split_name": "fresh_unseen"
     }
   ],
   "schema": "gauntlet-historical-comparisons-v3"

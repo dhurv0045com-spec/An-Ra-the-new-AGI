@@ -1,14 +1,6 @@
 {
-  "count": 240,
+  "count": 236,
   "obligations": [
-    {
-      "checkpoint_id": "core-byte_value-277",
-      "generation": "V9.1",
-      "parameter_sha256": "d6cb75735501278635c7fd1f5ceedd86fa90b08d108bf522f19448973cf601f6",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:byte_value"
-    },
     {
       "checkpoint_id": "core-byte_value-307",
       "generation": "V9.1",
@@ -66,22 +58,6 @@
       "treatment": "core:full"
     },
     {
-      "checkpoint_id": "core-numeric-251",
-      "generation": "V9.1",
-      "parameter_sha256": "98457a6b431a20995b245d401db2678d7fd0cc1a80ad293bb8d1558fac97a319",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:numeric"
-    },
-    {
-      "checkpoint_id": "core-numeric-277",
-      "generation": "V9.1",
-      "parameter_sha256": "3beffc4cc9aaf53e2fcc47c8b4888190838bc93a2da9a8495ec716340b22e19c",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:numeric"
-    },
-    {
       "checkpoint_id": "core-numeric-307",
       "generation": "V9.1",
       "parameter_sha256": "415afbcec95a4a5ec5e1d9568965f86ffa85cefde2347438a133246d7609e3d1",
@@ -96,14 +72,6 @@
       "reason": "deferred_to_gpu_queue",
       "status": "NOT_EVALUATED",
       "treatment": "core:numeric"
-    },
-    {
-      "checkpoint_id": "core-sham-251",
-      "generation": "V9.1",
-      "parameter_sha256": "1c586d3ceaf45f176aaee509df181284321aa9df6ed78eab26e5cde20aa6ec14",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:sham"
     },
     {
       "checkpoint_id": "core-sham-277",
@@ -128,22 +96,6 @@
       "reason": "deferred_to_gpu_queue",
       "status": "NOT_EVALUATED",
       "treatment": "core:sham"
-    },
-    {
-      "checkpoint_id": "core-value-251",
-      "generation": "V9.1",
-      "parameter_sha256": "3d4a626fb1bb94d31072ae0c6e2196c85263b5c827c60e62df276009ceda6559",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:value"
-    },
-    {
-      "checkpoint_id": "core-value-277",
-      "generation": "V9.1",
-      "parameter_sha256": "0f24e0b32cd895e82476280fa12c8210503ed19abf5bcca8370ee201b05b6236",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:value"
     },
     {
       "checkpoint_id": "core-value-307",
@@ -442,6 +394,14 @@
       "treatment": "core:matched"
     },
     {
+      "checkpoint_id": "core-paired-223",
+      "generation": "V9.1",
+      "parameter_sha256": "5314cf3085af67a83781687460c9f8e2aecf464ec3a143800bff900b041c5396",
+      "reason": "deferred_to_gpu_queue",
+      "status": "NOT_EVALUATED",
+      "treatment": "core:paired"
+    },
+    {
       "checkpoint_id": "core-paired-251",
       "generation": "V9.1",
       "parameter_sha256": "d56eeb84266050346f781d265aa774a4bb1bdbe2d8d7504bab2a9ca9bd39ca1c",
@@ -514,14 +474,6 @@
       "treatment": "core:permuted"
     },
     {
-      "checkpoint_id": "core-raw-251",
-      "generation": "V9.1",
-      "parameter_sha256": "43dfafc618068b6aa40682d1b5898e25d278ec434091fd7bb4b152866137b84e",
-      "reason": "deferred_to_gpu_queue",
-      "status": "NOT_EVALUATED",
-      "treatment": "core:raw"
-    },
-    {
       "checkpoint_id": "core-raw-277",
       "generation": "V9.1",
       "parameter_sha256": "9ac5dec828adbf25128cbf1184aac625f992d786a616b10b97c37bc772000ed3",
@@ -586,6 +538,14 @@
       "treatment": "core:scale"
     },
     {
+      "checkpoint_id": "rep1-numeric-1223",
+      "generation": "V9.1",
+      "parameter_sha256": "bfdd6e42298d3ebcb1fa4c9a4d3f87c4b516fa3b07a0634adf29f43e51f9d121",
+      "reason": "deferred_to_gpu_queue",
+      "status": "NOT_EVALUATED",
+      "treatment": "rep1:numeric"
+    },
+    {
       "checkpoint_id": "rep1-numeric-1251",
       "generation": "V9.1",
       "parameter_sha256": "ec91070e4055dfbdc9298e58dbe35abbf1eabae7eb82c35bed398e561734d1f0",
@@ -616,6 +576,14 @@
       "reason": "deferred_to_gpu_queue",
       "status": "NOT_EVALUATED",
       "treatment": "rep1:numeric"
+    },
+    {
+      "checkpoint_id": "rep1-value-1223",
+      "generation": "V9.1",
+      "parameter_sha256": "fc3a0916058779351d0937466659b527f02c97628045f7d615277fe562eecfd5",
+      "reason": "deferred_to_gpu_queue",
+      "status": "NOT_EVALUATED",
+      "treatment": "rep1:value"
     },
     {
       "checkpoint_id": "rep1-value-1251",
@@ -1885,7 +1853,7 @@
       "checkpoint_id": "A-full-S0-ce-109",
       "generation": "V9",
       "parameter_sha256": "1bfaf71905dbb4549e1869cf73dd7db5b0b7c0ce782798640a8e043c031f3581",
-      "reason": "Canonical weights identical to A-cents-S0-ce-109; zero independent statistical weight (D23).",
+      "reason": "Canonical weights identical to A-cents-S0-ce-109; zero independent weight (D23).",
       "status": "DEDUPLICATED_ALIAS",
       "treatment": "A-full-S0-ce"
     },
@@ -1893,7 +1861,7 @@
       "checkpoint_id": "A-full-S0-ce-151",
       "generation": "V9",
       "parameter_sha256": "6ec07fe62682b930ec8e9fe6e1fc5631c1aa162554877b3557feab3a7e30363d",
-      "reason": "Canonical weights identical to A-cents-S0-ce-151; zero independent statistical weight (D23).",
+      "reason": "Canonical weights identical to A-cents-S0-ce-151; zero independent weight (D23).",
       "status": "DEDUPLICATED_ALIAS",
       "treatment": "A-full-S0-ce"
     },
@@ -1901,7 +1869,7 @@
       "checkpoint_id": "A-full-S0-ce-197",
       "generation": "V9",
       "parameter_sha256": "54be41e7b55fd2343a47f8bd81a711f5ff1689a66d76443682e1d10305035ea8",
-      "reason": "Canonical weights identical to A-cents-S0-ce-197; zero independent statistical weight (D23).",
+      "reason": "Canonical weights identical to A-cents-S0-ce-197; zero independent weight (D23).",
       "status": "DEDUPLICATED_ALIAS",
       "treatment": "A-full-S0-ce"
     },
@@ -1909,7 +1877,7 @@
       "checkpoint_id": "A-full-S0-ce-41",
       "generation": "V9",
       "parameter_sha256": "0eb5c4c0f5682a4cfff60bff08fa5ee1127a66643a3409747dc87fcecd7fcb09",
-      "reason": "Canonical weights identical to A-cents-S0-ce-41; zero independent statistical weight (D23).",
+      "reason": "Canonical weights identical to A-cents-S0-ce-41; zero independent weight (D23).",
       "status": "DEDUPLICATED_ALIAS",
       "treatment": "A-full-S0-ce"
     },
@@ -1917,7 +1885,7 @@
       "checkpoint_id": "A-full-S0-ce-73",
       "generation": "V9",
       "parameter_sha256": "a3c008d02f78f522c7549257cf4576956e9db8c88a64401deb63a71b2700cbdf",
-      "reason": "Canonical weights identical to A-cents-S0-ce-73; zero independent statistical weight (D23).",
+      "reason": "Canonical weights identical to A-cents-S0-ce-73; zero independent weight (D23).",
       "status": "DEDUPLICATED_ALIAS",
       "treatment": "A-full-S0-ce"
     }

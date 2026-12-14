@@ -15,14 +15,19 @@
     "EVALUATION_OBLIGATIONS.json",
     "FINAL_STATUS.json"
   ],
+  "devices_used": [
+    "cpu"
+  ],
   "distinct_parameter_hashes": 251,
   "duplicate_weight_checkpoints": 5,
-  "elapsed_seconds": 10.289,
+  "elapsed_seconds": 839.957,
   "engine_version": "3.0.0",
-  "evaluated_models_count": 16,
-  "generated_at": "2026-12-14T10:32:16.415682+00:00",
+  "evaluated_models_count": 20,
+  "generated_at": "2026-12-14T15:21:05.543369+00:00",
+  "gpu_profile_status": "GPU_RUNTIME_UNMEASURED_ON_CPU_HOST",
   "mode": "full",
-  "remaining_obligations_count": 235,
+  "ranking_eligibility": "COHORT_INCOMPLETE_NO_ARCHITECTURE_RANKING",
+  "remaining_obligations_count": 231,
   "schema": "gauntlet-final-status-v3",
   "scientific_completion_status": "PARTIAL_COHORT_EXTRACTED",
   "total_checkpoints": 256,

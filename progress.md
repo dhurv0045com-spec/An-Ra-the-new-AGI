@@ -437,3 +437,9 @@ Verified python -m gauntlet selfcheck passed and pytest ran 53 passed, 1 skipped
 Synced design_guide.py, EXPERIMENT_DESIGN.md, v91_replay.py, StateProviderRegistry, PALANTIRI_FEEDBACK indexing, owner handoff builder, and 3-way manual mirrors from Elendril 69ec2940.
 Verified pytest passed 31 passed, 1 skipped (Elendril-only live experiments.v91 import skipped cleanly) across design_guide, level8, efficiency, replay, and gauntlet_review.
 Live GPU training and token-saving study execution remain pending owner authorization and logged provider receipts.
+
+### 2026-12-14 | Antigravity | Sync GAUNTLET v3.2 fixes & 20-model results from Elendril
+Synced gauntlet/v3/ modules, expanded test_gauntlet_v3_knowledge_extraction.py, Kaggle notebook, and V3_0_KNOWLEDGE_EXTRACTION artifacts from Elendril d6c7c92c.
+Preserved anra_v5/planthir/ Level-8 contracts and core gauntlet/ scoring without modification.
+Verified pytest passed 12 passed, 1 skipped (Elendril-only live experiments.v91 import skipped) across v3 knowledge extraction and registry/planner tests.
+No new training or GPU sweeps executed locally (`GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`).

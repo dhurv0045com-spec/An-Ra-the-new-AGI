@@ -104,12 +104,16 @@ def _infer_generation_and_meta(
     low_arch = archive_name.lower()
     low_mem = member_path.lower()
     generation = "Historical"
-    if "v91" in low_arch:
+    if "x9a_" in low_mem or (isinstance(payload, Mapping) and "model_state_dict" in payload and "x9a" in str(payload.get("job_id", "")).lower()):
+        generation = "X9A"
+    elif "v91" in low_mem or (isinstance(payload, Mapping) and isinstance(payload.get("spec"), Mapping) and isinstance(payload["spec"].get("job"), Mapping) and "block" in payload["spec"]["job"]):
         generation = "V9.1"
+    elif "v91" in low_arch:
+        generation = "V9.1"
+    elif "x9a" in low_arch:
+        generation = "X9A"
     elif "v9" in low_arch and "v91" not in low_arch:
         generation = "V9"
-    elif "x9a" in low_arch or "x9a_" in low_mem:
-        generation = "X9A"
     elif "avendi_y" in low_arch or "hitchhiker" in low_arch:
         generation = "Hitchhiker"
     elif "hexcore" in low_arch:
