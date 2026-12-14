@@ -26,5 +26,8 @@ py-modules = ["v5_checkpointing"]
 [tool.setuptools.packages.find]
 include = ["elendril", "experiments*", "gauntlet*", "anra_v5", "anra_v5.elendril*", "anra_v5.palantiri*", "anra_v5.planter*", "anra_v5.planthir*", "v5_contracts", "v5_data", "v5_evaluation", "v5_model", "v5_objectives", "v5_training"]
 
+[tool.setuptools.package-data]
+"anra_v5.planthir" = ["EXPERIMENT_DESIGN.md"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

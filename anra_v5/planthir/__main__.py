@@ -10,6 +10,7 @@ import sys
 from typing import Any, Sequence
 
 from .backend import load_backend_modules
+from .design_guide import design_guide
 from .gauntlet_bridge import GauntletBridge
 from .obligations import ScientificObligationLedger
 from .reporting import rescore_compact_analysis_archive
@@ -271,6 +272,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("run-validation-study", help="Deprecated CLI alias; directs callers to schema/init/validate/run.")
     sub.add_parser("run-gpu-validation", help="Legacy command rejected until interactive GPU qualification completes.")
+    guide = sub.add_parser("design", help="Show core research checks and optional diagnostic sections.")
+    for command in (guide, p_pre, p_scaf):
+        command.add_argument("--focus", nargs="+", default=[], help="Design sections listed by the design command")
     return parser
 
 
@@ -283,6 +287,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         loaded = load_backend_modules(mods)
         existing = [x.strip() for x in os.environ.get("PLANTHIR_BACKEND_MODULES", "").split(",") if x.strip()]
         os.environ["PLANTHIR_BACKEND_MODULES"] = ",".join(dict.fromkeys([*existing, *loaded]))
+
+    if args.command in ("design", "preflight", "scaffold"):
+        try:
+            guide = design_guide(args.focus)
+        except ValueError as exc:
+            _emit({"error": str(exc)})
+            return 2
+        if args.command == "design":
+            _emit(guide)
+            return 0
 
     if args.command == "level":
         _emit(level_info())
@@ -316,6 +330,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             res = scaffold_experiment_module(
                 args.name,
                 args.out_dir,
+                focus=args.focus,
                 overwrite=bool(args.overwrite),
                 include_verify_module=bool(args.include_verify_module),
             )
@@ -545,6 +560,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 reserve_minutes=float(args.reserve_minutes),
                 max_disk_bytes=int(round(max_disk_gb * float(1024**3))),
             )
+            report["experiment_design"] = guide
             if args.output:
                 out_path = Path(args.output)
                 out_path.parent.mkdir(parents=True, exist_ok=True)

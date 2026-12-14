@@ -723,3 +723,7 @@ Replayed the 11 public fixture checks and matched the archived summary. Attribut
 Verified FULL archive and replayed 92 completed fits and 25 confirmation evaluations. Two optional fits have active recovery slots.
 Value gained 6.80 joint points versus Numeric but lost 30.10 abstention points and increased expected regret. Three of six gates passed. No promotion.
 Published curated metrics, error decomposition, reproduction tool and README/context handoff. No new training or weight inference.
+
+### 2026-12-14 | Codex | Modular Palantiri experiment design
+Added the shared design guide, seven optional sections, CLI selection, scaffold hints and preflight guidance. Synced all three manual sets.
+Six selected tests passed across runs after correcting a section-count expectation. Guidance alone cannot certify scientific coverage or agent compliance.

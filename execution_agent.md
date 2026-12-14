@@ -1,5 +1,7 @@
 # Execution Agent Manual (`execution_agent.md`)
 
+Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_DESIGN.md` from the repository root or run `python -m anra_v5.palantiri design`. Choose relevant sections with `--focus`, record the selection in the existing plan and check it against actual probes before launch. Apply this to custom notebooks too. Reuse the plan across agents. The checklist grants no launch or promotion authority.
+
 > **Role:** Fast / High-Precision Experiment Builder & Execution Agent
 > **Platform Baseline:** **Planthir / Palantiri Level 8 (`PLANTHIR_LEVEL = 8`, schema `anra-planthir-level8-v1`)**
 > **Canonical Workflow:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification -> Palantiri execution -> GAUNTLET measurement -> Diagnostic feedback -> Controlled correction -> Independent confirmation`

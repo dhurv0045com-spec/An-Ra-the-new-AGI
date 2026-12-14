@@ -1,5 +1,7 @@
 # Repository instructions
 
+Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_DESIGN.md` from the repository root or run `python -m anra_v5.palantiri design`. Choose relevant sections with `--focus`, record the selection in the existing plan and check it against actual probes before launch. Apply this to custom notebooks too. Reuse the plan across agents. The checklist grants no launch or promotion authority.
+
 ## Progress register
 
 After each meaningful change, upgrade or execution in this repository, append an entry to root `progress.md` before the final handoff or commit.

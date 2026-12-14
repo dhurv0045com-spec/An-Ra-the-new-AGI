@@ -1787,6 +1787,7 @@ def agent_info() -> dict[str, Any]:
 
     return {
         "schema": "anra-planthir-agent-info-v1",
+        "before_experiment": "python -m anra_v5.palantiri design",
         "platform_level": 8,
         "inputs": {
             "ExperimentCartridge": _fields(ExperimentCartridge),
@@ -1805,6 +1806,7 @@ def agent_info() -> dict[str, Any]:
         "cli": {
             "level": {"mutates_files": False, "trains": False},
             "agent-info": {"mutates_files": False, "trains": False},
+            "design": {"mutates_files": False, "trains": False},
             "doctor": {"mutates_files": False, "trains": False},
             "calibrate": {"mutates_files": False, "trains": False},
             "shield": {"mutates_files": False, "trains": False},

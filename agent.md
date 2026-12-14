@@ -1,5 +1,7 @@
 # Planthir / Palantiri (`anra_v5.planthir` / `anra_v5.palantiri` / `anra_v5.planter`) — Agent Guide
 
+Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_DESIGN.md` from the repository root or run `python -m anra_v5.palantiri design`. Choose relevant sections with `--focus`, record the selection in the existing plan and check it against actual probes before launch. Apply this to custom notebooks too. Reuse the plan across agents. The checklist grants no launch or promotion authority.
+
 > **Canonical Manual (`PLANTHIR_LEVEL = 8`):** Guide for any AI agent installing, verifying, or running controlled experiments with the **Planthir** Level-8 experiment system (aliases: `planthir`, `palantiri`, `planter`; Python modules `anra_v5.planthir`, `anra_v5.palantiri`, `anra_v5.planter`, schema `anra-planthir-level8-v1`). Kept identically at root `agent.md`, `anra_v5/planthir/agent.md`, and `research/planthir/agent.md`. Follow root [AGENTS.md](AGENTS.md) and [`gauntlet/AGENT.md`](gauntlet/AGENT.md) at all times.
 >
 > **Level-8 Scientific Workflow:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification -> Palantiri execution -> GAUNTLET measurement -> Diagnostic feedback -> Controlled correction -> Independent confirmation`.
