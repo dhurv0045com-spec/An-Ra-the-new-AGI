@@ -880,6 +880,36 @@ class Palantiri:
 
         return replay_v91_archive(archive_path, **kwargs)
 
+    @staticmethod
+    def compile_plan(spec: Any) -> dict[str, Any]:
+        from .compiler import compile_campaign_plan
+
+        return compile_campaign_plan(spec)
+
+    @staticmethod
+    def replay_archive(archive_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        from .archive_replay import replay_archive
+
+        return replay_archive(archive_path, **kwargs)
+
+    @staticmethod
+    def owner_first_page(replay_result: Mapping[str, Any], **kwargs: Any) -> dict[str, Any]:
+        from .archive_replay import render_owner_first_page
+
+        return render_owner_first_page(replay_result, **kwargs)
+
+    @staticmethod
+    def save_checkpoint_with_providers(ckpt_dir: Path | str, **kwargs: Any) -> dict[str, Any]:
+        from .checkpoint_intelligence import save_exact_checkpoint_with_providers
+
+        return save_exact_checkpoint_with_providers(ckpt_dir, **kwargs)
+
+    @staticmethod
+    def restore_checkpoint_with_providers(ckpt_dir: Path | str, **kwargs: Any) -> dict[str, Any]:
+        from .checkpoint_intelligence import restore_exact_checkpoint_with_providers
+
+        return restore_exact_checkpoint_with_providers(ckpt_dir, **kwargs)
+
 
 __all__ = [
     "PLANTHIR_LEVEL",

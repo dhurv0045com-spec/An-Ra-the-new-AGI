@@ -235,6 +235,86 @@ def _tokenize(text: str) -> set[str]:
     return set(_TOKEN_RE.findall(str(text).lower()))
 
 
+def parse_palantiri_feedback_blocks(
+    text: str,
+    *,
+    source_path: str = "",
+) -> list[dict[str, Any]]:
+    """Parse structured PALANTIRI_FEEDBACK blocks (4-field format & bulleted notes) for brief indexing."""
+
+    records: list[dict[str, Any]] = []
+    lines = text.splitlines()
+
+    # 1. Key-value PALANTIRI_FEEDBACK blocks (gap_or_bug / rule_overridden / local_workaround / suggested_upstream_fix)
+    cur: dict[str, str] | None = None
+    for raw_ln in lines:
+        ln = raw_ln.strip()
+        if ln == "PALANTIRI_FEEDBACK" or ln.startswith("## PALANTIRI_FEEDBACK") or ln.startswith("- **gap_or_bug"):
+            if cur and cur.get("gap_or_bug"):
+                records.append(
+                    {
+                        "source_path": source_path,
+                        "gap_or_bug": cur.get("gap_or_bug", ""),
+                        "rule_overridden": cur.get("rule_overridden", ""),
+                        "local_workaround": cur.get("local_workaround", ""),
+                        "suggested_upstream_fix": cur.get("suggested_upstream_fix", ""),
+                    }
+                )
+            cur = {} if ln in ("PALANTIRI_FEEDBACK", "## PALANTIRI_FEEDBACK") else {"gap_or_bug": ln.split(":", 1)[-1].strip()}
+            continue
+        if ln in ("END_PALANTIRI_FEEDBACK", "---"):
+            if cur and cur.get("gap_or_bug"):
+                records.append(
+                    {
+                        "source_path": source_path,
+                        "gap_or_bug": cur.get("gap_or_bug", ""),
+                        "rule_overridden": cur.get("rule_overridden", ""),
+                        "local_workaround": cur.get("local_workaround", ""),
+                        "suggested_upstream_fix": cur.get("suggested_upstream_fix", ""),
+                    }
+                )
+            cur = None
+            continue
+        if cur is not None:
+            for key in ("gap_or_bug", "rule_overridden", "local_workaround", "suggested_upstream_fix"):
+                m = re.match(rf"^(?:[-*]\s*)?(?:\*\*)?{key}(?:\*\*)?\s*:\s*(.+)$", ln)
+                if m:
+                    cur[key] = m.group(1).strip()
+                    break
+    if cur and cur.get("gap_or_bug"):
+        records.append(
+            {
+                "source_path": source_path,
+                "gap_or_bug": cur.get("gap_or_bug", ""),
+                "rule_overridden": cur.get("rule_overridden", ""),
+                "local_workaround": cur.get("local_workaround", ""),
+                "suggested_upstream_fix": cur.get("suggested_upstream_fix", ""),
+            }
+        )
+
+    # 2. Bulleted PALANTIRI_FEEDBACK (N): ... Workaround: ... Suggested fix: ...
+    for raw_ln in lines:
+        ln = raw_ln.strip()
+        if "PALANTIRI_FEEDBACK" in ln and "Workaround:" in ln:
+            parts = ln.split("Workaround:", 1)
+            gap_part = parts[0].split(":", 1)[-1].strip()
+            rest = parts[1]
+            fix_split = rest.split("Suggested fix:", 1)
+            wa = fix_split[0].strip().rstrip(".")
+            fix = fix_split[1].strip() if len(fix_split) > 1 else ""
+            records.append(
+                {
+                    "source_path": source_path,
+                    "gap_or_bug": gap_part,
+                    "rule_overridden": "",
+                    "local_workaround": wa,
+                    "suggested_upstream_fix": fix,
+                }
+            )
+
+    return records
+
+
 def build_evidence_index(
     repo_root: Path | str,
     *,
@@ -249,6 +329,7 @@ def build_evidence_index(
         root / "gauntlet" / "docs",
     ]
     entries: list[dict[str, Any]] = []
+    structured_gaps: list[dict[str, Any]] = []
     target_names = {
         "RESULTS.md",
         "REPORT.md",
@@ -262,55 +343,69 @@ def build_evidence_index(
         "REPLICATION_ACCOUNTING.md",
     }
 
+    extra_top = [root / "PALANTIRI_FEEDBACK.md"]
+    candidate_paths: list[Path] = []
+    for ep in extra_top:
+        if win_long_path(ep).is_file():
+            candidate_paths.append(ep)
     for sr in search_roots:
         lp_sr = win_long_path(sr)
         if not lp_sr.is_dir():
             continue
         for p in sorted(lp_sr.rglob("*")):
-            lp_p = win_long_path(p)
-            if not lp_p.is_file():
-                continue
-            if p.suffix.lower() not in (".md", ".json"):
-                continue
-            if p.name not in target_names and not p.name.endswith("_RESULTS.md"):
-                continue
-            try:
-                size = int(lp_p.stat().st_size)
-                if size <= 0 or size > int(max_file_bytes):
-                    continue
-                raw = lp_p.read_text(encoding="utf-8", errors="replace")
-            except OSError:
-                continue
+            if win_long_path(p).is_file():
+                candidate_paths.append(p)
 
-            rel = str(p.relative_to(root)).replace("\\", "/")
-            kind = "platform_feedback" if ("FEEDBACK" in p.name or "GAPS" in p.name or "REPLICATION" in p.name) else "experiment_evidence"
-            lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
-            title = lines[0].lstrip("# ").strip() if lines else p.name
-            if p.suffix.lower() == ".json":
-                try:
-                    parsed = json.loads(raw)
-                    if isinstance(parsed, Mapping):
-                        title = str(parsed.get("title") or parsed.get("summary") or parsed.get("schema") or p.name)
-                except Exception:
-                    pass
-            snippet = " ".join(lines[:6])[:420]
-            entries.append(
-                {
-                    "path": rel,
-                    "kind": kind,
-                    "title": title[:160],
-                    "snippet": snippet,
-                    "byte_size": size,
-                    "sha256": sha256(raw.encode("utf-8", errors="replace")).hexdigest()[:16],
-                    "terms": sorted(_tokenize(f"{rel} {title} {raw[:6000]}")),
-                }
-            )
+    for p in candidate_paths:
+        lp_p = win_long_path(p)
+        if p.suffix.lower() not in (".md", ".json"):
+            continue
+        if p.name not in target_names and not p.name.endswith("_RESULTS.md") and "FEEDBACK" not in p.name:
+            continue
+        try:
+            size = int(lp_p.stat().st_size)
+            if size <= 0 or size > int(max_file_bytes):
+                continue
+            raw = lp_p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+
+        rel = str(p.relative_to(root)).replace("\\", "/")
+        kind = "platform_feedback" if ("FEEDBACK" in p.name or "GAPS" in p.name or "REPLICATION" in p.name) else "experiment_evidence"
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        title = lines[0].lstrip("# ").strip() if lines else p.name
+        if p.suffix.lower() == ".json":
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, Mapping):
+                    title = str(parsed.get("title") or parsed.get("summary") or parsed.get("schema") or p.name)
+            except Exception:
+                pass
+        if p.suffix.lower() == ".md":
+            for gap in parse_palantiri_feedback_blocks(raw, source_path=rel):
+                gap["terms"] = sorted(
+                    _tokenize(f"{gap['gap_or_bug']} {gap['local_workaround']} {gap['suggested_upstream_fix']}")
+                )
+                structured_gaps.append(gap)
+        snippet = " ".join(lines[:6])[:420]
+        entries.append(
+            {
+                "path": rel,
+                "kind": kind,
+                "title": title[:160],
+                "snippet": snippet,
+                "byte_size": size,
+                "sha256": sha256(raw.encode("utf-8", errors="replace")).hexdigest()[:16],
+                "terms": sorted(_tokenize(f"{rel} {title} {raw[:6000]}")),
+            }
+        )
 
     return {
         "schema": EVIDENCE_INDEX_SCHEMA,
         "repo_root": str(root),
         "entry_count": len(entries),
         "entries": entries,
+        "structured_gaps": structured_gaps,
     }
 
 
@@ -343,12 +438,27 @@ def query_evidence_index(
     selected = [item[1] for item in scored[: max(1, int(top_k))]]
     findings = [x for x in selected if x.get("kind") == "experiment_evidence"]
     known_gaps = [x for x in selected if x.get("kind") == "platform_feedback"]
+
+    gap_scored: list[tuple[float, dict[str, Any]]] = []
+    for g in index.get("structured_gaps", ()):
+        if not isinstance(g, Mapping):
+            continue
+        g_terms = set(g.get("terms", ()))
+        ov = len(q_terms & g_terms) if q_terms else 1
+        if ov > 0:
+            clean_g = {k: v for k, v in g.items() if k != "terms"}
+            clean_g["relevance_score"] = round(float(ov) / float(max(1, len(q_terms))), 4)
+            gap_scored.append((clean_g["relevance_score"], clean_g))
+    gap_scored.sort(key=lambda item: (-item[0], item[1].get("source_path", "")))
+    matched_workarounds = [item[1] for item in gap_scored[: max(1, int(top_k))]]
+
     return {
         "schema": EVIDENCE_INDEX_SCHEMA,
         "query": str(query),
         "match_count": len(selected),
         "findings": findings,
         "known_platform_gaps": known_gaps,
+        "matched_workarounds": matched_workarounds,
         "matches": selected,
     }
 
@@ -361,5 +471,6 @@ __all__ = [
     "compare_decision_regret",
     "decompose_decision_regret",
     "discover_anomalous_error_slices",
+    "parse_palantiri_feedback_blocks",
     "query_evidence_index",
 ]

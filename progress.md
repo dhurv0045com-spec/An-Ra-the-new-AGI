@@ -443,3 +443,8 @@ Synced gauntlet/v3/ modules, expanded test_gauntlet_v3_knowledge_extraction.py, 
 Preserved anra_v5/planthir/ Level-8 contracts and core gauntlet/ scoring without modification.
 Verified pytest passed 12 passed, 1 skipped (Elendril-only live experiments.v91 import skipped) across v3 knowledge extraction and registry/planner tests.
 No new training or GPU sweeps executed locally (`GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`).
+
+### 2026-12-15 | Antigravity | Deep Palantiri Upgrade: Y9 Fixes, Adaptive Waves, Declarative Compiler, Universal Replay & Named Providers
+- Fixed Avendi Y9 feedback (`StaticPromptKernel.structural_signature` `family`/`live_rows`, `run_waves` `failed_jobs`, `validate_paired_arm_records_preflight` default scoped disambiguation) and added `CampaignOrchestrator.run_adaptive_waves` (measured throughput repricing, dual reserves, alternating lanes, `CAMPAIGN_EVENTS.jsonl`, `FAILURE_DIAGNOSTICS.json`).
+- Added declarative single-source compiler `anra_v5/planthir/compiler.py`, universal read-only `archive_replay.py` (`V91ArchiveReplayAdapter`, `GenericJsonlArchiveReplayAdapter`, `render_owner_first_page`), named providers in `checkpoint_intelligence.py`, and restored V9 exports/guards overwritten during `ec3d18d8` across `archives.py`, `agent_tools.py`, `scoring.py`, `gauntlet_bridge.py`, and `__init__.py`.
+- Verified on CPU (`cuda_available: false`, zero edits under `gauntlet/`): `21 passed, 1 skipped` in focused E2E/efficiency/V9/V9.1/design_guide suites, `49 passed` in Level 6–8/manual/GAUNTLET suites, 3-way byte-identical manuals, and post-commit `doctor` `GREEN_SIGNAL`.

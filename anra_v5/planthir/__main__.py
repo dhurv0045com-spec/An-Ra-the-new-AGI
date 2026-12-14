@@ -10,7 +10,9 @@ import sys
 from typing import Any, Sequence
 
 from .backend import load_backend_modules
+from .archive_replay import render_owner_first_page, replay_archive
 from .briefing import generate_agent_brief, resolve_capabilities
+from .compiler import compile_campaign_plan
 from .design_guide import design_guide
 from .gauntlet_bridge import GauntletBridge
 from .v91_replay import replay_v91_archive
@@ -285,6 +287,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_v91.add_argument("--out", default=None)
     p_v91.add_argument("--no-verify-sha", action="store_true", default=False)
 
+    p_ra = sub.add_parser("replay-archive", help="Universal read-only archive verifier & adapter replay (auto|v91|jsonl).")
+    p_ra.add_argument("--archive", required=True)
+    p_ra.add_argument("--adapter", default="auto", choices=("auto", "v91", "jsonl"))
+    p_ra.add_argument("--expected-commit", default=None)
+    p_ra.add_argument("--out", default=None)
+    p_ra.add_argument("--markdown", action="store_true", default=False)
+
+    p_cp = sub.add_parser("compile-plan", help="Compile a declarative palantiri-campaign-design-v1 JSON spec.")
+    p_cp.add_argument("--spec", required=True)
+    p_cp.add_argument("--out", default=None)
+
     guide = sub.add_parser("design", help="Show core research checks and optional diagnostic sections.")
     for command in (guide, p_pre, p_scaf):
         command.add_argument("--focus", nargs="*", default=[], help="Design sections listed by the design command")
@@ -335,6 +348,35 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         except (ValueError, FileNotFoundError, ImportError) as exc:
             _emit({"replay_verified": False, "error": type(exc).__name__, "detail": str(exc)})
+            return 2
+
+    if args.command == "replay-archive":
+        try:
+            rep = replay_archive(
+                args.archive,
+                adapter=args.adapter,
+                expected_source_commit=args.expected_commit,
+                out_json=args.out,
+            )
+            if args.markdown:
+                print(render_owner_first_page(rep)["markdown"])
+            else:
+                _emit(rep)
+            return 0
+        except (ValueError, FileNotFoundError, OSError) as exc:
+            _emit({"replay_verified": False, "error": type(exc).__name__, "detail": str(exc)})
+            return 2
+
+    if args.command == "compile-plan":
+        try:
+            raw_spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+            compiled = compile_campaign_plan(raw_spec)
+            if args.out:
+                Path(args.out).write_text(json.dumps(compiled, indent=2), encoding="utf-8")
+            _emit(compiled)
+            return 0
+        except (ValueError, FileNotFoundError, KeyError, json.JSONDecodeError) as exc:
+            _emit({"compiled": False, "error": type(exc).__name__, "detail": str(exc)})
             return 2
 
     if args.command == "level":

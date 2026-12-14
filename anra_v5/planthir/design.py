@@ -1448,7 +1448,7 @@ def validate_paired_arm_records_preflight(
     init_seed_key: str = "init_seed",
     order_seed_key: str = "order_seed",
     scope_keys: Sequence[str] = ("stage", "study", "session"),
-    require_unique_without_scope: bool = True,
+    require_unique_without_scope: bool | None = None,
     fail_on_collision: bool = False,
 ) -> dict[str, Any]:
     """Verify before training that paired-contrast arm rows either key on stage/study or have unique (arm, init_seed, order_seed)."""
@@ -1523,7 +1523,7 @@ def validate_paired_arm_records_preflight(
     if not collisions:
         passed = True
         status = "UNIQUE_ARM_SEED_KEYS"
-    elif require_unique_without_scope:
+    elif require_unique_without_scope is True:
         passed = False
         status = "COLLIDING_ARM_SEED_KEYS"
     elif not scoped_collisions:
@@ -1531,7 +1531,11 @@ def validate_paired_arm_records_preflight(
         status = "SCOPED_ARM_SEED_KEYS_UNIQUE"
     else:
         passed = False
-        status = "COLLIDING_SCOPED_ARM_SEED_KEYS"
+        any_scope = any(bool(s) for c in scoped_collisions for s in c.get("scopes", ()))
+        if require_unique_without_scope is False or any_scope:
+            status = "COLLIDING_SCOPED_ARM_SEED_KEYS"
+        else:
+            status = "COLLIDING_ARM_SEED_KEYS"
 
     remediation = (
         "No paired arm-seed collisions detected."

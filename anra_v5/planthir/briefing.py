@@ -298,19 +298,22 @@ def index_platform_feedback(
 
     root = Path(repo_root).resolve()
     entries: list[dict[str, Any]] = []
-    for sub in ("research", "Experiment Result"):
+    scan_files: list[Path] = []
+    if (root / "PALANTIRI_FEEDBACK.md").is_file():
+        scan_files.append(root / "PALANTIRI_FEEDBACK.md")
+    for sub in ("research", "Experiment Result", "gauntlet/docs"):
         base = root / sub
-        if not base.is_dir():
+        if base.is_dir():
+            scan_files.extend(sorted(base.rglob("*.md")))
+    for p in scan_files:
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
             continue
-        for p in sorted(base.rglob("*.md")):
-            try:
-                txt = p.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            if "PALANTIRI_FEEDBACK" not in txt:
-                continue
-            rel = str(p.relative_to(root)).replace("\\", "/")
-            entries.extend(parse_palantiri_feedback_blocks(txt, source_path=rel))
+        if "PALANTIRI_FEEDBACK" not in txt:
+            continue
+        rel = str(p.relative_to(root)).replace("\\", "/")
+        entries.extend(parse_palantiri_feedback_blocks(txt, source_path=rel))
 
     fix_map = {str(f.get("component", "")).lower(): dict(f) for f in verified_fixes if f.get("component")}
     q_terms = {t for t in str(query or "").lower().split() if len(t) >= 3}
@@ -425,8 +428,12 @@ def generate_agent_brief(
                     f"- **[{fb['component']} WORKAROUND]** Gap: {fb.get('gap_or_bug', '')} | Tested workaround: {fb.get('local_workaround', 'custom state wrapper')}"
                 )
 
-    if ev_hits["known_platform_gaps"] or ev_hits["findings"]:
+    if ev_hits["known_platform_gaps"] or ev_hits["findings"] or ev_hits.get("matched_workarounds"):
         lines.extend(["", "## Relevant Evidence & Known Platform Gaps"])
+        for w in ev_hits.get("matched_workarounds", ())[:3]:
+            lines.append(
+                f"- **Workaround** ({w.get('source_path', '')}): gap={w['gap_or_bug']} -> workaround={w.get('local_workaround', '')}"
+            )
         for g in ev_hits["known_platform_gaps"][:3]:
             lines.append(f"- **Gap/Doc** `{g['path']}`: {g['title']}")
         for f in ev_hits["findings"][:3]:
@@ -457,6 +464,7 @@ def generate_agent_brief(
             "index_entry_count": index["entry_count"],
             "findings": ev_hits["findings"][:4],
             "known_platform_gaps": ev_hits["known_platform_gaps"][:4],
+            "known_workarounds": ev_hits.get("matched_workarounds", [])[:4],
         },
         "brief_markdown": md,
         "approx_tokens": max(1, len(md) // 4),
