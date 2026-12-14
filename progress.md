@@ -600,3 +600,6 @@ Verified python -m gauntlet selfcheck passed and pytest ran 44 passed, 1 skipped
 
 ### 2026-12-14 · Codex · Shared Gauntlet handoff
 Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.
+
+### 2026-12-14 · Codex · Agent guide
+Added the shared research vision, branch roles, seed 223 evidence and feedback workflow to agent.md.

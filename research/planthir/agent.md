@@ -1,4 +1,26 @@
-# Planthir / Palantiri (`anra_v5.planthir` / `anra_v5.palantiri` / `anra_v5.planter`) — Agent Guide
+# AN-RA | Start here
+
+**Vision.** Build one learner that can acquire a skill, retain it through later training and use it to learn a different skill with less experience. Test whether a change to memory, weights or architecture earns its cost. Require independent evidence before promoting it.
+
+**First decision.** What would you do differently if the result went the other way? State the question, strongest rival explanation and smallest test that separates them. Check the last result before spending compute.
+
+| Branch | Where to start |
+|---|---|
+| `Elendril` | Learner and V9.1 checkpoints. Test whether a mechanism survives unfamiliar worlds. |
+| `hitchhiker` | Avendi experiments. Read the latest owner results in README before scheduling more jobs. |
+| `palantiri` | Reusable execution, recovery and evidence. Reduce repeated work without cutting the study. |
+| `gauntlet-v3` | Independent evaluation. Test the scorer against missing, duplicated and reversed evidence. |
+| `neon/hexcore-grand-discovery` | Integrated HEXCORE research. Turn theoretical predictions into falsifiable model tests. |
+| `anra-hexcore` | Separate HEXCORE tree. Use the integrated branch for Gauntlet and Palantiri. |
+| `codex/gauntlet-integration` | Verify that saved decisions survive export, replay and recovery across both tools. |
+
+**Evidence to carry forward.** Read `GAUNTLET_INTEGRATION.md` at the repository root. In seed 223, Value solved 5/20 fresh price pairs versus Numeric 0/20. Only 17 pairs were distinct. When each counted once, QUERY recall tied at 12/17. The useful lead is fewer unnecessary purchases of information at high fees. Test that on unique matched worlds across seeds. The cause remains unresolved.
+
+**Working agreement.** Use Palantiri where it helps. Write custom code when necessary. Keep every agreed arm, hard case, control and seed. Record blocked work. The 80% token-saving goal measures the platform and never caps an experiment. Keep costly training, sealed evaluation and promotion under owner control.
+
+**Leave a useful handoff.** Record what changed, what failed, evidence paths, uncertainty and the next decision in the existing report and progress register. If a tool fell short, include `PALANTIRI_FEEDBACK` or `GAUNTLET_FEEDBACK` with the gap, workaround and smallest regression test. Check previous feedback before rebuilding anything.
+
+## Palantiri reference
 
 Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_DESIGN.md` from the repository root or run `python -m anra_v5.palantiri design`. Choose relevant sections with `--focus`, record the selection in the existing plan and check it against actual probes before launch. Apply this to custom notebooks too. Reuse the plan across agents. The checklist grants no launch or promotion authority.
 
@@ -16,88 +38,35 @@ Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_D
 
 ---
 
-## 0. Cross-Branch Prompt Protocol (Read First)
+## 0. Cross-branch setup
 
-The **technology name** (`planthir` / `palantiri` / `planter`) is independent of the **Git branch name** (for example `hitchhiker`, `Elendril`, `palantiri`, or `planthir`).
+Check the requested branch, commit and working tree. Preserve local changes. If a dependency is missing, use a compatible checkout or port only the required changes with provenance. Verify the installed version before relying on a guide.
 
-When the user asks you in natural language to run an experiment using a named branch — for example:
+For integrated branches, run the relevant checks from the repository root.
 
-> **"Use the technology planthir (or planter / palantiri) from the branch `hitchhiker` (or `Elendril`) to perform the experiment."**
-
-Execute these steps immediately without asking redundant questions:
-
-1. **Identify `<source-branch>` from the user's request** (e.g. `hitchhiker`, `Elendril`, `palantiri`, or `planthir`) and **work on a new experiment branch**:
-   ```bash
-   git checkout -b exp/<short-experiment-name>
-   ```
-2. **Pull the technology files from `origin/<source-branch>` only if `anra_v5/planthir` is absent (or older) in the current branch:**
-   ```bash
-   git fetch origin <source-branch>
-   git checkout origin/<source-branch> -- anra_v5/planthir anra_v5/palantiri anra_v5/planter anra_v5/elendril/v8 pyproject.toml tools/audit_tree.py docs/TREE_INVENTORY.json agent.md orchestrator_agent.md execution_agent.md research/planthir gauntlet
-   ```
-   *(If you are already on `hitchhiker`, `Elendril`, `palantiri`, or `planthir`, these files are already installed locally.)*
-3. **Run Level-8 preflight self-checks (`level=8`, `GREEN_SIGNAL`, `6/6` fault calibration, `5/5` runtime shield, `10/10` scientific shield, & GAUNTLET tester discovery):**
-   ```bash
-   python -m anra_v5.planthir level
-   python -m anra_v5.planthir doctor
-   python -m anra_v5.planthir calibrate
-   python -m anra_v5.planthir shield
-   python -m anra_v5.planthir scientific-shield
-   python -m anra_v5.planthir gauntlet-discover
-   ```
-   *(Equivalent CLI aliases: `python -m anra_v5.palantiri` or `python -m anra_v5.planter`.)*
-4. **Choose Path 1 or Path 2 below** based on whether your experiment reuses an existing backend (`v8`, `x1_rd2`, `x1_s20`) or introduces a new architecture/environment/loss.
-
----
-
-## 0.1 Two-Agent Framework Protocol (Expensive Prompt Architect + Fast Execution Builder)
-
-> **Primary Entry Points:** Point the expensive Research Architect agent directly to [`orchestrator_agent.md`](orchestrator_agent.md) and the fast Execution Builder agent directly to [`execution_agent.md`](execution_agent.md). Both standalone manuals enforce the **Quality-First Override Law** (soft defaults and incomplete/buggy Planthir helpers may be overridden to maximize scientific & production quality, with overrides logged in `PALANTIRI_FEEDBACK`).
-
-This workflow pairs **(1) a higher-capability Research Architect model** that authors the experiment prompt with **(2) a faster, cheaper Builder model** that implements and tests it on top of `anra_v5.palantiri`. The goal is **minimum tokens & lines (`~70%` smaller, `~3x` faster) with ZERO loss of scientific quality (`9.8/10`)**.
-
-### Instructions for Role 1 — The Expensive Research Architect (Prompt-Authoring Agent)
-
-When writing an experiment handoff prompt for the Builder Agent, obey this **6-Rule Zero-Degradation Specification**:
-
-1. **Verify Against the Level-8 Replay & Shield Gates (Never Make the Builder Debug Core):**
-   - Instruct the builder to verify `level`, `doctor`, `calibrate`, `shield`, `scientific-shield`, `gauntlet-discover`, and `init -> validate -> run -> verify-bundle -> replay-bundle` on both the relevant built-in backend (`x1_s20` / `x1_rd2`) and the new plugin (`PLANTHIR_BACKEND_MODULES=experiments.<pkg>.module`) in fresh subprocesses. Do **not** order the builder to rewrite `anra_v5/planthir/*` internals or alter `gauntlet/` scoring rules.
-2. **Mandate Wrapping Frozen Baselines Directly (Zero Baseline Confound):**
-   - When extending an existing model family (e.g., X1 -> X2), explicitly forbid re-implementing baseline architectures or losses from scratch. Command the builder to import and wrap `X1TypedModel`, `solve_x1_capacity_controls`, `core_x1_jobs`, and `compute_x1_d2_grouped_loss` directly, and assert `verify_shared_backbone_and_head_overhead(...)` (`backbone_digest_match=True`, `<=5%` head overhead, `<=2%` active-control parity).
-3. **Delegate Infrastructure, Obligations, GAUNTLET Judging & `FULL`-Mode Multi-GPU Execution to `anra_v5.palantiri`:**
-   - Forbid writing custom trainers, serial singleton eval loops, ad-hoc checkpoint stores, bootstrap CI loops, or ZIP exporters. Require `ExperimentModule`, `GenericExperimentTrainer` (explicit `optimizer_name`/`optimizer_kwargs` + honest `actual_runtime_receipt()` + `initialize_from_checkpoint()`), `ScientificObligationLedger` (separating `training_complete` from `scientifically_complete`), `GauntletBridge` (`qualify_before_training`, `evaluate_checkpoint`, `compare_subjects`, `build_job_resolver`, `execute_independent_confirmation`, `build_scientific_report`), `CampaignOrchestrator.run_registered_plan(..., scheduling_mode="dynamic"|"wave", allow_backfill=..., obligation_ledger=..., gauntlet_qualify_fn=..., confirmation_fn=..., require_confirmation_evidence=...)` (`admit_slice` -> `PENDING_QUEUE.json`, `u0000_smoke_fn` + `u0000_fp16_autocast_fn` + `byte_decode_fn` + `stage5_preflight_fn`, partial `BaseException` custody, `ANALYSIS`/`EVIDENCE`/`FULL` before capped `SUMMARY`), `verify_session_archive(...)`, `dump_json_safe` / `write_json_safe` / `sanitize_for_json`, `UTF8.decode_lossy` / `decode_generated_bytes`, `build_pinned_kaggle_notebook(..., repo_url=..., output_root=..., campaign_mode="FULL", session_minutes=300, resume_input=..., inventory_command=..., backend_modules=...)`, `audit_matched_exposure`, `plan_notebook_sessions`, `bootstrap_paired_families`, `build_paired_seed_observations`, and `build_analyst_first_page_report`.
-   - For resilience checks, run `python -m anra_v5.palantiri calibrate` + `python -m anra_v5.palantiri shield` (`5/5`) **plus ONLY the 3 campaign-specific recovery tests** (~90 lines total): (a) mid-update interrupt/resume parity, (b) swapped `spec_sha256` / missing archive member rejection via `reconcile_verified_resume(..., fail_on_rejection=True)`, and (c) one failed worker lane preserving peer work + valid partial export.
-4. **Specify Vectorized Symbolic & DP Math Instead of Verbose OOP Trees:**
-   - Instruct the builder to represent finite-state rule banks & symbolic version spaces as compact NumPy transition tensors (`(N_laws, 4)` + `(N_laws, 4, 4)` boolean truth-table masking, ~150 lines) and POMDP public-belief solvers as exact vectorized Bellman recursions (~70 lines). **Zero stubbing** of controls, symbolic solvers, DP references, baselines, or §11 fixtures is permitted.
-5. **Command Programmatic Registries, Clear Package Path(s), & Zero-Edit Notebooks:**
-   - Pick explicit importable package path(s) (`experiments/<name>/` matching `PLANTHIR_BACKEND_MODULES=experiments.<name>.module`), build registries programmatically (no committed 1,000-line `REGISTRY.json` dumps), and generate any Kaggle 2xT4 notebook via `build_pinned_kaggle_notebook(...)` (with `repo_url`, `output_root`, `inventory_command`, `backend_modules`, default `owner_authorized=True` for zero-edit Run All or `owner_authorized=False` for `--inventory-only` dry-runs, plus `verify_pinned_notebook_bytes(...)` and clean `git archive --format=zip -o <tmp>/src.zip <CODE_SHA>` + `python -m zipfile -e <tmp>/src.zip <tmp>/src` verification). Re-pin the notebook in Commit 2 whenever code OR `.md` manuals change!
-   - **Never include a §9-style table ordering edits to 10–14 legacy files** (`v8x/*`, `tools/*_campaign.py`, `tools/analyze_*.py`).
-6. **Enforce Realistic Tiered Line Budgets & Mandatory `verify_full_mode_dispatch(...)` Gate:**
-   - **Single-stage experiment:** `<= 2` files (`experiments/<name>.py` + `tests/test_<name>.py`), **`<= 450` lines total**, `<15s` CPU suite.
-   - **Standard multi-world program (1–3 stages, `~10–25` GPU jobs, e.g., V8-X2):** `<= 4` code files + `1` test file = **`~1,600–1,900` lines total** (or `experiments/<name>/{__init__,plan,tasks,models,module,verify}.py` for modular verification).
-   - **Mega-program (`4+` stages / `50+` studies / `50+` GPU jobs, e.g., Avendi V8-Y3):** **NEVER cram 50+ studies into `<= 1,900` lines** (that forces silent `FULL`-mode compression). EITHER split into **2–3 chained experiment modules** (each `<= 1,500` lines, e.g. `foundation_suite` -> `architecture_suite` -> `causal_suite`) OR organize as `experiments/<name>/{__init__,plan,tasks,models,module,verify}.py` (`~2,500–3,200` lines total) backed by `CampaignOrchestrator.run_registered_plan(...)`.
-   - Always mandate **`verify_full_mode_dispatch(...)`** (`<2s` mocked-GPU `FULL`-mode dry-run verifying every registered job ID, all required seeds `(7, 19, 41)`, both `cuda:0` and `cuda:1` in parallel, uncompressed production dataset denominators, and tight-session deferral to `PENDING_QUEUE.json` + Session-2 resume).
-
-#### Copy-Paste Header for Prompts Sent to the Builder Agent
-
-```markdown
-## MANDATORY PALANTIRI BUILDER CONTRACT (ZERO DEGRADATION, MINIMUM TOKENS)
-1. Read `agent.md` Section 1 (Path 2) & Section 3 (Exact Contracts Cheat-Sheet) FIRST. Do NOT read internal `anra_v5/planthir/*.py` source files unless an error code tells you to.
-2. IMPLEMENT 100% OF THE SCIENCE IN BOTH CANARY AND FULL MODE (ZERO STUBS): Build every requested mechanism, active control, symbolic/DP solver, baseline, and decisive mathematical fixture completely. Never compress seeds, dataset denominators, or job lists inside `FULL` mode.
-3. ZERO DUPLICATE INFRASTRUCTURE & ZERO LEGACY REWRITES:
-   - Import and wrap frozen baselines directly (e.g., `X1TypedModel`, `compute_x1_d2_grouped_loss`, `core_x1_jobs`, `build_x1_spec`); check `verify_shared_backbone_and_head_overhead(...)`. Never edit or duplicate `anra_v5/elendril/v8x/*` or create custom `tools/*_campaign.py` / `tools/analyze_*.py` / committed `REGISTRY.json` dumps.
-   - Delegate training and FULL-mode 2-GPU multi-session orchestration 100% to `CampaignOrchestrator.run_registered_plan(...)` (`u0000_smoke_fn`, `u0000_fp16_autocast_fn`, `byte_decode_fn`, `stage5_preflight_fn`, `RESUME_INPUT` + `reconcile_verified_resume`, `admit_slice`, 2-GPU `run_waves`, and verified `export_session_archives` + `verify_session_archive`), `dump_json_safe` / `sanitize_for_json`, `UTF8.decode_lossy` / `decode_generated_bytes` (never strict `UTF8.decode` on unconstrained model outputs), and `build_pinned_kaggle_notebook(..., backend_modules=..., mirror_outputs_to_working=True)` (`try/finally` `CRASH_RECEIPT.json` salvage).
-4. PACKAGE & REALISTIC LINE BUDGET: Place code cleanly under `experiments/<name>/` (or 1 file for single-stage). Respect the matching tier (`<= 450` lines single-stage; `<= 1,900` lines for 1–3 stages / `~10–25` jobs; split `50+`-study mega-programs into 2–3 chained modules <=1,500 lines each or budget `2,500–3,200` lines) using vectorized NumPy/PyTorch tensor ops.
-5. REQUIRED ACCEPTANCE GATES: `python -m pytest tests/test_<name>.py tests/test_planthir_level8.py -q` (including `verify_full_mode_dispatch(...)`, `doctor`, `calibrate`, `shield`, `scientific-shield`, `gauntlet-discover`, `validate_end_to_end_lifecycle`, and 3 targeted recovery checks) + fresh-subprocess `PLANTHIR_BACKEND_MODULES=... python -m anra_v5.palantiri init -> validate -> run -> verify-bundle -> replay-bundle` + `verify_pinned_notebook_bytes(...)` / `--inventory-only` dry-run check.
+```sh
+python -m anra_v5.palantiri doctor
+python -m anra_v5.palantiri gauntlet-discover
+python -m pytest -q tests/test_gauntlet_panel_integrity.py tests/test_gauntlet_findings.py
 ```
 
-### Instructions for Role 2 — The Fast / Cheaper Experiment Builder Agent
+## 0.1 Two-Agent Framework Protocol
 
-1. **Read `agent.md` Sections 1–3 only** before writing code; do not spend turns browsing unrelated repository history or re-reading 2,000-line internal modules.
-2. **Never copy `v8x/` or `avendi/` multi-file sprawl.** Start from the Path 2 `ExperimentModule` + `CampaignOrchestrator.run_registered_plan(...)` recipe and Section 3 contracts below.
-3. **Run `verify_shared_backbone_and_head_overhead()`, `policy.reset_episode()`, `validate_end_to_end_lifecycle()`, `verify_full_mode_dispatch()`, `verify_session_archive()`, `palantiri shield`,** and **one clean subprocess CLI chain (`init -> validate -> run -> verify-bundle -> replay-bundle`)** to prove both scientific/replay custody and uncompressed `FULL`-mode multi-GPU dispatch.
+The planner writes the scientific contract. The builder verifies it against the actual code. One agent can perform both roles.
 
----
+### 6-Rule Zero-Degradation Specification
+
+1. Freeze the comparison, data split, seeds, stopping rule, costs and decision criteria. Include a control that should fail.
+2. Preserve the original baseline. For architecture contrasts check `verify_shared_backbone_and_head_overhead` or equivalent accounting.
+3. Match jobs and case IDs against the plan. Exercise the real full dispatch path with `verify_full_mode_dispatch` before expensive work. A short canary only verifies the path.
+4. Test interruption, corrupt state and resumed next-update parity. Use `reconcile_verified_resume` and `admit_slice` where supported. A weights-only file permits inference, never exact continuation.
+5. Keep gold labels outside the learner. Use `policy.reset_episode()` for independent episodes. For retention studies specify what may persist and compare against a reset control.
+6. Verify the final archive with `verify_session_archive` or an independent reader. Replay keyed decisions with `GauntletBridge.verify_decision_receipt`. Separate registered outcomes, exploratory observations, missing evidence and independent confirmation.
+
+### MANDATORY PALANTIRI BUILDER CONTRACT
+
+For Palantiri jobs, map the plan to the actual registry and document exceptions. Use `CampaignOrchestrator.run_registered_plan` when compatible. An `in_process_runner` can check dispatch cheaply. Use a fresh process for crash recovery. Tool choice and code length are flexible. Even historical estimates such as 2,500–3,200 lines for large programs are not acceptance criteria.
+
 
 ## 1. Two Crisp Workflows (Pick the Right Path Immediately)
 
@@ -247,7 +216,7 @@ All CLI subcommands emit strict JSON (`0` = valid/verified, `1` = error). Deprec
 | `python -m anra_v5.planthir rescore-archive --archive <zip> --out <dir>` | Verify a compact analysis archive and rebuild `RESULTS.md` + `METRICS.json` in a fresh directory |
 | `python -m anra_v5.planthir historical-atlas` | Summarize curated AN-RA historical V6–V8 evidence |
 
-**Level-8 Modular Package (`anra_v5/planthir/`):** Unified `Palantiri` facade (`studio.py`, symmetric re-exports across `anra_v5.{palantiri,planthir,planter}` including `ScientificObligationLedger`, `ScientificObligation`, `ObligationKind`, `ObligationStatus`, and `PreregisteredCorrectiveRule`), native GAUNTLET v2.0.0 integration (`61` testers, `9` rating profiles, `QualificationVerdict`, `GauntletBridge.build_external_panel`, auto-coerced `external_panel`, `compare_cohorts`, `audit_x8_archive`, structured `action_code`/`target_layer` routing, read-only `verify_run`, `batch_size`) via `gauntlet_bridge.py`, cross-campaign `ScientificObligationLedger` (`obligations.py`), dynamic `FIRST_COMPLETED` `DynamicLaneScheduler` + `sys.executable` subprocess normalization (`scheduler.py`, `notebooks.py`), 6-phase `CampaignTimingLedger` & `plan_notebook_sessions` (`resources.py`), `LengthAwareBatcher` / `batched_greedy_generate` / `batched_candidate_score` / `EvaluationCache` / `ShardedEvaluationRunner` / `GenerationTelemetryRecord` / `normalize_generation_output` / `generate_telemetry_batch` (`scoring.py`), 5 typed checkpoints & `audit_zip_binary_members` / post-export binary audit in `export_session_archives` (`archives.py`), `CheckpointCatalog.inspect_pt_file` / `inspect_zip_archive` / `from_paths` (`WEIGHTS_ARCHIVE` vs `NO_WEIGHTS_ARCHIVE`, `checkpoint_intelligence.py`), execution-bound `ConfirmLock` (`custody.py`), `audit_matched_exposure` (`design.py`), `run_level8_scientific_shield_suite` (`instrument.py`), honest `build_runtime_optimizer_receipt` + explicit `GenericTrainRecipe.optimizer_name`/`optimizer_kwargs` + `allow_frozen=True` + `migrate_optimizer_state(...)` (`runtime.py`), alongside all Level-7 primitives below:
+**Level-8 Modular Package (`anra_v5/planthir/`):** Unified `Palantiri` facade (`studio.py`, symmetric re-exports across `anra_v5.{palantiri,planthir,planter}` including `ScientificObligationLedger`, `ScientificObligation`, `ObligationKind`, `ObligationStatus`, and `PreregisteredCorrectiveRule`), GAUNTLET integration (discover installed testers with `gauntlet-discover`, `9` rating profiles, `QualificationVerdict`, `GauntletBridge.build_external_panel`, auto-coerced `external_panel`, `compare_cohorts`, `audit_x8_archive`, structured `action_code`/`target_layer` routing, read-only `verify_run`, `batch_size`) via `gauntlet_bridge.py`, cross-campaign `ScientificObligationLedger` (`obligations.py`), dynamic `FIRST_COMPLETED` `DynamicLaneScheduler` + `sys.executable` subprocess normalization (`scheduler.py`, `notebooks.py`), 6-phase `CampaignTimingLedger` & `plan_notebook_sessions` (`resources.py`), `LengthAwareBatcher` / `batched_greedy_generate` / `batched_candidate_score` / `EvaluationCache` / `ShardedEvaluationRunner` / `GenerationTelemetryRecord` / `normalize_generation_output` / `generate_telemetry_batch` (`scoring.py`), 5 typed checkpoints & `audit_zip_binary_members` / post-export binary audit in `export_session_archives` (`archives.py`), `CheckpointCatalog.inspect_pt_file` / `inspect_zip_archive` / `from_paths` (`WEIGHTS_ARCHIVE` vs `NO_WEIGHTS_ARCHIVE`, `checkpoint_intelligence.py`), execution-bound `ConfirmLock` (`custody.py`), `audit_matched_exposure` (`design.py`), `run_level8_scientific_shield_suite` (`instrument.py`), honest `build_runtime_optimizer_receipt` + explicit `GenericTrainRecipe.optimizer_name`/`optimizer_kwargs` + `allow_frozen=True` + `migrate_optimizer_state(...)` (`runtime.py`), alongside all Level-7 primitives below:
 
 **Level-7 Modular Package (`anra_v5/planthir/`):** Unified `Palantiri` facade (`studio.py`), adversarial shields `validate_byte_decoder_resilience` / `validate_end_to_end_lifecycle` / `run_level7_runtime_shield_suite` (`instrument.py`), non-throwing `UTF8.decode_lossy` (`(str, bool)`) / `UTF8.decode_bytes_safe` (`str`) / `decode_bytes_safe` / `decode_generated_bytes`, strict `sanitize_for_json` / `dump_json_safe` (`str`) / `write_json_safe(path, obj)` (`execution.py`), safe `export_session_archives` writing `ANALYSIS`/`EVIDENCE`/`FULL` before capped `SUMMARY` (auto-compacting oversized `SUMMARY` unless `strict_summary_cap=True`) + `collect_minimal_checkpoint_files` / `prune_completed_job_artifacts` / `verify_and_load_weights` (plus `CheckpointStore.restore(..., allow_compacted_weights_only=True)`) / `mirror_to_working_dir` / `win_long_path` (`archives.py`), `ConfirmLock` + `CampaignLedgerVerifier` (`custody.py`), `estimate_production_preflight` / `audit_generator_scaling` / `measure_tensor_container_bytes` (`resources.py`), exact typed `score_typed_output` / `infer_public_byte_bound` / `TypedByteSequenceKernel` / `solve_bellman_dp` / `MultiTurnBellmanKernelEvaluator` (`scoring.py`), 1-WL `canonical_graph_isomorphism_hash` / `canonical_horn_clause_hash` / `canonical_ast_hash` / `verify_split_disjointness` (`design.py`), `PLANTHIR_BACKEND_MODULES` + `try/finally` crash-mirroring `build_pinned_kaggle_notebook` (`notebooks.py`), `CampaignOrchestrator` partial crash receipt persistence + lane-synced `command_builder(job, wroot)` + `job_resolver` + `production_preflight_fn` + `rescore_fn` + native AMP / `optimizer_factory` / `pre_optimizer_step_hook` / `post_optimizer_step_hook` / `capture_full_rng_state` `GenericExperimentTrainer` (`runtime.py`), and `render_campaign_dashboard` / `rescore_compact_analysis_archive` (`reporting.py`). Keep `CheckpointStore` lineage names compact (`"main"`, `"c"`, `"m"`) alongside `win_long_path`.
 
@@ -283,27 +252,3 @@ All CLI subcommands emit strict JSON (`0` = valid/verified, `1` = error). Deprec
 *(Notice: single-factor contrast & falsifier are auto-inferred here; generate full `v8`, `x1_rd2`, or `x1_s20` templates via `python -m anra_v5.planthir init --backend <id>`.)*
 
 ---
-
-## 6. Cross-Branch Copy Fallback (For Any Uninstalled Branch)
-
-- **Bash / Linux / Colab / Kaggle:**
-  ```bash
-  git fetch origin <source-branch>
-  git checkout origin/<source-branch> -- \
-    anra_v5/planthir anra_v5/palantiri anra_v5/planter \
-    anra_v5/elendril v5_contracts v5_evaluation v5_model v5_training \
-    pyproject.toml tools/audit_tree.py docs/TREE_INVENTORY.json \
-    agent.md orchestrator_agent.md execution_agent.md research/planthir tests/test_planthir_*.py
-  PYTHONPATH=. python -m anra_v5.planthir doctor
-  ```
-- **Windows PowerShell:**
-  ```powershell
-  git fetch origin <source-branch>
-  git checkout origin/<source-branch> -- `
-    anra_v5/planthir anra_v5/palantiri anra_v5/planter `
-    anra_v5/elendril v5_contracts v5_evaluation v5_model v5_training `
-    pyproject.toml tools/audit_tree.py docs/TREE_INVENTORY.json `
-    agent.md orchestrator_agent.md execution_agent.md research/planthir tests/test_planthir_*.py
-  $env:PYTHONPATH = "."
-  python -m anra_v5.planthir doctor
-  ```
