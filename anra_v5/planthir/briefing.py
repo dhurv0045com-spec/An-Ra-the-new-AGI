@@ -13,6 +13,8 @@ from .backend import list_backends
 CAPABILITY_CATALOG_SCHEMA = "anra-planthir-capability-catalog-v1"
 SCOPE_DIFF_SCHEMA = "anra-planthir-scope-diff-v1"
 AGENT_BRIEF_SCHEMA = "anra-planthir-agent-brief-v1"
+FEEDBACK_INDEX_SCHEMA = "anra-planthir-feedback-index-v1"
+OWNER_HANDOFF_SCHEMA = "anra-planthir-owner-handoff-v1"
 
 QUALITY_FIRST_RULE = (
     "Write down what you would test if Palantiri did not exist. Preserve the question, "
@@ -246,12 +248,131 @@ def diff_planned_vs_resolved_scope(
     }
 
 
+def parse_palantiri_feedback_blocks(text: str, *, source_path: str = "<inline>") -> list[dict[str, Any]]:
+    """Parse structured PALANTIRI_FEEDBACK blocks into indexed limitation & workaround records."""
+
+    blocks: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    for raw_line in str(text).splitlines():
+        line = raw_line.strip()
+        if line == "PALANTIRI_FEEDBACK":
+            if cur is not None:
+                blocks.append(cur)
+            cur = {"source_path": source_path}
+            continue
+        if cur is None:
+            continue
+        if not line or line.startswith("```"):
+            if len(cur) > 1:
+                blocks.append(cur)
+                cur = None
+            continue
+        if ":" in line:
+            k, _, v = line.partition(":")
+            key = k.strip().lower()
+            if key in (
+                "gap_or_bug",
+                "rule_overridden",
+                "local_workaround",
+                "suggested_upstream_fix",
+                "component",
+                "verified_fix_version",
+                "native_hook",
+                "experiment_id",
+                "platform_version",
+            ):
+                cur[key] = v.strip()
+    if cur is not None and len(cur) > 1:
+        blocks.append(cur)
+    return blocks
+
+
+def index_platform_feedback(
+    repo_root: Path | str,
+    *,
+    current_version: str = "8.1.0",
+    verified_fixes: Sequence[Mapping[str, Any]] = (),
+    query: str | None = None,
+) -> dict[str, Any]:
+    """Index PALANTIRI_FEEDBACK records by component, version, workaround, and verified native fix."""
+
+    root = Path(repo_root).resolve()
+    entries: list[dict[str, Any]] = []
+    for sub in ("research", "Experiment Result"):
+        base = root / sub
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*.md")):
+            try:
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            if "PALANTIRI_FEEDBACK" not in txt:
+                continue
+            rel = str(p.relative_to(root)).replace("\\", "/")
+            entries.extend(parse_palantiri_feedback_blocks(txt, source_path=rel))
+
+    fix_map = {str(f.get("component", "")).lower(): dict(f) for f in verified_fixes if f.get("component")}
+    q_terms = {t for t in str(query or "").lower().split() if len(t) >= 3}
+
+    indexed: list[dict[str, Any]] = []
+    for ent in entries:
+        comp = str(ent.get("component", "general"))
+        fix_info = fix_map.get(comp.lower()) or fix_map.get(str(ent.get("rule_overridden", "")).lower())
+        fix_ver = str(fix_info.get("verified_version") if fix_info else ent.get("verified_fix_version") or "")
+        native_hook = (fix_info.get("native_hook") if fix_info else ent.get("native_hook")) or None
+        available_here = bool(fix_ver and fix_ver == str(current_version))
+        blob = " ".join(str(v) for v in ent.values()).lower()
+        relevance = sum(1 for t in q_terms if t in blob) if q_terms else 1
+        indexed.append(
+            {
+                **ent,
+                "component": comp,
+                "verified_fix_version": fix_ver or None,
+                "native_hook": native_hook,
+                "fix_available_in_current_version": available_here,
+                "relevance": relevance,
+            }
+        )
+
+    # Also allow purely newly registered verified fixes even if markdown note didn't include explicit block
+    for f in verified_fixes:
+        comp = str(f.get("component", ""))
+        if not comp:
+            continue
+        if not any(it["component"].lower() == comp.lower() for it in indexed):
+            fix_ver = str(f.get("verified_version", ""))
+            indexed.append(
+                {
+                    "source_path": str(f.get("source_path", "verified_fixes_registry")),
+                    "component": comp,
+                    "gap_or_bug": str(f.get("gap_or_bug", "")),
+                    "local_workaround": str(f.get("local_workaround", "")),
+                    "suggested_upstream_fix": str(f.get("suggested_upstream_fix", "")),
+                    "verified_fix_version": fix_ver or None,
+                    "native_hook": f.get("native_hook"),
+                    "fix_available_in_current_version": bool(fix_ver and fix_ver == str(current_version)),
+                    "relevance": 1,
+                }
+            )
+
+    indexed.sort(key=lambda r: (-int(r["relevance"]), str(r["component"]), str(r["source_path"])))
+    return {
+        "schema": FEEDBACK_INDEX_SCHEMA,
+        "current_version": str(current_version),
+        "entry_count": len(indexed),
+        "entries": indexed,
+    }
+
+
 def generate_agent_brief(
     repo_root: Path | str,
     *,
     focus: Sequence[str] = (),
     query: str | None = None,
     max_chars: int = 5500,
+    current_version: str = "8.1.0",
+    verified_fixes: Sequence[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     """Generate a compact ~1,200-token first-screen entry brief tailored to the task focus."""
 
@@ -260,6 +381,12 @@ def generate_agent_brief(
     index = build_evidence_index(root)
     q_str = query if query is not None else " ".join(caps["resolved_order"])
     ev_hits = query_evidence_index(index, q_str, top_k=6)
+    fb_index = index_platform_feedback(
+        root,
+        current_version=current_version,
+        verified_fixes=verified_fixes,
+        query=q_str,
+    )
 
     backends = list_backends()
     backend_names = sorted(backends) if isinstance(backends, Mapping) else []
@@ -284,6 +411,19 @@ def generate_agent_brief(
         hooks = ", ".join(f"`{h}`" for h in ent["palantiri_hooks"][:4])
         obs = ", ".join(ent["minimum_observables"][:4])
         lines.append(f"- **`{cid}`**: hooks [{hooks}]; requires [{obs}]; missing -> {ent['downgrade_if_missing']}")
+
+    relevant_fb = [e for e in fb_index["entries"] if e.get("relevance", 0) > 0 or e.get("fix_available_in_current_version")]
+    if relevant_fb:
+        lines.extend(["", "## Known Limitations, Tested Workarounds & Native Fixes"])
+        for fb in relevant_fb[:4]:
+            if fb["fix_available_in_current_version"] and fb.get("native_hook"):
+                lines.append(
+                    f"- **[{fb['component']} FIXED in v{current_version}]** Native option: `{fb['native_hook']}` (prior gap: {fb.get('gap_or_bug', '')}; override still permitted)."
+                )
+            else:
+                lines.append(
+                    f"- **[{fb['component']} WORKAROUND]** Gap: {fb.get('gap_or_bug', '')} | Tested workaround: {fb.get('local_workaround', 'custom state wrapper')}"
+                )
 
     if ev_hits["known_platform_gaps"] or ev_hits["findings"]:
         lines.extend(["", "## Relevant Evidence & Known Platform Gaps"])
@@ -312,6 +452,7 @@ def generate_agent_brief(
         "quality_first_rule": QUALITY_FIRST_RULE,
         "capabilities": caps,
         "registered_backends": backend_names,
+        "feedback_index": fb_index,
         "evidence_summary": {
             "index_entry_count": index["entry_count"],
             "findings": ev_hits["findings"][:4],
@@ -322,14 +463,47 @@ def generate_agent_brief(
     }
 
 
+def build_owner_handoff_summary(
+    *,
+    what_changed_our_mind: Mapping[str, Any],
+    what_failed_first: Mapping[str, Any],
+    what_survived: Mapping[str, Any],
+    what_did_palantiri_save: Mapping[str, Any] | None = None,
+    what_should_next_agent_change: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Construct the canonical 5-part §8 Owner Handoff ensuring UNMEASURED when token receipts are absent."""
+
+    savings = dict(what_did_palantiri_save or {})
+    if not savings.get("usage_receipts_present"):
+        savings.setdefault("token_savings_status", "UNMEASURED")
+        savings.setdefault("end_to_end_saving", None)
+        savings.setdefault("incremental_saving", None)
+    return {
+        "schema": OWNER_HANDOFF_SCHEMA,
+        "what_changed_our_mind": dict(what_changed_our_mind),
+        "what_failed_first": {
+            "cause_status": what_failed_first.get("cause_status", "CAUSE_UNRESOLVED"),
+            **dict(what_failed_first),
+        },
+        "what_survived": dict(what_survived),
+        "what_did_palantiri_save": savings,
+        "what_should_next_agent_change": dict(what_should_next_agent_change),
+    }
+
+
 __all__ = [
     "AGENT_BRIEF_SCHEMA",
     "CAPABILITY_CATALOG",
     "CAPABILITY_CATALOG_SCHEMA",
+    "FEEDBACK_INDEX_SCHEMA",
+    "OWNER_HANDOFF_SCHEMA",
     "QUALITY_FIRST_RULE",
     "SCOPE_DIFF_SCHEMA",
+    "build_owner_handoff_summary",
     "design_guide",
     "diff_planned_vs_resolved_scope",
     "generate_agent_brief",
+    "index_platform_feedback",
+    "parse_palantiri_feedback_blocks",
     "resolve_capabilities",
 ]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
@@ -9,6 +10,7 @@ from typing import Any, Callable, Mapping, Sequence
 INCREMENTAL_INVALIDATION_SCHEMA = "anra-planthir-incremental-invalidation-v1"
 WAVE_ADMISSION_SCHEMA = "anra-planthir-remaining-wave-plan-v1"
 RECOVERY_PARITY_SCHEMA = "anra-planthir-recovery-next-step-parity-v1"
+STATE_PROVIDER_REGISTRY_SCHEMA = "anra-planthir-state-provider-bundle-v1"
 
 _FACTOR_KEYS: tuple[str, ...] = (
     "report_wording_digest",
@@ -228,11 +230,81 @@ def verify_recovery_next_step_parity(
     }
 
 
+class StateProviderRegistry:
+    """Extensible registry allowing experiments to persist and restore custom state (e.g. episodic memory, cursors) natively."""
+
+    def __init__(self) -> None:
+        self._providers: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
+
+    def register(
+        self,
+        name: str,
+        capture_fn: Callable[[Any], Any],
+        restore_fn: Callable[[Any, Any], None],
+    ) -> None:
+        key = str(name).strip()
+        if not key:
+            raise ValueError("State provider name must be non-empty")
+        self._providers[key] = (capture_fn, restore_fn)
+
+    def registered_names(self) -> tuple[str, ...]:
+        return tuple(sorted(self._providers))
+
+    def capture_all(self, subject: Any) -> dict[str, Any]:
+        return {name: cap(subject) for name, (cap, _) in sorted(self._providers.items())}
+
+    def restore_all(self, subject: Any, payload: Mapping[str, Any]) -> None:
+        for name, (_, res) in sorted(self._providers.items()):
+            if name not in payload:
+                raise KeyError(f"MISSING_REGISTERED_STATE_PROVIDER:{name}")
+            res(subject, payload[name])
+
+
+def save_checkpoint_with_providers(
+    ckpt_dir: Path | str,
+    model_state: Mapping[str, Any],
+    *,
+    subject: Any = None,
+    providers: StateProviderRegistry | None = None,
+) -> Path:
+    """Save core model/trainer state alongside all named registered provider states into ckpt_dir/state_bundle.json."""
+
+    d = Path(ckpt_dir)
+    d.mkdir(parents=True, exist_ok=True)
+    bundle = {
+        "schema": STATE_PROVIDER_REGISTRY_SCHEMA,
+        "core_state": dict(model_state),
+        "provider_states": providers.capture_all(subject) if providers is not None else {},
+    }
+    target = d / "state_bundle.json"
+    target.write_text(json.dumps(bundle, sort_keys=True, indent=2), encoding="utf-8")
+    return target
+
+
+def restore_checkpoint_with_providers(
+    ckpt_dir: Path | str,
+    *,
+    subject: Any = None,
+    providers: StateProviderRegistry | None = None,
+) -> dict[str, Any]:
+    """Load state_bundle.json and restore all named registered providers onto subject."""
+
+    d = Path(ckpt_dir)
+    bundle = json.loads((d / "state_bundle.json").read_text(encoding="utf-8"))
+    if providers is not None:
+        providers.restore_all(subject, bundle.get("provider_states", {}))
+    return dict(bundle.get("core_state", {}))
+
+
 __all__ = [
     "INCREMENTAL_INVALIDATION_SCHEMA",
     "RECOVERY_PARITY_SCHEMA",
+    "STATE_PROVIDER_REGISTRY_SCHEMA",
+    "StateProviderRegistry",
     "WAVE_ADMISSION_SCHEMA",
     "compute_incremental_invalidation",
     "plan_remaining_updates_wave",
+    "restore_checkpoint_with_providers",
+    "save_checkpoint_with_providers",
     "verify_recovery_next_step_parity",
 ]

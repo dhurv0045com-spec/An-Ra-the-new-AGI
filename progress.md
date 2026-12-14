@@ -432,3 +432,8 @@ Verified python -m gauntlet selfcheck passed and pytest ran 53 passed, 1 skipped
 - Added `anra_v5/planthir/knowledge.py` (`decompose_decision_regret`, `compare_decision_regret`, `discover_anomalous_error_slices`, `build_evidence_index`/`query_evidence_index`), `briefing.py` (`CAPABILITY_CATALOG`, `resolve_capabilities`, `diff_planned_vs_resolved_scope`, `generate_agent_brief`), and `incremental.py` (`compute_incremental_invalidation`, `plan_remaining_updates_wave`, `verify_recovery_next_step_parity`).
 - Upgraded `obligations.py` (`is_optional`, `required_coverage` vs `optional_coverage`, `core_complete`, `cause_status`, `promotion_eligible`), `productivity.py` (`validate_productivity_study_v2`, `ProviderUsageRecord`, `reconcile_provider_usage`), CLI `brief`/`design`, `studio.py`, `__init__.py`, and 3-way manuals.
 - Verified on CPU (`cuda_available: false`, zero edits under `gauntlet/`): `test_planthir_efficiency_and_knowledge.py`, `55 passed` across V9/L6–8/GAUNTLET review regression, `brief`/`design` CLI, and post-commit `doctor` `GREEN_SIGNAL`.
+
+### 2026-12-14 | Antigravity | Sync unified Palantiri design guide, V9.1 replay & feedback loop
+Synced design_guide.py, EXPERIMENT_DESIGN.md, v91_replay.py, StateProviderRegistry, PALANTIRI_FEEDBACK indexing, owner handoff builder, and 3-way manual mirrors from Elendril 69ec2940.
+Verified pytest passed 31 passed, 1 skipped (Elendril-only live experiments.v91 import skipped cleanly) across design_guide, level8, efficiency, replay, and gauntlet_review.
+Live GPU training and token-saving study execution remain pending owner authorization and logged provider receipts.

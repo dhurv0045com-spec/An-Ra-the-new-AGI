@@ -1,5 +1,7 @@
 # Planthir / Palantiri (`anra_v5.planthir` / `anra_v5.palantiri` / `anra_v5.planter`) — Agent Guide
 
+Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_DESIGN.md` from the repository root or run `python -m anra_v5.palantiri design`. Choose relevant sections with `--focus`, record the selection in the existing plan and check it against actual probes before launch. Apply this to custom notebooks too. Reuse the plan across agents. The checklist grants no launch or promotion authority.
+
 > **Canonical Manual (`PLANTHIR_LEVEL = 8`):** Guide for any AI agent installing, verifying, or running controlled experiments with the **Planthir** Level-8 experiment system (aliases: `planthir`, `palantiri`, `planter`; Python modules `anra_v5.planthir`, `anra_v5.palantiri`, `anra_v5.planter`, schema `anra-planthir-level8-v1`). Kept identically at root `agent.md`, `anra_v5/planthir/agent.md`, and `research/planthir/agent.md`. Follow root [AGENTS.md](AGENTS.md) and [`gauntlet/AGENT.md`](gauntlet/AGENT.md) at all times.
 >
 > **Level-8 Scientific Workflow:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification -> Palantiri execution -> GAUNTLET measurement -> Diagnostic feedback -> Controlled correction -> Independent confirmation`.
@@ -7,7 +9,7 @@
 > **Dedicated Two-Agent Manuals (Use These Directly for Highest Quality):**
 > - **Expensive Research Architect / Planner Agent:** Read [`orchestrator_agent.md`](orchestrator_agent.md) to design the falsifiable experiment plan, scientific obligation ledger, hardware/disk/wall-clock budget, and execution handoff.
 > - **Fast Execution / Builder Agent:** Read [`execution_agent.md`](execution_agent.md) to implement, verify, and ship the plan on top of `anra_v5.palantiri` + `gauntlet/`.
-> - **Fast Entry & Token Efficiency (`brief` / `design`):** Start any task with `python -m anra_v5.palantiri brief --focus core <module>` (or `Palantiri.brief(...)`) for a compact ~1,200-token summary of hooks, prior findings, and known gaps, plus `diff_planned_vs_resolved_scope`, `decompose_decision_regret`, `discover_anomalous_error_slices`, `compute_incremental_invalidation`, `plan_remaining_updates_wave`, and `verify_recovery_next_step_parity`.
+> - **Fast Entry & Token Efficiency (`brief` / `replay-v91`):** Start any task with `python -m anra_v5.palantiri brief --focus core <module>` (or `Palantiri.brief(...)`) for a compact ~1,200-token summary of resolved hooks, prior findings, and indexed `PALANTIRI_FEEDBACK` workarounds, plus `diff_planned_vs_resolved_scope`, `decompose_decision_regret`, `discover_anomalous_error_slices`, `compute_incremental_invalidation`, `StateProviderRegistry`, and `replay-v91`.
 > - **Quality-First Override Law:** Planthir is in active evolution. Write down what you would test if Palantiri did not exist first; preserve the question, hard cases, controls, budget, and decision rule. Both standalone manuals explicitly authorize overriding soft engineering defaults or wrapping/bypassing incomplete helpers whenever doing so increases scientific rigor or production GPU reliability — while keeping Hard Scientific Laws and GAUNTLET evaluator independence unbreakable and logging gaps in `PALANTIRI_FEEDBACK` / `GAUNTLET_FEEDBACK`.
 >
 > Read [the architecture overview](research/planthir/ARCHITECTURE_AND_PHILOSOPHY.md), [the GAUNTLET integration guide](research/planthir/GAUNTLET_INTEGRATION_GUIDE.md), [the Level-8 failure forensics](research/planthir/LEVEL8_FAILURE_FORENSICS_AND_UPGRADE.md), and [GAUNTLET feedback](research/planthir/GAUNTLET_FEEDBACK.md) when planning infrastructure changes or campaigns.
@@ -305,11 +307,3 @@ All CLI subcommands emit strict JSON (`0` = valid/verified, `1` = error). Deprec
   $env:PYTHONPATH = "."
   python -m anra_v5.planthir doctor
   ```
-
----
-
-## 7. V9 Replication Accounting, Lineage Custody & Effective Support
-
-- **Separate Completed Jobs from Independent Draws:** Use `ScientificReceiptLineage` (`TreatmentIdentity`, `StochasticAncestryIdentity`, `SamplingIdentity`, `EvaluationIdentity`, `ExecutionIdentity`, `SelectionIdentity`), `comparison_key_for_estimand`, `count_independent_replication_groups`, `compute_correlated_mean_variance`, and `recompute_replication_accounting_from_receipts` (`anra_v5.planthir.replication` / `anra_v5.palantiri`). Same-seed/same-stream G-CORR or retry reruns contribute repeatability observations, **not** new independent replication draws; missing anchors resolve cleanly as `UNKNOWN_DEPENDENCE` (blocking only the affected claim).
-- **Atomic Reservation & Immutable Attempt CAS:** Reserve work via `AttemptReservationLedger` (`reserve`, `publish_attempt`, `select_winning_attempt`, `reconcile_interrupted_attempts`) so concurrent workers or crash-resumed attempts never double-bill updates and losing valid retries are preserved as repeatability observations with full spent vs. avoided GPU-hour accounting. Wire `GauntletBridge.classify_resolved_job` / `build_job_resolver(..., reservation_ledger=...)` and pass `task_commitment` + `decoder_id` to `GauntletBridge.execute_independent_confirmation`.
-- **Obligations, Effective Support & Archive Parity:** Pass `replication_receipts` / `delivery_verified` to `ScientificObligationLedger.evaluate_completion` to keep `training_complete`, `delivery_verified`, `scientific_obligations_resolved`, and `independent_replication_eligible` distinct; use `derive_effective_support` + `EvaluationCache.make_observation_key` so deduplicated inference never shrinks sample denominators; and pass `replication_accounting` to `export_session_archives` so notebook output, `_ANALYSIS.zip`, and `_FULL.zip` carry the exact SHA-256-matched `REPLICATION_ACCOUNTING.json`.

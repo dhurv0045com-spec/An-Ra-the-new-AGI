@@ -10,13 +10,15 @@ import sys
 from typing import Any, Sequence
 
 from .backend import load_backend_modules
+from .briefing import generate_agent_brief, resolve_capabilities
+from .design_guide import design_guide
 from .gauntlet_bridge import GauntletBridge
+from .v91_replay import replay_v91_archive
 from .obligations import ScientificObligationLedger
 from .reporting import rescore_compact_analysis_archive
 from .resources import estimate_production_preflight, plan_notebook_sessions
 from .studio import inspect_campaign_status, level_info, scaffold_experiment_module
 from .archives import verify_session_archive
-from .briefing import generate_agent_brief, resolve_capabilities
 
 from .agent_tools import (
     LEGACY_GPU_ERROR,
@@ -270,17 +272,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_rescore.add_argument("--archive", required=True)
     p_rescore.add_argument("--out", required=True)
 
-    p_des = sub.add_parser("design", help="Resolve versioned Palantiri capability modules, prerequisites, and real hooks.")
-    p_des.add_argument("--focus", nargs="*", default=[])
-
+    sub.add_parser("run-validation-study", help="Deprecated CLI alias; directs callers to schema/init/validate/run.")
+    sub.add_parser("run-gpu-validation", help="Legacy command rejected until interactive GPU qualification completes.")
     p_brief = sub.add_parser("brief", help="Print a compact task-specific Palantiri brief with known gaps and next commands.")
     p_brief.add_argument("--focus", nargs="*", default=[])
     p_brief.add_argument("--query", default=None)
     p_brief.add_argument("--repo-root", default=".")
     p_brief.add_argument("--json", action="store_true", default=False)
 
-    sub.add_parser("run-validation-study", help="Deprecated CLI alias; directs callers to schema/init/validate/run.")
-    sub.add_parser("run-gpu-validation", help="Legacy command rejected until interactive GPU qualification completes.")
+    p_v91 = sub.add_parser("replay-v91", help="Read-only V9.1 FULL archive adapter reproducing §3 metrics & exploratory slices.")
+    p_v91.add_argument("archive", help="Path to ELENDRIL_V91_FULL.zip")
+    p_v91.add_argument("--out", default=None)
+    p_v91.add_argument("--no-verify-sha", action="store_true", default=False)
+
+    guide = sub.add_parser("design", help="Show core research checks and optional diagnostic sections.")
+    for command in (guide, p_pre, p_scaf):
+        command.add_argument("--focus", nargs="*", default=[], help="Design sections listed by the design command")
     return parser
 
 
@@ -294,17 +301,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         existing = [x.strip() for x in os.environ.get("PLANTHIR_BACKEND_MODULES", "").split(",") if x.strip()]
         os.environ["PLANTHIR_BACKEND_MODULES"] = ",".join(dict.fromkeys([*existing, *loaded]))
 
-    if args.command == "level":
-        _emit(level_info())
-        return 0
-
-    if args.command == "design":
+    if args.command in ("design", "preflight", "scaffold"):
         try:
-            _emit(resolve_capabilities(args.focus))
-            return 0
+            guide = design_guide(args.focus)
         except ValueError as exc:
-            _emit({"status": "INVALID_FOCUS", "error": str(exc)})
+            _emit({"error": str(exc)})
             return 2
+        if args.command == "design":
+            caps = resolve_capabilities(args.focus)
+            _emit({**guide, "capabilities_resolution": caps})
+            return 0
 
     if args.command == "brief":
         try:
@@ -317,6 +323,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         except ValueError as exc:
             _emit({"status": "INVALID_BRIEF_REQUEST", "error": str(exc)})
             return 2
+
+    if args.command == "replay-v91":
+        try:
+            rep = replay_v91_archive(
+                args.archive,
+                verify_archive_sha=not bool(args.no_verify_sha),
+                out_path=args.out,
+            )
+            _emit(rep)
+            return 0
+        except (ValueError, FileNotFoundError, ImportError) as exc:
+            _emit({"replay_verified": False, "error": type(exc).__name__, "detail": str(exc)})
+            return 2
+
+    if args.command == "level":
+        _emit(level_info())
+        return 0
 
     if args.command == "status":
         rep = inspect_campaign_status(args.work_root)
@@ -346,6 +369,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             res = scaffold_experiment_module(
                 args.name,
                 args.out_dir,
+                focus=args.focus,
                 overwrite=bool(args.overwrite),
                 include_verify_module=bool(args.include_verify_module),
             )
@@ -575,6 +599,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 reserve_minutes=float(args.reserve_minutes),
                 max_disk_bytes=int(round(max_disk_gb * float(1024**3))),
             )
+            report["experiment_design"] = guide
             if args.output:
                 out_path = Path(args.output)
                 out_path.parent.mkdir(parents=True, exist_ok=True)
