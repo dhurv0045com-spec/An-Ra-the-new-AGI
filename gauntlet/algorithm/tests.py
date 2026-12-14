@@ -125,6 +125,7 @@ def _sample_cases() -> list[dict[str, Any]]:
 def _independent_reference_ce(model: nn.Module, cases: Sequence[Mapping[str, Any]], reduction: str = "example") -> float:
     """Independent scalar reference cross-entropy over eligible target bytes (incl. EOS)."""
     model.eval()
+    dev = next((p.device for p in model.parameters()), torch.device("cpu"))
     per_ex: list[float] = []
     tot_nll = 0.0
     tot_tok = 0
@@ -133,9 +134,9 @@ def _independent_reference_ce(model: nn.Module, cases: Sequence[Mapping[str, Any
             ids, elig, end = encode_byte_prompt_and_target(
                 str(c["prompt"]), str(c["private_gold"]["typed_target"]), max_length=256
             )
-            toks = torch.tensor([ids], dtype=torch.long)
+            toks = torch.tensor([ids], dtype=torch.long, device=dev)
             pos, mask = packed_layout(torch.zeros_like(toks), torch_module=torch)
-            ends = torch.tensor([end], dtype=torch.long)
+            ends = torch.tensor([end], dtype=torch.long, device=dev)
             logp = model(toks, pos, mask, prompt_end_positions=ends)["log_p_unified"][0]
             ex_nll = 0.0
             ex_cnt = 0
@@ -671,8 +672,73 @@ def run_l10(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_l11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """L11 (HX15 / DEF-24 & N08): Two-class stopping target balance & uniform loss-weight cancellation guard."""
+    meta = dict(ctx.adapter.manifest.metadata)
+    sb_audit = meta.get("stopping_balance_audit")
+    lw_audit = meta.get("loss_weight_audit")
+
+    if sb_audit is None and lw_audit is None:
+        return _make_l_result(
+            contract,
+            status=TestStatus.OBSERVED,
+            primary_value=None,
+            score_0_100=None,
+            submetrics={"note": "No stopping_balance_audit or loss_weight_audit metadata exposed by algorithm subject."},
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    defects: list[str] = []
+    pos_rate: float | None = None
+    minority_frac: float | None = None
+    if isinstance(sb_audit, Mapping):
+        if sb_audit.get("positive_count") is not None and sb_audit.get("total_count"):
+            tot = max(1, int(sb_audit["total_count"]))
+            pos_rate = float(sb_audit["positive_count"]) / tot
+            minority_frac = min(pos_rate, 1.0 - pos_rate)
+        elif sb_audit.get("labels"):
+            lbls = [int(bool(x)) for x in sb_audit["labels"]]
+            if lbls:
+                pos_rate = sum(lbls) / len(lbls)
+                minority_frac = min(pos_rate, 1.0 - pos_rate)
+        min_req = float(sb_audit.get("min_minority_fraction", 0.02))
+        if minority_frac is not None and minority_frac < min_req:
+            defects.append(f"DEF24_single_class_stopping_collapse:minority={minority_frac:.4f}<{min_req:.4f}")
+
+    weight_span: float | None = None
+    if isinstance(lw_audit, Mapping):
+        weights = [float(w) for w in (lw_audit.get("weights") or ())]
+        if weights and lw_audit.get("claims_nonuniform_weighting", True):
+            weight_span = max(weights) - min(weights)
+            if weight_span <= 1e-9:
+                defects.append("N08_uniform_weight_cancellation:all_weights_identical")
+
+    passed = len(defects) == 0
+    return _make_l_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=minority_frac if minority_frac is not None else (0.0 if defects else 1.0),
+        score_0_100=100.0 if passed else 0.0,
+        numerator=int(passed),
+        denominator=1,
+        submetrics={
+            "positive_rate": pos_rate,
+            "minority_fraction": minority_frac,
+            "weight_span": weight_span,
+            "defects": defects,
+        },
+        failure_reason="; ".join(defects) if defects else None,
+        hints=(
+            ("single_class_stopping_supervision",) if any("DEF24" in d for d in defects) else ()
+        ) + (
+            ("uniform_weight_cancellation",) if any("N08" in d for d in defects) else ()
+        ),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_algorithm_contracts() -> list[TestContract]:
-    """Return all 10 immutable Learning Algorithm & Optimizer test contracts (L01 - L10)."""
+    """Return all 11 immutable Learning Algorithm & Optimizer test contracts (L01 - L11)."""
     subs = ("algorithm", "recipe", "model", "checkpoint", "fixture")
     return [
         TestContract(
@@ -789,5 +855,17 @@ def build_algorithm_contracts() -> list[TestContract]:
             estimated_cost_ms=120, profiles=("deep", "research"),
             description="Adapts isolated clone and asserts pre==post original checkpoint SHA-256.",
             runner_fn=run_l10,
+        ),
+        TestContract(
+            test_id="L11", version="3.0.0", name="Stopping Balance & Weight Cancellation Guard (DEF-24 / N08)",
+            category="algorithm", tier=TestTier.T1,
+            scientific_claim="Stopping supervision contains both classes (minority >= 2%) and weighted losses are non-degenerate.",
+            applicable_subjects=subs, required_capabilities=(),
+            primary_metric="stopping_minority_fraction", metric_unit="rate", direction="higher_is_better",
+            score_mapping_bounds=(0.0, 1.0), thresholds={"min_minority_fraction": 0.02}, dependencies=(),
+            estimated_cost_ms=15, profiles=("quick", "standard", "deep", "research"),
+            description="Catches DEF-24 single-class stopping labels (6144/6144) and N08 normalized uniform weight cancellation (HX15).",
+            runner_fn=run_l11,
+            known_controls=("single_class_stopping_fixture", "uniform_weight_cancellation_fixture"),
         ),
     ]

@@ -1,0 +1,18 @@
+{
+  "Elendril": [
+    "Evaluate all 92 V9.1 checkpoints on unseen stakes + closed-loop post-observation Step-2 revision via GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb.",
+    "Promote matched testing of Raw and Byte_value with format-invariance regularization (decimal padding & complement phrasing).",
+    "Keep A13 ExecutedMetacognitiveController retired (`CLAIM-X9A-A13-EXECUTED-METACOG` = REVOKED) until re-trained with non-overlapping prompts and two-class stopping balance (L11)."
+  ],
+  "HEXCORE": [
+    "HX14-HX19 (D20-D23) are now promoted into permanent native testers I09, D12, A18, L11, C15, and C16 (73 testers total).",
+    "Focus next mathematical theory on overcoming the V9/V9.1 unseen-stake magnitude scaling drop without specialized hardcoded numeric parsers (K-1.5).",
+    "Replicate DTSG-Core (D22) and DoubleBankCRN (D21a) over raw byte inputs rather than structured state dictionaries."
+  ],
+  "Palantiri": [
+    "Preserve full separation between training completion and GAUNTLET 18-axis capability completeness (`EVALUATION_OBLIGATIONS.json`).",
+    "Enforce D23 canonical parameter SHA-256 deduplication (`I09`) before admitting any multi-seed cohort to confirmatory bootstrap.",
+    "Support interrupted resume cleanly across the 256-checkpoint v3 knowledge extraction GPU queue via shard caching."
+  ],
+  "schema": "gauntlet-research-recommendations-v3"
+}

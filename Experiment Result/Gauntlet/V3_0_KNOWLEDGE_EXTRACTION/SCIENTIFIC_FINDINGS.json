@@ -1,0 +1,256 @@
+{
+  "findings": [
+    {
+      "alternative_explanations": [
+        "Shared numeric branch scale disruption rather than utility representation alone."
+      ],
+      "claim": "V9.1 auxiliary Value utility supervision improves fresh unseen-stake joint accuracy and QUERY recall relative to Numeric, while preserving multi-metric regret/abstention trade-offs.",
+      "confidence": "MEDIUM",
+      "effect_magnitude": {
+        "delta_joint_rate": 0.25,
+        "regret_summary": {
+          "control_mean_regret": 18.39285714285715,
+          "delta_regret": -10.817857142857148,
+          "treatment_mean_regret": 7.575000000000001
+        }
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Re-test over all 5 paired V9.1 seeds on unseen stakes + matched byte_value comparator."
+      ],
+      "finding_id": "FINDING-001",
+      "is_exploratory": false,
+      "known_limitations": [
+        "V9.1 Utility models do not expose open-ended byte generation on GAUNTLET v3 fresh unseen stakes without 4-action head."
+      ],
+      "recommended_next_investigation": "Compare core:byte_value vs core:value vs core:raw across all 5 seeds on unseen stakes and closed-loop post-observation revision.",
+      "relevant_control": "V9.1 core:numeric (identical architecture, seeds, updates & numeric branch)",
+      "supporting_evidence": {
+        "holm_adjusted_p": 0.046875,
+        "n_paired_parents": 28,
+        "shared_seeds": [
+          223
+        ]
+      },
+      "tradeoffs": [
+        "Value lowers abstain_recall (0.429 vs 0.000)."
+      ],
+      "uncertainty": {
+        "exact_mcnemar_p": 0.015625,
+        "note": "Single/paired seed sample; formal population bootstrap requires >=3 seeds evaluated."
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Muting shifts output logit calibration distribution globally rather than preserving baseline scale."
+      ],
+      "claim": "V9.1 models with a separate numeric pathway depend causally on that branch on unseen fresh stakes, though activation-scale perturbation confounds strict pathway attribution.",
+      "confidence": "MEDIUM",
+      "effect_magnitude": {
+        "mean_abs_joint_drop": 0.10714285714285714
+      },
+      "evidence_level": "DIRECTIONAL_CAUSAL_INTERVENTION",
+      "failure_class": null,
+      "falsification_conditions": [
+        "If Byte_value matches Value on unseen stakes with lower format flip rate, the separate numeric branch is non-essential."
+      ],
+      "finding_id": "FINDING-002",
+      "is_exploratory": false,
+      "known_limitations": [
+        "Requires matching clean Byte_value (no numeric network) to test necessity vs convenience."
+      ],
+      "recommended_next_investigation": "Retire separate unmasked numeric shortcut if Byte_value + normalized price dominates on Pareto frontier.",
+      "relevant_control": "Norm-matched random weight perturbation sham on numeric output layer",
+      "supporting_evidence": {
+        "max_joint_drop": 0.25,
+        "models_intervened": [
+          "core-value-223",
+          "core-numeric-223",
+          "core-sham-223",
+          "rep1-value-1223",
+          "rep1-numeric-1223"
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "n_models": 5
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared transformer core gradient magnitude difference rather than transferable operator skill."
+      ],
+      "claim": "EXPLORATORY: Long-horizon Rep1 Value training reached higher secondary language composition validation (34.69% vs 20.94% Numeric) despite unchanged primary VOI objective.",
+      "confidence": "EXPLORATORY_ONLY",
+      "effect_magnitude": {
+        "delta_composition": 0.1375
+      },
+      "evidence_level": "REPLICATED_ASSOCIATION",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate saved rep1-value & rep1-numeric weights directly through native GAUNTLET compositional depth & symbol-rename ladders."
+      ],
+      "finding_id": "FINDING-003",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Measured only on shared 64-case validation guard, not fresh unseen-operator GAUNTLET panels."
+      ],
+      "recommended_next_investigation": "Run frozen T2 compositional depth ladder (C02/C04/D11) across all Rep1/Rep2 checkpoints in the GPU Kaggle Extraction Notebook.",
+      "relevant_control": "Rep1 core:numeric at 8,192 updates",
+      "supporting_evidence": {
+        "rep1_numeric_comp": 0.2094,
+        "rep1_value_comp": 0.3469,
+        "source": "V9.1 Owner Report (rep1_value vs rep1_numeric)"
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "note": "Post-hoc secondary endpoint outside primary confirmatory family; NOT adjusted for multiple testing."
+      }
+    }
+  ],
+  "findings_count": 3,
+  "holm_bonferroni": {
+    "adjusted_list": [
+      0.046875,
+      0.75390625,
+      0.046875
+    ],
+    "adjusted_p_values": {
+      "V9.1_byte_value_vs_value": 0.75390625,
+      "V9.1_raw_vs_value": 0.046875,
+      "V9.1_value_vs_numeric": 0.046875
+    },
+    "alpha": 0.05,
+    "family_size": 3,
+    "m": 3,
+    "rejected": {
+      "V9.1_byte_value_vs_value": false,
+      "V9.1_raw_vs_value": true,
+      "V9.1_value_vs_numeric": true
+    },
+    "rejected_keys": [
+      "V9.1_value_vs_numeric",
+      "V9.1_raw_vs_value"
+    ],
+    "schema": "anra-planthir-holm-bonferroni-v1",
+    "scope_note": "Holm-Bonferroni adjusts strictly within this declared comparison family; exploratory reruns remain unadjusted."
+  },
+  "pairwise_comparisons": {
+    "V9.1_byte_value_vs_value": {
+      "control_rate": 0.25,
+      "delta_rate": -0.07142857142857142,
+      "exact_mcnemar": {
+        "accuracy_delta": -0.07142857142857142,
+        "b_baseline_only": 6,
+        "both_correct": 1,
+        "both_wrong": 17,
+        "c_treatment_only": 4,
+        "discordant": 10,
+        "n": 28,
+        "p_value": 0.75390625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 4,
+      "losses": 6,
+      "n": 28,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 7.575000000000001,
+        "delta_regret": 21.642857142857146,
+        "treatment_mean_regret": 29.217857142857145
+      },
+      "shared_seeds": [
+        223
+      ],
+      "significant_unadjusted": false,
+      "status": "COMPUTED",
+      "treatment_rate": 0.17857142857142858
+    },
+    "V9.1_raw_vs_value": {
+      "control_rate": 0.25,
+      "delta_rate": -0.25,
+      "exact_mcnemar": {
+        "accuracy_delta": -0.25,
+        "b_baseline_only": 7,
+        "both_correct": 0,
+        "both_wrong": 21,
+        "c_treatment_only": 0,
+        "discordant": 7,
+        "n": 28,
+        "p_value": 0.015625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "experimental_unit": "case",
+      "gains": 0,
+      "losses": 7,
+      "n": 28,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 7.575000000000001,
+        "delta_regret": 94.66071428571423,
+        "treatment_mean_regret": 102.23571428571424
+      },
+      "shared_seeds": [
+        223
+      ],
+      "significant_unadjusted": true,
+      "status": "COMPUTED",
+      "treatment_rate": 0.0
+    },
+    "V9.1_value_vs_numeric": {
+      "control_rate": 0.0,
+      "delta_rate": 0.25,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.25,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 21,
+        "c_treatment_only": 7,
+        "discordant": 7,
+        "n": 28,
+        "p_value": 0.015625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "experimental_unit": "case",
+      "gains": 7,
+      "losses": 0,
+      "n": 28,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 18.39285714285715,
+        "delta_regret": -10.817857142857148,
+        "treatment_mean_regret": 7.575000000000001
+      },
+      "shared_seeds": [
+        223
+      ],
+      "significant_unadjusted": true,
+      "status": "COMPUTED",
+      "treatment_rate": 0.25
+    }
+  },
+  "recommendations": {
+    "Elendril": [
+      "Evaluate all 92 V9.1 checkpoints on unseen stakes + closed-loop post-observation Step-2 revision via GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb.",
+      "Promote matched testing of Raw and Byte_value with format-invariance regularization (decimal padding & complement phrasing).",
+      "Keep A13 ExecutedMetacognitiveController retired (`CLAIM-X9A-A13-EXECUTED-METACOG` = REVOKED) until re-trained with non-overlapping prompts and two-class stopping balance (L11)."
+    ],
+    "HEXCORE": [
+      "HX14-HX19 (D20-D23) are now promoted into permanent native testers I09, D12, A18, L11, C15, and C16 (73 testers total).",
+      "Focus next mathematical theory on overcoming the V9/V9.1 unseen-stake magnitude scaling drop without specialized hardcoded numeric parsers (K-1.5).",
+      "Replicate DTSG-Core (D22) and DoubleBankCRN (D21a) over raw byte inputs rather than structured state dictionaries."
+    ],
+    "Palantiri": [
+      "Preserve full separation between training completion and GAUNTLET 18-axis capability completeness (`EVALUATION_OBLIGATIONS.json`).",
+      "Enforce D23 canonical parameter SHA-256 deduplication (`I09`) before admitting any multi-seed cohort to confirmatory bootstrap.",
+      "Support interrupted resume cleanly across the 256-checkpoint v3 knowledge extraction GPU queue via shard caching."
+    ],
+    "schema": "gauntlet-research-recommendations-v3"
+  },
+  "schema": "gauntlet-scientific-findings-v3"
+}

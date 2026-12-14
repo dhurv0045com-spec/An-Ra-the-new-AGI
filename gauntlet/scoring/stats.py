@@ -98,8 +98,12 @@ def compute_ece_and_brier(
     num_bins: int = 10,
 ) -> dict[str, float | int | None]:
     """Compute Expected Calibration Error (ECE) and Brier score over valid predictions."""
+    if num_bins < 1 or len(confidences) != len(outcomes):
+        raise ValueError("Calibration requires aligned observations and positive bin count")
+    if any(c is not None and not 0 <= float(c) <= 1 for c in confidences):
+        raise ValueError("Confidence must be finite and in [0,1]")
     pairs = [
-        (min(1.0, max(0.0, float(c))), 1.0 if y else 0.0)
+        (float(c), 1.0 if y else 0.0)
         for c, y in zip(confidences, outcomes)
         if c is not None and math.isfinite(float(c))
     ]

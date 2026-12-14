@@ -1,0 +1,30 @@
+{
+  "campaign_id": "gauntlet-v3-abb6e43221",
+  "deliverables": [
+    "MODEL_INVENTORY.json",
+    "MODEL_QUALIFICATION.json",
+    "CAPABILITY_PROFILES.json",
+    "BENCHMARK_MANIFEST.json",
+    "EVALUATION_RECEIPTS.json",
+    "CAUSAL_EVIDENCE.json",
+    "HISTORICAL_COMPARISONS.json",
+    "SCIENTIFIC_FINDINGS.json",
+    "FAILURE_REGISTRY.json",
+    "CAPABILITY_REGISTRY.json",
+    "RESEARCH_RECOMMENDATIONS.json",
+    "EVALUATION_OBLIGATIONS.json",
+    "FINAL_STATUS.json"
+  ],
+  "distinct_parameter_hashes": 251,
+  "duplicate_weight_checkpoints": 5,
+  "elapsed_seconds": 10.289,
+  "engine_version": "3.0.0",
+  "evaluated_models_count": 16,
+  "generated_at": "2026-12-14T10:32:16.415682+00:00",
+  "mode": "full",
+  "remaining_obligations_count": 235,
+  "schema": "gauntlet-final-status-v3",
+  "scientific_completion_status": "PARTIAL_COHORT_EXTRACTED",
+  "total_checkpoints": 256,
+  "training_launched": false
+}
