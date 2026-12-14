@@ -443,3 +443,6 @@ Shared the verified Gauntlet and Palantiri integration and seed 223 replay guida
 
 ### 2026-12-14 · Codex · Agent guide
 Added the shared research vision, branch roles, seed 223 evidence and feedback workflow to agent.md.
+
+### 2026-12-14 · Codex · palantiri agent handoff
+Replaced the shared branch overview with local evidence, next decisions and focused verification commands.
