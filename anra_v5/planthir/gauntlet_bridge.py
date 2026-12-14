@@ -173,6 +173,23 @@ class GauntletBridge:
     """Permanent Palantiri <-> GAUNTLET bridge keeping evaluator independence strictly intact."""
 
     @staticmethod
+    def verify_decision_receipt(receipt: Mapping[str, Any], *, pairs_per_stake: int) -> dict[str, Any]:
+        """Rebuild Gauntlet's v3 public task and replay saved actions without model access."""
+        from gauntlet.v3.benchmarks import build_v3_fresh_decision_panel, score_decision_predictions
+
+        panel = build_v3_fresh_decision_panel(pairs_per_stake=pairs_per_stake)
+        if receipt["benchmark_digest"] != panel["digest"]:
+            raise ValueError("Decision panel digest mismatch")
+        scores = score_decision_predictions(
+            panel["cases"], receipt["actions"], format_cases=panel["format_cases"],
+            format_predictions=receipt["format_actions"],
+        )
+        if (scores["by_split"] != receipt["scores_by_split"]
+                or scores["by_stake"] != receipt["scores_by_stake"]):
+            raise ValueError("Saved decision scores disagree with cold replay")
+        return scores
+
+    @staticmethod
     def discover_testers(
         *,
         category: str | None = None,
@@ -733,11 +750,76 @@ class GauntletBridge:
         }
 
     @staticmethod
+    def classify_resolved_job(
+        job: Any,
+        *,
+        lineage: Any = None,
+        reservation_ledger: Any = None,
+        existing_identities: Sequence[Any] = (),
+        campaign_id: str = "default",
+        intent: str = "NEW_INDEPENDENT",
+    ) -> dict[str, Any]:
+        """Classify a resolved job against prior samples or an AttemptReservationLedger before GPU allocation."""
+
+        from .replication import ScientificReceiptLineage
+
+        lin = (
+            lineage
+            if isinstance(lineage, ScientificReceiptLineage)
+            else (ScientificReceiptLineage.from_dict(lineage) if isinstance(lineage, Mapping) else None)
+        )
+        if lin is None:
+            return {
+                "classification": "UNKNOWN_DEPENDENCE",
+                "previously_sampled": False,
+                "independent_draw": False,
+                "reservation_key": None,
+                "job_id": getattr(job, "job_id", None),
+            }
+
+        if reservation_ledger is not None:
+            res = reservation_ledger.reserve(campaign_id, lin, intent=intent)
+            return {
+                "classification": str(res["classification"]),
+                "previously_sampled": not bool(res["acquired"]),
+                "independent_draw": bool(res["acquired"]),
+                "reservation_key": str(res["reservation_key"]),
+                "seed_substituted": bool(res.get("seed_substituted", False)),
+                "job_id": getattr(job, "job_id", None),
+            }
+
+        target_rk = lin.reservation_key()
+        prior_list = [
+            x if isinstance(x, ScientificReceiptLineage) else ScientificReceiptLineage.from_dict(x)
+            for x in existing_identities
+        ]
+        exact_reuse = any(p.reservation_key() == target_rk for p in prior_list)
+        if exact_reuse:
+            return {
+                "classification": "PREVIOUSLY_EXECUTED_REUSE",
+                "previously_sampled": True,
+                "independent_draw": False,
+                "reservation_key": target_rk,
+                "job_id": getattr(job, "job_id", None),
+            }
+        paired_seed = any(p.stochastic_ancestry.digest == lin.stochastic_ancestry.digest for p in prior_list)
+        return {
+            "classification": "PAIRED_EXISTING_SEED" if paired_seed else "NEW_INDEPENDENT",
+            "previously_sampled": False,
+            "independent_draw": not paired_seed,
+            "reservation_key": target_rk,
+            "job_id": getattr(job, "job_id", None),
+        }
+
+    @staticmethod
     def build_job_resolver(
         rules: Sequence[PreregisteredCorrectiveRule],
         *,
         diagnostic_key: str = "gauntlet_diagnostics",
         fallback_resolver: Callable[[Any, Mapping[str, Mapping[str, Any]]], Any] | None = None,
+        reservation_ledger: Any = None,
+        lineage_builder: Callable[[Any, Mapping[str, Mapping[str, Any]]], Any] | None = None,
+        campaign_id: str = "default",
     ) -> Callable[[Any, Mapping[str, Mapping[str, Any]]], Any]:
         """Build a CampaignOrchestrator `job_resolver` executing preregistered GAUNTLET corrective rules."""
 
@@ -787,6 +869,19 @@ class GauntletBridge:
                         extra=new_extra,
                     )
                     break
+
+            if lineage_builder is not None:
+                lin = lineage_builder(cur_job, completed_receipts)
+                cls_info = GauntletBridge.classify_resolved_job(
+                    cur_job,
+                    lineage=lin,
+                    reservation_ledger=reservation_ledger,
+                    campaign_id=campaign_id,
+                )
+                cur_job = dc_replace(
+                    cur_job,
+                    extra={**dict(cur_job.extra), "replication_classification": cls_info},
+                )
             return cur_job
 
         return _resolve
@@ -812,6 +907,8 @@ class GauntletBridge:
         source_commit: str | None = None,
         out_dir: Path | str | None = None,
         allow_repeated_access: bool = False,
+        task_commitment: Mapping[str, Any] | str | None = None,
+        decoder_id: str | None = None,
     ) -> ConfirmationExecutionReceipt:
         """Load eligible checkpoints, run held-out confirmation, cold-rescore predictions, and stamp ConfirmLock."""
 
@@ -826,14 +923,73 @@ class GauntletBridge:
         done_ids = sorted({str(x).strip() for x in (completed_job_ids if completed_job_ids is not None else checkpoint_paths.keys()) if str(x).strip()})
 
         panel = build_panel(panel_id, parents_per_family=max(1, int(parents_per_family)), families=families)
+        if task_commitment is not None or decoder_id is not None:
+            effective_commitment_sha256 = sha256(
+                json.dumps(
+                    sanitize_for_json(
+                        {
+                            "panel_digest": panel.panel_digest,
+                            "task_commitment": task_commitment,
+                            "decoder_id": str(decoder_id) if decoder_id is not None else None,
+                        }
+                    ),
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode("utf-8")
+            ).hexdigest()
+        else:
+            effective_commitment_sha256 = panel.panel_digest
+
         lock = ConfirmLock(cust_path / "CONFIRM_LOCK.json")
-        if not win_long_path(lock.lock_path).is_file():
+        lp_lock = win_long_path(lock.lock_path)
+        if not lp_lock.is_file():
             lock.seal(
                 req_ids,
-                protocol_sha256=panel.panel_digest,
+                protocol_sha256=effective_commitment_sha256,
                 source_commit=source_commit,
-                metadata={"campaign_id": str(campaign_id), "panel_id": panel.panel_id},
+                metadata={
+                    "campaign_id": str(campaign_id),
+                    "panel_id": panel.panel_id,
+                    "task_commitment_sha256": effective_commitment_sha256,
+                    "decoder_id": str(decoder_id) if decoder_id is not None else None,
+                },
             )
+        else:
+            existing_lock_doc = json.loads(lp_lock.read_text(encoding="utf-8"))
+            existing_proto = existing_lock_doc.get("protocol_sha256")
+            if existing_proto is not None and str(existing_proto) != effective_commitment_sha256:
+                lock.log_access(
+                    accessor_id="gauntlet_confirmation",
+                    cohort_id=cohort_id,
+                    status="CONFIRM_COMMITMENT_MISMATCH",
+                    allowed=False,
+                    details={
+                        "expected_protocol_sha256": str(existing_proto),
+                        "actual_protocol_sha256": effective_commitment_sha256,
+                        "decoder_id": decoder_id,
+                    },
+                )
+                receipt = ConfirmationExecutionReceipt(
+                    campaign_id=str(campaign_id),
+                    cohort_id=str(cohort_id),
+                    status="CONFIRM_COMMITMENT_MISMATCH",
+                    lock_sha256=existing_lock_doc.get("lock_sha256"),
+                    panel_id=panel.panel_id,
+                    panel_digest=panel.panel_digest,
+                    evaluated_checkpoints={},
+                    evidence_path=None,
+                    evidence_sha256=None,
+                    cold_rescore_verified=False,
+                    weights_mutated=False,
+                    per_job_scores={},
+                    paired_statistics={},
+                    defects=(
+                        f"CONFIRM_COMMITMENT_MISMATCH:expected={existing_proto}:actual={effective_commitment_sha256}",
+                    ),
+                )
+                write_json_safe(out_path / "CONFIRMATION_REPORT.json", receipt.to_dict(), indent=2, atomic=True)
+                return receipt
+
         lock_state = lock.inspect(done_ids)
 
         # Fail closed if cohort is incomplete
@@ -926,6 +1082,35 @@ class GauntletBridge:
             )
             write_json_safe(out_path / "CONFIRMATION_REPORT.json", receipt.to_dict(), indent=2, atomic=True)
             return receipt
+
+        if lock_state.get("confirmation_executed") and isinstance(lock_state.get("confirmation_receipt"), Mapping):
+            prior_ckpts = dict(lock_state["confirmation_receipt"].get("evaluated_checkpoints", {}) or {})
+            if prior_ckpts and prior_ckpts != evaluated_ckpts:
+                lock.log_access(
+                    accessor_id="gauntlet_confirmation",
+                    cohort_id=cohort_id,
+                    status="CONFIRM_COMMITMENT_MISMATCH",
+                    allowed=False,
+                    details={"prior_checkpoints": prior_ckpts, "actual_checkpoints": evaluated_ckpts},
+                )
+                receipt = ConfirmationExecutionReceipt(
+                    campaign_id=str(campaign_id),
+                    cohort_id=str(cohort_id),
+                    status="CONFIRM_COMMITMENT_MISMATCH",
+                    lock_sha256=lock_state.get("lock_sha256"),
+                    panel_id=panel.panel_id,
+                    panel_digest=panel.panel_digest,
+                    evaluated_checkpoints=evaluated_ckpts,
+                    evidence_path=None,
+                    evidence_sha256=None,
+                    cold_rescore_verified=False,
+                    weights_mutated=False,
+                    per_job_scores={},
+                    paired_statistics={},
+                    defects=("CONFIRM_COMMITMENT_MISMATCH:PARENT_CHECKPOINT_CHANGED",),
+                )
+                write_json_safe(out_path / "CONFIRMATION_REPORT.json", receipt.to_dict(), indent=2, atomic=True)
+                return receipt
 
         cases_by_id = {c.case_id: c for c in panel.cases}
         prompts = [c.public_prompt for c in panel.cases]

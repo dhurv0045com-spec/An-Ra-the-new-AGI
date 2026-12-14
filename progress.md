@@ -437,3 +437,6 @@ Verified python -m gauntlet selfcheck passed and pytest ran 53 passed, 1 skipped
 Synced design_guide.py, EXPERIMENT_DESIGN.md, v91_replay.py, StateProviderRegistry, PALANTIRI_FEEDBACK indexing, owner handoff builder, and 3-way manual mirrors from Elendril 69ec2940.
 Verified pytest passed 31 passed, 1 skipped (Elendril-only live experiments.v91 import skipped cleanly) across design_guide, level8, efficiency, replay, and gauntlet_review.
 Live GPU training and token-saving study execution remain pending owner authorization and logged provider receipts.
+
+### 2026-12-14 · Codex · Shared Gauntlet handoff
+Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.

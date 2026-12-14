@@ -119,6 +119,7 @@ def export_session_archives(
     required_binary_members: Sequence[str] | Mapping[str, str] = (),
     min_full_binary_members: int = 0,
     write_binary_audit_json: bool = False,
+    replication_accounting: Mapping[str, Any] | None = None,
     stored_binaries: bool = False,
 ) -> dict[str, Any]:
     """Export streaming SHA-256 session bundles (writing FULL/EVIDENCE/ANALYSIS before capped SUMMARY)."""
@@ -221,6 +222,15 @@ def export_session_archives(
     a_map = dict(analysis_files or summary_files or {})
     f_map = dict(full_files) if full_files is not None else dict(a_map)
 
+    rep_sha256: str | None = None
+    if replication_accounting is not None:
+        rep_bytes = dump_json_safe(dict(replication_accounting)).encode("utf-8")
+        rep_file = out / "REPLICATION_ACCOUNTING.json"
+        win_long_path(rep_file).write_bytes(rep_bytes)
+        rep_sha256 = sha256(rep_bytes).hexdigest()
+        a_map["REPLICATION_ACCOUNTING.json"] = rep_file
+        f_map["REPLICATION_ACCOUNTING.json"] = rep_file
+
     archive_paths: dict[str, str] = {}
     archive_hashes: dict[str, str] = {}
     final_status: dict[str, Any] = {
@@ -231,6 +241,9 @@ def export_session_archives(
         "source_commit": resolved_commit,
         "protocol_sha256": resolved_proto,
     }
+
+    if rep_sha256 is not None:
+        final_status["replication_accounting_sha256"] = rep_sha256
 
     if analysis_files is not None or summary_files is None:
         a_zip = out / f"{prefix}_ANALYSIS.zip"
@@ -336,6 +349,7 @@ def export_session_archives(
         "evidence_entries": sorted(evidence_files) if evidence_files is not None else [],
         "full_entries": sorted(f_map) if write_full_zip else [],
         "full_zip_binary_audit": full_zip_binary_audit,
+        "replication_accounting_sha256": rep_sha256,
     }
     win_long_path(out / "DELIVERY_RECEIPT.json").write_text(dump_json_safe(receipt), encoding="utf-8")
     return receipt

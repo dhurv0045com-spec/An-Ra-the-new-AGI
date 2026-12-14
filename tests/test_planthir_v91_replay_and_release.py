@@ -132,6 +132,17 @@ def test_v91_synthetic_replay_tamper_rejection_and_handoff(tmp_path: Path) -> No
     assert rep["gates_passed"] == 3 and rep["gates_total"] == 6
     assert rep["owner_handoff"]["what_did_palantiri_save"]["token_savings_status"] == "UNMEASURED"
     assert rep["owner_handoff"]["what_failed_first"]["cause_status"] == "CAUSE_UNRESOLVED"
+    # Value wins only two pairs versus twelve. The owner handoff must follow this archive.
+    measured = rep["owner_handoff"]["what_changed_our_mind"]
+    assert measured["joint_gain_pp"] == pytest.approx(-71.4286, abs=.001)
+    assert "joint accuracy -71.43 pp" in measured["finding"]
+    assert "panel override" in rep["companion_obligation_summary"]
+    with pytest.raises(ValueError, match="cannot overwrite"):
+        replay_v91_archive(z_ok, verify_archive_sha=False, pairs_override=pairs, out_path=z_ok)
+    with ZipFile(z_ok, "a") as archive:
+        archive.writestr("unlisted.json", "{}")
+    with pytest.raises(ValueError, match="MANIFEST_INVENTORY"):
+        replay_v91_archive(z_ok, verify_archive_sha=False, pairs_override=pairs)
     # Generic anomaly discovery surfaces value@320c ANSWER:B collapse with zero hardcoding
     top_slice = rep["post_hoc_abstain_anomalies"]["slices"][0]
     assert top_slice["group"] == {"arm": "value", "prize_cents": 320}
@@ -153,6 +164,8 @@ def test_live_v91_owner_archive_reproduces_section_3() -> None:
     rep = replay_v91_archive(archive, verify_archive_sha=True)
     assert rep["archive_sha256"] == EXPECTED_V91_ARCHIVE_SHA256
     assert rep["completed_fits"] == 92
+    assert "required 80/80, optional 12/30, confirmation 25/25" in rep["companion_obligation_summary"]
+    assert "joint accuracy +6.80 pp" in rep["owner_handoff"]["what_changed_our_mind"]["finding"]
     assert rep["confirmation_evaluations"] == 25
     assert "raw" in rep["missing_frozen_arms"]
     assert rep["gates_passed"] == 3 and rep["gates_total"] == 6

@@ -301,7 +301,8 @@ def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) 
     v91_model = pytest.importorskip("experiments.v91.model")
     x9_models = pytest.importorskip("experiments.x9.models")
 
-    real_dir = tmp_path / "v91_real"
+    from anra_v5.planthir.v91_replay import EXPECTED_V91_PROTOCOL
+    real_dir = tmp_path / "models"
     real_dir.mkdir()
     for mode, seed in (("value", 223), ("numeric", 224)):
         base = x9_models.build_x9_model("X9-Metacog", scale="S9", seed=seed)
@@ -309,7 +310,7 @@ def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) 
         torch.save(
             {
                 "model": m.state_dict(),
-                "spec": {"source": "unit_test", "scale": "S9", "job": {"block": "core", "mode": mode, "seed": seed, "updates": 1}},
+                "spec": {"source": "unit_test", "protocol": EXPECTED_V91_PROTOCOL, "scale": "S9", "job": {"block": "core", "mode": mode, "seed": seed, "updates": 1}},
             },
             real_dir / f"core-{mode}-{seed}.pt",
         )
@@ -329,6 +330,15 @@ def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) 
     assert res1["final_status"]["training_launched"] is False
     for name in res1["final_status"]["deliverables"]:
         assert (out_dir / name).exists()
+    from anra_v5.palantiri import GauntletBridge
+    receipts = json.loads((out_dir / "EVALUATION_RECEIPTS.json").read_text())["receipts"]
+    assert receipts
+    for row in receipts:
+        GauntletBridge.verify_decision_receipt(row, pairs_per_stake=2)
+    receipts[0]["scores_by_split"]["fresh"]["n"] = 0
+    with pytest.raises(ValueError, match="cold replay"):
+        GauntletBridge.verify_decision_receipt(receipts[0], pairs_per_stake=2)
+    assert res1["findings"]["comparison_gaps"]  # deliberately different training seeds
     # Second run hits prediction cache cleanly
     res2 = run_knowledge_extraction_campaign(
         [real_dir],

@@ -270,6 +270,13 @@ def test_obligations_required_vs_optional_and_productivity_v2_metering(tmp_path:
     assert comp["cause_status"] == "CAUSE_UNRESOLVED"
     assert comp["promotion_eligible"] is False
 
+    forced = ledger.evaluate_completion(
+        completed_job_ids=["core_1"], confirmation_executed=True, delivery_verified=True,
+        promotion_eligible=True,
+    )
+    assert not forced["independent_replication_eligible"]
+    assert not forced["promotion_eligible"]
+
     # Valid balanced v2 study across all 6 tasks
     valid_obs = []
     for t in SIX_BENCHMARK_TASKS:
