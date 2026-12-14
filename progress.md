@@ -572,3 +572,8 @@ Shared the verified Gauntlet and Palantiri integration and seed 223 replay guida
 
 ### 2026-12-14 · Codex · Agent guide
 Added the shared research vision, branch roles, seed 223 evidence and feedback workflow to agent.md.
+
+### 2026-12-14 | Antigravity | Implement and CPU-qualify Avendi V8-Y9
+Implemented experiments/avendi_y9 (S1 scaling factorial & cross-arch repairs, S2 deconfounded curriculum & FactorizedModularCore, S3 modular growth, S4 shortcut-free programs, S5 continual/adaptive/meta-strategy, S6 cognition suite), research/avendi/AVENDI_V8_Y9_DESIGN.md, and tests/test_avendi_y9.py (207 registered jobs).
+Verified 43 passed in regression pytest (13 in test_avendi_y9.py), 12/12 FP16 u0000 smoke, Palantiri Level-8 CLI replay-bundle MATCHED (16/16), and clean git archive extraction of CODE_SHA 110e6b7ecabf5756c644b838863eb3b194ad29cf.
+Pinned notebooks/AVENDI_V8_Y9_T4X2.ipynb and archived preflight receipts under Experiment Result/Avendi-V8-Y9/; full Kaggle 2xT4 GPU training and sealed confirmation remain pending owner launch.

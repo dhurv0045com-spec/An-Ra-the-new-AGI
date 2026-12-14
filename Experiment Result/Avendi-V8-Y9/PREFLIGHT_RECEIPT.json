@@ -1,0 +1,25 @@
+{
+  "campaign_id": "avendi_v8_y9",
+  "program": "Avendi-V8-Y9",
+  "branch": "hitchhiker",
+  "code_sha": "110e6b7ecabf5756c644b838863eb3b194ad29cf",
+  "protocol_sha256": "f52f631ed1cbbc152e654b44bde6a1c3684622573e3f2e015f823faa5cdcff26",
+  "registered_jobs": 207,
+  "seeds": [7, 19, 41],
+  "gpu_execution_status": "PENDING_OWNER_KAGGLE_T4X2",
+  "cpu_qualification": {
+    "palantiri_level": 8,
+    "palantiri_doctor": "GREEN_SIGNAL",
+    "palantiri_calibrate": "6/6",
+    "palantiri_shield": "5/5",
+    "palantiri_scientific_shield": "10/10",
+    "gauntlet_testers": 73,
+    "gauntlet_selfcheck_passed": true,
+    "u0000_architectures_passed": 12,
+    "byte_decoder_shield_passed": 8,
+    "test_avendi_y9": "13 passed in 18.30s",
+    "regression_suite": "43 passed in 95.21s",
+    "palantiri_cli_replay": "REPLAY_VERIFIED / MATCHED (16/16)",
+    "notebook_pin_verified": true
+  }
+}
