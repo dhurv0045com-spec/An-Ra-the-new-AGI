@@ -745,3 +745,6 @@ Restored replication APIs and receipt export from d06c50d1, retained newer bridg
 Repaired paired scoring, directional reports, cache recovery and source identification. Seed 223 Value won 5/20 fresh pairs versus 0/20 Numeric.
 Palantiri 160 passed plus 3 recovery passes on stable-source rerun. Combined 70 and final focused 15 passed with overlap.
 CPU inference only. See Experiment Result/Gauntlet/V3_1_REPLAY for the duplicate-prompt sensitivity check. No promotion.
+
+### 2026-12-14 · Codex · Shared Gauntlet handoff
+Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.
