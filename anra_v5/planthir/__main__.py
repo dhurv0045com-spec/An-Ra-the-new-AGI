@@ -16,6 +16,7 @@ from .reporting import rescore_compact_analysis_archive
 from .resources import estimate_production_preflight, plan_notebook_sessions
 from .studio import inspect_campaign_status, level_info, scaffold_experiment_module
 from .archives import verify_session_archive
+from .briefing import generate_agent_brief, resolve_capabilities
 
 from .agent_tools import (
     LEGACY_GPU_ERROR,
@@ -269,6 +270,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_rescore.add_argument("--archive", required=True)
     p_rescore.add_argument("--out", required=True)
 
+    p_des = sub.add_parser("design", help="Resolve versioned Palantiri capability modules, prerequisites, and real hooks.")
+    p_des.add_argument("--focus", nargs="*", default=[])
+
+    p_brief = sub.add_parser("brief", help="Print a compact task-specific Palantiri brief with known gaps and next commands.")
+    p_brief.add_argument("--focus", nargs="*", default=[])
+    p_brief.add_argument("--query", default=None)
+    p_brief.add_argument("--repo-root", default=".")
+    p_brief.add_argument("--json", action="store_true", default=False)
+
     sub.add_parser("run-validation-study", help="Deprecated CLI alias; directs callers to schema/init/validate/run.")
     sub.add_parser("run-gpu-validation", help="Legacy command rejected until interactive GPU qualification completes.")
     return parser
@@ -287,6 +297,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "level":
         _emit(level_info())
         return 0
+
+    if args.command == "design":
+        try:
+            _emit(resolve_capabilities(args.focus))
+            return 0
+        except ValueError as exc:
+            _emit({"status": "INVALID_FOCUS", "error": str(exc)})
+            return 2
+
+    if args.command == "brief":
+        try:
+            rep = generate_agent_brief(args.repo_root, focus=args.focus, query=args.query)
+            if args.json:
+                _emit(rep)
+            else:
+                print(rep["brief_markdown"])
+            return 0
+        except ValueError as exc:
+            _emit({"status": "INVALID_BRIEF_REQUEST", "error": str(exc)})
+            return 2
 
     if args.command == "status":
         rep = inspect_campaign_status(args.work_root)

@@ -62,6 +62,7 @@ class ScientificObligation:
     resolution_note: str = ""
     blocking_reason: str | None = None
     updated_utc: str = ""
+    is_optional: bool = False
 
     def __post_init__(self) -> None:
         self.validate()
@@ -108,6 +109,7 @@ class ScientificObligation:
             "resolution_note": str(self.resolution_note),
             "blocking_reason": self.blocking_reason,
             "updated_utc": str(self.updated_utc),
+            "is_optional": bool(self.is_optional),
         }
 
     @classmethod
@@ -134,6 +136,7 @@ class ScientificObligation:
             resolution_note=str(raw.get("resolution_note", "")),
             blocking_reason=(str(raw["blocking_reason"]) if raw.get("blocking_reason") else None),
             updated_utc=str(raw.get("updated_utc", "")),
+            is_optional=bool(raw.get("is_optional", False)),
         )
 
 
@@ -351,8 +354,10 @@ class ScientificObligationLedger:
         replication_receipts: Sequence[Mapping[str, Any]] | None = None,
         replication_estimand: str = "INDEPENDENT_REPLICATION",
         min_independent_groups: int | None = None,
+        cause_status: str = "UNSPECIFIED",
+        promotion_eligible: bool | None = None,
     ) -> dict[str, Any]:
-        """Strictly separate training completion, delivery, obligation resolution, and independent replication."""
+        """Strictly separate core/optional coverage, delivery, cause status, promotion & replication."""
 
         done_set = {str(x) for x in completed_job_ids if str(x).strip()}
         confirm_set = {str(x) for x in confirmed_job_ids if str(x).strip()}
@@ -361,29 +366,59 @@ class ScientificObligationLedger:
         all_req_jobs: set[str] = set()
         counts = {s.value: 0 for s in ObligationStatus}
         unresolved: list[str] = []
+        optional_unresolved: list[str] = []
         missing_confirm: list[str] = []
         defects: list[str] = []
+        req_total = 0
+        req_done = 0
+        opt_total = 0
+        opt_done = 0
 
         for oid in sorted(self.obligations):
             ob = self.obligations[oid]
             counts[ob.status] = counts.get(ob.status, 0) + 1
-            all_req_jobs.update(ob.required_job_ids)
+            if ob.is_optional:
+                opt_total += 1
+            else:
+                req_total += 1
+                all_req_jobs.update(ob.required_job_ids)
+
             if ob.status in (ObligationStatus.PENDING.value, ObligationStatus.BLOCKED.value):
-                unresolved.append(oid)
+                if ob.is_optional:
+                    optional_unresolved.append(oid)
+                else:
+                    unresolved.append(oid)
             elif ob.status == ObligationStatus.COMPLETED.value:
+                ob_defect = False
                 missing_jobs = sorted(set(ob.required_job_ids) - done_set)
                 if missing_jobs:
                     defects.append(f"OBLIGATION_MISSING_COMPLETED_JOBS:{oid}:{missing_jobs}")
-                    unresolved.append(oid)
+                    ob_defect = True
                 if ob.kind == ObligationKind.CONFIRMATION_EVALUATION.value:
                     missing_c = sorted(set(ob.required_job_ids) - confirm_set)
                     if not confirmation_executed or missing_c:
                         missing_confirm.append(oid)
                         defects.append(f"OBLIGATION_UNEXECUTED_CONFIRMATION:{oid}")
+                        ob_defect = True
                 missing_ev = [k for k in ob.required_evidence_keys if not ev_map.get(k)]
                 if missing_ev:
                     defects.append(f"OBLIGATION_MISSING_EVIDENCE:{oid}:{missing_ev}")
-                    unresolved.append(oid)
+                    ob_defect = True
+                if ob_defect:
+                    if ob.is_optional:
+                        optional_unresolved.append(oid)
+                    else:
+                        unresolved.append(oid)
+                else:
+                    if ob.is_optional:
+                        opt_done += 1
+                    else:
+                        req_done += 1
+            elif ob.status in (ObligationStatus.REPLACED.value, ObligationStatus.FALSIFIED.value):
+                if ob.is_optional:
+                    opt_done += 1
+                else:
+                    req_done += 1
 
         if total_registered_jobs is not None:
             training_complete = len(done_set) >= int(total_registered_jobs) and all_req_jobs.issubset(done_set)
@@ -391,13 +426,15 @@ class ScientificObligationLedger:
             training_complete = bool(all_req_jobs) and all_req_jobs.issubset(done_set)
 
         unresolved = sorted(set(unresolved))
+        optional_unresolved = sorted(set(optional_unresolved))
         missing_confirm = sorted(set(missing_confirm))
-        scientific_obligations_resolved = (
-            len(self.obligations) > 0
+        core_complete = (
+            req_total > 0
             and not unresolved
             and not missing_confirm
             and not defects
         )
+        scientific_obligations_resolved = core_complete
         resolved_delivery = (
             bool(delivery_verified)
             if delivery_verified is not None
@@ -425,12 +462,22 @@ class ScientificObligationLedger:
             "program": self.program,
             "total_obligations": len(self.obligations),
             "counts_by_status": counts,
+            "required_coverage": {"completed": req_done, "total": req_total},
+            "optional_coverage": {"completed": opt_done, "total": opt_total},
+            "core_complete": bool(core_complete),
             "training_complete": bool(training_complete),
             "delivery_verified": bool(resolved_delivery),
             "scientific_obligations_resolved": bool(scientific_obligations_resolved),
             "independent_replication_eligible": bool(independent_eligible),
             "scientifically_complete": bool(scientific_obligations_resolved),
+            "cause_status": str(cause_status),
+            "promotion_eligible": (
+                bool(promotion_eligible)
+                if promotion_eligible is not None
+                else bool(core_complete and confirmation_executed and independent_eligible)
+            ),
             "unresolved_obligation_ids": unresolved,
+            "optional_unresolved_obligation_ids": optional_unresolved,
             "missing_confirmation_obligations": missing_confirm,
             "defects": defects,
             "obligations": [self.obligations[k].to_dict() for k in sorted(self.obligations)],

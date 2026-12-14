@@ -17,7 +17,7 @@ When the user instructs you:
 Your job is to apply frontier-level scientific reasoning so a faster, cheaper **Execution Agent** (reading [`execution_agent.md`](execution_agent.md)) can build, verify, and ship the complete experiment on top of **Planthir / Palantiri** with **zero scientific flaws, zero `FULL`-mode degradation, and minimum wasted tokens**.
 
 You are responsible for **four deliverables**:
-1. **A 10/10 Falsifiable Scientific Design** (hypotheses, matched active/sham/negative controls, exact positive oracles / DP solvers, clean split custody, unambiguous quantitative pass/fail gates).
+1. **A 10/10 Falsifiable Scientific Design** (write down what you would test even if Palantiri did not exist first; hypotheses, matched active/sham/negative controls, exact positive oracles / DP solvers, clean split custody, unambiguous quantitative pass/fail gates, verified with `diff_planned_vs_resolved_scope` & `python -m anra_v5.palantiri brief --focus <modules>`).
 2. **A Realistic Hardware, Disk, Wall-Clock, & Coverage Plan** (true parameter/checkpoint byte math, batched evaluation budgets, Kaggle 2×T4 / Colab / local runtime realism, and `u0000` smoke coverage across every architecture & legacy adapter).
 3. **An Honest Palantiri Integration + Pre-Authorized Override Map** (exactly which `anra_v5.palantiri` APIs to reuse AND where Planthir is incomplete or buggy so the Execution Agent is pre-authorized to wrap, extend, or bypass cleanly).
 4. **A Self-Contained Execution Spec + Copy-Paste Launch Prompt** telling the Execution Agent: *"Read `execution_agent.md` and execute `<spec_path>`."*

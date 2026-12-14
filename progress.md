@@ -427,3 +427,8 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-14 | Antigravity | Sync GAUNTLET v3.0.0 from Elendril
 Synced GAUNTLET 3.0.0 (73 native testers, gauntlet.v3 knowledge extraction, 18-axis profiles, Kaggle notebook, and V3_0_KNOWLEDGE_EXTRACTION reports) from Elendril commit 8d112ddd while preserving GAUNTLET_VERSION 2.0.0 L8 parity and anra_v5/planthir/.
 Verified python -m gauntlet selfcheck passed and pytest ran 53 passed, 1 skipped across test_planthir_level8.py and test_gauntlet_*.py without touching Level-8 source files.
+
+### 2026-12-14 | Antigravity | Upgrade Palantiri with Agent Briefs, Regret/Anomaly Discovery, Incremental Invalidation & V2 Metering
+- Added `anra_v5/planthir/knowledge.py` (`decompose_decision_regret`, `compare_decision_regret`, `discover_anomalous_error_slices`, `build_evidence_index`/`query_evidence_index`), `briefing.py` (`CAPABILITY_CATALOG`, `resolve_capabilities`, `diff_planned_vs_resolved_scope`, `generate_agent_brief`), and `incremental.py` (`compute_incremental_invalidation`, `plan_remaining_updates_wave`, `verify_recovery_next_step_parity`).
+- Upgraded `obligations.py` (`is_optional`, `required_coverage` vs `optional_coverage`, `core_complete`, `cause_status`, `promotion_eligible`), `productivity.py` (`validate_productivity_study_v2`, `ProviderUsageRecord`, `reconcile_provider_usage`), CLI `brief`/`design`, `studio.py`, `__init__.py`, and 3-way manuals.
+- Verified on CPU (`cuda_available: false`, zero edits under `gauntlet/`): `test_planthir_efficiency_and_knowledge.py`, `55 passed` across V9/L6–8/GAUNTLET review regression, `brief`/`design` CLI, and post-commit `doctor` `GREEN_SIGNAL`.
