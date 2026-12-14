@@ -739,3 +739,9 @@ Unified palantiri efficiency modules onto Elendril with design_guide preservatio
 Implemented read-only v91_replay adapter (replay-v91 CLI), owner handoff builder, regret identity & generic exploratory slice discovery reproducing V9.1 section 3 metrics.
 Verified python -m anra_v5.palantiri doctor (GREEN_SIGNAL), gauntlet selfcheck, and all 56 tests across design_guide, level8, efficiency, v91_replay, gauntlet_review, and v91.
 No live GPU training or token savings claim launched; productivity token benchmarks remain gated on logged provider usage records.
+
+### 2026-12-14 · Codex · Palantiri and Gauntlet integration
+Restored replication APIs and receipt export from d06c50d1, retained newer bridge checks and verified V9.1 archive replay.
+Repaired paired scoring, directional reports, cache recovery and source identification. Seed 223 Value won 5/20 fresh pairs versus 0/20 Numeric.
+Palantiri 160 passed plus 3 recovery passes on stable-source rerun. Combined 70 and final focused 15 passed with overlap.
+CPU inference only. See Experiment Result/Gauntlet/V3_1_REPLAY for the duplicate-prompt sensitivity check. No promotion.

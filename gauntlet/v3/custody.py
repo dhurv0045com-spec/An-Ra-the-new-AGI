@@ -88,11 +88,8 @@ def compute_canonical_parameter_sha256(state_dict: Mapping[str, Any]) -> tuple[s
 
 
 def safe_load_torch_bytes(raw_bytes: bytes) -> Any:
-    """Safely deserialize untrusted torch bytes (weights_only=True first, strict fallback only for trusted dicts)."""
-    try:
-        return torch.load(io.BytesIO(raw_bytes), map_location="cpu", weights_only=True)
-    except Exception:
-        return torch.load(io.BytesIO(raw_bytes), map_location="cpu", weights_only=False)
+    """Unsupported archives remain unparsed. Never retry unrestricted deserialization."""
+    return torch.load(io.BytesIO(raw_bytes), map_location="cpu", weights_only=True)
 
 
 def _infer_generation_and_meta(
@@ -126,24 +123,30 @@ def _infer_generation_and_meta(
             spec = dict(payload["spec"])
         if isinstance(payload.get("model"), Mapping):
             state_dict = {k: v for k, v in payload["model"].items() if isinstance(v, torch.Tensor)}
-            ckpt_fmt = "exact_resume" if ("optimizer" in payload or "slot" in low_mem) else "inference_only"
+            ckpt_fmt = "inference_only"
         elif isinstance(payload.get("model_state_dict"), Mapping):
             state_dict = {k: v for k, v in payload["model_state_dict"].items() if isinstance(v, torch.Tensor)}
             has_opt = "optimizer_state_dict" in payload and payload["optimizer_state_dict"] is not None
             has_rng = "rng_state" in payload and payload["rng_state"] is not None
-            ckpt_fmt = "exact_resume" if has_opt else "inference_only"
+            ckpt_fmt = "inference_only"
         elif isinstance(payload.get("state_dict"), Mapping):
             state_dict = {k: v for k, v in payload["state_dict"].items() if isinstance(v, torch.Tensor)}
             has_opt = "optimizer_state_dict" in payload or "optimizer" in payload
             has_rng = "rng_state" in payload
-            ckpt_fmt = "exact_resume" if has_opt else "state_dict_only"
+            ckpt_fmt = "state_dict_only"
         elif payload and all(isinstance(v, torch.Tensor) for v in payload.values()):
             state_dict = dict(payload)
             ckpt_fmt = "state_dict_only"
         has_opt = has_opt or ("optimizer" in payload and payload["optimizer"] is not None)
         has_rng = has_rng or ("rng_state" in payload and payload["rng_state"] is not None)
 
+    if has_opt:
+        ckpt_fmt = "training_state_unverified"
     job_meta = dict(spec.get("job", {})) if isinstance(spec.get("job"), Mapping) else {}
+    # Owner checkpoints can be extracted into a directory with an arbitrary name.
+    from anra_v5.planthir.v91_replay import EXPECTED_V91_PROTOCOL
+    if spec.get("protocol") == EXPECTED_V91_PROTOCOL:
+        generation = "V9.1"
     # Match receipt metadata by member directory if available
     rec: Mapping[str, Any] = {}
     parts = Path(member_path).parts
@@ -326,7 +329,7 @@ def inspect_checkpoint_archive(
                 state_dict_key_count=key_cnt,
                 checkpoint_format=parsed_meta["checkpoint_format"],
                 inference_compatible=(load_err is None and param_cnt is not None and param_cnt > 0),
-                exact_resume_compatible=bool(parsed_meta["has_optimizer_state"] and parsed_meta["has_rng_state"]),
+                exact_resume_compatible=False,  # An inventory cannot verify next-update parity.
                 replication_group_id=parsed_meta["replication_group_id"],
                 duplicate_of_checkpoint_id=dup_cid,
                 duplicate_of_parameter_sha256=dup_psha,

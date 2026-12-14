@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
+from anra_v5.planthir.execution import _atomic_write
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -152,42 +154,8 @@ def _build_profile_from_eval(
     if decision_scores and decision_scores.get("n", 0) > 0:
         n = int(decision_scores["n"])
         joint = float(decision_scores["joint_accuracy"])
-        single = float(decision_scores["single_action_accuracy"])
+        # Single-step choices do not measure belief revision, metacognition or calibration.
         flip = decision_scores.get("format_flip_rate")
-        q_rec = decision_scores.get("query_recall")
-        a_rec = decision_scores.get("abstain_recall")
-        mean_reg = float(decision_scores.get("mean_regret_cents", 0.0))
-
-        measurements["evidence_incorporation"] = make_axis_measurement(
-            "evidence_incorporation",
-            status=MeasurementStatus.MEASURED,
-            value=round(joint, 6),
-            metric_definition="Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
-            evaluation_version=ver,
-            sample_size=int(decision_scores.get("joint_parents", n // 2)),
-            coverage=1.0,
-            limitations=("Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking.",),
-        )
-        measurements["metacognition"] = make_axis_measurement(
-            "metacognition",
-            status=MeasurementStatus.MEASURED,
-            value=round(float(q_rec if q_rec is not None else single), 6),
-            metric_definition="Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
-            evaluation_version=ver,
-            sample_size=n,
-            coverage=0.5,
-            limitations=("Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints.",),
-        )
-        cal_val = max(0.0, 1.0 - min(1.0, mean_reg / 200.0))
-        measurements["calibration"] = make_axis_measurement(
-            "calibration",
-            status=MeasurementStatus.MEASURED,
-            value=round(cal_val, 6),
-            metric_definition="1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
-            evaluation_version=ver,
-            sample_size=n,
-            coverage=1.0,
-        )
         if flip is not None:
             rob = max(0.0, 1.0 - float(flip))
             measurements["representation_invariance"] = make_axis_measurement(
@@ -196,17 +164,8 @@ def _build_profile_from_eval(
                 value=round(rob, 6),
                 metric_definition="1 - format_flip_rate across decimal padding and complement phrasing",
                 evaluation_version=ver,
-                sample_size=n,
-                coverage=1.0,
-            )
-            measurements["robustness"] = make_axis_measurement(
-                "robustness",
-                status=MeasurementStatus.MEASURED,
-                value=round(rob, 6),
-                metric_definition="Surface invariant decision consistency rate",
-                evaluation_version=ver,
-                sample_size=n,
-                coverage=1.0,
+                sample_size=decision_scores["format_views"],
+                coverage=decision_scores["format_views"] / (2 * n),
             )
         p_cnt = record.get("parameter_count") or qual.get("parameter_count")
         if p_cnt:
@@ -224,7 +183,7 @@ def _build_profile_from_eval(
             "computational_efficiency",
             status=MeasurementStatus.MEASURED,
             value=round(n / max(1e-4, elapsed_s), 3),
-            metric_definition="Evaluated prompts per CPU second on fresh decision suite",
+            metric_definition="Base decisions per second of full evaluation, including loading and auxiliary probes",
             evaluation_version=ver,
             sample_size=n,
             resource_budget={"elapsed_seconds": round(elapsed_s, 4)},
@@ -280,6 +239,7 @@ def _build_profile_from_eval(
         diff_curves["compositional_depth_ladder"] = comp_scores["by_depth"]
         diff_curves["self_vs_mixed"] = comp_scores.get("by_mode", {})
     if decision_scores and decision_scores.get("seen_stake_accuracy") is not None:
+        diff_curves["decision_by_split"] = decision_scores.get("by_split", {})
         diff_curves["seen_vs_unseen_stakes"] = {
             "seen": decision_scores.get("seen_stake_accuracy"),
             "unseen": decision_scores.get("unseen_stake_accuracy"),
@@ -346,7 +306,7 @@ def _render_owner_summary(
         f"- **Models Directly Hydrated & Benchmarked (Zero New Training):** `{len(evaluated)}` in `{elapsed_s:.2f}s`",
         f"- **Remaining Deferred Obligations Tracked Honestly:** `{obligations_cnt}` (never silently coerced to zero)",
         "",
-        "## Engineered & Exact Baselines on `v3_decision_fresh_v1` (Disjoint Unseen Stakes)",
+        "## Engineered & Exact Baselines on `v3_decision_fresh_v1` (Mixed seen and fresh stakes)",
         "",
     ]
     for bname, bm in baselines.items():
@@ -357,7 +317,7 @@ def _render_owner_summary(
     if best_dec:
         ds = best_dec["decision_scores"]
         lines.append(
-            f"- **Top Fresh-Panel Decision Checkpoint in Cohort:** `{best_dec['checkpoint_id']}` (`{best_dec['generation']}` / `{best_dec['treatment']}`) -> joint=`{ds['joint_accuracy']:.3f}`, single=`{ds['single_action_accuracy']:.3f}`, regret=`{ds['mean_regret_cents']:.2f}` cents, format_flip=`{ds.get('format_flip_rate')}`"
+            f"- **Top Mixed-Panel Decision Checkpoint in Cohort:** `{best_dec['checkpoint_id']}` (`{best_dec['generation']}` / `{best_dec['treatment']}`) -> joint=`{ds['joint_accuracy']:.3f}`, single=`{ds['single_action_accuracy']:.3f}`, regret=`{ds['mean_regret_cents']:.2f}` cents, format_flip=`{ds.get('format_flip_rate')}`"
         )
     lines.extend(["", "## Key Scientific Findings", ""])
     for f in findings_payload.get("findings", ()):
@@ -387,7 +347,7 @@ def _render_scientific_report(
         "",
         "## 1. Benchmark & Evaluation Independence Contract",
         f"- **Engine Version:** `{GAUNTLET_ENGINE_VERSION}` | **Core Interface Contract:** `{GAUNTLET_VERSION}` | **Scorer:** `{SCORER_VERSION}`",
-        f"- **Anchor Benchmark:** `{V3_BENCHMARK_VERSION}` (`v3_decision_fresh_v1` unseen stakes `(70, 110, 165, 230, 380)` cents + 4-view format transformations + seen diagnostic contrast + `v3_comp_reuse_ladder_v1`).",
+        f"- **Anchor Benchmark:** `{V3_BENCHMARK_VERSION}` (`v3_decision_fresh_v1` unseen stakes `(70, 110, 165, 230, 380)` cents + two format transformations on up to 24 cases + seen diagnostic contrast + `v3_comp_reuse_ladder_v1`).",
         f"- **Audited Generations:** `{serialize_json(inv.get('by_generation', {}))}`",
         "",
         "## 2. Capability & Decision Performance Table",
@@ -452,27 +412,32 @@ def run_knowledge_extraction_campaign(
     t_start = time.perf_counter()
     out_p = Path(out_dir)
     out_p.mkdir(parents=True, exist_ok=True)
+    _atomic_write(out_p / "FINAL_STATUS.json", b'{"scientific_completion_status":"IN_PROGRESS"}')
     cache_p = Path(cache_dir)
     cache_p.mkdir(parents=True, exist_ok=True)
     cid_str = campaign_id or f"gauntlet-v3-{canonical_sha256([str(a) for a in archives])[:10]}"
 
-    # Stage 0: Inventory & Parameter Deduplication (cache per archive path+size+mtime when resume=True)
+    # Stage 0: Inventory & Parameter Deduplication (cache per archive path+content+reader when resume=True)
     inv_list: list[dict[str, Any]] = []
     for a in archives:
         ap = Path(a)
         inv_entry = None
-        if resume and ap.exists():
-            st = ap.stat()
-            inv_key = canonical_sha256({"path": str(ap.resolve()), "size": st.st_size, "mtime_ns": st.st_mtime_ns})
+        if resume and ap.is_file():
+            from hashlib import file_digest
+            with ap.open("rb") as stream:
+                digest = file_digest(stream, "sha256").hexdigest()
+            inv_key = canonical_sha256({"path": str(ap.resolve()), "sha256": digest, "reader": sha256(Path(__file__).with_name("custody.py").read_bytes()).hexdigest()})
             inv_cf = cache_p / f"inv_{inv_key}.json"
             if inv_cf.exists():
                 try:
-                    inv_entry = json.loads(inv_cf.read_text(encoding="utf-8"))
+                    cached = json.loads(inv_cf.read_text(encoding="utf-8"))
+                    if cached["key"] == inv_key and canonical_sha256(cached["inventory"]) == cached["digest"]:
+                        inv_entry = cached["inventory"]
                 except Exception:
                     inv_entry = None
             if inv_entry is None:
                 inv_entry = inspect_checkpoint_archive(a, include_slot_states=False)
-                inv_cf.write_text(serialize_json(inv_entry), encoding="utf-8")
+                _atomic_write(inv_cf, serialize_json(dict(key=inv_key, inventory=inv_entry, digest=canonical_sha256(inv_entry))).encode())
         else:
             inv_entry = inspect_checkpoint_archive(a, include_slot_states=False)
         inv_list.append(inv_entry)
@@ -535,6 +500,8 @@ def run_knowledge_extraction_campaign(
     fmt_prompts = [str(fc["prompt"]) for fc in fresh_panel["format_cases"]]
     comp_prompts = [c.public_prompt for c in comp_panel.cases]
 
+    implementation = {name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                      for name in ("adapters.py", "causal.py", "benchmarks.py", "campaign.py")}
     for rec in selected:
         elapsed_total = time.perf_counter() - t_start
         if run_inference and elapsed_total > float(time_budget_s):
@@ -572,6 +539,9 @@ def run_knowledge_extraction_campaign(
             {
                 "parameter_sha256": qual_rec.parameter_sha256,
                 "adapter_class": qual_rec.adapter_class,
+                "implementation": implementation,
+                "artifact": rec["artifact_sha256"],
+                "scorer_version": SCORER_VERSION,
                 "decision_digest": fresh_panel["digest"],
                 "comp_digest": comp_panel.panel_digest if hasattr(adapter, "generate_text_batch") else None,
                 "run_deep": run_deep,
@@ -581,12 +551,17 @@ def run_knowledge_extraction_campaign(
         cached_payload: dict[str, Any] | None = None
         if resume and cache_file.exists():
             try:
-                cached_payload = json.loads(cache_file.read_text(encoding="utf-8"))
+                envelope = json.loads(cache_file.read_text(encoding="utf-8"))
+                payload = envelope["payload"]
+                if (payload["key"] == cache_key and envelope["sha256"] == canonical_sha256(payload)
+                        and payload["parameter_sha256"] == qual_rec.parameter_sha256):
+                    cached_payload = payload
             except Exception:
                 cached_payload = None
 
         if cached_payload is not None:
-            dec_scores = cached_payload["decision_scores"]
+            actions = cached_payload["actions"]
+            views = cached_payload["views"]
             comp_scores = cached_payload.get("comp_ladder_scores")
             causal_res = cached_payload.get("causal_intervention")
             cache_hit = True
@@ -595,16 +570,14 @@ def run_knowledge_extraction_campaign(
             cache_hit = False
             dec_out = adapter.predict_decision_batch(prompts)
             fmt_out = adapter.predict_decision_batch(fmt_prompts)
-            dec_scores = score_decision_predictions(
-                fresh_panel["cases"],
-                dec_out["actions"],
-                format_cases=fresh_panel["format_cases"],
-                format_predictions=fmt_out["actions"],
-            )
-
+            actions, views = dec_out["actions"], fmt_out["actions"]
+            if len(actions) != len(prompts) or len(views) != len(fmt_prompts):
+                raise ValueError("Incomplete decision or format predictions")
             comp_scores = None
             if hasattr(adapter, "generate_text_batch") and "byte_generation" in qual_rec.supported_interfaces:
                 raw_texts = adapter.generate_text_batch(comp_prompts, max_new_bytes=20)
+                if len(raw_texts) != len(comp_panel.cases):
+                    raise ValueError("Incomplete composition predictions")
                 ok_cnt = 0
                 by_depth_hits: dict[str, list[bool]] = {}
                 by_mode_hits: dict[str, list[bool]] = {}
@@ -635,18 +608,15 @@ def run_knowledge_extraction_campaign(
                 causal_res = run_numeric_branch_intervention(adapter, fresh_panel["cases"])
 
             elapsed_m = max(1e-4, time.perf_counter() - t_m0)
-            cache_file.write_text(
-                serialize_json(
-                    {
-                        "parameter_sha256": qual_rec.parameter_sha256,
-                        "decision_scores": dec_scores,
-                        "comp_ladder_scores": comp_scores,
-                        "causal_intervention": causal_res,
-                        "cpu_seconds": elapsed_m,
-                    }
-                ),
-                encoding="utf-8",
-            )
+
+        dec_scores = score_decision_predictions(
+            fresh_panel["cases"], actions, format_cases=fresh_panel["format_cases"], format_predictions=views,
+        )
+        if not cache_hit:
+            payload = dict(key=cache_key, parameter_sha256=qual_rec.parameter_sha256, actions=actions,
+                           views=views, comp_ladder_scores=comp_scores, causal_intervention=causal_res,
+                           cpu_seconds=elapsed_m)
+            _atomic_write(cache_file, serialize_json({"payload": payload, "sha256": canonical_sha256(payload)}).encode())
 
         sigs = detect_failure_signatures(
             subject_id=str(rec["checkpoint_id"]),
@@ -659,10 +629,6 @@ def run_knowledge_extraction_campaign(
             "output_decoding": {
                 "rate": 1.0 - float(dec_scores.get("invalid_syntax_rate", 0.0)),
                 "min_rate": 0.95,
-            },
-            "decision_calibration": {
-                "rate": float(dec_scores.get("joint_accuracy", 0.0)),
-                "min_rate": 0.50,
             },
         }
         loc = localize_earliest_failure(stage_metrics)
@@ -706,7 +672,11 @@ def run_knowledge_extraction_campaign(
                 "benchmark_digest": fresh_panel["digest"],
                 "cache_hit": cache_hit,
                 "cpu_seconds": round(elapsed_m, 4),
-                "statistical_independence": True,
+                "statistical_independence": None,
+                "actions": dict(zip((c["case_id"] for c in fresh_panel["cases"]), actions)),
+                "format_actions": views,
+                "scores_by_split": dec_scores["by_split"],
+                "scores_by_stake": dec_scores["by_stake"],
             }
         )
         if causal_res:
@@ -821,6 +791,7 @@ def run_knowledge_extraction_campaign(
         serialize_json({"schema": "gauntlet-evaluation-obligations-v3", "count": len(obligations), "obligations": obligations}),
         encoding="utf-8",
     )
+    pending = sum(o.get("status") != "DEDUPLICATED_ALIAS" for o in obligations)
     final_status = {
         "schema": "gauntlet-final-status-v3",
         "campaign_id": cid_str,
@@ -831,9 +802,9 @@ def run_knowledge_extraction_campaign(
         "distinct_parameter_hashes": merged_inv["distinct_parameter_hashes"],
         "duplicate_weight_checkpoints": merged_inv["duplicate_weight_checkpoints"],
         "evaluated_models_count": len(evaluated_models),
-        "remaining_obligations_count": sum(1 for o in obligations if o.get("status") == MeasurementStatus.NOT_EVALUATED.value),
+        "remaining_obligations_count": pending,
         "training_launched": False,
-        "scientific_completion_status": "PARTIAL_COHORT_EXTRACTED" if obligations else "COMPLETE",
+        "scientific_completion_status": "PARTIAL_COHORT_EXTRACTED" if pending else ("COHORT_EVALUATED" if evaluated_models else "NO_EVALUATIONS"),
         "elapsed_seconds": elapsed_campaign,
         "deliverables": [
             "MODEL_INVENTORY.json",
@@ -851,7 +822,7 @@ def run_knowledge_extraction_campaign(
             "FINAL_STATUS.json",
         ],
     }
-    (out_p / "FINAL_STATUS.json").write_text(serialize_json(final_status), encoding="utf-8")
+
 
     # Emit human-readable reports + ASCII heatmap
     heatmap = _format_heatmap(evaluated_models)
@@ -885,6 +856,9 @@ def run_knowledge_extraction_campaign(
         _render_agent_handoffs(findings_payload, cap_registry),
         encoding="utf-8",
     )
+    final_status["deliverables"].extend(["CAPABILITY_HEATMAP.txt", "OWNER_SUMMARY.md",
+                                         "SCIENTIFIC_REPORT.md", "AGENT_HANDOFFS.md"])
+    _atomic_write(out_p / "FINAL_STATUS.json", serialize_json(final_status).encode())
     return {
         "final_status": final_status,
         "evaluated_models": evaluated_models,
