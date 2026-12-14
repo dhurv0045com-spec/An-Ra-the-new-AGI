@@ -440,3 +440,6 @@ Live GPU training and token-saving study execution remain pending owner authoriz
 
 ### 2026-12-14 · Codex · Shared Gauntlet handoff
 Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.
+
+### 2026-12-14 · Codex · Agent guide
+Added the shared research vision, branch roles, seed 223 evidence and feedback workflow to agent.md.
