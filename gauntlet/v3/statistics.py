@@ -22,7 +22,9 @@ def crossed_seed_parent_bootstrap(
     When fewer than `min_independent_seeds` (default 3) exist, suppresses formal bootstrap CI and reports
     descriptive mean/min/max instead so degenerate tiny-seed intervals cannot be misrepresented as population certainty.
     """
-    matrix = [list(map(float, row)) for row in seed_parent_deltas if row]
+    matrix = [list(map(float, row)) for row in seed_parent_deltas]
+    if len({len(row) for row in matrix}) > 1 or any(not math.isfinite(x) for row in matrix for x in row):
+        raise ValueError("Expected a rectangular finite seed-by-parent matrix")
     n_seeds = len(matrix)
     n_parents = min((len(r) for r in matrix), default=0)
     if n_seeds == 0 or n_parents == 0:
@@ -76,12 +78,19 @@ def paired_treatment_comparison(
     alpha: float = 0.05,
 ) -> dict[str, Any]:
     """Compute paired gains/losses, exact McNemar p-value, parent-clustered delta & regret shift."""
-    n = min(len(control_outcomes), len(treatment_outcomes))
+    n = len(control_outcomes)
+    if len(treatment_outcomes) != n or (parent_ids is not None and len(parent_ids) != n):
+        raise ValueError("Unequal paired observation counts")
+    if (control_regrets is None) != (treatment_regrets is None) or (
+        control_regrets is not None and (len(control_regrets) != n or len(treatment_regrets) != n)
+    ):
+        raise ValueError("Expected one regret per paired observation")
     if n == 0:
         return {"status": "INSUFFICIENT_EVIDENCE", "n": 0}
     c_vec = [bool(x) for x in control_outcomes[:n]]
     t_vec = [bool(x) for x in treatment_outcomes[:n]]
-    mcnemar = exact_mcnemar_test(c_vec, t_vec)
+    clustered = parent_ids is not None and len(set(parent_ids)) < n
+    mcnemar = None if clustered else exact_mcnemar_test(c_vec, t_vec)
     c_rate = sum(c_vec) / n
     t_rate = sum(t_vec) / n
     delta = t_rate - c_rate
@@ -127,7 +136,7 @@ def paired_treatment_comparison(
         "gains": gains,
         "losses": losses,
         "exact_mcnemar": mcnemar,
-        "significant_unadjusted": float(mcnemar["p_value"]) < alpha,
+        "significant_unadjusted": None if clustered else float(mcnemar["p_value"]) < alpha,
         "parent_summary": parent_clusters,
         "regret_summary": regret_summary,
     }

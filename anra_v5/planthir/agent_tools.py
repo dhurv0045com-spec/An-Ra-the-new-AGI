@@ -1771,6 +1771,26 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["gauntlet_integration"] = {"passed": False, "error": str(exc)}
 
+    # 10. V9 replication accounting & separable lineage identity guard
+    try:
+        from .replication import (
+            REPLICATION_ACCOUNTING_SCHEMA,
+            compute_correlated_mean_variance,
+        )
+
+        var_diag = compute_correlated_mean_variance(sigma_sq=1.0, n_groups=2, m_per_group=2, rho=1.0)
+        rep_ok = abs(float(var_diag["naive_se_underestimation_factor"]) - (2.0 ** 0.5)) < 1e-9
+        checks["replication_accounting_guard"] = {
+            "passed": rep_ok,
+            "schema": REPLICATION_ACCOUNTING_SCHEMA,
+            "se_underestimation_n2_m2_rho1": round(float(var_diag["naive_se_underestimation_factor"]), 6),
+        }
+        if not rep_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["replication_accounting_guard"] = {"passed": False, "error": str(exc)}
+
     return {
         "schema": "anra-planthir-doctor-v1",
         "platform_level": 8,
@@ -1787,6 +1807,7 @@ def agent_info() -> dict[str, Any]:
 
     return {
         "schema": "anra-planthir-agent-info-v1",
+        "before_experiment": "python -m anra_v5.palantiri design",
         "platform_level": 8,
         "inputs": {
             "ExperimentCartridge": _fields(ExperimentCartridge),
@@ -1805,6 +1826,7 @@ def agent_info() -> dict[str, Any]:
         "cli": {
             "level": {"mutates_files": False, "trains": False},
             "agent-info": {"mutates_files": False, "trains": False},
+            "design": {"mutates_files": False, "trains": False},
             "doctor": {"mutates_files": False, "trains": False},
             "calibrate": {"mutates_files": False, "trains": False},
             "shield": {"mutates_files": False, "trains": False},

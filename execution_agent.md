@@ -1,5 +1,7 @@
 # Execution Agent Manual (`execution_agent.md`)
 
+Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_DESIGN.md` from the repository root or run `python -m anra_v5.palantiri design`. Choose relevant sections with `--focus`, record the selection in the existing plan and check it against actual probes before launch. Apply this to custom notebooks too. Reuse the plan across agents. The checklist grants no launch or promotion authority.
+
 > **Role:** Fast / High-Precision Experiment Builder & Execution Agent
 > **Platform Baseline:** **Planthir / Palantiri Level 8 (`PLANTHIR_LEVEL = 8`, schema `anra-planthir-level8-v1`)**
 > **Canonical Workflow:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification -> Palantiri execution -> GAUNTLET measurement -> Diagnostic feedback -> Controlled correction -> Independent confirmation`
@@ -14,7 +16,7 @@
 When the user or Orchestrator instructs you:
 > *"Read `execution_agent.md` and execute `<spec_path>`."*
 
-Your job is to convert that research specification into **10/10 genuine, verified, production-grade code, tests, CPU qualification receipts, and (when requested) a source-pinned Kaggle/Colab notebook** — using **`anra_v5.palantiri`** (`anra_v5.planthir` / `anra_v5.planter`) for custody, trainers, stats, and archives so you invest compute in **real science and crash-free GPU execution**, not boilerplate reinvention.
+Your job is to convert that research specification into **10/10 genuine, verified, production-grade code, tests, CPU qualification receipts, and (when requested) a source-pinned Kaggle/Colab notebook** — starting quickly via `python -m anra_v5.palantiri brief --focus <modules>` / `design --focus <modules>` and using **`anra_v5.palantiri`** (`anra_v5.planthir` / `anra_v5.planter`) for custody, trainers, regret/anomaly checks, incremental invalidation, `StateProviderRegistry`, next-step recovery parity, stats, and archives so you invest compute in **real science and crash-free GPU execution**, not boilerplate reinvention.
 
 - **Branch-Neutral Policy:** Commit and push on the `<target-branch>` specified by the user or spec — or otherwise on your currently checked-out active branch (`git branch --show-current`, such as `hitchhiker`, `Elendril`, or `palantiri`). Never invent an unrequested branch name. *(Only if `anra_v5/planthir` is absent or older on the current branch, pull it from `origin/<source-branch>` using [`agent.md`](agent.md) Section 0.)*
 - **Repository Hygiene (`AGENTS.md`):** Never commit `.zip`, `.npz`, `.bin`, `.pt`, or raw `runs/` folders. Commit only focused Markdown reports and curated JSON under `Experiment Result/<Program>/`. Append a `<= 5`-nonempty-line entry (including heading) to root [`progress.md`](progress.md) before your final commit/handoff.

@@ -597,3 +597,6 @@ Append an entry after each meaningful change, upgrade or execution. Use the loca
 ### 2026-12-14 | Antigravity | Sync GAUNTLET v3.0.0 from Elendril
 Fast-forwarded to origin/neon/hexcore-grand-discovery (addfab96) and synced GAUNTLET 3.0.0 (73 testers promoting D20-D23/HX14-HX19 to I09, D12, A18, L11, C15, C16, plus gauntlet.v3 extraction) from Elendril 8d112ddd.
 Verified python -m gauntlet selfcheck passed and pytest ran 44 passed, 1 skipped (Elendril-only experiments.v91 hydration skipped as designed) across all test_gauntlet_*.py modules.
+
+### 2026-12-14 · Codex · Shared Gauntlet handoff
+Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.

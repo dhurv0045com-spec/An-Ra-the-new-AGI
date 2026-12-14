@@ -321,9 +321,13 @@ def scaffold_experiment_module(
     *,
     overwrite: bool = False,
     include_verify_module: bool = False,
+    focus: Sequence[str] = (),
 ) -> dict[str, Any]:
     """Generate a runnable, Level-8 compliant ExperimentModule package + pytest smoke test."""
 
+    from .design_guide import design_guide
+
+    guide = design_guide(focus)
     if not isinstance(name, str) or not _VALID_NAME_RE.fullmatch(name):
         raise ValueError(
             f"invalid backend identifier {name!r}: expected lowercase snake_case matching ^[a-z][a-z0-9_]{{1,48}}$"
@@ -389,6 +393,8 @@ def scaffold_experiment_module(
     mod_src = "\n".join(
         [
             f'"""Planthir Level-8 ExperimentModule for `{name}`."""',
+            "# Before editing and launch, review the experiment design checklist.",
+            "# python -m anra_v5.palantiri design --focus " + " ".join(guide["selected"]),
             "",
             "from __future__ import annotations",
             "",
@@ -521,6 +527,7 @@ def scaffold_experiment_module(
 
     return {
         "schema": "anra-planthir-scaffold-v1",
+        "experiment_design": guide,
         "backend_id": name,
         "out_dir": str(base),
         "module_dotted_path": f"{name}.module",
@@ -639,12 +646,14 @@ class Palantiri:
         *,
         overwrite: bool = False,
         include_verify_module: bool = False,
+        focus: Sequence[str] = (),
     ) -> dict[str, Any]:
         return scaffold_experiment_module(
             name,
             out_dir,
             overwrite=overwrite,
             include_verify_module=include_verify_module,
+            focus=focus,
         )
 
     @staticmethod
@@ -828,6 +837,48 @@ class Palantiri:
     @staticmethod
     def generate_telemetry_batch(model: Any, prompts: Sequence[str], **kwargs: Any) -> list[Any]:
         return generate_telemetry_batch(model, prompts, **kwargs)
+
+    @staticmethod
+    def brief(
+        repo_root: Path | str = ".",
+        *,
+        focus: Sequence[str] = (),
+        query: str | None = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        from .briefing import generate_agent_brief
+
+        return generate_agent_brief(repo_root, focus=focus, query=query, **kwargs)
+
+    @staticmethod
+    def design(focus: Sequence[str] = ()) -> dict[str, Any]:
+        from .briefing import resolve_capabilities
+
+        return resolve_capabilities(focus)
+
+    @staticmethod
+    def decompose_regret(rows: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
+        from .knowledge import decompose_decision_regret
+
+        return decompose_decision_regret(rows, **kwargs)
+
+    @staticmethod
+    def discover_anomalies(rows: Sequence[Mapping[str, Any]], *, group_keys: Sequence[str], **kwargs: Any) -> dict[str, Any]:
+        from .knowledge import discover_anomalous_error_slices
+
+        return discover_anomalous_error_slices(rows, group_keys=group_keys, **kwargs)
+
+    @staticmethod
+    def invalidation_plan(prev_manifest: Mapping[str, Any], next_manifest: Mapping[str, Any]) -> dict[str, Any]:
+        from .incremental import compute_incremental_invalidation
+
+        return compute_incremental_invalidation(prev_manifest, next_manifest)
+
+    @staticmethod
+    def replay_v91(archive_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        from .v91_replay import replay_v91_archive
+
+        return replay_v91_archive(archive_path, **kwargs)
 
 
 __all__ = [
