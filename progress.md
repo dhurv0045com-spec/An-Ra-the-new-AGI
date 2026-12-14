@@ -757,3 +757,8 @@ Replaced the shared branch overview with local evidence, next decisions and focu
 
 ### 2026-12-14 · Codex · Elendril role manuals
 Separated the branch's planning decisions from builder checks and synchronized both manuals.
+
+### 2026-12-14 · Codex · V9.2 public study
+Replayed two frozen V9.1 seed 223 checkpoints. Each solved 4/64 composition cases.
+Registered 102 fits covering decisions, answer collapse, operator learning, memory and information use.
+53 targeted CPU tests passed, including recovery and archive replay. Owner GPU execution pending.
