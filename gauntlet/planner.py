@@ -42,7 +42,7 @@ def classify_changed_paths(changed_paths: Sequence[str]) -> dict[str, Any]:
             dom = "checkpoint"
         elif low.endswith(".md") or low.startswith("docs/") or "experiment result/" in low:
             dom = "docs"
-        elif any(tok in low for tok in ("gauntlet/integrity/", "anra_v5/planthir/", "planthir/", "tests/")):
+        elif any(tok in low for tok in ("gauntlet/", "anra_v5/planthir/", "planthir/", "tests/")):
             dom = "integrity"
         else:
             dom = "integration"
@@ -95,9 +95,8 @@ def analyze_git_diff(
             text=True,
             encoding="utf-8",
         ).strip()
-    except subprocess.SubprocessError:
-        paths = []
-        commit_sha = None
+    except subprocess.SubprocessError as exc:
+        raise ValueError(f"Unable to inspect Git revisions {base_ref!r} and {target_ref!r}") from exc
     summary = classify_changed_paths(paths)
     summary["base_ref"] = base_ref
     summary["target_ref"] = target_ref
@@ -159,9 +158,7 @@ def _toposort_cheapest_first(
 
     if len(ordered) < len(eligible_set):
         seen = {c.test_id for c in ordered}
-        rem = [registry.get(t) for t in eligible_set - seen]
-        rem.sort(key=lambda c: (c.tier.rank, c.estimated_cost_ms, c.test_id))
-        ordered.extend(rem)
+        raise ValueError(f"Cyclic test dependencies: {sorted(eligible_set - seen)}")
     return ordered
 
 
@@ -195,6 +192,7 @@ def build_execution_plan(
     registry: TestRegistry,
     *,
     requested_tests: Sequence[str] | None = None,
+    include_dependencies: bool = False,
     panel_id: str = "public_anchor_v1",
     diff_summary: Mapping[str, Any] | None = None,
     external_panel: PanelManifest | None = None,
@@ -213,6 +211,12 @@ def build_execution_plan(
     )
 
     req_set = {t.strip().upper() for t in requested_tests} if requested_tests else None
+    if req_set and (unknown := req_set - set(registry.all_ids())):
+        raise ValueError(f"Unknown test IDs: {sorted(unknown)}")
+    if requested_tests is not None and not req_set:
+        raise ValueError("Explicit test selection must not be empty")
+    if req_set and include_dependencies:
+        req_set = set(_expand_with_dependencies(sorted(req_set),registry))
     all_contracts = registry.list_tests()
     candidates: list[TestContract] = []
     excluded: list[ExclusionRecord] = []

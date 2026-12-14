@@ -1,0 +1,4744 @@
+{
+  "count": 16,
+  "pareto_frontier": {
+    "dominated_ids": [
+      "core-raw-223",
+      "core-byte_value-223",
+      "core-value-223",
+      "core-numeric-223",
+      "core-sham-223",
+      "core-paired-223",
+      "rep1-numeric-1223",
+      "A-free-S1-ce-109",
+      "X9A_DISC_A01_S9_19",
+      "X9A_DISC_A02_S9_19",
+      "X9A_DISC_A05-Sham_S9_19",
+      "X9A_DISC_A15-AdamW_S9_19"
+    ],
+    "frontier_points": [
+      {
+        "checkpoint_id": "A-full-S1-ce-109",
+        "fresh_joint_accuracy": 0.0,
+        "generation": "V9",
+        "mean_regret_cents": 46.68928571428571,
+        "parameter_count": 8955845
+      },
+      {
+        "checkpoint_id": "X9A_DISC_A13_S9_19",
+        "fresh_joint_accuracy": 0.03571428571428571,
+        "generation": "X9A",
+        "mean_regret_cents": 30.517857142857142,
+        "parameter_count": 9321924
+      },
+      {
+        "checkpoint_id": "core-byte_value-251",
+        "fresh_joint_accuracy": 0.21428571428571427,
+        "generation": "V9.1",
+        "mean_regret_cents": 17.075,
+        "parameter_count": 19873668
+      },
+      {
+        "checkpoint_id": "rep1-value-1223",
+        "fresh_joint_accuracy": 0.39285714285714285,
+        "generation": "V9.1",
+        "mean_regret_cents": 11.5125,
+        "parameter_count": 19878344
+      }
+    ],
+    "pareto_frontier_ids": [
+      "A-full-S1-ce-109",
+      "X9A_DISC_A13_S9_19",
+      "core-byte_value-251",
+      "rep1-value-1223"
+    ]
+  },
+  "profiles": [
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.488821
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 5.1423
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 10.89
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.395833
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.395833
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 7,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.3888888888888889,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": -0.075,
+          "seen": 0.0,
+          "unseen": 0.075
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 223,
+        "treatment": "core:raw"
+      },
+      "parameter_sha256": "7dbfa42ecc98bafaa2dce973ac6d647c323fa436356cc7b7748a5cb7b7e3446e",
+      "resources": {
+        "cpu_seconds": 5.1423,
+        "parameter_count": 19873668,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-raw-223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.853911
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 4.7213
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 11.861
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.178571
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.785714
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.008985
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.583333
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.583333
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 7,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.3888888888888889,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.25,
+          "seen": 0.75,
+          "unseen": 0.5
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 223,
+        "treatment": "core:byte_value"
+      },
+      "parameter_sha256": "32a669d644ecbc20a99d3eb6bf97538974c4aa841133d09371ce70defe3eb5a3",
+      "resources": {
+        "cpu_seconds": 4.7213,
+        "parameter_count": 19873668,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-byte_value-223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.962125
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 12.0994
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 4.628
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.25
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation."
+          ],
+          "metric_definition": "Absolute joint accuracy drop under numeric branch muting intervention (with norm-matched sham control)",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.214286
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.785714
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.012577
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.770833
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.770833
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 8,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.4444444444444444,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0,
+          "seen": 0.625,
+          "unseen": 0.625
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 223,
+        "treatment": "core:value"
+      },
+      "parameter_sha256": "c65483681e64f34c8992dbccd2b93afdd91416016a56bc3e923a6423d16c127a",
+      "resources": {
+        "cpu_seconds": 12.0994,
+        "parameter_count": 19878344,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-value-223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.908036
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 12.0553
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 4.645
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation."
+          ],
+          "metric_definition": "Absolute joint accuracy drop under numeric branch muting intervention (with norm-matched sham control)",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.607143
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.3125
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.3125
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 8,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.4444444444444444,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": -0.2,
+          "seen": 0.25,
+          "unseen": 0.45
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 223,
+        "treatment": "core:numeric"
+      },
+      "parameter_sha256": "20957d5fbf004ec0b32e14db1f99c9bd73b5191d75c105b8071118463e7cc691",
+      "resources": {
+        "cpu_seconds": 12.0553,
+        "parameter_count": 19878344,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-numeric-223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.813946
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 11.8377
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 4.731
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.035714
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation."
+          ],
+          "metric_definition": "Absolute joint accuracy drop under numeric branch muting intervention (with norm-matched sham control)",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.785714
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.001797
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 8,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.4444444444444444,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.125,
+          "seen": 0.5,
+          "unseen": 0.375
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 223,
+        "treatment": "core:sham"
+      },
+      "parameter_sha256": "79a30b1740f7586590a833bf3ae7363a5172e7d8152bedd142765745d6a22d36",
+      "resources": {
+        "cpu_seconds": 11.8377,
+        "parameter_count": 19878344,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-sham-223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.557661
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 4.929
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 11.361
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.607143
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.3125
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.3125
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 7,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.3888888888888889,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.09999999999999998,
+          "seen": 0.375,
+          "unseen": 0.275
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 223,
+        "treatment": "core:paired"
+      },
+      "parameter_sha256": "5314cf3085af67a83781687460c9f8e2aecf464ec3a143800bff900b041c5396",
+      "resources": {
+        "cpu_seconds": 4.929,
+        "parameter_count": 19873669,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-paired-223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.942438
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 11.6358
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 4.813
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.392857
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation."
+          ],
+          "metric_definition": "Absolute joint accuracy drop under numeric branch muting intervention (with norm-matched sham control)",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.25
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.642857
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.019763
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.8125
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.8125
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 8,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.4444444444444444,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.35,
+          "seen": 0.875,
+          "unseen": 0.525
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 1223,
+        "treatment": "rep1:value"
+      },
+      "parameter_sha256": "fc3a0916058779351d0937466659b527f02c97628045f7d615277fe562eecfd5",
+      "resources": {
+        "cpu_seconds": 11.6358,
+        "parameter_count": 19878344,
+        "updates": 8192
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "rep1-value-1223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.915429
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 12.173
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 4.6
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.035714
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation."
+          ],
+          "metric_definition": "Absolute joint accuracy drop under numeric branch muting intervention (with norm-matched sham control)",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.071429
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.035714
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.001797
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.916667
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.916667
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 8,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.4444444444444444,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.025000000000000022,
+          "seen": 0.375,
+          "unseen": 0.35
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 1223,
+        "treatment": "rep1:numeric"
+      },
+      "parameter_sha256": "bfdd6e42298d3ebcb1fa4c9a4d3f87c4b516fa3b07a0634adf29f43e51f9d121",
+      "resources": {
+        "cpu_seconds": 12.173,
+        "parameter_count": 19878344,
+        "updates": 8192
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "rep1-numeric-1223"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.766554
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 2.3964
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 23.368
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.357143
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.666667
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.666667
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 7,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.3888888888888889,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0625,
+          "seen": 0.3125,
+          "unseen": 0.25
+        }
+      },
+      "generation": "V9",
+      "metadata": {
+        "adapter_class": "V9PriceReadoutCheckpointAdapter",
+        "scale": "S9",
+        "seed": 109,
+        "treatment": "A-full-S1-ce"
+      },
+      "parameter_sha256": "15fecb8028343a8c2a979afae665d7f1490fffe3295f98af6944827b605f37d1",
+      "resources": {
+        "cpu_seconds": 2.3964,
+        "parameter_count": 8955845,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "A-full-S1-ce-109"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.608554
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 2.3749
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 23.58
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.107143
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.645833
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.645833
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 7,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.3888888888888889,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0625,
+          "seen": 0.1875,
+          "unseen": 0.125
+        }
+      },
+      "generation": "V9",
+      "metadata": {
+        "adapter_class": "V9PriceReadoutCheckpointAdapter",
+        "scale": "S9",
+        "seed": 109,
+        "treatment": "A-free-S1-ce"
+      },
+      "parameter_sha256": "17cefe0a08604024add65d235621e354de717dd2d017111ad0542e97dbe0d140",
+      "resources": {
+        "cpu_seconds": 2.3749,
+        "parameter_count": 8955848,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "A-free-S1-ce-109"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.942286
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Strict typed exact-parse accuracy across v3_comp_reuse_ladder_v1 depths L1..L4",
+          "resource_budget": {},
+          "sample_size": 16,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 12.7804
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 4.382
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Depth-1 single-operator exact execution accuracy",
+          "resource_budget": {},
+          "sample_size": 4,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 9,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.5,
+      "difficulty_curves": {
+        "compositional_depth_ladder": {
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 0.0
+        },
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0,
+          "seen": 0.5,
+          "unseen": 0.5
+        },
+        "self_vs_mixed": {
+          "mixed_operators": 0.0,
+          "self_composed": 0.0
+        }
+      },
+      "generation": "X9A",
+      "metadata": {
+        "adapter_class": "X9ByteLMCheckpointAdapter",
+        "scale": "S9",
+        "seed": 19,
+        "treatment": "pure-ce+adamw+broad_fresh"
+      },
+      "parameter_sha256": "efb118bb2e2bad390b8c600fff52552c3713d0633710e5377b5ae12cbbe407e9",
+      "resources": {
+        "cpu_seconds": 12.7804,
+        "parameter_count": 9178009,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "X9A_DISC_A01_S9_19"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.942286
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Strict typed exact-parse accuracy across v3_comp_reuse_ladder_v1 depths L1..L4",
+          "resource_budget": {},
+          "sample_size": 16,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.125
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 15.4565
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 3.623
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Depth-1 single-operator exact execution accuracy",
+          "resource_budget": {},
+          "sample_size": 4,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.25
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 9,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.5,
+      "difficulty_curves": {
+        "compositional_depth_ladder": {
+          "L1": 0.25,
+          "L2": 0.0,
+          "L3": 0.25,
+          "L4": 0.0
+        },
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0,
+          "seen": 0.5,
+          "unseen": 0.5
+        },
+        "self_vs_mixed": {
+          "mixed_operators": 0.125,
+          "self_composed": 0.125
+        }
+      },
+      "generation": "X9A",
+      "metadata": {
+        "adapter_class": "X9ByteLMCheckpointAdapter",
+        "scale": "S9",
+        "seed": 19,
+        "treatment": "pure-ce+adamw+curator_v2"
+      },
+      "parameter_sha256": "c014b3626e78234f0b3512b02912ae7fef685b2647381bdc95a20ca8a31c82ba",
+      "resources": {
+        "cpu_seconds": 15.4565,
+        "parameter_count": 9178009,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "X9A_DISC_A02_S9_19"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.942286
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Strict typed exact-parse accuracy across v3_comp_reuse_ladder_v1 depths L1..L4",
+          "resource_budget": {},
+          "sample_size": 16,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 15.0713
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 3.716
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Depth-1 single-operator exact execution accuracy",
+          "resource_budget": {},
+          "sample_size": 4,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 9,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.5,
+      "difficulty_curves": {
+        "compositional_depth_ladder": {
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 0.0
+        },
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0,
+          "seen": 0.5,
+          "unseen": 0.5
+        },
+        "self_vs_mixed": {
+          "mixed_operators": 0.0,
+          "self_composed": 0.0
+        }
+      },
+      "generation": "X9A",
+      "metadata": {
+        "adapter_class": "X9ByteLMCheckpointAdapter",
+        "scale": "S9",
+        "seed": 19,
+        "treatment": "n07v5-residual-ce+adamw+curator_v2"
+      },
+      "parameter_sha256": "8345b2e9ab96dcbef6c7a348276a2a2d03c2ed436ee5b67493c2ac9989ba0c7d",
+      "resources": {
+        "cpu_seconds": 15.0713,
+        "parameter_count": 9321924,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "X9A_DISC_A05-Sham_S9_19"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.847411
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Strict typed exact-parse accuracy across v3_comp_reuse_ladder_v1 depths L1..L4",
+          "resource_budget": {},
+          "sample_size": 16,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.125
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 16.6564
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 3.362
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.035714
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.892857
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.003831
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Depth-1 single-operator exact execution accuracy",
+          "resource_budget": {},
+          "sample_size": 4,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.25
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.645833
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.645833
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 9,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.5,
+      "difficulty_curves": {
+        "compositional_depth_ladder": {
+          "L1": 0.25,
+          "L2": 0.0,
+          "L3": 0.25,
+          "L4": 0.0
+        },
+        "seen_vs_unseen_stakes": {
+          "drop": 0.04999999999999999,
+          "seen": 0.5,
+          "unseen": 0.45
+        },
+        "self_vs_mixed": {
+          "mixed_operators": 0.25,
+          "self_composed": 0.0
+        }
+      },
+      "generation": "X9A",
+      "metadata": {
+        "adapter_class": "X9ByteLMCheckpointAdapter",
+        "scale": "S9",
+        "seed": 19,
+        "treatment": "metacog-executed-rl-ce+adamw+metacog_voi_active"
+      },
+      "parameter_sha256": "c37fbebae4472c1d93b67c511d1704b49ca0654a0ee330e211df26f332d626fe",
+      "resources": {
+        "cpu_seconds": 16.6564,
+        "parameter_count": 9321924,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "X9A_DISC_A13_S9_19"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.942286
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Strict typed exact-parse accuracy across v3_comp_reuse_ladder_v1 depths L1..L4",
+          "resource_budget": {},
+          "sample_size": 16,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.0625
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 22.8329
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 2.453
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Depth-1 single-operator exact execution accuracy",
+          "resource_budget": {},
+          "sample_size": 4,
+          "status": "MEASURED_ZERO",
+          "uncertainty": {},
+          "value": 0.0
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 9,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.5,
+      "difficulty_curves": {
+        "compositional_depth_ladder": {
+          "L1": 0.0,
+          "L2": 0.25,
+          "L3": 0.0,
+          "L4": 0.0
+        },
+        "seen_vs_unseen_stakes": {
+          "drop": 0.0,
+          "seen": 0.5,
+          "unseen": 0.5
+        },
+        "self_vs_mixed": {
+          "mixed_operators": 0.0,
+          "self_composed": 0.125
+        }
+      },
+      "generation": "X9A",
+      "metadata": {
+        "adapter_class": "X9ByteLMCheckpointAdapter",
+        "scale": "S9",
+        "seed": 19,
+        "treatment": "n07v5-residual-ce+adamw+curator_v2"
+      },
+      "parameter_sha256": "d937abadc8942d1ae1309e6c42c6b79316e3b0dc5a42035e600ac8d9d48e5052",
+      "resources": {
+        "cpu_seconds": 22.8329,
+        "parameter_count": 9462243,
+        "updates": 384
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
+    },
+    {
+      "axes": {
+        "calibration": {
+          "axis": "calibration",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - min(1, mean_regret_cents / 200.0) relative to exact rational Bellman EV",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.914625
+        },
+        "compositional_reasoning": {
+          "axis": "compositional_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "computational_efficiency": {
+          "axis": "computational_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Evaluated prompts per CPU second on fresh decision suite",
+          "resource_budget": {
+            "elapsed_seconds": 4.6925
+          },
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 11.934
+        },
+        "continual_learning": {
+          "axis": "continual_learning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "error_correction": {
+          "axis": "error_correction",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "evidence_incorporation": {
+          "axis": "evidence_incorporation",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Decision 4-action prompt sensitivity evaluated via zero-shot logit ranking."
+          ],
+          "metric_definition": "Paired counterfactual crossing-fee joint action accuracy on v3_decision_fresh_v1",
+          "resource_budget": {},
+          "sample_size": 28,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.214286
+        },
+        "internal_computation": {
+          "axis": "internal_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "learning_efficiency": {
+          "axis": "learning_efficiency",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "metacognition": {
+          "axis": "metacognition",
+          "coverage": 0.5,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "Closed-loop Step-2 post-observation update evaluated separately on generative checkpoints."
+          ],
+          "metric_definition": "Step-1 optimal QUERY recall & abstention discrimination on v3_decision_fresh_v1 (note: single-step, not Step-2 revision)",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.785714
+        },
+        "novel_task_adaptation": {
+          "axis": "novel_task_adaptation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "operator_reuse": {
+          "axis": "operator_reuse",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "parameter_efficiency": {
+          "axis": "parameter_efficiency",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "v3_decision_fresh_v1 joint_accuracy per million parameters",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 0.010782
+        },
+        "persistent_memory": {
+          "axis": "persistent_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "primitive_computation": {
+          "axis": "primitive_computation",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [
+            "4-action decision head cannot emit open integer values."
+          ],
+          "metric_definition": "Requires open-ended byte generation head (checkpoint only exposes 4-action decision head)",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "UNSUPPORTED",
+          "uncertainty": {},
+          "value": null
+        },
+        "relational_reasoning": {
+          "axis": "relational_reasoning",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        },
+        "representation_invariance": {
+          "axis": "representation_invariance",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "1 - format_flip_rate across decimal padding and complement phrasing",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "robustness": {
+          "axis": "robustness",
+          "coverage": 1.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0-anchor",
+          "limitations": [],
+          "metric_definition": "Surface invariant decision consistency rate",
+          "resource_budget": {},
+          "sample_size": 56,
+          "status": "MEASURED",
+          "uncertainty": {},
+          "value": 1.0
+        },
+        "working_memory": {
+          "axis": "working_memory",
+          "coverage": 0.0,
+          "difficulty": "standard",
+          "evaluation_version": "gauntlet-v3.0",
+          "limitations": [
+            "Not measured under this adapter or budget tier."
+          ],
+          "metric_definition": "not_evaluated_in_campaign",
+          "resource_budget": {},
+          "sample_size": 0,
+          "status": "NOT_EVALUATED",
+          "uncertainty": {},
+          "value": null
+        }
+      },
+      "axes_measured_count": 7,
+      "axes_total_count": 18,
+      "coverage_fraction": 0.3888888888888889,
+      "difficulty_curves": {
+        "seen_vs_unseen_stakes": {
+          "drop": 0.3,
+          "seen": 0.75,
+          "unseen": 0.45
+        }
+      },
+      "generation": "V9.1",
+      "metadata": {
+        "adapter_class": "V91UtilityCheckpointAdapter",
+        "scale": "S20",
+        "seed": 251,
+        "treatment": "core:byte_value"
+      },
+      "parameter_sha256": "2c1f9e4708cb681c03d9a028a68084d1a57de2f2f6c5bd7cafd743c121962b4e",
+      "resources": {
+        "cpu_seconds": 4.6925,
+        "parameter_count": 19873668,
+        "updates": 2560
+      },
+      "schema": "gauntlet-capability-profile-v3",
+      "subject_id": "core-byte_value-251"
+    }
+  ],
+  "schema": "gauntlet-capability-profiles-v3"
+}

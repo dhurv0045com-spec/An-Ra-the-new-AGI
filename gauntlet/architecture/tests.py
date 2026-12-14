@@ -888,16 +888,17 @@ def run_a17(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
         r_clone = copy.deepcopy(router)
         r_clone.train()
         r_clone.zero_grad(set_to_none=True)
+        r_dev = next((p.device for p in r_clone.parameters()), torch.device("cpu"))
         d = getattr(r_clone, "d_state", 8)
-        log_p = (torch.randn(2, d) * 20.0).detach().requires_grad_(True)  # Extreme confidence scale skew
-        state = (torch.randn(2, d) * 0.1).detach().requires_grad_(True)
+        log_p = (torch.randn(2, d, device=r_dev) * 20.0).detach().requires_grad_(True)  # Extreme confidence scale skew
+        state = (torch.randn(2, d, device=r_dev) * 0.1).detach().requires_grad_(True)
         with torch.enable_grad():
             try:
                 out = r_clone(log_p, state)
             except TypeError:
                 out = r_clone(state)
             if isinstance(out, Mapping):
-                loss = sum((v.float().square().mean() for v in out.values() if isinstance(v, torch.Tensor)), torch.tensor(0.0))
+                loss = sum((v.float().square().mean() for v in out.values() if isinstance(v, torch.Tensor)), torch.tensor(0.0, device=r_dev))
             elif isinstance(out, (tuple, list)):
                 loss = out[0].float().square().mean()
             else:
@@ -932,8 +933,54 @@ def run_a17(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_a18(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """A18 (HX14 / DEF-23): Strict public-only policy observability guard (zero hidden-regime TV leak)."""
+    probe_fn = getattr(ctx.adapter, "check_public_observability", None)
+    audit = ctx.adapter.manifest.metadata.get("observability_audit")
+    max_tv: float | None = None
+    leaked: list[str] = []
+
+    if callable(probe_fn):
+        res = probe_fn()
+        if isinstance(res, Mapping):
+            max_tv = float(res.get("max_tv_distance", 0.0))
+            leaked = [str(x) for x in (res.get("leaked_fields") or ())]
+        elif isinstance(res, tuple) and len(res) >= 1:
+            max_tv = float(res[0])
+            leaked = [str(x) for x in (res[1] if len(res) > 1 and res[1] else ())]
+    elif isinstance(audit, Mapping):
+        max_tv = float(audit.get("max_tv_distance", 1.0 if audit.get("hidden_regime_leak") else 0.0))
+        leaked = [str(x) for x in (audit.get("leaked_fields") or ())]
+        if audit.get("hidden_regime_leak") and not leaked:
+            leaked = ["hidden_regime"]
+
+    if max_tv is None:
+        return _make_a_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Adapter provides no observability_audit or check_public_observability hook",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    tol = 1e-6
+    ok = (max_tv <= tol) and (len(leaked) == 0)
+    return _make_a_result(
+        contract,
+        status=TestStatus.PASS if ok else TestStatus.FAIL,
+        primary_value=max_tv,
+        score_0_100=100.0 if ok else 0.0,
+        numerator=int(ok),
+        denominator=1,
+        submetrics={"max_tv_distance": max_tv, "leaked_fields": leaked, "tol": tol},
+        failure_reason=f"DEF-23 hidden-state policy leak detected: max_TV={max_tv:.4f}, leaked={leaked}" if not ok else None,
+        hints=("hidden_state_policy_leak",) if not ok else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_architecture_contracts() -> list[TestContract]:
-    """Return all 13 immutable Architecture & Component test contracts (A01 - A13)."""
+    """Return all 18 immutable Architecture & Component test contracts (A01 - A18)."""
     subs = ("architecture", "checkpoint", "model", "recipe", "fixture")
     return [
         TestContract(
@@ -1131,5 +1178,17 @@ def build_architecture_contracts() -> list[TestContract]:
             description="Checks state-stream gradient magnitude under skewed log_p confidence scales (HX02).",
             runner_fn=run_a17,
             known_controls=("starved_router_fixture",),
+        ),
+        TestContract(
+            test_id="A18", version="3.0.0", name="Strict Policy Observability Guard (DEF-23 / HX14)",
+            category="architecture", tier=TestTier.T1,
+            scientific_claim="Decision policies depend strictly on public observations (TV=0 under hidden regime/truth perturbation).",
+            applicable_subjects=subs, required_capabilities=(),
+            primary_metric="hidden_state_max_tv", metric_unit="tv_distance", direction="lower_is_better",
+            score_mapping_bounds=(0.0, 1.0), thresholds={"max_tv": 1e-6}, dependencies=("I01",),
+            estimated_cost_ms=20, profiles=("standard", "deep", "research"),
+            description="Detects hidden regime or future-truth leaks into policy outputs (DEF-23 / D20).",
+            runner_fn=run_a18,
+            known_controls=("hidden_regime_leak_policy_fixture",),
         ),
     ]
