@@ -838,6 +838,48 @@ class Palantiri:
     def generate_telemetry_batch(model: Any, prompts: Sequence[str], **kwargs: Any) -> list[Any]:
         return generate_telemetry_batch(model, prompts, **kwargs)
 
+    @staticmethod
+    def brief(
+        repo_root: Path | str = ".",
+        *,
+        focus: Sequence[str] = (),
+        query: str | None = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        from .briefing import generate_agent_brief
+
+        return generate_agent_brief(repo_root, focus=focus, query=query, **kwargs)
+
+    @staticmethod
+    def design(focus: Sequence[str] = ()) -> dict[str, Any]:
+        from .briefing import resolve_capabilities
+
+        return resolve_capabilities(focus)
+
+    @staticmethod
+    def decompose_regret(rows: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
+        from .knowledge import decompose_decision_regret
+
+        return decompose_decision_regret(rows, **kwargs)
+
+    @staticmethod
+    def discover_anomalies(rows: Sequence[Mapping[str, Any]], *, group_keys: Sequence[str], **kwargs: Any) -> dict[str, Any]:
+        from .knowledge import discover_anomalous_error_slices
+
+        return discover_anomalous_error_slices(rows, group_keys=group_keys, **kwargs)
+
+    @staticmethod
+    def invalidation_plan(prev_manifest: Mapping[str, Any], next_manifest: Mapping[str, Any]) -> dict[str, Any]:
+        from .incremental import compute_incremental_invalidation
+
+        return compute_incremental_invalidation(prev_manifest, next_manifest)
+
+    @staticmethod
+    def replay_v91(archive_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        from .v91_replay import replay_v91_archive
+
+        return replay_v91_archive(archive_path, **kwargs)
+
 
 __all__ = [
     "PLANTHIR_LEVEL",

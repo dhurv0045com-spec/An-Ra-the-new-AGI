@@ -733,3 +733,9 @@ Reconstructed GAUNTLET to 3.0.0 with 73 testers (promoting D20-D23/HX14-HX19 to 
 Added gauntlet.v3 custody, source-pinned X9A/V9/V9.1 adapters, fresh unseen-stake benchmarks, 18-axis 9-state profiles, causal muting, stats, and atlas.
 Audited 256 owner checkpoints (251 unique hashes, 5 duplicates), evaluated 16 frozen models on CPU with zero training, and shipped Kaggle extraction notebook.
 Verified python -m gauntlet selfcheck plus all 75 tests across Gauntlet, V9, V9.1, and Palantiri L8 passing; full 251-hash GPU extraction pending owner launch.
+
+### 2026-12-14 | Antigravity | Palantiri briefing, V9.1 replay & feedback loop upgrade
+Unified palantiri efficiency modules onto Elendril with design_guide preservation, 3-way manual mirrors, StateProviderRegistry, and structured PALANTIRI_FEEDBACK indexing.
+Implemented read-only v91_replay adapter (replay-v91 CLI), owner handoff builder, regret identity & generic exploratory slice discovery reproducing V9.1 section 3 metrics.
+Verified python -m anra_v5.palantiri doctor (GREEN_SIGNAL), gauntlet selfcheck, and all 56 tests across design_guide, level8, efficiency, v91_replay, gauntlet_review, and v91.
+No live GPU training or token savings claim launched; productivity token benchmarks remain gated on logged provider usage records.

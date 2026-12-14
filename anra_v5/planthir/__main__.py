@@ -10,8 +10,10 @@ import sys
 from typing import Any, Sequence
 
 from .backend import load_backend_modules
+from .briefing import generate_agent_brief, resolve_capabilities
 from .design_guide import design_guide
 from .gauntlet_bridge import GauntletBridge
+from .v91_replay import replay_v91_archive
 from .obligations import ScientificObligationLedger
 from .reporting import rescore_compact_analysis_archive
 from .resources import estimate_production_preflight, plan_notebook_sessions
@@ -272,9 +274,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("run-validation-study", help="Deprecated CLI alias; directs callers to schema/init/validate/run.")
     sub.add_parser("run-gpu-validation", help="Legacy command rejected until interactive GPU qualification completes.")
+    p_brief = sub.add_parser("brief", help="Print a compact task-specific Palantiri brief with known gaps and next commands.")
+    p_brief.add_argument("--focus", nargs="*", default=[])
+    p_brief.add_argument("--query", default=None)
+    p_brief.add_argument("--repo-root", default=".")
+    p_brief.add_argument("--json", action="store_true", default=False)
+
+    p_v91 = sub.add_parser("replay-v91", help="Read-only V9.1 FULL archive adapter reproducing §3 metrics & exploratory slices.")
+    p_v91.add_argument("archive", help="Path to ELENDRIL_V91_FULL.zip")
+    p_v91.add_argument("--out", default=None)
+    p_v91.add_argument("--no-verify-sha", action="store_true", default=False)
+
     guide = sub.add_parser("design", help="Show core research checks and optional diagnostic sections.")
     for command in (guide, p_pre, p_scaf):
-        command.add_argument("--focus", nargs="+", default=[], help="Design sections listed by the design command")
+        command.add_argument("--focus", nargs="*", default=[], help="Design sections listed by the design command")
     return parser
 
 
@@ -295,8 +308,34 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit({"error": str(exc)})
             return 2
         if args.command == "design":
-            _emit(guide)
+            caps = resolve_capabilities(args.focus)
+            _emit({**guide, "capabilities_resolution": caps})
             return 0
+
+    if args.command == "brief":
+        try:
+            rep = generate_agent_brief(args.repo_root, focus=args.focus, query=args.query)
+            if args.json:
+                _emit(rep)
+            else:
+                print(rep["brief_markdown"])
+            return 0
+        except ValueError as exc:
+            _emit({"status": "INVALID_BRIEF_REQUEST", "error": str(exc)})
+            return 2
+
+    if args.command == "replay-v91":
+        try:
+            rep = replay_v91_archive(
+                args.archive,
+                verify_archive_sha=not bool(args.no_verify_sha),
+                out_path=args.out,
+            )
+            _emit(rep)
+            return 0
+        except (ValueError, FileNotFoundError, ImportError) as exc:
+            _emit({"replay_verified": False, "error": type(exc).__name__, "detail": str(exc)})
+            return 2
 
     if args.command == "level":
         _emit(level_info())
