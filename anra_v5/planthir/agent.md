@@ -1,24 +1,17 @@
-# AN-RA | Start here
+# Elendril | When does the learner buy information?
 
-**Vision.** Build one learner that can acquire a skill, retain it through later training and use it to learn a different skill with less experience. Test whether a change to memory, weights or architecture earns its cost. Require independent evidence before promoting it.
+Build one learner that can use evidence, retain a skill and spend less experience learning the next one. The current question is narrower. Can it decide when to pay for an observation and when to answer or abstain?
 
-**First decision.** What would you do differently if the result went the other way? State the question, strongest rival explanation and smallest test that separates them. Check the last result before spending compute.
+**Start with the two different results.** Read `Experiment Result/V9.1/REPORT.md` and `Experiment Result/Gauntlet/V3_1_REPLAY/RESULTS.md`.
 
-| Branch | Where to start |
-|---|---|
-| `Elendril` | Learner and V9.1 checkpoints. Test whether a mechanism survives unfamiliar worlds. |
-| `hitchhiker` | Avendi experiments. Read the latest owner results in README before scheduling more jobs. |
-| `palantiri` | Reusable execution, recovery and evidence. Reduce repeated work without cutting the study. |
-| `gauntlet-v3` | Independent evaluation. Test the scorer against missing, duplicated and reversed evidence. |
-| `neon/hexcore-grand-discovery` | Integrated HEXCORE research. Turn theoretical predictions into falsifiable model tests. |
-| `anra-hexcore` | Separate HEXCORE tree. Use the integrated branch for Gauntlet and Palantiri. |
-| `codex/gauntlet-integration` | Verify that saved decisions survive export, replay and recovery across both tools. |
+- Across five frozen V9.1 seeds, Value beat Numeric on joint accuracy (57.79% versus 50.99%). Abstention recall fell from 90.89% to 60.78% and regret rose from 3.658¢ to 4.543¢. Three of six gates passed. Keep the run closed and promotion withheld.
+- On a separate public panel, seed 223 Value avoided more expensive queries. The fresh-price pairs gave five joint wins versus zero. Only 17 of 20 pairs were distinct. Equal weighting tied QUERY recall at 12/17. This one seed cannot settle the five-seed trade-off.
 
-**Evidence to carry forward.** Read `GAUNTLET_INTEGRATION.md` at the repository root. In seed 223, Value solved 5/20 fresh price pairs versus Numeric 0/20. Only 17 pairs were distinct. When each counted once, QUERY recall tied at 12/17. The useful lead is fewer unnecessary purchases of information at high fees. Test that on unique matched worlds across seeds. The cause remains unresolved.
+**Next decision.** Does utility supervision improve the choice to buy information, the fallback action after declining, or both? Start from `experiments/v91/plan.py` and `model.py` in that directory. Match Numeric, Value and byte-only Value on exposure and seeds. Include Raw in a new registration. Its earlier validation lead lacks frozen confirmation.
 
-**Working agreement.** Use Palantiri where it helps. Write custom code when necessary. Keep every agreed arm, hard case, control and seed. Record blocked work. The 80% token-saving goal measures the platform and never caps an experiment. Keep costly training, sealed evaluation and promotion under owner control.
+Use unique paired worlds on either side of the purchase threshold. Report purchase errors and wrong fallback costs separately, with per-seed regret. If a fitted model suffers when a branch is muted, compare the retrained alternative before recommending the branch. Keep the previous panel for regression only.
 
-**Leave a useful handoff.** Record what changed, what failed, evidence paths, uncertainty and the next decision in the existing report and progress register. If a tool fell short, include `PALANTIRI_FEEDBACK` or `GAUNTLET_FEEDBACK` with the gap, workaround and smallest regression test. Check previous feedback before rebuilding anything.
+Run `python -m pytest -q tests/test_v91.py tests/test_gauntlet_panel_integrity.py` for local checks. The owner authorizes substantial training, private evaluation and promotion.
 
 ## Palantiri reference
 
@@ -31,7 +24,7 @@ Before designing or executing an experiment, read `anra_v5/planthir/EXPERIMENT_D
 > **Dedicated Two-Agent Manuals (Use These Directly for Highest Quality):**
 > - **Expensive Research Architect / Planner Agent:** Read [`orchestrator_agent.md`](orchestrator_agent.md) to design the falsifiable experiment plan, scientific obligation ledger, hardware/disk/wall-clock budget, and execution handoff.
 > - **Fast Execution / Builder Agent:** Read [`execution_agent.md`](execution_agent.md) to implement, verify, and ship the plan on top of `anra_v5.palantiri` + `gauntlet/`.
-> - **Fast Entry & Token Efficiency (`brief` / `replay-v91`):** Start any task with `python -m anra_v5.palantiri brief --focus core <module>` (or `Palantiri.brief(...)`) for a compact ~1,200-token summary of resolved hooks, prior findings, and indexed `PALANTIRI_FEEDBACK` workarounds, plus `diff_planned_vs_resolved_scope`, `decompose_decision_regret`, `discover_anomalous_error_slices`, `compute_incremental_invalidation`, `StateProviderRegistry`, and `replay-v91`.
+> - **Fast Entry & Token Efficiency (`brief` / `replay-v91`):** For platform work, use `python -m anra_v5.palantiri brief --focus core` (or `Palantiri.brief(...)`) for a compact ~1,200-token summary of resolved hooks, prior findings, and indexed `PALANTIRI_FEEDBACK` workarounds, plus `diff_planned_vs_resolved_scope`, `decompose_decision_regret`, `discover_anomalous_error_slices`, `compute_incremental_invalidation`, `StateProviderRegistry`, and `replay-v91`.
 > - **Quality-First Override Law:** Planthir is in active evolution. Write down what you would test if Palantiri did not exist first; preserve the question, hard cases, controls, budget, and decision rule. Both standalone manuals explicitly authorize overriding soft engineering defaults or wrapping/bypassing incomplete helpers whenever doing so increases scientific rigor or production GPU reliability — while keeping Hard Scientific Laws and GAUNTLET evaluator independence unbreakable and logging gaps in `PALANTIRI_FEEDBACK` / `GAUNTLET_FEEDBACK`.
 >
 > Read [the architecture overview](research/planthir/ARCHITECTURE_AND_PHILOSOPHY.md), [the GAUNTLET integration guide](research/planthir/GAUNTLET_INTEGRATION_GUIDE.md), [the Level-8 failure forensics](research/planthir/LEVEL8_FAILURE_FORENSICS_AND_UPGRADE.md), and [GAUNTLET feedback](research/planthir/GAUNTLET_FEEDBACK.md) when planning infrastructure changes or campaigns.
