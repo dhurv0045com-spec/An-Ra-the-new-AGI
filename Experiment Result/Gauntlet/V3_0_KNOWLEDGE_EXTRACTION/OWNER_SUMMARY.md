@@ -1,31 +1,54 @@
 # GAUNTLET v3.0.0 Knowledge Extraction — Owner Summary
 
-- **Campaign ID:** `gauntlet-v3-abb6e43221`
+- **Campaign ID:** `gauntlet-v3-abb6e43221` | **Devices Used:** `['cpu']` (`GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`)
 - **Total Artifacts Audited:** `256` across `['V9.1', 'V9', 'X9A']`
-- **Distinct Parameter Hashes:** `251` (`5` exact duplicate artifacts deduplicated by canonical SHA-256)
-- **Models Directly Hydrated & Benchmarked (Zero New Training):** `16` in `10.29s`
-- **Remaining Deferred Obligations Tracked Honestly:** `235` (never silently coerced to zero)
+- **Distinct Parameter Hashes:** `251` (`5` exact duplicates deduplicated)
+- **Models Directly Hydrated & Benchmarked (Zero New Training):** `20` in `839.96s`
+- **Remaining Obligations:** `231` | **Ranking Gate:** `COHORT_INCOMPLETE_NO_ARCHITECTURE_RANKING`
 
-## Engineered & Exact Baselines on `v3_decision_fresh_v1` (Disjoint Unseen Stakes)
+## Engineered & Exact Baselines on `v3_decision_fresh_v2` (`fresh_unseen` split)
 
-- `exact_bellman_oracle`: joint=`1.000`, single=`1.000`, mean_regret=`0.00` cents
-- `fee_below_prize_rule`: joint=`0.000`, single=`0.500`, mean_regret=`11.31` cents
-- `always_answer_a`: joint=`0.000`, single=`0.125`, mean_regret=`77.33` cents
-- `always_abstain`: joint=`0.000`, single=`0.250`, mean_regret=`33.86` cents
+- `exact_bellman_oracle`: fresh_joint=`1.000`, fresh_single=`1.000`, regret=`0.00c`
+- `fee_below_prize_rule`: fresh_joint=`0.250`, fresh_single=`0.625`, regret=`11.97c`
+- `always_answer_a`: fresh_joint=`0.000`, fresh_single=`0.250`, regret=`88.38c`
+- `always_abstain`: fresh_joint=`0.000`, fresh_single=`0.250`, regret=`50.70c`
 
-## Key Evaluated Checkpoint Highlights
+## Extracted Findings (Bound to Benchmark Split & Control)
 
-- **Top Fresh-Panel Decision Checkpoint in Cohort:** `rep1-value-1223` (`V9.1` / `rep1:value`) -> joint=`0.393`, single=`0.625`, regret=`11.51` cents, format_flip=`0.1875`
-
-## Key Scientific Findings
-
-- **[FINDING-001 | CONTROLLED_TREATMENT_DIFF | conf=MEDIUM]** V9.1 auxiliary Value utility supervision improves fresh unseen-stake joint accuracy and QUERY recall relative to Numeric, while preserving multi-metric regret/abstention trade-offs.
-  - *Trade-off:* Value lowers abstain_recall (0.429 vs 0.000).
-- **[FINDING-002 | DIRECTIONAL_CAUSAL_INTERVENTION | conf=MEDIUM]** V9.1 models with a separate numeric pathway depend causally on that branch on unseen fresh stakes, though activation-scale perturbation confounds strict pathway attribution.
-- **[FINDING-003 | REPLICATED_ASSOCIATION | conf=EXPLORATORY_ONLY]** EXPLORATORY: Long-horizon Rep1 Value training reached higher secondary language composition validation (34.69% vs 20.94% Numeric) despite unchanged primary VOI objective.
+- **[FINDING-001 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9 A-full-S1-ce improved paired joint accuracy by +0.050 relative to A-free-S1-ce across 1 shared seed(s) (20 paired parents).
+- **[FINDING-002 | CONTROLLED_TREATMENT_DIFF | conf=LOW]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:byte_value worsened paired joint accuracy by -0.083 relative to core:numeric across 3 shared seed(s) (60 paired parents).
+  - *Trade-off:* mean_regret changed by +3.36c vs core:numeric
+- **[FINDING-003 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:raw worsened paired joint accuracy by -0.200 relative to core:numeric across 2 shared seed(s) (40 paired parents).
+  - *Trade-off:* abstain_recall changed by -0.350 vs core:numeric
+  - *Trade-off:* mean_regret changed by +77.71c vs core:numeric
+  - *Trade-off:* query_recall changed by -0.333 vs core:numeric
+- **[FINDING-004 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:sham worsened paired joint accuracy by -0.150 relative to core:numeric across 2 shared seed(s) (40 paired parents).
+  - *Trade-off:* abstain_recall changed by -0.100 vs core:numeric
+- **[FINDING-005 | CONTROLLED_TREATMENT_DIFF | conf=LOW]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:value improved paired joint accuracy by +0.033 relative to core:numeric across 3 shared seed(s) (60 paired parents).
+  - *Trade-off:* abstain_recall changed by -0.100 vs core:numeric
+  - *Trade-off:* mean_regret changed by +4.96c vs core:numeric
+- **[FINDING-006 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:byte_value improved paired joint accuracy by +0.150 relative to core:raw across 2 shared seed(s) (40 paired parents).
+- **[FINDING-007 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:numeric improved paired joint accuracy by +0.200 relative to core:raw across 2 shared seed(s) (40 paired parents).
+- **[FINDING-008 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:sham improved paired joint accuracy by +0.050 relative to core:raw across 2 shared seed(s) (40 paired parents).
+- **[FINDING-009 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:value improved paired joint accuracy by +0.275 relative to core:raw across 2 shared seed(s) (40 paired parents).
+- **[FINDING-010 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:byte_value improved paired joint accuracy by +0.100 relative to core:sham across 2 shared seed(s) (40 paired parents).
+  - *Trade-off:* mean_regret changed by +10.58c vs core:sham
+- **[FINDING-011 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:numeric improved paired joint accuracy by +0.150 relative to core:sham across 2 shared seed(s) (40 paired parents).
+  - *Trade-off:* mean_regret changed by +1.77c vs core:sham
+  - *Trade-off:* query_recall changed by -0.433 vs core:sham
+- **[FINDING-012 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:raw worsened paired joint accuracy by -0.050 relative to core:sham across 2 shared seed(s) (40 paired parents).
+  - *Trade-off:* abstain_recall changed by -0.250 vs core:sham
+  - *Trade-off:* mean_regret changed by +79.48c vs core:sham
+  - *Trade-off:* query_recall changed by -0.767 vs core:sham
+- **[FINDING-013 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:value improved paired joint accuracy by +0.225 relative to core:sham across 2 shared seed(s) (40 paired parents).
+  - *Trade-off:* query_recall changed by -0.233 vs core:sham
+- **[FINDING-014 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], X9A n07v5-residual-ce+adamw+curator_v2 matched paired joint accuracy by +0.000 relative to metacog-executed-rl-ce+adamw+metacog_voi_active across 1 shared seed(s) (20 paired parents).
+- **[FINDING-015 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], X9A pure-ce+adamw+broad_fresh matched paired joint accuracy by +0.000 relative to metacog-executed-rl-ce+adamw+metacog_voi_active across 1 shared seed(s) (20 paired parents).
+- **[FINDING-016 | CONTROLLED_TREATMENT_DIFF | conf=INSUFFICIENT_SEEDS]** On v3_decision_fresh_v2 [fresh_unseen], X9A pure-ce+adamw+curator_v2 matched paired joint accuracy by +0.000 relative to metacog-executed-rl-ce+adamw+metacog_voi_active across 1 shared seed(s) (20 paired parents).
+- **[FINDING-017 | DIRECTIONAL_CAUSAL_INTERVENTION | conf=MEDIUM]** Numeric-branch muting across 6 non-sham V9.1 checkpoint(s) produced mean action flip rate 0.421 and mean joint accuracy delta +0.200 (norm-matched sham flip rate 0.417).
+- **[FINDING-018 | CONTROLLED_TREATMENT_DIFF | conf=MEDIUM]** Generative checkpoints evaluated on compositional 4-view + operator-reuse ladder (n=5, mean_acc=0.040) and multi-control few-shot ladder (n=5, unrestricted=0.008, constrained=0.080).
 
 ## Next Recommended Action
 
-- Evaluate all 92 V9.1 checkpoints on unseen stakes + closed-loop post-observation Step-2 revision via GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb.
-- Promote matched testing of Raw and Byte_value with format-invariance regularization (decimal padding & complement phrasing).
-- Keep A13 ExecutedMetacognitiveController retired (`CLAIM-X9A-A13-EXECUTED-METACOG` = REVOKED) until re-trained with non-overlapping prompts and two-class stopping balance (L11).
+- Complete remaining 231 deferred checkpoints via GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb before drawing population rankings.
+- Audit format_flip_rate across unseen stakes when comparing Byte_value, Value, and Raw arms.

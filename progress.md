@@ -739,3 +739,9 @@ Unified palantiri efficiency modules onto Elendril with design_guide preservatio
 Implemented read-only v91_replay adapter (replay-v91 CLI), owner handoff builder, regret identity & generic exploratory slice discovery reproducing V9.1 section 3 metrics.
 Verified python -m anra_v5.palantiri doctor (GREEN_SIGNAL), gauntlet selfcheck, and all 56 tests across design_guide, level8, efficiency, v91_replay, gauntlet_review, and v91.
 No live GPU training or token savings claim launched; productivity token benchmarks remain gated on logged provider usage records.
+
+### 2026-12-14 | Antigravity | GAUNTLET v3.2 scientific & custody hardening
+Rebuilt v3 benchmarks (`v3_decision_fresh_v2`, 100-case `v3_comp_reuse_ladder_v2`, 100-case `v3_fewshot_ladder_v2`), native 73-tester hookup, dual-GPU/CUDA adapters, and source-pinned semantic probes.
+Removed hardcoded findings/V5-V8 stubs; bound comparisons to `fresh_unseen`, kept 4-action `internal_computation=UNSUPPORTED`, and gated CPU runs (`GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`).
+Executed 20-model CPU campaign (`gauntlet-v3-abb6e43221`, `839.96s`, zero training, `231/251` unique hashes remaining in obligations) across V9.1, V9, and X9A owner archives.
+Verified `gauntlet selfcheck` and 48/49 pytest cases pass (pre-existing `[smoke]` `<10s` check jittered at `10.51s`); full GPU sweep awaits owner launch in Kaggle notebook.

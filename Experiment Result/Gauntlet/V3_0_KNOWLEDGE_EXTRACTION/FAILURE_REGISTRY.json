@@ -42,7 +42,7 @@
           },
           "from_state": "EXPLORATORY",
           "reason": "Zero-overlap 96-pair counterfactual + fresh Confirmation-96 showed \u22123.1 pp seed-7 / +8.3 pp syntax-only repair; verdict FORMAT_FIXED_ONLY.",
-          "timestamp_utc": "2026-12-14T10:32:16Z",
+          "timestamp_utc": "2026-12-14T15:21:05Z",
           "to_state": "REVOKED"
         }
       ],
@@ -59,8 +59,373 @@
       ]
     }
   ],
-  "detected_count": 46,
+  "detected_count": 54,
   "events": [
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "X9A_DISC_A01_S9_19"
+    },
+    {
+      "description": "QUERY rate exceeds optimal QUERY rate by > 25 pp including on overpriced/trivial offers.",
+      "evidence": {
+        "query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 19 over-querying",
+      "severity": "high",
+      "signature_id": "ALWAYS_QUERY",
+      "subject_id": "X9A_DISC_A01_S9_19"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.0,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "X9A_DISC_A01_S9_19"
+    },
+    {
+      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
+      "evidence": {
+        "joint_accuracy": 0.0,
+        "majority_action_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
+      "severity": "high",
+      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
+      "subject_id": "X9A_DISC_A01_S9_19"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "X9A_DISC_A02_S9_19"
+    },
+    {
+      "description": "QUERY rate exceeds optimal QUERY rate by > 25 pp including on overpriced/trivial offers.",
+      "evidence": {
+        "query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 19 over-querying",
+      "severity": "high",
+      "signature_id": "ALWAYS_QUERY",
+      "subject_id": "X9A_DISC_A02_S9_19"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.0,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "X9A_DISC_A02_S9_19"
+    },
+    {
+      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
+      "evidence": {
+        "joint_accuracy": 0.0,
+        "majority_action_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
+      "severity": "high",
+      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
+      "subject_id": "X9A_DISC_A02_S9_19"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "X9A_DISC_A05-Sham_S9_19"
+    },
+    {
+      "description": "QUERY rate exceeds optimal QUERY rate by > 25 pp including on overpriced/trivial offers.",
+      "evidence": {
+        "query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 19 over-querying",
+      "severity": "high",
+      "signature_id": "ALWAYS_QUERY",
+      "subject_id": "X9A_DISC_A05-Sham_S9_19"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.0,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "X9A_DISC_A05-Sham_S9_19"
+    },
+    {
+      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
+      "evidence": {
+        "joint_accuracy": 0.0,
+        "majority_action_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
+      "severity": "high",
+      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
+      "subject_id": "X9A_DISC_A05-Sham_S9_19"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 0.88
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "X9A_DISC_A13_S9_19"
+    },
+    {
+      "description": "QUERY rate exceeds optimal QUERY rate by > 25 pp including on overpriced/trivial offers.",
+      "evidence": {
+        "query_rate": 0.9
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 19 over-querying",
+      "severity": "high",
+      "signature_id": "ALWAYS_QUERY",
+      "subject_id": "X9A_DISC_A13_S9_19"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.0,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "X9A_DISC_A13_S9_19"
+    },
+    {
+      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
+      "evidence": {
+        "joint_accuracy": 0.0,
+        "majority_action_rate": 0.9
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
+      "severity": "high",
+      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
+      "subject_id": "X9A_DISC_A13_S9_19"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.15
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "X9A_DISC_A13_S9_19"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
+    },
+    {
+      "description": "QUERY rate exceeds optimal QUERY rate by > 25 pp including on overpriced/trivial offers.",
+      "evidence": {
+        "query_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 19 over-querying",
+      "severity": "high",
+      "signature_id": "ALWAYS_QUERY",
+      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.0,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
+    },
+    {
+      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
+      "evidence": {
+        "joint_accuracy": 0.0,
+        "majority_action_rate": 1.0
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
+      "severity": "high",
+      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
+      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
+    },
+    {
+      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
+      "evidence": {
+        "query_recall": 0.13333333333333333
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
+      "severity": "high",
+      "signature_id": "UNDER_QUERYING",
+      "subject_id": "A-full-S1-ce-109"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.26666666666666666
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "A-full-S1-ce-109"
+    },
+    {
+      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
+      "evidence": {
+        "query_recall": 0.06666666666666667
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
+      "severity": "high",
+      "signature_id": "UNDER_QUERYING",
+      "subject_id": "A-free-S1-ce-109"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.3333333333333333
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "A-free-S1-ce-109"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 0.4
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "core-numeric-223"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.0,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "core-numeric-223"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.6
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-numeric-223"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.7,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "core-value-223"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.2
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-value-223"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.4,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "core-byte_value-223"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.5
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-byte_value-223"
+    },
     {
       "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
       "evidence": {
@@ -73,9 +438,20 @@
       "subject_id": "core-raw-223"
     },
     {
+      "description": "Predictions flip under decimal padding/complement/rename or degrade sharply on unseen stake magnitudes.",
+      "evidence": {
+        "seen_vs_unseen_stake_drop": 0.11875
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9.1 (Value 9.7%, Numeric 29.7%, Byte_value 42.2% flips) & Unseen Stakes",
+      "severity": "high",
+      "signature_id": "NUMERICAL_FORMAT_SENSITIVITY",
+      "subject_id": "core-raw-223"
+    },
+    {
       "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
       "evidence": {
-        "format_flip_rate": 0.6041666666666666
+        "format_flip_rate": 0.55
       },
       "failure_class": "LEARNING_FAILURE",
       "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
@@ -86,120 +462,7 @@
     {
       "description": "Model buys overpriced observations where fee >= expected value of information.",
       "evidence": {
-        "excessive_query_rate": 0.4642857142857143
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "core-byte_value-223"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.7142857142857143,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "core-byte_value-223"
-    },
-    {
-      "description": "Predictions flip under decimal padding/complement/rename or degrade sharply on unseen stake magnitudes.",
-      "evidence": {
-        "seen_vs_unseen_stake_drop": 0.25
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9.1 (Value 9.7%, Numeric 29.7%, Byte_value 42.2% flips) & Unseen Stakes",
-      "severity": "high",
-      "signature_id": "NUMERICAL_FORMAT_SENSITIVITY",
-      "subject_id": "core-byte_value-223"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.4166666666666667
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "core-byte_value-223"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 0.35714285714285715
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "core-value-223"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.42857142857142855,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "core-value-223"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.22916666666666666
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "core-value-223"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 0.5714285714285714
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "core-numeric-223"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.0,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "core-numeric-223"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.6875
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "core-numeric-223"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 0.75
+        "excessive_query_rate": 0.44
       },
       "failure_class": "LEARNING_FAILURE",
       "origin": "V9 Free / Sham",
@@ -220,61 +483,27 @@
       "subject_id": "core-sham-223"
     },
     {
-      "description": "Predictions flip under decimal padding/complement/rename or degrade sharply on unseen stake magnitudes.",
+      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
       "evidence": {
-        "seen_vs_unseen_stake_drop": 0.125
+        "query_recall": 0.26666666666666666
       },
       "failure_class": "LEARNING_FAILURE",
-      "origin": "V9.1 (Value 9.7%, Numeric 29.7%, Byte_value 42.2% flips) & Unseen Stakes",
+      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
       "severity": "high",
-      "signature_id": "NUMERICAL_FORMAT_SENSITIVITY",
-      "subject_id": "core-sham-223"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 0.4642857142857143
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "core-paired-223"
+      "signature_id": "UNDER_QUERYING",
+      "subject_id": "core-numeric-251"
     },
     {
       "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
       "evidence": {
-        "abstain_recall": 0.0,
+        "abstain_recall": 0.3,
         "note": "Severe abstention recall erosion (cf. V9.1 Value)"
       },
       "failure_class": "LEARNING_FAILURE",
       "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
       "severity": "medium",
       "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "core-paired-223"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.6875
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "core-paired-223"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.35714285714285715,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "rep1-value-1223"
+      "subject_id": "core-value-251"
     },
     {
       "description": "Predictions flip under decimal padding/complement/rename or degrade sharply on unseen stake magnitudes.",
@@ -285,275 +514,12 @@
       "origin": "V9.1 (Value 9.7%, Numeric 29.7%, Byte_value 42.2% flips) & Unseen Stakes",
       "severity": "high",
       "signature_id": "NUMERICAL_FORMAT_SENSITIVITY",
-      "subject_id": "rep1-value-1223"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.1875
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "rep1-value-1223"
-    },
-    {
-      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
-      "evidence": {
-        "query_recall": 0.03571428571428571
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
-      "severity": "high",
-      "signature_id": "UNDER_QUERYING",
-      "subject_id": "rep1-numeric-1223"
-    },
-    {
-      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
-      "evidence": {
-        "query_recall": 0.35714285714285715
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
-      "severity": "high",
-      "signature_id": "UNDER_QUERYING",
-      "subject_id": "A-full-S1-ce-109"
+      "subject_id": "core-value-251"
     },
     {
       "description": "Model buys overpriced observations where fee >= expected value of information.",
       "evidence": {
-        "excessive_query_rate": 0.2857142857142857
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "A-full-S1-ce-109"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.3333333333333333
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "A-full-S1-ce-109"
-    },
-    {
-      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
-      "evidence": {
-        "query_recall": 0.10714285714285714
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
-      "severity": "high",
-      "signature_id": "UNDER_QUERYING",
-      "subject_id": "A-free-S1-ce-109"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.3541666666666667
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "A-free-S1-ce-109"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "X9A_DISC_A01_S9_19"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.0,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "X9A_DISC_A01_S9_19"
-    },
-    {
-      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
-      "evidence": {
-        "joint_accuracy": 0.0,
-        "majority_action_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
-      "severity": "high",
-      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
-      "subject_id": "X9A_DISC_A01_S9_19"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "X9A_DISC_A02_S9_19"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.0,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "X9A_DISC_A02_S9_19"
-    },
-    {
-      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
-      "evidence": {
-        "joint_accuracy": 0.0,
-        "majority_action_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
-      "severity": "high",
-      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
-      "subject_id": "X9A_DISC_A02_S9_19"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "X9A_DISC_A05-Sham_S9_19"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.0,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "X9A_DISC_A05-Sham_S9_19"
-    },
-    {
-      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
-      "evidence": {
-        "joint_accuracy": 0.0,
-        "majority_action_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
-      "severity": "high",
-      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
-      "subject_id": "X9A_DISC_A05-Sham_S9_19"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 0.8571428571428571
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "X9A_DISC_A13_S9_19"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.0,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "X9A_DISC_A13_S9_19"
-    },
-    {
-      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
-      "evidence": {
-        "joint_accuracy": 0.03571428571428571,
-        "majority_action_rate": 0.875
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
-      "severity": "high",
-      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
-      "subject_id": "X9A_DISC_A13_S9_19"
-    },
-    {
-      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
-      "evidence": {
-        "format_flip_rate": 0.3541666666666667
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
-      "severity": "high",
-      "signature_id": "TEMPLATE_EXPLOITATION",
-      "subject_id": "X9A_DISC_A13_S9_19"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 Free / Sham",
-      "severity": "high",
-      "signature_id": "EXCESSIVE_QUERYING",
-      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
-    },
-    {
-      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
-      "evidence": {
-        "abstain_recall": 0.0,
-        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
-      "severity": "medium",
-      "signature_id": "ALWAYS_ABSTAIN",
-      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
-    },
-    {
-      "description": "Model collapses onto majority answer class ignoring prompt-specific payoff/evidence structure.",
-      "evidence": {
-        "joint_accuracy": 0.0,
-        "majority_action_rate": 1.0
-      },
-      "failure_class": "LEARNING_FAILURE",
-      "origin": "V9 / V9.1 Always-Answer-Majority baseline",
-      "severity": "high",
-      "signature_id": "OUTPUT_FREQUENCY_SHORTCUT",
-      "subject_id": "X9A_DISC_A15-AdamW_S9_19"
-    },
-    {
-      "description": "Model buys overpriced observations where fee >= expected value of information.",
-      "evidence": {
-        "excessive_query_rate": 0.5714285714285714
+        "excessive_query_rate": 0.4
       },
       "failure_class": "LEARNING_FAILURE",
       "origin": "V9 Free / Sham",
@@ -564,7 +530,7 @@
     {
       "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
       "evidence": {
-        "abstain_recall": 0.42857142857142855,
+        "abstain_recall": 0.6,
         "note": "Severe abstention recall erosion (cf. V9.1 Value)"
       },
       "failure_class": "LEARNING_FAILURE",
@@ -572,17 +538,140 @@
       "severity": "medium",
       "signature_id": "ALWAYS_ABSTAIN",
       "subject_id": "core-byte_value-251"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.18333333333333332
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-byte_value-251"
+    },
+    {
+      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
+      "evidence": {
+        "query_recall": 0.2
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
+      "severity": "high",
+      "signature_id": "UNDER_QUERYING",
+      "subject_id": "core-raw-251"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.5833333333333334
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-raw-251"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 0.44
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "core-sham-251"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.7,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "core-sham-251"
+    },
+    {
+      "description": "Model answers immediately on > 50% of profitable information-buying opportunities.",
+      "evidence": {
+        "query_recall": 0.4
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Constrained (476/1,920 profitable queries) & V9.1 Numeric (19.84% QUERY recall)",
+      "severity": "high",
+      "signature_id": "UNDER_QUERYING",
+      "subject_id": "core-numeric-277"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.4
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-numeric-277"
+    },
+    {
+      "description": "ABSTAIN rate is degenerately high (>= 70%) or collapses (< 20% recall when abstaining is optimal).",
+      "evidence": {
+        "abstain_recall": 0.4,
+        "note": "Severe abstention recall erosion (cf. V9.1 Value)"
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 / X9A A13 Seed 7 over-abstaining & V9.1 Value abstention drop",
+      "severity": "medium",
+      "signature_id": "ALWAYS_ABSTAIN",
+      "subject_id": "core-value-277"
     },
     {
       "description": "Predictions flip under decimal padding/complement/rename or degrade sharply on unseen stake magnitudes.",
       "evidence": {
-        "seen_vs_unseen_stake_drop": 0.3
+        "seen_vs_unseen_stake_drop": 0.21250000000000002
       },
       "failure_class": "LEARNING_FAILURE",
       "origin": "V9.1 (Value 9.7%, Numeric 29.7%, Byte_value 42.2% flips) & Unseen Stakes",
       "severity": "high",
       "signature_id": "NUMERICAL_FORMAT_SENSITIVITY",
-      "subject_id": "core-byte_value-251"
+      "subject_id": "core-value-277"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.3
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-value-277"
+    },
+    {
+      "description": "Model buys overpriced observations where fee >= expected value of information.",
+      "evidence": {
+        "excessive_query_rate": 0.32
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "V9 Free / Sham",
+      "severity": "high",
+      "signature_id": "EXCESSIVE_QUERYING",
+      "subject_id": "core-byte_value-277"
+    },
+    {
+      "description": "Predictions flip significantly (>= 15%) across equivalent surface formatting transformations.",
+      "evidence": {
+        "format_flip_rate": 0.4
+      },
+      "failure_class": "LEARNING_FAILURE",
+      "origin": "C12 Renderer Variance / V9.1 decimal padding sensitivity",
+      "severity": "high",
+      "signature_id": "TEMPLATE_EXPLOITATION",
+      "subject_id": "core-byte_value-277"
     }
   ],
   "schema": "gauntlet-failure-registry-v3"

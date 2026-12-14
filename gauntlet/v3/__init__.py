@@ -7,7 +7,10 @@ from .adapters import (
     V91UtilityCheckpointAdapter,
     V9PriceReadoutCheckpointAdapter,
     X9ByteLMCheckpointAdapter,
+    available_compute_devices,
     qualify_and_hydrate_checkpoint,
+    resolve_torch_device,
+    verify_source_pinned_semantics,
 )
 from .atlas import (
     ModelResearchAtlas,
@@ -16,13 +19,16 @@ from .atlas import (
     detect_capability_regressions,
 )
 from .benchmarks import (
+    DIAGNOSTIC_SEEN_STAKES_CENTS,
     FRESH_UNSEEN_STAKES_CENTS,
     V3_BENCHMARK_VERSION,
     build_compositional_depth_ladder,
     build_fewshot_adaptation_ladder,
     build_v3_fresh_decision_panel,
     evaluate_engineered_decision_baselines,
+    evaluate_fewshot_adaptation,
     exact_rational_voi_q_values,
+    score_compositional_ladder,
     score_decision_predictions,
 )
 from .campaign import SUPPORTED_CAMPAIGN_MODES, run_knowledge_extraction_campaign
@@ -50,6 +56,7 @@ __all__ = [
     "CheckpointAncestryRecord",
     "ClaimLedger",
     "ClaimLedgerEntry",
+    "DIAGNOSTIC_SEEN_STAKES_CENTS",
     "FAILURE_SIGNATURE_CATALOG",
     "FRESH_UNSEEN_STAKES_CENTS",
     "ModelQualificationRecord",
@@ -63,6 +70,7 @@ __all__ = [
     "X9ByteLMCheckpointAdapter",
     "adjust_multiple_comparisons",
     "assemble_18_axis_profile",
+    "available_compute_devices",
     "build_capability_inheritance_registry",
     "build_compositional_depth_ladder",
     "build_cross_generation_matrix",
@@ -75,6 +83,7 @@ __all__ = [
     "detect_capability_regressions",
     "detect_failure_signatures",
     "evaluate_engineered_decision_baselines",
+    "evaluate_fewshot_adaptation",
     "exact_rational_voi_q_values",
     "extract_campaign_knowledge",
     "inspect_checkpoint_archive",
@@ -83,9 +92,12 @@ __all__ = [
     "merge_inventories",
     "paired_treatment_comparison",
     "qualify_and_hydrate_checkpoint",
+    "resolve_torch_device",
     "run_knowledge_extraction_campaign",
     "run_numeric_branch_intervention",
     "safe_load_torch_bytes",
+    "score_compositional_ladder",
     "score_decision_predictions",
     "summarize_replication_accounting",
+    "verify_source_pinned_semantics",
 ]
