@@ -446,3 +446,6 @@ Added the shared research vision, branch roles, seed 223 evidence and feedback w
 
 ### 2026-12-14 · Codex · palantiri agent handoff
 Replaced the shared branch overview with local evidence, next decisions and focused verification commands.
+
+### 2026-12-14 · Codex · palantiri role manuals
+Separated the branch's planning decisions from builder checks and synchronized both manuals.
