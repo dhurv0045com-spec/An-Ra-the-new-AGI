@@ -269,16 +269,24 @@ def score_case_prediction(
     else:
         exact_ok = final_ok
 
-    gen_bytes = int(pred.generated_bytes or len(raw_text.encode("utf-8", errors="replace")))
+    gen_bytes = max(int(pred.generated_bytes), len(raw_text.encode("utf-8", errors="replace")))
     truncated = bool(scored.get("truncated", False) or (not pred.terminated_by_eos and gen_bytes >= eff_bound))
     bound_too_small = bool(eff_bound < target_bytes + 1)
     if bound_too_small and not exact_ok:
         truncated = True
     valid_syntax = bool(scored["valid_syntax"])
-    supported_terminal = bool(exact_ok and valid_syntax and not truncated)
+    exact_ok = bool(exact_ok and valid_syntax and pred.valid_utf8 and pred.terminated_by_eos
+                    and not truncated and gen_bytes <= eff_bound)
+    supported_terminal = exact_ok
     partial_success = bool((action_ok or final_ok or (traj_ok is True)) and not exact_ok)
     failure_reason = scored.get("failure_reason")
-    if truncated and not failure_reason:
+    if not pred.valid_utf8:
+        failure_reason = "invalid_utf8"
+    elif not pred.terminated_by_eos:
+        failure_reason = "unterminated_prediction"
+    elif gen_bytes > eff_bound:
+        failure_reason = "overlong_prediction"
+    elif truncated and not failure_reason:
         failure_reason = "output_truncated_by_eval_bound"
     elif expected_steps and final_ok and not traj_ok and not failure_reason:
         failure_reason = "trajectory_steps_mismatch"
@@ -344,7 +352,7 @@ class EvaluatedContext:
         else:
             self.primary_panel_id = "public_anchor_v1"
         self.batch_size = max(1, int(batch_size))
-        self.max_examples = max(1, int(max_examples))
+        self.max_examples = max(0, int(max_examples))
         self.pre_weight_sha256 = adapter.weight_sha256()
         self.inference_cache: dict[tuple[str, int, str], list[EvidenceRecord]] = {}
         self.inference_timings_ms: dict[tuple[str, int, str], float] = {}
@@ -408,7 +416,7 @@ class EvaluatedContext:
                     max_new_bytes=eff_bound,
                     eval_steps_override=eval_steps_override,
                 )
-                for c, pred in zip(chunk, preds):
+                for c, pred in zip(chunk, preds, strict=True):
                     rec = score_case_prediction(c, pred, max_new_bytes=eff_bound)
                     records.append(rec)
                     self.counters["inference_tokens"] += max(1, pred.generated_bytes)

@@ -99,9 +99,9 @@ class RandomBytePolicy(SymbolicPolicyAdapter):
     """Seeded random-byte / random-action baseline."""
 
     def __init__(self, seed: int = 1234) -> None:
-        rng = random.Random(int(seed))
-
         def _rand(_prompt: str) -> PredictionOutput:
+            # Order-independent negative control, including the serial/batch parity probe.
+            rng = random.Random(f"{int(seed)}-{_prompt}")
             op = rng.choice(["ANSWER", "ABSTAIN", "QUERY", "RETRIEVE"])
             payload = str(rng.randint(0, 99)) if op == "ANSWER" else ""
             raw = f"{op}:{payload}" if payload else op

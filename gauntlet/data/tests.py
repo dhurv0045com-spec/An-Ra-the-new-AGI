@@ -655,6 +655,65 @@ def run_d11(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -
     )
 
 
+def run_d12(ctx: EvaluatedContext, contract: TestContract, budget: BudgetSpec) -> TestResult:
+    """D12 (HX17 / Thm 55 / CE-58): Group-catalyzed semigroup recovery & purely-singular alphabet barrier."""
+    intended = getattr(ctx.adapter, "intended_recipe", None) or ctx.adapter.manifest.metadata.get("intended_recipe") or {}
+    meta = dict(ctx.adapter.manifest.metadata)
+    transitions = intended.get("semigroup_alphabet") or meta.get("semigroup_alphabet") or intended.get("operator_transitions") or meta.get("operator_transitions")
+    if not isinstance(transitions, Mapping) or not transitions:
+        return _make_d_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="No semigroup_alphabet or operator_transitions declared for Thm 55 / CE-58 audit",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    invertible_ops: list[str] = []
+    singular_ops: list[str] = []
+    for op_name, table in transitions.items():
+        if isinstance(table, Sequence) and not isinstance(table, (str, bytes)) and len(table) > 0:
+            if len(set(table)) == len(table):
+                invertible_ops.append(str(op_name))
+            else:
+                singular_ops.append(str(op_name))
+
+    if not invertible_ops and not singular_ops:
+        return _make_d_result(
+            contract,
+            status=TestStatus.NOT_APPLICABLE,
+            primary_value=None,
+            failure_reason="Operator transitions contain no finite transition tables",
+            is_fixture=ctx.adapter.manifest.is_fixture,
+        )
+
+    purely_singular = bool(singular_ops) and (len(invertible_ops) == 0)
+    has_catalyst = len(invertible_ops) > 0
+    # Fails when singular operators exist without any invertible catalyst (CE-58 impossibility barrier)
+    passed = not purely_singular
+    return _make_d_result(
+        contract,
+        status=TestStatus.PASS if passed else TestStatus.FAIL,
+        primary_value=1.0 if passed else 0.0,
+        score_0_100=100.0 if passed else 0.0,
+        numerator=int(passed),
+        denominator=1,
+        submetrics={
+            "invertible_catalysts": invertible_ops,
+            "singular_generators": singular_ops,
+            "has_invertible_catalyst": has_catalyst,
+            "purely_singular_barrier_detected": purely_singular,
+        },
+        failure_reason=(
+            f"CE-58 purely-singular semigroup barrier: singular={singular_ops} with 0 invertible catalysts"
+            if purely_singular
+            else None
+        ),
+        hints=("ce58_purely_singular_barrier",) if purely_singular else (),
+        is_fixture=ctx.adapter.manifest.is_fixture,
+    )
+
+
 def build_data_contracts() -> list[TestContract]:
     """Return all 10 immutable Data tester contracts (D01 - D10)."""
     subs = ("data", "recipe", "fixture")
@@ -885,5 +944,26 @@ def build_data_contracts() -> list[TestContract]:
             description="Separates genuine bijective Mod-13 factorization from semigroup rank collapse (HX12).",
             runner_fn=run_d11,
             known_controls=("semigroup_collapse_dataset_fixture",),
+        ),
+        TestContract(
+            test_id="D12",
+            version="3.0.0",
+            name="Group-Catalyzed Semigroup & CE-58 Barrier (Thm 55 / HX17)",
+            category="data",
+            tier=TestTier.T1,
+            scientific_claim="Zero-label L>=2 semigroup recovery requires an invertible catalyst; purely singular alphabets hit CE-58.",
+            applicable_subjects=subs,
+            required_capabilities=(),
+            primary_metric="group_catalyst_identifiable",
+            metric_unit="rate",
+            direction="invariant",
+            score_mapping_bounds=(0.0, 1.0),
+            thresholds={"min_rate": 1.0},
+            dependencies=("D01",),
+            estimated_cost_ms=20,
+            profiles=("standard", "deep", "research"),
+            description="Detects purely-singular generator alphabets lacking an invertible catalyst for Bezout recovery (HX17 / D22a).",
+            runner_fn=run_d12,
+            known_controls=("purely_singular_semigroup_fixture",),
         ),
     ]
