@@ -604,3 +604,7 @@ Verified `54 passed` (`test_y10_*.py` + Level-7/8 + Elendril suites), 152-fit `-
 Pruned unreachable legacy files in [notebook.py](experiments/avendi_y10/notebook.py) via deterministic AST import closure, added `v5_checkpointing.py`, switched to `lzma(preset=9)` + `base64.b85encode` (`2048`-char chunks), and enforced `< 1,000,000` bytes.
 Rebuilt [AVENDI_V8_Y10_T4X2.ipynb](notebooks/AVENDI_V8_Y10_T4X2.ipynb) pinned to `c3537a98` (`846,835` bytes, SHA-256 `5b624ccd42334dad2722457b76274c09dd0bc1ccae0e1609cc6fbf4cde79df14`) and verified `--check` (`match: true`).
 Extracted Cell 1 into an isolated temp dir and passed `palantiri shield`, `scientific-shield`, the 5-step `avendi_y10` canary (`REPLAY_VERIFIED`), and Y10 CPU `--preflight` (`GPU T4x2` run pending).
+
+### 2026-12-16 | Antigravity | Sync Clean Progressive Agent Manuals from `palantiri` (`56b8310b`)
+- Synced rewritten `agent.md`, `orchestrator_agent.md`, and `execution_agent.md` (3-way byte-identical mirrors) with progressive reading flow (`AGENTS.md` + `brief` -> `orchestrator_agent.md` / `execution_agent.md` / `gauntlet/AGENT.md`) and Closed Feedback Loop (`PALANTIRI_FEEDBACK`, `GAUNTLET_FEEDBACK`).
+- Verified `test_planthir_two_agent_manuals.py` and `test_planthir_fp16_autocast_gate.py` (manual check) plus zero edits under `gauntlet/` on `hitchhiker`.
