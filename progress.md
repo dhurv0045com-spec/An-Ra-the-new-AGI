@@ -745,3 +745,7 @@ Rebuilt v3 benchmarks (`v3_decision_fresh_v2`, 100-case `v3_comp_reuse_ladder_v2
 Removed hardcoded findings/V5-V8 stubs; bound comparisons to `fresh_unseen`, kept 4-action `internal_computation=UNSUPPORTED`, and gated CPU runs (`GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`).
 Executed 20-model CPU campaign (`gauntlet-v3-abb6e43221`, `839.96s`, zero training, `231/251` unique hashes remaining in obligations) across V9.1, V9, and X9A owner archives.
 Verified `gauntlet selfcheck` and 48/49 pytest cases pass (pre-existing `[smoke]` `<10s` check jittered at `10.51s`); full GPU sweep awaits owner launch in Kaggle notebook.
+
+### 2026-12-16 | Antigravity | Sync Clean Progressive Agent Manuals from `palantiri` (`56b8310b`)
+- Synced rewritten `agent.md`, `orchestrator_agent.md`, and `execution_agent.md` (3-way byte-identical mirrors) with progressive reading flow (`AGENTS.md` + `brief` -> `orchestrator_agent.md` / `execution_agent.md` / `gauntlet/AGENT.md`) and Closed Feedback Loop (`PALANTIRI_FEEDBACK`, `GAUNTLET_FEEDBACK`).
+- Verified `test_planthir_two_agent_manuals.py` and `test_planthir_fp16_autocast_gate.py` (manual check) plus zero edits under `gauntlet/` on `Elendril`.
