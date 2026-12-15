@@ -1,8 +1,16 @@
 # Hitchhiker research handoff
 
+## V8-Y9 owner results | 2026-12-15
+
+**198/207 jobs completed. Sealed confirmation did not run.** [Owner report](Experiment%20Result/Avendi-V8-Y9/owner-run/RESULTS.md) and [metrics](Experiment%20Result/Avendi-V8-Y9/owner-run/METRICS.json).
+
+At width 3,091, lowering the learning rate or using cosine addressing raised development family accuracy from 3.1% to 100%. Staged training scored 93.4% versus 53.6% for shuffled tiers. Every growth donor started at zero complete-family accuracy, leaving retention unresolved.
+
+Next, reproduce six FP16 mask failures and three relation-index failures on GPU. The source pin is `110e6b7e`. Preserve the original archive separately. Validate the patched protocol before reusing results and report sealed evaluation separately. For curriculum replication, shuffle fixed batches. For control, measure final task success after restart.
+
 ## V8-Y8B owner results · 2026-12-13
 
-**465/465 jobs completed on Kaggle T4 ×2.** All registered jobs finished with zero failures, blocks or gates. No continuation is needed. The [detailed report](Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md) and [verified counts and hashes](Experiment%20Result/Avendi-V8-Y8B/owner-run/verified.json) are the current evidence.
+**465/465 jobs completed on Kaggle T4 ×2.** All registered jobs finished with zero failures, blocks or gates. No continuation is needed. The [detailed report](Experiment%20Result/Avendi-V8-Y8B/owner-run/RESULTS.md) and [verified counts and hashes](Experiment%20Result/Avendi-V8-Y8B/owner-run/verified.json) document Y8B.
 
 | Categorical model | Confirmation | Transfer |
 | --- | ---: | ---: |

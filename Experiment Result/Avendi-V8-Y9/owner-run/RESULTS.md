@@ -8,16 +8,25 @@
 
 ---
 
+### How to interpret the scores
+
+All comparisons below are exploratory. The archive passed all 1,384 SHA-256 checks. This verifies the stored files against the supplied manifest. No independent replication or sealed evaluation ran.
+
+- **Scaling.** Width 96 also reached 100%. Restoring wide-model accuracy leaves the value of extra capacity open. Both multihead variants reached ceiling, and all six unrepaired runs failed before scoring. The effect of the repair on multihead accuracy remains unknown.
+- **Curriculum.** In [capacity.py](../../../experiments/avendi_y9/capacity.py), the generator seed depends on the update index. Moving a tier changes which examples it receives. The staged schedule won on all three seeds, but isolating order requires replaying the same pre-generated batches in both orders.
+- **Growth.** Every donor started at zero complete-family accuracy. Small numerical differences after expansion show function preservation only. Measure per-case accuracy and require competent donors before testing skill retention.
+- **Control.** In [cognition.py](../../../experiments/avendi_y9/cognition.py), the recovery metric checks whether the model selects action 4 on synthetic error states with explicit consistency features. It does not track a restarted trajectory to a correct answer.
+
 ## 1. Executive Decision & Custody Status
 
 - **Execution Outcome:** **`198/207` registered jobs completed** cleanly on Kaggle 2× Tesla T4; **`9` legacy-baseline jobs failed** with two isolated, non-cascading baseline bugs (`multihead_unrepaired` FP16 `-1e9` overflow in `experiments/avendi_y8b/architectures.py:22`, and `typed_width_only_3091` `nn.Embedding(8, width)` out-of-bounds relation index when given `12` relations in `experiments/avendi_y8b/surface.py:49`).
 - **Archive & Checkpoint Integrity:** `verify_y9_evidence` passed (`verified: true`). All `1,386` archive members and **`195` `.pt` checkpoints** are preserved inside `AVENDI_V8_Y9_RUN_FULL.zip` (fixing Y8B's missing checkpoint custody).
 - **Sealed Confirmation Custody:** Because `9` jobs remain pending/failed (`status: PARTIAL`, `confirmation_executed: false`), `ConfirmLock` **remained strictly sealed** — no sealed confirmation or transfer panel was opened. **All results below are development-panel GPU measurements only.**
 - **Scientific Summary:**
-  - **S1 Scaling & Cross-Architecture Repairs (Dev):** Fixed-gain cosine addressing (`100.0%` at `lr=1e-3` and `lr=1e-4`) and low LR (`100.0%` at `lr=1e-4`) fully rescued `w=3091` over `native` (`3.1%`), AND transferred to **~19.3M–20.0M** cross-architecture executors: `multihead_repaired` (`100.0%`), `hybrid_repaired` (`100.0%` vs `0.0%` unrepaired), and `continuous_repaired` (`96.9%` vs `0.0%` unrepaired). However, `multihead_sham_gate` also reached `100.0%`, showing cosine addressing—not learned head gating—drove the multihead rescue; `transformer_repaired` remained at `0.0%`.
-  - **S2 Deconfounded Curriculum (Dev Confirmed):** With identical `(n, k, d)` multiset and identical update count, `staged_curriculum` scored **`2,151/2,304` (`93.4%`)** vs `shuffled_curriculum` **`1,235/2,304` (`53.6%`)** (`+39.8pp` pure ordering gain, `384/384` vs `1/384` on hardest tier `64x4x8`). Without curriculum, `FactorizedModularCore` (`S2_useful_capacity`) and `S3_growth` scored `0.0%` across all arms despite exact function preservation (`max_abs_diff <= 1.86e-08`).
+  - **S1 Scaling & Cross-Architecture Repairs (Dev):** Fixed-gain cosine addressing (`100.0%` at `lr=1e-3` and `lr=1e-4`) and low LR (`100.0%` at `lr=1e-4`) fully rescued `w=3091` over `native` (`3.1%`), AND transferred to **~19.3M–20.0M** cross-architecture executors: `multihead_repaired` (`100.0%`), `hybrid_repaired` (`100.0%` vs `0.0%` unrepaired), and `continuous_repaired` (`96.9%` vs `0.0%` unrepaired). However, `multihead_sham_gate` also reached `100.0%`, showing learned gating was unnecessary for this score; `transformer_repaired` remained at `0.0%`.
+  - **S2 Curriculum (development):** With identical `(n, k, d)` multiset and identical update count, `staged_curriculum` scored **`2,151/2,304` (`93.4%`)** vs `shuffled_curriculum` **`1,235/2,304` (`53.6%`)** (`+39.8pp` observed difference, `384/384` vs `1/384` on hardest tier `64x4x8`). Without curriculum, `FactorizedModularCore` (`S2_useful_capacity`) and `S3_growth` scored `0.0%` across all arms despite exact function preservation (`max_abs_diff <= 1.86e-08`).
   - **S4 General Programs:** All 4 shortcut baselines were bounded (`<= 0.156`, down from Y8B's `0.549`). Without curriculum, `slot_counterfactual` led at `22.4%` dev complete-family (`53.3%` case accuracy, `15.6%` depth extrapolation) — **unresolved**.
-  - **S6 Cognition Breakthroughs:** `memory_absent_recency` solved `erase_relevant` at **`97.1%`** (Y8B `0.0%`) and `conflict_last_write` at **`98.3%`** (Y8B `57.2%`), with a **`-11.9pp`** causal drop when recency was ablated (`86.2%`). `control_error_recovery` reached **`100.0%`** on both natural and wrong-state injection (vs `0.0%` recovery for `control_natural_only`).
+  - **S6 memory and action selection:** `memory_absent_recency` solved `erase_relevant` at **`97.1%`** (Y8B `0.0%`) and `conflict_last_write` at **`98.3%`** (Y8B `57.2%`), with a **`-11.9pp`** difference when recency was ablated (`86.2%`). `control_error_recovery` reached **`100.0%`** on both natural and wrong-state injection (vs `0.0%` recovery for `control_natural_only`).
 
 ---
 
@@ -66,7 +75,7 @@
 
 **S1 Interpretation:**
 - **H1a (Dev Supported, Sealed Confirmation Pending):** Both `cosine_lr1e3` and `cosine_lr1e4` reached `1.000` vs `native` `0.031` (`+96.9pp`). `native_lr1e4` also reached `1.000`, confirming that *either* bounding addressing geometry (cosine) or lowering step variance (`1e-4`) fixes the categorical scaling collapse.
-- **H1b (Partial Success — 3/4 Non-Categorical Architectures Rescued):** `continuous_repaired` (`0.0% -> 96.9%`), `hybrid_repaired` (`0.0% -> 100.0%`), and `multihead_repaired` (`100.0%`) all succeeded at ~19.3M–20.0M parameters. Notably, `multihead_sham_gate` (uniform fixed head weights) matched `multihead_repaired` (`100.0%`), falsifying the hypothesis that head gating was needed. Meanwhile, `transformer_repaired` failed at `0.0%` (`107.9s/job`), showing token-level Transformer attention over raw fact streams remains unsolved here.
+- **H1b (Partial Success — two measured improvements and one missing baseline):** `continuous_repaired` (`0.0% -> 96.9%`), `hybrid_repaired` (`0.0% -> 100.0%`), and `multihead_repaired` (`100.0%`) all succeeded at ~19.3M–20.0M parameters. Notably, `multihead_sham_gate` (uniform fixed head weights) matched `multihead_repaired` (`100.0%`), falsifying the hypothesis that head gating was needed. Meanwhile, `transformer_repaired` failed at `0.0%` (`107.9s/job`), showing token-level Transformer attention over raw fact streams remains unsolved here.
 
 ---
 
@@ -82,7 +91,7 @@
 | `S2_deconfound` | `factorized_lr_scaled` (`w=3091`) | `296 / 296 / 290` | 882 | 0.383 | 384 | 384 | 113 | 1 | 0 | 0 |
 | `S2_deconfound` | `joint_lr_scaled` (`w=3091`) | `292 / 293 / 291` | 876 | 0.380 | 384 | 384 | 106 | 2 | 0 | 0 |
 
-- **H2a CONFIRMED (Dev):** With identical training example multisets, identical `factorized` routing, and identical `512` updates, **`staged_curriculum` beat `shuffled_curriculum` by `+39.8` percentage points (`2,151` vs `1,235`)**, solving `384/384` on `64x4x8` vs `1/384` for shuffled order.
+- **H2a supported on development data:** With matched difficulty-tier counts, identical `factorized` routing, and identical `512` updates, **`staged_curriculum` beat `shuffled_curriculum` by `+39.8` percentage points (`2,151` vs `1,235`)**, solving `384/384` on `64x4x8` vs `1/384` for shuffled order.
 - **Width-Scaled LR Result:** Scaling `lr = 3e-4 * sqrt(96/3091)` did **not** close the small-vs-large gap (`w=96` `47.8%` vs `w=3091` `38.3%`), confirming width inflation alone harms multi-relation typed learning.
 - **H2b (`S2_useful_capacity` — UNSOLVED):** All 5 completed `FactorizedModularCore` arms (`fmc_small` 55,705 params, `fmc_small_branch_test` 185,113 params, `fmc_large` 9,750,557 params, `fmc_large_ablated`, `fmc_large_sham_router`) scored **`0/384` (`0.0%`)** on the `64x12x5` compositional branching benchmark trained directly without curriculum (`typed_width_only_3091` failed with CUDA OOB).
 
@@ -147,13 +156,13 @@
 | `S6_reader` | `reader_unaligned` | `familiar: 1.000` (`1.0 / 1.0 / 1.0`), `unseen_reverse_prose: 0.000` (`0.0 / 0.0 / 0.0`) |
 
 - **H6 Verdict:**
-  - **Memory & Control CONFIRMED (Dev):** Adding `ABSENT = 64` + learned recency fixed both Y8B memory defects (`0% -> 97.1%` relevant deletion, `57.2% -> 98.3%` conflicting writes), and `REVISE_RESTART` + error-trajectory training lifted wrong-state recovery from `0.0%` (`71.4%` in Y8B) to **`100.0%`**.
+  - **Memory and control on development data:** Adding `ABSENT = 64` + learned recency fixed both Y8B memory defects (`0% -> 97.1%` relevant deletion, `57.2% -> 98.3%` conflicting writes), and `REVISE_RESTART` + error-trajectory training lifted restart selection on injected errors from `0.0%` (`71.4%` in Y8B) to **`100.0%`**.
   - **Acquisition & Reader UNRESOLVED:** End-to-end learned belief updating failed (`-3.4%` vs `+89.6%` with exact posterior updates), and aligning two left-to-right syntaxes (`arrow`, `bracket`) did not generalize to unseen reversed edge syntax (`reverse_prose`, `0.0%`).
 
 ---
 
 ## 4. Next Concrete Decisions
 
-1. **Unblock Sealed Confirmation (`207/207`):** Fix the two legacy-baseline bugs (`multihead_unrepaired` FP32 cast before `-1e9`, `TypedExecutor` `relations >= 16`) and resume from `AVENDI_V8_Y9_RUN_FULL.zip` so all 207 jobs complete and `ConfirmLock` unlocks sealed confirmation across all S1 arms.
-2. **Apply S2's Confirmed Staged Curriculum to `FactorizedModularCore` (S2b/S3) & `RegisterSlotExecutor` (S4):** S2 proved `+39.8pp` pure curriculum ordering gain; training `FMC` and `RegisterSlotExecutor` directly on hard `64x12x5` / `depth 4..7` without curriculum caused complete `0%` / `22%` plateaus.
+1. **Recover the nine failed jobs.** Test FP16-safe masking and sufficient relation capacity on GPU. Record the patched source identity and verify compatibility before reusing completed artifacts. Require actual sealed scores before promotion.
+2. **Test curriculum transfer.** Compare staged and shuffled versions of identical batches for the modular core and register executor. Y9 did not isolate the cause of their low scores.
 3. **Investigate 4 Remaining Bottlenecks:** (a) why seed `7` collapsed on `S5_continual`, (b) how to give `LearnedBeliefAcquisition` a recurrent/Bayesian-filter inductive bias, (c) token-level pointer/attention mechanism for `transformer_repaired` and `reverse_prose` reading, and (d) explicit step-by-step execution supervision on `S4_programs`.

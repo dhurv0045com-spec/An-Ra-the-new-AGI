@@ -582,3 +582,6 @@ Pinned notebooks/AVENDI_V8_Y9_T4X2.ipynb and archived preflight receipts under E
 Verified AVENDI_V8_Y9_RUN_FULL.zip (3.72 GB, 195 .pt checkpoints) and published Experiment Result/Avendi-V8-Y9/owner-run/{RESULTS.md,METRICS.json}; 9 legacy-baseline jobs failed (multihead_unrepaired FP16 -1e9; typed_width_only_3091 rel>=8 OOB) so ConfirmLock stayed sealed (PARTIAL).
 Dev GPU highlights: cosine rescued w=3091 (100% vs 3.1%), multihead_repaired (100%), hybrid_repaired (100%), continuous_repaired (96.9%); staged_curriculum beat exact-multiset shuffled_curriculum (93.4% vs 53.6%); memory_absent_recency hit 97.1% erase_relevant & 98.3% conflict_last_write; control_error_recovery hit 100% recovery.
 Transformer_repaired (0%), un-curriculumed FMC/S3 (0%), S4 shortcut-free programs (22.4% best), S6 unseen reverse_prose (0%), and acq_learned_belief (-3.4% gain) remain unresolved pending baseline fixes and sealed confirmation.
+
+### 2026-12-15 | Codex | Y9 owner evidence review
+Verified 1,384 archive checksums and 198 completed results. Updated handoff and clarified curriculum, growth and restart metrics. Nine failures remain and sealed confirmation is pending.
