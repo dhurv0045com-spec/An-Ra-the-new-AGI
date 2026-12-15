@@ -1,7 +1,7 @@
 """Public prediction replay and paired differences. Never pool unrelated tasks."""
 
 from collections import Counter
-from statistics import mean
+from statistics import fmean, mean
 
 from experiments.v9.evaluation import retention
 
@@ -97,7 +97,11 @@ def metrics(job, record):
         out[name] = mean(x["correct"] for x in subset)
         if out[name] != r["strata"][name]["accuracy"]:
             raise ValueError("Invalid stratum score")
-    if sum(out.values()) / 4 != r["score"]:
+    # Python 3.12 changed floating sum. Accept the two exact reductions only.
+    legacy = 0.0
+    for value in out.values():
+        legacy += value
+    if r["score"] not in (legacy / 4, fmean(out.values())):
         raise ValueError("Memory endpoint")
     out["long"] = mean(x["correct"] for x in rows if x["length"] > 9)
     return out

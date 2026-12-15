@@ -2,9 +2,9 @@
 
 Build a learner that retains skills and uses them on new problems.
 
-V9.2 is ready for owner-run hardware checks. The 102 training runs have no published results here. V9.1 remains the latest completed owner study.
+[V9.2 results](Experiment%20Result/V9.2/REPORT.md) · 102/102 fits verified. Split Value missed the decision gate. At S20, balancing answers and weighting digits raised composition accuracy from 9.90% to 21.35% under Numeric. No promotion.
 
-**Next decision** — Does learning when to buy information separately from choosing the fallback reduce regret on new stakes? Check whether composition improves too.
+**Next decision** — Can shared Value retain its decision advantage while learning composition on unfamiliar problems?
 
 [V9.2 protocol](research/v92/README.md) · [Registry](experiments/v92/plan.py) · [Kaggle notebook](notebooks/ELENDRIL_V92_KAGGLE_T4X2.ipynb) · [V9.1 results](Experiment%20Result/V9.1/REPORT.md)
 

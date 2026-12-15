@@ -43,3 +43,14 @@ Acceptance test — the old inline note should generate a warning. These three e
 ## Evidence limits
 
 53 targeted CPU tests passed. Kaggle timing, CUDA parity and uninterrupted cloud delivery remain unmeasured. Token savings are unknown. Benchmark two agents on the same frozen specification and count discovery, implementation, retries, review and handoff. Compare cost only after the same scope and evidence checks pass.
+
+## Owner run · 15 December 2026
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.2
+component: cross-runtime replay
+gap_or_bug: Python 3.11 rejected a saved memory mean one rounding step away from sequential addition. Observation costs also depend on summation order.
+local_workaround: Recompute both exact reductions for these fields. Keep all original hashes and per-case checks. The FULL archive passed replay.
+suggested_upstream_fix: Record Python version and reduction method. Use integer counts and fee units until final division. Test replay across Python versions and reject edited costs.
+
+The owner run recorded 68 successful recovery probes on two T4s. No fresh VM restore was demonstrated.

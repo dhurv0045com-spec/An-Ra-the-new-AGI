@@ -2,7 +2,7 @@
 
 Build a learner that retains skills and uses them on new problems.
 
-**Current question** — Does learning when to buy information separately from choosing the fallback reduce regret on new stakes? Check whether composition improves too.
+**Current question** — Can shared Value retain its decision advantage while learning composition on unfamiliar problems?
 
 Read `AGENTS.md` and `context.md` at the repository root. For experiments select the relevant checks in `anra_v5/planthir/EXPERIMENT_DESIGN.md`. Record meaningful changes in `progress.md`.
 

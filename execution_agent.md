@@ -1,6 +1,6 @@
 # Elendril | Execution
 
-Check all 102 job IDs against experiments/v92/plan.py. Keep the notebook pinned to 0eac8a11a159c8964a3ebf1b7bb382f3ac3a8df5. Run disabled first. For a partial result, restore the matching FULL archive. Replay both decision costs and composition tokens with experiments/v92/delivery.py.
+Replay the completed V9.2 archive with python -m tools.v92_review FULL.zip review.json. Preserve the source pin. For the next study save logits, separate calibration and test worlds and compare actual purchases with optimal purchases.
 
 Run `python -m pytest -q tests/test_v92.py tests/test_v92_decision.py tests/test_v92_memory.py tests/test_v92_history.py`.
 

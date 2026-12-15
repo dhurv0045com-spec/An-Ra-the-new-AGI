@@ -1,8 +1,8 @@
 # Elendril | Planning
 
-Does learning when to buy information separately from choosing the fallback reduce regret on new stakes? Check whether composition improves too.
+Can shared Value retain its decision advantage while learning composition on unfamiliar problems?
 
-Compare split Value against Numeric at each scale. Require at least 0.25 cents less mean regret, no seed worse, no lower mean joint accuracy and at most one fewer correct composition answer out of 64 on average. Evaluate the other tracks separately.
+Read Experiment Result/V9.2/REPORT.md. Separate threshold calibration from training effects. Test balanced answers and digit weighting with shared Value on new worlds. Match operation frequencies and report regret alongside composition.
 
 ## Six-Phase Orchestration Workflow
 

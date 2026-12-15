@@ -4,11 +4,11 @@ On five V9.1 seeds, Value improved joint accuracy by 6.80 points but increased r
 
 The frozen seed 223 models both solved 4/64 composition cases. Numeric produced ANSWER:12 on 54 and Value on 58. Only three targets were 12. V9.2 crosses answer balancing with digit weighting to investigate why. [Frozen evidence](Experiment%20Result/Gauntlet/V92_FROZEN/seed223.json)
 
-The 102 fits cover 30 operator, 15 memory, 3 observation and 54 decision models. The two T4s still need to pass recovery checks. Keep FINAL_STATUS.json and both ZIPs. A partial export is a restart point.
+[V9.2 results](Experiment%20Result/V9.2/REPORT.md) · 102 jobs, 145,920 updates and 68 recorded recovery checks. All 30 operator checkpoints reproduced final predictions. The remaining fits passed action or prediction replay. At S20, split Value bought information on 27/288 optimal purchases versus 165/288 for shared Value.
 
 ## Next check
 
-Check all 102 job IDs against experiments/v92/plan.py. Keep the notebook pinned to 0eac8a11a159c8964a3ebf1b7bb382f3ac3a8df5. Run disabled first. For a partial result, restore the matching FULL archive. Replay both decision costs and composition tokens with experiments/v92/delivery.py.
+Calibrate purchase thresholds on separate worlds before retraining. Then cross shared Value and Numeric with the combined composition intervention. Keep the original V9.2 panel for regression only.
 
 Run `python -m pytest -q tests/test_v92.py tests/test_v92_decision.py tests/test_v92_memory.py tests/test_v92_history.py`.
 

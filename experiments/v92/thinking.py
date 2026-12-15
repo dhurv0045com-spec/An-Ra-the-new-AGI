@@ -1,6 +1,7 @@
 """One paid observation, executed on a separate outcome bank after the stop decision."""
 
 import random
+from math import fsum
 
 import torch
 from torch import nn
@@ -57,7 +58,7 @@ def loss(model, arm, seed, step, batch_size):
     )
 
 
-def summarize(rows):
+def summarize(rows, reduce_cost=sum):
     n = len(rows)
     buy = [x["gain"] > 0 for x in rows]
     # Assign exactly the same number of purchases by independent allocation.
@@ -74,7 +75,7 @@ def summarize(rows):
         new = [
             r["revised" if m else "initial"] == r["truth"] for r, m in zip(rows, mask)
         ]
-        cost = sum(r["fee"] for r, m in zip(rows, mask) if m)
+        cost = reduce_cost(r["fee"] for r, m in zip(rows, mask) if m)
         results[name] = {
             "bought": sum(mask),
             "accuracy": sum(new) / n,
@@ -133,8 +134,15 @@ def replay(record):
         for r, x in zip(rows, gold, strict=True)
     ):
         raise ValueError("Measurement bank changed")
+
+    def legacy_sum(values):
+        total = 0.0
+        for value in values:
+            total += value
+        return total
+
     if (
-        summarize(rows) != record["policies"]
+        record["policies"] not in (summarize(rows, fsum), summarize(rows, legacy_sum))
         or record["score"] != record["policies"]["adaptive"]["utility"]
     ):
         raise ValueError("Policy replay mismatch")

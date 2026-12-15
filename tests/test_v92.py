@@ -121,3 +121,29 @@ def test_dispatch_all_registered(tmp_path, monkeypatch):
         )
     assert set(seen) == {j.id for j in JOBS}
     assert set(seen.values()) == {"cuda:0", "cuda:1"}
+
+
+def test_replay_cost_reductions_and_reject_edited_fee():
+    from math import fsum
+
+    from experiments.v92 import thinking
+
+    r = thinking.evaluate(thinking.build("adaptive", "sensor", 421), "adaptive", 421)
+    for reduction in (sum, fsum):
+        r["policies"] = thinking.summarize(r["episodes"], reduction)
+        r["score"] = r["policies"]["adaptive"]["utility"]
+        thinking.replay(r)
+    r["policies"]["fixed"]["cost"] += 1e-10
+    with pytest.raises(ValueError, match="Policy replay"):
+        thinking.replay(r)
+
+
+def test_replay_memory_reject_edited_endpoint():
+    from experiments.v92 import analysis, memory
+
+    j = next(j for j in JOBS if j.track == "memory")
+    r = memory.evaluate(memory.build(j.arm, j.scale, j.seed), j.arm, j.seed)
+    analysis.metrics(j, {"result": r})
+    r["score"] += 1e-10
+    with pytest.raises(ValueError, match="Memory endpoint"):
+        analysis.metrics(j, {"result": r})
