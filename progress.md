@@ -790,3 +790,8 @@ Ran all disabled cells against a fresh GitHub checkout of 2f383cf7 and verified 
 ### 2026-12-16 · Codex · V9.3 owner results
 Verified 87 receipts and 75 weight hashes. Regenerated all 33 final transfer panels on CPU.
 Published calibration, retention, order and scaling evidence. 50 V9.3 tests passed. No promotion.
+
+### 2026-12-16 | Codex | V9.4 Reconstruction
+Registered 42 frozen audits and 170 training runs across five recoverable volumes.
+Added operator interventions, S50 controls, memory, one-billion-target runs and paired replay.
+138 CPU tests passed. GPU qualification remains with the owner.

@@ -1,5 +1,7 @@
 # Elendril
 
+[V9.4 Reconstruction](research/v94/README.md) | Owner-run development study. Start with CORE and private V9.3 FULL. No GPU results yet.
+
 [V9.3 results](Experiment%20Result/V9.3/REPORT.md) | 87/87 complete. S20 solved every practiced B sequence but only 84/2,112 new combinations. Calibration reduced Split Value regret. Replicate Byte Value at S20 and S50. No promotion.
 
 Build a learner that retains skills and uses them on new problems.

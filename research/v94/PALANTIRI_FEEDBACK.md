@@ -1,0 +1,38 @@
+# PALANTIRI_GAPS_AND_OVERRIDES
+
+Kept Palantiri's notebook generator, session identity, worker scheduler, checkpoint checks and archive verification. The following behavior belongs in reusable infrastructure.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: scheduler
+gap_or_bug: Lane totals can match even if one ID is duplicated and another dropped.
+local_workaround: Compare the final worker argument multiset to the pending IDs and pin V94_VOLUME on both workers.
+suggested_upstream_fix: Verify the dispatch multiset after formatting worker commands, including a one-job resume.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: recovery
+gap_or_bug: An S50 training state with moments can exceed the 512 MiB archive member limit.
+local_workaround: Chunk state into ordered 256 MiB members and reassemble under checkpoint verification.
+suggested_upstream_fix: Support authenticated chunk manifests and test missing, reordered and truncated members without lifting the safety limit.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: analysis
+gap_or_bug: Comparing endpoints alone confounds treatment with extra updates.
+local_workaround: Join scale and geometry only at common horizons by seed. Return no mean until all three pairs exist.
+suggested_upstream_fix: Require the pairing key, measurement horizon and resource counters in comparison templates.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: interventions
+gap_or_bug: A sham pathway can accidentally preserve information if a suffix replay bypasses its reset.
+local_workaround: Exercise the same transition in replay and require self transport to reproduce the uninterrupted prediction.
+suggested_upstream_fix: Make identity, destructive control and changed-target tests reusable for state interventions.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: notebook
+gap_or_bug: Multiple volumes need isolated output roots and independent resume discovery.
+local_workaround: Use an immutable checkout under temporary storage, a distinct volume ID and strict FULL selection per volume.
+suggested_upstream_fix: Add first-class volume identifiers, explicit parent inputs, saved-output crash receipts and an owner-disabled cold-test mode.

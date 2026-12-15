@@ -1,5 +1,7 @@
 # Elendril | Handoff
 
+[V9.4 Reconstruction](research/v94/README.md) | Owner-run development study. Start with CORE and private V9.3 FULL. No GPU results yet.
+
 [V9.3 results](Experiment%20Result/V9.3/REPORT.md) | 87/87 complete. S20 solved every practiced B sequence but only 84/2,112 new combinations. Calibration reduced Split Value regret. Replicate Byte Value at S20 and S50. No promotion.
 
 On five V9.1 seeds, Value improved joint accuracy by 6.80 points but increased regret from 3.658 to 4.543 cents. Three of six gates passed. No promotion.
