@@ -1,6 +1,6 @@
 # Elendril | Handoff
 
-[V9.3 study](research/v93/README.md) | 12 frozen checks, 33 S20 transfer fits and 42 mixed-task fits across S20 and S50. Owner GPU run pending. [Palantiri feedback](research/v93/PALANTIRI_FEEDBACK.md)
+[V9.3 notebook](notebooks/ELENDRIL_V93_KAGGLE_T4X2.ipynb) | [Study](research/v93/README.md) | 12 frozen checks, 33 S20 transfer fits and 42 mixed-task fits across S20 and S50. Owner GPU run pending. [Palantiri feedback](research/v93/PALANTIRI_FEEDBACK.md)
 
 On five V9.1 seeds, Value improved joint accuracy by 6.80 points but increased regret from 3.658 to 4.543 cents. Three of six gates passed. No promotion.
 

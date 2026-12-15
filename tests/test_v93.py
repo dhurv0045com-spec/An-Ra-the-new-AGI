@@ -156,3 +156,44 @@ def test_scale_contrasts_require_all_pairs():
     assert report(rows)["contrasts"][key]["summary"]["joint"]["mean"] == 0.25
     rows.popitem()
     assert report(rows)["contrasts"][key]["summary"] == {}
+
+
+def test_published_notebook_and_final_cell(tmp_path):
+    import json
+    import runpy
+    from pathlib import Path
+
+    from anra_v5.palantiri import serialize_pinned_notebook
+
+    pin = "2f383cf719a711a720a2ac80d989fa73510070ee"
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "notebooks"
+        / "ELENDRIL_V93_KAGGLE_T4X2.ipynb"
+    )
+    assert path.read_bytes() == serialize_pinned_notebook(notebook.build(pin))
+    code = "".join(json.loads(path.read_bytes())["cells"][-1]["source"])
+    dest = tmp_path / "dest"
+    work = tmp_path / "work"
+    work.mkdir()
+    status = delivery.export(work, dest, pin)
+    assert len(status["pending"]) == 87 and status["status"] == "PARTIAL"
+    scope = {
+        "Path": Path,
+        "OWNER_AUTHORIZED": True,
+        "SOURCE_SHA": pin,
+        "OUTPUT_ROOT": str(dest),
+    }
+    cell = tmp_path / "verified_cell.py"
+    cell.write_text(code, encoding="utf8")
+    runpy.run_path(str(cell), init_globals=scope)
+    status["status"] = "COMPLETE"
+    receipt = dest / "FINAL_STATUS.json"
+    receipt.write_text(json.dumps(status))
+    with pytest.raises(RuntimeError, match="Inconsistent"):
+        runpy.run_path(str(cell), init_globals=scope)
+    status["status"] = "PARTIAL"
+    receipt.write_text(json.dumps(status))
+    (dest / delivery.FULL).write_bytes(b"truncated")
+    with pytest.raises(RuntimeError, match="failed verification"):
+        runpy.run_path(str(cell), init_globals=scope)

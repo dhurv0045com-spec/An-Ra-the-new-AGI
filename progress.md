@@ -782,3 +782,7 @@ Published paired results and diagnostic controls. Split Value failed. Added cros
 ### 2026-12-15 · Codex · V9.3 study
 Registered 87 jobs with 15 verified V9.2 parents. Added calibration, S20 operator controls and S20/S50 comparisons.
 Tested split optimizer recovery, receipt replay and dispatch. 91 targeted tests passed. Logged three Palantiri gaps.
+
+### 2026-12-15 · Codex · V9.3 notebook
+Ran all disabled cells against a fresh GitHub checkout of 2f383cf7 and verified all 15 parent hashes.
+92 targeted tests passed including final-cell rejection of false completion and a truncated archive. T4 qualification pending.
