@@ -770,3 +770,6 @@ No T4 session launched. GPU recovery and wall time remain unverified.
 
 ### 2026-12-14 · Codex · Palantiri feedback
 Corrected the inline V9.2 handoff. Verified discovery of three structured records covering dispatch, recovery and feedback indexing.
+
+### 2026-12-15 · Codex · Elendril handoff
+Updated the overview, context and role guides. Linked previous material and checked manual parity.
