@@ -1,0 +1,17 @@
+{
+  "decision-S20-numeric-421": "c7036ca967bffced04788427ca891e600f9e3ee633dd0faedb8c8d49d13c03cb",
+  "decision-S20-numeric-463": "84d4d689b2681f9861800993e74e3f592719ce7e940ae31ec8c0d684ab9a7d2d",
+  "decision-S20-numeric-509": "61e49558ffd1f30e443f47cd8fa2b2559a2e240899e691f39935a7ac1730e6d2",
+  "decision-S20-raw-421": "ca622ccb79a7c8dcd26e79657bd1609f52145b188718d5797b4627849436e92f",
+  "decision-S20-raw-463": "fabb8ac11e14c61d5ead1182f379897b895748725899f75b26a0b3e7463ccbe0",
+  "decision-S20-raw-509": "f1792f43380880ecd5a4b7ceb3ebefd17d40c6e654d0488ad5b3f7bab7fd3a01",
+  "decision-S20-split_value-421": "dee87a588f9b1d7b46e5f02334dd975b2fbed04214bd5c51d2f56a878196e541",
+  "decision-S20-split_value-463": "8de6cb537cbd4b4d759410badbf01fdaf7e1a83b990b2ae7c25f48b182a2facd",
+  "decision-S20-split_value-509": "3c6efca7523429865c2967411d5f7d1078cd4a917452c670329aa52be39d5a6e",
+  "decision-S20-value-421": "ece9554145d0fbe6ba2bbca226494a13e8fbdab2edbdb7bbbcac416e9c653800",
+  "decision-S20-value-463": "236912ec0dbd2bd41a8ca121220030f6f535e381255c469a6468bcee9603b55c",
+  "decision-S20-value-509": "5743d5f616c5186ae0dc5d886934e680cca87dbb925b643ba6a3e50f1dc3710e",
+  "operators-finite-bound_prefix-421": "911c8b537ea6b60f310656ce9b53568a800c131b3c004f9b3480e7beb1b2b7cf",
+  "operators-finite-bound_prefix-463": "e062ac211f61cb0a282e2a6ee2401250bba1e170d7594fbac7d0c2fd1fe30500",
+  "operators-finite-bound_prefix-509": "b626ca9c94057f2723fcac109117613e7538a8a11b332d053ceec57e5a842215"
+}

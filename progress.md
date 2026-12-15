@@ -778,3 +778,7 @@ Updated the overview, context and role guides. Linked previous material and chec
 Verified 102 receipts and final weight hashes. Reproduced all 30 operator endpoints from checkpoints.
 Published paired results and diagnostic controls. Split Value failed. Added cross-runtime replay checks.
 46 targeted tests passed. No promotion.
+
+### 2026-12-15 · Codex · V9.3 study
+Registered 87 jobs with 15 verified V9.2 parents. Added calibration, S20 operator controls and S20/S50 comparisons.
+Tested split optimizer recovery, receipt replay and dispatch. 91 targeted tests passed. Logged three Palantiri gaps.

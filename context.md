@@ -1,5 +1,7 @@
 # Elendril | Handoff
 
+[V9.3 study](research/v93/README.md) | 12 frozen checks, 33 S20 transfer fits and 42 mixed-task fits across S20 and S50. Owner GPU run pending. [Palantiri feedback](research/v93/PALANTIRI_FEEDBACK.md)
+
 On five V9.1 seeds, Value improved joint accuracy by 6.80 points but increased regret from 3.658 to 4.543 cents. Three of six gates passed. No promotion.
 
 The frozen seed 223 models both solved 4/64 composition cases. Numeric produced ANSWER:12 on 54 and Value on 58. Only three targets were 12. V9.2 crosses answer balancing with digit weighting to investigate why. [Frozen evidence](Experiment%20Result/Gauntlet/V92_FROZEN/seed223.json)
