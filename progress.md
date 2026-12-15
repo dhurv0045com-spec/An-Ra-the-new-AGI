@@ -591,3 +591,6 @@ Proposed a 128-fit causal state and recovery study. Y9 generator probe found 905
 
 ### 2026-12-15 | Codex + Luna | Build V8-Y10
 Implemented register and graph training, causal interventions, recovery, 128-fit ledger, and an input-free notebook builder. Early CLI canary replay matched. Final GPU execution and scientific confirmation remain pending.
+
+### 2026-12-15 | Codex | Release offline Y10 notebook
+Embedded source cee03d31358780ed82b0475c42288f7598ba0817 and copied the hash-matched notebook to Downloads. GPU execution remains with the owner.
