@@ -1,6 +1,6 @@
 # Elendril | Handoff
 
-[V9.3 notebook](notebooks/ELENDRIL_V93_KAGGLE_T4X2.ipynb) | [Study](research/v93/README.md) | 12 frozen checks, 33 S20 transfer fits and 42 mixed-task fits across S20 and S50. Owner GPU run pending. [Palantiri feedback](research/v93/PALANTIRI_FEEDBACK.md)
+[V9.3 results](Experiment%20Result/V9.3/REPORT.md) | 87/87 complete. S20 solved every practiced B sequence but only 84/2,112 new combinations. Calibration reduced Split Value regret. Replicate Byte Value at S20 and S50. No promotion.
 
 On five V9.1 seeds, Value improved joint accuracy by 6.80 points but increased regret from 3.658 to 4.543 cents. Three of six gates passed. No promotion.
 
@@ -10,9 +10,9 @@ The frozen seed 223 models both solved 4/64 composition cases. Numeric produced 
 
 ## Next check
 
-Calibrate purchase thresholds on separate worlds before retraining. Then cross shared Value and Numeric with the combined composition intervention. Keep the original V9.2 panel for regression only.
+**Next test** Compare a shared one-step state update against the terminal head on unfamiliar operation orders. Measure primitive retention during the first 192 B updates. [Study](research/v93/README.md) | [Feedback](research/v93/PALANTIRI_FEEDBACK.md)
 
-Run `python -m pytest -q tests/test_v92.py tests/test_v92_decision.py tests/test_v92_memory.py tests/test_v92_history.py`.
+Run `python -m tools.v93_review ELENDRIL_V93_FULL.zip review.json --neural` with the private archive to verify the results.
 
 [V9.2 protocol](research/v92/README.md) · [Registry](experiments/v92/plan.py) · [Kaggle notebook](notebooks/ELENDRIL_V92_KAGGLE_T4X2.ipynb) · [V9.1 results](Experiment%20Result/V9.1/REPORT.md)
 

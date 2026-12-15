@@ -786,3 +786,7 @@ Tested split optimizer recovery, receipt replay and dispatch. 91 targeted tests 
 ### 2026-12-15 · Codex · V9.3 notebook
 Ran all disabled cells against a fresh GitHub checkout of 2f383cf7 and verified all 15 parent hashes.
 92 targeted tests passed including final-cell rejection of false completion and a truncated archive. T4 qualification pending.
+
+### 2026-12-16 · Codex · V9.3 owner results
+Verified 87 receipts and 75 weight hashes. Regenerated all 33 final transfer panels on CPU.
+Published calibration, retention, order and scaling evidence. 50 V9.3 tests passed. No promotion.
