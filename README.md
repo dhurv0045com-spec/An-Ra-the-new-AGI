@@ -1,5 +1,11 @@
 # Hitchhiker | AN-RA and Avendi
 
+## V8-Y10 | Causal state and recovery
+
+[Input-free Kaggle notebook](notebooks/AVENDI_V8_Y10_T4X2.ipynb) · [Registered plan](research/avendi/AVENDI_V8_Y10_PLAN.md) · [Implementation](experiments/avendi_y10/)
+
+Select **GPU T4 ×2** and **Run All**. The notebook contains its source, generates data locally and needs no prior runs, Internet or credentials. It schedules 128 fits across eight seeds with 118,784 optimizer updates. Use FINAL_STATUS.json to check completion. Send the ANALYSIS and EVIDENCE archives for review. Keep FULL for checkpoint work or continuation. No Y10 scientific results have been reported.
+
 ## V8-Y9 owner results | 2026-12-15
 
 **198/207 jobs completed. Sealed confirmation did not run.** [Owner report](Experiment%20Result/Avendi-V8-Y9/owner-run/RESULTS.md) and [metrics](Experiment%20Result/Avendi-V8-Y9/owner-run/METRICS.json).
