@@ -577,3 +577,8 @@ Added the shared research vision, branch roles, seed 223 evidence and feedback w
 Implemented experiments/avendi_y9 (S1 scaling factorial & cross-arch repairs, S2 deconfounded curriculum & FactorizedModularCore, S3 modular growth, S4 shortcut-free programs, S5 continual/adaptive/meta-strategy, S6 cognition suite), research/avendi/AVENDI_V8_Y9_DESIGN.md, and tests/test_avendi_y9.py (207 registered jobs).
 Verified 43 passed in regression pytest (13 in test_avendi_y9.py), 12/12 FP16 u0000 smoke, Palantiri Level-8 CLI replay-bundle MATCHED (16/16), and clean git archive extraction of CODE_SHA 110e6b7ecabf5756c644b838863eb3b194ad29cf.
 Pinned notebooks/AVENDI_V8_Y9_T4X2.ipynb and archived preflight receipts under Experiment Result/Avendi-V8-Y9/; full Kaggle 2xT4 GPU training and sealed confirmation remain pending owner launch.
+
+### 2026-12-15 | Antigravity | Publish verified V8-Y9 owner dual-T4 results (198/207)
+Verified AVENDI_V8_Y9_RUN_FULL.zip (3.72 GB, 195 .pt checkpoints) and published Experiment Result/Avendi-V8-Y9/owner-run/{RESULTS.md,METRICS.json}; 9 legacy-baseline jobs failed (multihead_unrepaired FP16 -1e9; typed_width_only_3091 rel>=8 OOB) so ConfirmLock stayed sealed (PARTIAL).
+Dev GPU highlights: cosine rescued w=3091 (100% vs 3.1%), multihead_repaired (100%), hybrid_repaired (100%), continuous_repaired (96.9%); staged_curriculum beat exact-multiset shuffled_curriculum (93.4% vs 53.6%); memory_absent_recency hit 97.1% erase_relevant & 98.3% conflict_last_write; control_error_recovery hit 100% recovery.
+Transformer_repaired (0%), un-curriculumed FMC/S3 (0%), S4 shortcut-free programs (22.4% best), S6 unseen reverse_prose (0%), and acq_learned_belief (-3.4% gain) remain unresolved pending baseline fixes and sealed confirmation.
