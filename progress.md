@@ -749,3 +749,9 @@ Verified `gauntlet selfcheck` and 48/49 pytest cases pass (pre-existing `[smoke]
 ### 2026-12-16 | Antigravity | Sync Clean Progressive Agent Manuals from `palantiri` (`56b8310b`)
 - Synced rewritten `agent.md`, `orchestrator_agent.md`, and `execution_agent.md` (3-way byte-identical mirrors) with progressive reading flow (`AGENTS.md` + `brief` -> `orchestrator_agent.md` / `execution_agent.md` / `gauntlet/AGENT.md`) and Closed Feedback Loop (`PALANTIRI_FEEDBACK`, `GAUNTLET_FEEDBACK`).
 - Verified `test_planthir_two_agent_manuals.py` and `test_planthir_fp16_autocast_gate.py` (manual check) plus zero edits under `gauntlet/` on `Elendril`.
+
+### 2026-12-16 | Antigravity | GAUNTLET v4.0 live-GPU engine & 28/28 self-calibration
+Implemented gauntlet/v4 (io_contract, tasks, curated 28-tester Stage 0/1/2 registry, crash/OOM-isolated runner, GAUNTLET_GPU_SCORECARD, universal EVALUATION_HANDOFF_MANIFEST bundle, calibration) plus calibrate-v4 and eval-bundle CLI commands.
+Enforced typed IOContract (byte_lm, choice_scorer, action_policy, numeric_readout), 3-probe CUDA handshake, structured task/renderer decoupling, strict 4-state verdicts (PASS/FAIL/NOT_APPLICABLE/ADAPTER_ERROR), and Palantiri handoff spec.
+Verified python -m gauntlet calibrate-v4 passed 28/28, python -m gauntlet selfcheck passed, and pytest passed 40/40 across v4 calibration/GPU/bundle, registry/planner, review, Palantiri Level-8, and V9.1 tests (local CPU; CUDA hardware execution untested).
+Preserved full GAUNTLET v2.0.0 & Palantiri L8 compatibility; published handoff spec at gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md.
