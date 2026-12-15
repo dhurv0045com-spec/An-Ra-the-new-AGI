@@ -594,3 +594,8 @@ Implemented register and graph training, causal interventions, recovery, 128-fit
 
 ### 2026-12-15 | Codex | Release offline Y10 notebook
 Embedded source cee03d31358780ed82b0475c42288f7598ba0817 and copied the hash-matched notebook to Downloads. GPU execution remains with the owner.
+
+### 2026-12-15 | Antigravity | Fix Y10 vision and Palantiri Level-8 engineering
+Fixed Y10 architecture/science (removed dead `answer_head`, conditional active params + FP16 autocast, dual-slot `SWAP` `write_gate`, 4-layer `GRU <=5%` active parity, unbiased canonical SHA-256 `bucket(ops)`, multi-op `swaps`, genuine suffix re-execution in `recovery`, and added 24-fit Block D unfamiliar-syntax `transfer-adapt`/`scratch`/`random-core` for 152 fits / 121,856 updates).
+Integrated Palantiri Level-8 across `module.py` (real `SlotExecutor` + `SlotPolicy` plugin), `training.py` (`allow_frozen`, `write_typed_checkpoint_manifest`), `campaign.py` (`DynamicLaneScheduler` + disk check), `qualification.py` (19 groups, L7/L8 shields, Gauntlet D01/D06), and `notebook.py` (keeps shields + canary).
+Verified `54 passed` (`test_y10_*.py` + Level-7/8 + Elendril suites), 152-fit `--smoke` + rescore, fresh plugin CLI `replay-bundle` (`MATCHED`), 19-group CPU `preflight`, and pinned [AVENDI_V8_Y10_T4X2.ipynb](notebooks/AVENDI_V8_Y10_T4X2.ipynb) to `f6a09bc3` (GPU run pending).
