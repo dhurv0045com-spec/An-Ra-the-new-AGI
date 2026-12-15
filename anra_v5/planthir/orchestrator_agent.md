@@ -1,32 +1,31 @@
-# gauntlet-v3 | Orchestrator
+# Gauntlet v3 | Planning
 
-**Decision.** Can an independent reviewer tell a real capability gain from an easier panel or repeated evidence? Define the claim, experimental unit and failure examples before choosing a score.
+Does the effect survive equal weighting of distinct worlds? Publish both the original and deduplicated results.
 
-Use `Experiment Result/Gauntlet/V3_1_REPLAY/RESULTS.md` as the warning case. Value gained 17.9 points on pooled QUERY recall, lost 5 on fresh prices and tied after equal weighting of distinct fresh pairs. Each answers a different question.
-
-For the next panel, balance answer labels, match utility margins and remove repeated worlds before assigning splits. Preserve the old panel and digest. Specify what would overturn the claim, including a reversal across seeds. Keep exposed regression cases separate from private confirmation.
+Define the experimental unit and falsifier. For a new panel, balance answer labels and utility margins, remove duplicate worlds before splitting and version the digest. Reserve independent cases for confirmation.
 
 ## Six-Phase Orchestration Workflow
 
-1. Check `git branch --show-current`, the working tree, `AGENTS.md` and this branch’s `agent.md`. Read the latest relevant result.
-2. Write the decision, strongest competing explanation and result that would change your mind.
-3. For experiments, use `anra_v5/planthir/EXPERIMENT_DESIGN.md`. Register the comparison, controls, seeds, exclusions and primary endpoint.
-4. Map each claim to a saved observation and independent check. Use `ScientificObligationLedger` for obligations and `GauntletBridge` for supported evaluations.
-5. For campaigns, budget time, memory, recovery and export. Require `verify_full_mode_dispatch` against the planned IDs. Check confirmation coverage and receipts even when `pending_confirm_jobs == []`.
-6. Give the builder in `execution_agent.md` the source pin, exact scope, stop conditions and expected artifacts. Afterward record what passed, failed or remains unknown. Independent confirmation precedes promotion.
+1. Check `git branch --show-current`, `AGENTS.md` and the evidence in `context.md`.
+2. State the strongest alternative explanation and the result that would change the decision.
+3. Register controls, seeds, exclusions and endpoint using `anra_v5/planthir/EXPERIMENT_DESIGN.md`.
+4. Identify the saved observation and independent check for each claim.
+5. Budget recovery and export. Use `verify_full_mode_dispatch` or audit the actual worker list.
+6. Hand the source pin, stop conditions and expected outputs to `execution_agent.md`.
 
 ### Quality-First Override Law
 
-**HARD SCIENTIFIC LAWS** — Preserve controls, held-out data and negative results. Only the owner can authorize expensive training, sealed evaluation or promotion.
+**HARD SCIENTIFIC LAWS** — Preserve controls, seeds, failures and held-out data. Independent confirmation precedes promotion. Only the owner authorizes costly training, private evaluation or promotion.
 
-**SOFT ENGINEERING DEFAULTS** — Choose the simplest implementation that preserves the study. List necessary exceptions under `PALANTIRI_GAPS_AND_OVERRIDES`. Request `PALANTIRI_FEEDBACK` or `GAUNTLET_FEEDBACK` when a tool falls short.
+**SOFT ENGINEERING DEFAULTS** — Replace a helper if it weakens the study. Record exceptions in `PALANTIRI_GAPS_AND_OVERRIDES`. For a gap, write `PALANTIRI_FEEDBACK` alone on a line in the study feedback file. Include experiment_id, component, gap_or_bug, local_workaround and suggested_upstream_fix on separate key-value lines. Verify discovery with `index_platform_feedback`.
 
-For X1 comparisons, pin the baseline from `build_x1_spec`. Specify which observations `train_loop` should collect through `post_step_hook` and save tensors with `.detach().cpu()` to avoid retaining computation graphs.
+<details>
+<summary>Runtime checks for applicable jobs</summary>
 
-### Runtime reference for applicable jobs
+- At `PLANTHIR_LEVEL = 8`, use `shield` and `scientific-shield` for platform checks. Verify actual evidence through `ScientificObligationLedger` and `GauntletBridge` even if `pending_confirm_jobs == []`.
+- At `u0000`, test every architecture on target hardware. For `supports_fp16`, call `validate_fp16_autocast_forward_backward` through `u0000_fp16_autocast_fn`. Check for `c10::Half` overflow.
+- For X1 use `build_x1_spec`. Capture `train_loop` diagnostics in `post_step_hook` with `.detach().cpu()`. For “cannot publish faulted or repeated update”, inspect the journal before restoring.
+- Use `UTF8.decode` for valid input and `decode_generated_bytes` or `decode_lossy` for predictions. Save `CRASH_RECEIPT.json` with `dump_json_safe`.
+- Pin notebook source. Read `git archive --format=zip` with `zipfile`. Use `owner_authorized=True` only with permission. Run cold replay via the study verifier, such as `verify.py`.
 
-- Palantiri `PLANTHIR_LEVEL = 8`. Use `shield` and `scientific-shield` for infrastructure checks. They cannot establish a learned capability.
-- At `u0000`, test each architecture before a long run. For `supports_fp16`, exercise `validate_fp16_autocast_forward_backward` through `u0000_fp16_autocast_fn` on target hardware. Check `c10::Half` overflow. CPU tests cannot qualify CUDA.
-- Use `decode_generated_bytes` or `decode_lossy` for generated bytes. Reserve strict `UTF8.decode` for validated inputs. Keep failures in `CRASH_RECEIPT.json`. Serialize receipts with `dump_json_safe`.
-- For notebooks, pin source before packaging. Match `git archive --format=zip` with `zipfile`. Set `owner_authorized=True` only with explicit authorization. Include a separate `verify.py` for cold replay.
-- Update `progress.md` after meaningful work. Keep the root manual and its copies under `anra_v5/planthir/` and `research/planthir/` identical within this branch.
+</details>

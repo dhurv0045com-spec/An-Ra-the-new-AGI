@@ -1,33 +1,30 @@
-# gauntlet-v3 | Execution
+# Gauntlet v3 | Execution
 
-**Deliver a scorer that fails visibly on bad evidence.** Start with `gauntlet/v3/benchmarks.py`, `statistics.py` and `knowledge.py`. Verify `Experiment Result/Gauntlet/V3_1_REPLAY/seed223.json` against the frozen panel digest.
-
-Remove a case, duplicate a fee leg, shuffle keyed records and exchange the arms. Missing or duplicated records must block the comparison. Shuffling must preserve it. Swapping arms must reverse the signed effect. Empty input must yield no fresh findings.
-
-Show seen, fresh and distinct-pair denominators. Keep unavailable values separate from measured zero. Withhold causal attribution when muting and matched disruption produce similar damage.
+Shuffle keyed predictions and require unchanged scores. Remove a case or duplicate a fee leg and require rejection. Swap the two arms and require the signed difference to reverse. Count invalid actions as errors.
 
 Run `python -m pytest -q tests/test_gauntlet_panel_integrity.py tests/test_gauntlet_findings.py tests/test_gauntlet_v3_knowledge_extraction.py`.
 
-## Execution checks
+## Before handoff
 
-Read `AGENTS.md`, this branch’s `agent.md` and the plan from `orchestrator_agent.md`. Before an experiment, consult `anra_v5/planthir/EXPERIMENT_DESIGN.md`. Verify the source pin, input hashes and working tree.
+Read `AGENTS.md` and `context.md` at the repository root. For experiments select the relevant checks in `anra_v5/planthir/EXPERIMENT_DESIGN.md`. Record meaningful changes in `progress.md`. Check the plan in `orchestrator_agent.md`.
+
+For campaigns compare `verify_full_mode_dispatch` with the registry before `run_registered_plan`. For custom dispatch inspect each `job.worker_id` and its assigned jobs. Check `SubgoalProbeSpec` inputs for leaks with `forbidden_metadata_key`. Verify the local `v5_model.core.initialize` signature for legacy models.
+
+Verify the archive with `verify_session_archive`. Report completed, missing and failed work separately.
 
 ### Quality-First Override Law
 
-**HARD SCIENTIFIC LAWS** — Keep controls and seeds intact. Hide labels from the learner. Preserve failures. Only the owner can authorize expensive training, private evaluation or promotion.
+**HARD SCIENTIFIC LAWS** — Preserve controls, seeds, failures and held-out data. Independent confirmation precedes promotion. Only the owner authorizes costly training, private evaluation or promotion.
 
-**SOFT ENGINEERING DEFAULTS** — Use Palantiri where it fits. Custom components may replace any helper if they preserve the registered evidence. Report `PALANTIRI_FEEDBACK` or `GAUNTLET_FEEDBACK` with `gap_or_bug`, workaround and regression test.
+**SOFT ENGINEERING DEFAULTS** — Replace a helper if it weakens the study. Record exceptions in `PALANTIRI_GAPS_AND_OVERRIDES`. For a gap, write `PALANTIRI_FEEDBACK` alone on a line in the study feedback file. Include experiment_id, component, gap_or_bug, local_workaround and suggested_upstream_fix on separate key-value lines. Verify discovery with `index_platform_feedback`.
 
-For campaign work, check the following.
+<details>
+<summary>Runtime checks for applicable jobs</summary>
 
-- Compare `verify_full_mode_dispatch` with the registry before `run_registered_plan`. Use `job.worker_id` for worker identity. Check `SubgoalProbeSpec` inputs for leaks flagged by `forbidden_metadata_key`.
-- For legacy baselines, check the local signatures of `v5_model.core.initialize` and `build_x1_spec`. During `train_loop`, collect diagnostics in `post_step_hook`. Move recorded tensors with `.detach().cpu()`. If you see “cannot publish faulted or repeated update”, inspect the journal and restore the last valid state.
-- Reconcile `ScientificObligationLedger` with actual receipts. Check `pending_confirm_jobs == []` and independently verify the expected confirmations. Use `GauntletBridge` for supported evaluations and `verify_session_archive` for export. Report missing evidence explicitly. Independent confirmation precedes promotion.
+- At `PLANTHIR_LEVEL = 8`, use `shield` and `scientific-shield` for platform checks. Verify actual evidence through `ScientificObligationLedger` and `GauntletBridge` even if `pending_confirm_jobs == []`.
+- At `u0000`, test every architecture on target hardware. For `supports_fp16`, call `validate_fp16_autocast_forward_backward` through `u0000_fp16_autocast_fn`. Check for `c10::Half` overflow.
+- For X1 use `build_x1_spec`. Capture `train_loop` diagnostics in `post_step_hook` with `.detach().cpu()`. For “cannot publish faulted or repeated update”, inspect the journal before restoring.
+- Use `UTF8.decode` for valid input and `decode_generated_bytes` or `decode_lossy` for predictions. Save `CRASH_RECEIPT.json` with `dump_json_safe`.
+- Pin notebook source. Read `git archive --format=zip` with `zipfile`. Use `owner_authorized=True` only with permission. Run cold replay via the study verifier, such as `verify.py`.
 
-### Runtime reference for applicable jobs
-
-- Palantiri `PLANTHIR_LEVEL = 8`. Use `shield` and `scientific-shield` for infrastructure checks. They cannot establish a learned capability.
-- At `u0000`, test each architecture before a long run. For `supports_fp16`, exercise `validate_fp16_autocast_forward_backward` through `u0000_fp16_autocast_fn` on target hardware. Check `c10::Half` overflow. CPU tests cannot qualify CUDA.
-- Use `decode_generated_bytes` or `decode_lossy` for generated bytes. Reserve strict `UTF8.decode` for validated inputs. Keep failures in `CRASH_RECEIPT.json`. Serialize receipts with `dump_json_safe`.
-- For notebooks, pin source before packaging. Match `git archive --format=zip` with `zipfile`. Set `owner_authorized=True` only with explicit authorization. Include a separate `verify.py` for cold replay.
-- Update `progress.md` after meaningful work. Keep the root manual and its copies under `anra_v5/planthir/` and `research/planthir/` identical within this branch.
+</details>

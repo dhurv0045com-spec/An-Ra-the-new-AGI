@@ -757,3 +757,6 @@ Replaced the shared branch overview with local evidence, next decisions and focu
 
 ### 2026-12-14 · Codex · gauntlet-v3 role manuals
 Separated the branch's planning decisions from builder checks and synchronized both manuals.
+
+### 2026-12-15 · Codex · Gauntlet v3 handoff
+Updated the overview, context and role guides. Linked previous material and checked manual parity.
