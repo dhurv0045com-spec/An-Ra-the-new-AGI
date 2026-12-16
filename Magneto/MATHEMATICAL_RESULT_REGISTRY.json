@@ -1,0 +1,208 @@
+{
+  "schema_version": "magneto-result-registry-v2.0",
+  "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
+  "generated_date": "2026-12-15",
+  "certificate_runner": "Magneto/certificates/run_all_magneto_certificates.py",
+  "certificate_results_file": "Magneto/certificates/magneto_certificate_results.json",
+  "certificate_sha256_receipt": "d001e281844560a3627b640e824a10c2caba096c3f7cb2e8162c5cf56c06abd3",
+  "mck4_closed_loop_engine": "Magneto/reference_kernel/mck4_reference_engine.py",
+  "mck4_closed_loop_sha256_receipt": "4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429",
+  "summary": {
+    "theorems_count": 19,
+    "impossibility_boundaries_count": 6,
+    "self_challenges_count": 20,
+    "constructive_bridges_count": 3,
+    "integrated_reference_engines_count": 1,
+    "open_conjectures_count": 4,
+    "alternative_solutions_count": 8
+  },
+  "theorems": [
+    {
+      "id": "M-THM-01",
+      "title": "Five-Level Hierarchy of Computational Knowledge & Forward Sample-Compression Gain",
+      "classification": "Proven",
+      "certificate_suite": "cert_01_computational_knowledge_and_learnability",
+      "bottlenecks": ["B1", "B4"],
+      "key_metrics": {"s4_closure_from_2_generators": 24, "bank_vs_lut_ratio": "1024", "gen_vs_lut_ratio": "2048", "zero_shot_unseen_compositions": 4092}
+    },
+    {
+      "id": "M-THM-02",
+      "title": "Identifiability-to-Learnability Bridge: Coprime Saddles, SO(d) Homotopy Floor & Convex Lifted Quotient Recovery",
+      "classification": "Proven",
+      "supporting_classification": "Constructively demonstrated",
+      "certificate_suite": "cert_01_computational_knowledge_and_learnability",
+      "bridge_id": "SC-BRIDGE-01",
+      "bottlenecks": ["B1", "B2"],
+      "key_metrics": {"origin_saddle_loss": "4", "nonzero_rank1_saddle_loss": "1", "so4_homotopy_floor_sq": "4", "s4_lifted_recovery": "24/24", "bridge_bound_so4_err": 10.774852, "bridge_small_init_gd_err": 5.096539, "bridge_lifted_err": 0.0}
+    },
+    {
+      "id": "M-THM-03",
+      "title": "Four-Regime Compositional Error Propagation & Discrete-Attractor Error Correction",
+      "classification": "Proven",
+      "certificate_suite": "cert_01_computational_knowledge_and_learnability",
+      "bottlenecks": ["B1", "B3"],
+      "key_metrics": {"jordan_L20_frob_sq": "402", "strict_contractive_uniform_bound": "1/4", "attractor_corrected_L200_exact": true, "unsnapped_soft_margin_L60": "1.867e-04"}
+    },
+    {
+      "id": "M-THM-04",
+      "title": "Isometric Bijective Prefix-Regularization Equivalence & Three Elendril V9.2 Falsifiers",
+      "classification": "Proven",
+      "supporting_classification": "Constructively demonstrated",
+      "certificate_suite": "cert_01_computational_knowledge_and_learnability",
+      "bridge_id": "SC-BRIDGE-02",
+      "bottlenecks": ["B2", "B5"],
+      "key_metrics": {"derangement_raw_match": "0/4", "bijective_mispaired_iid_error": "0", "F1_colliding_max_acc": "1/2", "F2_weight_tied_step2_exact_acc": "0", "F3_cross_operator_gauge_acc": "0", "bridge_mispaired_iid_acc": 1.0, "bridge_mispaired_weight_tied_L2_acc": 0.25}
+    },
+    {
+      "id": "M-THM-05",
+      "title": "Minimal Learnable Cognitive Kernel (MCK-4) Unifying 10 Cognitive Functions in 4 Primitives",
+      "classification": "Proven",
+      "certificate_suite": "cert_02_unified_kernel_and_compatibility",
+      "bottlenecks": ["B3"],
+      "key_metrics": {"primitives": 4, "cognitive_functions_unified": 10, "overwrite_ghost_norm_sq": "0", "erasure_residual_norm_sq": "0", "n16_lut_vs_mck4_param_ratio": 256}
+    },
+    {
+      "id": "M-THM-06",
+      "title": "Five-Axis Capability Compatibility, Value-Supervision Conflict & Post-Preconditioning Conservation",
+      "classification": "Proven",
+      "certificate_suite": "cert_02_unified_kernel_and_compatibility",
+      "bottlenecks": ["B2", "B3", "B4"],
+      "key_metrics": {"unprojected_overlap_drift_sq": "36/25", "projected_drift_sq": "0", "value_conflict_cosine": "-3/5", "unfactored_taskA_alignment": "-1/5", "factored_taskA_alignment": "1", "factored_taskV_alignment": "17/25"}
+    },
+    {
+      "id": "M-THM-07",
+      "title": "Unified Preservation + Subsequent Learnability Theorem for Asymmetric SFPE Growth",
+      "classification": "Proven",
+      "certificate_suite": "cert_02_unified_kernel_and_compatibility",
+      "bottlenecks": ["B3", "B4"],
+      "key_metrics": {"zero_zero_saddle_grad": "0", "asymmetric_t0_drift": "0", "asymmetric_step1_grad": "-3", "full_width_proj_task0_drift": "0"}
+    },
+    {
+      "id": "M-THM-08",
+      "title": "Cumulative Intelligence, Positive Forward Transfer, Negative Transfer & Basis-First Curriculum Ordering",
+      "classification": "Proven",
+      "supporting_classification": "Constructively demonstrated",
+      "certificate_suite": "cert_03_cumulative_learning_and_generalization",
+      "bridge_id": "SC-BRIDGE-03",
+      "bottlenecks": ["B4", "B6"],
+      "key_metrics": {"shared_span_sample_reduction": "8", "negative_transfer_mse_floor": "1/4", "curriculum_speedup_ratio": "2", "bridge_transfer_speedup": 2.27, "bridge_negative_transfer_mse": 0.125}
+    },
+    {
+      "id": "M-THM-09",
+      "title": "Acquisition-Retention Rank Conservation Law & Honest Total-Resource CKB Accounting",
+      "classification": "Proven",
+      "certificate_suite": "cert_03_cumulative_learning_and_generalization",
+      "bottlenecks": ["B4"],
+      "key_metrics": {"naive_rank_sum_T6": 12, "consolidated_intrinsic_rank": 3, "ckb_T20_true_compression_ratio": 4.6246}
+    },
+    {
+      "id": "M-THM-10",
+      "title": "Representation-Structure Conjugacy Transfer & Active Splitting Efficiency",
+      "classification": "Proven",
+      "certificate_suite": "cert_03_cumulative_learning_and_generalization",
+      "bottlenecks": ["B6"],
+      "key_metrics": {"conjugacy_class_shrinkage": "256 -> 6", "unique_pinning_2_transitions": "6/6", "active_vs_passive_N255_speedup": "255/8"}
+    },
+    {
+      "id": "M-THM-11",
+      "title": "Bounded Offline-Gated Learning-to-Learn Monotonic Promotion Guarantee",
+      "classification": "Proven",
+      "certificate_suite": "cert_03_cumulative_learning_and_generalization",
+      "bottlenecks": ["B4"],
+      "key_metrics": {"hoeffding_margin_M1_N500": 0.14558, "hoeffding_margin_M1000_N500": 0.22096, "naive_M2_false_promote_prob": "3/4", "gated_false_promote_prob": "0"}
+    },
+    {
+      "id": "M-THM-12",
+      "title": "Mathematics of Useful Thinking, Finite Optimal Stopping Depth & Factored Regret Advantage",
+      "classification": "Proven",
+      "certificate_suite": "cert_04_thinking_memory_efficiency_and_gauntlet",
+      "bottlenecks": ["PartIX", "B2"],
+      "key_metrics": {"optimal_stopping_depth_t_star": 3, "analytic_upper_bound_t_star": 3, "overthinking_regret_t6_vs_tstar": "6879/62500", "unconstrained_vs_factored_sample_ratio": "128"}
+    },
+    {
+      "id": "M-THM-13",
+      "title": "Memory as Computational Structure: Projective Safe Invalidation & Exact Value-Leak Cancellation",
+      "classification": "Proven",
+      "certificate_suite": "cert_04_thinking_memory_efficiency_and_gauntlet",
+      "bottlenecks": ["B3", "PartIX"],
+      "key_metrics": {"nonortho_invalid_residual_sq": "0", "nonortho_v2_leak_into_valid_k1": "0", "nonortho_valid_err_sq_exact_eps4": "81/625"}
+    },
+    {
+      "id": "M-THM-14",
+      "title": "Intelligence per Parameter with Honest Total-Resource Accounting",
+      "classification": "Proven",
+      "certificate_suite": "cert_04_thinking_memory_efficiency_and_gauntlet",
+      "bottlenecks": ["PartIX"],
+      "key_metrics": {"total_bit_compression_ratio": 910.22, "experience_compression_ratio": "1024", "inference_steps_tradeoff": [1, 6]}
+    },
+    {
+      "id": "M-THM-15",
+      "title": "Mathematical Foundation of GAUNTLET: 6-Tuple Capability Vector, Cluster Certification & Adaptive Probes",
+      "classification": "Proven",
+      "certificate_suite": "cert_04_thinking_memory_efficiency_and_gauntlet",
+      "bottlenecks": ["B5"],
+      "key_metrics": {"hoeffding_n_eff_eps005_delta005": 738, "pseudoreplication_rho1_neff": "10", "adaptive_vs_naive_probes_H16": [4, 15]}
+    },
+    {
+      "id": "M-THM-16",
+      "title": "Gauge-Covariant Overparameterized Latent Quotient Lifting (GL(d) Inverse & D>>d Orthonormal Subspace Pseudoinverse)",
+      "classification": "Proven",
+      "certificate_suite": "cert_06_latent_lifting_pomdp_conjugacy_and_allocation",
+      "bottlenecks": ["B1", "B2"],
+      "key_metrics": {"sheared_GL4_unseen_HT4_err_sq": "0", "SC17_sheared_transpose_err_sq": "29", "overparam_D8_d4_unseen_HT4_err_sq": "0"},
+      "advances_conjecture": "M-CONJ-01"
+    },
+    {
+      "id": "M-THM-17",
+      "title": "Asymmetric Generate-Verify Stopping Beats Destructive Self-Revision & 2-Step Bridge Myopic Regret",
+      "classification": "Proven",
+      "certificate_suite": "cert_06_latent_lifting_pomdp_conjugacy_and_allocation",
+      "bottlenecks": ["PartIX", "B2"],
+      "key_metrics": {"p_accepted_posterior": "81/82", "p_gv2_accuracy": "243/250", "gv2_net_gain": "121/1250", "SC18_myopic_bridge_regret": "4/5"},
+      "advances_conjecture": "M-CONJ-04"
+    },
+    {
+      "id": "M-THM-18",
+      "title": "Zero-Anchor Spectral Trace-Fingerprint Conjugacy & Perturbation-Stable Procrustes Bound",
+      "classification": "Proven",
+      "certificate_suite": "cert_06_latent_lifting_pomdp_conjugacy_and_allocation",
+      "bottlenecks": ["B6"],
+      "key_metrics": {"s4_classes_separated": "5/5", "procrustes_err_sq": "1032/4225", "procrustes_2eta_bound_sq": "32/65", "SC19_centralizer_ambiguity": 4, "SC19_post_1anchor": 1},
+      "advances_conjecture": "M-CONJ-03"
+    },
+    {
+      "id": "M-THM-19",
+      "title": "Optimal Water-Filling Capacity Allocation (Compositional Operators vs Zipfian Facts) & Sub-Linear Heaps Rank Law",
+      "classification": "Proven",
+      "certificate_suite": "cert_06_latent_lifting_pomdp_conjugacy_and_allocation",
+      "bottlenecks": ["B4", "PartIX"],
+      "key_metrics": {"comp_vs_top_fact_utility_ratio": "128", "zipf_alpha2_E_keff_T10000": 136.492, "empirical_exponent": 0.5097, "SC20_constant_novelty_T1000": "500"},
+      "advances_conjecture": "M-CONJ-02"
+    }
+  ],
+  "impossibilities": [
+    {"id": "M-IMP-01", "classification": "Proven", "summary": "Architectural expansion cannot reduce Bayes risk inside the observational equivalence kernel (floor = 1)."},
+    {"id": "M-IMP-02", "classification": "Proven", "summary": "Unlimited zero-forgetting retention in fixed width d is impossible once consolidated intrinsic rank > d (Eckart-Young floor = 1)."},
+    {"id": "M-IMP-03", "classification": "Proven", "summary": "Without an explicit structural invariant, average OOD accuracy over consistent completions is exactly 1/2."},
+    {"id": "M-IMP-04", "classification": "Proven", "summary": "When initial accuracy p_0 > stationary accuracy p_inf, every extra blind self-revision step lowers accuracy (-1/25) and utility (-13/100)."},
+    {"id": "M-IMP-05", "classification": "Proven", "summary": "Total bit budget B < N (including all external memory/index) can represent at most 2^{-(N-B)} of unstructured functions (1/1024 at N=20, B=10)."},
+    {"id": "M-IMP-06", "classification": "Proven", "summary": "Memorizing LUT and genuine operator can be 100% behaviorally identical on IID benchmarks (TV=0), requiring >=1 causal intervention (TV=1)."}
+  ],
+  "disproved_naive_claims": [
+    {"id": "SC-12", "classification": "Disproved", "summary": "Ill-conditioned catalysts amplify error by kappa(G)^k (64x at kappa=4, k=3); requires orthogonal catalyst kappa=1."},
+    {"id": "SC-13", "classification": "Disproved", "summary": "Non-isometric bijective prefix mispairing inflates L2 penalty 50.5x; exact invariance requires isometric/permutation bijection."},
+    {"id": "SC-14", "classification": "Disproved", "summary": "Layer-2-only nullspace projection fails (+2 drift) if Layer-1 weights move unprotected."},
+    {"id": "SC-15", "classification": "Disproved", "summary": "Shared operator banks have zero parameter advantage at L=1 (98 > 96 bits due to program index)."},
+    {"id": "SC-16", "classification": "Disproved", "summary": "Discrete Voronoi snapping harms stochastic epistemic beliefs (exact Bayes regret 1/10); restrict to deterministic state registers."},
+    {"id": "SC-17", "classification": "Disproved", "summary": "Naive Bezout-Transpose Q3 Q2^T fails under sheared non-orthogonal latent encoder E (err^2 = 29); requires E^T E = I_d or exact inverse Q3 Q2^{-1}."},
+    {"id": "SC-18", "classification": "Disproved", "summary": "Myopic 1-step stopping is NOT optimal on multi-hop bridge problems (incurs exact 4/5 regret vs 2-step Bellman lookahead)."},
+    {"id": "SC-19", "classification": "Disproved", "summary": "Spectral trace fingerprints alone cannot pin exact alignment Q when centralizer |C(T_1)| > 1 (requires >=1 symmetry-breaking anchor)."},
+    {"id": "SC-20", "classification": "Disproved", "summary": "Sub-linear continual rank growth fails under constant non-decaying novelty q>0 (forces linear Omega(T) growth)."}
+  ],
+  "open_conjectures": [
+    {"id": "M-CONJ-01", "classification": "Conditionally proven", "summary": "Algebraically solved for arbitrary GL(d) and overparameterized D>>d orthonormal residual streams (M-THM-16); live GPU validation inside raw-BPE S20/S50 Transformers remains pending (E-DEC-02)."},
+    {"id": "M-CONJ-02", "classification": "Conditionally proven", "summary": "Proven sub-linear O(T^{1/alpha}) under Zipf(alpha>1) or finite-algebra task streams (M-THM-19); measuring empirical alpha on real multi-domain LLM streams remains open."},
+    {"id": "M-CONJ-03", "classification": "Unresolved", "summary": "Exact orthogonal/noisy conjugacy solved via trace fingerprints + Procrustes (M-THM-18); unsupervised non-isometric homomorphism discovery in raw natural-language paraphrases remains open."},
+    {"id": "M-CONJ-04", "classification": "Conditionally proven", "summary": "Asymmetric generate-verify & monotone supermartingale stopping proven (M-THM-17); tight online regret bounds for learned non-stationary deep Transformer value estimators remain open."}
+  ]
+}

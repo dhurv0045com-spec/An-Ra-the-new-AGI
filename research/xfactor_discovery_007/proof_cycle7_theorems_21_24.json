@@ -1,0 +1,89 @@
+{
+  "cycle": 7,
+  "exact_arithmetic": "fractions.Fraction (Q)",
+  "theorem_21_and_ce21": {
+    "theorem_21_quotient_recovery": {
+      "right_quotient_frob_sq_error": "0",
+      "left_quotient_frob_sq_error": "0",
+      "recovers_rank_deficient_merge_exact": true,
+      "verified_exact_Q": true
+    },
+    "ce21_unanchored_l2_gauge_ambiguity": {
+      "l2_composite_frob_sq_diff": "0",
+      "l3_composite_frob_sq_diff": "4",
+      "twin_strictly_in_Delta_plus": true,
+      "conclusion": "Pure L=2 pairs without L=1 anchor or L=3 cross-chain witness admit exact Delta_+ permutation twins (M_b Q^{-1}, Q M_a) with zero L=2 error and nonzero L=3 failure."
+    }
+  },
+  "theorem_22_and_ce22": {
+    "theorem_22_mobius_projective_koopman": {
+      "z0": "3/7",
+      "depth_L": 6,
+      "nonlinear_rollout_exact": "32343/60389",
+      "lifted_matrix_rollout_exact": "32343/60389",
+      "exact_difference": "0",
+      "verified_exact_Q": true
+    },
+    "ce22_monomial_blowup_and_lyapunov_ceiling": {
+      "z_squared_monomial_degrees": {
+        "L=1": 2,
+        "L=2": 4,
+        "L=3": 8,
+        "L=4": 16,
+        "L=6": 64,
+        "L=10": 1024
+      },
+      "tent_conjugate_eps0": "1/1024",
+      "tent_perturbation_growth": {
+        "L=1": "1/512",
+        "L=2": "1/256",
+        "L=3": "1/128",
+        "L=4": "1/64",
+        "L=5": "1/32",
+        "L=6": "1/16",
+        "L=7": "1/8",
+        "L=8": "1/4",
+        "L=9": "1/2",
+        "L=10": "3/5"
+      },
+      "conclusion": "Monomial Koopman closure fails at 2^L > D (degree 1024 at L=10); chaotic maps with Lyapunov exponent ln(2) amplify initial uncertainty by 2^L regardless of architecture."
+    }
+  },
+  "theorem_23_and_ce23": {
+    "theorem_23_orthogonal_arct": {
+      "d_model": 4,
+      "r_state": 2,
+      "qt_p_perp_frob_sq": "0",
+      "state_readout_matches_h_core_exact": true,
+      "lm_readout_matches_c_lm_exact": true,
+      "shortcut_bypass_leakage": "0",
+      "lm_highway_distortion": "0",
+      "verified_exact_Q": true
+    },
+    "ce23_unsplit_replacement_lm_erasure": {
+      "ce23_lm_readout": [
+        "0",
+        "0"
+      ],
+      "ce23_erased_lm_energy": "541/36",
+      "conclusion": "Replacing the residual stream without P_perp erases 100% of orthogonal LM features; Theorem 23's orthogonal split eliminates shortcut starvation while preserving LM features identically."
+    }
+  },
+  "theorem_24_and_ce24": {
+    "theorem_24_continuous_srba_uniqueness": {
+      "dim": 3,
+      "trace_A0": "17/10",
+      "trace_A1": "102/65",
+      "trace_A0A1": "587/650",
+      "intertwining_nullspace_dim": 1,
+      "recovers_R3_up_to_scalar_exact": true,
+      "verified_exact_Q": true
+    },
+    "ce24_abelian_so2_continuous_gauge_orbit": {
+      "dim": 2,
+      "intertwining_nullspace_dim": 2,
+      "conclusion": "Abelian SO(2) generators have a 2D intertwining commutant (full S^1 rotation ambiguity), requiring 1 continuous anchor vector to lock the cross-modal frame."
+    }
+  },
+  "all_verified": true
+}

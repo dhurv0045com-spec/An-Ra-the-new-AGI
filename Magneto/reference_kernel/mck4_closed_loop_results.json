@@ -1,0 +1,22 @@
+{
+  "engine": "MCK4_CLOSED_LOOP_REFERENCE_ENGINE",
+  "schema_version": "mck4-ref-v1.0",
+  "gauntlet_6_vector": {
+    "I_stored_overwrite_err": 0.0,
+    "M_mem_counterfactual_erasure_err": 0.0,
+    "C_comp_unseen_L64_acc": 1.0,
+    "G_gen_zero_anchor_conjugacy_detected": "G",
+    "F_fwd_continual_3task_max_t0_drift": 2e-15,
+    "F_fwd_sfpe_final_hidden_dim": 6,
+    "F_fwd_all3_tasks_mse_max": 0.0,
+    "E_res_total_active_bits_incl_L64_program": 1664
+  },
+  "p3_voc_checks": {
+    "cheap_cost_action": "QUERY",
+    "expensive_cost_action": "ACT",
+    "p0_090_thinking_choice": "GENERATE_VERIFY",
+    "p0_090_thinking_ev": 0.8968
+  },
+  "all_6_gauntlet_components_passed": true,
+  "sha256_receipt": "4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429"
+}
