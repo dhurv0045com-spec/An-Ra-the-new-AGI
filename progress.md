@@ -594,3 +594,6 @@ Implemented register and graph training, causal interventions, recovery, 128-fit
 
 ### 2026-12-15 | Codex | Release offline Y10 notebook
 Embedded source cee03d31358780ed82b0475c42288f7598ba0817 and copied the hash-matched notebook to Downloads. GPU execution remains with the owner.
+
+### 2026-12-17 | Codex | Publish Avendi Y10 owner results
+Verified 1,385 archive checksums, 152 checkpoint digests and 456 prediction files covering 2,684,928 cases. Added the owner report and metrics with version and ledger caveats. No retraining or promotion.

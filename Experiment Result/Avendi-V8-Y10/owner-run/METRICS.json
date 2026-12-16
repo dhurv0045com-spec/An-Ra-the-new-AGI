@@ -1,0 +1,7081 @@
+{
+  "by_arm_seed_depth": {
+    "graph-dense": {
+      "7": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 249.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 254.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 227.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 222.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 253.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 253.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 216.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 229.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 252.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 249.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 217.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 216.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 252.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 250.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 221.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 216.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 253.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 252.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 220.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 220.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 249.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 249.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 219.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 222.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 253.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 254.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 222.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 217.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 248.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 252.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 217.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 128.0,
+            "both_originals_correct_count": 256.0,
+            "changed_accuracy": 1.0,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 1.0,
+            "preserved_count": 128.0,
+            "same_value_count": 210.0,
+            "same_value_swap_damage": 0.0,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0,
+            "unused_count": 128.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      }
+    },
+    "graph-dense-shuffled": {
+      "7": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      }
+    },
+    "graph-endpoint": {
+      "7": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 1064,
+          "families": 84,
+          "trace": 0.0185546875
+        },
+        "16": {
+          "cases": 425,
+          "families": 28,
+          "trace": 0.0016276041666666667
+        },
+        "24": {
+          "cases": 191,
+          "families": 1,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 87,
+          "families": 1,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1036,
+          "families": 87,
+          "trace": 0.023763020833333332
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6930338541666666
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6764322916666666
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6692708333333334
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6666666666666666
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6243489583333334
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 1246,
+          "families": 141,
+          "trace": 0.010091145833333334
+        },
+        "16": {
+          "cases": 428,
+          "families": 38,
+          "trace": 0.005208333333333333
+        },
+        "24": {
+          "cases": 204,
+          "families": 4,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 112,
+          "families": 2,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1114,
+          "families": 123,
+          "trace": 0.010416666666666666
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6959635416666666
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6614583333333334
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.669921875
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6588541666666666
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6184895833333334
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6907552083333334
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6640625
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6822916666666666
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6712239583333334
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6145833333333334
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6907552083333334
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6640625
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6953125
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6907552083333334
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.6341145833333334
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 1162,
+          "families": 113,
+          "trace": 0.013671875
+        },
+        "16": {
+          "cases": 472,
+          "families": 41,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 170,
+          "families": 2,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 81,
+          "families": 3,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 981,
+          "families": 87,
+          "trace": 0.005859375
+        }
+      }
+    },
+    "graph-final-vector": {
+      "7": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      }
+    },
+    "graph-final-vector-shuffled": {
+      "7": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "16": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "24": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "32": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 1.0
+        }
+      }
+    },
+    "graph-sham": {
+      "7": {
+        "12": {
+          "cases": 3054,
+          "families": 506,
+          "trace": 0.4091796875
+        },
+        "16": {
+          "cases": 3013,
+          "families": 486,
+          "trace": 0.3873697916666667
+        },
+        "24": {
+          "cases": 2885,
+          "families": 422,
+          "trace": 0.4244791666666667
+        },
+        "32": {
+          "cases": 2764,
+          "families": 380,
+          "trace": 0.4694010416666667
+        },
+        "8": {
+          "cases": 3070,
+          "families": 511,
+          "trace": 0.314453125
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 3069,
+          "families": 510,
+          "trace": 0.4016927083333333
+        },
+        "16": {
+          "cases": 3063,
+          "families": 508,
+          "trace": 0.3033854166666667
+        },
+        "24": {
+          "cases": 2981,
+          "families": 464,
+          "trace": 0.3557942708333333
+        },
+        "32": {
+          "cases": 2845,
+          "families": 415,
+          "trace": 0.3118489583333333
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.2841796875
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 3064,
+          "families": 506,
+          "trace": 0.41015625
+        },
+        "16": {
+          "cases": 3046,
+          "families": 500,
+          "trace": 0.3391927083333333
+        },
+        "24": {
+          "cases": 2948,
+          "families": 450,
+          "trace": 0.3212890625
+        },
+        "32": {
+          "cases": 2821,
+          "families": 393,
+          "trace": 0.30859375
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.263671875
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 3053,
+          "families": 504,
+          "trace": 0.40234375
+        },
+        "16": {
+          "cases": 3022,
+          "families": 485,
+          "trace": 0.3030598958333333
+        },
+        "24": {
+          "cases": 2910,
+          "families": 446,
+          "trace": 0.3844401041666667
+        },
+        "32": {
+          "cases": 2804,
+          "families": 392,
+          "trace": 0.3294270833333333
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.2679036458333333
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 3066,
+          "families": 510,
+          "trace": 0.392578125
+        },
+        "16": {
+          "cases": 3042,
+          "families": 500,
+          "trace": 0.330078125
+        },
+        "24": {
+          "cases": 2895,
+          "families": 436,
+          "trace": 0.3128255208333333
+        },
+        "32": {
+          "cases": 2729,
+          "families": 357,
+          "trace": 0.3160807291666667
+        },
+        "8": {
+          "cases": 3071,
+          "families": 511,
+          "trace": 0.259765625
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 3045,
+          "families": 502,
+          "trace": 0.3743489583333333
+        },
+        "16": {
+          "cases": 3026,
+          "families": 493,
+          "trace": 0.3248697916666667
+        },
+        "24": {
+          "cases": 2924,
+          "families": 442,
+          "trace": 0.3619791666666667
+        },
+        "32": {
+          "cases": 2777,
+          "families": 378,
+          "trace": 0.3147786458333333
+        },
+        "8": {
+          "cases": 3071,
+          "families": 511,
+          "trace": 0.24186197916666666
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 3057,
+          "families": 506,
+          "trace": 0.4329427083333333
+        },
+        "16": {
+          "cases": 3030,
+          "families": 494,
+          "trace": 0.3307291666666667
+        },
+        "24": {
+          "cases": 2918,
+          "families": 443,
+          "trace": 0.3678385416666667
+        },
+        "32": {
+          "cases": 2723,
+          "families": 364,
+          "trace": 0.3382161458333333
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.3723958333333333
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 3067,
+          "families": 508,
+          "trace": 0.4065755208333333
+        },
+        "16": {
+          "cases": 3041,
+          "families": 499,
+          "trace": 0.2972005208333333
+        },
+        "24": {
+          "cases": 2927,
+          "families": 436,
+          "trace": 0.3167317708333333
+        },
+        "32": {
+          "cases": 2812,
+          "families": 395,
+          "trace": 0.3079427083333333
+        },
+        "8": {
+          "cases": 3072,
+          "families": 512,
+          "trace": 0.26171875
+        }
+      }
+    },
+    "register-bypass": {
+      "7": {
+        "12": {
+          "cases": 2128,
+          "families": 187,
+          "trace": 0.0013020833333333333
+        },
+        "16": {
+          "cases": 1962,
+          "families": 131,
+          "trace": 0.0029296875
+        },
+        "24": {
+          "cases": 1721,
+          "families": 52,
+          "trace": 0.0016276041666666667
+        },
+        "32": {
+          "cases": 1603,
+          "families": 23,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2419,
+          "families": 225,
+          "trace": 0.006184895833333333
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2015,
+          "families": 136,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1824,
+          "families": 87,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1587,
+          "families": 37,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1555,
+          "families": 14,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2320,
+          "families": 207,
+          "trace": 0.0006510416666666666
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2006,
+          "families": 147,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1873,
+          "families": 114,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1737,
+          "families": 71,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1619,
+          "families": 47,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2376,
+          "families": 217,
+          "trace": 0.0006510416666666666
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2054,
+          "families": 150,
+          "trace": 0.0013020833333333333
+        },
+        "16": {
+          "cases": 1870,
+          "families": 110,
+          "trace": 0.0006510416666666666
+        },
+        "24": {
+          "cases": 1582,
+          "families": 55,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1592,
+          "families": 36,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2319,
+          "families": 197,
+          "trace": 0.0029296875
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2045,
+          "families": 148,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1912,
+          "families": 130,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1690,
+          "families": 73,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1639,
+          "families": 47,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2285,
+          "families": 186,
+          "trace": 0.0013020833333333333
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2050,
+          "families": 145,
+          "trace": 0.0013020833333333333
+        },
+        "16": {
+          "cases": 1977,
+          "families": 123,
+          "trace": 0.0032552083333333335
+        },
+        "24": {
+          "cases": 1651,
+          "families": 73,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1610,
+          "families": 47,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2395,
+          "families": 216,
+          "trace": 0.004231770833333333
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2111,
+          "families": 165,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1924,
+          "families": 121,
+          "trace": 0.0003255208333333333
+        },
+        "24": {
+          "cases": 1673,
+          "families": 74,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1596,
+          "families": 35,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2385,
+          "families": 229,
+          "trace": 0.0013020833333333333
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2175,
+          "families": 191,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1874,
+          "families": 116,
+          "trace": 0.0009765625
+        },
+        "24": {
+          "cases": 1677,
+          "families": 53,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1608,
+          "families": 26,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2420,
+          "families": 231,
+          "trace": 0.001953125
+        }
+      }
+    },
+    "register-clean": {
+      "7": {
+        "12": {
+          "cases": 2651,
+          "families": 378,
+          "recovery": {
+            "always": 0.8093748688697815,
+            "clean_accuracy": 0.8196614384651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 300,
+            "never": 0.6901041865348816,
+            "oracle": 0.875650942325592,
+            "random": 0.6901041865348816,
+            "utility": 0.6901041865348816
+          },
+          "trace": 0.4606119791666667
+        },
+        "16": {
+          "cases": 2526,
+          "families": 314,
+          "recovery": {
+            "always": 0.7748697400093079,
+            "clean_accuracy": 0.7799479365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 216,
+            "never": 0.716796875,
+            "oracle": 0.850390613079071,
+            "random": 0.716796875,
+            "utility": 0.716796875
+          },
+          "trace": 0.3740234375
+        },
+        "24": {
+          "cases": 2259,
+          "families": 230,
+          "recovery": {
+            "always": 0.6798176169395447,
+            "clean_accuracy": 0.6927083134651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 181,
+            "never": 0.65234375,
+            "oracle": 0.7642903327941895,
+            "random": 0.65234375,
+            "utility": 0.65234375
+          },
+          "trace": 0.20670572916666666
+        },
+        "32": {
+          "cases": 2049,
+          "families": 144,
+          "recovery": {
+            "always": 0.6160154938697815,
+            "clean_accuracy": 0.6477864384651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 139,
+            "never": 0.6256510615348816,
+            "oracle": 0.711621105670929,
+            "random": 0.6256510615348816,
+            "utility": 0.6256510615348816
+          },
+          "trace": 0.10416666666666667
+        },
+        "8": {
+          "cases": 2892,
+          "families": 451,
+          "recovery": {
+            "always": 0.8920572400093079,
+            "clean_accuracy": 0.8639323115348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 380,
+            "never": 0.708984375,
+            "oracle": 0.9440104365348816,
+            "random": 0.708984375,
+            "utility": 0.708984375
+          },
+          "trace": 0.6383463541666666
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2694,
+          "families": 374,
+          "recovery": {
+            "always": 0.8256509304046631,
+            "clean_accuracy": 0.8216145634651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 317,
+            "never": 0.697265625,
+            "oracle": 0.8933268189430237,
+            "random": 0.697265625,
+            "utility": 0.697265625
+          },
+          "trace": 0.4609375
+        },
+        "16": {
+          "cases": 2482,
+          "families": 309,
+          "recovery": {
+            "always": 0.7572916150093079,
+            "clean_accuracy": 0.7591145634651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 266,
+            "never": 0.6744791865348816,
+            "oracle": 0.8389974236488342,
+            "random": 0.6744791865348816,
+            "utility": 0.6744791865348816
+          },
+          "trace": 0.3629557291666667
+        },
+        "24": {
+          "cases": 2147,
+          "families": 178,
+          "recovery": {
+            "always": 0.6544269323348999,
+            "clean_accuracy": 0.66015625,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 166,
+            "never": 0.6647135615348816,
+            "oracle": 0.767382800579071,
+            "random": 0.6647135615348816,
+            "utility": 0.6647135615348816
+          },
+          "trace": 0.14876302083333334
+        },
+        "32": {
+          "cases": 1950,
+          "families": 109,
+          "recovery": {
+            "always": 0.5886717438697815,
+            "clean_accuracy": 0.607421875,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 139,
+            "never": 0.60546875,
+            "oracle": 0.6914388537406921,
+            "random": 0.60546875,
+            "utility": 0.60546875
+          },
+          "trace": 0.0595703125
+        },
+        "8": {
+          "cases": 2871,
+          "families": 442,
+          "recovery": {
+            "always": 0.8881509304046631,
+            "clean_accuracy": 0.853515625,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 380,
+            "never": 0.703125,
+            "oracle": 0.9381510615348816,
+            "random": 0.703125,
+            "utility": 0.703125
+          },
+          "trace": 0.6334635416666666
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2696,
+          "families": 383,
+          "recovery": {
+            "always": 0.826953113079071,
+            "clean_accuracy": 0.8216145634651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 314,
+            "never": 0.6888020634651184,
+            "oracle": 0.8830077648162842,
+            "random": 0.6888020634651184,
+            "utility": 0.6888020634651184
+          },
+          "trace": 0.46484375
+        },
+        "16": {
+          "cases": 2478,
+          "families": 305,
+          "recovery": {
+            "always": 0.7520833015441895,
+            "clean_accuracy": 0.7643229365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 222,
+            "never": 0.701171875,
+            "oracle": 0.8384764790534973,
+            "random": 0.701171875,
+            "utility": 0.701171875
+          },
+          "trace": 0.3203125
+        },
+        "24": {
+          "cases": 2178,
+          "families": 192,
+          "recovery": {
+            "always": 0.6596352458000183,
+            "clean_accuracy": 0.6809895634651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 139,
+            "never": 0.6647135615348816,
+            "oracle": 0.7506835460662842,
+            "random": 0.6647135615348816,
+            "utility": 0.6647135615348816
+          },
+          "trace": 0.11295572916666667
+        },
+        "32": {
+          "cases": 1834,
+          "families": 88,
+          "recovery": {
+            "always": 0.5404947400093079,
+            "clean_accuracy": 0.5846354365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 106,
+            "never": 0.57421875,
+            "oracle": 0.6397786736488342,
+            "random": 0.57421875,
+            "utility": 0.57421875
+          },
+          "trace": 0.030598958333333332
+        },
+        "8": {
+          "cases": 2813,
+          "families": 434,
+          "recovery": {
+            "always": 0.8660154938697815,
+            "clean_accuracy": 0.8587239384651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 381,
+            "never": 0.6875,
+            "oracle": 0.923144519329071,
+            "random": 0.6875,
+            "utility": 0.6875
+          },
+          "trace": 0.5979817708333334
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2454,
+          "families": 287,
+          "recovery": {
+            "always": 0.7462238669395447,
+            "clean_accuracy": 0.7454426884651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 246,
+            "never": 0.68359375,
+            "oracle": 0.835742175579071,
+            "random": 0.68359375,
+            "utility": 0.68359375
+          },
+          "trace": 0.3369140625
+        },
+        "16": {
+          "cases": 2285,
+          "families": 230,
+          "recovery": {
+            "always": 0.699999988079071,
+            "clean_accuracy": 0.7154948115348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 214,
+            "never": 0.6569010615348816,
+            "oracle": 0.7892577648162842,
+            "random": 0.6569010615348816,
+            "utility": 0.6569010615348816
+          },
+          "trace": 0.22298177083333334
+        },
+        "24": {
+          "cases": 1876,
+          "families": 98,
+          "recovery": {
+            "always": 0.5593748688697815,
+            "clean_accuracy": 0.6002604365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 122,
+            "never": 0.5846354365348816,
+            "oracle": 0.6600911617279053,
+            "random": 0.5846354365348816,
+            "utility": 0.5846354365348816
+          },
+          "trace": 0.038411458333333336
+        },
+        "32": {
+          "cases": 1700,
+          "families": 48,
+          "recovery": {
+            "always": 0.5092447400093079,
+            "clean_accuracy": 0.54296875,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 85,
+            "never": 0.55859375,
+            "oracle": 0.6111653447151184,
+            "random": 0.55859375,
+            "utility": 0.55859375
+          },
+          "trace": 0.008463541666666666
+        },
+        "8": {
+          "cases": 2801,
+          "families": 402,
+          "recovery": {
+            "always": 0.8653644919395447,
+            "clean_accuracy": 0.865234375,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 365,
+            "never": 0.6985676884651184,
+            "oracle": 0.92431640625,
+            "random": 0.6985676884651184,
+            "utility": 0.6985676884651184
+          },
+          "trace": 0.5485026041666666
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2668,
+          "families": 378,
+          "recovery": {
+            "always": 0.8178384304046631,
+            "clean_accuracy": 0.8170573115348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 306,
+            "never": 0.7005208134651184,
+            "oracle": 0.8897786140441895,
+            "random": 0.7005208134651184,
+            "utility": 0.7005208134651184
+          },
+          "trace": 0.4508463541666667
+        },
+        "16": {
+          "cases": 2538,
+          "families": 328,
+          "recovery": {
+            "always": 0.772265613079071,
+            "clean_accuracy": 0.7760416865348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 252,
+            "never": 0.7024739384651184,
+            "oracle": 0.8583333492279053,
+            "random": 0.7024739384651184,
+            "utility": 0.7024739384651184
+          },
+          "trace": 0.345703125
+        },
+        "24": {
+          "cases": 2185,
+          "families": 201,
+          "recovery": {
+            "always": 0.6648436188697815,
+            "clean_accuracy": 0.6803385615348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 168,
+            "never": 0.658203125,
+            "oracle": 0.7621093392372131,
+            "random": 0.658203125,
+            "utility": 0.658203125
+          },
+          "trace": 0.13216145833333334
+        },
+        "32": {
+          "cases": 1967,
+          "families": 106,
+          "recovery": {
+            "always": 0.5867186188697815,
+            "clean_accuracy": 0.61328125,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 130,
+            "never": 0.6145833134651184,
+            "oracle": 0.6949869990348816,
+            "random": 0.6145833134651184,
+            "utility": 0.6145833134651184
+          },
+          "trace": 0.04296875
+        },
+        "8": {
+          "cases": 2875,
+          "families": 445,
+          "recovery": {
+            "always": 0.8861978650093079,
+            "clean_accuracy": 0.876953125,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 382,
+            "never": 0.7057291865348816,
+            "oracle": 0.9419921040534973,
+            "random": 0.7057291865348816,
+            "utility": 0.7057291865348816
+          },
+          "trace": 0.6324869791666666
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2598,
+          "families": 339,
+          "recovery": {
+            "always": 0.7930988669395447,
+            "clean_accuracy": 0.79296875,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 280,
+            "never": 0.6946614384651184,
+            "oracle": 0.8678386211395264,
+            "random": 0.6946614384651184,
+            "utility": 0.6946614384651184
+          },
+          "trace": 0.44921875
+        },
+        "16": {
+          "cases": 2499,
+          "families": 304,
+          "recovery": {
+            "always": 0.7631509304046631,
+            "clean_accuracy": 0.779296875,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 243,
+            "never": 0.6927083134651184,
+            "oracle": 0.8430013060569763,
+            "random": 0.6927083134651184,
+            "utility": 0.6927083134651184
+          },
+          "trace": 0.3349609375
+        },
+        "24": {
+          "cases": 2110,
+          "families": 175,
+          "recovery": {
+            "always": 0.6355467438697815,
+            "clean_accuracy": 0.6692708134651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 171,
+            "never": 0.6256510615348816,
+            "oracle": 0.7314128279685974,
+            "random": 0.6256510615348816,
+            "utility": 0.6256510615348816
+          },
+          "trace": 0.16080729166666666
+        },
+        "32": {
+          "cases": 1898,
+          "families": 100,
+          "recovery": {
+            "always": 0.5704426169395447,
+            "clean_accuracy": 0.6009114384651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 126,
+            "never": 0.5963541865348816,
+            "oracle": 0.6742838025093079,
+            "random": 0.5963541865348816,
+            "utility": 0.5963541865348816
+          },
+          "trace": 0.06770833333333333
+        },
+        "8": {
+          "cases": 2821,
+          "families": 425,
+          "recovery": {
+            "always": 0.8673176169395447,
+            "clean_accuracy": 0.8470051884651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 361,
+            "never": 0.7057291865348816,
+            "oracle": 0.9290037751197815,
+            "random": 0.7057291865348816,
+            "utility": 0.7057291865348816
+          },
+          "trace": 0.59765625
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2685,
+          "families": 390,
+          "recovery": {
+            "always": 0.8243489265441895,
+            "clean_accuracy": 0.818359375,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 306,
+            "never": 0.6979166865348816,
+            "oracle": 0.8871744275093079,
+            "random": 0.6979166865348816,
+            "utility": 0.6979166865348816
+          },
+          "trace": 0.4427083333333333
+        },
+        "16": {
+          "cases": 2477,
+          "families": 305,
+          "recovery": {
+            "always": 0.7553384304046631,
+            "clean_accuracy": 0.7734375,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 260,
+            "never": 0.6744791865348816,
+            "oracle": 0.8352864384651184,
+            "random": 0.6744791865348816,
+            "utility": 0.6744791865348816
+          },
+          "trace": 0.3639322916666667
+        },
+        "24": {
+          "cases": 2261,
+          "families": 209,
+          "recovery": {
+            "always": 0.6954426169395447,
+            "clean_accuracy": 0.6907551884651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 183,
+            "never": 0.6575520634651184,
+            "oracle": 0.7707355618476868,
+            "random": 0.6575520634651184,
+            "utility": 0.6575520634651184
+          },
+          "trace": 0.19759114583333334
+        },
+        "32": {
+          "cases": 2013,
+          "families": 128,
+          "recovery": {
+            "always": 0.6023436188697815,
+            "clean_accuracy": 0.64453125,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 107,
+            "never": 0.6321614384651184,
+            "oracle": 0.6983398795127869,
+            "random": 0.6321614384651184,
+            "utility": 0.6321614384651184
+          },
+          "trace": 0.09114583333333333
+        },
+        "8": {
+          "cases": 2881,
+          "families": 445,
+          "recovery": {
+            "always": 0.885546863079071,
+            "clean_accuracy": 0.8671875,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 384,
+            "never": 0.697265625,
+            "oracle": 0.934765636920929,
+            "random": 0.697265625,
+            "utility": 0.697265625
+          },
+          "trace": 0.6555989583333334
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2760,
+          "families": 393,
+          "recovery": {
+            "always": 0.8464842438697815,
+            "clean_accuracy": 0.8587239384651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 332,
+            "never": 0.6979166865348816,
+            "oracle": 0.903255045413971,
+            "random": 0.6979166865348816,
+            "utility": 0.6979166865348816
+          },
+          "trace": 0.572265625
+        },
+        "16": {
+          "cases": 2581,
+          "families": 321,
+          "recovery": {
+            "always": 0.793749988079071,
+            "clean_accuracy": 0.7864583134651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 255,
+            "never": 0.7115885615348816,
+            "oracle": 0.8693034052848816,
+            "random": 0.7115885615348816,
+            "utility": 0.7115885615348816
+          },
+          "trace": 0.4488932291666667
+        },
+        "24": {
+          "cases": 2174,
+          "families": 186,
+          "recovery": {
+            "always": 0.6609373688697815,
+            "clean_accuracy": 0.6861979365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 151,
+            "never": 0.6471354365348816,
+            "oracle": 0.740527331829071,
+            "random": 0.6471354365348816,
+            "utility": 0.6471354365348816
+          },
+          "trace": 0.18326822916666666
+        },
+        "32": {
+          "cases": 1903,
+          "families": 94,
+          "recovery": {
+            "always": 0.5645831823348999,
+            "clean_accuracy": 0.591796875,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 104,
+            "never": 0.578125,
+            "oracle": 0.6424479484558105,
+            "random": 0.578125,
+            "utility": 0.578125
+          },
+          "trace": 0.07975260416666667
+        },
+        "8": {
+          "cases": 2976,
+          "families": 477,
+          "recovery": {
+            "always": 0.9180989265441895,
+            "clean_accuracy": 0.8971354365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 388,
+            "never": 0.7220051884651184,
+            "oracle": 0.9619791507720947,
+            "random": 0.7220051884651184,
+            "utility": 0.7220051884651184
+          },
+          "trace": 0.7447916666666666
+        }
+      }
+    },
+    "register-corrective": {
+      "7": {
+        "12": {
+          "cases": 2628,
+          "families": 357,
+          "recovery": {
+            "always": 0.8048176169395447,
+            "clean_accuracy": 0.8138020634651184,
+            "clean_count": 1536,
+            "false_restart": 0.014973958022892475,
+            "fault_count": 1536,
+            "missed_corrections": 155,
+            "never": 0.6959635615348816,
+            "oracle": 0.8753255009651184,
+            "random": 0.7440429329872131,
+            "utility": 0.7446615099906921
+          },
+          "trace": 0.4501953125
+        },
+        "16": {
+          "cases": 2458,
+          "families": 288,
+          "recovery": {
+            "always": 0.7514321804046631,
+            "clean_accuracy": 0.7623698115348816,
+            "clean_count": 1536,
+            "false_restart": 0.01822916604578495,
+            "fault_count": 1536,
+            "missed_corrections": 109,
+            "never": 0.7057291865348816,
+            "oracle": 0.83251953125,
+            "random": 0.7301106452941895,
+            "utility": 0.7270181775093079
+          },
+          "trace": 0.3502604166666667
+        },
+        "24": {
+          "cases": 2150,
+          "families": 172,
+          "recovery": {
+            "always": 0.6511717438697815,
+            "clean_accuracy": 0.6595051884651184,
+            "clean_count": 1536,
+            "false_restart": 0.0338541679084301,
+            "fault_count": 1536,
+            "missed_corrections": 89,
+            "never": 0.6419270634651184,
+            "oracle": 0.74274080991745,
+            "random": 0.6351562142372131,
+            "utility": 0.6511718034744263
+          },
+          "trace": 0.1474609375
+        },
+        "32": {
+          "cases": 1878,
+          "families": 95,
+          "recovery": {
+            "always": 0.5600259900093079,
+            "clean_accuracy": 0.5983073115348816,
+            "clean_count": 1536,
+            "false_restart": 0.04296875,
+            "fault_count": 1536,
+            "missed_corrections": 66,
+            "never": 0.5904948115348816,
+            "oracle": 0.656054675579071,
+            "random": 0.5755533576011658,
+            "utility": 0.5715494751930237
+          },
+          "trace": 0.050130208333333336
+        },
+        "8": {
+          "cases": 2885,
+          "families": 445,
+          "recovery": {
+            "always": 0.8907551765441895,
+            "clean_accuracy": 0.8626301884651184,
+            "clean_count": 1536,
+            "false_restart": 0.01171875,
+            "fault_count": 1536,
+            "missed_corrections": 181,
+            "never": 0.7037760615348816,
+            "oracle": 0.9443684220314026,
+            "random": 0.8003905415534973,
+            "utility": 0.8077799677848816
+          },
+          "trace": 0.6363932291666666
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2684,
+          "families": 375,
+          "recovery": {
+            "always": 0.8230467438697815,
+            "clean_accuracy": 0.8203125,
+            "clean_count": 1536,
+            "false_restart": 0.03515625,
+            "fault_count": 1536,
+            "missed_corrections": 126,
+            "never": 0.6985676884651184,
+            "oracle": 0.8940103650093079,
+            "random": 0.7716145515441895,
+            "utility": 0.7762369513511658
+          },
+          "trace": 0.4534505208333333
+        },
+        "16": {
+          "cases": 2465,
+          "families": 297,
+          "recovery": {
+            "always": 0.7553384900093079,
+            "clean_accuracy": 0.75390625,
+            "clean_count": 1536,
+            "false_restart": 0.0462239570915699,
+            "fault_count": 1536,
+            "missed_corrections": 105,
+            "never": 0.6796875,
+            "oracle": 0.8398763537406921,
+            "random": 0.7232421040534973,
+            "utility": 0.7289062142372131
+          },
+          "trace": 0.3369140625
+        },
+        "24": {
+          "cases": 2094,
+          "families": 169,
+          "recovery": {
+            "always": 0.6264321804046631,
+            "clean_accuracy": 0.6647135615348816,
+            "clean_count": 1536,
+            "false_restart": 0.0930989608168602,
+            "fault_count": 1536,
+            "missed_corrections": 66,
+            "never": 0.6516926884651184,
+            "oracle": 0.7463214993476868,
+            "random": 0.64166659116745,
+            "utility": 0.6353189945220947
+          },
+          "trace": 0.11783854166666667
+        },
+        "32": {
+          "cases": 1886,
+          "families": 96,
+          "recovery": {
+            "always": 0.5632811188697815,
+            "clean_accuracy": 0.5983073115348816,
+            "clean_count": 1536,
+            "false_restart": 0.1419270783662796,
+            "fault_count": 1536,
+            "missed_corrections": 56,
+            "never": 0.5970051884651184,
+            "oracle": 0.677408754825592,
+            "random": 0.58356112241745,
+            "utility": 0.5779622197151184
+          },
+          "trace": 0.037434895833333336
+        },
+        "8": {
+          "cases": 2861,
+          "families": 438,
+          "recovery": {
+            "always": 0.8809894919395447,
+            "clean_accuracy": 0.8509114384651184,
+            "clean_count": 1536,
+            "false_restart": 0.01953125,
+            "fault_count": 1536,
+            "missed_corrections": 159,
+            "never": 0.7024739384651184,
+            "oracle": 0.9350261092185974,
+            "random": 0.8158528208732605,
+            "utility": 0.8055663108825684
+          },
+          "trace": 0.6315104166666666
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2677,
+          "families": 374,
+          "recovery": {
+            "always": 0.8217447400093079,
+            "clean_accuracy": 0.8151041865348816,
+            "clean_count": 1536,
+            "false_restart": 0.04296875,
+            "fault_count": 1536,
+            "missed_corrections": 169,
+            "never": 0.6848958134651184,
+            "oracle": 0.8784830570220947,
+            "random": 0.7527017593383789,
+            "utility": 0.7481770515441895
+          },
+          "trace": 0.4329427083333333
+        },
+        "16": {
+          "cases": 2400,
+          "families": 272,
+          "recovery": {
+            "always": 0.729296863079071,
+            "clean_accuracy": 0.7473958134651184,
+            "clean_count": 1536,
+            "false_restart": 0.0462239570915699,
+            "fault_count": 1536,
+            "missed_corrections": 113,
+            "never": 0.6868489384651184,
+            "oracle": 0.816113293170929,
+            "random": 0.7002604007720947,
+            "utility": 0.704882800579071
+          },
+          "trace": 0.2724609375
+        },
+        "24": {
+          "cases": 2066,
+          "families": 148,
+          "recovery": {
+            "always": 0.6238279938697815,
+            "clean_accuracy": 0.6529948115348816,
+            "clean_count": 1536,
+            "false_restart": 0.0598958320915699,
+            "fault_count": 1536,
+            "missed_corrections": 74,
+            "never": 0.6380208134651184,
+            "oracle": 0.7196614146232605,
+            "random": 0.6279296875,
+            "utility": 0.6340168714523315
+          },
+          "trace": 0.0751953125
+        },
+        "32": {
+          "cases": 1802,
+          "families": 66,
+          "recovery": {
+            "always": 0.5333332419395447,
+            "clean_accuracy": 0.5748698115348816,
+            "clean_count": 1536,
+            "false_restart": 0.0690104141831398,
+            "fault_count": 1536,
+            "missed_corrections": 57,
+            "never": 0.5677083134651184,
+            "oracle": 0.6277018189430237,
+            "random": 0.5595051646232605,
+            "utility": 0.5601887702941895
+          },
+          "trace": 0.0126953125
+        },
+        "8": {
+          "cases": 2809,
+          "families": 430,
+          "recovery": {
+            "always": 0.8653644919395447,
+            "clean_accuracy": 0.8606770634651184,
+            "clean_count": 1536,
+            "false_restart": 0.0345052070915699,
+            "fault_count": 1536,
+            "missed_corrections": 193,
+            "never": 0.6875,
+            "oracle": 0.9225260615348816,
+            "random": 0.7798828482627869,
+            "utility": 0.7751302123069763
+          },
+          "trace": 0.5856119791666666
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2503,
+          "families": 299,
+          "recovery": {
+            "always": 0.7696614265441895,
+            "clean_accuracy": 0.7623698115348816,
+            "clean_count": 1536,
+            "false_restart": 0.0338541679084301,
+            "fault_count": 1536,
+            "missed_corrections": 123,
+            "never": 0.6901041865348816,
+            "oracle": 0.8496744632720947,
+            "random": 0.7368814945220947,
+            "utility": 0.7322590947151184
+          },
+          "trace": 0.3723958333333333
+        },
+        "16": {
+          "cases": 2300,
+          "families": 237,
+          "recovery": {
+            "always": 0.6993489265441895,
+            "clean_accuracy": 0.72265625,
+            "clean_count": 1536,
+            "false_restart": 0.0481770820915699,
+            "fault_count": 1536,
+            "missed_corrections": 113,
+            "never": 0.6516926884651184,
+            "oracle": 0.7865234017372131,
+            "random": 0.6765950322151184,
+            "utility": 0.6717121601104736
+          },
+          "trace": 0.2734375
+        },
+        "24": {
+          "cases": 1901,
+          "families": 111,
+          "recovery": {
+            "always": 0.5613279938697815,
+            "clean_accuracy": 0.607421875,
+            "clean_count": 1536,
+            "false_restart": 0.1022135391831398,
+            "fault_count": 1536,
+            "missed_corrections": 58,
+            "never": 0.59765625,
+            "oracle": 0.666308581829071,
+            "random": 0.5674152970314026,
+            "utility": 0.5801756978034973
+          },
+          "trace": 0.07161458333333333
+        },
+        "32": {
+          "cases": 1735,
+          "families": 72,
+          "recovery": {
+            "always": 0.5118488669395447,
+            "clean_accuracy": 0.5546875,
+            "clean_count": 1536,
+            "false_restart": 0.1419270783662796,
+            "fault_count": 1536,
+            "missed_corrections": 40,
+            "never": 0.5611979365348816,
+            "oracle": 0.6106771230697632,
+            "random": 0.5320637822151184,
+            "utility": 0.5327799320220947
+          },
+          "trace": 0.019856770833333332
+        },
+        "8": {
+          "cases": 2822,
+          "families": 415,
+          "recovery": {
+            "always": 0.8679686188697815,
+            "clean_accuracy": 0.876953125,
+            "clean_count": 1536,
+            "false_restart": 0.02408854104578495,
+            "fault_count": 1536,
+            "missed_corrections": 170,
+            "never": 0.6959635615348816,
+            "oracle": 0.9241861701011658,
+            "random": 0.798990786075592,
+            "utility": 0.7922200560569763
+          },
+          "trace": 0.5641276041666666
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2663,
+          "families": 375,
+          "recovery": {
+            "always": 0.8145832419395447,
+            "clean_accuracy": 0.8170573115348816,
+            "clean_count": 1536,
+            "false_restart": 0.009114583022892475,
+            "fault_count": 1536,
+            "missed_corrections": 156,
+            "never": 0.69921875,
+            "oracle": 0.8866210579872131,
+            "random": 0.7605142593383789,
+            "utility": 0.7528645396232605
+          },
+          "trace": 0.4404296875
+        },
+        "16": {
+          "cases": 2541,
+          "families": 327,
+          "recovery": {
+            "always": 0.7787759900093079,
+            "clean_accuracy": 0.7766926884651184,
+            "clean_count": 1536,
+            "false_restart": 0.010416666977107525,
+            "fault_count": 1536,
+            "missed_corrections": 120,
+            "never": 0.7044270634651184,
+            "oracle": 0.8590494990348816,
+            "random": 0.73974609375,
+            "utility": 0.74560546875
+          },
+          "trace": 0.3369140625
+        },
+        "24": {
+          "cases": 2157,
+          "families": 188,
+          "recovery": {
+            "always": 0.6576821208000183,
+            "clean_accuracy": 0.6627604365348816,
+            "clean_count": 1536,
+            "false_restart": 0.025390625,
+            "fault_count": 1536,
+            "missed_corrections": 82,
+            "never": 0.6516926884651184,
+            "oracle": 0.7568359375,
+            "random": 0.6502603888511658,
+            "utility": 0.6583983898162842
+          },
+          "trace": 0.12174479166666667
+        },
+        "32": {
+          "cases": 1913,
+          "families": 89,
+          "recovery": {
+            "always": 0.5736977458000183,
+            "clean_accuracy": 0.6048176884651184,
+            "clean_count": 1536,
+            "false_restart": 0.046875,
+            "fault_count": 1536,
+            "missed_corrections": 74,
+            "never": 0.5983073115348816,
+            "oracle": 0.6780924797058105,
+            "random": 0.5861978530883789,
+            "utility": 0.5833333134651184
+          },
+          "trace": 0.035807291666666664
+        },
+        "8": {
+          "cases": 2869,
+          "families": 440,
+          "recovery": {
+            "always": 0.8829426169395447,
+            "clean_accuracy": 0.876953125,
+            "clean_count": 1536,
+            "false_restart": 0.009765625,
+            "fault_count": 1536,
+            "missed_corrections": 185,
+            "never": 0.703125,
+            "oracle": 0.940625011920929,
+            "random": 0.8018553853034973,
+            "utility": 0.7961587905883789
+          },
+          "trace": 0.62890625
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2522,
+          "families": 317,
+          "recovery": {
+            "always": 0.7677083015441895,
+            "clean_accuracy": 0.7766926884651184,
+            "clean_count": 1536,
+            "false_restart": 0.010416666977107525,
+            "fault_count": 1536,
+            "missed_corrections": 144,
+            "never": 0.6881510615348816,
+            "oracle": 0.8514323234558105,
+            "random": 0.7282876968383789,
+            "utility": 0.7215494513511658
+          },
+          "trace": 0.423828125
+        },
+        "16": {
+          "cases": 2404,
+          "families": 269,
+          "recovery": {
+            "always": 0.7332029938697815,
+            "clean_accuracy": 0.7552083134651184,
+            "clean_count": 1536,
+            "false_restart": 0.013671875,
+            "fault_count": 1536,
+            "missed_corrections": 108,
+            "never": 0.6796875,
+            "oracle": 0.8176106810569763,
+            "random": 0.70660799741745,
+            "utility": 0.7088866829872131
+          },
+          "trace": 0.2965494791666667
+        },
+        "24": {
+          "cases": 2016,
+          "families": 144,
+          "recovery": {
+            "always": 0.6075519919395447,
+            "clean_accuracy": 0.6302083134651184,
+            "clean_count": 1536,
+            "false_restart": 0.0377604179084301,
+            "fault_count": 1536,
+            "missed_corrections": 80,
+            "never": 0.6126301884651184,
+            "oracle": 0.704785168170929,
+            "random": 0.6096028089523315,
+            "utility": 0.6085285544395447
+          },
+          "trace": 0.146484375
+        },
+        "32": {
+          "cases": 1814,
+          "families": 74,
+          "recovery": {
+            "always": 0.5424478054046631,
+            "clean_accuracy": 0.5813801884651184,
+            "clean_count": 1536,
+            "false_restart": 0.0494791679084301,
+            "fault_count": 1536,
+            "missed_corrections": 55,
+            "never": 0.5774739384651184,
+            "oracle": 0.6442708969116211,
+            "random": 0.5587239265441895,
+            "utility": 0.5596679449081421
+          },
+          "trace": 0.05078125
+        },
+        "8": {
+          "cases": 2797,
+          "families": 410,
+          "recovery": {
+            "always": 0.8621092438697815,
+            "clean_accuracy": 0.8372395634651184,
+            "clean_count": 1536,
+            "false_restart": 0.00390625,
+            "fault_count": 1536,
+            "missed_corrections": 198,
+            "never": 0.703125,
+            "oracle": 0.9245442748069763,
+            "random": 0.7708332538604736,
+            "utility": 0.7729491591453552
+          },
+          "trace": 0.5784505208333334
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2689,
+          "families": 391,
+          "recovery": {
+            "always": 0.8243489265441895,
+            "clean_accuracy": 0.822265625,
+            "clean_count": 1536,
+            "false_restart": 0.0026041667442768812,
+            "fault_count": 1536,
+            "missed_corrections": 168,
+            "never": 0.6985676884651184,
+            "oracle": 0.8921549320220947,
+            "random": 0.7565754055976868,
+            "utility": 0.7519530653953552
+          },
+          "trace": 0.4352213541666667
+        },
+        "16": {
+          "cases": 2425,
+          "families": 286,
+          "recovery": {
+            "always": 0.7358071804046631,
+            "clean_accuracy": 0.7584635615348816,
+            "clean_count": 1536,
+            "false_restart": 0.0032552082557231188,
+            "fault_count": 1536,
+            "missed_corrections": 130,
+            "never": 0.673828125,
+            "oracle": 0.8247396349906921,
+            "random": 0.7053385376930237,
+            "utility": 0.7020182013511658
+          },
+          "trace": 0.3382161458333333
+        },
+        "24": {
+          "cases": 2140,
+          "families": 172,
+          "recovery": {
+            "always": 0.6479165554046631,
+            "clean_accuracy": 0.6627604365348816,
+            "clean_count": 1536,
+            "false_restart": 0.0045572915114462376,
+            "fault_count": 1536,
+            "missed_corrections": 88,
+            "never": 0.6321614384651184,
+            "oracle": 0.7323567271232605,
+            "random": 0.6388020515441895,
+            "utility": 0.6389322280883789
+          },
+          "trace": 0.15071614583333334
+        },
+        "32": {
+          "cases": 1906,
+          "families": 105,
+          "recovery": {
+            "always": 0.5743488073348999,
+            "clean_accuracy": 0.5963541865348816,
+            "clean_count": 1536,
+            "false_restart": 0.001953125,
+            "fault_count": 1536,
+            "missed_corrections": 56,
+            "never": 0.6022135615348816,
+            "oracle": 0.6578775644302368,
+            "random": 0.5886067152023315,
+            "utility": 0.5889647603034973
+          },
+          "trace": 0.062174479166666664
+        },
+        "8": {
+          "cases": 2872,
+          "families": 442,
+          "recovery": {
+            "always": 0.8829426169395447,
+            "clean_accuracy": 0.8665364384651184,
+            "clean_count": 1536,
+            "false_restart": 0.0,
+            "fault_count": 1536,
+            "missed_corrections": 202,
+            "never": 0.6946614384651184,
+            "oracle": 0.93401700258255,
+            "random": 0.7982747554779053,
+            "utility": 0.7837889790534973
+          },
+          "trace": 0.6552734375
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2757,
+          "families": 381,
+          "recovery": {
+            "always": 0.8438801169395447,
+            "clean_accuracy": 0.853515625,
+            "clean_count": 1536,
+            "false_restart": 0.0970052108168602,
+            "fault_count": 1536,
+            "missed_corrections": 110,
+            "never": 0.705078125,
+            "oracle": 0.8974283337593079,
+            "random": 0.7889973521232605,
+            "utility": 0.7974608540534973
+          },
+          "trace": 0.5598958333333334
+        },
+        "16": {
+          "cases": 2485,
+          "families": 283,
+          "recovery": {
+            "always": 0.7507811188697815,
+            "clean_accuracy": 0.7786458134651184,
+            "clean_count": 1536,
+            "false_restart": 0.1243489608168602,
+            "fault_count": 1536,
+            "missed_corrections": 95,
+            "never": 0.6868489384651184,
+            "oracle": 0.8309569954872131,
+            "random": 0.7306640148162842,
+            "utility": 0.7248371243476868
+          },
+          "trace": 0.3818359375
+        },
+        "24": {
+          "cases": 2055,
+          "families": 137,
+          "recovery": {
+            "always": 0.6212238073348999,
+            "clean_accuracy": 0.6451823115348816,
+            "clean_count": 1536,
+            "false_restart": 0.158203125,
+            "fault_count": 1536,
+            "missed_corrections": 50,
+            "never": 0.619140625,
+            "oracle": 0.6970703601837158,
+            "random": 0.62604159116745,
+            "utility": 0.6169920563697815
+          },
+          "trace": 0.1201171875
+        },
+        "32": {
+          "cases": 1786,
+          "families": 68,
+          "recovery": {
+            "always": 0.5268228650093079,
+            "clean_accuracy": 0.5670573115348816,
+            "clean_count": 1536,
+            "false_restart": 0.224609375,
+            "fault_count": 1536,
+            "missed_corrections": 37,
+            "never": 0.546875,
+            "oracle": 0.608105480670929,
+            "random": 0.5313476324081421,
+            "utility": 0.5343749523162842
+          },
+          "trace": 0.033854166666666664
+        },
+        "8": {
+          "cases": 2957,
+          "families": 462,
+          "recovery": {
+            "always": 0.9135416150093079,
+            "clean_accuracy": 0.896484375,
+            "clean_count": 1536,
+            "false_restart": 0.0729166641831398,
+            "fault_count": 1536,
+            "missed_corrections": 169,
+            "never": 0.7220051884651184,
+            "oracle": 0.960742175579071,
+            "random": 0.8262694478034973,
+            "utility": 0.8279621601104736
+          },
+          "trace": 0.7412109375
+        }
+      }
+    },
+    "register-dense": {
+      "7": {
+        "12": {
+          "cases": 2543,
+          "families": 329,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 87.0,
+            "both_originals_correct_count": 206.0,
+            "changed_accuracy": 0.6875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9296875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.046875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.046875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.41796875
+        },
+        "16": {
+          "cases": 2388,
+          "families": 260,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 96.0,
+            "both_originals_correct_count": 212.0,
+            "changed_accuracy": 0.75,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.90625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.04296875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.04296875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0078125
+          },
+          "trace": 0.3131510416666667
+        },
+        "24": {
+          "cases": 2050,
+          "families": 160,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9857142567634583,
+            "both_correct_changed_count": 70.0,
+            "both_originals_correct_count": 182.0,
+            "changed_accuracy": 0.5390625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.09375,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.09375,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0078125
+          },
+          "trace": 0.13932291666666666
+        },
+        "32": {
+          "cases": 1926,
+          "families": 103,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 64.0,
+            "both_originals_correct_count": 169.0,
+            "changed_accuracy": 0.5,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.8203125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0546875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0546875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.061197916666666664
+        },
+        "8": {
+          "cases": 2827,
+          "families": 416,
+          "trace": 0.6165364583333334
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2666,
+          "families": 355,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 113.0,
+            "both_originals_correct_count": 230.0,
+            "changed_accuracy": 0.890625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9140625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0390625,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0390625,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.458984375
+        },
+        "16": {
+          "cases": 2441,
+          "families": 289,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 99.0,
+            "both_originals_correct_count": 221.0,
+            "changed_accuracy": 0.78125,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9609375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.07421875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.07421875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.3466796875
+        },
+        "24": {
+          "cases": 2129,
+          "families": 181,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 89.0,
+            "both_originals_correct_count": 209.0,
+            "changed_accuracy": 0.7109375,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.05078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.05078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.15234375
+        },
+        "32": {
+          "cases": 1999,
+          "families": 131,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 75.0,
+            "both_originals_correct_count": 176.0,
+            "changed_accuracy": 0.6015625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.7890625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.10546875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.10546875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0078125
+          },
+          "trace": 0.0703125
+        },
+        "8": {
+          "cases": 2853,
+          "families": 426,
+          "trace": 0.6233723958333334
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2659,
+          "families": 356,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9902912378311157,
+            "both_correct_changed_count": 103.0,
+            "both_originals_correct_count": 227.0,
+            "changed_accuracy": 0.8125,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.96875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.05078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.05078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.4293619791666667
+        },
+        "16": {
+          "cases": 2442,
+          "families": 279,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9905660152435303,
+            "both_correct_changed_count": 106.0,
+            "both_originals_correct_count": 223.0,
+            "changed_accuracy": 0.828125,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9140625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0234375,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0234375,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.2786458333333333
+        },
+        "24": {
+          "cases": 2112,
+          "families": 161,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9102563858032227,
+            "both_correct_changed_count": 78.0,
+            "both_originals_correct_count": 186.0,
+            "changed_accuracy": 0.59375,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.859375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0703125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0703125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.09244791666666667
+        },
+        "32": {
+          "cases": 1817,
+          "families": 61,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.8888888955116272,
+            "both_correct_changed_count": 54.0,
+            "both_originals_correct_count": 153.0,
+            "changed_accuracy": 0.390625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.7578125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0625,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0625,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.020182291666666668
+        },
+        "8": {
+          "cases": 2784,
+          "families": 418,
+          "trace": 0.5787760416666666
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2623,
+          "families": 360,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 114.0,
+            "both_originals_correct_count": 239.0,
+            "changed_accuracy": 0.890625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9765625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.03125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.03125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.4469401041666667
+        },
+        "16": {
+          "cases": 2489,
+          "families": 311,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9909090995788574,
+            "both_correct_changed_count": 110.0,
+            "both_originals_correct_count": 232.0,
+            "changed_accuracy": 0.8671875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.953125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.015625,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.015625,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.01171875
+          },
+          "trace": 0.3447265625
+        },
+        "24": {
+          "cases": 2131,
+          "families": 176,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9680851101875305,
+            "both_correct_changed_count": 94.0,
+            "both_originals_correct_count": 210.0,
+            "changed_accuracy": 0.71875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.90625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.04296875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.04296875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.142578125
+        },
+        "32": {
+          "cases": 1917,
+          "families": 123,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9420289993286133,
+            "both_correct_changed_count": 69.0,
+            "both_originals_correct_count": 170.0,
+            "changed_accuracy": 0.5390625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.7890625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0546875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0546875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.01171875
+          },
+          "trace": 0.06575520833333333
+        },
+        "8": {
+          "cases": 2898,
+          "families": 446,
+          "trace": 0.6018880208333334
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2642,
+          "families": 371,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 122.0,
+            "both_originals_correct_count": 244.0,
+            "changed_accuracy": 0.953125,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.953125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.451171875
+        },
+        "16": {
+          "cases": 2541,
+          "families": 328,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 111.0,
+            "both_originals_correct_count": 234.0,
+            "changed_accuracy": 0.875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9609375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.01953125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.01953125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.3658854166666667
+        },
+        "24": {
+          "cases": 2217,
+          "families": 210,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 103.0,
+            "both_originals_correct_count": 212.0,
+            "changed_accuracy": 0.8046875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.8515625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.04296875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.04296875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.17805989583333334
+        },
+        "32": {
+          "cases": 2025,
+          "families": 142,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 87.0,
+            "both_originals_correct_count": 197.0,
+            "changed_accuracy": 0.6875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.859375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.046875,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.046875,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.07747395833333333
+        },
+        "8": {
+          "cases": 2873,
+          "families": 444,
+          "trace": 0.6331380208333334
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2605,
+          "families": 335,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 109.0,
+            "both_originals_correct_count": 227.0,
+            "changed_accuracy": 0.8515625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.921875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.02734375,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.02734375,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.4407552083333333
+        },
+        "16": {
+          "cases": 2430,
+          "families": 278,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9887640476226807,
+            "both_correct_changed_count": 89.0,
+            "both_originals_correct_count": 207.0,
+            "changed_accuracy": 0.6875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.921875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.05859375,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.05859375,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.3108723958333333
+        },
+        "24": {
+          "cases": 2004,
+          "families": 138,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 87.0,
+            "both_originals_correct_count": 196.0,
+            "changed_accuracy": 0.6796875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.8515625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.06640625,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.06640625,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.14095052083333334
+        },
+        "32": {
+          "cases": 1795,
+          "families": 72,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9740259647369385,
+            "both_correct_changed_count": 77.0,
+            "both_originals_correct_count": 188.0,
+            "changed_accuracy": 0.59375,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.8671875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.0458984375
+        },
+        "8": {
+          "cases": 2825,
+          "families": 424,
+          "trace": 0.5950520833333334
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2615,
+          "families": 355,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 110.0,
+            "both_originals_correct_count": 233.0,
+            "changed_accuracy": 0.8671875,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.953125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.421875
+        },
+        "16": {
+          "cases": 2436,
+          "families": 291,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 96.0,
+            "both_originals_correct_count": 215.0,
+            "changed_accuracy": 0.75,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9296875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0859375,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0859375,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.3284505208333333
+        },
+        "24": {
+          "cases": 2198,
+          "families": 181,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 81.0,
+            "both_originals_correct_count": 186.0,
+            "changed_accuracy": 0.6328125,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.8203125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.05078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.05078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.16829427083333334
+        },
+        "32": {
+          "cases": 1955,
+          "families": 133,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9871794581413269,
+            "both_correct_changed_count": 78.0,
+            "both_originals_correct_count": 192.0,
+            "changed_accuracy": 0.6015625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.8828125,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.08072916666666667
+        },
+        "8": {
+          "cases": 2835,
+          "families": 413,
+          "trace": 0.6389973958333334
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2611,
+          "families": 330,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 115.0,
+            "both_originals_correct_count": 238.0,
+            "changed_accuracy": 0.90625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9609375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0234375,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0234375,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.412109375
+        },
+        "16": {
+          "cases": 2368,
+          "families": 255,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9893617033958435,
+            "both_correct_changed_count": 94.0,
+            "both_originals_correct_count": 213.0,
+            "changed_accuracy": 0.7265625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.9296875,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.03125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.03125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.3076171875
+        },
+        "24": {
+          "cases": 1992,
+          "families": 122,
+          "intervention": {
+            "both_correct_changed_accuracy": 0.9878048896789551,
+            "both_correct_changed_count": 82.0,
+            "both_originals_correct_count": 196.0,
+            "changed_accuracy": 0.6484375,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.890625,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.05078125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.05078125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.00390625
+          },
+          "trace": 0.09114583333333333
+        },
+        "32": {
+          "cases": 1788,
+          "families": 55,
+          "intervention": {
+            "both_correct_changed_accuracy": 1.0,
+            "both_correct_changed_count": 67.0,
+            "both_originals_correct_count": 162.0,
+            "changed_accuracy": 0.5390625,
+            "changed_count": 128.0,
+            "count": 256.0,
+            "preserved_accuracy": 0.734375,
+            "preserved_count": 128.0,
+            "same_value_count": 256.0,
+            "same_value_swap_damage": 0.0703125,
+            "self_swap_damage": 0.0,
+            "sham_damage": 0.0703125,
+            "unused_count": 256.0,
+            "unused_swap_damage": 0.0
+          },
+          "trace": 0.030924479166666668
+        },
+        "8": {
+          "cases": 2839,
+          "families": 409,
+          "trace": 0.623046875
+        }
+      }
+    },
+    "register-dense-shuffled": {
+      "7": {
+        "12": {
+          "cases": 2561,
+          "families": 334,
+          "trace": 0.4117838541666667
+        },
+        "16": {
+          "cases": 2407,
+          "families": 263,
+          "trace": 0.3245442708333333
+        },
+        "24": {
+          "cases": 2046,
+          "families": 128,
+          "trace": 0.11458333333333333
+        },
+        "32": {
+          "cases": 1831,
+          "families": 62,
+          "trace": 0.0322265625
+        },
+        "8": {
+          "cases": 2871,
+          "families": 440,
+          "trace": 0.6227213541666666
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2541,
+          "families": 303,
+          "trace": 0.376953125
+        },
+        "16": {
+          "cases": 2316,
+          "families": 225,
+          "trace": 0.2659505208333333
+        },
+        "24": {
+          "cases": 1905,
+          "families": 86,
+          "trace": 0.0615234375
+        },
+        "32": {
+          "cases": 1744,
+          "families": 58,
+          "trace": 0.019856770833333332
+        },
+        "8": {
+          "cases": 2792,
+          "families": 399,
+          "trace": 0.5745442708333334
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2572,
+          "families": 321,
+          "trace": 0.4189453125
+        },
+        "16": {
+          "cases": 2247,
+          "families": 209,
+          "trace": 0.24739583333333334
+        },
+        "24": {
+          "cases": 1957,
+          "families": 97,
+          "trace": 0.055338541666666664
+        },
+        "32": {
+          "cases": 1740,
+          "families": 54,
+          "trace": 0.0107421875
+        },
+        "8": {
+          "cases": 2764,
+          "families": 395,
+          "trace": 0.5680338541666666
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2553,
+          "families": 313,
+          "trace": 0.4069010416666667
+        },
+        "16": {
+          "cases": 2357,
+          "families": 243,
+          "trace": 0.310546875
+        },
+        "24": {
+          "cases": 1985,
+          "families": 113,
+          "trace": 0.10286458333333333
+        },
+        "32": {
+          "cases": 1779,
+          "families": 59,
+          "trace": 0.025716145833333332
+        },
+        "8": {
+          "cases": 2841,
+          "families": 414,
+          "trace": 0.5810546875
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2643,
+          "families": 357,
+          "trace": 0.4430338541666667
+        },
+        "16": {
+          "cases": 2497,
+          "families": 312,
+          "trace": 0.3326822916666667
+        },
+        "24": {
+          "cases": 2131,
+          "families": 183,
+          "trace": 0.14518229166666666
+        },
+        "32": {
+          "cases": 1913,
+          "families": 99,
+          "trace": 0.048502604166666664
+        },
+        "8": {
+          "cases": 2868,
+          "families": 438,
+          "trace": 0.6276041666666666
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2631,
+          "families": 354,
+          "trace": 0.466796875
+        },
+        "16": {
+          "cases": 2489,
+          "families": 304,
+          "trace": 0.3349609375
+        },
+        "24": {
+          "cases": 2148,
+          "families": 192,
+          "trace": 0.14290364583333334
+        },
+        "32": {
+          "cases": 1865,
+          "families": 93,
+          "trace": 0.041666666666666664
+        },
+        "8": {
+          "cases": 2843,
+          "families": 441,
+          "trace": 0.6028645833333334
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2665,
+          "families": 374,
+          "trace": 0.4202473958333333
+        },
+        "16": {
+          "cases": 2451,
+          "families": 281,
+          "trace": 0.32421875
+        },
+        "24": {
+          "cases": 2085,
+          "families": 149,
+          "trace": 0.1162109375
+        },
+        "32": {
+          "cases": 1877,
+          "families": 84,
+          "trace": 0.034505208333333336
+        },
+        "8": {
+          "cases": 2889,
+          "families": 444,
+          "trace": 0.6559244791666666
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2702,
+          "families": 379,
+          "trace": 0.4544270833333333
+        },
+        "16": {
+          "cases": 2474,
+          "families": 304,
+          "trace": 0.3401692708333333
+        },
+        "24": {
+          "cases": 2137,
+          "families": 190,
+          "trace": 0.1181640625
+        },
+        "32": {
+          "cases": 1886,
+          "families": 89,
+          "trace": 0.037760416666666664
+        },
+        "8": {
+          "cases": 2906,
+          "families": 452,
+          "trace": 0.6451822916666666
+        }
+      }
+    },
+    "register-endpoint": {
+      "7": {
+        "12": {
+          "cases": 2133,
+          "families": 192,
+          "trace": 0.0009765625
+        },
+        "16": {
+          "cases": 1947,
+          "families": 131,
+          "trace": 0.0032552083333333335
+        },
+        "24": {
+          "cases": 1727,
+          "families": 55,
+          "trace": 0.0016276041666666667
+        },
+        "32": {
+          "cases": 1603,
+          "families": 31,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2411,
+          "families": 223,
+          "trace": 0.0078125
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2011,
+          "families": 155,
+          "trace": 0.0006510416666666666
+        },
+        "16": {
+          "cases": 1907,
+          "families": 123,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1674,
+          "families": 70,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1584,
+          "families": 26,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2307,
+          "families": 201,
+          "trace": 0.0006510416666666666
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 1998,
+          "families": 154,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1887,
+          "families": 122,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1713,
+          "families": 71,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1631,
+          "families": 44,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2369,
+          "families": 221,
+          "trace": 0.0006510416666666666
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2064,
+          "families": 157,
+          "trace": 0.0013020833333333333
+        },
+        "16": {
+          "cases": 1848,
+          "families": 110,
+          "trace": 0.0006510416666666666
+        },
+        "24": {
+          "cases": 1605,
+          "families": 61,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1588,
+          "families": 46,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2344,
+          "families": 203,
+          "trace": 0.0029296875
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2074,
+          "families": 152,
+          "trace": 0.0003255208333333333
+        },
+        "16": {
+          "cases": 1947,
+          "families": 131,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1682,
+          "families": 60,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1574,
+          "families": 30,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2322,
+          "families": 201,
+          "trace": 0.0009765625
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2065,
+          "families": 157,
+          "trace": 0.0006510416666666666
+        },
+        "16": {
+          "cases": 1971,
+          "families": 140,
+          "trace": 0.00390625
+        },
+        "24": {
+          "cases": 1629,
+          "families": 70,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1613,
+          "families": 50,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2425,
+          "families": 223,
+          "trace": 0.00390625
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2100,
+          "families": 156,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1894,
+          "families": 111,
+          "trace": 0.0003255208333333333
+        },
+        "24": {
+          "cases": 1671,
+          "families": 58,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1593,
+          "families": 35,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2408,
+          "families": 236,
+          "trace": 0.0013020833333333333
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2170,
+          "families": 187,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1860,
+          "families": 122,
+          "trace": 0.0009765625
+        },
+        "24": {
+          "cases": 1687,
+          "families": 61,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1578,
+          "families": 31,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2418,
+          "families": 226,
+          "trace": 0.0016276041666666667
+        }
+      }
+    },
+    "register-final-vector": {
+      "7": {
+        "12": {
+          "cases": 2624,
+          "families": 351,
+          "trace": 0.4482421875
+        },
+        "16": {
+          "cases": 2480,
+          "families": 302,
+          "trace": 0.3583984375
+        },
+        "24": {
+          "cases": 2227,
+          "families": 212,
+          "trace": 0.19108072916666666
+        },
+        "32": {
+          "cases": 2039,
+          "families": 135,
+          "trace": 0.10026041666666667
+        },
+        "8": {
+          "cases": 2835,
+          "families": 421,
+          "trace": 0.619140625
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2665,
+          "families": 362,
+          "trace": 0.4560546875
+        },
+        "16": {
+          "cases": 2498,
+          "families": 303,
+          "trace": 0.3616536458333333
+        },
+        "24": {
+          "cases": 2095,
+          "families": 188,
+          "trace": 0.15852864583333334
+        },
+        "32": {
+          "cases": 1960,
+          "families": 124,
+          "trace": 0.0751953125
+        },
+        "8": {
+          "cases": 2867,
+          "families": 435,
+          "trace": 0.6259765625
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2647,
+          "families": 354,
+          "trace": 0.4661458333333333
+        },
+        "16": {
+          "cases": 2464,
+          "families": 294,
+          "trace": 0.3434244791666667
+        },
+        "24": {
+          "cases": 2183,
+          "families": 188,
+          "trace": 0.16373697916666666
+        },
+        "32": {
+          "cases": 1919,
+          "families": 113,
+          "trace": 0.07161458333333333
+        },
+        "8": {
+          "cases": 2792,
+          "families": 420,
+          "trace": 0.5934244791666666
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2500,
+          "families": 303,
+          "trace": 0.3610026041666667
+        },
+        "16": {
+          "cases": 2320,
+          "families": 231,
+          "trace": 0.24967447916666666
+        },
+        "24": {
+          "cases": 1980,
+          "families": 131,
+          "trace": 0.08723958333333333
+        },
+        "32": {
+          "cases": 1793,
+          "families": 66,
+          "trace": 0.030598958333333332
+        },
+        "8": {
+          "cases": 2815,
+          "families": 398,
+          "trace": 0.5472005208333334
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2662,
+          "families": 375,
+          "trace": 0.4567057291666667
+        },
+        "16": {
+          "cases": 2536,
+          "families": 333,
+          "trace": 0.3701171875
+        },
+        "24": {
+          "cases": 2212,
+          "families": 218,
+          "trace": 0.18294270833333334
+        },
+        "32": {
+          "cases": 2059,
+          "families": 151,
+          "trace": 0.10481770833333333
+        },
+        "8": {
+          "cases": 2866,
+          "families": 441,
+          "trace": 0.6295572916666666
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2568,
+          "families": 318,
+          "trace": 0.4365234375
+        },
+        "16": {
+          "cases": 2355,
+          "families": 253,
+          "trace": 0.3017578125
+        },
+        "24": {
+          "cases": 2031,
+          "families": 151,
+          "trace": 0.12630208333333334
+        },
+        "32": {
+          "cases": 1820,
+          "families": 77,
+          "trace": 0.032552083333333336
+        },
+        "8": {
+          "cases": 2787,
+          "families": 415,
+          "trace": 0.5813802083333334
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2633,
+          "families": 357,
+          "trace": 0.4231770833333333
+        },
+        "16": {
+          "cases": 2460,
+          "families": 307,
+          "trace": 0.34765625
+        },
+        "24": {
+          "cases": 2283,
+          "families": 230,
+          "trace": 0.2041015625
+        },
+        "32": {
+          "cases": 2103,
+          "families": 174,
+          "trace": 0.11751302083333333
+        },
+        "8": {
+          "cases": 2818,
+          "families": 403,
+          "trace": 0.6256510416666666
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2716,
+          "families": 385,
+          "trace": 0.4612630208333333
+        },
+        "16": {
+          "cases": 2500,
+          "families": 313,
+          "trace": 0.3675130208333333
+        },
+        "24": {
+          "cases": 2235,
+          "families": 220,
+          "trace": 0.1904296875
+        },
+        "32": {
+          "cases": 1986,
+          "families": 129,
+          "trace": 0.0830078125
+        },
+        "8": {
+          "cases": 2917,
+          "families": 455,
+          "trace": 0.6559244791666666
+        }
+      }
+    },
+    "register-final-vector-shuffled": {
+      "7": {
+        "12": {
+          "cases": 2599,
+          "families": 342,
+          "trace": 0.4326171875
+        },
+        "16": {
+          "cases": 2475,
+          "families": 296,
+          "trace": 0.3512369791666667
+        },
+        "24": {
+          "cases": 2152,
+          "families": 165,
+          "trace": 0.15657552083333334
+        },
+        "32": {
+          "cases": 1925,
+          "families": 107,
+          "trace": 0.059895833333333336
+        },
+        "8": {
+          "cases": 2868,
+          "families": 436,
+          "trace": 0.6246744791666666
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 2400,
+          "families": 247,
+          "trace": 0.3151041666666667
+        },
+        "16": {
+          "cases": 2175,
+          "families": 157,
+          "trace": 0.20833333333333334
+        },
+        "24": {
+          "cases": 1774,
+          "families": 59,
+          "trace": 0.047526041666666664
+        },
+        "32": {
+          "cases": 1692,
+          "families": 32,
+          "trace": 0.009765625
+        },
+        "8": {
+          "cases": 2741,
+          "families": 372,
+          "trace": 0.5328776041666666
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2545,
+          "families": 299,
+          "trace": 0.3746744791666667
+        },
+        "16": {
+          "cases": 2209,
+          "families": 190,
+          "trace": 0.20735677083333334
+        },
+        "24": {
+          "cases": 1882,
+          "families": 88,
+          "trace": 0.037434895833333336
+        },
+        "32": {
+          "cases": 1728,
+          "families": 46,
+          "trace": 0.005533854166666667
+        },
+        "8": {
+          "cases": 2734,
+          "families": 385,
+          "trace": 0.53515625
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2554,
+          "families": 314,
+          "trace": 0.3977864583333333
+        },
+        "16": {
+          "cases": 2345,
+          "families": 245,
+          "trace": 0.3046875
+        },
+        "24": {
+          "cases": 2054,
+          "families": 125,
+          "trace": 0.12109375
+        },
+        "32": {
+          "cases": 1885,
+          "families": 105,
+          "trace": 0.041015625
+        },
+        "8": {
+          "cases": 2783,
+          "families": 379,
+          "trace": 0.5582682291666666
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2590,
+          "families": 343,
+          "trace": 0.4361979166666667
+        },
+        "16": {
+          "cases": 2480,
+          "families": 303,
+          "trace": 0.3372395833333333
+        },
+        "24": {
+          "cases": 2115,
+          "families": 171,
+          "trace": 0.14680989583333334
+        },
+        "32": {
+          "cases": 1870,
+          "families": 97,
+          "trace": 0.048828125
+        },
+        "8": {
+          "cases": 2832,
+          "families": 424,
+          "trace": 0.6184895833333334
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2631,
+          "families": 356,
+          "trace": 0.4635416666666667
+        },
+        "16": {
+          "cases": 2531,
+          "families": 314,
+          "trace": 0.3447265625
+        },
+        "24": {
+          "cases": 2199,
+          "families": 196,
+          "trace": 0.173828125
+        },
+        "32": {
+          "cases": 1884,
+          "families": 115,
+          "trace": 0.06640625
+        },
+        "8": {
+          "cases": 2849,
+          "families": 443,
+          "trace": 0.6031901041666666
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2666,
+          "families": 374,
+          "trace": 0.4319661458333333
+        },
+        "16": {
+          "cases": 2436,
+          "families": 292,
+          "trace": 0.3430989583333333
+        },
+        "24": {
+          "cases": 2182,
+          "families": 187,
+          "trace": 0.16796875
+        },
+        "32": {
+          "cases": 1978,
+          "families": 113,
+          "trace": 0.05078125
+        },
+        "8": {
+          "cases": 2881,
+          "families": 440,
+          "trace": 0.6546223958333334
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2683,
+          "families": 373,
+          "trace": 0.4563802083333333
+        },
+        "16": {
+          "cases": 2471,
+          "families": 303,
+          "trace": 0.3616536458333333
+        },
+        "24": {
+          "cases": 2159,
+          "families": 199,
+          "trace": 0.1640625
+        },
+        "32": {
+          "cases": 1981,
+          "families": 118,
+          "trace": 0.06412760416666667
+        },
+        "8": {
+          "cases": 2906,
+          "families": 453,
+          "trace": 0.650390625
+        }
+      }
+    },
+    "register-gru": {
+      "7": {
+        "12": {
+          "cases": 1601,
+          "families": 9,
+          "trace": null
+        },
+        "16": {
+          "cases": 1662,
+          "families": 7,
+          "trace": null
+        },
+        "24": {
+          "cases": 1600,
+          "families": 7,
+          "trace": null
+        },
+        "32": {
+          "cases": 1550,
+          "families": 1,
+          "trace": null
+        },
+        "8": {
+          "cases": 1658,
+          "families": 10,
+          "trace": null
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 1622,
+          "families": 8,
+          "trace": null
+        },
+        "16": {
+          "cases": 1591,
+          "families": 3,
+          "trace": null
+        },
+        "24": {
+          "cases": 1570,
+          "families": 2,
+          "trace": null
+        },
+        "32": {
+          "cases": 1583,
+          "families": 4,
+          "trace": null
+        },
+        "8": {
+          "cases": 1663,
+          "families": 6,
+          "trace": null
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 1554,
+          "families": 7,
+          "trace": null
+        },
+        "16": {
+          "cases": 1615,
+          "families": 6,
+          "trace": null
+        },
+        "24": {
+          "cases": 1578,
+          "families": 12,
+          "trace": null
+        },
+        "32": {
+          "cases": 1578,
+          "families": 4,
+          "trace": null
+        },
+        "8": {
+          "cases": 1578,
+          "families": 4,
+          "trace": null
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 1627,
+          "families": 10,
+          "trace": null
+        },
+        "16": {
+          "cases": 1570,
+          "families": 9,
+          "trace": null
+        },
+        "24": {
+          "cases": 1571,
+          "families": 5,
+          "trace": null
+        },
+        "32": {
+          "cases": 1571,
+          "families": 10,
+          "trace": null
+        },
+        "8": {
+          "cases": 1572,
+          "families": 2,
+          "trace": null
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 1628,
+          "families": 10,
+          "trace": null
+        },
+        "16": {
+          "cases": 1596,
+          "families": 4,
+          "trace": null
+        },
+        "24": {
+          "cases": 1617,
+          "families": 8,
+          "trace": null
+        },
+        "32": {
+          "cases": 1507,
+          "families": 4,
+          "trace": null
+        },
+        "8": {
+          "cases": 1590,
+          "families": 5,
+          "trace": null
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 1584,
+          "families": 2,
+          "trace": null
+        },
+        "16": {
+          "cases": 1579,
+          "families": 1,
+          "trace": null
+        },
+        "24": {
+          "cases": 1575,
+          "families": 2,
+          "trace": null
+        },
+        "32": {
+          "cases": 1516,
+          "families": 5,
+          "trace": null
+        },
+        "8": {
+          "cases": 1655,
+          "families": 6,
+          "trace": null
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 1547,
+          "families": 2,
+          "trace": null
+        },
+        "16": {
+          "cases": 1561,
+          "families": 4,
+          "trace": null
+        },
+        "24": {
+          "cases": 1600,
+          "families": 6,
+          "trace": null
+        },
+        "32": {
+          "cases": 1589,
+          "families": 7,
+          "trace": null
+        },
+        "8": {
+          "cases": 1527,
+          "families": 11,
+          "trace": null
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 1604,
+          "families": 7,
+          "trace": null
+        },
+        "16": {
+          "cases": 1623,
+          "families": 12,
+          "trace": null
+        },
+        "24": {
+          "cases": 1554,
+          "families": 8,
+          "trace": null
+        },
+        "32": {
+          "cases": 1591,
+          "families": 10,
+          "trace": null
+        },
+        "8": {
+          "cases": 1608,
+          "families": 8,
+          "trace": null
+        }
+      }
+    },
+    "register-sham": {
+      "7": {
+        "12": {
+          "cases": 2124,
+          "families": 175,
+          "trace": 0.0026041666666666665
+        },
+        "16": {
+          "cases": 1963,
+          "families": 122,
+          "trace": 0.0022786458333333335
+        },
+        "24": {
+          "cases": 1621,
+          "families": 42,
+          "trace": 0.0013020833333333333
+        },
+        "32": {
+          "cases": 1544,
+          "families": 18,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2434,
+          "families": 258,
+          "trace": 0.015299479166666666
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 1973,
+          "families": 118,
+          "trace": 0.0035807291666666665
+        },
+        "16": {
+          "cases": 1774,
+          "families": 56,
+          "trace": 0.0009765625
+        },
+        "24": {
+          "cases": 1600,
+          "families": 20,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1580,
+          "families": 15,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2290,
+          "families": 213,
+          "trace": 0.031901041666666664
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 2031,
+          "families": 160,
+          "trace": 0.001953125
+        },
+        "16": {
+          "cases": 1892,
+          "families": 106,
+          "trace": 0.0009765625
+        },
+        "24": {
+          "cases": 1651,
+          "families": 38,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1549,
+          "families": 6,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2349,
+          "families": 225,
+          "trace": 0.0068359375
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 2195,
+          "families": 174,
+          "trace": 0.012369791666666666
+        },
+        "16": {
+          "cases": 1888,
+          "families": 93,
+          "trace": 0.0029296875
+        },
+        "24": {
+          "cases": 1592,
+          "families": 28,
+          "trace": 0.0006510416666666666
+        },
+        "32": {
+          "cases": 1571,
+          "families": 17,
+          "trace": 0.0013020833333333333
+        },
+        "8": {
+          "cases": 2496,
+          "families": 275,
+          "trace": 0.042317708333333336
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 2128,
+          "families": 179,
+          "trace": 0.0035807291666666665
+        },
+        "16": {
+          "cases": 1871,
+          "families": 104,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1650,
+          "families": 33,
+          "trace": 0.0006510416666666666
+        },
+        "32": {
+          "cases": 1540,
+          "families": 9,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 2415,
+          "families": 269,
+          "trace": 0.006510416666666667
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 2534,
+          "families": 306,
+          "trace": 0.2809244791666667
+        },
+        "16": {
+          "cases": 2383,
+          "families": 257,
+          "trace": 0.1181640625
+        },
+        "24": {
+          "cases": 1961,
+          "families": 129,
+          "trace": 0.0185546875
+        },
+        "32": {
+          "cases": 1744,
+          "families": 51,
+          "trace": 0.0032552083333333335
+        },
+        "8": {
+          "cases": 2800,
+          "families": 413,
+          "trace": 0.5013020833333334
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 2396,
+          "families": 262,
+          "trace": 0.1064453125
+        },
+        "16": {
+          "cases": 2047,
+          "families": 166,
+          "trace": 0.0302734375
+        },
+        "24": {
+          "cases": 1795,
+          "families": 82,
+          "trace": 0.008138020833333334
+        },
+        "32": {
+          "cases": 1691,
+          "families": 35,
+          "trace": 0.0009765625
+        },
+        "8": {
+          "cases": 2575,
+          "families": 314,
+          "trace": 0.375
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 2420,
+          "families": 259,
+          "trace": 0.046549479166666664
+        },
+        "16": {
+          "cases": 1997,
+          "families": 132,
+          "trace": 0.013997395833333334
+        },
+        "24": {
+          "cases": 1696,
+          "families": 42,
+          "trace": 0.0022786458333333335
+        },
+        "32": {
+          "cases": 1616,
+          "families": 21,
+          "trace": 0.0006510416666666666
+        },
+        "8": {
+          "cases": 2755,
+          "families": 387,
+          "trace": 0.2776692708333333
+        }
+      }
+    },
+    "register-transfer-adapt": {
+      "7": {
+        "12": {
+          "cases": 1529,
+          "families": 1,
+          "retention": 0.642578125,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1546,
+          "families": 0,
+          "retention": 0.5078125,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1499,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1521,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1526,
+          "families": 1,
+          "retention": 0.8125,
+          "trace": 0.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 1522,
+          "families": 0,
+          "retention": 0.693359375,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1515,
+          "families": 2,
+          "retention": 0.564453125,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1550,
+          "families": 1,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1513,
+          "families": 2,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1458,
+          "families": 1,
+          "retention": 0.83203125,
+          "trace": 0.0
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 1457,
+          "families": 1,
+          "retention": 0.6953125,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1526,
+          "families": 0,
+          "retention": 0.544921875,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1520,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1525,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1506,
+          "families": 2,
+          "retention": 0.81640625,
+          "trace": 0.0
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 1591,
+          "families": 4,
+          "retention": 0.703125,
+          "trace": 0.0013020833333333333
+        },
+        "16": {
+          "cases": 1558,
+          "families": 0,
+          "retention": 0.607421875,
+          "trace": 0.0003255208333333333
+        },
+        "24": {
+          "cases": 1518,
+          "families": 3,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1534,
+          "families": 2,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1599,
+          "families": 10,
+          "retention": 0.87109375,
+          "trace": 0.0068359375
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 1548,
+          "families": 0,
+          "retention": 0.724609375,
+          "trace": 0.0003255208333333333
+        },
+        "16": {
+          "cases": 1539,
+          "families": 0,
+          "retention": 0.640625,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1525,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1539,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1533,
+          "families": 1,
+          "retention": 0.8671875,
+          "trace": 0.0003255208333333333
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 1541,
+          "families": 3,
+          "retention": 0.654296875,
+          "trace": 0.0006510416666666666
+        },
+        "16": {
+          "cases": 1525,
+          "families": 3,
+          "retention": 0.54296875,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1545,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1542,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1606,
+          "families": 7,
+          "retention": 0.828125,
+          "trace": 0.009440104166666666
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 1514,
+          "families": 2,
+          "retention": 0.693359375,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1509,
+          "families": 2,
+          "retention": 0.568359375,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1477,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1531,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1449,
+          "families": 0,
+          "retention": 0.806640625,
+          "trace": 0.0
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 1582,
+          "families": 0,
+          "retention": 0.64453125,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1549,
+          "families": 1,
+          "retention": 0.498046875,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1532,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1568,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1554,
+          "families": 0,
+          "retention": 0.798828125,
+          "trace": 0.0
+        }
+      }
+    },
+    "register-transfer-random-core": {
+      "7": {
+        "12": {
+          "cases": 1540,
+          "families": 0,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1549,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1535,
+          "families": 0,
+          "trace": 0.0
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 1533,
+          "families": 0,
+          "trace": 0.0006510416666666666
+        },
+        "16": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1551,
+          "families": 1,
+          "trace": 0.0
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1543,
+          "families": 0,
+          "trace": 0.0009765625
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 1553,
+          "families": 2,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1541,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1567,
+          "families": 7,
+          "trace": 0.0003255208333333333
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 1535,
+          "families": 0,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1521,
+          "families": 0,
+          "trace": 0.0
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 1559,
+          "families": 28,
+          "trace": 0.0003255208333333333
+        },
+        "16": {
+          "cases": 1544,
+          "families": 3,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1588,
+          "families": 42,
+          "trace": 0.0009765625
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 1539,
+          "families": 0,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1514,
+          "families": 0,
+          "trace": 0.0
+        }
+      }
+    },
+    "register-transfer-scratch": {
+      "7": {
+        "12": {
+          "cases": 1567,
+          "families": 3,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1549,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1514,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1561,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1595,
+          "families": 5,
+          "trace": 0.0006510416666666666
+        }
+      },
+      "19": {
+        "12": {
+          "cases": 1610,
+          "families": 4,
+          "trace": 0.0003255208333333333
+        },
+        "16": {
+          "cases": 1609,
+          "families": 5,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1544,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1495,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1630,
+          "families": 10,
+          "trace": 0.0003255208333333333
+        }
+      },
+      "41": {
+        "12": {
+          "cases": 1578,
+          "families": 11,
+          "trace": 0.0006510416666666666
+        },
+        "16": {
+          "cases": 1555,
+          "families": 4,
+          "trace": 0.0003255208333333333
+        },
+        "24": {
+          "cases": 1542,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1514,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1639,
+          "families": 21,
+          "trace": 0.001953125
+        }
+      },
+      "59": {
+        "12": {
+          "cases": 1555,
+          "families": 0,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1523,
+          "families": 0,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1526,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1515,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1647,
+          "families": 14,
+          "trace": 0.0013020833333333333
+        }
+      },
+      "83": {
+        "12": {
+          "cases": 1592,
+          "families": 4,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1570,
+          "families": 2,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1536,
+          "families": 0,
+          "trace": 0.0003255208333333333
+        },
+        "32": {
+          "cases": 1571,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1612,
+          "families": 16,
+          "trace": 0.0
+        }
+      },
+      "101": {
+        "12": {
+          "cases": 1570,
+          "families": 12,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1566,
+          "families": 7,
+          "trace": 0.0003255208333333333
+        },
+        "24": {
+          "cases": 1512,
+          "families": 1,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1535,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1611,
+          "families": 16,
+          "trace": 0.0006510416666666666
+        }
+      },
+      "127": {
+        "12": {
+          "cases": 1559,
+          "families": 7,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1542,
+          "families": 5,
+          "trace": 0.0
+        },
+        "24": {
+          "cases": 1544,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1578,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1632,
+          "families": 23,
+          "trace": 0.0
+        }
+      },
+      "149": {
+        "12": {
+          "cases": 1563,
+          "families": 5,
+          "trace": 0.0
+        },
+        "16": {
+          "cases": 1544,
+          "families": 1,
+          "trace": 0.0003255208333333333
+        },
+        "24": {
+          "cases": 1534,
+          "families": 0,
+          "trace": 0.0
+        },
+        "32": {
+          "cases": 1529,
+          "families": 0,
+          "trace": 0.0
+        },
+        "8": {
+          "cases": 1650,
+          "families": 21,
+          "trace": 0.0009765625
+        }
+      }
+    }
+  },
+  "decisions_and_contrasts": {
+    "decisions": {
+      "A": false,
+      "A_SWAP": null,
+      "B": false,
+      "C": false,
+      "D": false,
+      "ORDER": false
+    },
+    "identity": {
+      "protocol": "325647a80ed8e35a1d33ef9b27270abe8f3723553660e4afd6df2fdb024d4b23",
+      "smoke": false,
+      "source": "2072717ace2afe086c21c73aad28b657b3a55309"
+    },
+    "primary": "A",
+    "reports": {
+      "graph": {
+        "dense": 1.0,
+        "familiar_delta": 0.0,
+        "holm": {
+          "adjusted_list": [
+            1.0,
+            1.0
+          ],
+          "adjusted_p_values": {
+            "final-vector": 1.0,
+            "sham": 1.0
+          },
+          "alpha": 0.05,
+          "m": 2,
+          "rejected": {
+            "final-vector": false,
+            "sham": false
+          },
+          "rejected_keys": [],
+          "schema": "anra-planthir-holm-bonferroni-v1"
+        },
+        "interaction": 0.0,
+        "order": {
+          "dense": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "margin": 0.1,
+            "mean": 0.0,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ]
+            ],
+            "seed_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tails": [
+              0.0,
+              0.0
+            ],
+            "wins": 0
+          },
+          "final-vector": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "margin": 0.1,
+            "mean": 0.0,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ]
+            ],
+            "seed_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tails": [
+              0.0,
+              0.0
+            ],
+            "wins": 0
+          }
+        },
+        "primary": {
+          "final-vector": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "margin": 0.15,
+            "mean": 0.0,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ],
+              [
+                0,
+                1024,
+                0
+              ]
+            ],
+            "seed_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tails": [
+              0.0,
+              0.0
+            ],
+            "wins": 0
+          },
+          "sham": {
+            "ci95": [
+              0.0147705078125,
+              0.028564453125
+            ],
+            "loo": [
+              0.019949776785714284,
+              0.023577008928571428,
+              0.021902901785714284,
+              0.01953125,
+              0.0224609375,
+              0.020368303571428572,
+              0.021065848214285716,
+              0.022042410714285716
+            ],
+            "margin": 0.15,
+            "mean": 0.0213623046875,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                0,
+                992,
+                32
+              ],
+              [
+                0,
+                1018,
+                6
+              ],
+              [
+                0,
+                1006,
+                18
+              ],
+              [
+                0,
+                989,
+                35
+              ],
+              [
+                0,
+                1010,
+                14
+              ],
+              [
+                0,
+                995,
+                29
+              ],
+              [
+                0,
+                1000,
+                24
+              ],
+              [
+                0,
+                1007,
+                17
+              ]
+            ],
+            "seed_deltas": [
+              0.03125,
+              0.005859375,
+              0.017578125,
+              0.0341796875,
+              0.013671875,
+              0.0283203125,
+              0.0234375,
+              0.0166015625
+            ],
+            "tails": [
+              0.005859375,
+              0.0341796875
+            ],
+            "wins": 0
+          }
+        },
+        "swap": {
+          "changed_accuracy": 1.0,
+          "preserved_accuracy": 1.0,
+          "sham_damage": 0.0
+        },
+        "transfer": 1.0
+      },
+      "recovery": {
+        "clean_delta": -0.0058186836540699005,
+        "false_restart": 0.03479003917891532,
+        "gain": -0.041546594351530075
+      },
+      "register": {
+        "dense": 0.620361328125,
+        "familiar_delta": 0.001953125,
+        "holm": {
+          "adjusted_list": [
+            1.0,
+            0.0703125
+          ],
+          "adjusted_p_values": {
+            "final-vector": 1.0,
+            "sham": 0.0703125
+          },
+          "alpha": 0.05,
+          "m": 2,
+          "rejected": {
+            "final-vector": false,
+            "sham": false
+          },
+          "rejected_keys": [],
+          "schema": "anra-planthir-holm-bonferroni-v1"
+        },
+        "interaction": -0.0228271484375,
+        "order": {
+          "dense": {
+            "ci95": [
+              -0.026858520507812497,
+              0.075927734375
+            ],
+            "loo": [
+              0.029854910714285716,
+              0.012555803571428572,
+              0.014090401785714286,
+              0.0126953125,
+              0.024553571428571428,
+              0.03501674107142857,
+              0.029994419642857144,
+              0.04241071428571429
+            ],
+            "margin": 0.1,
+            "mean": 0.025146484375,
+            "p": 0.85546875,
+            "paired_cells": [
+              [
+                109,
+                814,
+                101
+              ],
+              [
+                71,
+                766,
+                187
+              ],
+              [
+                59,
+                801,
+                164
+              ],
+              [
+                31,
+                847,
+                146
+              ],
+              [
+                53,
+                888,
+                83
+              ],
+              [
+                97,
+                875,
+                52
+              ],
+              [
+                75,
+                883,
+                66
+              ],
+              [
+                143,
+                836,
+                45
+              ]
+            ],
+            "seed_deltas": [
+              -0.0078125,
+              0.11328125,
+              0.1025390625,
+              0.1123046875,
+              0.029296875,
+              -0.0439453125,
+              -0.0087890625,
+              -0.095703125
+            ],
+            "tails": [
+              -0.095703125,
+              0.11328125
+            ],
+            "wins": 3
+          },
+          "final-vector": {
+            "ci95": [
+              -0.017947387695312497,
+              0.1278076171875
+            ],
+            "loo": [
+              0.052734375,
+              0.018415178571428572,
+              0.03264508928571429,
+              0.058314732142857144,
+              0.046177455357142856,
+              0.06863839285714286,
+              0.05510602678571429,
+              0.0517578125
+            ],
+            "margin": 0.1,
+            "mean": 0.0479736328125,
+            "p": 0.96484375,
+            "paired_cells": [
+              [
+                81,
+                847,
+                96
+              ],
+              [
+                31,
+                701,
+                292
+              ],
+              [
+                60,
+                745,
+                219
+              ],
+              [
+                133,
+                783,
+                108
+              ],
+              [
+                46,
+                870,
+                108
+              ],
+              [
+                134,
+                855,
+                35
+              ],
+              [
+                65,
+                896,
+                63
+              ],
+              [
+                37,
+                928,
+                59
+              ]
+            ],
+            "seed_deltas": [
+              0.0146484375,
+              0.2548828125,
+              0.1552734375,
+              -0.0244140625,
+              0.060546875,
+              -0.0966796875,
+              -0.001953125,
+              0.021484375
+            ],
+            "tails": [
+              -0.0966796875,
+              0.2548828125
+            ],
+            "wins": 2
+          }
+        },
+        "primary": {
+          "final-vector": {
+            "ci95": [
+              -0.0506622314453125,
+              0.04321594238281251
+            ],
+            "loo": [
+              0.0006975446428571429,
+              -0.005301339285714286,
+              -0.006417410714285714,
+              -0.02734375,
+              -0.006975446428571429,
+              -0.014090401785714286,
+              -0.005719866071428571,
+              0.007533482142857143
+            ],
+            "margin": 0.15,
+            "mean": -0.0072021484375,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                107,
+                874,
+                43
+              ],
+              [
+                89,
+                867,
+                68
+              ],
+              [
+                85,
+                867,
+                72
+              ],
+              [
+                34,
+                819,
+                171
+              ],
+              [
+                43,
+                947,
+                34
+              ],
+              [
+                52,
+                878,
+                94
+              ],
+              [
+                64,
+                914,
+                46
+              ],
+              [
+                133,
+                871,
+                20
+              ]
+            ],
+            "seed_deltas": [
+              -0.0625,
+              -0.0205078125,
+              -0.0126953125,
+              0.1337890625,
+              -0.0087890625,
+              0.041015625,
+              -0.017578125,
+              -0.1103515625
+            ],
+            "tails": [
+              -0.1103515625,
+              0.1337890625
+            ],
+            "wins": 0
+          },
+          "sham": {
+            "ci95": [
+              0.1973876953125,
+              0.380499267578125
+            ],
+            "loo": [
+              0.2958984375,
+              0.2710658482142857,
+              0.28515625,
+              0.2802734375,
+              0.27859933035714285,
+              0.3296595982142857,
+              0.3062220982142857,
+              0.3095703125
+            ],
+            "margin": 0.15,
+            "mean": 0.2945556640625,
+            "p": 0.03515625,
+            "paired_cells": [
+              [
+                70,
+                592,
+                362
+              ],
+              [
+                28,
+                498,
+                498
+              ],
+              [
+                38,
+                579,
+                407
+              ],
+              [
+                37,
+                546,
+                441
+              ],
+              [
+                36,
+                536,
+                452
+              ],
+              [
+                77,
+                820,
+                127
+              ],
+              [
+                51,
+                704,
+                269
+              ],
+              [
+                79,
+                672,
+                273
+              ]
+            ],
+            "seed_deltas": [
+              0.28515625,
+              0.458984375,
+              0.3603515625,
+              0.39453125,
+              0.40625,
+              0.048828125,
+              0.212890625,
+              0.189453125
+            ],
+            "tails": [
+              0.048828125,
+              0.458984375
+            ],
+            "wins": 7
+          }
+        },
+        "swap": {
+          "changed_accuracy": 0.8203125,
+          "preserved_accuracy": 0.94091796875,
+          "sham_damage": 0.03662109375
+        },
+        "transfer": 0.2623291015625
+      },
+      "transfer_adapt": {
+        "adapt": 0.0023193359375,
+        "holm": {
+          "adjusted_list": [
+            1.0,
+            1.0
+          ],
+          "adjusted_p_values": {
+            "transfer-random-core": 1.0,
+            "transfer-scratch": 1.0
+          },
+          "alpha": 0.05,
+          "m": 2,
+          "rejected": {
+            "transfer-random-core": false,
+            "transfer-scratch": false
+          },
+          "rejected_keys": [],
+          "schema": "anra-planthir-holm-bonferroni-v1"
+        },
+        "retention_mean": 0.620361328125,
+        "retention_ratio": 1.0,
+        "tests": {
+          "transfer-random-core": {
+            "ci95": [
+              -0.0093994140625,
+              0.003173828125
+            ],
+            "loo": [
+              -0.0020926339285714285,
+              -0.002232142857142857,
+              -0.0020926339285714285,
+              -0.0025111607142857145,
+              -0.0016741071428571428,
+              -0.0027901785714285715,
+              0.0018136160714285715,
+              -0.0020926339285714285
+            ],
+            "margin": 0.15,
+            "mean": -0.001708984375,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                0,
+                1023,
+                1
+              ],
+              [
+                0,
+                1022,
+                2
+              ],
+              [
+                0,
+                1023,
+                1
+              ],
+              [
+                0,
+                1020,
+                4
+              ],
+              [
+                2,
+                1022,
+                0
+              ],
+              [
+                0,
+                1018,
+                6
+              ],
+              [
+                31,
+                989,
+                4
+              ],
+              [
+                0,
+                1023,
+                1
+              ]
+            ],
+            "seed_deltas": [
+              0.0009765625,
+              0.001953125,
+              0.0009765625,
+              0.00390625,
+              -0.001953125,
+              0.005859375,
+              -0.0263671875,
+              0.0009765625
+            ],
+            "tails": [
+              -0.0263671875,
+              0.005859375
+            ],
+            "wins": 0
+          },
+          "transfer-scratch": {
+            "ci95": [
+              -0.0103759765625,
+              -0.0018310546875
+            ],
+            "loo": [
+              -0.0068359375,
+              -0.006138392857142857,
+              -0.005161830357142857,
+              -0.007672991071428571,
+              -0.006277901785714286,
+              -0.005301339285714286,
+              -0.005998883928571429,
+              -0.006417410714285714
+            ],
+            "margin": 0.15,
+            "mean": -0.0062255859375,
+            "p": 1.0,
+            "paired_cells": [
+              [
+                3,
+                1020,
+                1
+              ],
+              [
+                9,
+                1013,
+                2
+              ],
+              [
+                15,
+                1008,
+                1
+              ],
+              [
+                0,
+                1020,
+                4
+              ],
+              [
+                6,
+                1018,
+                0
+              ],
+              [
+                19,
+                999,
+                6
+              ],
+              [
+                12,
+                1008,
+                4
+              ],
+              [
+                6,
+                1017,
+                1
+              ]
+            ],
+            "seed_deltas": [
+              -0.001953125,
+              -0.0068359375,
+              -0.013671875,
+              0.00390625,
+              -0.005859375,
+              -0.0126953125,
+              -0.0078125,
+              -0.0048828125
+            ],
+            "tails": [
+              -0.013671875,
+              0.00390625
+            ],
+            "wins": 0
+          }
+        }
+      }
+    },
+    "secondary": [
+      "A_SWAP",
+      "B",
+      "ORDER",
+      "C",
+      "D"
+    ],
+    "seed_order": [
+      7,
+      19,
+      41,
+      59,
+      83,
+      101,
+      127,
+      149
+    ]
+  },
+  "verification": {
+    "archive": "AVENDI_V8_Y10_RUN_FULL.zip",
+    "cases": 2684928,
+    "checksums": 1385,
+    "elapsed_seconds": 3435.8793919086456,
+    "identity": {
+      "protocol": "325647a80ed8e35a1d33ef9b27270abe8f3723553660e4afd6df2fdb024d4b23",
+      "smoke": false,
+      "source": "2072717ace2afe086c21c73aad28b657b3a55309"
+    },
+    "jobs": 152,
+    "ledger_defects": [
+      "OBLIGATION_MISSING_EVIDENCE:SEALED:['scores.json', 'REPLAY.json']"
+    ],
+    "prediction_sets": 456,
+    "sha256": "ef92cf193f805bb06c6414004c46eceb9ed73da0c61e0df2abb7ac0a5fa38491",
+    "swaps": {
+      "graph_changed_n": 2048,
+      "graph_changed_ok": 2048,
+      "graph_conditional_n": 2048,
+      "graph_conditional_ok": 2048,
+      "graph_preserved_n": 2048,
+      "graph_preserved_ok": 2048,
+      "register_changed_n": 2048,
+      "register_changed_ok": 1680,
+      "register_conditional_n": 1674,
+      "register_conditional_ok": 1669,
+      "register_preserved_n": 2048,
+      "register_preserved_ok": 1927
+    },
+    "unresolved": [
+      "A_SWAP",
+      "SEALED"
+    ],
+    "updates": 121856
+  }
+}

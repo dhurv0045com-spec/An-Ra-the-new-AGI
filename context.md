@@ -1,12 +1,14 @@
 # Hitchhiker research handoff
 
-## V8-Y10 | Causal state and recovery
+## V8-Y10 owner results | 2026-12-17
 
-[Input-free Kaggle notebook](notebooks/AVENDI_V8_Y10_T4X2.ipynb) · [Registered plan](research/avendi/AVENDI_V8_Y10_PLAN.md) · [Implementation](experiments/avendi_y10/)
+**152/152 fits completed.** [Detailed owner report](Experiment%20Result/Avendi-V8-Y10/owner-run/RESULTS.md) · [Per-seed metrics and verification](Experiment%20Result/Avendi-V8-Y10/owner-run/METRICS.json)
 
-Select **GPU T4 ×2** and **Run All**. The notebook contains its source, generates data locally and needs no prior runs, Internet or credentials. It schedules 128 fits across eight seeds with 118,784 optimizer updates. Use FINAL_STATUS.json to check completion. Send the ANALYSIS and EVIDENCE archives for review. Keep FULL for checkpoint work or continuation. No Y10 scientific results have been reported.
+Final-state supervision scored 62.76% on register confirmation, versus 62.04% for every-step supervision and 28.08% for answer-only training. Both aligned state objectives reached 100% on graphs. The primary superiority claim failed. Register swap controls and confirmation bookkeeping remain unresolved.
 
-The Y10 experiment is separate from the incomplete Y9 cohort. Y9 compatibility adapters do not rerun its missing jobs. Ordinary evaluation uses six siblings per family. Branches depend on transported tags. Confirmation requires a full matched cohort and cold scoring. The primary decision concerns dense trajectory labels versus final-vector and sham labels. Treat all other decisions as exploratory. Never mix smoke, partial and full receipts.
+The run used source `2072717a` with 121,856 updates, including 24 interface-transfer fits. The earlier 128-fit release at `fb62c975` has different scope. Check the embedded source before using the [notebook](notebooks/AVENDI_V8_Y10_T4X2.ipynb) or [plan](research/avendi/AVENDI_V8_Y10_PLAN.md) for replication.
+
+Start with the report and preserve the original ledger. Verify the two evidence digests before passing scores.json and REPLAY.json into a separate ledger audit. A_SWAP exceeded the sham damage threshold. No promotion or independent replication is established. Use final-vector as the next reference, test first-error supervision and check recovery oracle headroom before freezing a new margin. Keep Y9 and Y10 artifacts separate.
 
 ## V8-Y9 owner results | 2026-12-15
 
