@@ -613,3 +613,8 @@ Extracted Cell 1 into an isolated temp dir and passed `palantiri shield`, `scien
 - Fixed `DynamicLaneScheduler` crash in [campaign.py](experiments/avendi_y10/campaign.py) where all workers shared `work_root=root` (`ValueError: duplicate worker work_root`), assigning unique `runtime/{phase}-locks/{pick}` dirs, explicit per-lane `CUDA_VISIBLE_DEVICES`, and `stderr_tail` logging (`93826fd8`).
 - Added non-inline `test_y10_dynamic_scheduler_parallel_workers_and_cuda_env` in [test_y10_palantiri.py](tests/test_y10_palantiri.py) and verified `14 passed in 313.19s` across `tests/test_y10_{palantiri,models,worlds,eval}.py`.
 - Rebuilt [AVENDI_V8_Y10_T4X2.ipynb](notebooks/AVENDI_V8_Y10_T4X2.ipynb) pinned to `93826fd8` (`847,026` bytes, SHA-256 `a2e59a488172f9b70a53a3e10cab12e12328411df38f09b0319666a196d61612`), verified `--check` + 8 isolated Cell 1 checks (`REPLAY_VERIFIED`); live `T4x2` run pending.
+
+### 2026-12-16 | Antigravity | Move Y10 exact-resume manifest outside object directory
+- Fixed `ValueError: checkpoint directory contains missing or untracked components` at update `256` on Kaggle by writing `CHECKPOINT_TYPE_MANIFEST.json` to `tr.store.lineage_root` instead of `objects/<ckpt_sha>` in [training.py](experiments/avendi_y10/training.py) (`2072717a`).
+- Added `test_y10_multi_checkpoint_save_and_exact_resume` in [test_y10_palantiri.py](tests/test_y10_palantiri.py) and verified (`1 passed`, plus `10 passed` in `test_y10_{models,worlds,eval}.py`).
+- Rebuilt [AVENDI_V8_Y10_T4X2.ipynb](notebooks/AVENDI_V8_Y10_T4X2.ipynb) pinned to `2072717a` (`846,951` bytes, SHA-256 `70542af9e54fa33eac1c211dfb272be8a436fb31a87b2607cfa90b0465cbd0b0`), verified `--check` + 8 isolated Cell 1 checks (`REPLAY_VERIFIED`); live `T4x2` run pending.
