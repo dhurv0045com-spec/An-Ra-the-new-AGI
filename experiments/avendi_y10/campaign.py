@@ -162,10 +162,16 @@ def dispatch(root, out, source, minutes=660, smoke=False, devices=("cuda:0", "cu
                             return None
                         pick = admitted[0]
                         attempted.add(pick)
+                        worker_lock_root = root / "runtime" / f"{phase}-locks" / pick
+                        worker_env = (
+                            {"CUDA_VISIBLE_DEVICES": str(dev).split(":", 1)[1]}
+                            if str(dev).startswith("cuda:")
+                            else {}
+                        )
                         print(f"{phase}: {len(done)}/{len(rows)} done; dispatch {pick} -> {dev}", flush=True)
                         return p.WorkerJobSpec(
                             worker_id=pick,
-                            work_root=root,
+                            work_root=worker_lock_root,
                             command=(
                                 sys.executable,
                                 "-m",
@@ -183,6 +189,7 @@ def dispatch(root, out, source, minutes=660, smoke=False, devices=("cuda:0", "cu
                             ),
                             device=dev,
                             canary=smoke,
+                            env=worker_env,
                         )
 
                 def _on_complete(outcome: dict):
@@ -190,8 +197,24 @@ def dispatch(root, out, source, minutes=660, smoke=False, devices=("cuda:0", "cu
                     jid = outcome["worker_id"]
                     with lock_sched:
                         last = "DONE.json" if phase == "fit" else "transfer.json"
+                        if int(outcome.get("exit_code", 0) or 0) != 0:
+                            print(
+                                f"{phase}: {jid} failed (exit_code={outcome.get('exit_code')}): "
+                                f"{(outcome.get('stderr_tail') or '').strip()[-400:]}",
+                                flush=True,
+                            )
                         if not (root / "jobs" / jid / last).exists() and time.time() < deadline and not (root / "errors" / f"{jid}.json").exists():
-                            write(root / "errors" / f"{jid}.json", dict(job=jid, phase=phase, exit_code=outcome.get("exit_code"), reason="worker exited before receipt"))
+                            write(
+                                root / "errors" / f"{jid}.json",
+                                dict(
+                                    job=jid,
+                                    phase=phase,
+                                    exit_code=outcome.get("exit_code"),
+                                    reason="worker exited before receipt",
+                                    stderr_tail=outcome.get("stderr_tail", ""),
+                                    stdout_tail=outcome.get("stdout_tail", ""),
+                                ),
+                            )
                         if phase == "fit" and (root / "jobs" / jid / "DONE.json").is_file():
                             done = completed(root, rows, ident, orch)
                         write(root / "PROGRESS.json", dict(phase=phase, completed=len(done), total=len(rows), attempted=sorted(attempted)))

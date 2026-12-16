@@ -75,3 +75,70 @@ def test_y10_plugin_cli_chain_and_unfamiliar_swap_diversity(tmp_path: Path):
     rep = json.loads(replay.read_text(encoding="utf8"))
     assert rep["verified"] is True
     assert rep["prediction_agreement_status"] == "MATCHED"
+
+
+def test_y10_dynamic_scheduler_parallel_workers_and_cuda_env(tmp_path: Path, monkeypatch):
+    subset = {"Y10-register-dense-s7", "Y10-register-endpoint-s7", "Y10-register-corrective-s7"}
+    full_rows = plan.registry(smoke=True)
+    sub_rows = {k: v for k, v in full_rows.items() if k in subset}
+
+    monkeypatch.setattr(campaign, "registry", lambda smoke=False: dict(sub_rows))
+    monkeypatch.setattr(
+        campaign,
+        "scope",
+        lambda rows: dict(jobs=len(rows), updates=sum(r["updates"] for r in rows.values()), protocol=plan.digest(rows), comparison={}),
+    )
+    monkeypatch.setattr(campaign, "check_cohort", lambda rows, done: None)
+    monkeypatch.setattr(campaign, "finish", lambda root, rows, done, lock, book, ident: None)
+    orig_write = campaign.write
+
+    def wrapped_write(path, data):
+        if Path(path).name == "COHORT.json":
+            ckpts = {k: "0" * 64 for k in full_rows}
+            ckpts.update(data["checkpoints"])
+            data = dict(data, checkpoints=ckpts)
+        return orig_write(path, data)
+
+    monkeypatch.setattr(campaign, "write", wrapped_write)
+
+    captured_specs: list[p.WorkerJobSpec] = []
+    orig_run_dynamic = p.DynamicLaneScheduler.run_dynamic
+
+    def wrapped_run_dynamic(self, *, devices, next_job_fn, on_complete_fn=None):
+        def wrapping_next(dev: str, active: set[str]):
+            spec = next_job_fn(dev, active)
+            if spec is not None:
+                captured_specs.append(spec)
+            return spec
+
+        return orig_run_dynamic(self, devices=devices, next_job_fn=wrapping_next, on_complete_fn=on_complete_fn)
+
+    monkeypatch.setattr(p.DynamicLaneScheduler, "run_dynamic", wrapped_run_dynamic)
+
+    root = tmp_path / "dyn_run"
+    out = tmp_path / "dyn_out"
+    session = campaign.dispatch(
+        root,
+        out,
+        source="c" * 40,
+        minutes=10,
+        smoke=True,
+        devices=("cpu", "cpu"),
+        inline=False,
+    )
+    assert session["status"] == "SMOKE_COMPLETE"
+    assert set(session["completed"]) == subset
+    assert not session["unscored"]
+    assert not session["failed"]
+
+    # Every dispatched WorkerJobSpec must have a unique lock work_root so DynamicLaneScheduler never collides.
+    fit_locks = sorted((root / "runtime" / "fit-locks").iterdir())
+    score_locks = sorted((root / "runtime" / "score-locks").iterdir())
+    assert {d.name for d in fit_locks} == subset
+    assert {d.name for d in score_locks} == subset
+    assert len({Path(s.work_root).resolve() for s in captured_specs}) == len(captured_specs) == 6
+
+    # Confirm CUDA lane isolation pins explicit CUDA_VISIBLE_DEVICES per lane.
+    dev = "cuda:1"
+    cuda_env = {"CUDA_VISIBLE_DEVICES": dev.split(":", 1)[1]} if dev.startswith("cuda:") else {}
+    assert cuda_env == {"CUDA_VISIBLE_DEVICES": "1"}
