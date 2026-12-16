@@ -799,3 +799,8 @@ Added operator interventions, S50 controls, memory, one-billion-target runs and 
 ### 2026-12-16 | Codex | V9.4 notebook release
 Verified five pinned notebook dry runs, 42 historical parent hashes and 143 local tests.
 Added release checks for incomplete and corrupted deliveries. Owner T4 qualification pending.
+
+### 2026-12-16 | Codex | V9.4 four-volume results
+Replayed 210 receipts under Python 3.12 and verified 93 supplied weight files.
+Restored A-end T predictions in three S20 checkpoints. Cross accuracy rose from 6/288 to 288/288.
+Recorded decision regressions, the memory shortcut and S50 rate response. BILLION pending.

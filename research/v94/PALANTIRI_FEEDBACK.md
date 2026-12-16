@@ -36,3 +36,17 @@ component: notebook
 gap_or_bug: Multiple volumes need isolated output roots and independent resume discovery.
 local_workaround: Use an immutable checkout under temporary storage, a distinct volume ID and strict FULL selection per volume.
 suggested_upstream_fix: Add first-class volume identifiers, explicit parent inputs, saved-output crash receipts and an owner-disabled cold-test mode.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: cold replay
+gap_or_bug: Python 3.11 rejected CORE on 13 last-decimal regret differences. Python 3.12 reproduced all four reports exactly.
+local_workaround: Use the Python 3.12 review command in the four-volume report.
+suggested_upstream_fix: Record interpreter versions and use numerically stable sums across every scorer. Test exact replay on both interpreters before release.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: memory measurement
+gap_or_bug: The final two key-matched events alone solve 1152/1152 memory probes.
+local_workaround: Restrict the claim to local conditional edits.
+suggested_upstream_fix: Require a truncated-history baseline and paired worlds with identical recent edits and different answers.
