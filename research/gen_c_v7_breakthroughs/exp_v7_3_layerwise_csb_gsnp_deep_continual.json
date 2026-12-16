@@ -1,0 +1,76 @@
+{
+  "experiment": "Gen C-V7 Exp 3: Layerwise CSB-GSNP (N09-v6) on T=20 Tasks in d=16 Deep Trunk (5x Ambient Capacity)",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "num_tasks": 20,
+  "trunk_dim": 16,
+  "static_r4_capacity_limit": 4,
+  "per_task_full_2layer_adapter_params": 10240,
+  "summary": {
+    "naive_ft": {
+      "early4": 0.2429,
+      "mid8": 0.1506,
+      "late8": 0.2851,
+      "avg20": 0.2229,
+      "avgForget": 0.7325,
+      "layer1Drift": 0.3943,
+      "fwd5step": 0.6499,
+      "adapterParams": 512
+    },
+    "head_only_dsr": {
+      "early4": 0.6494,
+      "mid8": 0.7199,
+      "late8": 0.8429,
+      "avg20": 0.755,
+      "avgForget": 0.2197,
+      "layer1Drift": 0.4312,
+      "fwd5step": 0.766,
+      "adapterParams": 5376
+    },
+    "unfrozen_shared_lora": {
+      "early4": 0.6673,
+      "mid8": 0.6286,
+      "late8": 0.7319,
+      "avg20": 0.6776,
+      "avgForget": 0.2953,
+      "layer1Drift": 0.2352,
+      "fwd5step": 0.7475,
+      "adapterParams": 1792
+    },
+    "static_layerwise_gsnp4": {
+      "early4": 0.4241,
+      "mid8": 0.138,
+      "late8": 0.126,
+      "avg20": 0.1904,
+      "avgForget": 0.0588,
+      "layer1Drift": 0.3409,
+      "fwd5step": 0.126,
+      "adapterParams": 512
+    },
+    "equal_param_replay": {
+      "early4": 0.4966,
+      "mid8": 0.4255,
+      "late8": 0.4841,
+      "avg20": 0.4632,
+      "avgForget": 0.4014,
+      "layer1Drift": 0.263,
+      "fwd5step": 0.6997,
+      "adapterParams": 1792
+    },
+    "layerwise_csb_gsnp_n09v6": {
+      "early4": 0.8952,
+      "mid8": 0.9102,
+      "late8": 0.7537,
+      "avg20": 0.8446,
+      "avgForget": 0,
+      "layer1Drift": 0,
+      "fwd5step": 0.6265,
+      "adapterParams": 2080
+    }
+  }
+}

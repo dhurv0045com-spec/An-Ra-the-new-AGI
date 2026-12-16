@@ -1,0 +1,552 @@
+{
+  "partA_theorem16_dualfiber_signparity_resolution": {
+    "discrete_10seeds_SignedL1_Cycle5Baseline": {
+      "meanL2": 0.9289,
+      "meanL3": 0.819,
+      "meanL10": 0.6651,
+      "perfectL10Seeds": 3,
+      "distinct4SlotSeeds": 5,
+      "runs": [
+        {
+          "seed": 0,
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9968
+        },
+        {
+          "seed": 1,
+          "L2": 0.9766,
+          "L3": 0.7682,
+          "L10": 0.8255,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.382
+        },
+        {
+          "seed": 2,
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9955
+        },
+        {
+          "seed": 3,
+          "L2": 0.9375,
+          "L3": 0.862,
+          "L10": 0.4375,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9973
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 0.7292,
+          "L10": 0.8516,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.4802
+        },
+        {
+          "seed": 5,
+          "L2": 0.7969,
+          "L3": 0.6641,
+          "L10": 0.401,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9969
+        },
+        {
+          "seed": 6,
+          "L2": 0.8281,
+          "L3": 0.7031,
+          "L10": 0.3229,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9932
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9963
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9949
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9973
+        }
+      ]
+    },
+    "discrete_10seeds_DeltaPlus_UnboundedSinkhorn_Iteration1": {
+      "meanL2": 0.9297,
+      "meanL3": 0.8703,
+      "meanL10": 0.6841,
+      "perfectL10Seeds": 5,
+      "distinct4SlotSeeds": 5,
+      "meanLearnedSimplexGate": 0.9956,
+      "note": "Revealed unbounded router logits underflow Sinkhorn on 5/10 seeds; 5/5 bijective seeds hit exact L10=1.0000.",
+      "runs": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9963
+        },
+        {
+          "seed": 1,
+          "L2": 0.7344,
+          "L3": 0.6536,
+          "L10": 0.2526,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9955
+        },
+        {
+          "seed": 2,
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9928
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9957
+        },
+        {
+          "seed": 4,
+          "L2": 0.9375,
+          "L3": 0.8542,
+          "L10": 0.3698,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9968
+        },
+        {
+          "seed": 5,
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9969
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9963
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9968
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9943
+        },
+        {
+          "seed": 9,
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.4063,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9943
+        }
+      ]
+    },
+    "discrete_10seeds_DeltaPlus_BoundedSinkhorn_Iteration2": {
+      "meanL2": 0.9617,
+      "meanL3": 0.9167,
+      "meanL10": 0.7813,
+      "perfectL10Seeds": 6,
+      "distinct4SlotSeeds": 9,
+      "meanLearnedSimplexGate": 0.9972,
+      "note": "Lifted bijective routing from 5/10 to 9/10; Euclidean simplex projection left boundary dead-corner traps on 3 seeds.",
+      "runs": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9944
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9966
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9983
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9975
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9979
+        },
+        {
+          "seed": 5,
+          "L2": 0.8672,
+          "L3": 0.7005,
+          "L10": 0.3255,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9975
+        },
+        {
+          "seed": 6,
+          "L2": 0.8281,
+          "L3": 0.7083,
+          "L10": 0.2526,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.995
+        },
+        {
+          "seed": 7,
+          "L2": 0.9219,
+          "L3": 0.7578,
+          "L10": 0.2969,
+          "distinctRouterSlots": 3,
+          "learnedSimplexGate": 0.9982
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 0.9375,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9981
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9984
+        }
+      ]
+    },
+    "discrete_10seeds_DeltaPlus_AnnealedProj_Iteration3": {
+      "meanL2": 0.8805,
+      "meanL3": 0.7768,
+      "meanL10": 0.7018,
+      "perfectL10Seeds": 6,
+      "distinct4SlotSeeds": 10,
+      "meanLearnedSimplexGate": 0.9012,
+      "note": "Achieved 10/10 bijective 4-slot routing, proving remaining failure was Euclidean simplex boundary trapping, NOT routing.",
+      "runs": [
+        {
+          "seed": 0,
+          "L2": 0.5234,
+          "L3": 0.1641,
+          "L10": 0.1771,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.5276
+        },
+        {
+          "seed": 1,
+          "L2": 0.875,
+          "L3": 0.7318,
+          "L10": 0.3932,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9918
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.997
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9956
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9897
+        },
+        {
+          "seed": 5,
+          "L2": 0.6484,
+          "L3": 0.2318,
+          "L10": 0.2448,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.5824
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9956
+        },
+        {
+          "seed": 7,
+          "L2": 0.7578,
+          "L3": 0.6406,
+          "L10": 0.2031,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9838
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9603
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9886
+        }
+      ]
+    },
+    "discrete_10seeds_DeltaPlus_MirrorSimplex_Cycle6Theorem16": {
+      "meanL2": 0.7234,
+      "meanL3": 0.6289,
+      "meanL10": 0.4284,
+      "perfectL10Seeds": 1,
+      "distinct4SlotSeeds": 10,
+      "meanLearnedSimplexGate": 0.7918,
+      "passesCycle5Q1Bar_L10_ge_085": false,
+      "passesCycle5Q2Bar_L10_ge_090": false,
+      "runs": [
+        {
+          "seed": 0,
+          "L2": 0.7734,
+          "L3": 0.6042,
+          "L10": 0.3203,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.8781
+        },
+        {
+          "seed": 1,
+          "L2": 0.3359,
+          "L3": 0.2813,
+          "L10": 0.1484,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.7689
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9404
+        },
+        {
+          "seed": 3,
+          "L2": 0.9219,
+          "L3": 0.8698,
+          "L10": 0.5964,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.8928
+        },
+        {
+          "seed": 4,
+          "L2": 0.6641,
+          "L3": 0.513,
+          "L10": 0.3099,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.5647
+        },
+        {
+          "seed": 5,
+          "L2": 0.7891,
+          "L3": 0.5547,
+          "L10": 0.2318,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.4874
+        },
+        {
+          "seed": 6,
+          "L2": 0.3828,
+          "L3": 0.3906,
+          "L10": 0.1953,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.8644
+        },
+        {
+          "seed": 7,
+          "L2": 0.9609,
+          "L3": 0.9167,
+          "L10": 0.7943,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9077
+        },
+        {
+          "seed": 8,
+          "L2": 0.8281,
+          "L3": 0.7083,
+          "L10": 0.487,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.6593
+        },
+        {
+          "seed": 9,
+          "L2": 0.5781,
+          "L3": 0.4505,
+          "L10": 0.2005,
+          "distinctRouterSlots": 4,
+          "learnedSimplexGate": 0.9544
+        }
+      ]
+    },
+    "continuous_SO3_5seeds_DeltaPlus": {
+      "meanL12_MSE": 0.000206,
+      "meanL12_SignAcc": 1,
+      "meanLearnedPolarWeight": 0.9838,
+      "passesCycle5Q1Bar_SignAcc_ge_099": true,
+      "runs": [
+        {
+          "seed": 0,
+          "L12_MSE": 0.000222,
+          "L12_SignAcc": 1,
+          "learnedPolarWeight": 0.9806
+        },
+        {
+          "seed": 1,
+          "L12_MSE": 0.000258,
+          "L12_SignAcc": 1,
+          "learnedPolarWeight": 0.9794
+        },
+        {
+          "seed": 2,
+          "L12_MSE": 0.000133,
+          "L12_SignAcc": 1,
+          "learnedPolarWeight": 0.9833
+        },
+        {
+          "seed": 3,
+          "L12_MSE": 0.000198,
+          "L12_SignAcc": 1,
+          "learnedPolarWeight": 0.9845
+        },
+        {
+          "seed": 4,
+          "L12_MSE": 0.000218,
+          "L12_SignAcc": 1,
+          "learnedPolarWeight": 0.9911
+        }
+      ]
+    },
+    "ce16_signed_irreversible_merge_boundary": {
+      "target": "[[-1,-1],[0,0]] (Signed Irreversible Merge)",
+      "dualFiber_DeltaPlus_MSE": 0.34095,
+      "dualFiber_SignedL1_MSE": 0.000919
+    }
+  },
+  "partB_problem2_sqfl_vs_backprop": {
+    "compositional_L10_5seeds": {
+      "mean_Backprop_Adam_L10_4ops": 0.7604,
+      "mean_SQFL_L10_4ops": 1,
+      "novelOpAllocatedCount": "5/5",
+      "mean_SQFL_L10_5ops_after_alloc": 1,
+      "runs": [
+        {
+          "seed": 0,
+          "backprop_Adam_L10_4ops": 0.8313,
+          "sqfl_L10_4ops": 1,
+          "sqfl_novel_op_detected_and_allocated": true,
+          "sqfl_L10_5ops_after_allocation": 1
+        },
+        {
+          "seed": 1,
+          "backprop_Adam_L10_4ops": 0.9812,
+          "sqfl_L10_4ops": 1,
+          "sqfl_novel_op_detected_and_allocated": true,
+          "sqfl_L10_5ops_after_allocation": 1
+        },
+        {
+          "seed": 2,
+          "backprop_Adam_L10_4ops": 0.5729,
+          "sqfl_L10_4ops": 1,
+          "sqfl_novel_op_detected_and_allocated": true,
+          "sqfl_L10_5ops_after_allocation": 1
+        },
+        {
+          "seed": 3,
+          "backprop_Adam_L10_4ops": 0.875,
+          "sqfl_L10_4ops": 1,
+          "sqfl_novel_op_detected_and_allocated": true,
+          "sqfl_L10_5ops_after_allocation": 1
+        },
+        {
+          "seed": 4,
+          "backprop_Adam_L10_4ops": 0.5417,
+          "sqfl_L10_4ops": 1,
+          "sqfl_novel_op_detected_and_allocated": true,
+          "sqfl_L10_5ops_after_allocation": 1
+        }
+      ]
+    },
+    "sqfl_nonlinear_counterexample": {
+      "task": "Quadratic complex squaring map z -> z^2 (non-linear state-dependent counterexample)",
+      "linear_SQFL_MSE": 0.2971,
+      "nonlinear_Backprop_MLP_MSE": 0.000233,
+      "lesson": "SQFL excels at associative operator factorization in lifted/linear latent coordinates, but requires a nonlinear encoder (lifting map) before linear factorization applies to nonlinear state maps."
+    }
+  }
+}

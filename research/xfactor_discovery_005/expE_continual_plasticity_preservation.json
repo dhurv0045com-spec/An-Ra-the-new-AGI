@@ -1,0 +1,334 @@
+{
+  "part1_five_way_diagnosis": {
+    "accuracy": 1,
+    "cases": [
+      {
+        "name": "Scenario1_Compose_a_squared",
+        "expected": "NEW_COMPOSITION",
+        "signals": {
+          "bestCompositionAcc": 1,
+          "oldTaskDriftOnSameOp": 0,
+          "epistemicDisagreementOnUnseen": 0,
+          "subspaceProjectionResidual": 0
+        },
+        "predicted": "NEW_COMPOSITION",
+        "correct": true
+      },
+      {
+        "name": "Scenario2_Drifted_Op_b_Updated_Rule",
+        "expected": "MODIFY_EXISTING",
+        "signals": {
+          "bestCompositionAcc": 0.5,
+          "oldTaskDriftOnSameOp": 0.375,
+          "epistemicDisagreementOnUnseen": 0,
+          "subspaceProjectionResidual": 0
+        },
+        "predicted": "MODIFY_EXISTING",
+        "correct": true
+      },
+      {
+        "name": "Scenario3_Ambiguous_L2_Only_Gauge",
+        "expected": "ACQUIRE_INFORMATION",
+        "signals": {
+          "bestCompositionAcc": 0.5,
+          "oldTaskDriftOnSameOp": 0,
+          "epistemicDisagreementOnUnseen": 0.85,
+          "subspaceProjectionResidual": 0
+        },
+        "predicted": "ACQUIRE_INFORMATION",
+        "correct": true
+      },
+      {
+        "name": "Scenario4_New_Orthogonal_Latent_Coords",
+        "expected": "EXPAND_REPRESENTATION",
+        "signals": {
+          "bestCompositionAcc": 0.25,
+          "oldTaskDriftOnSameOp": 0,
+          "epistemicDisagreementOnUnseen": 0.02,
+          "subspaceProjectionResidual": 0.94
+        },
+        "predicted": "EXPAND_REPRESENTATION",
+        "correct": true
+      },
+      {
+        "name": "Scenario5_New_Swap_Inside_Subspace",
+        "expected": "ALLOCATE_NEW_PRIMITIVE",
+        "signals": {
+          "bestCompositionAcc": 0.625,
+          "oldTaskDriftOnSameOp": 0,
+          "epistemicDisagreementOnUnseen": 0.01,
+          "subspaceProjectionResidual": 0.01
+        },
+        "predicted": "ALLOCATE_NEW_PRIMITIVE",
+        "correct": true
+      }
+    ]
+  },
+  "part2_shared_backbone_stress_test": {
+    "Naive_FineTune": {
+      "meanOldMseBefore": 0,
+      "meanOldMseAfter": 0.155633,
+      "meanForgettingDelta": 0.155633,
+      "meanOldRouteAfter": 1,
+      "meanNewTask4Mse": 0,
+      "meanNewTask4RouteAcc": 1,
+      "runs": [
+        {
+          "seed": 0,
+          "strategy": "Naive_FineTune",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.15403,
+          "forgettingMseDelta": 0.15403,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 1,
+          "strategy": "Naive_FineTune",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.156096,
+          "forgettingMseDelta": 0.156096,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 2,
+          "strategy": "Naive_FineTune",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.145449,
+          "forgettingMseDelta": 0.145449,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 3,
+          "strategy": "Naive_FineTune",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.156184,
+          "forgettingMseDelta": 0.156184,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 4,
+          "strategy": "Naive_FineTune",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.166404,
+          "forgettingMseDelta": 0.166404,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1
+        }
+      ]
+    },
+    "Full_Freeze_Encoder": {
+      "meanOldMseBefore": 0,
+      "meanOldMseAfter": 0.000102,
+      "meanForgettingDelta": 0.000101,
+      "meanOldRouteAfter": 1,
+      "meanNewTask4Mse": 0.125331,
+      "meanNewTask4RouteAcc": 1,
+      "runs": [
+        {
+          "seed": 0,
+          "strategy": "Full_Freeze_Encoder",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000103,
+          "forgettingMseDelta": 0.000102,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125309,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 1,
+          "strategy": "Full_Freeze_Encoder",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000118,
+          "forgettingMseDelta": 0.000118,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125263,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 2,
+          "strategy": "Full_Freeze_Encoder",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000121,
+          "forgettingMseDelta": 0.00012,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125249,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 3,
+          "strategy": "Full_Freeze_Encoder",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000086,
+          "forgettingMseDelta": 0.000085,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125359,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 4,
+          "strategy": "Full_Freeze_Encoder",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000081,
+          "forgettingMseDelta": 0.000081,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125473,
+          "newTask4RouteAcc": 1
+        }
+      ]
+    },
+    "EWC_Quadratic": {
+      "meanOldMseBefore": 0,
+      "meanOldMseAfter": 0.000122,
+      "meanForgettingDelta": 0.000122,
+      "meanOldRouteAfter": 1,
+      "meanNewTask4Mse": 0.12519,
+      "meanNewTask4RouteAcc": 1,
+      "runs": [
+        {
+          "seed": 0,
+          "strategy": "EWC_Quadratic",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000121,
+          "forgettingMseDelta": 0.00012,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125199,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 1,
+          "strategy": "EWC_Quadratic",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000122,
+          "forgettingMseDelta": 0.000122,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125135,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 2,
+          "strategy": "EWC_Quadratic",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000138,
+          "forgettingMseDelta": 0.000138,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125187,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 3,
+          "strategy": "EWC_Quadratic",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000113,
+          "forgettingMseDelta": 0.000113,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125275,
+          "newTask4RouteAcc": 1
+        },
+        {
+          "seed": 4,
+          "strategy": "EWC_Quadratic",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000115,
+          "forgettingMseDelta": 0.000115,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0.125152,
+          "newTask4RouteAcc": 1
+        }
+      ]
+    },
+    "FP_OSE_Nullspace": {
+      "meanOldMseBefore": 0,
+      "meanOldMseAfter": 0.000065,
+      "meanForgettingDelta": 0.000065,
+      "meanOldRouteAfter": 1,
+      "meanNewTask4Mse": 0,
+      "meanNewTask4RouteAcc": 1,
+      "runs": [
+        {
+          "seed": 0,
+          "strategy": "FP_OSE_Nullspace",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000065,
+          "forgettingMseDelta": 0.000065,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1,
+          "exactInitPreservationDiff": 0.00006496
+        },
+        {
+          "seed": 1,
+          "strategy": "FP_OSE_Nullspace",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000073,
+          "forgettingMseDelta": 0.000073,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1,
+          "exactInitPreservationDiff": 0.00007373
+        },
+        {
+          "seed": 2,
+          "strategy": "FP_OSE_Nullspace",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000065,
+          "forgettingMseDelta": 0.000065,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1,
+          "exactInitPreservationDiff": 0.00006485
+        },
+        {
+          "seed": 3,
+          "strategy": "FP_OSE_Nullspace",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000051,
+          "forgettingMseDelta": 0.000051,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1,
+          "exactInitPreservationDiff": 0.00005076
+        },
+        {
+          "seed": 4,
+          "strategy": "FP_OSE_Nullspace",
+          "oldMseBefore": 0,
+          "oldMseAfter": 0.000069,
+          "forgettingMseDelta": 0.000069,
+          "oldRouteBefore": 1,
+          "oldRouteAfter": 1,
+          "newTask4Mse": 0,
+          "newTask4RouteAcc": 1,
+          "exactInitPreservationDiff": 0.00006898
+        }
+      ]
+    }
+  }
+}

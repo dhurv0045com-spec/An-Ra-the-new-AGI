@@ -1,0 +1,69 @@
+{
+  "suite": "HEXCORE Gen C-V5 Exact Mathematical Proofs (Theorems 34-38, CE-37..CE-41)",
+  "theorems": [
+    {
+      "theorem": "Theorem 34 & CE-37 (Mixed-Token Majority + Logit-Scale Router Collapse & Residual-Delta Cure)",
+      "ce37_convex_expected_dL_dalpha": "22/125",
+      "ce37_convex_pushes_alpha_down": true,
+      "thm34_residual_syntax_dL_dalpha": "0",
+      "thm34_residual_expected_dL_dalpha": "-12/25",
+      "thm34_residual_lifts_alpha": true,
+      "verified": true
+    },
+    {
+      "theorem": "Theorem 35 & CE-38 (Weyl-Certified Amortized Spectral Guard)",
+      "ns5_max_singular_gain": 1.202368,
+      "ns5_argmax_x": 0.00411,
+      "certified_c_ns": "5/4",
+      "typical_s20_1000_steps_exact_checks": 0,
+      "typical_s20_final_upper_bound": 0.748751,
+      "adversarial_200_steps_exact_checks": 192,
+      "adversarial_violations": 0,
+      "ce38_naive_periodic16_max_sigma": "19/4",
+      "ce38_violates_tau_1": true,
+      "verified": true
+    },
+    {
+      "theorem": "Theorem 36 & CE-39 (Shared-Backbone Representation Drift Decomposition & Layerwise Adapter Law)",
+      "ce39_head_only_drift_on_q_old": "0",
+      "ce39_actual_task0_output_error": "1",
+      "thm36_layerwise_task0_error": "0",
+      "thm36_layerwise_task1_error": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem 37 & CE-40 (X8 N08 Weight No-Op & Trace-Format Fragility vs Latent Internalization)",
+      "unweighted_ce": "249/160",
+      "x8_1p5x_weighted_ce": "249/160",
+      "x8_weight_is_exact_noop": true,
+      "ce40_trace_len_L2": 26,
+      "ce40_trace_len_L4": 42,
+      "ce40_eval_budget": 32,
+      "ce40_trace_truncates_at_L4": true,
+      "thm37_latent_internalized_fits_L16": true,
+      "verified": true
+    },
+    {
+      "theorem": "Theorem 38 & CE-41 (Non-Degenerate Curator EIG & Closed-Loop Metacognition Dominance)",
+      "ce41_x8_collision_witness": {
+        "start": 0,
+        "DBL": 0,
+        "NEG": 0
+      },
+      "ce41_depth1_collision_rate": "5/138",
+      "ce41_depth1_colliding_pairs": 5,
+      "ce41_depth1_total_pairs": 138,
+      "thm38_distinguishing_witness": {
+        "start": 1,
+        "DBL": 2,
+        "NEG": 22,
+        "eig_bits": 1.0
+      },
+      "thm38_unconnected_acc": "1/2",
+      "thm38_closed_loop_revise_acc": "4/5",
+      "thm38_closed_loop_gain": "3/10",
+      "verified": true
+    }
+  ],
+  "all_verified": true
+}

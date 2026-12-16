@@ -1,0 +1,50 @@
+{
+  "partA_Q8_Q9_Q10_invention_and_preservation": {
+    "phase1_old_loss": 0.0001112,
+    "before_invention_old_ops": {
+      "L3": 1,
+      "L10": 1,
+      "L20": 1,
+      "landauer": {
+        "a": 0,
+        "c": 0,
+        "d": 0
+      }
+    },
+    "Q10_missing_capability_detection": {
+      "bestExistingCompositionAccOnB": 0.75,
+      "targetEmpiricalLandauerBits": 0.5,
+      "detectedMissingCapability": true
+    },
+    "phase2_invented_b_loss": 0.0000364,
+    "Q9_after_invention_old_ops": {
+      "L3": 1,
+      "L10": 1,
+      "L20": 1
+    },
+    "Q9_exact_forgetting_L20": 0,
+    "Q8_zero_shot_compositional_mixed_with_b": {
+      "L3_with_b": 1,
+      "L10_with_b": 1,
+      "L20_with_b": 1,
+      "landauer_invented_b": 0.4987
+    }
+  },
+  "partB_Q3_unlabeled_primitive_discovery": {
+    "uniqueSlotsDiscovered": 4,
+    "episodeToSlotMap": {
+      "c": 2,
+      "a": 0,
+      "d": 1,
+      "b": 3
+    },
+    "discoveredL1Acc": 1,
+    "discoveredL10CompositionalAcc": 1,
+    "discoveredLandauerBits": {
+      "c": 0.4955,
+      "a": 0.2465,
+      "d": 0.4933,
+      "b": 0.2476
+    }
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "c4_06_hidden_worlds": {
+    "N16": {
+      "L16": [
+        {
+          "s0": 12,
+          "seqLen": 16,
+          "target": 6,
+          "pred": 6
+        },
+        {
+          "s0": 6,
+          "seqLen": 16,
+          "target": 15,
+          "pred": 15
+        },
+        {
+          "s0": 10,
+          "seqLen": 16,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 15,
+          "seqLen": 16,
+          "target": 6,
+          "pred": 6
+        },
+        {
+          "s0": 13,
+          "seqLen": 16,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 7,
+          "seqLen": 16,
+          "target": 2,
+          "pred": 2
+        }
+      ],
+      "L32": [
+        {
+          "s0": 1,
+          "seqLen": 32,
+          "target": 2,
+          "pred": 2
+        },
+        {
+          "s0": 9,
+          "seqLen": 32,
+          "target": 1,
+          "pred": 1
+        },
+        {
+          "s0": 9,
+          "seqLen": 32,
+          "target": 12,
+          "pred": 12
+        },
+        {
+          "s0": 9,
+          "seqLen": 32,
+          "target": 4,
+          "pred": 4
+        },
+        {
+          "s0": 13,
+          "seqLen": 32,
+          "target": 2,
+          "pred": 2
+        },
+        {
+          "s0": 1,
+          "seqLen": 32,
+          "target": 2,
+          "pred": 2
+        }
+      ],
+      "L64": [
+        {
+          "s0": 0,
+          "seqLen": 64,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 1,
+          "seqLen": 64,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 13,
+          "seqLen": 64,
+          "target": 15,
+          "pred": 15
+        },
+        {
+          "s0": 6,
+          "seqLen": 64,
+          "target": 3,
+          "pred": 3
+        },
+        {
+          "s0": 6,
+          "seqLen": 64,
+          "target": 4,
+          "pred": 4
+        },
+        {
+          "s0": 10,
+          "seqLen": 64,
+          "target": 5,
+          "pred": 5
+        }
+      ]
+    },
+    "N32": {
+      "L16": [
+        {
+          "s0": 30,
+          "seqLen": 16,
+          "target": 2,
+          "pred": 2
+        },
+        {
+          "s0": 22,
+          "seqLen": 16,
+          "target": 21,
+          "pred": 21
+        },
+        {
+          "s0": 21,
+          "seqLen": 16,
+          "target": 29,
+          "pred": 29
+        },
+        {
+          "s0": 4,
+          "seqLen": 16,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 11,
+          "seqLen": 16,
+          "target": 25,
+          "pred": 25
+        },
+        {
+          "s0": 18,
+          "seqLen": 16,
+          "target": 6,
+          "pred": 6
+        }
+      ],
+      "L32": [
+        {
+          "s0": 24,
+          "seqLen": 32,
+          "target": 17,
+          "pred": 17
+        },
+        {
+          "s0": 17,
+          "seqLen": 32,
+          "target": 19,
+          "pred": 19
+        },
+        {
+          "s0": 11,
+          "seqLen": 32,
+          "target": 5,
+          "pred": 5
+        },
+        {
+          "s0": 27,
+          "seqLen": 32,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 18,
+          "seqLen": 32,
+          "target": 5,
+          "pred": 5
+        },
+        {
+          "s0": 10,
+          "seqLen": 32,
+          "target": 31,
+          "pred": 31
+        }
+      ],
+      "L64": [
+        {
+          "s0": 29,
+          "seqLen": 64,
+          "target": 16,
+          "pred": 16
+        },
+        {
+          "s0": 0,
+          "seqLen": 64,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 13,
+          "seqLen": 64,
+          "target": 6,
+          "pred": 6
+        },
+        {
+          "s0": 5,
+          "seqLen": 64,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 28,
+          "seqLen": 64,
+          "target": 5,
+          "pred": 5
+        },
+        {
+          "s0": 22,
+          "seqLen": 64,
+          "target": 4,
+          "pred": 4
+        }
+      ]
+    },
+    "N64": {
+      "L16": [
+        {
+          "s0": 58,
+          "seqLen": 16,
+          "target": 38,
+          "pred": 38
+        },
+        {
+          "s0": 29,
+          "seqLen": 16,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 3,
+          "seqLen": 16,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 25,
+          "seqLen": 16,
+          "target": 62,
+          "pred": 62
+        },
+        {
+          "s0": 34,
+          "seqLen": 16,
+          "target": 46,
+          "pred": 46
+        },
+        {
+          "s0": 58,
+          "seqLen": 16,
+          "target": 47,
+          "pred": 47
+        }
+      ],
+      "L32": [
+        {
+          "s0": 3,
+          "seqLen": 32,
+          "target": 20,
+          "pred": 20
+        },
+        {
+          "s0": 57,
+          "seqLen": 32,
+          "target": 60,
+          "pred": 60
+        },
+        {
+          "s0": 56,
+          "seqLen": 32,
+          "target": 62,
+          "pred": 62
+        },
+        {
+          "s0": 46,
+          "seqLen": 32,
+          "target": 63,
+          "pred": 63
+        },
+        {
+          "s0": 42,
+          "seqLen": 32,
+          "target": 10,
+          "pred": 10
+        },
+        {
+          "s0": 35,
+          "seqLen": 32,
+          "target": 24,
+          "pred": 24
+        }
+      ],
+      "L64": [
+        {
+          "s0": 16,
+          "seqLen": 64,
+          "target": 32,
+          "pred": 32
+        },
+        {
+          "s0": 55,
+          "seqLen": 64,
+          "target": 12,
+          "pred": 12
+        },
+        {
+          "s0": 8,
+          "seqLen": 64,
+          "target": 44,
+          "pred": 44
+        },
+        {
+          "s0": 3,
+          "seqLen": 64,
+          "target": 9,
+          "pred": 9
+        },
+        {
+          "s0": 30,
+          "seqLen": 64,
+          "target": 22,
+          "pred": 22
+        },
+        {
+          "s0": 10,
+          "seqLen": 64,
+          "target": 32,
+          "pred": 32
+        }
+      ]
+    },
+    "N128": {
+      "L16": [
+        {
+          "s0": 6,
+          "seqLen": 16,
+          "target": 115,
+          "pred": 115
+        },
+        {
+          "s0": 30,
+          "seqLen": 16,
+          "target": 108,
+          "pred": 108
+        },
+        {
+          "s0": 113,
+          "seqLen": 16,
+          "target": 37,
+          "pred": 37
+        },
+        {
+          "s0": 30,
+          "seqLen": 16,
+          "target": 107,
+          "pred": 107
+        },
+        {
+          "s0": 78,
+          "seqLen": 16,
+          "target": 86,
+          "pred": 86
+        },
+        {
+          "s0": 9,
+          "seqLen": 16,
+          "target": 84,
+          "pred": 84
+        }
+      ],
+      "L32": [
+        {
+          "s0": 52,
+          "seqLen": 32,
+          "target": 113,
+          "pred": 113
+        },
+        {
+          "s0": 5,
+          "seqLen": 32,
+          "target": 36,
+          "pred": 36
+        },
+        {
+          "s0": 97,
+          "seqLen": 32,
+          "target": 71,
+          "pred": 71
+        },
+        {
+          "s0": 10,
+          "seqLen": 32,
+          "target": 82,
+          "pred": 82
+        },
+        {
+          "s0": 27,
+          "seqLen": 32,
+          "target": 101,
+          "pred": 101
+        },
+        {
+          "s0": 105,
+          "seqLen": 32,
+          "target": 36,
+          "pred": 36
+        }
+      ],
+      "L64": [
+        {
+          "s0": 62,
+          "seqLen": 64,
+          "target": 106,
+          "pred": 106
+        },
+        {
+          "s0": 53,
+          "seqLen": 64,
+          "target": 75,
+          "pred": 75
+        },
+        {
+          "s0": 8,
+          "seqLen": 64,
+          "target": 2,
+          "pred": 2
+        },
+        {
+          "s0": 76,
+          "seqLen": 64,
+          "target": 84,
+          "pred": 84
+        },
+        {
+          "s0": 116,
+          "seqLen": 64,
+          "target": 3,
+          "pred": 3
+        },
+        {
+          "s0": 84,
+          "seqLen": 64,
+          "target": 104,
+          "pred": 104
+        }
+      ]
+    }
+  },
+  "c4_08_unfamiliar_transfer": {
+    "Dyck1_BracketDepth_16": {
+      "L2": [
+        {
+          "s0": 8,
+          "seqLen": 2,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 12,
+          "seqLen": 2,
+          "target": 11,
+          "pred": 11
+        },
+        {
+          "s0": 8,
+          "seqLen": 2,
+          "target": 7,
+          "pred": 7
+        },
+        {
+          "s0": 3,
+          "seqLen": 2,
+          "target": 3,
+          "pred": 3
+        },
+        {
+          "s0": 12,
+          "seqLen": 2,
+          "target": 11,
+          "pred": 11
+        },
+        {
+          "s0": 2,
+          "seqLen": 2,
+          "target": 2,
+          "pred": 2
+        }
+      ],
+      "unseenLong": [
+        {
+          "s0": 6,
+          "seqLen": 24,
+          "target": 3,
+          "pred": 3
+        },
+        {
+          "s0": 12,
+          "seqLen": 24,
+          "target": 10,
+          "pred": 10
+        },
+        {
+          "s0": 13,
+          "seqLen": 24,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 14,
+          "seqLen": 24,
+          "target": 13,
+          "pred": 13
+        },
+        {
+          "s0": 4,
+          "seqLen": 24,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 9,
+          "seqLen": 24,
+          "target": 8,
+          "pred": 8
+        }
+      ]
+    },
+    "Grid4x4_WallNav_16": {
+      "L2": [
+        {
+          "s0": 8,
+          "seqLen": 2,
+          "target": 12,
+          "pred": 12
+        },
+        {
+          "s0": 12,
+          "seqLen": 2,
+          "target": 12,
+          "pred": 12
+        },
+        {
+          "s0": 8,
+          "seqLen": 2,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 3,
+          "seqLen": 2,
+          "target": 3,
+          "pred": 3
+        },
+        {
+          "s0": 12,
+          "seqLen": 2,
+          "target": 13,
+          "pred": 13
+        },
+        {
+          "s0": 2,
+          "seqLen": 2,
+          "target": 2,
+          "pred": 2
+        }
+      ],
+      "unseenLong": [
+        {
+          "s0": 15,
+          "seqLen": 32,
+          "target": 1,
+          "pred": 1
+        },
+        {
+          "s0": 3,
+          "seqLen": 32,
+          "target": 15,
+          "pred": 15
+        },
+        {
+          "s0": 9,
+          "seqLen": 32,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 3,
+          "seqLen": 32,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 11,
+          "seqLen": 32,
+          "target": 4,
+          "pred": 4
+        },
+        {
+          "s0": 10,
+          "seqLen": 32,
+          "target": 10,
+          "pred": 10
+        }
+      ]
+    },
+    "Register_Mod16_ALU": {
+      "L2": [
+        {
+          "s0": 8,
+          "seqLen": 2,
+          "target": 14,
+          "pred": 14
+        },
+        {
+          "s0": 12,
+          "seqLen": 2,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 8,
+          "seqLen": 2,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 3,
+          "seqLen": 2,
+          "target": 7,
+          "pred": 7
+        },
+        {
+          "s0": 12,
+          "seqLen": 2,
+          "target": 11,
+          "pred": 11
+        },
+        {
+          "s0": 2,
+          "seqLen": 2,
+          "target": 6,
+          "pred": 6
+        }
+      ],
+      "unseenLong": [
+        {
+          "s0": 15,
+          "seqLen": 32,
+          "target": 9,
+          "pred": 9
+        },
+        {
+          "s0": 3,
+          "seqLen": 32,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 9,
+          "seqLen": 32,
+          "target": 1,
+          "pred": 1
+        },
+        {
+          "s0": 3,
+          "seqLen": 32,
+          "target": 0,
+          "pred": 0
+        },
+        {
+          "s0": 11,
+          "seqLen": 32,
+          "target": 8,
+          "pred": 8
+        },
+        {
+          "s0": 10,
+          "seqLen": 32,
+          "target": 0,
+          "pred": 0
+        }
+      ]
+    }
+  }
+}

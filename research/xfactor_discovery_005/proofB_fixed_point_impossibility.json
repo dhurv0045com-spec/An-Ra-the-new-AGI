@@ -1,0 +1,68 @@
+{
+  "theorem": "Theorem 12 (CE-14: No-Free-Lunch for Label-Free Internal Progress)",
+  "classification": "NEWLY_DERIVED_EXACT_PROOF_OVER_Q",
+  "proof_summary": "The state-swap isometry SWAP(p, 1-p) = (1-p, p) maps a 100%-correct contractive trajectory bijectively onto a 0%-correct contractive trajectory while preserving delta_t, gamma_t, entropy S_t, dS_t, and mass conservation identically over Q at every step t. Therefore, NO purely internal trajectory metric can distinguish useful reasoning from confident convergence to an incorrect fixed point. Grounding in a verifiable constraint/evidence residual R(h_t) plus multi-hypothesis epistemic spread U(h_t) is mathematically necessary.",
+  "adversarial_cases": {
+    "Healthy_Contractive_Correct": {
+      "true_semantics": "PROGRESSING toward correct answer",
+      "cycle4_labels": [
+        "NEUTRAL",
+        "IMPROVING",
+        "IMPROVING",
+        "IMPROVING",
+        "IMPROVING"
+      ],
+      "gcr_labels": [
+        "PROGRESSING",
+        "PROGRESSING",
+        "PROGRESSING",
+        "PROGRESSING",
+        "PROGRESSING"
+      ],
+      "cycle4_correct": true,
+      "gcr_correct": true
+    },
+    "Adversary_B2_Confident_Wrong_Attractor": {
+      "true_semantics": "WRONG_FIXED_POINT (accuracy=0.0, confidence->100% on WRONG answer)",
+      "internal_stats_identical_to_Healthy": true,
+      "cycle4_labels": [
+        "NEUTRAL",
+        "IMPROVING",
+        "IMPROVING",
+        "IMPROVING",
+        "IMPROVING"
+      ],
+      "gcr_labels": [
+        "REVERSIBLE_EXPLORATION",
+        "WRONG_FIXED_POINT",
+        "WRONG_FIXED_POINT",
+        "WRONG_FIXED_POINT",
+        "WRONG_FIXED_POINT"
+      ],
+      "cycle4_fooled": true,
+      "gcr_caught_wrong_fixed_point": true
+    },
+    "Adversary_B3_Reversible_Detour": {
+      "true_semantics": "REVERSIBLE_EXPLORATION (t=1,2) -> VERIFIED_HALT (t=3, acc=1.0)",
+      "cycle4_labels": [
+        "NEUTRAL",
+        "DAMAGING_CYCLIC_NONCONTRACTIVE",
+        "DAMAGING_CYCLIC_NONCONTRACTIVE"
+      ],
+      "gcr_labels": [
+        "REVERSIBLE_EXPLORATION",
+        "REVERSIBLE_EXPLORATION",
+        "VERIFIED_HALT"
+      ],
+      "cycle4_falsely_killed": true,
+      "gcr_succeeded": true
+    },
+    "Adversary_B4_Underspecified_Information_Deficit": {
+      "true_semantics": "REQUEST_INFORMATION (two distinct constraint-consistent solutions)",
+      "cycle4_label": "PRESERVING_HALT",
+      "gcr_label": "REQUEST_INFORMATION",
+      "cycle4_fooled_into_premature_halt": true,
+      "gcr_requests_info": true
+    }
+  }
+}

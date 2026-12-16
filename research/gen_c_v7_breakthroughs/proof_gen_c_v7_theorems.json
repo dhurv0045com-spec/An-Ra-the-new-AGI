@@ -1,0 +1,44 @@
+{
+  "suite": "HEXCORE Gen C-V7 Exact Proofs (Theorems 48\u201350, CE-51..CE-53)",
+  "all_verified": true,
+  "count": 3,
+  "results": [
+    {
+      "theorem": "Theorem 48 (PDTAM) & CE-51",
+      "verified": true,
+      "ce51a_conflict_tie_gap": "0",
+      "ce51a_closed_world_null_mass": "0",
+      "ce51b_additive_ghost_diff_sq": "2",
+      "parallel_equals_sequential_exact_q": true,
+      "projection_idempotent_exact_q": true,
+      "conflict_last_write_exact": true,
+      "erase_relevant_exact": true,
+      "erase_irrelevant_exact": true,
+      "multihop_erasure_propagation_exact": true,
+      "nonorthogonal_coherence_err_sq": "81/625",
+      "expected_eps_pow4": "81/625"
+    },
+    {
+      "theorem": "Theorem 49 (Coprime-Depth Unsupervised Identifiability) & CE-52",
+      "verified": true,
+      "s4_total_permutations": 24,
+      "s4_noncoprime_L3_L6_collisions": 8,
+      "s4_coprime_L2_L3_collisions": 0,
+      "z6_distinct_classes_L3_L6": 2,
+      "z6_distinct_classes_L2_L3": 6,
+      "ce52_noninvertible_T1_eq_T2_for_all_L_ge_2": true,
+      "ce52_L1_diff_frob_sq": "2"
+    },
+    {
+      "theorem": "Theorem 50 (Layerwise CSB-GSNP N09-v6) & CE-53",
+      "verified": true,
+      "csb_layer1_drift_sq": "0",
+      "csb_output_drift_sq": "0",
+      "static_adapter_params_T20_d16": 2560,
+      "csb_gsnp_params_T20_d16": 312,
+      "param_compression_ratio": "8.21x",
+      "ce53_unfrozen_layer1_drift_sq": "5/4",
+      "ce53_unfrozen_layer2_amplified_drift_sq": "5"
+    }
+  ]
+}

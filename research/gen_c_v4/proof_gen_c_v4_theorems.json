@@ -1,0 +1,48 @@
+{
+  "schema": "gen-c-v4-exact-q-proofs-v1",
+  "proofs": {
+    "theorem_31_ce34_function_preserving_expansion": {
+      "theorem": "Theorem 31 & CE-34 (Exact Function-Preserving Blockwise-Normalized Expansion vs Global-Norm Drift)",
+      "y_before": "3",
+      "ce34_y_after_global_norm": "15/13",
+      "ce34_global_norm_drift_abs": "24/13",
+      "ce34_global_norm_drift_sq": "576/169",
+      "thm31_y_after_blockwise_norm": "3",
+      "thm31_blockwise_drift_sq": "0",
+      "verified": true
+    },
+    "theorem_32_ce35_general_starvation_observability": {
+      "theorem": "Theorem 32 & CE-35 (General Competitive Starvation Threshold & Pure-Shortcut Observability Barrier)",
+      "collapsed_alpha": "1/100",
+      "test_shortcut_fraction_rho": "1/25",
+      "coupled_state_signal": "1/2500",
+      "n07_state_signal": "1/25",
+      "signal_amplification_ratio_for_any_pos_rho": "100",
+      "critical_rho_with_premature_polar": "69/2000",
+      "critical_rho_with_competence_gated_polar": "1/100",
+      "ce35_n07_aux_signal_at_rho_zero": "0",
+      "ce35_coupled_signal_at_rho_zero": "0",
+      "verified": true
+    },
+    "theorem_33_ce36_identifiability_min_info_bound": {
+      "theorem": "Theorem 33 & CE-36 (Identifiability-Matched Minimum Information Bound: gcd(t, m) == 1)",
+      "group_order_m": 6,
+      "terminal_L6_indistinguishable_ops": 6,
+      "ambiguity_by_query_step": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 2,
+        "5": 1,
+        "6": 6
+      },
+      "ce36_non_coprime_step2_ambiguity": 2,
+      "ce36_non_coprime_step3_ambiguity": 3,
+      "thm33_coprime_step1_ambiguity": 1,
+      "thm33_coprime_step5_ambiguity": 1,
+      "thm33_label_efficiency_ratio_vs_full_traj": "6",
+      "verified": true
+    }
+  },
+  "all_verified": true
+}

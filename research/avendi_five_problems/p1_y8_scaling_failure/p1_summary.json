@@ -1,0 +1,1633 @@
+{
+  "problem": "P1_Y8_SCALING_FAILURE",
+  "elapsed_seconds": 289.48,
+  "y8_owner_audit": {
+    "pinned_y8_commit": "722881066bf1dac582985f8b9951bdb23edbc92d",
+    "pinned_y8b_commit": "41de50d218a7dfe771e2c6bf8af0f07eb792a5ec",
+    "checkpoint_replay_status": "BLOCKED_BINARY_AND_ARCHIVE",
+    "checkpoint_replay_blocker_reason": "torch is not installed in environment and actual .pt checkpoints reside in external Kaggle archive AVENDI_Y8_FULL.zip (SHA 49a33ecb6c50d69a7d6599dcd98cb0de8914636eebad80e6217d6cd4953dabdc), not committed in git.",
+    "reproduced_y8_counts": {
+      "categorical_small_families": "192/192",
+      "categorical_large_families": "6/192",
+      "all_arms_paired_cells_smallOnly_largeOnly_both_neither": {
+        "categorical": [
+          186,
+          0,
+          6,
+          0
+        ],
+        "multihead": [
+          184,
+          0,
+          8,
+          0
+        ],
+        "continuous": [
+          192,
+          0,
+          0,
+          0
+        ],
+        "hybrid": [
+          191,
+          0,
+          0,
+          1
+        ],
+        "transformer": [
+          0,
+          0,
+          0,
+          192
+        ]
+      },
+      "small_single_hop_native": "9168/9168",
+      "small_single_hop_cosine": "9168/9168",
+      "large_single_hop_native": "6392/9168",
+      "large_single_hop_native_pct": 69.721,
+      "large_single_hop_cosine": "7228/9168",
+      "large_single_hop_cosine_pct": 78.839,
+      "large_cosine_repairs": 916,
+      "large_cosine_breaks": 80,
+      "large_cosine_net_hops": 836,
+      "large_remaining_hop_errors_after_cosine": 1940,
+      "implied_24hop_family_survival_native_indep": 0.00017,
+      "implied_24hop_family_survival_cosine_indep": 0.00333,
+      "per_seed": {
+        "7": {
+          "equal_exposure_digest": "8957bd2aa5573dbe2274c24b86ef1c3497346bbd5457b06b8fd0ab586dd5db53",
+          "categorical_paired_cells": [
+            62,
+            0,
+            2,
+            0
+          ],
+          "small_families_solved": 64,
+          "large_families_solved": 2,
+          "large_single_hop_native_acc": 0.736911,
+          "large_single_hop_cosine_acc": 0.832461,
+          "large_cosine_repairs": 312,
+          "large_cosine_breaks": 20,
+          "large_cosine_net_gain_hops": 292
+        },
+        "19": {
+          "equal_exposure_digest": "0c8191a08da531b362cc53c170dcc55e57ba524deff8a5a04e9e721b5e310373",
+          "categorical_paired_cells": [
+            60,
+            0,
+            4,
+            0
+          ],
+          "small_families_solved": 64,
+          "large_families_solved": 4,
+          "large_single_hop_native_acc": 0.719895,
+          "large_single_hop_cosine_acc": 0.772251,
+          "large_cosine_repairs": 188,
+          "large_cosine_breaks": 28,
+          "large_cosine_net_gain_hops": 160
+        },
+        "41": {
+          "equal_exposure_digest": "e1237bdc3e0b27fa50a9c295cbd18e5a888bdc29f117d11a6e9f31730c33f173",
+          "categorical_paired_cells": [
+            64,
+            0,
+            0,
+            0
+          ],
+          "small_families_solved": 64,
+          "large_families_solved": 0,
+          "large_single_hop_native_acc": 0.634817,
+          "large_single_hop_cosine_acc": 0.760471,
+          "large_cosine_repairs": 416,
+          "large_cosine_breaks": 32,
+          "large_cosine_net_gain_hops": 384
+        }
+      }
+    },
+    "y8b_status": {
+      "gpu_scale_runs_completed": false,
+      "frozen_memory_summary": {
+        "7": {
+          "(16, 'conflict_last_write')": [
+            60,
+            128
+          ],
+          "(16, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(16, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(16, 'overwrite')": [
+            128,
+            128
+          ],
+          "(16, 'retain')": [
+            128,
+            128
+          ],
+          "(32, 'conflict_last_write')": [
+            54,
+            128
+          ],
+          "(32, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(32, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(32, 'overwrite')": [
+            128,
+            128
+          ],
+          "(32, 'retain')": [
+            128,
+            128
+          ],
+          "(4, 'conflict_last_write')": [
+            53,
+            128
+          ],
+          "(4, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(4, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(4, 'overwrite')": [
+            128,
+            128
+          ],
+          "(4, 'retain')": [
+            128,
+            128
+          ],
+          "(8, 'conflict_last_write')": [
+            46,
+            128
+          ],
+          "(8, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(8, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(8, 'overwrite')": [
+            128,
+            128
+          ],
+          "(8, 'retain')": [
+            128,
+            128
+          ]
+        },
+        "19": {
+          "(16, 'conflict_last_write')": [
+            88,
+            128
+          ],
+          "(16, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(16, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(16, 'overwrite')": [
+            128,
+            128
+          ],
+          "(16, 'retain')": [
+            128,
+            128
+          ],
+          "(32, 'conflict_last_write')": [
+            82,
+            128
+          ],
+          "(32, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(32, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(32, 'overwrite')": [
+            128,
+            128
+          ],
+          "(32, 'retain')": [
+            128,
+            128
+          ],
+          "(4, 'conflict_last_write')": [
+            87,
+            128
+          ],
+          "(4, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(4, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(4, 'overwrite')": [
+            128,
+            128
+          ],
+          "(4, 'retain')": [
+            128,
+            128
+          ],
+          "(8, 'conflict_last_write')": [
+            80,
+            128
+          ],
+          "(8, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(8, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(8, 'overwrite')": [
+            128,
+            128
+          ],
+          "(8, 'retain')": [
+            128,
+            128
+          ]
+        },
+        "41": {
+          "(16, 'conflict_last_write')": [
+            76,
+            128
+          ],
+          "(16, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(16, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(16, 'overwrite')": [
+            128,
+            128
+          ],
+          "(16, 'retain')": [
+            128,
+            128
+          ],
+          "(32, 'conflict_last_write')": [
+            85,
+            128
+          ],
+          "(32, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(32, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(32, 'overwrite')": [
+            128,
+            128
+          ],
+          "(32, 'retain')": [
+            128,
+            128
+          ],
+          "(4, 'conflict_last_write')": [
+            87,
+            128
+          ],
+          "(4, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(4, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(4, 'overwrite')": [
+            128,
+            128
+          ],
+          "(4, 'retain')": [
+            128,
+            128
+          ],
+          "(8, 'conflict_last_write')": [
+            80,
+            128
+          ],
+          "(8, 'erase_irrelevant')": [
+            128,
+            128
+          ],
+          "(8, 'erase_relevant')": [
+            0,
+            128
+          ],
+          "(8, 'overwrite')": [
+            128,
+            128
+          ],
+          "(8, 'retain')": [
+            128,
+            128
+          ]
+        }
+      }
+    },
+    "metrics_keys_verified": [
+      "address_probe",
+      "archive_bytes",
+      "archive_sha256",
+      "aux_reader",
+      "byte",
+      "counts",
+      "counts_order",
+      "delayed_byte",
+      "factorial",
+      "information",
+      "lock",
+      "pending_reasons"
+    ]
+  },
+  "theorem1_bilinear_adamw_logit_shock": {
+    "theorem": "Bilinear AdamW First-Order Logit Shock: Delta_s = (eta / sqrt(d)) * ||W_Q e_i||_1 * ||e_j||_1 = Theta(eta * d^(3/2))",
+    "standard_adamw_deltas": {
+      "16": 0.04074,
+      "32": 0.1105,
+      "64": 0.27477,
+      "128": 1.19453,
+      "256": 2.8303
+    },
+    "mup_fixed_adamw_deltas": {
+      "16": 0.04074,
+      "32": 0.03973,
+      "64": 0.03592,
+      "128": 0.05508,
+      "256": 0.0461
+    },
+    "empirical_log_log_slope_standard": 1.5671,
+    "theoretical_slope_standard": 1.5,
+    "empirical_log_log_slope_mup_fixed": 0.0828,
+    "theoretical_slope_mup_fixed": 0.0,
+    "y8_width_3091_vs_96_shock_multiplier": 182.7
+  },
+  "replica_experiment": {
+    "arms": {
+      "small_native": {
+        "width": 16,
+        "param_count": 832,
+        "lr_w": 0.004,
+        "lr_e": 0.004,
+        "train_loss_checkpoints": {
+          "7": [
+            1.8872,
+            1.4435,
+            1.1107,
+            1.2243,
+            0.0357
+          ],
+          "19": [
+            1.7089,
+            1.8048,
+            1.5365,
+            0.2806,
+            0.0196
+          ],
+          "41": [
+            1.8525,
+            1.5326,
+            1.7791,
+            1.3931,
+            0.2518
+          ]
+        }
+      },
+      "wide_native": {
+        "width": 96,
+        "param_count": 20352,
+        "lr_w": 0.004,
+        "lr_e": 0.004,
+        "train_loss_checkpoints": {
+          "7": [
+            1.9049,
+            0.1402,
+            0.0019,
+            0.0006,
+            0.0015
+          ],
+          "19": [
+            1.8773,
+            0.1482,
+            0.0777,
+            0.0037,
+            0.0025
+          ],
+          "41": [
+            1.7289,
+            1.0614,
+            1.2033,
+            0.0024,
+            0.0029
+          ]
+        }
+      },
+      "wide_mup_fixed": {
+        "width": 96,
+        "param_count": 20352,
+        "lr_w": 0.0002722,
+        "lr_e": 0.001633,
+        "train_loss_checkpoints": {
+          "7": [
+            1.9049,
+            1.5921,
+            1.4235,
+            1.5701,
+            0.6503
+          ],
+          "19": [
+            1.8773,
+            1.7349,
+            1.6793,
+            1.2845,
+            0.4107
+          ],
+          "41": [
+            1.7289,
+            1.5714,
+            1.6815,
+            1.6692,
+            1.3523
+          ]
+        }
+      }
+    },
+    "evaluations": {
+      "small_native__cosine_1.0": {
+        "families_solved": 5,
+        "families_total": 96,
+        "family_acc_pct": 5.21,
+        "cases_solved": 180,
+        "cases_total": 384,
+        "case_acc_pct": 46.88,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 0.462,
+        "mean_soft_transport_leak_step0": 0.7046,
+        "first_wrong_transition_counts": {
+          "-1": 149,
+          "1": 142,
+          "2": 74,
+          "3": 19
+        },
+        "case_rescues_vs_native": 13,
+        "case_regressions_vs_native": 177,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 58,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__cosine_8.0": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 3.698,
+        "mean_soft_transport_leak_step0": 0.0679,
+        "first_wrong_transition_counts": {
+          "-1": 383,
+          "1": 1
+        },
+        "case_rescues_vs_native": 40,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 33,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__every_step_oracle": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 3.229,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 40,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 33,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__first_edge_gold_oracle": {
+        "families_solved": 70,
+        "families_total": 96,
+        "family_acc_pct": 72.92,
+        "cases_solved": 354,
+        "cases_total": 384,
+        "case_acc_pct": 92.19,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 3.229,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 347,
+          "1": 21,
+          "2": 10,
+          "3": 6
+        },
+        "case_rescues_vs_native": 11,
+        "case_regressions_vs_native": 1,
+        "family_rescues_vs_native": 7,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__native": {
+        "families_solved": 63,
+        "families_total": 96,
+        "family_acc_pct": 65.62,
+        "cases_solved": 344,
+        "cases_total": 384,
+        "case_acc_pct": 89.58,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 3.229,
+        "mean_soft_transport_leak_step0": 0.1261,
+        "first_wrong_transition_counts": {
+          "-1": 334,
+          "0": 10,
+          "1": 26,
+          "2": 8,
+          "3": 6
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__temp_0.25": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 175,
+        "cases_total": 384,
+        "case_acc_pct": 45.57,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 0.807,
+        "mean_soft_transport_leak_step0": 0.5723,
+        "first_wrong_transition_counts": {
+          "-1": 174,
+          "0": 10,
+          "1": 76,
+          "2": 102,
+          "3": 22
+        },
+        "case_rescues_vs_native": 7,
+        "case_regressions_vs_native": 176,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 63,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__temp_0.5": {
+        "families_solved": 41,
+        "families_total": 96,
+        "family_acc_pct": 42.71,
+        "cases_solved": 308,
+        "cases_total": 384,
+        "case_acc_pct": 80.21,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 1.614,
+        "mean_soft_transport_leak_step0": 0.3216,
+        "first_wrong_transition_counts": {
+          "-1": 288,
+          "0": 10,
+          "1": 37,
+          "2": 30,
+          "3": 19
+        },
+        "case_rescues_vs_native": 5,
+        "case_regressions_vs_native": 41,
+        "family_rescues_vs_native": 2,
+        "family_regressions_vs_native": 24,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__temp_2.0": {
+        "families_solved": 65,
+        "families_total": 96,
+        "family_acc_pct": 67.71,
+        "cases_solved": 343,
+        "cases_total": 384,
+        "case_acc_pct": 89.32,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 6.457,
+        "mean_soft_transport_leak_step0": 0.0555,
+        "first_wrong_transition_counts": {
+          "-1": 337,
+          "0": 10,
+          "1": 23,
+          "2": 10,
+          "3": 4
+        },
+        "case_rescues_vs_native": 3,
+        "case_regressions_vs_native": 4,
+        "family_rescues_vs_native": 3,
+        "family_regressions_vs_native": 1,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__temp_4.0": {
+        "families_solved": 67,
+        "families_total": 96,
+        "family_acc_pct": 69.79,
+        "cases_solved": 345,
+        "cases_total": 384,
+        "case_acc_pct": 89.84,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 12.914,
+        "mean_soft_transport_leak_step0": 0.0366,
+        "first_wrong_transition_counts": {
+          "-1": 340,
+          "0": 10,
+          "1": 23,
+          "2": 8,
+          "3": 3
+        },
+        "case_rescues_vs_native": 7,
+        "case_regressions_vs_native": 6,
+        "family_rescues_vs_native": 6,
+        "family_regressions_vs_native": 2,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_native__temp_8.0": {
+        "families_solved": 67,
+        "families_total": 96,
+        "family_acc_pct": 69.79,
+        "cases_solved": 348,
+        "cases_total": 384,
+        "case_acc_pct": 90.62,
+        "hop0_top1_acc_pct": 97.4,
+        "mean_hop0_rank": 1.029,
+        "mean_hop0_margin": 25.828,
+        "mean_soft_transport_leak_step0": 0.0307,
+        "first_wrong_transition_counts": {
+          "-1": 343,
+          "0": 10,
+          "1": 22,
+          "2": 6,
+          "3": 3
+        },
+        "case_rescues_vs_native": 10,
+        "case_regressions_vs_native": 6,
+        "family_rescues_vs_native": 7,
+        "family_regressions_vs_native": 3,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_mup_fixed__cosine_8.0": {
+        "families_solved": 58,
+        "families_total": 96,
+        "family_acc_pct": 60.42,
+        "cases_solved": 329,
+        "cases_total": 384,
+        "case_acc_pct": 85.68,
+        "hop0_top1_acc_pct": 95.83,
+        "mean_hop0_rank": 1.12,
+        "mean_hop0_margin": 2.897,
+        "mean_soft_transport_leak_step0": 0.1638,
+        "first_wrong_transition_counts": {
+          "-1": 311,
+          "0": 16,
+          "1": 25,
+          "2": 26,
+          "3": 6
+        },
+        "case_rescues_vs_native": 66,
+        "case_regressions_vs_native": 9,
+        "family_rescues_vs_native": 28,
+        "family_regressions_vs_native": 2,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_mup_fixed__native": {
+        "families_solved": 32,
+        "families_total": 96,
+        "family_acc_pct": 33.33,
+        "cases_solved": 272,
+        "cases_total": 384,
+        "case_acc_pct": 70.83,
+        "hop0_top1_acc_pct": 94.79,
+        "mean_hop0_rank": 1.12,
+        "mean_hop0_margin": 1.78,
+        "mean_soft_transport_leak_step0": 0.3591,
+        "first_wrong_transition_counts": {
+          "-1": 250,
+          "0": 20,
+          "1": 38,
+          "2": 53,
+          "3": 23
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_mup_fixed__temp_4.0": {
+        "families_solved": 54,
+        "families_total": 96,
+        "family_acc_pct": 56.25,
+        "cases_solved": 326,
+        "cases_total": 384,
+        "case_acc_pct": 84.9,
+        "hop0_top1_acc_pct": 94.79,
+        "mean_hop0_rank": 1.12,
+        "mean_hop0_margin": 7.118,
+        "mean_soft_transport_leak_step0": 0.0741,
+        "first_wrong_transition_counts": {
+          "-1": 314,
+          "0": 20,
+          "1": 22,
+          "2": 22,
+          "3": 6
+        },
+        "case_rescues_vs_native": 69,
+        "case_regressions_vs_native": 15,
+        "family_rescues_vs_native": 27,
+        "family_regressions_vs_native": 5,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__cosine_1.0": {
+        "families_solved": 9,
+        "families_total": 96,
+        "family_acc_pct": 9.38,
+        "cases_solved": 201,
+        "cases_total": 384,
+        "case_acc_pct": 52.34,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 0.619,
+        "mean_soft_transport_leak_step0": 0.7101,
+        "first_wrong_transition_counts": {
+          "-1": 216,
+          "1": 68,
+          "2": 79,
+          "3": 21
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 183,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 87,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__cosine_8.0": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 4.954,
+        "mean_soft_transport_leak_step0": 0.0184,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__every_step_oracle": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 7.443,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__first_edge_gold_oracle": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 7.443,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__native": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 7.443,
+        "mean_soft_transport_leak_step0": 0.0026,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__temp_0.25": {
+        "families_solved": 49,
+        "families_total": 96,
+        "family_acc_pct": 51.04,
+        "cases_solved": 331,
+        "cases_total": 384,
+        "case_acc_pct": 86.2,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 1.861,
+        "mean_soft_transport_leak_step0": 0.3325,
+        "first_wrong_transition_counts": {
+          "-1": 350,
+          "2": 9,
+          "3": 25
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 53,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 47,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__temp_0.5": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 3.722,
+        "mean_soft_transport_leak_step0": 0.0652,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__temp_2.0": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 14.887,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__temp_4.0": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 29.774,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_native__temp_8.0": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 100.0,
+        "mean_hop0_rank": 1.0,
+        "mean_hop0_margin": 59.548,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      }
+    }
+  },
+  "per_case_jsonl_rows": 17664,
+  "supercritical_phase_transition_experiment": {
+    "elapsed_seconds": 127.94,
+    "arms": {
+      "small_supercrit_ref": {
+        "width": 16,
+        "kappa_eta_d15": 3.2,
+        "lr_w": 0.05,
+        "lr_e": 0.05,
+        "train_loss_checkpoints": {
+          "7": [
+            1.8872,
+            0.6197,
+            0.3367,
+            6.2053,
+            4.0295
+          ],
+          "19": [
+            1.7089,
+            0.2739,
+            0.0369,
+            0.0462,
+            4.8051
+          ],
+          "41": [
+            1.8525,
+            0.9769,
+            0.0509,
+            0.0013,
+            0.0015
+          ]
+        }
+      },
+      "wide_supercrit_collapsed": {
+        "width": 64,
+        "kappa_eta_d15": 25.6,
+        "lr_w": 0.05,
+        "lr_e": 0.05,
+        "train_loss_checkpoints": {
+          "7": [
+            1.974,
+            12.0886,
+            12.0886,
+            16.1181,
+            16.1181
+          ],
+          "19": [
+            1.8403,
+            10.865,
+            16.1181,
+            12.0886,
+            8.059
+          ],
+          "41": [
+            1.6576,
+            12.6078,
+            16.1181,
+            4.0295,
+            8.059
+          ]
+        }
+      },
+      "wide_supercrit_mup_repaired": {
+        "width": 64,
+        "kappa_eta_d15": 3.2,
+        "lr_w": 0.00625,
+        "lr_e": 0.025,
+        "train_loss_checkpoints": {
+          "7": [
+            1.974,
+            0.5447,
+            0.0005,
+            0.0036,
+            0.0009
+          ],
+          "19": [
+            1.8403,
+            0.0717,
+            0.0315,
+            0.0003,
+            0.0077
+          ],
+          "41": [
+            1.6576,
+            0.1169,
+            0.0092,
+            0.0043,
+            0.0007
+          ]
+        }
+      }
+    },
+    "evaluations": {
+      "small_supercrit_ref__cosine_1.0": {
+        "families_solved": 2,
+        "families_total": 96,
+        "family_acc_pct": 2.08,
+        "cases_solved": 135,
+        "cases_total": 384,
+        "case_acc_pct": 35.16,
+        "hop0_top1_acc_pct": 85.94,
+        "mean_hop0_rank": 1.214,
+        "mean_hop0_margin": 0.302,
+        "mean_soft_transport_leak_step0": 0.7417,
+        "first_wrong_transition_counts": {
+          "-1": 83,
+          "0": 54,
+          "1": 167,
+          "2": 70,
+          "3": 10
+        },
+        "case_rescues_vs_native": 35,
+        "case_regressions_vs_native": 133,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 30,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__cosine_8.0": {
+        "families_solved": 31,
+        "families_total": 96,
+        "family_acc_pct": 32.29,
+        "cases_solved": 261,
+        "cases_total": 384,
+        "case_acc_pct": 67.97,
+        "hop0_top1_acc_pct": 85.94,
+        "mean_hop0_rank": 1.214,
+        "mean_hop0_margin": 2.415,
+        "mean_soft_transport_leak_step0": 0.222,
+        "first_wrong_transition_counts": {
+          "-1": 230,
+          "0": 54,
+          "1": 55,
+          "2": 33,
+          "3": 12
+        },
+        "case_rescues_vs_native": 50,
+        "case_regressions_vs_native": 22,
+        "family_rescues_vs_native": 6,
+        "family_regressions_vs_native": 7,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__every_step_oracle": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 9.195,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 151,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 64,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__first_edge_gold_oracle": {
+        "families_solved": 34,
+        "families_total": 96,
+        "family_acc_pct": 35.42,
+        "cases_solved": 261,
+        "cases_total": 384,
+        "case_acc_pct": 67.97,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 9.195,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 247,
+          "1": 83,
+          "2": 43,
+          "3": 11
+        },
+        "case_rescues_vs_native": 32,
+        "case_regressions_vs_native": 4,
+        "family_rescues_vs_native": 2,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__native": {
+        "families_solved": 32,
+        "families_total": 96,
+        "family_acc_pct": 33.33,
+        "cases_solved": 233,
+        "cases_total": 384,
+        "case_acc_pct": 60.68,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 9.195,
+        "mean_soft_transport_leak_step0": 0.2144,
+        "first_wrong_transition_counts": {
+          "-1": 206,
+          "0": 81,
+          "1": 60,
+          "2": 30,
+          "3": 7
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__temp_0.25": {
+        "families_solved": 29,
+        "families_total": 96,
+        "family_acc_pct": 30.21,
+        "cases_solved": 223,
+        "cases_total": 384,
+        "case_acc_pct": 58.07,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 2.299,
+        "mean_soft_transport_leak_step0": 0.3022,
+        "first_wrong_transition_counts": {
+          "-1": 190,
+          "0": 81,
+          "1": 70,
+          "2": 34,
+          "3": 9
+        },
+        "case_rescues_vs_native": 8,
+        "case_regressions_vs_native": 18,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 3,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__temp_0.5": {
+        "families_solved": 32,
+        "families_total": 96,
+        "family_acc_pct": 33.33,
+        "cases_solved": 231,
+        "cases_total": 384,
+        "case_acc_pct": 60.16,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 4.598,
+        "mean_soft_transport_leak_step0": 0.2323,
+        "first_wrong_transition_counts": {
+          "-1": 203,
+          "0": 81,
+          "1": 63,
+          "2": 29,
+          "3": 8
+        },
+        "case_rescues_vs_native": 2,
+        "case_regressions_vs_native": 4,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__temp_2.0": {
+        "families_solved": 33,
+        "families_total": 96,
+        "family_acc_pct": 34.38,
+        "cases_solved": 236,
+        "cases_total": 384,
+        "case_acc_pct": 61.46,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 18.39,
+        "mean_soft_transport_leak_step0": 0.2121,
+        "first_wrong_transition_counts": {
+          "-1": 208,
+          "0": 81,
+          "1": 59,
+          "2": 29,
+          "3": 7
+        },
+        "case_rescues_vs_native": 5,
+        "case_regressions_vs_native": 2,
+        "family_rescues_vs_native": 1,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__temp_4.0": {
+        "families_solved": 32,
+        "families_total": 96,
+        "family_acc_pct": 33.33,
+        "cases_solved": 233,
+        "cases_total": 384,
+        "case_acc_pct": 60.68,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 36.78,
+        "mean_soft_transport_leak_step0": 0.2119,
+        "first_wrong_transition_counts": {
+          "-1": 208,
+          "0": 81,
+          "1": 58,
+          "2": 29,
+          "3": 8
+        },
+        "case_rescues_vs_native": 5,
+        "case_regressions_vs_native": 5,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "small_supercrit_ref__temp_8.0": {
+        "families_solved": 33,
+        "families_total": 96,
+        "family_acc_pct": 34.38,
+        "cases_solved": 233,
+        "cases_total": 384,
+        "case_acc_pct": 60.68,
+        "hop0_top1_acc_pct": 78.91,
+        "mean_hop0_rank": 1.315,
+        "mean_hop0_margin": 73.561,
+        "mean_soft_transport_leak_step0": 0.2124,
+        "first_wrong_transition_counts": {
+          "-1": 209,
+          "0": 81,
+          "1": 57,
+          "2": 29,
+          "3": 8
+        },
+        "case_rescues_vs_native": 5,
+        "case_regressions_vs_native": 5,
+        "family_rescues_vs_native": 1,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__cosine_1.0": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 79,
+        "cases_total": 384,
+        "case_acc_pct": 20.57,
+        "hop0_top1_acc_pct": 33.59,
+        "mean_hop0_rank": 3.156,
+        "mean_hop0_margin": -0.387,
+        "mean_soft_transport_leak_step0": 0.8272,
+        "first_wrong_transition_counts": {
+          "-1": 17,
+          "0": 255,
+          "1": 85,
+          "2": 26,
+          "3": 1
+        },
+        "case_rescues_vs_native": 38,
+        "case_regressions_vs_native": 49,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__cosine_8.0": {
+        "families_solved": 1,
+        "families_total": 96,
+        "family_acc_pct": 1.04,
+        "cases_solved": 98,
+        "cases_total": 384,
+        "case_acc_pct": 25.52,
+        "hop0_top1_acc_pct": 33.59,
+        "mean_hop0_rank": 3.156,
+        "mean_hop0_margin": -3.093,
+        "mean_soft_transport_leak_step0": 0.7137,
+        "first_wrong_transition_counts": {
+          "-1": 28,
+          "0": 255,
+          "1": 69,
+          "2": 29,
+          "3": 3
+        },
+        "case_rescues_vs_native": 42,
+        "case_regressions_vs_native": 34,
+        "family_rescues_vs_native": 1,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__every_step_oracle": {
+        "families_solved": 96,
+        "families_total": 96,
+        "family_acc_pct": 100.0,
+        "cases_solved": 384,
+        "cases_total": 384,
+        "case_acc_pct": 100.0,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -316.15,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 384
+        },
+        "case_rescues_vs_native": 294,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 96,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__first_edge_gold_oracle": {
+        "families_solved": 1,
+        "families_total": 96,
+        "family_acc_pct": 1.04,
+        "cases_solved": 88,
+        "cases_total": 384,
+        "case_acc_pct": 22.92,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -316.15,
+        "mean_soft_transport_leak_step0": 0.0,
+        "first_wrong_transition_counts": {
+          "-1": 53,
+          "1": 265,
+          "2": 58,
+          "3": 8
+        },
+        "case_rescues_vs_native": 31,
+        "case_regressions_vs_native": 33,
+        "family_rescues_vs_native": 1,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__native": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 90,
+        "cases_total": 384,
+        "case_acc_pct": 23.44,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -316.15,
+        "mean_soft_transport_leak_step0": 0.7204,
+        "first_wrong_transition_counts": {
+          "-1": 23,
+          "0": 277,
+          "1": 67,
+          "2": 15,
+          "3": 2
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__temp_0.25": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 91,
+        "cases_total": 384,
+        "case_acc_pct": 23.7,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -79.037,
+        "mean_soft_transport_leak_step0": 0.7208,
+        "first_wrong_transition_counts": {
+          "-1": 23,
+          "0": 277,
+          "1": 67,
+          "2": 15,
+          "3": 2
+        },
+        "case_rescues_vs_native": 2,
+        "case_regressions_vs_native": 1,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__temp_0.5": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 92,
+        "cases_total": 384,
+        "case_acc_pct": 23.96,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -158.075,
+        "mean_soft_transport_leak_step0": 0.7201,
+        "first_wrong_transition_counts": {
+          "-1": 23,
+          "0": 277,
+          "1": 67,
+          "2": 15,
+          "3": 2
+        },
+        "case_rescues_vs_native": 2,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__temp_2.0": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 90,
+        "cases_total": 384,
+        "case_acc_pct": 23.44,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -632.3,
+        "mean_soft_transport_leak_step0": 0.7208,
+        "first_wrong_transition_counts": {
+          "-1": 23,
+          "0": 277,
+          "1": 67,
+          "2": 15,
+          "3": 2
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__temp_4.0": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 90,
+        "cases_total": 384,
+        "case_acc_pct": 23.44,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -1264.6,
+        "mean_soft_transport_leak_step0": 0.7211,
+        "first_wrong_transition_counts": {
+          "-1": 23,
+          "0": 277,
+          "1": 67,
+          "2": 15,
+          "3": 2
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_collapsed__temp_8.0": {
+        "families_solved": 0,
+        "families_total": 96,
+        "family_acc_pct": 0.0,
+        "cases_solved": 90,
+        "cases_total": 384,
+        "case_acc_pct": 23.44,
+        "hop0_top1_acc_pct": 27.86,
+        "mean_hop0_rank": 3.255,
+        "mean_hop0_margin": -2529.2,
+        "mean_soft_transport_leak_step0": 0.7213,
+        "first_wrong_transition_counts": {
+          "-1": 23,
+          "0": 277,
+          "1": 67,
+          "2": 15,
+          "3": 2
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_mup_repaired__cosine_8.0": {
+        "families_solved": 85,
+        "families_total": 96,
+        "family_acc_pct": 88.54,
+        "cases_solved": 371,
+        "cases_total": 384,
+        "case_acc_pct": 96.61,
+        "hop0_top1_acc_pct": 98.96,
+        "mean_hop0_rank": 1.013,
+        "mean_hop0_margin": 4.108,
+        "mean_soft_transport_leak_step0": 0.057,
+        "first_wrong_transition_counts": {
+          "-1": 368,
+          "0": 4,
+          "1": 7,
+          "2": 2,
+          "3": 3
+        },
+        "case_rescues_vs_native": 5,
+        "case_regressions_vs_native": 3,
+        "family_rescues_vs_native": 3,
+        "family_regressions_vs_native": 2,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_mup_repaired__native": {
+        "families_solved": 84,
+        "families_total": 96,
+        "family_acc_pct": 87.5,
+        "cases_solved": 369,
+        "cases_total": 384,
+        "case_acc_pct": 96.09,
+        "hop0_top1_acc_pct": 98.96,
+        "mean_hop0_rank": 1.01,
+        "mean_hop0_margin": 7.615,
+        "mean_soft_transport_leak_step0": 0.0267,
+        "first_wrong_transition_counts": {
+          "-1": 364,
+          "0": 4,
+          "1": 8,
+          "2": 7,
+          "3": 1
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 0,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 0,
+        "temp_same_state_argmax_changes": 0
+      },
+      "wide_supercrit_mup_repaired__temp_4.0": {
+        "families_solved": 82,
+        "families_total": 96,
+        "family_acc_pct": 85.42,
+        "cases_solved": 367,
+        "cases_total": 384,
+        "case_acc_pct": 95.57,
+        "hop0_top1_acc_pct": 98.96,
+        "mean_hop0_rank": 1.01,
+        "mean_hop0_margin": 30.459,
+        "mean_soft_transport_leak_step0": 0.0121,
+        "first_wrong_transition_counts": {
+          "-1": 364,
+          "0": 4,
+          "1": 8,
+          "2": 6,
+          "3": 2
+        },
+        "case_rescues_vs_native": 0,
+        "case_regressions_vs_native": 2,
+        "family_rescues_vs_native": 0,
+        "family_regressions_vs_native": 2,
+        "temp_same_state_argmax_changes": 0
+      }
+    }
+  }
+}

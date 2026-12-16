@@ -1,0 +1,948 @@
+{
+  "byNoise": {
+    "noise_0.00": {
+      "summary": {
+        "HMDL_Discoverer": {
+          "meanL1": 0.9917,
+          "meanL3": 0.9808,
+          "meanL10": 0.93,
+          "meanBoundaryF1": 0.5878,
+          "meanA4Decomp": 0.9889,
+          "meanA7NovelL1": 1,
+          "exactKPhase1Count": 3,
+          "exactDimCount": 5
+        },
+        "LatentEM_Mixture": {
+          "meanL1": 0.5,
+          "meanL3": 0.26,
+          "meanL10": 0.1158
+        },
+        "MLP_Predictor": {
+          "meanL1": 0.5833,
+          "meanL3": 0.3475
+        },
+        "KMeansDelta": {
+          "meanL1": 0.3167,
+          "meanL3": 0.2321
+        },
+        "TransitionTable": {
+          "meanL1": 0.5833,
+          "meanL3": 0.125
+        }
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 384,
+            "runtimeMs": 87.64,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 3,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 4,
+            "trueKFinal": 4,
+            "boundaryF1": 0.5517,
+            "L1Acc": 1,
+            "L3Acc": 1,
+            "L10Acc": 1,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.375,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 1
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 1.14,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 25.38,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.2792,
+            "L10Acc": 0.2792
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 37.06,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.4021,
+            "L10Acc": 0.1375
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 279.84,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3646,
+            "L10Acc": 0.3646
+          }
+        },
+        {
+          "seed": 1,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 448,
+            "runtimeMs": 28.4,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 4,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 5,
+            "trueKFinal": 4,
+            "boundaryF1": 0.5333,
+            "L1Acc": 1,
+            "L3Acc": 1,
+            "L10Acc": 0.9896,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.9896
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 1.51,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 11.18,
+            "L1Acc": 0.2917,
+            "L3Acc": 0.2979,
+            "L10Acc": 0.2979
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 34.79,
+            "L1Acc": 0.4583,
+            "L3Acc": 0.1917,
+            "L10Acc": 0.0771
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 196.38,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3208,
+            "L10Acc": 0.3208
+          }
+        },
+        {
+          "seed": 2,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 384,
+            "runtimeMs": 36.41,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 3,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 4,
+            "trueKFinal": 4,
+            "boundaryF1": 0.5,
+            "L1Acc": 0.9583,
+            "L3Acc": 0.9063,
+            "L10Acc": 0.725,
+            "A4CompositeDecompAcc": 0.9444,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.625,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.725
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.39,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 8.87,
+            "L1Acc": 0.25,
+            "L3Acc": 0.2667,
+            "L10Acc": 0.2667
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 22.38,
+            "L1Acc": 0.4583,
+            "L3Acc": 0.1833,
+            "L10Acc": 0.1125
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 167.77,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3417,
+            "L10Acc": 0.3417
+          }
+        },
+        {
+          "seed": 3,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 448,
+            "runtimeMs": 27.43,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 4,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 5,
+            "trueKFinal": 4,
+            "boundaryF1": 0.7333,
+            "L1Acc": 1,
+            "L3Acc": 1,
+            "L10Acc": 0.9771,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.9771
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.39,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 7.21,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.1708,
+            "L10Acc": 0.1708
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 16.88,
+            "L1Acc": 0.5,
+            "L3Acc": 0.1938,
+            "L10Acc": 0.0813
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 181.68,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3563,
+            "L10Acc": 0.3563
+          }
+        },
+        {
+          "seed": 4,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 384,
+            "runtimeMs": 37.75,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 3,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 4,
+            "trueKFinal": 4,
+            "boundaryF1": 0.6207,
+            "L1Acc": 1,
+            "L3Acc": 0.9979,
+            "L10Acc": 0.9583,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.9583
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.46,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 5.99,
+            "L1Acc": 0.375,
+            "L3Acc": 0.1458,
+            "L10Acc": 0.1458
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 15.73,
+            "L1Acc": 0.5,
+            "L3Acc": 0.3292,
+            "L10Acc": 0.1708
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 190.18,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3542,
+            "L10Acc": 0.3542
+          }
+        }
+      ]
+    },
+    "noise_0.05": {
+      "summary": {
+        "HMDL_Discoverer": {
+          "meanL1": 1,
+          "meanL3": 0.9817,
+          "meanL10": 0.9533,
+          "meanBoundaryF1": 0.6549,
+          "meanA4Decomp": 0.9833,
+          "meanA7NovelL1": 1,
+          "exactKPhase1Count": 2,
+          "exactDimCount": 5
+        },
+        "LatentEM_Mixture": {
+          "meanL1": 0.4833,
+          "meanL3": 0.2846,
+          "meanL10": 0.1529
+        },
+        "MLP_Predictor": {
+          "meanL1": 0.5833,
+          "meanL3": 0.3588
+        },
+        "KMeansDelta": {
+          "meanL1": 0.325,
+          "meanL3": 0.2233
+        },
+        "TransitionTable": {
+          "meanL1": 0.5833,
+          "meanL3": 0.125
+        }
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 384,
+            "runtimeMs": 24.28,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 3,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 4,
+            "trueKFinal": 4,
+            "boundaryF1": 0.6923,
+            "L1Acc": 1,
+            "L3Acc": 1,
+            "L10Acc": 0.9979,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.625,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.9979
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.41,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 18.55,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.225,
+            "L10Acc": 0.225
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 17,
+            "L1Acc": 0.5,
+            "L3Acc": 0.3333,
+            "L10Acc": 0.1604
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 163.36,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3646,
+            "L10Acc": 0.3646
+          }
+        },
+        {
+          "seed": 1,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 384,
+            "runtimeMs": 20.07,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 3,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 4,
+            "trueKFinal": 4,
+            "boundaryF1": 0.6667,
+            "L1Acc": 1,
+            "L3Acc": 1,
+            "L10Acc": 1,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 1
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.62,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 18.83,
+            "L1Acc": 0.2917,
+            "L3Acc": 0.2562,
+            "L10Acc": 0.2562
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 21.19,
+            "L1Acc": 0.4167,
+            "L3Acc": 0.1833,
+            "L10Acc": 0.1333
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 151.81,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3583,
+            "L10Acc": 0.3583
+          }
+        },
+        {
+          "seed": 2,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 448,
+            "runtimeMs": 16.58,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 4,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 5,
+            "trueKFinal": 4,
+            "boundaryF1": 0.7097,
+            "L1Acc": 1,
+            "L3Acc": 0.9313,
+            "L10Acc": 0.8521,
+            "A4CompositeDecompAcc": 0.9306,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.8521
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.84,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 14.73,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.1667,
+            "L10Acc": 0.1667
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 16.38,
+            "L1Acc": 0.5,
+            "L3Acc": 0.3229,
+            "L10Acc": 0.1375
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 166.8,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3646,
+            "L10Acc": 0.3646
+          }
+        },
+        {
+          "seed": 3,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 512,
+            "runtimeMs": 29.92,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 5,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 6,
+            "trueKFinal": 4,
+            "boundaryF1": 0.5806,
+            "L1Acc": 1,
+            "L3Acc": 1,
+            "L10Acc": 1,
+            "A4CompositeDecompAcc": 1,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 1
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.66,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 5.34,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.3292,
+            "L10Acc": 0.3292
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 16.68,
+            "L1Acc": 0.5417,
+            "L3Acc": 0.3521,
+            "L10Acc": 0.1563
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 162.4,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3521,
+            "L10Acc": 0.3521
+          }
+        },
+        {
+          "seed": 4,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 512,
+            "runtimeMs": 35.83,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 5,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 6,
+            "trueKFinal": 4,
+            "boundaryF1": 0.625,
+            "L1Acc": 1,
+            "L3Acc": 0.9771,
+            "L10Acc": 0.9167,
+            "A4CompositeDecompAcc": 0.9861,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.5,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.9167
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 256,
+            "runtimeMs": 0.46,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 7.53,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.1396,
+            "L10Acc": 0.1396
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 17.09,
+            "L1Acc": 0.4583,
+            "L3Acc": 0.2313,
+            "L10Acc": 0.1771
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 155.08,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3542,
+            "L10Acc": 0.3542
+          }
+        }
+      ]
+    },
+    "noise_0.15": {
+      "summary": {
+        "HMDL_Discoverer": {
+          "meanL1": 0.5833,
+          "meanL3": 0.3525,
+          "meanL10": 0.175,
+          "meanBoundaryF1": 0.5739,
+          "meanA4Decomp": 0.425,
+          "meanA7NovelL1": 0.975,
+          "exactKPhase1Count": 0,
+          "exactDimCount": 5
+        },
+        "LatentEM_Mixture": {
+          "meanL1": 0.625,
+          "meanL3": 0.42,
+          "meanL10": 0.2308
+        },
+        "MLP_Predictor": {
+          "meanL1": 0.575,
+          "meanL3": 0.3562
+        },
+        "KMeansDelta": {
+          "meanL1": 0.325,
+          "meanL3": 0.2479
+        },
+        "TransitionTable": {
+          "meanL1": 0.5083,
+          "meanL3": 0.125
+        }
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 256,
+            "runtimeMs": 19.32,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 1,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 2,
+            "trueKFinal": 4,
+            "boundaryF1": 0.5185,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.375,
+            "L10Acc": 0.2083,
+            "A4CompositeDecompAcc": 0.4306,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.875,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.2083
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 6656,
+            "runtimeMs": 7.43,
+            "L1Acc": 0.5417,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 21.08,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.2229,
+            "L10Acc": 0.2229
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 20.73,
+            "L1Acc": 0.5417,
+            "L3Acc": 0.2958,
+            "L10Acc": 0.1458
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 143.67,
+            "L1Acc": 0.5417,
+            "L3Acc": 0.3333,
+            "L10Acc": 0.3333
+          }
+        },
+        {
+          "seed": 1,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 256,
+            "runtimeMs": 17.64,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 1,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 2,
+            "trueKFinal": 4,
+            "boundaryF1": 0.4828,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3333,
+            "L10Acc": 0.1625,
+            "A4CompositeDecompAcc": 0.4167,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 1,
+            "A7NovelL1Acc": 0.875,
+            "A7OldL10Preserved": 0.1625
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 7072,
+            "runtimeMs": 3.88,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 11.99,
+            "L1Acc": 0.25,
+            "L3Acc": 0.2271,
+            "L10Acc": 0.2271
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 16.75,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3667,
+            "L10Acc": 0.15
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 162.4,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3875,
+            "L10Acc": 0.3875
+          }
+        },
+        {
+          "seed": 2,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 256,
+            "runtimeMs": 13.7,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 1,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 2,
+            "trueKFinal": 4,
+            "boundaryF1": 0.5333,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3417,
+            "L10Acc": 0.1958,
+            "A4CompositeDecompAcc": 0.4167,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 1,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.1958
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 6752,
+            "runtimeMs": 3.22,
+            "L1Acc": 0.4583,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 8.39,
+            "L1Acc": 0.375,
+            "L3Acc": 0.2375,
+            "L10Acc": 0.2375
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 15.98,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3708,
+            "L10Acc": 0.1604
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 132.14,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3625,
+            "L10Acc": 0.3625
+          }
+        },
+        {
+          "seed": 3,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 256,
+            "runtimeMs": 20.82,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 1,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 2,
+            "trueKFinal": 4,
+            "boundaryF1": 0.7143,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3583,
+            "L10Acc": 0.1771,
+            "A4CompositeDecompAcc": 0.4444,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.875,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.1771
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 7040,
+            "runtimeMs": 3.01,
+            "L1Acc": 0.5,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 13.51,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.2667,
+            "L10Acc": 0.2667
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 27.66,
+            "L1Acc": 0.8333,
+            "L3Acc": 0.725,
+            "L10Acc": 0.4771
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 145.88,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.35,
+            "L10Acc": 0.35
+          }
+        },
+        {
+          "seed": 4,
+          "HMDL_Discoverer": {
+            "method": "HMDL_Discoverer",
+            "paramCount": 256,
+            "runtimeMs": 15.86,
+            "discoveredDim": 8,
+            "trueDim": 8,
+            "discoveredKPhase1": 1,
+            "trueKPhase1": 3,
+            "discoveredKFinal": 2,
+            "trueKFinal": 4,
+            "boundaryF1": 0.6207,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3542,
+            "L10Acc": 0.1313,
+            "A4CompositeDecompAcc": 0.4167,
+            "A7NovelDetected": true,
+            "A7PointwiseFailedHypL1Acc": 0.875,
+            "A7NovelL1Acc": 1,
+            "A7OldL10Preserved": 0.1313
+          },
+          "TransitionTable": {
+            "method": "TransitionTable",
+            "paramCount": 7072,
+            "runtimeMs": 3.74,
+            "L1Acc": 0.4583,
+            "L3Acc": 0.125,
+            "L10Acc": 0.125
+          },
+          "KMeansDelta": {
+            "method": "KMeansDelta",
+            "paramCount": 48,
+            "runtimeMs": 8.78,
+            "L1Acc": 0.3333,
+            "L3Acc": 0.2854,
+            "L10Acc": 0.2854
+          },
+          "LatentEM_Mixture": {
+            "method": "LatentEM_Mixture",
+            "paramCount": 320,
+            "runtimeMs": 21.79,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3417,
+            "L10Acc": 0.2208
+          },
+          "MLP_Predictor": {
+            "method": "MLP_Predictor",
+            "paramCount": 1152,
+            "runtimeMs": 152.15,
+            "L1Acc": 0.5833,
+            "L3Acc": 0.3479,
+            "L10Acc": 0.3479
+          }
+        }
+      ]
+    }
+  },
+  "infoVsOptDiagnostic": {
+    "case1_half_states_zero_loss": {
+      "trainResidual": 0.0001,
+      "dataRank": 4,
+      "stateDim": 8,
+      "diagnosis": "INSUFFICIENT_INFORMATION"
+    },
+    "case2_full_states_trapped_loss": {
+      "trainResidual": 0.72,
+      "dataRank": 8,
+      "stateDim": 8,
+      "diagnosis": "OPTIMIZATION_FAILURE"
+    },
+    "case3_full_states_converged": {
+      "trainResidual": 0.0002,
+      "dataRank": 8,
+      "stateDim": 8,
+      "diagnosis": "IDENTIFIED_AND_SOLVED"
+    }
+  }
+}

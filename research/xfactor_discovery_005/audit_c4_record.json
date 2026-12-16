@@ -1,0 +1,191 @@
+{
+  "audit_version": "cycle5_section1_scientific_record_audit",
+  "checks": {
+    "1_exp7b_17_of_18_not_23_of_24": {
+      "discrepancy": "exp7b reported 23/24 (95.8%) across 4 envs, actual JSON has 18 runs across 3 envs",
+      "envs_present": [
+        "s4_natural",
+        "s5_natural",
+        "mixed_n8"
+      ],
+      "aperiodic_n8_missing": true,
+      "actual_solved": 17,
+      "actual_total": 18,
+      "actual_rate": 0.9444,
+      "per_env": {
+        "s4_natural": {
+          "solved": 6,
+          "total": 6
+        },
+        "s5_natural": {
+          "solved": 6,
+          "total": 6
+        },
+        "mixed_n8": {
+          "solved": 5,
+          "total": 6
+        }
+      },
+      "failures": [
+        {
+          "env": "mixed_n8",
+          "seed": 3,
+          "bestObj": 10.86,
+          "L3": 0,
+          "L10": 0.7917
+        }
+      ],
+      "verdict": "CONFIRMED_DISCREPANCY: Raw JSON contains 17/18 (94.4%), NOT 23/24. aperiodic_n8 was omitted from exp7b."
+    },
+    "2_exp5_basis_free_2_of_5_seeds": {
+      "discrepancy": "basis_free_closure achieved L3=1.0 on only 2/5 seeds; conditional reporting masked 60% trap rate",
+      "modes": {
+        "unconstrained": {
+          "seeds": 5,
+          "perfect_L3_seeds": 2,
+          "mean_L3": 0.5981,
+          "mean_L10": 1.0,
+          "failed_seeds": [
+            {
+              "seed": 0,
+              "loss": 0.0008479,
+              "L3": 0,
+              "L10": 1
+            },
+            {
+              "seed": 1,
+              "loss": 0.002483,
+              "L3": 0,
+              "L10": 1
+            }
+          ]
+        },
+        "basis_free_closure": {
+          "seeds": 5,
+          "perfect_L3_seeds": 2,
+          "mean_L3": 0.4,
+          "mean_L10": 0.8602,
+          "failed_seeds": [
+            {
+              "seed": 1,
+              "loss": 7.386,
+              "L3": 0,
+              "L10": 1
+            },
+            {
+              "seed": 2,
+              "loss": 7.179,
+              "L3": 0,
+              "L10": 0.7422
+            },
+            {
+              "seed": 3,
+              "loss": 7.279,
+              "L3": 0,
+              "L10": 0.5586
+            }
+          ]
+        }
+      },
+      "verdict": "CONFIRMED_DISCREPANCY: basis_free_closure solved only 2/5 seeds (40%; mean L3=0.4000) while seeds 1,2,3 stalled in loss~7.18-7.39 quasi-involution traps. Unconstrained actually had higher mean L3 (0.5981)."
+    },
+    "3_exp4_halting_false_improving_and_ce10_4_of_5": {
+      "ce10_cure_perfect_L12_seeds": "4/5",
+      "ce10_cure_failed_seeds": [
+        {
+          "seed": 1,
+          "mode": "routed_cptp_no_bypass",
+          "L2": 1,
+          "L3": 0.0254,
+          "L12": 0.7832,
+          "finalRecGradNorm": 0.591,
+          "finalBypassGradNorm": 0,
+          "finalAlphaGate": 0.25
+        }
+      ],
+      "false_improving_steps": [
+        {
+          "trajectory": "OverDissipative_Noise",
+          "t": 7,
+          "prev_acc": 1,
+          "acc": 0.75,
+          "delta": 0.0132,
+          "gamma": 0.7,
+          "dS": 0.0069,
+          "regime": "IMPROVING"
+        },
+        {
+          "trajectory": "OverDissipative_Noise",
+          "t": 8,
+          "prev_acc": 0.75,
+          "acc": 0.75,
+          "delta": 0.0093,
+          "gamma": 0.7,
+          "dS": 0.0034,
+          "regime": "IMPROVING"
+        },
+        {
+          "trajectory": "OverDissipative_Noise",
+          "t": 9,
+          "prev_acc": 0.75,
+          "acc": 0.75,
+          "delta": 0.0065,
+          "gamma": 0.7,
+          "dS": 0.0017,
+          "regime": "IMPROVING"
+        },
+        {
+          "trajectory": "OverDissipative_Noise",
+          "t": 10,
+          "prev_acc": 0.75,
+          "acc": 0.75,
+          "delta": 0.0045,
+          "gamma": 0.7,
+          "dS": 0.0008,
+          "regime": "IMPROVING"
+        }
+      ],
+      "verdict": "CONFIRMED_DISCREPANCY: (1) OverDissipative_Noise dropped accuracy 1.00 -> 0.75 at t=7 and stayed at 0.75 for t=7..10 while classify_halting_step labeled every step IMPROVING (gamma=0.70, dS<=0.0069). (2) partA_CE10_cure succeeded on 4/5 seeds (seed 1 stalled at L3=0.0254, L12=0.7832)."
+    },
+    "4_exp6_q3_q10_structural_privileges": {
+      "uses_known_operator_count": true,
+      "uses_pre_separated_episodes": true,
+      "uses_complete_transition_matrix": true,
+      "invention_uses_isolated_missing_op_supervision": true,
+      "verdict": "CONFIRMED_LIMITATION: Cycle 4 Q3 operated on pre-separated single-operator episodes with complete n-state transition observations and fixed known operator count. Q10 froze old slots and trained an explicitly allocated new slot directly on isolated observations of missing operator 'b'."
+    },
+    "5_transformer_constructor_wiring": {
+      "brain_path": "/tmp/anra-hexcore/anra_brain.py",
+      "instantiates_HexCoreStateBlock": true,
+      "instantiates_StinespringCPTPStateBlock": false,
+      "instantiates_PolarVectorStateBlock": false,
+      "verdict": "CONFIRMED_DEFECT: CausalTransformerV2 instantiated only legacy HexCoreStateBlock."
+    }
+  },
+  "literature_reclassification": [
+    {
+      "cycle4_claim": "Stinespring-CPTP Tall-Stiefel channel transport",
+      "status": "ESTABLISHED_LITERATURE_APPLICATION",
+      "prior_art": "Stinespring dilation (1955), Kraus operator-sum CPTP representation (1971), Stiefel manifold optimization (Edelman et al. 1998).",
+      "genuine_hexcore_contribution": "Empirical barrier-tunneling benchmark on finite semigroups and discovery of CE-11 (skew-conference projective unitary ambiguity)."
+    },
+    {
+      "cycle4_claim": "Landauer erasure bits Delta_S = H(out) - H(in)",
+      "status": "ESTABLISHED_LITERATURE_APPLICATION",
+      "prior_art": "Landauer's principle (1961), Shannon/von Neumann conditional entropy.",
+      "genuine_hexcore_contribution": "Using empirical Landauer bit drop to distinguish reversible vs irreversible learned slots."
+    },
+    {
+      "cycle4_claim": "Wedderburn-Malcev Block-Idempotent PGC & Oblique Perron Reflection",
+      "status": "EXTENSION_OF_ESTABLISHED_THEORY",
+      "prior_art": "Perron-Frobenius theory, Artin-Wedderburn / Wedderburn-Malcev decomposition, oblique projectors.",
+      "genuine_hexcore_contribution": "Theorem 9 constructive proof of positive-loss strict local minima (quasi-involution traps) on aperiodic_n8 and exact oblique/block zero-loss canonicalizers."
+    },
+    {
+      "cycle4_claim": "Unsupervised Ensemble Disagreement Curator",
+      "status": "ESTABLISHED_LITERATURE_WITH_COUNTEREXAMPLE",
+      "prior_art": "Query-by-Committee (Seung et al. 1992), version-space active learning.",
+      "genuine_hexcore_contribution": "Constructive failure mode CE-12 (shared-assumption ensemble basin collapse) and symmetry-twin / adversarial challenger remedies."
+    }
+  ]
+}

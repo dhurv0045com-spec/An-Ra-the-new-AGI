@@ -1,0 +1,98 @@
+{
+  "Naive_AdamW": {
+    "seed": 0,
+    "finalWidth": 8,
+    "protectedRankQ1": 0,
+    "protectedRankQ2": 0,
+    "trace": [
+      {
+        "afterTask": 2,
+        "dormantStepsElapsed": 125,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 8
+      },
+      {
+        "afterTask": 3,
+        "dormantStepsElapsed": 250,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 8
+      },
+      {
+        "afterTask": 4,
+        "dormantStepsElapsed": 375,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 8
+      },
+      {
+        "afterTask": 5,
+        "dormantStepsElapsed": 500,
+        "skill0Acc": 0.5,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 8
+      }
+    ],
+    "perTaskFinalAcc": [
+      0.5,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "Memoryless_DSR_Full": {
+    "seed": 0,
+    "finalWidth": 12,
+    "protectedRankQ1": 12,
+    "protectedRankQ2": 11,
+    "trace": [
+      {
+        "afterTask": 2,
+        "dormantStepsElapsed": 125,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 8
+      },
+      {
+        "afterTask": 3,
+        "dormantStepsElapsed": 250,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 8
+      },
+      {
+        "afterTask": 4,
+        "dormantStepsElapsed": 375,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 12
+      },
+      {
+        "afterTask": 5,
+        "dormantStepsElapsed": 500,
+        "skill0Acc": 1,
+        "skill1Acc": 1,
+        "currentTaskAcc": 1,
+        "hiddenWidth": 12
+      }
+    ],
+    "perTaskFinalAcc": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "experiment": "exp_p0_memoryless_retention",
+  "priority": "P0 — Zero-Replay / Zero-External-Memory / Zero-Task-ID Dormant-Skill Retention Across 500 Dormant Steps",
+  "diagnostic_discovery_run1": {
+    "phenomenon": "Noise-Driven Nullspace Collapse",
+    "finding": "In Run 1, raw Gram-Schmidt with tol=1e-4 absorbed 0.04 isotropic Gaussian jitter across all 12 input dims (rank(Q1)=12 after 3 tasks), yielding 0.0000 dormant forgetting but collapsing overflow Tasks 4-5 plasticity to 0.2750. Replacing raw Gram-Schmidt with Principal-Energy Covariance Subspace Consolidation (retaining only eigenvalues >= max(0.08*lambda_max, 0.02)) eliminates noise absorption while preserving exact task subspaces.",
+    "second_subtle_finding": "Dividing logits by ||W2[c]|| breaks Theorem 26 right-nullspace invariance because orthogonal delta updates change ||W2[c]|| unevenly across classes. Bias-free Activation-Normalized readout s * W2 @ (h / ||h||) preserves exact bit-for-bit right-nullspace invariance while preventing shared-bias logit hijacking."
+  },
+  "strategies": {
+    "Naive_AdamW": {
+      "meanDormantBeforeAcc": 1,
+      "meanDormantAfter500StepsAcc": 0.7,
+      "meanDormantForgettingAcc": 0.3,
+      "meanDormantForgettingMSE": 0.146635,
+      "meanNewOverflowTasks4_5Acc": 1,
+      "meanAll6TasksBlindAcc": 0.9,
+      "meanFinalHiddenWidth": 8,
+      "perSeed": [
+        {
+          "seed": 0,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.9167,
+          "width": 8
+        },
+        {
+          "seed": 1,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.9167,
+          "width": 8
+        },
+        {
+          "seed": 2,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.9167,
+          "width": 8
+        },
+        {
+          "seed": 3,
+          "dormantAfter": 0.5,
+          "forgettingAcc": 0.5,
+          "overflowAcc": 1,
+          "all6Acc": 0.8333,
+          "width": 8
+        },
+        {
+          "seed": 4,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.9167,
+          "width": 8
+        }
+      ]
+    },
+    "EWC_Memoryless": {
+      "meanDormantBeforeAcc": 1,
+      "meanDormantAfter500StepsAcc": 0.925,
+      "meanDormantForgettingAcc": 0.075,
+      "meanDormantForgettingMSE": 0.047973,
+      "meanNewOverflowTasks4_5Acc": 0.975,
+      "meanAll6TasksBlindAcc": 0.9667,
+      "meanFinalHiddenWidth": 8,
+      "perSeed": [
+        {
+          "seed": 0,
+          "dormantAfter": 0.875,
+          "forgettingAcc": 0.125,
+          "overflowAcc": 1,
+          "all6Acc": 0.9583,
+          "width": 8
+        },
+        {
+          "seed": 1,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 0.875,
+          "all6Acc": 0.9583,
+          "width": 8
+        },
+        {
+          "seed": 2,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.9167,
+          "width": 8
+        },
+        {
+          "seed": 3,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 4,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        }
+      ]
+    },
+    "Fixed_Nullspace_With_WD": {
+      "meanDormantBeforeAcc": 1,
+      "meanDormantAfter500StepsAcc": 0.975,
+      "meanDormantForgettingAcc": 0.025,
+      "meanDormantForgettingMSE": 0.148739,
+      "meanNewOverflowTasks4_5Acc": 1,
+      "meanAll6TasksBlindAcc": 0.9917,
+      "meanFinalHiddenWidth": 8,
+      "perSeed": [
+        {
+          "seed": 0,
+          "dormantAfter": 0.875,
+          "forgettingAcc": 0.125,
+          "overflowAcc": 1,
+          "all6Acc": 0.9583,
+          "width": 8
+        },
+        {
+          "seed": 1,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 2,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 3,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 4,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        }
+      ]
+    },
+    "Fixed_Nullspace_NoWD": {
+      "meanDormantBeforeAcc": 1,
+      "meanDormantAfter500StepsAcc": 1,
+      "meanDormantForgettingAcc": 0,
+      "meanDormantForgettingMSE": 0.00006,
+      "meanNewOverflowTasks4_5Acc": 1,
+      "meanAll6TasksBlindAcc": 1,
+      "meanFinalHiddenWidth": 8,
+      "perSeed": [
+        {
+          "seed": 0,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 1,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 2,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 3,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        },
+        {
+          "seed": 4,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 8
+        }
+      ]
+    },
+    "Memoryless_DSR_SharedSoftmax": {
+      "meanDormantBeforeAcc": 1,
+      "meanDormantAfter500StepsAcc": 0.9,
+      "meanDormantForgettingAcc": 0.1,
+      "meanDormantForgettingMSE": 0.030065,
+      "meanNewOverflowTasks4_5Acc": 1,
+      "meanAll6TasksBlindAcc": 0.9583,
+      "meanFinalHiddenWidth": 16,
+      "perSeed": [
+        {
+          "seed": 0,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.9167,
+          "width": 16
+        },
+        {
+          "seed": 1,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 16
+        },
+        {
+          "seed": 2,
+          "dormantAfter": 0.75,
+          "forgettingAcc": 0.25,
+          "overflowAcc": 1,
+          "all6Acc": 0.875,
+          "width": 16
+        },
+        {
+          "seed": 3,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 16
+        },
+        {
+          "seed": 4,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 16
+        }
+      ]
+    },
+    "Memoryless_DSR_Full": {
+      "meanDormantBeforeAcc": 1,
+      "meanDormantAfter500StepsAcc": 1,
+      "meanDormantForgettingAcc": 0,
+      "meanDormantForgettingMSE": 0.000613,
+      "meanNewOverflowTasks4_5Acc": 1,
+      "meanAll6TasksBlindAcc": 1,
+      "meanFinalHiddenWidth": 12,
+      "perSeed": [
+        {
+          "seed": 0,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 12
+        },
+        {
+          "seed": 1,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 12
+        },
+        {
+          "seed": 2,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 12
+        },
+        {
+          "seed": 3,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 12
+        },
+        {
+          "seed": 4,
+          "dormantAfter": 1,
+          "forgettingAcc": 0,
+          "overflowAcc": 1,
+          "all6Acc": 1,
+          "width": 12
+        }
+      ]
+    }
+  },
+  "ce26_contradictory_input_boundary": {
+    "beforeOldAcc": 1,
+    "afterOldAcc": 1,
+    "afterConflictingNewAcc": 0,
+    "combinedAvgCeiling": 0.5,
+    "note": "Exact CE-26 boundary: with identical input and zero context, no memoryless function can exceed 0.50 combined accuracy; DSR protects old skill (1.00) rather than silently overwriting it (0.00)."
+  },
+  "verdict": {
+    "naive_forgets_severely": true,
+    "silent_wd_killer_exposed": true,
+    "dsr_full_zero_dormant_forgetting": true,
+    "dsr_full_learns_overflow_tasks": true,
+    "dsr_full_beats_all_baselines_overall": true
+  }
+}

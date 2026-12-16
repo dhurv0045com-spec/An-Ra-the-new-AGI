@@ -1,0 +1,198 @@
+{
+  "c4_cycle_unsupervised": {
+    "before": {
+      "L2": {
+        "mean": 0.875,
+        "min": 0.5,
+        "max": 1
+      },
+      "L3": {
+        "mean": 0.375,
+        "min": 0,
+        "max": 1
+      },
+      "L10": {
+        "mean": 0.875,
+        "min": 0.5,
+        "max": 1
+      },
+      "disagreement": {
+        "goodCount": 6,
+        "scores": [
+          {
+            "word": [
+              "a"
+            ],
+            "maxDisagree": 7.9983,
+            "meanDisagree": 4.7988
+          },
+          {
+            "word": [
+              "b"
+            ],
+            "maxDisagree": 7.998,
+            "meanDisagree": 4.7987
+          }
+        ]
+      }
+    },
+    "chosen_query": [
+      "a"
+    ],
+    "after_1_query": {
+      "L2": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "L3": {
+        "mean": 0.75,
+        "min": 0,
+        "max": 1
+      },
+      "L10": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "disagreement": {
+        "goodCount": 6,
+        "scores": [
+          {
+            "word": [
+              "a"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          },
+          {
+            "word": [
+              "b"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          }
+        ]
+      }
+    }
+  },
+  "mixed_n8_sabotage_unsupervised": {
+    "before": {
+      "L1": {
+        "mean": 0.9271,
+        "min": 0.9063,
+        "max": 0.9688
+      },
+      "L3": {
+        "mean": 0.8223,
+        "min": 0.7637,
+        "max": 0.9277
+      },
+      "L10": {
+        "mean": 0.5146,
+        "min": 0.375,
+        "max": 0.7734
+      },
+      "disagreement": {
+        "goodCount": 6,
+        "scores": [
+          {
+            "word": [
+              "a"
+            ],
+            "maxDisagree": 1.9734,
+            "meanDisagree": 1.2957
+          },
+          {
+            "word": [
+              "b"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          },
+          {
+            "word": [
+              "c"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          },
+          {
+            "word": [
+              "d"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          }
+        ]
+      }
+    },
+    "chosen_query": [
+      "a"
+    ],
+    "after_1_query": {
+      "L1": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "L3": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "L10": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "disagreement": {
+        "goodCount": 6,
+        "scores": [
+          {
+            "word": [
+              "a"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          },
+          {
+            "word": [
+              "b"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          },
+          {
+            "word": [
+              "c"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          },
+          {
+            "word": [
+              "d"
+            ],
+            "maxDisagree": 0,
+            "meanDisagree": 0
+          }
+        ]
+      }
+    }
+  },
+  "CE12_basin_collapse_blind_spot": {
+    "L2": {
+      "mean": 1,
+      "min": 1,
+      "max": 1
+    },
+    "L3": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    },
+    "maxDisagreement": 0,
+    "explanation": "All 6 biased models converged to identical wrong coset -> L2=1.0, L3=0.0, disagreement=0.0!"
+  }
+}

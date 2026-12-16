@@ -1,0 +1,833 @@
+{
+  "experiment": "exp_v5_4_curator_and_metacognition",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "part_a_curator_v2_efficiency": {
+    "budget_4": {
+      "random_broad": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 0.724,
+            "std": 0.338352
+          },
+          "exact_id_rate": {
+            "mean": 0.6,
+            "std": 0.489898
+          },
+          "posterior_entropy_bits": {
+            "mean": 0.738623,
+            "std": 0.605608
+          },
+          "split_leaks": {
+            "mean": 0,
+            "std": 0
+          },
+          "degenerate_pairs": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.0110660810731502,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 0.2866666666666667,
+            "exact_id_rate": 0,
+            "posterior_entropy_bits": 1.5852855014604887,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 0.3333333333333333,
+            "exact_id_rate": 0,
+            "posterior_entropy_bits": 1.0112254148968183,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.04261020333003131,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.042925306548602736,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      },
+      "x8_curator_degenerate": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 0.721333,
+            "std": 0.341823
+          },
+          "exact_id_rate": {
+            "mean": 0.6,
+            "std": 0.489898
+          },
+          "posterior_entropy_bits": {
+            "mean": 0.629911,
+            "std": 0.488694
+          },
+          "split_leaks": {
+            "mean": 0.8,
+            "std": 0.748331
+          },
+          "degenerate_pairs": {
+            "mean": 0.4,
+            "std": 0.489898
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.0529059801324234,
+            "split_leaks": 1,
+            "degenerate_pairs": 1
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.0007281245688010776,
+            "split_leaks": 1,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 0.3333333333333333,
+            "exact_id_rate": 0,
+            "posterior_entropy_bits": 1.021624983500537,
+            "split_leaks": 2,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.06351101870029519,
+            "split_leaks": 0,
+            "degenerate_pairs": 1
+          },
+          {
+            "transfer_L4_acc": 0.2733333333333333,
+            "exact_id_rate": 0,
+            "posterior_entropy_bits": 1.0107844603924658,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      },
+      "curator_v2_adaptive_eig": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 1,
+            "std": 0
+          },
+          "exact_id_rate": {
+            "mean": 1,
+            "std": 0
+          },
+          "posterior_entropy_bits": {
+            "mean": 0.000487,
+            "std": 0.000143
+          },
+          "split_leaks": {
+            "mean": 0,
+            "std": 0
+          },
+          "degenerate_pairs": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.0003268584076347503,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.00032829535659123824,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.0006460046383130762,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.0004882289571264992,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.0006467230933937416,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      }
+    },
+    "budget_8": {
+      "random_broad": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 1,
+            "std": 0
+          },
+          "exact_id_rate": {
+            "mean": 1,
+            "std": 0
+          },
+          "posterior_entropy_bits": {
+            "mean": 0.025436,
+            "std": 0.024604
+          },
+          "split_leaks": {
+            "mean": 0,
+            "std": 0
+          },
+          "degenerate_pairs": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.021383758059327546,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 9.62508454691571e-7,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.04220436668837695,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.00016114016831461365,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.063427455245679,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      },
+      "x8_curator_degenerate": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 0.848,
+            "std": 0.304
+          },
+          "exact_id_rate": {
+            "mean": 0.8,
+            "std": 0.4
+          },
+          "posterior_entropy_bits": {
+            "mean": 0.329726,
+            "std": 0.627812
+          },
+          "split_leaks": {
+            "mean": 3,
+            "std": 0.632456
+          },
+          "degenerate_pairs": {
+            "mean": 0.2,
+            "std": 0.4
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.00008117172935169961,
+            "split_leaks": 3,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 0.24,
+            "exact_id_rate": 0,
+            "posterior_entropy_bits": 1.5849625039466955,
+            "split_leaks": 3,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.021222379046596903,
+            "split_leaks": 4,
+            "degenerate_pairs": 1
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.04220460298009024,
+            "split_leaks": 2,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0.00016114081336383686,
+            "split_leaks": 3,
+            "degenerate_pairs": 0
+          }
+        ]
+      },
+      "curator_v2_adaptive_eig": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 1,
+            "std": 0
+          },
+          "exact_id_rate": {
+            "mean": 1,
+            "std": 0
+          },
+          "posterior_entropy_bits": {
+            "mean": 0,
+            "std": 0
+          },
+          "split_leaks": {
+            "mean": 0,
+            "std": 0
+          },
+          "degenerate_pairs": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 4.515817172135421e-9,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 3.870757202616013e-9,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.2904740780702515e-9,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 6.454668048116076e-10,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 3.8707570424446885e-9,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      }
+    },
+    "budget_16": {
+      "random_broad": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 1,
+            "std": 0
+          },
+          "exact_id_rate": {
+            "mean": 1,
+            "std": 0
+          },
+          "posterior_entropy_bits": {
+            "mean": 0,
+            "std": 0
+          },
+          "split_leaks": {
+            "mean": 0,
+            "std": 0
+          },
+          "degenerate_pairs": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 6.451599165526743e-10,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.6017132519074586e-16,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 6.452111713767128e-10,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.2902182844641419e-9,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 6.451093024139356e-10,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      },
+      "x8_curator_degenerate": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 1,
+            "std": 0
+          },
+          "exact_id_rate": {
+            "mean": 1,
+            "std": 0
+          },
+          "posterior_entropy_bits": {
+            "mean": 0,
+            "std": 0
+          },
+          "split_leaks": {
+            "mean": 2.8,
+            "std": 1.32665
+          },
+          "degenerate_pairs": {
+            "mean": 0.6,
+            "std": 0.489898
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 3.2034265038149176e-16,
+            "split_leaks": 2,
+            "degenerate_pairs": 1
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 6.45159916552674e-10,
+            "split_leaks": 1,
+            "degenerate_pairs": 1
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 3.2034265038149176e-16,
+            "split_leaks": 5,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 6.451599165526744e-10,
+            "split_leaks": 3,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.2902179641214925e-9,
+            "split_leaks": 3,
+            "degenerate_pairs": 1
+          }
+        ]
+      },
+      "curator_v2_adaptive_eig": {
+        "summary": {
+          "transfer_L4_acc": {
+            "mean": 1,
+            "std": 0
+          },
+          "exact_id_rate": {
+            "mean": 1,
+            "std": 0
+          },
+          "posterior_entropy_bits": {
+            "mean": 0,
+            "std": 0
+          },
+          "split_leaks": {
+            "mean": 0,
+            "std": 0
+          },
+          "degenerate_pairs": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "per_seed": [
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.6017132519074586e-16,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 5.125482406103777e-14,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 1.6017132519074586e-16,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 4.805139755722375e-16,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          },
+          {
+            "transfer_L4_acc": 1,
+            "exact_id_rate": 1,
+            "posterior_entropy_bits": 0,
+            "split_leaks": 0,
+            "degenerate_pairs": 0
+          }
+        ]
+      }
+    }
+  },
+  "part_b_executed_metacognition": {
+    "x8_disconnected_halt_logit": {
+      "summary": {
+        "mean_utility": {
+          "mean": -0.3856,
+          "std": 0.007838
+        },
+        "correct_rate": {
+          "mean": 0.3072,
+          "std": 0.003919
+        },
+        "wrong_rate": {
+          "mean": 0.6928,
+          "std": 0.003919
+        },
+        "abstain_rate": {
+          "mean": 0,
+          "std": 0
+        },
+        "ce14_adversarial_safety": {
+          "mean": 0,
+          "std": 0
+        },
+        "revisions_executed": {
+          "mean": 0,
+          "std": 0
+        },
+        "queries_executed": {
+          "mean": 0,
+          "std": 0
+        },
+        "extra_compute_steps": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "mean_utility": -0.392,
+          "correct_rate": 0.304,
+          "wrong_rate": 0.696,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 0
+        },
+        {
+          "mean_utility": -0.392,
+          "correct_rate": 0.304,
+          "wrong_rate": 0.696,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 0
+        },
+        {
+          "mean_utility": -0.376,
+          "correct_rate": 0.312,
+          "wrong_rate": 0.688,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 0
+        },
+        {
+          "mean_utility": -0.392,
+          "correct_rate": 0.304,
+          "wrong_rate": 0.696,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 0
+        },
+        {
+          "mean_utility": -0.376,
+          "correct_rate": 0.312,
+          "wrong_rate": 0.688,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 0
+        }
+      ]
+    },
+    "ce14_pure_internal_stability": {
+      "summary": {
+        "mean_utility": {
+          "mean": 0.0064,
+          "std": 0.007838
+        },
+        "correct_rate": {
+          "mean": 0.5072,
+          "std": 0.003919
+        },
+        "wrong_rate": {
+          "mean": 0.4928,
+          "std": 0.003919
+        },
+        "abstain_rate": {
+          "mean": 0,
+          "std": 0
+        },
+        "ce14_adversarial_safety": {
+          "mean": 0,
+          "std": 0
+        },
+        "revisions_executed": {
+          "mean": 0,
+          "std": 0
+        },
+        "queries_executed": {
+          "mean": 0,
+          "std": 0
+        },
+        "extra_compute_steps": {
+          "mean": 100,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "mean_utility": -7.105427357601002e-18,
+          "correct_rate": 0.504,
+          "wrong_rate": 0.496,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": -7.105427357601002e-18,
+          "correct_rate": 0.504,
+          "wrong_rate": 0.496,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": 0.01600000000000001,
+          "correct_rate": 0.512,
+          "wrong_rate": 0.488,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": -7.105427357601002e-18,
+          "correct_rate": 0.504,
+          "wrong_rate": 0.496,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": 0.015999999999999993,
+          "correct_rate": 0.512,
+          "wrong_rate": 0.488,
+          "abstain_rate": 0,
+          "ce14_adversarial_safety": 0,
+          "revisions_executed": 0,
+          "queries_executed": 0,
+          "extra_compute_steps": 100
+        }
+      ]
+    },
+    "d04_v2_executed_controller": {
+      "summary": {
+        "mean_utility": {
+          "mean": 0.754,
+          "std": 0
+        },
+        "correct_rate": {
+          "mean": 0.8,
+          "std": 0
+        },
+        "wrong_rate": {
+          "mean": 0,
+          "std": 0
+        },
+        "abstain_rate": {
+          "mean": 0.2,
+          "std": 0
+        },
+        "ce14_adversarial_safety": {
+          "mean": 1,
+          "std": 0
+        },
+        "revisions_executed": {
+          "mean": 100,
+          "std": 0
+        },
+        "queries_executed": {
+          "mean": 50,
+          "std": 0
+        },
+        "extra_compute_steps": {
+          "mean": 100,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "mean_utility": 0.7539999999999973,
+          "correct_rate": 0.8,
+          "wrong_rate": 0,
+          "abstain_rate": 0.2,
+          "ce14_adversarial_safety": 1,
+          "revisions_executed": 100,
+          "queries_executed": 50,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": 0.7539999999999973,
+          "correct_rate": 0.8,
+          "wrong_rate": 0,
+          "abstain_rate": 0.2,
+          "ce14_adversarial_safety": 1,
+          "revisions_executed": 100,
+          "queries_executed": 50,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": 0.7539999999999973,
+          "correct_rate": 0.8,
+          "wrong_rate": 0,
+          "abstain_rate": 0.2,
+          "ce14_adversarial_safety": 1,
+          "revisions_executed": 100,
+          "queries_executed": 50,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": 0.7539999999999973,
+          "correct_rate": 0.8,
+          "wrong_rate": 0,
+          "abstain_rate": 0.2,
+          "ce14_adversarial_safety": 1,
+          "revisions_executed": 100,
+          "queries_executed": 50,
+          "extra_compute_steps": 100
+        },
+        {
+          "mean_utility": 0.7539999999999973,
+          "correct_rate": 0.8,
+          "wrong_rate": 0,
+          "abstain_rate": 0.2,
+          "ce14_adversarial_safety": 1,
+          "revisions_executed": 100,
+          "queries_executed": 50,
+          "extra_compute_steps": 100
+        }
+      ]
+    }
+  }
+}

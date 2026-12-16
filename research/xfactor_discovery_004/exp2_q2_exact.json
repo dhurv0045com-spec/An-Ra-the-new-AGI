@@ -1,0 +1,68 @@
+{
+  "oblique_pgc_exact": {
+    "dim_commutant": 2,
+    "Pi_oblique_idempotent": true,
+    "Pi_oblique_is_symmetric": false,
+    "H_oblique_involution": true,
+    "H_oblique_mass_conserving": true,
+    "H_oblique_commutes_with_all_T": true,
+    "Cycle2_sym_H4_commutes_with_all_T": false,
+    "H_oblique_matrix": [
+      [
+        "1",
+        "2",
+        "2",
+        "2"
+      ],
+      [
+        "0",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-1"
+      ]
+    ]
+  },
+  "wedderburn_pgc_exact": {
+    "dim_commutant": 4,
+    "idempotents_orthogonal_complete_commuting": true,
+    "J_split_mass_conserving": true,
+    "T_hat_exact_zero_L2_loss": true,
+    "T_hat_mass_conserving": true,
+    "T_hat_L3_broken": true,
+    "Cycle2_global_H6_recovers_T": false,
+    "Cycle2_global_H6_even_preserves_L2": false,
+    "Wedderburn_nonneg_candidates": [
+      {
+        "signs": [
+          1,
+          -1,
+          1
+        ],
+        "exact_match_T": true
+      }
+    ]
+  },
+  "aperiodic_n8_exact_Q": {
+    "dim_commutant_C_T": 1,
+    "Z_commutes_with": {
+      "a": false,
+      "b": false,
+      "c": true,
+      "d": true
+    },
+    "exact_L2_loss_at_Z_T": 42.0,
+    "exact_L2_loss_at_J0_T": 44.0
+  }
+}

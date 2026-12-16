@@ -1,0 +1,1055 @@
+{
+  "schema": "gen-c-v4-exp3-n09-continual-deep-v1",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "matrix_8_tasks": {
+    "correlated_full_rank": {
+      "n09_v4_blockwise_full": {
+        "mean_avgAcc": 0.85544,
+        "mean_worstTaskAcc": 0.65002,
+        "mean_avgForgetting": 0,
+        "mean_maxForgetting": 0,
+        "mean_bwt": 0,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 133052,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.832,
+            "worstTaskAcc": 0.5,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8613,
+            "worstTaskAcc": 0.6875,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.832,
+            "worstTaskAcc": 0.625,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8613,
+            "worstTaskAcc": 0.7188,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8906,
+            "worstTaskAcc": 0.7188,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "n09_v4_blockwise_lowrank8": {
+        "mean_avgAcc": 0.88044,
+        "mean_worstTaskAcc": 0.75,
+        "mean_avgForgetting": 0,
+        "mean_maxForgetting": 0,
+        "mean_bwt": 0,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 90872,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.8359,
+            "worstTaskAcc": 0.6875,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8945,
+            "worstTaskAcc": 0.7969,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8359,
+            "worstTaskAcc": 0.6719,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9277,
+            "worstTaskAcc": 0.8281,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9082,
+            "worstTaskAcc": 0.7656,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "n09_v4_blockwise_diagonal": {
+        "mean_avgAcc": 0.86486,
+        "mean_worstTaskAcc": 0.64066,
+        "mean_avgForgetting": 0,
+        "mean_maxForgetting": 0,
+        "mean_bwt": 0,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 75452,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.8301,
+            "worstTaskAcc": 0.4219,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8691,
+            "worstTaskAcc": 0.6563,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8516,
+            "worstTaskAcc": 0.6875,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8633,
+            "worstTaskAcc": 0.7188,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9102,
+            "worstTaskAcc": 0.7188,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "n09_v3_legacy_globalnorm": {
+        "mean_avgAcc": 0.73984,
+        "mean_worstTaskAcc": 0.50626,
+        "mean_avgForgetting": 0,
+        "mean_maxForgetting": 0,
+        "mean_bwt": 0,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 133052,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.7129,
+            "worstTaskAcc": 0.2969,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7305,
+            "worstTaskAcc": 0.5313,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7109,
+            "worstTaskAcc": 0.5,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7832,
+            "worstTaskAcc": 0.5781,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7617,
+            "worstTaskAcc": 0.625,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "ablation_expand_freeze_nogate": {
+        "mean_avgAcc": 0.55626,
+        "mean_worstTaskAcc": 0.31564,
+        "mean_avgForgetting": 0.32858,
+        "mean_maxForgetting": 0.53128,
+        "mean_bwt": -0.32812,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 133052,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.543,
+            "worstTaskAcc": 0.4063,
+            "avgForgetting": 0.3326,
+            "maxForgetting": 0.5469,
+            "bwt": -0.3326,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5313,
+            "worstTaskAcc": 0.2188,
+            "avgForgetting": 0.3438,
+            "maxForgetting": 0.4688,
+            "bwt": -0.3438,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5586,
+            "worstTaskAcc": 0.25,
+            "avgForgetting": 0.3058,
+            "maxForgetting": 0.4688,
+            "bwt": -0.3058,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5117,
+            "worstTaskAcc": 0.2656,
+            "avgForgetting": 0.3527,
+            "maxForgetting": 0.625,
+            "bwt": -0.3504,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.6367,
+            "worstTaskAcc": 0.4375,
+            "avgForgetting": 0.308,
+            "maxForgetting": 0.5469,
+            "bwt": -0.308,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "ablation_static_equal_cap_272_nogrowth": {
+        "mean_avgAcc": 0.81796,
+        "mean_worstTaskAcc": 0.575,
+        "mean_avgForgetting": 0.19688,
+        "mean_maxForgetting": 0.42188,
+        "mean_bwt": -0.19688,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 72992,
+        "mean_expansions": 0,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.8574,
+            "worstTaskAcc": 0.7031,
+            "avgForgetting": 0.154,
+            "maxForgetting": 0.2969,
+            "bwt": -0.154,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7695,
+            "worstTaskAcc": 0.5156,
+            "avgForgetting": 0.2455,
+            "maxForgetting": 0.4844,
+            "bwt": -0.2455,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8477,
+            "worstTaskAcc": 0.6719,
+            "avgForgetting": 0.1674,
+            "maxForgetting": 0.3281,
+            "bwt": -0.1674,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8027,
+            "worstTaskAcc": 0.4844,
+            "avgForgetting": 0.2121,
+            "maxForgetting": 0.5156,
+            "bwt": -0.2121,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.8125,
+            "worstTaskAcc": 0.5,
+            "avgForgetting": 0.2054,
+            "maxForgetting": 0.4844,
+            "bwt": -0.2054,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "equal_cap_272_replay16": {
+        "mean_avgAcc": 0.934,
+        "mean_worstTaskAcc": 0.8594,
+        "mean_avgForgetting": 0.02992,
+        "mean_maxForgetting": 0.06562,
+        "mean_bwt": -0.0241,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 56064,
+        "mean_expansions": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.9395,
+            "worstTaskAcc": 0.8438,
+            "avgForgetting": 0.0246,
+            "maxForgetting": 0.0469,
+            "bwt": -0.0201,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9336,
+            "worstTaskAcc": 0.875,
+            "avgForgetting": 0.0357,
+            "maxForgetting": 0.0781,
+            "bwt": -0.029,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9219,
+            "worstTaskAcc": 0.8438,
+            "avgForgetting": 0.0313,
+            "maxForgetting": 0.0625,
+            "bwt": -0.0268,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9277,
+            "worstTaskAcc": 0.8594,
+            "avgForgetting": 0.0357,
+            "maxForgetting": 0.0625,
+            "bwt": -0.029,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9473,
+            "worstTaskAcc": 0.875,
+            "avgForgetting": 0.0223,
+            "maxForgetting": 0.0781,
+            "bwt": -0.0156,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          }
+        ]
+      }
+    },
+    "zero_mean_anisotropic": {
+      "n09_v4_blockwise_full": {
+        "mean_avgAcc": 0.7203,
+        "mean_worstTaskAcc": 0.55312,
+        "mean_avgForgetting": 0.0009,
+        "mean_maxForgetting": 0.00312,
+        "mean_bwt": 0.00132,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 133052,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.7148,
+            "worstTaskAcc": 0.5781,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7246,
+            "worstTaskAcc": 0.625,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7109,
+            "worstTaskAcc": 0.5156,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7188,
+            "worstTaskAcc": 0.4844,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7324,
+            "worstTaskAcc": 0.5625,
+            "avgForgetting": 0.0045,
+            "maxForgetting": 0.0156,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "n09_v4_blockwise_lowrank8": {
+        "mean_avgAcc": 0.69178,
+        "mean_worstTaskAcc": 0.50314,
+        "mean_avgForgetting": 0,
+        "mean_maxForgetting": 0,
+        "mean_bwt": 0,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 90872,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.6797,
+            "worstTaskAcc": 0.5313,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.6777,
+            "worstTaskAcc": 0.5625,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7148,
+            "worstTaskAcc": 0.4844,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.7109,
+            "worstTaskAcc": 0.5156,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.6758,
+            "worstTaskAcc": 0.4219,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 90872,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "n09_v4_blockwise_diagonal": {
+        "mean_avgAcc": 0.49256,
+        "mean_worstTaskAcc": 0.28752,
+        "mean_avgForgetting": 0.02724,
+        "mean_maxForgetting": 0.07504,
+        "mean_bwt": -0.00356,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 75452,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.498,
+            "worstTaskAcc": 0.3281,
+            "avgForgetting": 0.0223,
+            "maxForgetting": 0.0469,
+            "bwt": 0.0179,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.457,
+            "worstTaskAcc": 0.2813,
+            "avgForgetting": 0.0424,
+            "maxForgetting": 0.0938,
+            "bwt": -0.0179,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5195,
+            "worstTaskAcc": 0.25,
+            "avgForgetting": 0.0067,
+            "maxForgetting": 0.0313,
+            "bwt": 0.0179,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5313,
+            "worstTaskAcc": 0.2969,
+            "avgForgetting": 0.0179,
+            "maxForgetting": 0.0938,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.457,
+            "worstTaskAcc": 0.2813,
+            "avgForgetting": 0.0469,
+            "maxForgetting": 0.1094,
+            "bwt": -0.0379,
+            "finalWidth": 272,
+            "totalBytes": 75452,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "n09_v3_legacy_globalnorm": {
+        "mean_avgAcc": 0.56094,
+        "mean_worstTaskAcc": 0.34066,
+        "mean_avgForgetting": 0,
+        "mean_maxForgetting": 0,
+        "mean_bwt": 0.00222,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 133052,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0.009971,
+        "per_seed": [
+          {
+            "avgAcc": 0.5566,
+            "worstTaskAcc": 0.2969,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0.0010195
+          },
+          {
+            "avgAcc": 0.5332,
+            "worstTaskAcc": 0.3438,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0.02764986
+          },
+          {
+            "avgAcc": 0.5684,
+            "worstTaskAcc": 0.3438,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0.0045,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0.01249235
+          },
+          {
+            "avgAcc": 0.582,
+            "worstTaskAcc": 0.375,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0.00148694
+          },
+          {
+            "avgAcc": 0.5645,
+            "worstTaskAcc": 0.3438,
+            "avgForgetting": 0,
+            "maxForgetting": 0,
+            "bwt": 0.0022,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0.00720577
+          }
+        ]
+      },
+      "ablation_expand_freeze_nogate": {
+        "mean_avgAcc": 0.52852,
+        "mean_worstTaskAcc": 0.35314,
+        "mean_avgForgetting": 0.18616,
+        "mean_maxForgetting": 0.3219,
+        "mean_bwt": -0.18616,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 133052,
+        "mean_expansions": 7,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.5098,
+            "worstTaskAcc": 0.4219,
+            "avgForgetting": 0.2098,
+            "maxForgetting": 0.2969,
+            "bwt": -0.2098,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5371,
+            "worstTaskAcc": 0.2969,
+            "avgForgetting": 0.1741,
+            "maxForgetting": 0.4063,
+            "bwt": -0.1741,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5625,
+            "worstTaskAcc": 0.4063,
+            "avgForgetting": 0.1183,
+            "maxForgetting": 0.2344,
+            "bwt": -0.1183,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.5391,
+            "worstTaskAcc": 0.3281,
+            "avgForgetting": 0.192,
+            "maxForgetting": 0.2969,
+            "bwt": -0.192,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.4941,
+            "worstTaskAcc": 0.3125,
+            "avgForgetting": 0.2366,
+            "maxForgetting": 0.375,
+            "bwt": -0.2366,
+            "finalWidth": 272,
+            "totalBytes": 133052,
+            "expansions": 7,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "ablation_static_equal_cap_272_nogrowth": {
+        "mean_avgAcc": 0.92226,
+        "mean_worstTaskAcc": 0.82814,
+        "mean_avgForgetting": 0.0549,
+        "mean_maxForgetting": 0.12502,
+        "mean_bwt": -0.0491,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 72992,
+        "mean_expansions": 0,
+        "mean_maxImmediateExpandDrift": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.9355,
+            "worstTaskAcc": 0.8281,
+            "avgForgetting": 0.0513,
+            "maxForgetting": 0.125,
+            "bwt": -0.0402,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9277,
+            "worstTaskAcc": 0.8438,
+            "avgForgetting": 0.0536,
+            "maxForgetting": 0.1094,
+            "bwt": -0.0491,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9102,
+            "worstTaskAcc": 0.8125,
+            "avgForgetting": 0.0625,
+            "maxForgetting": 0.1563,
+            "bwt": -0.058,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9258,
+            "worstTaskAcc": 0.875,
+            "avgForgetting": 0.0491,
+            "maxForgetting": 0.0625,
+            "bwt": -0.0402,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          },
+          {
+            "avgAcc": 0.9121,
+            "worstTaskAcc": 0.7813,
+            "avgForgetting": 0.058,
+            "maxForgetting": 0.1719,
+            "bwt": -0.058,
+            "finalWidth": 272,
+            "totalBytes": 72992,
+            "expansions": 0,
+            "maxImmediateExpandDrift": 0
+          }
+        ]
+      },
+      "equal_cap_272_replay16": {
+        "mean_avgAcc": 0.93006,
+        "mean_worstTaskAcc": 0.80314,
+        "mean_avgForgetting": 0.00804,
+        "mean_maxForgetting": 0.02814,
+        "mean_bwt": 0.02992,
+        "mean_finalWidth": 272,
+        "mean_totalBytes": 56064,
+        "mean_expansions": 0,
+        "per_seed": [
+          {
+            "avgAcc": 0.9277,
+            "worstTaskAcc": 0.8438,
+            "avgForgetting": 0.0045,
+            "maxForgetting": 0.0156,
+            "bwt": 0.0335,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9316,
+            "worstTaskAcc": 0.8125,
+            "avgForgetting": 0.0112,
+            "maxForgetting": 0.0313,
+            "bwt": 0.0246,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9609,
+            "worstTaskAcc": 0.9063,
+            "avgForgetting": 0.0022,
+            "maxForgetting": 0.0156,
+            "bwt": 0.0268,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9043,
+            "worstTaskAcc": 0.6406,
+            "avgForgetting": 0.0067,
+            "maxForgetting": 0.0313,
+            "bwt": 0.0424,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          },
+          {
+            "avgAcc": 0.9258,
+            "worstTaskAcc": 0.8125,
+            "avgForgetting": 0.0156,
+            "maxForgetting": 0.0469,
+            "bwt": 0.0223,
+            "finalWidth": 272,
+            "totalBytes": 56064,
+            "expansions": 0
+          }
+        ]
+      }
+    }
+  },
+  "unknown_boundary_streaming": {
+    "mean_all4MeanAcc": 0.92108,
+    "mean_expansions": 3,
+    "mean_trueNovelTriggers": 3,
+    "mean_falseReturnTriggers": 0,
+    "per_seed": [
+      {
+        "all4MeanAcc": 0.9492,
+        "expansions": 3,
+        "trueNovelTriggers": 3,
+        "falseReturnTriggers": 0
+      },
+      {
+        "all4MeanAcc": 0.9023,
+        "expansions": 3,
+        "trueNovelTriggers": 3,
+        "falseReturnTriggers": 0
+      },
+      {
+        "all4MeanAcc": 0.9375,
+        "expansions": 3,
+        "trueNovelTriggers": 3,
+        "falseReturnTriggers": 0
+      },
+      {
+        "all4MeanAcc": 0.8594,
+        "expansions": 3,
+        "trueNovelTriggers": 3,
+        "falseReturnTriggers": 0
+      },
+      {
+        "all4MeanAcc": 0.957,
+        "expansions": 3,
+        "trueNovelTriggers": 3,
+        "falseReturnTriggers": 0
+      }
+    ]
+  },
+  "parity_fixture_n09": {
+    "x": [
+      1,
+      -0.5,
+      0.25,
+      0.75
+    ],
+    "w1_old": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "w1_new": [
+      [
+        0.5,
+        0,
+        0.5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "w2_old": [
+      [
+        1.5,
+        -0.5
+      ],
+      [
+        -1,
+        2
+      ]
+    ],
+    "logit_scale": 8,
+    "expected_y_before": [
+      5.65685424949238,
+      5.65685424949238
+    ],
+    "expected_y_after_blockwise": [
+      5.65685424949238,
+      5.65685424949238
+    ],
+    "expected_y_after_global": [
+      3.71365666038822,
+      3.7136566603882204
+    ],
+    "expected_blockwise_drift": 0,
+    "expected_global_drift": 1.9431975891041597
+  }
+}

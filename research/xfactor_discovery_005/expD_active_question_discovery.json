@@ -1,0 +1,139 @@
+{
+  "setting1_ce12_aperiodic_n8_collapse": {
+    "collapsedEnsembleL2Residual": 0,
+    "standardQBC": {
+      "scores": {
+        "q_a": 0,
+        "q_b": 0,
+        "q_c": 0,
+        "q_d": 0,
+        "q_ab_L2": 0
+      },
+      "detectsAmbiguity": false,
+      "queriesToResolve": null
+    },
+    "failedNaiveRandomChallenger": {
+      "resolvedSeeds": 0,
+      "totalSeeds": 5,
+      "runs": [
+        {
+          "seed": 0,
+          "challengerL2Residual": 0.63314,
+          "resolvedInOneQuery": false
+        },
+        {
+          "seed": 1,
+          "challengerL2Residual": 0.82014,
+          "resolvedInOneQuery": false
+        },
+        {
+          "seed": 2,
+          "challengerL2Residual": 0.65572,
+          "resolvedInOneQuery": false
+        },
+        {
+          "seed": 3,
+          "challengerL2Residual": 0.82995,
+          "resolvedInOneQuery": false
+        },
+        {
+          "seed": 4,
+          "challengerL2Residual": 0.81948,
+          "resolvedInOneQuery": false
+        }
+      ]
+    },
+    "csphCurator": {
+      "resolvedSeeds": 5,
+      "totalSeeds": 5,
+      "runs": [
+        {
+          "seed": 0,
+          "challengerL2Residual": 0,
+          "selectedQuery": "q_a",
+          "maxDisagreementVOI": 5.6569,
+          "redundantL2Score": 0,
+          "resolvedInOneQuery": true
+        },
+        {
+          "seed": 1,
+          "challengerL2Residual": 0,
+          "selectedQuery": "q_a",
+          "maxDisagreementVOI": 5.6569,
+          "redundantL2Score": 0,
+          "resolvedInOneQuery": true
+        },
+        {
+          "seed": 2,
+          "challengerL2Residual": 0,
+          "selectedQuery": "q_a",
+          "maxDisagreementVOI": 5.6569,
+          "redundantL2Score": 0,
+          "resolvedInOneQuery": true
+        },
+        {
+          "seed": 3,
+          "challengerL2Residual": 0,
+          "selectedQuery": "q_a",
+          "maxDisagreementVOI": 5.6569,
+          "redundantL2Score": 0,
+          "resolvedInOneQuery": true
+        },
+        {
+          "seed": 4,
+          "challengerL2Residual": 0,
+          "selectedQuery": "q_a",
+          "maxDisagreementVOI": 5.6569,
+          "redundantL2Score": 0,
+          "resolvedInOneQuery": true
+        }
+      ]
+    }
+  },
+  "setting2_cost_aware_voi_bakeoff": {
+    "random": {
+      "trials": 80,
+      "solvedRate": 1,
+      "meanQueries": 6.25,
+      "meanTotalCost": 14.963,
+      "theoreticalMinBits": 4,
+      "theoreticalMinCost": 4
+    },
+    "uncertainty_ignore_cost": {
+      "trials": 80,
+      "solvedRate": 1,
+      "meanQueries": 4,
+      "meanTotalCost": 11.975,
+      "theoreticalMinBits": 4,
+      "theoreticalMinCost": 4
+    },
+    "biased_qbc_collapse": {
+      "trials": 80,
+      "solvedRate": 0,
+      "meanQueries": 3,
+      "meanTotalCost": 3,
+      "theoreticalMinBits": 4,
+      "theoreticalMinCost": 4
+    },
+    "oracle_version_space_voi": {
+      "trials": 80,
+      "solvedRate": 1,
+      "meanQueries": 4,
+      "meanTotalCost": 4,
+      "theoreticalMinBits": 4,
+      "theoreticalMinCost": 4
+    },
+    "csph_challenger_voi": {
+      "trials": 80,
+      "solvedRate": 1,
+      "meanQueries": 4,
+      "meanTotalCost": 4,
+      "theoreticalMinBits": 4,
+      "theoreticalMinCost": 4
+    }
+  },
+  "query_complexity_bounds": {
+    "finite_known_H": "Exact information-theoretic lower bound ceil(log2 |H|) binary queries; with nonuniform costs, greedy EIG/cost achieves O(log |H|) competitive ratio (Golovin & Krause 2011 adaptive submodularity).",
+    "unknown_or_expanding_H": "No finite worst-case query bound exists without an inductive complexity prior P(h) = 2^{-K(h)} (Solomonoff / MDL); with a prefix-free complexity prior, expected queries scale with Kolmogorov/MDL description length K(h*)."
+  }
+}

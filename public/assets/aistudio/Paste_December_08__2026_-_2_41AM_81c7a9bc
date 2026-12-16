@@ -1,0 +1,2232 @@
+# PROJECT AN-RA — GENERATION C-V4: SCIENTIFIC COMPLETION, PRODUCTION RECONSTRUCTION AND ADVANCED INTELLIGENCE DEVELOPMENT
+
+## 1. Your next mission
+
+Neon, I have reviewed your latest Generation C-V3 research, mathematical discoveries, experimental results, production implementations, regression tests, Git changes and permanent Research Knowledge Registry.
+
+Your latest research introduced three particularly interesting mechanisms:
+
+- **N07 — DecoupledCompetenceRouter.**
+- **N08 — Trajectory-Supervised Contextual Delta-1 Compiler.**
+- **N09 — Generative-Sketch Nullspace-Projected Expandable DSR.**
+
+These mechanisms address three fundamental problems that have repeatedly appeared throughout our artificial intelligence research:
+
+1. An intelligence failing to learn and utilize its own computational mechanisms.
+2. An intelligence learning superficial answers rather than reusable computational operations.
+3. An intelligence losing previously acquired knowledge or exhausting its capacity to learn new knowledge.
+
+Your specialized experiments produced promising results.
+
+However, the mathematical discoveries, numerical experiments, actual PyTorch implementations and integrated neural capabilities are not yet equivalent levels of evidence.
+
+Several important experimental and engineering problems remain.
+
+I want you to continue the research, correct these problems, complete the remaining experiments, develop the strongest discoveries further and investigate their potential to improve our existing architectures or create fundamentally better ones.
+
+**Do not interpret this assignment as merely a debugging task. It is a continuation of our fundamental intelligence research.**
+
+You have considerable scientific and creative freedom.
+
+---
+
+# PART I — RESEARCH CONTINUITY AND COMPLETE AUDIT
+
+## 2. Repository and authoritative sources
+
+Repository:
+
+https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI
+
+Principal research branches:
+
+- `anra-hexcore`
+- `neon/hexcore-grand-discovery`
+- `Elendril`
+- `hitchhiker`
+- `palantiri`
+
+Latest reviewed Hexcore research commit:
+
+`fd35efd9967cdab18aa41ddd3e17732d73617a6d`
+
+Latest reviewed Neon registry commit:
+
+`ca6f9f63d4eeedea0baa244336f910b2b5e74dc2`
+
+Important earlier reference commits:
+
+- `5c2dfb20d7365868da8363860deaa4e059d07176`
+- `f368f75acf32a14f558d699860cfc275bb8a1923`
+- `7b6579e0c70fb0cf3831945a31a5755a7c6f1843`
+- `591d3c5a7fc5ef274fe8274e3f4ffbd51a37a2ae`
+
+Check the latest remote HEAD of each relevant branch before beginning.
+
+Do not assume these references remain the latest.
+
+Read:
+
+`research/gen_c_v3_breakthroughs/GEN_C_V3_BREAKTHROUGHS_REPORT.md`
+
+Inspect the actual implementations:
+
+- `research/gen_c_v3_breakthroughs/exp1_cure_router_collapse_n07.mjs`
+- `research/gen_c_v3_breakthroughs/exp2_trajectory_supervised_cdce_n08.mjs`
+- `research/gen_c_v3_breakthroughs/exp3_gsnp_dsr_rank_escape_n09.mjs`
+- `research/gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py`
+- `anra/core/hexcore_state.py`
+- `anra_brain.py`
+- `tests/test_gen_c_v3_pure.py`
+- `tests/test_hexcore_integration.py`
+
+Review the permanent knowledge registry:
+
+- `research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md`
+- `research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.json`
+
+Review the earlier Generation C GPU synthesis and its unresolved experimental obligations.
+
+Preserve all existing research generations.
+
+Do not overwrite old scientific evidence or conceal earlier mistakes.
+
+---
+
+## 3. Understand what has been achieved and what remains incomplete
+
+Your latest research contains 240 specialized experimental configurations:
+
+| Research direction | Configurations |
+|---|---:|
+| N07 computational routing | 40 |
+| N08 contextual computational learning | 60 |
+| N09 continual learning | 140 |
+
+It also contains three new mathematical constructions and associated counterexamples.
+
+The specialized results are promising.
+
+However:
+
+- N07 has not yet demonstrated its full advantages inside a realistic neural architecture learning directly from raw inputs.
+- N08 has not yet solved autonomous representation acquisition.
+- N09 has not yet demonstrated scalable continual learning inside a complete neural intelligence system.
+- Production lifecycle qualification remains incomplete.
+- The remaining GPU experiments have not been completed.
+- Several earlier production capabilities appear to have been accidentally removed.
+
+Your next campaign should bridge these gaps.
+
+Do not simply declare the three priority problems solved because specialized numerical experiments succeeded.
+
+Determine precisely how much of each problem has actually been solved.
+
+---
+
+# PART II — IMMEDIATE ENGINEERING REPAIR
+
+## 4. Investigate and restore accidentally removed AR-CT functionality
+
+This is an immediate priority.
+
+The commit `5c2dfb20d7365868da8363860deaa4e059d07176` appears to have restored older versions of several Hexcore production components.
+
+The observed changes include:
+
+- Removal of mass-preserving Delta-1 projection from AR-CT.
+- Removal of the option to disable the identity skip slot.
+- Removal of token-anchored computational routing.
+- Removal of language-head isolation.
+- Removal of AR-CT cache compatibility methods.
+- Reversion of normalized hidden covariance consolidation.
+- Deletion of the Theorem 27 integration regression test.
+- Reversion of a previous Stinespring broadcasting correction.
+
+Investigate the exact history and determine whether these changes were intentional, accidental or necessary because of another dependency.
+
+The previous production interface accepted arguments including:
+
+`mass_preserving=True`
+
+`allow_skip_slot=False`
+
+`token_embed=token_embed`
+
+The latest implementation appears incompatible with these earlier call sites.
+
+Do not blindly revert the entire commit.
+
+Perform a careful semantic reconstruction that preserves every independently useful capability from both the older and newer implementations.
+
+Restore or deliberately migrate:
+
+- Constructor compatibility.
+- Forward interface compatibility.
+- Delta-1 and Delta+ operation modes.
+- Configurable identity bypass.
+- Token-anchored routing.
+- Reset behavior.
+- Language and computational stream isolation.
+- Cache enable, disable and reset interfaces.
+- State retraction.
+- Normalized representation consolidation.
+- Stinespring broadcasting correctness.
+- Existing checkpoints where reasonable.
+
+Recover the removed regression tests.
+
+Investigate all downstream callers, notebook builders, configurations, model registries, checkpoint loaders and donor integrations affected by these changes.
+
+If an older interface must be replaced, provide explicit migration and compatibility handling rather than silently breaking previous research.
+
+**New discoveries must not destroy previously established capabilities.**
+
+---
+
+## 5. Perform a complete regression audit
+
+Do not restrict your investigation to the regressions already identified.
+
+Compare the relevant production files against their previous scientifically qualified versions.
+
+Investigate:
+
+- Deleted capabilities.
+- Changed mathematical defaults.
+- Changed optimizer behavior.
+- Configuration incompatibilities.
+- Broken historical experiment imports.
+- Incorrect checkpoint loading.
+- State-cache regressions.
+- Changed evaluation semantics.
+- Removed assertions.
+- Reduced numerical stability.
+- Accidental loss of experimental controls.
+- Silent changes in architecture behavior.
+
+Separate legitimate improvements from unintended regressions.
+
+Use actual execution tests.
+
+A syntactically valid implementation is not necessarily a functioning implementation.
+
+Create a regression report identifying each defect, its origin, affected components, correction and verification evidence.
+
+Do not erase the failed implementation from history.
+
+---
+
+## 6. Qualify the actual production code
+
+The current Generation C-V3 tests mainly verify saved JSON results, mathematical proof artifacts and the existence of classes and methods.
+
+These are useful artifact-level tests, but they do not establish that the PyTorch production implementations behave correctly.
+
+Add genuine runtime tests for N07, N08 and N09.
+
+Test:
+
+- Forward execution.
+- Backward execution.
+- Nonzero and correctly directed gradients.
+- Parameter updates.
+- Expected mathematical invariants.
+- Batched execution.
+- Different input dimensions.
+- CPU and CUDA behavior.
+- FP32, FP16 and appropriate mixed precision.
+- Numerical stability.
+- Model serialization.
+- Checkpoint restoration.
+- Optimizer-state restoration.
+- Repeated adaptation.
+- Model expansion.
+- Causal intervention restoration.
+- Inference parity after restoration.
+
+Where possible, create matched numerical fixtures shared between the JavaScript prototypes and PyTorch implementations.
+
+Measure forward outputs, losses, gradients, parameter updates and intermediate computational states.
+
+Do not assume that two implementations of the same idea are equivalent.
+
+Demonstrate their equivalence within appropriate numerical tolerances.
+
+---
+
+# PART III — ADVANCE N07: COMPUTATIONAL COMPETENCE AND ROUTING
+
+## 7. Understand and preserve the existing achievement
+
+Your N07 specialized experiment produced the following results in the fast-shortcut collapse regime:
+
+| Mechanism | Unseen L10 accuracy |
+|---|---:|
+| Legacy polarized router | 28.25% |
+| Coupled router without polarization | 28.25% |
+| Warm-start then polarized | 79.13% |
+| N07 decoupled competence router | 100% |
+
+The new mechanism achieved 100% retrieval accuracy and 100% unseen length-10 computational accuracy across five seeds.
+
+Disabling state transport changed 71.75% of predictions.
+
+This is valuable specialized evidence that a computational pathway can escape learning starvation under appropriate conditions.
+
+However, the experimental environment supplies engineered task-distinguishing router features, and the retrieval pathway receives a one-hot encoding of the correct retrieved value.
+
+Consequently, the current experiment does not establish autonomous routing from unstructured information.
+
+I want you to complete this missing scientific progression.
+
+---
+
+## 8. Remove engineered routing dependencies progressively
+
+Construct several levels of increasingly difficult routing experiments.
+
+### Level 1 — Faithful specialized reproduction
+
+Reproduce the existing N07 results.
+
+Verify numerical parity between the original JavaScript experiment and actual PyTorch implementation.
+
+### Level 2 — Reduced engineered routing information
+
+Gradually remove the explicitly informative router features.
+
+Introduce less reliable, overlapping and noisy task representations.
+
+### Level 3 — Learned query representation
+
+Require the model to construct the router representation itself from the visible input.
+
+Do not supply privileged task identity or hidden benchmark metadata.
+
+### Level 4 — Mixed cognitive requirements
+
+Construct tasks that require:
+
+- Retrieval alone.
+- Computation alone.
+- Retrieval followed by computation.
+- Computation followed by retrieval.
+- Multiple alternating cognitive operations.
+- Simultaneous use of different pathways.
+
+The router should not merely classify two easily separable task categories.
+
+### Level 5 — Integrated learned intelligence
+
+Investigate whether N07 can control real computational pathways inside QIOS, CDCE, Elendril and Hitchhiker-derived systems.
+
+Measure whether it improves final answers, generalization and learning efficiency.
+
+### Level 6 — Unfamiliar cognitive requirements
+
+Test whether the system can select appropriate computational mechanisms on tasks unlike those encountered during training.
+
+These levels are suggestions. You may devise a superior progression.
+
+---
+
+## 9. Isolate the actual source of N07's improvement
+
+N07 combines multiple mechanisms:
+
+- Logit-level pathway mixing.
+- Stop-gradient routing.
+- Detached pathway-learning weights.
+- Competence-gated polarization.
+- Confident-error residual supervision.
+- Symmetric auxiliary language and state objectives.
+
+Determine which parts are necessary.
+
+Conduct appropriate ablation and interaction experiments.
+
+Investigate:
+
+- Stop-gradient routing alone.
+- Residual supervision alone.
+- Competence gating alone.
+- Delayed polarization alone.
+- Symmetric versus asymmetric auxiliary supervision.
+- Different entropy-based weighting.
+- Different warm-up schedules.
+- Adaptive gradient balancing.
+- Independent pathway acquisition.
+- Compulsory state supervision.
+- Your own alternative routing mechanisms.
+
+The production implementation contains a warm-up threshold. Investigate how sensitive results are to that parameter and whether the claimed self-calibrating behavior genuinely removes dependence on manually selected schedules.
+
+Also clarify that the competence statistic uses answer labels during training.
+
+N07 avoids explicit route labels, but it is not completely unsupervised.
+
+Investigate whether useful pathway competence can eventually be estimated with weaker supervision or independently available verification signals.
+
+---
+
+## 10. Investigate the limits of decoupled learning
+
+The current N07 result requires informative examples on which the language pathway makes confident errors.
+
+If the conventional pathway solves every training example through a shortcut, the learning system may never discover why another computational pathway is useful.
+
+This is an important scientific limitation.
+
+Investigate:
+
+- Training distributions with 0%, 1%, 2%, 4%, 10% and higher proportions of shortcut-breaking observations.
+- Cases where the conventional pathway is uncertain rather than confidently wrong.
+- Cases where both pathways are incorrect.
+- Cases where the computational pathway cannot represent the target.
+- Cases where the computational pathway is slower but ultimately more general.
+- Cases requiring more than two pathways.
+- Cases where different pathways must cooperate rather than compete.
+
+Determine whether the architecture can actively acquire observations that expose the weakness of its current learning strategy.
+
+Perhaps the learner should not passively wait for a shortcut-breaking example.
+
+Perhaps it should seek one.
+
+This could create an important interaction between N07, active information acquisition, the Curator, grounded verification and metacognition.
+
+You are free to invent a successor to N07 if the existing mechanism is insufficient.
+
+---
+
+## 11. Make computational competence measurable
+
+Do not optimize routing coefficients as the final objective.
+
+A computational pathway receiving 100% routing weight is not useful if its computation is incorrect.
+
+Measure:
+
+- Pathway-specific competence.
+- Correctness of intermediate states.
+- Recovered operator accuracy.
+- Learning speed.
+- Final-answer correctness.
+- Counterfactual sensitivity.
+- Robustness to irrelevant changes.
+- Generalization across reasoning depth.
+- Independent transfer.
+- Causal contribution to actual outputs.
+
+Use Palantiri to observe the entire learning trajectory.
+
+Identify exactly when one pathway starts learning, when another begins dominating, when gradients disappear and when computational competence becomes useful.
+
+Investigate whether routing can become an emergent consequence of competence rather than an imposed architectural behavior.
+
+---
+
+# PART IV — ADVANCE N08: LEARNING COMPUTATION RATHER THAN ANSWERS
+
+## 12. Understand the actual mathematical achievement
+
+Your Theorem 29 and CE-32 construction demonstrates that terminal-only supervision can fail to identify an underlying computational operator.
+
+For a periodic operator satisfying `P^3 = I`, both the correct operator and an identity shortcut can generate the same three-step terminal answer.
+
+Intermediate trajectory supervision can distinguish them.
+
+The specialized experiments establish:
+
+| Training regime | Final-answer CDCE L32 joint | N08 L32 joint |
+|---|---:|---:|
+| Mixed L1–3 | 93% | 88.5% |
+| Hard L3–4 | 100% | 96.5% |
+| Periodic L6 | 0% | 49.5% |
+
+This reveals something particularly important.
+
+Trajectory supervision is extremely useful in the periodic, underdetermined training regime.
+
+But ordinary final-answer CDCE performed better in the two more informative training regimes.
+
+Do not overlook this result.
+
+It suggests that the fundamental variable may be **identifiability of reusable computation**, rather than trajectory supervision itself.
+
+Investigate that deeper principle.
+
+---
+
+## 13. Discover when intermediate supervision is necessary
+
+Compare different approaches for making computational operations identifiable.
+
+Potential directions include:
+
+- Diverse reasoning horizons.
+- Targeted one-step observations.
+- Intermediate-state supervision.
+- Sparse trajectory supervision.
+- Adaptive trajectory supervision.
+- Counterfactual supervision.
+- Information-maximizing training examples.
+- Active operator identification.
+- Structural factorization.
+- Intermediate-state consistency.
+- Multiple valid computational decompositions.
+- Curriculum-based primitive acquisition.
+- Learning from execution traces.
+- Your own new learning objectives.
+
+Determine the minimum information needed to acquire reusable operations reliably.
+
+Investigate whether a carefully selected small number of intermediate observations can replace expensive full trajectory supervision.
+
+Match information budgets.
+
+A learning procedure receiving more supervised targets should not automatically be considered algorithmically superior.
+
+Perhaps the learner should request intermediate supervision only when its computational structure is not identifiable.
+
+Investigate whether the original Hexcore Curator and value-of-information mechanisms can help solve this problem.
+
+---
+
+## 14. Eliminate the structured-input dependency
+
+The current specialized N08 experiment provides the computational compiler with explicitly encoded transition matrices.
+
+Its renderer variations use numerical indicator features rather than genuinely different language representations.
+
+This successfully tests aspects of contextual compilation and execution, but bypasses a major unresolved intelligence problem.
+
+Complete the missing transition from raw evidence to usable computation.
+
+Construct a progression including:
+
+1. Explicit transition matrices.
+2. Structured but unordered rule records.
+3. Relational graphs.
+4. Randomized symbolic descriptions.
+5. Text-rendered transition rules.
+6. Byte-level evidence.
+7. Natural-language-style problem descriptions.
+8. Unfamiliar representations and renderers.
+9. Partial, conflicting and missing observations.
+
+Require the model to extract the relevant computational structure.
+
+Do not allow the learner to access hidden transition tables, true intermediate states at evaluation time or benchmark-only metadata.
+
+Trajectory supervision is permitted during training when explicitly registered as such.
+
+But autonomous evaluation must use only the allowed observations.
+
+Separate the performance of:
+
+- Representation acquisition.
+- Contextual compiler.
+- Learned operator bank.
+- Computational execution.
+- Final readout.
+- Complete integrated system.
+
+If the reader fails, isolate the compiler using a correct reader.
+
+If the compiler fails, isolate the executor using correct operators.
+
+If the executor fails, determine whether the mathematical representation or learning procedure is inadequate.
+
+Use Elendril and Hitchhiker wherever they provide stronger supporting components.
+
+---
+
+## 15. Introduce stronger computational baselines
+
+The specialized experiment demonstrates superiority over the tested DenseMLP.
+
+It does not establish that CDCE is mathematically necessary or universally superior to all other computational architectures.
+
+Include appropriate competitors such as:
+
+- Direct table extraction and execution.
+- Learned symbolic operators.
+- Graph neural architectures.
+- Recurrent computational models.
+- Transformer-based readers with structured executors.
+- Simple operator-estimation methods.
+- Structural Quotient-Factorization Learning.
+- Context-dependent fixed-primitive compositions.
+- Hypernetwork-generated operators.
+- Alternative differentiable computational systems.
+- Appropriate Elendril and Hitchhiker models.
+
+Investigate whether CDCE's advantages arise from:
+
+- Its computational geometry.
+- Its architectural inductive bias.
+- Its contextual operator generation.
+- Its ability to compose operators.
+- Its training objective.
+- Its access to structured observations.
+- Its numerical stability.
+- Its parameter efficiency.
+
+Use the strongest scientifically meaningful comparisons.
+
+A specialized architecture beating a weak generic baseline is informative, but it is not sufficient to establish its necessity.
+
+---
+
+## 16. Investigate new general forms of N08
+
+You have freedom to extend the underlying mathematics.
+
+Investigate whether contextual compilation can support:
+
+- Reversible computation.
+- Irreversible merging.
+- Signed transformations.
+- Continuous dynamics.
+- Nonlinear dynamics.
+- Conditional execution.
+- Variable-length procedures.
+- Nested computation.
+- Recursive computational structures.
+- Multiple interacting state variables.
+- Dynamic primitive creation.
+- Transfer of operations between representations.
+
+Investigate whether a compiler can discover the appropriate mathematical geometry for each computational problem.
+
+Perhaps CDCE should use adaptive computational fibers rather than a fixed Delta-1 representation.
+
+Perhaps a learner should construct a new operator family whenever its existing mathematical representation is inadequate.
+
+Perhaps contextual compilation and structural learning should be unified into one learning algorithm.
+
+You have permission to develop these possibilities.
+
+Do not constrain yourself to improving the current CDCE implementation incrementally.
+
+---
+
+# PART V — ADVANCE N09: CONTINUAL LEARNING AND ADAPTIVE ARCHITECTURE
+
+## 17. Understand the importance of the current result
+
+The new N09 mechanism achieved impressive specialized results.
+
+In the correlated full-rank environment:
+
+- Mean accuracy across all four tasks: 100%.
+- First-task retention: 100%.
+- Latest-task accuracy: 100%.
+- Measured first-task forgetting: 0%.
+- Hidden width increased from 48 to 144.
+
+In the zero-mean anisotropic full-rank environment:
+
+- Mean accuracy across all four tasks: 99.38%.
+- First-task retention: 98.33%.
+- Latest-task accuracy: 100%.
+- Hidden width increased to 112.
+
+These results are especially relevant to our objective of intelligence that can continuously acquire knowledge through weight adaptation, memory adaptation and architectural expansion.
+
+However, they do not yet establish a general solution to continual learning.
+
+Investigate and complete the remaining scientific and engineering work.
+
+---
+
+## 18. Correct optimizer-state migration during expansion
+
+The current production mechanism replaces `nn.Parameter` objects when expanding hidden capacity.
+
+Existing optimizer parameter groups may therefore continue referencing the old parameters.
+
+This can cause newly introduced neurons to remain untrained or existing optimization state to become invalid.
+
+Develop proper parameter and optimizer migration.
+
+For every supported optimizer:
+
+- Replace obsolete parameter references.
+- Preserve optimization state for retained parameter regions.
+- Initialize optimization state for newly introduced capacity.
+- Preserve learning rates and parameter-group configuration.
+- Maintain required freezing and protection masks.
+- Verify that new parameters receive meaningful updates.
+- Verify that old protected parameters remain protected.
+
+Test expansion under AdamW, SGD and applicable Muon implementations.
+
+Test multiple successive expansions.
+
+Do not assume that rebuilding the optimizer is scientifically equivalent to migrating its state.
+
+If an optimizer restart is necessary, record it and provide appropriately matched controls.
+
+---
+
+## 19. Correct serialization and checkpoint restoration
+
+The current production implementation stores Gaussian sketches, expanded block descriptors and parameter snapshots in ordinary Python attributes and lists.
+
+Standard `state_dict()` may not preserve this adaptation state.
+
+Implement complete, versioned serialization.
+
+Preserve:
+
+- Model weights.
+- Dynamic hidden dimensions.
+- Expansion history.
+- Protected input and hidden subspaces.
+- Gaussian means.
+- Covariance factors.
+- Distribution-sensitive gates.
+- Parameter anchors.
+- Frozen regions.
+- Optimizer state.
+- Learning schedules.
+- Consolidation state.
+- Random-number state where necessary.
+
+Ensure that a newly constructed process can restore a checkpoint without relying on hidden in-memory objects.
+
+Test exact or appropriately bounded inference parity.
+
+Test continuation parity after restoration.
+
+Test restoration after one expansion, multiple expansions and consolidation.
+
+Test device migration.
+
+Test dtype migration.
+
+Ensure that checkpoint restoration reconstructs the actual adaptive architecture rather than merely loading weights into a mismatched static model.
+
+Use Palantiri's checkpoint custody infrastructure where appropriate.
+
+---
+
+## 20. Investigate the function-preserving expansion defect
+
+The production architecture normalizes the complete hidden representation before applying its output projection.
+
+When new neurons are appended, the hidden vector's normalization denominator may change.
+
+Consequently, initializing the new output columns to zero does not necessarily preserve the previous function.
+
+For example:
+
+`old_output = W_old × h_old / norm(h_old)`
+
+After expansion:
+
+`new_output = W_old × h_old / norm([h_old, h_new])`
+
+Even if the new output weights are zero, the existing output can change.
+
+Investigate this directly.
+
+Develop an expansion procedure that preserves previous outputs within clearly defined mathematical and numerical conditions.
+
+Potential directions include:
+
+- Blockwise normalization.
+- Function-preserving parameter transformations.
+- Orthogonal hidden expansion.
+- Separately normalized feature groups.
+- Compensated readouts.
+- Residual expansion.
+- Gate-controlled initialization.
+- Alternative representation geometries.
+
+Investigate whether exact preservation is achievable under the actual architectural assumptions.
+
+Measure output differences before expansion, immediately after expansion and throughout subsequent adaptation.
+
+Do not confuse preservation of selected parameter projections with preservation of the entire learned function.
+
+---
+
+## 21. Correct covariance consolidation and protection
+
+Investigate whether the production superclass's covariance consolidation operates on the correct hidden representations.
+
+The model readout uses normalized hidden directions.
+
+Protection based on unnormalized hidden activations may not protect the same functional subspace.
+
+Investigate:
+
+- Raw activation covariance.
+- Normalized activation covariance.
+- Gradient-based importance.
+- Fisher information.
+- Functional sensitivity.
+- Output-space preservation.
+- Weighted subspace consolidation.
+- Streaming principal directions.
+
+Also investigate whether the current basis-update procedure preserves globally useful information or disproportionately protects the earliest tasks.
+
+Develop better methods if necessary.
+
+Where possible, verify protection using actual retained outputs and behavior rather than relying only on covariance rank.
+
+---
+
+## 22. Separate the effects of memory, expansion and novelty gating
+
+N09 combines several mechanisms:
+
+- Input-subspace saturation detection.
+- Adaptive architectural growth.
+- Frozen old hidden units.
+- Gaussian distribution sketches.
+- Novelty-sensitive gates.
+- Synthetic prior samples.
+- Hidden-space nullspace projection.
+- Post-optimizer parameter restoration.
+
+Investigate each contribution independently.
+
+Compare against:
+
+- Expansion alone.
+- Expansion with frozen previous units.
+- Expansion with ordinary routing.
+- Gaussian gating without nullspace protection.
+- Generative sketch protection without expansion.
+- Conventional replay with matching capacity.
+- Parameter-isolation methods.
+- Dynamic adapters.
+- Alternative continual-learning mechanisms.
+- N09 with individual components disabled.
+
+The current N09 architecture grows from 48 to 144 hidden units in the correlated regime, while several baselines remain at width 48.
+
+This comparison does not isolate the advantage of the learning mechanism from the advantage of additional capacity.
+
+Introduce equal-final-capacity controls.
+
+Introduce equal-active-parameter controls where appropriate.
+
+Compare total memory, compute, model growth and retained knowledge.
+
+Perhaps the strongest contribution is not N09 as a complete package, but one of its individual mechanisms.
+
+Discover which.
+
+---
+
+## 23. Measure the true memory and computational cost
+
+N09 uses no raw replay samples in the current experimental design.
+
+However, it stores substantial derived information.
+
+Account for:
+
+- Covariance matrices.
+- Cholesky factors.
+- Means and statistics.
+- Protected bases.
+- Model snapshots.
+- Expansion metadata.
+- Newly introduced parameters.
+- Optimizer state.
+- Synthetic sampling costs.
+- Novelty gate evaluation costs.
+
+Full covariance sketches have quadratic storage growth with representation dimension.
+
+Investigate scalable alternatives:
+
+- Low-rank covariance approximations.
+- Diagonal covariance.
+- Block-diagonal sketches.
+- Randomized projections.
+- Streaming sketches.
+- Sparse approximations.
+- Shared distribution bases.
+- Hierarchical sketches.
+- Quantized sketches.
+- Learned compact statistical memories.
+
+Measure whether the benefit survives compression.
+
+Investigate long sequences of tasks.
+
+A method that performs well across four tasks but grows excessively across forty may have limited practical usefulness.
+
+Measure the growth rate of memory, parameters and computation.
+
+Investigate whether old architectural regions can be compressed, merged or reused without destroying their acquired capabilities.
+
+You have freedom to invent a more efficient successor to N09.
+
+---
+
+## 24. Investigate the task-distribution shortcut
+
+The current N09 experimental tasks are statistically distinguishable through their input distributions.
+
+Its Gaussian novelty gates exploit this property.
+
+This is a legitimate mechanism, but realistic tasks may not always possess such conveniently distinguishable distributions.
+
+Construct harder regimes:
+
+- Identical means.
+- Identical covariance.
+- Different higher-order moments.
+- Multimodal distributions.
+- Overlapping task distributions.
+- Gradual distribution drift.
+- Abrupt changes.
+- Interleaved tasks.
+- Previously learned tasks reappearing.
+- New tasks sharing most of their input distribution with old tasks.
+- Different objectives applied to similar observations.
+
+Explicitly investigate the CE-33 identifiability boundary.
+
+If identical observations require incompatible answers and no relevant context is available, no deterministic learner can resolve the ambiguity reliably.
+
+Do not attempt to hide or circumvent this mathematical limitation through privileged task metadata.
+
+Investigate legitimate contextual solutions, such as:
+
+- Learned task inference.
+- Contextual memory.
+- Information requests.
+- Relevant historical observations.
+- Adaptive uncertainty.
+- Context-conditioned computational routing.
+
+This may create an important interaction between N07 and N09.
+
+---
+
+## 25. Remove supplied task boundaries
+
+The current experiment does not provide task IDs at inference, but task boundaries are explicitly supplied during training.
+
+That is substantially easier than continuous learning from an uninterrupted stream.
+
+Investigate whether the learner can determine:
+
+- When a new knowledge regime has appeared.
+- Whether its current capacity is inadequate.
+- Whether a change requires weight adaptation.
+- Whether existing knowledge should be consolidated.
+- Whether architectural expansion is necessary.
+- Whether an existing learned component can be reused.
+- Whether the change is merely noise.
+
+Construct experiments with:
+
+- Clearly separated tasks.
+- Unknown task boundaries.
+- Gradual task transitions.
+- Interleaved tasks.
+- Recurrent tasks.
+- Sparse evidence of novelty.
+
+Compare supplied-boundary and learned-boundary conditions.
+
+Investigate the cost of unnecessary expansion and incorrect consolidation.
+
+An adaptive architecture should not expand indefinitely merely because every new observation differs slightly from previous observations.
+
+---
+
+## 26. Complete the continual-learning evaluation matrix
+
+The latest N09 experiment improves on the previous DSR experiment by using independent held-out samples and evaluating all four tasks at the end.
+
+However, it does not yet measure the complete learning trajectory across every acquired task.
+
+Construct a complete task-by-task evaluation matrix.
+
+After each learning phase, evaluate every previously acquired task.
+
+Report:
+
+- Average accuracy.
+- Worst-task accuracy.
+- Per-task forgetting.
+- Average forgetting.
+- Maximum forgetting.
+- Forward transfer.
+- Backward transfer.
+- Learning speed.
+- Recovery of forgotten knowledge.
+- Generalization to new examples.
+- Generalization to new combinations of acquired knowledge.
+- Parameter growth.
+- Memory growth.
+- Computational cost.
+
+Investigate 4, 8, 16 and more sequential tasks where practical.
+
+The number of tasks should be selected according to scientific value and computational feasibility.
+
+Use realistic neural tasks in addition to synthetic classification.
+
+---
+
+## 27. Transfer N09 into genuine neural architectures
+
+The most important remaining question is whether N09 can improve an actual neural intelligence system.
+
+Investigate integration into:
+
+- Small Transformer feedforward blocks.
+- Adaptive adapters.
+- Recurrent computational models.
+- Elendril neural architectures.
+- Hitchhiker reader and executor systems.
+- QIOS.
+- CDCE.
+- Your own architectures.
+
+Start with manageable neural models, then investigate S3, S9 and S20 configurations where justified.
+
+Do not require the complete Hexcore architecture to succeed before investigating continual learning.
+
+Use independently competent parent architectures.
+
+A continual-learning experiment must begin with a genuinely acquired capability.
+
+Investigate sequential acquisition of:
+
+- Computational primitives.
+- Evidence-grounded reasoning.
+- Retrieval and memory skills.
+- Relational operations.
+- New symbolic systems.
+- Different task families.
+- New representations.
+- Compositional reasoning.
+
+Determine whether the learner preserves generalizable skills, not merely individual examples or distribution classifications.
+
+---
+
+# PART VI — COMPLETE THE REMAINING HEXCORE RESEARCH
+
+## 28. Do not abandon earlier unfinished discoveries
+
+Although N07, N08 and N09 are the highest current priorities, many other scientifically interesting Hexcore mechanisms remain incompletely investigated.
+
+Review the permanent Research Knowledge Registry and the previous Mechanism Atlas.
+
+Recover all pending research obligations.
+
+Relevant directions include:
+
+- SQFL and structural operator acquisition.
+- Koopman-based nonlinear learning.
+- Algebraic Curator.
+- Active information acquisition.
+- Symmetry-Twin.
+- Relational Bisimulation Alignment.
+- Hankel-MDL primitive discovery.
+- Viterbi-EM.
+- Stinespring-CPTP.
+- PolarVector.
+- DualFiber.
+- Delta-1 and Delta+.
+- Endomorphic closure.
+- Adaptive computational geometry.
+- Muon V2 and certified optimization.
+- Grounded verification.
+- Fault localization.
+- Metacognitive stopping.
+- Compress-Share-Expand.
+- Function-preserving architectural expansion.
+- MemorylessDSR.
+- LowRankSubspaceDSR.
+- Parallel affine scan.
+
+Do not unnecessarily repeat experiments that already established a sufficiently clear result.
+
+Instead, distinguish:
+
+- Completed and scientifically resolved.
+- Completed but weakly interpreted.
+- Promising and requiring replication.
+- Implemented but untested.
+- Blocked by a missing prerequisite.
+- Scientifically gated.
+- Invalidated by an experimental defect.
+- Deferred because of compute.
+- Genuinely unfinished.
+
+For every important remaining experiment, either complete it or provide a precise scientific reason why it should be redesigned, replaced or deferred.
+
+A registry full of pending experiments is not a completed research program.
+
+---
+
+## 29. Develop better learning algorithms
+
+I remain particularly interested in fundamentally different ways of learning.
+
+Do not allow the entire research direction to become architecture engineering.
+
+Investigate whether intelligence can use different acquisition procedures for different types of knowledge.
+
+For example:
+
+- Gradient descent for perception and representation.
+- Structural factorization for reusable operators.
+- Direct regression for identifiable relations.
+- Active information acquisition for ambiguity resolution.
+- Subspace protection for continual learning.
+- Adaptive expansion for capacity saturation.
+- Metacognitive verification for learning-strategy correction.
+
+Investigate unified systems capable of selecting or combining learning procedures.
+
+Continue investigating SQFL, algebraic acquisition and geometric optimization.
+
+Compare against appropriately tuned conventional learning algorithms.
+
+Measure information efficiency, sample efficiency, computational cost and generalization.
+
+If your research suggests an entirely new learning algorithm, develop it.
+
+The project should not remain permanently dependent on the assumptions of conventional backpropagation merely because existing architectures use it.
+
+---
+
+## 30. Continue mathematical research
+
+Your new Theorems 28–30 address meaningful constructed limitations.
+
+However, finite exact witnesses do not automatically establish general universal solutions.
+
+Develop more general mathematical understanding where justified.
+
+Investigate:
+
+- Conditions for gradient starvation in competitive computational pathways.
+- Conditions for recovery through decoupled objectives.
+- Identifiability of operators under different observation distributions.
+- Minimum information requirements for reusable computation.
+- Stability–plasticity trade-offs under capacity constraints.
+- Function-preserving nonlinear expansion.
+- Subspace protection under adaptive optimization.
+- Statistical distinguishability of learning regimes.
+- Limits of compact generative sketches.
+- Conditions under which computational mechanisms can be combined.
+
+Prove what can be proven.
+
+Construct counterexamples to overly broad assumptions.
+
+Relate each useful result to a falsifiable experimental prediction.
+
+Do not merely increase the theorem count.
+
+A single general mathematical insight that produces a better learning system is worth more than numerous narrowly constructed statements.
+
+---
+
+# PART VII — CROSS-BRANCH SCIENTIFIC INTEGRATION
+
+## 31. Replicate the original successful Elendril graft
+
+The earlier Codex experiment found:
+
+| Architecture | Four-view joint correctness |
+|---|---:|
+| Genuine Elendril R-Ref parent | 53.69% |
+| Elendril + Hexcore AR-CT | 58.52% |
+| Dense capacity control | 46.02% |
+| Sham control | 45.45% |
+
+This remains an important positive neural result.
+
+It was obtained using one training seed.
+
+Your later CDCE graft experiment did not directly replicate this result because it used a different parent, mechanism and benchmark.
+
+Complete the genuine historical replication.
+
+Recover the exact parent implementation, training recipe, data distribution, evaluation procedure and graft configuration.
+
+Use:
+
+- Multiple matched training seeds.
+- Appropriate unchanged parent.
+- Sham mechanism.
+- Dense capacity control.
+- Equal-compute comparison where justified.
+- Independent confirmation.
+- Actual causal interventions.
+
+If the original result does not replicate, investigate why.
+
+If it does replicate, investigate whether the new N07, N08 and N09 discoveries can improve it further.
+
+---
+
+## 32. Use the latest Elendril research
+
+Check the latest Elendril commits and actual experiment results.
+
+Do not restrict yourself to the historical X6 version.
+
+Elendril contains extensive accumulated work on:
+
+- Neural backbones.
+- Evidence grounding.
+- Relational reasoning.
+- Pointer mechanisms.
+- Representation learning.
+- Training objectives.
+- Data generation.
+- Counterfactual evaluation.
+- Memory revision.
+- Optimization.
+- Architectural development.
+
+Where Elendril has a stronger implementation, use it.
+
+Where its mechanisms fail, learn from the failure.
+
+You may construct entirely new hybrid systems combining the strongest available Hexcore and Elendril mechanisms.
+
+However, preserve the distinction between:
+
+- Genuine historical parent.
+- Faithful donor integration.
+- Elendril-inspired model.
+- Newly invented hybrid architecture.
+
+Do not claim a historical architectural improvement when the tested parent is only a loosely inspired reconstruction.
+
+---
+
+## 33. Use the latest Hitchhiker research
+
+Check the latest Hitchhiker results.
+
+Its previous discoveries established a critical separation between successful structured execution and unsuccessful learned information extraction.
+
+Investigate its newer mechanisms and findings.
+
+Determine whether Hitchhiker can provide:
+
+- Better learned readers.
+- Better graph extraction.
+- More reliable binding.
+- Structured computational execution.
+- Improved addressing.
+- Adaptive stopping.
+- Information acquisition.
+- Cognitive decomposition.
+- Better task-specific learning objectives.
+
+Consider combinations such as:
+
+- Hitchhiker reader + N08 compiler.
+- Hitchhiker executor + N07 router.
+- Elendril relational reader + CDCE.
+- Hitchhiker computational primitives + N09 continual learning.
+- Contextual graph acquisition + structural factorization.
+- Active information acquisition + adaptive representation learning.
+
+These are suggestions.
+
+Choose the strongest combinations yourself.
+
+Do not unnecessarily merge complete branches.
+
+Extract and integrate scientifically useful components with exact provenance.
+
+---
+
+## 34. Use Palantiri at its full scientific potential
+
+Palantiri should continue functioning as our scientific observatory.
+
+Use its latest appropriate capabilities for:
+
+- Experimental integrity.
+- Mathematical instrument qualification.
+- Internal observability.
+- Learning-process telemetry.
+- First-divergence localization.
+- Causal intervention.
+- Representation analysis.
+- Checkpoint intelligence.
+- Scientific result verification.
+- Independent confirmation.
+- Evidence custody.
+- Reproducibility.
+
+For N07, observe gradient competition and pathway competence throughout learning.
+
+For N08, observe where evidence becomes an incorrect computational representation.
+
+For N09, observe when old knowledge begins disappearing and why architectural growth is triggered.
+
+Develop new Palantiri capabilities if existing instruments cannot answer these questions.
+
+Use Palantiri when it is appropriate, not merely because the project already contains it.
+
+If a more precise scientific instrument is needed, invent it.
+
+Preserve useful instrumentation improvements for other research agents.
+
+---
+
+# PART VIII — COMBINE THE NEW DISCOVERIES
+
+## 35. Investigate N07, N08 and N09 together
+
+The three latest inventions are scientifically complementary.
+
+N07 may help the intelligence learn to use its computational mechanisms.
+
+N08 may help the intelligence acquire reusable computational operations.
+
+N09 may help the intelligence preserve acquired operations while learning new ones.
+
+Together, they suggest a potentially important architecture.
+
+However, compatibility and synergy are hypotheses.
+
+Investigate them experimentally.
+
+### Individual configurations
+
+- N07 independently.
+- N08 independently.
+- N09 independently.
+
+### Dual configurations
+
+- N07 + N08.
+- N07 + N09.
+- N08 + N09.
+
+### Triple configuration
+
+- N07 + N08 + N09.
+
+Do not mechanically combine the existing implementations without analyzing their assumptions.
+
+For example, N09's expansion may change the representations used by N07's router.
+
+N08's learned operator states may require a different retention mechanism from ordinary hidden features.
+
+N07's auxiliary supervision may influence which subspaces N09 protects.
+
+These interactions could be useful, redundant or harmful.
+
+Investigate each.
+
+Determine whether the combination produces a capability that no individual component provides.
+
+---
+
+## 36. Investigate broader combinations
+
+You have permission to develop additional meaningful combinations involving:
+
+- Adaptive geometry.
+- Structural learning.
+- Direct operator acquisition.
+- Grounded verification.
+- Active information acquisition.
+- Continual knowledge protection.
+- Adaptive architectural expansion.
+- Representation acquisition.
+- Computational routing.
+- Metacognition.
+
+Possible examples:
+
+- N07 + active information acquisition.
+- N08 + SQFL.
+- N08 + adaptive computational geometry.
+- N09 + function-preserving expansion.
+- N09 + compact statistical memory.
+- N07 + N08 + grounded verification.
+- N08 + structural acquisition + N09.
+- Elendril reader + N07 + N08.
+- Hitchhiker executor + N09 + metacognition.
+
+Choose the combinations based on scientific compatibility.
+
+You may develop five, ten or more useful configurations if justified.
+
+Do not optimize the research for experiment count.
+
+Optimize it for understanding and discovering meaningful interactions.
+
+---
+
+## 37. Construct multiple complete intelligence architectures
+
+I want you to investigate whether these discoveries can produce substantially better complete intelligence systems.
+
+You are free to construct several architectures around 20 million parameters.
+
+You may also develop smaller specialized systems or larger systems when justified.
+
+Potential architecture families include:
+
+### Architecture A — Computational acquisition intelligence
+
+A model that learns to convert evidence into reusable computational operations and then learns when to use those operations.
+
+### Architecture B — Continually learning computational intelligence
+
+A model that acquires computational primitives, protects their knowledge and adapts its capacity when necessary.
+
+### Architecture C — Contextual mathematical intelligence
+
+A model that learns or selects mathematical representations appropriate to unfamiliar computational problems.
+
+### Architecture D — Hybrid cross-branch intelligence
+
+A system combining the strongest independently supported mechanisms from Elendril, Hitchhiker, Hexcore and your own research.
+
+### Architecture E — Original Neon intelligence
+
+An entirely new architecture or learning paradigm emerging from your investigation.
+
+These are merely suggestions.
+
+You may replace all five with stronger designs.
+
+Do not feel obligated to preserve QIOS or CDCE as the central architecture if your research suggests a better computational organization.
+
+The underlying scientific objective is more important than any particular implementation.
+
+---
+
+# PART IX — REPAIR THE ENTIRE EXPERIMENTAL METHODOLOGY
+
+## 38. Fix genuine confirmation isolation
+
+The previous NB4 implementation computed confirmation metrics inside individual training workers before the global confirmation lock opened.
+
+The lock subsequently controlled publication rather than access to confirmation evaluation.
+
+Correct this.
+
+Development workers should not access confirmation observations or labels.
+
+Freeze the selected configuration, training recipe, candidate cohort and checkpoint identities before confirmation begins.
+
+Verify the complete checkpoint cohort.
+
+Only then unlock independent confirmation evaluation.
+
+If confirmation results motivate further changes, those changes belong to a new exploratory generation with new confirmation data.
+
+Preserve negative confirmation results.
+
+Use Palantiri's confirmation and custody infrastructure appropriately.
+
+Do not allow confirmation to become another hyperparameter-tuning procedure.
+
+---
+
+## 39. Correct statistical interpretation
+
+Separate:
+
+- Training-seed variation.
+- Task variation.
+- World variation.
+- Renderer variation.
+- Evaluation-example variation.
+- Experimental implementation variation.
+
+Do not pool thousands of correlated views from a few trained models and describe them as thousands of independent model-training experiments.
+
+Report individual seed outcomes.
+
+Use matched comparisons and appropriate uncertainty estimates.
+
+When making major promotion decisions, use sufficient independent seeds.
+
+A one-seed success is a research clue.
+
+A repeated specialized success is stronger evidence.
+
+A successful independent neural replication is stronger still.
+
+Do not collapse these levels into one label.
+
+---
+
+## 40. Correct architecture and optimizer comparisons
+
+Previous architectural comparisons sometimes assigned different optimizers to different architecture families.
+
+This confounds architecture effects with optimization effects.
+
+For important comparisons, investigate:
+
+- Common training recipe.
+- Individually qualified recipe.
+- Equal parameter budget.
+- Equal data budget.
+- Equal compute budget.
+- Architecture–optimizer interaction.
+- Architecture–objective interaction.
+
+Do not assume that nominal S3, S9 and S20 labels imply comparable actual model capacities.
+
+Report exact parameter counts.
+
+Include trainable parameters, frozen parameters, active parameters, auxiliary memory and optimizer state.
+
+For dynamically growing architectures, report capacity throughout the learning trajectory.
+
+---
+
+## 41. Correct scaling methodology
+
+The previous scaling experiments used different training horizons and batch sizes across model scales.
+
+These differences can obscure the actual effect of capacity.
+
+Investigate appropriate comparisons using:
+
+- Equal supervised examples.
+- Equal tokens.
+- Equal updates.
+- Equal compute.
+- Learning to comparable competence.
+
+Do not scale models merely because a larger model was requested.
+
+But do not prematurely conclude that a mechanism cannot scale when the larger model was not given an appropriate learning opportunity.
+
+Establish the relevant fundamental competence first.
+
+Then test meaningful scaling.
+
+---
+
+## 42. Audit benchmark identifiability
+
+Before substantial training, determine whether the required answer is actually identifiable from the allowed observations.
+
+Include:
+
+- Independent public-input oracle.
+- Exact deterministic solver where applicable.
+- Ambiguity detection.
+- Missing-information cases.
+- Contradictory evidence cases.
+- Shortcut baselines.
+- Counterfactual controls.
+- Irrelevant-information perturbations.
+- Appropriate chance references.
+
+Do not train a model to predict unobservable hidden facts as though they were identifiable.
+
+Separate identifiable computation from ambiguity resolution.
+
+If a task requires additional information, measure the intelligence's ability to recognize that requirement and acquire useful evidence.
+
+---
+
+## 43. Investigate failures instead of merely reporting them
+
+Every major experiment should identify:
+
+- The scientific hypothesis.
+- The expected behavior.
+- The actual behavior.
+- Whether the implementation was valid.
+- Whether the objective was suitable.
+- Whether the data was informative.
+- Whether the model acquired prerequisites.
+- Whether gradients reached the intended mechanisms.
+- Whether the mechanism influenced the output.
+- Which explanations were ruled out.
+- What remains uncertain.
+
+Use counterfactual interventions and component substitution.
+
+Supply a correct representation to test an executor.
+
+Supply correct operators to test a compiler.
+
+Supply a correct state to test a readout.
+
+Supply a competent parent to test retention.
+
+Provide an appropriate supporting architecture when testing a fundamentally different learning algorithm.
+
+Do not treat the failure of an entire interconnected system as proof that every constituent mechanism is ineffective.
+
+But do not endlessly rescue an attractive hypothesis without retaining falsifiable acceptance conditions.
+
+---
+
+# PART X — COMPLETE ALL REMAINING EXPERIMENTS
+
+## 44. Build an experiment-completion ledger
+
+I want a complete accounting of every scientifically important unfinished experiment from:
+
+- Original Hexcore research.
+- Codex's independent campaign.
+- Generation C notebooks.
+- Generation C-V3 specialized experiments.
+- Your new research directions.
+
+Create an explicit experiment-completion ledger.
+
+For every obligation, record:
+
+- Unique experiment ID.
+- Scientific question.
+- Original source.
+- Existing evidence.
+- Missing evidence.
+- Necessary dependencies.
+- Required implementation.
+- Planned computational budget.
+- Execution status.
+- Actual result.
+- Scientific disposition.
+- Remaining follow-up, if any.
+
+Use statuses that distinguish:
+
+- Complete and valid.
+- Complete with negative result.
+- Complete but insufficient evidence.
+- Implementation-invalid.
+- Blocked by a prerequisite.
+- Replaced by a scientifically superior experiment.
+- Deferred because of resource constraints.
+- Ready to run.
+- Pending owner GPU execution.
+
+Do not use an experiment's presence in a registry as evidence that it has been performed.
+
+Do not silently discard unfinished experiments.
+
+Do not rerun every old experiment blindly.
+
+A previous experiment may be closed by a stronger new experiment if the scientific relationship is clearly demonstrated.
+
+The objective is scientific completion, not mechanical completion of obsolete job lists.
+
+---
+
+## 45. Complete the three priority neural validation programs
+
+At minimum, establish genuine neural experiments for:
+
+### N07 production validation
+
+Determine whether the new router can prevent computational starvation in realistic neural architectures without relying on privileged engineered task representations.
+
+### N08 production validation
+
+Determine whether contextual compilation and trajectory-aware acquisition can produce correct reusable computation from text-rendered or comparably unstructured evidence.
+
+### N09 production validation
+
+Determine whether adaptive continual learning can preserve generalizable knowledge inside genuine neural systems while acquiring new capabilities under realistic memory and compute constraints.
+
+These programs should not be entirely dependent on one another.
+
+If the full integrated architecture fails, each individual mechanism should still receive scientifically meaningful evaluation.
+
+---
+
+## 46. Use existing checkpoints before repeating expensive training
+
+Previous campaigns produced 43 rescored checkpoints and substantial experimental artifacts.
+
+Where available, use them for:
+
+- Frozen causal diagnosis.
+- Learning-pathway inspection.
+- Representation analysis.
+- Operator extraction.
+- Graft feasibility.
+- Continuation experiments.
+- Retention experiments.
+- Comparison with new implementations.
+
+Do not retrain a model merely to obtain information already present in an existing checkpoint.
+
+However, if a scientifically valid comparison requires independent retraining, perform that comparison.
+
+Record whether evidence comes from frozen historical models, continued training or fresh initialization.
+
+If historical checkpoint archives are unavailable, identify the missing artifacts and provide alternative experiments that do not depend on them.
+
+---
+
+# PART XI — COMPUTATIONAL CAMPAIGN
+
+## 47. Go big, with scientific discipline
+
+The intended execution environment remains:
+
+**Kaggle with two NVIDIA Tesla T4 GPUs, each with nominally 16 GB VRAM.**
+
+I am willing to run multiple substantial GPU sessions.
+
+You may prepare:
+
+- One approximately ten-hour notebook.
+- Two approximately ten-hour notebooks.
+- Three approximately ten-hour notebooks.
+- Four or more scientifically justified sessions.
+- Shorter independent experiments where appropriate.
+
+You do not need to artificially compress the entire scientific program into one notebook.
+
+If completing the important research requires 20–40 hours divided across several sessions, design those sessions.
+
+If efficient implementation allows the same research to be performed much faster, that is even better.
+
+Time consumed is not a scientific achievement.
+
+Useful evidence is.
+
+Prepare the notebooks for me to launch.
+
+Lightweight local verification, mathematical computation and appropriate qualification are permitted.
+
+Do not conduct substantial local training unnecessarily.
+
+I will authorize and launch the long GPU campaigns.
+
+---
+
+## 48. Suggested campaign organization
+
+You may completely redesign the following organization.
+
+### Campaign A — Production reconstruction and fundamental qualification
+
+Repair regressions, qualify actual implementations, verify mathematical parity and test mechanism lifecycle correctness.
+
+Complete inexpensive prerequisite investigations before GPU expenditure.
+
+### Campaign B — N07 and N08 computational intelligence
+
+Investigate routing collapse, representation acquisition, operator identifiability, contextual compilation and autonomous computation.
+
+Develop multiple alternative architectures and learning objectives.
+
+### Campaign C — N09 continual intelligence
+
+Investigate scalable continual learning, adaptive capacity, unknown task boundaries, compact statistical memory and complete neural transfer.
+
+### Campaign D — Fundamental mechanism completion
+
+Complete important remaining experiments involving structural learning, geometry, optimization, active acquisition, primitive discovery and metacognition.
+
+### Campaign E — Integrated architectures and cross-branch grafts
+
+Investigate pairs, triples, complete architectures and genuine Elendril and Hitchhiker integrations.
+
+### Campaign F — Independent confirmation and scientific closure
+
+Replicate the strongest findings, investigate transfer and scalability, close outstanding research obligations and update the permanent knowledge registry.
+
+These may be combined into fewer notebooks or divided into additional independent sessions.
+
+Do not force every campaign to consume ten hours.
+
+Use the time it scientifically deserves.
+
+---
+
+## 49. Use meaningful parameter scales
+
+Investigate models at approximately:
+
+- S3 — 3 million parameters.
+- S9 — 9 million parameters.
+- S20 — 20 million parameters.
+
+Use smaller models for precise mechanistic experiments.
+
+Use larger models when scientifically justified.
+
+I particularly want several complete and competent S20 architectures investigated where the mechanisms have passed appropriate acquisition and engineering qualification.
+
+For N09, distinguish initial capacity from final expanded capacity.
+
+For computational models, account for auxiliary operator banks and non-parameter memory.
+
+Report actual capacity rather than relying on nominal model labels.
+
+---
+
+## 50. Ensure every notebook produces useful evidence
+
+The failure of one mechanism should not cause the entire research session to become uninformative.
+
+Construct independent research lanes.
+
+A failed reader should activate appropriate executor-isolation experiments.
+
+A failed router should activate pathway-specific diagnostic experiments.
+
+A failed retention method should activate interference and capacity analysis.
+
+A failed complete architecture should not prevent independently useful learning-algorithm experiments from running.
+
+Register adaptive scientific branches before execution where feasible.
+
+Preserve time for replication and confirmation.
+
+Avoid spending most of the GPU budget repeatedly scaling an architecture that cannot learn basic prerequisites.
+
+Use measured throughput and realistic memory requirements to admit experiments.
+
+Use both T4 GPUs effectively without assuming pooled VRAM.
+
+Include evaluation and export overhead in runtime budgets.
+
+---
+
+## 51. Production notebook requirements
+
+Every substantial notebook should include:
+
+- Source-pinned code.
+- Reproducible environment setup.
+- Hardware verification.
+- Dependency qualification.
+- Real production-path smoke tests.
+- Mathematical and benchmark integrity checks.
+- GPU-compatible training.
+- Appropriate mixed precision.
+- Live scientific telemetry.
+- Runtime-aware execution.
+- Independent evaluation.
+- Checkpoint preservation.
+- Optimizer-state preservation.
+- Dynamic architecture restoration.
+- Resume capability.
+- Failure diagnostics.
+- Complete result registration.
+- Verified downloadable archives.
+
+No essential experiment should silently disappear from the final results.
+
+Record every completed, failed, gated and pending configuration.
+
+If runtime is insufficient, preserve continuation-critical state.
+
+Do not claim the notebook is GPU-qualified solely because its syntax is valid.
+
+Distinguish CPU qualification, CUDA smoke qualification and completed scientific GPU validation.
+
+---
+
+# PART XII — PERMANENT SCIENTIFIC KNOWLEDGE
+
+## 52. Maintain and improve the Research Knowledge Registry
+
+The permanent registry is a valuable achievement.
+
+Continue updating:
+
+`research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md`
+
+And its machine-readable companion:
+
+`research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.json`
+
+Correct the current inconsistency between the stated requirement for one primary epistemic status and entries containing multiple undifferentiated primary statuses.
+
+Use separate fields for:
+
+- Primary evidence status.
+- Supporting evidence types.
+- Mathematical validity.
+- Empirical validation scope.
+- Implementation maturity.
+- Integration readiness.
+- Outstanding dependencies.
+- Known limitations.
+- Latest verification commit.
+
+Do not label a mechanism generally ready for integration merely because a production class exists.
+
+Distinguish:
+
+- Mathematical witness verified.
+- Numerical prototype validated.
+- PyTorch parity established.
+- Runtime qualification established.
+- Integration qualified.
+- Specialized neural capability demonstrated.
+- Independent neural replication completed.
+- Production-ready within specified scope.
+
+Reclassify N07 and N09 readiness according to actual evidence.
+
+If `READY_OPT_IN` only means that the implementation can be experimentally enabled, make that meaning explicit rather than implying full scientific or engineering readiness.
+
+---
+
+## 53. Classify every useful discovery for other agents
+
+I want our accumulated research to become reusable knowledge.
+
+Every significant discovery should be documented so that another research agent can understand and use it without reading the entire project history.
+
+Classify knowledge by:
+
+- Mathematical foundations.
+- Learning algorithms.
+- Architecture.
+- Representation.
+- Computational execution.
+- Information acquisition.
+- Memory.
+- Continual learning.
+- Adaptation.
+- Metacognition.
+- Optimization.
+- Experimental instrumentation.
+- Data and curriculum.
+- Negative scientific knowledge.
+
+For every useful mechanism, document:
+
+- What problem it solves.
+- How it works.
+- Its mathematical assumptions.
+- Exact source implementation.
+- Required supporting components.
+- Existing scientific evidence.
+- Computational cost.
+- Known limitations.
+- Appropriate architecture integrations.
+- Minimal independent reproduction.
+- Required qualification tests.
+- Conditions under which it should not be used.
+
+Maintain exact commit references.
+
+Do not rely on branch names alone when referring to historical implementations.
+
+Avoid machine-specific absolute file paths.
+
+Make the documentation portable across branches and research environments.
+
+---
+
+## 54. Maintain the donor registry
+
+Update our transferable mechanism registry.
+
+Include N07, N08 and N09, their successors and any newly verified mechanisms.
+
+For each donor, provide:
+
+- Stable donor ID.
+- Exact source identity.
+- Interface contract.
+- Mathematical assumptions.
+- Dependency contract.
+- Required learning objective.
+- Required data properties.
+- Compatible architectures.
+- Memory and compute overhead.
+- Failure conditions.
+- Evidence status.
+- Integration instructions.
+- Verification procedure.
+
+Where useful, provide small independent integration examples.
+
+Other agents should be able to determine whether a donor is appropriate for their architecture.
+
+Do not require unnecessary branch merges.
+
+Preserve clear distinctions between experimentally available donors and independently qualified donors.
+
+---
+
+## 55. Preserve negative scientific knowledge
+
+Every established failure should become reusable knowledge.
+
+Document:
+
+- Refuted hypotheses.
+- Mathematical counterexamples.
+- Broken assumptions.
+- Ineffective objectives.
+- Incompatible architectural combinations.
+- Invalid benchmarks.
+- Shortcut behaviors.
+- Learning failures.
+- Optimization defects.
+- Scalability boundaries.
+- Integration regressions.
+
+For each failure, explain its exact scope.
+
+A mechanism that failed on one architecture may work on another.
+
+A mathematical claim refuted under one assumption may remain valid under a narrower assumption.
+
+Do not generalize failures beyond the evidence.
+
+The purpose of negative knowledge is to prevent future agents from wasting resources while preserving legitimate opportunities for new research.
+
+---
+
+# PART XIII — DELIVERABLES AND SCIENTIFIC COMPLETION
+
+## 56. Required deliverables
+
+I want actual scientific and engineering work, not merely another ambitious plan.
+
+Produce:
+
+1. A complete Generation C-V3 critical audit.
+2. A regression reconstruction report.
+3. Corrected production implementations.
+4. Genuine runtime and lifecycle tests.
+5. JavaScript–PyTorch parity evidence.
+6. Updated mathematical research.
+7. Improved N07, N08 and N09 mechanisms.
+8. Individual mechanism experiments.
+9. Dual and triple interaction experiments.
+10. Complete candidate architectures.
+11. Remaining-experiment completion ledger.
+12. Genuine cross-branch integration experiments.
+13. Appropriate Palantiri instrumentation.
+14. Complete Kaggle-ready GPU notebooks.
+15. Exact source and execution provenance.
+16. Updated research knowledge and donor registries.
+17. Independent confirmation plans and completed evidence where available.
+18. Complete scientific synthesis after execution.
+
+Do not confuse implementation completion with scientific completion.
+
+Where owner-launched GPU execution remains necessary, state precisely what is qualified and what remains experimentally pending.
+
+---
+
+## 57. Report work in LOC and scientific substance
+
+I want a transparent account of what changed.
+
+Report:
+
+- Files added.
+- Files modified.
+- Files removed.
+- Gross lines added.
+- Gross lines deleted.
+- Net lines changed.
+- Production implementation LOC.
+- Experimental implementation LOC.
+- Mathematical verification LOC.
+- Test LOC.
+- Documentation LOC.
+- Generated data and result-file LOC.
+
+Distinguish unique work from duplicated files synchronized across branches.
+
+Do not count generated JSON evidence as new neural architecture code.
+
+Do not optimize your work for LOC.
+
+A concise correct implementation is superior to a large inefficient one.
+
+The LOC report is for transparency, not a measure of intelligence or scientific quality.
+
+Also report the actual scientific advancement:
+
+- Mechanisms completed.
+- Mechanisms improved.
+- Experiments completed.
+- Hypotheses resolved.
+- Regressions corrected.
+- New discoveries.
+- Reusable donors.
+- Independent replications.
+- Remaining uncertainty.
+
+---
+
+## 58. Final scientific synthesis
+
+After the experimental campaign, produce a unified scientific report answering:
+
+- What did N07 actually solve?
+- What did N08 actually solve?
+- What did N09 actually solve?
+- Which claimed advantages survived realistic neural training?
+- Which mathematical results generalize?
+- Which mechanisms improve learning efficiency?
+- Which mechanisms improve continual learning?
+- Which mechanisms improve genuine reasoning?
+- Which mechanisms improve existing architectures?
+- Which mechanisms are useful only under specialized conditions?
+- Which mechanisms should be abandoned?
+- Which interactions produce new capabilities?
+- Which complete architecture is most promising?
+- What can future agents integrate immediately?
+- What remains fundamentally unresolved?
+
+For every significant result, provide quantitative evidence, exact experimental scope and remaining limitations.
+
+I want the synthesis to make our next scientific decision clearer.
+
+---
+
+# PART XIV — YOUR CREATIVE AND INTELLECTUAL FREEDOM
+
+## 59. Do not let this document restrict your curiosity
+
+The above instructions identify important problems and possible research directions.
+
+They are not the limits of your investigation.
+
+You have freedom to:
+
+- Invent new mathematical principles.
+- Develop new learning algorithms.
+- Develop new computational representations.
+- Replace unsuccessful architectures.
+- Improve optimization.
+- Invent new training objectives.
+- Construct new learning environments.
+- Develop better experimental instruments.
+- Combine complementary research branches.
+- Create adaptive architectures.
+- Develop new memory systems.
+- Improve computational efficiency.
+- Discover new ways to acquire knowledge.
+- Develop more capable metacognitive systems.
+
+You may reconstruct the entire supporting system around a scientifically important mechanism.
+
+If the architecture is good but its learning algorithm is weak, improve the learning algorithm.
+
+If the learning algorithm is good but the data is insufficient, improve the data.
+
+If the data is good but the representation is inadequate, improve the representation.
+
+If the mechanism is mathematically interesting but the experimental instrument is inappropriate, construct a better instrument.
+
+If a discovery does not fit into our existing architectures, build a new architecture around it.
+
+If you discover something more important than N07, N08 or N09, investigate it.
+
+You are not required to agree with my hypotheses.
+
+You are not required to agree with previous research agents.
+
+You are not required to preserve an architecture that the evidence demonstrates is fundamentally weak.
+
+Use your own intelligence.
+
+Be willing to discover that an attractive idea is wrong.
+
+Be equally willing to recognize that an apparently failed idea contains a deeper useful principle.
+
+---
+
+## 60. My ultimate expectation
+
+I want you to finish the important unfinished research.
+
+Correct all the mistakes.
+
+Restore the accidentally removed capabilities.
+
+Qualify the production implementations.
+
+Complete the remaining experiments.
+
+Develop the strongest discoveries.
+
+Investigate combinations.
+
+Create complete architectures.
+
+Use Elendril's accumulated neural research.
+
+Use Hitchhiker's cognitive discoveries.
+
+Use Hexcore's mathematics.
+
+Use Palantiri where scientifically appropriate.
+
+Use everything valuable that our research has produced.
+
+But most importantly, use your own creativity.
+
+Do not merely execute instructions.
+
+Investigate intelligence.
+
+Find better ways for an intelligence to acquire knowledge, construct computational representations, perform reasoning, recognize mistakes, learn from its experience, preserve what it learns and adapt its computational organization.
+
+I want an intelligence that can improve not merely through more parameters, but through better principles of learning and computation.
+
+Our project is not successful because a specialized experiment reports 100%.
+
+Our project is successful when we understand why something works, determine where it stops working, and discover how to make the useful principle transferable.
+
+If an experiment fails, investigate its failure.
+
+If an experiment succeeds, investigate its success.
+
+If the mechanism is useful, develop it.
+
+If it has a limitation, understand it.
+
+If the limitation can be overcome, attempt to overcome it.
+
+If it is fundamental, establish that scientifically.
+
+Do not demand positive outcomes from every experiment.
+
+A genuine negative result is something worth celebrating because we have learned something true.
+
+I want ambitious research, substantial creativity, strong mathematics, careful experimentation and actual engineering completion.
+
+**Take everything we have discovered so far and develop it into the strongest scientifically defensible intelligence research program you can construct.**
+
+Go beyond the previous generations.
+
+Go beyond the obvious architectural modifications.
+
+Complete the important work.
+
+Discover something new.
+
+Create something worth building.

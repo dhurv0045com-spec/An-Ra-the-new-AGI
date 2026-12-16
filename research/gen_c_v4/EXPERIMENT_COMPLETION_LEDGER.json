@@ -1,0 +1,270 @@
+{
+  "schema": "anra-experiment-completion-ledger-v1.0",
+  "generated_at": "2026-12-08",
+  "status_taxonomy": [
+    "COMPLETE_VALID",
+    "COMPLETE_NEGATIVE",
+    "COMPLETE_INSUFFICIENT",
+    "IMPL_INVALID",
+    "BLOCKED_PREREQ",
+    "REPLACED_SUPERIOR",
+    "DEFERRED_COMPUTE",
+    "READY_TO_RUN",
+    "PENDING_OWNER_GPU"
+  ],
+  "experiments": [
+    {
+      "id": "EXP-GA-C4-01",
+      "generation": "Gen A",
+      "branch": "anra-hexcore",
+      "title": "C4-01 Causal Pathway Intervention & Mandatory State Transport (AR-CT)",
+      "status": "COMPLETE_VALID",
+      "scope": "exact_math_plus_pure_python_and_pytorch_cpu",
+      "evidence": "research/hexcore_cycle4_priorities/ + tests/test_hexcore_c4_priorities_pure.py",
+      "key_result": "Established mandatory state-transport causal verification protocol (disable_attention, disable_state_transport, invert_router); AR-CT eliminates attention bypass.",
+      "unresolved_gap": "Requires multi-seed GPU transformer replication at S9/S20 (Campaign C)."
+    },
+    {
+      "id": "EXP-GA-C4-05",
+      "generation": "Gen A",
+      "branch": "anra-hexcore",
+      "title": "C4-05 Spectral Guard Counterexample & Certified Contractive Projection",
+      "status": "COMPLETE_VALID",
+      "scope": "exact_math_plus_pure_python",
+      "evidence": "Theorems 1-5; tests/test_hexcore_cycle4_pure.py",
+      "key_result": "Proved soft spectral guard counterexample and constructed exact column-simplex / polar spectral contraction (rho <= 1).",
+      "unresolved_gap": "None for mathematical contract."
+    },
+    {
+      "id": "EXP-GA-C5-01",
+      "generation": "Gen A",
+      "branch": "anra-hexcore",
+      "title": "Cycle 5 Dual-Fiber State Space, FP-OSE & Bounded Learning-Rule Discovery",
+      "status": "COMPLETE_NEGATIVE",
+      "scope": "exact_math_plus_controlled_cpu",
+      "evidence": "research/hexcore_cycle5/ + tests/test_hexcore_cycle5_pure.py",
+      "key_result": "Dual-Fiber exposed sign-parity ambiguity and routing instability; bounded meta-learned rule failed to beat SGD on held-out suite (preserved negative finding).",
+      "unresolved_gap": "Sign-parity resolved via AdaptiveFiberCDCE (N08 / D15) + Theorem 33 coprime supervision."
+    },
+    {
+      "id": "EXP-GA-C6-01",
+      "generation": "Gen A",
+      "branch": "anra-hexcore",
+      "title": "Cycle 6 Foundations: QIOS (Theorem 27), DSR Nullspace (Theorem 26), Activity-Gated WD",
+      "status": "COMPLETE_VALID",
+      "scope": "exact_math_plus_pure_python_and_pytorch_tests",
+      "evidence": "research/hexcore_cycle6/ + tests/test_hexcore_cycle6_pure.py + tests/test_hexcore_integration.py",
+      "key_result": "Proved Theorems 22-27: DSR cascading nullspace protection + activity-gated WD yields zero dormant decay until rank exhaustion (CE-30); QIOS + LM-head isolation prevents state bypass.",
+      "unresolved_gap": "Historical commit 5c2dfb20 regressed AR-CT & DSR (REG-01..07); fully repaired in Gen C-V4."
+    },
+    {
+      "id": "EXP-GB-ELENDRIL-RREF",
+      "generation": "Gen B",
+      "branch": "Elendril",
+      "title": "Historical Elendril R-Ref + AR-CT vs Dense Baseline",
+      "status": "COMPLETE_INSUFFICIENT",
+      "scope": "single_seed_historical_gpu_run",
+      "evidence": "Elendril historical records (70.48% vs Dense 47.55%)",
+      "key_result": "Strong single-seed advantage (+22.9pp), but lacks multi-seed variance, Sham-State control, and C4-01 causal kill-switch logs.",
+      "unresolved_gap": "Scheduled for 5-seed matched replication with Dense & Sham controls in Campaign C (EXP-GV4-KAG-C)."
+    },
+    {
+      "id": "EXP-GB-ELENDRIL-X7B",
+      "generation": "Gen B",
+      "branch": "Elendril",
+      "title": "Elendril X7B Session 1 (Kaggle 2xT4): belief-ce S20 & 10-Family Zero-Shot DIAG",
+      "status": "COMPLETE_VALID",
+      "scope": "3_seed_kaggle_t4x2_gpu",
+      "evidence": "Elendril HEAD c1626853 (seeds 7/19/41)",
+      "key_result": "belief-ce S20: 64/64 familiar, 12/20 mid, 8/32 novel; 10-family zero-shot DIAG = 0.00%-0.78% (3/384 novel-op-induction, 0/384 on other 9 families) — proves belief-ce alone does not induce zero-shot unfamiliar operators.",
+      "unresolved_gap": "Hybrid Elendril-reader + N08 AdaptiveFiber executor tested in Campaign C."
+    },
+    {
+      "id": "EXP-GB-HITCHHIKER-Y8B",
+      "generation": "Gen B",
+      "branch": "hitchhiker",
+      "title": "Hitchhiker Y8B: Frozen Y8 32-Slot Key-Value Memory Stress Suite",
+      "status": "COMPLETE_VALID",
+      "scope": "kaggle_gpu_evaluation",
+      "evidence": "hitchhiker HEAD f101d7f4",
+      "key_result": "384/384 clean 32-slot reads and overwrites; 221/384 duplicate appends; 0/384 queried-key erasure (proves pure associative KV cannot perform non-monotonic erasure or stateful operator composition).",
+      "unresolved_gap": "Hybrid Hitchhiker KV-reader + N07 router + AR-CT/N08 state executor tested in Campaign C."
+    },
+    {
+      "id": "EXP-GB-PALANTIRI-SHIELD",
+      "generation": "Gen B",
+      "branch": "palantiri",
+      "title": "Palantiri FP16 AST Shield, Split-Disjointness Gate & MultiTurnBellmanKernelEvaluator",
+      "status": "COMPLETE_VALID",
+      "scope": "tooling_and_verification_harness",
+      "evidence": "palantiri HEAD 576322e9",
+      "key_result": "Prevents silent FP16 overflow and train/eval split contamination across Kaggle campaigns.",
+      "unresolved_gap": "Embedded directly into all three Gen C-V4 Kaggle notebooks."
+    },
+    {
+      "id": "EXP-GC-NB1-NB2",
+      "generation": "Gen C",
+      "branch": "anra-hexcore",
+      "title": "Gen C Notebooks 1-2: Early Transformer Hexcore & DSR Smoke Runs",
+      "status": "REPLACED_SUPERIOR",
+      "scope": "kaggle_t4_gpu",
+      "evidence": "Superseded by NB3/NB4 and Gen C-V4 Campaigns A-C",
+      "key_result": "Validated basic GPU training stability; exposed routing starvation and rank saturation at larger task counts.",
+      "unresolved_gap": "Replaced by source-pinned Gen C-V4 Campaigns A-C."
+    },
+    {
+      "id": "EXP-GC-NB3-COLLAPSE",
+      "generation": "Gen C",
+      "branch": "anra-hexcore",
+      "title": "Gen C NB3: Coupled Polarized Cognitive Router Collapse Diagnosis (DEF-11)",
+      "status": "COMPLETE_NEGATIVE",
+      "scope": "kaggle_t4_gpu_diagnostic",
+      "evidence": "NB3 logs (alpha -> 0.002 on compositional tasks despite fast shortcut failure on unseen depth)",
+      "key_result": "Discovered DEF-11 / CE-31: premature polarization + coupled gradients starve the slower state pathway into irreversible alpha -> 0 collapse.",
+      "unresolved_gap": "Mathematically cured by N07 (Theorems 28 & 32) and N07-v4 Soft-RMS logit norm (DEF-16 cure)."
+    },
+    {
+      "id": "EXP-GC-NB4-CONFIRM",
+      "generation": "Gen C",
+      "branch": "anra-hexcore",
+      "title": "Gen C NB4: S3/S9 Exploration + Pre-Lock Confirmation Leak Audit",
+      "status": "IMPL_INVALID",
+      "scope": "kaggle_t4_gpu_confirmation_invalidated",
+      "evidence": "Gen C-V4 Audit Report (NB4 confirmation seeds overlapped selection decisions prior to lock)",
+      "key_result": "Exploratory S3/S9 comparisons informative, but confirmation split was NOT strictly post-lock isolated -> INVALID as formal confirmation.",
+      "unresolved_gap": "Replaced by hash-locked post-cohort confirmation protocol in Gen C-V4 Campaign C."
+    },
+    {
+      "id": "EXP-GV3-EXP1-N07",
+      "generation": "Gen C-V3",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V3 Exp 1: N07 Decoupled Competence Router (Engineered Level 1)",
+      "status": "COMPLETE_INSUFFICIENT",
+      "scope": "5_seed_js_prototype",
+      "evidence": "research/gen_c_v3_breakthroughs/exp1_cure_router_collapse_n07.mjs",
+      "key_result": "Cured Level 1 router collapse (100% L10 vs 25% legacy), but relied on clean engineered task features and unnormalized logits (DEF-16 exposed in V4).",
+      "unresolved_gap": "Extended to Levels 1-4, 8-arm ablations, CE-35 sweep, and N07-v4 DEF-16 cure in EXP-GV4-EXP1."
+    },
+    {
+      "id": "EXP-GV3-EXP2-N08",
+      "generation": "Gen C-V3",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V3 Exp 2: N08 Full-Trajectory Supervised CDCE on Periodic CE-32",
+      "status": "COMPLETE_INSUFFICIENT",
+      "scope": "5_seed_js_prototype",
+      "evidence": "research/gen_c_v3_breakthroughs/exp2_trajectory_supervised_cdce_n08.mjs",
+      "key_result": "Broke periodic CE-32 wall with full trajectory supervision, but lacked matched-information-budget controls and non-Delta1 baselines.",
+      "unresolved_gap": "Extended with Theorem 33 matched-budget coprime vs non-coprime proof, unstructured inputs, and AdaptiveFiberCDCE in EXP-GV4-EXP2."
+    },
+    {
+      "id": "EXP-GV3-EXP3-N09",
+      "generation": "Gen C-V3",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V3 Exp 3: N09 GSNP Expandable DSR (4-Task Prototype, DEF-13..15)",
+      "status": "COMPLETE_INSUFFICIENT",
+      "scope": "5_seed_js_prototype_with_lifecycle_defects",
+      "evidence": "research/gen_c_v3_breakthroughs/exp3_gsnp_dsr_rank_escape_n09.mjs",
+      "key_result": "Escaped 4-task full-rank saturation, but PyTorch class suffered DEF-13 global-norm expansion drift, DEF-14 optimizer-state loss on resize, and DEF-15 incomplete state_dict.",
+      "unresolved_gap": "All 3 lifecycle defects repaired in Gen C-V4 + extended to 8-task matrix, compression, and unknown boundaries in EXP-GV4-EXP3."
+    },
+    {
+      "id": "EXP-GV4-PROOFS",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V4 Exact Q Proofs: Theorems 31-33 & Counterexamples CE-34..CE-36",
+      "status": "COMPLETE_VALID",
+      "scope": "exact_rational_arithmetic_python",
+      "evidence": "research/gen_c_v4/proof_gen_c_v4_theorems.py + .json + tests/test_gen_c_v4_pure.py",
+      "key_result": "Exact Q proofs: Thm 31/CE-34 (blockwise drift=0 vs global-norm 576/169); Thm 32/CE-35 (100x signal ratio, critical rho=1% vs 3.45%, exact 0 at rho=0); Thm 33/CE-36 (Z_6 query ambiguity = gcd(t,6), 6x label savings).",
+      "unresolved_gap": "None (mathematically exact)."
+    },
+    {
+      "id": "EXP-GV4-EXP1",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V4 Exp 1: N07 Progression (Levels 1-4), DEF-16 Cure (N07-v4), 8-Arm Ablation & CE-35 Active Escape",
+      "status": "COMPLETE_VALID",
+      "scope": "5_seed_js_plus_exact_python_parity",
+      "evidence": "research/gen_c_v4/exp_v4_1_n07_progression_and_ablations.mjs + .json",
+      "key_result": "Discovered DEF-16 logit-scale hijacking (N07-v3 Level 3 = 28.6% despite opAcc=100%); cured via N07-v4 Soft-RMS logit norm (Level 3 = 100.0%, Level 2 = 64.0% vs 22.4%); stop-grad alone fails (24.8%); CE-35 passive fails at rho=0% (23.0%), Active Querying recovers 85.3%.",
+      "unresolved_gap": "Neural Transformer Levels 5-6 GPU validation queued in Campaign A (EXP-GV4-KAG-A)."
+    },
+    {
+      "id": "EXP-GV4-EXP2",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V4 Exp 2: N08 Matched-Budget Identifiability (Thm 33), Unstructured Inputs & AdaptiveFiberCDCE",
+      "status": "COMPLETE_VALID",
+      "scope": "5_seed_js_prototype",
+      "evidence": "research/gen_c_v4/exp_v4_2_n08_identifiability_and_baselines.mjs + .json",
+      "key_result": "Periodic_CE32_L6 at equal 2.0 tgt/ex budget: sparse_coprime_step1 = 97.8% vs non_coprime_step2 = 34.7% (proves identifiability structure > raw labels). AdaptiveFiberCDCE achieves 0.000000 MSE on OrthogonalSO2 (vs 0.3735 FixedDelta1) and 0.0066 on SignedParity (vs 0.1898 FixedDelta1).",
+      "unresolved_gap": "Raw text-rendered HEX-V3 neural GPU evaluation queued in Campaign A (EXP-GV4-KAG-A)."
+    },
+    {
+      "id": "EXP-GV4-EXP3",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V4 Exp 3: N09 Deep 8-Task Continual Matrix, Thm 31 Zero Drift, Compression & Unknown Boundaries",
+      "status": "COMPLETE_VALID",
+      "scope": "5_seed_js_plus_exact_python_parity",
+      "evidence": "research/gen_c_v4/exp_v4_3_n09_continual_deep_matrix.mjs + .json",
+      "key_result": "Theorem 31 blockwise norm achieves exact 0.000000 expansion drift and +11.6pp to +15.9pp avg8 over v3 global-norm; low_rank=8 saves 32% memory while beating full on correlated_full_rank (88.0% vs 85.5%); unknown boundary stream achieves 3/3 novel triggers, 0/2 false return triggers, 92.1% avg4; honestly records equal-cap replay16 upper bound (93.0%-93.4%) and diagonal sketch weakness on zero-mean anisotropy (49.3%).",
+      "unresolved_gap": "Transformer FFN/adapter 8-16 task continual GPU validation queued in Campaign B (EXP-GV4-KAG-B)."
+    },
+    {
+      "id": "EXP-GV4-EXP4",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V4 Exp 4: Unified 8-Cell Synergy Matrix (N07 x N08 x N09)",
+      "status": "COMPLETE_VALID",
+      "scope": "5_seed_js_prototype",
+      "evidence": "research/gen_c_v4/exp_v4_4_unified_synergy_matrix.mjs + .json",
+      "key_result": "Only the complete N07+N08+N09 cell achieves UnifiedHarmonic = 1.0000 across 5/5 seeds (Ret=1.0, WorldA_L16_Ret=1.0, WorldB_L16=1.0); ALL 7 incomplete subsets score UnifiedHarmonic = 0.0000 (N07+N08 hits WorldB=1.0 but forgets WorldA=0.0).",
+      "unresolved_gap": "End-to-end neural S20 synergy replication queued in Campaign C (EXP-GV4-KAG-C)."
+    },
+    {
+      "id": "EXP-GV4-PYTORCH-RUNTIME",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Gen C-V4 PyTorch Runtime, Lifecycle, AMP/CUDA & JS-PyTorch Parity Suite",
+      "status": "READY_TO_RUN",
+      "scope": "pytorch_cpu_and_cuda_unittest",
+      "evidence": "tests/test_gen_c_v4_pytorch_runtime.py + tests/test_hexcore_integration.py (syntax/AST verified locally; pure-Python parity verified to 1e-10; torch absent locally)",
+      "key_result": "Automated verification of REG-01..07 repairs, DEF-13..15 lifecycle repairs, DEF-16 Soft-RMS parity, and AMP FP16 CUDA stability.",
+      "unresolved_gap": "Awaiting execution in any PyTorch-equipped CPU/GPU environment (runs as Cell 2 of Campaign A)."
+    },
+    {
+      "id": "EXP-GV4-KAG-A",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Kaggle 2xT4 Campaign A: PyTorch Runtime Qualification + Neural N07 (L1-L6) & N08 (AdaptiveFiber / HEX-V3)",
+      "status": "PENDING_OWNER_GPU",
+      "scope": "kaggle_2xt4_gpu_notebook",
+      "evidence": "notebooks/GEN_C_V4_CAMPAIGN_A_QUALIFY_N07_N08_T4X2.ipynb",
+      "key_result": "Source-pinned, FP16-shielded, Palantiri-instrumented Kaggle notebook ready for owner GPU launch.",
+      "unresolved_gap": "Requires owner Kaggle 2xT4 execution to upgrade N07 & N08 from PROTOTYPE_VERIFIED to GPU_QUALIFIED."
+    },
+    {
+      "id": "EXP-GV4-KAG-B",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Kaggle 2xT4 Campaign B: Neural Transformer N09 Continual Learning (8-16 Tasks, Compression, Unknown Boundaries)",
+      "status": "PENDING_OWNER_GPU",
+      "scope": "kaggle_2xt4_gpu_notebook",
+      "evidence": "notebooks/GEN_C_V4_CAMPAIGN_B_N09_CONTINUAL_NEURAL_T4X2.ipynb",
+      "key_result": "Source-pinned Kaggle notebook testing GSNPExpandableDSRLayer inside S3/S9 Transformer FFNs with equal-capacity controls, optimizer migration, and checkpoint resume.",
+      "unresolved_gap": "Requires owner Kaggle 2xT4 execution to upgrade N09 from PROTOTYPE_VERIFIED to GPU_QUALIFIED."
+    },
+    {
+      "id": "EXP-GV4-KAG-C",
+      "generation": "Gen C-V4",
+      "branch": "anra-hexcore",
+      "title": "Kaggle 2xT4 Campaign C: 5-Seed Elendril R-Ref Replication, Hitchhiker Y8B Hybrids, S3/S9/S20 Unified Scaling & Sealed Post-Cohort Confirmation",
+      "status": "PENDING_OWNER_GPU",
+      "scope": "kaggle_2xt4_gpu_notebook",
+      "evidence": "notebooks/GEN_C_V4_CAMPAIGN_C_CROSSBRANCH_ELENDRIL_HITCHHIKER_S20_T4X2.ipynb",
+      "key_result": "Resolves NB4's pre-lock confirmation defect (IMPL_INVALID) via hash-locked post-cohort confirmation and tests cross-branch Elendril/Hitchhiker + N07/N08/N09 hybrids.",
+      "unresolved_gap": "Requires owner Kaggle 2xT4 execution."
+    }
+  ]
+}

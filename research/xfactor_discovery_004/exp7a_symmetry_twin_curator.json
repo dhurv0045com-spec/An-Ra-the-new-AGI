@@ -1,0 +1,35 @@
+{
+  "c4_CE12_wrong_coset_before_query": {
+    "twin_found": true,
+    "twin_kind": "global_gauge_twin",
+    "twin_witness": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "chosen_query": [
+      "a"
+    ]
+  },
+  "c4_after_query_a": {
+    "twin_found": false,
+    "chosen_query": null
+  },
+  "mixed_n8_sabotage_single_model_before_query": {
+    "twin_found": true,
+    "twin_kind": "kernel_fiber_twin",
+    "twin_witness": [
+      "a",
+      0,
+      1
+    ],
+    "chosen_query": [
+      "a"
+    ]
+  },
+  "mixed_n8_sabotage_after_query_a": {
+    "twin_found": false,
+    "chosen_query": null
+  }
+}

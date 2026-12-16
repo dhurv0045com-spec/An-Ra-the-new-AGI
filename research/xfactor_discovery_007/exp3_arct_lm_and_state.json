@@ -1,0 +1,206 @@
+{
+  "experiment": "exp3_arct_lm_and_state",
+  "question": "Q7.3: Does Subspace-Partitioned AR-CT preserve LM perplexity (<2% degradation) while reaching >=0.80 L=10 state tracking?",
+  "summary": {
+    "base": {
+      "meanLMPPL": 6.4985,
+      "meanStateL2Acc": 0.5719,
+      "meanStateL10Acc": 0.265,
+      "meanGradStateShare": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 8.6202,
+          "L2": 0.5625,
+          "L10": 0.2625
+        },
+        {
+          "seed": 1,
+          "lmPPL": 7.9178,
+          "L2": 0.5469,
+          "L10": 0.225
+        },
+        {
+          "seed": 2,
+          "lmPPL": 4.4872,
+          "L2": 0.5,
+          "L10": 0.275
+        },
+        {
+          "seed": 3,
+          "lmPPL": 5.9661,
+          "L2": 0.6719,
+          "L10": 0.3
+        },
+        {
+          "seed": 4,
+          "lmPPL": 5.5014,
+          "L2": 0.5781,
+          "L10": 0.2625
+        }
+      ]
+    },
+    "residual_hexcore": {
+      "meanLMPPL": 6.6752,
+      "meanStateL2Acc": 0.5563,
+      "meanStateL10Acc": 0.255,
+      "meanGradStateShare": 0.7303,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 10.0263,
+          "L2": 0.6406,
+          "L10": 0.25
+        },
+        {
+          "seed": 1,
+          "lmPPL": 6.4711,
+          "L2": 0.4844,
+          "L10": 0.2
+        },
+        {
+          "seed": 2,
+          "lmPPL": 4.5263,
+          "L2": 0.4844,
+          "L10": 0.25
+        },
+        {
+          "seed": 3,
+          "lmPPL": 6.969,
+          "L2": 0.6563,
+          "L10": 0.3625
+        },
+        {
+          "seed": 4,
+          "lmPPL": 5.3831,
+          "L2": 0.5156,
+          "L10": 0.2125
+        }
+      ]
+    },
+    "full_replace_arct": {
+      "meanLMPPL": 5.6913,
+      "meanStateL2Acc": 0.4594,
+      "meanStateL10Acc": 0.2575,
+      "meanGradStateShare": 1,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 7.1271,
+          "L2": 0.4375,
+          "L10": 0.2625
+        },
+        {
+          "seed": 1,
+          "lmPPL": 6.6856,
+          "L2": 0.4844,
+          "L10": 0.3
+        },
+        {
+          "seed": 2,
+          "lmPPL": 5.5792,
+          "L2": 0.4219,
+          "L10": 0.25
+        },
+        {
+          "seed": 3,
+          "lmPPL": 4.8459,
+          "L2": 0.5625,
+          "L10": 0.2125
+        },
+        {
+          "seed": 4,
+          "lmPPL": 4.2189,
+          "L2": 0.3906,
+          "L10": 0.2625
+        }
+      ]
+    },
+    "subspace_arct_shared": {
+      "meanLMPPL": 6.0396,
+      "meanStateL2Acc": 0.5594,
+      "meanStateL10Acc": 0.225,
+      "meanGradStateShare": 0.5127,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 7.5133,
+          "L2": 0.5313,
+          "L10": 0.25
+        },
+        {
+          "seed": 1,
+          "lmPPL": 7.0104,
+          "L2": 0.5,
+          "L10": 0.1875
+        },
+        {
+          "seed": 2,
+          "lmPPL": 4.2489,
+          "L2": 0.5469,
+          "L10": 0.1875
+        },
+        {
+          "seed": 3,
+          "lmPPL": 5.6089,
+          "L2": 0.7344,
+          "L10": 0.25
+        },
+        {
+          "seed": 4,
+          "lmPPL": 5.8167,
+          "L2": 0.4844,
+          "L10": 0.25
+        }
+      ]
+    },
+    "subspace_arct": {
+      "meanLMPPL": 5.872,
+      "meanStateL2Acc": 0.3937,
+      "meanStateL10Acc": 0.2625,
+      "meanGradStateShare": 1,
+      "perSeed": [
+        {
+          "seed": 0,
+          "lmPPL": 7.419,
+          "L2": 0.3281,
+          "L10": 0.3625
+        },
+        {
+          "seed": 1,
+          "lmPPL": 6.6274,
+          "L2": 0.5,
+          "L10": 0.2875
+        },
+        {
+          "seed": 2,
+          "lmPPL": 4.2261,
+          "L2": 0.375,
+          "L10": 0.225
+        },
+        {
+          "seed": 3,
+          "lmPPL": 6.5044,
+          "L2": 0.5156,
+          "L10": 0.3125
+        },
+        {
+          "seed": 4,
+          "lmPPL": 4.5829,
+          "L2": 0.25,
+          "L10": 0.125
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "subspace_arct_ppl_delta_pct_vs_base": -9.64,
+    "full_replace_arct_ppl_delta_pct_vs_base": -12.42
+  },
+  "verdict": {
+    "q7_3_ppl_preserved_under_2pct": true,
+    "q7_3_L10_cleared_above_080": false,
+    "full_replace_hurts_lm_ppl": false,
+    "ce21_shared_head_degrades_L10": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "pack": "gauntlet_hexcore_v9",
+  "testers": [
+    {
+      "id": "HX17",
+      "tier": "T1",
+      "name": "Group-Catalyzed Semigroup Recovery (Thm 55 / CE-58)",
+      "falsifier_caught": true,
+      "verifier_passed": true,
+      "passed": true,
+      "metrics": {
+        "ce52_collision_L2_to_L6": true,
+        "ce58_barrier_detected": true,
+        "t1_recovery_frob_err": 0.0,
+        "t2_recovery_frob_err": 0.0
+      }
+    },
+    {
+      "id": "HX18",
+      "tier": "T2",
+      "name": "Non-Markovian DTSG-Core & Gauntlet 2.1 Mirage (Thm 56 / CE-59..60)",
+      "falsifier_caught": true,
+      "verifier_passed": true,
+      "passed": true,
+      "metrics": {
+        "naive_pop_ghost_weight": 0.832018,
+        "mirage_view_acc": 0.75,
+        "mirage_rel_edit_acc": 0,
+        "dtsg_stack_exact": true,
+        "dtsg_stack_live_mass": 0.999606,
+        "dtsg_gauntlet_v21_all_views_exact": true,
+        "dtsg_deleted_key_live_mass": 3.9e-05
+      }
+    },
+    {
+      "id": "HX19",
+      "tier": "T0",
+      "name": "Palantiri V9 6-Identity Replication Accounting & CE-61 (D23)",
+      "falsifier_caught": true,
+      "verifier_passed": true,
+      "passed": true,
+      "metrics": {
+        "a15_se_underestimation_factor": 1.414214,
+        "fixture_1_a15_gcorr": true,
+        "fixture_2_checkpoint_fork_and_spoofed_seed": true,
+        "fixture_3_cas_crash_reconcile": true,
+        "fixture_4_eval_swap_rejected": true,
+        "fixture_5_missing_anchor_unknown_dependence": true
+      }
+    }
+  ],
+  "passed_count": 3,
+  "total_count": 3,
+  "all_passed": true
+}

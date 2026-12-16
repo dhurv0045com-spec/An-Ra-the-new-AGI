@@ -1,0 +1,29 @@
+{
+  "P1": {
+    "p1_rows_audited": 17664,
+    "p1_arm_intervention_cells_verified": 46,
+    "discrepancies": 0
+  },
+  "P2": {
+    "p2_operator_rows_audited": 5376,
+    "p2_arc_rows_audited": 60,
+    "discrepancies": 0
+  },
+  "P3": {
+    "p3_rows_audited": 984,
+    "p3_panel_arm_cells_verified": 24,
+    "discrepancies": 0
+  },
+  "P4": {
+    "p4_rows_audited": 19200,
+    "p4_policies_verified": 6,
+    "discrepancies": 0
+  },
+  "P5": {
+    "p5_confirm96_rows_audited": 384,
+    "p5_arms_verified": 5,
+    "discrepancies": 0
+  },
+  "total_per_case_rows_independently_verified": 43668,
+  "total_discrepancies": 0
+}

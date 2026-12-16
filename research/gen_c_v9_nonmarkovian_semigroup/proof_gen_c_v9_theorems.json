@@ -1,0 +1,69 @@
+{
+  "suite": "HEXCORE Gen C-V9 Exact Proofs (Theorems 55\u201357, CE-58..CE-61)",
+  "all_verified": true,
+  "count": 3,
+  "results": [
+    {
+      "theorem": "Theorem 55 (Group-Catalyzed Semigroup Recovery) & CE-58 (Purely-Singular Barrier)",
+      "verified": true,
+      "ce52_monogenic_collision_verified_L2_to_L8": true,
+      "group_catalyzed_L2_exact_recovery_T1_T2": true,
+      "group_catalyzed_L3_exact_recovery_T1": true,
+      "ce58_purely_singular_all_words_L2_L3_L4_identical": true
+    },
+    {
+      "theorem": "Theorem 56 (DTSG-Core Stack-Graph Exactness) & CE-59/CE-60 (Pop-Ghost & Stale Mirage)",
+      "verified": true,
+      "ce59a_binary_stack_depth3_hankel_rank": 8,
+      "ce59b_pop_ghost_sign_inversion_verified": true,
+      "dtsg_pointer_tombstone_stack_exact": true,
+      "ce60_stale_view_acc": "3/4",
+      "ce60_stale_problem_acc": "1/2",
+      "ce60_stale_relevant_edit_acc": "0"
+    },
+    {
+      "theorem": "Theorem 57 (Cluster-Correlated Replication Variance & Effective Sample Size) & CE-61",
+      "verified": true,
+      "a15_gcorr_var_inflation_factor": "2",
+      "a15_gcorr_n_eff": "2",
+      "cases": [
+        {
+          "n": 2,
+          "m": 2,
+          "rho": "1",
+          "var_true": "1/2",
+          "var_naive": "1/4",
+          "variance_inflation_factor": "2",
+          "n_eff": "2"
+        },
+        {
+          "n": 2,
+          "m": 2,
+          "rho": "1/2",
+          "var_true": "3/8",
+          "var_naive": "1/4",
+          "variance_inflation_factor": "3/2",
+          "n_eff": "8/3"
+        },
+        {
+          "n": 4,
+          "m": 3,
+          "rho": "1",
+          "var_true": "1/4",
+          "var_naive": "1/12",
+          "variance_inflation_factor": "3",
+          "n_eff": "4"
+        },
+        {
+          "n": 5,
+          "m": 4,
+          "rho": "3/4",
+          "var_true": "13/80",
+          "var_naive": "1/20",
+          "variance_inflation_factor": "13/4",
+          "n_eff": "80/13"
+        }
+      ]
+    }
+  ]
+}

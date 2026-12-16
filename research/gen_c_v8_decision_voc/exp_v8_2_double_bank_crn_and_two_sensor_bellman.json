@@ -1,0 +1,68 @@
+{
+  "experiment": "exp_v8_2_double_bank_crn_and_two_sensor_bellman",
+  "seeds": [
+    41,
+    73,
+    109,
+    151,
+    197
+  ],
+  "part_a_crn_advantage": {
+    "legacy_single_class_bce": {
+      "null_optimism_bias": 0,
+      "two_class_balance_gate_pass_rate": 0,
+      "heldout_controller_acc": 0.5715,
+      "heldout_regret_cents": 9.22
+    },
+    "indep_rng_single_bank": {
+      "null_optimism_bias": 0.659,
+      "two_class_balance_gate_pass_rate": 1,
+      "heldout_controller_acc": 0.7175,
+      "heldout_regret_cents": 4.2
+    },
+    "crn_single_bank_max": {
+      "null_optimism_bias": 0.258,
+      "two_class_balance_gate_pass_rate": 1,
+      "heldout_controller_acc": 0.8935,
+      "heldout_regret_cents": 0.61
+    },
+    "double_bank_crn_d21": {
+      "null_optimism_bias": 0.01,
+      "two_class_balance_gate_pass_rate": 1,
+      "heldout_controller_acc": 0.908,
+      "heldout_regret_cents": 0.54
+    }
+  },
+  "part_b_two_sensor_bellman": {
+    "one_shot_no_query": {
+      "mean_ev_cents": 24,
+      "mean_regret_cents": 36.04,
+      "reversal_zone_regret_cents": 41.62,
+      "reversal_first_action_acc": 0
+    },
+    "myopic_linear_fee_head": {
+      "mean_ev_cents": 56.8,
+      "mean_regret_cents": 3.24,
+      "reversal_zone_regret_cents": 3.82,
+      "reversal_first_action_acc": 0
+    },
+    "stale_obs_control": {
+      "mean_ev_cents": -5.6,
+      "mean_regret_cents": 65.64,
+      "reversal_zone_regret_cents": 78.62,
+      "reversal_first_action_acc": 1
+    },
+    "exact_bellman_dp_d21": {
+      "mean_ev_cents": 60.04,
+      "mean_regret_cents": 0,
+      "reversal_zone_regret_cents": 0,
+      "reversal_first_action_acc": 1
+    },
+    "neural_recurrent_bellman_voc": {
+      "mean_ev_cents": 59.93,
+      "mean_regret_cents": 0.1,
+      "reversal_zone_regret_cents": 0,
+      "reversal_first_action_acc": 1
+    }
+  }
+}

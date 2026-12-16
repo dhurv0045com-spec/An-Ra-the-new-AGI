@@ -1,0 +1,257 @@
+{
+  "experiment": "exp_v5_2_n08_internalization_vs_trace",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "autonomous_eval_budget_tokens": 36,
+  "results": {
+    "terminal_only_ce": {
+      "summary": {
+        "dev_L3_acc": {
+          "mean": 0.16,
+          "std": 0.0075
+        },
+        "train_L6_acc": {
+          "mean": 0.165,
+          "std": 0.016105
+        },
+        "xfer_L5_odd_acc": {
+          "mean": 0.175,
+          "std": 0.01854
+        },
+        "xfer_L8_acc": {
+          "mean": 0.1525,
+          "std": 0.016105
+        },
+        "xfer_L12_acc": {
+          "mean": 0.175,
+          "std": 0.029843
+        }
+      },
+      "per_seed": [
+        {
+          "dev_L3_acc": 0.15625,
+          "train_L6_acc": 0.16875,
+          "xfer_L5_odd_acc": 0.175,
+          "xfer_L8_acc": 0.15625,
+          "xfer_L12_acc": 0.2125
+        },
+        {
+          "dev_L3_acc": 0.15,
+          "train_L6_acc": 0.14375,
+          "xfer_L5_odd_acc": 0.19375,
+          "xfer_L8_acc": 0.13125,
+          "xfer_L12_acc": 0.1875
+        },
+        {
+          "dev_L3_acc": 0.15625,
+          "train_L6_acc": 0.15,
+          "xfer_L5_odd_acc": 0.16875,
+          "xfer_L8_acc": 0.1625,
+          "xfer_L12_acc": 0.13125
+        },
+        {
+          "dev_L3_acc": 0.16875,
+          "train_L6_acc": 0.175,
+          "xfer_L5_odd_acc": 0.14375,
+          "xfer_L8_acc": 0.175,
+          "xfer_L12_acc": 0.19375
+        },
+        {
+          "dev_L3_acc": 0.16875,
+          "train_L6_acc": 0.1875,
+          "xfer_L5_odd_acc": 0.19375,
+          "xfer_L8_acc": 0.1375,
+          "xfer_L12_acc": 0.15
+        }
+      ]
+    },
+    "x8_weight_1p5x_noop": {
+      "summary": {
+        "dev_L3_acc": {
+          "mean": 0.16,
+          "std": 0.0075
+        },
+        "train_L6_acc": {
+          "mean": 0.165,
+          "std": 0.016105
+        },
+        "xfer_L5_odd_acc": {
+          "mean": 0.175,
+          "std": 0.01854
+        },
+        "xfer_L8_acc": {
+          "mean": 0.1525,
+          "std": 0.016105
+        },
+        "xfer_L12_acc": {
+          "mean": 0.175,
+          "std": 0.029843
+        }
+      },
+      "per_seed": [
+        {
+          "dev_L3_acc": 0.15625,
+          "train_L6_acc": 0.16875,
+          "xfer_L5_odd_acc": 0.175,
+          "xfer_L8_acc": 0.15625,
+          "xfer_L12_acc": 0.2125
+        },
+        {
+          "dev_L3_acc": 0.15,
+          "train_L6_acc": 0.14375,
+          "xfer_L5_odd_acc": 0.19375,
+          "xfer_L8_acc": 0.13125,
+          "xfer_L12_acc": 0.1875
+        },
+        {
+          "dev_L3_acc": 0.15625,
+          "train_L6_acc": 0.15,
+          "xfer_L5_odd_acc": 0.16875,
+          "xfer_L8_acc": 0.1625,
+          "xfer_L12_acc": 0.13125
+        },
+        {
+          "dev_L3_acc": 0.16875,
+          "train_L6_acc": 0.175,
+          "xfer_L5_odd_acc": 0.14375,
+          "xfer_L8_acc": 0.175,
+          "xfer_L12_acc": 0.19375
+        },
+        {
+          "dev_L3_acc": 0.16875,
+          "train_L6_acc": 0.1875,
+          "xfer_L5_odd_acc": 0.19375,
+          "xfer_L8_acc": 0.1375,
+          "xfer_L12_acc": 0.15
+        }
+      ]
+    },
+    "x8_trace_imitator_format_shifted": {
+      "summary": {
+        "dev_L3_acc": {
+          "mean": 1,
+          "std": 0
+        },
+        "train_L6_acc": {
+          "mean": 0,
+          "std": 0
+        },
+        "xfer_L5_odd_acc": {
+          "mean": 0,
+          "std": 0
+        },
+        "xfer_L8_acc": {
+          "mean": 0,
+          "std": 0
+        },
+        "xfer_L12_acc": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 0,
+          "xfer_L5_odd_acc": 0,
+          "xfer_L8_acc": 0,
+          "xfer_L12_acc": 0
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 0,
+          "xfer_L5_odd_acc": 0,
+          "xfer_L8_acc": 0,
+          "xfer_L12_acc": 0
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 0,
+          "xfer_L5_odd_acc": 0,
+          "xfer_L8_acc": 0,
+          "xfer_L12_acc": 0
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 0,
+          "xfer_L5_odd_acc": 0,
+          "xfer_L8_acc": 0,
+          "xfer_L12_acc": 0
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 0,
+          "xfer_L5_odd_acc": 0,
+          "xfer_L8_acc": 0,
+          "xfer_L12_acc": 0
+        }
+      ]
+    },
+    "n08_v5_latent_internalized": {
+      "summary": {
+        "dev_L3_acc": {
+          "mean": 1,
+          "std": 0
+        },
+        "train_L6_acc": {
+          "mean": 1,
+          "std": 0
+        },
+        "xfer_L5_odd_acc": {
+          "mean": 1,
+          "std": 0
+        },
+        "xfer_L8_acc": {
+          "mean": 1,
+          "std": 0
+        },
+        "xfer_L12_acc": {
+          "mean": 1,
+          "std": 0
+        }
+      },
+      "per_seed": [
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 1,
+          "xfer_L5_odd_acc": 1,
+          "xfer_L8_acc": 1,
+          "xfer_L12_acc": 1
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 1,
+          "xfer_L5_odd_acc": 1,
+          "xfer_L8_acc": 1,
+          "xfer_L12_acc": 1
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 1,
+          "xfer_L5_odd_acc": 1,
+          "xfer_L8_acc": 1,
+          "xfer_L12_acc": 1
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 1,
+          "xfer_L5_odd_acc": 1,
+          "xfer_L8_acc": 1,
+          "xfer_L12_acc": 1
+        },
+        {
+          "dev_L3_acc": 1,
+          "train_L6_acc": 1,
+          "xfer_L5_odd_acc": 1,
+          "xfer_L8_acc": 1,
+          "xfer_L12_acc": 1
+        }
+      ]
+    }
+  }
+}

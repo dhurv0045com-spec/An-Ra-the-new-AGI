@@ -1,0 +1,66 @@
+{
+  "J0_cons0": {
+    "loss": 7.174934,
+    "gnorm": 1.75e-7,
+    "minHessianEig": 0.235019,
+    "secondMinEig": 0.543006,
+    "maxHessianEig": 53.198,
+    "L2_acc": 0.9844,
+    "L3_acc": 0.7813,
+    "L4_acc": 0.9702,
+    "kappas": {
+      "a": -0.041,
+      "b": -0.5686,
+      "c": -0.4249,
+      "d": -0.3551
+    }
+  },
+  "Z_cons0": {
+    "loss": 11.891038,
+    "gnorm": 3.58e-7,
+    "minHessianEig": 0.422467,
+    "secondMinEig": 0.529699,
+    "maxHessianEig": 46.12,
+    "L2_acc": 0.9922,
+    "L3_acc": 0.4844,
+    "L4_acc": 0.9551,
+    "kappas": {
+      "a": 0.9965,
+      "b": 1.0005,
+      "c": 0.9973,
+      "d": 1.0023
+    }
+  },
+  "Z_cons05": {
+    "loss": 11.899827,
+    "gnorm": 4.36e-8,
+    "minHessianEig": 0.434967,
+    "secondMinEig": 0.529391,
+    "maxHessianEig": 49.5786,
+    "L2_acc": 0.9922,
+    "L3_acc": 0.4883,
+    "L4_acc": 0.9551,
+    "kappas": {
+      "a": 0.9968,
+      "b": 1.0011,
+      "c": 0.9983,
+      "d": 1.001
+    }
+  },
+  "Jmix_cons05": {
+    "loss": 12.788282,
+    "gnorm": 1.39e-7,
+    "minHessianEig": 0.254149,
+    "secondMinEig": 0.916337,
+    "maxHessianEig": 63.6829,
+    "L2_acc": 1,
+    "L3_acc": 0.002,
+    "L4_acc": 0.9888,
+    "kappas": {
+      "a": 0.869,
+      "b": 1.0589,
+      "c": 0.9896,
+      "d": 0.9882
+    }
+  }
+}

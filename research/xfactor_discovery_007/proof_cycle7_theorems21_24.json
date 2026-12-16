@@ -1,0 +1,40 @@
+{
+  "cycle": 7,
+  "arithmetic": "exact_Q_fractions",
+  "proofs": {
+    "theorem21_ce21": {
+      "theorem": "Theorem 21 + CE-21",
+      "projector_orthogonality_frob_sq": "0",
+      "lm_logit_perturbation_sq": "0",
+      "arct_isolated_grad_state_share_L10": "1",
+      "ce21_shared_head_grad_state_share_L10": "1/262145",
+      "verified": true
+    },
+    "theorem22_ce22": {
+      "theorem": "Theorem 22 + CE-22",
+      "quotient_deconvolution_err_sq_on_noninvertible_merge": "0",
+      "ce22_observed_pair_M2M3_diff_sq": "0",
+      "ce22_unseen_square_M2M2_diff_sq": "6",
+      "ce22_unseen_reverse_M3M2_diff_sq": "8",
+      "verified": true
+    },
+    "theorem23_ce23": {
+      "theorem": "Theorem 23 + CE-23",
+      "nonlinear_conjugacy_L10_exact_match": true,
+      "x_L10_exact_rational": "3/5117",
+      "ce23_degree2_closure_residual_sq_on_L2_z2_plus_quarter": "9/280",
+      "verified": true
+    },
+    "theorem24_ce24": {
+      "theorem": "Theorem 24 + CE-24",
+      "trace_word_invariance_verified": true,
+      "noncommuting_commutator_frob_sq": "128/25",
+      "pos_Q_affine_err_sq": "0",
+      "neg_Q_affine_err_sq": "4",
+      "ce24_commuting_op_conjugacy_err_sq": "0",
+      "ce24_state_displacement_err_sq": "4/5",
+      "verified": true
+    }
+  },
+  "all_verified": true
+}

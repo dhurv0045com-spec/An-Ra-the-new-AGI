@@ -1,0 +1,1686 @@
+{
+  "schema": "gen-c-v3-exp2-trajectory-cdce-n08-v3",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "regimes": {
+    "Mixed_L1_3": {
+      "FinalTokenCE_DenseMLP": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.2875,
+            "joint4View": 0.03,
+            "worldResp": 0.28,
+            "rendInv": 0.715
+          },
+          "L16": {
+            "viewAcc": 0.2738,
+            "joint4View": 0.01,
+            "worldResp": 0.2,
+            "rendInv": 0.57
+          },
+          "L32": {
+            "viewAcc": 0.2913,
+            "joint4View": 0.015,
+            "worldResp": 0.17,
+            "rendInv": 0.66
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3,
+                "joint4View": 0.025,
+                "worldResp": 0.325,
+                "rendInv": 0.75
+              },
+              "L16": {
+                "viewAcc": 0.275,
+                "joint4View": 0,
+                "worldResp": 0.1,
+                "rendInv": 0.45
+              },
+              "L32": {
+                "viewAcc": 0.275,
+                "joint4View": 0,
+                "worldResp": 0.225,
+                "rendInv": 0.6
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2938,
+                "joint4View": 0,
+                "worldResp": 0.375,
+                "rendInv": 0.8
+              },
+              "L16": {
+                "viewAcc": 0.3187,
+                "joint4View": 0.05,
+                "worldResp": 0.15,
+                "rendInv": 0.575
+              },
+              "L32": {
+                "viewAcc": 0.3563,
+                "joint4View": 0.025,
+                "worldResp": 0.175,
+                "rendInv": 0.675
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2562,
+                "joint4View": 0,
+                "worldResp": 0.325,
+                "rendInv": 0.725
+              },
+              "L16": {
+                "viewAcc": 0.2188,
+                "joint4View": 0,
+                "worldResp": 0.275,
+                "rendInv": 0.6
+              },
+              "L32": {
+                "viewAcc": 0.275,
+                "joint4View": 0.025,
+                "worldResp": 0.2,
+                "rendInv": 0.675
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3312,
+                "joint4View": 0.025,
+                "worldResp": 0.15,
+                "rendInv": 0.5
+              },
+              "L16": {
+                "viewAcc": 0.2813,
+                "joint4View": 0,
+                "worldResp": 0.175,
+                "rendInv": 0.475
+              },
+              "L32": {
+                "viewAcc": 0.2437,
+                "joint4View": 0.025,
+                "worldResp": 0.175,
+                "rendInv": 0.625
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2562,
+                "joint4View": 0.1,
+                "worldResp": 0.225,
+                "rendInv": 0.8
+              },
+              "L16": {
+                "viewAcc": 0.275,
+                "joint4View": 0,
+                "worldResp": 0.3,
+                "rendInv": 0.75
+              },
+              "L32": {
+                "viewAcc": 0.3063,
+                "joint4View": 0,
+                "worldResp": 0.075,
+                "rendInv": 0.725
+              }
+            }
+          }
+        ]
+      },
+      "FinalTokenCE_CDCE": {
+        "summary": {
+          "L3": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L16": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L32": {
+            "viewAcc": 0.965,
+            "joint4View": 0.93,
+            "worldResp": 0.975,
+            "rendInv": 0.99
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9625,
+                "joint4View": 0.925,
+                "worldResp": 0.975,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.95,
+                "joint4View": 0.9,
+                "worldResp": 0.975,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9938,
+                "joint4View": 0.975,
+                "worldResp": 1,
+                "rendInv": 0.975
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9625,
+                "joint4View": 0.925,
+                "worldResp": 0.95,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9563,
+                "joint4View": 0.925,
+                "worldResp": 0.975,
+                "rendInv": 0.975
+              }
+            }
+          }
+        ]
+      },
+      "TrajSup_DenseMLP": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.3337,
+            "joint4View": 0.06,
+            "worldResp": 0.28,
+            "rendInv": 0.7
+          },
+          "L16": {
+            "viewAcc": 0.2575,
+            "joint4View": 0.005,
+            "worldResp": 0.215,
+            "rendInv": 0.59
+          },
+          "L32": {
+            "viewAcc": 0.3088,
+            "joint4View": 0.025,
+            "worldResp": 0.225,
+            "rendInv": 0.585
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3438,
+                "joint4View": 0.05,
+                "worldResp": 0.25,
+                "rendInv": 0.725
+              },
+              "L16": {
+                "viewAcc": 0.3187,
+                "joint4View": 0.025,
+                "worldResp": 0.2,
+                "rendInv": 0.375
+              },
+              "L32": {
+                "viewAcc": 0.2562,
+                "joint4View": 0.05,
+                "worldResp": 0.25,
+                "rendInv": 0.5
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3187,
+                "joint4View": 0.025,
+                "worldResp": 0.275,
+                "rendInv": 0.75
+              },
+              "L16": {
+                "viewAcc": 0.2625,
+                "joint4View": 0,
+                "worldResp": 0.225,
+                "rendInv": 0.775
+              },
+              "L32": {
+                "viewAcc": 0.4,
+                "joint4View": 0.025,
+                "worldResp": 0.2,
+                "rendInv": 0.675
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2687,
+                "joint4View": 0.025,
+                "worldResp": 0.225,
+                "rendInv": 0.7
+              },
+              "L16": {
+                "viewAcc": 0.2062,
+                "joint4View": 0,
+                "worldResp": 0.275,
+                "rendInv": 0.7
+              },
+              "L32": {
+                "viewAcc": 0.2875,
+                "joint4View": 0,
+                "worldResp": 0.275,
+                "rendInv": 0.575
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3812,
+                "joint4View": 0.125,
+                "worldResp": 0.45,
+                "rendInv": 0.65
+              },
+              "L16": {
+                "viewAcc": 0.2562,
+                "joint4View": 0,
+                "worldResp": 0.1,
+                "rendInv": 0.525
+              },
+              "L32": {
+                "viewAcc": 0.3063,
+                "joint4View": 0.05,
+                "worldResp": 0.225,
+                "rendInv": 0.475
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3563,
+                "joint4View": 0.075,
+                "worldResp": 0.2,
+                "rendInv": 0.675
+              },
+              "L16": {
+                "viewAcc": 0.2437,
+                "joint4View": 0,
+                "worldResp": 0.275,
+                "rendInv": 0.575
+              },
+              "L32": {
+                "viewAcc": 0.2938,
+                "joint4View": 0,
+                "worldResp": 0.175,
+                "rendInv": 0.7
+              }
+            }
+          }
+        ]
+      },
+      "TrajSup_CDCE_N08": {
+        "summary": {
+          "L3": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L16": {
+            "viewAcc": 0.9975,
+            "joint4View": 0.995,
+            "worldResp": 0.99,
+            "rendInv": 1
+          },
+          "L32": {
+            "viewAcc": 0.9475,
+            "joint4View": 0.885,
+            "worldResp": 0.965,
+            "rendInv": 0.96
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9375,
+                "joint4View": 0.85,
+                "worldResp": 0.95,
+                "rendInv": 0.95
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.925,
+                "joint4View": 0.825,
+                "worldResp": 0.95,
+                "rendInv": 0.95
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 0.9875,
+                "joint4View": 0.975,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.975,
+                "joint4View": 0.95,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9563,
+                "joint4View": 0.9,
+                "worldResp": 0.975,
+                "rendInv": 0.975
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9437,
+                "joint4View": 0.9,
+                "worldResp": 0.95,
+                "rendInv": 0.925
+              }
+            }
+          }
+        ]
+      }
+    },
+    "HardMultiHop_L3_4": {
+      "FinalTokenCE_DenseMLP": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.3363,
+            "joint4View": 0.065,
+            "worldResp": 0.215,
+            "rendInv": 0.57
+          },
+          "L16": {
+            "viewAcc": 0.2712,
+            "joint4View": 0.015,
+            "worldResp": 0.185,
+            "rendInv": 0.58
+          },
+          "L32": {
+            "viewAcc": 0.3125,
+            "joint4View": 0.035,
+            "worldResp": 0.215,
+            "rendInv": 0.615
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.25,
+                "joint4View": 0,
+                "worldResp": 0.2,
+                "rendInv": 0.375
+              },
+              "L16": {
+                "viewAcc": 0.3312,
+                "joint4View": 0,
+                "worldResp": 0.2,
+                "rendInv": 0.525
+              },
+              "L32": {
+                "viewAcc": 0.3,
+                "joint4View": 0.025,
+                "worldResp": 0.15,
+                "rendInv": 0.525
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3937,
+                "joint4View": 0.075,
+                "worldResp": 0.2,
+                "rendInv": 0.625
+              },
+              "L16": {
+                "viewAcc": 0.3125,
+                "joint4View": 0.05,
+                "worldResp": 0.225,
+                "rendInv": 0.55
+              },
+              "L32": {
+                "viewAcc": 0.325,
+                "joint4View": 0,
+                "worldResp": 0.25,
+                "rendInv": 0.6
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3438,
+                "joint4View": 0.075,
+                "worldResp": 0.275,
+                "rendInv": 0.65
+              },
+              "L16": {
+                "viewAcc": 0.2188,
+                "joint4View": 0,
+                "worldResp": 0.15,
+                "rendInv": 0.625
+              },
+              "L32": {
+                "viewAcc": 0.3,
+                "joint4View": 0.05,
+                "worldResp": 0.175,
+                "rendInv": 0.675
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3563,
+                "joint4View": 0.075,
+                "worldResp": 0.225,
+                "rendInv": 0.525
+              },
+              "L16": {
+                "viewAcc": 0.2375,
+                "joint4View": 0,
+                "worldResp": 0.1,
+                "rendInv": 0.55
+              },
+              "L32": {
+                "viewAcc": 0.35,
+                "joint4View": 0.075,
+                "worldResp": 0.25,
+                "rendInv": 0.7
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3375,
+                "joint4View": 0.1,
+                "worldResp": 0.175,
+                "rendInv": 0.675
+              },
+              "L16": {
+                "viewAcc": 0.2562,
+                "joint4View": 0.025,
+                "worldResp": 0.25,
+                "rendInv": 0.65
+              },
+              "L32": {
+                "viewAcc": 0.2875,
+                "joint4View": 0.025,
+                "worldResp": 0.25,
+                "rendInv": 0.575
+              }
+            }
+          }
+        ]
+      },
+      "FinalTokenCE_CDCE": {
+        "summary": {
+          "L3": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L16": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L32": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          }
+        ]
+      },
+      "TrajSup_DenseMLP": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.3838,
+            "joint4View": 0.085,
+            "worldResp": 0.3,
+            "rendInv": 0.73
+          },
+          "L16": {
+            "viewAcc": 0.3063,
+            "joint4View": 0.045,
+            "worldResp": 0.25,
+            "rendInv": 0.69
+          },
+          "L32": {
+            "viewAcc": 0.33,
+            "joint4View": 0.04,
+            "worldResp": 0.245,
+            "rendInv": 0.67
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3625,
+                "joint4View": 0.025,
+                "worldResp": 0.275,
+                "rendInv": 0.7
+              },
+              "L16": {
+                "viewAcc": 0.3063,
+                "joint4View": 0.075,
+                "worldResp": 0.375,
+                "rendInv": 0.7
+              },
+              "L32": {
+                "viewAcc": 0.3063,
+                "joint4View": 0.075,
+                "worldResp": 0.325,
+                "rendInv": 0.725
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.4,
+                "joint4View": 0.15,
+                "worldResp": 0.275,
+                "rendInv": 0.775
+              },
+              "L16": {
+                "viewAcc": 0.3438,
+                "joint4View": 0.025,
+                "worldResp": 0.225,
+                "rendInv": 0.625
+              },
+              "L32": {
+                "viewAcc": 0.2875,
+                "joint4View": 0.025,
+                "worldResp": 0.175,
+                "rendInv": 0.75
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3937,
+                "joint4View": 0.1,
+                "worldResp": 0.35,
+                "rendInv": 0.7
+              },
+              "L16": {
+                "viewAcc": 0.35,
+                "joint4View": 0.1,
+                "worldResp": 0.3,
+                "rendInv": 0.75
+              },
+              "L32": {
+                "viewAcc": 0.375,
+                "joint4View": 0,
+                "worldResp": 0.325,
+                "rendInv": 0.6
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.4188,
+                "joint4View": 0.075,
+                "worldResp": 0.325,
+                "rendInv": 0.675
+              },
+              "L16": {
+                "viewAcc": 0.2687,
+                "joint4View": 0.025,
+                "worldResp": 0.175,
+                "rendInv": 0.575
+              },
+              "L32": {
+                "viewAcc": 0.3,
+                "joint4View": 0.05,
+                "worldResp": 0.275,
+                "rendInv": 0.525
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.3438,
+                "joint4View": 0.075,
+                "worldResp": 0.275,
+                "rendInv": 0.8
+              },
+              "L16": {
+                "viewAcc": 0.2625,
+                "joint4View": 0,
+                "worldResp": 0.175,
+                "rendInv": 0.8
+              },
+              "L32": {
+                "viewAcc": 0.3812,
+                "joint4View": 0.05,
+                "worldResp": 0.125,
+                "rendInv": 0.75
+              }
+            }
+          }
+        ]
+      },
+      "TrajSup_CDCE_N08": {
+        "summary": {
+          "L3": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L16": {
+            "viewAcc": 1,
+            "joint4View": 1,
+            "worldResp": 0.995,
+            "rendInv": 1
+          },
+          "L32": {
+            "viewAcc": 0.985,
+            "joint4View": 0.965,
+            "worldResp": 0.99,
+            "rendInv": 0.99
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9938,
+                "joint4View": 0.975,
+                "worldResp": 1,
+                "rendInv": 0.975
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9688,
+                "joint4View": 0.925,
+                "worldResp": 0.975,
+                "rendInv": 0.975
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.975,
+                "joint4View": 0.95,
+                "worldResp": 0.975,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 0.975,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 1,
+                "joint4View": 1,
+                "worldResp": 1,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.9875,
+                "joint4View": 0.975,
+                "worldResp": 1,
+                "rendInv": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "Periodic_CE32_L6": {
+      "FinalTokenCE_DenseMLP": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.1837,
+            "joint4View": 0,
+            "worldResp": 0.005,
+            "rendInv": 0.925
+          },
+          "L16": {
+            "viewAcc": 0.1512,
+            "joint4View": 0,
+            "worldResp": 0.02,
+            "rendInv": 0.9
+          },
+          "L32": {
+            "viewAcc": 0.1438,
+            "joint4View": 0,
+            "worldResp": 0.04,
+            "rendInv": 0.845
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2062,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.9
+              },
+              "L16": {
+                "viewAcc": 0.1062,
+                "joint4View": 0,
+                "worldResp": 0.025,
+                "rendInv": 0.85
+              },
+              "L32": {
+                "viewAcc": 0.175,
+                "joint4View": 0,
+                "worldResp": 0.05,
+                "rendInv": 0.8
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.175,
+                "joint4View": 0,
+                "worldResp": 0.025,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 0.125,
+                "joint4View": 0,
+                "worldResp": 0.05,
+                "rendInv": 0.925
+              },
+              "L32": {
+                "viewAcc": 0.2,
+                "joint4View": 0,
+                "worldResp": 0.025,
+                "rendInv": 0.825
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.1812,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.975
+              },
+              "L16": {
+                "viewAcc": 0.175,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.1375,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.85
+              },
+              "L16": {
+                "viewAcc": 0.2125,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.075,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.95
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.1563,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.9
+              },
+              "L16": {
+                "viewAcc": 0.1375,
+                "joint4View": 0,
+                "worldResp": 0.025,
+                "rendInv": 0.725
+              },
+              "L32": {
+                "viewAcc": 0.1313,
+                "joint4View": 0,
+                "worldResp": 0.125,
+                "rendInv": 0.65
+              }
+            }
+          }
+        ]
+      },
+      "FinalTokenCE_CDCE": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.185,
+            "joint4View": 0,
+            "worldResp": 0,
+            "rendInv": 0.895
+          },
+          "L16": {
+            "viewAcc": 0.1712,
+            "joint4View": 0,
+            "worldResp": 0.005,
+            "rendInv": 0.85
+          },
+          "L32": {
+            "viewAcc": 0.1962,
+            "joint4View": 0,
+            "worldResp": 0.005,
+            "rendInv": 0.85
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 0.1875,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.1875,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.1688,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.825
+              },
+              "L16": {
+                "viewAcc": 0.1437,
+                "joint4View": 0,
+                "worldResp": 0.025,
+                "rendInv": 0.85
+              },
+              "L32": {
+                "viewAcc": 0.1812,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.95
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2062,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.725
+              },
+              "L16": {
+                "viewAcc": 0.1812,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.475
+              },
+              "L32": {
+                "viewAcc": 0.225,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.375
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.15,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.925
+              },
+              "L16": {
+                "viewAcc": 0.1437,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 0.925
+              },
+              "L32": {
+                "viewAcc": 0.1875,
+                "joint4View": 0,
+                "worldResp": 0.025,
+                "rendInv": 0.925
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              },
+              "L16": {
+                "viewAcc": 0.2,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              },
+              "L32": {
+                "viewAcc": 0.2,
+                "joint4View": 0,
+                "worldResp": 0,
+                "rendInv": 1
+              }
+            }
+          }
+        ]
+      },
+      "TrajSup_DenseMLP": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.1937,
+            "joint4View": 0.005,
+            "worldResp": 0.205,
+            "rendInv": 0.71
+          },
+          "L16": {
+            "viewAcc": 0.16,
+            "joint4View": 0,
+            "worldResp": 0.135,
+            "rendInv": 0.65
+          },
+          "L32": {
+            "viewAcc": 0.1688,
+            "joint4View": 0,
+            "worldResp": 0.215,
+            "rendInv": 0.585
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.1437,
+                "joint4View": 0,
+                "worldResp": 0.225,
+                "rendInv": 0.55
+              },
+              "L16": {
+                "viewAcc": 0.2125,
+                "joint4View": 0,
+                "worldResp": 0.1,
+                "rendInv": 0.475
+              },
+              "L32": {
+                "viewAcc": 0.1625,
+                "joint4View": 0,
+                "worldResp": 0.225,
+                "rendInv": 0.5
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.1688,
+                "joint4View": 0.025,
+                "worldResp": 0.3,
+                "rendInv": 0.775
+              },
+              "L16": {
+                "viewAcc": 0.0688,
+                "joint4View": 0,
+                "worldResp": 0.1,
+                "rendInv": 0.825
+              },
+              "L32": {
+                "viewAcc": 0.0688,
+                "joint4View": 0,
+                "worldResp": 0.15,
+                "rendInv": 0.65
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2062,
+                "joint4View": 0,
+                "worldResp": 0.15,
+                "rendInv": 0.725
+              },
+              "L16": {
+                "viewAcc": 0.1812,
+                "joint4View": 0,
+                "worldResp": 0.2,
+                "rendInv": 0.65
+              },
+              "L32": {
+                "viewAcc": 0.175,
+                "joint4View": 0,
+                "worldResp": 0.225,
+                "rendInv": 0.525
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2125,
+                "joint4View": 0,
+                "worldResp": 0.175,
+                "rendInv": 0.8
+              },
+              "L16": {
+                "viewAcc": 0.2062,
+                "joint4View": 0,
+                "worldResp": 0.125,
+                "rendInv": 0.775
+              },
+              "L32": {
+                "viewAcc": 0.2125,
+                "joint4View": 0,
+                "worldResp": 0.075,
+                "rendInv": 0.9
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.2375,
+                "joint4View": 0,
+                "worldResp": 0.175,
+                "rendInv": 0.7
+              },
+              "L16": {
+                "viewAcc": 0.1313,
+                "joint4View": 0,
+                "worldResp": 0.15,
+                "rendInv": 0.525
+              },
+              "L32": {
+                "viewAcc": 0.225,
+                "joint4View": 0,
+                "worldResp": 0.4,
+                "rendInv": 0.35
+              }
+            }
+          }
+        ]
+      },
+      "TrajSup_CDCE_N08": {
+        "summary": {
+          "L3": {
+            "viewAcc": 0.8038,
+            "joint4View": 0.675,
+            "worldResp": 0.815,
+            "rendInv": 0.865
+          },
+          "L16": {
+            "viewAcc": 0.6163,
+            "joint4View": 0.5,
+            "worldResp": 0.64,
+            "rendInv": 0.705
+          },
+          "L32": {
+            "viewAcc": 0.6275,
+            "joint4View": 0.495,
+            "worldResp": 0.67,
+            "rendInv": 0.67
+          }
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.7813,
+                "joint4View": 0.7,
+                "worldResp": 0.825,
+                "rendInv": 0.825
+              },
+              "L16": {
+                "viewAcc": 0.6563,
+                "joint4View": 0.6,
+                "worldResp": 0.7,
+                "rendInv": 0.7
+              },
+              "L32": {
+                "viewAcc": 0.675,
+                "joint4View": 0.525,
+                "worldResp": 0.7,
+                "rendInv": 0.675
+              }
+            }
+          },
+          {
+            "seed": 19,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.8313,
+                "joint4View": 0.725,
+                "worldResp": 0.825,
+                "rendInv": 0.9
+              },
+              "L16": {
+                "viewAcc": 0.5813,
+                "joint4View": 0.45,
+                "worldResp": 0.65,
+                "rendInv": 0.725
+              },
+              "L32": {
+                "viewAcc": 0.6,
+                "joint4View": 0.525,
+                "worldResp": 0.7,
+                "rendInv": 0.825
+              }
+            }
+          },
+          {
+            "seed": 41,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.8,
+                "joint4View": 0.65,
+                "worldResp": 0.75,
+                "rendInv": 0.875
+              },
+              "L16": {
+                "viewAcc": 0.6,
+                "joint4View": 0.45,
+                "worldResp": 0.575,
+                "rendInv": 0.7
+              },
+              "L32": {
+                "viewAcc": 0.6125,
+                "joint4View": 0.4,
+                "worldResp": 0.625,
+                "rendInv": 0.55
+              }
+            }
+          },
+          {
+            "seed": 73,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.8562,
+                "joint4View": 0.7,
+                "worldResp": 0.875,
+                "rendInv": 0.85
+              },
+              "L16": {
+                "viewAcc": 0.6375,
+                "joint4View": 0.475,
+                "worldResp": 0.6,
+                "rendInv": 0.65
+              },
+              "L32": {
+                "viewAcc": 0.6,
+                "joint4View": 0.45,
+                "worldResp": 0.65,
+                "rendInv": 0.575
+              }
+            }
+          },
+          {
+            "seed": 101,
+            "byDepth": {
+              "L3": {
+                "viewAcc": 0.75,
+                "joint4View": 0.6,
+                "worldResp": 0.8,
+                "rendInv": 0.875
+              },
+              "L16": {
+                "viewAcc": 0.6062,
+                "joint4View": 0.525,
+                "worldResp": 0.675,
+                "rendInv": 0.75
+              },
+              "L32": {
+                "viewAcc": 0.65,
+                "joint4View": 0.575,
+                "worldResp": 0.675,
+                "rendInv": 0.725
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

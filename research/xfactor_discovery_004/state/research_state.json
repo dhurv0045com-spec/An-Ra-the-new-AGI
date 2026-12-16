@@ -1,0 +1,22 @@
+{
+  "cycle": 4,
+  "base_commit": "f810e0e",
+  "status": "completed_ready_for_codex_verification",
+  "theorems_proven": [
+    "Theorem 8: Oblique Perron-Biorthogonal & Wedderburn-Malcev Block-Idempotent PGC",
+    "Theorem 9: Strict Positive-Loss Quasi-Involution Trap & Post-Hoc Canonicalization No-Go on aperiodic_n8",
+    "Theorem 10: Positive-Cone Rigidity & Born-Stiefel Exact Universality",
+    "Theorem 11: Exact Zero-Forgetting Modular Stiefel Bank Expansion & Landauer Missing-Capability Obstruction"
+  ],
+  "counterexamples_verified": [
+    "CE-11: Projective Conference-Matrix Quantum Gauge Escape on S_4 (exact across all 576 L=2 pairs over Z)",
+    "CE-12: Ensemble Basin-Collapse Blind Spot in Unsupervised Active Discovery (cured by Symmetry-Twin Synthesis)"
+  ],
+  "negative_results_preserved": [
+    "Fixed block-upper-triangular reversible/dissipative split cannot represent state-dependent aperiodic_n8",
+    "Euclidean spectral norm cap (1.25) is incompatible with m-way merges (||T||_2 = sqrt(m))",
+    "Raw Stinespring environment entropy S_env is non-invariant under pure-dephasing Kraus gauge (replaced by Landauer entropy drop)",
+    "Born-Stiefel and Softmax simplex parameterizations suffer severe corner energy barriers despite 100% zero-loss L3 parity"
+  ],
+  "questions_addressed": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14"]
+}

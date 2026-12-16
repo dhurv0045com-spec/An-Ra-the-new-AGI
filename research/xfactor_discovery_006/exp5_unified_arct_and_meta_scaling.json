@@ -1,0 +1,349 @@
+{
+  "partA_problem6_unified_arct_5seeds": {
+    "Transformer_Base": {
+      "meanReadingCueAcc": 1,
+      "meanL2": 0.549,
+      "meanL10": 0.1558,
+      "meanGradStateShare": 0,
+      "runs": [
+        {
+          "arch": "Transformer_Base",
+          "readingCueAcc": 1,
+          "L2": 0.5521,
+          "L10": 0.1198,
+          "gradStateShare": 0
+        },
+        {
+          "arch": "Transformer_Base",
+          "readingCueAcc": 1,
+          "L2": 0.3646,
+          "L10": 0.1615,
+          "gradStateShare": 0
+        },
+        {
+          "arch": "Transformer_Base",
+          "readingCueAcc": 1,
+          "L2": 0.4974,
+          "L10": 0.1667,
+          "gradStateShare": 0
+        },
+        {
+          "arch": "Transformer_Base",
+          "readingCueAcc": 1,
+          "L2": 0.6354,
+          "L10": 0.1641,
+          "gradStateShare": 0
+        },
+        {
+          "arch": "Transformer_Base",
+          "readingCueAcc": 1,
+          "L2": 0.6953,
+          "L10": 0.1667,
+          "gradStateShare": 0
+        }
+      ]
+    },
+    "Residual_HexCore": {
+      "meanReadingCueAcc": 1,
+      "meanL2": 0.9172,
+      "meanL10": 0.1333,
+      "meanGradStateShare": 0.3191,
+      "runs": [
+        {
+          "arch": "Residual_HexCore",
+          "readingCueAcc": 1,
+          "L2": 0.875,
+          "L10": 0.1224,
+          "gradStateShare": 0.3124
+        },
+        {
+          "arch": "Residual_HexCore",
+          "readingCueAcc": 1,
+          "L2": 0.9219,
+          "L10": 0.1224,
+          "gradStateShare": 0.309
+        },
+        {
+          "arch": "Residual_HexCore",
+          "readingCueAcc": 1,
+          "L2": 0.9401,
+          "L10": 0.1693,
+          "gradStateShare": 0.3302
+        },
+        {
+          "arch": "Residual_HexCore",
+          "readingCueAcc": 1,
+          "L2": 0.9349,
+          "L10": 0.1068,
+          "gradStateShare": 0.3257
+        },
+        {
+          "arch": "Residual_HexCore",
+          "readingCueAcc": 1,
+          "L2": 0.9141,
+          "L10": 0.1458,
+          "gradStateShare": 0.3181
+        }
+      ]
+    },
+    "Isolated_HexCore": {
+      "meanReadingCueAcc": 0.3698,
+      "meanL2": 0.2703,
+      "meanL10": 0.1896,
+      "meanGradStateShare": 1,
+      "runs": [
+        {
+          "arch": "Isolated_HexCore",
+          "readingCueAcc": 0.3698,
+          "L2": 0.2552,
+          "L10": 0.1797,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "Isolated_HexCore",
+          "readingCueAcc": 0.3698,
+          "L2": 0.2839,
+          "L10": 0.1979,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "Isolated_HexCore",
+          "readingCueAcc": 0.3698,
+          "L2": 0.2682,
+          "L10": 0.1927,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "Isolated_HexCore",
+          "readingCueAcc": 0.3698,
+          "L2": 0.2526,
+          "L10": 0.1927,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "Isolated_HexCore",
+          "readingCueAcc": 0.3698,
+          "L2": 0.2917,
+          "L10": 0.1849,
+          "gradStateShare": 1
+        }
+      ]
+    },
+    "AR_CT_Unified": {
+      "meanReadingCueAcc": 1,
+      "meanL2": 1,
+      "meanL10": 1,
+      "meanGradStateShare": 1,
+      "runs": [
+        {
+          "arch": "AR_CT_Unified",
+          "readingCueAcc": 1,
+          "L2": 1,
+          "L10": 1,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "AR_CT_Unified",
+          "readingCueAcc": 1,
+          "L2": 1,
+          "L10": 1,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "AR_CT_Unified",
+          "readingCueAcc": 1,
+          "L2": 1,
+          "L10": 1,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "AR_CT_Unified",
+          "readingCueAcc": 1,
+          "L2": 1,
+          "L10": 1,
+          "gradStateShare": 1
+        },
+        {
+          "arch": "AR_CT_Unified",
+          "readingCueAcc": 1,
+          "L2": 1,
+          "L10": 1,
+          "gradStateShare": 1
+        }
+      ]
+    }
+  },
+  "partB_problem7_regime_aware_meta_discovery": {
+    "noiseSigma": 0.08,
+    "discoveredRule": "RegimeDSL_lr0.08_st0.05",
+    "trainBestScore": 0.791368,
+    "heldOutComparison": {
+      "SGD_Momentum": {
+        "identifiableHeldOutSolved": "10/15",
+        "identifiableMeanMSE": 0.017989,
+        "overallHeldOutSolved": "10/20",
+        "perEnv": {
+          "s4_natural": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.010799,
+            "manifoldUsed": "none"
+          },
+          "mixed_n8": {
+            "solved": "0/5",
+            "meanL10_MSE": 0.041587,
+            "manifoldUsed": "none"
+          },
+          "continuous_so3_dissipative": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.001581,
+            "manifoldUsed": "none"
+          },
+          "unidentifiable_z4_even_only": {
+            "solved": "0/5",
+            "meanL10_MSE": 0.766733,
+            "manifoldUsed": "none"
+          }
+        }
+      },
+      "Adam_Standard": {
+        "identifiableHeldOutSolved": "14/15",
+        "identifiableMeanMSE": 0.009932,
+        "overallHeldOutSolved": "14/20",
+        "perEnv": {
+          "s4_natural": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.01088,
+            "manifoldUsed": "none"
+          },
+          "mixed_n8": {
+            "solved": "4/5",
+            "meanL10_MSE": 0.017337,
+            "manifoldUsed": "none"
+          },
+          "continuous_so3_dissipative": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.00158,
+            "manifoldUsed": "none"
+          },
+          "unidentifiable_z4_even_only": {
+            "solved": "0/5",
+            "meanL10_MSE": 0.800685,
+            "manifoldUsed": "none"
+          }
+        }
+      },
+      "Cycle5_Static_Clamp103": {
+        "identifiableHeldOutSolved": "14/15",
+        "identifiableMeanMSE": 0.009908,
+        "overallHeldOutSolved": "14/20",
+        "perEnv": {
+          "s4_natural": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.010805,
+            "manifoldUsed": "static_clamp_103"
+          },
+          "mixed_n8": {
+            "solved": "4/5",
+            "meanL10_MSE": 0.017343,
+            "manifoldUsed": "static_clamp_103"
+          },
+          "continuous_so3_dissipative": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.001577,
+            "manifoldUsed": "static_clamp_103"
+          },
+          "unidentifiable_z4_even_only": {
+            "solved": "0/5",
+            "meanL10_MSE": 0.751805,
+            "manifoldUsed": "static_clamp_103"
+          }
+        }
+      },
+      "RegimeDSL_lr0.08_st0.05": {
+        "identifiableHeldOutSolved": "14/15",
+        "identifiableMeanMSE": 0.00987,
+        "overallHeldOutSolved": "14/20",
+        "perEnv": {
+          "s4_natural": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.00958,
+            "manifoldUsed": "delta_plus"
+          },
+          "mixed_n8": {
+            "solved": "4/5",
+            "meanL10_MSE": 0.018869,
+            "manifoldUsed": "delta_plus"
+          },
+          "continuous_so3_dissipative": {
+            "solved": "5/5",
+            "meanL10_MSE": 0.001161,
+            "manifoldUsed": "spectral_ball"
+          },
+          "unidentifiable_z4_even_only": {
+            "solved": "0/5",
+            "meanL10_MSE": 0.357656,
+            "manifoldUsed": "delta_plus"
+          }
+        }
+      }
+    }
+  },
+  "partC_problem8_scaling_and_ce20_memory_floor": {
+    "hankelMemoryFloor_rMin": 4,
+    "invariantSubspaceDiscovery": "For C_4 mass-conserving states, argmax only requires dim(1^perp)=3 (a regular tetrahedron), whereas exact linear reconstruction requires full Hankel rank r=4 (MSE >= (4-r)/16). For C_5, dim(1^perp)=4 so even argmax collapses sharply for r < 4.",
+    "widthSweep": [
+      {
+        "latentWidth_r": 1,
+        "belowLinearHankelFloor_rMin4": true,
+        "c4_linearHankelFloorMSE_lowerBound": 0.1875,
+        "c4_observed_L1_to_L12_MSE": 0.1875,
+        "c4_argmaxAcc_noteTrivialModeReducesTo3D": 0.25,
+        "c5_nonTrivialRepDim4_argmaxAcc": 0.2,
+        "c5_L1_to_L12_MSE": 0.16
+      },
+      {
+        "latentWidth_r": 2,
+        "belowLinearHankelFloor_rMin4": true,
+        "c4_linearHankelFloorMSE_lowerBound": 0.125,
+        "c4_observed_L1_to_L12_MSE": 0.182357,
+        "c4_argmaxAcc_noteTrivialModeReducesTo3D": 0.2708,
+        "c5_nonTrivialRepDim4_argmaxAcc": 0.2,
+        "c5_L1_to_L12_MSE": 0.156626
+      },
+      {
+        "latentWidth_r": 3,
+        "belowLinearHankelFloor_rMin4": true,
+        "c4_linearHankelFloorMSE_lowerBound": 0.0625,
+        "c4_observed_L1_to_L12_MSE": 0.0625,
+        "c4_argmaxAcc_noteTrivialModeReducesTo3D": 1,
+        "c5_nonTrivialRepDim4_argmaxAcc": 1,
+        "c5_L1_to_L12_MSE": 0.08
+      },
+      {
+        "latentWidth_r": 4,
+        "belowLinearHankelFloor_rMin4": false,
+        "c4_linearHankelFloorMSE_lowerBound": 0,
+        "c4_observed_L1_to_L12_MSE": 0.058011,
+        "c4_argmaxAcc_noteTrivialModeReducesTo3D": 1,
+        "c5_nonTrivialRepDim4_argmaxAcc": 1,
+        "c5_L1_to_L12_MSE": 0.076964
+      },
+      {
+        "latentWidth_r": 6,
+        "belowLinearHankelFloor_rMin4": false,
+        "c4_linearHankelFloorMSE_lowerBound": 0,
+        "c4_observed_L1_to_L12_MSE": 0,
+        "c4_argmaxAcc_noteTrivialModeReducesTo3D": 1,
+        "c5_nonTrivialRepDim4_argmaxAcc": 0.7667,
+        "c5_L1_to_L12_MSE": 0.30985
+      }
+    ],
+    "parameterDepthTradeoffSummary": {
+      "recurrent_K4_N8_params": 256,
+      "depth1_lookup_L2": 128,
+      "depth1_lookup_L4": 2048,
+      "depth1_lookup_L8": 524288,
+      "depth1_lookup_L12": 134217728
+    }
+  }
+}

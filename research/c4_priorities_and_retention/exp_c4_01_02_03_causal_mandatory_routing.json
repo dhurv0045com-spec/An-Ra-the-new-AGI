@@ -1,0 +1,190 @@
+{
+  "experiment": "exp_c4_01_02_03_causal_mandatory_routing",
+  "priorities": [
+    "C4-01 Causal Intervention",
+    "C4-02 Mandatory State Transport",
+    "C4-03 Autonomous Adaptive Cognitive Routing",
+    "C4-07 Reproducible Checkpoints"
+  ],
+  "summary": {
+    "attn_only": {
+      "full": {
+        "retAcc": 1,
+        "compL2Acc": 0.3438,
+        "compL10Acc": 0.2725,
+        "learnedAlphaOnRetrieval": 0.507,
+        "learnedAlphaOnCompL10": 0.5058
+      },
+      "intervention_disableAttention": {
+        "retAcc": 0.2219,
+        "compL10Acc": 0.265
+      },
+      "intervention_disableHexCore": {
+        "retAcc": 1,
+        "compL10Acc": 0.2725
+      },
+      "intervention_invertRouter": {
+        "retAcc": 1,
+        "compL10Acc": 0.2725
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "retAcc": 1,
+          "compL10Acc": 0.2,
+          "alphaRet": 0.4989,
+          "alphaComp": 0.4374
+        },
+        {
+          "seed": 1,
+          "retAcc": 1,
+          "compL10Acc": 0.3,
+          "alphaRet": 0.5009,
+          "alphaComp": 0.5258
+        },
+        {
+          "seed": 2,
+          "retAcc": 1,
+          "compL10Acc": 0.275,
+          "alphaRet": 0.5323,
+          "alphaComp": 0.5599
+        },
+        {
+          "seed": 3,
+          "retAcc": 1,
+          "compL10Acc": 0.275,
+          "alphaRet": 0.4851,
+          "alphaComp": 0.4584
+        },
+        {
+          "seed": 4,
+          "retAcc": 1,
+          "compL10Acc": 0.3125,
+          "alphaRet": 0.518,
+          "alphaComp": 0.5477
+        }
+      ]
+    },
+    "residual_hexcore": {
+      "full": {
+        "retAcc": 1,
+        "compL2Acc": 0.7531,
+        "compL10Acc": 0.4,
+        "learnedAlphaOnRetrieval": 0.505,
+        "learnedAlphaOnCompL10": 0.5035
+      },
+      "intervention_disableAttention": {
+        "retAcc": 0.2,
+        "compL10Acc": 0.5325
+      },
+      "intervention_disableHexCore": {
+        "retAcc": 1,
+        "compL10Acc": 0.28
+      },
+      "intervention_invertRouter": {
+        "retAcc": 1,
+        "compL10Acc": 0.4
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "retAcc": 1,
+          "compL10Acc": 0.3,
+          "alphaRet": 0.4964,
+          "alphaComp": 0.4518
+        },
+        {
+          "seed": 1,
+          "retAcc": 1,
+          "compL10Acc": 0.325,
+          "alphaRet": 0.5057,
+          "alphaComp": 0.5477
+        },
+        {
+          "seed": 2,
+          "retAcc": 1,
+          "compL10Acc": 0.475,
+          "alphaRet": 0.5364,
+          "alphaComp": 0.5182
+        },
+        {
+          "seed": 3,
+          "retAcc": 1,
+          "compL10Acc": 0.2875,
+          "alphaRet": 0.485,
+          "alphaComp": 0.4634
+        },
+        {
+          "seed": 4,
+          "retAcc": 1,
+          "compL10Acc": 0.6125,
+          "alphaRet": 0.5016,
+          "alphaComp": 0.5366
+        }
+      ]
+    },
+    "mst_adaptive_router": {
+      "full": {
+        "retAcc": 1,
+        "compL2Acc": 0.9625,
+        "compL10Acc": 0.915,
+        "learnedAlphaOnRetrieval": 0.0056,
+        "learnedAlphaOnCompL10": 0.9883
+      },
+      "intervention_disableAttention": {
+        "retAcc": 0.2406,
+        "compL10Acc": 0.89
+      },
+      "intervention_disableHexCore": {
+        "retAcc": 1,
+        "compL10Acc": 0.2525
+      },
+      "intervention_invertRouter": {
+        "retAcc": 0.2719,
+        "compL10Acc": 0.2525
+      },
+      "perSeed": [
+        {
+          "seed": 0,
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0059,
+          "alphaComp": 0.9962
+        },
+        {
+          "seed": 1,
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0046,
+          "alphaComp": 0.9912
+        },
+        {
+          "seed": 2,
+          "retAcc": 1,
+          "compL10Acc": 0.575,
+          "alphaRet": 0.0048,
+          "alphaComp": 0.9813
+        },
+        {
+          "seed": 3,
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0042,
+          "alphaComp": 0.9874
+        },
+        {
+          "seed": 4,
+          "retAcc": 1,
+          "compL10Acc": 1,
+          "alphaRet": 0.0085,
+          "alphaComp": 0.9856
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "c4_02_mst_clears_L10_and_ret": false,
+    "c4_03_autonomous_router_separated_without_labels": true,
+    "c4_01_causal_double_dissociation_verified": false
+  }
+}

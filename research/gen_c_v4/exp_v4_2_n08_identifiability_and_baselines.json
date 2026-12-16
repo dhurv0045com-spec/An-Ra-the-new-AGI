@@ -1,0 +1,783 @@
+{
+  "schema": "gen-c-v4-exp2-n08-identifiability-baselines-v1",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "matched_information_budget": {
+    "Mixed_L1_3": {
+      "final_only": {
+        "mean_L3": 0.955,
+        "mean_L16": 0.8533,
+        "mean_L32": 0.7583,
+        "mean_avg_targets_per_ex": 1,
+        "per_seed": [
+          {
+            "L3": 0.975,
+            "L16": 0.8833,
+            "L32": 0.775,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.8917,
+            "L16": 0.85,
+            "L32": 0.775,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.975,
+            "L16": 0.8583,
+            "L32": 0.6917,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.9667,
+            "L16": 0.825,
+            "L32": 0.8167,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.9667,
+            "L16": 0.85,
+            "L32": 0.7333,
+            "avg_targets_per_ex": 1
+          }
+        ]
+      },
+      "full_traj": {
+        "mean_L3": 0.9883,
+        "mean_L16": 0.945,
+        "mean_L32": 0.8567,
+        "mean_avg_targets_per_ex": 2.002,
+        "per_seed": [
+          {
+            "L3": 0.9833,
+            "L16": 0.95,
+            "L32": 0.8,
+            "avg_targets_per_ex": 1.99
+          },
+          {
+            "L3": 0.9917,
+            "L16": 0.9417,
+            "L32": 0.8667,
+            "avg_targets_per_ex": 2.02
+          },
+          {
+            "L3": 0.9917,
+            "L16": 0.9417,
+            "L32": 0.875,
+            "avg_targets_per_ex": 2.01
+          },
+          {
+            "L3": 0.9917,
+            "L16": 0.975,
+            "L32": 0.8917,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.9833,
+            "L16": 0.9167,
+            "L32": 0.85,
+            "avg_targets_per_ex": 1.99
+          }
+        ]
+      },
+      "sparse_coprime_step1": {
+        "mean_L3": 0.9917,
+        "mean_L16": 0.95,
+        "mean_L32": 0.855,
+        "mean_avg_targets_per_ex": 1.668,
+        "per_seed": [
+          {
+            "L3": 0.9833,
+            "L16": 0.95,
+            "L32": 0.8333,
+            "avg_targets_per_ex": 1.67
+          },
+          {
+            "L3": 0.9833,
+            "L16": 0.9583,
+            "L32": 0.825,
+            "avg_targets_per_ex": 1.66
+          },
+          {
+            "L3": 1,
+            "L16": 0.95,
+            "L32": 0.8583,
+            "avg_targets_per_ex": 1.68
+          },
+          {
+            "L3": 1,
+            "L16": 0.9333,
+            "L32": 0.8583,
+            "avg_targets_per_ex": 1.67
+          },
+          {
+            "L3": 0.9917,
+            "L16": 0.9583,
+            "L32": 0.9,
+            "avg_targets_per_ex": 1.66
+          }
+        ]
+      },
+      "non_coprime_step2": {
+        "mean_L3": 0.9633,
+        "mean_L16": 0.895,
+        "mean_L32": 0.7933,
+        "mean_avg_targets_per_ex": 1.344,
+        "per_seed": [
+          {
+            "L3": 0.9833,
+            "L16": 0.925,
+            "L32": 0.8,
+            "avg_targets_per_ex": 1.35
+          },
+          {
+            "L3": 0.975,
+            "L16": 0.95,
+            "L32": 0.7833,
+            "avg_targets_per_ex": 1.33
+          },
+          {
+            "L3": 0.9667,
+            "L16": 0.85,
+            "L32": 0.75,
+            "avg_targets_per_ex": 1.35
+          },
+          {
+            "L3": 0.9583,
+            "L16": 0.9167,
+            "L32": 0.8167,
+            "avg_targets_per_ex": 1.35
+          },
+          {
+            "L3": 0.9333,
+            "L16": 0.8333,
+            "L32": 0.8167,
+            "avg_targets_per_ex": 1.34
+          }
+        ]
+      },
+      "active_voi_ident": {
+        "mean_L3": 0.9766,
+        "mean_L16": 0.8933,
+        "mean_L32": 0.8133,
+        "mean_avg_targets_per_ex": 1.146,
+        "per_seed": [
+          {
+            "L3": 0.9583,
+            "L16": 0.875,
+            "L32": 0.7833,
+            "avg_targets_per_ex": 1.13
+          },
+          {
+            "L3": 0.9833,
+            "L16": 0.9417,
+            "L32": 0.8333,
+            "avg_targets_per_ex": 1.15
+          },
+          {
+            "L3": 0.9833,
+            "L16": 0.875,
+            "L32": 0.7333,
+            "avg_targets_per_ex": 1.14
+          },
+          {
+            "L3": 0.975,
+            "L16": 0.8833,
+            "L32": 0.8417,
+            "avg_targets_per_ex": 1.15
+          },
+          {
+            "L3": 0.9833,
+            "L16": 0.8917,
+            "L32": 0.875,
+            "avg_targets_per_ex": 1.16
+          }
+        ]
+      }
+    },
+    "HardMultiHop_L3_4": {
+      "final_only": {
+        "mean_L3": 0.1883,
+        "mean_L16": 0.1967,
+        "mean_L32": 0.22,
+        "mean_avg_targets_per_ex": 1,
+        "per_seed": [
+          {
+            "L3": 0.1833,
+            "L16": 0.2083,
+            "L32": 0.2333,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.2167,
+            "L16": 0.175,
+            "L32": 0.1583,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.1667,
+            "L16": 0.2083,
+            "L32": 0.2417,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.1833,
+            "L16": 0.2,
+            "L32": 0.25,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.1917,
+            "L16": 0.1917,
+            "L32": 0.2167,
+            "avg_targets_per_ex": 1
+          }
+        ]
+      },
+      "full_traj": {
+        "mean_L3": 0.9967,
+        "mean_L16": 0.9883,
+        "mean_L32": 0.96,
+        "mean_avg_targets_per_ex": 3.5,
+        "per_seed": [
+          {
+            "L3": 0.9917,
+            "L16": 0.9917,
+            "L32": 0.9417,
+            "avg_targets_per_ex": 3.49
+          },
+          {
+            "L3": 1,
+            "L16": 0.975,
+            "L32": 0.9583,
+            "avg_targets_per_ex": 3.5
+          },
+          {
+            "L3": 1,
+            "L16": 0.9833,
+            "L32": 0.9667,
+            "avg_targets_per_ex": 3.51
+          },
+          {
+            "L3": 1,
+            "L16": 0.9917,
+            "L32": 0.95,
+            "avg_targets_per_ex": 3.5
+          },
+          {
+            "L3": 0.9917,
+            "L16": 1,
+            "L32": 0.9833,
+            "avg_targets_per_ex": 3.5
+          }
+        ]
+      },
+      "sparse_coprime_step1": {
+        "mean_L3": 1,
+        "mean_L16": 0.985,
+        "mean_L32": 0.9467,
+        "mean_avg_targets_per_ex": 2,
+        "per_seed": [
+          {
+            "L3": 1,
+            "L16": 0.9917,
+            "L32": 0.925,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 0.9833,
+            "L32": 0.9583,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 0.925,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 0.9917,
+            "L32": 0.95,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 0.9583,
+            "L32": 0.975,
+            "avg_targets_per_ex": 2
+          }
+        ]
+      },
+      "non_coprime_step2": {
+        "mean_L3": 0.55,
+        "mean_L16": 0.41,
+        "mean_L32": 0.3583,
+        "mean_avg_targets_per_ex": 2,
+        "per_seed": [
+          {
+            "L3": 0.8333,
+            "L16": 0.5833,
+            "L32": 0.5333,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.35,
+            "L16": 0.2583,
+            "L32": 0.2667,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.9,
+            "L16": 0.6917,
+            "L32": 0.55,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.275,
+            "L16": 0.2333,
+            "L32": 0.2583,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.3917,
+            "L16": 0.2833,
+            "L32": 0.1833,
+            "avg_targets_per_ex": 2
+          }
+        ]
+      },
+      "active_voi_ident": {
+        "mean_L3": 0.5666,
+        "mean_L16": 0.3916,
+        "mean_L32": 0.3567,
+        "mean_avg_targets_per_ex": 1.204,
+        "per_seed": [
+          {
+            "L3": 0.8333,
+            "L16": 0.6833,
+            "L32": 0.5583,
+            "avg_targets_per_ex": 1.21
+          },
+          {
+            "L3": 0.4833,
+            "L16": 0.3583,
+            "L32": 0.3417,
+            "avg_targets_per_ex": 1.21
+          },
+          {
+            "L3": 0.6083,
+            "L16": 0.3333,
+            "L32": 0.3583,
+            "avg_targets_per_ex": 1.2
+          },
+          {
+            "L3": 0.5833,
+            "L16": 0.3583,
+            "L32": 0.3417,
+            "avg_targets_per_ex": 1.2
+          },
+          {
+            "L3": 0.325,
+            "L16": 0.225,
+            "L32": 0.1833,
+            "avg_targets_per_ex": 1.2
+          }
+        ]
+      }
+    },
+    "Periodic_CE32_L6": {
+      "final_only": {
+        "mean_L3": 0.175,
+        "mean_L16": 0.155,
+        "mean_L32": 0.1767,
+        "mean_avg_targets_per_ex": 1,
+        "per_seed": [
+          {
+            "L3": 0.225,
+            "L16": 0.2,
+            "L32": 0.1917,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.2,
+            "L16": 0.15,
+            "L32": 0.1417,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.15,
+            "L16": 0.1833,
+            "L32": 0.1417,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.1583,
+            "L16": 0.1,
+            "L32": 0.2167,
+            "avg_targets_per_ex": 1
+          },
+          {
+            "L3": 0.1417,
+            "L16": 0.1417,
+            "L32": 0.1917,
+            "avg_targets_per_ex": 1
+          }
+        ]
+      },
+      "full_traj": {
+        "mean_L3": 0.9783,
+        "mean_L16": 0.9533,
+        "mean_L32": 0.96,
+        "mean_avg_targets_per_ex": 6,
+        "per_seed": [
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 6
+          },
+          {
+            "L3": 0.95,
+            "L16": 0.95,
+            "L32": 0.975,
+            "avg_targets_per_ex": 6
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 6
+          },
+          {
+            "L3": 0.9417,
+            "L16": 0.8167,
+            "L32": 0.825,
+            "avg_targets_per_ex": 6
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 6
+          }
+        ]
+      },
+      "sparse_coprime_step1": {
+        "mean_L3": 0.985,
+        "mean_L16": 0.97,
+        "mean_L32": 0.9783,
+        "mean_avg_targets_per_ex": 2,
+        "per_seed": [
+          {
+            "L3": 0.9833,
+            "L16": 0.9583,
+            "L32": 0.9583,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.9417,
+            "L16": 0.8917,
+            "L32": 0.9333,
+            "avg_targets_per_ex": 2
+          }
+        ]
+      },
+      "non_coprime_step2": {
+        "mean_L3": 0.2017,
+        "mean_L16": 0.3733,
+        "mean_L32": 0.3466,
+        "mean_avg_targets_per_ex": 2,
+        "per_seed": [
+          {
+            "L3": 0.2833,
+            "L16": 0.375,
+            "L32": 0.3583,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.125,
+            "L16": 0.35,
+            "L32": 0.3,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.1583,
+            "L16": 0.3833,
+            "L32": 0.4333,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.175,
+            "L16": 0.4583,
+            "L32": 0.3583,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 0.2667,
+            "L16": 0.3,
+            "L32": 0.2833,
+            "avg_targets_per_ex": 2
+          }
+        ]
+      },
+      "active_voi_ident": {
+        "mean_L3": 0.9833,
+        "mean_L16": 0.9683,
+        "mean_L32": 0.9683,
+        "mean_avg_targets_per_ex": 2,
+        "per_seed": [
+          {
+            "L3": 0.9167,
+            "L16": 0.8833,
+            "L32": 0.8583,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 0.9583,
+            "L32": 0.9833,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 2
+          },
+          {
+            "L3": 1,
+            "L16": 1,
+            "L32": 1,
+            "avg_targets_per_ex": 2
+          }
+        ]
+      }
+    }
+  },
+  "input_dependency_progression": {
+    "explicit_matrix": {
+      "mean_L3": 0.985,
+      "mean_L16": 0.97,
+      "mean_L32": 0.9783,
+      "mean_avg_targets_per_ex": 2,
+      "per_seed": [
+        {
+          "L3": 0.9833,
+          "L16": 0.9583,
+          "L32": 0.9583,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 0.9417,
+          "L16": 0.8917,
+          "L32": 0.9333,
+          "avg_targets_per_ex": 2
+        }
+      ]
+    },
+    "unordered_rule_records": {
+      "mean_L3": 1,
+      "mean_L16": 1,
+      "mean_L32": 1,
+      "mean_avg_targets_per_ex": 2,
+      "per_seed": [
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        }
+      ]
+    },
+    "randomized_symbolic_desc": {
+      "mean_L3": 1,
+      "mean_L16": 1,
+      "mean_L32": 1,
+      "mean_avg_targets_per_ex": 2,
+      "per_seed": [
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 1,
+          "L16": 1,
+          "L32": 1,
+          "avg_targets_per_ex": 2
+        }
+      ]
+    },
+    "partial_noisy_15pct": {
+      "mean_L3": 0.98,
+      "mean_L16": 0.95,
+      "mean_L32": 0.905,
+      "mean_avg_targets_per_ex": 2,
+      "per_seed": [
+        {
+          "L3": 0.9917,
+          "L16": 0.9417,
+          "L32": 0.9,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 0.9833,
+          "L16": 0.9333,
+          "L32": 0.8917,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 0.9667,
+          "L16": 0.9417,
+          "L32": 0.9417,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 0.975,
+          "L16": 0.9583,
+          "L32": 0.9167,
+          "avg_targets_per_ex": 2
+        },
+        {
+          "L3": 0.9833,
+          "L16": 0.975,
+          "L32": 0.875,
+          "avg_targets_per_ex": 2
+        }
+      ]
+    }
+  },
+  "strong_baselines_and_adaptive_fiber": {
+    "DiscreteMerge": {
+      "mean_DirectTableExtractor_L16_MSE": 0,
+      "mean_RecurrentTanhGRU_L16_MSE": 0.142706,
+      "mean_FixedDelta1_CDCE_L16_MSE": 0.000936,
+      "mean_AdaptiveFiberCDCE_L16_MSE": 0.000479,
+      "selected_fibers_per_seed": [
+        "delta1",
+        "delta1",
+        "delta1",
+        "delta1",
+        "delta1"
+      ]
+    },
+    "SignedParity": {
+      "mean_DirectTableExtractor_L16_MSE": 0.375,
+      "mean_RecurrentTanhGRU_L16_MSE": 0.141569,
+      "mean_FixedDelta1_CDCE_L16_MSE": 0.189774,
+      "mean_AdaptiveFiberCDCE_L16_MSE": 0.006552,
+      "selected_fibers_per_seed": [
+        "polar_l2",
+        "signed_l1",
+        "signed_l1",
+        "signed_l1",
+        "signed_l1"
+      ]
+    },
+    "OrthogonalSO2": {
+      "mean_DirectTableExtractor_L16_MSE": 0.614543,
+      "mean_RecurrentTanhGRU_L16_MSE": 0.1124,
+      "mean_FixedDelta1_CDCE_L16_MSE": 0.37348,
+      "mean_AdaptiveFiberCDCE_L16_MSE": 0,
+      "selected_fibers_per_seed": [
+        "polar_l2",
+        "polar_l2",
+        "polar_l2",
+        "polar_l2",
+        "polar_l2"
+      ]
+    }
+  }
+}

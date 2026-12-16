@@ -1,0 +1,32 @@
+{
+  "suite": "C4-01..C4-08 Priorities + P0 Memoryless Dormant-Skill Retention",
+  "arithmetic": "exact_Q_fractions",
+  "proofs": {
+    "c4_05_spectral_guard_ce25": {
+      "theorem": "C4-05: Theorem 25 (Certified Holder Spectral Guard) + CE-25",
+      "ce25_legacy_1step_power_sigma_sq": "0",
+      "ce25_true_sigma_sq": "100",
+      "ce25_holder_bound_sq": "100",
+      "jordan_eigenvalue": "1/2",
+      "jordan_e2_amplification_sq": "101/4",
+      "jordan_holder_bound_sq": "121/4",
+      "verified": true
+    },
+    "p0_memoryless_retention_ce26": {
+      "theorem": "P0: Theorem 26 (Memoryless Cascading Nullspace Retention) + CE-26",
+      "silent_wd_remaining_after_10steps_at_01": "3486784401/10000000000",
+      "cascading_relu_memoryless_forgetting_sq": "0",
+      "naive_update_forgetting_sq": "27812",
+      "ce26_contradictory_input_min_total_err_sq": "2",
+      "verified": true
+    },
+    "c4_01_02_03_causal_witness": {
+      "theorem": "C4-01/02/03: Causal Intervention & Mandatory State Transport Witness",
+      "retrieval_drop_on_disable_attn": "1",
+      "retrieval_drop_on_disable_hexcore": "0",
+      "compositional_drop_on_disable_hexcore": "1",
+      "verified": true
+    }
+  },
+  "all_verified": true
+}

@@ -1,0 +1,69 @@
+{
+  "experiment": "Gen C-V7 Exp 1: Non-Monotonic Dynamic Memory (PDTAM vs Y8B Softmax vs Additive)",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "slot_counts": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "episodes_per_slot_per_seed": 32,
+  "total_episodes_per_op": 640,
+  "dense_key_dim": 48,
+  "vocab_size": 32,
+  "dense_max_coherence_mean": 0.2589,
+  "pdtam_parallel_vs_sequential_max_abs_diff": 0,
+  "summary": {
+    "y8b_content_softmax": {
+      "retain": 1,
+      "overwrite": 1,
+      "erase_irrelevant": 1,
+      "conflict_last_write": 0.4859,
+      "erase_relevant": 0,
+      "multihop_erasure": 0,
+      "overall": 0.581
+    },
+    "additive_linear_attn": {
+      "retain": 1,
+      "overwrite": 1,
+      "erase_irrelevant": 1,
+      "conflict_last_write": 0.5359,
+      "erase_relevant": 0,
+      "multihop_erasure": 0,
+      "overall": 0.5893
+    },
+    "recency_sink_softmax": {
+      "retain": 1,
+      "overwrite": 1,
+      "erase_irrelevant": 1,
+      "conflict_last_write": 1,
+      "erase_relevant": 1,
+      "multihop_erasure": 1,
+      "overall": 1
+    },
+    "pdtam_ortho": {
+      "retain": 1,
+      "overwrite": 1,
+      "erase_irrelevant": 1,
+      "conflict_last_write": 1,
+      "erase_relevant": 1,
+      "multihop_erasure": 1,
+      "overall": 1
+    },
+    "pdtam_dense_learned": {
+      "retain": 0.9938,
+      "overwrite": 0.9938,
+      "erase_irrelevant": 0.9938,
+      "conflict_last_write": 1,
+      "erase_relevant": 1,
+      "multihop_erasure": 1,
+      "overall": 0.9969
+    }
+  }
+}

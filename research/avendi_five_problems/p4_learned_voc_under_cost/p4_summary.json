@@ -1,0 +1,234 @@
+{
+  "problem": "P4_LEARNED_VOC_UNDER_COST",
+  "elapsed_seconds": 78.91,
+  "elendril_v9_audit": {
+    "pinned_elendril_head": "19a3e693af6a6560e8634006ba8bd9f95757cfdc",
+    "experiment_result_subdirs": [
+      "Gauntlet",
+      "Planthir",
+      "README.md",
+      "V6",
+      "V7",
+      "V7.1",
+      "V7.15",
+      "V7.16",
+      "V7.17",
+      "V8",
+      "V8-X1",
+      "V8-X2",
+      "V8-X3",
+      "V8-X4",
+      "V8-X5",
+      "V8-X6",
+      "V8-X7",
+      "V8-X7B",
+      "V8-X8",
+      "V8-X9",
+      "V9"
+    ],
+    "v91_owner_results_exist": false,
+    "v9_archive_sha256": "32f69d23499c43bd1f5c3a84e9ded3e3b5e1c6c00906b2bf39d0f3dd2d54ff90",
+    "v9_executed_observations": false,
+    "v9_confirmation_audit": {
+      "A-free-S1-ce": {
+        "seeds": 5,
+        "both_correct": 888,
+        "total_pairs": 3840,
+        "both_correct_pct": 23.12,
+        "worthwhile_buys": 90,
+        "worthwhile_total": 1920,
+        "worthwhile_buy_rate_pct": 4.69,
+        "mean_regret_cents": 20.564
+      },
+      "A-full-S1-ce": {
+        "seeds": 5,
+        "both_correct": 1062,
+        "total_pairs": 3840,
+        "both_correct_pct": 27.66,
+        "worthwhile_buys": 476,
+        "worthwhile_total": 1920,
+        "worthwhile_buy_rate_pct": 24.79,
+        "mean_regret_cents": 17.002
+      }
+    }
+  },
+  "simulator_protocol": {
+    "seeds": [
+      41,
+      73,
+      109,
+      151,
+      197
+    ],
+    "executed_real_observations": true,
+    "public_observation_only": true,
+    "variable_stakes_cents": [
+      50.0,
+      100.0,
+      200.0,
+      400.0
+    ],
+    "sensors": {
+      "S1_cheap": {
+        "q": 0.8,
+        "costs": [
+          10.0,
+          25.0,
+          45.0,
+          75.0
+        ]
+      },
+      "S2_precise": {
+        "q": 0.96,
+        "costs": [
+          30.0,
+          65.0,
+          110.0,
+          170.0
+        ]
+      }
+    },
+    "budgets_cents": [
+      60.0,
+      120.0,
+      220.0
+    ],
+    "disjoint_splits_pairs_kept_together": true,
+    "sealed_test_pairs_per_seed": 320
+  },
+  "policy_results": {
+    "exact_bellman_oracle": {
+      "episodes": 3200,
+      "pairs_total": 1600,
+      "both_sides_correct": 1600,
+      "both_sides_correct_pct": 100.0,
+      "by_pair_type_both_pct": {
+        "switch_buy_stop": 100.0,
+        "switch_s1_s2": 100.0,
+        "stay_same_buy": 100.0,
+        "stay_same_stop": 100.0
+      },
+      "useful_buys": 2000,
+      "harmful_buys": 0,
+      "missed_buys": 0,
+      "mean_queries_bought": 0.738,
+      "post_query_answered_count": 1935,
+      "post_query_answer_acc_pct": 90.18,
+      "mean_realized_net_payoff_cents": 119.242,
+      "mean_total_regret_cents": 0.0,
+      "mean_buy_decline_regret_cents": 0.0,
+      "mean_fallback_regret_cents": 0.0
+    },
+    "exact_one_step_oracle": {
+      "episodes": 3200,
+      "pairs_total": 1600,
+      "both_sides_correct": 1400,
+      "both_sides_correct_pct": 87.5,
+      "by_pair_type_both_pct": {
+        "switch_buy_stop": 87.5,
+        "switch_s1_s2": 77.5,
+        "stay_same_buy": 85.0,
+        "stay_same_stop": 100.0
+      },
+      "useful_buys": 1975,
+      "harmful_buys": 0,
+      "missed_buys": 25,
+      "mean_queries_bought": 0.713,
+      "post_query_answered_count": 1910,
+      "post_query_answer_acc_pct": 89.79,
+      "mean_realized_net_payoff_cents": 115.703,
+      "mean_total_regret_cents": 0.8467,
+      "mean_buy_decline_regret_cents": 0.8467,
+      "mean_fallback_regret_cents": 0.0
+    },
+    "no_query_baseline": {
+      "episodes": 3200,
+      "pairs_total": 1600,
+      "both_sides_correct": 400,
+      "both_sides_correct_pct": 25.0,
+      "by_pair_type_both_pct": {
+        "switch_buy_stop": 0.0,
+        "switch_s1_s2": 0.0,
+        "stay_same_buy": 0.0,
+        "stay_same_stop": 100.0
+      },
+      "useful_buys": 0,
+      "harmful_buys": 0,
+      "missed_buys": 2000,
+      "mean_queries_bought": 0.0,
+      "post_query_answered_count": 0,
+      "post_query_answer_acc_pct": 0.0,
+      "mean_realized_net_payoff_cents": 79.641,
+      "mean_total_regret_cents": 47.3455,
+      "mean_buy_decline_regret_cents": 47.3455,
+      "mean_fallback_regret_cents": 0.0
+    },
+    "myopic_threshold_baseline": {
+      "episodes": 3200,
+      "pairs_total": 1600,
+      "both_sides_correct": 805,
+      "both_sides_correct_pct": 50.31,
+      "by_pair_type_both_pct": {
+        "switch_buy_stop": 18.75,
+        "switch_s1_s2": 62.5,
+        "stay_same_buy": 61.25,
+        "stay_same_stop": 58.75
+      },
+      "useful_buys": 1530,
+      "harmful_buys": 565,
+      "missed_buys": 410,
+      "mean_queries_bought": 0.738,
+      "post_query_answered_count": 2045,
+      "post_query_answer_acc_pct": 90.71,
+      "mean_realized_net_payoff_cents": 113.711,
+      "mean_total_regret_cents": 12.4161,
+      "mean_buy_decline_regret_cents": 12.4161,
+      "mean_fallback_regret_cents": 0.0
+    },
+    "learned_ce_policy": {
+      "episodes": 3200,
+      "pairs_total": 1600,
+      "both_sides_correct": 1497,
+      "both_sides_correct_pct": 93.56,
+      "by_pair_type_both_pct": {
+        "switch_buy_stop": 89.5,
+        "switch_s1_s2": 95.5,
+        "stay_same_buy": 93.75,
+        "stay_same_stop": 95.5
+      },
+      "useful_buys": 1955,
+      "harmful_buys": 30,
+      "missed_buys": 45,
+      "mean_queries_bought": 0.735,
+      "post_query_answered_count": 1924,
+      "post_query_answer_acc_pct": 90.02,
+      "mean_realized_net_payoff_cents": 120.339,
+      "mean_total_regret_cents": 0.3239,
+      "mean_buy_decline_regret_cents": 0.3208,
+      "mean_fallback_regret_cents": 0.0031
+    },
+    "learned_factored_voc_bellman": {
+      "episodes": 3200,
+      "pairs_total": 1600,
+      "both_sides_correct": 1383,
+      "both_sides_correct_pct": 86.44,
+      "by_pair_type_both_pct": {
+        "switch_buy_stop": 83.75,
+        "switch_s1_s2": 80.5,
+        "stay_same_buy": 89.25,
+        "stay_same_stop": 92.25
+      },
+      "useful_buys": 1979,
+      "harmful_buys": 42,
+      "missed_buys": 21,
+      "mean_queries_bought": 0.73,
+      "post_query_answered_count": 1965,
+      "post_query_answer_acc_pct": 89.77,
+      "mean_realized_net_payoff_cents": 117.206,
+      "mean_total_regret_cents": 0.9782,
+      "mean_buy_decline_regret_cents": 0.9397,
+      "mean_fallback_regret_cents": 0.0386
+    }
+  },
+  "per_case_jsonl_rows": 19200
+}

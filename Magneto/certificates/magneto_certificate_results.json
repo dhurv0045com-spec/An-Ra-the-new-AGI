@@ -1,0 +1,389 @@
+{
+  "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
+  "schema_version": "magneto-certificates-v1.0",
+  "suites_passed": 6,
+  "suites_total": 6,
+  "theorems_verified": 23,
+  "theorems_total": 23,
+  "all_verified": true,
+  "suites": [
+    {
+      "suite": "cert_01_computational_knowledge_and_learnability",
+      "all_verified": true,
+      "results": [
+        {
+          "result_id": "M-THM-01",
+          "classification": "PROVEN",
+          "exact_s4_closure_from_2_generators": 24,
+          "max_word_length_in_s4": 6,
+          "lut_entries_k4_L6": 16384,
+          "reusable_bank_entries": 16,
+          "generator_entries": 8,
+          "bank_vs_lut_ratio": "1024",
+          "gen_vs_lut_ratio": "2048",
+          "zero_shot_unseen_compositions": 4092,
+          "self_challenge_SC01_involution_L2_acc": "1",
+          "self_challenge_SC01_involution_L3_acc": "0",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-02",
+          "classification": "PROVEN",
+          "origin_exact_saddle_grad_norm_sq": "0",
+          "origin_saddle_loss": "4",
+          "nonzero_rank1_critical_point_grad_norm_sq": "0",
+          "nonzero_rank1_critical_point_loss": "1",
+          "so4_to_odd_perm_homotopy_floor_sq": "4",
+          "lifted_quotient_s4_exact_recovery": "24/24",
+          "lifted_catalyst_singular_semigroup_exact_error": "0",
+          "self_challenge_SC02_ill_conditioned_catalyst_noise_amp_sq": "25",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-03",
+          "classification": "PROVEN",
+          "expansive_L20_bound_float": 2.86375,
+          "jordan_L20_frob_sq": "402",
+          "isometric_L20_bound": "1",
+          "strict_contractive_uniform_bound": "1/4",
+          "attractor_corrected_L200_exact": true,
+          "unsnapped_soft_margin_L60": "1.867e-04",
+          "self_challenge_SC03_above_margin_L1_fails": true,
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-04",
+          "classification": "PROVEN",
+          "derangement_raw_prefix_agreement": "0/4",
+          "true_prefix_rank_floor": 4,
+          "bijective_mispaired_rank_floor": 4,
+          "bijective_mispaired_iid_terminal_error": "0",
+          "mutual_info_true_vs_mispaired_bits": [
+            "2",
+            "2"
+          ],
+          "falsifier_F1_colliding_mispair_max_acc": "1/2",
+          "falsifier_F2_weight_tied_step2_acc": "0",
+          "falsifier_F3_cross_operator_gauge_collision_acc": "0",
+          "self_challenge_SC04_bottleneck_d2_rank_cap": 2,
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "suite": "cert_02_unified_kernel_and_compatibility",
+      "all_verified": true,
+      "results": [
+        {
+          "result_id": "M-THM-05",
+          "classification": "PROVEN",
+          "mck4_primitives_count": 4,
+          "cognitive_functions_unified": 10,
+          "overwrite_ghost_norm_sq": "0",
+          "erasure_residual_norm_sq": "0",
+          "erasure_presence_score": "0",
+          "associative_scan_exact_parity": true,
+          "voc_crossover_exact": "4/5",
+          "n16_lut_vs_mck4_param_ratio": 256,
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-06",
+          "classification": "PROVEN",
+          "unprojected_overlap_drift_sq": "36/25",
+          "projected_drift_sq": "0",
+          "value_conflict_cosine": "-3/5",
+          "unfactored_taskA_grad_alignment_lam2": "-1/5",
+          "factored_taskA_grad_alignment_lam2": "1",
+          "factored_taskV_grad_alignment_lam2": "17/25",
+          "self_challenge_SC05_adam_precond_rotation_leak": "36/25",
+          "self_challenge_SC05_post_precond_proj_leak": "0",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-07",
+          "classification": "PROVEN",
+          "zero_zero_saddle_grad_W2_new": "0",
+          "zero_zero_saddle_grad_W1_new": [
+            "0",
+            "0"
+          ],
+          "asymmetric_sfpe_t0_drift_x0": "0",
+          "asymmetric_sfpe_t0_drift_x1": "0",
+          "asymmetric_sfpe_step1_grad_W2_new": "-3",
+          "asymmetric_sfpe_post_step_task0_acc": "EXACT_2/2",
+          "asymmetric_sfpe_post_step_task1_acc": "EXACT_3/3",
+          "self_challenge_SC07_naive_nonorth_task0_drift": "3",
+          "self_challenge_SC07_full_width_proj_task0_drift": "0",
+          "impossibility_M_IMP_01_irreducible_risk_floor": "1",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "suite": "cert_03_cumulative_learning_and_generalization",
+      "all_verified": true,
+      "results": [
+        {
+          "result_id": "M-THM-08",
+          "classification": "PROVEN",
+          "dof_scratch_bilinear": 32,
+          "dof_pinned_canonical_basis": 16,
+          "dof_shared_span_rank2": 2,
+          "exact_2sample_T3_recovery": true,
+          "shared_span_sample_reduction_factor": "8",
+          "negative_transfer_irreducible_mse": "1/4",
+          "curriculum_basis_first_cost": 8,
+          "curriculum_reverse_cost": 16,
+          "curriculum_speedup_ratio": "2",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-09",
+          "classification": "PROVEN",
+          "impossibility_M_IMP_02_eckart_young_floor_sq": "1",
+          "naive_rank_sum_T6": 12,
+          "consolidated_intrinsic_rank": 3,
+          "recovered_free_dims_without_expansion": 1,
+          "mandatory_sfpe_rank_threshold": 4,
+          "ckb_T20_monolithic_bits": 163840,
+          "ckb_T20_total_bits_incl_bank_and_index": 35428,
+          "ckb_T20_true_compression_ratio": 4.6246,
+          "self_challenge_SC08_T2_ckb_worse_than_mono": true,
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-10",
+          "classification": "PROVEN",
+          "total_4state_maps": 256,
+          "s4_group_size": 24,
+          "four_cycle_conjugacy_class_size": 6,
+          "centralizer_size": 4,
+          "orbit_stabilizer_exact": true,
+          "unique_pinning_with_2_transitions": "6/6",
+          "active_vs_passive_N255_speedup": "255/8",
+          "impossibility_M_IMP_03_unstructured_ood_acc": "1/2",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-11",
+          "classification": "PROVEN",
+          "hoeffding_margin_M1_N500_d001": 0.14558,
+          "hoeffding_margin_M10_N500_d001": 0.17437,
+          "hoeffding_margin_M1000_N500_d001": 0.22096,
+          "self_challenge_SC09_naive_M2_false_optimism": "3/8",
+          "self_challenge_SC09_naive_M2_false_promote_prob": "3/4",
+          "gated_false_promote_prob": "0",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "suite": "cert_04_thinking_memory_efficiency_and_gauntlet",
+      "all_verified": true,
+      "results": [
+        {
+          "result_id": "M-THM-12",
+          "classification": "PROVEN",
+          "stationary_accuracy_p_inf": "5/6",
+          "optimal_stopping_depth_t_star": 3,
+          "analytic_upper_bound_t_star": 3,
+          "utility_at_t0": "0",
+          "utility_at_t_star": "237/500",
+          "utility_at_t6_overthinking": "11373/31250",
+          "overthinking_regret_t6_vs_tstar": "6879/62500",
+          "impossibility_M_IMP_04_destructive_step_acc_drop": "1/25",
+          "impossibility_M_IMP_04_destructive_utility_drop": "13/100",
+          "failure8_unconstrained_vs_factored_sample_ratio": "128",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-13",
+          "classification": "PROVEN",
+          "ortho_invalidation_valid_err_sq": "0",
+          "ortho_invalidation_invalid_residual_sq": "0",
+          "nonortho_coherence_eps": "3/5",
+          "nonortho_invalid_residual_sq": "0",
+          "nonortho_v2_leak_into_valid_k1": "0",
+          "nonortho_valid_err_sq_exact_eps4": "81/625",
+          "self_challenge_SC11_sequential_delta_idempotence_exact": true,
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-14",
+          "classification": "PROVEN",
+          "compositional_programs_count": 4096,
+          "monolithic_bits": 98304,
+          "shared_bank_total_bits_incl_program_spec": 108,
+          "total_bit_compression_ratio": 910.22,
+          "experience_sample_compression_ratio": "1024",
+          "inference_compute_tradeoff_steps": [
+            1,
+            6
+          ],
+          "impossibility_M_IMP_05_unstructured_N20_B10_coverage": "1/1024",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-15",
+          "classification": "PROVEN",
+          "impossibility_M_IMP_06_iid_behavioral_agreement": "4/4",
+          "impossibility_M_IMP_06_iid_acc_comp_vs_mem": [
+            "1",
+            "1"
+          ],
+          "causal_depth_intervention_acc_comp_vs_mem": [
+            "1",
+            "0"
+          ],
+          "causal_separation_tv": "1",
+          "hoeffding_n_eff_eps005_delta005": 738,
+          "pseudoreplication_n10_m10_rho1_neff": "10",
+          "partial_corr_n10_m10_rho05_neff": "200/11",
+          "adaptive_vs_naive_verification_probes_H16": [
+            4,
+            15
+          ],
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "suite": "cert_05_adversarial_self_challenge_and_neural_bridge",
+      "all_verified": true,
+      "results": [
+        {
+          "result_id": "SC-12..SC-16",
+          "classification": "PROVEN",
+          "status": "VERIFIED",
+          "SC12_ill_cond_catalyst_k3_amp_vs_ortho": [
+            "64",
+            "1"
+          ],
+          "SC13_l2_norm_sq_true_perm_noniso": [
+            "2",
+            "2",
+            "101"
+          ],
+          "SC14_layer1_drift_despite_zero_DeltaW2": "2",
+          "SC15_L1_noncomp_shared_exceeds_mono_bits": [
+            98,
+            96
+          ],
+          "SC16_voronoi_snap_epistemic_regret": "1/10",
+          "all_5_tightenings_verified": true
+        },
+        {
+          "result_id": "SC-BRIDGE-01",
+          "status": "VERIFIED",
+          "bridge_id": "SC-BRIDGE-01",
+          "classification": "CONSTRUCTIVELY_DEMONSTRATED",
+          "seeds": [
+            7,
+            19,
+            41,
+            73,
+            101
+          ],
+          "bound_so4_mean_frob_sq_err": 10.774852,
+          "unconstrained_small_init_gd_mean_frob_sq_err": 5.096539,
+          "convex_lifted_quotient_mean_frob_sq_err": 0.0,
+          "verified": true
+        },
+        {
+          "result_id": "SC-BRIDGE-02",
+          "status": "VERIFIED",
+          "bridge_id": "SC-BRIDGE-02",
+          "classification": "CONSTRUCTIVELY_DEMONSTRATED",
+          "seeds": [
+            7,
+            19,
+            41,
+            73,
+            101
+          ],
+          "true_prefix_iid_acc": 1.0,
+          "bijective_mispaired_iid_acc": 1.0,
+          "true_prefix_weight_tied_L2_acc": 1.0,
+          "bijective_mispaired_weight_tied_L2_acc": 0.25,
+          "verified": true
+        },
+        {
+          "result_id": "SC-BRIDGE-03",
+          "status": "VERIFIED",
+          "bridge_id": "SC-BRIDGE-03",
+          "classification": "CONSTRUCTIVELY_DEMONSTRATED",
+          "seeds": [
+            7,
+            19,
+            41,
+            73,
+            101
+          ],
+          "from_scratch_steps_to_1e4_mse": 72.8,
+          "positive_transfer_steps_to_1e4_mse": 32.0,
+          "transfer_acceleration_ratio": 2.27,
+          "negative_transfer_irreducible_mse": 0.125,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "suite": "cert_06_latent_lifting_pomdp_conjugacy_and_allocation",
+      "all_verified": true,
+      "results": [
+        {
+          "result_id": "M-THM-16",
+          "classification": "PROVEN",
+          "sheared_GL4_exact_latent_recovery": true,
+          "sheared_GL4_unseen_HT4_decoded_err_sq": "0",
+          "self_challenge_SC17_sheared_naive_transpose_err_sq": "29",
+          "overparam_D8_d4_orthonormal_lifted_G_err_sq": "0",
+          "overparam_D8_d4_singular_T_err_sq": "0",
+          "overparam_D8_d4_unseen_HT4_err_sq": "0",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-17",
+          "classification": "PROVEN",
+          "p0_initial": "9/10",
+          "p_accepted_posterior": "81/82",
+          "p_gv2_accuracy": "243/250",
+          "gv2_accuracy_gain_over_p0": "9/125",
+          "gv2_max_beneficial_cost": "18/125",
+          "gv2_net_utility_gain_at_c004": "121/1250",
+          "self_challenge_SC18_myopic_ev_on_bridge": "0",
+          "self_challenge_SC18_bellman_ev_on_bridge": "4/5",
+          "self_challenge_SC18_myopic_regret": "4/5",
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-18",
+          "classification": "PROVEN",
+          "s4_conjugacy_classes_separated_by_traces": "5/5",
+          "dense_orthogonal_conjugation_trace_invariant": true,
+          "procrustes_err_sq": "1032/4225",
+          "procrustes_2eta_bound_sq": "32/65",
+          "procrustes_bound_holds": true,
+          "self_challenge_SC19_centralizer_ambiguity_size": 4,
+          "self_challenge_SC19_post_1anchor_ambiguity": 1,
+          "status": "VERIFIED"
+        },
+        {
+          "result_id": "M-THM-19",
+          "classification": "PROVEN",
+          "comp_vs_top_fact_utility_per_bit_ratio": "128",
+          "zipf_alpha2_E_keff_T100": 13.326,
+          "zipf_alpha2_E_keff_T1000": 43.088,
+          "zipf_alpha2_E_keff_T10000": 136.492,
+          "zipf_alpha2_empirical_scaling_exponent": 0.5097,
+          "zipf_alpha2_T10000_rank_per_task_density": 0.01365,
+          "self_challenge_SC20_constant_novelty_q05_T1000": "500",
+          "status": "VERIFIED"
+        }
+      ]
+    }
+  ],
+  "elapsed_sec": 1.8011,
+  "sha256_receipt": "d001e281844560a3627b640e824a10c2caba096c3f7cb2e8162c5cf56c06abd3"
+}

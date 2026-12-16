@@ -1,0 +1,427 @@
+{
+  "experiment": "exp1_bilinear_sqfl_dualfiber",
+  "question": "Q7.1: Break Cycle 6 exact 0.7813 single-start SGD ceiling on un-witnessed L=2 operators (>=0.95 bar, <0.90 falsification)",
+  "falsificationThresholdL10": 0.9,
+  "targetThresholdL10": 0.95,
+  "partA1_exact_cycle6_benchmark_10seeds": {
+    "Cycle6_SingleStart_DualFiber_DeltaPlus": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0444
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0508
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0471
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0482
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0571
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0398
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0439
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0458
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0487
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0485
+        }
+      ]
+    },
+    "MultiStart3_DualFiber_DeltaPlus": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0444
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0508
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.045
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.035
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0461
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0352
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0439
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.039
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0487
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0497
+        }
+      ]
+    },
+    "Hybrid_QI_DualFiber_Clean": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0588
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0587
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0584
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0583
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0584
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0583
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0583
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0586
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0584
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0584
+        }
+      ]
+    },
+    "Hybrid_QI_DualFiber_Noisy005": {
+      "meanL2": 1,
+      "meanL3": 1,
+      "meanL10": 1,
+      "perfectL10Seeds": "10/10",
+      "distinct4SlotSeeds": "10/10",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0469
+        },
+        {
+          "seed": 1,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0457
+        },
+        {
+          "seed": 2,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0466
+        },
+        {
+          "seed": 3,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0424
+        },
+        {
+          "seed": 4,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0501
+        },
+        {
+          "seed": 5,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0441
+        },
+        {
+          "seed": 6,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.047
+        },
+        {
+          "seed": 7,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0432
+        },
+        {
+          "seed": 8,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0473
+        },
+        {
+          "seed": 9,
+          "L2": 1,
+          "L3": 1,
+          "L10": 1,
+          "distinctSlots": 4,
+          "polarWeight": 0.0455
+        }
+      ]
+    }
+  },
+  "partA2_CE22_disconnected_bipartite_5seeds": {
+    "meanUnresolvedByQuotientGraph": 2,
+    "summary": {
+      "meanL2": 0.4375,
+      "meanL3": 0.3422,
+      "meanL10": 0.1443,
+      "perfectL10Seeds": "0/5",
+      "distinct4SlotSeeds": "5/5",
+      "z2ParityCollapses": 0,
+      "perSeed": [
+        {
+          "seed": 0,
+          "L2": 0.3438,
+          "L3": 0.252,
+          "L10": 0.112,
+          "distinctSlots": 4,
+          "polarWeight": 0.0452
+        },
+        {
+          "seed": 1,
+          "L2": 0.4688,
+          "L3": 0.3633,
+          "L10": 0.1458,
+          "distinctSlots": 4,
+          "polarWeight": 0.0448
+        },
+        {
+          "seed": 2,
+          "L2": 0.5156,
+          "L3": 0.416,
+          "L10": 0.1615,
+          "distinctSlots": 4,
+          "polarWeight": 0.0464
+        },
+        {
+          "seed": 3,
+          "L2": 0.4609,
+          "L3": 0.3633,
+          "L10": 0.1354,
+          "distinctSlots": 4,
+          "polarWeight": 0.0487
+        },
+        {
+          "seed": 4,
+          "L2": 0.3984,
+          "L3": 0.3164,
+          "L10": 0.1667,
+          "distinctSlots": 4,
+          "polarWeight": 0.0438
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "reproduced_cycle6_single_start_gap": false,
+    "q7_1_cleared_clean": true,
+    "q7_1_cleared_noisy005": true,
+    "ce22_disconnected_boundary_confirmed": true
+  }
+}

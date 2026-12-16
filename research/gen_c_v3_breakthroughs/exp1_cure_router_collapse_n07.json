@@ -1,0 +1,976 @@
+{
+  "schema": "gen-c-v3-exp1-router-collapse-n07-v4",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "regimes": {
+    "Mixed_L2_L3_20pct": {
+      "legacy_polarized_router": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 1,
+        "mean_stateOnlyCompL10": 1,
+        "mean_alphaOnRetrieval": 0.0025,
+        "mean_alphaOnCompL10": 0.9995,
+        "mean_fracAlphaLt005OnCompL10": 0,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2517,
+          "disableAttention_compL10Acc": 1,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2825,
+          "disableState_compL10FlipRate": 0.7175,
+          "invertRouter_retAcc": 0.2517,
+          "invertRouter_compL10Acc": 0.2825
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0045,
+            "alphaOnCompL10": 0.9999,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2667,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0.7188,
+              "invertRouter_retAcc": 0.2667,
+              "invertRouter_compL10Acc": 0.2813
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0009,
+            "alphaOnCompL10": 0.9994,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2917,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0.7,
+              "invertRouter_retAcc": 0.2917,
+              "invertRouter_compL10Acc": 0.3
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3063,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0011,
+            "alphaOnCompL10": 0.9993,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3063,
+              "disableState_compL10FlipRate": 0.6937,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.3063
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0009,
+            "alphaOnCompL10": 0.9991,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2083,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0.7438,
+              "invertRouter_retAcc": 0.2083,
+              "invertRouter_compL10Acc": 0.2562
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.005,
+            "alphaOnCompL10": 0.9998,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7312,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          }
+        ]
+      },
+      "coupled_nopolar_only": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 1,
+        "mean_stateOnlyCompL10": 1,
+        "mean_alphaOnRetrieval": 0.0068,
+        "mean_alphaOnCompL10": 0.9975,
+        "mean_fracAlphaLt005OnCompL10": 0,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2517,
+          "disableAttention_compL10Acc": 1,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2825,
+          "disableState_compL10FlipRate": 0.7175,
+          "invertRouter_retAcc": 0.2517,
+          "invertRouter_compL10Acc": 0.2825
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0124,
+            "alphaOnCompL10": 0.9987,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2667,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0.7188,
+              "invertRouter_retAcc": 0.2667,
+              "invertRouter_compL10Acc": 0.2813
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0026,
+            "alphaOnCompL10": 0.9972,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2917,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0.7,
+              "invertRouter_retAcc": 0.2917,
+              "invertRouter_compL10Acc": 0.3
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3063,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0025,
+            "alphaOnCompL10": 0.9968,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3063,
+              "disableState_compL10FlipRate": 0.6937,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.3063
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0027,
+            "alphaOnCompL10": 0.9966,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2083,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0.7438,
+              "invertRouter_retAcc": 0.2083,
+              "invertRouter_compL10Acc": 0.2562
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.014,
+            "alphaOnCompL10": 0.9984,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7312,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          }
+        ]
+      },
+      "warmstart_then_polarized": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 0.9938,
+        "mean_stateOnlyCompL10": 0.9938,
+        "mean_alphaOnRetrieval": 0.0104,
+        "mean_alphaOnCompL10": 0.9998,
+        "mean_fracAlphaLt005OnCompL10": 0,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2517,
+          "disableAttention_compL10Acc": 0.9938,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2737,
+          "disableState_compL10FlipRate": 0.7262,
+          "invertRouter_retAcc": 0.2517,
+          "invertRouter_compL10Acc": 0.2737
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0182,
+            "alphaOnCompL10": 0.9998,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2667,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0.7188,
+              "invertRouter_retAcc": 0.2667,
+              "invertRouter_compL10Acc": 0.2813
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.275,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.005,
+            "alphaOnCompL10": 0.9998,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2917,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.275,
+              "disableState_compL10FlipRate": 0.725,
+              "invertRouter_retAcc": 0.2917,
+              "invertRouter_compL10Acc": 0.275
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0038,
+            "alphaOnCompL10": 0.9998,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0.7,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.3
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2437,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0045,
+            "alphaOnCompL10": 0.9998,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2083,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2437,
+              "disableState_compL10FlipRate": 0.7562,
+              "invertRouter_retAcc": 0.2083,
+              "invertRouter_compL10Acc": 0.2437
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.9688,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 0.9688,
+            "alphaOnRetrieval": 0.0204,
+            "alphaOnCompL10": 0.9997,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 0.9688,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7312,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          }
+        ]
+      },
+      "decoupled_competence_n07": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 1,
+        "mean_stateOnlyCompL10": 1,
+        "mean_alphaOnRetrieval": 0.0038,
+        "mean_alphaOnCompL10": 0.9991,
+        "mean_fracAlphaLt005OnCompL10": 0,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2517,
+          "disableAttention_compL10Acc": 1,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2825,
+          "disableState_compL10FlipRate": 0.7175,
+          "invertRouter_retAcc": 0.2517,
+          "invertRouter_compL10Acc": 0.2825
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0069,
+            "alphaOnCompL10": 0.9995,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2667,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0.7188,
+              "invertRouter_retAcc": 0.2667,
+              "invertRouter_compL10Acc": 0.2813
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0012,
+            "alphaOnCompL10": 0.9991,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2917,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0.7,
+              "invertRouter_retAcc": 0.2917,
+              "invertRouter_compL10Acc": 0.3
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3063,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0011,
+            "alphaOnCompL10": 0.9988,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3063,
+              "disableState_compL10FlipRate": 0.6937,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.3063
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0012,
+            "alphaOnCompL10": 0.9985,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2083,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0.7438,
+              "invertRouter_retAcc": 0.2083,
+              "invertRouter_compL10Acc": 0.2562
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0085,
+            "alphaOnCompL10": 0.9995,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7312,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          }
+        ]
+      }
+    },
+    "NB3_FastShortcut_Collapse": {
+      "legacy_polarized_router": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 0.2825,
+        "mean_stateOnlyCompL10": 0.31,
+        "mean_alphaOnRetrieval": 0.0001,
+        "mean_alphaOnCompL10": 0,
+        "mean_fracAlphaLt005OnCompL10": 1,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2317,
+          "disableAttention_compL10Acc": 0.31,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2825,
+          "disableState_compL10FlipRate": 0,
+          "invertRouter_retAcc": 0.2317,
+          "invertRouter_compL10Acc": 0.31
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.2813,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 0.3375,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.2333,
+              "disableAttention_compL10Acc": 0.3375,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.2333,
+              "invertRouter_compL10Acc": 0.3375
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.3,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 0.2938,
+            "alphaOnRetrieval": 0,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 0.2938,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2938
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.3063,
+            "langOnlyCompL10": 0.3063,
+            "stateOnlyCompL10": 0.2938,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 0.2938,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3063,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2938
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.2562,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 0.3312,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.2,
+              "disableAttention_compL10Acc": 0.3312,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.2,
+              "invertRouter_compL10Acc": 0.3312
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.2687,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 0.2938,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.225,
+              "disableAttention_compL10Acc": 0.2938,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.225,
+              "invertRouter_compL10Acc": 0.2938
+            }
+          }
+        ]
+      },
+      "coupled_nopolar_only": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 0.2825,
+        "mean_stateOnlyCompL10": 0.3138,
+        "mean_alphaOnRetrieval": 0.0003,
+        "mean_alphaOnCompL10": 0.0001,
+        "mean_fracAlphaLt005OnCompL10": 1,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2433,
+          "disableAttention_compL10Acc": 0.3138,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2825,
+          "disableState_compL10FlipRate": 0,
+          "invertRouter_retAcc": 0.245,
+          "invertRouter_compL10Acc": 0.3125
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.2813,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 0.3375,
+            "alphaOnRetrieval": 0.0004,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.2333,
+              "disableAttention_compL10Acc": 0.3375,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.2333,
+              "invertRouter_compL10Acc": 0.3375
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.3,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 0.3125,
+            "alphaOnRetrieval": 0.0002,
+            "alphaOnCompL10": 0.0002,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 0.3125,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.3125
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.3063,
+            "langOnlyCompL10": 0.3063,
+            "stateOnlyCompL10": 0.2938,
+            "alphaOnRetrieval": 0.0003,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 0.2938,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3063,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2938
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.2562,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 0.325,
+            "alphaOnRetrieval": 0.0004,
+            "alphaOnCompL10": 0.0001,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.225,
+              "disableAttention_compL10Acc": 0.325,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.2333,
+              "invertRouter_compL10Acc": 0.325
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.2687,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 0.3,
+            "alphaOnRetrieval": 0.0004,
+            "alphaOnCompL10": 0,
+            "fracAlphaLt005OnCompL10": 1,
+            "causal": {
+              "disableAttention_retAcc": 0.2667,
+              "disableAttention_compL10Acc": 0.3,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0,
+              "invertRouter_retAcc": 0.2667,
+              "invertRouter_compL10Acc": 0.2938
+            }
+          }
+        ]
+      },
+      "warmstart_then_polarized": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 0.99,
+        "mean_compL10Acc": 0.7913,
+        "mean_stateOnlyCompL10": 0.7913,
+        "mean_alphaOnRetrieval": 0.0008,
+        "mean_alphaOnCompL10": 0.9998,
+        "mean_fracAlphaLt005OnCompL10": 0,
+        "causal_means": {
+          "disableAttention_retAcc": 0.255,
+          "disableAttention_compL10Acc": 0.7913,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2487,
+          "disableState_compL10FlipRate": 0.7625,
+          "invertRouter_retAcc": 0.255,
+          "invertRouter_compL10Acc": 0.2487
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 0.95,
+            "compL10Acc": 0.4313,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 0.4313,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 0.9999,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.275,
+              "disableAttention_compL10Acc": 0.4313,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7688,
+              "invertRouter_retAcc": 0.275,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0002,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2917,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7312,
+              "invertRouter_retAcc": 0.2917,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0.7438,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.2562
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.1812,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2083,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.1812,
+              "disableState_compL10FlipRate": 0.8187,
+              "invertRouter_retAcc": 0.2083,
+              "invertRouter_compL10Acc": 0.1812
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 0.525,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 0.525,
+            "alphaOnRetrieval": 0.0037,
+            "alphaOnCompL10": 0.9993,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2583,
+              "disableAttention_compL10Acc": 0.525,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.75,
+              "invertRouter_retAcc": 0.2583,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          }
+        ]
+      },
+      "decoupled_competence_n07": {
+        "mean_retAcc": 1,
+        "mean_compL2Acc": 1,
+        "mean_compL10Acc": 1,
+        "mean_stateOnlyCompL10": 1,
+        "mean_alphaOnRetrieval": 0.0001,
+        "mean_alphaOnCompL10": 1,
+        "mean_fracAlphaLt005OnCompL10": 0,
+        "causal_means": {
+          "disableAttention_retAcc": 0.2517,
+          "disableAttention_compL10Acc": 1,
+          "disableState_retAcc": 1,
+          "disableState_compL10Acc": 0.2825,
+          "disableState_compL10FlipRate": 0.7175,
+          "invertRouter_retAcc": 0.2517,
+          "invertRouter_compL10Acc": 0.2825
+        },
+        "per_seed": [
+          {
+            "seed": 7,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2813,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0001,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2667,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2813,
+              "disableState_compL10FlipRate": 0.7188,
+              "invertRouter_retAcc": 0.2667,
+              "invertRouter_compL10Acc": 0.2813
+            }
+          },
+          {
+            "seed": 19,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2917,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3,
+              "disableState_compL10FlipRate": 0.7,
+              "invertRouter_retAcc": 0.2917,
+              "invertRouter_compL10Acc": 0.3
+            }
+          },
+          {
+            "seed": 41,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.3063,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2417,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.3063,
+              "disableState_compL10FlipRate": 0.6937,
+              "invertRouter_retAcc": 0.2417,
+              "invertRouter_compL10Acc": 0.3063
+            }
+          },
+          {
+            "seed": 73,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2562,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.2083,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2562,
+              "disableState_compL10FlipRate": 0.7438,
+              "invertRouter_retAcc": 0.2083,
+              "invertRouter_compL10Acc": 0.2562
+            }
+          },
+          {
+            "seed": 101,
+            "retAcc": 1,
+            "compL2Acc": 1,
+            "compL10Acc": 1,
+            "langOnlyCompL10": 0.2687,
+            "stateOnlyCompL10": 1,
+            "alphaOnRetrieval": 0.0002,
+            "alphaOnCompL10": 1,
+            "fracAlphaLt005OnCompL10": 0,
+            "causal": {
+              "disableAttention_retAcc": 0.25,
+              "disableAttention_compL10Acc": 1,
+              "disableState_retAcc": 1,
+              "disableState_compL10Acc": 0.2687,
+              "disableState_compL10FlipRate": 0.7312,
+              "invertRouter_retAcc": 0.25,
+              "invertRouter_compL10Acc": 0.2687
+            }
+          }
+        ]
+      }
+    }
+  }
+}
