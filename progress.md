@@ -804,3 +804,8 @@ Added release checks for incomplete and corrupted deliveries. Owner T4 qualifica
 Replayed 210 receipts under Python 3.12 and verified 93 supplied weight files.
 Restored A-end T predictions in three S20 checkpoints. Cross accuracy rose from 6/288 to 288/288.
 Recorded decision regressions, the memory shortcut and S50 rate response. BILLION pending.
+
+### 2026-12-16 | Codex | V9.4 RETENTION FULL
+Verified 75 additional weights and replicated T restoration at S50.
+Isolated local and shared transition scores in six final models. Uniform local argmax recovered 576/576 cross cases.
+Post-hoc finite-table intervention only. Old decision retention and BILLION remain open.

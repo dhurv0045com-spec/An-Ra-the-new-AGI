@@ -1,6 +1,6 @@
 # Elendril
 
-[V9.4 results](Experiment%20Result/V9.4/REPORT.md) | 210 jobs verified across four volumes. Restoring the earlier T map repaired S20 composition. Old decision retention remains open. BILLION pending. [Protocol](research/v94/README.md)
+[V9.4 results](Experiment%20Result/V9.4/REPORT.md) | 210 jobs verified across four volumes. Uniform local readout recovered 576/576 cross cases from final S20 and S50 dense checkpoints. Old decision retention remains open. BILLION pending. [Protocol](research/v94/README.md)
 
 [V9.3 results](Experiment%20Result/V9.3/REPORT.md) | 87/87 complete. S20 solved every practiced B sequence but only 84/2,112 new combinations. Calibration reduced Split Value regret. Replicate Byte Value at S20 and S50. No promotion.
 

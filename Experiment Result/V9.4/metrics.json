@@ -20,13 +20,15 @@
       "canaries": 8
     },
     "retention": {
-      "file": "ELENDRIL_V94_RETENTION_ANALYSIS.zip",
-      "sha256": "5cadb19fe4a19d221a7d158561dac286605b2103692780575fb1e1e5cf3b1854",
+      "file": "ELENDRIL_V94_RETENTION_FULL.zip",
+      "sha256": "e6089a2f935daaca85a81360723bbd6987fdaa7e7db97bb734017b50f704f5d0",
       "protocol": "52558b737727c222a6a5550d96ef0e0a4a7ebcc81fbf23b31dd58ffc1c9dff9d",
       "jobs": 75,
-      "weights_checked": 0,
+      "weights_checked": 75,
       "elapsed": 7300.800232887268,
-      "canaries": 46
+      "canaries": 46,
+      "analysis_file": "ELENDRIL_V94_RETENTION_ANALYSIS.zip",
+      "analysis_sha256": "5cadb19fe4a19d221a7d158561dac286605b2103692780575fb1e1e5cf3b1854"
     },
     "scale": {
       "file": "ELENDRIL_V94_SCALE_FULL.zip",
@@ -73,6 +75,39 @@
         "cross": 0,
         "long": 1,
         "b_fit": 96
+      },
+      "bias_only": {
+        "t": 16,
+        "cross": 96,
+        "long": 48,
+        "b_fit": 96
+      },
+      "shared_only": {
+        "t": 0,
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "hard_bias": {
+        "t": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "rotate_hard_bias": {
+        "t": 4,
+        "cross": 24,
+        "long": 17,
+        "b_fit": 96
+      },
+      "hard_all": {
+        "g": 16,
+        "t": 16,
+        "u": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96,
+        "a_fit": 96
       }
     },
     "op-S20-dense-727": {
@@ -102,6 +137,39 @@
         "cross": 0,
         "long": 1,
         "b_fit": 96
+      },
+      "bias_only": {
+        "t": 16,
+        "cross": 96,
+        "long": 48,
+        "b_fit": 96
+      },
+      "shared_only": {
+        "t": 0,
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "hard_bias": {
+        "t": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "rotate_hard_bias": {
+        "t": 4,
+        "cross": 24,
+        "long": 13,
+        "b_fit": 96
+      },
+      "hard_all": {
+        "g": 16,
+        "t": 16,
+        "u": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96,
+        "a_fit": 96
       }
     },
     "op-S20-dense-751": {
@@ -131,6 +199,225 @@
         "cross": 6,
         "long": 3,
         "b_fit": 96
+      },
+      "bias_only": {
+        "t": 16,
+        "cross": 96,
+        "long": 48,
+        "b_fit": 96
+      },
+      "shared_only": {
+        "t": 1,
+        "cross": 6,
+        "long": 3,
+        "b_fit": 96
+      },
+      "hard_bias": {
+        "t": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "rotate_hard_bias": {
+        "t": 3,
+        "cross": 18,
+        "long": 16,
+        "b_fit": 96
+      },
+      "hard_all": {
+        "g": 16,
+        "t": 16,
+        "u": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96,
+        "a_fit": 96
+      }
+    },
+    "op-S50-dense-701": {
+      "T_matches": "U",
+      "substitution_matches": 96,
+      "original": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "restore_T": {
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "restore_G": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "rotate_T": {
+        "cross": 18,
+        "long": 29,
+        "b_fit": 96
+      },
+      "harden_T": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "bias_only": {
+        "t": 16,
+        "cross": 96,
+        "long": 48,
+        "b_fit": 96
+      },
+      "shared_only": {
+        "t": 0,
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "hard_bias": {
+        "t": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "rotate_hard_bias": {
+        "t": 4,
+        "cross": 24,
+        "long": 17,
+        "b_fit": 96
+      },
+      "hard_all": {
+        "g": 16,
+        "t": 16,
+        "u": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96,
+        "a_fit": 96
+      }
+    },
+    "op-S50-dense-727": {
+      "T_matches": "U",
+      "substitution_matches": 96,
+      "original": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "restore_T": {
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "restore_G": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "rotate_T": {
+        "cross": 18,
+        "long": 29,
+        "b_fit": 96
+      },
+      "harden_T": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "bias_only": {
+        "t": 16,
+        "cross": 96,
+        "long": 48,
+        "b_fit": 96
+      },
+      "shared_only": {
+        "t": 0,
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "hard_bias": {
+        "t": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "rotate_hard_bias": {
+        "t": 4,
+        "cross": 24,
+        "long": 13,
+        "b_fit": 96
+      },
+      "hard_all": {
+        "g": 16,
+        "t": 16,
+        "u": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96,
+        "a_fit": 96
+      }
+    },
+    "op-S50-dense-751": {
+      "T_matches": "U",
+      "substitution_matches": 96,
+      "original": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "restore_T": {
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "restore_G": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "rotate_T": {
+        "cross": 18,
+        "long": 29,
+        "b_fit": 96
+      },
+      "harden_T": {
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "bias_only": {
+        "t": 16,
+        "cross": 96,
+        "long": 48,
+        "b_fit": 96
+      },
+      "shared_only": {
+        "t": 0,
+        "cross": 0,
+        "long": 1,
+        "b_fit": 96
+      },
+      "hard_bias": {
+        "t": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96
+      },
+      "rotate_hard_bias": {
+        "t": 3,
+        "cross": 18,
+        "long": 16,
+        "b_fit": 96
+      },
+      "hard_all": {
+        "g": 16,
+        "t": 16,
+        "u": 16,
+        "cross": 96,
+        "long": 64,
+        "b_fit": 96,
+        "a_fit": 96
       }
     }
   },

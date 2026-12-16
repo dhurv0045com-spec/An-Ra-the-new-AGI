@@ -68,6 +68,37 @@ def audit(archive, scale, seed):
             )
             for panel in ["cross", "long", "b_fit"]
         }
+    # Split the final T logits into the contextual path and its per-symbol bias.
+    # Unlike restoration, neither ablation accesses the phase A predictions.
+    h = model.contextual(["apply " + symbol for symbol in model.symbols])
+    shared = model.to_map(h).reshape(3, 16, 16)[1]
+    bias = model.maps[1]
+    for name, logits in (
+        ("bias_only", bias),
+        ("shared_only", shared),
+        ("hard_bias", bias),
+        ("rotate_hard_bias", bias),
+    ):
+        m = maps.clone()
+        m[1] = logits.softmax(-1)
+        if name in ("hard_bias", "rotate_hard_bias"):
+            m[1] = torch.eye(16)[logits.argmax(-1)]
+            if name == "rotate_hard_bias":
+                m[1] = m[1].roll(1, 0)
+        out[name] = {
+            panel: sum(
+                matches(predict(w, m), op.labels(w, seed)) for w in op.PANELS[panel]
+            )
+            for panel in ("t", "cross", "long", "b_fit")
+        }
+    # Does a uniform policy work without choosing the failed symbol in hindsight?
+    local = torch.eye(16)[torch.stack(list(model.maps)).argmax(-1)]
+    out["hard_all"] = {
+        panel: sum(
+            matches(predict(w, local), op.labels(w, seed)) for w in op.PANELS[panel]
+        )
+        for panel in ("g", "t", "u", "cross", "long", "b_fit", "a_fit")
+    }
     return key, out
 
 

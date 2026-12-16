@@ -4,7 +4,7 @@
 
 **Decision.** Preserve the shared transition model with replay as a candidate. Investigate why it damages earlier decisions before advancing it. The four supplied volumes closed 210 jobs. BILLION remains unassessed. None of 32 nonterminal configurations passed the full three-seed screen.
 
-The strongest finding came from a post-hoc intervention on the S20 checkpoints. After learning the new operation U, the model still composed transitions, but the old symbol T invoked a different operation. Restoring only the old T table from earlier model predictions corrected all 282 wrong cross-word answers. This identifies a sufficient repair at the transition interface on these examples. The training dynamics that caused the change remain unresolved.
+**Update after RETENTION FULL.** All six final dense checkpoints retained the correct discrete mappings for G, T and U. A uniform readout of their learned operator-specific parameters recovered 576/576 cross cases and 384/384 longer cases without retraining or consulting earlier predictions. This revises the interpretation of forgetting. The default readout suppressed usable information in these checkpoints. How training produced that conflict remains unresolved.
 
 ## 1. CORE | Where the computation diverged
 
@@ -35,7 +35,24 @@ I reloaded the three final S20 dense checkpoints on CPU, verified their identiti
 | Rotate earlier T by one input row | 54 | 87 | 288 |
 | Restore earlier T correctly | **288** | **192** | **288** |
 
-Correct correspondence matters. Hardening the wrong map did nothing. B does not use T, so unchanged B performance is a locality check. This intervention stores the entire finite T table externally. It cannot demonstrate autonomous recovery, a general representation, or the cause of parameter drift. The S50 alias is supported by receipts alone because its final operator weights are in RETENTION FULL.
+Correct correspondence matters. Hardening the wrong map did nothing. B does not use T, so unchanged B performance is a locality check. This intervention stores the entire finite T table externally. It cannot demonstrate autonomous recovery, a general representation, or the cause of parameter drift. The later S50 weight test replicated the intervention on seeds 701, 727 and 751. Restoring T improved cross from 0/288 to 288/288 and longer cases from 3/192 to 192/192. Restoring G or hardening the original T left both scores unchanged. Rotating the earlier T table yielded 54/288 cross and 87/192 longer. All five conditions preserved 288/288 practiced B cases.
+
+### Where the correct answers survived
+
+The [student](../../experiments/v94/operators.py) adds two sets of logits for each symbol before softmax. One comes from the contextual transformer through a shared projection. The other is a learned symbol-specific 16 by 16 parameter matrix. I separated those contributions at inference on the same six final dense checkpoints. Each size contributes three seeds. The controls below do not use earlier predictions to build transitions.
+
+| Readout | S20 cross /288 | S50 cross /288 | S20 long /192 | S50 long /192 |
+|---|---:|---:|---:|---:|
+| Original sum | 6 | 0 | 5 | 3 |
+| Shared path alone for T | 6 | 0 | 5 | 3 |
+| Local matrix alone for T, softmax | 288 | 288 | 144 | 144 |
+| Local matrix alone for T, row argmax | 288 | 288 | 192 | 192 |
+| Same argmax with rows shifted | 66 | 66 | 46 | 46 |
+| Local row argmax for all three symbols | 288 | 288 | 192 | 192 |
+
+The final row applies one rule uniformly without selecting T as the known failure. It bypasses the transformer for transition lookup, takes the highest-scoring destination in each learned row and uses the existing state loop. All 288 primitive responses, 576 practiced A and 576 practiced B answers across the six models were correct. The local T matrix already ranked all 16 destinations correctly per run. Soft propagation still lost a quarter of longer cases. Sharpening the original sum failed, so the source of the scores matters.
+
+**Boundary of the finding.** The registered models still failed their original screen. This is an exploratory inference intervention on familiar finite tables with full state coverage, parsed operators and engineered iteration. It establishes that the local mappings remained readable and that removing the shared contribution was sufficient for short recovery here. It does not establish that the transformer was unnecessary during learning, identify which upstream weights changed, demonstrate novel-rule induction, or repair old decision regret. All six checkpoints use the same algebra. The S50 intervention repeats a protocol selected after seeing S20 and the recorded S50 outcomes.
 
 ## 2. RETENTION | What prevented or reversed forgetting
 
@@ -99,7 +116,7 @@ The lower rate improved both accuracy measures against S50 reference in all thre
 
 ## 5. Next decisions in priority order
 
-1. **Test the T repair at S50** using RETENTION FULL. Repeat on new algebras and unseen states. Compare restoring the A-end operator bias, contextual vector, shared projection and complete map separately. Capture B+2 through B+16. Reject a proposed internal cause if its isolated restoration cannot recover T while retaining U.
+1. **Test whether the shared path helps learning.** Train a table-only baseline and a joint student on identical streams. Precommit full, local-only and shared-only readouts with both soft and discrete transitions. Repeat on new algebras and withheld state transitions. Compare restoring the A-end operator bias, contextual vector, shared projection and complete map separately. Capture B+2 through B+16. Reject a proposed internal cause if its isolated restoration cannot recover T while retaining U.
 2. **Protect old decisions.** Cross operator replay with old-decision rehearsal in a cost-matched factorial. Include a shuffled-label control. Measure regret before A, after A and throughout B. Keep the existing two-cent limit in every seed. Require a held-out rule family before claiming reuse.
 3. **Replicate S50 at the lower rate.** Run the same rate grid on both sizes to 8,192 with extra depth 8–12 worlds. Include the optimizer comparison at equal exposure. Report depth and regret separately. BILLION tests another distribution and cannot settle this comparison.
 
@@ -108,19 +125,20 @@ The lower rate improved both accuracy measures against S50 reference in all thre
 | Volume | Completed | Recorded T4×2 time | Weight files verified |
 |---|---:|---:|---:|
 | CORE | 93 | 1h 28m 35s | 51 |
-| RETENTION | 75 | 2h 01m 41s | Analysis only |
+| RETENTION | 75 | 2h 01m 41s | 75 |
 | SCALE | 30 | 4h 24m 05s | 30 |
 | GEOMETRY | 12 | 2h 31m 56s | 12 |
 
-The sessions overlapped. Their durations sum to 10h 26m 18s through the final worker waves, excluding packaging. 42 frozen evaluations and 168 fits recorded 359,424 optimizer updates. All 136 saved canary receipts passed. All 93 supplied weight hashes matched their receipts. No RETENTION weights were supplied. BILLION's two jobs are outside this evidence.
+The sessions overlapped. Their durations sum to 10h 26m 18s through the final worker waves, excluding packaging. 42 frozen evaluations and 168 fits recorded 359,424 optimizer updates. All 136 saved canary receipts passed. All 168 final weight hashes matched their receipts. RETENTION FULL and ANALYSIS had identical shared content except the two archive manifests. They represent the same 75 jobs, counted once. BILLION's two jobs are outside this evidence.
 
-The pinned reviewer checked all four archives against source df5efe94e58f42f071e3af1711cb654f0f635143 and reproduced their reports exactly under Python 3.12. Python 3.11 had rejected CORE with 13 rounding differences at the eighth decimal place in regret statistics. No tolerance was added. Replay scores recorded outputs. Only the three S20 dense endpoints were also regenerated for the intervention.
+The pinned reviewer checked all four archives against source df5efe94e58f42f071e3af1711cb654f0f635143 and reproduced their reports exactly under Python 3.12. Python 3.11 had rejected CORE with 13 rounding differences at the eighth decimal place in regret statistics. No tolerance was added. Replay scores recorded outputs. The three S20 and three S50 dense endpoints were also regenerated on CPU. Every recorded word prediction matched before intervention.
 
 From the repository root with the four original ZIPs in the current directory, run
 
 ```sh
-uv run --no-project --python 3.12 --with torch==2.11.0 --with numpy python -m experiments.v94.review df5efe94e58f42f071e3af1711cb654f0f635143 combined.json ELENDRIL_V94_CORE_FULL.zip ELENDRIL_V94_RETENTION_ANALYSIS.zip ELENDRIL_V94_SCALE_FULL.zip ELENDRIL_V94_GEOMETRY_FULL.zip
+uv run --no-project --python 3.12 --with torch==2.11.0 --with numpy python -m experiments.v94.review df5efe94e58f42f071e3af1711cb654f0f635143 combined.json ELENDRIL_V94_CORE_FULL.zip ELENDRIL_V94_RETENTION_FULL.zip ELENDRIL_V94_SCALE_FULL.zip ELENDRIL_V94_GEOMETRY_FULL.zip
 python -m tools.v94_patch ELENDRIL_V94_CORE_FULL.zip
+python -m tools.v94_patch ELENDRIL_V94_RETENTION_FULL.zip
 ```
 
 The post-hoc [patch tool](../../tools/v94_patch.py) applies inference-only substitutions in memory. The archived weights are unchanged. In metrics.json, rates are fractions, regret is measured in cents and first_t_drop of −1 means no observed drop. Seeds share the same underlying rules and are insufficient for broad inference. No promotion.
