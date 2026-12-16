@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 
 from anra_v5 import palantiri as p
-from experiments.avendi_y10 import campaign, custody, plan, worlds
+from experiments.avendi_y10 import campaign, custody, plan, training, worlds
 
 
 def test_y10_152_fit_scope_and_ledger_obligations(tmp_path: Path):
@@ -142,3 +142,27 @@ def test_y10_dynamic_scheduler_parallel_workers_and_cuda_env(tmp_path: Path, mon
     dev = "cuda:1"
     cuda_env = {"CUDA_VISIBLE_DEVICES": dev.split(":", 1)[1]} if dev.startswith("cuda:") else {}
     assert cuda_env == {"CUDA_VISIBLE_DEVICES": "1"}
+
+
+def test_y10_multi_checkpoint_save_and_exact_resume(tmp_path: Path):
+    row = dict(plan.registry(smoke=True)["Y10-register-dense-s7"], updates=3)
+    ident = dict(source="d" * 40, protocol="p" * 64, smoke=True)
+    root = tmp_path / "resume_run"
+    device = torch.device("cpu")
+
+    tr, _, _ = training.trainer(row, root, device, ident)
+    tr.step()
+    sha1 = training.save(tr)
+    assert tr.store.restore(sha1) is not None
+
+    tr.step()
+    sha2 = training.save(tr)
+    assert tr.store.restore(sha1) is not None
+    assert tr.store.restore(sha2) is not None
+    assert (tr.store.lineage_root / p.CHECKPOINT_TYPE_MANIFEST_NAME).is_file()
+
+    # Recreate trainer (exact resume from LATEST) and complete update 3.
+    tr2, _, _ = training.trainer(row, root, device, ident)
+    assert tr2.state.global_update == 2
+    tr2.step()
+    assert tr2.state.global_update == 3

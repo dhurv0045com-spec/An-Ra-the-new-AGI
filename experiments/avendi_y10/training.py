@@ -151,7 +151,7 @@ def trainer(job, root, device, identity):
 def save(tr, *, parent_sha=None):
     ckpt_sha = tr.save(prune_old=False)
     p.write_typed_checkpoint_manifest(
-        tr.store.lineage_root / "objects" / ckpt_sha,
+        tr.store.lineage_root,
         checkpoint_type="exact_resume",
         model_sha256=ckpt_sha,
         global_update=int(tr.state.global_update),
