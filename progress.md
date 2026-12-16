@@ -618,3 +618,6 @@ Extracted Cell 1 into an isolated temp dir and passed `palantiri shield`, `scien
 - Fixed `ValueError: checkpoint directory contains missing or untracked components` at update `256` on Kaggle by writing `CHECKPOINT_TYPE_MANIFEST.json` to `tr.store.lineage_root` instead of `objects/<ckpt_sha>` in [training.py](experiments/avendi_y10/training.py) (`2072717a`).
 - Added `test_y10_multi_checkpoint_save_and_exact_resume` in [test_y10_palantiri.py](tests/test_y10_palantiri.py) and verified (`1 passed`, plus `10 passed` in `test_y10_{models,worlds,eval}.py`).
 - Rebuilt [AVENDI_V8_Y10_T4X2.ipynb](notebooks/AVENDI_V8_Y10_T4X2.ipynb) pinned to `2072717a` (`846,951` bytes, SHA-256 `70542af9e54fa33eac1c211dfb272be8a436fb31a87b2607cfa90b0465cbd0b0`), verified `--check` + 8 isolated Cell 1 checks (`REPLAY_VERIFIED`); live `T4x2` run pending.
+
+### 2026-12-17 | Codex | Publish Avendi Y10 owner results
+Verified 1,385 archive checksums, 152 checkpoint digests and 456 prediction files covering 2,684,928 cases. Added the owner report and metrics with version and ledger caveats. No retraining or promotion.
