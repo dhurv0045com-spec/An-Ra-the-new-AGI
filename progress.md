@@ -813,3 +813,8 @@ Post-hoc finite-table intervention only. Old decision retention and BILLION rema
 ### 2026-12-17 | Codex | V9.4 BILLION session 1
 Verified both paused models and optimizer states, replayed five probes and evaluated saved weights on CPU.
 AdamW solved 330/384 and MuonV3 137/384 at different exposures. Neither reached its endpoint.
+
+### 2026-12-17 | Codex | BILLION resume-only notebook
+Added automatic checkpoint discovery, progress checks and per-GPU sampling without changing training identity.
+Restored both real checkpoints from nested ZIP and expanded mounts locally. 53 tests passed.
+CUDA continuation and utilization measurement await owner execution.
