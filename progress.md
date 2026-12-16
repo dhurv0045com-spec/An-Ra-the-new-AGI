@@ -795,3 +795,7 @@ Published calibration, retention, order and scaling evidence. 50 V9.3 tests pass
 Registered 42 frozen audits and 170 training runs across five recoverable volumes.
 Added operator interventions, S50 controls, memory, one-billion-target runs and paired replay.
 138 CPU tests passed. GPU qualification remains with the owner.
+
+### 2026-12-16 | Codex | V9.4 notebook release
+Verified five pinned notebook dry runs, 42 historical parent hashes and 143 local tests.
+Added release checks for incomplete and corrupted deliveries. Owner T4 qualification pending.
