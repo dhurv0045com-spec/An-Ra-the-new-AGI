@@ -608,3 +608,8 @@ Extracted Cell 1 into an isolated temp dir and passed `palantiri shield`, `scien
 ### 2026-12-16 | Antigravity | Sync Clean Progressive Agent Manuals from `palantiri` (`56b8310b`)
 - Synced rewritten `agent.md`, `orchestrator_agent.md`, and `execution_agent.md` (3-way byte-identical mirrors) with progressive reading flow (`AGENTS.md` + `brief` -> `orchestrator_agent.md` / `execution_agent.md` / `gauntlet/AGENT.md`) and Closed Feedback Loop (`PALANTIRI_FEEDBACK`, `GAUNTLET_FEEDBACK`).
 - Verified `test_planthir_two_agent_manuals.py` and `test_planthir_fp16_autocast_gate.py` (manual check) plus zero edits under `gauntlet/` on `hitchhiker`.
+
+### 2026-12-16 | Antigravity | Fix Y10 dynamic scheduler collision on dual-GPU launch
+- Fixed `DynamicLaneScheduler` crash in [campaign.py](experiments/avendi_y10/campaign.py) where all workers shared `work_root=root` (`ValueError: duplicate worker work_root`), assigning unique `runtime/{phase}-locks/{pick}` dirs, explicit per-lane `CUDA_VISIBLE_DEVICES`, and `stderr_tail` logging (`93826fd8`).
+- Added non-inline `test_y10_dynamic_scheduler_parallel_workers_and_cuda_env` in [test_y10_palantiri.py](tests/test_y10_palantiri.py) and verified `14 passed in 313.19s` across `tests/test_y10_{palantiri,models,worlds,eval}.py`.
+- Rebuilt [AVENDI_V8_Y10_T4X2.ipynb](notebooks/AVENDI_V8_Y10_T4X2.ipynb) pinned to `93826fd8` (`847,026` bytes, SHA-256 `a2e59a488172f9b70a53a3e10cab12e12328411df38f09b0319666a196d61612`), verified `--check` + 8 isolated Cell 1 checks (`REPLAY_VERIFIED`); live `T4x2` run pending.
