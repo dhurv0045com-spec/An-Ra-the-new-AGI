@@ -50,3 +50,10 @@ component: memory measurement
 gap_or_bug: The final two key-matched events alone solve 1152/1152 memory probes.
 local_workaround: Restrict the claim to local conditional edits.
 suggested_upstream_fix: Require a truncated-history baseline and paired worlds with identical recent edits and different answers.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: partial delivery
+gap_or_bug: Both BILLION jobs paused with 60,335 updates and five scored probes, yet the analysis summary had zero scores and no progress curves.
+local_workaround: Extract and replay probe observations from verified FULL checkpoints using tools/v94_billion.py.
+suggested_upstream_fix: Save per-job update, remaining work, measured seconds per update, exposure, checkpoint runtime and probe counts in ANALYSIS on every pause. Keep partial scores distinct from endpoints. Require explicit resume selection after a pause to avoid a silent new run.

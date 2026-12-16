@@ -809,3 +809,7 @@ Recorded decision regressions, the memory shortcut and S50 rate response. BILLIO
 Verified 75 additional weights and replicated T restoration at S50.
 Isolated local and shared transition scores in six final models. Uniform local argmax recovered 576/576 cross cases.
 Post-hoc finite-table intervention only. Old decision retention and BILLION remain open.
+
+### 2026-12-17 | Codex | V9.4 BILLION session 1
+Verified both paused models and optimizer states, replayed five probes and evaluated saved weights on CPU.
+AdamW solved 330/384 and MuonV3 137/384 at different exposures. Neither reached its endpoint.

@@ -5093,5 +5093,168 @@
       "U",
       96
     ]
+  },
+  "billion_session_1": {
+    "sha256": "50c1673b7fdfb159705e74a9295ef0b937373fc021b384db102f967beeda15dd",
+    "source": "df5efe94e58f42f071e3af1711cb654f0f635143",
+    "protocol": "5b009a1096f150cd1bc8646d9a775c87d5182f42e32ef0c479f0bc6bbd3e5ab1",
+    "status": "PARTIAL",
+    "failures": [],
+    "sessions_seconds": [
+      34470.0797932148
+    ],
+    "canaries_passed": 2,
+    "jobs": {
+      "budget-S50-adamw-701": {
+        "runtime": [
+          "2.11.0+cu130",
+          "13.0",
+          "cuda",
+          "Tesla T4"
+        ],
+        "posthoc_cpu_counts": {
+          "M_trace": 44,
+          "M_final": 47,
+          "M_positions": 800,
+          "B_trace": 95,
+          "B_final": 95,
+          "B_positions": 1141,
+          "R_trace": 96,
+          "R_final": 96,
+          "R_positions": 1152,
+          "G_trace": 95,
+          "G_final": 95,
+          "G_positions": 1151
+        },
+        "updates": 37587,
+        "goal": 122071,
+        "targets": 307912704,
+        "trace_targets": 57733632,
+        "train_seconds": 34332.77428705541,
+        "loss_last_256": 1.9154329823795706,
+        "probes": {
+          "2560": {
+            "targets": 20971520,
+            "loss_last_256": 2.2930151307955384,
+            "counts": {
+              "M_trace": 0,
+              "M_final": 4,
+              "M_positions": 34,
+              "B_trace": 0,
+              "B_final": 0,
+              "B_positions": 15,
+              "R_trace": 89,
+              "R_final": 94,
+              "R_positions": 1141,
+              "G_trace": 94,
+              "G_final": 96,
+              "G_positions": 1150
+            }
+          },
+          "8192": {
+            "targets": 67108864,
+            "loss_last_256": 2.0977459624409676,
+            "counts": {
+              "M_trace": 0,
+              "M_final": 7,
+              "M_positions": 37,
+              "B_trace": 74,
+              "B_final": 75,
+              "B_positions": 1024,
+              "R_trace": 95,
+              "R_final": 95,
+              "R_positions": 1151,
+              "G_trace": 96,
+              "G_final": 96,
+              "G_positions": 1152
+            }
+          },
+          "30518": {
+            "targets": 250003456,
+            "loss_last_256": 1.9227331345900893,
+            "counts": {
+              "M_trace": 16,
+              "M_final": 24,
+              "M_positions": 484,
+              "B_trace": 95,
+              "B_final": 95,
+              "B_positions": 1140,
+              "R_trace": 96,
+              "R_final": 96,
+              "R_positions": 1152,
+              "G_trace": 96,
+              "G_final": 96,
+              "G_positions": 1152
+            }
+          }
+        }
+      },
+      "budget-S50-muon_v3-701": {
+        "runtime": [
+          "2.11.0+cu130",
+          "13.0",
+          "cuda",
+          "Tesla T4"
+        ],
+        "posthoc_cpu_counts": {
+          "M_trace": 0,
+          "M_final": 4,
+          "M_positions": 20,
+          "B_trace": 0,
+          "B_final": 3,
+          "B_positions": 26,
+          "R_trace": 41,
+          "R_final": 80,
+          "R_positions": 1033,
+          "G_trace": 96,
+          "G_final": 96,
+          "G_positions": 1152
+        },
+        "updates": 22748,
+        "goal": 122071,
+        "targets": 186351616,
+        "trace_targets": 34940928,
+        "train_seconds": 34376.338345953984,
+        "loss_last_256": 2.2437559603713453,
+        "probes": {
+          "2560": {
+            "targets": 20971520,
+            "loss_last_256": 2.5369486189447343,
+            "counts": {
+              "M_trace": 0,
+              "M_final": 0,
+              "M_positions": 16,
+              "B_trace": 0,
+              "B_final": 3,
+              "B_positions": 24,
+              "R_trace": 2,
+              "R_final": 51,
+              "R_positions": 668,
+              "G_trace": 0,
+              "G_final": 2,
+              "G_positions": 156
+            }
+          },
+          "8192": {
+            "targets": 67108864,
+            "loss_last_256": 2.4512940901331604,
+            "counts": {
+              "M_trace": 0,
+              "M_final": 6,
+              "M_positions": 25,
+              "B_trace": 0,
+              "B_final": 3,
+              "B_positions": 17,
+              "R_trace": 1,
+              "R_final": 50,
+              "R_positions": 680,
+              "G_trace": 0,
+              "G_final": 28,
+              "G_positions": 409
+            }
+          }
+        }
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@
 
 16 December 2026 · Elendril · [Seed-level results and archive hashes](metrics.json) · [Protocol](../../research/v94/README.md)
 
-**Decision.** Preserve the shared transition model with replay as a candidate. Investigate why it damages earlier decisions before advancing it. The four supplied volumes closed 210 jobs. BILLION remains unassessed. None of 32 nonterminal configurations passed the full three-seed screen.
+**Decision.** Preserve the shared transition model with replay as a candidate. Investigate why it damages earlier decisions before advancing it. The four supplied volumes closed 210 jobs. BILLION paused with both runs resumable. See section 7 for interim results. None of 32 nonterminal configurations passed the full three-seed screen.
 
 **Update after RETENTION FULL.** All six final dense checkpoints retained the correct discrete mappings for G, T and U. A uniform readout of their learned operator-specific parameters recovered 576/576 cross cases and 384/384 longer cases without retraining or consulting earlier predictions. This revises the interpretation of forgetting. The default readout suppressed usable information in these checkpoints. How training produced that conflict remains unresolved.
 
@@ -142,3 +142,47 @@ python -m tools.v94_patch ELENDRIL_V94_RETENTION_FULL.zip
 ```
 
 The post-hoc [patch tool](../../tools/v94_patch.py) applies inference-only substitutions in memory. The archived weights are unchanged. In metrics.json, rates are fractions, regret is measured in cents and first_t_drop of −1 means no observed drop. Seeds share the same underlying rules and are insufficient for broad inference. No promotion.
+
+## 7. BILLION | First saved session, 17 December 2026
+
+**PARTIAL, 0/2 endpoints.** Two Tesla T4 workers ran for 34,470 seconds of session time through the worker wave. Both next-update canaries passed, both checkpoints are active and no failures were recorded. FULL means the export includes training state. Its empty REPORT.json scores reflect the lack of completed runs. The five scheduled intermediate observations below were recovered from checkpoint history and rescored against the independent solver.
+
+| Optimizer, seed 701 | Updates /122,071 | Next-byte targets | State targets | Seconds/update | Projected hours left |
+|---|---:|---:|---:|---:|---:|
+| AdamW | 37,587 | 307,912,704 | 57,733,632 | 0.913 | 21.4 |
+| HexCoreMuonV3 | 22,748 | 186,351,616 | 34,940,928 | 1.511 | 41.7 |
+
+Each model has 49,764,480 parameters. Each update scores 8,192 bytes, including 1,536 state bytes. These are separate runs on overlapping streams. No individual model has reached one billion. Estimates extrapolate recorded training seconds and exclude evaluations, exports and downtime. With both running in parallel, allow roughly five additional sessions at the observed slower rate. The original 8–16 hour estimate understated the measured cost.
+
+### Registered evaluations
+
+Each family has 96 held-out prompts. A trace counts only when all 12 states are correct under greedy decoding. Last-state accuracy is a weaker criterion. Loss is the final 256-update mean over all bytes.
+
+| Optimizer | Updates | Modular | Bitwise | Memory | Routing | Full traces /384 | Last state /384 | Loss |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AdamW | 2,560 | 0 | 0 | 89 | 94 | 183 | 194 | 2.2930 |
+| MuonV3 | 2,560 | 0 | 0 | 2 | 0 | 2 | 56 | 2.5369 |
+| AdamW | 8,192 | 0 | 74 | 95 | 96 | 265 | 273 | 2.0977 |
+| MuonV3 | 8,192 | 0 | 0 | 1 | 0 | 1 | 87 | 2.4513 |
+| AdamW | 30,518 | 16 | 95 | 96 | 96 | 303 | 311 | 1.9227 |
+
+At 67,108,864 targets each, AdamW solved 69.01% of traces and MuonV3 0.26%. Neither solved a complete modular trace. MuonV3 improved from 864 to 1,131 correct state positions out of 4,608 while its exact traces fell from two to one. The next matched comparison is at update 30,518. AdamW's 303/384 there cannot yet be compared with a corresponding MuonV3 observation. The largest remaining AdamW difficulty at that probe was modular arithmetic, accounting for 80 of 81 failed traces.
+
+### Additional CPU evaluation of saved weights
+
+The same public 384 prompts were decoded from each paused checkpoint. These are exploratory readings at **different training budgets**. No updates or private evaluation were performed.
+
+| Optimizer | Updates | Modular | Bitwise | Memory | Routing | Full traces /384 | Last state /384 | Positions /4,608 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| adamw | 37587 | 44 | 95 | 96 | 95 | 330 | 333 | 4244 |
+| muon_v3 | 22748 | 0 | 0 | 41 | 96 | 137 | 183 | 2231 |
+
+AdamW solved 330/384 traces (85.94%). Modular arithmetic accounted for 52 of the 54 failures. MuonV3 solved 137/384 (35.68%), including every routing trace after zero complete routing traces at 8,192. This late improvement makes an early stop based only on the first two probes risky. The current endpoints differ by 121,561,088 supervised bytes, so use the matched probes for optimizer comparisons.
+
+### Recovery and decision
+
+The [audit tool](../../tools/v94_billion.py) verified the archive and source, reassembled five checkpoint chunks, loaded both model and optimizer states on CPU and checked history continuity, cursor, RNG presence and target counts. No training was performed. These checks cannot prove a subsequent CUDA update matches an uninterrupted GPU run. Archive SHA-256 and the checkpoint results are in [metrics.json](metrics.json).
+
+Continue the same pinned BILLION notebook in a fresh T4 x2 session. Attach the latest private, intact ELENDRIL_V94_BILLION_FULL.zip and set RESUME_INPUT to its exact mounted file path before launch. The original runtime was PyTorch 2.11.0+cu130, CUDA 13.0, Tesla T4. A mismatched runtime fails exact resume. The next updates should be 37,588 and 22,749. Keep the original until its successor is verified. Reproduce the intake with `python -m tools.v94_billion ELENDRIL_V94_BILLION_FULL.zip`.
+
+Finish the registered comparison before choosing an optimizer. One seed, a single optimizer configuration, repeated development probes and procedural byte streams cannot establish an optimal data budget or general optimizer superiority. The next useful diagnostic is to compare one-step prediction with the correct preceding state against free-running trajectories to separate local arithmetic errors from propagation.
