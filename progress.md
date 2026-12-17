@@ -501,3 +501,7 @@ Synced locally and pushed `palantiri` cleanly to `origin/palantiri`.
 ### 2026-12-17 | Antigravity | Sync GAUNTLET v4.0 docs and canonical v3 causal.py from Elendril
 Synced gauntlet/AGENT.md, gauntlet/GAUNTLET.md and PALANTIRI_V4_GPU_HANDOFF_SPEC.md (TPU v5e-8 CPU-mirror contract, canonical v3 state) from Elendril.
 Aligned causal.py (device-aware sham, single-sham ceiling MECHANISTIC_SENSITIVITY) and knowledge.py; 23 passed, 1 skipped across v3 extraction, findings, panel integrity and v4 tests.
+
+### 2026-12-18 | Codex | GAUNTLET v4 operating guides
+- Aligned both manuals and the handoff spec across five branches, including TPU synchronization and v3 panel versions.
+- Shared v4 CPU calibration passed 28/28 on gauntlet-v3. No hardware run or engine edits on this branch.

@@ -1,18 +1,22 @@
 # GAUNTLET — Permanent Scientific Constitution (`GAUNTLET_VERSION = 2.0.0`, `GAUNTLET_V4_VERSION = 4.0.0`)
 
-## GAUNTLET v4.0 live-GPU engine (`gauntlet/v4/`)
+## GAUNTLET v4.0 measurement rules
 
-v4.0 is the lean evaluation path for trained models while they are still hot in GPU memory, and for any checkpoint bundle. It does not replace the v2 registry (archives, datasets, algorithms, branch diffs) or the v3 knowledge-extraction engine. It adds, under the same independence rules:
+The live evaluation engine in `gauntlet/v4/` has **28 calibrated testers**. Stage 0 checks readiness before training (10), stage 1 evaluates a live checkpoint (14), and stage 2 compares campaign arms (4). Run `python -m gauntlet calibrate-v4` and require 28/28 passing controls before relying on results.
 
-1. **28 curated testers in 3 stages.** Stage 0 pre-train (`H01`, `D01`-`D04`, `L01`-`L03`, `A01`-`A02`), Stage 1 live checkpoint (`I01`-`I03`, `A03`-`A04`, `C01`-`C07`, `E01`-`E02`), Stage 2 campaign (`G01`-`G04`).
-2. **Strict 4-state accounting.** Every registered tester appears in every report as `PASS`, `FAIL`, `NOT_APPLICABLE` or `ADAPTER_ERROR`. `FAIL` carries a structured `root_cause` (`code`, `subsystem`, `detail`, `next_action`). `ADAPTER_ERROR` marks wiring, device, schema, non-finite or OOM faults. A format or wiring mismatch is never reported as zero capability. Each tester is crash- and OOM-isolated.
-3. **Typed `IOContract` and handshake.** `byte_lm`, `choice_scorer`, `action_policy` and `numeric_readout` interfaces are validated by a 3-probe handshake (`H01`) before any scoring. The strict parser rejects substring answers (`ANSWER:10` is not `ANSWER:1`) and detects truncation.
-4. **Task logic is separate from prompt rendering.** `C07` compares the native renderer (`compact_kv_v2`) with an unseen one (`unseen_prose_v2`), so native-format capability and format transfer are different measurements.
-5. **Self-calibrated judge.** `python -m gauntlet calibrate-v4` must report `28/28`: each tester passes an oracle or sound subject, fails a defective subject with the right `root_cause.code`, and raises `ADAPTER_ERROR` on a malformed one. A tester that cannot be calibrated is not a valid instrument.
-6. **Universal checkpoint bundle.** `EVALUATION_HANDOFF_MANIFEST.json` (`gauntlet-handoff-manifest-v1`) with checkpoint SHA-256 verification and optional `model_snapshot/` replaces per-experiment adapters (`python -m gauntlet eval-bundle`).
-7. **Owner scorecard.** `GAUNTLET_GPU_SCORECARD.md` / `.json` (`gauntlet-gpu-scorecard-v4`) and an optional append-only `GAUNTLET_LEADERBOARD.jsonl`.
+- **Typed `IOContract` and handshake.** `byte_lm`, `choice_scorer`, `action_policy` and `numeric_readout` interfaces are validated by a 3-probe handshake (`H01`) before any scoring. The strict parser rejects substring answers (`ANSWER:10` is not `ANSWER:1`) and detects truncation.
+- **Task logic is separate from prompt rendering.** `C07` compares the native renderer (`compact_kv_v2`) with an unseen one (`unseen_prose_v2`), so native-format capability and format transfer are different measurements.
 
-Independence is unchanged: the judge never weakens a scoring rule to help a model pass, and Palantiri owns orchestration while GAUNTLET owns measurement. CPU hosts report `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`; TPU-trained models are evaluated on a CPU mirror and carry `training_metadata["accelerator"]`. Exact API, schemas and the TPU contract: [`docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md`](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md). Operating procedure: [`AGENT.md`](AGENT.md).
+| Verdict | Interpretation |
+| --- | --- |
+| `PASS` | The subject met the tested criterion. |
+| `FAIL` | The subject failed a measured criterion. Retain the structured root cause. |
+| `NOT_APPLICABLE` | The tester does not apply. Preserve the reason and exclude it from measured coverage. |
+| `ADAPTER_ERROR` | Isolate wiring, device, schema, non-finite output or memory errors per tester. Exclude affected measurements from capability claims. |
+
+Stage 0 with `fail_fast=True` stops on either `FAIL` or `ADAPTER_ERROR`. Unrun checks provide no evidence. For offline replay, `python -m gauntlet eval-bundle ../bundle.zip --out ../gauntlet-results` loads `EVALUATION_HANDOFF_MANIFEST.json` and verifies the checkpoint digest. Preserve the training accelerator separately from the evaluation device.
+
+See the [operator workflow](AGENT.md) and [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md). Check the benchmark version in the producing checkout before comparing v3 panels.
 
 ## Reading scorer 2.1 results
 
@@ -78,6 +82,10 @@ GAUNTLET is an independent, permanent, versioned scientific measuring instrument
 ## 8. GAUNTLET v3.0 Universal Intelligence & Knowledge Extraction (`gauntlet.v3`)
 - **9-State Missingness & 18-Axis Profiles:** Explicitly distinguishes `MEASURED`, `MEASURED_ZERO`, `UNSUPPORTED`, `NOT_APPLICABLE`, `NOT_EVALUATED`, `INSUFFICIENT_EVIDENCE`, `INVALID`, `INCOMPATIBLE`, and `BLOCKED`. Missing or unsupported axes remain `None` (never `0.0`).
 - **Source-Pinned Multi-Generation Hydration (`gauntlet/v3/adapters.py`):** Evaluates frozen `.pt` / FULL ZIP checkpoints across **V9.1** (`Utility`), **V9** (`PriceReadout` / `X9-Metacog`), and **X9A** (`X9` byte LMs) via strict `load_state_dict(..., strict=True)` and canonical parameter SHA-256 deduplication (`I09`).
+- **Historical v3.0 benchmarks (`gauntlet/v3/benchmarks.py`):** Permanent anchor `v3_decision_fresh_v1` (disjoint unseen stakes `(70, 110, 165, 230, 380)` cents + 4-view format invariance + exact rational Bellman oracle & heuristic controls), compositional depth ladder `v3_comp_reuse_ladder_v1`, and few-shot adaptation ladder `v3_fewshot_ladder_v1`.
+
+### Canonical v3.2 reference (Elendril and Palantiri)
+
 - **Staged Benchmarks & Engineered Baselines (`gauntlet/v3/benchmarks.py`, `gauntlet-v3.2-anchor`):** Permanent anchor `v3_decision_fresh_v2` (zero duplicate prompts, balanced 4 actions, `fresh_unseen` stakes `(70, 110, 165, 230, 380)` cents strictly separated from `seen_contrast`, 4-view format invariance, exact rational Bellman oracle and heuristic controls), compositional ladder `v3_comp_reuse_ladder_v2` (100 cases) and few-shot ladder `v3_fewshot_ladder_v2` (100 cases with clean, shuffled, corrupted, length-matched and unseen-symbol controls). The historical `*_v1` panels stay in `Experiment Result/Gauntlet/V3_1_REPLAY` as evidence and are not rescored under v2 identities. Scoring is strict: prediction rosters must match the case roster exactly, and mismatched lengths, keys or format rosters raise `ValueError`.
 - **Causal evidence ceiling:** a single same-norm random sham on one layer supports only `MECHANISTIC_SENSITIVITY`. It never establishes a directional causal claim or general internal computation.
 - **Detailed Specs (`gauntlet/docs/`):** See [GAUNTLET_MASTER_SPEC.md](docs/GAUNTLET_MASTER_SPEC.md), [SCIENTIFIC_EVALUATION_FOUNDATIONS.md](docs/SCIENTIFIC_EVALUATION_FOUNDATIONS.md), [UNIVERSAL_ADAPTER_AND_CHECKPOINT_CONTRACT.md](docs/UNIVERSAL_ADAPTER_AND_CHECKPOINT_CONTRACT.md), and [KNOWLEDGE_EXTRACTION_AND_INTEGRATION_SPEC.md](docs/KNOWLEDGE_EXTRACTION_AND_INTEGRATION_SPEC.md).
