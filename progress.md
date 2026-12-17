@@ -855,3 +855,7 @@ Lowered the single-sham mute finding to MECHANISTIC_SENSITIVITY to match causal.
 ### 2026-12-17 | Codex | BILLION shorter sessions
 Added an editable session target of 450 minutes with 25 minutes reserved for export.
 18 tests passed. Pinned launch and both worker commands checked with mocked dispatch, no training.
+
+### 2026-12-18 | Codex | GAUNTLET v4 operating guides
+- Aligned both manuals and the handoff spec across five branches, including TPU synchronization and v3 panel versions.
+- Shared v4 CPU calibration passed 28/28 on gauntlet-v3. No hardware run or engine edits on this branch.
