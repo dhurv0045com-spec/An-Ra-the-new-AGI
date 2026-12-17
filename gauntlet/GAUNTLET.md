@@ -1,5 +1,20 @@
 # GAUNTLET — Permanent Scientific Constitution (`GAUNTLET_VERSION = 2.0.0`)
 
+## GAUNTLET v4.0 measurement rules
+
+The live evaluation engine in `gauntlet/v4/` has **28 calibrated testers**. Stage 0 checks readiness before training (10), stage 1 evaluates a live checkpoint (14), and stage 2 compares campaign arms (4). Run `python -m gauntlet calibrate-v4` and require 28/28 passing controls before relying on results.
+
+| Verdict | Interpretation |
+| --- | --- |
+| `PASS` | The subject met the tested criterion. |
+| `FAIL` | The subject failed a measured criterion. Retain the structured root cause. |
+| `NOT_APPLICABLE` | The tester does not apply. Preserve the reason and exclude it from measured coverage. |
+| `ADAPTER_ERROR` | Isolate wiring, device, schema, non-finite output or memory errors per tester. Exclude affected measurements from capability claims. |
+
+Stage 0 with `fail_fast=True` stops on either `FAIL` or `ADAPTER_ERROR`. Unrun checks provide no evidence. For offline replay, `python -m gauntlet eval-bundle ../bundle.zip --out ../gauntlet-results` loads `EVALUATION_HANDOFF_MANIFEST.json` and verifies the checkpoint digest. Preserve the training accelerator separately from the evaluation device.
+
+See the [operator workflow](AGENT.md) and [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md). The v3 extraction section below describes this checkout’s historical panels. The canonical v3.2 reference uses different panel identities.
+
 ## Reading scorer 2.1 results
 
 The registry API remains 2.0.0. Scorer 2.1 and scorecard 2.1.0 are a new evidence boundary. Use the producing commit for older archives. Run the same weights on both versions before attributing a score shift to learning. [Operator commands](AGENT.md) and [public validation report](../Experiment%20Result/Gauntlet/V2_1_PUBLIC/REPORT.md) describe the current contract.

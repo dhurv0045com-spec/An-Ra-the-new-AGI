@@ -737,3 +737,7 @@ Verified python -m gauntlet selfcheck plus all 75 tests across Gauntlet, V9, V9.
 ### 2026-12-17 | Antigravity | Sync Palantiri Level-8 GAUNTLET v4.0, Kaggle TPU v5e-8 & Strict Manuals from palantiri
 - Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) and verbatim GAUNTLET v4.0 (`gauntlet/v4/`) onto `gauntlet-v3`.
 - Verified `python -m gauntlet calibrate-v4` (`28/28`), `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`), and targeted v4/TPU/manual test suites on CPU.
+
+### 2026-12-18 | Codex | GAUNTLET v4.0 operator and handoff documentation
+- Documented the Level 8 workflow, verdict isolation, CPU mirror and v3.2 reference on local gauntlet-v3. No engine changes.
+- CPU calibration passed 28/28 and discovery listed 28 testers. New links resolved. Both Palantiri v3 regression files passed (7 tests). No accelerator run.
