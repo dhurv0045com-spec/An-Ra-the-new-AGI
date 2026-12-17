@@ -197,17 +197,30 @@ def prepare(inputs, root, expected):
     return before
 
 
+def session_minutes():
+    value = int(os.environ.get("V94_SESSION_MINUTES", "450"))
+    if not 30 <= value <= 600:
+        raise ValueError("SESSION_MINUTES must be between 30 and 600")
+    return value
+
+
 def launch(campaign):
-    # The training commit accepts one fixed budget. Ignore stale notebook overrides.
-    previous = os.environ.get("PLANTHIR_SESSION_MINUTES")
+    # Retain the pinned launcher checks and shorten only the worker deadline.
     os.environ["PLANTHIR_SESSION_MINUTES"] = "600"
-    print(
-        "BILLION budget: 600 minutes including 25 for delivery. Incoming value:",
-        previous,
-        flush=True,
-    )
-    sys.argv = ["campaign", "--source", PIN, "--launch"]
-    campaign.main()
+    minutes = session_minutes()
+    limit = float(os.environ["V94_STARTED"]) + (minutes - 25) * 60
+    print("Session target", minutes, "minutes including 25 for delivery", flush=True)
+    original = campaign.run
+
+    def bounded(source, root, dest, inputs, deadline):
+        return original(source, root, dest, inputs, min(deadline, limit))
+
+    campaign.run = bounded
+    try:
+        sys.argv = ["campaign", "--source", PIN, "--launch"]
+        campaign.main()
+    finally:
+        campaign.run = original
 
 
 def main():
@@ -222,6 +235,7 @@ def main():
         != PIN
     ):
         raise RuntimeError("Wrong source or volume")
+    session_minutes()
     campaign.hardware()
     expected = runtime(torch.device("cuda:0"))
     if runtime(torch.device("cuda:1")) != expected:
@@ -251,7 +265,15 @@ def main():
         after = progress(idx, z.read)
     print("BILLION saved", after, flush=True)
     (dest / "RESUME_PROGRESS.json").write_text(
-        json.dumps({"before": before, "after": after, "goal": GOAL}, indent=2)
+        json.dumps(
+            {
+                "before": before,
+                "after": after,
+                "goal": GOAL,
+                "session_minutes": session_minutes(),
+            },
+            indent=2,
+        )
     )
     if idx["failures"] or any(
         after[k] <= n and k not in idx["completed"] for k, n in before.items()

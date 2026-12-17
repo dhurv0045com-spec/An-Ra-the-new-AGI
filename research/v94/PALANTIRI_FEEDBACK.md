@@ -64,3 +64,10 @@ component: resume launch budget
 gap_or_bug: Preflight passed and both states restored before campaign.main rejected the session budget. The log omitted the effective value.
 local_workaround: Set and print the required 600 minutes at the campaign call. Refuse cursors older than the latest owner log.
 suggested_upstream_fix: Validate the effective launch budget in preflight. Test nondefault inherited budgets through campaign dispatch and preserve a resume floor per saved session.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: remaining quota
+gap_or_bug: The fixed training launch budget does not accommodate a shorter remaining GPU allowance.
+local_workaround: Cap the dispatch deadline independently of the protocol using SESSION_MINUTES, including setup and 25 minutes for saving.
+suggested_upstream_fix: Support shorter per-session deadlines without changing scientific exposure or resume identity. Verify both worker commands.

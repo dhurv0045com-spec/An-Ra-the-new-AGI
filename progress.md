@@ -846,3 +846,7 @@ Fixed the launch budget at 600 minutes and guarded against stale session 1 input
 ### 2026-12-17 | Antigravity | Merge origin/Elendril (V9.2-V9.4) with GAUNTLET v4.0 & Palantiri 194e7754
 Merged all newer `origin/Elendril` commits through `a67000fd` with GAUNTLET v4.0, unified 3-way manuals, and reconciled `gauntlet/v3/` hardening from `palantiri` (`194e7754`).
 Verified `calibrate-v4` `28/28`, `selfcheck` PASS, `palantiri doctor` `GREEN_SIGNAL`, and targeted Elendril/Palantiri/v4/v3 pytest suites passing on CPU prior to push.
+
+### 2026-12-17 | Codex | BILLION shorter sessions
+Added an editable session target of 450 minutes with 25 minutes reserved for export.
+18 tests passed. Pinned launch and both worker commands checked with mocked dispatch, no training.
