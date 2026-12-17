@@ -151,10 +151,12 @@ Use [`anra_v5.planthir.tpu.build_tpu_gauntlet_adapter`](../../anra_v5/planthir/t
 2. With a module supplied, the builder deep-copies it to a CPU mirror and compares source and mirror state SHA-256 digests. A mismatch aborts with `TPU_CPU_MIRROR_SHA_MISMATCH`.
 3. The resulting `LiveModelAdapter` uses `device="cpu"`. The builder defaults `training_metadata["accelerator"]` to `"tpu-v5e-8"` and records `cpu_mirror_parameter_sha256` for the mirror. Preserve the accelerator as training provenance.
 
+Optional metadata includes `xla_compile_count` and `static_seq_buckets`. G01 compares `attempted_updates`, `successful_updates` and `effective_batch_size`.
+
 E02 reports `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST` on this path. Neither the CPU mirror nor the accelerator tag establishes TPU throughput, latency or HBM usage. Native XLA timing requires separate instrumentation.
 
 ## 7. Canonical v3 extraction reference
 
 Use the **v3.2** tree shared by `Elendril` (`916492e9`) and `palantiri` (`8fc73832`), Git tree `fcec22cb` under `gauntlet/v3/`. It includes device-aware shams in `causal.py`, the `gauntlet-v3.2-anchor` benchmark and `v3_decision_fresh_v2`. A single random sham supports at most `MECHANISTIC_SENSITIVITY`.
 
-The matching `test_gauntlet_findings.py` and `test_gauntlet_panel_integrity.py` exercise strict prediction rosters and `by_split` results. Keep these tests with the corresponding implementation. Local `gauntlet-v3` (`64c0c39c`), `hitchhiker` (`e099026e`) and `neon/hexcore-grand-discovery` (`e6b04a98`) still use the v3.0 anchor. Replay historical panels at their producing commits and keep v1 and v2 scores separate.
+The matching `test_gauntlet_findings.py` and `test_gauntlet_panel_integrity.py` exercise strict prediction rosters and `by_split` results. Keep these tests with the corresponding implementation. `gauntlet-v3` (`02fe96a0`), `hitchhiker` (`e099026e`) and `neon/hexcore-grand-discovery` (`e6b04a98`) still use the v3.0 anchor. Replay historical panels at their producing commits and keep v1 and v2 scores separate.

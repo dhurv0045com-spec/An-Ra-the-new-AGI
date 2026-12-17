@@ -196,16 +196,17 @@ def build_cross_generation_matrix(
     # Automatic within/cross-generation regressions on evaluated models
     regressions: list[dict[str, Any]] = []
     by_profile = [m for m in evaluated_models if m.get("profile")]
-    # Compare core:numeric vs core:value, core:raw vs core:byte_value, and X9A sham vs X9A active when present
-    idx = {str(m.get("treatment", "")) + "::" + str(m.get("generation", "")): m for m in by_profile}
-    pairs_to_check = [
-        ("core:numeric::V9.1", "core:value::V9.1"),
-        ("core:raw::V9.1", "core:byte_value::V9.1"),
-        ("core:value::V9.1", "core:byte_value::V9.1"),
-    ]
-    for b_key, c_key in pairs_to_check:
-        if b_key in idx and c_key in idx:
-            regressions.append(detect_capability_regressions(idx[b_key]["profile"], idx[c_key]["profile"]))
+    # Compare each matched seed once. Never let the last row win.
+    by_seed = {}
+    for model in by_profile:
+        if model.get("generation") == "V9.1" and model.get("seed") is not None:
+            by_seed.setdefault(model["seed"], {}).setdefault(model.get("treatment"), []).append(model)
+    for seed, arms in sorted(by_seed.items()):
+        for baseline, candidate in (("numeric", "value"), ("raw", "byte_value"), ("value", "byte_value")):
+            left, right = arms.get("core:" + baseline, []), arms.get("core:" + candidate, [])
+            if len(left) == len(right) == 1:
+                result = detect_capability_regressions(left[0]["profile"], right[0]["profile"])
+                regressions.append(dict(result, seed=seed))
 
     return {
         "schema": "gauntlet-historical-comparisons-v3",
@@ -224,22 +225,22 @@ def build_capability_inheritance_registry(
     v91_raw = [m for m in evaluated_models if m.get("generation") == "V9.1" and m.get("treatment") == "core:raw" and m.get("decision_scores")]
     v91_bv = [m for m in evaluated_models if m.get("generation") == "V9.1" and m.get("treatment") == "core:byte_value" and m.get("decision_scores")]
     v91_val = [m for m in evaluated_models if m.get("generation") == "V9.1" and m.get("treatment") == "core:value" and m.get("decision_scores")]
-    x9a_cl = [m for m in evaluated_models if m.get("generation") == "X9A" and "A05" in str(m.get("checkpoint_id", ""))]
+    x9a_cl = [m for m in evaluated_models if m.get("generation") == "X9A" and "A13" in str(m.get("checkpoint_id", ""))]
 
     entries: list[dict[str, Any]] = [
         {
             "capability_id": "CAP-AUX-VALUE-HEAD",
             "mechanism": "Auxiliary Value Head (Utility(mode='value'))",
-            "status": "DEMONSTRABLY_IMPROVES" if v91_val else "WORTH_INVESTIGATING",
+            "status": "MEASURED_ONLY" if v91_val else "WORTH_INVESTIGATING",
             "source_branch": "Elendril (experiments/v91/model.py)",
             "supporting_experiments": [m["checkpoint_id"] for m in v91_val[:4]],
-            "known_confounds": ["Trade-off: lower abstention recall & higher mean regret vs Numeric on seen/unseen stakes."],
+            "known_confounds": ["Check recall and regret on each stake split before drawing conclusions."],
             "integration_recommendation": "Retain auxiliary utility head ONLY alongside explicit abstention & regret calibration.",
         },
         {
             "capability_id": "CAP-BYTE-VALUE-REPRESENTATION",
             "mechanism": "Unified Byte Stream + Utility Supervision (core:byte_value)",
-            "status": "TRANSFERS_SUCCESSFULLY" if v91_bv else "WORTH_INVESTIGATING",
+            "status": "MEASURED_ONLY" if v91_bv else "WORTH_INVESTIGATING",
             "source_branch": "Elendril (experiments/v91/model.py)",
             "supporting_experiments": [m["checkpoint_id"] for m in v91_bv[:4]],
             "known_confounds": ["Requires testing post-observation Step-2 revision and decimal-padding invariance."],
@@ -266,7 +267,7 @@ def build_capability_inheritance_registry(
         {
             "capability_id": "CAP-HEXCORE-D20-D23-TESTERS",
             "mechanism": "Policy Observability, Two-Class Stopping Balance, Bellman Acquisition, Semigroup Barrier, DTSG Stack, D23 n_eff",
-            "status": "INDEPENDENTLY_CONFIRMED",
+            "status": "TEST_INFRASTRUCTURE",
             "source_branch": "HEXCORE / GAUNTLET v3.0 (A18, L11, C15, D12, C16, I09)",
             "supporting_experiments": ["gauntlet/selfcheck.py", "tests/test_gauntlet_v3_knowledge_extraction.py"],
             "known_confounds": ["Analytical mathematical barriers & synthetic unit verification; neural learnability tested separately."],

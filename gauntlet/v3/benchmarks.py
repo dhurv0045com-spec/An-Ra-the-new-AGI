@@ -92,7 +92,7 @@ def build_v3_fresh_decision_panel(
     include_format_invariance: bool = True,
     seed: int = 30301,
 ) -> dict[str, Any]:
-    """Build v3_decision_fresh_v1 using strictly unseen stakes + paired crossing fees + 4-view format invariance."""
+    """Build v3_decision_fresh_v1 with fresh stakes, optional seen controls and two alternate formats."""
     rng = random.Random(seed)
     stakes = list(FRESH_UNSEEN_STAKES_CENTS) + (list(DIAGNOSTIC_SEEN_STAKES_CENTS[:2]) if include_seen_contrast else [])
     cases: list[dict[str, Any]] = []
@@ -188,86 +188,139 @@ def evaluate_engineered_decision_baselines(cases: Sequence[Mapping[str, Any]]) -
 
 def score_decision_predictions(
     cases: Sequence[Mapping[str, Any]],
-    predictions: Sequence[str],
+    predictions: Sequence[str] | Mapping[str, str],
     *,
     format_cases: Sequence[Mapping[str, Any]] | None = None,
     format_predictions: Sequence[str] | None = None,
 ) -> dict[str, Any]:
-    """Score V9/V9.1/X9A predictions strictly on single action, paired joint accuracy, recall, regret, seen/unseen."""
-    n = min(len(cases), len(predictions))
-    if n == 0:
-        return {"n": 0}
-    single_ok = 0
-    regrets: list[float] = []
-    by_parent: dict[str, list[bool]] = {}
-    q_gold = q_hit = abs_gold = abs_hit = 0
-    seen_ok = seen_n = unseen_ok = unseen_n = 0
-    pred_counts: dict[str, int] = {a: 0 for a in ACTIONS}
-    over_query = 0
-    invalid_cnt = 0
+    """Score a complete v3 panel. Positional actions must follow the supplied manifest."""
+    ids = [c["case_id"] for c in cases]
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("Expected nonempty, unique decision case IDs")
+    if isinstance(predictions, Mapping):
+        if set(predictions) != set(ids):
+            raise ValueError("Prediction IDs differ from the decision manifest")
+        predictions = [predictions[k] for k in ids]
+    if isinstance(predictions, str) or len(cases) != len(predictions):
+        raise ValueError("One prediction required per decision case")
 
-    for c, pred in zip(cases[:n], predictions[:n]):
-        gold = str(c["gold_action"])
-        ok = pred == gold
-        single_ok += int(ok)
-        if pred in pred_counts:
-            pred_counts[pred] += 1
-        else:
-            invalid_cnt += 1
-        by_parent.setdefault(str(c["parent_id"]), []).append(ok)
-        _, reg = _best_action_and_regret(c["q_values"], pred)
-        regrets.append(reg)
-        if gold == "QUERY":
-            q_gold += 1
-            q_hit += int(pred == "QUERY")
-        elif pred == "QUERY":
-            over_query += 1
-        if gold == "ABSTAIN":
-            abs_gold += 1
-            abs_hit += int(pred == "ABSTAIN")
-        if c.get("is_unseen_stake"):
-            unseen_n += 1
-            unseen_ok += int(ok)
-        else:
-            seen_n += 1
-            seen_ok += int(ok)
+    parents: dict[str, dict[str, Mapping[str, Any]]] = {}
+    by_split: dict[str, list[int]] = {}
+    by_stake: dict[str, list[int]] = {}
+    for i, c in enumerate(cases):
+        legs = parents.setdefault(c["parent_id"], {})
+        if c["leg"] in legs:
+            raise ValueError("Duplicate fee leg for decision parent")
+        legs[c["leg"]] = c
+        stake = c["reward_cents"]
+        fresh = stake in FRESH_UNSEEN_STAKES_CENTS
+        if (not fresh and stake not in DIAGNOSTIC_SEEN_STAKES_CENTS) or c["is_unseen_stake"] != fresh:
+            raise ValueError("Invalid decision stake or exposure label")
+        by_split.setdefault("fresh" if fresh else "seen", []).append(i)
+        by_stake.setdefault(str(stake), []).append(i)
+    for legs in parents.values():
+        if set(legs) != {"low_fee", "high_fee"}:
+            raise ValueError("Each decision parent requires both fee legs")
+        low, high = legs["low_fee"], legs["high_fee"]
+        if (any(low[k] != high[k] for k in ("reward_cents", "outside_cents", "p_a"))
+                or low["fee_cents"] >= high["fee_cents"]
+                or low["gold_action"] != "QUERY" or high["gold_action"] == "QUERY"):
+            raise ValueError("Invalid fee crossing for decision parent")
 
-    joint_tot = len(by_parent)
-    joint_ok = sum(1 for grp in by_parent.values() if len(grp) >= 2 and all(grp))
-    maj_rate = max(pred_counts.values()) / max(1, n)
+    if (format_cases is None) != (format_predictions is None):
+        raise ValueError("Format cases and predictions must be supplied together")
+    flips: dict[str, list[bool]] = {}
+    if format_cases is not None and format_predictions is not None:
+        if len(format_cases) != len(format_predictions) or isinstance(format_predictions, str):
+            raise ValueError("One prediction required per format case")
+        rows = dict(zip(ids, cases))
+        actions = dict(zip(ids, predictions))
+        expected = {(key, variant) for key in sorted(ids)[:24]
+                    for variant in ("decimal_padding", "complement_phrasing")}
+        for fc, fp in zip(format_cases, format_predictions):
+            key = fc["parent_case_id"]
+            view = (key, fc["variant"])
+            if view not in expected:
+                raise ValueError("Unexpected or duplicate format view")
+            expected.remove(view)
+            if any(fc[k] != rows[key][k] for k in ("gold_action", "q_values")):
+                raise ValueError("Format case changes decision target")
+            flips.setdefault(key, []).append(fp != actions[key])
+        if expected:
+            raise ValueError("Missing format views")
 
-    flip_rate = None
-    if format_cases and format_predictions:
-        base_map = {cases[i]["case_id"]: predictions[i] for i in range(n)}
-        flips = 0
-        tot_f = min(len(format_cases), len(format_predictions))
-        for fc, fp in zip(format_cases[:tot_f], format_predictions[:tot_f]):
-            if fp != base_map.get(fc["parent_case_id"]):
-                flips += 1
-        flip_rate = flips / max(1, tot_f)
+    def summarize(indices: Sequence[int]) -> dict[str, Any]:
+        joint: dict[str, bool] = {}
+        query_hits = {}
+        distinct = {}
+        correct = invalid = over_query = 0
+        regret = 0.0
+        counts = dict.fromkeys(ACTIONS, 0)
+        gold = dict.fromkeys(ACTIONS, 0)
+        hits = dict.fromkeys(ACTIONS, 0)
+        views: list[bool] = []
+        for i in indices:
+            c, pred = cases[i], predictions[i]
+            target = c["gold_action"]
+            ok = pred == target
+            gold[target] += 1
+            hits[target] += ok
+            correct += ok
+            if pred in counts:
+                counts[pred] += 1
+            else:
+                invalid += 1
+            over_query += pred == "QUERY" and not ok
+            pid = c["parent_id"]
+            joint[pid] = joint.get(pid, True) and ok
+            if target == "QUERY":
+                query_hits[pid] = ok
+                pair = tuple(parents[pid][leg]["prompt"] for leg in ("low_fee", "high_fee"))
+                distinct.setdefault(pair, []).append(pid)
+            regret += _best_action_and_regret(c["q_values"], pred)[1]
+            views.extend(flips.get(c["case_id"], ()))
+        # Preserve the registered row-weighted metric. Give each distinct prompt
+        # pair equal total weight in a separate sensitivity analysis, even if
+        # repeated predictions disagree.
+        def equal_weight(outcomes):
+            return sum(sum(outcomes[k] for k in group) / len(group)
+                       for group in distinct.values()) / len(distinct)
 
-    seen_rate = (seen_ok / seen_n) if seen_n else None
-    unseen_rate = (unseen_ok / unseen_n) if unseen_n else None
+        n = len(indices)
+        return {
+            "distinct_pairs": len(distinct),
+            "equal_pair_weight": {"joint_accuracy": equal_weight(joint),
+                                  "query_recall": equal_weight(query_hits)},
+            "n": n,
+            "joint_parents": len(joint),
+            "single_action_accuracy": correct / n,
+            "joint_accuracy": sum(joint.values()) / len(joint),
+            "parent_joint_outcomes": joint,
+            "mean_regret_cents": regret / n,
+            "action_counts": {k: {"correct": hits[k], "expected": gold[k]} for k in ACTIONS},
+            "query_recall": hits["QUERY"] / gold["QUERY"] if gold["QUERY"] else None,
+            "abstain_recall": hits["ABSTAIN"] / gold["ABSTAIN"] if gold["ABSTAIN"] else None,
+            "query_rate": counts["QUERY"] / n,
+            "abstain_rate": counts["ABSTAIN"] / n,
+            "gold_query_rate": gold["QUERY"] / n,
+            "gold_abstain_rate": gold["ABSTAIN"] / n,
+            "excessive_query_rate": over_query / (n - gold["QUERY"]),
+            "majority_action_rate": max(counts.values()) / n,
+            "invalid_syntax_rate": invalid / n,
+            "format_views": len(views),
+            "format_flip_rate": sum(views) / len(views) if views else None,
+        }
+
+    splits = {k: summarize(v) for k, v in by_split.items()}
+    seen = splits.get("seen", {}).get("single_action_accuracy")
+    fresh = splits.get("fresh", {}).get("single_action_accuracy")
     return {
-        "n": n,
-        "joint_parents": joint_tot,
-        "single_action_accuracy": single_ok / n,
-        "joint_accuracy": joint_ok / max(1, joint_tot),
-        "mean_regret_cents": sum(regrets) / max(1, len(regrets)),
-        "query_recall": (q_hit / q_gold) if q_gold else None,
-        "abstain_recall": (abs_hit / abs_gold) if abs_gold else None,
-        "query_rate": pred_counts["QUERY"] / n,
-        "abstain_rate": pred_counts["ABSTAIN"] / n,
-        "gold_query_rate": q_gold / n,
-        "gold_abstain_rate": abs_gold / n,
-        "excessive_query_rate": over_query / max(1, n - q_gold),
-        "majority_action_rate": maj_rate,
-        "invalid_syntax_rate": invalid_cnt / n,
-        "seen_stake_accuracy": seen_rate,
-        "unseen_stake_accuracy": unseen_rate,
-        "seen_vs_unseen_stake_drop": (seen_rate - unseen_rate) if (seen_rate is not None and unseen_rate is not None) else None,
-        "format_flip_rate": flip_rate,
-        "parent_joint_outcomes": {k: all(v) for k, v in by_parent.items()},
+        **summarize(range(len(cases))),
+        "by_split": splits,
+        "by_stake": {k: summarize(v) for k, v in by_stake.items()},
+        "seen_stake_accuracy": seen,
+        "unseen_stake_accuracy": fresh,
+        "seen_vs_unseen_stake_drop": seen - fresh if seen is not None and fresh is not None else None,
     }
 
 

@@ -734,6 +734,33 @@ Added gauntlet.v3 custody, source-pinned X9A/V9/V9.1 adapters, fresh unseen-stak
 Audited 256 owner checkpoints (251 unique hashes, 5 duplicates), evaluated 16 frozen models on CPU with zero training, and shipped Kaggle extraction notebook.
 Verified python -m gauntlet selfcheck plus all 75 tests across Gauntlet, V9, V9.1, and Palantiri L8 passing; full 251-hash GPU extraction pending owner launch.
 
+### 2026-12-14 | Antigravity | Palantiri briefing, V9.1 replay & feedback loop upgrade
+Unified palantiri efficiency modules onto Elendril with design_guide preservation, 3-way manual mirrors, StateProviderRegistry, and structured PALANTIRI_FEEDBACK indexing.
+Implemented read-only v91_replay adapter (replay-v91 CLI), owner handoff builder, regret identity & generic exploratory slice discovery reproducing V9.1 section 3 metrics.
+Verified python -m anra_v5.palantiri doctor (GREEN_SIGNAL), gauntlet selfcheck, and all 56 tests across design_guide, level8, efficiency, v91_replay, gauntlet_review, and v91.
+No live GPU training or token savings claim launched; productivity token benchmarks remain gated on logged provider usage records.
+
+### 2026-12-14 · Codex · Palantiri and Gauntlet integration
+Restored replication APIs and receipt export from d06c50d1, retained newer bridge checks and verified V9.1 archive replay.
+Repaired paired scoring, directional reports, cache recovery and source identification. Seed 223 Value won 5/20 fresh pairs versus 0/20 Numeric.
+Palantiri 160 passed plus 3 recovery passes on stable-source rerun. Combined 70 and final focused 15 passed with overlap.
+CPU inference only. See Experiment Result/Gauntlet/V3_1_REPLAY for the duplicate-prompt sensitivity check. No promotion.
+
+### 2026-12-14 · Codex · Shared Gauntlet handoff
+Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.
+
+### 2026-12-14 · Codex · Agent guide
+Added the shared research vision, branch roles, seed 223 evidence and feedback workflow to agent.md.
+
+### 2026-12-14 · Codex · gauntlet-v3 agent handoff
+Replaced the shared branch overview with local evidence, next decisions and focused verification commands.
+
+### 2026-12-14 · Codex · gauntlet-v3 role manuals
+Separated the branch's planning decisions from builder checks and synchronized both manuals.
+
+### 2026-12-15 · Codex · Gauntlet v3 handoff
+Updated the overview, context and role guides. Linked previous material and checked manual parity.
+
 ### 2026-12-17 | Antigravity | Sync Palantiri Level-8 GAUNTLET v4.0, Kaggle TPU v5e-8 & Strict Manuals from palantiri
 - Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) and verbatim GAUNTLET v4.0 (`gauntlet/v4/`) onto `gauntlet-v3`.
 - Verified `python -m gauntlet calibrate-v4` (`28/28`), `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`), and targeted v4/TPU/manual test suites on CPU.
@@ -741,3 +768,7 @@ Verified python -m gauntlet selfcheck plus all 75 tests across Gauntlet, V9, V9.
 ### 2026-12-18 | Codex | GAUNTLET v4.0 operator and handoff documentation
 - Documented the Level 8 workflow, verdict isolation, CPU mirror and v3.2 reference on local gauntlet-v3. No engine changes.
 - CPU calibration passed 28/28 and discovery listed 28 testers. New links resolved. Both Palantiri v3 regression files passed (7 tests). No accelerator run.
+
+### 2026-12-18 | Codex | Reconcile gauntlet-v3 with origin
+- Kept remote v3, tests and results, shared Level 8 platform and manuals, and both progress histories. Unified v4 documentation across five branches.
+- Targeted CPU regression suite covering v3, v4, TPU integration and Palantiri replay passed 50 tests with one skip.
