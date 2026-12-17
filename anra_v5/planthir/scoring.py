@@ -1273,6 +1273,28 @@ class EvaluationCache:
         )
         return sha256(raw.encode("utf-8")).hexdigest()
 
+    @staticmethod
+    def make_observation_key(
+        *,
+        checkpoint_digest: str,
+        precision: str,
+        decoder_id: str,
+        transformed_observation_digest: str,
+    ) -> str:
+        """Content-addressed cache key on `(checkpoint_digest, precision, decoder_id, transformed_observation_digest)`."""
+
+        raw = json.dumps(
+            {
+                "checkpoint_digest": str(checkpoint_digest),
+                "precision": str(precision),
+                "decoder_id": str(decoder_id),
+                "transformed_observation_digest": str(transformed_observation_digest),
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        return sha256(raw.encode("utf-8")).hexdigest()
+
     def get(self, key: str) -> Any | None:
         p = win_long_path(self.cache_dir / f"{key}.json")
         if not p.is_file():
@@ -1527,6 +1549,59 @@ def generate_telemetry_batch(
     return [normalize_generation_output(r) for r in rows]
 
 
+def derive_effective_support(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    text_key: str = "transformed_text",
+    parent_key: str = "parent_id",
+    charge_key: str = "charge",
+) -> dict[str, Any]:
+    """Derive unique transformed-observation support while preserving every raw row's parent & charge for scoring."""
+
+    unique_obs: list[dict[str, Any]] = []
+    seen_digest_to_idx: dict[str, int] = {}
+    row_to_unique_index: list[int] = []
+    preserved_rows: list[dict[str, Any]] = []
+
+    for row_idx, r in enumerate(rows):
+        txt = str(r.get(text_key, ""))
+        obs_digest = sha256(txt.encode("utf-8", errors="replace")).hexdigest()
+        u_idx = seen_digest_to_idx.get(obs_digest)
+        if u_idx is None:
+            u_idx = len(unique_obs)
+            seen_digest_to_idx[obs_digest] = u_idx
+            unique_obs.append(
+                {
+                    "unique_index": u_idx,
+                    "transformed_observation_digest": obs_digest,
+                    text_key: txt,
+                    "raw_row_indices": [row_idx],
+                }
+            )
+        else:
+            unique_obs[u_idx]["raw_row_indices"].append(row_idx)
+        row_to_unique_index.append(u_idx)
+        preserved_rows.append(
+            {
+                "row_index": row_idx,
+                "unique_index": u_idx,
+                "transformed_observation_digest": obs_digest,
+                parent_key: r.get(parent_key),
+                charge_key: r.get(charge_key),
+            }
+        )
+
+    return {
+        "schema": "anra-planthir-effective-support-v1",
+        "raw_case_count": len(rows),
+        "effective_unique_count": len(unique_obs),
+        "unique_observations": unique_obs,
+        "row_to_unique_index": row_to_unique_index,
+        "preserved_rows": preserved_rows,
+        "cache_size_is_not_sample_size": True,
+    }
+
+
 __all__ = [
     "EvaluationCache",
     "GenerationTelemetryRecord",
@@ -1538,6 +1613,7 @@ __all__ = [
     "batched_greedy_generate",
     "decode_bytes_safe",
     "decode_generated_bytes",
+    "derive_effective_support",
     "extract_generation_text",
     "generate_telemetry_batch",
     "infer_public_byte_bound",

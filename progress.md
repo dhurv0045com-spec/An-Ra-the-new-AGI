@@ -733,3 +733,7 @@ Reconstructed GAUNTLET to 3.0.0 with 73 testers (promoting D20-D23/HX14-HX19 to 
 Added gauntlet.v3 custody, source-pinned X9A/V9/V9.1 adapters, fresh unseen-stake benchmarks, 18-axis 9-state profiles, causal muting, stats, and atlas.
 Audited 256 owner checkpoints (251 unique hashes, 5 duplicates), evaluated 16 frozen models on CPU with zero training, and shipped Kaggle extraction notebook.
 Verified python -m gauntlet selfcheck plus all 75 tests across Gauntlet, V9, V9.1, and Palantiri L8 passing; full 251-hash GPU extraction pending owner launch.
+
+### 2026-12-17 | Antigravity | Sync Palantiri Level-8 GAUNTLET v4.0, Kaggle TPU v5e-8 & Strict Manuals from palantiri
+- Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) and verbatim GAUNTLET v4.0 (`gauntlet/v4/`) onto `gauntlet-v3`.
+- Verified `python -m gauntlet calibrate-v4` (`28/28`), `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`), and targeted v4/TPU/manual test suites on CPU.
