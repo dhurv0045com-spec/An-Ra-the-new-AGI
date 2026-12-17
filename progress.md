@@ -628,3 +628,8 @@ Doctor, shields, GAUNTLET public checks and three CPU fixture tests on JAX 0.6.2
 
 ### 2026-12-17 | Codex | Y11 offline notebook
 Pinned Kaggle notebook to 4d8a6dd7. Verified clean source extraction, campaign and replay imports, public qualification and Downloads copy checksum. Full TPU run pending.
+
+### 2026-12-17 | Antigravity | Sync Palantiri Level-8 GAUNTLET v4.0, Kaggle TPU v5e-8 & Strict Manuals from palantiri
+- Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) onto `hitchhiker` without overwriting branch-specific code.
+- Synced upstream GAUNTLET v4.0 (`gauntlet/v4/`, 28 self-calibrated testers, typed `IOContract`, universal bundle CLI) verbatim from `Elendril`.
+- Verified cleanly with `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`) and targeted TPU/GAUNTLET-v4/manual test suites.

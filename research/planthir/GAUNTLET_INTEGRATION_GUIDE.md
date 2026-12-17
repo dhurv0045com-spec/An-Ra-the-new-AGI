@@ -4,29 +4,41 @@
 
 ```
 Scientific Question
-  └─▶ Registered Hypothesis & ScientificObligationLedger
-        └─▶ GAUNTLET Pre-Training Qualification (T0/T1: integrity, data, arch, algo)
-              └─▶ Palantiri Multi-GPU Execution (DynamicLaneScheduler, exact exposure & receipts)
-                    └─▶ GAUNTLET Checkpoint Measurement (T2 frozen + intermediate hooks, T3 opt-in)
-                          └─▶ Evidence-Backed Diagnostic Feedback (DIAGNOSTICS.json)
+  └─▶ Registered Hypothesis & ScientificObligationLedger (required vs optional, n_eff)
+        └─▶ GAUNTLET v4 Stage 0 Pre-Train Gate (fail_fast=True: H01 CUDA handshake, D01–D04, L01–L03, A01–A02)
+              └─▶ Palantiri Multi-GPU Execution (run_adaptive_waves, exact-resume providers, matched exposure)
+                    └─▶ GAUNTLET v4 Stage 1 Live-VRAM Eval (batch_size=64, 4-state PASS|FAIL|NOT_APPLICABLE|ADAPTER_ERROR)
+                          └─▶ GAUNTLET v2/v3 & v4 Diagnostic Feedback (ADAPTER_ERROR != FAIL; g_corr_hint routing)
                                 └─▶ Controlled Preregistered Correction (job_resolver + PreregisteredCorrectiveRule)
-                                      └─▶ Independent Held-Out Confirmation (cold-rescored CONFIRM_EVIDENCE.jsonl + ConfirmLock)
-                                            └─▶ Obligation Reconciliation -> SCIENTIFIC_REPORT.{json,md}
+                                      └─▶ Stage 2 & Independent Held-Out Confirmation (GAUNTLET_GPU_SCORECARD + cold ConfirmLock)
+                                            └─▶ Universal Handoff Bundle (EVALUATION_HANDOFF_MANIFEST.json) -> SCIENTIFIC_REPORT.{json,md}
 ```
 
-## 2. Responsibility Boundary (Evaluator Independence)
-- **Palantiri (`anra_v5.planthir`)** manages experiment definitions, trainers, exact-resume vs inference-only checkpoints, multi-GPU dynamic scheduling, matched-exposure accounting, session archives, obligation ledgers, and custody locks.
-- **GAUNTLET (`gauntlet/`)** remains untouched as an independent judge scoring panels, checking instrument integrity (`I01`–`I06`), running causal/mechanism diagnostics, and detecting fabricated causal claims.
-- **[`gauntlet_bridge.py`](../../anra_v5/planthir/gauntlet_bridge.py)** connects both subsystems read-only and fail-closed without mutating `gauntlet/` thresholds or benchmarks.
+## 2. Responsibility Boundary & Zero-Tolerance Discipline
 
-## 3. Core Level-8 + GAUNTLET v2.0.0 APIs
-- `GauntletBridge.discover_testers(...)`: discover applicable GAUNTLET v2.0.0 testers (`61` registered testers) read-only (`python -m anra_v5.palantiri gauntlet-discover`).
-- `GauntletBridge.qualify_before_training(adapter, out_dir=..., batch_size=..., external_panel=..., cache_dir=..., resume=..., write_verify_receipt=False)`: returns `GauntletQualificationVerdict` (`QUALIFIED | REJECTED | INVALID_INSTRUMENT`) with v2.0.0 `gauntlet_version`, `9` `rating_profiles`, and read-only `verify_run(..., write_receipt=False)` by default.
-- `GauntletBridge.evaluate_checkpoint(adapter, out_dir=..., stage="intermediate"|"final", batch_size=..., external_panel=..., custody_dir=...)`: runs frozen T2 evaluation, verifies `weights_mutated == False`, restores `model.training`, and captures v2.0.0 `rating_profiles` + `QualificationVerdict`.
-- `GauntletBridge.compare_subjects(run_dirs, exposure_by_run=...)`: runs `gauntlet.scoring.compare_runs` (forwarding `exposure_by_run`) alongside `audit_matched_exposure()`.
-- `GauntletBridge.compare_cohorts(control_run_dirs, treatment_run_dirs, exposure_by_run=...)`: compares seed-replicated control vs treatment cohorts via GAUNTLET v2.0.0 `compare_cohorts` + Holm-Bonferroni + matched exposure enforcement.
-- `GauntletBridge.audit_x8_archive(archive_zip, checkpoints_zip=..., out_dir=...)`: invokes GAUNTLET v2.0.0 zero-retraining X8 campaign audit (`audit-x8`).
-- `GauntletBridge.build_job_resolver(rules)`: connects `PreregisteredCorrectiveRule` (matching `trigger_test_ids`, `trigger_epistemic_statuses`, `trigger_action_codes`, `trigger_target_layers`, and `require_blocking`) + GAUNTLET `DIAGNOSTICS.json` directly into `CampaignOrchestrator.run_registered_plan(..., job_resolver=...)`.
-- `GauntletBridge.execute_independent_confirmation(...)`: verifies `ConfirmLock`, checks `SEALED_REPEATED_ACCESS`, loads eligible checkpoints on disk, runs held-out `sealed_confirm_v1` evaluation, writes + cold-rescores `CONFIRM_EVIDENCE.jsonl`, computes McNemar/Holm-Bonferroni/paired bootstrap stats, and stamps `ConfirmLock.record_confirmation_execution(...)`.
-- `ScientificObligationLedger` (`obligations.py`): persists cross-campaign obligations and separates `training_complete` from `scientifically_complete`.
-- `GenericExperimentTrainer(..., allow_frozen=True)` + `migrate_optimizer_state(...)` (`runtime.py` / `v5_training/optimizer.py`): supports partial-freeze ownership and dynamic capacity expansion while preserving surviving active optimizer states.
+- **Palantiri (`anra_v5.planthir`)** manages declarative specs (`CampaignDesignSpec`), trainers, exact-resume vs `inference_only` checkpoints (`StateProviderRegistry`), multi-GPU adaptive wave scheduling (`run_adaptive_waves`), matched-exposure and `n_eff` replication accounting, verified archives, obligation ledgers, and custody locks.
+- **GAUNTLET (`gauntlet/`)** remains untouched as the independent judge: **v2/v3 (`73` registered testers + `gauntlet-scorer-v2.1`)** and **v4.0 (`28` orthogonal, self-calibrated live-GPU testers)**.
+- **[`gauntlet_bridge.py`](../../anra_v5/planthir/gauntlet_bridge.py)** connects both subsystems fail-closed without mutating `gauntlet/` benchmarks or thresholds.
+- **Zero-tolerance rules:**
+  - Verify `python -m gauntlet selfcheck` and `python -m gauntlet calibrate-v4` (`28/28`) before trusting evaluation results.
+  - Run `run_v4_stage0_preflight(..., fail_fast=True)` before burning GPU training hours; if it fails, stop and fix first.
+  - Keep `ADAPTER_ERROR` strictly separate from scientific `FAIL` (`v4_report_to_diagnostics_payload`): `ADAPTER_ERROR` is an adapter/device/schema/OOM wiring bug and must NEVER trigger model `G-CORR` rules or be read as `0%` model intelligence.
+
+## 3. GAUNTLET v4.0 Live-GPU & Handoff APIs (`GauntletBridge`)
+
+- `GauntletBridge.discover_v4_testers(stage=..., category=...)`: inspect the `28` Stage 0 (`10`) / Stage 1 (`14`) / Stage 2 (`4`) testers read-only (`python -m anra_v5.palantiri gauntlet-v4-discover`).
+- `GauntletBridge.build_live_adapter(model_id=..., architecture_id=..., io_contract=..., module=..., ...)`: wrap a live CPU/CUDA `nn.Module` or policy callable once with an explicit typed `IOContract` (`"byte_lm"`, `"choice_scorer"`, `"action_policy"`, `"numeric_readout"`).
+- `GauntletBridge.run_v4_stage0_preflight(adapter, dataset=..., loss_fn=..., weighted_loss_fn=..., train_step_fn=..., fail_fast=True)`: runs pre-train handshake, data leakage/solvability, gradient direction/cancellation, and mask/reachability checks.
+- `GauntletBridge.run_v4_stage1_checkpoint(adapter, batch_size=64, out_dir=..., leaderboard_path=...)`: runs all `14` Stage 1 testers while weights remain live in CUDA VRAM, caching prompts via `LiveEvalContext` and isolating any per-tester OOM.
+- `GauntletBridge.v4_report_to_diagnostics_payload(v4_report)`: splits `adapter_errors` from scientific `findings` (carrying `g_corr_hint`) before passing into `route_corrective_action` / `build_job_resolver`.
+- `GauntletBridge.run_v4_stage2_campaign(arm_reports, sealed_cases=..., out_dir=..., leaderboard_path=...)`: runs `G01–G04` (matched exposure, paired stats, regression matrix, sealed rescore) and writes `GAUNTLET_GPU_SCORECARD.{json,md}` + `GAUNTLET_LEADERBOARD.jsonl`.
+- `export_v4_handoff_archive(...)` / `GauntletBridge.export_v4_handoff_bundle(..., snapshot_files=..., as_zip=True)` + `GauntletBridge.evaluate_v4_handoff_bundle(...)`: emits and verifies `EVALUATION_HANDOFF_MANIFEST.json` (`gauntlet-handoff-manifest-v1`) + SHA-256 checksums + optional `model_snapshot/` for cross-branch offline scoring via `python -m gauntlet eval-bundle <zip>` or `python -m anra_v5.palantiri gauntlet-v4-eval-bundle --bundle <zip>`.
+- `build_tpu_gauntlet_adapter(...)`: for Kaggle TPU v5e-8 campaigns ([`TPU_V5E8_GUIDE.md`](TPU_V5E8_GUIDE.md)), creates a SHA-verified CPU mirror + `tpu_mark_step()` wrapper feeding GAUNTLET v4 Stage 0/1/2 with `ADAPTER_ERROR == 0` and honest `tpu_honesty_tag`.
+
+## 4. Level-8 + GAUNTLET v2/v3 Registry & Confirmation APIs
+
+- `GauntletBridge.discover_testers(...)`: discover all `73` registered v2/v3 testers read-only (`python -m anra_v5.palantiri gauntlet-discover`).
+- `GauntletBridge.qualify_before_training(...)` & `GauntletBridge.evaluate_checkpoint(...)`: frozen T0–T2 panels with `9` rating profiles and `weights_mutated == False`.
+- `GauntletBridge.compare_subjects(...)` & `GauntletBridge.compare_cohorts(...)`: matched-exposure cohort comparisons with Holm-Bonferroni statistics.
+- `GauntletBridge.build_job_resolver(rules)` & `GauntletBridge.route_corrective_action(...)`: preregistered corrective routing on verified findings.
+- `GauntletBridge.execute_independent_confirmation(...)` & `GauntletBridge.build_scientific_report(...)`: enforces `ConfirmLock` (`pending_confirm_jobs == []`), loads checkpoints from disk, cold-rescores `CONFIRM_EVIDENCE.jsonl`, and distinguishes `training_complete` from `scientifically_complete` alongside `ScientificObligationLedger`.

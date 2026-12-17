@@ -79,8 +79,13 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
             "audit_matched_exposure",
             "verify_recovery_next_step_parity",
             "compute_incremental_invalidation",
+            "StaticShapeBucketer",
+            "TpuStepEngine",
+            "audit_tpu_xla_hygiene",
+            "validate_bf16_tpu_forward_backward",
+            "run_tpu_u0000_preflight_gate",
         ),
-        "gauntlet_hooks": ("GauntletBridge.qualify_before_training",),
+        "gauntlet_hooks": ("GauntletBridge.qualify_before_training", "GauntletBridge.run_v4_stage0_preflight"),
         "summary": "Optimizer identity honesty, matched exposure, exact next-step recovery parity, and incremental invalidation.",
     },
     "transfer": {
@@ -111,7 +116,12 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
             "EvaluationCache.make_observation_key",
             "independent_replay_bundle",
         ),
-        "gauntlet_hooks": ("GauntletBridge.qualify_before_training", "GauntletBridge.evaluate_checkpoint"),
+        "gauntlet_hooks": (
+            "GauntletBridge.qualify_before_training",
+            "GauntletBridge.evaluate_checkpoint",
+            "GauntletBridge.run_v4_stage1_checkpoint",
+            "build_tpu_gauntlet_adapter",
+        ),
         "summary": "Public/private label separation, typed byte scoring, cold replay, and effective support accounting.",
     },
     "confirmation": {
@@ -127,7 +137,7 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
             "count_independent_replication_groups",
             "ScientificObligationLedger",
         ),
-        "gauntlet_hooks": ("GauntletBridge.execute_independent_confirmation",),
+        "gauntlet_hooks": ("GauntletBridge.execute_independent_confirmation", "GauntletBridge.run_v4_stage2_campaign"),
         "summary": "Sealed task-commitment lock, cold-rescored held-out confirmation, Holm-Bonferroni, and independent seed accounting.",
     },
     "delivery": {
@@ -143,8 +153,12 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
             "plan_remaining_updates_wave",
             "AttemptReservationLedger",
             "export_session_archives",
+            "TpuCampaignLauncher",
+            "plan_tpu_v5e8_sessions",
+            "save_portable_tpu_checkpoint",
+            "build_pinned_kaggle_tpu_notebook",
         ),
-        "gauntlet_hooks": ("GauntletBridge.build_job_resolver",),
+        "gauntlet_hooks": ("GauntletBridge.build_job_resolver", "GauntletBridge.export_v4_handoff_bundle"),
         "summary": "Multi-worker lane isolation, dual-reserve remaining-update admission, CAS retries, and ZIP custody exports.",
     },
 }
@@ -298,19 +312,22 @@ def index_platform_feedback(
 
     root = Path(repo_root).resolve()
     entries: list[dict[str, Any]] = []
-    for sub in ("research", "Experiment Result"):
+    scan_files: list[Path] = []
+    if (root / "PALANTIRI_FEEDBACK.md").is_file():
+        scan_files.append(root / "PALANTIRI_FEEDBACK.md")
+    for sub in ("research", "Experiment Result", "gauntlet/docs"):
         base = root / sub
-        if not base.is_dir():
+        if base.is_dir():
+            scan_files.extend(sorted(base.rglob("*.md")))
+    for p in scan_files:
+        try:
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
             continue
-        for p in sorted(base.rglob("*.md")):
-            try:
-                txt = p.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            if "PALANTIRI_FEEDBACK" not in txt:
-                continue
-            rel = str(p.relative_to(root)).replace("\\", "/")
-            entries.extend(parse_palantiri_feedback_blocks(txt, source_path=rel))
+        if "PALANTIRI_FEEDBACK" not in txt:
+            continue
+        rel = str(p.relative_to(root)).replace("\\", "/")
+        entries.extend(parse_palantiri_feedback_blocks(txt, source_path=rel))
 
     fix_map = {str(f.get("component", "")).lower(): dict(f) for f in verified_fixes if f.get("component")}
     q_terms = {t for t in str(query or "").lower().split() if len(t) >= 3}
@@ -425,8 +442,12 @@ def generate_agent_brief(
                     f"- **[{fb['component']} WORKAROUND]** Gap: {fb.get('gap_or_bug', '')} | Tested workaround: {fb.get('local_workaround', 'custom state wrapper')}"
                 )
 
-    if ev_hits["known_platform_gaps"] or ev_hits["findings"]:
+    if ev_hits["known_platform_gaps"] or ev_hits["findings"] or ev_hits.get("matched_workarounds"):
         lines.extend(["", "## Relevant Evidence & Known Platform Gaps"])
+        for w in ev_hits.get("matched_workarounds", ())[:3]:
+            lines.append(
+                f"- **Workaround** ({w.get('source_path', '')}): gap={w['gap_or_bug']} -> workaround={w.get('local_workaround', '')}"
+            )
         for g in ev_hits["known_platform_gaps"][:3]:
             lines.append(f"- **Gap/Doc** `{g['path']}`: {g['title']}")
         for f in ev_hits["findings"][:3]:
@@ -457,6 +478,7 @@ def generate_agent_brief(
             "index_entry_count": index["entry_count"],
             "findings": ev_hits["findings"][:4],
             "known_platform_gaps": ev_hits["known_platform_gaps"][:4],
+            "known_workarounds": ev_hits.get("matched_workarounds", [])[:4],
         },
         "brief_markdown": md,
         "approx_tokens": max(1, len(md) // 4),

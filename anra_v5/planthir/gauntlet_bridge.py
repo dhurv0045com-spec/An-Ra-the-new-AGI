@@ -36,6 +36,34 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _coerce_v4_io_contract(io_contract: Any) -> Any:
+    """Normalize IOContract | IOContractKind | str | Mapping into a gauntlet.v4.IOContract."""
+    from gauntlet.v4 import IOContract, IOContractKind
+
+    if isinstance(io_contract, IOContract):
+        return io_contract
+    if isinstance(io_contract, IOContractKind):
+        return IOContract(kind=io_contract)
+    if isinstance(io_contract, str):
+        return IOContract(kind=IOContractKind(io_contract.strip().lower()))
+    if isinstance(io_contract, Mapping):
+        return IOContract.from_dict(io_contract)
+    raise TypeError(f"Unsupported v4 io_contract type: {type(io_contract).__name__}")
+
+
+def _enrich_v4_report(report: Mapping[str, Any]) -> dict[str, Any]:
+    """Attach Palantiri G-CORR / ADAPTER_ERROR separation fields to a GAUNTLET v4 stage report."""
+    rep = dict(sanitize_for_json(report))
+    diag = GauntletBridge.v4_report_to_diagnostics_payload(rep)
+    counts = rep.get("counts") or {}
+    rep["passed"] = int(counts.get("FAIL", 0)) == 0 and int(counts.get("ADAPTER_ERROR", 0)) == 0
+    rep["has_adapter_error"] = bool(diag["has_adapter_error"])
+    rep["adapter_errors"] = list(diag["adapter_errors"])
+    rep["g_corr_hints"] = list(diag["g_corr_hints"])
+    rep["diagnostics_payload"] = diag
+    return rep
+
+
 def _file_or_dir_sha256(path: Path) -> str:
     lp = win_long_path(path)
     if lp.is_file():
@@ -829,7 +857,6 @@ class GauntletBridge:
 
         def _resolve(job: Any, completed_receipts: Mapping[str, Mapping[str, Any]]) -> Any:
             cur_job = fallback_resolver(job, completed_receipts) if fallback_resolver is not None else job
-            # Inspect explicit dependencies first, else all completed receipts in deterministic order
             dep_ids: list[str] = []
             for key in ("parent_job_id", "adaptation_parent_id"):
                 if cur_job.extra.get(key):
@@ -1374,6 +1401,312 @@ class GauntletBridge:
             write_json_safe(op / "SCIENTIFIC_REPORT.json", payload, indent=2, atomic=True)
             win_long_path(op / "SCIENTIFIC_REPORT.md").write_text(md_text, encoding="utf-8")
         return payload
+
+    # ------------------------------------------------------------------
+    # GAUNTLET v4.0 Native Live-GPU & Handoff Bundle Integration
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def discover_v4_testers(
+        *,
+        stage: int | None = None,
+        category: str | None = None,
+    ) -> dict[str, Any]:
+        """Discover curated GAUNTLET v4.0 testers read-only."""
+
+        from gauntlet.v4 import GAUNTLET_V4_VERSION, list_v4_testers
+
+        all_specs = list(list_v4_testers())
+        cat_norm = str(category).strip().lower() if category is not None else None
+        matched = []
+        by_stage: dict[str, int] = {"0": 0, "1": 0, "2": 0}
+        for spec in all_specs:
+            d = spec.to_dict() if hasattr(spec, "to_dict") else dict(spec)
+            s_key = str(d.get("stage", ""))
+            by_stage[s_key] = by_stage.get(s_key, 0) + 1
+            if stage is not None and int(d.get("stage", -1)) != int(stage):
+                continue
+            if cat_norm is not None and str(d.get("category", "")).strip().lower() != cat_norm:
+                continue
+            matched.append(d)
+
+        return {
+            "schema": "anra-planthir-gauntlet-v4-discovery-v1",
+            "mutates_files": False,
+            "gauntlet_v4_version": GAUNTLET_V4_VERSION,
+            "total_tests": len(all_specs),
+            "matched_count": len(matched),
+            "by_stage": by_stage,
+            "tests": matched,
+        }
+
+    @staticmethod
+    def build_live_adapter(
+        *,
+        model_id: str,
+        architecture_id: str,
+        io_contract: Any,
+        module: Any = None,
+        device: str = "auto",
+        batch_size: int = 32,
+        generate_fn: Callable[[Sequence[str], int], Sequence[Any]] | None = None,
+        score_choices_fn: Callable[[Sequence[str], Sequence[Sequence[str]]], Sequence[Mapping[str, float]]] | None = None,
+        predict_actions_fn: Callable[[Sequence[str], tuple[str, ...]], Sequence[Any]] | None = None,
+        predict_numeric_fn: Callable[[Sequence[str]], Sequence[Any]] | None = None,
+        forward_logits_fn: Callable[[torch.Tensor], torch.Tensor] | None = None,
+        ablate_fn: Callable[..., Sequence[Any]] | None = None,
+        stopping_diag_fn: Callable[..., Mapping[str, Any]] | None = None,
+        training_metadata: Mapping[str, Any] | None = None,
+    ) -> Any:
+        """Build a typed gauntlet.v4.LiveModelAdapter around a live CPU/GPU module or policy hook."""
+
+        from gauntlet.v4 import LiveModelAdapter
+
+        contract = _coerce_v4_io_contract(io_contract)
+        return LiveModelAdapter(
+            model_id=str(model_id),
+            architecture_id=str(architecture_id),
+            io_contract=contract,
+            module=module,
+            device=device,
+            batch_size=int(batch_size),
+            generate_fn=generate_fn,
+            score_choices_fn=score_choices_fn,
+            predict_actions_fn=predict_actions_fn,
+            predict_numeric_fn=predict_numeric_fn,
+            forward_logits_fn=forward_logits_fn,
+            ablate_fn=ablate_fn,
+            stopping_diag_fn=stopping_diag_fn,
+            training_metadata=dict(training_metadata or {}),
+        )
+
+    @staticmethod
+    def v4_report_to_diagnostics_payload(v4_report: Mapping[str, Any]) -> dict[str, Any]:
+        """Separate GAUNTLET v4 ADAPTER_ERROR instrumentation failures from scientific FAIL findings."""
+
+        findings: list[dict[str, Any]] = []
+        adapter_errors: list[dict[str, Any]] = []
+
+        for v in v4_report.get("verdicts", ()):
+            status = str(v.get("status", ""))
+            test_id = str(v.get("test_id", ""))
+            rc = dict(v.get("root_cause") or {})
+            if status == "ADAPTER_ERROR":
+                adapter_errors.append(
+                    {
+                        "test_id": test_id,
+                        "name": v.get("name"),
+                        "stage": v.get("stage"),
+                        "code": str(rc.get("code") or "ADAPTER_CONTRACT_ERROR"),
+                        "subsystem": str(rc.get("subsystem") or "adapter"),
+                        "detail": str(rc.get("detail") or v.get("reason") or ""),
+                        "next_action": str(rc.get("next_action") or ""),
+                        "g_corr_hint": v.get("g_corr_hint"),
+                    }
+                )
+            elif status == "FAIL":
+                action_code = str(v.get("g_corr_hint") or rc.get("code") or "")
+                findings.append(
+                    {
+                        "finding_id": f"v4::{test_id}",
+                        "evidence_ids": [test_id],
+                        "action_code": action_code,
+                        "target_layer": str(rc.get("subsystem", "unknown")),
+                        "symptom": str(rc.get("detail") or v.get("reason") or ""),
+                        "blocking": True,
+                        "epistemic_status": "CONFIRMED_DEFECT",
+                        "next_action": str(rc.get("next_action") or ""),
+                        "value": v.get("value"),
+                    }
+                )
+
+        return {
+            "schema": "anra-planthir-gauntlet-v4-diagnostics-v1",
+            "model_id": v4_report.get("model_id"),
+            "stage": v4_report.get("stage"),
+            "findings": findings,
+            "adapter_errors": adapter_errors,
+            "g_corr_hints": [f["action_code"] for f in findings if f["action_code"]],
+            "has_adapter_error": bool(adapter_errors),
+        }
+
+    @staticmethod
+    def run_v4_stage0_preflight(
+        adapter: Any,
+        *,
+        dataset: Mapping[str, Any] | None = None,
+        loss_fn: Callable[[torch.Tensor], torch.Tensor] | None = None,
+        weighted_loss_fn: Callable[[Sequence[float]], torch.Tensor] | None = None,
+        train_step_fn: Callable[[str], torch.Tensor] | None = None,
+        limits: Mapping[str, Any] | None = None,
+        out_dir: Path | str | None = None,
+        fail_fast: bool = True,
+        tester_ids: Sequence[str] | None = None,
+    ) -> dict[str, Any]:
+        """Execute GAUNTLET v4 Stage 0 pre-train gate (handshake, data, algorithm, architecture)."""
+
+        from gauntlet.v4 import run_stage0_preflight
+
+        raw = run_stage0_preflight(
+            adapter,
+            dataset=dataset,
+            loss_fn=loss_fn,
+            weighted_loss_fn=weighted_loss_fn,
+            train_step_fn=train_step_fn,
+            limits=limits,
+            out_dir=out_dir,
+            fail_fast=bool(fail_fast),
+            tester_ids=tester_ids,
+        )
+        return _enrich_v4_report(raw)
+
+    @staticmethod
+    def run_v4_stage1_checkpoint(
+        adapter: Any,
+        *,
+        limits: Mapping[str, Any] | None = None,
+        batch_size: int = 64,
+        out_dir: Path | str | None = None,
+        leaderboard_path: Path | str | None = None,
+        tester_overrides: Mapping[str, Callable[..., Any]] | None = None,
+    ) -> dict[str, Any]:
+        """Execute GAUNTLET v4 Stage 1 live-GPU checkpoint evaluation without reloading weights."""
+
+        from gauntlet.v4 import run_stage1_checkpoint
+
+        raw = run_stage1_checkpoint(
+            adapter,
+            limits=limits,
+            batch_size=int(batch_size),
+            out_dir=out_dir,
+            leaderboard_path=leaderboard_path,
+            tester_overrides=tester_overrides,
+        )
+        return _enrich_v4_report(raw)
+
+    @staticmethod
+    def run_v4_stage2_campaign(
+        arm_reports: Sequence[Mapping[str, Any]],
+        *,
+        sealed_cases: Mapping[str, Any] | None = None,
+        out_dir: Path | str | None = None,
+        leaderboard_path: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Execute GAUNTLET v4 Stage 2 cross-arm integration, stats, and sealed confirmation."""
+
+        from gauntlet.v4 import run_stage2_campaign
+
+        raw = run_stage2_campaign(
+            arm_reports,
+            sealed_cases=sealed_cases,
+            out_dir=out_dir,
+            leaderboard_path=leaderboard_path,
+        )
+        return _enrich_v4_report(raw)
+
+    @staticmethod
+    def export_v4_handoff_bundle(
+        out_path: Path | str,
+        *,
+        model_id: str,
+        architecture_id: str,
+        source_commit_sha: str,
+        checkpoint_path: Path | str,
+        io_contract: Any,
+        loader_entrypoint: str,
+        init_kwargs: Mapping[str, Any] | None = None,
+        training_metadata: Mapping[str, Any] | None = None,
+        snapshot_files: Sequence[Path | str] = (),
+        as_zip: bool = True,
+    ) -> dict[str, Any]:
+        """Write a self-describing GAUNTLET v4 EVALUATION_HANDOFF_MANIFEST bundle or .zip archive."""
+
+        from gauntlet.v4 import write_handoff_bundle
+
+        contract = _coerce_v4_io_contract(io_contract)
+        out = write_handoff_bundle(
+            out_path,
+            model_id=str(model_id),
+            architecture_id=str(architecture_id),
+            source_commit_sha=str(source_commit_sha),
+            checkpoint_path=checkpoint_path,
+            io_contract=contract,
+            loader_entrypoint=str(loader_entrypoint),
+            init_kwargs=init_kwargs,
+            training_metadata=training_metadata,
+            snapshot_files=snapshot_files,
+            as_zip=bool(as_zip),
+        )
+        out_p = Path(out)
+        digest = _file_or_dir_sha256(out_p)
+        return {
+            "schema": "anra-planthir-gauntlet-v4-bundle-export-v1",
+            "bundle_path": str(out_p),
+            "as_zip": bool(as_zip),
+            "bundle_sha256": digest,
+            "model_id": str(model_id),
+            "architecture_id": str(architecture_id),
+            "io_contract": contract.to_dict(),
+        }
+
+    @staticmethod
+    def evaluate_v4_handoff_bundle(
+        bundle_path: Path | str,
+        *,
+        out_dir: Path | str | None = None,
+        device: str = "auto",
+        batch_size: int = 32,
+        leaderboard_path: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Load any GAUNTLET v4 handoff bundle/zip and evaluate Stage 1; surface load errors cleanly."""
+
+        from gauntlet.v4 import AdapterContractError, load_handoff_bundle
+
+        try:
+            adapter = load_handoff_bundle(bundle_path, device=device, batch_size=int(batch_size))
+        except AdapterContractError as exc:
+            err_entry = {
+                "test_id": "BUNDLE_LOAD",
+                "name": "Handoff Bundle Load",
+                "stage": 1,
+                "category": "bundle",
+                "status": "ADAPTER_ERROR",
+                "metric_name": "score",
+                "value": None,
+                "ci95": None,
+                "n": 0,
+                "elapsed_ms": 0.0,
+                "reason": exc.detail,
+                "root_cause": {
+                    "code": exc.code,
+                    "subsystem": f"adapter@{exc.probe_name}",
+                    "detail": exc.detail,
+                    "next_action": "Fix EVALUATION_HANDOFF_MANIFEST.json, checkpoint SHA-256, or loader entrypoint.",
+                },
+                "g_corr_hint": f"FIX_ADAPTER_{exc.code}",
+            }
+            raw_err = {
+                "schema": "gauntlet-v4-stage-report",
+                "stage": 1,
+                "model_id": Path(bundle_path).name,
+                "architecture_id": "unknown",
+                "device": str(device),
+                "contract_kind": None,
+                "elapsed_ms": 0.0,
+                "counts": {"PASS": 0, "FAIL": 0, "NOT_APPLICABLE": 0, "ADAPTER_ERROR": 1},
+                "preflight_passed": False,
+                "verdicts": [err_entry],
+                "case_outcomes": {},
+                "training_metadata": {},
+            }
+            return _enrich_v4_report(raw_err)
+
+        return GauntletBridge.run_v4_stage1_checkpoint(
+            adapter,
+            batch_size=int(batch_size),
+            out_dir=out_dir,
+            leaderboard_path=leaderboard_path,
+        )
 
 
 __all__ = [
