@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from statistics import mean
+from math import isfinite
 from typing import Any, Mapping, Sequence
 from zipfile import ZipFile
 
@@ -86,11 +86,13 @@ def replay_v91_archive(
     if not ap.is_file():
         raise FileNotFoundError(f"V9.1 archive not found: {ap}")
 
+    if out_path is not None and Path(out_path).exists() and Path(out_path).samefile(ap):
+        raise ValueError("Replay output cannot overwrite the input archive")
     arch_sha = _file_sha256(ap)
     if verify_archive_sha and arch_sha != EXPECTED_V91_ARCHIVE_SHA256:
         raise ValueError(f"ARCHIVE_SHA256_MISMATCH:{arch_sha}!={EXPECTED_V91_ARCHIVE_SHA256}")
 
-    already_verified_manifest = False
+    index = None
     if pairs_override is not None:
         pairs = list(pairs_override)
     else:
@@ -98,8 +100,7 @@ def replay_v91_archive(
             from experiments.v91.data import panel  # type: ignore
             from experiments.v91.rescore import verify as v91_verify  # type: ignore
 
-            _ = v91_verify(ap, expected_source)
-            already_verified_manifest = True
+            index = v91_verify(ap, expected_source)
             pairs = list(panel("confirm", False))
         except ImportError as exc:
             raise ImportError(
@@ -112,28 +113,35 @@ def replay_v91_archive(
             raise ValueError("MISSING_REQUIRED_V91_BUNDLE_FILES")
 
         manifest = json.loads(zf.read("BUNDLE_MANIFEST.json"))
-        for rec in manifest.get("files", ()):
-            fname = str(rec["name"])
-            if fname not in names:
-                raise ValueError(f"MANIFEST_MISSING_MEMBER:{fname}")
-            if already_verified_manifest and fname.endswith(".pt"):
-                continue
-            actual_sha = hashlib.sha256(zf.read(fname)).hexdigest()
-            if actual_sha != str(rec["sha256"]):
-                raise ValueError(f"MANIFEST_HASH_MISMATCH:{fname}:{actual_sha}!={rec['sha256']}")
+        inventory = [rec["name"] for rec in manifest["files"]]
+        if (len(names) != len(zf.namelist()) or len(inventory) != len(set(inventory))
+                or set(inventory) != names - {"BUNDLE_MANIFEST.json"}):
+            raise ValueError("MANIFEST_INVENTORY_MISMATCH")
+        if index is None:  # The full rescorer has already verified every member otherwise.
+            for rec in manifest["files"]:
+                fname = rec["name"]
+                with zf.open(fname) as member:
+                    digest = hashlib.sha256()
+                    for chunk in iter(lambda: member.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                if digest.hexdigest() != rec["sha256"]:
+                    raise ValueError(f"MANIFEST_HASH_MISMATCH:{fname}")
 
         primary = json.loads(zf.read("PRIMARY.json"))
         comparisons = json.loads(zf.read("COMPARISONS.json"))
-        bundle_source = str(primary.get("source") or manifest.get("source") or "")
-        bundle_protocol = str(primary.get("protocol") or manifest.get("protocol") or "")
-        if expected_source and bundle_source and bundle_source != expected_source:
-            raise ValueError(f"SOURCE_PIN_MISMATCH:{bundle_source}!={expected_source}")
-        if expected_protocol and bundle_protocol and bundle_protocol != expected_protocol:
-            raise ValueError(f"PROTOCOL_PIN_MISMATCH:{bundle_protocol}!={expected_protocol}")
+        bundle_source = manifest.get("source")
+        bundle_protocol = manifest.get("protocol_sha256", manifest.get("protocol"))
+        if bundle_source != expected_source or primary.get("source", bundle_source) != bundle_source:
+            raise ValueError("SOURCE_PIN_MISMATCH")
+        if bundle_protocol != expected_protocol or primary.get("protocol", bundle_protocol) != bundle_protocol:
+            raise ValueError("PROTOCOL_PIN_MISMATCH")
 
         confirm_files = sorted(n for n in names if n.startswith("confirmation/") and n.endswith(".json"))
         receipt_files = sorted(n for n in names if n.startswith("receipts/") and n.endswith(".json"))
         coord_files = sorted(n for n in names if n.endswith("COORDINATOR_RECEIPT.json"))
+
+        if not pairs or not confirm_files:
+            raise ValueError("NO_CONFIRMATION_EVIDENCE")
 
         # Check active recovery slots
         active_slots = []
@@ -167,6 +175,9 @@ def replay_v91_archive(
                 pair_valid = True
                 for case_obj, logits in zip(pair["cases"], logits_seq[2 * i : 2 * i + 2], strict=True):
                     solved = _solve_public_prompt(case_obj["prompt"])
+                    if (not isinstance(logits, list) or len(logits) != len(_ACTIONS)
+                            or any(type(x) not in (float, int) or not isfinite(x) for x in logits)):
+                        raise ValueError(f"INVALID_ACTION_LOGITS:{cfile}:pair={i}")
                     chosen = _ACTIONS[max(range(4), key=lambda k: float(logits[k]))]
                     gold = solved["oracle_action"]
                     pair_valid &= chosen == gold
@@ -204,7 +215,10 @@ def replay_v91_archive(
                 st = per_arm_stats[arm]
                 st["pairs"] += 1
                 st["pairs_ok"] += int(pair_valid)
-                if bool(pair_valid) != bool(stored_rows[i].get("correct")):
+                stored = stored_rows[i]
+                if (stored.get("correct") is not pair_valid
+                        or stored.get("parent", pair["parent"]) != pair["parent"]
+                        or stored.get("family", pair["family"]) != pair["family"]):
                     raise ValueError(f"SHUFFLED_OR_TAMPERED_PREDICTIONS:{cfile}:pair={i}:commitment_mismatch")
 
         arm_summaries: dict[str, dict[str, Any]] = {}
@@ -220,7 +234,8 @@ def replay_v91_archive(
             }
 
         regret_cmp = None
-        if "numeric" in decision_rows_by_arm and "value" in decision_rows_by_arm:
+        matched = bool(arm_seeds.get("numeric")) and arm_seeds["numeric"] == arm_seeds.get("value")
+        if matched:
             regret_cmp = compare_decision_regret(decision_rows_by_arm["numeric"], decision_rows_by_arm["value"])
 
         # Generic zero-hardcoding exploratory anomaly scan on oracle-ABSTAIN subset
@@ -259,36 +274,43 @@ def replay_v91_archive(
         gates_passed = sum(1 for v in gates.values() if v is True)
         gates_total = len(gates)
 
-        req_fits = sum(1 for k in receipt_files if not Path(k).stem.startswith("rep"))
-        opt_fits = sum(1 for k in receipt_files if Path(k).stem.startswith("rep"))
-        if req_fits + opt_fits == len(receipt_files):
-            # Exact classification using manifest / comparisons metadata if present
-            req_cnt = sum(1 for j in jobs_map.values() if not j.get("optional", False)) or len(receipt_files)
-            opt_cnt = sum(1 for j in jobs_map.values() if j.get("optional", False))
-            if opt_cnt == 0 and len(receipt_files) == 92:
-                req_cnt, opt_cnt = 80, 12
+        if index is not None:
+            required = index["required"]
+            optional = index["registered"] - required
+            coverage = (
+                f"required {required - len(index['pending'])}/{required}, "
+                f"optional {optional - len(index['optional_pending'])}/{optional}, "
+                f"confirmation {len(confirm_files)}/{len(confirm_files) + len(index['pending_confirmation'])}"
+            )
         else:
-            req_cnt, opt_cnt = len(receipt_files), 0
+            coverage = f"panel override, {len(receipt_files)} receipts, {len(confirm_files)} confirmations"
 
         coord_wall_s = sum(float(json.loads(zf.read(cf)).get("total_wall_seconds", 0.0)) for cf in coord_files)
         val_summary = arm_summaries.get("value", {})
         num_summary = arm_summaries.get("numeric", {})
-        joint_gain_pp = (
-            round((val_summary.get("joint_accuracy", 0.0) - num_summary.get("joint_accuracy", 0.0)) * 100.0, 4)
-            if val_summary and num_summary
-            else None
-        )
+        joint_gain_pp = None
+        finding = "Value and Numeric lack matched confirmation seeds."
+        if matched:
+            deltas = []
+            for key, label in (("joint_accuracy", "joint accuracy"), ("query_recall", "QUERY recall"),
+                               ("abstain_recall", "ABSTAIN recall"), ("mean_regret_cents", "regret")):
+                if val_summary[key] is None or num_summary[key] is None:
+                    continue
+                diff = val_summary[key] - num_summary[key]
+                if key == "joint_accuracy":
+                    joint_gain_pp = round(100 * diff, 4)
+                effect = f"{diff:+.3f} cents" if key == "mean_regret_cents" else f"{100 * diff:+.2f} pp"
+                deltas.append(f"{label} {effect}")
+            finding = f"Value minus Numeric on {len(arm_seeds['value'])} matched seeds - " + ", ".join(deltas)
 
         companion_summary = (
-            f"required {req_cnt}/{req_cnt}, optional {opt_cnt}/30, "
-            f"confirmation {len(confirm_files)}/{len(confirm_files)}, "
-            f"replay verified, primary threshold failed ({gates_passed}/{gates_total} gates), "
+            f"{coverage}, replay verified, {gates_passed}/{gates_total} gates passed, "
             f"causal explanation unresolved, promotion withheld"
         )
 
         handoff = build_owner_handoff_summary(
             what_changed_our_mind={
-                "finding": "Value improves fresh/confirm joint accuracy vs Numeric (+6.80 pp on V9.1) via +45.68 pp QUERY recall, but worsens ABSTAIN recall and raises regret.",
+                "finding": finding,
                 "joint_gain_pp": joint_gain_pp,
                 "fallback_share_of_excess_regret": (regret_cmp or {}).get("fallback_share_of_excess_regret"),
                 "gates_passed": f"{gates_passed}/{gates_total}",
@@ -297,7 +319,7 @@ def replay_v91_archive(
             what_failed_first={
                 "top_exploratory_slice": abstain_anomalies["slices"][0] if abstain_anomalies["slices"] else None,
                 "cause_status": "CAUSE_UNRESOLVED",
-                "competing_explanations": ["label_asymmetry_for_symbol_B", "outside_option_magnitude_interference_with_utility_head"],
+                "competing_explanations": ["symbol asymmetry", "outside-option magnitude effects"] if abstain_anomalies["slices"] else [],
                 "cheapest_discriminator": "Exact A/B symbol swap with output remapping at matched stakes & controlled outside values.",
             },
             what_survived={
@@ -310,7 +332,7 @@ def replay_v91_archive(
             what_did_palantiri_save={"usage_receipts_present": False},
             what_should_next_agent_change={
                 "smallest_change": "Test exact A/B symbol swap + normalized stakes without touching frozen confirmation panels.",
-                "invalidated_work": "Unconfirmed exploratory claims on exposed 192-pair confirm panel require fresh worlds.",
+                "invalidated_work": f"Exploratory claims on the exposed {len(pairs)}-pair panel require fresh worlds.",
             },
         )
 

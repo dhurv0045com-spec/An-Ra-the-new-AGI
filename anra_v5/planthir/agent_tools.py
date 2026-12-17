@@ -699,6 +699,10 @@ def planthir_spec_schema() -> dict[str, Any]:
             "shield",
             "scientific-shield",
             "gauntlet-discover",
+            "gauntlet-v4-discover",
+            "gauntlet-v4-eval-bundle",
+            "tpu-info",
+            "tpu-preflight",
             "obligations",
             "plan-notebooks",
             "status",
@@ -1753,23 +1757,101 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["level8_scientific_shield"] = {"passed": False, "error": str(exc)}
 
-    # 9. Native GAUNTLET integration read-only discovery check
+    # 9. Native GAUNTLET integration read-only discovery check (v2/v3 + v4 live-GPU)
     try:
         from .gauntlet_bridge import GauntletBridge
 
         g_disc = GauntletBridge.discover_testers()
         g_ok = int(g_disc.get("total_tests", 0)) >= 50
+        v4_version = None
+        v4_testers = 0
+        v4_available = False
+        try:
+            v4_disc = GauntletBridge.discover_v4_testers()
+            v4_version = v4_disc.get("gauntlet_v4_version")
+            v4_testers = int(v4_disc.get("total_tests", 0))
+            v4_available = True
+            if v4_testers < 28:
+                g_ok = False
+        except ImportError:
+            v4_available = False
         checks["gauntlet_integration"] = {
             "passed": g_ok,
             "gauntlet_version": g_disc.get("gauntlet_version"),
             "scorer_version": g_disc.get("scorer_version"),
             "registered_testers": int(g_disc.get("total_tests", 0)),
+            "v4_available": v4_available,
+            "gauntlet_v4_version": v4_version,
+            "v4_testers": v4_testers,
         }
         if not g_ok:
             all_ok = False
     except Exception as exc:
         all_ok = False
         checks["gauntlet_integration"] = {"passed": False, "error": str(exc)}
+
+    # 10. V9 replication accounting & separable lineage identity guard
+    try:
+        from .replication import (
+            REPLICATION_ACCOUNTING_SCHEMA,
+            compute_correlated_mean_variance,
+        )
+
+        var_diag = compute_correlated_mean_variance(sigma_sq=1.0, n_groups=2, m_per_group=2, rho=1.0)
+        rep_ok = abs(float(var_diag["naive_se_underestimation_factor"]) - (2.0 ** 0.5)) < 1e-9
+        checks["replication_accounting_guard"] = {
+            "passed": rep_ok,
+            "schema": REPLICATION_ACCOUNTING_SCHEMA,
+            "se_underestimation_n2_m2_rho1": round(float(var_diag["naive_se_underestimation_factor"]), 6),
+        }
+        if not rep_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["replication_accounting_guard"] = {"passed": False, "error": str(exc)}
+
+    # 11. Kaggle TPU v5e-8 readiness (runtime detection, XLA AST hygiene, and native BF16 probe)
+    try:
+        from .tpu import (
+            TPU_V5E_8_SPEC,
+            audit_tpu_xla_hygiene,
+            detect_tpu_runtime,
+            validate_bf16_tpu_forward_backward,
+        )
+
+        tpu_rt = detect_tpu_runtime()
+        clean_hyg = audit_tpu_xla_hygiene("def step(x):\n    return x * 2\n")
+        bad_hyg = audit_tpu_xla_hygiene(
+            "scaler = GradScaler('cuda')\n"
+            "t = torch.tensor([1.0], dtype=torch.float16).to('cuda')\n"
+            "xmp.spawn(fn, nprocs=8)\n"
+            "dl = DataLoader(ds, pin_memory=True)\n"
+        )
+        bad_codes = {f["code"] for f in bad_hyg["findings"]}
+        probe_net = torch.nn.Sequential(torch.nn.Linear(8, 8), torch.nn.ReLU(), torch.nn.Linear(8, 2))
+        bf16_res = validate_bf16_tpu_forward_backward(
+            probe_net,
+            lambda m: (m(torch.ones((2, 8), dtype=torch.float32)) ** 2).mean(),
+        )
+        guard_ok = bool(
+            clean_hyg["passed"]
+            and (not bad_hyg["passed"])
+            and {"PJRT_NPROCS_INVALID", "PIN_MEMORY_TRUE_ON_TPU", "CUDA_DEVICE_STRING_IN_TPU_CODE"}.issubset(bad_codes)
+        )
+        tpu_ok = bool(guard_ok and bf16_res["passed"])
+        checks["tpu_v5e8_readiness"] = {
+            "passed": tpu_ok,
+            "tpu_available": bool(tpu_rt["tpu_available"]),
+            "honesty_tag": tpu_rt["honesty_tag"],
+            "target_accelerator": TPU_V5E_8_SPEC.accelerator,
+            "bf16_gate_status": bf16_res["status"],
+            "hygiene_guard_active": guard_ok,
+        }
+        if not tpu_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["tpu_v5e8_readiness"] = {"passed": False, "error": str(exc)}
 
     return {
         "schema": "anra-planthir-doctor-v1",
@@ -1812,6 +1894,10 @@ def agent_info() -> dict[str, Any]:
             "shield": {"mutates_files": False, "trains": False},
             "scientific-shield": {"mutates_files": False, "trains": False},
             "gauntlet-discover": {"mutates_files": False, "trains": False},
+            "gauntlet-v4-discover": {"mutates_files": False, "trains": False},
+            "gauntlet-v4-eval-bundle": {"mutates_files": "only with --out or --leaderboard", "trains": False},
+            "tpu-info": {"mutates_files": False, "trains": False},
+            "tpu-preflight": {"mutates_files": "only with --output", "trains": False},
             "obligations": {"mutates_files": "unless --read-only", "trains": False},
             "plan-notebooks": {"mutates_files": False, "trains": False},
             "status": {"mutates_files": False, "trains": False},

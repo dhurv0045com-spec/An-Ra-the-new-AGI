@@ -755,3 +755,7 @@ Implemented gauntlet/v4 (io_contract, tasks, curated 28-tester Stage 0/1/2 regis
 Enforced typed IOContract (byte_lm, choice_scorer, action_policy, numeric_readout), 3-probe CUDA handshake, structured task/renderer decoupling, strict 4-state verdicts (PASS/FAIL/NOT_APPLICABLE/ADAPTER_ERROR), and Palantiri handoff spec.
 Verified python -m gauntlet calibrate-v4 passed 28/28, python -m gauntlet selfcheck passed, and pytest passed 40/40 across v4 calibration/GPU/bundle, registry/planner, review, Palantiri Level-8, and V9.1 tests (local CPU; CUDA hardware execution untested).
 Preserved full GAUNTLET v2.0.0 & Palantiri L8 compatibility; published handoff spec at gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md.
+
+### 2026-12-17 | Antigravity | Sync Palantiri Level-8 GAUNTLET v4.0, Kaggle TPU v5e-8 & Strict Manuals from palantiri
+- Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) onto `Elendril` without overwriting branch-specific code.
+- Verified cleanly with `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`) and targeted TPU/GAUNTLET-v4/manual test suites.

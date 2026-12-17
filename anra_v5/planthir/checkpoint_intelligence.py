@@ -29,6 +29,7 @@ from .adapters.v8_adapter import V8ObservablePolicy
 from .archives import win_long_path
 from .contracts import UniversalAction, UniversalObservation
 from .evidence import verify_single_planthir_zip
+from .execution import write_json_safe
 
 _HEX64 = set("0123456789abcdef")
 
@@ -1341,6 +1342,129 @@ def build_deterministic_retraining_recipe(
     }
 
 
+def _torch_load_cpu(path: Path) -> Any:
+    lp = win_long_path(path)
+    try:
+        return torch.load(lp, map_location="cpu", weights_only=False)
+    except TypeError:
+        return torch.load(lp, map_location="cpu")
+
+
+def save_exact_checkpoint_with_providers(
+    ckpt_dir: Path | str,
+    *,
+    model_state: Mapping[str, Any],
+    optimizer_state: Mapping[str, Any],
+    rng_state: Mapping[str, Any],
+    stream_cursor: Any,
+    scaler_state: Mapping[str, Any] | None = None,
+    state_providers: Mapping[str, Any] | None = None,
+    metadata: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Save exact training state plus named custom state providers with per-provider SHA-256 verification."""
+
+    root = Path(ckpt_dir)
+    win_long_path(root).mkdir(parents=True, exist_ok=True)
+    prov_dir = root / "providers"
+    win_long_path(prov_dir).mkdir(parents=True, exist_ok=True)
+
+    core_path = root / "exact_core_state.pt"
+    core_payload = {
+        "model_state": dict(model_state),
+        "optimizer_state": dict(optimizer_state),
+        "rng_state": dict(rng_state),
+        "stream_cursor": stream_cursor,
+        "scaler_state": dict(scaler_state) if scaler_state is not None else None,
+        "metadata": dict(metadata or {}),
+    }
+    torch.save(core_payload, win_long_path(core_path))
+    core_sha = sha256(win_long_path(core_path).read_bytes()).hexdigest()
+
+    provider_manifest: dict[str, dict[str, Any]] = {}
+    for raw_name, prov in sorted((state_providers or {}).items()):
+        name = str(raw_name).strip()
+        if not name:
+            raise ValueError("State provider name must be non-empty")
+        safe_name = "".join(c if c.isalnum() or c in "-_." else "_" for c in name)
+        state_val = prov.state_dict() if hasattr(prov, "state_dict") and callable(prov.state_dict) else (prov() if callable(prov) else prov)
+        p_file = prov_dir / f"{safe_name}.pt"
+        torch.save(state_val, win_long_path(p_file))
+        p_sha = sha256(win_long_path(p_file).read_bytes()).hexdigest()
+        provider_manifest[name] = {
+            "provider_name": name,
+            "file": f"providers/{safe_name}.pt",
+            "sha256": p_sha,
+            "byte_size": int(win_long_path(p_file).stat().st_size),
+        }
+
+    manifest = {
+        "schema": "anra-planthir-checkpoint-providers-v1",
+        "core_file": "exact_core_state.pt",
+        "core_sha256": core_sha,
+        "providers": provider_manifest,
+        "metadata": dict(metadata or {}),
+    }
+    write_json_safe(root / "CHECKPOINT_PROVIDERS_MANIFEST.json", manifest, indent=2, atomic=True)
+    return manifest
+
+
+def restore_exact_checkpoint_with_providers(
+    ckpt_dir: Path | str,
+    *,
+    state_providers: Mapping[str, Any] | None = None,
+    require_all_providers: bool = True,
+) -> dict[str, Any]:
+    """Restore core state + verified named custom state providers, failing closed on missing or tampered state."""
+
+    root = Path(ckpt_dir)
+    man_path = win_long_path(root / "CHECKPOINT_PROVIDERS_MANIFEST.json")
+    if not man_path.is_file():
+        raise FileNotFoundError(f"CHECKPOINT_PROVIDERS_MANIFEST.json missing in {root}")
+    manifest = json.loads(man_path.read_text(encoding="utf-8"))
+
+    core_path = win_long_path(root / str(manifest.get("core_file", "exact_core_state.pt")))
+    if not core_path.is_file():
+        raise FileNotFoundError(f"MISSING_CORE_STATE_FILE:{core_path}")
+    actual_core_sha = sha256(core_path.read_bytes()).hexdigest()
+    if actual_core_sha != str(manifest.get("core_sha256", "")):
+        raise ValueError(
+            f"CORE_STATE_SHA256_MISMATCH:expected={manifest.get('core_sha256')}:actual={actual_core_sha}"
+        )
+    core_payload = dict(_torch_load_cpu(core_path))
+
+    declared_providers = dict(manifest.get("providers", {}))
+    restored_provider_states: dict[str, Any] = {}
+    targets = dict(state_providers or {})
+
+    if require_all_providers:
+        missing_targets = sorted(set(declared_providers) - set(targets))
+        if missing_targets:
+            raise ValueError(f"MISSING_STATE_PROVIDER:{missing_targets}")
+
+    for name, info in sorted(declared_providers.items()):
+        p_file = win_long_path(root / str(info["file"]))
+        if not p_file.is_file():
+            raise FileNotFoundError(f"MISSING_PROVIDER_STATE_FILE:{name}:{p_file}")
+        act_sha = sha256(p_file.read_bytes()).hexdigest()
+        if act_sha != str(info["sha256"]):
+            raise ValueError(
+                f"STATE_PROVIDER_SHA256_MISMATCH:{name}:expected={info['sha256']}:actual={act_sha}"
+            )
+        loaded_val = _torch_load_cpu(p_file)
+        restored_provider_states[name] = loaded_val
+        if name in targets and hasattr(targets[name], "load_state_dict") and callable(targets[name].load_state_dict):
+            targets[name].load_state_dict(loaded_val)
+
+    return {
+        "schema": "anra-planthir-restored-providers-v1",
+        "verified": True,
+        "core_sha256": actual_core_sha,
+        "core_state": core_payload,
+        "provider_states": restored_provider_states,
+        "restored_providers": sorted(restored_provider_states),
+    }
+
+
 __all__ = [
     "CheckpointCatalog",
     "CheckpointRecord",
@@ -1348,4 +1472,6 @@ __all__ = [
     "build_deterministic_retraining_recipe",
     "load_legacy_byte_checkpoint",
     "locate_checkpoint_store_root",
+    "restore_exact_checkpoint_with_providers",
+    "save_exact_checkpoint_with_providers",
 ]

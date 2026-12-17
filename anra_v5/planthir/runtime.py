@@ -54,7 +54,7 @@ from .custody import (
     verify_production_split_disjointness,
     verify_split_disjointness,
 )
-from .design import audit_matched_exposure, validate_paired_arm_records_preflight
+from .design import audit_matched_exposure, canonical_graph_isomorphism_hash, validate_paired_arm_records_preflight
 from .execution import dump_json_safe, sanitize_for_json, write_json_safe
 from .instrument import amp_autocast_context, validate_byte_decoder_resilience
 from .notebooks import build_pinned_kaggle_notebook, serialize_pinned_notebook, verify_pinned_notebook_bytes
@@ -1345,12 +1345,18 @@ class StaticPromptKernel:
         return ("ANSWER", str(raw_arg))
 
     def structural_signature(self, world: Mapping[str, Any]) -> str:
-        return str(
+        sig = (
             world.get("canonical_family_key")
             or world.get("sig")
             or world.get("family_id")
-            or f"hops:{world.get('hops', 1)}"
+            or world.get("family")
         )
+        if sig is not None and str(sig).strip():
+            return str(sig)
+        live_rows = world.get("live_rows")
+        if live_rows:
+            return f"graph:{canonical_graph_isomorphism_hash(live_rows)}"
+        return f"hops:{world.get('hops', 1)}"
 
     def inject_distractor(self, world: Mapping[str, Any]) -> dict[str, Any]:
         w = dict(world)
@@ -2605,6 +2611,8 @@ class CampaignOrchestrator:
 
         pending = [j for j in jobs if j.job_id not in completed]
         wave_receipts: list[dict[str, Any]] = []
+        failed_jobs: set[str] = set()
+        failed_worker_details: dict[str, dict[str, Any]] = {}
         n_devs = max(1, len(devices))
         for w_idx, start in enumerate(range(0, len(pending), n_devs)):
             chunk = pending[start : start + n_devs]
@@ -2629,9 +2637,21 @@ class CampaignOrchestrator:
             rec = sched.run(worker_specs)
             wave_receipts.append(rec)
             completed.update(rec["succeeded_workers"])
+            for w_rec in rec.get("workers", ()):
+                wid = str(w_rec.get("worker_id", ""))
+                if w_rec.get("status") == "SUCCEEDED":
+                    failed_jobs.discard(wid)
+                    failed_worker_details.pop(wid, None)
+                elif wid:
+                    failed_jobs.add(wid)
+                    failed_worker_details[wid] = {
+                        k: w_rec.get(k)
+                        for k in ("worker_id", "status", "returncode", "device", "stderr_tail")
+                        if k in w_rec
+                    }
             done_file.write_text(dump_json_safe({"completed_jobs": sorted(completed)}), encoding="utf-8")
 
-        all_done = len(completed) >= len(jobs)
+        all_done = len(completed) >= len(jobs) and not failed_jobs
         summary = {
             "schema": "anra-planthir-campaign-status-v1",
             "campaign_id": self.campaign_id,
@@ -2639,6 +2659,262 @@ class CampaignOrchestrator:
             "total_jobs": len(jobs),
             "completed_count": len(completed),
             "completed_jobs": sorted(completed),
+            "failed_count": len(failed_jobs),
+            "failed_jobs": sorted(failed_jobs),
+            "failed_worker_details": dict(sorted(failed_worker_details.items())),
+            "waves": wave_receipts,
+        }
+        (self.work_dir / "CAMPAIGN_STATUS.json").write_text(dump_json_safe(summary), encoding="utf-8")
+        return summary
+
+    def run_adaptive_waves(
+        self,
+        jobs: Sequence[SessionJob],
+        *,
+        command_builder: Callable[[SessionJob, Path], tuple[str, ...]],
+        devices: Sequence[str] = ("cuda:0", "cuda:1"),
+        resume: bool = False,
+        initial_sec_per_update: float = 0.05,
+        remaining_wall_seconds: float = 36000.0,
+        free_disk_bytes: int | None = None,
+        working_reserve_bytes: int = 512 * 1024 * 1024,
+        export_reserve_bytes: int = 1024 * 1024 * 1024,
+        per_job_disk_bytes: int = 64 * 1024 * 1024,
+        completed_updates_map: Mapping[str, int] | None = None,
+        repro_command_template: str = "python -m anra_v5.palantiri doctor",
+    ) -> dict[str, Any]:
+        """Adaptive multi-wave execution with measured throughput repricing, dual disk reserves, events & failure grouping."""
+        from datetime import datetime, timezone
+        from .execution import _append_jsonl
+        from .incremental import plan_remaining_updates_wave
+
+        def _utc_iso() -> str:
+            return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        events_path = self.work_dir / "CAMPAIGN_EVENTS.jsonl"
+        done_file = self.work_dir / "COMPLETED_JOBS.json"
+        progress_file = self.work_dir / "COMPLETED_UPDATES.json"
+        completed: set[str] = set()
+        if resume and done_file.is_file():
+            completed = set(json.loads(done_file.read_text(encoding="utf-8")).get("completed_jobs", []))
+
+        upd_progress: dict[str, int] = {str(k): int(v) for k, v in (completed_updates_map or {}).items()}
+        if resume and progress_file.is_file():
+            saved_p = json.loads(progress_file.read_text(encoding="utf-8"))
+            for k, v in saved_p.items():
+                upd_progress[str(k)] = max(int(upd_progress.get(str(k), 0)), int(v))
+
+        n_devs = max(1, len(devices))
+        observed_sec_per_update = max(1e-6, float(initial_sec_per_update))
+        wall_remaining = max(0.0, float(remaining_wall_seconds))
+        avail_disk = (
+            int(free_disk_bytes)
+            if free_disk_bytes is not None
+            else int(measure_free_disk_bytes(self.work_dir))
+        )
+
+        wave_receipts: list[dict[str, Any]] = []
+        failed_jobs: set[str] = set()
+        failed_worker_details: dict[str, dict[str, Any]] = {}
+        grouped_failures: dict[str, dict[str, Any]] = {}
+        deferred_jobs: list[dict[str, Any]] = []
+        attempted_jobs: set[str] = set()
+        w_idx = 0
+
+        while True:
+            remaining_queue = [
+                j
+                for j in jobs
+                if j.job_id not in completed
+                and int(upd_progress.get(j.job_id, 0)) < int(j.updates)
+                and j.job_id not in attempted_jobs
+            ]
+            if not remaining_queue or wall_remaining <= 0.0:
+                break
+
+            plan = plan_remaining_updates_wave(
+                [
+                    {
+                        "job_id": j.job_id,
+                        "target_updates": int(j.updates),
+                        "completed_updates": int(upd_progress.get(j.job_id, 0)),
+                        "disk_bytes": int(j.extra.get("disk_bytes", per_job_disk_bytes) or 0),
+                    }
+                    for j in remaining_queue
+                ],
+                observed_sec_per_update=observed_sec_per_update,
+                remaining_wall_seconds=wall_remaining,
+                free_disk_bytes=avail_disk,
+                working_reserve_bytes=working_reserve_bytes,
+                export_reserve_bytes=export_reserve_bytes,
+                num_lanes=n_devs,
+                per_job_disk_bytes=per_job_disk_bytes,
+            )
+            admitted_by_id = {
+                a["job_id"]: a
+                for a in plan["admitted_jobs"]
+                if int(a.get("admitted_updates", 0)) > 0
+            }
+            if not admitted_by_id:
+                deferred_jobs = list(plan["deferred_jobs"])
+                _append_jsonl(
+                    events_path,
+                    {
+                        "timestamp_utc": _utc_iso(),
+                        "event": "ADMISSION_DEFERRED",
+                        "wave": w_idx,
+                        "deferred_count": len(deferred_jobs),
+                    },
+                )
+                break
+
+            # Pick up to n_devs admitted jobs balancing tie-breaks across seeds
+            wave_candidates = [j for j in remaining_queue if j.job_id in admitted_by_id][:n_devs]
+            worker_specs: list[WorkerJobSpec] = []
+            slice_updates_by_job: dict[str, int] = {}
+            for slot_idx, job in enumerate(wave_candidates):
+                adm = admitted_by_id[job.job_id]
+                # Deterministic alternating tie-break across seeds so same arm isn't pinned to lane 0
+                lane = (int(adm.get("lane", slot_idx)) + (w_idx + int(job.init_seed) // 2)) % n_devs if len(wave_candidates) == n_devs and slot_idx == 0 else (slot_idx % n_devs)
+                if len(wave_candidates) > 1 and len({w.device for w in worker_specs}) == slot_idx:
+                    lane = slot_idx % n_devs
+                dev = str(devices[lane])
+                admitted_u = int(adm["admitted_updates"])
+                rem_after = int(adm["remaining_after_wave"])
+                slice_updates_by_job[job.job_id] = admitted_u
+                attempted_jobs.add(job.job_id)
+
+                lane_job = replace(
+                    job,
+                    device=dev,
+                    extra={
+                        **dict(job.extra),
+                        "admitted_updates": admitted_u,
+                        "remaining_after_wave": rem_after,
+                        "registered_target_updates": int(job.updates),
+                    },
+                )
+                wroot = self.work_dir / "jobs" / lane_job.job_id
+                worker_specs.append(
+                    WorkerJobSpec(
+                        worker_id=lane_job.job_id,
+                        work_root=wroot,
+                        command=tuple(command_builder(lane_job, wroot)),
+                        device=dev,
+                    )
+                )
+
+            _append_jsonl(
+                events_path,
+                {
+                    "timestamp_utc": _utc_iso(),
+                    "event": "WAVE_START",
+                    "wave": w_idx,
+                    "job_ids": [w.worker_id for w in worker_specs],
+                    "observed_sec_per_update": round(observed_sec_per_update, 6),
+                },
+            )
+            wave_t0 = time.perf_counter()
+            sched = IndependentWorkerScheduler(
+                coordinator_root=self.work_dir / f"wave_{w_idx:03d}",
+                max_parallel=len(worker_specs),
+                in_process_runner=self.in_process_runner,
+            )
+            rec = sched.run(worker_specs)
+            wave_elapsed = max(1e-6, float(time.perf_counter() - wave_t0))
+            wall_remaining = max(0.0, wall_remaining - wave_elapsed)
+
+            succeeded_updates_wave = 0
+            for w_rec in rec.get("workers", ()):
+                wid = str(w_rec.get("worker_id", ""))
+                u_slice = int(slice_updates_by_job.get(wid, 0))
+                if w_rec.get("status") == "SUCCEEDED":
+                    failed_jobs.discard(wid)
+                    failed_worker_details.pop(wid, None)
+                    succeeded_updates_wave += u_slice
+                    upd_progress[wid] = min(
+                        int(next((j.updates for j in wave_candidates if j.job_id == wid), u_slice)),
+                        int(upd_progress.get(wid, 0)) + u_slice,
+                    )
+                    target_u = next((j.updates for j in wave_candidates if j.job_id == wid), u_slice)
+                    if upd_progress[wid] >= int(target_u):
+                        completed.add(wid)
+                    else:
+                        # Eligible for another resumable slice in a later wave if budget permits
+                        attempted_jobs.discard(wid)
+                else:
+                    failed_jobs.add(wid)
+                    err_sig = str(w_rec.get("stderr_tail") or w_rec.get("status") or "UNKNOWN_FAILURE").strip().splitlines()[-1][:160]
+                    now_ts = _utc_iso()
+                    failed_worker_details[wid] = {
+                        "worker_id": wid,
+                        "status": w_rec.get("status"),
+                        "returncode": w_rec.get("returncode"),
+                        "device": w_rec.get("device"),
+                        "failure_signature": err_sig,
+                    }
+                    grp = grouped_failures.get(err_sig)
+                    if grp is None:
+                        grp = {
+                            "failure_signature": err_sig,
+                            "count": 0,
+                            "first_occurrence_utc": now_ts,
+                            "last_occurrence_utc": now_ts,
+                            "affected_job_ids": [],
+                            "minimal_repro_command": f"{repro_command_template} # job={wid}",
+                            "recommended_recovery": "Inspect stderr tail for job, verify recovery next-step parity, then resume remaining pending jobs.",
+                        }
+                        grouped_failures[err_sig] = grp
+                    grp["count"] += 1
+                    grp["last_occurrence_utc"] = now_ts
+                    if wid not in grp["affected_job_ids"]:
+                        grp["affected_job_ids"].append(wid)
+
+            if succeeded_updates_wave > 0:
+                measured = wave_elapsed / float(succeeded_updates_wave)
+                observed_sec_per_update = 0.5 * observed_sec_per_update + 0.5 * max(1e-6, measured)
+
+            wave_receipts.append({**rec, "wave_elapsed_seconds": round(wave_elapsed, 4), "observed_sec_per_update_after": round(observed_sec_per_update, 6)})
+            done_file.write_text(dump_json_safe({"completed_jobs": sorted(completed)}), encoding="utf-8")
+            progress_file.write_text(dump_json_safe(upd_progress), encoding="utf-8")
+            _append_jsonl(
+                events_path,
+                {
+                    "timestamp_utc": _utc_iso(),
+                    "event": "WAVE_END",
+                    "wave": w_idx,
+                    "succeeded": list(rec.get("succeeded_workers", ())),
+                    "failed": [w["worker_id"] for w in rec.get("workers", ()) if w.get("status") != "SUCCEEDED"],
+                    "observed_sec_per_update": round(observed_sec_per_update, 6),
+                },
+            )
+            w_idx += 1
+
+        diag_doc = {
+            "schema": "anra-planthir-failure-diagnostics-v1",
+            "campaign_id": self.campaign_id,
+            "total_failed_jobs": len(failed_jobs),
+            "grouped_failure_count": len(grouped_failures),
+            "groups": sorted(grouped_failures.values(), key=lambda g: (-g["count"], g["failure_signature"])),
+        }
+        (self.work_dir / "FAILURE_DIAGNOSTICS.json").write_text(dump_json_safe(diag_doc), encoding="utf-8")
+
+        all_done = len(completed) >= len(jobs) and not failed_jobs
+        summary = {
+            "schema": "anra-planthir-adaptive-campaign-status-v1",
+            "campaign_id": self.campaign_id,
+            "status": "COMPLETE" if all_done else "PARTIAL",
+            "total_jobs": len(jobs),
+            "completed_count": len(completed),
+            "completed_jobs": sorted(completed),
+            "failed_count": len(failed_jobs),
+            "failed_jobs": sorted(failed_jobs),
+            "failed_worker_details": dict(sorted(failed_worker_details.items())),
+            "deferred_jobs": deferred_jobs,
+            "observed_sec_per_update": round(observed_sec_per_update, 6),
+            "completed_updates": dict(sorted(upd_progress.items())),
+            "failure_diagnostics_path": str(self.work_dir / "FAILURE_DIAGNOSTICS.json"),
+            "events_log_path": str(events_path),
             "waves": wave_receipts,
         }
         (self.work_dir / "CAMPAIGN_STATUS.json").write_text(dump_json_safe(summary), encoding="utf-8")
