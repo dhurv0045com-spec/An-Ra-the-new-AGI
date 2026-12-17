@@ -90,7 +90,30 @@ def test_fixed_budget(monkeypatch, minutes):
         assert os.environ["PLANTHIR_SESSION_MINUTES"] == "600"
         assert sys.argv == ["campaign", "--source", resume.PIN, "--launch"]
 
-    resume.launch(SimpleNamespace(main=enter))
+    monkeypatch.setenv("V94_STARTED", "1000")
+    monkeypatch.setenv("V94_SESSION_MINUTES", "450")
+    calls = []
+
+    def dispatch(*args):
+        calls.append(args[-1])
+
+    campaign = SimpleNamespace(run=dispatch)
+
+    def run_main():
+        enter()
+        campaign.run(None, None, None, None, 1000 + 575 * 60)
+
+    campaign.main = run_main
+    resume.launch(campaign)
+    assert calls == [1000 + 425 * 60]
+    assert campaign.run is dispatch
+
+
+@pytest.mark.parametrize("minutes", ["0", "29", "601", "nan"])
+def test_bad_budget(monkeypatch, minutes):
+    monkeypatch.setenv("V94_SESSION_MINUTES", minutes)
+    with pytest.raises(ValueError):
+        resume.session_minutes()
 
 
 def test_session_two_floor():
