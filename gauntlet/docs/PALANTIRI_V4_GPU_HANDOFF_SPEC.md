@@ -142,3 +142,15 @@ Every Stage report and `GAUNTLET_GPU_SCORECARD.json` (`schema = "gauntlet-gpu-sc
    - Call `run_stage1_checkpoint(adapter, ...)` immediately after final evaluation while `module` is still in CUDA memory, routing any `FAIL` `g_corr_hint` tokens cleanly into job receipts and treating `ADAPTER_ERROR` as an engineering instrumentation failure rather than `0%` model intelligence.
    - Optionally call `write_handoff_bundle(..., as_zip=True)` alongside `_FULL.zip` export so any cross-branch GAUNTLET agent can evaluate new model architectures via `python -m gauntlet eval-bundle` with zero custom adapter code.
    - Call `run_stage2_campaign(arm_reports, sealed_cases=...)` at campaign completion to emit the unified `GAUNTLET_GPU_SCORECARD.md` and `GAUNTLET_LEADERBOARD.jsonl`.
+
+---
+
+## 6. Kaggle TPU v5e-8 Contract (acknowledged)
+Palantiri evaluates TPU-trained models through `anra_v5.planthir.tpu.build_tpu_gauntlet_adapter`. GAUNTLET v4 accepts this contract unchanged and adds no XLA dependency:
+1. The trained module is flushed with `tpu_mark_step()`, copied to a `device="cpu"` mirror, and the mirror's canonical parameter SHA-256 is checked against the source (`TPU_CPU_MIRROR_SHA_MISMATCH` aborts the handoff). GAUNTLET only ever sees the CPU mirror inside a normal `LiveModelAdapter`.
+2. `training_metadata["accelerator"] = "tpu-v5e-8"` (plus `tpu_available`, `tpu_honesty_tag`, `cpu_mirror_parameter_sha256`, optional `xla_compile_count` and `static_seq_buckets`) is carried through into the stage report's `training_metadata` and the scorecard arms. `G01` ignores these extra keys and compares only `attempted_updates`, `successful_updates` and `effective_batch_size`.
+3. Inference callables wrapped by Palantiri call `tpu_mark_step()` after every batch, so XLA graphs are flushed before GAUNTLET reads outputs.
+4. **Honest limits.** Because the evaluated module is a CPU mirror, `E01` and `E02` measure the mirror: they report `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST` and never a TPU latency, throughput or HBM figure. Native XLA-aware efficiency testers are not implemented. Until they exist, TPU speed and memory claims must come from Palantiri's own measurements (`estimate_tpu_hbm_budget` is an estimate, not a measurement). The `accelerator` tag is provenance, not a measurement.
+
+## 7. Canonical `gauntlet/v3/` state
+`Elendril` carries the canonical v3.2 engine (`gauntlet-v3.2-anchor`, `v3_decision_fresh_v2`) including the device-aware sham generator in `causal.py` and the conservative causal ceiling (`MECHANISTIC_SENSITIVITY` for a single random sham). `palantiri` has the same v3.2 files plus the reconciled `test_gauntlet_findings.py` and `test_gauntlet_panel_integrity.py`, which assert the strict roster and `by_split` contract, but its `causal.py` is an older copy and is aligned to the Elendril version. `gauntlet-v3`, `hitchhiker` and `neon/hexcore-grand-discovery` still hold the older v3.0.0 files. `gauntlet/v4/` is byte-identical on `Elendril`, `palantiri`, `hitchhiker` and `neon/hexcore-grand-discovery`; the remote `gauntlet-v3` branch (`02fe96a0`) does not contain `gauntlet/v4/` yet.

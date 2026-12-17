@@ -846,3 +846,8 @@ Fixed the launch budget at 600 minutes and guarded against stale session 1 input
 ### 2026-12-17 | Antigravity | Merge origin/Elendril (V9.2-V9.4) with GAUNTLET v4.0 & Palantiri 194e7754
 Merged all newer `origin/Elendril` commits through `a67000fd` with GAUNTLET v4.0, unified 3-way manuals, and reconciled `gauntlet/v3/` hardening from `palantiri` (`194e7754`).
 Verified `calibrate-v4` `28/28`, `selfcheck` PASS, `palantiri doctor` `GREEN_SIGNAL`, and targeted Elendril/Palantiri/v4/v3 pytest suites passing on CPU prior to push.
+
+### 2026-12-17 | Antigravity | Document GAUNTLET v4.0 and align canonical v3
+Documented v4.0 (28 calibrated testers, calibrate-v4, eval-bundle, EVALUATION_HANDOFF_MANIFEST, 4-state verdicts with ADAPTER_ERROR isolation) in gauntlet/AGENT.md and gauntlet/GAUNTLET.md; refreshed the v3 benchmark description to v3_decision_fresh_v2.
+Acknowledged the Kaggle TPU v5e-8 CPU-mirror contract and the canonical v3 state in PALANTIRI_V4_GPU_HANDOFF_SPEC.md; E01/E02 stay CPU-mirror measurements, no native XLA tester yet.
+Lowered the single-sham mute finding to MECHANISTIC_SENSITIVITY to match causal.py's caveat. 24 v3/v4 tests passed.

@@ -105,6 +105,7 @@ def run_numeric_branch_intervention(
         sham_scores = score_decision_predictions(cases, sham_out["actions"])
         sham_flips = sum(1 for a, b in zip(clean_out["actions"], sham_out["actions"]) if a != b) / max(1, len(prompts))
 
+    # One random same-norm sham on one layer cannot isolate pathway specificity: never promote above sensitivity.
     causal_level = (EvidenceLevel.MECHANISTIC_SENSITIVITY if action_flips
                     else EvidenceLevel.OBSERVED_ASSOCIATION)
     return {
