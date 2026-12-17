@@ -87,7 +87,7 @@ def run_numeric_branch_intervention(
     sham_flips = None
     mod = adapter.get_torch_module()
     if mod is not None and hasattr(mod, "numeric"):
-        g = torch.Generator().manual_seed(seed)
+        g = torch.Generator(device=mod.numeric[-1].weight.device).manual_seed(seed)
         clone = copy.deepcopy(mod)
         with torch.no_grad():
             last_w = clone.numeric[-1].weight
@@ -105,14 +105,13 @@ def run_numeric_branch_intervention(
         sham_scores = score_decision_predictions(cases, sham_out["actions"])
         sham_flips = sum(1 for a, b in zip(clean_out["actions"], sham_out["actions"]) if a != b) / max(1, len(prompts))
 
-    causal_level = (
-        EvidenceLevel.DIRECTIONAL_CAUSAL_INTERVENTION.value
-        if (sham_scores is not None and abs(joint_drop) > 0.05)
-        else EvidenceLevel.MECHANISTIC_SENSITIVITY.value
-    )
+    # One random same-norm sham on one layer cannot isolate pathway specificity: never promote above sensitivity.
+    causal_level = (EvidenceLevel.MECHANISTIC_SENSITIVITY if action_flips
+                    else EvidenceLevel.OBSERVED_ASSOCIATION)
     return {
         "status": "MEASURED",
-        "evidence_level": causal_level,
+        "evidence_level": causal_level.value,
+        "mute_drop_minus_sham_drop": None if sham_scores is None else sham_scores["joint_accuracy"] - muted_scores["joint_accuracy"],
         "clean_joint_accuracy": clean_scores["joint_accuracy"],
         "muted_joint_accuracy": muted_scores["joint_accuracy"],
         "joint_drop_under_mute": joint_drop,
@@ -127,5 +126,5 @@ def run_numeric_branch_intervention(
         }
         if sham_scores is not None
         else None,
-        "caveat": "Muting alters internal activation scale; matched sham control distinguishes scale disruption from specific pathway computation.",
+        "caveat": "Muting alters internal activation scale; one random weight replacement cannot isolate pathway specificity.",
     }

@@ -497,3 +497,7 @@ Ported strict `weights_only=True` torch loading (`custody.py`), rectangular/equa
 Reconciled `tests/test_gauntlet_findings.py` and `tests/test_gauntlet_panel_integrity.py` against `v3_decision_fresh_v2` while preserving full `64c0c39c` / GAUNTLET v4.0 parity.
 Verified `calibrate-v4` `28/28` PASS, `palantiri doctor` `GREEN_SIGNAL`, and `44 passed, 1 skipped` across v4, Palantiri L8/v4/TPU, findings, panel integrity, and v3 extraction tests.
 Synced locally and pushed `palantiri` cleanly to `origin/palantiri`.
+
+### 2026-12-17 | Antigravity | Sync GAUNTLET v4.0 docs and canonical v3 causal.py from Elendril
+Synced gauntlet/AGENT.md, gauntlet/GAUNTLET.md and PALANTIRI_V4_GPU_HANDOFF_SPEC.md (TPU v5e-8 CPU-mirror contract, canonical v3 state) from Elendril.
+Aligned causal.py (device-aware sham, single-sham ceiling MECHANISTIC_SENSITIVITY) and knowledge.py; 23 passed, 1 skipped across v3 extraction, findings, panel integrity and v4 tests.

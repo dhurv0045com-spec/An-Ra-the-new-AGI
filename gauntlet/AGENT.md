@@ -1,4 +1,23 @@
-# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`)
+# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`, `GAUNTLET_V4_VERSION = 4.0.0`)
+
+## Start here: GAUNTLET v4.0 live-GPU evaluation (preferred for trained models)
+
+GAUNTLET v4.0 lives in `gauntlet/v4/` and sits beside the v2 registry and v3 extraction engine. It gives a hot `nn.Module` (or a handoff bundle) one clean pass with a strict **4-state verdict** per tester: `PASS`, `FAIL` (with a machine-readable `root_cause.code`), `NOT_APPLICABLE` (explicit reason) and `ADAPTER_ERROR` (wiring, device, schema, NaN or OOM faults, never disguised as `0%` model ability). One crashing or out-of-memory tester never stops the others.
+
+```bash
+python -m gauntlet calibrate-v4                       # 28/28 testers proven against oracle, defective and broken-IO fixtures
+python -m gauntlet eval-bundle path/to/bundle_or_zip --out out_dir --device auto --leaderboard GAUNTLET_LEADERBOARD.jsonl
+python -m gauntlet selfcheck                          # v2 public-fixture controls (unchanged)
+```
+
+- **28 calibrated testers, 3 stages:** Stage 0 pre-train (`H01`, `D01`-`D04`, `L01`-`L03`, `A01`-`A02`), Stage 1 live checkpoint (`I01`-`I03`, `A03`-`A04`, `C01`-`C07`, `E01`-`E02`), Stage 2 campaign (`G01`-`G04`). Python entrypoints: `run_stage0_preflight`, `run_stage1_checkpoint`, `run_stage2_campaign` in `gauntlet.v4`.
+- **Typed `IOContract`** (`byte_lm`, `choice_scorer`, `action_policy`, `numeric_readout`) is checked by the 3-probe `H01` handshake before any score. Task logic (`StructuredTaskCase`) is separate from prompt rendering, so `C07` separates native-format reasoning from unseen-renderer transfer.
+- **Universal offline bundle:** `EVALUATION_HANDOFF_MANIFEST.json` (`schema = gauntlet-handoff-manifest-v1`) plus the checkpoint, with an optional `model_snapshot/` for cross-branch loading. `write_handoff_bundle` / `load_handoff_bundle` verify the checkpoint SHA-256. No per-experiment adapter is needed.
+- **Output:** `GAUNTLET_GPU_SCORECARD.md` and `.json` (`gauntlet-gpu-scorecard-v4`) list every tester with its status, ranked failure root causes and `g_corr_hint` routing tokens, and optionally append to a persistent `GAUNTLET_LEADERBOARD.jsonl`.
+- **Honesty rules:** CPU hosts report `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`. No GPU speed or memory claim is made without a CUDA measurement. `ADAPTER_ERROR` is an instrumentation fault and must be fixed before reading any capability number.
+- **Palantiri integration, exact signatures and schemas:** [`docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md`](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md). Platform manual: [`../agent.md`](../agent.md). TPU v5e-8 models are evaluated through the CPU mirror described in that spec.
+
+The sections below describe the v2 registry workflow (`gauntlet plan` / `run` / `verify` / `compare`) and v3 knowledge extraction, which remain valid for archives, datasets, algorithms and branch diffs.
 
 ## Start here for scorer 2.1
 

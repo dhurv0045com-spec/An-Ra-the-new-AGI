@@ -234,7 +234,7 @@ def extract_campaign_knowledge(
                     ),
                     benchmark_id=benchmark_id,
                     split_name=split_name,
-                    evidence_level=EvidenceLevel.DIRECTIONAL_CAUSAL_INTERVENTION,
+                    evidence_level=EvidenceLevel.MECHANISTIC_SENSITIVITY,
                     failure_class=None,
                     supporting_evidence={
                         "models_tested": [m["checkpoint_id"] for m in non_sham],
