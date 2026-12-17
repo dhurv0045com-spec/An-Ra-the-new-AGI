@@ -746,6 +746,76 @@ Removed hardcoded findings/V5-V8 stubs; bound comparisons to `fresh_unseen`, kep
 Executed 20-model CPU campaign (`gauntlet-v3-abb6e43221`, `839.96s`, zero training, `231/251` unique hashes remaining in obligations) across V9.1, V9, and X9A owner archives.
 Verified `gauntlet selfcheck` and 48/49 pytest cases pass (pre-existing `[smoke]` `<10s` check jittered at `10.51s`); full GPU sweep awaits owner launch in Kaggle notebook.
 
+### 2026-12-14 · Codex · Palantiri and Gauntlet integration
+Restored replication APIs and receipt export from d06c50d1, retained newer bridge checks and verified V9.1 archive replay.
+Repaired paired scoring, directional reports, cache recovery and source identification. Seed 223 Value won 5/20 fresh pairs versus 0/20 Numeric.
+Palantiri 160 passed plus 3 recovery passes on stable-source rerun. Combined 70 and final focused 15 passed with overlap.
+CPU inference only. See Experiment Result/Gauntlet/V3_1_REPLAY for the duplicate-prompt sensitivity check. No promotion.
+
+### 2026-12-14 · Codex · Shared Gauntlet handoff
+Shared the verified Gauntlet and Palantiri integration and seed 223 replay guidance in GAUNTLET_INTEGRATION.md.
+
+### 2026-12-14 · Codex · Agent guide
+Added the shared research vision, branch roles, seed 223 evidence and feedback workflow to agent.md.
+
+### 2026-12-14 · Codex · Elendril agent handoff
+Replaced the shared branch overview with local evidence, next decisions and focused verification commands.
+
+### 2026-12-14 · Codex · Elendril role manuals
+Separated the branch's planning decisions from builder checks and synchronized both manuals.
+
+### 2026-12-14 · Codex · V9.2 public study
+Replayed two frozen V9.1 seed 223 checkpoints. Each solved 4/64 composition cases.
+Registered 102 fits covering decisions, answer collapse, operator learning, memory and information use.
+53 targeted CPU tests passed, including recovery and archive replay. Owner GPU execution pending.
+
+### 2026-12-14 · Codex · V9.2 owner launcher
+Pinned the notebook to 0eac8a11a159c8964a3ebf1b7bb382f3ac3a8df5.
+Validated notebook format and ran every disabled cell against a clean GitHub fetch. Doctor and registry passed.
+No T4 session launched. GPU recovery and wall time remain unverified.
+
+### 2026-12-14 · Codex · Palantiri feedback
+Corrected the inline V9.2 handoff. Verified discovery of three structured records covering dispatch, recovery and feedback indexing.
+
+### 2026-12-15 · Codex · Elendril handoff
+Updated the overview, context and role guides. Linked previous material and checked manual parity.
+
+### 2026-12-15 · Codex · V9.2 owner review
+Verified 102 receipts and final weight hashes. Reproduced all 30 operator endpoints from checkpoints.
+Published paired results and diagnostic controls. Split Value failed. Added cross-runtime replay checks.
+46 targeted tests passed. No promotion.
+
+### 2026-12-15 · Codex · V9.3 study
+Registered 87 jobs with 15 verified V9.2 parents. Added calibration, S20 operator controls and S20/S50 comparisons.
+Tested split optimizer recovery, receipt replay and dispatch. 91 targeted tests passed. Logged three Palantiri gaps.
+
+### 2026-12-15 · Codex · V9.3 notebook
+Ran all disabled cells against a fresh GitHub checkout of 2f383cf7 and verified all 15 parent hashes.
+92 targeted tests passed including final-cell rejection of false completion and a truncated archive. T4 qualification pending.
+
+### 2026-12-16 · Codex · V9.3 owner results
+Verified 87 receipts and 75 weight hashes. Regenerated all 33 final transfer panels on CPU.
+Published calibration, retention, order and scaling evidence. 50 V9.3 tests passed. No promotion.
+
+### 2026-12-16 | Codex | V9.4 Reconstruction
+Registered 42 frozen audits and 170 training runs across five recoverable volumes.
+Added operator interventions, S50 controls, memory, one-billion-target runs and paired replay.
+138 CPU tests passed. GPU qualification remains with the owner.
+
+### 2026-12-16 | Codex | V9.4 notebook release
+Verified five pinned notebook dry runs, 42 historical parent hashes and 143 local tests.
+Added release checks for incomplete and corrupted deliveries. Owner T4 qualification pending.
+
+### 2026-12-16 | Codex | V9.4 four-volume results
+Replayed 210 receipts under Python 3.12 and verified 93 supplied weight files.
+Restored A-end T predictions in three S20 checkpoints. Cross accuracy rose from 6/288 to 288/288.
+Recorded decision regressions, the memory shortcut and S50 rate response. BILLION pending.
+
+### 2026-12-16 | Codex | V9.4 RETENTION FULL
+Verified 75 additional weights and replicated T restoration at S50.
+Isolated local and shared transition scores in six final models. Uniform local argmax recovered 576/576 cross cases.
+Post-hoc finite-table intervention only. Old decision retention and BILLION remain open.
+
 ### 2026-12-16 | Antigravity | Sync Clean Progressive Agent Manuals from `palantiri` (`56b8310b`)
 - Synced rewritten `agent.md`, `orchestrator_agent.md`, and `execution_agent.md` (3-way byte-identical mirrors) with progressive reading flow (`AGENTS.md` + `brief` -> `orchestrator_agent.md` / `execution_agent.md` / `gauntlet/AGENT.md`) and Closed Feedback Loop (`PALANTIRI_FEEDBACK`, `GAUNTLET_FEEDBACK`).
 - Verified `test_planthir_two_agent_manuals.py` and `test_planthir_fp16_autocast_gate.py` (manual check) plus zero edits under `gauntlet/` on `Elendril`.
@@ -756,6 +826,23 @@ Enforced typed IOContract (byte_lm, choice_scorer, action_policy, numeric_readou
 Verified python -m gauntlet calibrate-v4 passed 28/28, python -m gauntlet selfcheck passed, and pytest passed 40/40 across v4 calibration/GPU/bundle, registry/planner, review, Palantiri Level-8, and V9.1 tests (local CPU; CUDA hardware execution untested).
 Preserved full GAUNTLET v2.0.0 & Palantiri L8 compatibility; published handoff spec at gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md.
 
+### 2026-12-17 | Codex | V9.4 BILLION session 1
+Verified both paused models and optimizer states, replayed five probes and evaluated saved weights on CPU.
+AdamW solved 330/384 and MuonV3 137/384 at different exposures. Neither reached its endpoint.
+
+### 2026-12-17 | Codex | BILLION resume-only notebook
+Added automatic checkpoint discovery, progress checks and per-GPU sampling without changing training identity.
+Restored both real checkpoints from nested ZIP and expanded mounts locally. 53 tests passed.
+CUDA continuation and utilization measurement await owner execution.
+
+### 2026-12-17 | Codex | BILLION budget repair
+Fixed the launch budget at 600 minutes and guarded against stale session 1 inputs.
+14 tests passed. Latest log restored 75,209 and 49,040 before worker dispatch. No new GPU run.
+
 ### 2026-12-17 | Antigravity | Sync Palantiri Level-8 GAUNTLET v4.0, Kaggle TPU v5e-8 & Strict Manuals from palantiri
 - Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) onto `Elendril` without overwriting branch-specific code.
 - Verified cleanly with `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`) and targeted TPU/GAUNTLET-v4/manual test suites.
+
+### 2026-12-17 | Antigravity | Merge origin/Elendril (V9.2-V9.4) with GAUNTLET v4.0 & Palantiri 194e7754
+Merged all newer `origin/Elendril` commits through `a67000fd` with GAUNTLET v4.0, unified 3-way manuals, and reconciled `gauntlet/v3/` hardening from `palantiri` (`194e7754`).
+Verified `calibrate-v4` `28/28`, `selfcheck` PASS, `palantiri doctor` `GREEN_SIGNAL`, and targeted Elendril/Palantiri/v4/v3 pytest suites passing on CPU prior to push.

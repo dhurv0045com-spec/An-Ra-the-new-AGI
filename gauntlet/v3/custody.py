@@ -88,11 +88,8 @@ def compute_canonical_parameter_sha256(state_dict: Mapping[str, Any]) -> tuple[s
 
 
 def safe_load_torch_bytes(raw_bytes: bytes) -> Any:
-    """Safely deserialize untrusted torch bytes (weights_only=True first, strict fallback only for trusted dicts)."""
-    try:
-        return torch.load(io.BytesIO(raw_bytes), map_location="cpu", weights_only=True)
-    except Exception:
-        return torch.load(io.BytesIO(raw_bytes), map_location="cpu", weights_only=False)
+    """Safely deserialize untrusted torch bytes (weights_only=True strictly; never retry unrestricted)."""
+    return torch.load(io.BytesIO(raw_bytes), map_location="cpu", weights_only=True)
 
 
 def _infer_generation_and_meta(

@@ -56,6 +56,19 @@ def extract_campaign_knowledge(
     # Candidate matched-seed comparisons within each generation (only run when shared seeds exist)
     raw_pvals: dict[str, float] = {}
     cmp_cache: dict[str, dict[str, Any]] = {}
+    comparison_gaps: list[str] = []
+
+    def _seed_map(gen_val: str, trt_val: str) -> dict[Any, Mapping[str, Any]] | None:
+        out_m: dict[Any, Mapping[str, Any]] = {}
+        for m in by_gen_trt[(gen_val, trt_val)]:
+            sd = m.get("seed")
+            if sd is None:
+                continue
+            if sd in out_m:
+                comparison_gaps.append(f"{gen_val}::{trt_val} has duplicate seed {sd}; skipping ambiguous comparison.")
+                return None
+            out_m[sd] = m
+        return out_m
 
     gens_present = sorted({g for g, _ in by_gen_trt})
     for gen in gens_present:
@@ -63,11 +76,18 @@ def extract_campaign_knowledge(
         # Pick natural baseline controls first if present
         controls = [t for t in ("core:numeric", "core:raw", "core:sham") if t in trts] or trts[:1]
         for ctrl in controls:
-            by_seed_c = {m.get("seed"): m for m in by_gen_trt[(gen, ctrl)] if m.get("seed") is not None}
+            by_seed_c = _seed_map(gen, ctrl)
+            if by_seed_c is None:
+                continue
             for trt in trts:
                 if trt == ctrl:
                     continue
-                by_seed_t = {m.get("seed"): m for m in by_gen_trt[(gen, trt)] if m.get("seed") is not None}
+                by_seed_t = _seed_map(gen, trt)
+                if by_seed_t is None:
+                    continue
+                unmatched = sorted((set(by_seed_c) ^ set(by_seed_t)))
+                if unmatched:
+                    comparison_gaps.append(f"{gen}::{trt}_vs_{ctrl} has unmatched seed(s) {unmatched}.")
                 shared_seeds = sorted(set(by_seed_c) & set(by_seed_t))
                 if not shared_seeds:
                     continue
@@ -115,7 +135,8 @@ def extract_campaign_knowledge(
                 pc["benchmark_id"] = benchmark_id
                 pc["split_name"] = split_name
                 cmp_cache[label] = pc
-                raw_pvals[label] = float(pc["exact_mcnemar"]["p_value"])
+                if pc.get("exact_mcnemar") is not None:
+                    raw_pvals[label] = float(pc["exact_mcnemar"]["p_value"])
 
     holm = adjust_multiple_comparisons(raw_pvals)
     fid = 0
@@ -163,7 +184,7 @@ def extract_campaign_knowledge(
                     "shared_seeds": pc["shared_seeds"],
                     "n_seeds": n_seeds,
                     "n_paired_parents": pc["n"],
-                    "exact_mcnemar_p": pc["exact_mcnemar"]["p_value"],
+                    "exact_mcnemar_p": (pc.get("exact_mcnemar") or {}).get("p_value"),
                     "holm_adjusted_p": holm_p,
                 },
                 relevant_control=f"{gen} {ctrl_name} (matched seeds)",
@@ -317,6 +338,7 @@ def extract_campaign_knowledge(
         "ranking_eligibility": ranking_status,
         "findings_count": len(findings),
         "findings": [f.to_dict() for f in findings],
+        "comparison_gaps": comparison_gaps,
         "pairwise_comparisons": cmp_cache,
         "holm_bonferroni": holm,
         "recommendations": recs,
