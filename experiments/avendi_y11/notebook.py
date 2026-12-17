@@ -161,6 +161,51 @@ def build(commit):
             ],
         },
     ]
+    nb["cells"][0]["source"][1] = (
+        "In the editor select **Settings → Accelerator → TPU v5e-8**, then **Save Version → Save & Run All**. Check Logs for Y11 START and eight TPU devices. "
+    )
+    startup = """from pathlib import Path
+import json, subprocess, sys, time
+work = Path('/kaggle/working')
+work.mkdir(parents=True, exist_ok=True)
+def mark(phase, **details):
+    print('Y11',phase,details,flush=True)
+    (work/'Y11_LAUNCH.json').write_text(json.dumps(dict(phase=phase, time=time.time(), **details)))
+mark('START',python=sys.version)
+probe = subprocess.run([sys.executable,'-c','import json,jax; print(json.dumps([[d.platform,d.device_kind] for d in jax.local_devices()]))'],capture_output=True,text=True)
+if probe.returncode:
+    mark('JAX_ERROR',error=probe.stderr[-3000:])
+    raise RuntimeError(probe.stderr[-3000:])
+devices=json.loads(probe.stdout.strip().splitlines()[-1])
+if len(devices)!=8 or any(platform!='tpu' or not any(label in kind.lower() for label in ('v5e','v5lite','v5 lite')) for platform,kind in devices):
+    mark('NO_V5E_8',devices=devices)
+    raise RuntimeError('Select Settings > Accelerator > TPU v5e-8, then Save Version > Save & Run All. Found '+str(devices))
+mark('TPU_CHECK_PASSED',devices=devices)
+parts=[]
+"""
+
+    def code(source, hidden=False):
+        nb["cells"].append(
+            {
+                "cell_type": "code",
+                "execution_count": None,
+                "outputs": [],
+                "metadata": {"jupyter": {"source_hidden": True}} if hidden else {},
+                "source": source.splitlines(True),
+            }
+        )
+
+    code(startup)
+    for offset in range(0, len(encoded), 32000):
+        code(
+            "parts.append(\n"
+            + "".join(
+                repr(encoded[j : min(j + 1000, offset + 32000)]) + "\n"
+                for j in range(offset, min(len(encoded), offset + 32000), 1000)
+            )
+            + ")\n",
+            True,
+        )
     setup = f"""import base64, hashlib, json, lzma, os, sys
 from pathlib import Path
 SOURCE_SHA = {commit!r}
@@ -170,13 +215,7 @@ LAUNCH_CMD[0] = sys.executable
 os.environ.update(OMP_NUM_THREADS='1', PYTHONHASHSEED='0', PYTHONUNBUFFERED='1')
 os.environ.update(XLA_PERSISTENT_CACHE_PATH='/tmp/xla_cache',JAX_COMPILATION_CACHE_DIR='/tmp/xla_cache',PLANTHIR_TPU_MODE='spmd_8chip')
 Path('/tmp/xla_cache').mkdir(exist_ok=True)
-source_bytes = base64.b85decode((
-"""
-    setup += "".join(
-        "    " + repr(encoded[i : i + 2048]) + "\n"
-        for i in range(0, len(encoded), 2048)
-    )
-    setup += f"""))
+source_bytes = base64.b85decode(''.join(parts))
 if hashlib.sha256(source_bytes).hexdigest() != {digest!r}:
     raise ValueError('The embedded Y11 source is incomplete')
 root = Path(REPO_DIR)
@@ -212,18 +251,24 @@ checks = [
     'anra_v5.palantiri tpu-preflight --mode spmd_8chip --num-jobs 4 --updates 15246 --params-millions 49.955328 --global-batch 512 --per-chip-microbatch 64 --seq-len 128 --hidden-dim 512 --n-layers 16 --strict-hygiene --source experiments/avendi_y11/campaign.py --source experiments/avendi_y11/model.py --source experiments/avendi_y11/study.py --source anra_v5/palantiri/tpu.py'
 ]
 for command in checks:
-    print('Checking',command.split()[1],flush=True)
+    mark('PREFLIGHT',gate=command.split()[1])
     proc=subprocess.run([sys.executable,'-m',*command.split()],env=dict(os.environ,PJRT_DEVICE='CPU',JAX_PLATFORMS='cpu'),stdout=subprocess.PIPE,text=True)
     if proc.returncode:
         print(proc.stdout[-6000:])
         proc.check_returncode()
+mark('LAUNCHING',source=SOURCE_SHA)
+result = work/'FINAL_STATUS.json'
+if result.exists():
+    result.replace(work/'Y11_PREVIOUS_STATUS.json')
 subprocess.run(LAUNCH_CMD, check=True)
 status = json.loads(Path('/kaggle/working/FINAL_STATUS.json').read_text())
-if status['status']=='SCREEN_COMPLETE':
+if status['status']=='SCREEN_COMPLETE' and status['identity']['source']==SOURCE_SHA and status['pending']==[] and status['unscored']==[]:
     subprocess.run([sys.executable,'-m','experiments.avendi_y11.verify','/kaggle/working/AVENDI_V8_Y11_EVIDENCE.zip'],check=True)
+    mark('SCREEN_VERIFIED',source=SOURCE_SHA)
     print('Verified Y11 predictions. Download AVENDI_V8_Y11_EVIDENCE.zip for analysis.')
 else:
-    print('Incomplete. Attach AVENDI_V8_Y11_FULL.zip to this same notebook to continue.')
+    mark('INCOMPLETE',status=status)
+    raise RuntimeError('Incomplete. Attach AVENDI_V8_Y11_FULL.zip to this same notebook to continue.')
 """
     nb["cells"].append(
         {
@@ -234,7 +279,8 @@ else:
             "source": runtime.splitlines(True),
         }
     )
-    for cell in nb["cells"]:
+    for i, cell in enumerate(nb["cells"]):
+        cell["id"] = f"y11-{i:02}"
         if cell["cell_type"] == "code":
             ast.parse("".join(cell["source"]))
     return nb

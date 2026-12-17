@@ -644,3 +644,7 @@ Both full-size initializations passed 10/10 Stage 0 checks. Reduced two-device t
 
 ### 2026-12-18 | Codex | Deliver Y11 v4 notebook
 Pinned 92409480, ran embedded checks and imports from clean extraction, verified Downloads copy. TPU throughput and real checkpoint scores remain unmeasured.
+
+### 2026-12-18 | Codex | Make Y11 notebook launch and incomplete runs visible
+Kept source 92409480. Added a visible TPU probe, small payload cells, Y11_LAUNCH.json and hard failure on incomplete runs.
+Validated notebook schema, actual CPU rejection, payload recovery and simulated partial exit. Kaggle execution unverified.
