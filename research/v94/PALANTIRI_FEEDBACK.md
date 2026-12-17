@@ -57,3 +57,10 @@ component: partial delivery
 gap_or_bug: Both BILLION jobs paused with 60,335 updates and five scored probes, yet the analysis summary had zero scores and no progress curves.
 local_workaround: Extract and replay probe observations from verified FULL checkpoints using tools/v94_billion.py.
 suggested_upstream_fix: Save per-job update, remaining work, measured seconds per update, exposure, checkpoint runtime and probe counts in ANALYSIS on every pause. Keep partial scores distinct from endpoints. Require explicit resume selection after a pause to avoid a silent new run.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: resume launch budget
+gap_or_bug: Preflight passed and both states restored before campaign.main rejected the session budget. The log omitted the effective value.
+local_workaround: Set and print the required 600 minutes at the campaign call. Refuse cursors older than the latest owner log.
+suggested_upstream_fix: Validate the effective launch budget in preflight. Test nondefault inherited budgets through campaign dispatch and preserve a resume floor per saved session.

@@ -16,7 +16,7 @@ from zipfile import ZipFile
 PIN = "df5efe94e58f42f071e3af1711cb654f0f635143"
 FULL = "ELENDRIL_V94_BILLION_FULL.zip"
 GOAL = 122071
-FLOOR = {"budget-S50-adamw-701": 37587, "budget-S50-muon_v3-701": 22748}
+FLOOR = {"budget-S50-adamw-701": 75209, "budget-S50-muon_v3-701": 49040}
 
 
 def discover(inputs):
@@ -103,7 +103,9 @@ def progress(index, read):
                 "global_update"
             ]
             if not minimum <= n <= GOAL:
-                raise ValueError("Incompatible update cursor")
+                raise ValueError(
+                    f"{key} at {n}, expected {minimum} or later. Attach the latest successful FULL."
+                )
             result[key] = n
     return result
 
@@ -195,6 +197,19 @@ def prepare(inputs, root, expected):
     return before
 
 
+def launch(campaign):
+    # The training commit accepts one fixed budget. Ignore stale notebook overrides.
+    previous = os.environ.get("PLANTHIR_SESSION_MINUTES")
+    os.environ["PLANTHIR_SESSION_MINUTES"] = "600"
+    print(
+        "BILLION budget: 600 minutes including 25 for delivery. Incoming value:",
+        previous,
+        flush=True,
+    )
+    sys.argv = ["campaign", "--source", PIN, "--launch"]
+    campaign.main()
+
+
 def main():
     import torch
 
@@ -227,8 +242,7 @@ def main():
     thread = threading.Thread(target=monitor, args=(stop, dest), daemon=True)
     thread.start()
     try:
-        sys.argv = ["campaign", "--source", PIN, "--launch"]
-        campaign.main()
+        launch(campaign)
     finally:
         stop.set()
         thread.join(12)

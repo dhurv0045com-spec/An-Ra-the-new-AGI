@@ -818,3 +818,7 @@ AdamW solved 330/384 and MuonV3 137/384 at different exposures. Neither reached 
 Added automatic checkpoint discovery, progress checks and per-GPU sampling without changing training identity.
 Restored both real checkpoints from nested ZIP and expanded mounts locally. 53 tests passed.
 CUDA continuation and utilization measurement await owner execution.
+
+### 2026-12-17 | Codex | BILLION budget repair
+Fixed the launch budget at 600 minutes and guarded against stale session 1 inputs.
+14 tests passed. Latest log restored 75,209 and 49,040 before worker dispatch. No new GPU run.

@@ -72,3 +72,26 @@ def test_gpu_log(tmp_path, monkeypatch):
     resume.monitor(event, tmp_path)
     with (tmp_path / "GPU_USAGE.csv").open() as f:
         assert [r["utilization_percent"] for r in csv.DictReader(f)] == ["92", "76"]
+
+
+@pytest.mark.parametrize("minutes", ["300", "720", "600", None])
+def test_fixed_budget(monkeypatch, minutes):
+    import os
+    import sys
+    from types import SimpleNamespace
+
+    if minutes is None:
+        monkeypatch.delenv("PLANTHIR_SESSION_MINUTES", raising=False)
+    else:
+        monkeypatch.setenv("PLANTHIR_SESSION_MINUTES", minutes)
+    monkeypatch.setattr(sys, "argv", [])
+
+    def enter():
+        assert os.environ["PLANTHIR_SESSION_MINUTES"] == "600"
+        assert sys.argv == ["campaign", "--source", resume.PIN, "--launch"]
+
+    resume.launch(SimpleNamespace(main=enter))
+
+
+def test_session_two_floor():
+    assert list(resume.FLOOR.values()) == [75209, 49040]
