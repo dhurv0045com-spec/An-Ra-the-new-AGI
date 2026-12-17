@@ -455,7 +455,7 @@ class ScientificObligationLedger:
                     int(rep_summary.get("independent_replication_groups", 0)) >= int(min_independent_groups)
                 )
         else:
-            independent_eligible = bool(scientific_obligations_resolved and confirmation_executed)
+            independent_eligible = False  # Confirmation does not establish independent training lineages.
 
         out: dict[str, Any] = {
             "schema": OBLIGATION_LEDGER_SCHEMA,
@@ -471,10 +471,13 @@ class ScientificObligationLedger:
             "independent_replication_eligible": bool(independent_eligible),
             "scientifically_complete": bool(scientific_obligations_resolved),
             "cause_status": str(cause_status),
-            "promotion_eligible": (
-                bool(promotion_eligible)
-                if promotion_eligible is not None
-                else bool(core_complete and confirmation_executed and independent_eligible)
+            "promotion_eligible": bool(
+                promotion_eligible is True and core_complete and resolved_delivery
+                and confirmation_executed and independent_eligible
+                and any(not ob.is_optional and ob.kind == ObligationKind.CONFIRMATION_EVALUATION.value
+                        and ob.status == ObligationStatus.COMPLETED.value for ob in self.obligations.values())
+                and all(ob.is_optional or ob.status == ObligationStatus.COMPLETED.value
+                        for ob in self.obligations.values())
             ),
             "unresolved_obligation_ids": unresolved,
             "optional_unresolved_obligation_ids": optional_unresolved,

@@ -201,6 +201,23 @@ class GauntletBridge:
     """Permanent Palantiri <-> GAUNTLET bridge keeping evaluator independence strictly intact."""
 
     @staticmethod
+    def verify_decision_receipt(receipt: Mapping[str, Any], *, pairs_per_stake: int) -> dict[str, Any]:
+        """Rebuild Gauntlet's v3 public task and replay saved actions without model access."""
+        from gauntlet.v3.benchmarks import build_v3_fresh_decision_panel, score_decision_predictions
+
+        panel = build_v3_fresh_decision_panel(pairs_per_stake=pairs_per_stake)
+        if receipt["benchmark_digest"] != panel["digest"]:
+            raise ValueError("Decision panel digest mismatch")
+        scores = score_decision_predictions(
+            panel["cases"], receipt["actions"], format_cases=panel["format_cases"],
+            format_predictions=receipt["format_actions"],
+        )
+        if (scores["by_split"] != receipt["scores_by_split"]
+                or scores["by_stake"] != receipt["scores_by_stake"]):
+            raise ValueError("Saved decision scores disagree with cold replay")
+        return scores
+
+    @staticmethod
     def discover_testers(
         *,
         category: str | None = None,
