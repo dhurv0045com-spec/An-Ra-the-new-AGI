@@ -641,3 +641,6 @@ Pinned Kaggle notebook to 4d8a6dd7. Verified clean source extraction, campaign a
 ### 2026-12-18 | Codex | Integrate Palantiri TPU safeguards and GAUNTLET v4 into Y11
 Preserved four JAX fits. Added SPMD parity, static shapes, CPU mirrors, fail-fast gates, per-seed comparisons and portable handoffs.
 Both full-size initializations passed 10/10 Stage 0 checks. Reduced two-device tests passed including four bundle reloads. No TPU training or independent confirmation.
+
+### 2026-12-18 | Codex | Deliver Y11 v4 notebook
+Pinned 92409480, ran embedded checks and imports from clean extraction, verified Downloads copy. TPU throughput and real checkpoint scores remain unmeasured.
