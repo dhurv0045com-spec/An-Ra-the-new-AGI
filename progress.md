@@ -621,3 +621,7 @@ Extracted Cell 1 into an isolated temp dir and passed `palantiri shield`, `scien
 
 ### 2026-12-17 | Codex | Publish Avendi Y10 owner results
 Verified 1,385 archive checksums, 152 checkpoint digests and 456 prediction files covering 2,684,928 cases. Added the owner report and metrics with version and ledger caveats. No retraining or promotion.
+
+### 2026-12-17 | Codex + Luna | Avendi Y11 S50 retrieval screen
+Built Palantiri JAX TPU support and a matched four-fit Y2 repair experiment with compact and shuffled panels, recovery, prediction replay and a frozen plan.
+Doctor, shields, GAUNTLET public checks and three CPU fixture tests on JAX 0.6.2 and 0.10.2 passed. No S50 training, TPU execution or promotion locally.
