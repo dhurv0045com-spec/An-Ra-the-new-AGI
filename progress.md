@@ -625,3 +625,6 @@ Verified 1,385 archive checksums, 152 checkpoint digests and 456 prediction file
 ### 2026-12-17 | Codex + Luna | Avendi Y11 S50 retrieval screen
 Built Palantiri JAX TPU support and a matched four-fit Y2 repair experiment with compact and shuffled panels, recovery, prediction replay and a frozen plan.
 Doctor, shields, GAUNTLET public checks and three CPU fixture tests on JAX 0.6.2 and 0.10.2 passed. No S50 training, TPU execution or promotion locally.
+
+### 2026-12-17 | Codex | Y11 offline notebook
+Pinned Kaggle notebook to 4d8a6dd7. Verified clean source extraction, campaign and replay imports, public qualification and Downloads copy checksum. Full TPU run pending.
