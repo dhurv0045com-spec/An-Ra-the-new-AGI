@@ -86,6 +86,15 @@ def test_small_campaign(monkeypatch, tmp_path):
     monkeypatch.setattr(
         a.c, "audit", lambda root, book, done: audit(root, book, done, bs)
     )
+    from experiments.avendi_y11 import judge
+
+    def local_judge(phase, root, out, timeout=None):
+        if phase == "preflight":
+            judge.preflight(root, tiny=True)
+        else:
+            judge.evaluate(root, out)
+
+    monkeypatch.setattr(a, "judge", local_judge)
     out = tmp_path / "out"
     a.run(tmp_path / "root", out, "a" * 40, 600)
     status = json.loads((out / "FINAL_STATUS.json").read_text())
@@ -95,6 +104,13 @@ def test_small_campaign(monkeypatch, tmp_path):
     original = verify.replay
     monkeypatch.setattr(verify, "replay", lambda path: original(path, bs))
     assert verify.verify(out / "AVENDI_V8_Y11_EVIDENCE.zip") == status["decisions"]
+    for key in s.JOBS:
+        report = a.p.GauntletBridge.evaluate_v4_handoff_bundle(
+            out / f"Y11_{key}_V4.zip", device="cpu", batch_size=64
+        )
+        assert not report["has_adapter_error"], report["adapter_errors"]
+        live = a.c.read(tmp_path / "root" / f"{key}.stage1.json")
+        assert report["counts"] == live["counts"]
     dst = tmp_path / "resume"
     dst.mkdir()
     a.c.restore(out / "AVENDI_V8_Y11_FULL.zip", dst, status["identity"])

@@ -37,19 +37,29 @@ If both models pass repair at ceiling, record the measured advantage and preserv
 
 ## Operating instructions
 
-Import [the notebook](../../notebooks/AVENDI_V8_Y11_TPU_V5E_8.ipynb), select [TPU v5e-8](https://www.kaggle.com/product-announcements/607202), Run All. The embedded source is checksum-pinned. The image must supply JAX with TPU support, NumPy and the Python dependencies of Palantiri including PyTorch. [JAX pmap](https://docs.jax.dev/en/latest/_autosummary/jax.pmap.html) averages gradients across eight chips on [one host](https://cloud.google.com/tpu/docs/v5e). Each device sees 64 different sequences per update. No CPU or GPU fallback. The 480 minutes include an export reserve. A single-session finish requires roughly 144k sustained tokens/s plus overhead. Check actual throughput. A sudden runtime eviction before export may lose temporary checkpoints.
+Import [the notebook](../../notebooks/AVENDI_V8_Y11_TPU_V5E_8.ipynb), select [TPU v5e-8](https://www.kaggle.com/product-announcements/607202), Run All. The embedded source is checksum-pinned. The image must supply JAX with TPU support, NumPy and the Python dependencies of Palantiri including PyTorch. [JAX pmap](https://docs.jax.dev/en/latest/_autosummary/jax.pmap.html) averages gradients across eight chips on [one host](https://cloud.google.com/tpu/docs/v5e). Each device sees 64 different sequences per update. No CPU or GPU fallback. The 525-minute budget includes a 45-minute export reserve. A single-session finish requires roughly 139k sustained tokens/s plus overhead. Check actual throughput. A sudden runtime eviction before export may lose temporary checkpoints.
 
 Only SCREEN_COMPLETE plus successful prediction replay indicates a finished screen. Read FINAL_STATUS.json. Download AVENDI_V8_Y11_EVIDENCE.zip for analysis. It includes raw predictions, training traces, decisions, parent intervals, digests and qualification. FULL adds final weights and any unfinished optimizer state. On PARTIAL attach the one FULL zip to the same notebook in a fresh session. Keep source and software versions fixed. Completed weights are for evaluation, never exact continuation. The custom verifier can also run via python -m experiments.avendi_y11.verify PATH_TO_EVIDENCE_ZIP from the matching source. It recomputes scores and decisions from predictions without retraining. It does not authenticate the producer or independently regenerate model outputs.
+
+## December 18 upgrade | GAUNTLET v4
+
+Use the current notebook for fresh runs. Older FULL archives remain tied to their original source. The architecture, matched seeds, batch size, objective, budget and three decision rules above are unchanged. The eight JAX replicas receive disjoint interleaved indices. This can change floating-point reduction order relative to the original notebook. Both arms use identical sharding.
+
+The Palantiri TPU builder embeds a local source ZIP snapshot. Startup runs the shields, public selfcheck, 28-test calibration and strict TPU source audit. The actual accelerator check happens in JAX. Each arm must then pass a scaled CPU u0000 recovery fixture, a full-width initialization comparison and all ten v4 Stage 0 tests. L01–L03 probe head-level CE gradients, weighting and batch decomposition. The JAX and Torch initialization logit cosine threshold is 0.995. The comparison is approximate because the mirror uses FP32. Per-fit SHA checks cover every replica at entry and exit. The compile guard tracks shapes only. XLA compilation counts on the target device remain unmeasured.
+
+After native scoring, Stage 1 uses a CPU mirror of each frozen checkpoint. It scores UTF-8 candidate continuations by mean conditional log probability with left truncation to the 128-token context. These text probes are out of distribution. They cannot replace the native symbol-family decisions. Stage 2 runs separately per matched seed. The G02 paired comparison uses the native three-hop random-view family outcomes. No private panel is supplied. G04 does not establish independent confirmation.
+
+Read the stage JSON in EVIDENCE and the per-seed scorecards in v4-7 and v4-19. Each Y11_<arm>-<seed>_V4.zip includes the numeric checkpoint and a standalone mirror loader. Adapter errors block completion. Ordinary test failures remain in the reports. Only use FULL from this exact notebook for continuation.
 
 ## PALANTIRI_GAPS_AND_OVERRIDES
 
 PALANTIRI_FEEDBACK
 experiment_id: avendi_y11
 component: accelerator lane and checkpoint format
-gap_or_bug: CUDA worker scheduling and torch optimizer checkpoints do not represent a single eight-chip JAX collective.
-rule_overridden: Path 2 replaces per-GPU trainers and CUDA notebook cells.
+gap_or_bug: TpuStepEngine expects PyTorch tensors and performs host scalar reads in its optimizer loop. It cannot resume the JAX AdamW state.
+rule_overridden: Path 2 keeps JAX pmap for the eight-chip collective and uses the TPU builder with an offline launcher. The CPU mirror runs in a separate process to avoid competing for the TPU runtime.
 local_workaround: anra_v5.palantiri.tpu supplies synchronous optimization and atomic numeric checkpoints. Palantiri controls admission, obligations, seal, notebook construction, archive export and verification. Use the Y11 verifier for prediction replay.
 suggested_upstream_fix: Add a hardware-tested v5e-8 runtime profile and a JAX state-provider bridge. Test a second workload before declaring general support.
 
 GAUNTLET_FEEDBACK
-Public D01 and D06 qualify a sample of the dataset. The frozen scorer does not establish this custom integer decoder's private performance. The deterministic study panel is a screen. Independent confirmation remains pending and the lock stays sealed. Before promotion use a separately authorized compatible Gauntlet adapter and fresh private panel with cold checkpoint scoring.
+Public D01 and D06 qualify a sample of the dataset. The v4 CPU mirror adds stages 0–2 with an explicit choice_scorer contract. The frozen scorer does not establish this custom integer decoder's private performance. The deterministic study panel is a screen. Independent confirmation remains pending and the lock stays sealed. Before promotion use a separately authorized compatible Gauntlet adapter and fresh private panel with cold checkpoint scoring.

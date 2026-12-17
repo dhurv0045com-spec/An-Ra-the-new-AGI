@@ -7,10 +7,10 @@ import io
 import json
 import lzma
 import subprocess
-import tarfile
+import zipfile
 from pathlib import Path
 
-from anra_v5.palantiri import build_pinned_kaggle_notebook
+from anra_v5.palantiri import build_pinned_kaggle_tpu_notebook
 
 
 def snapshot(commit):
@@ -29,13 +29,13 @@ def snapshot(commit):
         "pyproject.toml",
     ]
     raw = subprocess.check_output(
-        ["git", "archive", "--format=tar", commit, "--", *paths]
+        ["git", "archive", "--format=zip", commit, "--", *paths]
     )
-    with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         pool = {
-            m.name: archive.extractfile(m).read().decode("utf8")
-            for m in archive
-            if m.isfile() and Path(m.name).suffix in (".py", ".toml", ".json", ".yaml")
+            m: archive.read(m).decode("utf8")
+            for m in archive.namelist()
+            if Path(m).suffix in (".py", ".toml", ".json", ".yaml")
         }
     seed_prefixes = (
         "anra_v5/palantiri/",
@@ -123,14 +123,16 @@ def build(commit):
         "--source",
         commit,
         "--minutes",
-        "480",
+        "525",
     ]
-    nb = build_pinned_kaggle_notebook(
+    nb = build_pinned_kaggle_tpu_notebook(
         source_commit=commit,
-        title="AVENDI V8-Y11 | Induction study",
+        title="AVENDI V8-Y11 | Induction study · GAUNTLET v4",
         repo_dir=base + "-src",
         campaign_mode="FULL",
-        session_minutes=480,
+        session_minutes=525,
+        tpu_mode="spmd_8chip",
+        strict_hygiene=True,
         owner_authorized=True,
         launch_command=launch,
         output_root="/kaggle/working",
@@ -150,11 +152,11 @@ def build(commit):
             "cell_type": "markdown",
             "metadata": {},
             "source": [
-                "# AVENDI V8-Y11 · Induction study\n",
+                "# AVENDI V8-Y11 · Induction study · GAUNTLET v4\n",
                 "Select **TPU v5e-8** and **Run All**. Internet access is unnecessary. ",
                 "No inputs for a fresh run. Optional continuation uses AVENDI_V8_Y11_FULL.zip.\n\n",
-                "Four matched 49.96M decoders - 3,996,647,424 training tokens - 480-minute session budget including export. ",
-                "Only SCREEN_COMPLETE with a successful replay is ready for analysis. Independent confirmation remains separate.\n\n",
+                "Four matched 49.96M decoders - 3,996,647,424 training tokens - 525-minute session budget including export. ",
+                "The last 45 minutes are reserved for export. GAUNTLET v4 uses CPU checkpoint mirrors. Only SCREEN_COMPLETE with a successful replay is ready for analysis. Independent confirmation remains separate.\n\n",
                 f"Source pinned to `{commit}`.\n",
             ],
         },
@@ -166,6 +168,8 @@ REPO_DIR = {base + "-src"!r}
 LAUNCH_CMD = {launch!r}
 LAUNCH_CMD[0] = sys.executable
 os.environ.update(OMP_NUM_THREADS='1', PYTHONHASHSEED='0', PYTHONUNBUFFERED='1')
+os.environ.update(XLA_PERSISTENT_CACHE_PATH='/tmp/xla_cache',JAX_COMPILATION_CACHE_DIR='/tmp/xla_cache',PLANTHIR_TPU_MODE='spmd_8chip')
+Path('/tmp/xla_cache').mkdir(exist_ok=True)
 source_bytes = base64.b85decode((
 """
     setup += "".join(
@@ -202,6 +206,17 @@ if resume:
         }
     )
     runtime = """import subprocess
+checks = [
+    'anra_v5.palantiri shield', 'anra_v5.palantiri scientific-shield',
+    'gauntlet selfcheck','gauntlet calibrate-v4',
+    'anra_v5.palantiri tpu-preflight --mode spmd_8chip --num-jobs 4 --updates 15246 --params-millions 49.955328 --global-batch 512 --per-chip-microbatch 64 --seq-len 128 --hidden-dim 512 --n-layers 16 --strict-hygiene --source experiments/avendi_y11/campaign.py --source experiments/avendi_y11/model.py --source experiments/avendi_y11/study.py --source anra_v5/palantiri/tpu.py'
+]
+for command in checks:
+    print('Checking',command.split()[1],flush=True)
+    proc=subprocess.run([sys.executable,'-m',*command.split()],env=dict(os.environ,PJRT_DEVICE='CPU',JAX_PLATFORMS='cpu'),stdout=subprocess.PIPE,text=True)
+    if proc.returncode:
+        print(proc.stdout[-6000:])
+        proc.check_returncode()
 subprocess.run(LAUNCH_CMD, check=True)
 status = json.loads(Path('/kaggle/working/FINAL_STATUS.json').read_text())
 if status['status']=='SCREEN_COMPLETE':

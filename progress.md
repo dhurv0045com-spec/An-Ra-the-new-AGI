@@ -637,3 +637,7 @@ Pinned Kaggle notebook to 4d8a6dd7. Verified clean source extraction, campaign a
 ### 2026-12-18 | Codex | GAUNTLET v4 operating guides
 - Aligned both manuals and the handoff spec across five branches, including TPU synchronization and v3 panel versions.
 - Shared v4 CPU calibration passed 28/28 on gauntlet-v3. No hardware run or engine edits on this branch.
+
+### 2026-12-18 | Codex | Integrate Palantiri TPU safeguards and GAUNTLET v4 into Y11
+Preserved four JAX fits. Added SPMD parity, static shapes, CPU mirrors, fail-fast gates, per-seed comparisons and portable handoffs.
+Both full-size initializations passed 10/10 Stage 0 checks. Reduced two-device tests passed including four bundle reloads. No TPU training or independent confirmation.

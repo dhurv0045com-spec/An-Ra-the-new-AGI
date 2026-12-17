@@ -35,11 +35,11 @@ def state(seed, tiny=False):
     return p, zeros, zeros
 
 
-def infer(params, x, bias):
-    return model.logits(params, x, bias)[:, -1].argmax(-1)
+def infer(params, x, bias, index):
+    return model.logits(params, x, bias)[:, index].argmax(-1)
 
 
-predict = jax.pmap(infer, in_axes=(0, 0, None))
+predict = jax.pmap(infer, in_axes=(0, 0, None, None))
 
 
 def score(params, path, job, n=256, bs=512):
@@ -50,7 +50,8 @@ def score(params, path, job, n=256, bs=512):
             x, y = d.panel(depth, view, n)
             if not np.array_equal(d.oracle(x), y):
                 raise ValueError("invalid counterfactual")
-            flat = x[:, :, :99].reshape(-1, min(99, x.shape[-1]))
+            index = min(98, x.shape[-1] - 1)
+            flat = np.pad(x.reshape(-1, x.shape[-1]), ((0, 0), (0, 128 - x.shape[-1])))
             for mode, bias in (
                 ("native", job["strength"]),
                 ("toggle", 3.0 - job["strength"]),
@@ -60,7 +61,7 @@ def score(params, path, job, n=256, bs=512):
                     continue
                 predictions = [
                     np.asarray(
-                        predict(weights, tpu.shard(flat[i : i + bs]), bias)
+                        predict(weights, tpu.shard(flat[i : i + bs]), bias, index)
                     ).reshape(-1)
                     for i in range(0, len(flat), bs)
                 ]

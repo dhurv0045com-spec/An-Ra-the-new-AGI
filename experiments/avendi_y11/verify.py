@@ -24,6 +24,17 @@ def verify(path):
             raise ValueError("Incomplete or foreign screen")
         recorded = json.loads(z.read("scores.json"))
         checks = json.loads(z.read("REPLAY.json"))
+        for arm in ("plain", "induction"):
+            gate = json.loads(z.read(arm + ".stage0.json"))
+            if (
+                gate["counts"].get("PASS") != 10
+                or not json.loads(z.read(arm + ".u0000.json"))["passed"]
+            ):
+                raise ValueError("missing preflight " + arm)
+        for seed in (7, 19):
+            pair = json.loads(z.read(f"pair-{seed}.stage2.json"))
+            if pair["has_adapter_error"] or len(pair["verdicts"]) != 4:
+                raise ValueError("incomplete v4 campaign")
         results = {}
         for key, job in JOBS.items():
             dest = Path(td) / (key + ".pred.npz")
@@ -36,6 +47,16 @@ def verify(path):
                 or rec["steps"] != job["steps"]
             ):
                 raise ValueError("Broken receipt " + key)
+            v4 = json.loads(z.read(key + ".stage1.json"))
+            parity = json.loads(z.read(key + ".parity.json"))
+            if (
+                v4["has_adapter_error"]
+                or len(v4["verdicts"]) != 14
+                or v4["training_metadata"]["checkpoint_sha256"] != rec["checkpoint"]
+                or not parity["final"]["passed"]
+                or parity["shapes"]["post_warmup_new_shapes"]
+            ):
+                raise ValueError("invalid judge or parity receipt " + key)
             results[key] = replay(dest)
             if c.digest(results[key]) != checks[key]["replay"]:
                 raise ValueError("Replay mismatch " + key)

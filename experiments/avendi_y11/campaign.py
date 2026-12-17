@@ -1,11 +1,16 @@
 """Run the four matched S50 jobs on one v5e-8 host."""
 
 import argparse
+import hashlib
+import os
 import shutil
+import subprocess
+import sys
 import time
 import traceback
 from pathlib import Path
 
+import jax
 import numpy as np
 
 from anra_v5 import palantiri as p
@@ -15,6 +20,47 @@ from . import custody as c
 from . import data as d
 from . import study as s
 from .qualification import qualify
+
+
+def host_log(*fields, flush=True):
+    if any(hasattr(x, "device") for x in fields):
+        raise TypeError("log host scalars only")
+    print(*fields, flush=flush)
+
+
+class ShapeGuard(p.XlaCompileGuard):
+    # torch_xla cannot own the same chips as the JAX client.
+    @staticmethod
+    def _live_xla_compile_count():
+        return None
+
+
+def check_replicas(params):
+    digests = [hashlib.sha256() for _ in range(jax.local_device_count())]
+    for leaf in jax.tree_util.tree_leaves(params):
+        for rank, arr in enumerate(np.asarray(leaf)):
+            digests[rank].update(np.ascontiguousarray(arr))
+    check = p.verify_spmd_weight_parity([h.hexdigest() for h in digests])
+    if not check["passed"]:
+        raise RuntimeError("SPMD weights diverged")
+    return check
+
+
+def judge(phase, root, output, timeout=None):
+    subprocess.run(
+        [
+            sys.executable,
+            "-u",
+            "-m",
+            "experiments.avendi_y11.judge",
+            phase,
+            str(root),
+            str(output),
+        ],
+        env=dict(os.environ, JAX_PLATFORMS="cpu", PJRT_DEVICE="CPU"),
+        check=True,
+        timeout=timeout,
+    )
 
 
 def fit(root, key, identity, orch, deadline, update):
@@ -34,11 +80,31 @@ def fit(root, key, identity, orch, deadline, update):
     metrics = [r for r in metrics if r["step"] <= step]
     state = tpu.replicate(tree)
     del tree
+    guard = ShapeGuard(max_post_warmup_compiles=0)
+    chips = jax.local_device_count()
+    plan_spmd = p.compute_spmd_batch_plan(
+        global_effective_batch=d.BATCH,
+        num_chips=chips,
+        per_chip_microbatch=d.BATCH // chips,
+    )
+    indices = np.array(
+        [
+            p.shard_indices_for_ordinal(range(d.BATCH), i, chips, drop_last=True)
+            for i in range(chips)
+        ]
+    )
+    if sorted(indices.flatten()) != list(range(d.BATCH)):
+        raise ValueError("invalid shard plan")
+    parity = check_replicas(state[0])
+    c.write(
+        root / (key + ".spmd.json"),
+        {"plan": plan_spmd, "initial": parity, "cursor": step},
+    )
     rate = 1.0
     while step < s.STEPS:
         count = min(8 if not metrics else 256, s.STEPS - step)
         remaining = (deadline - time.monotonic()) / 60
-        if remaining <= 16:
+        if remaining <= 46:
             if step:
                 tpu.save(path, tpu.host(state), spec, step)
             return None
@@ -50,7 +116,7 @@ def fit(root, key, identity, orch, deadline, update):
             parallel_workers=1,
             outer_remaining_minutes=remaining,
             available_disk_bytes=shutil.disk_usage(root).free,
-            export_reserve_bytes=2_000_000_000,
+            export_reserve_bytes=3_500_000_000,
         )
         if key not in plan["admitted_job_ids"]:
             if step:
@@ -61,19 +127,20 @@ def fit(root, key, identity, orch, deadline, update):
         rows = []
         for _ in range(count):
             x = d.batch(seed, step)
-            state, stats = update(state, tpu.shard(x), job["strength"], step)
+            guard.record_step((*indices.shape, x.shape[1], str(x.dtype)))
+            state, stats = update(state, x[indices], job["strength"], step)
             rows.append(stats)
             step += 1
             if step % 16 == 0:
                 stats.block_until_ready()
-            if time.monotonic() >= deadline - 16 * 60:
+            if time.monotonic() >= deadline - 46 * 60:
                 break
         stats = np.stack([np.asarray(r) for r in rows])
         if not np.isfinite(stats).all() or not np.all(stats == stats[:, :1, :]):
             raise FloatingPointError("invalid or unsynchronized training metrics")
         elapsed = time.monotonic() - start
         rate = max(elapsed / len(rows), 1e-6)
-        loss, answer, norm, lr = stats.mean(axis=(0, 1)).tolist()
+        loss, answer, norm, lr = map(float, stats.mean(axis=(0, 1)))
         metrics.append(
             {
                 "step": step,
@@ -87,7 +154,7 @@ def fit(root, key, identity, orch, deadline, update):
             }
         )
         c.write(log, metrics)
-        print(
+        host_log(
             key,
             step,
             "/",
@@ -102,11 +169,15 @@ def fit(root, key, identity, orch, deadline, update):
             step == s.STEPS
             or len(metrics) == 1
             or step // 1024 != (step - len(rows)) // 1024
-            or time.monotonic() >= deadline - 16 * 60
+            or time.monotonic() >= deadline - 46 * 60
         ):
             tpu.save(path, tpu.host(state), spec, step)
-        if time.monotonic() >= deadline - 16 * 60 and step < s.STEPS:
+        if time.monotonic() >= deadline - 46 * 60 and step < s.STEPS:
             return None
+    c.write(
+        root / (key + ".parity.json"),
+        {"final": check_replicas(state[0]), "shapes": guard.summary()},
+    )
     tpu.save(weights, tpu.host(state[0]), spec, step)
     rec = {
         "checkpoint": tpu.sha(weights),
@@ -141,7 +212,7 @@ def run(root, output, source, minutes, resume=None):
         source_commit=source,
         work_dir=root / ("runtime-" + str(time.time_ns())),
         max_minutes=minutes,
-        reserve_minutes=15.0,
+        reserve_minutes=45.0,
     )
     done = {}
     scored = []
@@ -156,6 +227,9 @@ def run(root, output, source, minutes, resume=None):
             root / "qualification.json",
             qualify(root / ("public-" + str(time.time_ns()))),
         )
+        if shutil.disk_usage(output).free < 5_000_000_000:
+            raise OSError("Need 5GB for Y11 outputs and reserve")
+        judge("preflight", root, output)
         update = tpu.parallel_step(s.objective, s.STEPS)
         for key, job in s.JOBS.items():
             path = root / (key + ".done.json")
@@ -175,7 +249,7 @@ def run(root, output, source, minutes, resume=None):
                     return
                 done[key] = rec
         for key, job in s.JOBS.items():
-            if time.monotonic() - start > (minutes - 15) * 60:
+            if time.monotonic() - start > (minutes - 45) * 60:
                 return
             params, step = tpu.load(
                 root / (key + ".weights.npz"),
@@ -184,9 +258,24 @@ def run(root, output, source, minutes, resume=None):
             )
             if step != s.STEPS:
                 raise ValueError("incomplete weights")
-            print("Cold scoring", key, flush=True)
+            host_log("Cold scoring", key, flush=True)
             s.score(params, root / (key + ".pred.npz"), job)
             scored.append(key)
+        if time.monotonic() - start > (minutes - 45) * 60:
+            return
+        try:
+            judge(
+                "evaluate",
+                root,
+                output,
+                timeout=max(1, (minutes - 45) * 60 - (time.monotonic() - start)),
+            )
+        except subprocess.TimeoutExpired:
+            session["pending_v4"] = True
+            return
+        session["v4_pairs"] = [
+            c.read(root / f"pair-{seed}.stage2.json")["counts"] for seed in d.SEEDS
+        ]
         session["decisions"] = c.audit(root, book, done)
         session["status"] = "SCREEN_COMPLETE"
     except Exception:
@@ -211,6 +300,6 @@ if __name__ == "__main__":
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--source", required=True)
-    parser.add_argument("--minutes", type=int, default=600)
+    parser.add_argument("--minutes", type=int, default=525)
     parser.add_argument("--resume", type=Path)
     run(**vars(parser.parse_args()))
