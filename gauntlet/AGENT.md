@@ -1,4 +1,35 @@
-# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`)
+# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`, `GAUNTLET_V4_VERSION = 4.0.0`)
+
+## Start here for GAUNTLET v4.0 trained-model evaluation
+
+Run these checks from the repository root before training. Follow the [Level 8 manual](../agent.md) for the remaining platform gates.
+
+```bash
+python -m gauntlet selfcheck
+python -m gauntlet calibrate-v4
+python -m anra_v5.palantiri gauntlet-v4-discover
+```
+
+Require **28/28 calibrated testers** in `gauntlet/v4/`. Use the three `GauntletBridge` hooks in order.
+
+1. **Before training**, call `run_v4_stage0_preflight(..., fail_fast=True)`. Stop if `preflight_passed` is false. H01 checks the adapter and its typed `IOContract`.
+2. **At the checkpoint**, call `run_v4_stage1_checkpoint` while the model is still in GPU memory. Preserve each verdict and route failures using `root_cause.code` and `g_corr_hint`.
+3. **At campaign close**, call `run_v4_stage2_campaign` across arms. Write the scorecard and export a portable bundle with `export_v4_handoff_archive` or `GauntletBridge.export_v4_handoff_bundle`.
+
+For offline evaluation, keep `EVALUATION_HANDOFF_MANIFEST.json`, its checkpoint and any `model_snapshot/` together. Run either command on the same trusted archive.
+
+```bash
+python -m gauntlet eval-bundle ../bundle.zip --out ../gauntlet-results --device auto
+python -m anra_v5.palantiri gauntlet-v4-eval-bundle --bundle ../bundle.zip --out ../gauntlet-results
+```
+
+Read `GAUNTLET_GPU_SCORECARD.md` and its JSON counterpart. A single bundle covers stages 0 and 1. Campaign comparisons require stage 2. Keep `PASS`, `FAIL`, `NOT_APPLICABLE` and `ADAPTER_ERROR` separate. Repair and rerun isolated adapter errors before interpreting affected scores. Never count them as zero capability.
+
+- **Typed `IOContract`** (`byte_lm`, `choice_scorer`, `action_policy`, `numeric_readout`) is checked by the 3-probe `H01` handshake before any score. Task logic (`StructuredTaskCase`) is separate from prompt rendering, so `C07` separates native-format reasoning from unseen-renderer transfer.
+- **Output:** `GAUNTLET_GPU_SCORECARD.md` and `.json` (`gauntlet-gpu-scorecard-v4`) list every tester with its status, ranked failure root causes and `g_corr_hint` routing tokens, and optionally append to a persistent `GAUNTLET_LEADERBOARD.jsonl`.
+- **Honesty rules:** CPU hosts report `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`. No GPU speed or memory claim is made without a CUDA measurement. `ADAPTER_ERROR` is an instrumentation fault and must be fixed before reading any capability number.
+
+See the [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md) for schemas, the Kaggle TPU v5e-8 CPU mirror and the canonical v3.2 reference. The following instructions cover the older registry workflow.
 
 ## Start here for scorer 2.1
 

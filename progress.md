@@ -608,3 +608,7 @@ Added the shared research vision, branch roles, seed 223 evidence and feedback w
 - Synced Palantiri Level-8 (`6c9b9b2c` / `anra_v5/planthir/`, `tpu.py`, `notebooks.py`, `gauntlet_bridge.py` v4 hooks, strict 3-way manuals, [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md)) onto `hexcore` without overwriting branch-specific code.
 - Synced upstream GAUNTLET v4.0 (`gauntlet/v4/`, 28 self-calibrated testers, typed `IOContract`, universal bundle CLI) verbatim from `Elendril`.
 - Verified cleanly with `python -m anra_v5.palantiri doctor` (`GREEN_SIGNAL`) and targeted TPU/GAUNTLET-v4/manual test suites.
+
+### 2026-12-18 | Codex | GAUNTLET v4 operating guides
+- Aligned both manuals and the handoff spec across five branches, including TPU synchronization and v3 panel versions.
+- Shared v4 CPU calibration passed 28/28 on gauntlet-v3. No hardware run or engine edits on this branch.
