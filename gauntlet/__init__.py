@@ -24,11 +24,31 @@ from .contracts import (
     VerificationReceipt,
 )
 
+from .v4 import (
+    GAUNTLET_V4_VERSION,
+    IOContract,
+    IOContractKind,
+    LiveModelAdapter,
+    VerdictStatus,
+    load_handoff_bundle,
+    run_full_self_calibration,
+    run_stage0_preflight,
+    run_stage1_checkpoint,
+    run_stage2_campaign,
+    write_gpu_scorecard,
+    write_handoff_bundle,
+)
+
 __version__ = GAUNTLET_VERSION
 
 __all__ = [
+    "GAUNTLET_V4_VERSION",
     "GAUNTLET_VERSION",
+    "IOContract",
+    "IOContractKind",
+    "LiveModelAdapter",
     "SCHEMA_VERSION",
+    "VerdictStatus",
     "AdapterCapabilities",
     "BudgetSpec",
     "ComparisonReport",
@@ -47,4 +67,11 @@ __all__ = [
     "TestTier",
     "VerificationReceipt",
     "__version__",
+    "load_handoff_bundle",
+    "run_full_self_calibration",
+    "run_stage0_preflight",
+    "run_stage1_checkpoint",
+    "run_stage2_campaign",
+    "write_gpu_scorecard",
+    "write_handoff_bundle",
 ]

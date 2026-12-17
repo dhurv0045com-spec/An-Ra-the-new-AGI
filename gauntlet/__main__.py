@@ -202,6 +202,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_atl.add_argument("--atlas-path", required=True)
     p_atl.add_argument("--summary", action="store_true", default=True)
 
+    p_cal4 = sub.add_parser("calibrate-v4", help="Run full 28/28 GAUNTLET v4 self-calibration (PASS / FAIL / ADAPTER_ERROR)")
+    p_cal4.add_argument("--out", default=None, help="Optional output JSON report path")
+
+    p_eb = sub.add_parser("eval-bundle", help="Evaluate any universal checkpoint bundle/zip governed by EVALUATION_HANDOFF_MANIFEST.json")
+    p_eb.add_argument("bundle", help="Path to bundle directory, manifest JSON, or .zip archive")
+    p_eb.add_argument("--out", required=True, help="Output directory for GAUNTLET_GPU_SCORECARD.md/.json")
+    p_eb.add_argument("--device", default="auto", help="auto | cuda | cuda:0 | cpu")
+    p_eb.add_argument("--batch-size", type=int, default=32)
+    p_eb.add_argument("--leaderboard", default=None, help="Optional persistent GAUNTLET_LEADERBOARD.jsonl path")
+
     args = parser.parse_args(argv)
     if args.command == "selfcheck":
         from gauntlet.selfcheck import selfcheck
@@ -416,6 +426,37 @@ def main(argv: Sequence[str] | None = None) -> int:
             "capability_registry_count": len(st.get("capability_registry", ())),
         }
         print(serialize_json(summary))
+        return 0
+
+    if args.command == "calibrate-v4":
+        from gauntlet.v4 import run_full_self_calibration
+
+        cal = run_full_self_calibration()
+        txt = serialize_json(cal)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0 if cal["passed"] else 2
+
+    if args.command == "eval-bundle":
+        from gauntlet.v4 import load_handoff_bundle, run_stage0_preflight, run_stage1_checkpoint, write_gpu_scorecard
+
+        adp = load_handoff_bundle(args.bundle, device=args.device, batch_size=args.batch_size)
+        s0 = run_stage0_preflight(adp, tester_ids=("H01", "A01", "A02"))
+        s1 = run_stage1_checkpoint(adp)
+        paths = write_gpu_scorecard([s0, s1], args.out, leaderboard_path=args.leaderboard)
+        out_summary = {
+            "model_id": adp.model_id,
+            "architecture_id": adp.architecture_id,
+            "device": str(adp.expected_device),
+            "stage0_counts": s0["counts"],
+            "stage1_counts": s1["counts"],
+            "scorecard_json": str(paths["json"]),
+            "scorecard_md": str(paths["md"]),
+        }
+        print(serialize_json(out_summary))
         return 0
 
     return 1

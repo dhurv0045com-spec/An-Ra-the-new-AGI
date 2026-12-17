@@ -19,6 +19,17 @@ from .v91_replay import replay_v91_archive
 from .obligations import ScientificObligationLedger
 from .reporting import rescore_compact_analysis_archive
 from .resources import estimate_production_preflight, plan_notebook_sessions
+from .tpu import (
+    StaticShapeBucketer,
+    TPU_PREFLIGHT_SCHEMA,
+    TPU_V5E_8_SPEC,
+    TpuExecutionMode,
+    audit_tpu_xla_hygiene,
+    compute_spmd_batch_plan,
+    detect_tpu_runtime,
+    estimate_tpu_hbm_budget,
+    plan_tpu_v5e8_sessions,
+)
 from .studio import inspect_campaign_status, level_info, scaffold_experiment_module
 from .archives import verify_session_archive
 
@@ -248,6 +259,33 @@ def build_parser() -> argparse.ArgumentParser:
     p_gd.add_argument("--tier", default=None)
     p_gd.add_argument("--subject-kind", default=None)
     p_gd.add_argument("--profile", default=None)
+
+    sub.add_parser("tpu-info", help="Inspect Kaggle TPU v5e-8 spec and live XLA runtime availability read-only.")
+    p_tpup = sub.add_parser("tpu-preflight", help="Audit XLA hygiene, MXU alignment, HBM budget, SPMD batch split, and Kaggle TPU v5e-8 session budget.")
+    p_tpup.add_argument("--source", dest="sources", action="append", default=[], help="Python source file(s) to audit for XLA/BF16 hygiene.")
+    p_tpup.add_argument("--mode", choices=("sweep_8way", "spmd_8chip"), default="sweep_8way")
+    p_tpup.add_argument("--num-jobs", type=int, default=8)
+    p_tpup.add_argument("--updates", type=int, default=1000)
+    p_tpup.add_argument("--params-millions", type=float, default=20.0)
+    p_tpup.add_argument("--global-batch", type=int, default=64)
+    p_tpup.add_argument("--per-chip-microbatch", type=int, default=None)
+    p_tpup.add_argument("--seq-len", type=int, default=256)
+    p_tpup.add_argument("--hidden-dim", type=int, default=512)
+    p_tpup.add_argument("--n-layers", type=int, default=8)
+    p_tpup.add_argument("--seconds-per-update", type=float, default=0.08)
+    p_tpup.add_argument("--strict-hygiene", action="store_true", default=False)
+    p_tpup.add_argument("--output", default=None)
+
+    p_g4d = sub.add_parser("gauntlet-v4-discover", help="Discover curated GAUNTLET v4.0 live-GPU testers read-only.")
+    p_g4d.add_argument("--stage", type=int, choices=(0, 1, 2), default=None)
+    p_g4d.add_argument("--category", default=None)
+
+    p_g4e = sub.add_parser("gauntlet-v4-eval-bundle", help="Evaluate a GAUNTLET v4 handoff bundle or .zip archive.")
+    p_g4e.add_argument("--bundle", required=True)
+    p_g4e.add_argument("--out", default=None)
+    p_g4e.add_argument("--device", default="auto")
+    p_g4e.add_argument("--batch-size", type=int, default=32)
+    p_g4e.add_argument("--leaderboard", default=None)
 
     p_ob = sub.add_parser("obligations", help="Evaluate a persistent ScientificObligationLedger JSON file read-only.")
     p_ob.add_argument("--ledger", required=True)
@@ -680,6 +718,91 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         _emit(rep)
         return 0
+
+    if args.command == "gauntlet-v4-discover":
+        rep = GauntletBridge.discover_v4_testers(
+            stage=args.stage,
+            category=args.category,
+        )
+        _emit(rep)
+        return 0
+
+    if args.command == "gauntlet-v4-eval-bundle":
+        rep = GauntletBridge.evaluate_v4_handoff_bundle(
+            args.bundle,
+            out_dir=args.out,
+            device=args.device,
+            batch_size=int(args.batch_size),
+            leaderboard_path=args.leaderboard,
+        )
+        _emit(rep)
+        return 0 if rep.get("passed") else 1
+
+    if args.command == "tpu-info":
+        rep = {
+            "schema": "anra-planthir-tpu-info-v1",
+            "mutates_files": False,
+            "spec": TPU_V5E_8_SPEC.to_dict(),
+            "runtime": detect_tpu_runtime(),
+        }
+        _emit(rep)
+        return 0
+
+    if args.command == "tpu-preflight":
+        mode = str(args.mode)
+        hygiene_reports = [audit_tpu_xla_hygiene(Path(s), strict=bool(args.strict_hygiene)) for s in (args.sources or [])]
+        hygiene_ok = all(r["passed"] for r in hygiene_reports)
+        bucketer = StaticShapeBucketer()
+        per_chip_b = max(1, int(args.global_batch) // TPU_V5E_8_SPEC.num_chips) if mode == TpuExecutionMode.SPMD_8CHIP.value else int(args.global_batch)
+        mxu = bucketer.check_mxu_alignment(hidden_dim=int(args.hidden_dim), per_chip_batch=per_chip_b)
+        spmd_plan = None
+        spmd_ok = True
+        spmd_err = None
+        if mode == TpuExecutionMode.SPMD_8CHIP.value:
+            try:
+                spmd_plan = compute_spmd_batch_plan(
+                    global_effective_batch=int(args.global_batch),
+                    num_chips=TPU_V5E_8_SPEC.num_chips,
+                    per_chip_microbatch=args.per_chip_microbatch,
+                )
+            except Exception as exc:
+                spmd_ok = False
+                spmd_err = str(exc)
+        hbm = estimate_tpu_hbm_budget(
+            param_count=max(1, int(round(float(args.params_millions) * 1_000_000.0))),
+            per_chip_batch=int(spmd_plan["per_chip_microbatch"]) if isinstance(spmd_plan, dict) else per_chip_b,
+            seq_len=int(args.seq_len),
+            hidden_dim=int(args.hidden_dim),
+            n_layers=int(args.n_layers),
+            mode=mode,
+        )
+        jobs = [
+            {"job_id": f"tpu_job_{i:03d}", "updates": int(args.updates), "architecture": "tpu_arm"}
+            for i in range(max(1, int(args.num_jobs)))
+        ]
+        sess = plan_tpu_v5e8_sessions(
+            jobs=jobs,
+            mode=mode,
+            default_seconds_per_update=float(args.seconds_per_update),
+        )
+        passed = bool(hygiene_ok and spmd_ok and hbm["fits_16gb_hbm"])
+        rep = {
+            "schema": TPU_PREFLIGHT_SCHEMA,
+            "passed": passed,
+            "runtime": detect_tpu_runtime(),
+            "hygiene_passed": hygiene_ok,
+            "hygiene_reports": hygiene_reports,
+            "mxu_alignment": mxu,
+            "spmd_batch_plan": spmd_plan,
+            "spmd_error": spmd_err,
+            "hbm_budget": hbm,
+            "session_plan": sess,
+        }
+        if args.output:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.output).write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        _emit(rep)
+        return 0 if passed else 1
 
     if args.command == "obligations":
         try:

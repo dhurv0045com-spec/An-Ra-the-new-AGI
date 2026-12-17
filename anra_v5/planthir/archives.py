@@ -1090,6 +1090,40 @@ def assert_exact_resume_capable(checkpoint_path: Path | str) -> dict[str, Any]:
     return info
 
 
+def export_v4_handoff_archive(
+    out_zip_path: Path | str,
+    *,
+    model_id: str,
+    architecture_id: str,
+    source_commit_sha: str,
+    checkpoint_path: Path | str,
+    io_contract: Any,
+    loader_entrypoint: str,
+    init_kwargs: Mapping[str, Any] | None = None,
+    training_metadata: Mapping[str, Any] | None = None,
+    snapshot_files: Sequence[Path | str] = (),
+) -> dict[str, Any]:
+    """Export a self-describing GAUNTLET v4 handoff .zip archive with win_long_path protection."""
+
+    from .gauntlet_bridge import GauntletBridge
+
+    out_p = Path(out_zip_path)
+    win_long_path(out_p).parent.mkdir(parents=True, exist_ok=True)
+    return GauntletBridge.export_v4_handoff_bundle(
+        win_long_path(out_p),
+        model_id=model_id,
+        architecture_id=architecture_id,
+        source_commit_sha=source_commit_sha,
+        checkpoint_path=win_long_path(checkpoint_path),
+        io_contract=io_contract,
+        loader_entrypoint=loader_entrypoint,
+        init_kwargs=init_kwargs,
+        training_metadata=training_metadata,
+        snapshot_files=[win_long_path(sf) for sf in snapshot_files],
+        as_zip=True,
+    )
+
+
 __all__ = [
     "CHECKPOINT_TYPES",
     "CHECKPOINT_TYPE_MANIFEST_NAME",
@@ -1098,6 +1132,7 @@ __all__ = [
     "audit_zip_binary_members",
     "collect_minimal_checkpoint_files",
     "export_session_archives",
+    "export_v4_handoff_archive",
     "inspect_checkpoint_type",
     "mirror_to_working_dir",
     "prune_completed_job_artifacts",

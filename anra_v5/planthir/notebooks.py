@@ -69,7 +69,7 @@ def _launch_and_mirror_lines(
             f"{pad}finally:\n",
             f"{pad}    if mirror_work and Path('/kaggle/working').is_dir():\n",
             f"{pad}        _search_roots = [Path('.')] + ([Path(out_root_cfg)] if out_root_cfg else [])\n",
-            f"{pad}        _mirror_pats = list(dict.fromkeys([*exp_globs, 'CRASH_RECEIPT.json', 'REGISTERED_PLAN_STATUS.json', 'CAMPAIGN_STATUS.json', 'JOB_RECEIPTS.json', 'PENDING_QUEUE.json', 'TIMING_BREAKDOWN.json', 'SCIENTIFIC_OBLIGATIONS.json', 'CONFIRMATION_REPORT.json']))\n",
+            f"{pad}        _mirror_pats = list(dict.fromkeys([*exp_globs, 'CRASH_RECEIPT.json', 'REGISTERED_PLAN_STATUS.json', 'CAMPAIGN_STATUS.json', 'JOB_RECEIPTS.json', 'PENDING_QUEUE.json', 'TIMING_BREAKDOWN.json', 'SCIENTIFIC_OBLIGATIONS.json', 'CONFIRMATION_REPORT.json', 'RECOVERY_LOG.jsonl', 'TPU_U0000_GATE_RECEIPT.json', 'TPU_SWEEP_RECEIPT.json', 'GAUNTLET_GPU_SCORECARD.md', 'GAUNTLET_GPU_SCORECARD.json', 'GAUNTLET_LEADERBOARD.jsonl', 'FULL_ZIP_BINARY_AUDIT.json', 'REPLICATION_ACCOUNTING.json']))\n",
             f"{pad}        for _sroot in _search_roots:\n",
             f"{pad}            if not _sroot.exists():\n",
             f"{pad}                continue\n",
@@ -331,8 +331,194 @@ def verify_pinned_notebook_bytes(
     }
 
 
+def build_pinned_kaggle_tpu_notebook(
+    *,
+    source_commit: str,
+    title: str,
+    launch_command: Sequence[str] | str,
+    owner_authorized: bool = True,
+    repo_url: str | None = None,
+    repo_dir: str = "repo",
+    campaign_mode: str = "FULL",
+    tpu_mode: str = "sweep_8way",
+    session_minutes: int = 540,
+    xla_cache_dir: str = "/tmp/xla_cache",
+    resume_input: str | None = None,
+    require_tpu_v5e8: bool = True,
+    strict_hygiene: bool = False,
+    preflight_commands: Sequence[Sequence[str] | str] = (),
+    hygiene_audit_files: Sequence[str] = (),
+    discover_kaggle_inputs: Sequence[str] = (),
+    mirror_outputs_to_working: bool = True,
+    working_export_globs: Sequence[str] = (
+        "*.zip",
+        "*.sha256",
+        "FINAL_STATUS.json",
+        "PENDING_QUEUE.json",
+        "RECOVERY_LOG.jsonl",
+        "TPU_U0000_GATE_RECEIPT.json",
+        "TPU_SWEEP_RECEIPT.json",
+        "GAUNTLET_GPU_SCORECARD.md",
+        "GAUNTLET_GPU_SCORECARD.json",
+        "GAUNTLET_LEADERBOARD.jsonl",
+        "FULL_ZIP_BINARY_AUDIT.json",
+        "REPLICATION_ACCOUNTING.json",
+    ),
+    emit_file_links: bool = True,
+    backend_modules: Sequence[str] = (),
+    output_root: str | None = None,
+) -> dict[str, Any]:
+    """Generate a deterministic, pinned Kaggle TPU v5e-8 `.ipynb` executing XLA hygiene, GAUNTLET, and preflight gates before launch."""
+
+    cmd_args = list(shlex.split(launch_command)) if isinstance(launch_command, str) else [str(x) for x in launch_command]
+    preflight_cmds = [
+        list(shlex.split(cmd)) if isinstance(cmd, str) else [str(x) for x in cmd]
+        for cmd in preflight_commands
+    ]
+    auth_val = "True" if owner_authorized else "False"
+    input_names = [str(x) for x in discover_kaggle_inputs]
+    export_globs = [str(x) for x in working_export_globs]
+    backend_mods = [str(x) for x in backend_modules]
+    audit_files = [str(x) for x in hygiene_audit_files]
+    tpu_mode_norm = str(tpu_mode).strip().lower()
+    if tpu_mode_norm not in ("sweep_8way", "spmd_8chip"):
+        raise ValueError(f"unsupported tpu_mode {tpu_mode!r}; expected 'sweep_8way' or 'spmd_8chip'")
+
+    code_lines = [
+        f"SOURCE_SHA = {source_commit!r}\n",
+        f"OWNER_AUTHORIZED = {auth_val}\n",
+        f"REPO_URL = {repo_url!r}\n",
+        f"REPO_DIR = {str(repo_dir)!r}\n",
+        f"CAMPAIGN_MODE = {str(campaign_mode)!r}\n",
+        f"TPU_MODE = {tpu_mode_norm!r}\n",
+        f"SESSION_MINUTES = {int(session_minutes)!r}\n",
+        f"XLA_CACHE_DIR = {str(xla_cache_dir)!r}\n",
+        f"RESUME_INPUT = {resume_input!r}\n",
+        f"DISCOVER_INPUTS = {input_names!r}\n",
+        f"MIRROR_WORKING = {bool(mirror_outputs_to_working)!r}\n",
+        f"OUTPUT_ROOT = {output_root!r}\n",
+        f"EXPORT_GLOBS = {export_globs!r}\n",
+        f"BACKEND_MODULES = {backend_mods!r}\n",
+        f"HYGIENE_AUDIT_FILES = {audit_files!r}\n",
+        f"PREFLIGHT_COMMANDS = {preflight_cmds!r}\n",
+        f"LAUNCH_CMD = {cmd_args!r}\n",
+        f"REQUIRE_TPU_V5E8 = {bool(require_tpu_v5e8)!r}\n",
+        "from pathlib import Path\n",
+        "import os, shutil, subprocess, sys\n",
+        "os.environ.setdefault('PJRT_DEVICE', 'TPU')\n",
+        "os.environ.setdefault('XLA_PERSISTENT_CACHE_PATH', str(XLA_CACHE_DIR))\n",
+        "os.environ.setdefault('PYTHONHASHSEED', '0')\n",
+        "os.environ.setdefault('OMP_NUM_THREADS', '1')\n",
+        "os.environ.setdefault('MKL_NUM_THREADS', '1')\n",
+        "os.environ['PLANTHIR_TPU_MODE'] = str(TPU_MODE)\n",
+        "os.environ['PLANTHIR_CAMPAIGN_MODE'] = str(CAMPAIGN_MODE)\n",
+        "os.environ['PLANTHIR_SESSION_MINUTES'] = str(SESSION_MINUTES)\n",
+        "Path(XLA_CACHE_DIR).mkdir(parents=True, exist_ok=True)\n",
+        "if REPO_URL:\n",
+        "    rp = Path(REPO_DIR)\n",
+        "    if not (rp / '.git').exists():\n",
+        "        subprocess.check_call(['git', 'clone', '--no-checkout', REPO_URL, str(rp)])\n",
+        "    if subprocess.run(['git', 'fetch', '--depth', '1', 'origin', SOURCE_SHA], cwd=str(rp)).returncode != 0:\n",
+        "        subprocess.check_call(['git', 'fetch', 'origin'], cwd=str(rp))\n",
+        "    subprocess.check_call(['git', 'checkout', '--detach', SOURCE_SHA], cwd=str(rp))\n",
+        "    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=str(rp), text=True).strip()\n",
+        "    assert head == SOURCE_SHA, f'HEAD mismatch: {head} != {SOURCE_SHA}'\n",
+        "    os.chdir(str(rp))\n",
+        "    if str(Path.cwd()) not in sys.path:\n",
+        "        sys.path.insert(0, str(Path.cwd()))\n",
+        "if BACKEND_MODULES:\n",
+        "    _existing_bm = [x.strip() for x in os.environ.get('PLANTHIR_BACKEND_MODULES', '').split(',') if x.strip()]\n",
+        "    os.environ['PLANTHIR_BACKEND_MODULES'] = ','.join(dict.fromkeys([*_existing_bm, *BACKEND_MODULES]))\n",
+        "run_env = dict(os.environ)\n",
+        "if RESUME_INPUT is not None:\n",
+        "    run_env['PLANTHIR_RESUME_INPUT'] = str(RESUME_INPUT)\n",
+        "if OWNER_AUTHORIZED and not REPO_URL:\n",
+        "    subprocess.check_call(['git', 'checkout', SOURCE_SHA])\n",
+        "print('TPU_CHECKOUT_READY: proceeding to TPU v5e-8 Preflight & GAUNTLET Gates.')\n",
+    ]
+
+    gate_lines = [
+        "import json, os, shutil, subprocess, sys\n",
+        "from pathlib import Path\n",
+        "from anra_v5.palantiri import detect_tpu_runtime\n",
+        "tpu_rt = detect_tpu_runtime()\n",
+        "print('TPU_RUNTIME:', json.dumps(tpu_rt, sort_keys=True))\n",
+        "if REQUIRE_TPU_V5E8 and globals().get('OWNER_AUTHORIZED', False):\n",
+        "    assert tpu_rt['tpu_available'] and int(tpu_rt.get('num_chips', 0)) >= 8, f'Expected Kaggle TPU v5e-8 (8 chips), got {tpu_rt}'\n",
+        "subprocess.check_call([sys.executable, '-m', 'anra_v5.palantiri', 'doctor'], env=run_env)\n",
+        "_tpu_pf_cmd = [sys.executable, '-m', 'anra_v5.palantiri', 'tpu-preflight', '--mode', str(TPU_MODE)]\n",
+        f"if {bool(strict_hygiene)!r}:\n",
+        "    _tpu_pf_cmd.append('--strict-hygiene')\n",
+        "for _hf in HYGIENE_AUDIT_FILES:\n",
+        "    _tpu_pf_cmd.extend(['--source', str(_hf)])\n",
+        "subprocess.check_call(_tpu_pf_cmd, env=run_env)\n",
+        "if Path('/kaggle/working').is_dir() and globals().get('OWNER_AUTHORIZED', False):\n",
+        "    _free_gb = shutil.disk_usage('/kaggle/working').free / (1024 ** 3)\n",
+        "    assert _free_gb >= 2.0, f'Insufficient /kaggle/working free disk ({_free_gb:.2f} GB < 2.0 GB reserve)'\n",
+        "subprocess.check_call([sys.executable, '-m', 'gauntlet', 'selfcheck'], env=run_env)\n",
+        "subprocess.check_call([sys.executable, '-m', 'gauntlet', 'calibrate-v4'], env=run_env)\n",
+        "for pf_cmd in PREFLIGHT_COMMANDS:\n",
+        "    _pf_args = [sys.executable, *list(pf_cmd)[1:]] if pf_cmd and str(pf_cmd[0]) in ('python', 'python3') else list(pf_cmd)\n",
+        "    subprocess.check_call(_pf_args, env=run_env)\n",
+        "if globals().get('OWNER_AUTHORIZED', False):\n",
+    ]
+    gate_lines.extend(
+        _launch_and_mirror_lines(
+            indent="    ",
+            cmd_args=cmd_args,
+            input_names=input_names,
+            mirror_outputs_to_working=mirror_outputs_to_working,
+            export_globs=export_globs,
+            use_globals_fallback=True,
+            output_root=output_root,
+        )
+    )
+
+    cells: list[dict[str, Any]] = [
+        {
+            "cell_type": "markdown",
+            "metadata": {},
+            "source": [f"# {title}\n", f"Pinned commit: `{source_commit}` | TPU v5e-8 Mode: `{tpu_mode_norm}`\n"],
+        },
+        {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": code_lines},
+        {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": gate_lines},
+    ]
+
+    if emit_file_links:
+        link_lines = [
+            f"LINK_GLOBS = {export_globs!r}\n",
+            "from pathlib import Path\n",
+            "try:\n",
+            "    from IPython.display import FileLink, display\n",
+            "except Exception:\n",
+            "    FileLink = None\n",
+            "wdir = Path('/kaggle/working') if Path('/kaggle/working').is_dir() else Path('.')\n",
+            "for pat in LINK_GLOBS:\n",
+            "    for f in sorted(wdir.glob(pat)):\n",
+            "        if FileLink is not None:\n",
+            "            display(FileLink(str(f)))\n",
+            "        else:\n",
+            "            print('ARTIFACT:', f)\n",
+        ]
+        cells.append({"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": link_lines})
+
+    return {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python", "version": "3.11"},
+            "planthir_source_commit": source_commit,
+            "planthir_accelerator": "tpu_v5e_8",
+            "planthir_tpu_mode": tpu_mode_norm,
+        },
+        "cells": cells,
+    }
+
+
 __all__ = [
     "build_pinned_kaggle_notebook",
+    "build_pinned_kaggle_tpu_notebook",
     "serialize_pinned_notebook",
     "verify_pinned_notebook_bytes",
 ]
