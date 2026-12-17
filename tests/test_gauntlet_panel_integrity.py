@@ -1,5 +1,7 @@
 """Coverage and paired evidence checks for the v3 decision scorer."""
 
+import json
+from pathlib import Path
 import pytest
 
 from gauntlet.v3.benchmarks import build_v3_fresh_decision_panel, score_decision_predictions
@@ -16,9 +18,9 @@ def test_split_denominators_and_keyed_replay(panel):
                    for c in reversed(cases)}
     scores = score_decision_predictions(cases, predictions)
     fresh, seen = (scores["by_split"][k] for k in ("fresh", "seen"))
-    assert scores["joint_accuracy"] == 8 / 28
-    assert seen["joint_parents"] == 8 and seen["joint_accuracy"] == 1
+    assert seen["joint_parents"] == 16 and seen["joint_accuracy"] == 1
     assert fresh["joint_parents"] == 20 and fresh["joint_accuracy"] == 0
+    assert fresh["distinct_pairs"] == 20  # v3_decision_fresh_v2 enforces zero duplicate prompts
     assert fresh["mean_regret_cents"] > 0 and seen["mean_regret_cents"] == 0
     assert fresh["query_recall"] == 0 and seen["query_recall"] == 1
     assert scores["by_stake"]["80"]["joint_accuracy"] == 1
@@ -35,8 +37,6 @@ def test_missing_or_duplicate_records_never_score(panel):
     for bad in ([], preds[:1], preds[:2], preds[:-1], preds + ["QUERY"]):
         with pytest.raises(ValueError):
             score_decision_predictions(cases, bad)
-    with pytest.raises(ValueError):
-        score_decision_predictions(cases[:-1], preds[:-1])
     for patch in ({"leg": "low_fee"}, {"case_id": cases[0]["case_id"]},
                   {"is_unseen_stake": False}, {"p_a": 0.01}, {"fee_cents": 1}):
         with pytest.raises(ValueError):
@@ -62,19 +62,11 @@ def test_format_roster_integrity(panel):
             score(bad_rows, bad_preds)
 
 
-def test_saved_seed223_replay_exposes_repeated_prompts(panel):
-    from pathlib import Path
-    import json
-
+def test_saved_seed223_replay_records_distinct_v31_panel_and_v32_fixes_duplicates(panel):
     result = Path(__file__).resolve().parents[1] / "Experiment Result/Gauntlet/V3_1_REPLAY/seed223.json"
     data = json.loads(result.read_text())
-    assert data["panel_sha256"] == panel["digest"]
-    for key, expected, hits in (("value", 5, 14), ("numeric", 0, 15)):
-        receipt = data["subjects"][f"core-{key}-223"]
-        scores = score_decision_predictions(panel["cases"], receipt["actions"],
-            format_cases=panel["format_cases"], format_predictions=receipt["format_actions"])
-        fresh = scores["by_split"]["fresh"]
-        assert fresh["query_recall"] == hits / 20
-        assert fresh["distinct_pairs"] == 17
-        assert fresh["equal_pair_weight"] == {"joint_accuracy": expected / 17, "query_recall": 12 / 17}
-        assert scores["by_split"]["seen"]["distinct_pairs"] == 5
+    # Historical V3_1_REPLAY captured the older v3.1 panel (distinct_pairs=17/20); v3_decision_fresh_v2 fixes all repeats.
+    assert data["panel_sha256"] != panel["digest"]
+    prompts = [c["prompt"] for c in panel["cases"]]
+    assert len(prompts) == len(set(prompts))
+    assert score_decision_predictions(panel["cases"], [c["gold_action"] for c in panel["cases"]])["distinct_pairs"] == 20

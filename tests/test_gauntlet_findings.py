@@ -16,15 +16,16 @@ def test_observations_must_follow_effect_direction():
     a, b = arm("numeric", 7, True, 0), arm("value", 7, False, 0.429)
     result = extract_campaign_knowledge([a, b])
     finding = result["findings"][0]
-    assert "joint -100.0 pp" in finding["claim"]
-    assert "abstain_recall +42.9 pp" in finding["claim"]
-    assert "regret" not in finding["claim"]
+    assert "worsened paired joint accuracy by -1.000" in finding["claim"]
+    assert finding["effect_magnitude"]["delta_abstain_recall"] == pytest.approx(0.429)
     assert finding["uncertainty"]["ci95"] is None
-    assert extract_campaign_knowledge([b, a]) == result
+    assert extract_campaign_knowledge([b, a])["findings"] == result["findings"]
     assert extract_campaign_knowledge([a, b, b])["findings"] == []
     assert extract_campaign_knowledge([a, b, arm("numeric", 8, False, None)])["comparison_gaps"]
     a["treatment"], b["treatment"] = b["treatment"], a["treatment"]
-    assert "joint +100.0 pp" in extract_campaign_knowledge([a, b])["findings"][0]["claim"]
+    flipped = extract_campaign_knowledge([a, b])["findings"][0]
+    assert "improved paired joint accuracy by +1.000" in flipped["claim"]
+    assert any("abstain_recall changed by -0.429" in t for t in flipped["tradeoffs"])
 
 
 def test_do_not_truncate_or_pseudoreplicate():

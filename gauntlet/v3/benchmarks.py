@@ -226,26 +226,74 @@ def build_v3_fresh_decision_panel(
     }
 
 
+def _align_decision_predictions(
+    cases: Sequence[Mapping[str, Any]],
+    predictions: Sequence[str] | Mapping[str, str],
+) -> list[str]:
+    if not cases:
+        raise ValueError("Decision cases cannot be empty")
+    case_ids = [str(c.get("case_id", "")) for c in cases]
+    if any(not cid for cid in case_ids) or len(set(case_ids)) != len(cases):
+        raise ValueError("Duplicate or missing case_id in decision cases")
+
+    # Validate parent pairing consistency: each parent has unique legs and consistent p_a / stake metadata
+    by_parent: dict[str, list[Mapping[str, Any]]] = {}
+    for c in cases:
+        pid = str(c.get("parent_id", ""))
+        if not pid:
+            raise ValueError(f"Case {c.get('case_id')} missing parent_id")
+        by_parent.setdefault(pid, []).append(c)
+    for pid, grp in by_parent.items():
+        legs = [str(g.get("leg", "")) for g in grp]
+        if len(set(legs)) != len(grp):
+            raise ValueError(f"Parent {pid!r} contains duplicate leg entries: {legs}")
+        if len({bool(g.get("is_unseen_stake", True)) for g in grp}) > 1:
+            raise ValueError(f"Parent {pid!r} mixes seen and unseen stakes")
+        if len(grp) >= 2 and len({g.get("fee_cents") for g in grp}) == 1 and len({g.get("p_a") for g in grp}) == 1:
+            raise ValueError(f"Parent {pid!r} has identical fee_cents and p_a across legs")
+        leg_map = {str(g.get("leg", "")): g for g in grp}
+        if "low_fee" in leg_map and "high_fee" in leg_map:
+            if float(leg_map["low_fee"].get("fee_cents", 0)) >= float(leg_map["high_fee"].get("fee_cents", 0)):
+                raise ValueError(f"Parent {pid!r} violates low_fee < high_fee ordering")
+            if float(leg_map["low_fee"].get("p_a", 0.0)) != float(leg_map["high_fee"].get("p_a", 0.0)):
+                raise ValueError(f"Parent {pid!r} fee-crossing pair has mismatched p_a")
+
+    if isinstance(predictions, Mapping):
+        expected = set(case_ids)
+        actual = {str(k) for k in predictions.keys()}
+        if actual != expected:
+            raise ValueError(f"Prediction keys mismatch cases (missing={len(expected - actual)}, extra={len(actual - expected)})")
+        return [str(predictions[cid]) for cid in case_ids]
+    if len(predictions) != len(cases):
+        raise ValueError(f"Prediction length {len(predictions)} != cases length {len(cases)}")
+    return [str(p) for p in predictions]
+
+
 def _score_decision_slice(
     cases: Sequence[Mapping[str, Any]],
     predictions: Sequence[str],
     *,
     format_cases: Sequence[Mapping[str, Any]] | None = None,
-    format_predictions: Sequence[str] | None = None,
+    format_predictions: Sequence[str] | Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    n = min(len(cases), len(predictions))
-    if n == 0:
+    n = len(cases)
+    if n == 0 or len(predictions) != n:
         return {"n": 0, "joint_parents": 0}
     single_ok = 0
     regrets: list[float] = []
     by_parent: dict[str, list[bool]] = {}
+    parent_prompts: dict[str, tuple[str, ...]] = {}
+    by_stake_acc: dict[str, dict[str, list[bool]]] = {}
     gold_counts: dict[str, int] = {a: 0 for a in ACTIONS}
     hit_counts: dict[str, int] = {a: 0 for a in ACTIONS}
     pred_counts: dict[str, int] = {a: 0 for a in ACTIONS}
     over_query = 0
     invalid_cnt = 0
 
-    for c, pred in zip(cases[:n], predictions[:n]):
+    parent_gold_query: dict[str, list[bool]] = {}
+    parent_pred_query_hit: dict[str, list[bool]] = {}
+
+    for c, pred in zip(cases, predictions):
         gold = str(c["gold_action"])
         ok = pred == gold
         single_ok += int(ok)
@@ -258,7 +306,14 @@ def _score_decision_slice(
             invalid_cnt += 1
         if gold != "QUERY" and pred == "QUERY":
             over_query += 1
-        by_parent.setdefault(str(c["parent_id"]), []).append(ok)
+        pid = str(c["parent_id"])
+        by_parent.setdefault(pid, []).append(ok)
+        parent_prompts[pid] = tuple(sorted((*parent_prompts.get(pid, ()), str(c.get("prompt", "")))))
+        if gold == "QUERY":
+            parent_pred_query_hit.setdefault(pid, []).append(pred == "QUERY")
+            parent_gold_query.setdefault(pid, []).append(True)
+        stake_key = str(c.get("reward_cents", "unknown"))
+        by_stake_acc.setdefault(stake_key, {}).setdefault(pid, []).append(ok)
         _, reg = _best_action_and_regret(c["q_values"], pred)
         regrets.append(reg)
 
@@ -266,23 +321,51 @@ def _score_decision_slice(
     joint_ok = sum(1 for grp in by_parent.values() if len(grp) >= 2 and all(grp))
     maj_rate = max(pred_counts.values()) / max(1, n)
 
+    # Distinct prompt-pair weighting (collapses repeated prompts if present)
+    pair_groups: dict[tuple[str, ...], list[str]] = {}
+    for pid, ptup in parent_prompts.items():
+        pair_groups.setdefault(ptup, []).append(pid)
+    distinct_pairs = len(pair_groups)
+    eq_joint_vals = [
+        sum(1.0 for pid in pids if len(by_parent[pid]) >= 2 and all(by_parent[pid])) / len(pids)
+        for pids in pair_groups.values()
+    ]
+    q_groups = [
+        sum(1.0 for pid in pids for hit in parent_pred_query_hit.get(pid, ()) if hit) / max(1, sum(len(parent_gold_query.get(pid, ())) for pid in pids))
+        for pids in pair_groups.values()
+        if any(pid in parent_gold_query for pid in pids)
+    ]
+
     flip_rate = None
-    if format_cases and format_predictions:
+    if format_cases is not None:
         base_map = {cases[i]["case_id"]: predictions[i] for i in range(n)}
         flips = 0
         tot_f = 0
-        for fc, fp in zip(format_cases, format_predictions):
+        for fc, fp in zip(format_cases, format_predictions or ()):
             if fc["parent_case_id"] in base_map:
                 tot_f += 1
                 if fp != base_map[fc["parent_case_id"]]:
                     flips += 1
         flip_rate = (flips / tot_f) if tot_f else None
 
+    by_stake = {
+        sk: {
+            "joint_parents": len(pmap),
+            "joint_accuracy": sum(1 for grp in pmap.values() if len(grp) >= 2 and all(grp)) / max(1, len(pmap)),
+        }
+        for sk, pmap in sorted(by_stake_acc.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)
+    }
+
     return {
         "n": n,
         "joint_parents": joint_tot,
+        "distinct_pairs": distinct_pairs,
         "single_action_accuracy": single_ok / n,
         "joint_accuracy": joint_ok / max(1, joint_tot),
+        "equal_pair_weight": {
+            "joint_accuracy": sum(eq_joint_vals) / max(1, len(eq_joint_vals)),
+            "query_recall": (sum(q_groups) / len(q_groups)) if q_groups else None,
+        },
         "mean_regret_cents": sum(regrets) / max(1, len(regrets)),
         "query_recall": (hit_counts["QUERY"] / gold_counts["QUERY"]) if gold_counts["QUERY"] else None,
         "abstain_recall": (hit_counts["ABSTAIN"] / gold_counts["ABSTAIN"]) if gold_counts["ABSTAIN"] else None,
@@ -299,23 +382,50 @@ def _score_decision_slice(
         "invalid_syntax_rate": invalid_cnt / n,
         "format_flip_rate": flip_rate,
         "parent_joint_outcomes": {k: all(v) for k, v in by_parent.items()},
+        "by_stake": by_stake,
     }
 
 
 def score_decision_predictions(
     cases: Sequence[Mapping[str, Any]],
-    predictions: Sequence[str],
+    predictions: Sequence[str] | Mapping[str, str],
     *,
     format_cases: Sequence[Mapping[str, Any]] | None = None,
-    format_predictions: Sequence[str] | None = None,
+    format_predictions: Sequence[str] | Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Score V9/V9.1/X9A strictly with fresh_unseen and seen_contrast separated (headline bound to fresh_unseen)."""
-    n = min(len(cases), len(predictions))
-    if n == 0:
-        return {"n": 0}
+    aligned_preds = _align_decision_predictions(cases, predictions)
+    case_gold = {str(c["case_id"]): str(c["gold_action"]) for c in cases}
+
+    aligned_fmt_preds: list[str] | None = None
+    if format_cases is not None or format_predictions is not None:
+        if format_cases is None or format_predictions is None:
+            raise ValueError("Both format_cases and format_predictions must be provided together")
+        if isinstance(format_predictions, Mapping):
+            raise ValueError("format_predictions must be a Sequence aligned 1:1 with format_cases")
+        if len(format_cases) != len(format_predictions):
+            raise ValueError(f"format_cases length {len(format_cases)} != format_predictions {len(format_predictions)}")
+        seen_fmt_keys: set[tuple[str, str]] = set()
+        vars_by_parent: dict[str, set[str]] = {}
+        for fc in format_cases:
+            pcid = str(fc.get("parent_case_id", ""))
+            var = str(fc.get("variant", ""))
+            if pcid not in case_gold:
+                raise ValueError(f"Unknown format parent_case_id: {pcid!r}")
+            if str(fc.get("gold_action", "")) != case_gold[pcid]:
+                raise ValueError(f"Format case {pcid!r} gold_action mismatches base case")
+            if (pcid, var) in seen_fmt_keys:
+                raise ValueError(f"Duplicate format case ({pcid!r}, {var!r})")
+            seen_fmt_keys.add((pcid, var))
+            vars_by_parent.setdefault(pcid, set()).add(var)
+        expected_vars = {str(fc.get("variant", "")) for fc in format_cases}
+        if any(vset != expected_vars for vset in vars_by_parent.values()):
+            raise ValueError("Incomplete format variant coverage across format_cases parents")
+        aligned_fmt_preds = [str(p) for p in format_predictions]
+
     fresh_c, fresh_p = [], []
     seen_c, seen_p = [], []
-    for c, p in zip(cases[:n], predictions[:n]):
+    for c, p in zip(cases, aligned_preds):
         if c.get("is_unseen_stake", True):
             fresh_c.append(c)
             fresh_p.append(p)
@@ -323,17 +433,23 @@ def score_decision_predictions(
             seen_c.append(c)
             seen_p.append(p)
 
-    fresh_res = _score_decision_slice(fresh_c, fresh_p, format_cases=format_cases, format_predictions=format_predictions)
+    fresh_res = _score_decision_slice(fresh_c, fresh_p, format_cases=format_cases, format_predictions=aligned_fmt_preds)
     seen_res = _score_decision_slice(seen_c, seen_p) if seen_c else None
     seen_acc = seen_res["single_action_accuracy"] if seen_res else None
     fresh_acc = fresh_res["single_action_accuracy"] if fresh_res and fresh_res.get("n", 0) else None
     seen_joint = seen_res["joint_accuracy"] if seen_res else None
     fresh_joint = fresh_res["joint_accuracy"] if fresh_res and fresh_res.get("n", 0) else None
 
+    combined_parents = dict(seen_res["parent_joint_outcomes"] if seen_res else {}) | dict(fresh_res.get("parent_joint_outcomes", {}))
+    combined_stakes = dict(seen_res["by_stake"] if seen_res else {}) | dict(fresh_res.get("by_stake", {}))
+
     out = dict(fresh_res)
     out["headline_split"] = "fresh_unseen"
     out["fresh_unseen"] = fresh_res
     out["seen_contrast"] = seen_res
+    out["by_split"] = {"fresh": fresh_res, "seen": seen_res}
+    out["parent_joint_outcomes"] = combined_parents
+    out["by_stake"] = combined_stakes
     out["seen_stake_accuracy"] = seen_acc
     out["unseen_stake_accuracy"] = fresh_acc
     out["seen_vs_unseen_stake_drop"] = (seen_acc - fresh_acc) if (seen_acc is not None and fresh_acc is not None) else None
