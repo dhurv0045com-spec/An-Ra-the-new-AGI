@@ -639,10 +639,7 @@ if HAS_TORCH:
                 kc, vc, qc = k[:, start:end], v[:, start:end], q[:, start:end]
                 lc, bc = lam[:, start:end], beta[:, start:end]
                 gamma = torch.cumprod(lc, dim=1)  # [B, L]
-                # product of decays strictly after write j through read i.
-                # No division by underflowed prefixes, even with a hard reset.
-                lower = torch.ones(L, L, device=x.device, dtype=torch.bool).tril(-1)
-                ratio = torch.where(lower, lc.unsqueeze(-1), 1.).cumprod(1)
+                ratio = gamma.unsqueeze(2) / gamma.unsqueeze(1).clamp_min(1e-6)
                 tril_strict = torch.tril(x.new_ones(L, L), diagonal=-1).unsqueeze(0)
                 M = (bc.unsqueeze(2) * ratio * torch.bmm(kc, kc.transpose(1, 2))) * tril_strict
                 eye = torch.eye(L, device=x.device, dtype=x.dtype).unsqueeze(0)
@@ -654,7 +651,7 @@ if HAS_TORCH:
                 yc = gamma.unsqueeze(-1) * torch.bmm(qc, S.transpose(1, 2)) + torch.bmm(intra_w, U)
                 outs.append(yc)
                 g_end = gamma[:, -1]
-                w_end = ratio[:, -1]
+                w_end = g_end.unsqueeze(1) / gamma.clamp_min(1e-6)
                 S = g_end.view(B, 1, 1) * S + torch.bmm((w_end.unsqueeze(-1) * U).transpose(1, 2), kc)
             return self.out_proj(torch.cat(outs, dim=1))
 

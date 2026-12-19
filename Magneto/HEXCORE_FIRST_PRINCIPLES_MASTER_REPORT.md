@@ -2,9 +2,9 @@
 ## Master Mathematical Research Report: The Foundations of Cumulative General Intelligence
 
 > **Directory:** `/Magneto/`  
-> **Executable Proof Certificates:** `Magneto/certificates/run_all_magneto_certificates.py` (`23/23` verified across `6/6` suites, deterministic SHA-256 `d001e281844560a3627b640e824a10c2caba096c3f7cb2e8162c5cf56c06abd3`)  
-> **Closed-Loop Reference Engine:** `Magneto/reference_kernel/mck4_reference_engine.py` (`6/6` GAUNTLET components passed, deterministic SHA-256 `4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429`)  
-> **Epistemic Discipline:** Every result carries an explicit scientific classification (`Proven`, `Conditionally proven`, `Constructively demonstrated`, `Finite-domain verified`, `Disproved`, `Conjectured`, `Unresolved`). Finite witnesses are never mislabeled as general deductive proofs, and every theorem was subjected to independent adversarial self-challenge (`SC-01..SC-20`).
+> **Executable Proof Certificates:** `Magneto/certificates/run_all_magneto_certificates.py` (`27/27` verified across `7/7` suites, deterministic SHA-256 `a60c10c6215fc55c00c469fd923a1323b0c29a34d4def5e0407cf1c04d4e3744`)  
+> **Closed-Loop Reference Engines:** `Magneto/reference_kernel/mck4_reference_engine.py` (`6/6` GAUNTLET components passed, SHA-256 `4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429`) & `Magneto/reference_kernel/mck4_v2_noisy_engine.py` (`4/4` noisy/sheared/multi-domain stress tests passed, SHA-256 `4b17760ef847e9f2fd381ddcec0c6b200c2e9643e69ca667d2294f3ec4def788`)  
+> **Epistemic Discipline:** Every result carries an explicit scientific classification (`Proven`, `Conditionally proven`, `Constructively demonstrated`, `Finite-domain verified`, `Disproved`, `Conjectured`, `Unresolved`). Finite witnesses are never mislabeled as general deductive proofs, and every theorem was subjected to independent adversarial self-challenge (`SC-01..SC-24`).
 
 ---
 
@@ -79,5 +79,7 @@ Every single empirical mystery reported in Elendril V9, V9.1, and V9.2 now has a
 | `ELENDRIL_NEURAL_IMPLEMENTATION_MANDATE.md` | Exact neural equations, controls, shams, falsifiers, and **6 Smallest Decisive GPU Experiments** (§42–44, §48) | `E-DEC-01` through `E-DEC-06` |
 | `GAUNTLET_AND_PALANTIRI_SPECIALIST_HANDOFFS.md` | Direct formal specifications for GAUNTLET & Palantiri agents (§48) | 6-tuple Measurement Vector & Resource/Custody Contract |
 | `ITERATION_2_BREAKTHROUGHS_AND_MCK4_ENGINE.md` | Iteration 2 resolutions of `M-CONJ-01..04` + closed-loop `MCK-4` verification | `M-THM-16..19`, `SC-17..20`, `6/6` GAUNTLET pass |
-| `certificates/cert_01..06_*.py` + `run_all_magneto_certificates.py` | Pure-Python exact rational (`fractions.Fraction`) proofs, self-challenges & constructive bridges (§39–41) | `23/23 VERIFIED`, `magneto_certificate_results.json` |
+| `ITERATION_3_NOISY_HOMOMORPHISM_AND_MCK41_ENGINE.md` | Iteration 3: `GL(d)`/homomorphism, `κ(E)²` noisy lifting, LCB VoC, multi-domain `SFPE` + `MCK-4.1` | `M-THM-20..23`, `SC-21..24`, `4/4` noisy stress pass |
+| `certificates/cert_01..07_*.py` + `run_all_magneto_certificates.py` | Pure-Python exact rational (`fractions.Fraction`) proofs, self-challenges & constructive bridges (§39–41) | `27/27 VERIFIED`, `magneto_certificate_results.json` |
 | `reference_kernel/mck4_reference_engine.py` | Closed-loop integrated `MCK-4` Cognitive Engine ($\mathcal{P}_1+\mathcal{P}_2+\mathcal{P}_3+\mathcal{P}_4$) | `mck4_closed_loop_results.json` (`6/6` PASS) |
+| `reference_kernel/mck4_v2_noisy_engine.py` | Noisy, sheared (`κ=6`), multi-domain `MCK-4.1` stress-test engine | `mck4_v2_noisy_results.json` (`4/4` PASS) |

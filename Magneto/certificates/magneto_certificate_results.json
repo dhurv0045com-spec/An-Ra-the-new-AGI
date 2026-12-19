@@ -1,10 +1,10 @@
 {
   "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
   "schema_version": "magneto-certificates-v1.0",
-  "suites_passed": 6,
-  "suites_total": 6,
-  "theorems_verified": 23,
-  "theorems_total": 23,
+  "suites_passed": 7,
+  "suites_total": 7,
+  "theorems_verified": 27,
+  "theorems_total": 27,
   "all_verified": true,
   "suites": [
     {
@@ -382,8 +382,129 @@
           "status": "VERIFIED"
         }
       ]
+    },
+    {
+      "suite": "cert_07_homomorphism_noisy_lifting_calibrated_voc_and_multidomain",
+      "all_verified": true,
+      "results": [
+        {
+          "id": "M-THM-20",
+          "title": "Non-Isometric GL(d) Similarity, Jordan Separation & Cross-Dimension Surjective Homomorphism (Adv. M-CONJ-03)",
+          "classification": "Proven",
+          "status": "VERIFIED",
+          "metrics": {
+            "gl4_non_ortho_dist_sq": "481",
+            "gl4_trace_fingerprint_exact_match": true,
+            "gl4_fingerprint": [
+              "1",
+              "1",
+              "4",
+              "1"
+            ],
+            "jordan_minpoly_deg1_diag_err": "0",
+            "jordan_minpoly_deg1_shear_err": "1",
+            "jordan_minpoly_deg2_shear_err": "0",
+            "cross_dim_6_to_3_nilpotent_trace_match_k1_8": true,
+            "sylvester_schur_unpinned_dim": 2,
+            "sylvester_pinned_1anchor_dim": 1,
+            "sylvester_pi_exact_err_sq": "0",
+            "SC21_cyclic_nuisance_hom_err_sq": "0",
+            "SC21_k6_core_vs_cyclic_trace": [
+              "3",
+              "6"
+            ],
+            "SC21_raw_trace_fails_under_cyclic_nuisance": true,
+            "SC21_sylvester_cyclic_nullspace_dim": 2
+          }
+        },
+        {
+          "id": "M-THM-21",
+          "title": "Noise-Amplification Law kappa(E)^2 for Sheared Latent Lifting & Ridge Ceiling (Adv. M-CONJ-01)",
+          "classification": "Proven",
+          "supporting_classification": "Constructively demonstrated",
+          "status": "VERIFIED",
+          "metrics": {
+            "eps_noise": 0.0001,
+            "kappa_sweep": [
+              {
+                "kappa_E": 1.0,
+                "mean_err": 0.000139,
+                "max_err": 0.00016098,
+                "analytic_rhs_bound": 0.00020002
+              },
+              {
+                "kappa_E": 2.0,
+                "mean_err": 0.00022676,
+                "max_err": 0.0002727,
+                "analytic_rhs_bound": 0.00080016
+              },
+              {
+                "kappa_E": 5.0,
+                "mean_err": 0.00108927,
+                "max_err": 0.00229938,
+                "analytic_rhs_bound": 0.0050025
+              },
+              {
+                "kappa_E": 10.0,
+                "mean_err": 0.00201338,
+                "max_err": 0.00396309,
+                "analytic_rhs_bound": 0.02002002
+              }
+            ],
+            "analytic_bound_holds_all_20_runs": true,
+            "amplification_ratio_k10_vs_k1": 14.48,
+            "SC22_ridge_lam01_L20_exact": "100000000000000000000/672749994932560009201",
+            "SC22_ridge_lam01_L20_float": 0.148644,
+            "SC22_ridge_lam0001_L20_float": 0.980208,
+            "SC22_lam_ceiling_for_95pct_at_L20": 0.002568
+          }
+        },
+        {
+          "id": "M-THM-22",
+          "title": "Calibrated VoC Sign-Flip Regret Band, LCB Uninformative-Verifier Guard & Drift Window (Adv. M-CONJ-04)",
+          "classification": "Proven",
+          "status": "VERIFIED",
+          "metrics": {
+            "eps_cal": "1/20",
+            "L_evpi": "2",
+            "zero_regret_outside_band": true,
+            "max_observed_regret_exact": "1/10",
+            "plugin_false_verify_prob_n10": 0.411901,
+            "lcb_false_verify_prob_n10": 0.000201,
+            "hoeffding_delta": 0.05,
+            "SC23_n_crossover_for_gap08": 10,
+            "SC23_lcb_miss_prob_excellent_verifier_n6": 0.71757,
+            "drift_optimal_window_W_star": 5.848,
+            "drift_mse_at_W_star": 0.01026
+          }
+        },
+        {
+          "id": "M-THM-23",
+          "title": "Multi-Domain Sub-Additive Rank Law & Pareto-Optimal (1+gamma) SFPE Schedule (Adv. M-CONJ-02)",
+          "classification": "Proven",
+          "status": "VERIFIED",
+          "metrics": {
+            "k_disjoint_4domains": 73.9148,
+            "k_shared_rho075_4domains": 32.3377,
+            "shared_rank_savings_ratio": 2.2857,
+            "additive_step16_rebuild_cost_K1024": 33264,
+            "geometric_double_rebuild_cost_K1024": 2016,
+            "additive_vs_geometric_cost_ratio": 16.5,
+            "SC24_blind_double_idle_waste_K1025": "1023/2048",
+            "SC24_gamma_star_exact": "2/5",
+            "SC24_J_gamma_star_exact": "1",
+            "SC24_J_doubling_exact": "29/20",
+            "SC24_J_tiny01_exact": "17/8",
+            "residual_ratio_in_mixed_novel": [
+              "0",
+              "16/25",
+              "1"
+            ]
+          }
+        }
+      ]
     }
   ],
-  "elapsed_sec": 1.8011,
-  "sha256_receipt": "d001e281844560a3627b640e824a10c2caba096c3f7cb2e8162c5cf56c06abd3"
+  "elapsed_sec": 1.8837,
+  "sha256_receipt": "a60c10c6215fc55c00c469fd923a1323b0c29a34d4def5e0407cf1c04d4e3744"
 }
