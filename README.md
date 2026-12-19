@@ -1,6 +1,6 @@
 # AN-RA
 
-[Run the Magneto 192 Kaggle notebook](notebooks/MAGNETO_192_KAGGLE.ipynb) · [Setup, recovery and evidence guide](research/magneto-validation/campaign/README.md)
+[Run Magneto 192 on Kaggle with an 11-hour budget](notebooks/MAGNETO_192_KAGGLE.ipynb) · [Setup, recovery and evidence guide](research/magneto-validation/campaign/README.md)
 
 [Magneto validation, Hexcore comparison and next experiments](research/magneto-validation/README.md)
 

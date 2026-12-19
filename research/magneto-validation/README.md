@@ -1,6 +1,6 @@
 # Magneto and Hexcore | Evidence and experiment plan
 
-**Implementation update.** The [Kaggle notebook](../../notebooks/MAGNETO_192_KAGGLE.ipynb) now implements the complete job list. Read the [execution guide](campaign/README.md) for the intervention details and recovery procedure. The review below records the earlier design stage and pre-repair findings at d8970767.
+**Implementation update.** The [Kaggle notebook](../../notebooks/MAGNETO_192_KAGGLE.ipynb) runs 192 development jobs within a resumable 11-hour session budget. The [lineage review](campaign/lineage_update.md) covers Elendril and Hitchhiker. The notebook uses separate Palantiri Level 8 and Gauntlet pins. Read the [execution guide](campaign/README.md) for the intervention details and recovery procedure. The review below records the earlier design stage and pre-repair findings at d8970767.
 
 **First implement an identifiable public task and a tied executor at S3.** Keep the explicit state machine as an oracle. Test whether the token model can recover its operations before paying for a larger model or testing retention. In parallel, replace the decision benchmark with matched reliability reversals. Both changes follow from new negative controls below.
 

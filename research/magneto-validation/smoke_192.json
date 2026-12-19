@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "90336eefde8f573f98059ee535b0193ee017fb814b2e65a2d0b0706f96fa0111",
+  "archive_sha256": "90506aaf081af77b28e710ab1b0d61b2ba777fc45e03b3204e83d30dfb6e8b83",
   "by_block": {
     "E01": 21,
     "E02": 18,
@@ -14,12 +14,18 @@
   },
   "case_rows": 76968,
   "devices": [],
-  "notebook_bytes": 936532,
-  "notebook_sha256": "0a0b99ecfaa04b9e02d0fc9409a93be6732cc3afc0fc60ebe2da2fa04db9122f",
+  "notebook_bytes": 942365,
+  "notebook_sha256": "ee813a22ed7b477157257509e906e6b2101a5dfa7c6700c2f0c5b55291f747ce",
   "platform": "fedaea5f79a4b401cb8b65efaa6896f319e763ec",
   "protocol": "531396f145c55f92a697de0f573d384fcc22a03260b130fd19bedbec957a2e00",
   "reported_optimizer_updates": 720,
-  "source": "4babd89b266bdb9e5582ff0e855925d71d71f464",
+  "revisions": {
+    "Elendril": "b5f8426a80d90189fe16d663615019a61ae0f697",
+    "gauntlet-v3": "0c74e1b6f9991125150be12792fcacbd95f82c74",
+    "hitchhiker": "aa669b83bcce60f29aa79f3d2b716a53c9e342b6",
+    "palantiri": "fedaea5f79a4b401cb8b65efaa6896f319e763ec"
+  },
+  "source": "645f38c711227bc7544c3888be380e3a9a3f8170",
   "status": {
     "cold_case_rescore": true,
     "comparisons": 54,
@@ -33,8 +39,8 @@
     "training_complete": false
   },
   "tester_status": {
-    "stage0/NOT_APPLICABLE": 1515,
-    "stage0/PASS": 285,
+    "stage0/NOT_APPLICABLE": 1473,
+    "stage0/PASS": 327,
     "stage1/NOT_APPLICABLE": 1620,
     "stage1/PASS": 900
   },

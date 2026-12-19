@@ -1,3 +1,9 @@
+### 2026-12-19 · Codex and Luna · 11-hour Magneto 192
+[Release guide](research/magneto-validation/campaign/README.md) pins Palantiri Level 8, Gauntlet v4, Elendril X6 and Hitchhiker guidance.
+[CPU notebook receipt](research/magneto-validation/smoke_192.json) verifies 192 jobs, 54 comparisons, 76,968 case rows and 720 smoke updates.
+All ten representative resume tests passed. Partial ZIP restore passed. Fixed qualification import shadowing and crossed-target collisions.
+Run FULL on Kaggle for GPU throughput and effects. Generic cognitive panels unavailable. Sealed confirmation remains closed.
+
 ### 2026-12-19 · Codex and Luna · Magneto 192 Kaggle campaign
 [Runner and notebook](research/magneto-validation/campaign/README.md) implement all ten development blocks with Palantiri and job-level recovery.
 Repaired clamped scans, spectral guard, X2 verdict handling, and X6 train/evaluation collisions. Generated all 24,576 X6 training pairs against reserved groups.
