@@ -62,7 +62,7 @@ scratch=Path(tempfile.mkdtemp(prefix='hexgreen_'))
         if 'SOURCE_SHA = ' in s:
             s=s.replace('rp = Path(REPO_DIR)','rp = scratch / REPO_DIR')
             s=s.replace("subprocess.check_call(['git', 'clone', '--no-checkout', REPO_URL, str(rp)])",
-                "subprocess.check_call(['git','init','-q',str(rp)])\\n        subprocess.check_call(['git','remote','add','origin',REPO_URL],cwd=str(rp))")
+                "subprocess.check_call(['git','init','-q',str(rp)])\n        subprocess.check_call(['git','remote','add','origin',REPO_URL],cwd=str(rp))")
             s=s.replace("subprocess.check_call(['git', 'fetch', 'origin'], cwd=str(rp))",
                 "raise RuntimeError('Pinned source fetch failed. Check Kaggle Internet access.')")
             s=s.replace('run_env = dict(os.environ)',"""repo=Path.cwd()
