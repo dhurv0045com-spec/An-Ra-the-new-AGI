@@ -1,4 +1,4 @@
-"""Tests for standalone orchestrator_agent.md, execution_agent.md, and agent.md mirror parity."""
+"""Tests for standalone orchestrator_agent.md, execution_agent.md, and PALANTIRI_AGENT.md mirror parity."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_two_agent_manuals_mirror_parity_quality_override_and_branch_neutrality() -> None:
-    doc_names = ("orchestrator_agent.md", "execution_agent.md", "agent.md")
+    doc_names = ("orchestrator_agent.md", "execution_agent.md", "PALANTIRI_AGENT.md")
     contents: dict[str, str] = {}
     for name in doc_names:
         root_bytes = (REPO_ROOT / name).read_bytes()
@@ -17,9 +17,13 @@ def test_two_agent_manuals_mirror_parity_quality_override_and_branch_neutrality(
         assert root_bytes == pkg_bytes == res_bytes, f"mirror mismatch for {name}"
         contents[name] = root_bytes.decode("utf-8")
 
+    assert (REPO_ROOT / "GAUNTLET_AGENT.md").is_file(), "missing root GAUNTLET_AGENT.md"
+    gauntlet_root = (REPO_ROOT / "GAUNTLET_AGENT.md").read_text(encoding="utf-8")
+    assert "gauntlet/AGENT.md" in gauntlet_root and "calibrate-v4" in gauntlet_root
+
     orch = contents["orchestrator_agent.md"]
     exec_doc = contents["execution_agent.md"]
-    guide = contents["agent.md"]
+    guide = contents["PALANTIRI_AGENT.md"]
 
     for needle in (
         "Quality-First Override Law",
@@ -62,7 +66,7 @@ def test_two_agent_manuals_mirror_parity_quality_override_and_branch_neutrality(
         "Quality-First Override Law",
         "PALANTIRI_FEEDBACK",
     ):
-        assert needle in guide, f"missing {needle!r} in agent.md"
+        assert needle in guide, f"missing {needle!r} in PALANTIRI_AGENT.md"
 
     for lvl8_needle in (
         "PLANTHIR_LEVEL = 8",
@@ -77,7 +81,7 @@ def test_two_agent_manuals_mirror_parity_quality_override_and_branch_neutrality(
     ):
         assert lvl8_needle in orch, f"missing Level-8 needle {lvl8_needle!r} in orchestrator_agent.md"
         assert lvl8_needle in exec_doc, f"missing Level-8 needle {lvl8_needle!r} in execution_agent.md"
-        assert lvl8_needle in guide, f"missing Level-8 needle {lvl8_needle!r} in agent.md"
+        assert lvl8_needle in guide, f"missing Level-8 needle {lvl8_needle!r} in PALANTIRI_AGENT.md"
 
     hardcoded_branch_claim = "Work, commit, and push directly on **`hitchhiker`**"
     assert hardcoded_branch_claim not in orch

@@ -652,3 +652,8 @@ Validated notebook schema, actual CPU rejection, payload recovery and simulated 
 ### 2026-12-20 | Antigravity | Sync Palantiri v4 handoff spec from Elendril
 Synced gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md from Elendril (44c8ad45): canonical "tpu_v5e_8" literal, TPU provenance keys, JAX subprocess isolation, and deferred Stage 1 custom-panel hook note.
 Doc-only sync; no code or notebook edits.
+
+### 2026-12-20 | Antigravity | Sync root PALANTIRI_AGENT.md, GAUNTLET_AGENT.md, and GAUNTLET coverage warnings
+- Synced root `PALANTIRI_AGENT.md` (3-way byte-identical mirrors), root `GAUNTLET_AGENT.md` (linking untouched `gauntlet/` docs), updated `AGENTS.md`/`orchestrator_agent.md`/`execution_agent.md`, `anra_v5/planthir/gauntlet_bridge.py` (`coverage_summary` + warnings), `GAUNTLET_INTEGRATION_GUIDE.md`, and 7 test files from `palantiri`.
+- Removed nested `anra_v5/planthir/agent.md` and `research/planthir/agent.md`; replaced root `agent.md` with a concise `hitchhiker` branch guide.
+- Preserved `anra_v5/palantiri/tpu.py` and `experiments/avendi_y11/` untouched; no `gauntlet/` files mutated. Verification running on CPU.
