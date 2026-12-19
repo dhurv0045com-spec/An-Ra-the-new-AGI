@@ -650,3 +650,15 @@ Added the shared research vision, branch roles, seed 223 evidence and feedback w
 ### 2026-12-20 | Antigravity | Sync Palantiri v4 handoff spec from Elendril
 Synced gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md from Elendril (44c8ad45): canonical "tpu_v5e_8" literal, TPU provenance keys, JAX subprocess isolation, and deferred Stage 1 custom-panel hook note.
 Doc-only sync; no code or notebook edits.
+
+### 2026-12-20 | Antigravity | Sync clean Palantiri agent manuals and GAUNTLET coverage warnings
+- Replaced stale `agent.md` preamble (which falsely stated "This checkout has no Gauntlet package" and referenced deleted `gauntlet-v3`) with canonical Level-8 `agent.md`, `orchestrator_agent.md`, and `execution_agent.md` (3-way byte-identical).
+- Synced `anra_v5/planthir/gauntlet_bridge.py` (`coverage_summary` + `GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED` / `GAUNTLET_MAJORITY_NOT_APPLICABLE` warnings), `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, and `tests/test_planthir_gauntlet_v4_integration.py`.
+- Left pinned `MAGNETO_192_KAGGLE.ipynb` and `research/magneto-validation/campaign/{run,build}.py` intact so existing checksums stay valid; flagged `SUMMARY.zip` omission of `stage2.json`/`GAUNTLET_GPU_SCORECARD.*` and `C01-C07` N/A overrides for next rebuild.
+- Verified on CPU only; live 16-minute Kaggle failure traceback remains pending from owner.
+
+### 2026-12-20 | Antigravity | Separate root PALANTIRI_AGENT.md and GAUNTLET_AGENT.md from branch agent.md
+- Added root-visible `PALANTIRI_AGENT.md` (3-way byte-identical mirrors) and `GAUNTLET_AGENT.md` (pointing to untouched `gauntlet/` docs); removed nested `anra_v5/planthir/agent.md` and `research/planthir/agent.md`.
+- Restored root `agent.md` strictly as the `anra-hexcore` branch guide (removing the stale "This checkout has no Gauntlet package" claim and linking `gauntlet`, `PALANTIRI_AGENT.md`, and `GAUNTLET_AGENT.md`).
+- Synced updated `AGENTS.md`, `orchestrator_agent.md`, `execution_agent.md`, and 6 manual-parity test files from `palantiri`.
+- Verification run pending background pytest completion.

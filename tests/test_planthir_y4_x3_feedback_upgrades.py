@@ -483,7 +483,7 @@ def test_notebook_default_owner_authorized_true_and_explicit_false_and_verify_sc
     assert audit_res["passed"] is True and audit_res["records_audited"] == 1
 
     # Confirm 3-way manual mirror parity and new feedback documentation
-    for name in ("orchestrator_agent.md", "execution_agent.md", "agent.md"):
+    for name in ("orchestrator_agent.md", "execution_agent.md", "PALANTIRI_AGENT.md"):
         root_b = (REPO_ROOT / name).read_bytes()
         assert root_b == (REPO_ROOT / "anra_v5" / "planthir" / name).read_bytes()
         assert root_b == (REPO_ROOT / "research" / "planthir" / name).read_bytes()

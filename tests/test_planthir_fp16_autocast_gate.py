@@ -276,7 +276,7 @@ def test_run_registered_plan_u0000_fp16_autocast_gate_enforced_for_amp_jobs(tmp_
 
 
 def test_manuals_document_fp16_autocast_u0000_gate_and_c10_half_gotcha() -> None:
-    for name in ("orchestrator_agent.md", "execution_agent.md", "agent.md"):
+    for name in ("orchestrator_agent.md", "execution_agent.md", "PALANTIRI_AGENT.md"):
         root_b = (REPO_ROOT / name).read_bytes()
         assert root_b == (REPO_ROOT / "anra_v5" / "planthir" / name).read_bytes()
         assert root_b == (REPO_ROOT / "research" / "planthir" / name).read_bytes()
