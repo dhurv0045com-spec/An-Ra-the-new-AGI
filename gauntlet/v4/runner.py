@@ -13,6 +13,7 @@ import torch
 
 from gauntlet.v4.io_contract import (
     AdapterContractError,
+    IOContractKind,
     LiveModelAdapter,
     NATIVE_KV_RENDERER,
     PromptRenderer,
@@ -85,6 +86,8 @@ class LiveEvalContext:
             self.eval_case_counts[f"{ckey[0]}::{ckey[1]}"] = len(cases)
             self.eval_latencies_ms[f"{ckey[0]}::{ckey[1]}"] = dt_ms
             for c, raw in zip(cases, outs):
+                if self.adapter.io_contract.kind == IOContractKind.NUMERIC_READOUT and c.value_kind != "numeric":
+                    continue
                 try:
                     parsed = strict_parse_and_score(raw, c, contract=self.adapter.io_contract)
                     self.case_outcomes[f"{c.family}::{c.case_id}::{ckey[1]}"] = bool(parsed["correct"])

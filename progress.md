@@ -869,3 +869,8 @@ No code edits or hardware runs; synced the spec doc onto `Elendril` and `palanti
 Renamed `gauntlet-v3` (`0c74e1b6`) to `gauntlet` and merged latest `origin/Elendril` (`44c8ad45`) so `gauntlet` matches the latest `gauntlet/` and `anra_v5/planthir/` tree byte-for-byte.
 Deleted redundant branches (`gauntlet-v3`, `codex/gauntlet-integration`, `codex/guide-gauntlet-v3`, `gandalf/x8-gauntlet-palantiri`) after tagging `39d5b9b6` as `archive/gandalf-x8-gauntlet-palantiri` to preserve its 2 unmerged X8 commits.
 Verified `python -m gauntlet calibrate-v4` passed `28/28` and `9 passed in 6.03s` across `test_gauntlet_v4_calibration_and_gpu.py` and `test_planthir_gauntlet_v4_integration.py`.
+
+### 2026-12-20 | Antigravity | Fix numeric_readout in GAUNTLET v4 I02/I03/A03/E02
+Fixed `ValueError: could not convert string to float: 'ANSWER:23'` on `numeric_readout` models in `gauntlet/v4/testers.py` and `runner.py`: added `_validate_numeric_output` for `I02` and standalone `E02`, marked `I03` and `A03` `NOT_APPLICABLE` (`_CA`) on `numeric_readout`, and skipped non-numeric `case_outcomes` parsing in `predict_cached`.
+Added `test_v4_numeric_readout_stage1_i02_i03_a03_e02_no_adapter_error` covering clean pass, parity FAIL, and NaN ADAPTER_ERROR.
+Verified `python -m gauntlet calibrate-v4` passed `28/28` and `10 passed in 11.62s` across v4 calibration and Palantiri integration tests on CPU; pushed to `origin/gauntlet`.
