@@ -71,3 +71,17 @@ component: remaining quota
 gap_or_bug: The fixed training launch budget does not accommodate a shorter remaining GPU allowance.
 local_workaround: Cap the dispatch deadline independently of the protocol using SESSION_MINUTES, including setup and 25 minutes for saving.
 suggested_upstream_fix: Support shorter per-session deadlines without changing scientific exposure or resume identity. Verify both worker commands.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: checkpoint selection
+gap_or_bug: AdamW solved 379 traces at 75% and 370 at the end. The archive contains only final weights.
+local_workaround: Replayed both sets of predictions. Kept the registered final endpoint.
+suggested_upstream_fix: Retain one validation-selected checkpoint alongside final weights and keep a separate untouched test split.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: evidence coverage
+gap_or_bug: Fixed-width scores obscured failure at eight steps. The GPU time series and Gauntlet coverage were absent from final bundles.
+local_workaround: Added paired prefix interventions and post-hoc live CPU checks. GPU utilization remains unknown.
+suggested_upstream_fix: Bundle per-session device telemetry and a coverage record. Offer length controls and a live adapter when appropriate. Test batch parity without cross-call memoization.

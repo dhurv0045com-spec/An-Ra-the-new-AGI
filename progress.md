@@ -869,3 +869,8 @@ No code edits or hardware runs; synced the spec doc onto `Elendril` and `palanti
 - Synced root `PALANTIRI_AGENT.md` (3-way byte-identical mirrors), root `GAUNTLET_AGENT.md` (linking untouched `gauntlet/` docs), updated `AGENTS.md`/`orchestrator_agent.md`/`execution_agent.md`, `anra_v5/planthir/gauntlet_bridge.py` (`coverage_summary` + warnings), `GAUNTLET_INTEGRATION_GUIDE.md`, and 7 test files from `palantiri`.
 - Removed nested `anra_v5/planthir/agent.md` and `research/planthir/agent.md`; replaced root `agent.md` with a concise `Elendril` branch guide.
 - No `gauntlet/` files mutated; verification running on CPU.
+
+### 2026-12-20 · Codex
+Verified both V9.4 BILLION exports and replayed all twelve panels. Both S50 runs finished.
+Checked final weights on fresh tasks, length changes, corrected first states and Gauntlet v4.
+Published the audit and Palantiri feedback. No promotion.

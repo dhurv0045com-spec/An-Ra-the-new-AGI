@@ -2,7 +2,7 @@
 
 16 December 2026 · Elendril · [Seed-level results and archive hashes](metrics.json) · [Protocol](../../research/v94/README.md)
 
-**Decision.** Preserve the shared transition model with replay as a candidate. Investigate why it damages earlier decisions before advancing it. The four supplied volumes closed 210 jobs. BILLION paused with both runs resumable. See section 7 for interim results. None of 32 nonterminal configurations passed the full three-seed screen.
+**Decision.** Preserve the shared transition model with replay as a candidate. Investigate why it damages earlier decisions before advancing it. The four supplied volumes closed 210 jobs. **[BILLION final audit, 20 December](BILLION.md)** closes both remaining jobs. Across five volumes that makes 170 fits, 42 frozen evaluations and 603,566 updates. Section 7 records the earlier pause. None of 32 nonterminal configurations passed the full three-seed screen.
 
 **Update after RETENTION FULL.** All six final dense checkpoints retained the correct discrete mappings for G, T and U. A uniform readout of their learned operator-specific parameters recovered 576/576 cross cases and 384/384 longer cases without retraining or consulting earlier predictions. This revises the interpretation of forgetting. The default readout suppressed usable information in these checkpoints. How training produced that conflict remains unresolved.
 
@@ -144,6 +144,8 @@ python -m tools.v94_patch ELENDRIL_V94_RETENTION_FULL.zip
 The post-hoc [patch tool](../../tools/v94_patch.py) applies inference-only substitutions in memory. The archived weights are unchanged. In metrics.json, rates are fractions, regret is measured in cents and first_t_drop of −1 means no observed drop. Seeds share the same underlying rules and are insufficient for broad inference. No promotion.
 
 ## 7. BILLION | First saved session, 17 December 2026
+
+> Historical recovery notes. Both models have since finished. No further resume is needed.
 
 **PARTIAL, 0/2 endpoints.** Two Tesla T4 workers ran for 34,470 seconds of session time through the worker wave. Both next-update canaries passed, both checkpoints are active and no failures were recorded. FULL means the export includes training state. Its empty REPORT.json scores reflect the lack of completed runs. The five scheduled intermediate observations below were recovered from checkpoint history and rescored against the independent solver.
 

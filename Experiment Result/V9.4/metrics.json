@@ -40,10 +40,8 @@
       "canaries": 20
     }
   },
-  "pending": [
-    "budget-S50-adamw-701",
-    "budget-S50-muon_v3-701"
-  ],
+  "pending": [],
+  "billion_final": "BILLION_METRICS.json",
   "screen_status": {
     "MISSED": 32
   },

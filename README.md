@@ -1,6 +1,6 @@
 # Elendril
 
-[V9.4 results](Experiment%20Result/V9.4/REPORT.md) | 210 jobs verified across four volumes. Uniform local readout recovered 576/576 cross cases from final S20 and S50 dense checkpoints. Old decision retention remains open. BILLION session 1 paused with both checkpoints verified. [Protocol](research/v94/README.md)
+[V9.4 results](Experiment%20Result/V9.4/REPORT.md) | 212 jobs verified across five volumes. Uniform local readout recovered 576/576 cross cases from final S20 and S50 dense checkpoints. Old decision retention remains open. [BILLION complete](Experiment%20Result/V9.4/BILLION.md) · AdamW 370/384 and MuonV3 358/384 at 12 steps. Both fell to at most 1/384 at 8 and 16 steps. Test alignment before scaling. [Protocol](research/v94/README.md)
 
 [V9.3 results](Experiment%20Result/V9.3/REPORT.md) | 87/87 complete. S20 solved every practiced B sequence but only 84/2,112 new combinations. Calibration reduced Split Value regret. Replicate Byte Value at S20 and S50. No promotion.
 
