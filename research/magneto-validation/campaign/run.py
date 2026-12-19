@@ -41,99 +41,35 @@ def scalar(x):
     raise TypeError(type(x))
 
 
-def audit_data(seed):
-    result={}
-    for split in ['train','eval']:
-        a,b,y = acquire.worlds(seed*100000+(50002 if split=='eval' else 1),16,2,split=='eval')
-        rows=[]
-        for x,view in [(a,'base'),(b,'irrelevant_edit')]:
-            expected=acquire.oracle(x)
-            for i in range(len(y)):
-                rows.append(dict(prompt=str(x[i].tolist()),gold=int(y[i]),oracle_expected=int(expected[i]),
-                                 parent_id=f'{split}-{i}',view=view,case_id=f'{split}-{i}-{view}'))
-        result[split]=rows
-    return result
+from live import Log as LiveLog
+from recovery import Recovery
+from session import ordered_waves, supervise
+from analysis8 import enrich
+import handoff
+import shutil
 
 
-def numeric_integrity(spec,ctx):
-    """Pinned I02/I03 use ANSWER:23 as numeric gold. Preserve tests with numeric labels."""
-    from dataclasses import replace
-    from gauntlet.v4 import testers as t
-    cases=[replace(c,gold=c.gold.split(":")[-1],value_kind="numeric")
-           for c in t.build_compositional_tasks()[:8]]
-    ad=ctx.adapter
-    batch=ad.predict_batch(cases)
-    assert len(batch)==len(cases)
-    scores=[t.strict_parse_and_score(v,c,contract=ad.io_contract) for c,v in zip(cases,batch)]
-    if spec.test_id=="I02":
-        serial=[ad.predict_batch([c])[0] for c in cases]
-        for c,v in zip(cases,serial):
-            t.strict_parse_and_score(v,c,contract=ad.io_contract)
-        rate=float(np.isclose(np.asarray(batch,float),np.asarray(serial,float),rtol=1e-5,atol=1e-6).mean())
-        metric="numeric_serial_batch_parity"
+class Log(Recovery, LiveLog):
+    pass
+
+
+def identify(block, seed, case):
+    # Generator coordinates, shared across matched arms. Hash the public prompt
+    # where one is available so repeated presentations remain in one cluster.
+    if block.startswith('E06'):
+        key=['decision',case['id']]
+    elif block=='acquire':
+        key=[block,case['prompt']]
+    elif block=='E01':
+        key=[block,seed,case['start'],case['program']]
+    elif block=='X6':
+        key=[block,case['ast_hashes']]
+    elif block=='E02':
+        n,_,world,_=case['id'].split(':')
+        key=[block,seed,n,world]
     else:
-        scores,_=t._eval_cases_scored(ctx,"numeric_head8",cases)
-        rate=1-sum(r["truncated"] for r in scores)/len(cases)
-        metric="numeric_non_truncation"
-    if rate != 1:
-        return t._fail(spec,metric,rate,n=len(cases),code="NUMERIC_INTEGRITY",subsystem="numeric_adapter",
-                       detail="Numeric transport mismatch",next_action="Inspect batched evaluation",g_corr_hint="FIX_IO")
-    return t._pass(spec,metric,rate,n=len(cases))
-
-
-class Log:
-    def __init__(self,job,device,folder):
-        self.job,self.device,self.folder=job,device,folder
-        self.logs=[]
-        self.adapter=None
-
-    def __call__(self,step,**metrics):
-        self.logs.append(dict(step=int(step),**metrics))
-        write(self.folder/'curve.json', self.logs)
-
-    def bind(self,module,predict):
-        if self.adapter is not None:
-            raise ValueError('duplicate model binding')
-        self.params=sum(p.numel() for p in module.parameters())
-        self.module=module
-        self.reached=set()
-        for name,param in module.named_parameters():
-            if param.requires_grad:
-                param.register_hook(lambda grad,n=name:self.reached.add(n))
-        self.initial=hashlib.sha256(b''.join(p.detach().cpu().numpy().tobytes() for p in module.parameters())).hexdigest()
-        self.adapter=Bridge.build_live_adapter(model_id=self.job['job_id'],
-            architecture_id=self.job['arm_id'],io_contract='numeric_readout',module=None,
-            forward_logits_fn=(lambda x: module.base(x)[0]) if isinstance(module,acquire.Executor) else None,
-            device=self.device,predict_numeric_fn=predict)
-        training=module.training
-        module.eval()
-        data=audit_data(self.job['init_seed']) if self.job['block_id']=='acquire' else None
-        with torch.random.fork_rng(devices=[torch.device(self.device).index] if self.device.startswith('cuda') else []):
-            report=Bridge.run_v4_stage0_preflight(self.adapter,dataset=data,fail_fast=True)
-        module.train(training)
-        write(self.folder/'stage0.json',report)
-        if not report['preflight_passed'] or report['has_adapter_error']:
-            raise RuntimeError('Stage 0 rejected '+str(self.folder))
-
-    def finish(self):
-        if self.adapter is None:
-            if self.job['architecture'] not in ('price_rule','myopic'):
-                raise RuntimeError('Missing live model')
-            return
-        if not self.reached:
-            raise RuntimeError('no training gradients')
-        write(self.folder/'gradient.json',dict(initial=self.initial,reached=sorted(self.reached),
-            missing=sorted(set(dict(self.module.named_parameters()))-self.reached)))
-        self.module.eval()
-        self.adapter.module=self.module
-        before=self.adapter.get_parameter_digest()
-        report=Bridge.run_v4_stage1_checkpoint(self.adapter,batch_size=64,
-            tester_overrides=dict(I02=numeric_integrity,I03=numeric_integrity))
-        if before!=self.adapter.get_parameter_digest():
-            raise RuntimeError('weight mutation')
-        write(self.folder/'stage1.json',report)
-        if report['has_adapter_error']:
-            raise RuntimeError('Stage 1 adapter error '+str(self.folder))
+        key=[block,seed,case['id']]
+    return hashlib.sha256(json.dumps(key).encode()).hexdigest()
 
 
 def job_run(j,root,device,smoke):
@@ -163,18 +99,24 @@ def job_run(j,root,device,smoke):
     log.finish()
     if log.adapter is not None and not log.logs:
         raise RuntimeError('missing training telemetry')
+    for case in cases:
+        case['world_id']=identify(block,seed,case)
     write(folder/'cases.json',cases)
+    write(folder/'curve.json',log.logs)
     if not log.logs:
         write(folder/'curve.json',[])
     ckpt=folder/'weights.pt'
     torch.save({k:v.detach().cpu() for k,v in state.items()},ckpt)
     restored=torch.load(ckpt,map_location='cpu',weights_only=True)
     assert all(torch.equal(v,state[k].detach().cpu()) and torch.isfinite(v).all() for k,v in restored.items())
-    write(folder/'result.json',dict(job=j,smoke=smoke,steps_requested=steps,optimizer_updates=steps if log.adapter is not None else 0,metrics=metrics,
+    handoff.create(folder,j,device,read(root/'identity.json')['source'],smoke)
+    write(folder/'result.json',dict(wall_seconds=time.perf_counter()-start,restored_cursor=log.cursor,job=j,smoke=smoke,steps_requested=steps,optimizer_updates=steps if log.adapter is not None else 0,metrics=metrics,
         seconds=elapsed,parameters=getattr(log,'params',0),device=device,
         peak_bytes=torch.cuda.max_memory_allocated() if device.startswith('cuda') else 0,
         hashes={p.name:digest(p) for p in folder.iterdir() if p.name in
-                ('weights.pt','gradient.json','stage0.json','stage1.json','cases.json','curve.json')}))
+                ('weights.pt','GAUNTLET_X6_HANDOFF.zip','diagnostics.json','gradient.json','stage0.json','stage1.json','cases.json','curve.json')}))
+    if log.directory.exists():
+        shutil.rmtree(log.directory)
     print(j['job_id'],round(float(metrics['primary']),4),round(elapsed,2),'s',flush=True)
 
 
@@ -272,10 +214,12 @@ def analyze(root,smoke):
                 item['world_interval']=np.quantile(rng.choice(worlds,(10000,len(worlds))).mean(1),
                                                    [.025,.975]).tolist()
             contrasts.append(item)
+    sys.path.insert(0,str(HERE))
     from qualification import screen
     write(root/'development_gates.json',screen(rows,smoke))
     write(root/'contrasts.json',contrasts)
     write(root/'metrics.json',[r for r,_ in rows.values()])
+    enrich(root,PLAN,rows,smoke)
     pending=[j['job_id'] for j in JOBS if (j['arm_id'],j['init_seed']) not in rows]
     status=dict(scope=192,mode='SMOKE' if smoke else 'FULL',completed=len(rows),
                 pending=pending,comparisons=len(contrasts),pending_confirm_jobs=[],
@@ -290,7 +234,10 @@ def run_lane(root,device,lane,lanes,smoke,until):
     if device.startswith('cuda'):
         torch.cuda.set_device(device)
         torch.backends.cuda.matmul.allow_tf32=False
-    for j in JOBS[lane::lanes]:
+    assigned=read(root/'dispatch.json')['lanes'][lane]
+    by_id={j['job_id']:j for j in JOBS}
+    for jid in assigned:
+        j=by_id[jid]
         if time.time()>=until or (root/'STOP.json').exists():
             break
         try:
@@ -304,8 +251,8 @@ def run_lane(root,device,lane,lanes,smoke,until):
 
 def export(root,out,source,smoke):
     status=read(root/'STATUS.json')
-    files={p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file() and p.suffix!='.tmp'}
-    summary={n:p for n,p in files.items() if n in ('STATUS.json','metrics.json','development_gates.json','contrasts.json','identity.json','STOP.json')}
+    files={p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file() and p.suffix!='.tmp' and not any(t.startswith('.pending-') for t in p.parts)}
+    summary={n:p for n,p in files.items() if n in ('STATUS.json','dispatch.json','obligation_ledger.json','decision_diagnostics.json','metrics.json','development_gates.json','contrasts.json','identity.json','STOP.json')}
     files['development_plan.json']=HERE.parent/'development_plan.json'
     bundle=export_session_archives(root,out,prefix='MAGNETO_SMOKE' if smoke else 'MAGNETO_192',
         source_commit=source,protocol_sha256=PLAN['protocol_sha256'],full_files=files,
@@ -323,7 +270,7 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--resume',type=Path)
-    parser.add_argument('--minutes',type=float,default=630)
+    parser.add_argument('--minutes',type=float,default=660)
     parser.add_argument('--lane',type=int)
     parser.add_argument('--lanes',type=int,default=1)
     parser.add_argument('--until',type=float,default=0)
@@ -345,7 +292,7 @@ def main():
         raise RuntimeError('Select a Kaggle GPU accelerator for FULL')
     source=os.environ.get('MAGNETO_SOURCE') or subprocess.check_output(
         ['git','rev-parse','HEAD'],cwd=HERE,text=True).strip()
-    identity=dict(source=source,platform=PLAN['platform_commit'],protocol=PLAN['protocol_sha256'],
+    identity=dict(revisions=json.loads(os.environ.get('MAGNETO_REVISIONS','{}')),source=source,platform=PLAN['platform_commit'],protocol=PLAN['protocol_sha256'],
                   smoke=args.smoke,torch=str(torch.__version__),cuda=torch.version.cuda,
                   devices=[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
                   code={p.name:digest(p) for p in HERE.glob('*.py')})
@@ -363,8 +310,11 @@ def main():
             for j in JOBS:
                 prefix=j['job_id']+'/'
                 if prefix+'result.json' not in z.namelist():
+                    for path in z.namelist():
+                        if path.startswith(prefix+'restart/') and not path.endswith('/'):
+                            z.extract(path,root)
                     continue
-                for name in ('result.json','weights.pt','cases.json','stage0.json','stage1.json','curve.json','gradient.json'):
+                for name in ('result.json','weights.pt','cases.json','stage0.json','stage1.json','curve.json','gradient.json','diagnostics.json','GAUNTLET_X6_HANDOFF.zip'):
                     if prefix+name in z.namelist():
                         z.extract(prefix+name,root)
                 valid(j,root,args.smoke)
@@ -373,14 +323,25 @@ def main():
     write(root/'identity.json',identity)
     if (root/'STOP.json').exists():
         raise RuntimeError('Previous error, inspect STOP.json before retrying in a fresh session')
-    end=time.time()+60*args.minutes
+    start=float(os.environ.get('MAGNETO_STARTED',time.time()))
+    deadline=start+args.minutes*60
+    hard=deadline-min(1500,args.minutes*60*.15)
+    end=hard-min(600,args.minutes*60*.10)
     lanes=min(2,max(1,torch.cuda.device_count()))
+    pending=[j for j in JOBS if not valid(j,root,args.smoke)]
+    waves=ordered_waves(pending,PLAN['spec']['contrasts'],lanes)
+    queues=[[w[i]['job_id'] for w in waves if i<len(w)] for i in range(lanes)]
+    actual=[jid for q in queues for jid in q]
+    assert len(actual)==len(set(actual)) and set(actual)=={j['job_id'] for j in pending}
+    write(root/'dispatch.json',dict(lanes=queues,session_start=start,stop_at=end,watchdog=hard,
+                                    target=deadline,scope=len(JOBS),pending=len(actual)))
+    print('Dispatch',len(actual),'pending of',len(JOBS),'on',lanes,'worker(s)',flush=True)
     common=[sys.executable,'-B',str(Path(__file__).resolve()),'--out',str(out)]
     if args.smoke:
         common+=['--smoke']
     workers=[subprocess.Popen(common+['--lane',str(i),'--lanes',str(lanes),'--until',str(end)])
              for i in range(lanes)]
-    codes=[p.wait() for p in workers]
+    codes=supervise(workers,end,hard,root)
     try:
         subprocess.run(common+['--analyze'],check=True)
     except Exception:
@@ -389,11 +350,11 @@ def main():
         raise
     finally:
         export(root,out,source,args.smoke)
-    if any(codes):
+    if any(codes) and (root/"STOP.json").is_file():
         raise RuntimeError(f"Worker failure {codes}, inspect STOP.json")
     status=read(root/'STATUS.json')
-    if args.smoke and (status['pending'] or status['comparisons']!=54):
-        raise RuntimeError('Incomplete wiring sweep')
+    if status['pending'] or status['comparisons']!=54:
+        raise RuntimeError(f"PARTIAL: {len(status['pending'])} pending. Verified archive exported. Resume in a fresh session.")
     print(status['completed'],'of 192 jobs,',status['comparisons'],'of 54 comparisons',flush=True)
 
 

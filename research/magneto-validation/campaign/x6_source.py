@@ -6,7 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
-REV = "07a3a189"
+REV = "b5f8426a80d90189fe16d663615019a61ae0f697"
 ROOT = Path(__file__).resolve().parents[3]
 
 def _git(path):

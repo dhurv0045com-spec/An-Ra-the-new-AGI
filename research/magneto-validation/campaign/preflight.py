@@ -16,6 +16,8 @@ from acquire import worlds, oracle
 
 def checks():
     torch.set_num_threads(1)
+    from recovery import parity
+    print("Verified next-step recovery",parity())
     torch.manual_seed(73)
     model=FastDeltaKVMemory(2,2).double()
     x=torch.randn(2,65,2,dtype=torch.float64,requires_grad=True)

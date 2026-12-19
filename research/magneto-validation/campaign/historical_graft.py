@@ -178,8 +178,9 @@ def run(block, arm, seed, steps, device, scale, log):
     if hasattr(log, "bind"):
         log.bind(model, predict)
     panel, seen, held = development_panel(seed, steps <= 4)
+    start = log.restore(model, opt, rng) if hasattr(log, "restore") else 0
     model.train()
-    for step in range(steps):
+    for step in range(start, steps):
         cases = []
         for group in range(8):
             family = rng.choice(families)
@@ -201,29 +202,40 @@ def run(block, arm, seed, steps, device, scale, log):
         opt.step()
         if step % max(1, steps // 8) == 0:
             log(step, loss=loss_value)
+        if hasattr(log, "checkpoint"):
+            log.checkpoint(step + 1, model, opt, rng)
 
     model.eval()
     cases_out = []
     joint = supported = regret = off_correct = 0.
     # Each semantic pair is rendered both ways, giving four actual text views.
-    for i,(family,views) in enumerate(panel):
-        def evaluate():
-            with torch.no_grad():
-                outputs = model.generate_bytes_batch(
-                    [c["prompt"] for c in views],
-                    max_new_bytes_list=[tasks.infer_x6_public_bound(c["prompt"]) for c in views])
-            correct = []
-            for c, out in zip(views, outputs):
-                text = out["text"].strip()
-                gold = c["private_gold"]["typed_target"]
-                correct.append(bool(out["valid_utf8"] and text == gold))
-            return correct, [o["text"].strip() for o in outputs], [bool(o["valid_utf8"]) for o in outputs]
-        good, predictions, valid = evaluate()
+    # Batch complete four-view groups. Preserve panel order and per-view
+    # generation bounds; score each group independently after decoding.
+    def evaluate(views):
+        with torch.no_grad():
+            outputs = model.generate_bytes_batch(
+                [c["prompt"] for c in views],
+                max_new_bytes_list=[tasks.infer_x6_public_bound(c["prompt"]) for c in views])
+        return outputs
+
+    decoded = []
+    for start in range(0, len(panel), 4):
+        views = [c for _, group in panel[start:start+4] for c in group]
+        active = evaluate(views)
         model._donor_off = True
         try:
-            off, _, _ = evaluate()
+            disabled = evaluate(views)
         finally:
             model._donor_off = False
+        decoded.extend(zip(active, disabled))
+    for i,(family,views) in enumerate(panel):
+        pairs = decoded[4*i:4*i+4]
+        good = [bool(a["valid_utf8"] and a["text"].strip() == c["private_gold"]["typed_target"])
+                for c,(a,_) in zip(views,pairs)]
+        off = [bool(b["valid_utf8"] and b["text"].strip() == c["private_gold"]["typed_target"])
+               for c,(_,b) in zip(views,pairs)]
+        predictions = [a["text"].strip() for a,_ in pairs]
+        valid = [bool(a["valid_utf8"]) for a,_ in pairs]
         score = float(all(good))
         joint += score
         supported += sum(g and c["private_gold"]["gold_op"] == "ANSWER"

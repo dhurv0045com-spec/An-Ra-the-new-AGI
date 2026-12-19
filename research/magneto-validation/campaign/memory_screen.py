@@ -85,8 +85,8 @@ def continual(arm, seed, steps, device, scale, log):
     reservoir_rng = random.Random(seed + 502)
     reservoir = []
     seen = 0
-    rx_store = torch.empty(256,40,device=device)
-    ry_store = torch.empty(256,dtype=torch.long,device=device)
+    rx_store = torch.zeros(256,40,device=device)
+    ry_store = torch.zeros(256,dtype=torch.long,device=device)
     projected = arm in ('post_project_replay_expand','post_only','no_replay','pre_project')
     expand = arm in ('post_project_replay_expand','pre_project','dead_expand','expansion_only','no_replay')
     replay = arm in ('post_project_replay_expand','dead_expand','replay_only','pre_project')
@@ -146,7 +146,19 @@ def continual(arm, seed, steps, device, scale, log):
     def project_grad(param, basis):
         if param.grad is not None and basis is not None:
             param.grad.sub_((param.grad @ basis) @ basis.T)
-    for step in range(steps):
+    start=log.restore(m,opt) if hasattr(log,'restore') else 0
+    if start:
+        saved=log.extra
+        g.set_state(saved['g'])
+        replay_rng.setstate(saved['replay'])
+        reservoir_rng.setstate(saved['reservoir_rng'])
+        reservoir,seen,old_tasks,switch_scores=saved['history']
+        rx_store.copy_(saved['x'])
+        ry_store.copy_(saved['y'])
+        m.expanded,parent,maxdrift,leak,cosine,value_loss=saved['statistics']
+        protected={dict(m.named_parameters())[name]:v.to(device) for name,v in saved['bases'].items()}
+        px=protected.get(m.input.weight)
+    for step in range(start,steps):
         stage = min(3, step // eval_step)
         task = schedule[stage]
         if step and step % eval_step == 0:
@@ -236,6 +248,11 @@ def continual(arm, seed, steps, device, scale, log):
         if step % max(1, steps // 16) == 0:
             log(step, task_accuracy=accuracy(task), task_value_loss=value_loss,
                 gradient_cosine=cosine, applied_update_leak=leak)
+        if hasattr(log,'checkpoint') and (step+1)%log.interval==0:
+            log.checkpoint(step+1,m,opt,extra=dict(g=g.get_state(),replay=replay_rng.getstate(),
+                reservoir_rng=reservoir_rng.getstate(),history=(reservoir,seen,old_tasks,switch_scores),
+                x=rx_store,y=ry_store,statistics=(m.expanded,parent,maxdrift,leak,cosine,value_loss),
+                bases={name:protected[p] for name,p in m.named_parameters() if p in protected}))
     scores = [accuracy(t) for t in range(4)]
     with torch.no_grad():
         logits, v = m(tests[0][0])
@@ -380,7 +397,12 @@ def episodic(arm, seed, steps, device, scale, log):
     if str(device).startswith('cuda'):
         torch.cuda.synchronize(device)
     start = time.perf_counter()
-    for step in range(steps):
+    cursor = log.restore(model,opt) if hasattr(log,'restore') else 0
+    previous_ms=0.
+    if cursor:
+        g.set_state(log.extra['g'])
+        previous_ms=log.extra['ms']
+    for step in range(cursor,steps):
         ids, vals, q, y = episode(32,g)
         opt.zero_grad()
         logits = model(read(ids,vals,q), base[q])
@@ -389,9 +411,11 @@ def episodic(arm, seed, steps, device, scale, log):
         opt.step()
         if step % max(1,steps//8) == 0:
             log(step, loss=float(loss.detach()))
+        if hasattr(log,'checkpoint') and (step+1)%log.interval==0:
+            log.checkpoint(step+1,model,opt,extra=dict(g=g.get_state(),ms=previous_ms+1000*(time.perf_counter()-start)))
     if str(device).startswith('cuda'):
         torch.cuda.synchronize(device)
-    elapsed_ms = (time.perf_counter() - start) * 1000 / max(1, steps)
+    elapsed_ms = (previous_ms+(time.perf_counter() - start)*1000) / max(1, steps)
     eg = torch.Generator().manual_seed(seed+200000)
     cases = []
     scores = {}

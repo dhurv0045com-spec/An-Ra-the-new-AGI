@@ -121,7 +121,11 @@ def _prefix(arm, seed, steps, device, scale, log):
                 prefix_loss = prefix_loss + F.cross_entropy(logits, target)
         terminal = F.cross_entropy(p, truth)
         return terminal + prefix_loss / max(1, ops.shape[1]), p, truth
-    for t in range(steps):
+    start = log.restore(log.module,opt) if hasattr(log,'restore') else 0
+    if start:
+        g.set_state(log.extra['g'])
+        shuffle_g.set_state(log.extra['shuffle'])
+    for t in range(start,steps):
         x = torch.randint(n, (16,), generator=g, device=d)
         ops = torch.randint(m, (16, 2), generator=g, device=d)
         loss, _, _ = roll(x, ops)
@@ -130,6 +134,8 @@ def _prefix(arm, seed, steps, device, scale, log):
         opt.step()
         if t == steps-1 or (t+1) % 256 == 0:
             _emit(log, t+1, loss=loss.detach())
+        if hasattr(log,'checkpoint'):
+            log.checkpoint(t+1,log.module,opt,extra=dict(g=g.get_state(),shuffle=shuffle_g.get_state()))
     ev = _gen(seed+9001, d)
     cases = []
     with torch.no_grad():
@@ -232,7 +238,8 @@ def _factor(arm, seed, steps, device, scale, log):
             return a
         return raw
     _bind(log,predict,*params,*core.parameters())
-    for t in range(steps):
+    start = log.restore(log.module,opt) if hasattr(log,'restore') else 0
+    for t in range(start,steps):
         loss = torch.zeros((),device=d)
         fitted = effective()
         for group, (raw,sfit) in zip(groups,fitted):
@@ -248,6 +255,8 @@ def _factor(arm, seed, steps, device, scale, log):
         opt.zero_grad(); loss.backward(); opt.step()
         if t == steps-1 or (t+1)%256 == 0:
             _emit(log,t+1,loss=loss.detach())
+        if hasattr(log,'checkpoint'):
+            log.checkpoint(t+1,log.module,opt)
     cases, endpoint = [], {'l1':[], 'mixed':[], 'singular':[]}
     states = {}
     residuals, energies = [], []
@@ -308,10 +317,22 @@ def _transfer(block, arm, seed, steps, device, scale, log):
     _bind(log,predict,enc,dec,read,*core.parameters())
     pre_steps = 0 if arm == 'scratch' else steps//2
     steps -= pre_steps
-    for t in range(pre_steps):
+    # Identify the saved optimizer phase before loading its parameter groups.
+    saved=max([int(p.name) for p in log.directory.glob('*') if p.name.isdigit()] or [0]) if hasattr(log,'directory') else 0
+    start=0
+    if saved>pre_steps:
+        opt=torch.optim.AdamW([read],lr=.04) if arm!='scratch' else _optimizer([enc,read],core,.04)
+    if hasattr(log,'restore'):
+        start=log.restore(log.module,opt)
+    if start:
+        g.set_state(log.extra['g'])
+    for t in range(start,pre_steps):
         x = _rand((16,n),g,d)
         loss = F.mse_loss(x @ get_enc() @ dec,x @ prior)
         opt.zero_grad(); loss.backward(); opt.step()
+        if hasattr(log,'checkpoint'):
+            log.checkpoint(t+1,log.module,opt,extra=dict(g=g.get_state()))
+    prior_rng = g.get_state()
     old_read = dec.detach().clone()
     with torch.no_grad():
         pretrained_enc = get_enc().detach().clone()
@@ -328,7 +349,10 @@ def _transfer(block, arm, seed, steps, device, scale, log):
     def active_enc():
         return fixed_enc if frozen else get_enc()
     g = target_g
-    opt = torch.optim.AdamW([read], lr=.04) if frozen else _optimizer([enc, read], core, .04)
+    if start<=pre_steps:
+        opt = torch.optim.AdamW([read], lr=.04) if frozen else _optimizer([enc, read], core, .04)
+    else:
+        g.set_state(log.extra['target_g'])
     testg = _gen(seed+801,d)
     xt = _rand((256,n),testg,d)
     yt = xt @ target
@@ -336,7 +360,9 @@ def _transfer(block, arm, seed, steps, device, scale, log):
     def accuracy(pred,y):
         return (pred.sign()==y.sign()).float().mean().item()
     streak, crossing = 0,-1
-    for t in range(steps):
+    if start>pre_steps:
+        streak,crossing=log.extra['crossing']
+    for t in range(max(0,start-pre_steps),steps):
         x = _rand((16,n),g,d)
         loss = F.mse_loss(x @ active_enc() @ read,x @ target)
         opt.zero_grad(); loss.backward(); opt.step()
@@ -348,6 +374,8 @@ def _transfer(block, arm, seed, steps, device, scale, log):
                 crossing = t+1
         if t == steps-1 or (t+1)%256 == 0:
             _emit(log,t+1,loss=loss.detach(),accuracy=accuracy((xt @ active_enc() @ read).detach(),yt))
+        if hasattr(log,'checkpoint'):
+            log.checkpoint(pre_steps+t+1,log.module,opt,extra=dict(g=prior_rng,target_g=g.get_state(),crossing=(streak,crossing)))
     with torch.no_grad():
         fitted_enc = active_enc()
         pred = xt @ fitted_enc @ read

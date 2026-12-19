@@ -32,6 +32,22 @@ def features(p, qs, cs, stake, rem):
     return [p, *qs, cs[0]/stake, cs[1]/stake, float(0 in rem), float(1 in rem)]
 
 
+def trace_step(p, qs, cs, stake, rem, action, answer):
+    """True-belief one-step values with optimal continuation, in stake units."""
+    v = values(p, qs, cs, stake, rem)
+    query = max(v[1:]) if rem else v[0]
+    selected = v[1 + rem.index(action)] if action != -1 else stake * (2*p-1) * (1 if answer else -1)
+    best = int(np.argmax(v))
+    oracle = -1 if best == 0 else rem[best-1]
+    return dict(oracle_query_value=query/stake, best_nonquery_value=v[0]/stake,
+                selected_action_value=selected/stake,
+                chosen_kind="QUERY" if action != -1 else "STOP",
+                chosen_action=str(action) if action != -1 else "stop_"+str(answer),
+                oracle_action=str(oracle) if oracle != -1 else "stop_"+str(int(p >= .5)),
+                belief=p, remaining=list(rem), qualities=list(qs),
+                costs=[c/stake for c in cs])
+
+
 def run(arm, seed, steps, device, scale, log):
     torch.set_num_threads(1)
     torch.manual_seed(seed)
@@ -79,7 +95,11 @@ def run(arm, seed, steps, device, scale, log):
         mx = torch.tensor(xx, dtype=torch.float32, device=device)
         my = torch.tensor(yy, dtype=torch.float32, device=device)
         optm = torch.optim.AdamW(model.parameters(), lr=.003, weight_decay=.01)
-    for step in range(steps):
+    trainable = learned or arm == 'mlp'
+    active = model if arm == 'mlp' else cal
+    optimizer = optm if arm == 'mlp' else opt
+    start = log.restore(active,optimizer) if trainable and hasattr(log,'restore') else 0
+    for step in range(start,steps):
         if learned:
             idx = torch.randint(x.numel(), (16,), device=device)
             loss = F.binary_cross_entropy_with_logits(cal(x.reshape(-1, 1)[idx]).flatten(),
@@ -95,6 +115,8 @@ def run(arm, seed, steps, device, scale, log):
             optm.step()
         if step == 0 or step == steps-1:
             log(step+1, loss=float(loss.detach()) if learned or arm == 'mlp' else 0.)
+        if trainable and hasattr(log,'checkpoint'):
+            log.checkpoint(step+1,active,optimizer)
     with torch.no_grad():
         slope = float(cal.weight.item())
         bias = float(cal.bias.item())
@@ -164,24 +186,28 @@ def run(arm, seed, steps, device, scale, log):
         uniforms = ev.random(2)
         result = []
         for label, qs in [('low', qa), ('high', qb)]:
-            pp, rem, paid, buys = p, (0, 1), 0., 0
+            pp, true_p, rem, paid, buys = p, p, (0, 1), 0., 0
+            trajectory = []
             first = policy(pp, qs, cs, stake, rem)
             action = first
             while action != -1:
                 i = action
                 obs = truth if uniforms[i] < qs[i] else 1-truth
+                trajectory.append(trace_step(true_p, qs, cs, stake, rem, action, None))
+                true_p = posterior(true_p, qs[i], obs)
                 paid += cs[i]
                 buys += 1
                 pp = posterior(pp, calibrate(qs[i]), obs)
                 rem = tuple(j for j in rem if j != i)
                 action = policy(pp, qs, cs, stake, rem)
             answer = int(pp >= .5)
+            trajectory.append(trace_step(true_p, qs, cs, stake, rem, -1, answer))
             reward = (stake if answer == truth else -stake) - paid
             oracle_first = int(np.argmax(va if label == 'low' else vb))-1
             result.append(dict(utility=reward/stake, first=first, oracle=oracle_first,
                                buys=buys, answer=answer, paid=paid/stake,
                                unnecessary=int(first != -1 and oracle_first == -1),
-                               fee=float(min(cs)/stake)))
+                               fee=float(min(cs)/stake), trajectory=trajectory))
         cases.append(dict(id=f'sensor-{n:03d}', score=float(np.mean([r['utility'] for r in result])),
                           first_correct=float(all(r['first']==r['oracle'] for r in result)),
                           low=result[0], high=result[1]))
@@ -211,18 +237,23 @@ def run(arm, seed, steps, device, scale, log):
         uniforms = cost_rng.random(2)
         results = []
         for prices, v in ((cs, va), (swapped, vb)):
-            pp, rem, paid = p, (0, 1), 0.
+            pp, true_p, rem, paid = p, p, (0, 1), 0.
+            trajectory = []
             first = action = policy(pp, qs, prices, stake, rem)
             while action != -1:
                 i = action
                 obs = truth if uniforms[i] < qs[i] else 1-truth
+                trajectory.append(trace_step(true_p, qs, prices, stake, rem, action, None))
+                true_p = posterior(true_p, qs[i], obs)
                 paid += prices[i]
                 pp = posterior(pp, calibrate(qs[i]), obs)
                 rem = tuple(j for j in rem if j != i)
                 action = policy(pp, qs, prices, stake, rem)
             answer = int(pp >= .5)
+            trajectory.append(trace_step(true_p, qs, prices, stake, rem, -1, answer))
             oracle = int(np.argmax(v))-1
             results.append(dict(first=first, oracle=oracle, answer=answer, paid=paid/stake,
+                                trajectory=trajectory,
                                 utility=float((stake if answer == truth else -stake)/stake-paid/stake)))
         hit = all(r['first'] == r['oracle'] for r in results)
         swap_hits += hit
