@@ -1,0 +1,53 @@
+{
+  "engine": "MCK-4.1_NOISY_SHEARED_MULTIDOMAIN",
+  "schema_version": "magneto-mck4-v2.0",
+  "components_passed": 4,
+  "components_total": 4,
+  "all_passed": true,
+  "components": [
+    {
+      "component": "P1_noisy_projective_tombstone",
+      "passed": true,
+      "overwrite_noisy_err": 0.003555,
+      "erasure_noisy_err": 0.000457,
+      "erasure_exact_presence": 2.0816681711721685e-16
+    },
+    {
+      "component": "P2_noisy_sheared_lifting_and_homomorphism",
+      "passed": true,
+      "kappa_E": 6.0,
+      "noise_sigma": 0.005,
+      "safe_ridge_lambda": 0.001,
+      "naive_transpose_L64_mean_acc": 0.28,
+      "whitened_ridge_snapped_L64_mean_acc": 1.0,
+      "homomorphism_6to3_recovery_err": 1.7e-11
+    },
+    {
+      "component": "P3_online_lcb_generate_verify_voc",
+      "passed": true,
+      "calibration_samples_n": 20,
+      "hoeffding_threshold": 0.5473,
+      "uninformative_plugin_trigger_rate": 0.42,
+      "uninformative_lcb_trigger_rate": 0.0,
+      "informative_lcb_trigger_rate": 1.0,
+      "informative_lcb_gv2_accuracy": 0.981
+    },
+    {
+      "component": "P4_multidomain_shift_and_pareto_sfpe",
+      "passed": true,
+      "residual_energy_ratios": {
+        "domain0_refinement": 0.0,
+        "domain1_novel_burst": 1.0,
+        "domain2_novel_burst": 1.0,
+        "domain3_novel_burst": 1.0
+      },
+      "sfpe_expansions_triggered": 3,
+      "task0_post_precond_drift": 0.0,
+      "blind_double_width_K1025": 2048,
+      "blind_double_idle_waste": 0.4995,
+      "pareto_g04_width_K1025": 1392,
+      "pareto_g04_idle_waste": 0.2636
+    }
+  ],
+  "sha256_receipt": "4b17760ef847e9f2fd381ddcec0c6b200c2e9643e69ca667d2294f3ec4def788"
+}

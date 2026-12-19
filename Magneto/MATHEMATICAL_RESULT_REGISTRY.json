@@ -1,18 +1,20 @@
 {
-  "schema_version": "magneto-result-registry-v2.0",
+  "schema_version": "magneto-result-registry-v3.0",
   "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
-  "generated_date": "2026-12-15",
+  "generated_date": "2026-12-19",
   "certificate_runner": "Magneto/certificates/run_all_magneto_certificates.py",
   "certificate_results_file": "Magneto/certificates/magneto_certificate_results.json",
-  "certificate_sha256_receipt": "d001e281844560a3627b640e824a10c2caba096c3f7cb2e8162c5cf56c06abd3",
+  "certificate_sha256_receipt": "a60c10c6215fc55c00c469fd923a1323b0c29a34d4def5e0407cf1c04d4e3744",
   "mck4_closed_loop_engine": "Magneto/reference_kernel/mck4_reference_engine.py",
   "mck4_closed_loop_sha256_receipt": "4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429",
+  "mck4_v2_noisy_engine": "Magneto/reference_kernel/mck4_v2_noisy_engine.py",
+  "mck4_v2_noisy_sha256_receipt": "4b17760ef847e9f2fd381ddcec0c6b200c2e9643e69ca667d2294f3ec4def788",
   "summary": {
-    "theorems_count": 19,
+    "theorems_count": 23,
     "impossibility_boundaries_count": 6,
-    "self_challenges_count": 20,
+    "self_challenges_count": 24,
     "constructive_bridges_count": 3,
-    "integrated_reference_engines_count": 1,
+    "integrated_reference_engines_count": 2,
     "open_conjectures_count": 4,
     "alternative_solutions_count": 8
   },
@@ -178,6 +180,43 @@
       "bottlenecks": ["B4", "PartIX"],
       "key_metrics": {"comp_vs_top_fact_utility_ratio": "128", "zipf_alpha2_E_keff_T10000": 136.492, "empirical_exponent": 0.5097, "SC20_constant_novelty_T1000": "500"},
       "advances_conjecture": "M-CONJ-02"
+    },
+    {
+      "id": "M-THM-20",
+      "title": "Non-Isometric GL(d) Similarity, Jordan Minimal-Polynomial Separation & Cross-Dimension Surjective Homomorphism (Bisimulation Quotient)",
+      "classification": "Proven",
+      "certificate_suite": "cert_07_homomorphism_noisy_lifting_calibrated_voc_and_multidomain",
+      "bottlenecks": ["B6"],
+      "key_metrics": {"gl4_non_ortho_dist_sq": "481", "cross_dim_6_to_3_nilpotent_trace_match_k1_8": true, "sylvester_schur_unpinned_dim": 2, "sylvester_pinned_1anchor_dim": 1, "sylvester_pi_exact_err_sq": "0", "SC21_k6_core_vs_cyclic_trace": ["3", "6"]},
+      "advances_conjecture": "M-CONJ-03"
+    },
+    {
+      "id": "M-THM-21",
+      "title": "Noise-Amplification Law kappa(E)^2 for Sheared Latent Lifting, Spectral Whitening Necessity & Ridge Ceiling",
+      "classification": "Proven",
+      "supporting_classification": "Constructively demonstrated",
+      "certificate_suite": "cert_07_homomorphism_noisy_lifting_calibrated_voc_and_multidomain",
+      "bottlenecks": ["B1", "B2"],
+      "key_metrics": {"bound_holds_20_runs": true, "amplification_ratio_k10_vs_k1": 14.48, "SC22_ridge_lam01_L20_float": 0.148644, "SC22_ridge_lam0001_L20_float": 0.980208, "SC22_lam_ceiling_95pct_L20": 0.002568},
+      "advances_conjecture": "M-CONJ-01"
+    },
+    {
+      "id": "M-THM-22",
+      "title": "Calibrated VoC Sign-Flip Regret Band, LCB Uninformative-Verifier Guard & Non-Stationary Drift Window",
+      "classification": "Proven",
+      "certificate_suite": "cert_07_homomorphism_noisy_lifting_calibrated_voc_and_multidomain",
+      "bottlenecks": ["PartIX", "B2"],
+      "key_metrics": {"zero_regret_outside_band": true, "max_observed_regret_exact": "1/10", "plugin_false_verify_n10": 0.411901, "lcb_false_verify_n10": 0.000201, "SC23_n_crossover_gap08": 10, "SC23_lcb_miss_prob_n6": 0.71757, "drift_W_star": 5.848},
+      "advances_conjecture": "M-CONJ-04"
+    },
+    {
+      "id": "M-THM-23",
+      "title": "Multi-Domain Sub-Additive Rank Law, Geometric SFPE Rebuild Cost & Pareto-Optimal (1+gamma*) Expansion Factor",
+      "classification": "Proven",
+      "certificate_suite": "cert_07_homomorphism_noisy_lifting_calibrated_voc_and_multidomain",
+      "bottlenecks": ["B4", "PartIX"],
+      "key_metrics": {"k_disjoint_4domains": 73.9148, "k_shared_rho075_4domains": 32.3377, "shared_rank_savings_ratio": 2.2857, "additive_vs_geo_cost_ratio": 16.5, "SC24_blind_double_idle_waste": "1023/2048", "SC24_gamma_star_exact": "2/5", "SC24_J_gamma_star_vs_double": ["1", "29/20"]},
+      "advances_conjecture": "M-CONJ-02"
     }
   ],
   "impossibilities": [
@@ -197,12 +236,16 @@
     {"id": "SC-17", "classification": "Disproved", "summary": "Naive Bezout-Transpose Q3 Q2^T fails under sheared non-orthogonal latent encoder E (err^2 = 29); requires E^T E = I_d or exact inverse Q3 Q2^{-1}."},
     {"id": "SC-18", "classification": "Disproved", "summary": "Myopic 1-step stopping is NOT optimal on multi-hop bridge problems (incurs exact 4/5 regret vs 2-step Bellman lookahead)."},
     {"id": "SC-19", "classification": "Disproved", "summary": "Spectral trace fingerprints alone cannot pin exact alignment Q when centralizer |C(T_1)| > 1 (requires >=1 symmetry-breaking anchor)."},
-    {"id": "SC-20", "classification": "Disproved", "summary": "Sub-linear continual rank growth fails under constant non-decaying novelty q>0 (forces linear Omega(T) growth)."}
+    {"id": "SC-20", "classification": "Disproved", "summary": "Sub-linear continual rank growth fails under constant non-decaying novelty q>0 (forces linear Omega(T) growth)."},
+    {"id": "SC-21", "classification": "Disproved", "summary": "Raw trace-moment matching fails across dimensions when the nuisance kernel contains a non-nilpotent cycle (k=6 trace 6 vs 3); requires nilpotent nuisance or Sylvester intertwining."},
+    {"id": "SC-22", "classification": "Disproved", "summary": "Over-regularized Tikhonov ridge (lambda=0.1) shrinks absorbing semigroup eigenvalue 1 -> 10/11, collapsing L=20 signal to 0.1486; 95% survival requires lambda <= 0.002568."},
+    {"id": "SC-23", "classification": "Disproved", "summary": "Naive Hoeffding LCB causes severe few-shot under-thinking below n=10 (71.76% miss rate on an excellent 90/10 verifier at n=6)."},
+    {"id": "SC-24", "classification": "Disproved", "summary": "Blind geometric doubling wastes 49.95% idle capacity after crossing K=1024; Pareto optimum gamma* = sqrt(2*C_exp/c_idle) = 2/5 strictly beats both doubling and tiny additive steps."}
   ],
   "open_conjectures": [
-    {"id": "M-CONJ-01", "classification": "Conditionally proven", "summary": "Algebraically solved for arbitrary GL(d) and overparameterized D>>d orthonormal residual streams (M-THM-16); live GPU validation inside raw-BPE S20/S50 Transformers remains pending (E-DEC-02)."},
-    {"id": "M-CONJ-02", "classification": "Conditionally proven", "summary": "Proven sub-linear O(T^{1/alpha}) under Zipf(alpha>1) or finite-algebra task streams (M-THM-19); measuring empirical alpha on real multi-domain LLM streams remains open."},
-    {"id": "M-CONJ-03", "classification": "Unresolved", "summary": "Exact orthogonal/noisy conjugacy solved via trace fingerprints + Procrustes (M-THM-18); unsupervised non-isometric homomorphism discovery in raw natural-language paraphrases remains open."},
-    {"id": "M-CONJ-04", "classification": "Conditionally proven", "summary": "Asymmetric generate-verify & monotone supermartingale stopping proven (M-THM-17); tight online regret bounds for learned non-stationary deep Transformer value estimators remain open."}
+    {"id": "M-CONJ-01", "classification": "Conditionally proven", "summary": "Exact algebra + kappa(E)^2 noisy perturbation & whitening theory proven (M-THM-16, 21) and verified in noisy sheared MCK-4.1 (28% naive -> 100% whitened at L=64); live GPU S20/S50 check remains pending (E-DEC-02)."},
+    {"id": "M-CONJ-02", "classification": "Conditionally proven", "summary": "Sub-linear Zipf Heaps rank, multi-domain shared-core savings (2.29x), and Pareto (1+gamma*) SFPE schedule proven (M-THM-19, 23); measuring empirical alpha on real LLM task streams remains open."},
+    {"id": "M-CONJ-03", "classification": "Conditionally proven", "summary": "GL(d) similarity, Jordan separation, and cross-dimension surjective homomorphism recovery via Sylvester intertwining solved (M-THM-18, 20; 1.7e-11 error in MCK-4.1); noisy natural-language paraphrase embedding alignment remains open."},
+    {"id": "M-CONJ-04", "classification": "Conditionally proven", "summary": "Asymmetric generate-verify, calibrated sign-flip regret band, LCB uninformative-verifier guard (42% -> 0%), and drift window W* proven (M-THM-17, 22); deep non-stationary Transformer RLVR regret bounds remain open."}
   ]
 }
