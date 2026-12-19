@@ -149,14 +149,17 @@ Use [`anra_v5.planthir.tpu.build_tpu_gauntlet_adapter`](../../anra_v5/planthir/t
 
 1. Flush pending XLA work with `tpu_mark_step()` before handing the trained module to the builder. The caller owns this boundary. The builder also calls `tpu_mark_step()` after each wrapped inference callback.
 2. With a module supplied, the builder deep-copies it to a CPU mirror and compares source and mirror state SHA-256 digests. A mismatch aborts with `TPU_CPU_MIRROR_SHA_MISMATCH`.
-3. The resulting `LiveModelAdapter` uses `device="cpu"`. The builder defaults `training_metadata["accelerator"]` to `"tpu-v5e-8"` and records `cpu_mirror_parameter_sha256` for the mirror. Preserve the accelerator as training provenance.
+3. The resulting `LiveModelAdapter` uses `device="cpu"`. The builder defaults `training_metadata["accelerator"]` to `"tpu_v5e_8"` (underscores — matches `TPU_V5E_8_SPEC.accelerator`) and records `cpu_mirror_parameter_sha256` for the mirror. Preserve the accelerator as training provenance.
+4. For JAX-on-TPU campaigns (e.g., `hitchhiker` Avendi Y11 `experiments/avendi_y11/judge.py`), run GAUNTLET's PyTorch CPU mirror inside an isolated subprocess outside JAX's TPU client so JAX/XLA and PyTorch do not contend for the TPU device.
 
-Optional metadata includes `xla_compile_count` and `static_seq_buckets`. G01 compares `attempted_updates`, `successful_updates` and `effective_batch_size`.
+Optional pass-through provenance keys in `training_metadata` (never mixed into `E02.cases_per_sec` or `E01.peak_vram_mb`): `accelerator` (`"tpu_v5e_8"`), `tpu_available` (`bool`), `tpu_honesty_tag` (`"TPU_LIVE" | "TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST"`), `cpu_mirror_parameter_sha256` (`str`), `xla_compile_count` (`int`), `static_seq_buckets` (`list[int]`), `wall_seconds` (`float`, from queue/launcher receipts), and estimated HBM budget fields `per_chip_limit_gb` (`16.0`) / `fits_16gb_hbm` (`bool`, from `estimate_tpu_hbm_budget` — estimated, not measured HBM). G01 compares only `attempted_updates`, `successful_updates` and `effective_batch_size`.
 
 E02 reports `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST` on this path. Neither the CPU mirror nor the accelerator tag establishes TPU throughput, latency or HBM usage. Native XLA timing requires separate instrumentation.
+
+> **Ergonomic note (deferred):** Stage 1 `case_outcomes` currently records only the built-in v4 benchmark suite. Domain campaigns (such as Avendi Y11) may override `report["case_outcomes"]` before `run_stage2_campaign` until an optional custom-panel hook is added to `run_stage1_checkpoint`.
 
 ## 7. Canonical v3 extraction reference
 
 Use the **v3.2** tree shared by `Elendril` (`916492e9`) and `palantiri` (`8fc73832`), Git tree `fcec22cb` under `gauntlet/v3/`. It includes device-aware shams in `causal.py`, the `gauntlet-v3.2-anchor` benchmark and `v3_decision_fresh_v2`. A single random sham supports at most `MECHANISTIC_SENSITIVITY`.
 
-The matching `test_gauntlet_findings.py` and `test_gauntlet_panel_integrity.py` exercise strict prediction rosters and `by_split` results. Keep these tests with the corresponding implementation. `gauntlet-v3` (`02fe96a0`), `hitchhiker` (`e099026e`) and `neon/hexcore-grand-discovery` (`e6b04a98`) still use the v3.0 anchor. Replay historical panels at their producing commits and keep v1 and v2 scores separate.
+The matching `test_gauntlet_findings.py` and `test_gauntlet_panel_integrity.py` exercise strict prediction rosters and `by_split` results. Keep these tests with the corresponding implementation. By agreement with Palantiri, `gauntlet-v3` (`0c74e1b6` / `02fe96a0`), `hitchhiker` (`e099026e` / `aa669b83`) and `anra-hexcore` (`2876c770`, which merged `neon/hexcore-grand-discovery` `e6b04a98`) stay frozen on v3.0.0 for historical panel replay while sharing identical `gauntlet/v4/`. Replay historical panels at their producing commits and keep v1 and v2 scores separate.

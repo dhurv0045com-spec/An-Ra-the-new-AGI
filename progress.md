@@ -648,3 +648,7 @@ Pinned 92409480, ran embedded checks and imports from clean extraction, verified
 ### 2026-12-18 | Codex | Make Y11 notebook launch and incomplete runs visible
 Kept source 92409480. Added a visible TPU probe, small payload cells, Y11_LAUNCH.json and hard failure on incomplete runs.
 Validated notebook schema, actual CPU rejection, payload recovery and simulated partial exit. Kaggle execution unverified.
+
+### 2026-12-20 | Antigravity | Sync Palantiri v4 handoff spec from Elendril
+Synced gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md from Elendril (44c8ad45): canonical "tpu_v5e_8" literal, TPU provenance keys, JAX subprocess isolation, and deferred Stage 1 custom-panel hook note.
+Doc-only sync; no code or notebook edits.
