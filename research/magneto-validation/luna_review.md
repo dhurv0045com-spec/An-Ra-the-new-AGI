@@ -1,0 +1,43 @@
+# E-DEC independent design review
+
+Source of proposals: [Elendril mandate §2](../../Magneto/ELENDRIL_NEURAL_IMPLEMENTATION_MANDATE.md). Evidence baseline: [Kaggle review](../hexcore-grand-validation/results/kaggle-review/README.md), [mechanisms](../hexcore-grand-validation/results/kaggle-review/mechanisms.md), [generation replay](generations.md), [lineage](lineage.md). These are design recommendations only. No new training or sealed evaluation was performed.
+
+## Shared decision contract
+
+Freeze worlds, splits, thresholds, code hashes and analysis before training. Pair initialization, data order and token/label/compute budgets; record any budget mismatch. Three seeds are exploratory, and repeated worlds/renderers/checkpoints are clustered. Report seed effects and world-cluster intervals separately, and reserve untouched confirmation. Verify scorer with correct and deliberately wrong actions, record missing arms, and retain all controls. Distinguish failed acquisition, insufficient precision, and falsification of a mechanism. Record task-only gradients, frozen route interventions, logit changes and answer changes, and train-time route ablations. A disconnected path can pass aggregate accuracy through a bypass. Kaggle QIOS transport removal changed 0/6,144 top answers at near-chance acquisition, while alignment improved without reliable accuracy gain. Establish competent acquisition before interpreting downstream tests.
+
+## E-DEC-01
+
+The five arms mix semantic alignment, information loss and loss geometry. Match prefix loss weight, target entropy, readout capacity and gradient scale; include consistent relabeling with an explicit inverse adapter and a shared versus independently relabeled operator pair. Collision alone need not force terminal error if the trunk retains information in another path. Test collision on a bottleneck-only readout and separately on the full model. Score IID, depth +1/+2 and cross-operator composition with no hidden relabeling, plus adapter rescue. Shuffle semantics across examples as an additional non-bijective control. Non-isometric targets test regularization sensitivity, not semantic grounding by themselves.
+
+Falsifier: if the deranged model matches true supervision on both depth and cross-gauge tests within a preregistered equivalence margin, the predicted semantic deficit fails. If the inverse adapter rescues performance, gauge mismatch is supported. If colliding targets fail only in the bottleneck readout, do not infer a whole-model rank ceiling. If true-prefix controls fail, mark extrapolation inconclusive. Specify chance from the actual label distribution and distinguish strict differences from uncertainty.
+
+## E-DEC-02
+
+Separate determinant restriction from optimization by adding direct supervised lifted-table fitting with matched information and a both-parity direct BPTT arm. A noncoprime L2/L4 sham is nonidentifying for some operators, not all; enumerate ambiguity classes. Separate permutation and singular panels. For singular targets a known invertible catalyst can expose a relabeled primitive, so compare a direct primitive table under identical information and noise. Fit catalyst and target with matched observations; include ill-conditioned catalyst at fixed noise and report singular values and quotient residuals. Check whether latent probes share coordinates and whether their targets are realizable.
+
+Falsifier: odd-only failure of SO with even success supports parity restriction; full O closing the gap without lifting defeats a claim that lifting is necessary. Failure to exceed both references by 25 pp on each registered L1 and cross-composition endpoint rejects the proposed performance claim. If direct-table control ties, attribute gains to information or optimization access until isolated. Require target recovery and cross-composition, not terminal fit alone.
+
+## E-DEC-03
+
+Encoder pinning and span reuse require separate factors. Cross frozen/trainable encoder with in-span/out-of-span targets and aligned/scrambled coordinates, retaining scratch and low-rank controls. Match prior-task training cost and report incremental and cumulative samples plus steps to a fixed held-out accuracy with right censoring. Steps are not samples. Use orthogonal and nonorthogonal target directions for low-rank transfer; rank alone does not prove a specific error floor. Compute the floor from the actual target restricted to the encoder kernel and input covariance. Pair curricula on identical tasks, total examples, stopping rule and retention evaluation.
+
+Falsifier: failure of the pinned arm to reach the threshold within 0.6 times scratch steps rejects the registered acceleration. No excess loss above scratch on a demonstrably lost target direction refutes the predicted negative-transfer witness. Basis-first must reduce cumulative samples on matched tasks while satisfying retention. Compare inverse-conjugacy recovery against direct relearning at equal information; two transitions need not identify arbitrary conjugates.
+
+## E-DEC-04
+
+Arms 1/2 compare several changes simultaneously. Cross value gradient projection with phase schedule and value weight; log task/value gradient cosine and actual post-optimizer displacement. For continual learning cross post-preconditioning projection, replay and expansion with equal-capacity, equal-replay controls. Include no-expansion and asymmetric versus symmetric expansion with identical width and optimizer state. Full-layer activation spans and upstream drift matter. Replay can independently explain retention.
+
+Falsifier: value training loses more than 1 pp on Task A against the matched CE-only parent, or value utility fails to improve, defeating the cure claim. Require competent Task 0 before switches, then at least 90% retention as explicitly defined as absolute accuracy or fraction of parent, and adequate new-task acquisition. Check immediate expansion output drift against a declared numerical tolerance and after updates. Failure to beat matched arms 3/5 does not isolate the components. Kaggle retention parents were 5.99–6.54% against an 85% gate, so their retention comparisons remained untested.
+
+## E-DEC-05
+
+The title asks for attention and recency comparisons, while the criterion specifies only recency. Register both, along with memory-only and matched additive sham. Hold parameter count, context access and GPU batch shape fixed. Cross orthogonal/correlated keys, repeated overwrites, erase/rewrite, multi-hop, occupancy below/above d and independent versus adversarial collisions. A scalar presence trace need not measure key rank, and a row vector c has no trace without a defined matrix representation. Check trigger precision and recall against true occupancy and count spillover bytes and work. Verify scan forward/backward parity with scalar recurrence, including chunk boundaries and high decay, before speed claims. The V10 replay found clamp-induced error at chunk 20 under a scalar witness.
+
+Falsifier: less than +10 pp over recency on either registered hard endpoint or >1.5x synchronized T4 FP16 ms/update fails the claim. A gain equally present in the additive sham or no-spillover arm weakens projective attribution. Report warmup, batch, repeated timing, peak memory and inference cost. Correlated keys can suffer collateral damage even when invalid-value leakage cancels.
+
+## E-DEC-06
+
+Separate factorization, CRN, DP and guard with component toggles and matched compute. Add exact Bellman oracle and cost-aware fixed and myopic rules; score executed actions and net utility, including paid queries, final answers and stopping regret. Distinguish observable calibrated p from true correctness; estimate stationary accuracy on independent data and test nonstationary and oscillating refinements. The stationary guard is only justified under the stated transition assumptions. Counterfactual banks must be independent across estimation and evaluation while sharing randomness within each paired comparison. Bootstrap independent problem clusters and seeds, preserving pairs.
+
+Falsifier: no positive paired gain over the transparent rule in the reversal zone, excessive regret when p0 > p_inf, or failure of the units-swap action-flip gate rejects the composite claim. State a numerical near-zero regret tolerance and require correct invariant decisions under unit changes with equivalent costs. Stale-price/shuffled-cost control should lose responsiveness. The Kaggle integration's 20 pairs reduced to 17 distinct pairs with tied QUERY recall, so measure utility and fee-stratified unnecessary purchases on fresh unique worlds.

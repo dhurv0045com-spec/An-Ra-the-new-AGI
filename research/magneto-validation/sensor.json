@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 7,
+    "weights": "0918392d84f69d54760f730527ef9238d77aff40f49888f03b5033fc5c0cba37",
+    "original": {
+      "rule": {
+        "both": 96,
+        "sides": 192,
+        "pairs": 96
+      },
+      "fit": {
+        "both": 96,
+        "sides": 192,
+        "pairs": 96
+      }
+    },
+    "stress": {
+      "rule": {
+        "both": 0,
+        "sides": 96,
+        "pairs": 96
+      },
+      "fit": {
+        "both": 12,
+        "sides": 105,
+        "pairs": 96
+      }
+    }
+  },
+  {
+    "seed": 19,
+    "weights": "0a1968a771863c85b20188dee099fb29cde30e1a94a4a35ad8020e4b7a36b7e1",
+    "original": {
+      "rule": {
+        "both": 96,
+        "sides": 192,
+        "pairs": 96
+      },
+      "fit": {
+        "both": 96,
+        "sides": 192,
+        "pairs": 96
+      }
+    },
+    "stress": {
+      "rule": {
+        "both": 0,
+        "sides": 96,
+        "pairs": 96
+      },
+      "fit": {
+        "both": 26,
+        "sides": 119,
+        "pairs": 96
+      }
+    }
+  },
+  {
+    "seed": 41,
+    "weights": "36cb6b537372818d4c8dd8ccb0652f06faa159be0f77ada21955c23f0d73ca2c",
+    "original": {
+      "rule": {
+        "both": 96,
+        "sides": 192,
+        "pairs": 96
+      },
+      "fit": {
+        "both": 96,
+        "sides": 192,
+        "pairs": 96
+      }
+    },
+    "stress": {
+      "rule": {
+        "both": 0,
+        "sides": 96,
+        "pairs": 96
+      },
+      "fit": {
+        "both": 7,
+        "sides": 100,
+        "pairs": 96
+      }
+    }
+  }
+]

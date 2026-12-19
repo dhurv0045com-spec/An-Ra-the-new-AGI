@@ -1,5 +1,7 @@
 # Hexcore Kaggle results and branch handoff
 
+[Follow-up public execution audit and Magneto plan](../../../magneto-validation/README.md)
+
 **Decision.** Keep the public verifier as an experimental component and advance the X6 graft to matched-seed replication. The evidence does not support adopting native QIOS as a long-composition improvement, attributing retained skills to DSR, or promoting any candidate as confirmed. A historical evaluation defect also changes the interpretation of the X2 zero scores.
 
 The full campaign ended **PARTIAL**. The follow-up reached a valid **NO_NOMINATED_CANDIDATE** decision. These are different outcomes. The first left planned comparisons outstanding. In the second, all three scaling gates failed and the common retention parent never acquired sufficient competence to enter adaptation. An empty confirmation cohort was the expected consequence.

@@ -1,0 +1,152 @@
+{
+  "replay": {
+    "sha256": "d001e281844560a3627b640e824a10c2caba096c3f7cb2e8162c5cf56c06abd3",
+    "records": [
+      "M-THM-01",
+      "M-THM-02",
+      "M-THM-03",
+      "M-THM-04",
+      "M-THM-05",
+      "M-THM-06",
+      "M-THM-07",
+      "M-THM-08",
+      "M-THM-09",
+      "M-THM-10",
+      "M-THM-11",
+      "M-THM-12",
+      "M-THM-13",
+      "M-THM-14",
+      "M-THM-15",
+      "SC-12..SC-16",
+      "SC-BRIDGE-01",
+      "SC-BRIDGE-02",
+      "SC-BRIDGE-03",
+      "M-THM-16",
+      "M-THM-17",
+      "M-THM-18",
+      "M-THM-19"
+    ],
+    "named_theorems": 19,
+    "suites": 6,
+    "scripts": {
+      "cert_01_computational_knowledge_and_learnability.py": "138383aad876484471cb2fcab4a7a599e7742c47d5a2d946595121d90bd5dbe2",
+      "cert_02_unified_kernel_and_compatibility.py": "adf0c8e97ce8d1c8a18fb799395c658361bb3ce45f0b524f7a2075f95d707255",
+      "cert_03_cumulative_learning_and_generalization.py": "13127163e475536546243550c710e95c961c95d2edcb76bfa68f9919933df99f",
+      "cert_04_thinking_memory_efficiency_and_gauntlet.py": "061ec2abf125c52b69c5ec61b0e105e304617b26caa91f640aa4aae63764bfea",
+      "cert_05_adversarial_self_challenge_and_neural_bridge.py": "9c6a56f4619ea4dc8c9582134514e4e78ad79b8923a61a410d892faf815cd508",
+      "cert_06_latent_lifting_pomdp_conjugacy_and_allocation.py": "c6a94d07e512c882e4506bfde743ed34ba5244c72926b5171cd4b5ec7d749da2",
+      "run_all_magneto_certificates.py": "92b57d0d732bad19e6d9917f9ab031135f656ba671e7a88d8cb2e2814dba2fe2"
+    }
+  },
+  "operators": {
+    "length_six_words": 4096,
+    "distinct_functions": 24,
+    "bank": [
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ]
+    ],
+    "permutation_encoders": 24,
+    "updates_to_mse_below_1e_minus_4_across_all_encoders": [
+      31
+    ]
+  },
+  "revision": {
+    "reference": {
+      "accuracy": [
+        "1/2",
+        "7/10",
+        "39/50",
+        "203/250",
+        "1031/1250",
+        "5187/6250",
+        "25999/31250"
+      ],
+      "utility": [
+        "0",
+        "7/20",
+        "23/50",
+        "237/500",
+        "281/625",
+        "5123/12500",
+        "11373/31250"
+      ],
+      "maximizers": [
+        3
+      ]
+    },
+    "negative_persistence": {
+      "accuracy": [
+        "9/10",
+        "3/10",
+        "3/5",
+        "9/20"
+      ],
+      "utility": [
+        "4/5",
+        "-9/20",
+        "1/10",
+        "-1/4"
+      ],
+      "maximizers": [
+        0
+      ]
+    },
+    "price_tie": {
+      "accuracy": [
+        "1/2",
+        "7/10",
+        "39/50",
+        "203/250",
+        "1031/1250"
+      ],
+      "utility": [
+        "0",
+        "0",
+        "-6/25",
+        "-72/125",
+        "-594/625"
+      ],
+      "maximizers": [
+        0,
+        1
+      ]
+    },
+    "generate_verify": {
+      "independent": {
+        "accuracy": "243/250",
+        "utility_gain": "121/1250"
+      },
+      "repeat": {
+        "accuracy": "9/10",
+        "utility_gain": "-59/1250"
+      }
+    }
+  },
+  "scan": {
+    "triples": 729,
+    "scan_mismatches": 0,
+    "reversing_event_order_changes": 608
+  }
+}

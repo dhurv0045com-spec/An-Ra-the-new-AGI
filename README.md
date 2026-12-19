@@ -1,5 +1,7 @@
 # AN-RA
 
+[Magneto validation, Hexcore comparison and next experiments](research/magneto-validation/README.md)
+
 > **Sovereign, owner-shaped intelligence** — it learns in your terms, verifies where truth is checkable, remembers failure, and can **do work** on your machine under measurement and gates.
 
 You are not looking at a ChatGPT skin. This repository is a full stack:

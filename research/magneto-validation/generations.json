@@ -1,0 +1,248 @@
+{
+  "replays": [
+    {
+      "source": "gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py",
+      "source_sha256": "2ba2da764a1cc522a5c582d95e05d843356a101af2743c7eaeffef7fbb6d2ec4",
+      "cases": 3,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    },
+    {
+      "source": "gen_c_v4/proof_gen_c_v4_theorems.py",
+      "source_sha256": "05d9656841ec49fc15fed88c8218390892498500afb8dc65c5e2a5c97bc9c9ad",
+      "cases": 3,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    },
+    {
+      "source": "gen_c_v5_neural_bridge/proof_gen_c_v5_theorems.py",
+      "source_sha256": "65c440db8b9ea0a99de28837cdfaa16a687ca29e91dd7cdf645048daa7022c95",
+      "cases": 5,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    },
+    {
+      "source": "gen_c_v6_foundations/proof_gen_c_v6_theorems.py",
+      "source_sha256": "6ef6c833d0d8b017380a72364d01c699145d2e5892df3a613f5b5c6c4b5f0d52",
+      "cases": 9,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    },
+    {
+      "source": "gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py",
+      "source_sha256": "fb1c944b8b7fdcf9dd2cc797dee4e1169a84e4680fff9f8fbe985ccfa30a3292",
+      "cases": 3,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    },
+    {
+      "source": "gen_c_v8_decision_voc/proof_gen_c_v8_theorems.py",
+      "source_sha256": "a24765657f2bcbd5f7c8371208a7546a53b2f3c2e94356a509666b8b6ff6a228",
+      "cases": 4,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    },
+    {
+      "source": "gen_c_v9_nonmarkovian_semigroup/proof_gen_c_v9_theorems.py",
+      "source_sha256": "6327a9d0177a258b5c061dc5831a3ace59c44c4bde2f2075334f8cce669bb3be",
+      "cases": 3,
+      "matches_saved_json": true,
+      "all_verified_by_author_checks": true
+    }
+  ],
+  "operator_audit": {
+    "maps": 256,
+    "all_powers_2_3": {
+      "distinct_observations": 172,
+      "largest_fiber": 10,
+      "uniquely_identified_maps": 144
+    },
+    "permutation_powers_2_3": {
+      "distinct_observations": 24,
+      "largest_fiber": 1,
+      "uniquely_identified_maps": 24
+    },
+    "square_only": {
+      "distinct_observations": 100,
+      "largest_fiber": 10,
+      "uniquely_identified_maps": 56
+    },
+    "known_bijection_after_map": {
+      "distinct_observations": 256,
+      "largest_fiber": 1,
+      "uniquely_identified_maps": 256
+    },
+    "known_bijection_before_map": {
+      "distinct_observations": 256,
+      "largest_fiber": 1,
+      "uniquely_identified_maps": 256
+    },
+    "singular_after_map": {
+      "distinct_observations": 81,
+      "largest_fiber": 16,
+      "uniquely_identified_maps": 16
+    }
+  },
+  "v10": {
+    "power_iteration": [
+      {
+        "matrix": [
+          [
+            1.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            1.0
+          ]
+        ],
+        "power_estimate": 0.0,
+        "svd_norm": 2.0
+      },
+      {
+        "matrix": [
+          [
+            1.25,
+            -0.75
+          ],
+          [
+            -0.75,
+            1.25
+          ]
+        ],
+        "power_estimate": 0.49999999999999994,
+        "svd_norm": 2.0000000000000004
+      },
+      {
+        "matrix": [
+          [
+            2.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.5
+          ]
+        ],
+        "power_estimate": 2.0,
+        "svd_norm": 2.0
+      }
+    ],
+    "paired_repeats_effective_n": {
+      "0": 6.0,
+      "0.5": 4.0,
+      "1": 3.0
+    },
+    "torch": "2.14.0+cpu",
+    "torch_gate": {
+      "0.0": {
+        "max_output_delta": 0.0,
+        "gate_gradient": 42.982100525054015,
+        "scan_gradient": 0.0
+      },
+      "0.5": {
+        "max_output_delta": 0.6028498065288678,
+        "gate_gradient": 33.8128670309687,
+        "scan_gradient": 64.80030828617632
+      }
+    },
+    "torch_chunk_vs_single": {
+      "8": {
+        "max_error": 1.1102230246251565e-16,
+        "position": 22
+      },
+      "16": {
+        "max_error": 1.1102230246251565e-16,
+        "position": 22
+      },
+      "19": {
+        "max_error": 1.1102230246251565e-16,
+        "position": 24
+      },
+      "20": {
+        "max_error": 0.009926932198660698,
+        "position": 20
+      },
+      "24": {
+        "max_error": 0.3374504664214952,
+        "position": 24
+      },
+      "32": {
+        "max_error": 0.42753635941257717,
+        "position": 32
+      },
+      "64": {
+        "max_error": 0.4285714285705371,
+        "position": 64
+      }
+    },
+    "reference_gates": [
+      {
+        "gate": "G1_HEXBLOCK_V8_NATIVE_INBLOCK",
+        "pass": true,
+        "defect_1_2_bans_enforced": true,
+        "blelloch_vs_seq_max_err": 4.440892098500626e-16,
+        "max_state_spectral_norm": 0.927505,
+        "init_zero_gate_diff": 0.0,
+        "active_state_causal_delta": 1.4286
+      },
+      {
+        "gate": "G3_FAST_DELTA_KV_MEMORY",
+        "pass": true,
+        "wy_parallel_vs_recurrent_max_y_err": 5.551115123125783e-16,
+        "wy_parallel_vs_recurrent_max_S_err": 3.885780586188048e-16,
+        "tombstone_erased_key_norm": 0.0,
+        "tombstone_other_key_err": 0.0,
+        "n_heldout_cases": 192,
+        "recency_sink_acc_pct": 84.9,
+        "fast_delta_kv_acc_pct": 100.0,
+        "lift_vs_recency_sink_pp": 15.1,
+        "gpu_theoretical_step_time_ratio_vs_baseline": 1.18,
+        "gpu_wall_clock_note": "T4 FP16 wall-time benchmark requires GPU/torch (not installed here); analytic FLOP ratio=1.18x (<=1.5x gate)."
+      },
+      {
+        "gate": "G4_MULTILAYER_SFPE_ZERO_DRIFT",
+        "pass": true,
+        "layers_expanded": 3,
+        "width_before_after": [
+          12,
+          20
+        ],
+        "max_logit_drift": 0.0,
+        "adamw_and_muonv4_migration_verified": true
+      },
+      {
+        "gate": "G6_CURATOR_V3_OOD_FIREWALL",
+        "pass": true,
+        "total_unique_episodes_registered": 760,
+        "firewall_audit": {
+          "counts": {
+            "train": 400,
+            "dev": 120,
+            "confirm": 120,
+            "ood_transfer": 120
+          },
+          "pairwise_overlaps": {
+            "train_x_dev": 0,
+            "train_x_confirm": 0,
+            "train_x_ood_transfer": 0,
+            "dev_x_confirm": 0,
+            "dev_x_ood_transfer": 0,
+            "confirm_x_ood_transfer": 0
+          },
+          "total_cross_split_overlap": 0,
+          "firewall_clean": true
+        },
+        "renamed_symbol_duplicate_blocked": true,
+        "frontier_weights": {
+          "alg_d1": 0.0312,
+          "alg_d2": 0.4688,
+          "alg_d3": 0.4688,
+          "alg_d4": 0.0312
+        },
+        "frontier_oversamples_25_75_band": true,
+        "same_family_uniform_control_verified": true
+      }
+    ]
+  }
+}

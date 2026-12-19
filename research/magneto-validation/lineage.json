@@ -1,0 +1,505 @@
+{
+  "proofs": {
+    "research/xfactor_discovery_005/proofA_identifiability_obstructions.py": {
+      "matches_archived_json": true,
+      "artifact": "proofA_identifiability_obstructions.json",
+      "keys": [
+        "theorem_10_ce13",
+        "theorem_11_hankel"
+      ],
+      "sha256_source_lf": "1df860545b82d5193658ae854c66e69e5579da2757f1c1689c8cc5e2efb7e67c"
+    },
+    "research/xfactor_discovery_005/proofB_fixed_point_impossibility.py": {
+      "matches_archived_json": true,
+      "artifact": "proofB_fixed_point_impossibility.json",
+      "keys": [
+        "theorem",
+        "classification",
+        "proof_summary",
+        "adversarial_cases"
+      ],
+      "sha256_source_lf": "7cfdd5f23da794eac71bd748e0d926cf8a3db85014383dcff4bc14258d15baea"
+    },
+    "research/xfactor_discovery_005/proofC_l1_l2_duality.py": {
+      "matches_archived_json": true,
+      "artifact": "proofC_l1_l2_duality.json",
+      "keys": [
+        "theorem_13_l1_l2_duality_obstruction",
+        "theorem_14_dual_fiber_unification"
+      ],
+      "sha256_source_lf": "5af6daafc2682010cc99e3fbc9158d97dd2d6c80e6a3b537784dc5643a2a08bd"
+    },
+    "research/xfactor_discovery_006/proof1_shortcut_and_trigeometry.py": {
+      "matches_archived_json": true,
+      "artifact": "proof1_shortcut_and_trigeometry.json",
+      "keys": [
+        "theorem_15_shortcut_dominance",
+        "theorem_16_trigeometry_cone_resolution",
+        "counterexample_ce16_signed_irreversible_merge"
+      ],
+      "sha256_source_lf": "22e8327ee8ba61a6b4168a84319b4fbe9047df699efe95e95ccd8024cf896a2b"
+    },
+    "research/xfactor_discovery_006/proof2_bisimulation_metacog_capacity_scaling.py": {
+      "matches_archived_json": true,
+      "artifact": "proof2_bisimulation_metacog_capacity_scaling.json",
+      "keys": [
+        "theorem_17_and_ce17_bisimulation",
+        "theorem_18_and_ce18_partial_verifier_completeness",
+        "counterexample_ce19_irreversible_masking",
+        "theorem_19_capacity_exhaustion",
+        "theorem_20_and_ce20_scaling"
+      ],
+      "sha256_source_lf": "3ea67dba5083d1800396f486ed8a60da8678dd55317ac40d7685b7789f3a7451"
+    },
+    "research/xfactor_discovery_007/proof_cycle7_theorems21_24.py": {
+      "matches_archived_json": true,
+      "artifact": "proof_cycle7_theorems21_24.json",
+      "keys": [
+        "cycle",
+        "arithmetic",
+        "proofs",
+        "all_verified"
+      ],
+      "sha256_source_lf": "95f48b56f6ea438abae2991fb950a9e07cfe32a5d04568ce09489cb97d74fae9"
+    },
+    "research/xfactor_discovery_007/proof_cycle7_theorems_21_24.py": {
+      "matches_archived_json": true,
+      "artifact": "proof_cycle7_theorems_21_24.json",
+      "keys": [
+        "cycle",
+        "exact_arithmetic",
+        "theorem_21_and_ce21",
+        "theorem_22_and_ce22",
+        "theorem_23_and_ce23",
+        "theorem_24_and_ce24",
+        "all_verified"
+      ],
+      "sha256_source_lf": "dd40ccc0fd59703a69fee3248e9b8d8eae6ecc8914d16090d7b3ee7b3c1234ca"
+    },
+    "research/xfactor_discovery_004/verify_ce11_conference_exact.py": {
+      "matches_archived_json": true,
+      "artifact": "ce11_conference_exact.json",
+      "keys": [
+        "conference_matrix_sqrt3_C4",
+        "s4_total_elements_lifted",
+        "s4_all_576_L2_pairs_exact_zero_loss",
+        "s4_all_L1_true_state_prob_exact_zero",
+        "s4_natural_generator_lifts"
+      ],
+      "sha256_source_lf": "065a2d4fe1e3e89aa8c609bf7b6409db3d2b219b6594acb0572d0de6cac2223b"
+    },
+    "research/xfactor_discovery_004/exp2_q2_wedderburn_exact.py": {
+      "matches_archived_json": true,
+      "artifact": "exp2_q2_exact.json",
+      "keys": [
+        "oblique_pgc_exact",
+        "wedderburn_pgc_exact",
+        "aperiodic_n8_exact_Q"
+      ],
+      "sha256_source_lf": "c2a676a99207f5ae5e2d409961eed312802600da805685f4da7378a5b26a8038"
+    },
+    "research/c4_priorities_and_retention/proof_c4_and_retention.py": {
+      "matches_archived_json": true,
+      "artifact": "proof_c4_and_retention.json",
+      "keys": [
+        "suite",
+        "arithmetic",
+        "proofs",
+        "all_verified"
+      ],
+      "sha256_source_lf": "638c5342b4dad70288f9bee37eab1366b2247210f3cef560a6123a64923c6c43"
+    }
+  },
+  "avendi": {
+    "replayed": {
+      "P1": {
+        "p1_rows_audited": 17664,
+        "p1_arm_intervention_cells_verified": 46,
+        "discrepancies": 0
+      },
+      "P2": {
+        "p2_operator_rows_audited": 5376,
+        "p2_arc_rows_audited": 60,
+        "discrepancies": 0
+      },
+      "P3": {
+        "p3_rows_audited": 984,
+        "p3_panel_arm_cells_verified": 24,
+        "discrepancies": 0
+      },
+      "P4": {
+        "p4_rows_audited": 19200,
+        "p4_policies_verified": 6,
+        "discrepancies": 0
+      },
+      "P5": {
+        "p5_confirm96_rows_audited": 384,
+        "p5_arms_verified": 5,
+        "discrepancies": 0
+      }
+    },
+    "matches_archived": true
+  },
+  "native": {
+    "query_information_bits": {
+      "redundant_pair": -0.0,
+      "singleton": 1.0
+    },
+    "parikh_fixed_and_anchored": [
+      {
+        "cols": 3,
+        "rank": 2,
+        "nullity": 1,
+        "snf_invariant_factors": [
+          1,
+          1
+        ],
+        "torsion_factors": [],
+        "length_gcd": 2,
+        "is_unimodular": false,
+        "recommended_anchors": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      },
+      {
+        "cols": 3,
+        "rank": 3,
+        "nullity": 0,
+        "snf_invariant_factors": [
+          1,
+          1,
+          1
+        ],
+        "torsion_factors": [],
+        "length_gcd": 1,
+        "is_unimodular": true,
+        "recommended_anchors": []
+      }
+    ],
+    "custody": {
+      "same_key_depth_1": "train",
+      "same_key_depth_4": "transfer",
+      "rejected_transfer_emission": true,
+      "overlap_detected": true
+    },
+    "noncommuting_twins": {
+      "operators": [
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ]
+      ],
+      "alternative": [
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          3
+        ]
+      ],
+      "identical_L2_cases": 16,
+      "opposite_L1_cases": 8
+    }
+  },
+  "decision_identifiability": {
+    "fixed_prize_fee_sweep_unique": 90,
+    "variable_prize_unique": 201,
+    "adaptive_worst_queries": 8,
+    "units": 201
+  },
+  "registry": {
+    "donors": [
+      {
+        "id": "D01",
+        "symbol": "LowRankSubspaceDSR (Keep ONLY inside Layerwise N09-v5)",
+        "readiness": "CONDITIONAL_LAYERWISE_ONLY",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/core/memory_dsr.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D02",
+        "symbol": "associative_affine_scan",
+        "readiness": "READY_NOW",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/core/parallel_scan.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D03",
+        "symbol": "HexCoreMuonV3 & WeylAmortizedSpectralGuard (Thm 35; supersedes X8-slow V2)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "training/hexcore_muon.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D04",
+        "symbol": "ExecutedMetacognitiveController & VerifierResidualStoppingController (D04-v2)",
+        "readiness": "READY_NOW",
+        "branch": "anra-hexcore",
+        "path": "anra/core/hexcore_state.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D05",
+        "symbol": "ContractiveOperatorBank",
+        "readiness": "CONDITIONAL",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/core/geometries.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D06",
+        "symbol": "Palantiri L7 Observatory + GAUNTLET HX01-HX19 Packs + HEX-V3",
+        "readiness": "READY_NOW",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v9_nonmarkovian_semigroup/gauntlet_hexcore_v9_pack.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D07",
+        "symbol": "Curator v2 (CanonicalSplitCustody + AdaptiveEpistemicCurator + SNF/Hankel)",
+        "readiness": "READY_SPECIALIZED",
+        "branch": "anra-hexcore",
+        "path": "training/hexcore_curator.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D08",
+        "symbol": "repaired_continuous_sgrba",
+        "readiness": "READY_SPECIALIZED",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/core/learning_algorithms.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D09",
+        "symbol": "ContextualDualConeExecutor & CDCEByteAdapter",
+        "readiness": "CONDITIONAL",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/core/contextual_compiler.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D10",
+        "symbol": "NonDilutedCognitiveRouter",
+        "readiness": "SUPERSEDED_BY_D13",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/core/contextual_compiler.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D11",
+        "symbol": "PointerRoPEModel & log_p_unified Graft",
+        "readiness": "READY_TRUNK",
+        "branch": "neon/hexcore-grand-discovery",
+        "path": "research/neon_hexcore_program/architectures/models.py",
+        "local_literal_path_exists": false
+      },
+      {
+        "id": "D12",
+        "symbol": "ARCTStateBlock & C4-01 Causal Switches (REG-03..07 Repaired)",
+        "readiness": "OPT_IN_PYTORCH_STATIC_QUALIFIED",
+        "branch": "anra-hexcore",
+        "path": "anra/core/hexcore_state.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D13",
+        "symbol": "ResidualCompetenceRouter (N07-v5 Thm 34 Soft-RMS Residual-Delta)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "anra/core/hexcore_state.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D14",
+        "symbol": "LayerwiseGSNPAdapter & GSNPExpandableDSRLayer (N09-v5 Thm 36 All-Layer)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "anra/core/hexcore_state.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D15",
+        "symbol": "LatentInternalizedCDCE & AdaptiveFiberCDCE (N08-v5 Thm 37 Format-Invariant)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "anra/core/hexcore_state.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D16",
+        "symbol": "MuPBilinearConfig & SpectralFunctionPreservingExpander (Law I Thm 39-40)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v6_foundations/hexcore_foundations.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D17",
+        "symbol": "Gen C-V6 Foundations Suite (FourCell, QuotientInferencer, RolloutPOMDP, CSB-CL, ActiveRank, EquivariantMeta)",
+        "readiness": "READY_SPECIALIZED",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v6_foundations/hexcore_foundations.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D18",
+        "symbol": "ProjectiveDeltaTombstoneMemory (PDTAM) & RecencySinkSoftmaxMemory (Thm 48 / Q-P1.2)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D19",
+        "symbol": "LayerwiseCSBGSNPAdapter (N09-v6 Thm 50) & bezout_transpose_factorize (Thm 49b)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v7_breakthroughs/hexcore_v7_mechanisms.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D20",
+        "symbol": "FactoredVoCActionHead & StrictPublicMetacognitivePolicy (Thm 51/53, DEF-23/CE-54 Cure)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "anra/core/hexcore_state.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D21",
+        "symbol": "DoubleBankCRNAdvantageEstimator, BellmanMultiSensorVoCPlanner & VariableStakeUnitIdentifier (Thm 52/53b/54, DEF-24/CE-55..57 Cure)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v8_decision_voc/hexcore_voc_controller.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D22",
+        "symbol": "DifferentiableTombstoneStackGraphCore, group_catalyzed_semigroup_recover & DifferentiableTombstoneStackGraphBlock (Thm 55-56, CE-58..60 Cure)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v9_nonmarkovian_semigroup/hexcore_dtsg_and_semigroup.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D23",
+        "symbol": "ReplicationAccountingLedger & CanonicalReceipt (Thm 57, CE-61, Palantiri V9 386c26f 6-Identity Ledger)",
+        "readiness": "READY_NOW",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v9_nonmarkovian_semigroup/hexcore_replication_ledger.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D24",
+        "symbol": "HexBlockV8, LatentRecurrentCore, FastDeltaKVMemory (WY/Tombstone) & MultiLayerSFPE (Thm V10-1)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v10_nextgen/hexblock_v8.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D25",
+        "symbol": "HexCoreMuonV4 (2D/1D Decoupled + Per-Layer Weyl Caps) & TwoPhaseTrainer (Pure CE -> RLVR/GRPO)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v10_nextgen/hexcore_muon_v4.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D26",
+        "symbol": "ContextualNullspaceProtector (CSB-GSNP v2), EpisodicReservoir (15%) & ContinualHexModel Auto-SFPE (Thm V10-2..4, CE-62..64)",
+        "readiness": "PROTOTYPE_VERIFIED_NEEDS_GPU_REPLICATION",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v10_nextgen/continual_csb_gsnp_v2.py",
+        "local_literal_path_exists": true
+      },
+      {
+        "id": "D27",
+        "symbol": "CuratorV3 + CanonicalOODFirewall + LegalSequenceDecoder (L04 EOS) + ValueOfComputeController + GauntletBridgeV2 (9/9 Profiles)",
+        "readiness": "READY_NOW",
+        "branch": "anra-hexcore",
+        "path": "research/gen_c_v10_nextgen/grounded_voc_and_gauntlet_v2.py",
+        "local_literal_path_exists": true
+      }
+    ],
+    "queue": [
+      {
+        "id": "Q-P0.1",
+        "priority": "P0",
+        "status": "READY_FOR_PALANTIRI_L8_V9_AND_GAUNTLET_INTEGRATION",
+        "title": "Wire Palantiri L8/V9 contracts (ReplicationAccountingLedger D23, OptimizerReceipt, CanonicalSplitCustody, native C4-01 eval) and register GAUNTLET HX01-HX19 BEFORE any further GPU spend"
+      },
+      {
+        "id": "Q-P0.2",
+        "priority": "P0",
+        "status": "PROTOTYPE_V5_COMPLETE_PENDING_FOCUSED_GPU_TEST",
+        "title": "Single focused S20 GPU verification of N07-v5 ResidualCompetenceRouter + N08-v5 LatentInternalizedCDCE + HexCoreMuonV3 Weyl Guard vs independent AdamW"
+      },
+      {
+        "id": "Q-P0.3",
+        "priority": "P0",
+        "status": "PROTOTYPE_V7_COMPLETE_PENDING_FOCUSED_GPU_TEST",
+        "title": "Focused S20 multi-task continual run of N09-v6 LayerwiseCSBGSNPAdapter (D19) vs equal-capacity replay & head-only DSR under Palantiri L8 DynamicCapacityProtocol"
+      },
+      {
+        "id": "Q-P1.1",
+        "priority": "P1",
+        "status": "OPEN",
+        "title": "Multi-seed CDCE graft quartet onto converged Elendril X7B parent (fix DEF-12 x6 packaging)"
+      },
+      {
+        "id": "Q-P1.2",
+        "priority": "P1",
+        "status": "PROTOTYPE_V7_SOLVED_PENDING_HITCHHIKER_GPU_INTEGRATION",
+        "title": "Integrate PDTAM / RecencySinkSoftmaxMemory (D18) into Hitchhiker Y8B to solve queried-key erasure (0/384) & conflict_last_write (221/384) on GPU"
+      },
+      {
+        "id": "Q-P1.3",
+        "priority": "P1",
+        "status": "PROTOTYPE_V9_COMPLETE_PENDING_GPU_REPLICATION",
+        "title": "End-to-end GPU S9/S20 replication of FactoredVoCActionHead (D20), DoubleBankCRN (D21a), BellmanMultiSensorVoC (D21b) & DTSG-Core (D22) over raw text-token backbones"
+      },
+      {
+        "id": "Q-P2.1",
+        "priority": "P2",
+        "status": "GROUP_AND_CATALYZED_SEMIGROUPS_SOLVED_PURE_SINGULAR_AND_CONTINUOUS_OPEN",
+        "title": "Extend unsupervised Bezout-Transpose (Thm 49b) & Group-Catalyzed Semigroup Recovery (Thm 55 / D22a) to continuous latent Transformer states (bounded by purely-singular CE-58)"
+      },
+      {
+        "id": "Q-P2.2",
+        "priority": "P2",
+        "status": "PROTOTYPE_V7_SOLVED_PENDING_GPU_SCALING",
+        "title": "Scale LayerwiseCSBGSNPAdapter (N09-v6 / D19) with dynamic SFPE basis expansion for unbounded orthogonal novelty on S20/S50 GPU"
+      },
+      {
+        "id": "Q-P2.3",
+        "priority": "P2",
+        "status": "PROTOTYPE_V9_SOLVED_PENDING_GPU_TEXT_REPLICATION",
+        "title": "Scale DTSG-Core (Thm 56 / D22) non-Markovian pointer-tombstone stack-graph compilation to end-to-end raw-text ASTs, heaps & Gauntlet 2.1 on S20/S50 GPU"
+      }
+    ]
+  }
+}
