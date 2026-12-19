@@ -505,3 +505,7 @@ Aligned causal.py (device-aware sham, single-sham ceiling MECHANISTIC_SENSITIVIT
 ### 2026-12-18 | Codex | GAUNTLET v4 operating guides
 - Aligned both manuals and the handoff spec across five branches, including TPU synchronization and v3 panel versions.
 - Shared v4 CPU calibration passed 28/28 on gauntlet-v3. No hardware run or engine edits on this branch.
+
+### 2026-12-20 | Antigravity | Sync Palantiri v4 handoff spec alignment from Elendril
+Synced `gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md` from `Elendril` (`44c8ad45`): fixed `"tpu-v5e-8"` to canonical `"tpu_v5e_8"`, documented TPU provenance keys, JAX subprocess isolation, deferred Stage 1 custom-panel hook, and the v3.0.0 replay freeze policy.
+No code edits or hardware runs; doc-only sync.
