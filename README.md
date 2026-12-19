@@ -1,6 +1,8 @@
 # AN-RA
 
-[Run HEXCORE GREEN on Kaggle](notebooks/HEXCORE_GREEN.ipynb) · [Post-NB4 scope, admission and recovery](research/green/README.md)
+[Run HEXCORE MAGNETO on Kaggle](notebooks/HEXCORE_MAGNETO.ipynb) · [432-job plan, CPU results and recovery](research/green/MAGNETO.md)
+
+[Historical GREEN 204](notebooks/HEXCORE_GREEN.ipynb) · [Post-NB4 scope, admission and recovery](research/green/README.md)
 
 [Hexcore research index, owner reports and CPU checks](HEXCORE.md)
 

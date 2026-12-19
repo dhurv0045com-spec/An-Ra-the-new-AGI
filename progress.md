@@ -676,3 +676,8 @@ The old GPU exception lacks tester details. The new T4 admission and 11-hour tra
 ### 2026-12-20 - Codex, Terra and Luna - Magneto neural tests
 Registered 228 priority jobs across 12 Magneto blocks before the earlier 204 jobs. Added paired interventions and per-claim evidence.
 CPU admission passed for six actual model shapes. 21 interrupted cases reproduced. Full T4 execution remains pending.
+
+### 2026-12-20 - Magneto I–III notebook release
+Fresh GitHub CPU smoke verified all 432 jobs, 121 contrasts and 114,120 cases. Five G02 failures and zero adapter errors.
+Replayed 18,432 records from 12 full-length Mcore CPU fits. See research/green/MAGNETO.md for results and recovery.
+Generic cognition, sealed confirmation and full T4 execution remain unmeasured.

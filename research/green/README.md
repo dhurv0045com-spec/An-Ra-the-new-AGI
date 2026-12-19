@@ -1,6 +1,8 @@
-# HEXCORE GREEN | Post-NB4 development
+# HEXCORE GREEN | Historical 204-job release
 
-[Import this notebook](../../notebooks/HEXCORE_GREEN.ipynb) · [Registered plan](plan.json) · [Branch evidence](lineage.md) · [Source index](../../HEXCORE.md)
+**Current release** · [Magneto I–III guide](MAGNETO.md) · [432-job Kaggle notebook](../../notebooks/HEXCORE_MAGNETO.ipynb)
+
+[Import this notebook](../../notebooks/HEXCORE_GREEN.ipynb) · [204-job plan](green204.json) · [Branch evidence](lineage.md) · [Source index](../../HEXCORE.md)
 
 ## Release verification
 

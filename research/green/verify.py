@@ -60,7 +60,7 @@ def verify(full):
             prefix=jid+'/'
             r=read(prefix+'result.json')
             check(r['job']==j and r['smoke']==smoke,jid)
-            fixed=j['architecture'] in ('price_rule','myopic')
+            fixed=j['block_id'] in ('E06','E06-large') and j['architecture'] in ('price_rule','myopic')
             check(r['optimizer_updates']==(0 if fixed else 4 if smoke else j['updates']),jid+' updates')
             updates+=r['optimizer_updates']
             required={'weights.pt','curve.json','cases.json'}

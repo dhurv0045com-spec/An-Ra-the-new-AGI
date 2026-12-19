@@ -1,0 +1,104 @@
+{
+  "status": {
+    "cold_case_rescore": true,
+    "comparisons": 121,
+    "completed": 432,
+    "confirmation": "CLOSED",
+    "generic_cognition_measured": false,
+    "mode": "SMOKE",
+    "pending": [],
+    "pending_confirm_jobs": [],
+    "reference_suites": [
+      "HX01-HX19",
+      "V10",
+      "Neon",
+      "Magneto"
+    ],
+    "release": "GREEN",
+    "scientifically_complete": false,
+    "scope": 432,
+    "sealed": false,
+    "training_complete": false
+  },
+  "source": "266a4192f7be0a773905df16226184c3516b2402",
+  "pins": {
+    "Elendril": "0bd08a0660085fd5a31a0f48784a6460dbd82c69",
+    "gauntlet": "55321e89b4b4bf255bc4e5bcc31addde7d9aa802",
+    "hitchhiker": "2ee42f3744169725c7a7cc15c413cfc2e2841230",
+    "palantiri": "8cc53733f68b8794498e12bc961ccfabb2579025"
+  },
+  "devices": [],
+  "case_rows": 114120,
+  "optimizer_updates": 1680,
+  "hashes": {
+    "GREEN_SMOKE_FULL.zip": "1f0a21c957ede021287e371fb092f00c0bcc1b808d44a55a6db2af4d6fee449e",
+    "GREEN_SMOKE_SUMMARY.zip": "f3d1e340675491c7dc58efd215683585cc37f48b640040a2d772f5d562774158"
+  },
+  "coverage": {
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3633,
+      "PASS": 567
+    },
+    "stage1": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4200,
+      "PASS": 1680
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 5,
+      "NOT_APPLICABLE": 756,
+      "PASS": 643
+    }
+  },
+  "warnings": [
+    "GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED"
+  ],
+  "stage2_failures": [
+    [
+      [
+        "Mpolicy-Mpolicy_oracle-7",
+        "Mpolicy-Mpolicy_pooled-7"
+      ],
+      "G02",
+      "Candidate Mpolicy-Mpolicy_pooled-7 dropped -0.219 vs Mpolicy-Mpolicy_oracle-7 (Holm p=0.0000)."
+    ],
+    [
+      [
+        "Mpolicy-Mpolicy_oracle-19",
+        "Mpolicy-Mpolicy_pooled-19"
+      ],
+      "G02",
+      "Candidate Mpolicy-Mpolicy_pooled-19 dropped -0.167 vs Mpolicy-Mpolicy_oracle-19 (Holm p=0.0000)."
+    ],
+    [
+      [
+        "Mpolicy-Mpolicy_oracle-41",
+        "Mpolicy-Mpolicy_pooled-41"
+      ],
+      "G02",
+      "Candidate Mpolicy-Mpolicy_pooled-41 dropped -0.172 vs Mpolicy-Mpolicy_oracle-41 (Holm p=0.0000)."
+    ],
+    [
+      [
+        "E01-E01_bijective-19",
+        "E01-E01_true_prefix-19"
+      ],
+      "G02",
+      "Candidate E01-E01_true_prefix-19 dropped -0.090 vs E01-E01_bijective-19 (Holm p=0.0000)."
+    ],
+    [
+      [
+        "E01-E01_terminal_only-19",
+        "E01-E01_true_prefix-19"
+      ],
+      "G02",
+      "Candidate E01-E01_true_prefix-19 dropped -0.083 vs E01-E01_terminal_only-19 (Holm p=0.0000)."
+    ]
+  ],
+  "notebook_bytes": 15098,
+  "notebook_sha256": "fd08cac8602e2317f877158704ece8930930025c3e77c37cc2fd7cbc79a8d057"
+}
