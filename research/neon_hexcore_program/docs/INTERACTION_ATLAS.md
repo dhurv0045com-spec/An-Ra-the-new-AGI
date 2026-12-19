@@ -1,6 +1,6 @@
 # Hexcore Architecture, Geometry & Learning Interaction Atlas
 
-This atlas preserves **observed local CPU Level A–C evidence** ([nb1_quick.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/research/neon_hexcore_program/results/local_qualification/nb1_quick.json)–[nb4_quick.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/research/neon_hexcore_program/results/local_qualification/nb4_quick.json)) strictly separate from pending 2×T4 GPU confirmation runs.
+This atlas preserves **observed local CPU Level A–C evidence** ([nb1_quick.json](../results/local_qualification/nb1_quick.json)–[nb4_quick.json](../results/local_qualification/nb4_quick.json)) strictly separate from pending 2×T4 GPU confirmation runs.
 
 ---
 

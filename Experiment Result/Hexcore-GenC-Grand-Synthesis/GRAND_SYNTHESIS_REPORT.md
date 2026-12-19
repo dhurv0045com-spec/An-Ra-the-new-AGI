@@ -5,10 +5,10 @@
 
 | Notebook | Report & Metrics |
 |---|---|
-| **NB1** — Mechanisms, Geometries, Opt, SQFL/SG-RBA, Point-7 | [Hexcore-GenC-NB1-Mechanisms/OWNER_RUN_01_REPORT.md](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB1-Mechanisms/OWNER_RUN_01_REPORT.md) |
-| **NB2** — Retention (`LowRankDSR`), Synergies, Metacognition | [Hexcore-GenC-NB2-Interactions-Retention-Metacog/OWNER_RUN_01_REPORT.md](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB2-Interactions-Retention-Metacog/OWNER_RUN_01_REPORT.md) |
-| **NB3** — 5 Architectures × `S3`/`S9`/`S20` Scaling & `Y8` | [Hexcore-GenC-NB3-Architectures-Scaling/OWNER_RUN_01_REPORT.md](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB3-Architectures-Scaling/OWNER_RUN_01_REPORT.md) |
-| **NB4** — `S20` Elendril Graft & Forensic Confirmation | [Hexcore-GenC-NB4-S20-Graft/OWNER_RUN_01_REPORT.md](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB4-S20-Graft/OWNER_RUN_01_REPORT.md) |
+| **NB1** — Mechanisms, Geometries, Opt, SQFL/SG-RBA, Point-7 | [Hexcore-GenC-NB1-Mechanisms/OWNER_RUN_01_REPORT.md](../Hexcore-GenC-NB1-Mechanisms/OWNER_RUN_01_REPORT.md) |
+| **NB2** — Retention (`LowRankDSR`), Synergies, Metacognition | [Hexcore-GenC-NB2-Interactions-Retention-Metacog/OWNER_RUN_01_REPORT.md](../Hexcore-GenC-NB2-Interactions-Retention-Metacog/OWNER_RUN_01_REPORT.md) |
+| **NB3** — 5 Architectures × `S3`/`S9`/`S20` Scaling & `Y8` | [Hexcore-GenC-NB3-Architectures-Scaling/OWNER_RUN_01_REPORT.md](../Hexcore-GenC-NB3-Architectures-Scaling/OWNER_RUN_01_REPORT.md) |
+| **NB4** — `S20` Elendril Graft & Forensic Confirmation | [Hexcore-GenC-NB4-S20-Graft/OWNER_RUN_01_REPORT.md](../Hexcore-GenC-NB4-S20-Graft/OWNER_RUN_01_REPORT.md) |
 
 ---
 

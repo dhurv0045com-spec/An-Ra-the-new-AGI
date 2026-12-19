@@ -1,0 +1,29 @@
+# Hexcore research index
+
+`anra-hexcore` is the single consolidated Hexcore branch, combining the standalone Hexcore program, Magneto validation (`Magneto/` and `research/magneto-validation/`), and the full Generation C program and owner results previously developed on `neon/hexcore-grand-discovery`.
+
+## Find the evidence
+
+| Question | Start here |
+|---|---|
+| Which claims are supported, and what is still open? | [Knowledge registry v2.6](research/neon_hexcore_program/RESEARCH_KNOWLEDGE_REGISTRY.md) |
+| What did the four Generation C GPU runs show? | [Grand synthesis and owner reports](Experiment%20Result/Hexcore-GenC-Grand-Synthesis/GRAND_SYNTHESIS_REPORT.md) |
+| How were the mechanisms implemented? | [Mechanism atlas](research/neon_hexcore_program/docs/MECHANISM_ATLAS.md) |
+| Where are the early proofs? | [Discovery cycles and handoff](research/HEXCORE_COMPLETE_SYNTHESIS_AND_CODEX_HANDOFF.md) |
+| What comes after Generation C? | [Magneto first-principles report](Magneto/HEXCORE_FIRST_PRINCIPLES_MASTER_REPORT.md), [Magneto validation](research/magneto-validation/README.md), and [192-job campaign](research/magneto-validation/campaign/README.md) |
+
+## Reproduce the CPU checks
+
+Run from the repository root with Python 3.11, PyTorch, NumPy, and pytest installed:
+
+```bash
+python -m pytest research/neon_hexcore_program/tests tests/test_research_knowledge_registry.py
+```
+
+These checks do not launch Kaggle notebooks or rerun owner GPU experiments.
+
+## Source decisions
+
+- Keep the standalone runtime, historical worker, validation results, Knowledge Registry v2.6, Magneto first-principles/192-job campaign, and all Generation C NB1–NB4 reports/metrics together on `anra-hexcore`.
+- Use portable relative links across the Generation C reports and docs so every reference resolves directly inside this repository.
+- Magneto pins Elendril `b5f8426a`, Hitchhiker `aa669b83`, Palantiri `fedaea5f`, and Gauntlet `0c74e1b6`. The [X8 adapter](https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI/blob/b5f8426a/experiments/x8/hexcore.py) and its test match between those Elendril and Gauntlet revisions.

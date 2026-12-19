@@ -4,7 +4,7 @@
 **Experiment:** `NB2_INTERACTIONS_RETENTION_METACOG` (`schema: neon-gen-c-nb2-v2`)  
 **Archive:** `exp_nb2_interactions_results.zip` (`1,385` bytes, SHA-256 `bbb67eed62f8195d5782b8d04b75bf4145526160d0d9bd27efdf454db5084782`, kept outside Git)  
 **Hardware & Runtime:** Kaggle GPU (`cuda`, `mode: full`), **`4,956.5 s` (`82.61 min`)**  
-**Curated Artifacts:** [CURATED_SUMMARY.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB2-Interactions-Retention-Metacog/CURATED_SUMMARY.json) · [NB2_FULL.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB2-Interactions-Retention-Metacog/NB2_FULL.json) · [PROVENANCE.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB2-Interactions-Retention-Metacog/PROVENANCE.json)
+**Curated Artifacts:** [CURATED_SUMMARY.json](CURATED_SUMMARY.json) · [NB2_FULL.json](NB2_FULL.json) · [PROVENANCE.json](PROVENANCE.json)
 
 ---
 

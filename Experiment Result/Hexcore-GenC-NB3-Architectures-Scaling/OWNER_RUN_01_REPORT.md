@@ -4,7 +4,7 @@
 **Experiment:** `NB3_COMPLETE_ARCHITECTURES_S3_S9_S20` (`schema: neon-gen-c-nb3-v2`)  
 **Archive:** `exp_nb3_architectures_results.zip` (`2,104,473,254` bytes, SHA-256 `10f2d1e275f7f3005aad429cca991d27aaa3f6187edcd6d8a54a1ca096919f8b`, kept outside Git)  
 **Hardware & Runtime:** Kaggle `2× NVIDIA Tesla T4` GPUs (`cuda`, `n_gpus = 2`), **`3,108.1 s` (`51.80 min`)**, **31 / 31** checkpoints (`S3` 15 runs, `S9` 8 runs, `S20` 8 runs), preflight shields **PASS**  
-**Rescoring Tool:** [tools/analyze_gen_c_campaign.py](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/tools/analyze_gen_c_campaign.py) · Curated metrics: [RESCORED_METRICS.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB3-Architectures-Scaling/RESCORED_METRICS.json) · Provenance: [PROVENANCE.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB3-Architectures-Scaling/PROVENANCE.json)
+**Rescoring Tool:** [tools/analyze_gen_c_campaign.py](../../tools/analyze_gen_c_campaign.py) · Curated metrics: [RESCORED_METRICS.json](RESCORED_METRICS.json) · Provenance: [PROVENANCE.json](PROVENANCE.json)
 
 ---
 

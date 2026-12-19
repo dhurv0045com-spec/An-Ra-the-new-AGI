@@ -1,4 +1,4 @@
-"""Exact Q Proofs for HEXCORE Cycle 6 — Pillars II, III, IV (Problems 3, 4, 5, 8):
+r"""Exact Q Proofs for HEXCORE Cycle 6 — Pillars II, III, IV (Problems 3, 4, 5, 8):
 
 1. Theorem 17 & Counterexample CE-17 (Relational Bisimulation & Automorphism Blindness — Problem 3):
    Proves over exact Q that unlabeled cross-format alignment between two isomorphic

@@ -4,7 +4,7 @@
 **Experiment:** `NB1_HEXCORE_MECHANISM_RECONSTRUCTION` (`schema: neon-gen-c-nb1-v2`)  
 **Archive:** `exp_nb1_mechanisms_results.zip` (`3,971` bytes, SHA-256 `9dbf89791111b0f78e7a25513636c9b7788710555dbff60eb370281cf4b9b871`, kept outside Git)  
 **Hardware & Runtime:** Kaggle GPU (`cuda`, `mode: full`), **`6,744.2 s` (`112.40 min`)**  
-**Curated Artifacts:** [NB1_FULL.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB1-Mechanisms/NB1_FULL.json) · [PROVENANCE.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/Experiment Result/Hexcore-GenC-NB1-Mechanisms/PROVENANCE.json)
+**Curated Artifacts:** [NB1_FULL.json](NB1_FULL.json) · [PROVENANCE.json](PROVENANCE.json)
 
 ---
 

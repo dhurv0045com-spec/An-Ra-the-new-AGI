@@ -1,6 +1,6 @@
 # Generation C Compute Budgets, V1 GPU Run Record & Upgraded 2×T4 Campaign Plan
 
-All local timings and model footprints below were measured directly; **V1 T4 GPU NB1 run (`126.54s`)** is archived at [nb1_full_v1_run.json](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/research/neon_hexcore_program/results/kaggle_gpu_v1/nb1_full_v1_run.json).
+All local timings and model footprints below were measured directly; **V1 T4 GPU NB1 run (`126.54s`)** is archived at [nb1_full_v1_run.json](../results/kaggle_gpu_v1/nb1_full_v1_run.json).
 
 ---
 
@@ -13,7 +13,7 @@ Running `NB1 (v1)` on a Kaggle T4 GPU immediately delivered two concrete finding
    - `adamw`: `val_acc = 0.8125`, `val_loss = 0.4899`
    - `genb_buggy_certified` (exact Gen-B bug reproduction): `val_acc = 0.7188`, `val_loss = 3.2980`
 2. **Two V1 Gaps Fixed in V2 (Present Release):**
-   - `benchmark_audit` caught `train_dev: 2` canonical overlap on `dyck_stack` at `worlds_per_cell=6` (fixed in [identifiable_worlds.py](file:///C:/Users/ankit/.gemini/antigravity/worktrees/An-Ra-the-new-AGI-2/anra_hexcore/research/neon_hexcore_program/benchmarks/identifiable_worlds.py) via randomized per-world `dyck_stack` ops + `seen_sigs` deduplication + disjoint `SPLIT_WORLD_RANGES`).
+   - `benchmark_audit` caught `train_dev: 2` canonical overlap on `dyck_stack` at `worlds_per_cell=6` (fixed in [identifiable_worlds.py](../benchmarks/identifiable_worlds.py) via randomized per-world `dyck_stack` ops + `seen_sigs` deduplication + disjoint `SPLIT_WORLD_RANGES`).
    - V1 `MODE = 'full'` budgets (`120–300` steps) finished in ~2 minutes on T4 without streaming fresh procedural worlds. V2 upgrades `MODE = 'full'` across all 4 notebooks to converged multi-seed, fresh-streaming (`stream_execution_batch`) 2×T4 campaigns.
 
 ---
