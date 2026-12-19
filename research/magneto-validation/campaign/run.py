@@ -25,8 +25,11 @@ BACKENDS = dict(acquire=acquire,E01=operators,E02=operators,E03=operators,
 if GREEN:
     import latent, evidence
     BACKENDS['G7']=latent
-assert len({j['job_id'] for j in JOBS})==len(JOBS)==(204 if GREEN else 192)
-assert len(PLAN['spec']['contrasts'])==(57 if GREEN else 54) and PLAN['scope']['passed'] and not PLAN['confirm_nominees']
+    import transfer, stack, kernel, lifting, growth, allocation, policy, thinking, y8memory, graft7
+    BACKENDS.update(Mtransfer=transfer,Mstack=stack,Mcore=kernel,Mscale=kernel,Mwide=kernel,Mlift=lifting,Mgrow=growth,
+                    Malloc=allocation,Mpolicy=policy,Mthink=thinking,My8=y8memory,Mx7=graft7)
+assert len({j['job_id'] for j in JOBS})==len(JOBS)==(432 if GREEN else 192)
+assert len(PLAN['spec']['contrasts'])==(121 if GREEN else 54) and PLAN['scope']['passed'] and not PLAN['confirm_nominees']
 
 
 def digest(p):
@@ -61,7 +64,9 @@ class Log(Recovery, LiveLog):
 def identify(block, seed, case):
     # Generator coordinates, shared across matched arms. Hash the public prompt
     # where one is available so repeated presentations remain in one cluster.
-    if block=='G7':
+    if block.startswith('M'):
+        key=[block,seed,case.get('world',case.get('prompt',case['id']))]
+    elif block=='G7':
         key=[block,case['tokens'],case['edited']]
     elif block.startswith('E06'):
         key=['decision',case['id']]
@@ -190,6 +195,7 @@ def analyze(root,smoke):
         if (d/'stage1.json').exists():
             reports.append(read(d/'stage1.json'))
     if GREEN:
+        evidence.magneto(root,rows,PLAN,smoke)
         evidence.score(root,rows,PLAN,reports)
     elif reports:
         stage2=Bridge.run_v4_stage2_campaign(reports,out_dir=root/'gauntlet')
@@ -348,7 +354,13 @@ def main():
     end=hard-min(600,args.minutes*60*.10)
     lanes=min(2,max(1,torch.cuda.device_count()))
     pending=[j for j in JOBS if not valid(j,root,args.smoke)]
-    waves=ordered_waves(pending,PLAN['spec']['contrasts'],lanes)
+    if GREEN:
+        waves=[]
+        for priority in (True,False):
+            subset=[j for j in pending if j['block_id'].startswith('M')==priority]
+            waves.extend(ordered_waves(subset,PLAN['spec']['contrasts'],lanes))
+    else:
+        waves=ordered_waves(pending,PLAN['spec']['contrasts'],lanes)
     queues=[[w[i]['job_id'] for w in waves if i<len(w)] for i in range(lanes)]
     actual=[jid for q in queues for jid in q]
     assert len(actual)==len(set(actual)) and set(actual)=={j['job_id'] for j in pending}

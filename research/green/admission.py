@@ -31,7 +31,7 @@ def main(out):
             if device!='cpu':
                 torch.cuda.set_device(device)
                 torch.backends.cuda.matmul.allow_tf32=False
-            for block,arm in [('X6','graft'),('G7','autonomous')]:
+            for block,arm in [('Mcore','joint'),('Mscale','joint'),('Mwide','joint'),('Mx7','cdce'),('X6','graft'),('G7','autonomous')]:
                 job=next(j for j in run.JOBS if j['block_id']==block and j['architecture']==arm and j['init_seed']==7)
                 folder=out/'admission'/str(lane)
                 try:

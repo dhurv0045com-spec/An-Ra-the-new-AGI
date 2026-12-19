@@ -1,5 +1,6 @@
 """GREEN evidence. Keep binary cases separate from utilities and partial credit."""
 from collections import Counter
+from audit import report as magneto
 from pathlib import Path
 import json
 from anra_v5.palantiri import GauntletBridge as Bridge
@@ -40,7 +41,7 @@ def score(root,rows,plan,reports):
         batch={'E02':2,'E04':18.25}.get(j['block_id'],16)
         item['training_metadata']=dict(attempted_updates=r['optimizer_updates'],
                 successful_updates=r['optimizer_updates'],effective_batch_size=batch)
-        if j['block_id'] in ('G7','acquire','X6','E01','E02','E04','E05'):
+        if j['block_id'].startswith('M') or j['block_id'] in ('G7','acquire','X6','E01','E02','E04','E05'):
             item['case_outcomes']={k:bool(v) for k,v in obs.items()}
     pairs=[]
     integrated=[]
@@ -85,7 +86,7 @@ def score(root,rows,plan,reports):
         'Utility and fractional-credit endpoints use contrasts.json. E02 counts two finite groups. E04 averages 18.25 examples per step.',
         '', '| Job | Native primary |','|---|---:|']
     lines.extend(f'| {k} | {v:.6f} |' for k,v in native.items())
-    lines+=['','## Stock Gauntlet scorecard','',(root/'GAUNTLET_GPU_SCORECARD.md').read_text(encoding='utf8')]
+    lines+=['',(root/'MAGNETO.md').read_text(encoding='utf8'),'','## Stock Gauntlet scorecard','',(root/'GAUNTLET_GPU_SCORECARD.md').read_text(encoding='utf8')]
     (root/'REPORT.md').write_text('\n'.join(lines),encoding='utf8')
 
 

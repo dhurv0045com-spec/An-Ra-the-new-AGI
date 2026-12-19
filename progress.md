@@ -672,3 +672,7 @@ CPU admission passed. Kaggle GPU reproduction and scientific conclusions remain 
 [Launcher and verification](research/green/README.md) tested from GitHub at 56da9655. CPU smoke verified 204 jobs, 57 contrasts and 77,544 cases.
 Two E01 comparisons failed. No adapter errors. Generic cognition unavailable. Seven optimizer interruption checks passed.
 The old GPU exception lacks tester details. The new T4 admission and 11-hour training session remain unexecuted on GPU.
+
+### 2026-12-20 - Codex, Terra and Luna - Magneto neural tests
+Registered 228 priority jobs across 12 Magneto blocks before the earlier 204 jobs. Added paired interventions and per-claim evidence.
+CPU admission passed for six actual model shapes. 21 interrupted cases reproduced. Full T4 execution remains pending.

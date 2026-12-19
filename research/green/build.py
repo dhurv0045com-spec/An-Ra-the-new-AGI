@@ -7,7 +7,7 @@ from anra_v5.planthir.notebooks import (build_pinned_kaggle_notebook,serialize_p
                                         verify_pinned_notebook_bytes)
 
 URL='https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI.git'
-OUT=ROOT/'notebooks/HEXCORE_GREEN.ipynb'
+OUT=ROOT/'notebooks/HEXCORE_MAGNETO.ipynb'
 WORK='/kaggle/working'
 RUN='research/magneto-validation/campaign/run.py'
 
@@ -21,14 +21,15 @@ def build(source):
     commands=[['python','-m',mod,name] for mod,name in (
         ('anra_v5.palantiri','shield'),('anra_v5.palantiri','scientific-shield'),
         ('gauntlet','selfcheck'),('gauntlet','calibrate-v4'),('anra_v5.palantiri','gauntlet-v4-discover'))]
-    nb=build_pinned_kaggle_notebook(source_commit=source,title='Hexcore GREEN | Post-NB4 development',
+    nb=build_pinned_kaggle_notebook(source_commit=source,title='Hexcore Magneto I–III | Post-NB4 development',
         launch_command=['python','-B',RUN,'--out',WORK,'--minutes','660'],repo_url=URL,
         owner_authorized=True,session_minutes=660,emit_file_links=True,preflight_commands=commands)
     nb['metadata']['green_revisions']=PINS
-    nb['cells'][0]['source']=['# Hexcore GREEN · 11-hour session · 204 jobs / 57 comparisons\n',
+    nb['cells'][0]['source']=['# Hexcore Magneto I–III · 11-hour session · 432 jobs / 121 comparisons\n',
         'Enable **Internet** and **GPU T4 ×2** in Kaggle. Run All. A single GPU is supported. ',
         'The first cell records the budget start. The launcher verifies a public source commit and loads the pinned Gauntlet package. ',
-        'Full-size X6 and G7 handshakes precede the reduced sweep. C01–C07 are unavailable on specialist readouts. ',
+        'Full-size X6, G7 and Magneto handshakes precede the reduced sweep. C01–C07 are unavailable on specialist readouts. ',
+        '228 new Magneto jobs have priority. Earlier 204 jobs follow. Read MAGNETO.md for coverage and results. ',
         'Download GREEN_FULL.zip, GREEN_SUMMARY.zip and their checksums. Read STATUS.json before drawing conclusions. ',
         'To resume, attach your intact GREEN_FULL.zip in a new session and set RESUME below.']
     config="""# Owner controls

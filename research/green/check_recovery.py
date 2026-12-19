@@ -45,6 +45,7 @@ if __name__=='__main__':
     torch.set_num_threads(1)
     os.environ['MAGNETO_INTERVAL']='2'
     assert run.GREEN
+    representatives={x['treatment_arm'] for x in run.PLAN['spec']['contrasts'] if x['block_id'].startswith('M')}
     for j in run.JOBS:
-        if j['init_seed']==7 and (j['block_id']=='G7' or j['architecture'] in ('post_project_replay_expand','no_replay','graft')):
+        if j['init_seed']==7 and (j['arm_id'] in representatives or j['block_id']=='G7' or j['architecture'] in ('post_project_replay_expand','no_replay','graft')):
             check(j)

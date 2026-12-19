@@ -26,6 +26,8 @@ def prepare(dst):
         p=dst/name
         p.parent.mkdir(exist_ok=True,parents=True)
         p.write_bytes(data)
+    import x7_source
+    x7_source.install(dst)
     print('GREEN pinned dependencies',PINS,flush=True)
 TREES={"planthir":"28b18844c3899b485c203362ed027aaaf7dee9dc","palantiri":"00093a9fc23a38c26908001c1e9cc8188545a913","planter":"7cc7e755baeddf8e5fad69dcf5e899f07485fe6d"}
 if __name__=='__main__':

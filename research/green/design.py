@@ -8,11 +8,33 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SOURCE = "aeb5566062b9c8b6cb8a335855ee94fcdf7225cf"
+SOURCE = "bee0c2ce4c67a84e813caa4f0b8ce8c0dea84029"
 PLATFORM = "8cc53733f68b8794498e12bc961ccfabb2579025"
 SEEDS = [7,19,41]
 # Block, scale, candidate, comparison arms, proposed primary endpoint.
 STUDIES = [
+    ("Mtransfer","compact","active","trace zero_anchor random_anchor sham_anchor gated",
+     "spectral ambiguity, structural transfer, priced active splitting and independent gating"),
+    ("Mstack","compact","typed","terminal recurrent no_pop no_delete shuffled",
+     "byte event stack and heap joint correctness with last-instruction edits at depth 12, 32, 64"),
+    ("Mcore","compact","joint","additive ignore_erase wrong_key no_whitening scramble never_buy always_buy fixed no_replay snap",
+     "MCK binding, execution, purchase and domain adaptation at depths 2/16/64"),
+    ("Mscale","S20","joint","no_whitening fixed","S20 joint accuracy after sheared writes and domain switches"),
+    ("Mwide","S50","joint","no_whitening fixed","S50 joint accuracy under shear and domain shift"),
+    ("Mlift","compact","learned","ridge transpose no_label no_whiten no_snap clean_train source_only",
+     "joint execution of original and edited unseen programs under noise"),
+    ("Mgrow","compact","growth_replay","finetune replay protected growth waterfill random_growth gated_growth",
+     "old and new task shifted accuracy, drift, capacity and replay cost"),
+    ("Malloc","compact","pareto","additive double fixed no_shift no_replay facts_first uniform",
+     "shared versus novel tasks under capacity and rebuild constraints"),
+    ("Mthink","compact","adaptive","direct verifier confidence lcb bridge revision",
+     "verifier-controlled accuracy and cost under longer and shifted text programs"),
+    ("Mpolicy","compact","pooled","window lcb plugin neural myopic blind oracle",
+     "optimal purchase decisions, calibration, expected regret and realized utility"),
+    ("My8","compact","tombstone_y8","recency_y8 no_erase_y8 shuffled_y8",
+     "Y8B donor multi-hop correctness after overwrite and erasure"),
+    ("Mx7","S20","cdce","parent sham dense","X7B matched parent warm-start transfer"),
+
     ("acquire","S3","tied_executor","rope qios full gru shuffled_witness bypass_only",
      "retrieval plus identified composition at depths 2, 16 and 32"),
     ("E01","S9","true_prefix","bijective collision_2to1 nonisometric terminal_only inverse_adapter per_example_shuffle",
@@ -51,7 +73,7 @@ def compile_scope():
         endpoints[block]=endpoint
         for control in names[1:]:
             contrasts.append(dict(block_id=block,control_arm=control,treatment_arm=names[0],endpoint=endpoint))
-    spec = dict(campaign_id="green-post-nb4",source_commit=SOURCE,
+    spec = dict(campaign_id="magneto-neural-123",source_commit=SOURCE,
                 question="Does a learned route acquire, transfer and retain usable operations at matched cost?",
                 rival="Lookup, identity leakage, oracle side information or conditioning explains the gain.",
                 falsifier="An intervention-insensitive prediction or an equal matched control defeats attribution.",

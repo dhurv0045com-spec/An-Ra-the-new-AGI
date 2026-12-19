@@ -16,8 +16,10 @@ def terminal(seq):
 
 
 def verify(full):
-    plan=json.loads((HERE/'plan.json').read_bytes())
-    nb=HERE.parents[1]/'notebooks/HEXCORE_GREEN.ipynb'
+    with ZipFile(full) as early:
+        modern=json.loads(early.read('STATUS.json'))['scope']==432
+    plan=json.loads((HERE/('plan.json' if modern else 'green204.json')).read_bytes())
+    nb=HERE.parents[1]/'notebooks'/('HEXCORE_MAGNETO.ipynb' if modern else 'HEXCORE_GREEN.ipynb')
     meta=json.loads(nb.read_bytes())['metadata']
     summary=full.with_name(full.name.replace('_FULL.zip','_SUMMARY.zip'))
     hashes={}
@@ -43,9 +45,14 @@ def verify(full):
         check(smoke==(status['mode']=='SMOKE') and not status['scientifically_complete'],'mode')
         pending=set(status['pending'])
         jobs={j['job_id']:j for j in plan['jobs']}
-        check(len(jobs)==204 and pending<=jobs.keys(),'pending')
+        check(len(jobs)==plan["job_count"] and pending<=jobs.keys(),'pending')
         actual={p.split('/')[0] for p in z.namelist() if p.endswith('/result.json')}
         check(actual==jobs.keys()-pending and len(actual)==status['completed'],'inventory')
+        if modern:
+            for name in ('MAGNETO.md','MAGNETO.json','MAGNETO_SLICES.json'):
+                check(z.read(name)==brief.read(name),name)
+            claims=read('MAGNETO.json')['claims']
+            check(len(claims)==23 and all(set(v['pending'])==set(v['jobs'])&pending for v in claims.values()),'claim coverage')
         counts=Counter()
         rows=updates=0
         for jid in sorted(actual):
@@ -75,6 +82,21 @@ def verify(full):
             check(bool(cases) and len({c['id'] for c in cases})==len(cases),jid+' cases')
             if j['block_id']=='acquire':
                 verify_crossed(cases,r['metrics'],jid)
+            if j['block_id'].startswith('M'):
+                check(all(c['score']==int(c['prediction']==c['target']) for c in cases),jid+' native score')
+                check(abs(r['metrics']['primary']-sum(c['score'] for c in cases)/len(cases))<1e-6,jid+' native mean')
+                for c in cases:
+                    if j['block_id'] in ('Mcore','Mscale','Mwide'):
+                        table=[[1,0,2,3],[0,2,3,1],[0,1,0,1]]
+                        for initial,goal in [('start','target'),('original','edited_target')]:
+                            state=c[initial]
+                            for op in c['program']:
+                                state=table[(op-c['domain'])%3][state]
+                            check(state==c[goal],jid+' operator replay')
+                    if j['block_id']=='Malloc':
+                        check(c['score']==int(abs(c['estimate']-c['expected'])<.25),jid+' tolerance')
+                    if j['block_id']=='Mpolicy':
+                        check(c['target']==int(c['quality']-c['base']>c['price']),jid+' buy decision')
             if j['block_id']=='G7':
                 for c in cases:
                     check(c['target']==[terminal(c[k]) for k in ('tokens','edited')],jid+' oracle')
@@ -94,7 +116,7 @@ def verify(full):
             check(not counts[i,'ADAPTER_ERROR'],'adapter error')
         check(len(read('contrasts.json'))==status['comparisons'],'contrasts')
         if not pending:
-            check(status['comparisons']==57 and len(paired)==159,'scope')
+            check(status['comparisons']==plan['contrast_count'] and len(paired)==3*plan['contrast_count']-12,'scope')
         check(status['training_complete']==(not pending and not smoke),'training status')
         return dict(status=status,source=identity['source'],pins=identity['revisions'],devices=identity['devices'],
             case_rows=rows,optimizer_updates=updates,hashes=hashes,coverage=coverage['counts'],
