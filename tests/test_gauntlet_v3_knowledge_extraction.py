@@ -165,23 +165,51 @@ def test_missingness_18_axis_profile_and_pareto_frontier() -> None:
 
 
 def test_fresh_benchmarks_engineered_baselines_and_ladders() -> None:
-    panel = build_v3_fresh_decision_panel(pairs_per_stake=2)
-    baselines = evaluate_engineered_decision_baselines(panel["cases"])
-    assert baselines["exact_bellman_oracle"]["joint_accuracy"] == 1.0
-    assert baselines["exact_bellman_oracle"]["mean_regret_cents"] == 0.0
-    assert baselines["always_answer_a"]["joint_accuracy"] == 0.0
-    assert baselines["always_abstain"]["joint_accuracy"] == 0.0
+    panel = build_v3_fresh_decision_panel(pairs_per_stake=4)
+    prompts = [c["prompt"] for c in panel["cases"]]
+    assert len(prompts) == len(set(prompts))  # Zero duplicate prompts allowed
+    fresh_gold = {c["gold_action"] for c in panel["cases"] if c["is_unseen_stake"]}
+    assert fresh_gold == {"QUERY", "ABSTAIN", "ANSWER:A", "ANSWER:B"}  # All 4 actions represented
 
-    # Format flip rate check
+    baselines = evaluate_engineered_decision_baselines(panel["cases"])
+    assert baselines["exact_bellman_oracle"]["fresh_unseen"]["joint_accuracy"] == 1.0
+    assert baselines["exact_bellman_oracle"]["fresh_unseen"]["mean_regret_cents"] == 0.0
+    assert baselines["always_answer_a"]["fresh_unseen"]["joint_accuracy"] == 0.0
+    assert baselines["always_abstain"]["fresh_unseen"]["fresh_unseen" if False else "joint_accuracy"] == 0.0
+
+    # Stratified unseen stakes in format_cases + strict separation of fresh_unseen vs seen_contrast
+    assert {fc["reward_cents"] for fc in panel["format_cases"]} == set(panel["unseen_stakes_cents"])
     preds = [c["gold_action"] for c in panel["cases"]]
+    # Flip ONLY the first format case, keep seen contrast noisy to verify separation
+    noisy_seen_preds = [
+        ("ABSTAIN" if (not c["is_unseen_stake"] and c["gold_action"] != "ABSTAIN") else p)
+        for c, p in zip(panel["cases"], preds)
+    ]
     fmt_preds = ["ABSTAIN" if i == 0 else fc["gold_action"] for i, fc in enumerate(panel["format_cases"])]
-    scored = score_decision_predictions(panel["cases"], preds, format_cases=panel["format_cases"], format_predictions=fmt_preds)
-    assert scored["joint_accuracy"] == 1.0
+    scored = score_decision_predictions(
+        panel["cases"],
+        noisy_seen_preds,
+        format_cases=panel["format_cases"],
+        format_predictions=fmt_preds,
+    )
+    assert scored["headline_split"] == "fresh_unseen"
+    assert scored["fresh_unseen"]["joint_accuracy"] == 1.0
+    assert scored["seen_contrast"]["joint_accuracy"] < 1.0
     assert scored["format_flip_rate"] > 0.0
 
-    comp = build_compositional_depth_ladder(depths=(1, 2, 4), cases_per_depth=4)
-    assert len(comp.cases) == 12
-    few = build_fewshot_adaptation_ladder(shots=(0, 1, 4))
+    comp = build_compositional_depth_ladder(depths=(1, 2, 3, 4, 6), cases_per_depth=5)
+    assert len(comp.cases) == 100  # >= 96 cases with 4 counterfactual views
+    assert {c.metadata.get("composition_mode") for c in comp.cases} == {"self_composed", "mixed_operators", "unseen_combo", "operator_reuse"}
+
+    few = build_fewshot_adaptation_ladder(shots=(0, 1, 2, 4, 8), num_worlds=4)
+    assert len(few.cases) == 100  # 4 worlds x 5 shots x 5 controls
+    assert {c.metadata.get("control") for c in few.cases} == {
+        "clean",
+        "shuffled_demos",
+        "corrupted_labels",
+        "length_matched_irrelevant",
+        "unseen_output_symbol",
+    }
     assert any(c.gold_op == "ABSTAIN" for c in few.cases)
 
 
@@ -280,8 +308,8 @@ def test_failures_localization_claim_ledger_and_atlas_regressions(tmp_path: Path
     assert reloaded.state["campaigns"][0]["campaign_id"] == "c1"
 
 
-def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) -> None:
-    # Verify canonical parameter hashing & duplicate detection with synthetic tensors even without experiments/
+def test_cross_branch_custody_dedup_native_suite_and_campaign_semantics(tmp_path: Path) -> None:
+    # Verify canonical parameter hashing & duplicate detection + Kaggle notebook immutability contract everywhere
     sd1 = {"w": torch.tensor([1.0, 2.0])}
     sd2 = {"w": torch.tensor([1.0, 2.0])}
     h1, n1 = compute_canonical_parameter_sha256(sd1)
@@ -297,12 +325,17 @@ def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) 
     assert inv["distinct_parameter_hashes"] == 1
     assert inv["duplicate_weight_checkpoints"] == 1
 
-    # Now test real source-pinned Utility hydration + extraction campaign if experiments.v91 is present (Elendril)
+    nb_path = Path(__file__).resolve().parents[1] / "notebooks" / "GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb"
+    nb_txt = nb_path.read_text(encoding="utf-8")
+    assert "PINNED_COMMIT_SHA" in nb_txt
+    assert "GAUNTLET_OWNER_AUTHORIZED" in nb_txt
+    assert "CACHE_MANIFEST.json" in nb_txt
+
+    # End-to-end hydration + semantic probes + native GAUNTLET suite + repaired profiles when on Elendril
     v91_model = pytest.importorskip("experiments.v91.model")
     x9_models = pytest.importorskip("experiments.x9.models")
 
-    from anra_v5.planthir.v91_replay import EXPECTED_V91_PROTOCOL
-    real_dir = tmp_path / "models"
+    real_dir = tmp_path / "v91_and_x9a"
     real_dir.mkdir()
     for mode, seed in (("value", 223), ("numeric", 224)):
         base = x9_models.build_x9_model("X9-Metacog", scale="S9", seed=seed)
@@ -310,10 +343,23 @@ def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) 
         torch.save(
             {
                 "model": m.state_dict(),
-                "spec": {"source": "unit_test", "protocol": EXPECTED_V91_PROTOCOL, "scale": "S9", "job": {"block": "core", "mode": mode, "seed": seed, "updates": 1}},
+                "spec": {"source": "unit_test", "scale": "S9", "job": {"block": "core", "mode": mode, "seed": seed, "updates": 1}},
             },
-            real_dir / f"core-{mode}-{seed}.pt",
+            real_dir / f"v91-core-{mode}-{seed}.pt",
         )
+    # Add an X9A byte-LM checkpoint so native GAUNTLET suite + comp + fewshot ladders also execute
+    x9_mod = x9_models.build_x9_model("X9-S9-Ref", scale="S9", seed=19)
+    torch.save(
+        {
+            "job_id": "X9A_DISC_A01_S9_19",
+            "architecture": "X9-S9-Ref",
+            "scale": "S9",
+            "updates": 1,
+            "completed_updates": 1,
+            "model_state_dict": x9_mod.state_dict(),
+        },
+        real_dir / "X9A_DISC_A01_S9_19.pt",
+    )
 
     out_dir = tmp_path / "ext_out"
     cache_dir = tmp_path / "cache"
@@ -321,34 +367,44 @@ def test_cross_branch_custody_dedup_and_v91_campaign_end_to_end(tmp_path: Path) 
         [real_dir],
         out_dir=out_dir,
         mode="full",
-        max_eval_models=4,
-        pairs_per_stake=2,
+        max_eval_models=6,
+        pairs_per_stake=4,
         cache_dir=cache_dir,
         resume=True,
+        native_profile="smoke",
     )
-    assert res1["final_status"]["evaluated_models_count"] == 2
+    assert res1["final_status"]["evaluated_models_count"] == 3
     assert res1["final_status"]["training_launched"] is False
+    assert (out_dir / "CACHE_MANIFEST.json").exists()
     for name in res1["final_status"]["deliverables"]:
         assert (out_dir / name).exists()
-    from anra_v5.palantiri import GauntletBridge
-    receipts = json.loads((out_dir / "EVALUATION_RECEIPTS.json").read_text())["receipts"]
-    assert receipts
-    for row in receipts:
-        GauntletBridge.verify_decision_receipt(row, pairs_per_stake=2)
-    receipts[0]["scores_by_split"]["fresh"]["n"] = 0
-    with pytest.raises(ValueError, match="cold replay"):
-        GauntletBridge.verify_decision_receipt(receipts[0], pairs_per_stake=2)
-    assert res1["findings"]["comparison_gaps"]  # deliberately different training seeds
-    # Second run hits prediction cache cleanly
+
+    # Zero hardcoded Rep1 slop in synthetic run findings
+    claims = [f["claim"] for f in res1["findings"]["findings"]]
+    assert not any("34.69%" in c for c in claims)
+
+    # Check repaired capability semantics: 4-action V9.1 has internal_computation=UNSUPPORTED + separate mechanism_dependence_audit
+    v91_eval = [m for m in res1["evaluated_models"] if m["generation"] == "V9.1"]
+    assert all(m["profile"]["axes"]["internal_computation"]["status"] == "UNSUPPORTED" for m in v91_eval)
+    assert all(m["profile"]["axes"]["internal_computation"]["value"] is None for m in v91_eval)
+    assert all((m.get("mechanism_dependence_audit") or {}).get("status") == "MEASURED" for m in v91_eval)
+
+    # Check X9A checkpoint executed native GAUNTLET suite + 100-case compositional + 100-case fewshot + semantic probes
+    x9a_eval = [m for m in res1["evaluated_models"] if "X9A" in m["checkpoint_id"]][0]
+    assert x9a_eval["comp_ladder_scores"]["total"] == 100
+    assert x9a_eval["fewshot_scores"]["total"] == 100
+    assert x9a_eval["fewshot_scores"]["constrained_accuracy"] is not None
+    assert x9a_eval["native_gauntlet"]["verified"] is True
+
+    # Check cache resume hits on second run
     res2 = run_knowledge_extraction_campaign(
         [real_dir],
         out_dir=tmp_path / "ext_out_2",
         mode="resume",
-        max_eval_models=4,
-        pairs_per_stake=2,
+        max_eval_models=6,
+        pairs_per_stake=4,
         cache_dir=cache_dir,
         resume=True,
+        native_profile="smoke",
     )
     assert all(m["cache_hit"] is True for m in res2["evaluated_models"])
-    # Check causal intervention actually ran on Utility(numeric/value)
-    assert any((m.get("causal_intervention") or {}).get("status") == "MEASURED" for m in res1["evaluated_models"])

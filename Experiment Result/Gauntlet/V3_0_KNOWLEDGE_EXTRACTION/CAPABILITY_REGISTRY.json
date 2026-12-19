@@ -1,74 +1,229 @@
 {
   "entries": [
     {
-      "capability_id": "CAP-AUX-VALUE-HEAD",
-      "integration_recommendation": "Retain auxiliary utility head ONLY alongside explicit abstention & regret calibration.",
-      "known_confounds": [
-        "Trade-off: lower abstention recall & higher mean regret vs Numeric on seen/unseen stakes."
+      "capability_id": "CAP-V9-A-FREE-S1-CE",
+      "generation": "V9",
+      "holm_adjusted_p_refs": {
+        "V9::A-full-S1-ce_vs_A-free-S1-ce": 1.0
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
       ],
-      "mechanism": "Auxiliary Value Head (Utility(mode='value'))",
-      "source_branch": "Elendril (experiments/v91/model.py)",
-      "status": "DEMONSTRABLY_IMPROVES",
-      "supporting_experiments": [
-        "core-value-223"
-      ]
-    },
-    {
-      "capability_id": "CAP-BYTE-VALUE-REPRESENTATION",
-      "integration_recommendation": "Candidate replacement for separate unmasked float numeric branch.",
-      "known_confounds": [
-        "Requires testing post-observation Step-2 revision and decimal-padding invariance."
-      ],
-      "mechanism": "Unified Byte Stream + Utility Supervision (core:byte_value)",
-      "source_branch": "Elendril (experiments/v91/model.py)",
-      "status": "TRANSFERS_SUCCESSFULLY",
-      "supporting_experiments": [
-        "core-byte_value-223",
-        "core-byte_value-251"
-      ]
-    },
-    {
-      "capability_id": "CAP-RAW-BYTE-CORE",
-      "integration_recommendation": "Preserve as clean control baseline before claiming specialized numerical modules help.",
-      "known_confounds": [
-        "Observed seen-vs-unseen stake generalization degradation in V9.1; verify against all 5 seeds."
-      ],
-      "mechanism": "Unaugmented Byte Decision Core (core:raw)",
-      "source_branch": "Elendril (experiments/v91/model.py)",
+      "mean_fresh_joint_accuracy": 0.0,
+      "n_checkpoints_evaluated": 1,
+      "n_distinct_seeds": 1,
       "status": "WORTH_INVESTIGATING",
-      "supporting_experiments": [
-        "core-raw-223"
-      ]
+      "supporting_checkpoints": [
+        "A-free-S1-ce-109"
+      ],
+      "treatment": "A-free-S1-ce"
     },
     {
-      "capability_id": "CAP-A13-EXECUTED-METACOG",
-      "integration_recommendation": "DO NOT INTEGRATE. Guarded permanently by I09, A18, L11, C01-C16.",
-      "known_confounds": [
-        "Memorized training catalog + halted class imbalance + stale evidence shortcut."
+      "capability_id": "CAP-V9-A-FULL-S1-CE",
+      "generation": "V9",
+      "holm_adjusted_p_refs": {
+        "V9::A-full-S1-ce_vs_A-free-S1-ce": 1.0
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
       ],
-      "mechanism": "A13 ExecutedMetacognitiveController / S20 Curator Split",
-      "source_branch": "Elendril (X8 / X9A historical discovery)",
-      "status": "REFUTED",
-      "supporting_experiments": [
-        "X9A_DISC_A05-Sham_S9_19"
-      ]
+      "mean_fresh_joint_accuracy": 0.05,
+      "n_checkpoints_evaluated": 1,
+      "n_distinct_seeds": 1,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "A-full-S1-ce-109"
+      ],
+      "treatment": "A-full-S1-ce"
     },
     {
-      "capability_id": "CAP-HEXCORE-D20-D23-TESTERS",
-      "integration_recommendation": "Active in permanent GAUNTLET v3.0 73-tester suite.",
-      "known_confounds": [
-        "Analytical mathematical barriers & synthetic unit verification; neural learnability tested separately."
+      "capability_id": "CAP-V9.1-CORE-BYTE_VALUE",
+      "generation": "V9.1",
+      "holm_adjusted_p_refs": {
+        "V9.1::core:byte_value_vs_core:numeric": 1.0,
+        "V9.1::core:byte_value_vs_core:raw": 0.84375,
+        "V9.1::core:byte_value_vs_core:sham": 1.0
+      },
+      "known_limitations": [],
+      "mean_fresh_joint_accuracy": 0.15,
+      "n_checkpoints_evaluated": 3,
+      "n_distinct_seeds": 3,
+      "status": "MEASURED_NO_DOMINANT_GAIN",
+      "supporting_checkpoints": [
+        "core-byte_value-223",
+        "core-byte_value-251",
+        "core-byte_value-277"
       ],
-      "mechanism": "Policy Observability, Two-Class Stopping Balance, Bellman Acquisition, Semigroup Barrier, DTSG Stack, D23 n_eff",
-      "source_branch": "HEXCORE / GAUNTLET v3.0 (A18, L11, C15, D12, C16, I09)",
-      "status": "INDEPENDENTLY_CONFIRMED",
-      "supporting_experiments": [
-        "gauntlet/selfcheck.py",
-        "tests/test_gauntlet_v3_knowledge_extraction.py"
-      ]
+      "treatment": "core:byte_value"
+    },
+    {
+      "capability_id": "CAP-V9.1-CORE-NUMERIC",
+      "generation": "V9.1",
+      "holm_adjusted_p_refs": {
+        "V9.1::core:byte_value_vs_core:numeric": 1.0,
+        "V9.1::core:numeric_vs_core:raw": 0.322265625,
+        "V9.1::core:numeric_vs_core:sham": 0.84375,
+        "V9.1::core:raw_vs_core:numeric": 0.322265625,
+        "V9.1::core:sham_vs_core:numeric": 0.84375,
+        "V9.1::core:value_vs_core:numeric": 1.0
+      },
+      "known_limitations": [],
+      "mean_fresh_joint_accuracy": 0.233333,
+      "n_checkpoints_evaluated": 3,
+      "n_distinct_seeds": 3,
+      "status": "MEASURED_NO_DOMINANT_GAIN",
+      "supporting_checkpoints": [
+        "core-numeric-223",
+        "core-numeric-251",
+        "core-numeric-277"
+      ],
+      "treatment": "core:numeric"
+    },
+    {
+      "capability_id": "CAP-V9.1-CORE-RAW",
+      "generation": "V9.1",
+      "holm_adjusted_p_refs": {
+        "V9.1::core:byte_value_vs_core:raw": 0.84375,
+        "V9.1::core:numeric_vs_core:raw": 0.322265625,
+        "V9.1::core:raw_vs_core:numeric": 0.322265625,
+        "V9.1::core:raw_vs_core:sham": 1.0,
+        "V9.1::core:sham_vs_core:raw": 1.0,
+        "V9.1::core:value_vs_core:raw": 0.0546875
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
+      ],
+      "mean_fresh_joint_accuracy": 0.025,
+      "n_checkpoints_evaluated": 2,
+      "n_distinct_seeds": 2,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "core-raw-223",
+        "core-raw-251"
+      ],
+      "treatment": "core:raw"
+    },
+    {
+      "capability_id": "CAP-V9.1-CORE-SHAM",
+      "generation": "V9.1",
+      "holm_adjusted_p_refs": {
+        "V9.1::core:byte_value_vs_core:sham": 1.0,
+        "V9.1::core:numeric_vs_core:sham": 0.84375,
+        "V9.1::core:raw_vs_core:sham": 1.0,
+        "V9.1::core:sham_vs_core:numeric": 0.84375,
+        "V9.1::core:sham_vs_core:raw": 1.0,
+        "V9.1::core:value_vs_core:sham": 0.45703125
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
+      ],
+      "mean_fresh_joint_accuracy": 0.075,
+      "n_checkpoints_evaluated": 2,
+      "n_distinct_seeds": 2,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "core-sham-223",
+        "core-sham-251"
+      ],
+      "treatment": "core:sham"
+    },
+    {
+      "capability_id": "CAP-V9.1-CORE-VALUE",
+      "generation": "V9.1",
+      "holm_adjusted_p_refs": {
+        "V9.1::core:value_vs_core:numeric": 1.0,
+        "V9.1::core:value_vs_core:raw": 0.0546875,
+        "V9.1::core:value_vs_core:sham": 0.45703125
+      },
+      "known_limitations": [],
+      "mean_fresh_joint_accuracy": 0.266667,
+      "n_checkpoints_evaluated": 3,
+      "n_distinct_seeds": 3,
+      "status": "MEASURED_NO_DOMINANT_GAIN",
+      "supporting_checkpoints": [
+        "core-value-223",
+        "core-value-251",
+        "core-value-277"
+      ],
+      "treatment": "core:value"
+    },
+    {
+      "capability_id": "CAP-X9A-METACOG-EXECUTED-RL-CE+ADAMW+METACOG_VOI_ACTIVE",
+      "generation": "X9A",
+      "holm_adjusted_p_refs": {
+        "X9A::n07v5-residual-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0,
+        "X9A::pure-ce+adamw+broad_fresh_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0,
+        "X9A::pure-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
+      ],
+      "mean_fresh_joint_accuracy": 0.0,
+      "n_checkpoints_evaluated": 1,
+      "n_distinct_seeds": 1,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "X9A_DISC_A13_S9_19"
+      ],
+      "treatment": "metacog-executed-rl-ce+adamw+metacog_voi_active"
+    },
+    {
+      "capability_id": "CAP-X9A-N07V5-RESIDUAL-CE+ADAMW+CURATOR_V2",
+      "generation": "X9A",
+      "holm_adjusted_p_refs": {
+        "X9A::n07v5-residual-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
+      ],
+      "mean_fresh_joint_accuracy": 0.0,
+      "n_checkpoints_evaluated": 2,
+      "n_distinct_seeds": 1,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "X9A_DISC_A05-Sham_S9_19",
+        "X9A_DISC_A15-AdamW_S9_19"
+      ],
+      "treatment": "n07v5-residual-ce+adamw+curator_v2"
+    },
+    {
+      "capability_id": "CAP-X9A-PURE-CE+ADAMW+BROAD_FRESH",
+      "generation": "X9A",
+      "holm_adjusted_p_refs": {
+        "X9A::pure-ce+adamw+broad_fresh_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
+      ],
+      "mean_fresh_joint_accuracy": 0.0,
+      "n_checkpoints_evaluated": 1,
+      "n_distinct_seeds": 1,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "X9A_DISC_A01_S9_19"
+      ],
+      "treatment": "pure-ce+adamw+broad_fresh"
+    },
+    {
+      "capability_id": "CAP-X9A-PURE-CE+ADAMW+CURATOR_V2",
+      "generation": "X9A",
+      "holm_adjusted_p_refs": {
+        "X9A::pure-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0
+      },
+      "known_limitations": [
+        "n_distinct_seeds < 3; cannot generalize across initializations"
+      ],
+      "mean_fresh_joint_accuracy": 0.0,
+      "n_checkpoints_evaluated": 1,
+      "n_distinct_seeds": 1,
+      "status": "WORTH_INVESTIGATING",
+      "supporting_checkpoints": [
+        "X9A_DISC_A02_S9_19"
+      ],
+      "treatment": "pure-ce+adamw+curator_v2"
     }
   ],
-  "entries_count": 5,
-  "findings_count_linked": 3,
+  "entries_count": 11,
+  "findings_count_linked": 18,
   "schema": "gauntlet-capability-registry-v3"
 }

@@ -1,15 +1,19 @@
-# Gauntlet v3
+# Elendril
 
-Measure what the learner can do independently of training.
+[V9.4 results](Experiment%20Result/V9.4/REPORT.md) | 210 jobs verified across four volumes. Uniform local readout recovered 576/576 cross cases from final S20 and S50 dense checkpoints. Old decision retention remains open. BILLION session 1 paused with both checkpoints verified. [Protocol](research/v94/README.md)
 
-The seed 223 replay shows how repeated worlds can change the conclusion. Preserve the original panel and its digest.
+[V9.3 results](Experiment%20Result/V9.3/REPORT.md) | 87/87 complete. S20 solved every practiced B sequence but only 84/2,112 new combinations. Calibration reduced Split Value regret. Replicate Byte Value at S20 and S50. No promotion.
 
-**Next decision** — Does the effect survive equal weighting of distinct worlds? Publish both the original and deduplicated results.
+Build a learner that retains skills and uses them on new problems.
 
-[Scoring](gauntlet/v3/benchmarks.py) · [Statistics](gauntlet/v3/statistics.py) · [Reference replay](Experiment%20Result/Gauntlet/V3_1_REPLAY/RESULTS.md)
+[V9.2 results](Experiment%20Result/V9.2/REPORT.md) · 102/102 fits verified. Split Value missed the decision gate. At S20, balancing answers and weighting digits raised composition accuracy from 9.90% to 21.35% under Numeric. No promotion.
+
+**Next test** Compare a shared one-step state update against the terminal head on unfamiliar operation orders. Measure primitive retention during the first 192 B updates. [Study](research/v93/README.md) | [Feedback](research/v93/PALANTIRI_FEEDBACK.md)
+
+[V9.2 protocol](research/v92/README.md) · [Registry](experiments/v92/plan.py) · [Kaggle notebook](notebooks/ELENDRIL_V92_KAGGLE_T4X2.ipynb) · [V9.1 results](Experiment%20Result/V9.1/REPORT.md)
 
 [Evidence and open work](context.md) · [Agent guide](agent.md) · [Planning](orchestrator_agent.md) · [Execution](execution_agent.md) · [Progress](progress.md)
 
-[Previous overview](https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI/blob/6a7e3e3983aad28754d9be1c9d286859dc42e3f8/README.md)
+[Previous overview](https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI/blob/17cece51fea5e3bcd2b1a7cc0b6206524c804206/README.md)
 
 [License](LICENSE)

@@ -1,4 +1,4 @@
-"""Incremental Model Research Atlas, Cross-Generation Matrix & Automatic Regression Detector."""
+"""Incremental Model Research Atlas, Measured Cross-Generation Matrix & Regression Detector (Zero Slop)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def detect_capability_regressions(
     *,
     tolerance: float = 0.03,
 ) -> dict[str, Any]:
-    """Compare two 18-axis profiles and separate real regressions from unmeasured historical gaps."""
+    """Compare two 18-axis profiles strictly separating regressions from previously unmeasured axes."""
     base_axes = baseline_profile.get("axes", {})
     cand_axes = candidate_profile.get("axes", {})
     deltas: dict[str, dict[str, Any]] = {}
@@ -117,102 +117,81 @@ def detect_capability_regressions(
 def build_cross_generation_matrix(
     evaluated_models: Sequence[Mapping[str, Any]],
     *,
-    historical_records: Sequence[Mapping[str, Any]] | None = None,
+    split_name: str = "fresh_unseen",
 ) -> dict[str, Any]:
-    """Construct cross-generation capability comparison matrix preserving compatibility contracts."""
+    """Construct cross-generation matrix strictly from measured X9A/V9/V9.1 checkpoints with explicit caveats."""
     by_gen: dict[str, list[Mapping[str, Any]]] = {}
     for m in evaluated_models:
         by_gen.setdefault(str(m.get("generation", "Unknown")), []).append(m)
 
     generation_rows: list[dict[str, Any]] = []
-    # Live GAUNTLET-measured generations
-    for gen in ("V9.1", "V9", "X9A"):
-        models = by_gen.get(gen, [])
-        if not models:
-            continue
-        dec = [m["decision_scores"] for m in models if m.get("decision_scores")]
+    for gen in sorted(by_gen):
+        models = by_gen[gen]
+        dec = [
+            (m["decision_scores"].get(split_name) or m["decision_scores"])
+            for m in models
+            if m.get("decision_scores")
+        ]
         comp = [m["comp_ladder_scores"] for m in models if m.get("comp_ladder_scores")]
-        best_joint = max((float(d.get("joint_accuracy", 0.0)) for d in dec), default=None)
-        best_single = max((float(d.get("single_action_accuracy", 0.0)) for d in dec), default=None)
-        mean_flip = (
-            sum(float(d["format_flip_rate"]) for d in dec if d.get("format_flip_rate") is not None)
-            / max(1, sum(1 for d in dec if d.get("format_flip_rate") is not None))
-            if any(d.get("format_flip_rate") is not None for d in dec)
+        few = [m["fewshot_scores"] for m in models if m.get("fewshot_scores")]
+        nat = [m["native_gauntlet"] for m in models if m.get("native_gauntlet")]
+
+        distinct_seeds = sorted({m["seed"] for m in models if m.get("seed") is not None})
+        best_joint = max((float(d.get("joint_accuracy", 0.0)) for d in dec if d.get("n", 0) > 0), default=None)
+        mean_regret = (
+            sum(float(d.get("mean_regret_cents", 0.0)) for d in dec if d.get("n", 0) > 0) / max(1, len(dec))
+            if dec
             else None
         )
-        best_comp = max((float(c.get("overall_accuracy", 0.0)) for c in comp), default=None)
+        flips = [float(d["format_flip_rate"]) for d in dec if d.get("format_flip_rate") is not None]
+        nat_cogs = []
+        for n in nat:
+            rp = (n.get("rating_profiles") or {}).get("cognitive_capabilities")
+            val = rp.get("score_0_100") if isinstance(rp, Mapping) else rp
+            if val is not None:
+                nat_cogs.append(float(val))
+
         generation_rows.append(
             {
                 "generation": gen,
                 "evaluated_checkpoints": len(models),
-                "benchmark_id": "v3_decision_fresh_v1" if dec else "none",
+                "distinct_seeds": distinct_seeds,
+                "split_name": split_name,
+                "benchmark_id": "v3_decision_fresh_v2" if dec else None,
                 "benchmark_identical": bool(dec),
-                "representation_compatible": gen in ("V9.1", "V9", "X9A"),
-                "resources_matched": gen == "V9.1",  # V9/V9.1 differed in updates/scales vs X9A byte-LM
+                "representation_compatible": True,
+                "resources_matched": False,  # Checkpoints span different training scales/updates
                 "causal_interpretation_justified": False,
-                "best_fresh_joint_accuracy": best_joint,
-                "best_fresh_single_accuracy": best_single,
-                "mean_format_flip_rate": mean_flip,
-                "best_compositional_ladder_accuracy": best_comp,
-                "notes": (
-                    "Frozen 4-action head directly evaluated under v3_decision_fresh_v1"
-                    if gen in ("V9.1", "V9")
-                    else "Byte-LM scored via normalized 4-candidate logprob + open byte generation on C-ladder"
+                "best_fresh_joint_accuracy": round(best_joint, 6) if best_joint is not None else None,
+                "mean_fresh_regret_cents": round(mean_regret, 4) if mean_regret is not None else None,
+                "mean_format_flip_rate": round(sum(flips) / len(flips), 6) if flips else None,
+                "best_compositional_accuracy": max((float(c["overall_accuracy"]) for c in comp), default=None),
+                "best_fewshot_unrestricted": max((float(f["unrestricted_accuracy"]) for f in few), default=None),
+                "best_fewshot_constrained": max(
+                    (float(f["constrained_accuracy"]) for f in few if f.get("constrained_accuracy") is not None),
+                    default=None,
                 ),
+                "mean_native_cognitive_profile": round(sum(nat_cogs) / len(nat_cogs), 2) if nat_cogs else None,
             }
         )
 
-    # Historical pre-X9A anchors preserved explicitly as HISTORICAL_EVIDENCE_ONLY unless hydrated locally
-    historical_anchors = list(historical_records or ()) or [
-        {
-            "generation": "X8",
-            "status": "HISTORICAL_AUDITED_DEFECTS",
-            "benchmark_identical": False,
-            "representation_compatible": True,
-            "resources_matched": False,
-            "causal_interpretation_justified": False,
-            "notes": "69 X8 checkpoints audited for substring scoring, Curator split leak, and S20/S50 8192 vs 4096 mismatch.",
-        },
-        {
-            "generation": "V7.15 / V7 / V6 / V5",
-            "status": "HISTORICAL_EVIDENCE_ONLY",
-            "benchmark_identical": False,
-            "representation_compatible": False,
-            "resources_matched": False,
-            "causal_interpretation_justified": False,
-            "notes": "Archived outside current Elendril worktree ZIPs; add local directory/archive to qualify via GAUNTLET v3.",
-        },
-        {
-            "generation": "Hitchhiker",
-            "status": "SIBLING_BRANCH_ARCHIVE",
-            "benchmark_identical": False,
-            "representation_compatible": False,
-            "resources_matched": False,
-            "causal_interpretation_justified": False,
-            "notes": "Dual-route symbolic-neural experiments on Hitchhiker branch; interface adapter stubbed for future hydration.",
-        },
-    ]
-
-    # Automatic within/cross-generation regressions on evaluated models
     regressions: list[dict[str, Any]] = []
     by_profile = [m for m in evaluated_models if m.get("profile")]
-    # Compare each matched seed once. Never let the last row win.
-    by_seed = {}
-    for model in by_profile:
-        if model.get("generation") == "V9.1" and model.get("seed") is not None:
-            by_seed.setdefault(model["seed"], {}).setdefault(model.get("treatment"), []).append(model)
-    for seed, arms in sorted(by_seed.items()):
-        for baseline, candidate in (("numeric", "value"), ("raw", "byte_value"), ("value", "byte_value")):
-            left, right = arms.get("core:" + baseline, []), arms.get("core:" + candidate, [])
-            if len(left) == len(right) == 1:
-                result = detect_capability_regressions(left[0]["profile"], right[0]["profile"])
-                regressions.append(dict(result, seed=seed))
+    # Group regressions across matching-seed pairs within V9.1
+    v91_by_seed_trt: dict[tuple[Any, str], Mapping[str, Any]] = {
+        (m.get("seed"), str(m.get("treatment", ""))): m for m in by_profile if m.get("generation") == "V9.1"
+    }
+    for s in sorted({m.get("seed") for m in by_profile if m.get("generation") == "V9.1" and m.get("seed") is not None}):
+        for ctrl_t, trt_t in (("core:numeric", "core:value"), ("core:raw", "core:byte_value"), ("core:value", "core:byte_value")):
+            if (s, ctrl_t) in v91_by_seed_trt and (s, trt_t) in v91_by_seed_trt:
+                regressions.append(
+                    detect_capability_regressions(v91_by_seed_trt[(s, ctrl_t)]["profile"], v91_by_seed_trt[(s, trt_t)]["profile"])
+                )
 
     return {
         "schema": "gauntlet-historical-comparisons-v3",
         "generated_at": _utc_now_iso(),
         "live_generation_matrix": generation_rows,
-        "historical_generation_anchors": historical_anchors,
         "capability_regressions": regressions,
     }
 
@@ -221,59 +200,48 @@ def build_capability_inheritance_registry(
     findings_payload: Mapping[str, Any],
     evaluated_models: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Produce evidence-backed transferable capability registry (V9 statue-with-many-arms support)."""
-    v91_raw = [m for m in evaluated_models if m.get("generation") == "V9.1" and m.get("treatment") == "core:raw" and m.get("decision_scores")]
-    v91_bv = [m for m in evaluated_models if m.get("generation") == "V9.1" and m.get("treatment") == "core:byte_value" and m.get("decision_scores")]
-    v91_val = [m for m in evaluated_models if m.get("generation") == "V9.1" and m.get("treatment") == "core:value" and m.get("decision_scores")]
-    x9a_cl = [m for m in evaluated_models if m.get("generation") == "X9A" and "A13" in str(m.get("checkpoint_id", ""))]
+    """Derive capability registry strictly from evaluated treatments and Holm-adjusted findings."""
+    entries: list[dict[str, Any]] = []
+    by_gen_trt: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
+    for m in evaluated_models:
+        if m.get("decision_scores"):
+            by_gen_trt.setdefault((str(m.get("generation")), str(m.get("treatment"))), []).append(m)
 
-    entries: list[dict[str, Any]] = [
-        {
-            "capability_id": "CAP-AUX-VALUE-HEAD",
-            "mechanism": "Auxiliary Value Head (Utility(mode='value'))",
-            "status": "MEASURED_ONLY" if v91_val else "WORTH_INVESTIGATING",
-            "source_branch": "Elendril (experiments/v91/model.py)",
-            "supporting_experiments": [m["checkpoint_id"] for m in v91_val[:4]],
-            "known_confounds": ["Check recall and regret on each stake split before drawing conclusions."],
-            "integration_recommendation": "Retain auxiliary utility head ONLY alongside explicit abstention & regret calibration.",
-        },
-        {
-            "capability_id": "CAP-BYTE-VALUE-REPRESENTATION",
-            "mechanism": "Unified Byte Stream + Utility Supervision (core:byte_value)",
-            "status": "MEASURED_ONLY" if v91_bv else "WORTH_INVESTIGATING",
-            "source_branch": "Elendril (experiments/v91/model.py)",
-            "supporting_experiments": [m["checkpoint_id"] for m in v91_bv[:4]],
-            "known_confounds": ["Requires testing post-observation Step-2 revision and decimal-padding invariance."],
-            "integration_recommendation": "Candidate replacement for separate unmasked float numeric branch.",
-        },
-        {
-            "capability_id": "CAP-RAW-BYTE-CORE",
-            "mechanism": "Unaugmented Byte Decision Core (core:raw)",
-            "status": "WORTH_INVESTIGATING",
-            "source_branch": "Elendril (experiments/v91/model.py)",
-            "supporting_experiments": [m["checkpoint_id"] for m in v91_raw[:4]],
-            "known_confounds": ["Observed seen-vs-unseen stake generalization degradation in V9.1; verify against all 5 seeds."],
-            "integration_recommendation": "Preserve as clean control baseline before claiming specialized numerical modules help.",
-        },
-        {
-            "capability_id": "CAP-A13-EXECUTED-METACOG",
-            "mechanism": "A13 ExecutedMetacognitiveController / S20 Curator Split",
-            "status": "REFUTED",
-            "source_branch": "Elendril (X8 / X9A historical discovery)",
-            "supporting_experiments": [m["checkpoint_id"] for m in x9a_cl[:4]] or ["X9A_DISC_A13"],
-            "known_confounds": ["Memorized training catalog + halted class imbalance + stale evidence shortcut."],
-            "integration_recommendation": "DO NOT INTEGRATE. Guarded permanently by I09, A18, L11, C01-C16.",
-        },
-        {
-            "capability_id": "CAP-HEXCORE-D20-D23-TESTERS",
-            "mechanism": "Policy Observability, Two-Class Stopping Balance, Bellman Acquisition, Semigroup Barrier, DTSG Stack, D23 n_eff",
-            "status": "TEST_INFRASTRUCTURE",
-            "source_branch": "HEXCORE / GAUNTLET v3.0 (A18, L11, C15, D12, C16, I09)",
-            "supporting_experiments": ["gauntlet/selfcheck.py", "tests/test_gauntlet_v3_knowledge_extraction.py"],
-            "known_confounds": ["Analytical mathematical barriers & synthetic unit verification; neural learnability tested separately."],
-            "integration_recommendation": "Active in permanent GAUNTLET v3.0 73-tester suite.",
-        },
-    ]
+    holm_pvals = (findings_payload.get("holm_bonferroni") or {}).get("adjusted_p_values", {})
+    for (gen, trt), grp in sorted(by_gen_trt.items()):
+        joints = [float((m["decision_scores"].get("fresh_unseen") or m["decision_scores"]).get("joint_accuracy", 0.0)) for m in grp]
+        seeds = sorted({m.get("seed") for m in grp if m.get("seed") is not None})
+        n_seeds = len(seeds)
+        # Determine status strictly from actual comparisons
+        matching_findings = [
+            f
+            for f in findings_payload.get("findings", ())
+            if trt in str(f.get("claim", "")) and not f.get("is_exploratory", False)
+        ]
+        if n_seeds >= 3 and any(float(f["effect_magnitude"].get("delta_joint_accuracy", 0.0)) > 0.05 for f in matching_findings):
+            status = "DEMONSTRABLY_IMPROVES"
+        elif any(m.get("comp_ladder_scores") or m.get("fewshot_scores") for m in grp):
+            status = "WORTH_INVESTIGATING"
+        else:
+            status = "WORTH_INVESTIGATING" if n_seeds < 3 else "MEASURED_NO_DOMINANT_GAIN"
+
+        entries.append(
+            {
+                "capability_id": f"CAP-{gen}-{trt}".replace(":", "-").upper(),
+                "generation": gen,
+                "treatment": trt,
+                "status": status,
+                "n_checkpoints_evaluated": len(grp),
+                "n_distinct_seeds": n_seeds,
+                "mean_fresh_joint_accuracy": round(sum(joints) / len(joints), 6),
+                "supporting_checkpoints": [m["checkpoint_id"] for m in grp],
+                "known_limitations": (
+                    ["n_distinct_seeds < 3; cannot generalize across initializations"] if n_seeds < 3 else []
+                ),
+                "holm_adjusted_p_refs": {k: v for k, v in holm_pvals.items() if trt in k},
+            }
+        )
+
     return {
         "schema": "gauntlet-capability-registry-v3",
         "entries_count": len(entries),
@@ -283,7 +251,7 @@ def build_capability_inheritance_registry(
 
 
 class ModelResearchAtlas:
-    """Incremental Research Atlas linking models, parameters, architectures, findings & historical lineage."""
+    """Incremental Research Atlas linking models, parameters, architectures, findings & lineage."""
 
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
@@ -316,7 +284,6 @@ class ModelResearchAtlas:
         findings_payload: Mapping[str, Any],
         capability_registry: Mapping[str, Any],
     ) -> dict[str, Any]:
-        """Incrementally merge campaign evidence without rebuilding history from scratch."""
         existing_campaigns = {c.get("campaign_id") for c in self.state["campaigns"]}
         if campaign_id not in existing_campaigns:
             self.state["campaigns"].append(
@@ -352,11 +319,11 @@ class ModelResearchAtlas:
             if m.get("profile"):
                 self.state["profiles"][cid] = m["profile"]
 
-        existing_fids = {f.get("claim") for f in self.state["findings"]}
+        existing_claims = {f.get("claim") for f in self.state["findings"]}
         for f in findings_payload.get("findings", ()):
-            if f.get("claim") not in existing_fids:
+            if f.get("claim") not in existing_claims:
                 self.state["findings"].append(f)
-                existing_fids.add(f.get("claim"))
+                existing_claims.add(f.get("claim"))
 
         self.state["capability_registry"] = list(capability_registry.get("entries", ()))
         self.state["updated_at"] = _utc_now_iso()

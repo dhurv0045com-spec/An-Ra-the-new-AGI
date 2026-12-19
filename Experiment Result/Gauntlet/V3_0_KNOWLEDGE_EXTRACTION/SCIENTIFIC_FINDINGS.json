@@ -1,256 +1,1814 @@
 {
+  "benchmark_id": "v3_decision_fresh_v2",
   "findings": [
     {
       "alternative_explanations": [
-        "Shared numeric branch scale disruption rather than utility representation alone."
+        "Shared representation/scale shifts or unmeasured seeds."
       ],
-      "claim": "V9.1 auxiliary Value utility supervision improves fresh unseen-stake joint accuracy and QUERY recall relative to Numeric, while preserving multi-metric regret/abstention trade-offs.",
-      "confidence": "MEDIUM",
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9 A-full-S1-ce improved paired joint accuracy by +0.050 relative to A-free-S1-ce across 1 shared seed(s) (20 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
       "effect_magnitude": {
-        "delta_joint_rate": 0.25,
-        "regret_summary": {
-          "control_mean_regret": 18.39285714285715,
-          "delta_regret": -10.817857142857148,
-          "treatment_mean_regret": 7.575000000000001
-        }
+        "delta_abstain_recall": 0.0,
+        "delta_joint_accuracy": 0.05,
+        "delta_mean_regret_cents": -9.245000000000005,
+        "delta_query_recall": 0.066667
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9 A-full-S1-ce and A-free-S1-ce on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-001",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9 A-full-S1-ce vs A-free-S1-ce.",
+      "relevant_control": "V9 A-free-S1-ce (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 1.0,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 20,
+        "n_seeds": 1,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          109
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.05,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:byte_value worsened paired joint accuracy by -0.083 relative to core:numeric across 3 shared seed(s) (60 paired parents).",
+      "confidence": "LOW",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.033333,
+        "delta_joint_accuracy": -0.08333333333333334,
+        "delta_mean_regret_cents": 3.3591666666666598,
+        "delta_query_recall": 0.4
       },
       "evidence_level": "CONTROLLED_TREATMENT_DIFF",
       "failure_class": "LEARNING_FAILURE",
       "falsification_conditions": [
-        "Re-test over all 5 paired V9.1 seeds on unseen stakes + matched byte_value comparator."
-      ],
-      "finding_id": "FINDING-001",
-      "is_exploratory": false,
-      "known_limitations": [
-        "V9.1 Utility models do not expose open-ended byte generation on GAUNTLET v3 fresh unseen stakes without 4-action head."
-      ],
-      "recommended_next_investigation": "Compare core:byte_value vs core:value vs core:raw across all 5 seeds on unseen stakes and closed-loop post-observation revision.",
-      "relevant_control": "V9.1 core:numeric (identical architecture, seeds, updates & numeric branch)",
-      "supporting_evidence": {
-        "holm_adjusted_p": 0.046875,
-        "n_paired_parents": 28,
-        "shared_seeds": [
-          223
-        ]
-      },
-      "tradeoffs": [
-        "Value lowers abstain_recall (0.429 vs 0.000)."
-      ],
-      "uncertainty": {
-        "exact_mcnemar_p": 0.015625,
-        "note": "Single/paired seed sample; formal population bootstrap requires >=3 seeds evaluated."
-      }
-    },
-    {
-      "alternative_explanations": [
-        "Muting shifts output logit calibration distribution globally rather than preserving baseline scale."
-      ],
-      "claim": "V9.1 models with a separate numeric pathway depend causally on that branch on unseen fresh stakes, though activation-scale perturbation confounds strict pathway attribution.",
-      "confidence": "MEDIUM",
-      "effect_magnitude": {
-        "mean_abs_joint_drop": 0.10714285714285714
-      },
-      "evidence_level": "DIRECTIONAL_CAUSAL_INTERVENTION",
-      "failure_class": null,
-      "falsification_conditions": [
-        "If Byte_value matches Value on unseen stakes with lower format flip rate, the separate numeric branch is non-essential."
+        "Evaluate all remaining seeds for V9.1 core:byte_value and core:numeric on disjoint unseen stakes."
       ],
       "finding_id": "FINDING-002",
       "is_exploratory": false,
       "known_limitations": [
-        "Requires matching clean Byte_value (no numeric network) to test necessity vs convenience."
+        "Zero-shot Step-1 logit decision evaluation only unless paired with closed-loop bytes."
       ],
-      "recommended_next_investigation": "Retire separate unmasked numeric shortcut if Byte_value + normalized price dominates on Pareto frontier.",
-      "relevant_control": "Norm-matched random weight perturbation sham on numeric output layer",
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:byte_value vs core:numeric.",
+      "relevant_control": "V9.1 core:numeric (matched seeds)",
+      "split_name": "fresh_unseen",
       "supporting_evidence": {
-        "max_joint_drop": 0.25,
-        "models_intervened": [
-          "core-value-223",
-          "core-numeric-223",
-          "core-sham-223",
-          "rep1-value-1223",
-          "rep1-numeric-1223"
+        "exact_mcnemar_p": 0.332305908203125,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 60,
+        "n_seeds": 3,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251,
+          277
         ]
       },
-      "tradeoffs": [],
+      "tradeoffs": [
+        "mean_regret changed by +3.36c vs core:numeric"
+      ],
       "uncertainty": {
-        "n_models": 5
+        "ci95": [
+          -0.3,
+          0.1
+        ],
+        "mean": -0.08333333333333333,
+        "n_parents": 20,
+        "n_seeds": 3,
+        "seed_means": [
+          0.0,
+          -0.1,
+          -0.15
+        ],
+        "status": "COMPUTED"
       }
     },
     {
       "alternative_explanations": [
-        "Shared transformer core gradient magnitude difference rather than transferable operator skill."
+        "Shared representation/scale shifts or unmeasured seeds."
       ],
-      "claim": "EXPLORATORY: Long-horizon Rep1 Value training reached higher secondary language composition validation (34.69% vs 20.94% Numeric) despite unchanged primary VOI objective.",
-      "confidence": "EXPLORATORY_ONLY",
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:raw worsened paired joint accuracy by -0.200 relative to core:numeric across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
       "effect_magnitude": {
-        "delta_composition": 0.1375
+        "delta_abstain_recall": -0.35,
+        "delta_joint_accuracy": -0.2,
+        "delta_mean_regret_cents": 77.71499999999999,
+        "delta_query_recall": -0.333333
       },
-      "evidence_level": "REPLICATED_ASSOCIATION",
-      "failure_class": null,
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
       "falsification_conditions": [
-        "Evaluate saved rep1-value & rep1-numeric weights directly through native GAUNTLET compositional depth & symbol-rename ladders."
+        "Evaluate all remaining seeds for V9.1 core:raw and core:numeric on disjoint unseen stakes."
       ],
       "finding_id": "FINDING-003",
       "is_exploratory": true,
       "known_limitations": [
-        "Measured only on shared 64-case validation guard, not fresh unseen-operator GAUNTLET panels."
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
       ],
-      "recommended_next_investigation": "Run frozen T2 compositional depth ladder (C02/C04/D11) across all Rep1/Rep2 checkpoints in the GPU Kaggle Extraction Notebook.",
-      "relevant_control": "Rep1 core:numeric at 8,192 updates",
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:raw vs core:numeric.",
+      "relevant_control": "V9.1 core:numeric (matched seeds)",
+      "split_name": "fresh_unseen",
       "supporting_evidence": {
-        "rep1_numeric_comp": 0.2094,
-        "rep1_value_comp": 0.3469,
-        "source": "V9.1 Owner Report (rep1_value vs rep1_numeric)"
+        "exact_mcnemar_p": 0.021484375,
+        "holm_adjusted_p": 0.322265625,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [
+        "abstain_recall changed by -0.350 vs core:numeric",
+        "mean_regret changed by +77.71c vs core:numeric",
+        "query_recall changed by -0.333 vs core:numeric"
+      ],
+      "uncertainty": {
+        "ci95": null,
+        "mean": -0.2,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          -0.05,
+          -0.35
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:sham worsened paired joint accuracy by -0.150 relative to core:numeric across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": -0.1,
+        "delta_joint_accuracy": -0.15000000000000002,
+        "delta_mean_regret_cents": -1.7687500000000043,
+        "delta_query_recall": 0.433333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:sham and core:numeric on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-004",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:sham vs core:numeric.",
+      "relevant_control": "V9.1 core:numeric (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.0703125,
+        "holm_adjusted_p": 0.84375,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [
+        "abstain_recall changed by -0.100 vs core:numeric"
+      ],
+      "uncertainty": {
+        "ci95": null,
+        "mean": -0.15,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0,
+          -0.3
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:value improved paired joint accuracy by +0.033 relative to core:numeric across 3 shared seed(s) (60 paired parents).",
+      "confidence": "LOW",
+      "effect_magnitude": {
+        "delta_abstain_recall": -0.1,
+        "delta_joint_accuracy": 0.033333333333333326,
+        "delta_mean_regret_cents": 4.960000000000001,
+        "delta_query_recall": 0.222222
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:value and core:numeric on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-005",
+      "is_exploratory": false,
+      "known_limitations": [
+        "Zero-shot Step-1 logit decision evaluation only unless paired with closed-loop bytes."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:value vs core:numeric.",
+      "relevant_control": "V9.1 core:numeric (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.8318119049072266,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 60,
+        "n_seeds": 3,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251,
+          277
+        ]
+      },
+      "tradeoffs": [
+        "abstain_recall changed by -0.100 vs core:numeric",
+        "mean_regret changed by +4.96c vs core:numeric"
+      ],
+      "uncertainty": {
+        "ci95": [
+          -0.2833333333333333,
+          0.38333333333333336
+        ],
+        "mean": 0.03333333333333333,
+        "n_parents": 20,
+        "n_seeds": 3,
+        "seed_means": [
+          0.35,
+          -0.2,
+          -0.05
+        ],
+        "status": "COMPUTED"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:byte_value improved paired joint accuracy by +0.150 relative to core:raw across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.4,
+        "delta_joint_accuracy": 0.15,
+        "delta_mean_regret_cents": -68.90625,
+        "delta_query_recall": 0.733333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:byte_value and core:raw on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-006",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:byte_value vs core:raw.",
+      "relevant_control": "V9.1 core:raw (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.0703125,
+        "holm_adjusted_p": 0.84375,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
       },
       "tradeoffs": [],
       "uncertainty": {
-        "note": "Post-hoc secondary endpoint outside primary confirmatory family; NOT adjusted for multiple testing."
+        "ci95": null,
+        "mean": 0.15,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05,
+          0.25
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:numeric improved paired joint accuracy by +0.200 relative to core:raw across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.35,
+        "delta_joint_accuracy": 0.2,
+        "delta_mean_regret_cents": -77.71499999999999,
+        "delta_query_recall": 0.333333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:numeric and core:raw on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-007",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:numeric vs core:raw.",
+      "relevant_control": "V9.1 core:raw (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.021484375,
+        "holm_adjusted_p": 0.322265625,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.2,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05,
+          0.35
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:sham improved paired joint accuracy by +0.050 relative to core:raw across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.25,
+        "delta_joint_accuracy": 0.049999999999999996,
+        "delta_mean_regret_cents": -79.48374999999999,
+        "delta_query_recall": 0.766667
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:sham and core:raw on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-008",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:sham vs core:raw.",
+      "relevant_control": "V9.1 core:raw (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.625,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.05,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05,
+          0.05
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:value improved paired joint accuracy by +0.275 relative to core:raw across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.4,
+        "delta_joint_accuracy": 0.27499999999999997,
+        "delta_mean_regret_cents": -84.33749999999999,
+        "delta_query_recall": 0.533333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:value and core:raw on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-009",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:value vs core:raw.",
+      "relevant_control": "V9.1 core:raw (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.00341796875,
+        "holm_adjusted_p": 0.0546875,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.275,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.4,
+          0.15
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:byte_value improved paired joint accuracy by +0.100 relative to core:sham across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.15,
+        "delta_joint_accuracy": 0.09999999999999999,
+        "delta_mean_regret_cents": 10.577499999999993,
+        "delta_query_recall": -0.033333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:byte_value and core:sham on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-010",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:byte_value vs core:sham.",
+      "relevant_control": "V9.1 core:sham (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.2890625,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [
+        "mean_regret changed by +10.58c vs core:sham"
+      ],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.1,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0,
+          0.2
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:numeric improved paired joint accuracy by +0.150 relative to core:sham across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.1,
+        "delta_joint_accuracy": 0.15000000000000002,
+        "delta_mean_regret_cents": 1.7687500000000043,
+        "delta_query_recall": -0.433333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:numeric and core:sham on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-011",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:numeric vs core:sham.",
+      "relevant_control": "V9.1 core:sham (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.0703125,
+        "holm_adjusted_p": 0.84375,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [
+        "mean_regret changed by +1.77c vs core:sham",
+        "query_recall changed by -0.433 vs core:sham"
+      ],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.15,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0,
+          0.3
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:raw worsened paired joint accuracy by -0.050 relative to core:sham across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": -0.25,
+        "delta_joint_accuracy": -0.049999999999999996,
+        "delta_mean_regret_cents": 79.48374999999999,
+        "delta_query_recall": -0.766667
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:raw and core:sham on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-012",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:raw vs core:sham.",
+      "relevant_control": "V9.1 core:sham (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.625,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [
+        "abstain_recall changed by -0.250 vs core:sham",
+        "mean_regret changed by +79.48c vs core:sham",
+        "query_recall changed by -0.767 vs core:sham"
+      ],
+      "uncertainty": {
+        "ci95": null,
+        "mean": -0.05,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          -0.05,
+          -0.05
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], V9.1 core:value improved paired joint accuracy by +0.225 relative to core:sham across 2 shared seed(s) (40 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.15,
+        "delta_joint_accuracy": 0.22499999999999998,
+        "delta_mean_regret_cents": -4.853749999999998,
+        "delta_query_recall": -0.233333
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": "LEARNING_FAILURE",
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for V9.1 core:value and core:sham on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-013",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for V9.1 core:value vs core:sham.",
+      "relevant_control": "V9.1 core:sham (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 0.03515625,
+        "holm_adjusted_p": 0.45703125,
+        "n_paired_parents": 40,
+        "n_seeds": 2,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          223,
+          251
+        ]
+      },
+      "tradeoffs": [
+        "query_recall changed by -0.233 vs core:sham"
+      ],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.225,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.35,
+          0.1
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], X9A n07v5-residual-ce+adamw+curator_v2 matched paired joint accuracy by +0.000 relative to metacog-executed-rl-ce+adamw+metacog_voi_active across 1 shared seed(s) (20 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.0,
+        "delta_joint_accuracy": 0.0,
+        "delta_mean_regret_cents": -7.274999999999999,
+        "delta_query_recall": 0.066667
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for X9A n07v5-residual-ce+adamw+curator_v2 and metacog-executed-rl-ce+adamw+metacog_voi_active on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-014",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for X9A n07v5-residual-ce+adamw+curator_v2 vs metacog-executed-rl-ce+adamw+metacog_voi_active.",
+      "relevant_control": "X9A metacog-executed-rl-ce+adamw+metacog_voi_active (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 1.0,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 20,
+        "n_seeds": 1,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          19
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.0,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], X9A pure-ce+adamw+broad_fresh matched paired joint accuracy by +0.000 relative to metacog-executed-rl-ce+adamw+metacog_voi_active across 1 shared seed(s) (20 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.0,
+        "delta_joint_accuracy": 0.0,
+        "delta_mean_regret_cents": -7.274999999999999,
+        "delta_query_recall": 0.066667
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for X9A pure-ce+adamw+broad_fresh and metacog-executed-rl-ce+adamw+metacog_voi_active on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-015",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for X9A pure-ce+adamw+broad_fresh vs metacog-executed-rl-ce+adamw+metacog_voi_active.",
+      "relevant_control": "X9A metacog-executed-rl-ce+adamw+metacog_voi_active (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 1.0,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 20,
+        "n_seeds": 1,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          19
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.0,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Shared representation/scale shifts or unmeasured seeds."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "On v3_decision_fresh_v2 [fresh_unseen], X9A pure-ce+adamw+curator_v2 matched paired joint accuracy by +0.000 relative to metacog-executed-rl-ce+adamw+metacog_voi_active across 1 shared seed(s) (20 paired parents).",
+      "confidence": "INSUFFICIENT_SEEDS",
+      "effect_magnitude": {
+        "delta_abstain_recall": 0.0,
+        "delta_joint_accuracy": 0.0,
+        "delta_mean_regret_cents": -7.274999999999999,
+        "delta_query_recall": 0.066667
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Evaluate all remaining seeds for X9A pure-ce+adamw+curator_v2 and metacog-executed-rl-ce+adamw+metacog_voi_active on disjoint unseen stakes."
+      ],
+      "finding_id": "FINDING-016",
+      "is_exploratory": true,
+      "known_limitations": [
+        "Evaluated on < 3 seeds; seed bootstrap CI withheld."
+      ],
+      "recommended_next_investigation": "Complete full multi-seed cohort extraction for X9A pure-ce+adamw+curator_v2 vs metacog-executed-rl-ce+adamw+metacog_voi_active.",
+      "relevant_control": "X9A metacog-executed-rl-ce+adamw+metacog_voi_active (matched seeds)",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "exact_mcnemar_p": 1.0,
+        "holm_adjusted_p": 1.0,
+        "n_paired_parents": 20,
+        "n_seeds": 1,
+        "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+        "shared_seeds": [
+          19
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "ci95": null,
+        "mean": 0.0,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Global logit scale shift under zeroing rather than fine-grained arithmetic computation."
+      ],
+      "benchmark_id": "v3_decision_fresh_v2",
+      "claim": "Numeric-branch muting across 6 non-sham V9.1 checkpoint(s) produced mean action flip rate 0.421 and mean joint accuracy delta +0.200 (norm-matched sham flip rate 0.417).",
+      "confidence": "MEDIUM",
+      "effect_magnitude": {
+        "mean_action_flip_rate": 0.420833,
+        "mean_joint_drop_under_mute": 0.2
+      },
+      "evidence_level": "DIRECTIONAL_CAUSAL_INTERVENTION",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Compare clean vs muted across all seeds against Byte_value (no numeric branch)."
+      ],
+      "finding_id": "FINDING-017",
+      "is_exploratory": false,
+      "known_limitations": [
+        "Measures mechanism sensitivity/dependence, not general multi-step internal computation."
+      ],
+      "recommended_next_investigation": "Verify whether normalized byte representations match Utility without an unmasked numeric branch.",
+      "relevant_control": "Norm-matched random weight perturbation sham on numeric output layer",
+      "split_name": "fresh_unseen",
+      "supporting_evidence": {
+        "mean_action_flip_rate": 0.420833,
+        "mean_joint_drop_under_mute": 0.2,
+        "mean_sham_flip_rate": 0.416667,
+        "models_tested": [
+          "core-numeric-223",
+          "core-value-223",
+          "core-numeric-251",
+          "core-value-251",
+          "core-numeric-277",
+          "core-value-277"
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "n_models": 6
+      }
+    },
+    {
+      "alternative_explanations": [
+        "Narrow S9 capacity or output-head formatting weakness vs rule induction failure."
+      ],
+      "benchmark_id": "v3_comp_reuse_ladder_v2+v3_fewshot_ladder_v2",
+      "claim": "Generative checkpoints evaluated on compositional 4-view + operator-reuse ladder (n=5, mean_acc=0.040) and multi-control few-shot ladder (n=5, unrestricted=0.008, constrained=0.080).",
+      "confidence": "MEDIUM",
+      "effect_magnitude": {
+        "mean_compositional_accuracy": 0.04,
+        "mean_fewshot_constrained": 0.07999999999999999,
+        "mean_fewshot_unrestricted": 0.008
+      },
+      "evidence_level": "CONTROLLED_TREATMENT_DIFF",
+      "failure_class": null,
+      "falsification_conditions": [
+        "Check output_support_gap across all 54 X9A checkpoints on GPU."
+      ],
+      "finding_id": "FINDING-018",
+      "is_exploratory": false,
+      "known_limitations": [
+        "Limited to checkpoints exposing open byte-generation heads."
+      ],
+      "recommended_next_investigation": "Separate decoding/format calibration failures from rule induction where constrained > unrestricted.",
+      "relevant_control": "Shuffled demos, corrupted labels & length-matched irrelevant controls",
+      "split_name": "generative_ladders",
+      "supporting_evidence": {
+        "comp_models": [
+          "X9A_DISC_A01_S9_19",
+          "X9A_DISC_A02_S9_19",
+          "X9A_DISC_A05-Sham_S9_19",
+          "X9A_DISC_A13_S9_19",
+          "X9A_DISC_A15-AdamW_S9_19"
+        ],
+        "fewshot_models": [
+          "X9A_DISC_A01_S9_19",
+          "X9A_DISC_A02_S9_19",
+          "X9A_DISC_A05-Sham_S9_19",
+          "X9A_DISC_A13_S9_19",
+          "X9A_DISC_A15-AdamW_S9_19"
+        ]
+      },
+      "tradeoffs": [],
+      "uncertainty": {
+        "n_generative_models": 5
       }
     }
   ],
-  "findings_count": 3,
+  "findings_count": 18,
   "holm_bonferroni": {
     "adjusted_list": [
-      0.046875,
-      0.75390625,
-      0.046875
+      1.0,
+      1.0,
+      0.322265625,
+      0.84375,
+      1.0,
+      0.84375,
+      0.322265625,
+      1.0,
+      0.0546875,
+      1.0,
+      0.84375,
+      1.0,
+      0.45703125,
+      1.0,
+      1.0,
+      1.0
     ],
     "adjusted_p_values": {
-      "V9.1_byte_value_vs_value": 0.75390625,
-      "V9.1_raw_vs_value": 0.046875,
-      "V9.1_value_vs_numeric": 0.046875
+      "V9.1::core:byte_value_vs_core:numeric": 1.0,
+      "V9.1::core:byte_value_vs_core:raw": 0.84375,
+      "V9.1::core:byte_value_vs_core:sham": 1.0,
+      "V9.1::core:numeric_vs_core:raw": 0.322265625,
+      "V9.1::core:numeric_vs_core:sham": 0.84375,
+      "V9.1::core:raw_vs_core:numeric": 0.322265625,
+      "V9.1::core:raw_vs_core:sham": 1.0,
+      "V9.1::core:sham_vs_core:numeric": 0.84375,
+      "V9.1::core:sham_vs_core:raw": 1.0,
+      "V9.1::core:value_vs_core:numeric": 1.0,
+      "V9.1::core:value_vs_core:raw": 0.0546875,
+      "V9.1::core:value_vs_core:sham": 0.45703125,
+      "V9::A-full-S1-ce_vs_A-free-S1-ce": 1.0,
+      "X9A::n07v5-residual-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0,
+      "X9A::pure-ce+adamw+broad_fresh_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0,
+      "X9A::pure-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": 1.0
     },
     "alpha": 0.05,
-    "family_size": 3,
-    "m": 3,
+    "family_size": 16,
+    "m": 16,
     "rejected": {
-      "V9.1_byte_value_vs_value": false,
-      "V9.1_raw_vs_value": true,
-      "V9.1_value_vs_numeric": true
+      "V9.1::core:byte_value_vs_core:numeric": false,
+      "V9.1::core:byte_value_vs_core:raw": false,
+      "V9.1::core:byte_value_vs_core:sham": false,
+      "V9.1::core:numeric_vs_core:raw": false,
+      "V9.1::core:numeric_vs_core:sham": false,
+      "V9.1::core:raw_vs_core:numeric": false,
+      "V9.1::core:raw_vs_core:sham": false,
+      "V9.1::core:sham_vs_core:numeric": false,
+      "V9.1::core:sham_vs_core:raw": false,
+      "V9.1::core:value_vs_core:numeric": false,
+      "V9.1::core:value_vs_core:raw": false,
+      "V9.1::core:value_vs_core:sham": false,
+      "V9::A-full-S1-ce_vs_A-free-S1-ce": false,
+      "X9A::n07v5-residual-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": false,
+      "X9A::pure-ce+adamw+broad_fresh_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": false,
+      "X9A::pure-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": false
     },
-    "rejected_keys": [
-      "V9.1_value_vs_numeric",
-      "V9.1_raw_vs_value"
-    ],
+    "rejected_keys": [],
     "schema": "anra-planthir-holm-bonferroni-v1",
     "scope_note": "Holm-Bonferroni adjusts strictly within this declared comparison family; exploratory reruns remain unadjusted."
   },
   "pairwise_comparisons": {
-    "V9.1_byte_value_vs_value": {
-      "control_rate": 0.25,
-      "delta_rate": -0.07142857142857142,
+    "V9.1::core:byte_value_vs_core:numeric": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.23333333333333334,
+      "crossed_bootstrap": {
+        "ci95": [
+          -0.3,
+          0.1
+        ],
+        "mean": -0.08333333333333333,
+        "n_parents": 20,
+        "n_seeds": 3,
+        "seed_means": [
+          0.0,
+          -0.1,
+          -0.15
+        ],
+        "status": "COMPUTED"
+      },
+      "delta_abstain_recall": 0.033333,
+      "delta_query_recall": 0.4,
+      "delta_rate": -0.08333333333333334,
       "exact_mcnemar": {
-        "accuracy_delta": -0.07142857142857142,
-        "b_baseline_only": 6,
-        "both_correct": 1,
-        "both_wrong": 17,
-        "c_treatment_only": 4,
-        "discordant": 10,
-        "n": 28,
-        "p_value": 0.75390625,
+        "accuracy_delta": -0.08333333333333333,
+        "b_baseline_only": 11,
+        "both_correct": 3,
+        "both_wrong": 40,
+        "c_treatment_only": 6,
+        "discordant": 17,
+        "n": 60,
+        "p_value": 0.332305908203125,
         "schema": "anra-planthir-mcnemar-v1",
         "significant_at_005": false
       },
       "experimental_unit": "case",
-      "gains": 4,
-      "losses": 6,
-      "n": 28,
+      "gains": 6,
+      "losses": 11,
+      "n": 60,
+      "n_seeds": 3,
       "parent_summary": null,
       "regret_summary": {
-        "control_mean_regret": 7.575000000000001,
-        "delta_regret": 21.642857142857146,
-        "treatment_mean_regret": 29.217857142857145
+        "control_mean_regret": 31.045,
+        "delta_regret": 3.3591666666666598,
+        "treatment_mean_regret": 34.40416666666666
       },
       "shared_seeds": [
-        223
+        223,
+        251,
+        277
       ],
       "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
       "status": "COMPUTED",
-      "treatment_rate": 0.17857142857142858
+      "treatment_rate": 0.15
     },
-    "V9.1_raw_vs_value": {
-      "control_rate": 0.25,
-      "delta_rate": -0.25,
-      "exact_mcnemar": {
-        "accuracy_delta": -0.25,
-        "b_baseline_only": 7,
-        "both_correct": 0,
-        "both_wrong": 21,
-        "c_treatment_only": 0,
-        "discordant": 7,
-        "n": 28,
-        "p_value": 0.015625,
-        "schema": "anra-planthir-mcnemar-v1",
-        "significant_at_005": true
+    "V9.1::core:byte_value_vs_core:raw": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.025,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.15,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05,
+          0.25
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
       },
-      "experimental_unit": "case",
-      "gains": 0,
-      "losses": 7,
-      "n": 28,
-      "parent_summary": null,
-      "regret_summary": {
-        "control_mean_regret": 7.575000000000001,
-        "delta_regret": 94.66071428571423,
-        "treatment_mean_regret": 102.23571428571424
-      },
-      "shared_seeds": [
-        223
-      ],
-      "significant_unadjusted": true,
-      "status": "COMPUTED",
-      "treatment_rate": 0.0
-    },
-    "V9.1_value_vs_numeric": {
-      "control_rate": 0.0,
-      "delta_rate": 0.25,
+      "delta_abstain_recall": 0.4,
+      "delta_query_recall": 0.733333,
+      "delta_rate": 0.15,
       "exact_mcnemar": {
-        "accuracy_delta": 0.25,
-        "b_baseline_only": 0,
+        "accuracy_delta": 0.15,
+        "b_baseline_only": 1,
         "both_correct": 0,
-        "both_wrong": 21,
+        "both_wrong": 32,
         "c_treatment_only": 7,
-        "discordant": 7,
-        "n": 28,
-        "p_value": 0.015625,
+        "discordant": 8,
+        "n": 40,
+        "p_value": 0.0703125,
         "schema": "anra-planthir-mcnemar-v1",
-        "significant_at_005": true
+        "significant_at_005": false
       },
       "experimental_unit": "case",
       "gains": 7,
-      "losses": 0,
-      "n": 28,
+      "losses": 1,
+      "n": 40,
+      "n_seeds": 2,
       "parent_summary": null,
       "regret_summary": {
-        "control_mean_regret": 18.39285714285715,
-        "delta_regret": -10.817857142857148,
-        "treatment_mean_regret": 7.575000000000001
+        "control_mean_regret": 106.52499999999999,
+        "delta_regret": -68.90625,
+        "treatment_mean_regret": 37.61874999999999
       },
       "shared_seeds": [
-        223
+        223,
+        251
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.175
+    },
+    "V9.1::core:byte_value_vs_core:sham": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.075,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.1,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0,
+          0.2
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.15,
+      "delta_query_recall": -0.033333,
+      "delta_rate": 0.09999999999999999,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.1,
+        "b_baseline_only": 2,
+        "both_correct": 1,
+        "both_wrong": 31,
+        "c_treatment_only": 6,
+        "discordant": 8,
+        "n": 40,
+        "p_value": 0.2890625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 6,
+      "losses": 2,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 27.041249999999998,
+        "delta_regret": 10.577499999999993,
+        "treatment_mean_regret": 37.61874999999999
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.175
+    },
+    "V9.1::core:numeric_vs_core:raw": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.025,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.2,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05,
+          0.35
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.35,
+      "delta_query_recall": 0.333333,
+      "delta_rate": 0.2,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.2,
+        "b_baseline_only": 1,
+        "both_correct": 0,
+        "both_wrong": 30,
+        "c_treatment_only": 9,
+        "discordant": 10,
+        "n": 40,
+        "p_value": 0.021484375,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "experimental_unit": "case",
+      "gains": 9,
+      "losses": 1,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 106.52499999999999,
+        "delta_regret": -77.71499999999999,
+        "treatment_mean_regret": 28.810000000000002
+      },
+      "shared_seeds": [
+        223,
+        251
       ],
       "significant_unadjusted": true,
+      "split_name": "fresh_unseen",
       "status": "COMPUTED",
-      "treatment_rate": 0.25
+      "treatment_rate": 0.225
+    },
+    "V9.1::core:numeric_vs_core:sham": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.075,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.15,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0,
+          0.3
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.1,
+      "delta_query_recall": -0.433333,
+      "delta_rate": 0.15000000000000002,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.15,
+        "b_baseline_only": 1,
+        "both_correct": 2,
+        "both_wrong": 30,
+        "c_treatment_only": 7,
+        "discordant": 8,
+        "n": 40,
+        "p_value": 0.0703125,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 7,
+      "losses": 1,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 27.041249999999998,
+        "delta_regret": 1.7687500000000043,
+        "treatment_mean_regret": 28.810000000000002
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.225
+    },
+    "V9.1::core:raw_vs_core:numeric": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.225,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": -0.2,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          -0.05,
+          -0.35
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": -0.35,
+      "delta_query_recall": -0.333333,
+      "delta_rate": -0.2,
+      "exact_mcnemar": {
+        "accuracy_delta": -0.2,
+        "b_baseline_only": 9,
+        "both_correct": 0,
+        "both_wrong": 30,
+        "c_treatment_only": 1,
+        "discordant": 10,
+        "n": 40,
+        "p_value": 0.021484375,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "experimental_unit": "case",
+      "gains": 1,
+      "losses": 9,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 28.810000000000002,
+        "delta_regret": 77.71499999999999,
+        "treatment_mean_regret": 106.52499999999999
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": true,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.025
+    },
+    "V9.1::core:raw_vs_core:sham": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.075,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": -0.05,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          -0.05,
+          -0.05
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": -0.25,
+      "delta_query_recall": -0.766667,
+      "delta_rate": -0.049999999999999996,
+      "exact_mcnemar": {
+        "accuracy_delta": -0.05,
+        "b_baseline_only": 3,
+        "both_correct": 0,
+        "both_wrong": 36,
+        "c_treatment_only": 1,
+        "discordant": 4,
+        "n": 40,
+        "p_value": 0.625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 1,
+      "losses": 3,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 27.041249999999998,
+        "delta_regret": 79.48374999999999,
+        "treatment_mean_regret": 106.52499999999999
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.025
+    },
+    "V9.1::core:sham_vs_core:numeric": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.225,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": -0.15,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0,
+          -0.3
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": -0.1,
+      "delta_query_recall": 0.433333,
+      "delta_rate": -0.15000000000000002,
+      "exact_mcnemar": {
+        "accuracy_delta": -0.15,
+        "b_baseline_only": 7,
+        "both_correct": 2,
+        "both_wrong": 30,
+        "c_treatment_only": 1,
+        "discordant": 8,
+        "n": 40,
+        "p_value": 0.0703125,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 1,
+      "losses": 7,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 28.810000000000002,
+        "delta_regret": -1.7687500000000043,
+        "treatment_mean_regret": 27.041249999999998
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.075
+    },
+    "V9.1::core:sham_vs_core:raw": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.025,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.05,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05,
+          0.05
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.25,
+      "delta_query_recall": 0.766667,
+      "delta_rate": 0.049999999999999996,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.05,
+        "b_baseline_only": 1,
+        "both_correct": 0,
+        "both_wrong": 36,
+        "c_treatment_only": 3,
+        "discordant": 4,
+        "n": 40,
+        "p_value": 0.625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 3,
+      "losses": 1,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 106.52499999999999,
+        "delta_regret": -79.48374999999999,
+        "treatment_mean_regret": 27.041249999999998
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.075
+    },
+    "V9.1::core:value_vs_core:numeric": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.23333333333333334,
+      "crossed_bootstrap": {
+        "ci95": [
+          -0.2833333333333333,
+          0.38333333333333336
+        ],
+        "mean": 0.03333333333333333,
+        "n_parents": 20,
+        "n_seeds": 3,
+        "seed_means": [
+          0.35,
+          -0.2,
+          -0.05
+        ],
+        "status": "COMPUTED"
+      },
+      "delta_abstain_recall": -0.1,
+      "delta_query_recall": 0.222222,
+      "delta_rate": 0.033333333333333326,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.03333333333333333,
+        "b_baseline_only": 10,
+        "both_correct": 4,
+        "both_wrong": 34,
+        "c_treatment_only": 12,
+        "discordant": 22,
+        "n": 60,
+        "p_value": 0.8318119049072266,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 12,
+      "losses": 10,
+      "n": 60,
+      "n_seeds": 3,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 31.045,
+        "delta_regret": 4.960000000000001,
+        "treatment_mean_regret": 36.005
+      },
+      "shared_seeds": [
+        223,
+        251,
+        277
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.26666666666666666
+    },
+    "V9.1::core:value_vs_core:raw": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.025,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.275,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.4,
+          0.15
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.4,
+      "delta_query_recall": 0.533333,
+      "delta_rate": 0.27499999999999997,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.275,
+        "b_baseline_only": 1,
+        "both_correct": 0,
+        "both_wrong": 27,
+        "c_treatment_only": 12,
+        "discordant": 13,
+        "n": 40,
+        "p_value": 0.00341796875,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "experimental_unit": "case",
+      "gains": 12,
+      "losses": 1,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 106.52499999999999,
+        "delta_regret": -84.33749999999999,
+        "treatment_mean_regret": 22.1875
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": true,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.3
+    },
+    "V9.1::core:value_vs_core:sham": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.075,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.225,
+        "n_parents": 20,
+        "n_seeds": 2,
+        "note": "Bootstrap CI suppressed: 2 independent seeds < minimum 3.",
+        "seed_means": [
+          0.35,
+          0.1
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.15,
+      "delta_query_recall": -0.233333,
+      "delta_rate": 0.22499999999999998,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.225,
+        "b_baseline_only": 3,
+        "both_correct": 0,
+        "both_wrong": 25,
+        "c_treatment_only": 12,
+        "discordant": 15,
+        "n": 40,
+        "p_value": 0.03515625,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": true
+      },
+      "experimental_unit": "case",
+      "gains": 12,
+      "losses": 3,
+      "n": 40,
+      "n_seeds": 2,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 27.041249999999998,
+        "delta_regret": -4.853749999999998,
+        "treatment_mean_regret": 22.1875
+      },
+      "shared_seeds": [
+        223,
+        251
+      ],
+      "significant_unadjusted": true,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.3
+    },
+    "V9::A-full-S1-ce_vs_A-free-S1-ce": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.0,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.05,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.05
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.0,
+      "delta_query_recall": 0.066667,
+      "delta_rate": 0.05,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.05,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 19,
+        "c_treatment_only": 1,
+        "discordant": 1,
+        "n": 20,
+        "p_value": 1.0,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 1,
+      "losses": 0,
+      "n": 20,
+      "n_seeds": 1,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 95.44,
+        "delta_regret": -9.245000000000005,
+        "treatment_mean_regret": 86.195
+      },
+      "shared_seeds": [
+        109
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.05
+    },
+    "X9A::n07v5-residual-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.0,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.0,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.0,
+      "delta_query_recall": 0.066667,
+      "delta_rate": 0.0,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.0,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 20,
+        "c_treatment_only": 0,
+        "discordant": 0,
+        "n": 20,
+        "p_value": 1.0,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 0,
+      "losses": 0,
+      "n": 20,
+      "n_seeds": 1,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 58.17,
+        "delta_regret": -7.274999999999999,
+        "treatment_mean_regret": 50.895
+      },
+      "shared_seeds": [
+        19
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.0
+    },
+    "X9A::pure-ce+adamw+broad_fresh_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.0,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.0,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.0,
+      "delta_query_recall": 0.066667,
+      "delta_rate": 0.0,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.0,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 20,
+        "c_treatment_only": 0,
+        "discordant": 0,
+        "n": 20,
+        "p_value": 1.0,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 0,
+      "losses": 0,
+      "n": 20,
+      "n_seeds": 1,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 58.17,
+        "delta_regret": -7.274999999999999,
+        "treatment_mean_regret": 50.895
+      },
+      "shared_seeds": [
+        19
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.0
+    },
+    "X9A::pure-ce+adamw+curator_v2_vs_metacog-executed-rl-ce+adamw+metacog_voi_active": {
+      "benchmark_id": "v3_decision_fresh_v2",
+      "control_rate": 0.0,
+      "crossed_bootstrap": {
+        "ci95": null,
+        "mean": 0.0,
+        "n_parents": 20,
+        "n_seeds": 1,
+        "note": "Bootstrap CI suppressed: 1 independent seeds < minimum 3.",
+        "seed_means": [
+          0.0
+        ],
+        "status": "SUPPRESSED_BELOW_MIN_SEEDS"
+      },
+      "delta_abstain_recall": 0.0,
+      "delta_query_recall": 0.066667,
+      "delta_rate": 0.0,
+      "exact_mcnemar": {
+        "accuracy_delta": 0.0,
+        "b_baseline_only": 0,
+        "both_correct": 0,
+        "both_wrong": 20,
+        "c_treatment_only": 0,
+        "discordant": 0,
+        "n": 20,
+        "p_value": 1.0,
+        "schema": "anra-planthir-mcnemar-v1",
+        "significant_at_005": false
+      },
+      "experimental_unit": "case",
+      "gains": 0,
+      "losses": 0,
+      "n": 20,
+      "n_seeds": 1,
+      "parent_summary": null,
+      "regret_summary": {
+        "control_mean_regret": 58.17,
+        "delta_regret": -7.274999999999999,
+        "treatment_mean_regret": 50.895
+      },
+      "shared_seeds": [
+        19
+      ],
+      "significant_unadjusted": false,
+      "split_name": "fresh_unseen",
+      "status": "COMPUTED",
+      "treatment_rate": 0.0
     }
   },
+  "panel_digest": "867bd4c698bd6238b26e2b3c4fff2774bf27ae0c845f1cce101e2358e6aaed1a",
+  "ranking_eligibility": "COHORT_INCOMPLETE_NO_ARCHITECTURE_RANKING",
   "recommendations": {
     "Elendril": [
-      "Evaluate all 92 V9.1 checkpoints on unseen stakes + closed-loop post-observation Step-2 revision via GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb.",
-      "Promote matched testing of Raw and Byte_value with format-invariance regularization (decimal padding & complement phrasing).",
-      "Keep A13 ExecutedMetacognitiveController retired (`CLAIM-X9A-A13-EXECUTED-METACOG` = REVOKED) until re-trained with non-overlapping prompts and two-class stopping balance (L11)."
+      "Complete remaining 231 deferred checkpoints via GAUNTLET_V3_KNOWLEDGE_EXTRACTION_KAGGLE.ipynb before drawing population rankings.",
+      "Audit format_flip_rate across unseen stakes when comparing Byte_value, Value, and Raw arms."
     ],
     "HEXCORE": [
-      "HX14-HX19 (D20-D23) are now promoted into permanent native testers I09, D12, A18, L11, C15, and C16 (73 testers total).",
-      "Focus next mathematical theory on overcoming the V9/V9.1 unseen-stake magnitude scaling drop without specialized hardcoded numeric parsers (K-1.5).",
-      "Replicate DTSG-Core (D22) and DoubleBankCRN (D21a) over raw byte inputs rather than structured state dictionaries."
+      "All 73 native testers active (`16` paired treatment contrasts analyzed on `fresh_unseen`)."
     ],
     "Palantiri": [
-      "Preserve full separation between training completion and GAUNTLET 18-axis capability completeness (`EVALUATION_OBLIGATIONS.json`).",
-      "Enforce D23 canonical parameter SHA-256 deduplication (`I09`) before admitting any multi-seed cohort to confirmatory bootstrap.",
-      "Support interrupted resume cleanly across the 256-checkpoint v3 knowledge extraction GPU queue via shard caching."
+      "Ranking gate status: `COHORT_INCOMPLETE_NO_ARCHITECTURE_RANKING` (remaining obligations: `231`)."
     ],
+    "ranking_eligibility": "COHORT_INCOMPLETE_NO_ARCHITECTURE_RANKING",
     "schema": "gauntlet-research-recommendations-v3"
   },
-  "schema": "gauntlet-scientific-findings-v3"
+  "schema": "gauntlet-scientific-findings-v3",
+  "split_name": "fresh_unseen"
 }
