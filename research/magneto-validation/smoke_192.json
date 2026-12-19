@@ -1,0 +1,42 @@
+{
+  "archive_sha256": "90336eefde8f573f98059ee535b0193ee017fb814b2e65a2d0b0706f96fa0111",
+  "by_block": {
+    "E01": 21,
+    "E02": 18,
+    "E03": 15,
+    "E03-reverse": 15,
+    "E04": 27,
+    "E05": 15,
+    "E06": 24,
+    "E06-large": 24,
+    "X6": 12,
+    "acquire": 21
+  },
+  "case_rows": 76968,
+  "devices": [],
+  "notebook_bytes": 936532,
+  "notebook_sha256": "0a0b99ecfaa04b9e02d0fc9409a93be6732cc3afc0fc60ebe2da2fa04db9122f",
+  "platform": "fedaea5f79a4b401cb8b65efaa6896f319e763ec",
+  "protocol": "531396f145c55f92a697de0f573d384fcc22a03260b130fd19bedbec957a2e00",
+  "reported_optimizer_updates": 720,
+  "source": "4babd89b266bdb9e5582ff0e855925d71d71f464",
+  "status": {
+    "cold_case_rescore": true,
+    "comparisons": 54,
+    "completed": 192,
+    "confirmation": "CLOSED",
+    "mode": "SMOKE",
+    "pending": [],
+    "pending_confirm_jobs": [],
+    "scientifically_complete": false,
+    "scope": 192,
+    "training_complete": false
+  },
+  "tester_status": {
+    "stage0/NOT_APPLICABLE": 1515,
+    "stage0/PASS": 285,
+    "stage1/NOT_APPLICABLE": 1620,
+    "stage1/PASS": 900
+  },
+  "torch": "2.14.0+cpu"
+}

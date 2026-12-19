@@ -1,5 +1,7 @@
 # AN-RA
 
+[Run the Magneto 192 Kaggle notebook](notebooks/MAGNETO_192_KAGGLE.ipynb) · [Setup, recovery and evidence guide](research/magneto-validation/campaign/README.md)
+
 [Magneto validation, Hexcore comparison and next experiments](research/magneto-validation/README.md)
 
 > **Sovereign, owner-shaped intelligence** — it learns in your terms, verifies where truth is checkable, remembers failure, and can **do work** on your machine under measurement and gates.

@@ -1,5 +1,7 @@
 # Magneto and Hexcore | Evidence and experiment plan
 
+**Implementation update.** The [Kaggle notebook](../../notebooks/MAGNETO_192_KAGGLE.ipynb) now implements the complete job list. Read the [execution guide](campaign/README.md) for the intervention details and recovery procedure. The review below records the earlier design stage and pre-repair findings at d8970767.
+
 **First implement an identifiable public task and a tied executor at S3.** Keep the explicit state machine as an oracle. Test whether the token model can recover its operations before paying for a larger model or testing retention. In parallel, replace the decision benchmark with matched reliability reversals. Both changes follow from new negative controls below.
 
 This is a public development review of anra-hexcore at d8970767. [Inventory](inventory.csv) records Git content hashes for all 165 changed paths since the [two-campaign review](../hexcore-grand-validation/results/kaggle-review/README.md), including all 21 Magneto files. The inventory tracks scope. A file listed there has no implied experimental pass. The original training campaigns were not repeated.
