@@ -859,3 +859,8 @@ Added an editable session target of 450 minutes with 25 minutes reserved for exp
 ### 2026-12-18 | Codex | GAUNTLET v4 operating guides
 - Aligned both manuals and the handoff spec across five branches, including TPU synchronization and v3 panel versions.
 - Shared v4 CPU calibration passed 28/28 on gauntlet-v3. No hardware run or engine edits on this branch.
+
+### 2026-12-20 | Antigravity | Align TPU literal, provenance keys and v3 freeze policy in handoff spec
+Corrected `"tpu-v5e-8"` to canonical `"tpu_v5e_8"` in `gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md` (doc-only; code already matched `TPU_V5E_8_SPEC.accelerator`).
+Recorded optional TPU pass-through provenance keys, the JAX-on-TPU isolated-subprocess pattern, the deferred Stage 1 custom-panel hook note, and the agreed v3.0.0 replay freeze on `gauntlet-v3`/`hitchhiker`/`anra-hexcore`.
+No code edits or hardware runs; synced the spec doc onto `Elendril` and `palantiri`.
