@@ -61,7 +61,8 @@ def crossed(model,a,device):
                 keys=w[:,:2*K*N:2]-1
                 v=w[:,1:2*K*N:2]
                 mask=keys//N==1
-                v[mask]=32+(v[mask]-30)%N
+                table=torch.empty_like(keys).scatter(1,keys,v)
+                v[mask]=table.gather(1,N+(keys+2)%N)[mask]
             variants.append(w)
     targets=torch.stack([oracle(w) for w in variants],1)
     assert (targets.sort(1).values.diff(dim=1)>0).all()
