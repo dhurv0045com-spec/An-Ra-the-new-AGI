@@ -214,6 +214,13 @@ def _run_e(job: Mapping[str, Any], lane, folder: Path, cutoff, identity) -> dict
     return out
 
 
+def verified_x2_result(result):
+    value = result["correct"]
+    if type(value) is not bool or ("exact" in result and result["exact"] != value):
+        raise ValueError("inconsistent X2 verdict")
+    return {**result, "exact": value}
+
+
 def _historical_x2_modules():
     # This must precede every import of anra_v5/v5_* so those eager namespace
     # imports resolve to the bundled historical tree, not the current campaign.
@@ -226,6 +233,13 @@ def _historical_x2_modules():
     import importlib
     runner = importlib.import_module("experiments.x2.lineage_runner")
     tasks = importlib.import_module("experiments.x2.tasks")
+    # The pinned evaluator reads "exact" but the kernel emits "correct".
+    # Adapt only the runner namespace, preserving the archived source.
+    if runner.X2EnvironmentKernel is tasks.X2EnvironmentKernel:
+        class VerifiedKernel(tasks.X2EnvironmentKernel):
+            def verify(self, world, actions):
+                return verified_x2_result(super().verify(world, actions))
+        runner.X2EnvironmentKernel = VerifiedKernel
     return runner, tasks
 
 
