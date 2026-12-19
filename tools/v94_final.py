@@ -27,7 +27,7 @@ def encode(s):
     return [db.UTF8.bos_id, *db.UTF8.encode(s)]
 
 
-def gauntlet(m, key, parity=False):
+def gauntlet(m, key, parity=False, extend=False):
     # Forced choice by mean conditional log probability per candidate byte.
     cache = {}
 
@@ -66,6 +66,10 @@ def gauntlet(m, key, parity=False):
         score_choices_fn=score,
         batch_size=8,
     )
+    if extend:
+        from tools.v94_judge import audit
+
+        return audit(m, adapter)
     if parity:
         from gauntlet.v4.testers import build_compositional_tasks
 
@@ -185,9 +189,8 @@ def native(m, r, diagnostic=False):
     return out
 
 
-@torch.inference_mode()
 def main(path, folder, mode):
-    if mode not in ("diagnose", "native", "gauntlet", "parity"):
+    if mode not in ("diagnose", "native", "gauntlet", "parity", "extend"):
         raise ValueError(mode)
     torch.set_num_threads(2)
     folder.mkdir(exist_ok=True, parents=True)
@@ -210,11 +213,15 @@ def main(path, folder, mode):
             m.load_state_dict(state["model"])
             del state, data
             before = compute_module_parameter_digest(m)
-            result = (
-                gauntlet(m, key, mode == "parity")
-                if mode in ("parity", "gauntlet")
-                else native(m, r, mode == "diagnose")
-            )
+            if mode == "extend":
+                result = gauntlet(m, key, extend=True)
+            else:
+                with torch.inference_mode():
+                    result = (
+                        gauntlet(m, key, mode == "parity")
+                        if mode in ("parity", "gauntlet")
+                        else native(m, r, mode == "diagnose")
+                    )
             if before != compute_module_parameter_digest(m):
                 raise ValueError("Weights changed")
             (folder / (key + "-" + mode + ".json")).write_text(

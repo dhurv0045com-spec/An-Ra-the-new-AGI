@@ -874,3 +874,6 @@ No code edits or hardware runs; synced the spec doc onto `Elendril` and `palanti
 Verified both V9.4 BILLION exports and replayed all twelve panels. Both S50 runs finished.
 Checked final weights on fresh tasks, length changes, corrected first states and Gauntlet v4.
 Published the audit and Palantiri feedback. No promotion.
+
+### 2026-12-20 · Codex
+Extended BILLION Gauntlet coverage with gradient parity, block bypass, norm controls and paired campaign checks. No promotion.

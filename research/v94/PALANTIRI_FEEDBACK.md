@@ -85,3 +85,10 @@ component: evidence coverage
 gap_or_bug: Fixed-width scores obscured failure at eight steps. The GPU time series and Gauntlet coverage were absent from final bundles.
 local_workaround: Added paired prefix interventions and post-hoc live CPU checks. GPU utilization remains unknown.
 suggested_upstream_fix: Bundle per-session device telemetry and a coverage record. Offer length controls and a live adapter when appropriate. Test batch parity without cross-call memoization.
+
+PALANTIRI_FEEDBACK
+experiment_id: V9.4
+component: paired ablation panels
+gap_or_bug: Decision accuracy stayed flat despite every Muon choice changing under bypass.
+local_workaround: Paired Gauntlet A03 with exact native traces and a norm control.
+suggested_upstream_fix: Retain per-case flips and native control results alongside the generic panel.
