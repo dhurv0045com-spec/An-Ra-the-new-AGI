@@ -189,7 +189,7 @@ def test_legacy_cli_gates_and_productivity_study_honesty(capsys) -> None:
 def test_cli_docs_align_with_live_declarative_schema() -> None:
     from anra_v5.planthir.agent_tools import planthir_spec_schema
 
-    agent_doc = (REPO_ROOT / "agent.md").read_text(encoding="utf-8")
+    agent_doc = (REPO_ROOT / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
     schema_cmds = set(planthir_spec_schema()["cli_subcommands"])
     for required_cmd in (
         "doctor",
@@ -301,8 +301,8 @@ def test_palantiri_alias_package_and_cli_parity() -> None:
     assert pal.planthir_doctor is pla.planthir_doctor
     assert plt.planthir_doctor is pla.planthir_doctor
 
-    agent_doc = (REPO_ROOT / "agent.md").read_text(encoding="utf-8")
-    mirror_doc = (REPO_ROOT / "research" / "planthir" / "agent.md").read_text(encoding="utf-8")
+    agent_doc = (REPO_ROOT / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
+    mirror_doc = (REPO_ROOT / "research" / "planthir" / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
     assert "Change the branch name into something different from this branch" not in agent_doc
     assert "Change the branch name into something different from this branch" not in mirror_doc
 

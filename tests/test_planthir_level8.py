@@ -1118,7 +1118,7 @@ def test_level8_manual_sync_and_gauntlet_feedback_docs() -> None:
     arch_text = (REPO_ROOT / "research/planthir/ARCHITECTURE_AND_PHILOSOPHY.md").read_text(encoding="utf-8")
     assert "7d." in arch_text and "Level 8" in arch_text
 
-    for doc_name in ("agent.md", "orchestrator_agent.md", "execution_agent.md"):
+    for doc_name in ("PALANTIRI_AGENT.md", "orchestrator_agent.md", "execution_agent.md"):
         root_b = (REPO_ROOT / doc_name).read_bytes()
         assert root_b == (REPO_ROOT / "anra_v5/planthir" / doc_name).read_bytes()
         assert root_b == (REPO_ROOT / "research/planthir" / doc_name).read_bytes()

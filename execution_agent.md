@@ -1,6 +1,6 @@
 # Execution Agent Runbook (`execution_agent.md` — `PLANTHIR_LEVEL = 8`)
 
-> **Role:** Experiment Builder & Execution Agent. Routed from [`agent.md`](agent.md) carrying a design from [`orchestrator_agent.md`](orchestrator_agent.md). Build, test, execute, judge, and archive verified experiments on the active branch (`git branch --show-current`) using **Palantiri (`anra_v5.palantiri`)** and **GAUNTLET (`gauntlet/`)**. Mirrors are kept byte-identical at `execution_agent.md`, `anra_v5/planthir/execution_agent.md`, and `research/planthir/execution_agent.md`.
+> **Role:** Experiment Builder & Execution Agent. Routed from [`PALANTIRI_AGENT.md`](PALANTIRI_AGENT.md) carrying a design from [`orchestrator_agent.md`](orchestrator_agent.md). Build, test, execute, judge, and archive verified experiments on the active branch (`git branch --show-current`) using **Palantiri (`anra_v5.palantiri`)** and **GAUNTLET ([`GAUNTLET_AGENT.md`](GAUNTLET_AGENT.md))**. Mirrors are kept byte-identical at `execution_agent.md`, `anra_v5/planthir/execution_agent.md`, and `research/planthir/execution_agent.md`.
 
 **Discipline Rule:** Work creatively on models, kernels, and fixes, but treat the **6-Step Execution Ladder** below as **zero-tolerance law**. Do not skip steps, do not train after a failed Stage 0 gate, and never disguise an `ADAPTER_ERROR` as model performance.
 
@@ -36,7 +36,7 @@
      - If scientific `FAIL` appears with `g_corr_hint` → route only via preregistered rules (`route_corrective_action` / `build_job_resolver`).
 
 5. **Run Stage 2 Campaign Integration, Cold Confirmation & Verified Exports:**
-   - Run `GauntletBridge.run_v4_stage2_campaign(arm_reports, sealed_cases=..., out_dir=...)` to emit `GAUNTLET_GPU_SCORECARD.{md,json}` and update `GAUNTLET_LEADERBOARD.jsonl`.
+   - Run `GauntletBridge.run_v4_stage2_campaign(arm_reports, sealed_cases=..., out_dir=...)` to emit `GAUNTLET_GPU_SCORECARD.{md,json}` and update `GAUNTLET_LEADERBOARD.jsonl`. Always include `stage2.json` and `GAUNTLET_GPU_SCORECARD.{md,json}` inside `summary_files` of `export_session_archives(...)` (never drop them from `*_SUMMARY.zip`), and surface `coverage_summary` + `warnings` (`GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED`, `GAUNTLET_MAJORITY_NOT_APPLICABLE`) prominently in your final report.
    - Update `ScientificObligationLedger`, keep `pending_confirm_jobs == []`, and run genuine cold `Independent confirmation` (`GauntletBridge.execute_independent_confirmation` + `ConfirmLock`) before any promotion claim.
    - Export session archives via `export_session_archives` + `verify_session_archive` (`archive_sha256`), and export universal offline bundles via `export_v4_handoff_archive` / `GauntletBridge.export_v4_handoff_bundle(..., snapshot_files=..., as_zip=True)` (`EVALUATION_HANDOFF_MANIFEST.json`).
 
@@ -76,5 +76,5 @@
 | `train_loop` & repeated save error | Capture metrics in `post_step_hook` with `.detach().cpu()`. Never call `trainer.save()` twice on the same update (`"cannot publish faulted or repeated update"`). |
 | JSON crashes & partial salvage | Serialize all receipts and `CRASH_RECEIPT.json` inside `try/except/finally` using `dump_json_safe` / `write_json_safe`. |
 | Archives & source zips | Read `archive_sha256` (not `"hashes"`), verify with `verify_session_archive`, and verify `git archive --format=zip` bundles via Python `zipfile`. |
-| Notebooks & cold verification | Set `owner_authorized=True` only with owner authorization; verify cold replay (`verify.py` / `replay-archive`) before closing. |
+| Notebooks & cold verification | Set `owner_authorized=True` only with owner authorization; prefer **thin ~15–30 KB pinned launchers** when Kaggle Internet is ON, and use **offline LZMA+base85 bundles `< 1 MB`** only when Internet must stay OFF. Verify cold replay (`verify.py` / `replay-archive`) before closing; reference sole branch `gauntlet` (not `gauntlet-v3`). |
 | Kaggle TPU v5e-8 (`SWEEP_8WAY` / `SPMD_8CHIP`) | Follow [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md): pass `run_tpu_u0000_preflight_gate` + `tpu-preflight --source ... --strict-hygiene`; use `/tmp/xla_cache`, `nprocs=None` on PJRT (never `nprocs=8`), `StaticShapeBucketer` + `XlaCompileGuard`, `TpuStepEngine` (native BF16, zero `GradScaler`/`.to("cuda")`/`pin_memory=True`/per-step `.item()`), `reconcile_stale_claims` + `PENDING_QUEUE.json`, `save_portable_tpu_checkpoint`, `build_tpu_gauntlet_adapter`, and `build_pinned_kaggle_tpu_notebook`. |

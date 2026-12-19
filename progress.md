@@ -509,3 +509,15 @@ Aligned causal.py (device-aware sham, single-sham ceiling MECHANISTIC_SENSITIVIT
 ### 2026-12-20 | Antigravity | Sync Palantiri v4 handoff spec alignment from Elendril
 Synced `gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md` from `Elendril` (`44c8ad45`): fixed `"tpu-v5e-8"` to canonical `"tpu_v5e_8"`, documented TPU provenance keys, JAX subprocess isolation, deferred Stage 1 custom-panel hook, and the v3.0.0 replay freeze policy.
 No code edits or hardware runs; doc-only sync.
+
+### 2026-12-20 | Antigravity | Add GAUNTLET coverage warnings and fix stale branch/summary rules
+- Added `coverage_summary` and `warnings` (`GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED`, `GAUNTLET_MAJORITY_NOT_APPLICABLE`) to `_enrich_v4_report` in `anra_v5/planthir/gauntlet_bridge.py` with unit test coverage.
+- Updated `agent.md`, `orchestrator_agent.md`, `execution_agent.md` (3-way byte-identical), and `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md` with mandatory GAUNTLET `SUMMARY.zip`/N/A visibility, ~15–30 KB vs offline `< 1 MB` notebook policy, and sole `gauntlet` branch reference.
+- Confirmed `gauntlet/v4/testers.py` `I02`/`I03` numeric-contract bug (`ANSWER:…` probes on `numeric_readout`) for handoff to the `gauntlet` branch; no `gauntlet/` files mutated.
+- Verified on CPU only; live Kaggle/CUDA 16-minute Hexcore crash log remains pending from owner.
+
+### 2026-12-20 | Antigravity | Separate root PALANTIRI_AGENT.md and GAUNTLET_AGENT.md from branch agent.md
+- Moved Palantiri constitution from `agent.md` to root-visible `PALANTIRI_AGENT.md` (3-way byte-identical across root, `anra_v5/planthir/`, and `research/planthir/`); removed nested `anra_v5/planthir/agent.md` and `research/planthir/agent.md`.
+- Added root-visible `GAUNTLET_AGENT.md` pointing to untouched `gauntlet/AGENT.md`, `gauntlet/GAUNTLET.md`, and v4.0 spec without mutating `gauntlet/`.
+- Kept root `agent.md` strictly as the branch guide; updated `AGENTS.md`, `orchestrator_agent.md`, `execution_agent.md`, and all 6 manual-parity test files.
+- Verification run pending background pytest completion on `palantiri` and `anra-hexcore`.
