@@ -662,3 +662,8 @@ Doc-only sync; no code or notebook edits.
 - Restored root `agent.md` strictly as the `anra-hexcore` branch guide (removing the stale "This checkout has no Gauntlet package" claim and linking `gauntlet`, `PALANTIRI_AGENT.md`, and `GAUNTLET_AGENT.md`).
 - Synced updated `AGENTS.md`, `orchestrator_agent.md`, `execution_agent.md`, and 6 manual-parity test files from `palantiri`.
 - Verification run pending background pytest completion.
+
+### 2026-12-20 - Codex, Terra and Luna - GREEN development
+Registered 204 jobs and 57 contrasts after NB4. Added S20 router and executor controls, fresh stream probes and isolated reference replays.
+Restored scan and spectral guards lost during consolidation. Added early full-size X6 admission and paired Stage 2 reports.
+CPU admission passed. Kaggle GPU reproduction and scientific conclusions remain pending.

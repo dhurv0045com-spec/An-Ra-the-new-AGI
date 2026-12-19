@@ -160,20 +160,21 @@ def run(block, arm, seed, steps, device, scale, log):
 
     def predict(prompts):
         # Read the continuous next-byte distribution at the public boundary.
+        from contextlib import nullcontext
         encoded = [[UTF8.bos_id, *UTF8.encode(str(p)), UTF8.special(__import__(
             "x6vend.anra_v5.elendril.representation", fromlist=["SpecialToken"]).SpecialToken.ANSWER)]
             for p in prompts]
-        length = max(map(len, encoded))
-        toks = torch.full((len(encoded), length), UTF8.pad_id, dtype=torch.long, device=device)
-        segs = torch.full_like(toks, -1)
-        ends = torch.tensor([len(s)-1 for s in encoded], device=device)
-        for i, row in enumerate(encoded):
-            toks[i, :len(row)] = torch.tensor(row, device=device)
-            segs[i, :len(row)] = 0
-        pos, mask = packed_layout(segs, torch_module=torch)
-        with torch.no_grad():
-            out = model(toks, pos, mask, prompt_end_positions=ends)["log_p_unified"]
-            return out[torch.arange(len(encoded), device=device), ends, UTF8.encode("A")[0]].float().exp().cpu().tolist()
+        values = []
+        context = (torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH)
+                   if torch.device(device).type == 'cuda' else nullcontext())
+        with torch.no_grad(), context:
+            for row in encoded:
+                toks = torch.tensor([row], dtype=torch.long, device=device)
+                pos, mask = packed_layout(torch.zeros_like(toks), torch_module=torch)
+                ends = torch.tensor([len(row) - 1], device=device)
+                out = model(toks, pos, mask, prompt_end_positions=ends)["log_p_unified"]
+                values.append(out[0, ends[0], UTF8.encode("A")[0]].float().exp().item())
+        return values
 
     if hasattr(log, "bind"):
         log.bind(model, predict)

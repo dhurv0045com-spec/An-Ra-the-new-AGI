@@ -1,4 +1,5 @@
 """Synthetic continual learning and episodic memory screens."""
+import os
 import math
 import random
 import copy
@@ -183,6 +184,9 @@ def continual(arm, seed, steps, device, scale, log):
             # Independent reservoir RNG leaves the current-task stream matched.
             indices = replay_rng.choices(eligible, k=3)
             rx, ry = rx_store[indices], ry_store[indices]
+        elif stage and os.environ.get('HEX_GREEN')=='1':
+            # Match replay's three additional examples without exposing old tasks.
+            rx,ry=batch(task,3,torch.Generator().manual_seed(seed*1000000+step))
         else:
             rx = ry = None
         opt.zero_grad()

@@ -59,6 +59,9 @@ def supervise(workers, stop_at, hard_deadline, root, total=192, interval=30):
     last_report = 0
     while any(p.poll() is None for p in workers):
         now = time.time()
+        if (root/'STOP.json').is_file() or any(p.poll() not in (None,0) for p in workers):
+            print('Worker failed. Stopping peers and preserving complete checkpoints.',flush=True)
+            break
         if now >= hard_deadline:
             break
         if now >= stop_at:
@@ -69,7 +72,7 @@ def supervise(workers, stop_at, hard_deadline, root, total=192, interval=30):
             mean = statistics.mean(durations) if durations else None
             live = sum(p.poll() is None for p in workers)
             eta = round(max(0, total-count)*mean/max(1, live)/60, 1) if mean else None
-            print(f"Magneto {count}/{total} complete | {live} workers | "
+            print(f"Campaign {count}/{total} complete | {live} workers | "
                   f"mean job {round(mean, 1) if mean else '?'} s | "
                   f"estimated remaining {eta if eta is not None else '?'} min | "
                   f"stop in {max(0, (stop_at-now)/60):.1f} min", flush=True)

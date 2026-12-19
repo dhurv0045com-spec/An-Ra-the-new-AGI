@@ -16,12 +16,17 @@ import memory_screen as memory
 import operators, decision, acquire
 
 HERE = Path(__file__).resolve().parent
-PLAN = json.loads((HERE.parent/'development_plan.json').read_bytes())
+GREEN=os.environ.get('HEX_GREEN')=='1'
+PLAN_FILE=HERE.parents[1]/'green/plan.json' if GREEN else HERE.parent/'development_plan.json'
+PLAN=json.loads(PLAN_FILE.read_bytes())
 JOBS = PLAN['jobs']
 BACKENDS = dict(acquire=acquire,E01=operators,E02=operators,E03=operators,
                 E04=memory,E05=memory,E06=decision,X6=None)
-assert len({j['job_id'] for j in JOBS})==len(JOBS)==192
-assert len(PLAN['spec']['contrasts'])==54 and PLAN['scope']['passed'] and not PLAN['confirm_nominees']
+if GREEN:
+    import latent, evidence
+    BACKENDS['G7']=latent
+assert len({j['job_id'] for j in JOBS})==len(JOBS)==(204 if GREEN else 192)
+assert len(PLAN['spec']['contrasts'])==(57 if GREEN else 54) and PLAN['scope']['passed'] and not PLAN['confirm_nominees']
 
 
 def digest(p):
@@ -56,7 +61,9 @@ class Log(Recovery, LiveLog):
 def identify(block, seed, case):
     # Generator coordinates, shared across matched arms. Hash the public prompt
     # where one is available so repeated presentations remain in one cluster.
-    if block.startswith('E06'):
+    if block=='G7':
+        key=[block,case['tokens'],case['edited']]
+    elif block.startswith('E06'):
         key=['decision',case['id']]
     elif block=='acquire':
         key=[block,case['prompt']]
@@ -182,7 +189,9 @@ def analyze(root,smoke):
         rows[j['arm_id'],j['init_seed']]=(r,obs)
         if (d/'stage1.json').exists():
             reports.append(read(d/'stage1.json'))
-    if reports:
+    if GREEN:
+        evidence.score(root,rows,PLAN,reports)
+    elif reports:
         stage2=Bridge.run_v4_stage2_campaign(reports,out_dir=root/'gauntlet')
         write(root/'stage2.json',stage2)
         if stage2['has_adapter_error']:
@@ -221,10 +230,12 @@ def analyze(root,smoke):
     write(root/'metrics.json',[r for r,_ in rows.values()])
     enrich(root,PLAN,rows,smoke)
     pending=[j['job_id'] for j in JOBS if (j['arm_id'],j['init_seed']) not in rows]
-    status=dict(scope=192,mode='SMOKE' if smoke else 'FULL',completed=len(rows),
+    status=dict(scope=len(JOBS),mode='SMOKE' if smoke else 'FULL',completed=len(rows),
                 pending=pending,comparisons=len(contrasts),pending_confirm_jobs=[],
                 training_complete=not pending and not smoke,scientifically_complete=False,
                 confirmation='CLOSED',cold_case_rescore=True)
+    if GREEN:
+        evidence.finish(root,status,smoke)
     write(root/'STATUS.json',status)
     return status
 
@@ -245,7 +256,10 @@ def run_lane(root,device,lane,lanes,smoke,until):
                 job_run(j,root,device,smoke)
         except BaseException:
             write(root/f'error-{lane}.json',dict(job=j,error=traceback.format_exc()))
-            write(root/'STOP.json',dict(job=j,error=traceback.format_exc()))
+            if GREEN:
+                write(root/'CRASH_RECEIPT.json',dict(job=j,error=traceback.format_exc()))
+            write(root/f'STOP-{lane}.json',dict(job=j,error=traceback.format_exc()))
+            (root/'STOP.json').write_bytes((root/f'STOP-{lane}.json').read_bytes())
             raise
 
 
@@ -253,8 +267,11 @@ def export(root,out,source,smoke):
     status=read(root/'STATUS.json')
     files={p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file() and p.suffix!='.tmp' and not any(t.startswith('.pending-') for t in p.parts)}
     summary={n:p for n,p in files.items() if n in ('STATUS.json','dispatch.json','obligation_ledger.json','decision_diagnostics.json','metrics.json','development_gates.json','contrasts.json','identity.json','STOP.json')}
-    files['development_plan.json']=HERE.parent/'development_plan.json'
-    bundle=export_session_archives(root,out,prefix='MAGNETO_SMOKE' if smoke else 'MAGNETO_192',
+    files['development_plan.json']=PLAN_FILE
+    if GREEN:
+        summary.update({n:p for n,p in files.items() if '/' not in n and p.suffix in ('.md','.json','.jsonl')})
+    prefix=('GREEN' if GREEN else 'MAGNETO_192') if not smoke else ('GREEN_SMOKE' if GREEN else 'MAGNETO_SMOKE')
+    bundle=export_session_archives(root,out,prefix=prefix,
         source_commit=source,protocol_sha256=PLAN['protocol_sha256'],full_files=files,
         summary_files=summary,include_v6_manifest=True,stored_binaries=True,status='PARTIAL' if not status['training_complete'] else 'COMPLETE')
     for path in bundle['archives'].values():
@@ -295,7 +312,7 @@ def main():
     identity=dict(revisions=json.loads(os.environ.get('MAGNETO_REVISIONS','{}')),source=source,platform=PLAN['platform_commit'],protocol=PLAN['protocol_sha256'],
                   smoke=args.smoke,torch=str(torch.__version__),cuda=torch.version.cuda,
                   devices=[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
-                  code={p.name:digest(p) for p in HERE.glob('*.py')})
+                  code={p.name:digest(p) for p in [*HERE.glob('*.py'),*(PLAN_FILE.parent.glob('*.py') if GREEN else [])]})
     if args.resume:
         if (root/'identity.json').exists():
             raise RuntimeError('Resume into a clean output directory')
@@ -323,6 +340,8 @@ def main():
     write(root/'identity.json',identity)
     if (root/'STOP.json').exists():
         raise RuntimeError('Previous error, inspect STOP.json before retrying in a fresh session')
+    if GREEN:
+        evidence.attach(root,out,args.smoke,identity)
     start=float(os.environ.get('MAGNETO_STARTED',time.time()))
     deadline=start+args.minutes*60
     hard=deadline-min(1500,args.minutes*60*.15)
@@ -341,7 +360,7 @@ def main():
         common+=['--smoke']
     workers=[subprocess.Popen(common+['--lane',str(i),'--lanes',str(lanes),'--until',str(end)])
              for i in range(lanes)]
-    codes=supervise(workers,end,hard,root)
+    codes=supervise(workers,end,hard,root,total=len(JOBS))
     try:
         subprocess.run(common+['--analyze'],check=True)
     except Exception:
@@ -350,12 +369,15 @@ def main():
         raise
     finally:
         export(root,out,source,args.smoke)
-    if any(codes) and (root/"STOP.json").is_file():
+    if any(codes) and ((root/'STOP.json').is_file() or time.time()<hard):
         raise RuntimeError(f"Worker failure {codes}, inspect STOP.json")
     status=read(root/'STATUS.json')
-    if status['pending'] or status['comparisons']!=54:
+    if status['pending'] or status['comparisons']!=len(PLAN['spec']['contrasts']):
+        if GREEN and not args.smoke and not (root/'STOP.json').exists():
+            print('PARTIAL. Continue using GREEN_FULL.zip',flush=True)
+            return
         raise RuntimeError(f"PARTIAL: {len(status['pending'])} pending. Verified archive exported. Resume in a fresh session.")
-    print(status['completed'],'of 192 jobs,',status['comparisons'],'of 54 comparisons',flush=True)
+    print(status['completed'],'of',len(JOBS),'jobs,',status['comparisons'],'of',len(PLAN['spec']['contrasts']),'comparisons',flush=True)
 
 
 if __name__=='__main__':
