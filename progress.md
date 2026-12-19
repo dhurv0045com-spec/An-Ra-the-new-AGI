@@ -646,3 +646,7 @@ Added the shared research vision, branch roles, seed 223 evidence and feedback w
 - Merged latest `origin/anra-hexcore` (`d246afbb`, Magneto Iteration 3) into `anra-hexcore` (`7f42e1ba`) and imported unique improvements from `codex/hexcore-reconciled` (`46095f2f`): `HEXCORE.md`, `README.md` index link, portable relative links across Gen-C reports/docs, and raw docstring fix in `proof2_bisimulation_metacog_capacity_scaling.py`.
 - Replaced the two remaining `409647ab` GitHub links in `DONOR_REGISTRY.md` with local relative paths verified to exist (`experiments/x7/models.py`, `anra_v5/planthir/studio.py`).
 - Verified zero unique commits remained on all other local/remote Hexcore branches before removing redundant worktrees/branches so `anra-hexcore` is the sole Hexcore branch locally and on GitHub.
+
+### 2026-12-20 | Antigravity | Sync Palantiri v4 handoff spec from Elendril
+Synced gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md from Elendril (44c8ad45): canonical "tpu_v5e_8" literal, TPU provenance keys, JAX subprocess isolation, and deferred Stage 1 custom-panel hook note.
+Doc-only sync; no code or notebook edits.
