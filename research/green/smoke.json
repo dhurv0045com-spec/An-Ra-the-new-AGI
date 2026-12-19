@@ -1,0 +1,80 @@
+{
+  "status": {
+    "cold_case_rescore": true,
+    "comparisons": 57,
+    "completed": 204,
+    "confirmation": "CLOSED",
+    "generic_cognition_measured": false,
+    "mode": "SMOKE",
+    "pending": [],
+    "pending_confirm_jobs": [],
+    "reference_suites": [
+      "HX01-HX19",
+      "V10",
+      "Neon",
+      "Magneto"
+    ],
+    "release": "GREEN",
+    "scientifically_complete": false,
+    "scope": 204,
+    "sealed": false,
+    "training_complete": false
+  },
+  "source": "56da9655113906b1969a120a8b9c29fb7cf7a978",
+  "pins": {
+    "Elendril": "0bd08a0660085fd5a31a0f48784a6460dbd82c69",
+    "gauntlet": "55321e89b4b4bf255bc4e5bcc31addde7d9aa802",
+    "hitchhiker": "2ee42f3744169725c7a7cc15c413cfc2e2841230",
+    "palantiri": "8cc53733f68b8794498e12bc961ccfabb2579025"
+  },
+  "devices": [],
+  "case_rows": 77544,
+  "optimizer_updates": 768,
+  "hashes": {
+    "GREEN_SMOKE_FULL.zip": "29aa1440a56346e409a6059dea70c0eae98a4286977f70d0e79fcd5d034a2507",
+    "GREEN_SMOKE_SUMMARY.zip": "cf8f17f087f0356f313daeacb664e42ce409f2719544378f64d3b7e166398fb0"
+  },
+  "coverage": {
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1581,
+      "PASS": 339
+    },
+    "stage1": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1920,
+      "PASS": 768
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 2,
+      "NOT_APPLICABLE": 372,
+      "PASS": 262
+    }
+  },
+  "warnings": [
+    "GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED"
+  ],
+  "stage2_failures": [
+    [
+      [
+        "E01-E01_bijective-19",
+        "E01-E01_true_prefix-19"
+      ],
+      "G02",
+      "Candidate E01-E01_true_prefix-19 dropped -0.090 vs E01-E01_bijective-19 (Holm p=0.0000)."
+    ],
+    [
+      [
+        "E01-E01_terminal_only-19",
+        "E01-E01_true_prefix-19"
+      ],
+      "G02",
+      "Candidate E01-E01_true_prefix-19 dropped -0.083 vs E01-E01_terminal_only-19 (Holm p=0.0000)."
+    ]
+  ],
+  "notebook_bytes": 14960,
+  "notebook_sha256": "274e2bae808e07cee300ad994a72dbddbdd0897c5f2ede62e1d5826c3b7fdfca"
+}

@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Run HEXCORE GREEN on Kaggle](notebooks/HEXCORE_GREEN.ipynb) · [Post-NB4 scope, admission and recovery](research/green/README.md)
+
 `anra-hexcore` is the single consolidated Hexcore branch, combining the standalone Hexcore program, Magneto validation (`Magneto/` and `research/magneto-validation/`), and the full Generation C program and owner results previously developed on `neon/hexcore-grand-discovery`.
 
 ## Find the evidence

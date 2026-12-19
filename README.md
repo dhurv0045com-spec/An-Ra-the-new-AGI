@@ -1,8 +1,10 @@
 # AN-RA
 
+[Run HEXCORE GREEN on Kaggle](notebooks/HEXCORE_GREEN.ipynb) · [Post-NB4 scope, admission and recovery](research/green/README.md)
+
 [Hexcore research index, owner reports and CPU checks](HEXCORE.md)
 
-[Run Magneto 192 on Kaggle with an 11-hour budget](notebooks/MAGNETO_192_KAGGLE.ipynb) · [Setup, recovery and evidence guide](research/magneto-validation/campaign/README.md)
+[Historical Magneto 192 notebook (superseded by GREEN)](notebooks/MAGNETO_192_KAGGLE.ipynb) · [Setup, recovery and evidence guide](research/magneto-validation/campaign/README.md)
 
 [Magneto validation, Hexcore comparison and next experiments](research/magneto-validation/README.md)
 

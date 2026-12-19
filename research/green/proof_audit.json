@@ -1,0 +1,88 @@
+{
+  "c4_priorities_and_retention/proof_c4_and_retention.py": {
+    "script_sha256": "638c5342b4dad70288f9bee37eab1366b2247210f3cef560a6123a64923c6c43",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "suite",
+      "arithmetic",
+      "proofs",
+      "all_verified"
+    ]
+  },
+  "gen_c_v3_breakthroughs/proof_gen_c_v3_theorems.py": {
+    "script_sha256": "57eac4234c293f6fecdf7440145c9dafca289b6563e0627a3dc0a20b26cea798",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "schema",
+      "proofs",
+      "all_verified"
+    ]
+  },
+  "gen_c_v4/proof_gen_c_v4_theorems.py": {
+    "script_sha256": "1db361fd71ecd6ea35760cabf8d9a3b653550cec0c4c3b9c4e22ad2396b661e0",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "schema",
+      "proofs",
+      "all_verified"
+    ]
+  },
+  "gen_c_v5_neural_bridge/proof_gen_c_v5_theorems.py": {
+    "script_sha256": "d89f5fcff39815ae4b4ecb7c76fed31383b52a13ed72c07c63538f2262790086",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "suite",
+      "theorems",
+      "all_verified"
+    ]
+  },
+  "gen_c_v6_foundations/proof_gen_c_v6_theorems.py": {
+    "script_sha256": "e5f744dbd08f3252c84fa52648d90eaad13646ea0f03fcab249ba247f24022a8",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "suite",
+      "theorems_range",
+      "counterexamples_range",
+      "all_verified",
+      "theorems"
+    ]
+  },
+  "gen_c_v7_breakthroughs/proof_gen_c_v7_theorems.py": {
+    "script_sha256": "0d19438f73f9d8495b94e83cf5a44bf15c12c2683902097567228109df4dd8b6",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "suite",
+      "all_verified",
+      "count",
+      "results"
+    ]
+  },
+  "gen_c_v8_decision_voc/proof_gen_c_v8_theorems.py": {
+    "script_sha256": "aa7aee51d00f4727a52d3d5527178cf407bda1f78f20b0716f3bf798623d6c14",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "suite",
+      "all_verified",
+      "count",
+      "results"
+    ]
+  },
+  "gen_c_v9_nonmarkovian_semigroup/proof_gen_c_v9_theorems.py": {
+    "script_sha256": "8e719f0214cb7dc588741cd74dfed15fe0792966e1c7bd5531b387e40b209f5d",
+    "assertions": "PASS",
+    "matches_saved_json": true,
+    "keys": [
+      "suite",
+      "all_verified",
+      "count",
+      "results"
+    ]
+  }
+}

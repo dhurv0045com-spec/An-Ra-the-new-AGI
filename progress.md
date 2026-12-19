@@ -667,3 +667,8 @@ Doc-only sync; no code or notebook edits.
 Registered 204 jobs and 57 contrasts after NB4. Added S20 router and executor controls, fresh stream probes and isolated reference replays.
 Restored scan and spectral guards lost during consolidation. Added early full-size X6 admission and paired Stage 2 reports.
 CPU admission passed. Kaggle GPU reproduction and scientific conclusions remain pending.
+
+### 2026-12-20 - Codex, Terra and Luna - GREEN release
+[Launcher and verification](research/green/README.md) tested from GitHub at 56da9655. CPU smoke verified 204 jobs, 57 contrasts and 77,544 cases.
+Two E01 comparisons failed. No adapter errors. Generic cognition unavailable. Seven optimizer interruption checks passed.
+The old GPU exception lacks tester details. The new T4 admission and 11-hour training session remain unexecuted on GPU.
