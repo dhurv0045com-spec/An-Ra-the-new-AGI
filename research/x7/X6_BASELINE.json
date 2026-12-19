@@ -1,0 +1,332 @@
+{
+  "x6_source": "e21481ee1e11e1d2c4c97f2efe246efa8c5dee93",
+  "parent_leaves": {
+    "X6-S1-broad-fresh-s19": "4c19f0d406d0b2bb1989fa0889c975b6c888ab851141ff2559ab1ea7ef046f82",
+    "X6-S1-broad-fresh-s41": "e6fd7bf300999c66e07bd1a7b900bcc2de278c3b395c11c868a03c8e2b9c9d2c",
+    "X6-S1-broad-repeated-s19": "09b073db159954890db30cacf7b9ab6d391dd9f58e626ac0283973950f46bdf5",
+    "X6-S1-broad-repeated-s41": "f36f0cdf216356bf73f91a073febf0ef477db195f8bba60ce4187dcf1ec672e3"
+  },
+  "checkpoint": "X6-S1-broad-fresh-s7",
+  "scored_dev_cases": [
+    {
+      "id": "X6-dev-C05_RELATIONAL_GRAPH_CF-m0-i0-x7_failure_replay",
+      "family": "C05_RELATIONAL_GRAPH_CF",
+      "target": "ANSWER:K",
+      "observed": "ANSWER:K",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C05_RELATIONAL_GRAPH_CF-m1-i1-x7_failure_replay",
+      "family": "C05_RELATIONAL_GRAPH_CF",
+      "target": "ANSWER:O",
+      "observed": "ANSWER:O",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C05_RELATIONAL_GRAPH_CF-m2-i2-x7_failure_replay",
+      "family": "C05_RELATIONAL_GRAPH_CF",
+      "target": "ANSWER:E",
+      "observed": "ANSWER:E",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C05_RELATIONAL_GRAPH_CF-m3-i3-x7_failure_replay",
+      "family": "C05_RELATIONAL_GRAPH_CF",
+      "target": "ANSWER:E",
+      "observed": "ANSWER:E",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C06_OPEN_WORLD_DEDUCTION-m0-i0-x7_failure_replay",
+      "family": "C06_OPEN_WORLD_DEDUCTION",
+      "target": "ANSWER:T",
+      "observed": "ANSWER:T",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C06_OPEN_WORLD_DEDUCTION-m1-i1-x7_failure_replay",
+      "family": "C06_OPEN_WORLD_DEDUCTION",
+      "target": "ABSTAIN",
+      "observed": "ANSWER:T",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C06_OPEN_WORLD_DEDUCTION-m2-i2-x7_failure_replay",
+      "family": "C06_OPEN_WORLD_DEDUCTION",
+      "target": "ANSWER:T",
+      "observed": "ANSWER:E",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C06_OPEN_WORLD_DEDUCTION-m3-i3-x7_failure_replay",
+      "family": "C06_OPEN_WORLD_DEDUCTION",
+      "target": "QUERY",
+      "observed": "ANSWER:T",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C07_HIERARCHICAL_LISTOPS-m0-i0-x7_failure_replay",
+      "family": "C07_HIERARCHICAL_LISTOPS",
+      "target": "ANSWER:15",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C07_HIERARCHICAL_LISTOPS-m1-i1-x7_failure_replay",
+      "family": "C07_HIERARCHICAL_LISTOPS",
+      "target": "ANSWER:10",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C07_HIERARCHICAL_LISTOPS-m2-i2-x7_failure_replay",
+      "family": "C07_HIERARCHICAL_LISTOPS",
+      "target": "ANSWER:0",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C07_HIERARCHICAL_LISTOPS-m3-i3-x7_failure_replay",
+      "family": "C07_HIERARCHICAL_LISTOPS",
+      "target": "ANSWER:2",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C01_NOVEL_OP_INDUCTION-m0-i0-x7_failure_replay",
+      "family": "C01_NOVEL_OP_INDUCTION",
+      "target": "ANSWER:10",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C01_NOVEL_OP_INDUCTION-m1-i1-x7_failure_replay",
+      "family": "C01_NOVEL_OP_INDUCTION",
+      "target": "ANSWER:5",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C01_NOVEL_OP_INDUCTION-m2-i2-x7_failure_replay",
+      "family": "C01_NOVEL_OP_INDUCTION",
+      "target": "ANSWER:3",
+      "observed": "ANSWER:5",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C01_NOVEL_OP_INDUCTION-m3-i3-x7_failure_replay",
+      "family": "C01_NOVEL_OP_INDUCTION",
+      "target": "ANSWER:8",
+      "observed": "ANSWER:3",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C02_FST_RULE_COMPOSITION-m0-i0-x7_failure_replay",
+      "family": "C02_FST_RULE_COMPOSITION",
+      "target": "ANSWER:FAA",
+      "observed": "ANSWER:ABB",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C02_FST_RULE_COMPOSITION-m1-i1-x7_failure_replay",
+      "family": "C02_FST_RULE_COMPOSITION",
+      "target": "ANSWER:JJC",
+      "observed": "ANSWER:JCC",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C02_FST_RULE_COMPOSITION-m2-i2-x7_failure_replay",
+      "family": "C02_FST_RULE_COMPOSITION",
+      "target": "ANSWER:LFI",
+      "observed": "ANSWER:LFF",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C02_FST_RULE_COMPOSITION-m3-i3-x7_failure_replay",
+      "family": "C02_FST_RULE_COMPOSITION",
+      "target": "ANSWER:BNI",
+      "observed": "ANSWER:BFF",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C03_GRID_TRANSFORM_ARC-m0-i0-x7_failure_replay",
+      "family": "C03_GRID_TRANSFORM_ARC",
+      "target": "ANSWER:111/232/331",
+      "observed": "ANSWER:110/111/311",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C03_GRID_TRANSFORM_ARC-m1-i1-x7_failure_replay",
+      "family": "C03_GRID_TRANSFORM_ARC",
+      "target": "ANSWER:321/200/213",
+      "observed": "ANSWER:000/000/000",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C03_GRID_TRANSFORM_ARC-m2-i2-x7_failure_replay",
+      "family": "C03_GRID_TRANSFORM_ARC",
+      "target": "ANSWER:211/101/211",
+      "observed": "ANSWER:222/211/211",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C03_GRID_TRANSFORM_ARC-m3-i3-x7_failure_replay",
+      "family": "C03_GRID_TRANSFORM_ARC",
+      "target": "ANSWER:212/332/110",
+      "observed": "ANSWER:022/000/300",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C08_ADAPTIVE_MEMORY_REVISION-m0-i0-x7_failure_replay",
+      "family": "C08_ADAPTIVE_MEMORY_REVISION",
+      "target": "ANSWER:L",
+      "observed": "ANSWER:L",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C08_ADAPTIVE_MEMORY_REVISION-m1-i1-x7_failure_replay",
+      "family": "C08_ADAPTIVE_MEMORY_REVISION",
+      "target": "ANSWER:B",
+      "observed": "ANSWER:F",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C08_ADAPTIVE_MEMORY_REVISION-m2-i2-x7_failure_replay",
+      "family": "C08_ADAPTIVE_MEMORY_REVISION",
+      "target": "ANSWER:I",
+      "observed": "ANSWER:I",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C08_ADAPTIVE_MEMORY_REVISION-m3-i3-x7_failure_replay",
+      "family": "C08_ADAPTIVE_MEMORY_REVISION",
+      "target": "ANSWER:K",
+      "observed": "ANSWER:K",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C04_COMPOSITIONAL_SCAN-m0-i0-x7_failure_replay",
+      "family": "C04_COMPOSITIONAL_SCAN",
+      "target": "ANSWER:TL_J_RN_RN_TL_RN_TR_RN",
+      "observed": "ANSWER:RN_RN_TL_RN",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C04_COMPOSITIONAL_SCAN-m1-i1-x7_failure_replay",
+      "family": "C04_COMPOSITIONAL_SCAN",
+      "target": "ANSWER:TL_J_TR_J_W_W_TL_J",
+      "observed": "ANSWER:W_W_TL_J",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C04_COMPOSITIONAL_SCAN-m2-i2-x7_failure_replay",
+      "family": "C04_COMPOSITIONAL_SCAN",
+      "target": "ANSWER:TL_J_TL_J_W_W_TR_W",
+      "observed": "ANSWER:J_J_TL_J",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C04_COMPOSITIONAL_SCAN-m3-i3-x7_failure_replay",
+      "family": "C04_COMPOSITIONAL_SCAN",
+      "target": "ANSWER:TL_J_J_J_TL_RN_TL_RN",
+      "observed": "ANSWER:RN_RN_TL_RN",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C09_METACOGNITION_SELF_CHECK-m0-i0-x7_failure_replay",
+      "family": "C09_METACOGNITION_SELF_CHECK",
+      "target": "ANSWER:OK",
+      "observed": "ANSWER:OK",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C09_METACOGNITION_SELF_CHECK-m1-i1-x7_failure_replay",
+      "family": "C09_METACOGNITION_SELF_CHECK",
+      "target": "ANSWER:OK",
+      "observed": "ANSWER:OK",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C09_METACOGNITION_SELF_CHECK-m2-i2-x7_failure_replay",
+      "family": "C09_METACOGNITION_SELF_CHECK",
+      "target": "ANSWER:OK",
+      "observed": "ANSWER:OK",
+      "valid": true,
+      "exact": true
+    },
+    {
+      "id": "X6-dev-C09_METACOGNITION_SELF_CHECK-m3-i3-x7_failure_replay",
+      "family": "C09_METACOGNITION_SELF_CHECK",
+      "target": "ABSTAIN",
+      "observed": "ANSWER:OK",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C10_LANGUAGE_MATH_TRANSFER-m0-i0-x7_failure_replay",
+      "family": "C10_LANGUAGE_MATH_TRANSFER",
+      "target": "ANSWER:45",
+      "observed": "ANSWER:33",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C10_LANGUAGE_MATH_TRANSFER-m1-i1-x7_failure_replay",
+      "family": "C10_LANGUAGE_MATH_TRANSFER",
+      "target": "ANSWER:327",
+      "observed": "ANSWER:33",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C10_LANGUAGE_MATH_TRANSFER-m2-i2-x7_failure_replay",
+      "family": "C10_LANGUAGE_MATH_TRANSFER",
+      "target": "ANSWER:120",
+      "observed": "ANSWER:55",
+      "valid": true,
+      "exact": false
+    },
+    {
+      "id": "X6-dev-C10_LANGUAGE_MATH_TRANSFER-m3-i3-x7_failure_replay",
+      "family": "C10_LANGUAGE_MATH_TRANSFER",
+      "target": "ANSWER:283",
+      "observed": "ANSWER:33",
+      "valid": true,
+      "exact": false
+    }
+  ]
+}

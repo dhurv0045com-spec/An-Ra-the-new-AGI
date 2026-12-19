@@ -1,0 +1,101 @@
+{
+  "archive_filename": "exp_nb4_graft_and_confirm_results.zip",
+  "archive_sha256": "bb2312632765a2e250f0b73ea0de724555c9522e8efbed8c90f7ca246cf02b20",
+  "archive_size_bytes": 2619647625,
+  "confirm_lock": {
+    "lock_sha256": "527374a5b334ba33542fddf769a5b8d480ba065441f5b0694634a8c07bff9f99",
+    "metadata": {},
+    "protocol_sha256": null,
+    "required_job_ids": [
+      "dense_ctrl_s19",
+      "dense_ctrl_s41",
+      "dense_ctrl_s7",
+      "graft_cdce_s19",
+      "graft_cdce_s41",
+      "graft_cdce_s7",
+      "parent_s19",
+      "parent_s41",
+      "parent_s7",
+      "sham_ctrl_s19",
+      "sham_ctrl_s41",
+      "sham_ctrl_s7"
+    ],
+    "schema": "anra-planthir-confirm-lock-v1",
+    "sealed_utc": "2026-12-04T14:25:48Z",
+    "source_commit": null,
+    "status": "UNLOCKED",
+    "unlock_receipt": {
+      "completed_count": 12,
+      "original_lock_sha256": "527374a5b334ba33542fddf769a5b8d480ba065441f5b0694634a8c07bff9f99",
+      "reason": "ALL_PREREQUISITES_VERIFIED",
+      "unlocked_utc": "2026-12-04T14:58:03Z"
+    }
+  },
+  "members": {
+    "checkpoints/dense_ctrl_S20_s19.pt": {
+      "sha256": "74b5c85a95e2510bd3a7ba01a97c803d94621159f5246e1c4025586991d1fd85",
+      "size_bytes": 237825593
+    },
+    "checkpoints/dense_ctrl_S20_s41.pt": {
+      "sha256": "393dbdf221891c8f6dc1651e77c014df07815e3af73f346ec0c3eaaf1e5db31f",
+      "size_bytes": 237825593
+    },
+    "checkpoints/dense_ctrl_S20_s7.pt": {
+      "sha256": "aff596ed4b79278ef4462ebd2e96eaa1c466e610b49c5910bd24d6c03dfb22cc",
+      "size_bytes": 237825275
+    },
+    "checkpoints/graft_cdce_S20_s19.pt": {
+      "sha256": "1f2fa070e0ee967a62071b6c661684e3e98bb330220676b3ab8bf0b16ff8ed5d",
+      "size_bytes": 238584505
+    },
+    "checkpoints/graft_cdce_S20_s41.pt": {
+      "sha256": "91cbbda148f0fcc232fa15b33d6402e5a6ec4e5dc0f362778c89a9a155694fb1",
+      "size_bytes": 238584505
+    },
+    "checkpoints/graft_cdce_S20_s7.pt": {
+      "sha256": "f329dcf3be94f17fb87a7ce0ff82845ad83ced37116db3326ce0bf8e8d546211",
+      "size_bytes": 238584123
+    },
+    "checkpoints/parent_S20_s19.pt": {
+      "sha256": "48707691b86e8d93c775eee7e26a0b7c745b2c392b0710f434fee59f302a1828",
+      "size_bytes": 233070193
+    },
+    "checkpoints/parent_S20_s41.pt": {
+      "sha256": "66b29778a74e3b28962cfa0382cc319c73d52970dbc88ad8b8aa69f31d215252",
+      "size_bytes": 233070193
+    },
+    "checkpoints/parent_S20_s7.pt": {
+      "sha256": "751adf21e445dc2ce928c84fb3ae7d181be9e15613f297c4a3d9c2326dc525c7",
+      "size_bytes": 233069891
+    },
+    "checkpoints/sham_ctrl_S20_s19.pt": {
+      "sha256": "c63262913d1f9cd9c83de5b9cca1469a1e23c096364ca9a45904d8a9287a3801",
+      "size_bytes": 238584123
+    },
+    "checkpoints/sham_ctrl_S20_s41.pt": {
+      "sha256": "738f18cd2f40a8a1a25ee726e4e076df1419e3c6f92505c04223265529a4347d",
+      "size_bytes": 238584123
+    },
+    "checkpoints/sham_ctrl_S20_s7.pt": {
+      "sha256": "f6d9e641fd3e1a125bc02bb2836ffd6851b1ed6bf5773a478b35158431c0fe5e",
+      "size_bytes": 238583741
+    },
+    "nb4_confirm_lock.json": {
+      "sha256": "3c7fb8f439d5a28ff16718fef3757dea0261a09df8e18805ccd6061d8782b828",
+      "size_bytes": 777
+    },
+    "nb4_full.json": {
+      "sha256": "2f06647cfe697d59395cb07548801d3f2b91955a0ffd302542960f94b0a9087d",
+      "size_bytes": 35299
+    }
+  },
+  "notebook_commit_ref": "7128bcd5 (source commit 1fbd225b)",
+  "raw_device": "cuda",
+  "raw_elapsed_s": 1935.42,
+  "raw_n_gpus": 2,
+  "raw_x7_bridge": {
+    "available": false,
+    "error": "No module named 'experiments.x6'"
+  },
+  "schema": "neon-gen-c-nb4-provenance-v1"
+}

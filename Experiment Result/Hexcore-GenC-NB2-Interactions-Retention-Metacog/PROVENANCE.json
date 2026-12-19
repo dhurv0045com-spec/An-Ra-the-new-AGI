@@ -1,0 +1,16 @@
+{
+  "archive_filename": "media_1796405812637_895dbe67.zip",
+  "archive_sha256": "bbb67eed62f8195d5782b8d04b75bf4145526160d0d9bd27efdf454db5084782",
+  "archive_size_bytes": 1385,
+  "members": {
+    "nb2_full.json": {
+      "sha256": "2a6883bc9ce9aa7d207fc33fe1a75dd89245a9c0aa77bbfac9e426e7ceacbe8a",
+      "size_bytes": 13924
+    }
+  },
+  "raw_device": "cuda",
+  "raw_elapsed_s": 4956.5,
+  "raw_mode": "full",
+  "raw_schema": "neon-gen-c-nb2-v2",
+  "schema": "neon-gen-c-nb2-provenance-v1"
+}

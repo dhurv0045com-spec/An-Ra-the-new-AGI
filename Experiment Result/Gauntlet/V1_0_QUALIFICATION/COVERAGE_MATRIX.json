@@ -1,0 +1,1407 @@
+{
+  "gauntlet_version": "1.0.0",
+  "schema": "gauntlet-coverage-matrix-v1",
+  "testers": [
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Shape, Normalization & Causal Masking",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_forward_logits"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A01",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [
+        "disconnected_mechanism_fixture"
+      ],
+      "name": "Mechanism Reachability",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_forward_logits",
+        "can_ablate_mechanisms"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A02",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [
+        "disconnected_mechanism_fixture"
+      ],
+      "name": "Gradient & Optimizer Reachability",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_forward_logits",
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A03",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Pointer & Copy Mechanism",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A04",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Reading Mechanism",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A05",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Relations & Role Binding",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A06",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Computational Depth Scaling",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate",
+        "can_step_depth"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A07",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Operator Bank & Composition",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A08",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Memory Reset & Selective Retention",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A09",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [],
+      "name": "Internal Representation Transport",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate",
+        "can_swap_hidden"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A10",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [
+        "disconnected_graft_fixture"
+      ],
+      "name": "Graft & Donor Integration Path",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_forward_logits",
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A11",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "architecture",
+      "known_controls": [
+        "fp16_overflow_fixture"
+      ],
+      "name": "FP16 Autocast & Input Robustness",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_forward_logits",
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "A12",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Novel Operator Induction",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C01",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Finite-State Rule Composition",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C02",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Grid Transformation (ARC-style)",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C03",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Compositional Instruction Execution",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C04",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Graph & Relational Reasoning",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C05",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Open-World Deduction",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C06",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Hierarchical Computation",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C07",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Memory Revision",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C08",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Metacognition & Calibration",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C09",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Language-Math Transfer",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C10",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Closed-Loop Evidence Acquisition",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C11",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Four-View Counterfactual Robustness",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C12",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "cognition",
+      "known_controls": [],
+      "name": "Five Distinct Learning Modes",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "C13",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [
+        "malformed_dataset_fixture"
+      ],
+      "name": "Dataset Schema & Oracle Solvability",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D01",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [
+        "duplicated_leaked_dataset_fixture"
+      ],
+      "name": "Duplicates & Cross-Split Leakage",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D02",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [],
+      "name": "Distribution & Coverage Diagnostics",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D03",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [],
+      "name": "Realized Exposure vs Intended Recipe",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D04",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [
+        "broken_counterfactual_dataset_fixture"
+      ],
+      "name": "Counterfactual Pair Validity",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D05",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [
+        "shortcut_only_dataset_fixture"
+      ],
+      "name": "Shortcut Susceptibility Audit",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D06",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [
+        "ambiguous_demos_fixture"
+      ],
+      "name": "Novel Rule Identifiability",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D07",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [],
+      "name": "Curriculum Integrity",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D08",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "recipe",
+        "fixture"
+      ],
+      "category": "data",
+      "known_controls": [],
+      "name": "Data Efficiency & Generation Cost",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "D09",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "efficiency",
+      "known_controls": [],
+      "name": "Parameter, Checkpoint & Memory Footprint",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "E01",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "efficiency",
+      "known_controls": [],
+      "name": "Latency, Throughput & Hardware Profile",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "E02",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "fixture"
+      ],
+      "category": "efficiency",
+      "known_controls": [],
+      "name": "Accuracy vs Byte/Tool Cost Pareto",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "E03",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "algorithm",
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "archive",
+        "branch",
+        "fixture"
+      ],
+      "category": "efficiency",
+      "known_controls": [],
+      "name": "Cache Identity & Resumability",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "E04",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "integration",
+      "known_controls": [],
+      "name": "Triplet & Context Compatibility",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "G01",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "integration",
+      "known_controls": [],
+      "name": "Parent/Graft Preservation",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate",
+        "can_ablate_mechanisms"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "G02",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "integration",
+      "known_controls": [],
+      "name": "End-to-End Closed-Loop Lifecycle",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "G03",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "algorithm",
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "archive",
+        "branch",
+        "fixture"
+      ],
+      "category": "integrity",
+      "known_controls": [
+        "corrupted_checkpoint_fixture",
+        "wrong_parent_sha_fixture"
+      ],
+      "name": "Artifact Identity & Lineage",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "I01",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "algorithm",
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "archive",
+        "branch",
+        "fixture"
+      ],
+      "category": "integrity",
+      "known_controls": [
+        "planted_prompt_leak_fixture"
+      ],
+      "name": "Public-Private Firewall & Leakage",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "I02",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "integrity",
+      "known_controls": [
+        "broken_gold_fixture"
+      ],
+      "name": "Public Oracle vs Gold Parity",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "I03",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "algorithm",
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "archive",
+        "branch",
+        "fixture"
+      ],
+      "category": "integrity",
+      "known_controls": [
+        "corrupted_0xb5_policy"
+      ],
+      "name": "Scorer Sensitivity & Byte Shield",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "I04",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "model",
+        "checkpoint",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "integrity",
+      "known_controls": [
+        "nondeterministic_policy_fixture"
+      ],
+      "name": "Determinism & Serial/Batch Parity",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_generate"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "I05",
+      "tier": "T2",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "data",
+        "algorithm",
+        "architecture",
+        "checkpoint",
+        "model",
+        "recipe",
+        "archive",
+        "branch",
+        "fixture"
+      ],
+      "category": "integrity",
+      "known_controls": [
+        "tampered_scores_archive_fixture"
+      ],
+      "name": "Independent Cold Rescore",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "I06",
+      "tier": "T0",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [
+        "broken_loss_reduction_fixture"
+      ],
+      "name": "Independent Reference Loss",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L01",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [],
+      "name": "Autograd vs Finite-Difference Gradient",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L02",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [
+        "broken_sign_flipped_margin_fixture"
+      ],
+      "name": "Counterfactual Target Scoring",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L03",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [
+        "broken_eos_prefix_fixture"
+      ],
+      "name": "Action-Prefix vs Terminal EOS Alignment",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L04",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [
+        "broken_bellman_fixture"
+      ],
+      "name": "Exact Bellman DP Utility Targets",
+      "profiles": [
+        "quick",
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L05",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [],
+      "name": "Microbatch & Serial/Batch Parity",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L06",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [],
+      "name": "Multi-Term Loss Interference Diagnostic",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L07",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [],
+      "name": "Optimizer State & Resume Recovery",
+      "profiles": [
+        "standard",
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "has_optimizer"
+      ],
+      "status": "IMPLEMENTED_CORE",
+      "test_id": "L08",
+      "tier": "T1",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "algorithm",
+        "recipe",
+        "model",
+        "checkpoint",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [],
+      "name": "Bounded Micro-Acquisition Probe (T3)",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_OPT_IN_T3",
+      "test_id": "L09",
+      "tier": "T3",
+      "version": "1.0.0"
+    },
+    {
+      "applicable_subjects": [
+        "checkpoint",
+        "model",
+        "architecture",
+        "recipe",
+        "fixture"
+      ],
+      "category": "algorithm",
+      "known_controls": [],
+      "name": "Cloned-Weight Retention & Non-Mutation (T3)",
+      "profiles": [
+        "deep",
+        "research"
+      ],
+      "required_capabilities": [
+        "can_clone_for_t3",
+        "can_backward"
+      ],
+      "status": "IMPLEMENTED_OPT_IN_T3",
+      "test_id": "L10",
+      "tier": "T3",
+      "version": "1.0.0"
+    }
+  ],
+  "total_registered": 57
+}

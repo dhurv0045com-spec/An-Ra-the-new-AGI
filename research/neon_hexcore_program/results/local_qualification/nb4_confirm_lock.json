@@ -1,0 +1,21 @@
+{
+  "lock_sha256": "6086796b5a68c13755cf4a526e06de5504e1fa34f4e22722adbd62da492100e5",
+  "metadata": {},
+  "protocol_sha256": null,
+  "required_job_ids": [
+    "dense_ctrl_s7",
+    "graft_cdce_s7",
+    "parent_s7",
+    "sham_ctrl_s7"
+  ],
+  "schema": "anra-planthir-confirm-lock-v1",
+  "sealed_utc": "2026-12-04T13:29:50Z",
+  "source_commit": null,
+  "status": "UNLOCKED",
+  "unlock_receipt": {
+    "completed_count": 4,
+    "original_lock_sha256": "6086796b5a68c13755cf4a526e06de5504e1fa34f4e22722adbd62da492100e5",
+    "reason": "ALL_PREREQUISITES_VERIFIED",
+    "unlocked_utc": "2026-12-04T13:30:02Z"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "elendril-x1-curated-metrics-v1",
+  "status": "NOT_RUN",
+  "execution_state": "CPU_QUALIFIED_GPU_PENDING",
+  "source_commit": "8e62ca0f2046c0f07910fdd20abee40508631227",
+  "notebook_path": "notebooks/ELENDRIL_V8_X1_KAGGLE_T4X2.ipynb",
+  "notebook_sha256": "8c59dab4bf4c3f021f0c029816b20f5ff1b379e0345332c3ddd39c3907bd82ca",
+  "core_sessions": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "D0",
+    "D1",
+    "D2"
+  ],
+  "expected_core_jobs": 42,
+  "completed_jobs": [],
+  "failed_jobs": [],
+  "missing_jobs": [],
+  "h01_status": {
+    "hypothesis": "H01",
+    "status": "HISTORICAL_WEIGHTS_NOT_AVAILABLE"
+  },
+  "measured_gpu_outcomes": null,
+  "notes": [
+    "No S20 19.87M parameter run has been executed locally or on GPU.",
+    "Run notebooks/ELENDRIL_V8_X1_KAGGLE_T4X2.ipynb with OWNER_AUTHORIZED = True on Kaggle 2xT4 to populate session results."
+  ]
+}
