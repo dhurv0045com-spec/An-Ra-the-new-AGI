@@ -52,14 +52,52 @@ def _coerce_v4_io_contract(io_contract: Any) -> Any:
 
 
 def _enrich_v4_report(report: Mapping[str, Any]) -> dict[str, Any]:
-    """Attach Palantiri G-CORR / ADAPTER_ERROR separation fields to a GAUNTLET v4 stage report."""
+    """Attach Palantiri G-CORR / ADAPTER_ERROR separation and benchmark-coverage warnings to a GAUNTLET v4 report."""
     rep = dict(sanitize_for_json(report))
     diag = GauntletBridge.v4_report_to_diagnostics_payload(rep)
     counts = rep.get("counts") or {}
-    rep["passed"] = int(counts.get("FAIL", 0)) == 0 and int(counts.get("ADAPTER_ERROR", 0)) == 0
+    pass_n = int(counts.get("PASS", 0))
+    fail_n = int(counts.get("FAIL", 0))
+    na_n = int(counts.get("NOT_APPLICABLE", 0))
+    err_n = int(counts.get("ADAPTER_ERROR", 0))
+    measured_n = pass_n + fail_n
+
+    verdicts = list(rep.get("verdicts") or ())
+    cog_measured = sum(
+        1
+        for v in verdicts
+        if str(v.get("test_id", "")).startswith("C") and str(v.get("status", "")) in ("PASS", "FAIL")
+    )
+    cog_na = sum(
+        1
+        for v in verdicts
+        if str(v.get("test_id", "")).startswith("C") and str(v.get("status", "")) == "NOT_APPLICABLE"
+    )
+    warnings: list[str] = []
+    if rep.get("stage") == 1 and cog_measured == 0 and cog_na > 0:
+        warnings.append(
+            "GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED: all C01-C07 testers reported NOT_APPLICABLE; "
+            "surface native domain benchmark scores alongside explicit N/A explanation in the final report."
+        )
+    if na_n > measured_n:
+        warnings.append(
+            f"GAUNTLET_MAJORITY_NOT_APPLICABLE: {na_n} NOT_APPLICABLE vs {measured_n} measured (PASS+FAIL)."
+        )
+
+    rep["passed"] = fail_n == 0 and err_n == 0
     rep["has_adapter_error"] = bool(diag["has_adapter_error"])
     rep["adapter_errors"] = list(diag["adapter_errors"])
     rep["g_corr_hints"] = list(diag["g_corr_hints"])
+    rep["coverage_summary"] = {
+        "measured": measured_n,
+        "pass": pass_n,
+        "fail": fail_n,
+        "not_applicable": na_n,
+        "adapter_error": err_n,
+        "cognitive_measured": cog_measured,
+        "cognitive_not_applicable": cog_na,
+    }
+    rep["warnings"] = warnings
     rep["diagnostics_payload"] = diag
     return rep
 

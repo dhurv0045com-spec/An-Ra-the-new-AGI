@@ -303,3 +303,39 @@ def load_sound(checkpoint_path, device="cpu", io_contract=None):
     sound_out = json.loads(capsys.readouterr().out)
     assert sound_out["passed"] is True
     assert sound_out["has_adapter_error"] is False
+
+
+def test_enrich_v4_report_warns_on_all_cognitive_na() -> None:
+    from anra_v5.planthir.gauntlet_bridge import _enrich_v4_report
+
+    stub = {
+        "stage": 1,
+        "model_id": "hexcore_numeric_stub",
+        "counts": {"PASS": 5, "FAIL": 0, "NOT_APPLICABLE": 9, "ADAPTER_ERROR": 0},
+        "verdicts": [
+            {"test_id": "I01", "status": "PASS"},
+            {"test_id": "I02", "status": "PASS"},
+            {"test_id": "I03", "status": "PASS"},
+            {"test_id": "A03", "status": "NOT_APPLICABLE"},
+            {"test_id": "A04", "status": "NOT_APPLICABLE"},
+            *[
+                {"test_id": f"C0{i}", "status": "NOT_APPLICABLE"}
+                for i in range(1, 8)
+            ],
+            {"test_id": "E01", "status": "PASS"},
+            {"test_id": "E02", "status": "PASS"},
+        ],
+    }
+    enriched = _enrich_v4_report(stub)
+    assert enriched["passed"] is True
+    assert enriched["coverage_summary"] == {
+        "measured": 5,
+        "pass": 5,
+        "fail": 0,
+        "not_applicable": 9,
+        "adapter_error": 0,
+        "cognitive_measured": 0,
+        "cognitive_not_applicable": 7,
+    }
+    assert any("GAUNTLET_NO_COGNITIVE_BENCHMARKS_MEASURED" in w for w in enriched["warnings"])
+    assert any("GAUNTLET_MAJORITY_NOT_APPLICABLE" in w for w in enriched["warnings"])

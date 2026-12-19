@@ -864,3 +864,8 @@ Added an editable session target of 450 minutes with 25 minutes reserved for exp
 Corrected `"tpu-v5e-8"` to canonical `"tpu_v5e_8"` in `gauntlet/docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md` (doc-only; code already matched `TPU_V5E_8_SPEC.accelerator`).
 Recorded optional TPU pass-through provenance keys, the JAX-on-TPU isolated-subprocess pattern, the deferred Stage 1 custom-panel hook note, and the agreed v3.0.0 replay freeze on `gauntlet-v3`/`hitchhiker`/`anra-hexcore`.
 No code edits or hardware runs; synced the spec doc onto `Elendril` and `palantiri`.
+
+### 2026-12-20 | Antigravity | Sync root PALANTIRI_AGENT.md, GAUNTLET_AGENT.md, and GAUNTLET coverage warnings
+- Synced root `PALANTIRI_AGENT.md` (3-way byte-identical mirrors), root `GAUNTLET_AGENT.md` (linking untouched `gauntlet/` docs), updated `AGENTS.md`/`orchestrator_agent.md`/`execution_agent.md`, `anra_v5/planthir/gauntlet_bridge.py` (`coverage_summary` + warnings), `GAUNTLET_INTEGRATION_GUIDE.md`, and 7 test files from `palantiri`.
+- Removed nested `anra_v5/planthir/agent.md` and `research/planthir/agent.md`; replaced root `agent.md` with a concise `Elendril` branch guide.
+- No `gauntlet/` files mutated; verification running on CPU.

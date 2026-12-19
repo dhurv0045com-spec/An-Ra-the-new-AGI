@@ -613,8 +613,8 @@ def test_hitchhiker_audit_fixes_registry_replay_stats_strata_and_docs(tmp_path: 
     assert study_res["passed"] is True
     assert study_res["mean_error_detection_time_reduction_fraction"] == pytest.approx(0.9)
 
-    # 7. agent.md sections present
-    doc_text = (REPO_ROOT / "agent.md").read_text(encoding="utf-8")
+    # 7. PALANTIRI_AGENT.md sections present
+    doc_text = (REPO_ROOT / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
     for needle in (
         "Path 1 — Varying Hyperparams / Existing Arms",
         "Path 2 — New Architecture / New Environment / New Loss",
@@ -911,8 +911,8 @@ def test_avendi_postmortem_upgrades_static_kernel_byte_loader_crossover_and_v6_a
     nb_src = "".join(nb_cfg["cells"][1]["source"])
     assert "ELENDRIL_V8_Y1_FULL.zip" in nb_src and "/kaggle/working" in nb_src
 
-    root_doc = (REPO_ROOT / "agent.md").read_text(encoding="utf-8")
-    mirror_doc = (REPO_ROOT / "research" / "planthir" / "agent.md").read_text(encoding="utf-8")
+    root_doc = (REPO_ROOT / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
+    mirror_doc = (REPO_ROOT / "research" / "planthir" / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
     assert root_doc == mirror_doc
     for contract_needle in (
         "UTF8.special(SpecialToken.ANSWER)",
@@ -1370,9 +1370,9 @@ def test_campaign_dual_clock_verified_resume_backbone_notebook_and_agent_docs(tm
     for tok in ("OWNER_AUTHORIZED = True", "device_count() >= 2", "replay-bundle", "FileLink"):
         assert tok in nb_src
 
-    # 5. Root agent.md == anra_v5/planthir/agent.md with Two-Agent Framework Protocol
-    root_doc = (REPO_ROOT / "agent.md").read_text(encoding="utf-8")
-    pkg_doc = (REPO_ROOT / "anra_v5" / "planthir" / "agent.md").read_text(encoding="utf-8")
+    # 5. Root PALANTIRI_AGENT.md == anra_v5/planthir/PALANTIRI_AGENT.md with Two-Agent Framework Protocol
+    root_doc = (REPO_ROOT / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
+    pkg_doc = (REPO_ROOT / "anra_v5" / "planthir" / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
     assert root_doc == pkg_doc
     for needle in (
         "Two-Agent Framework Protocol",
@@ -1691,10 +1691,10 @@ def test_avendi_y3_postmortem_run_registered_plan_full_dispatch_session_verify_n
     exec_ns = {"OWNER_AUTHORIZED": False, "torch": _FakeTorch()}
     exec(guard_only_src, exec_ns)
 
-    # 7. Three-way agent.md parity + new Avendi Y3 post-mortem contract needles + alias parity
-    root_doc = (REPO_ROOT / "agent.md").read_text(encoding="utf-8")
-    pkg_doc = (REPO_ROOT / "anra_v5" / "planthir" / "agent.md").read_text(encoding="utf-8")
-    res_doc = (REPO_ROOT / "research" / "planthir" / "agent.md").read_text(encoding="utf-8")
+    # 7. Three-way PALANTIRI_AGENT.md parity + new Avendi Y3 post-mortem contract needles + alias parity
+    root_doc = (REPO_ROOT / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
+    pkg_doc = (REPO_ROOT / "anra_v5" / "planthir" / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
+    res_doc = (REPO_ROOT / "research" / "planthir" / "PALANTIRI_AGENT.md").read_text(encoding="utf-8")
     assert root_doc == pkg_doc == res_doc
     for needle in (
         "run_registered_plan",
