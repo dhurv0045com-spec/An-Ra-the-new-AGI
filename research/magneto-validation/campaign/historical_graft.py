@@ -112,6 +112,40 @@ def _install_qios_variant(models, variant: str):
     return build, counts
 
 
+def development_panel(seed, smoke):
+    """Freeze public groups first. Reject prompt or structural overlap during training."""
+    panel, seen, held = [], set(), set()
+    families = tasks.X6_22_FAMILIES
+    for i in range(2 if smoke else len(families)*16):
+        family = families[i % len(families)]
+        for retry in range(128):
+            common = dict(motif_id=(i // len(families)) % 4, instance_index=10000+i+retry*1000,
+                          rng_namespace=f"campaign-dev-{seed}", split="dev", edit_type="B")
+            a = tasks.build_semantic_group(family, renderer_pair=(0, 1), **common)
+            b = tasks.build_semantic_group(family, renderer_pair=(1, 0), **common)
+            views = [a[0], b[0], b[1], a[1]]
+            prompts = {c["prompt"] for c in views}
+            if prompts.isdisjoint(seen):
+                seen.update(prompts)
+                held.update(c["ast_hash"] for c in views)
+                panel.append((family,views))
+                break
+        else:
+            raise ValueError(f"Cannot isolate {family} public groups")
+    return panel,seen,held
+
+
+def training_pair(family,index,seed,seen,held):
+    for retry in range(128):
+        pair = tasks.build_semantic_group(
+            family, motif_id=index % 4, instance_index=index+retry*10000,
+            rng_namespace=f"campaign-train-{seed}", split="train",
+            edit_type=tasks.X6_SEMANTIC_EDIT_TYPES[index % 5])
+        if all(c["prompt"] not in seen and c["ast_hash"] not in held for c in pair):
+            return pair
+    raise ValueError(f"Cannot isolate {family} training pair {index}")
+
+
 def run(block, arm, seed, steps, device, scale, log):
     """Train the pinned R-Ref byte model on paired X6 semantic groups."""
     if arm not in ("parent", "graft", "sham", "dense"):
@@ -143,16 +177,14 @@ def run(block, arm, seed, steps, device, scale, log):
 
     if hasattr(log, "bind"):
         log.bind(model, predict)
+    panel, seen, held = development_panel(seed, steps <= 4)
     model.train()
     for step in range(steps):
         cases = []
         for group in range(8):
             family = rng.choice(families)
             index = step * 8 + group
-            cases.extend(tasks.build_semantic_group(
-                family, motif_id=index % 4, instance_index=index,
-                rng_namespace=f"campaign-train-{seed}", split="train",
-                edit_type=tasks.X6_SEMANTIC_EDIT_TYPES[index % 5]))
+            cases.extend(training_pair(family,index,seed,seen,held))
         opt.zero_grad(set_to_none=True)
         loss_value = 0.
         # Four microbatches preserve paired objectives and cap activation memory.
@@ -174,13 +206,7 @@ def run(block, arm, seed, steps, device, scale, log):
     cases_out = []
     joint = supported = regret = off_correct = 0.
     # Each semantic pair is rendered both ways, giving four actual text views.
-    for i in range(2 if steps <= 4 else len(families)*16):
-        family = families[i % len(families)]
-        common = dict(motif_id=(i // len(families)) % 4, instance_index=10000+i,
-                      rng_namespace=f"campaign-dev-{seed}", split="dev", edit_type="B")
-        a = tasks.build_semantic_group(family, renderer_pair=(0, 1), **common)
-        b = tasks.build_semantic_group(family, renderer_pair=(1, 0), **common)
-        views = [a[0], b[0], b[1], a[1]]
+    for i,(family,views) in enumerate(panel):
         def evaluate():
             with torch.no_grad():
                 outputs = model.generate_bytes_batch(
@@ -205,6 +231,7 @@ def run(block, arm, seed, steps, device, scale, log):
         regret += (4 - sum(good)) / 4
         off_correct += sum(off) / 4
         cases_out.append(dict(id=f"{family}:{i}", score=score, prediction=predictions,
+                              ast_hashes=[c["ast_hash"] for c in views],
                               target=[c["private_gold"]["typed_target"] for c in views],
                               valid_utf8=valid,
                               donor_off=off))
