@@ -1,10 +1,10 @@
 {
   "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
   "schema_version": "magneto-certificates-v1.0",
-  "suites_passed": 7,
-  "suites_total": 7,
-  "theorems_verified": 27,
-  "theorems_total": 27,
+  "suites_passed": 8,
+  "suites_total": 8,
+  "theorems_verified": 31,
+  "theorems_total": 31,
   "all_verified": true,
   "suites": [
     {
@@ -503,8 +503,126 @@
           }
         }
       ]
+    },
+    {
+      "suite": "cert_08_length_invariance_addressing_and_graph_executors",
+      "all_verified": true,
+      "results": [
+        {
+          "id": "M-THM-24",
+          "title": "Fixed-Layout RoPE Addressing Collapse, Exact i+dL Shift Collision & Cursor Fix (Elendril V9.4)",
+          "classification": "Proven",
+          "status": "VERIFIED",
+          "metrics": {
+            "lags_L12": [
+              48,
+              45,
+              42,
+              39,
+              36,
+              33,
+              30,
+              27,
+              24,
+              21,
+              18,
+              15
+            ],
+            "swapped_suffix_L12_lag_matches": "8/8",
+            "L16_exact_landing_on_instr_i_plus_4": "12/12",
+            "L8_oob_before_instr0": 4,
+            "L8_exact_landing_on_instr_i_minus_4": "8/8",
+            "interleaved_constant_lag_all_L": [
+              3
+            ],
+            "SC25_train_Ls": [
+              6,
+              10,
+              12,
+              14
+            ],
+            "SC25_seen_lag_hull": [
+              9,
+              56
+            ],
+            "SC25_lag_coverage_L8_exact": "3/4",
+            "SC25_lag_coverage_L16_exact": "1/2",
+            "SC25_lag_coverage_L20_exact": "3/5",
+            "SC25_L20_unseen_above_hull_count": 8
+          }
+        },
+        {
+          "id": "M-THM-25",
+          "title": "Increasing Drift Hazard vs. Attractor Snapping & Hidden Sham-Damage Wall (Hitchhiker Y10)",
+          "classification": "Proven",
+          "supporting_classification": "Finite-domain verified",
+          "status": "VERIFIED",
+          "metrics": {
+            "rational_rho": "11/10",
+            "rational_d": "1/100",
+            "rational_margin": "1/5",
+            "soft_first_fail_step": 12,
+            "soft_drift_at_depths": {
+              "8": 0.114359,
+              "12": 0.213843,
+              "16": 0.359497,
+              "24": 0.884973,
+              "32": 2.011378
+            },
+            "snapped_drift_at_L32": "0",
+            "y10_register_clean_hazards": {
+              "8": 0.01873,
+              "12": 0.02775,
+              "16": 0.03246,
+              "24": 0.04183,
+              "32": 0.04913
+            },
+            "y10_hazard_strictly_increasing": true,
+            "SC26_graph_sham_gap_L8": 0.0007,
+            "SC26_graph_sham_gap_L32": 0.2495,
+            "SC26_damage_amplification_L32_vs_L8": 356.4
+          }
+        },
+        {
+          "id": "M-THM-26",
+          "title": "Parameter-Complexity Separation (Unrolled vs. Weight-Tied Graph/Slot) & Dense-Op Boundary",
+          "classification": "Proven",
+          "status": "VERIFIED",
+          "metrics": {
+            "unrolled_vs_tied_L32_exact": "32",
+            "unrolled_vs_tied_L64_exact": "64",
+            "s50_vs_y10_graph_param_ratio": 344.4,
+            "s50_vs_y10_register_param_ratio": 212.5,
+            "dense_table_N128_K8_params": 131072,
+            "graph_scatter_router_w96_params": 37344,
+            "SC27_mod7_distinct_affine_maps": 42,
+            "SC27_mod61_distinct_affine_maps": 3660,
+            "SC27_fixed_5role_scatter_coverage_mod61": "1/732"
+          }
+        },
+        {
+          "id": "M-THM-27",
+          "title": "Three-Factor Decomposition, 1-Step Interface Cure (Block D) & Shortcut Gradient Starvation",
+          "classification": "Proven",
+          "status": "VERIFIED",
+          "metrics": {
+            "K_opcodes": 8,
+            "naive_answer_only_perm_space": 40320,
+            "one_step_probe_cost": 64,
+            "search_reduction_factor": "630",
+            "derangement_raw_match": "0/8",
+            "recovered_sigma_exact": true,
+            "original_interface_retention": "1",
+            "SC28_rho_3_4_L12_exec_grad": 0.031676,
+            "SC28_bypass_sq_grad_share": 0.998998,
+            "SC28_exec_sq_grad_share": 0.001002,
+            "SC28_bypass_to_exec_sq_ratio": 996.62,
+            "SC28_unitary_rho1_exec_sq_share": "1/2"
+          }
+        }
+      ]
     }
   ],
-  "elapsed_sec": 1.8837,
-  "sha256_receipt": "a60c10c6215fc55c00c469fd923a1323b0c29a34d4def5e0407cf1c04d4e3744"
+  "elapsed_sec": 1.8994,
+  "sha256_receipt": "837afe18a656d41351c712575de1f8642b1813fba39fa68692864eb20dec1789"
 }

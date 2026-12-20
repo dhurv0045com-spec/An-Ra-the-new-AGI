@@ -1,0 +1,72 @@
+{
+  "benchmark": "LENGTH_INVARIANT_EXECUTOR_CPU_DEMO_V1",
+  "evidence_tier": "SPECIALIZED_CPU_DEMONSTRATION_NOT_GPU",
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "cases_per_seed_per_length": 200,
+  "families": [
+    "M",
+    "B",
+    "R",
+    "G"
+  ],
+  "mechanisms": {
+    "fixed_lag_12": {
+      "length_exact_trace_acc": {
+        "8": 0.0,
+        "12": 1.0,
+        "16": 0.0,
+        "20": 0.0,
+        "32": 0.0
+      },
+      "swapped_suffix_L12_first8_acc": 1.0,
+      "L16_fetched_op_i_plus_4_frac": 1.0
+    },
+    "mixed_lag_table": {
+      "length_exact_trace_acc": {
+        "8": 0.101,
+        "12": 1.0,
+        "16": 0.009,
+        "20": 0.004,
+        "32": 0.0
+      },
+      "swapped_suffix_L12_first8_acc": 1.0
+    },
+    "simple_cursor_soft": {
+      "length_exact_trace_acc": {
+        "8": 1.0,
+        "12": 0.832,
+        "16": 0.097,
+        "20": 0.0,
+        "32": 0.0
+      },
+      "swapped_suffix_L12_first8_acc": 0.999
+    },
+    "simple_cursor_snapped": {
+      "length_exact_trace_acc": {
+        "8": 1.0,
+        "12": 1.0,
+        "16": 1.0,
+        "20": 1.0,
+        "32": 1.0
+      },
+      "swapped_suffix_L12_first8_acc": 1.0
+    },
+    "mck4_cursor_tombstone": {
+      "length_exact_trace_acc": {
+        "8": 1.0,
+        "12": 1.0,
+        "16": 1.0,
+        "20": 1.0,
+        "32": 1.0
+      },
+      "swapped_suffix_L12_first8_acc": 1.0
+    }
+  },
+  "sha256_receipt": "fa314d477c6b918c6334e838f0fb7af9767e2f2ed40848c2def564279acbf3d2"
+}

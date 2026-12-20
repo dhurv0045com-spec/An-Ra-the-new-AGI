@@ -1,20 +1,22 @@
 {
-  "schema_version": "magneto-result-registry-v3.0",
+  "schema_version": "magneto-result-registry-v4.0",
   "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
-  "generated_date": "2026-12-19",
+  "generated_date": "2026-12-20",
   "certificate_runner": "Magneto/certificates/run_all_magneto_certificates.py",
   "certificate_results_file": "Magneto/certificates/magneto_certificate_results.json",
-  "certificate_sha256_receipt": "a60c10c6215fc55c00c469fd923a1323b0c29a34d4def5e0407cf1c04d4e3744",
+  "certificate_sha256_receipt": "837afe18a656d41351c712575de1f8642b1813fba39fa68692864eb20dec1789",
   "mck4_closed_loop_engine": "Magneto/reference_kernel/mck4_reference_engine.py",
   "mck4_closed_loop_sha256_receipt": "4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429",
   "mck4_v2_noisy_engine": "Magneto/reference_kernel/mck4_v2_noisy_engine.py",
   "mck4_v2_noisy_sha256_receipt": "4b17760ef847e9f2fd381ddcec0c6b200c2e9643e69ca667d2294f3ec4def788",
+  "length_invariant_cpu_bench": "Magneto/reference_kernel/length_invariant_executor_bench.py",
+  "length_invariant_cpu_bench_sha256_receipt": "fa314d477c6b918c6334e838f0fb7af9767e2f2ed40848c2def564279acbf3d2",
   "summary": {
-    "theorems_count": 23,
+    "theorems_count": 27,
     "impossibility_boundaries_count": 6,
-    "self_challenges_count": 24,
+    "self_challenges_count": 28,
     "constructive_bridges_count": 3,
-    "integrated_reference_engines_count": 2,
+    "integrated_reference_engines_count": 3,
     "open_conjectures_count": 4,
     "alternative_solutions_count": 8
   },
@@ -217,6 +219,39 @@
       "bottlenecks": ["B4", "PartIX"],
       "key_metrics": {"k_disjoint_4domains": 73.9148, "k_shared_rho075_4domains": 32.3377, "shared_rank_savings_ratio": 2.2857, "additive_vs_geo_cost_ratio": 16.5, "SC24_blind_double_idle_waste": "1023/2048", "SC24_gamma_star_exact": "2/5", "SC24_J_gamma_star_vs_double": ["1", "29/20"]},
       "advances_conjecture": "M-CONJ-02"
+    },
+    {
+      "id": "M-THM-24",
+      "title": "Fixed-Layout RoPE Addressing Collapse, Exact i+dL Shift Collision & Constant-Lag Cursor Fix (Elendril V9.4)",
+      "classification": "Proven",
+      "certificate_suite": "cert_08_length_invariance_addressing_and_graph_executors",
+      "bottlenecks": ["B1", "B2", "B6"],
+      "key_metrics": {"lags_L12": [48, 45, 42, 39, 36, 33, 30, 27, 24, 21, 18, 15], "L16_exact_landing_on_i_plus_4": "12/12", "L8_oob_count": 4, "interleaved_lag_all_L": [3], "SC25_L20_unseen_above_hull": 8}
+    },
+    {
+      "id": "M-THM-25",
+      "title": "Increasing Drift Hazard vs. Discrete Attractor Snapping & Hidden Sham-Trace Wall (Hitchhiker Y10)",
+      "classification": "Proven",
+      "supporting_classification": "Finite-domain verified",
+      "certificate_suite": "cert_08_length_invariance_addressing_and_graph_executors",
+      "bottlenecks": ["B1", "B3", "B5"],
+      "key_metrics": {"y10_register_clean_hazards": {"8": 0.01873, "12": 0.02775, "16": 0.03246, "24": 0.04183, "32": 0.04913}, "snapped_drift_L32": "0", "SC26_graph_sham_gap_L8_vs_L32": [0.0007, 0.2495]}
+    },
+    {
+      "id": "M-THM-26",
+      "title": "Parameter-Complexity Separation (Unrolled Dense vs. Weight-Tied Graph/Slot) & Dense-Op Expressivity Boundary",
+      "classification": "Proven",
+      "certificate_suite": "cert_08_length_invariance_addressing_and_graph_executors",
+      "bottlenecks": ["B3", "PartIX"],
+      "key_metrics": {"s50_vs_y10_graph_param_ratio": 344.4, "s50_vs_y10_register_param_ratio": 212.5, "unrolled_vs_tied_L64": "64", "SC27_mod61_affine_maps": 3660, "SC27_5role_scatter_coverage": "1/732"}
+    },
+    {
+      "id": "M-THM-27",
+      "title": "Three-Factor Storage/Retrieval/Computation Decomposition, 1-Step Interface Probe Cure (Block D) & Shortcut Starvation",
+      "classification": "Proven",
+      "certificate_suite": "cert_08_length_invariance_addressing_and_graph_executors",
+      "bottlenecks": ["B2", "B3", "B4", "B6"],
+      "key_metrics": {"perm_space_K8": 40320, "one_step_probe_cost": 64, "search_reduction_factor": "630", "SC28_bypass_sq_grad_share": 0.998998, "SC28_bypass_to_exec_sq_ratio": 996.62}
     }
   ],
   "impossibilities": [
@@ -240,7 +275,11 @@
     {"id": "SC-21", "classification": "Disproved", "summary": "Raw trace-moment matching fails across dimensions when the nuisance kernel contains a non-nilpotent cycle (k=6 trace 6 vs 3); requires nilpotent nuisance or Sylvester intertwining."},
     {"id": "SC-22", "classification": "Disproved", "summary": "Over-regularized Tikhonov ridge (lambda=0.1) shrinks absorbing semigroup eigenvalue 1 -> 10/11, collapsing L=20 signal to 0.1486; 95% survival requires lambda <= 0.002568."},
     {"id": "SC-23", "classification": "Disproved", "summary": "Naive Hoeffding LCB causes severe few-shot under-thinking below n=10 (71.76% miss rate on an excellent 90/10 verifier at n=6)."},
-    {"id": "SC-24", "classification": "Disproved", "summary": "Blind geometric doubling wastes 49.95% idle capacity after crossing K=1024; Pareto optimum gamma* = sqrt(2*C_exp/c_idle) = 2/5 strictly beats both doubling and tiny additive steps."}
+    {"id": "SC-24", "classification": "Disproved", "summary": "Blind geometric doubling wastes 49.95% idle capacity after crossing K=1024; Pareto optimum gamma* = sqrt(2*C_exp/c_idle) = 2/5 strictly beats both doubling and tiny additive steps."},
+    {"id": "SC-25", "classification": "Disproved", "summary": "Mixed-length training {6,10,12,14} alone cannot extrapolate a bounded lag table to L=20 (8 required lags exceed the trained hull [9,56])."},
+    {"id": "SC-26", "classification": "Disproved", "summary": "Strong architectural bias (graph scatter_add) masks sham-trace damage at short depth (99.93% at L=8 vs 75.05% at L=32; 356x error amplification)."},
+    {"id": "SC-27", "classification": "Disproved", "summary": "Rigid 5-role scatter_add cannot represent dense non-sparse arithmetic families like mod 61 (3,660 distinct affine maps; coverage 1/732)."},
+    {"id": "SC-28", "classification": "Disproved", "summary": "Separating computation alone does not prevent contextual shortcut starvation if an unconstrained bypass shares output logits (99.9% squared gradient share at rho=3/4, L=12)."}
   ],
   "open_conjectures": [
     {"id": "M-CONJ-01", "classification": "Conditionally proven", "summary": "Exact algebra + kappa(E)^2 noisy perturbation & whitening theory proven (M-THM-16, 21) and verified in noisy sheared MCK-4.1 (28% naive -> 100% whitened at L=64); live GPU S20/S50 check remains pending (E-DEC-02)."},

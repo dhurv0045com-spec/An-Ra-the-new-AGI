@@ -28,6 +28,7 @@ import cert_04_thinking_memory_efficiency_and_gauntlet as cert_04
 import cert_05_adversarial_self_challenge_and_neural_bridge as cert_05
 import cert_06_latent_lifting_pomdp_conjugacy_and_allocation as cert_06
 import cert_07_homomorphism_noisy_lifting_calibrated_voc_and_multidomain as cert_07
+import cert_08_length_invariance_addressing_and_graph_executors as cert_08
 
 
 def main() -> None:
@@ -40,6 +41,7 @@ def main() -> None:
         cert_05.run_all(),
         cert_06.run_all(),
         cert_07.run_all(),
+        cert_08.run_all(),
     ]
     elapsed_sec = round(time.perf_counter() - t0, 4)
 

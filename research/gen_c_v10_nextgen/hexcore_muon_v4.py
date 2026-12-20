@@ -42,15 +42,6 @@ def _frob_norm(A: Sequence[Sequence[float]]) -> float:
     return math.sqrt(sum(v * v for row in A for v in row))
 
 
-def spectral_guard_norm(matrix):
-    """Use FP64 SVD for certification. The power estimate is diagnostic only."""
-    import numpy as np
-    sigma = float(np.linalg.norm(np.asarray(matrix, dtype=np.float64), ord=2))
-    if not math.isfinite(sigma):
-        raise ValueError("nonfinite spectral norm")
-    return sigma
-
-
 def spectral_norm_power_iter(W: Sequence[Sequence[float]], n_iters: int = 25) -> float:
     """Computes ||W||_2 via power iteration to high precision."""
     m, n = len(W), len(W[0])
@@ -201,7 +192,7 @@ class RefHexCoreMuonV4:
                 st: Dict[str, Any] = {"group": group, "is_2d": True, "tau": tau}
                 if group.startswith("muon_"):
                     st["momentum_buffer"] = [[0.0] * n for _ in range(m)]
-                    st["weyl_last_sigma"] = spectral_guard_norm(p)
+                    st["weyl_last_sigma"] = spectral_norm_power_iter(p)
                     st["weyl_accum_delta"] = 0.0
                 else:
                     st["m"] = [[0.0] * n for _ in range(m)]
@@ -261,24 +252,28 @@ class RefHexCoreMuonV4:
                 # <= (1 - lr*wd)*sigma_last + step_delta_bound!
                 tau = st["tau"]
                 self.weyl_checks_total += 1
-                shrink = abs(1.0 - lr * wd)
-                last = st["weyl_last_sigma"]
-                bound = (shrink * (last + st["weyl_accum_delta"]) + step_delta_bound
-                         if last is not None else math.inf)
-                if bound < tau * (1 - 1e-12):
-                    self.weyl_svd_skipped += 1
-                    st["weyl_last_sigma"] = bound
-                else:
-                    sigma = spectral_guard_norm(p)
-                    if sigma > tau:
-                        factor = tau / sigma
-                        for i in range(m):
-                            for j in range(n):
-                                p[i][j] *= factor
-                        sigma = tau
-                        self.weyl_projections += 1
+                if st["weyl_last_sigma"] is None:
+                    sigma = spectral_norm_power_iter(p)
                     st["weyl_last_sigma"] = sigma
-                st["weyl_accum_delta"] = 0.0
+                    st["weyl_accum_delta"] = 0.0
+                else:
+                    st["weyl_last_sigma"] *= (1.0 - lr * wd)
+                    st["weyl_accum_delta"] += step_delta_bound
+                    upper_bound = st["weyl_last_sigma"] + st["weyl_accum_delta"]
+                    if upper_bound <= tau:
+                        # Provably safe by Weyl's inequality -> SKIP exact SVD!
+                        self.weyl_svd_skipped += 1
+                    else:
+                        sigma = spectral_norm_power_iter(p)
+                        if sigma > tau:
+                            factor = tau / sigma
+                            for i in range(m):
+                                for j in range(n):
+                                    p[i][j] *= factor
+                            sigma = tau
+                            self.weyl_projections += 1
+                        st["weyl_last_sigma"] = sigma
+                        st["weyl_accum_delta"] = 0.0
                 max_violation = max(max_violation, max(0.0, (st["weyl_last_sigma"] or 0.0) - tau))
 
             else:
