@@ -1,10 +1,10 @@
 {
   "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
   "schema_version": "magneto-certificates-v1.0",
-  "suites_passed": 8,
-  "suites_total": 8,
-  "theorems_verified": 31,
-  "theorems_total": 31,
+  "suites_passed": 9,
+  "suites_total": 9,
+  "theorems_verified": 38,
+  "theorems_total": 38,
   "all_verified": true,
   "suites": [
     {
@@ -621,8 +621,119 @@
           }
         }
       ]
+    },
+    {
+      "suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "all_verified": true,
+      "results": [
+        {
+          "id": "M-THM-28+M-IMP-07+SC-29",
+          "title": "Shared-Gauge Operator Identity Lock, Spectral/Norm Swap Impossibility & Per-Operator Gauge Trap",
+          "status": "VERIFIED",
+          "metrics": {
+            "shared_gauge_weight_drift_sq": "11/2",
+            "shared_gauge_functional_err_sq": "0",
+            "m_imp_07_frob_sq_both": "3",
+            "m_imp_07_traces_match_k1_6": true,
+            "m_imp_07_commutator_norm_sq": "6",
+            "sc29_true_comp_trace": "0",
+            "sc29_broken_comp_trace": "-2",
+            "sc29_broken_order3_err_sq": "400"
+          }
+        },
+        {
+          "id": "M-THM-29+M-IMP-08+SC-30",
+          "title": "Data-Free Gram/Anchor One-Shot Rollback, Unsketched Nonlinear Blind-Spot & Encoder-Rotation Staleness",
+          "status": "VERIFIED",
+          "metrics": {
+            "interference_syndrome_norm_sq": "81",
+            "repaired_old_task_err_sq": "0",
+            "repaired_new_task_retained_exact": true,
+            "sketch_size_vs_N1M": "4 scalars vs O(N*d)",
+            "m_imp_08_bucket_ambiguity_N8_B4": 16,
+            "m_imp_08_unidentifiable_frac": "15/16",
+            "sc30_stale_sketch_check_err_sq": "0",
+            "sc30_actual_rotated_input_err_sq": "4",
+            "sc30_sin_sq_leakage": "16/25"
+          }
+        },
+        {
+          "id": "M-THM-30+M-IMP-09+SC-31",
+          "title": "Unbounded-Depth Stability, Smooth Contraction-Memory Dichotomy & Split-Attractor + Syndrome-Refresh ECC",
+          "status": "VERIFIED",
+          "metrics": {
+            "contractive_ceiling_eps_div_1_minus_rho": "1/4",
+            "contractive_err_L50_below_ceiling": true,
+            "m_imp_09_mem_sep_L4": "1/16",
+            "m_imp_09_isometric_err_L50": "25/4",
+            "hybrid_snapped_discrete_err_L200": "0",
+            "sc31_single_kick_5_8_permanent_err": "1",
+            "ecc_3lane_majority_recovered": true,
+            "syndrome_refresh_p_1_500_reduction": "125000/749",
+            "condorcet_threshold_exact": "1/2"
+          }
+        },
+        {
+          "id": "M-THM-31+SC-32",
+          "title": "Exact Telescoping Frechet Error Bound, Optimal Budget Allocation & rho=0 Non-Normal Blowup",
+          "status": "VERIFIED",
+          "metrics": {
+            "telescoping_bound_exact_tight": "67/120",
+            "uniform_allocation_cost": "8",
+            "optimal_allocation_cost": "36/5",
+            "sc32_nilpotent_rho": "0",
+            "sc32_nilpotent_T2_amp": "100",
+            "sc32_amplified_err": "1",
+            "orthogonal_shift_amp": "1"
+          }
+        },
+        {
+          "id": "M-THM-32+M-IMP-10+SC-33",
+          "title": "Banach Zero-Label Residual Stopping Certificate, Halting Blindness & Slow-Convergence Breakdown",
+          "status": "VERIFIED",
+          "metrics": {
+            "banach_sandwich_all_steps": true,
+            "banach_certified_stop_step_tol_1_16": 7,
+            "m_imp_10_identical_residuals": true,
+            "m_imp_10_true_errors": [
+              "0",
+              "10"
+            ],
+            "sc33_rho_9_10_r0": "1/10",
+            "sc33_true_err_ratio": "10"
+          }
+        },
+        {
+          "id": "M-THM-33+SC-34",
+          "title": "Exact Zero-Destabilization Nullspace Write Gate, Conflict Wall & Near-Collinear Amplification",
+          "status": "VERIFIED",
+          "metrics": {
+            "exact_new_retrieval": true,
+            "old_consolidated_drift_sq": "0",
+            "normal_write_delta_norm_sq": "52",
+            "conflict_key_k_perp_sq": "0",
+            "sc34_eps": "1/100",
+            "sc34_delta_norm_sq": "10000",
+            "sc34_noisy_read_err_norm_sq": "4"
+          }
+        },
+        {
+          "id": "M-THM-34+SC-35",
+          "title": "Minimum Supervision Law (d-Pair Exactness, 2-Generator Compression & Even-Depth Sign Trap)",
+          "status": "VERIFIED",
+          "metrics": {
+            "d3_agree_on_2_pairs_disagree_on_3rd": true,
+            "s4_2gen_closure": 24,
+            "s5_2gen_closure": 120,
+            "s5_compression_ratio_vs_lut": 60,
+            "c5_missing_generator_coverage": "5/120",
+            "sc35_even_powers_match_k2_to_40": true,
+            "sc35_1step_probe_sep_sq": "4"
+          }
+        }
+      ]
     }
   ],
-  "elapsed_sec": 1.8994,
-  "sha256_receipt": "837afe18a656d41351c712575de1f8642b1813fba39fa68692864eb20dec1789"
+  "elapsed_sec": 1.9828,
+  "sha256_receipt": "a264a8e591867aa32b23c97ddcccf75abbe70fcaba3c4d5ac8e246de78bc5984"
 }

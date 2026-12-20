@@ -1,24 +1,26 @@
 {
-  "schema_version": "magneto-result-registry-v4.0",
+  "schema_version": "magneto-result-registry-v5.0",
   "program": "HEXCORE_PROJECT_FIRST_PRINCIPLES_MAGNETO",
   "generated_date": "2026-12-20",
   "certificate_runner": "Magneto/certificates/run_all_magneto_certificates.py",
   "certificate_results_file": "Magneto/certificates/magneto_certificate_results.json",
-  "certificate_sha256_receipt": "837afe18a656d41351c712575de1f8642b1813fba39fa68692864eb20dec1789",
+  "certificate_sha256_receipt": "a264a8e591867aa32b23c97ddcccf75abbe70fcaba3c4d5ac8e246de78bc5984",
   "mck4_closed_loop_engine": "Magneto/reference_kernel/mck4_reference_engine.py",
   "mck4_closed_loop_sha256_receipt": "4ca7e0abe777b6911197b0cdd540bcd5cc332eefc4870c95e19c493b7482e429",
   "mck4_v2_noisy_engine": "Magneto/reference_kernel/mck4_v2_noisy_engine.py",
   "mck4_v2_noisy_sha256_receipt": "4b17760ef847e9f2fd381ddcec0c6b200c2e9643e69ca667d2294f3ec4def788",
   "length_invariant_cpu_bench": "Magneto/reference_kernel/length_invariant_executor_bench.py",
   "length_invariant_cpu_bench_sha256_receipt": "fa314d477c6b918c6334e838f0fb7af9767e2f2ed40848c2def564279acbf3d2",
+  "mck5_self_certifying_bench": "Magneto/reference_kernel/mck5_self_certifying_bench.py",
+  "mck5_self_certifying_bench_sha256_receipt": "6ac787930b2f34bc27b4b069caf2c6cebf4fce0356a663b073e504b9a63690dd",
   "summary": {
-    "theorems_count": 27,
-    "impossibility_boundaries_count": 6,
-    "self_challenges_count": 28,
+    "theorems_count": 34,
+    "impossibility_boundaries_count": 10,
+    "self_challenges_count": 35,
     "constructive_bridges_count": 3,
-    "integrated_reference_engines_count": 3,
+    "integrated_reference_engines_count": 4,
     "open_conjectures_count": 4,
-    "alternative_solutions_count": 8
+    "alternative_solutions_count": 12
   },
   "theorems": [
     {
@@ -252,6 +254,62 @@
       "certificate_suite": "cert_08_length_invariance_addressing_and_graph_executors",
       "bottlenecks": ["B2", "B3", "B4", "B6"],
       "key_metrics": {"perm_space_K8": 40320, "one_step_probe_cost": 64, "search_reduction_factor": "630", "SC28_bypass_sq_grad_share": 0.998998, "SC28_bypass_to_exec_sq_ratio": 996.62}
+    },
+    {
+      "id": "M-THM-28",
+      "title": "Shared-Gauge Operator Identity Lock & Relational Commutator Criterion",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["B2", "B4", "B6"],
+      "key_metrics": {"shared_gauge_functional_err_sq": "0", "cpu_word_acc_shared": 1.0, "cpu_word_acc_per_op_gauge": 0.0, "cpu_word_acc_swapped": 0.2}
+    },
+    {
+      "id": "M-THM-29",
+      "title": "Data-Free Interference Detection & One-Shot Algebraic Rollback via Compact Basis Sketches",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["B3", "B4"],
+      "key_metrics": {"syndrome_norm_sq": "81", "repaired_old_task_err_sq": "0", "cpu_compression_ratio": 1333.3, "cpu_old_mse_before_after": [24.9804, 0.0]}
+    },
+    {
+      "id": "M-THM-30",
+      "title": "Unbounded-Depth Hybrid Stability & Per-Step Syndrome-Refresh Law (Condorcet Threshold)",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["B1", "B3"],
+      "key_metrics": {"hybrid_discrete_err_L200": "0", "syndrome_refresh_p_1_500_reduction": "125000/749", "cpu_ecc3_no_refresh_L1000": 0.44, "cpu_ecc3_refresh_L1000": 0.99}
+    },
+    {
+      "id": "M-THM-31",
+      "title": "Exact Telescoping Frechet Error Propagation Bound & Optimal Non-Uniform Error-Budget Allocation",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["B1", "B2"],
+      "key_metrics": {"telescoping_tight_exact": "67/120", "optimal_vs_uniform_cost_exact": ["36/5", "8"], "cpu_budget_savings_pct": 24.45}
+    },
+    {
+      "id": "M-THM-32",
+      "title": "Banach Zero-Label Residual Stopping Certificate for Contractive Reasoning Dynamics",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["PartIX"],
+      "key_metrics": {"certified_stop_step_tol_1_16": 7, "cpu_compute_saved_pct": 48.57, "cpu_tolerance_violations": 0}
+    },
+    {
+      "id": "M-THM-33",
+      "title": "Exact Zero-Destabilization Nullspace Adaptive Memory Write Gate & Capacity Conflict Wall",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["B3", "B4"],
+      "key_metrics": {"exact_new_retrieval": true, "old_consolidated_drift_sq": "0", "cpu_gated_old_drift": 0.0}
+    },
+    {
+      "id": "M-THM-34",
+      "title": "Minimum Supervision Law: d-Pair Linear Exactness, 2-Generator Compression & Active 1-Step Probes",
+      "classification": "Proven",
+      "certificate_suite": "cert_09_continual_identity_stability_stopping_and_supervision",
+      "bottlenecks": ["B1", "B5", "B6"],
+      "key_metrics": {"s4_2gen_closure": 24, "s5_2gen_closure": 120, "s5_compression_ratio": 60, "c5_missing_gen_coverage": "5/120"}
     }
   ],
   "impossibilities": [
@@ -260,7 +318,11 @@
     {"id": "M-IMP-03", "classification": "Proven", "summary": "Without an explicit structural invariant, average OOD accuracy over consistent completions is exactly 1/2."},
     {"id": "M-IMP-04", "classification": "Proven", "summary": "When initial accuracy p_0 > stationary accuracy p_inf, every extra blind self-revision step lowers accuracy (-1/25) and utility (-13/100)."},
     {"id": "M-IMP-05", "classification": "Proven", "summary": "Total bit budget B < N (including all external memory/index) can represent at most 2^{-(N-B)} of unstructured functions (1/1024 at N=20, B=10)."},
-    {"id": "M-IMP-06", "classification": "Proven", "summary": "Memorizing LUT and genuine operator can be 100% behaviorally identical on IID benchmarks (TV=0), requiring >=1 causal intervention (TV=1)."}
+    {"id": "M-IMP-06", "classification": "Proven", "summary": "Memorizing LUT and genuine operator can be 100% behaviorally identical on IID benchmarks (TV=0), requiring >=1 causal intervention (TV=1)."},
+    {"id": "M-IMP-07", "classification": "Proven", "summary": "Distinct S_3 transpositions share identical Frobenius norms and all trace powers k=1..6; spectral/norm-only regularizers cannot detect semantic swaps."},
+    {"id": "M-IMP-08", "classification": "Proven", "summary": "Arbitrary unstructured nonlinear memories on N>B bits cannot be checked data-free (pigeonhole collision bucket >=2^{N-B}; 15/16 unidentifiable at N=8, B=4)."},
+    {"id": "M-IMP-09", "classification": "Proven", "summary": "Smooth Contraction-Memory Dichotomy: no continuous map on a connected space achieves both uniform noise bound and unbounded-horizon distinct-memory retention."},
+    {"id": "M-IMP-10", "classification": "Proven", "summary": "Universal Zero-Label Halting Blindness: without contraction (rho<1) or independent verifier, identical residuals (0,0,0) hide true error 0 vs 10."}
   ],
   "disproved_naive_claims": [
     {"id": "SC-12", "classification": "Disproved", "summary": "Ill-conditioned catalysts amplify error by kappa(G)^k (64x at kappa=4, k=3); requires orthogonal catalyst kappa=1."},
@@ -279,7 +341,14 @@
     {"id": "SC-25", "classification": "Disproved", "summary": "Mixed-length training {6,10,12,14} alone cannot extrapolate a bounded lag table to L=20 (8 required lags exceed the trained hull [9,56])."},
     {"id": "SC-26", "classification": "Disproved", "summary": "Strong architectural bias (graph scatter_add) masks sham-trace damage at short depth (99.93% at L=8 vs 75.05% at L=32; 356x error amplification)."},
     {"id": "SC-27", "classification": "Disproved", "summary": "Rigid 5-role scatter_add cannot represent dense non-sparse arithmetic families like mod 61 (3,660 distinct affine maps; coverage 1/732)."},
-    {"id": "SC-28", "classification": "Disproved", "summary": "Separating computation alone does not prevent contextual shortcut starvation if an unconstrained bypass shares output logits (99.9% squared gradient share at rho=3/4, L=12)."}
+    {"id": "SC-28", "classification": "Disproved", "summary": "Separating computation alone does not prevent contextual shortcut starvation if an unconstrained bypass shares output logits (99.9% squared gradient share at rho=3/4, L=12)."},
+    {"id": "SC-29", "classification": "Disproved", "summary": "Per-operator gauge preservation (G1 != G2) keeps isolated ops valid yet breaks composition order/trace (cpu word acc 0.0%)."},
+    {"id": "SC-30", "classification": "Disproved", "summary": "Data-free Gram/anchor sketches miss upstream encoder rotation (syndrome 0.0 while actual old inputs leak sin^2(theta)=16/25; cpu MSE 0.4883)."},
+    {"id": "SC-31", "classification": "Disproved", "summary": "Unrefreshed output-only 3-lane majority voting degrades BELOW single lane past Condorcet boundary (44.0% vs 54.5% at L=1000); per-step refresh hits 99.0%."},
+    {"id": "SC-32", "classification": "Disproved", "summary": "Zero spectral radius (rho=0) does NOT guarantee stability for non-normal layers (nilpotent 3x3 amplifies 1/100 to 1.0; 5x5 cpu peak 256x)."},
+    {"id": "SC-33", "classification": "Disproved", "summary": "Residual-only stopping (r_t < tol) fails silently near rho->1^- (10x hidden gap at rho=9/10; 200/200 violations at rho=0.96)."},
+    {"id": "SC-34", "classification": "Disproved", "summary": "Unthresholded nullspace memory writes amplify near-collinear noise by 1/eps (DeltaF^2=10000 at eps=1/100); requires tau_orth threshold + spillover."},
+    {"id": "SC-35", "classification": "Disproved", "summary": "Even-length data alone (even infinite: k=2..100) cannot distinguish T from -T; requires >=1 odd-depth / 1-step coprime probe."}
   ],
   "open_conjectures": [
     {"id": "M-CONJ-01", "classification": "Conditionally proven", "summary": "Exact algebra + kappa(E)^2 noisy perturbation & whitening theory proven (M-THM-16, 21) and verified in noisy sheared MCK-4.1 (28% naive -> 100% whitened at L=64); live GPU S20/S50 check remains pending (E-DEC-02)."},
