@@ -681,3 +681,7 @@ CPU admission passed for six actual model shapes. 21 interrupted cases reproduce
 Fresh GitHub CPU smoke verified all 432 jobs, 121 contrasts and 114,120 cases. Five G02 failures and zero adapter errors.
 Replayed 18,432 records from 12 full-length Mcore CPU fits. See research/green/MAGNETO.md for results and recovery.
 Generic cognition, sealed confirmation and full T4 execution remain unmeasured.
+
+### 2026-12-21 - Codex - X7 warm parent correction
+Kaggle smoke stopped on a seed 41 parent mismatch. Share the parent and AdamW state atomically across variants and retain the strict audit.
+CPU concurrent divergent starts converged to identical next updates. All four seed 41 interruption checks passed. GPU retest pending.

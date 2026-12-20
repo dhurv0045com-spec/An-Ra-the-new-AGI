@@ -330,6 +330,11 @@ def main():
         with zipfile.ZipFile(archive) as z:
             if json.loads(z.read('identity.json'))!=identity:
                 raise ValueError('Only resume this same notebook, environment and mode')
+            if GREEN:
+                for seed in {j['init_seed'] for j in JOBS if j['block_id']=='Mx7'}:
+                    name=graft7.warm_path(root,seed).name
+                    if name in z.namelist():
+                        z.extract(name,root)
             for j in JOBS:
                 prefix=j['job_id']+'/'
                 if prefix+'result.json' not in z.namelist():

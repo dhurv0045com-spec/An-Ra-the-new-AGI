@@ -54,6 +54,7 @@ def verify(full):
             claims=read('MAGNETO.json')['claims']
             check(len(claims)==23 and all(set(v['pending'])==set(v['jobs'])&pending for v in claims.values()),'claim coverage')
         counts=Counter()
+        parents={}
         rows=updates=0
         for jid in sorted(actual):
             j=jobs[jid]
@@ -80,6 +81,13 @@ def verify(full):
             cases=read(prefix+'cases.json')
             rows+=len(cases)
             check(bool(cases) and len({c['id'] for c in cases})==len(cases),jid+' cases')
+            if j['block_id']=='Mx7':
+                seed=j['init_seed']
+                if seed not in parents:
+                    with z.open(f'mx7-warm-{seed}.pt') as f:
+                        parents[seed]=(digest(f),r['metrics']['warm_digest'])
+                check(parents[seed]==(r['metrics']['warm_sha256'],r['metrics']['warm_digest']),jid+' warm parent')
+                check(read('MAGNETO.json')['warm_parents'][str(seed)]==parents[seed][1],jid+' warm report')
             if j['block_id']=='acquire':
                 verify_crossed(cases,r['metrics'],jid)
             if j['block_id'].startswith('M'):

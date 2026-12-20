@@ -1,5 +1,6 @@
 """Separate neural evidence, mechanistic analogues and reference-only limits."""
 import json
+import hashlib
 from pathlib import Path
 from collections import defaultdict
 
@@ -38,6 +39,7 @@ def report(root,rows,plan,smoke):
     strata={}
     signatures={}
     warm={}
+    checkpoints={}
     for (arm,seed),(r,obs) in rows.items():
         j=r['job']
         name=j['job_id']
@@ -50,6 +52,10 @@ def report(root,rows,plan,smoke):
         if signature!=signatures.setdefault((b,seed),signature):
             raise ValueError('Mismatched evaluation targets or world keys '+name)
         if b=='Mx7':
+            if seed not in checkpoints:
+                checkpoints[seed]=hashlib.sha256((folder/f'mx7-warm-{seed}.pt').read_bytes()).hexdigest()
+            if r['metrics']['warm_sha256']!=checkpoints[seed]:
+                raise ValueError('Unmatched warm checkpoint '+name)
             sha=r['metrics']['warm_digest']
             if warm.setdefault(seed,sha)!=sha:
                 raise ValueError('Unmatched warm parent '+name)
