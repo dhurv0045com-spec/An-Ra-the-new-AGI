@@ -20,7 +20,7 @@
     "sealed": false,
     "training_complete": false
   },
-  "source": "266a4192f7be0a773905df16226184c3516b2402",
+  "source": "a243d574d011316fbe201a22a2e70c01bdd2f6a9",
   "pins": {
     "Elendril": "0bd08a0660085fd5a31a0f48784a6460dbd82c69",
     "gauntlet": "55321e89b4b4bf255bc4e5bcc31addde7d9aa802",
@@ -31,8 +31,8 @@
   "case_rows": 114120,
   "optimizer_updates": 1680,
   "hashes": {
-    "GREEN_SMOKE_FULL.zip": "1f0a21c957ede021287e371fb092f00c0bcc1b808d44a55a6db2af4d6fee449e",
-    "GREEN_SMOKE_SUMMARY.zip": "f3d1e340675491c7dc58efd215683585cc37f48b640040a2d772f5d562774158"
+    "GREEN_SMOKE_FULL.zip": "164b782dff322a5fefb249a8665e004f1b9b850cf13ff6f5cdc1962a5db51da3",
+    "GREEN_SMOKE_SUMMARY.zip": "c8759b1f5ec9052d2784574c72ebe99c183ab8f5ded8c09b4d7ca90f19c69811"
   },
   "coverage": {
     "stage0": {
@@ -100,5 +100,5 @@
     ]
   ],
   "notebook_bytes": 15098,
-  "notebook_sha256": "fd08cac8602e2317f877158704ece8930930025c3e77c37cc2fd7cbc79a8d057"
+  "notebook_sha256": "c29400d87eaca6482560c58ca84822752dd30c4ca495b07c19555cacff6e41ad"
 }

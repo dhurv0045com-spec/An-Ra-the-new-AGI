@@ -4,9 +4,19 @@
 
 This release schedules 228 Magneto jobs first, then retains the [204 GREEN jobs](green204.json). The three seeds are 7, 19 and 41. Across both sets there are 144 configurations, 432 jobs, 420 fits at 1,024 requested updates each, 12 fixed evaluations and 121 candidate-to-control contrasts. The 430,080 requested updates exclude admission, smoke and auxiliary work. The interventions target finite predictions from Magneto. A successful run cannot establish all 23 mathematical results or demonstrate general intelligence.
 
+## Kaggle correction on 2026-12-21
+
+The original 432-job notebook stopped during smoke analysis at about 266 seconds. The first exception was `ValueError: Unmatched warm parent Mx7-Mx7_parent-41`. The later subprocess errors propagated that failure. Full training had not started. Successful ZIP integrity checks only confirmed that the files were readable.
+
+Use a fresh Kaggle session with the replacement notebook. Confirm the checkout prints `a243d57`. Leave RESUME unset for this restart. Never attach the failed smoke archive as training state.
+
+Previously each X7 variant independently trained its warm parent. The log establishes differing parameter bytes. It cannot identify the particular GPU operation responsible. Now each variant still performs the scheduled warm-up. The first worker to atomically publish a complete checkpoint for that seed supplies the common parent buffers, parameters and AdamW moments. Every variant reloads it before its first treatment update. The donor remains arm-specific. The three seed files are separate in smoke and full mode. The full archive includes them for recovery.
+
+The audit rejects mismatched parent hashes and checks each job against its shared checkpoint file. Interrupted jobs that have crossed the warm boundary verify the file hash on restart. The concurrent [regression test](check_warm.py) deliberately starts four variants with different weights and moments, checks the next update and rejects a foreign seed. Run it under the prepared GREEN environment described in [the engineering guide](README.md).
+
 ## Run and recover
 
-1. Import HEXCORE_MAGNETO.ipynb into a fresh Kaggle notebook. Enable Internet and GPU T4 ×2. One GPU also works with a smaller throughput budget. Leave MODE at FULL and RESUME at None. Run All. The small launcher downloads public code pinned to 266a4192f7be0a773905df16226184c3516b2402. The plan records bee0c2ce as its design baseline. The notebook metadata records dependency revisions.
+1. Import HEXCORE_MAGNETO.ipynb into a fresh Kaggle notebook. Enable Internet and GPU T4 ×2. One GPU also works with a smaller throughput budget. Leave MODE at FULL and RESUME at None. Run All. The small launcher downloads public code pinned to a243d574d011316fbe201a22a2e70c01bdd2f6a9. The plan records bee0c2ce as its design baseline. The notebook metadata records dependency revisions.
 2. Check GREEN_ADMISSION.json. Six full-shape checks cover Mcore, Mscale, Mwide, Mx7, X6 and G7 before the reduced suite. If startup fails, keep GREEN_LAUNCH.json, GREEN_ADMISSION.json, CRASH_RECEIPT.json and the failing admission directory including stage0.json. The earlier Kaggle log omitted the tester receipt, so the original GPU failure remains unconfirmed.
 3. The budget is 660 minutes including startup. Dispatch stops at minute 625, with a worker cutoff at 635 and 25 minutes reserved for scoring and export. A finished run exits early. T4 runtime is unmeasured. Download GREEN_FULL.zip, GREEN_SUMMARY.zip and both .sha256 files. Check STATUS.json for pending jobs and training_complete. A partial run provides evidence only for completed work.
 4. For a partial run attach that trusted GREEN_FULL.zip intact in a fresh matching session and set RESUME to its mounted path. Keep the same notebook, device configuration and software. Recovery uses completed jobs and complete 128-update checkpoints. Old archives and smoke outputs are incompatible. A sudden VM loss before export can lose progress.

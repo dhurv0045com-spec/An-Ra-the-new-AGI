@@ -685,3 +685,8 @@ Generic cognition, sealed confirmation and full T4 execution remain unmeasured.
 ### 2026-12-21 - Codex - X7 warm parent correction
 Kaggle smoke stopped on a seed 41 parent mismatch. Share the parent and AdamW state atomically across variants and retain the strict audit.
 CPU concurrent divergent starts converged to identical next updates. All four seed 41 interruption checks passed. GPU retest pending.
+
+### 2026-12-21 - Codex - Rebuilt Magneto launcher
+Two CPU workers with injected divergence matched all 12 X7 jobs. Altering the seed 41 digest reproduced the original audit rejection.
+Fresh GitHub CPU smoke completed 432 jobs and 121 comparisons. Both ZIPs verified with five G02 flags and zero adapter errors.
+The replacement notebook pins a243d574. Full Kaggle GPU execution remains pending.
