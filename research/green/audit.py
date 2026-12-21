@@ -79,7 +79,10 @@ def report(root,rows,plan,smoke):
             seconds=r['wall_seconds'],parameters=r['parameters'],checkpoint_bytes=(folder/name/'weights.pt').stat().st_size,
             metrics=r['metrics']))
     claims={}
-    for thm,(blocks,question) in zip(registry['theorems'],MAP,strict=True):
+    # Preserve the registered I–III study even as the branch adds new theories.
+    by_id={t['id']:t for t in registry['theorems']}
+    for number,(blocks,question) in enumerate(MAP,1):
+        thm=by_id[f'M-THM-{number:02d}']
         ids=[j['job_id'] for j in plan['jobs'] if j['block_id'] in blocks.split()]
         pending=sorted(set(ids)-completed)
         claims[thm['id']]=dict(title=thm['title'],probe=question,blocks=blocks.split(),jobs=ids,pending=pending,

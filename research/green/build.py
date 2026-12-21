@@ -30,7 +30,7 @@ def build(source):
         'The first cell records the budget start. The launcher verifies a public source commit and loads the pinned Gauntlet package. ',
         'Full-size X6, G7 and Magneto handshakes precede the reduced sweep. C01–C07 are unavailable on specialist readouts. ',
         '228 new Magneto jobs have priority. Earlier 204 jobs follow. Read MAGNETO.md for coverage and results. ',
-        'Download GREEN_FULL.zip, GREEN_SUMMARY.zip and their checksums. Read STATUS.json before drawing conclusions. ',
+        'Download GREEN_FULL.zip, GREEN_SUMMARY.zip and both checksums. Read STORAGE.json and STATUS.json. For a split export also keep jobs/ beside GREEN_FULL.zip. ',
         'To resume, attach your intact GREEN_FULL.zip in a new session and set RESUME below.']
     config="""# Owner controls
 MODE = 'FULL'  # SMOKE permits CPU and ends after engineering checks

@@ -53,6 +53,12 @@ def verify(full):
                 check(z.read(name)==brief.read(name),name)
             claims=read('MAGNETO.json')['claims']
             check(len(claims)==23 and all(set(v['pending'])==set(v['jobs'])&pending for v in claims.values()),'claim coverage')
+        external={}
+        if 'STORAGE.json' in z.namelist():
+            check(z.read('STORAGE.json')==brief.read('STORAGE.json'),'layout')
+            external=read('STORAGE.json')['external_weights']
+            if external:
+                check(external=={j+'/weights.pt':'jobs/'+j+'/weights.pt' for j in actual},'external weight inventory')
         counts=Counter()
         parents={}
         rows=updates=0
@@ -76,7 +82,8 @@ def verify(full):
                 verify_handoff(z.read(prefix+'GAUNTLET_X6_HANDOFF.zip'),jid,identity,r)
             check(required<=r['hashes'].keys(),jid+' receipts')
             for name,h in r['hashes'].items():
-                with z.open(prefix+name) as f:
+                key=prefix+name
+                with ((full.parent/external[key]).open('rb') if key in external else z.open(key)) as f:
                     check(digest(f)==h,jid+name)
             cases=read(prefix+'cases.json')
             rows+=len(cases)

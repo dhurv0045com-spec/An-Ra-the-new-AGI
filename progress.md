@@ -700,3 +700,7 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 - Synced `anra_v5/planthir/{__init__.py,archives.py,gauntlet_bridge.py,v95_campaign.py}`, `research/planthir/V95_EXECUTION_RECOVERY_GUIDE.md`, and `tests/test_planthir_v95_execution_recovery.py` verbatim from `palantiri` (`4d6d8d2a`).
 - Preserved `gauntlet/` (`d78c5957`), branch manuals, and all `anra-hexcore` experiments unchanged.
 - Verification running on CPU; live GPU/TPU execution remains pending.
+
+### 2026-12-21 - Codex - G02 and disk recovery
+Reproduced Palantiri exact McNemar overflow at 1,024 disagreements. Replaced early float conversion with exact integer sums.
+Added summary-first export, disk fallback, a saved-job rescorer and paired error receipts. Full training remains owner-controlled.

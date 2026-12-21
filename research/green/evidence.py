@@ -54,7 +54,8 @@ def score(root,rows,plan,reports):
             if all(i in byid for i in ids):
                 pair=Bridge.run_v4_stage2_campaign([byid[i] for i in ids])
                 if pair['has_adapter_error']:
-                    raise RuntimeError(str(pair['adapter_errors']))
+                    save(root/'STAGE2_ERROR.json',dict(jobs=ids,errors=pair['adapter_errors']))
+                    raise RuntimeError(str((ids,pair['adapter_errors'])))
                 pair['jobs']=ids
                 integrated.append(pair)
                 pairs.append(dict(jobs=ids,verdicts=pair['verdicts']))

@@ -45,6 +45,10 @@ def main(out):
         run.Log=original
         save(out/'GREEN_ADMISSION.json',receipts)
     preflight.checks()
+    from gauntlet.v4.testers import exact_mcnemar_test
+    assert exact_mcnemar_test([False]*1024,[True]*1024)['p_value']==2.**-1023
+    assert exact_mcnemar_test([True,False]*4096,[False,True]*4096)['p_value']==1.
+    print('G02 large discordance gates passed',flush=True)
     import gates,neon,magnet,replay,stream
     control=[dict(id=str(i),prediction=i,target=0,score=1-i) for i in range(2)]
     values=list(run.scores('G7',control).values())
@@ -55,7 +59,8 @@ def main(out):
     assert f['hx01_10']['all_passed'] and f['hx17_19']['all_passed']
     assert all(row['passed'] for row in f['hx11_13']+f['hx14_16'])
     assert all(row['pass'] for row in f['v10'].values())
-    assert data['replay']['certificates']['theorems_verified']==27
+    cert=data['replay']['certificates']
+    assert cert['all_verified'] and cert['theorems_verified']==cert['theorems_total']==38
     for seed in [7,19,41]:
         n=neon.run(seed,False,'cpu')
         assert all(n['tests'].values())

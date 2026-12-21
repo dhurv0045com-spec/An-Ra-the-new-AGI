@@ -257,6 +257,9 @@ def run_lane(root,device,lane,lanes,smoke,until):
         j=by_id[jid]
         if time.time()>=until or (root/'STOP.json').exists():
             break
+        if GREEN and not smoke and shutil.disk_usage(root).free < 3*1024**3:
+            print('Stopping before next fit to reserve disk for recovery and export',flush=True)
+            break
         try:
             if not valid(j,root,smoke):
                 job_run(j,root,device,smoke)
@@ -277,6 +280,9 @@ def export(root,out,source,smoke):
     if GREEN:
         summary.update({n:p for n,p in files.items() if '/' not in n and p.suffix in ('.md','.json','.jsonl')})
     prefix=('GREEN' if GREEN else 'MAGNETO_192') if not smoke else ('GREEN_SMOKE' if GREEN else 'MAGNETO_SMOKE')
+    if GREEN:
+        from delivery import deliver
+        return deliver(root,out,prefix,files,summary,source,PLAN['protocol_sha256'],status,smoke)
     bundle=export_session_archives(root,out,prefix=prefix,
         source_commit=source,protocol_sha256=PLAN['protocol_sha256'],full_files=files,
         summary_files=summary,include_v6_manifest=True,stored_binaries=True,status='PARTIAL' if not status['training_complete'] else 'COMPLETE')
@@ -345,6 +351,12 @@ def main():
                 for name in ('result.json','weights.pt','cases.json','stage0.json','stage1.json','curve.json','gradient.json','diagnostics.json','GAUNTLET_X6_HANDOFF.zip'):
                     if prefix+name in z.namelist():
                         z.extract(prefix+name,root)
+                if GREEN and not (root/prefix/'weights.pt').exists():
+                    # Compact exports keep final model files beside the archive.
+                    external=archive.parent/'jobs'/prefix/'weights.pt'
+                    if not external.is_file():
+                        raise ValueError(f'Attach the matching jobs directory beside GREEN_FULL.zip. Missing {external}')
+                    shutil.copyfile(external,root/prefix/'weights.pt')
                 valid(j,root,args.smoke)
     if (root/'identity.json').exists() and read(root/'identity.json')!=identity:
         raise ValueError('Incompatible existing results, use clean output directory')

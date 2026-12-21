@@ -3,7 +3,7 @@ import io, json, os, subprocess, sys, zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'research/magneto-validation/campaign'
-PINS={"palantiri":"8cc53733f68b8794498e12bc961ccfabb2579025","gauntlet":"55321e89b4b4bf255bc4e5bcc31addde7d9aa802","Elendril":"0bd08a0660085fd5a31a0f48784a6460dbd82c69","hitchhiker":"2ee42f3744169725c7a7cc15c413cfc2e2841230"}
+PINS={"palantiri":"4d6d8d2ae64e74e622076dec22ed6872b242ae75","gauntlet":"d78c595747c3ffb8650114da50a9e1fbb0a4dc5f","Elendril":"0bd08a0660085fd5a31a0f48784a6460dbd82c69","hitchhiker":"2ee42f3744169725c7a7cc15c413cfc2e2841230"}
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT)
 def prepare(dst):
@@ -29,6 +29,6 @@ def prepare(dst):
     import x7_source
     x7_source.install(dst)
     print('GREEN pinned dependencies',PINS,flush=True)
-TREES={"planthir":"28b18844c3899b485c203362ed027aaaf7dee9dc","palantiri":"00093a9fc23a38c26908001c1e9cc8188545a913","planter":"7cc7e755baeddf8e5fad69dcf5e899f07485fe6d"}
+TREES={"planthir":"16b344ca415563533563694d6dd2f04349b986d0","palantiri":"00093a9fc23a38c26908001c1e9cc8188545a913","planter":"7cc7e755baeddf8e5fad69dcf5e899f07485fe6d"}
 if __name__=='__main__':
     prepare(Path(sys.argv[1]).resolve())

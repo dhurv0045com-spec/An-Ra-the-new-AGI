@@ -9,7 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = "bee0c2ce4c67a84e813caa4f0b8ce8c0dea84029"
-PLATFORM = "8cc53733f68b8794498e12bc961ccfabb2579025"
+PLATFORM = "4d6d8d2ae64e74e622076dec22ed6872b242ae75"
 SEEDS = [7,19,41]
 # Block, scale, candidate, comparison arms, proposed primary endpoint.
 STUDIES = [
@@ -59,7 +59,7 @@ STUDIES = [
 
 
 def compile_scope():
-    revision = "8cc53733f68b8794498e12bc961ccfabb2579025"
+    revision = "4d6d8d2ae64e74e622076dec22ed6872b242ae75"
     STUDIES.append(("G7","S20","autonomous","language trace muon",
                     "joint length 8/16/32 autonomous accuracy on original and operator edit"))
     from anra_v5.palantiri import compile_campaign_plan
