@@ -1857,7 +1857,6 @@ def exact_mcnemar_test(
         p_value = 1.0
     else:
         k = min(b_only, t_only)
-        # Sum C(n,0)..C(n,k) exactly. Convert only the final ratio to float.
         term = total = 1
         for i in range(1, k + 1):
             term = term * (discordant - i + 1) // i

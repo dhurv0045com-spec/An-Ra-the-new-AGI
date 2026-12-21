@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 from hashlib import sha256
 import io
 import json
@@ -99,6 +100,17 @@ def safe_extract_planthir_archive(zip_path: Path | str, dest_dir: Path | str) ->
     return extracted
 
 
+def estimate_export_disk_bytes(files: Mapping[str, Path | str]) -> int:
+    """Return total byte size of existing files in an export mapping."""
+
+    total = 0
+    for src_path in files.values():
+        lp = win_long_path(src_path)
+        if lp.is_file():
+            total += int(os.path.getsize(lp))
+    return total
+
+
 def export_session_archives(
     source_root: Path | str,
     output_dir: Path | str,
@@ -121,6 +133,9 @@ def export_session_archives(
     write_binary_audit_json: bool = False,
     stored_binaries: bool = False,
     replication_accounting: Mapping[str, Any] | None = None,
+    summary_first: bool = False,
+    fallback_on_enospc: bool = False,
+    min_free_bytes_headroom: int = 512 * 1024 * 1024,
 ) -> dict[str, Any]:
     """Export streaming SHA-256 session bundles (writing FULL/EVIDENCE/ANALYSIS before capped SUMMARY)."""
 
@@ -244,59 +259,14 @@ def export_session_archives(
     if rep_sha256 is not None:
         final_status["replication_accounting_sha256"] = rep_sha256
 
-    if analysis_files is not None or summary_files is None:
-        a_zip = out / f"{prefix}_ANALYSIS.zip"
-        a_sha = _write_zip(a_zip, a_map)
-        final_status["analysis_zip"] = a_zip.name
-        final_status["analysis_zip_sha256"] = a_sha
-        archive_paths["analysis"] = str(a_zip)
-        archive_hashes["analysis"] = a_sha
-
-    if evidence_files is not None:
-        e_zip = out / f"{prefix}_EVIDENCE.zip"
-        e_sha = _write_zip(e_zip, evidence_files)
-        final_status["evidence_zip"] = e_zip.name
-        final_status["evidence_zip_sha256"] = e_sha
-        archive_paths["evidence"] = str(e_zip)
-        archive_hashes["evidence"] = e_sha
-
-    full_zip_binary_audit: dict[str, Any] | None = None
-    if write_full_zip:
-        f_zip = out / f"{prefix}_FULL.zip"
-        f_sha = _write_zip(f_zip, f_map)
-        final_status["full_zip"] = f_zip.name
-        final_status["full_zip_sha256"] = f_sha
-        archive_paths["full"] = str(f_zip)
-        archive_hashes["full"] = f_sha
-        if required_binary_members or int(min_full_binary_members) > 0 or write_binary_audit_json:
-            if isinstance(required_binary_members, Mapping):
-                req_spec: Sequence[str] | Mapping[str, str] = {
-                    _validate_arc_name(k): str(v) for k, v in required_binary_members.items()
-                }
-            else:
-                req_map: dict[str, str] = {}
-                for raw_mem in required_binary_members:
-                    norm_m = _validate_arc_name(raw_mem)
-                    if norm_m in f_map:
-                        req_map[norm_m] = _stream_file_sha256(win_long_path(f_map[norm_m]))
-                    else:
-                        req_map[norm_m] = ""
-                req_spec = {k: v for k, v in req_map.items() if v} if all(req_map.values()) else list(req_map.keys())
-            full_zip_binary_audit = audit_zip_binary_members(
-                f_zip,
-                required_binary_members=req_spec,
-                min_binary_count=int(min_full_binary_members),
-            )
-            final_status["full_zip_binary_count"] = full_zip_binary_audit["binary_member_count"]
-            if write_binary_audit_json:
-                win_long_path(out / "FULL_ZIP_BINARY_AUDIT.json").write_text(
-                    dump_json_safe(full_zip_binary_audit), encoding="utf-8"
-                )
-
     summary_compacted = False
     summary_omitted_for_cap: list[str] = []
     used_summary_files: Mapping[str, Path | str] | None = summary_files
-    if summary_files is not None:
+
+    def _emit_summary() -> None:
+        nonlocal summary_compacted, summary_omitted_for_cap, used_summary_files
+        if summary_files is None:
+            return
         s_zip = out / f"{prefix}_SUMMARY.zip"
         try:
             s_sha = _write_zip(s_zip, summary_files, max_bytes=summary_max_bytes)
@@ -325,13 +295,130 @@ def export_session_archives(
                 if str(k) in core_summary_names or PurePosixPath(str(k)).name in core_summary_names
             }
             summary_compacted = True
-            summary_omitted_for_cap = sorted(set(str(k) for k in summary_files) - set(str(k) for k in core_summary_files))
+            summary_omitted_for_cap = sorted(
+                set(str(k) for k in summary_files) - set(str(k) for k in core_summary_files)
+            )
             used_summary_files = core_summary_files
             s_sha = _write_zip(s_zip, core_summary_files, max_bytes=summary_max_bytes)
         final_status["summary_zip"] = s_zip.name
         final_status["summary_zip_sha256"] = s_sha
         archive_paths["summary"] = str(s_zip)
         archive_hashes["summary"] = s_sha
+
+    if summary_first:
+        _emit_summary()
+
+    if analysis_files is not None or summary_files is None:
+        a_zip = out / f"{prefix}_ANALYSIS.zip"
+        a_sha = _write_zip(a_zip, a_map)
+        final_status["analysis_zip"] = a_zip.name
+        final_status["analysis_zip_sha256"] = a_sha
+        archive_paths["analysis"] = str(a_zip)
+        archive_hashes["analysis"] = a_sha
+
+    if evidence_files is not None:
+        e_zip = out / f"{prefix}_EVIDENCE.zip"
+        e_sha = _write_zip(e_zip, evidence_files)
+        final_status["evidence_zip"] = e_zip.name
+        final_status["evidence_zip_sha256"] = e_sha
+        archive_paths["evidence"] = str(e_zip)
+        archive_hashes["evidence"] = e_sha
+
+    full_zip_binary_audit: dict[str, Any] | None = None
+    full_zip_split_for_enospc = False
+    storage_notice: dict[str, Any] | None = None
+    if write_full_zip:
+        f_zip = out / f"{prefix}_FULL.zip"
+        used_f_map = f_map
+
+        def _build_split_full_map(reason: str, free_bytes: int | None) -> tuple[dict[str, Path | str], dict[str, Any]]:
+            ext_weights: dict[str, dict[str, Any]] = {}
+            compact_map: dict[str, Path | str] = {}
+            for arc_name, src_path in f_map.items():
+                norm_arc = _validate_arc_name(arc_name)
+                if _is_binary_checkpoint_member(norm_arc):
+                    lp = win_long_path(src_path)
+                    ext_weights[norm_arc] = {
+                        "path": str(src_path),
+                        "size": int(os.path.getsize(lp)) if lp.is_file() else 0,
+                        "sha256": _stream_file_sha256(lp) if lp.is_file() else None,
+                    }
+                else:
+                    compact_map[arc_name] = src_path
+            notice_doc: dict[str, Any] = {
+                "schema": "anra-planthir-storage-notice-v1",
+                "split_for_enospc": True,
+                "reason": reason,
+                "free_bytes": free_bytes,
+                "min_free_bytes_headroom": int(min_free_bytes_headroom),
+                "external_weights": ext_weights,
+            }
+            notice_path = out / "STORAGE.json"
+            win_long_path(notice_path).write_text(dump_json_safe(notice_doc), encoding="utf-8")
+            compact_map["STORAGE.json"] = notice_path
+            return compact_map, notice_doc
+
+        need_bytes = estimate_export_disk_bytes(f_map) + int(min_free_bytes_headroom)
+        free_bytes_now: int | None = None
+        if fallback_on_enospc:
+            try:
+                free_bytes_now = int(shutil.disk_usage(win_long_path(out)).free)
+            except OSError:
+                free_bytes_now = None
+        if fallback_on_enospc and free_bytes_now is not None and free_bytes_now < need_bytes:
+            used_f_map, storage_notice = _build_split_full_map(
+                f"insufficient free disk ({free_bytes_now} < {need_bytes} bytes)",
+                free_bytes_now,
+            )
+            full_zip_split_for_enospc = True
+            f_sha = _write_zip(f_zip, used_f_map)
+        else:
+            try:
+                f_sha = _write_zip(f_zip, f_map)
+            except OSError as exc:
+                if not (fallback_on_enospc and exc.errno == errno.ENOSPC):
+                    raise
+                used_f_map, storage_notice = _build_split_full_map(
+                    f"ENOSPC during full archive write: {exc}",
+                    free_bytes_now,
+                )
+                full_zip_split_for_enospc = True
+                f_sha = _write_zip(f_zip, used_f_map)
+        f_map = used_f_map
+        final_status["full_zip"] = f_zip.name
+        final_status["full_zip_sha256"] = f_sha
+        final_status["full_zip_split_for_enospc"] = full_zip_split_for_enospc
+        archive_paths["full"] = str(f_zip)
+        archive_hashes["full"] = f_sha
+        if (not full_zip_split_for_enospc) and (
+            required_binary_members or int(min_full_binary_members) > 0 or write_binary_audit_json
+        ):
+            if isinstance(required_binary_members, Mapping):
+                req_spec: Sequence[str] | Mapping[str, str] = {
+                    _validate_arc_name(k): str(v) for k, v in required_binary_members.items()
+                }
+            else:
+                req_map: dict[str, str] = {}
+                for raw_mem in required_binary_members:
+                    norm_m = _validate_arc_name(raw_mem)
+                    if norm_m in f_map:
+                        req_map[norm_m] = _stream_file_sha256(win_long_path(f_map[norm_m]))
+                    else:
+                        req_map[norm_m] = ""
+                req_spec = {k: v for k, v in req_map.items() if v} if all(req_map.values()) else list(req_map.keys())
+            full_zip_binary_audit = audit_zip_binary_members(
+                f_zip,
+                required_binary_members=req_spec,
+                min_binary_count=int(min_full_binary_members),
+            )
+            final_status["full_zip_binary_count"] = full_zip_binary_audit["binary_member_count"]
+            if write_binary_audit_json:
+                win_long_path(out / "FULL_ZIP_BINARY_AUDIT.json").write_text(
+                    dump_json_safe(full_zip_binary_audit), encoding="utf-8"
+                )
+
+    if not summary_first:
+        _emit_summary()
 
     win_long_path(out / "FINAL_STATUS.json").write_text(dump_json_safe(final_status), encoding="utf-8")
     receipt = {
@@ -340,6 +427,8 @@ def export_session_archives(
         "v6_manifest_embedded": bool(use_v6),
         "summary_compacted": summary_compacted,
         "summary_omitted_for_cap": summary_omitted_for_cap,
+        "full_zip_split_for_enospc": full_zip_split_for_enospc,
+        "storage_notice": storage_notice,
         "final_status": final_status,
         "archives": archive_paths,
         "archive_sha256": archive_hashes,
@@ -1330,6 +1419,7 @@ __all__ = [
     "assert_exact_resume_capable",
     "audit_zip_binary_members",
     "collect_minimal_checkpoint_files",
+    "estimate_export_disk_bytes",
     "export_session_archives",
     "export_v4_handoff_archive",
     "inspect_checkpoint_type",

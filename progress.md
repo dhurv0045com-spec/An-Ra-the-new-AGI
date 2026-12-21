@@ -712,3 +712,8 @@ Six full-shape CPU gates, reference replay, large G02 and simulated disk exhaust
 ### 2026-12-21 - Codex - Publish repaired Kaggle notebook
 Kaggle smoke rescore matched all 121 native contrasts. Local cold launch completed 432 reduced jobs and both ZIPs verified.
 PALANTIRI_FEEDBACK and GAUNTLET_FEEDBACK are in research/green/MAGNETO.md and linked in agent.md. GPU rerun unverified.
+
+### 2026-12-21 | Antigravity | Sync Palantiri feedback fixes (3a793912)
+- Synced `anra_v5/planthir/{__init__.py,archives.py,design.py,notebooks.py,v95_campaign.py}` and `tests/test_planthir_v95_execution_recovery.py` from `palantiri` (`3a793912`): McNemar overflow fix, `summary_first`/`ENOSPC` archive fallback, and VX9.5 PF-1..PF-5.
+- Preserved `gauntlet/`, `research/green/`, and pinned notebooks unchanged.
+- Verified on CPU via `pytest` and `doctor` before pushing.
