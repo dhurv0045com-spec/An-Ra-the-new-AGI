@@ -16,7 +16,8 @@ import random
 import tempfile
 import zipfile
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from enum import Enum
@@ -49,8 +50,10 @@ V95_WARM_PARENT_SCHEMA = "anra-planthir-warm-parent-v1"
 V95_EXACT_STATE_SCHEMA = "anra-planthir-v95-exact-state-v1"
 V95_RESUME_BUNDLE_SCHEMA = "anra-planthir-v95-resume-bundle-v1"
 V95_ANALYSIS_BUNDLE_SCHEMA = "anra-planthir-v95-analysis-bundle-v1"
+V95_SELECTION_RECEIPT_SCHEMA = "anra-planthir-selection-receipt-v1"
 V95_ANALYSIS_MAX_BYTES = 5 * 1024 * 1024
 V95_DEFAULT_EXPORT_RESERVE_MINUTES = 25.0
+V95_DEFAULT_MAX_SESSION_MINUTES = 600.0
 V95_DEFAULT_CHUNK_BYTES = DEFAULT_CHECKPOINT_CHUNK_BYTES
 
 ENTITY_PREFIXES: dict[str, str] = {
@@ -174,8 +177,66 @@ def deduplicate_exact_jobs(jobs: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Dependency graph & authoritative V9.5 manifest builder
+# Selection receipts (PF-4) & authoritative V9.5 manifest builder
 # ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class SelectionReceipt:
+    """Verified open-qualification selection receipt for dynamically populating gated waves."""
+
+    status: str
+    protocol_sha256: str
+    source_commit: str
+    selected_candidates: tuple[dict[str, Any], ...]
+    schema: str = V95_SELECTION_RECEIPT_SCHEMA
+    receipt_sha256: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def verify_selection_receipt(
+    receipt: SelectionReceipt | Mapping[str, Any],
+    *,
+    expected_protocol_sha256: str,
+    expected_source_commit: str,
+) -> dict[str, Any]:
+    """Fail closed unless a SelectionReceipt is qualified, non-empty, and SHA-matched."""
+
+    doc = receipt.to_dict() if isinstance(receipt, SelectionReceipt) else dict(receipt)
+    errors: list[str] = []
+    if doc.get("schema") != V95_SELECTION_RECEIPT_SCHEMA:
+        errors.append(f"Unexpected selection receipt schema: {doc.get('schema')!r}")
+    if doc.get("status") != "CANDIDATES_QUALIFIED":
+        errors.append(f"Selection receipt status must be 'CANDIDATES_QUALIFIED', got {doc.get('status')!r}")
+    if str(doc.get("protocol_sha256") or "") != str(expected_protocol_sha256):
+        errors.append(
+            f"Protocol SHA mismatch: receipt={doc.get('protocol_sha256')!r} != expected={expected_protocol_sha256!r}"
+        )
+    if str(doc.get("source_commit") or "") != str(expected_source_commit):
+        errors.append(
+            f"Source commit mismatch: receipt={doc.get('source_commit')!r} != expected={expected_source_commit!r}"
+        )
+    raw_cands = list(doc.get("selected_candidates") or ())
+    if not raw_cands:
+        errors.append("Selection receipt has no selected_candidates.")
+    else:
+        for i, cand in enumerate(raw_cands):
+            if not isinstance(cand, Mapping) or not cand.get("arm"):
+                errors.append(f"selected_candidates[{i}] must be a mapping with a non-empty 'arm'.")
+    declared_sha = doc.get("receipt_sha256")
+    if declared_sha is not None:
+        unsigned = {k: v for k, v in doc.items() if k != "receipt_sha256"}
+        actual_sha = sha256(_canonical_json(unsigned).encode("utf-8")).hexdigest()
+        if str(declared_sha).lower() != actual_sha.lower():
+            errors.append(f"Selection receipt SHA mismatch: declared={declared_sha} != actual={actual_sha}")
+    return {
+        "valid": not errors,
+        "errors": errors,
+        "selected_count": len(raw_cands),
+        "selected_candidates": [dict(c) for c in raw_cands if isinstance(c, Mapping)],
+    }
 
 
 def build_v95_campaign_manifest(
@@ -192,6 +253,7 @@ def build_v95_campaign_manifest(
     legacy_s50_retraining: bool = False,
     optional_parent_ids: Sequence[str] = ("legacy_v94_billion_parent",),
     pilot_job_ids: Sequence[str] | None = None,
+    selection_receipt: SelectionReceipt | Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build an authoritative V9.5 conditional DAG manifest.
 
@@ -388,12 +450,81 @@ def build_v95_campaign_manifest(
             }
         )
 
+    # 4b. Dynamically hydrated selected_wave jobs from a verified SelectionReceipt (PF-4)
+    selected_ids: list[str] = []
+    selection_meta: dict[str, Any] | None = None
+    if selection_receipt is not None:
+        sel_check = verify_selection_receipt(
+            selection_receipt,
+            expected_protocol_sha256=protocol_sha256,
+            expected_source_commit=source_commit,
+        )
+        if not sel_check["valid"]:
+            raise ValueError(f"INVALID_SELECTION_RECEIPT: {sel_check['errors']}")
+        sel_deps = list(s50_ids or s20_ids or s9_ids)
+        for idx, cand in enumerate(sel_check["selected_candidates"]):
+            arm = str(cand["arm"])
+            seed = int(cand.get("seed", (701, 727, 751)[idx % 3]))
+            scale = str(cand.get("scale", "S20"))
+            updates = int(cand.get("updates", 2048))
+            eff_bs = int(cand.get("effective_batch_size", 16))
+            jid = str(cand.get("job_id") or f"selected_wave-{arm}-{seed}")
+            cfg_id = compute_immutable_id(
+                "configuration",
+                {
+                    "job_id": jid,
+                    "arm": arm,
+                    "scale": scale,
+                    "seed": seed,
+                    "updates": updates,
+                    "source_commit": source_commit,
+                    "protocol": protocol_sha256,
+                },
+            )
+            fit_id = compute_immutable_id("fit", {"cfg": cfg_id, "seed": seed})
+            selected_ids.append(jid)
+            jobs.append(
+                {
+                    "job_id": jid,
+                    "volume": "selected_wave",
+                    "track": str(cand.get("track", "selected")),
+                    "arm": arm,
+                    "scale": scale,
+                    "seed": seed,
+                    "updates": updates,
+                    "effective_batch_size": eff_bs,
+                    "optimizer": str(cand.get("optimizer", "adamw")),
+                    "is_control": bool(cand.get("is_control", False)),
+                    "is_evaluation_only": False,
+                    "requires_training": True,
+                    "depends_on": list(cand.get("depends_on", sel_deps)),
+                    "optional_depends_on": [],
+                    "parent_checkpoint_id": cand.get("parent_checkpoint_id"),
+                    "optional_parent": False,
+                    "estimated_seconds": float(cand.get("estimated_seconds", 600.0)),
+                    "source_commit": source_commit,
+                    "protocol_sha256": protocol_sha256,
+                    "ids": EntityIdSet(
+                        hypothesis_id=h_scale,
+                        configuration_id=cfg_id,
+                        fit_id=fit_id,
+                        parent_checkpoint_id=cand.get("parent_checkpoint_id"),
+                    ).to_dict(),
+                }
+            )
+        selection_meta = {
+            "status": "CANDIDATES_QUALIFIED",
+            "selected_count": len(selected_ids),
+            "selected_job_ids": list(selected_ids),
+        }
+
     # 5. Cold independent confirmation (strictly separate from training!)
     confirm_id = None
     if include_cold_confirmation:
+        confirm_targets = selected_ids or s50_ids or s20_ids or s9_ids
         confirm_id = compute_immutable_id(
             "confirmation",
-            {"protocol": protocol_sha256, "source_commit": source_commit, "targets": s50_ids or s20_ids or s9_ids},
+            {"protocol": protocol_sha256, "source_commit": source_commit, "targets": confirm_targets},
         )
         jobs.append(
             {
@@ -409,7 +540,7 @@ def build_v95_campaign_manifest(
                 "is_control": False,
                 "is_evaluation_only": True,
                 "requires_training": False,
-                "depends_on": list(s50_ids or s20_ids or s9_ids),
+                "depends_on": list(confirm_targets),
                 "optional_depends_on": [],
                 "parent_checkpoint_id": None,
                 "optional_parent": False,
@@ -446,12 +577,14 @@ def build_v95_campaign_manifest(
         "hypotheses": hypotheses,
         "optional_parents": opt_parents,
         "confirmation_id": confirm_id,
+        "selection_receipt": selection_meta,
         "pilot_job_ids": list(pilot_job_ids) if pilot_job_ids is not None else None,
         "summary_counts": {
             "total_registered_jobs": len(jobs),
             "s9_fits": len(s9_ids),
             "s20_fits": len(s20_ids),
             "s50_original_fits": len(s50_ids),
+            "selected_wave_fits": len(selected_ids),
             "frozen_audits": len(audit_ids),
             "controls": sum(1 for j in jobs if j.get("is_control")),
             "cold_confirmation_jobs": 1 if include_cold_confirmation else 0,
@@ -658,6 +791,10 @@ def validate_preflight_inputs(
     effective_session_minutes: float | None = None,
     export_reserve_minutes: float = V95_DEFAULT_EXPORT_RESERVE_MINUTES,
     min_usable_minutes: float = 15.0,
+    max_session_minutes: float | None = None,
+    min_export_reserve_minutes: float | None = None,
+    selection_receipt: SelectionReceipt | Mapping[str, Any] | None = None,
+    expected_protocol_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Validate inputs, hashes, archive membership, pins, framework, adapter, disk, VRAM & launch budget.
 
@@ -814,8 +951,22 @@ def validate_preflight_inputs(
             "Reduce microbatch size with matched gradient accumulation, enable checkpointing, or switch to a larger accelerator.",
         )
 
-    # 8. Effective launch budget
+    # 8. Effective launch budget (floor, upper cap, and export reserve — PF-5)
+    if min_export_reserve_minutes is not None and float(export_reserve_minutes) < float(min_export_reserve_minutes):
+        _err(
+            "EXPORT_RESERVE_TOO_SMALL",
+            "export_reserve_minutes",
+            f"Export reserve {export_reserve_minutes:.1f} min < required minimum {min_export_reserve_minutes:.1f} min.",
+            f"Set export_reserve_minutes >= {min_export_reserve_minutes:.0f} min so durable exports cannot be clipped.",
+        )
     if effective_session_minutes is not None:
+        if max_session_minutes is not None and float(effective_session_minutes) > float(max_session_minutes):
+            _err(
+                "SESSION_BUDGET_EXCEEDS_CAP",
+                "session_minutes",
+                f"Effective session_minutes={effective_session_minutes:.1f} exceeds hard cap max_session_minutes={max_session_minutes:.1f}.",
+                f"Cap session_minutes <= {max_session_minutes:.0f} min and resume across sessions with _RESUME.zip.",
+            )
         usable = float(effective_session_minutes) - float(export_reserve_minutes)
         if usable < float(min_usable_minutes):
             _err(
@@ -823,6 +974,21 @@ def validate_preflight_inputs(
                 "session_minutes",
                 f"Usable time {usable:.1f} min (session={effective_session_minutes} - reserve={export_reserve_minutes}) < {min_usable_minutes} min.",
                 f"Increase session_minutes above {float(export_reserve_minutes) + float(min_usable_minutes):.0f} min before dispatching workers.",
+            )
+
+    # 9. Selection receipt verification (PF-4)
+    if selection_receipt is not None:
+        sel_res = verify_selection_receipt(
+            selection_receipt,
+            expected_protocol_sha256=str(expected_protocol_sha256 or ""),
+            expected_source_commit=str(expected_commit or ""),
+        )
+        if not sel_res["valid"]:
+            _err(
+                "INVALID_SELECTION_RECEIPT",
+                "selection_receipt",
+                "; ".join(sel_res["errors"]),
+                "Supply a verified CANDIDATES_QUALIFIED SelectionReceipt matching expected protocol_sha256 and source_commit.",
             )
 
     errors = [i for i in issues if i["severity"] == "ERROR"]
@@ -1242,6 +1408,12 @@ def save_exact_training_snapshot(
     chunk_bytes: int | None = None,
 ) -> dict[str, Any]:
     """Save a full exact-resume snapshot covering model, opt, sched, scaler, RNG, sampler, cursor, accum & ownership."""
+
+    if not isinstance(cursor, Mapping) or "update_index" not in cursor:
+        raise ValueError("INVALID_CURSOR: cursor['update_index'] must be a non-negative int.")
+    upd_idx = cursor["update_index"]
+    if isinstance(upd_idx, bool) or not isinstance(upd_idx, int) or upd_idx < 0:
+        raise ValueError("INVALID_CURSOR: cursor['update_index'] must be a non-negative int.")
 
     pending_grads = {
         name: p.grad.detach().cpu().clone()
@@ -1784,6 +1956,219 @@ def reconstruct_campaign_from_exports(
             tmp_ctx.cleanup()
 
 
+def load_resume_state(
+    resume_zip: Path | str,
+    extract_dir: Path | str,
+    *,
+    expected_resume_sha256: str | None = None,
+) -> dict[str, Any]:
+    """Extract, authenticate, and return parsed manifest, job_states, and resolved checkpoint paths (PF-2)."""
+
+    dest = Path(extract_dir)
+    info = reconstruct_campaign_from_exports(
+        resume_zip,
+        extract_dir=dest,
+        expected_resume_sha256=expected_resume_sha256,
+    )
+    resume_dir = dest / "resume"
+    manifest = json.loads(win_long_path(resume_dir / "manifest.json").read_text(encoding="utf-8"))
+    job_states = json.loads(win_long_path(resume_dir / "job_states.json").read_text(encoding="utf-8"))
+    summary = json.loads(win_long_path(resume_dir / "summary.json").read_text(encoding="utf-8"))
+
+    checkpoint_paths: dict[str, Path] = {}
+    inv_doc = json.loads(win_long_path(resume_dir / "RESUME_INVENTORY.json").read_text(encoding="utf-8"))
+    reserved = {"manifest.json", "job_states.json", "summary.json", "logs.txt", "RESUME_INVENTORY.json"}
+    chunk_meta_set = set(inv_doc.get("chunk_manifests") or ())
+    for rel in sorted((inv_doc.get("inventory") or {}).keys()):
+        if rel in reserved or rel in chunk_meta_set or ".part" in PurePosixPath(rel).name:
+            continue
+        fp = resume_dir / rel
+        if win_long_path(fp).is_file():
+            checkpoint_paths[rel] = fp
+
+    reassembled_paths: dict[str, Path] = {
+        str(rec["member_name"]): Path(str(rec["dest_path"]))
+        for rec in (info.get("reassembled_members") or ())
+    }
+    return {
+        "verified": True,
+        "resume_sha256": info["resume_sha256"],
+        "resume_dir": str(resume_dir),
+        "manifest": manifest,
+        "job_states": job_states,
+        "summary": summary,
+        "checkpoint_paths": checkpoint_paths,
+        "reassembled_paths": reassembled_paths,
+        "next_command": info.get("next_command"),
+    }
+
+
+def discover_resume_archive(
+    search_roots: Sequence[Path | str],
+    *,
+    prefix: str,
+    filename_suffix: str = "_RESUME.zip",
+) -> Path | None:
+    """Deterministically discover the latest matching resume archive across mounted input roots (PF-3)."""
+
+    target_name = f"{prefix}{filename_suffix}"
+    matches: list[Path] = []
+    for root in search_roots:
+        rp = win_long_path(root)
+        if not rp.is_dir():
+            continue
+        direct = rp / target_name
+        if direct.is_file():
+            matches.append(direct)
+        for found in sorted(rp.rglob(target_name)):
+            if found.is_file() and found not in matches:
+                matches.append(found)
+    if not matches:
+        return None
+    matches.sort(key=lambda p: (p.stat().st_mtime, str(p)))
+    return matches[-1]
+
+
+def run_dual_gpu_campaign(
+    manifest: Mapping[str, Any],
+    *,
+    run_job_fn: Callable[[Mapping[str, Any], str], Mapping[str, Any] | None],
+    durations_by_job: Mapping[str, float] | None = None,
+    num_workers: int = 2,
+    strategy: str = "lpt",
+    pilot_only: bool = False,
+    pilot_limit: int = 2,
+    export_only: bool = False,
+    session_minutes: float = 480.0,
+    export_reserve_minutes: float = V95_DEFAULT_EXPORT_RESERVE_MINUTES,
+    max_session_minutes: float = V95_DEFAULT_MAX_SESSION_MINUTES,
+    completed_job_ids: Sequence[str] = (),
+    device_ids: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Reusable dual-GPU LPT campaign executor with env-knob semantics and isolated failures (PF-3)."""
+
+    budget_check = validate_preflight_inputs(
+        required_inputs=[],
+        effective_session_minutes=float(session_minutes),
+        export_reserve_minutes=float(export_reserve_minutes),
+        min_usable_minutes=15.0,
+        max_session_minutes=float(max_session_minutes),
+        min_export_reserve_minutes=V95_DEFAULT_EXPORT_RESERVE_MINUTES,
+    )
+    if not budget_check["passed"]:
+        raise ValueError(f"INVALID_SESSION_BUDGET: {budget_check['errors']}")
+
+    done = set(completed_job_ids)
+    jobs = list(manifest.get("jobs") or ())
+    by_id = {str(j["job_id"]): j for j in jobs}
+    job_states: dict[str, dict[str, Any]] = {
+        jid: {
+            "state": LifecycleState.EVALUATED.value,
+            "updates_completed": int(by_id[jid].get("updates", 0)),
+            "updates_remaining": 0,
+        }
+        for jid in done
+        if jid in by_id
+    }
+
+    if export_only:
+        return {
+            "mode": "export_only",
+            "executed_job_ids": [],
+            "deferred_job_ids": [],
+            "failures": [],
+            "schedule": None,
+            "job_states": job_states,
+        }
+
+    runnable = [
+        j
+        for j in jobs
+        if str(j["job_id"]) not in done
+        and all(dep in done for dep in (j.get("depends_on") or ()))
+    ]
+    if pilot_only:
+        runnable = runnable[: max(0, int(pilot_limit))]
+
+    n_w = max(1, int(num_workers))
+    devs = list(device_ids) if device_ids is not None else [f"cuda:{i}" for i in range(n_w)]
+    while len(devs) < n_w:
+        devs.append(devs[-1])
+
+    schedule = schedule_dual_t4_waves(
+        runnable,
+        durations_by_job=durations_by_job,
+        num_workers=n_w,
+        strategy=strategy,
+        deadline_seconds=float(session_minutes) * 60.0,
+        export_reserve_seconds=float(export_reserve_minutes) * 60.0,
+    )
+
+    executed: list[str] = []
+    failures: list[dict[str, Any]] = []
+
+    def _run_lane(lane_idx: int, q_ids: Sequence[str]) -> tuple[list[str], dict[str, dict[str, Any]], list[dict[str, Any]]]:
+        dev = devs[lane_idx]
+        lane_exec: list[str] = []
+        lane_states: dict[str, dict[str, Any]] = {}
+        lane_fails: list[dict[str, Any]] = []
+        for jid in q_ids:
+            job = by_id[jid]
+            try:
+                res = dict(run_job_fn(job, dev) or {})
+                st = str(res.get("state") or LifecycleState.COMPLETED_UNTESTED.value)
+                upd_done = int(res.get("updates_completed", job.get("updates", 0)))
+                upd_total = int(job.get("updates", 0))
+                lane_states[jid] = {
+                    **res,
+                    "state": st,
+                    "device": dev,
+                    "updates_completed": upd_done,
+                    "updates_remaining": int(res.get("updates_remaining", max(0, upd_total - upd_done))),
+                }
+                if st in (
+                    LifecycleState.FAILED_MODEL.value,
+                    LifecycleState.FAILED_ADAPTER.value,
+                    LifecycleState.FAILED_INFRA.value,
+                ):
+                    lane_fails.append({"job_id": jid, "state": st, "device": dev, "reason": str(res.get("reason", ""))})
+            except Exception as exc:  # noqa: BLE001 - isolate per-job worker failures so sibling lane survives
+                err_name = type(exc).__name__
+                fail_state = (
+                    LifecycleState.FAILED_ADAPTER.value
+                    if "Adapter" in err_name
+                    else LifecycleState.FAILED_INFRA.value
+                )
+                msg = f"{err_name}: {exc}"
+                lane_states[jid] = {
+                    "state": fail_state,
+                    "device": dev,
+                    "updates_completed": 0,
+                    "updates_remaining": int(job.get("updates", 0)),
+                    "reason": msg,
+                }
+                lane_fails.append({"job_id": jid, "state": fail_state, "device": dev, "reason": msg})
+            lane_exec.append(jid)
+        return lane_exec, lane_states, lane_fails
+
+    with ThreadPoolExecutor(max_workers=n_w) as pool:
+        futs = [pool.submit(_run_lane, i, q) for i, q in enumerate(schedule["worker_queues"]) if q]
+        for fut in as_completed(futs):
+            lx, ls, lf = fut.result()
+            executed.extend(lx)
+            job_states.update(ls)
+            failures.extend(lf)
+
+    return {
+        "mode": "pilot_only" if pilot_only else "full",
+        "executed_job_ids": sorted(executed),
+        "deferred_job_ids": list(schedule["deferred_for_reserve"]),
+        "failures": failures,
+        "schedule": schedule,
+        "job_states": job_states,
+    }
+
+
 def format_owner_status(summary: Mapping[str, Any]) -> str:
     """Render a concise owner-facing status report from a V9.5 bundle summary."""
 
@@ -1812,15 +2197,18 @@ __all__ = [
     "V95_ANALYSIS_MAX_BYTES",
     "V95_DEFAULT_CHUNK_BYTES",
     "V95_DEFAULT_EXPORT_RESERVE_MINUTES",
+    "V95_DEFAULT_MAX_SESSION_MINUTES",
     "V95_EXACT_STATE_SCHEMA",
     "V95_LAUNCHER_SCHEMA",
     "V95_MANIFEST_SCHEMA",
     "V95_RESUME_BUNDLE_SCHEMA",
+    "V95_SELECTION_RECEIPT_SCHEMA",
     "V95_WARM_PARENT_SCHEMA",
     "EntityIdSet",
     "LifecycleState",
     "OutcomeCategory",
     "PilotProfile",
+    "SelectionReceipt",
     "WarmParentIdentity",
     "build_stable_launcher_manifest",
     "build_v95_campaign_manifest",
@@ -1828,19 +2216,23 @@ __all__ = [
     "classify_stage_outcome",
     "compute_immutable_id",
     "deduplicate_exact_jobs",
+    "discover_resume_archive",
     "evaluate_campaign_completion",
     "exact_dedup_key",
     "export_v95_bundles",
     "forecast_volume_resources",
     "format_owner_status",
+    "load_resume_state",
     "plan_dry_run_map",
     "publish_or_load_warm_parent",
     "reconstruct_campaign_from_exports",
     "restore_exact_training_snapshot",
+    "run_dual_gpu_campaign",
     "save_exact_training_snapshot",
     "schedule_dual_t4_waves",
     "validate_dependency_graph",
     "validate_preflight_inputs",
     "verify_dispatch_multiset",
     "verify_launcher_compatibility",
+    "verify_selection_receipt",
 ]
