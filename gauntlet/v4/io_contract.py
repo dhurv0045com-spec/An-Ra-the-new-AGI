@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import math
+import re
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from enum import Enum
 from hashlib import sha256
-import math
-import re
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any
 
 import torch
 
@@ -76,7 +77,7 @@ class IOContract:
         return d
 
     @classmethod
-    def from_dict(cls, payload: Mapping[str, Any]) -> "IOContract":
+    def from_dict(cls, payload: Mapping[str, Any]) -> IOContract:
         return cls(
             kind=IOContractKind(str(payload["kind"])),
             valid_actions=tuple(payload.get("valid_actions", ("QUERY", "ABSTAIN", "ANSWER:A", "ANSWER:B"))),

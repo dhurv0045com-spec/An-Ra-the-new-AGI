@@ -521,3 +521,15 @@ No code edits or hardware runs; doc-only sync.
 - Added root-visible `GAUNTLET_AGENT.md` pointing to untouched `gauntlet/AGENT.md`, `gauntlet/GAUNTLET.md`, and v4.0 spec without mutating `gauntlet/`.
 - Kept root `agent.md` strictly as the branch guide; updated `AGENTS.md`, `orchestrator_agent.md`, `execution_agent.md`, and all 6 manual-parity test files.
 - Verification run pending background pytest completion on `palantiri` and `anra-hexcore`.
+
+### 2026-12-21 | Antigravity | Build ELENDIL V9.5 execution, recovery, warm-parent & bundle engine
+- Synced upstream `gauntlet/` verbatim from `origin/gauntlet` (`55321e89` numeric_readout fix + `a9ab811d` `gauntlet/v95/` judge) with zero local edits inside `gauntlet/`.
+- Added authenticated 256 MiB chunked archive helpers (`write_chunked_member_manifest`, `reassemble_chunked_member`) to `anra_v5/planthir/archives.py` while keeping the 512 MiB member ceiling intact.
+- Added `anra_v5/planthir/v95_campaign.py` (immutable IDs, exact dedup, pre-dispatch remediations, stable launcher manifest, pilot forecaster, dispatch-multiset check, LPT dual-T4 scheduler, atomic `os.link` warm-parent publisher, full exact-resume state + partial accumulation parity, Gauntlet outcome/coverage/confirmation guards, verified `_RESUME.zip`/`_ANALYSIS.zip` export & reconstruction) and [`research/planthir/V95_EXECUTION_RECOVERY_GUIDE.md`](research/planthir/V95_EXECUTION_RECOVERY_GUIDE.md).
+- Verified on CPU (`calibrate-v4` 28/28, `doctor` `GREEN_SIGNAL`, and pytest suite); live CUDA/Kaggle T4x2 & TPU v5e-8 execution remain unverified.
+
+### 2026-12-21 | Antigravity | Sync gauntlet d78c5957 and wire GauntletBridge V9.5 helpers
+- Synced upstream `origin/gauntlet` (`d78c5957`: v95/v4 edge-case fixes, zip-slip guard, ruff-clean `gauntlet/v4` & `gauntlet/v95`) verbatim into `palantiri` with zero local edits inside `gauntlet/`.
+- Added `GauntletBridge.run_v95_stage0_gate`, `run_v95_stage1_eval`, `cold_rescore_v95_bundle`, and `run_v95_stage2_comparison` to `anra_v5/planthir/gauntlet_bridge.py` with end-to-end test + wrong-device `AdapterContractError`/`ADAPTER_ERROR` checks.
+- Cleared all `ruff` errors in `anra_v5/planthir/v95_campaign.py` and `tests/test_planthir_v95_execution_recovery.py`.
+- Verification running on CPU; live CUDA/TPU execution remains pending owner hardware.

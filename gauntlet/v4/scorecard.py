@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from gauntlet.contracts import serialize_json
-from gauntlet.v4.io_contract import GAUNTLET_V4_VERSION, SCORECARD_V4_SCHEMA, VerdictStatus
+from gauntlet.v4.io_contract import (
+    GAUNTLET_V4_VERSION,
+    SCORECARD_V4_SCHEMA,
+    VerdictStatus,
+)
 
 
 def _normalize_reports(report_or_reports: Mapping[str, Any] | Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
@@ -116,7 +121,7 @@ def write_gpu_scorecard(
     payload: dict[str, Any] = {
         "schema": SCORECARD_V4_SCHEMA,
         "gauntlet_v4_version": GAUNTLET_V4_VERSION,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "counts": agg_counts,
         "arms": list(reports),
         "ranked_failures": ranked,

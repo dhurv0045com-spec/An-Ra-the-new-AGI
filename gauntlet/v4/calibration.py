@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import random
 import re
-from typing import Any, Mapping, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 from gauntlet.v4.io_contract import (
     IOContract,
@@ -19,16 +19,10 @@ from gauntlet.v4.io_contract import (
 )
 from gauntlet.v4.runner import run_single_tester
 from gauntlet.v4.tasks import (
-    build_active_acquisition_tasks,
     build_compositional_tasks,
-    build_fewshot_tasks,
     build_four_view_counterfactual_tasks,
-    build_memory_revision_tasks,
-    build_relational_tasks,
-    solve_structured_case_oracle,
 )
 from gauntlet.v4.testers import V4_TESTER_SPECS
-
 
 # ---------------------------------------------------------------------------
 # Lightweight Self-Calibration Fixtures (Sound Oracle / Defective / Broken IO)
@@ -138,7 +132,7 @@ class _CleanCausalLM(nn.Module):
 
     def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
         h = self.emb(input_ids % 128)
-        bsz, seq, _ = h.shape
+        _bsz, seq, _ = h.shape
         # Cumulative causal prefix mix (strictly lower-triangular)
         mask = torch.tril(torch.ones(seq, seq, device=h.device, dtype=h.dtype))
         ctx = torch.matmul(mask, torch.tanh(self.proj(h))) / mask.sum(dim=-1, keepdim=True)
