@@ -695,3 +695,8 @@ The replacement notebook pins a243d574. Full Kaggle GPU execution remains pendin
 Synced `gauntlet/v4/` (`numeric_readout` fix, Zip-Slip guard, exception hygiene, Ruff cleanup), `gauntlet/v95/` (independent V9.5 judge with dual interpreters, shortcut gates, 2-cent per-seed guard, cold rescoring), `GAUNTLET_V95_JUDGE_CONTRACT.md`, and matching tests verbatim from `origin/gauntlet` (`d78c5957`).
 Preserved all branch-specific files, manuals, and prior `progress.md` entries unchanged; zero imports from `experiments/` in `gauntlet/v95/`.
 Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
+
+### 2026-12-21 | Antigravity | Sync Palantiri V9.5 execution/recovery engine from palantiri (4d6d8d2a)
+- Synced `anra_v5/planthir/{__init__.py,archives.py,gauntlet_bridge.py,v95_campaign.py}`, `research/planthir/V95_EXECUTION_RECOVERY_GUIDE.md`, and `tests/test_planthir_v95_execution_recovery.py` verbatim from `palantiri` (`4d6d8d2a`).
+- Preserved `gauntlet/` (`d78c5957`), branch manuals, and all `anra-hexcore` experiments unchanged.
+- Verification running on CPU; live GPU/TPU execution remains pending.
