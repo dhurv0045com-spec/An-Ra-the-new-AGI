@@ -1,0 +1,153 @@
+{
+  "schema": "elendil-vx95-baseline-snapshot-v1",
+  "baseline_branch": "Elendril",
+  "baseline_commit": "a42fbf14c2e917b1594cd48d59be3699b6460832",
+  "original_registry_counts": {
+    "discovery": 69,
+    "donors": 42,
+    "retention": 54,
+    "byte": 12,
+    "replication": 75,
+    "scale": 12
+  },
+  "original_registry_total_fits": 264,
+  "v95_files": {
+    "research/v95/registry.json": {
+      "sha256": "d30342e2d6ba12bf6159331da07c132573b73cfa85dd379fb9557cb5baa011cf",
+      "bytes": 72029
+    },
+    "research/v95/README.md": {
+      "sha256": "50172ece6a9371d245838c9e5e4d6bde76e1864848dac16443c9e0e6a861c97f",
+      "bytes": 12725
+    },
+    "research/v95/X_LINEAGE.md": {
+      "sha256": "bc4c4bf85365f20376ec9e917920d0a6d1648e76120113ab951af82196eceaaa",
+      "bytes": 3534
+    },
+    "research/v95/PALANTIRI_FEEDBACK.md": {
+      "sha256": "086031d7f5fad07fd8993e7a53d126330568bbc28a162ef4876b34d19c05dd26",
+      "bytes": 2457
+    },
+    "research/v95/frozen.json": {
+      "sha256": "e312e06e37c144a31e02d027ea86c9ad87c3903e3feae930082f41c0eee1b40a",
+      "bytes": 4420
+    },
+    "research/v95/CPU_SMOKE.json": {
+      "sha256": "76f269a2725f22149f1492b9892ae70c8f7b3629481df3deeeb40ab742cad949",
+      "bytes": 879
+    }
+  },
+  "legacy_launchers": {
+    "notebooks/ELENDRIL_V95_DISCOVERY_KAGGLE_T4X2.ipynb": {
+      "sha256": "e183d73b5816c7e41f1cec50c6778617d65d6017bc28c5e72ebfcd3368e5b204",
+      "bytes": 12079,
+      "source_pin": "1173b012872c64d62b9dc614163573a7ca549503"
+    },
+    "notebooks/ELENDRIL_V95_DONORS_KAGGLE_T4X2.ipynb": {
+      "sha256": "3ac603d8b1da9e3d01368c18ad5ff5d9a3dfd0fe1be5feb9b31fc211466f823f",
+      "bytes": 12058,
+      "source_pin": "1173b012872c64d62b9dc614163573a7ca549503"
+    },
+    "notebooks/ELENDRIL_V95_RETENTION_KAGGLE_T4X2.ipynb": {
+      "sha256": "31d731f90e5b090b0dea32ae6c797dec870d32f8086f46e596df4b63d6da14aa",
+      "bytes": 12085,
+      "source_pin": "1173b012872c64d62b9dc614163573a7ca549503"
+    },
+    "notebooks/ELENDRIL_V95_BYTE_KAGGLE_T4X2.ipynb": {
+      "sha256": "d6a07f5677dec22fa729fd121f320b697fd6150f2a5227194b7bd64baf469ad6",
+      "bytes": 12044,
+      "source_pin": "1173b012872c64d62b9dc614163573a7ca549503"
+    },
+    "notebooks/ELENDRIL_V95_REPLICATION_KAGGLE_T4X2.ipynb": {
+      "sha256": "db91c0cfa9b06e131795f3c569c44bd9d78169dae56e4199e7e805d0472a8fc8",
+      "bytes": 12074,
+      "source_pin": "1173b012872c64d62b9dc614163573a7ca549503"
+    },
+    "notebooks/ELENDRIL_V95_SCALE_KAGGLE_T4X2.ipynb": {
+      "sha256": "028fdf0ebfeb952a5049cfa5d7d4a59c8f09c78f5fec46fdaf760084db20cf22",
+      "bytes": 12056,
+      "source_pin": "1173b012872c64d62b9dc614163573a7ca549503"
+    }
+  },
+  "existing_experiment_result_dirs": [
+    "Gauntlet",
+    "Planthir",
+    "V6",
+    "V7",
+    "V7.1",
+    "V7.15",
+    "V7.16",
+    "V7.17",
+    "V8",
+    "V8-X1",
+    "V8-X2",
+    "V8-X3",
+    "V8-X4",
+    "V8-X5",
+    "V8-X6",
+    "V8-X7",
+    "V8-X7B",
+    "V8-X8",
+    "V8-X9",
+    "V9",
+    "V9.1",
+    "V9.2",
+    "V9.3",
+    "V9.4"
+  ],
+  "local_download_archives_metadata_only": [
+    {
+      "name": "ELENDRIL_V93_FULL.zip",
+      "bytes": 8127965527
+    },
+    {
+      "name": "ELENDRIL_V94_BILLION_ANALYSIS (1).zip",
+      "bytes": 7990392
+    },
+    {
+      "name": "ELENDRIL_V94_BILLION_ANALYSIS.zip",
+      "bytes": 3976250
+    },
+    {
+      "name": "ELENDRIL_V94_BILLION_FULL (1).zip",
+      "bytes": 406168852
+    },
+    {
+      "name": "ELENDRIL_V94_BILLION_FULL.zip",
+      "bytes": 1000863374
+    },
+    {
+      "name": "ELENDRIL_V94_CORE_FULL.zip",
+      "bytes": 4092495363
+    },
+    {
+      "name": "ELENDRIL_V94_GEOMETRY_FULL.zip",
+      "bytes": 2392751582
+    },
+    {
+      "name": "ELENDRIL_V94_NOTEBOOKS.zip",
+      "bytes": 27037
+    },
+    {
+      "name": "ELENDRIL_V94_RETENTION_ANALYSIS.zip",
+      "bytes": 6190624
+    },
+    {
+      "name": "ELENDRIL_V94_RETENTION_FULL.zip",
+      "bytes": 7210193133
+    },
+    {
+      "name": "ELENDRIL_V94_SCALE_FULL.zip",
+      "bytes": 4185719905
+    },
+    {
+      "name": "ELENDRIL_V95_KAGGLE_NOTEBOOKS.zip",
+      "bytes": 21670
+    },
+    {
+      "name": "V94_BILLION_GAUNTLET_SUMMARY.zip",
+      "bytes": 19359
+    }
+  ],
+  "note": "Read-only baseline snapshot captured before VX9.5 Briareus additions. Legacy launchers and registry remain preserved."
+}

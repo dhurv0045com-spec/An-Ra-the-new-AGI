@@ -1,0 +1,135 @@
+"""Comprehensive CPU tests for all VX9.5 Briareus arrangements (R0-R5 + Briareus-DG)."""
+
+import io
+
+import pytest
+import torch
+
+from experiments.vx95.briareus import build_briareus, compute_briareus_loss
+from experiments.vx95.recipes import VX95_RECIPES
+from experiments.vx95.world_vx95 import (
+    enumerate_consistent_mod11_quadratics,
+    make_layout_ladder_panel,
+    make_r2_binding_episode,
+    make_r3_novel_mod11_episode,
+    make_r4_continual_batch,
+    public_model_view,
+)
+from v5_training.optimizer import validate_parameter_ownership
+
+
+def _sample_batch(with_demos: bool = False):
+    eps = [make_r2_binding_episode(f"test-{i}", length=3, slots=4, modulus=7) for i in range(4)]
+    batch = {
+        "initial": [e["initial"] for e in eps],
+        "program": [[list(op[:3]) for op in e["program"]] for e in eps],
+        "adj": [e["adj"] for e in eps],
+        "final": [e["final"] for e in eps],
+        "abstain_target": [0.0, 1.0, 0.0, 1.0],
+    }
+    if with_demos:
+        batch["demos"] = [[[1, 3], [2, 5], [4, 2]] for _ in eps]
+    return batch
+
+
+def test_all_registered_recipes_build_forward_backward_update_and_reload():
+    for recipe_id, rec in VX95_RECIPES.items():
+        model = build_briareus(recipe_id, scale="tiny", seed=7)
+        batch = _sample_batch(with_demos=(model.demo_encoder is not None))
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+        validate_parameter_ownership(model, opt, allow_frozen=True)
+
+        before = {n: p.detach().clone() for n, p in model.named_parameters()}
+        loss, metrics = compute_briareus_loss(model, batch)
+        assert torch.isfinite(loss), f"{recipe_id}: non-finite loss"
+        assert metrics["total"] >= 0.0
+
+        opt.zero_grad()
+        loss.backward()
+        nonzero = [
+            n for n, p in model.named_parameters()
+            if p.grad is not None and float(p.grad.abs().max()) > 0.0
+        ]
+        assert len(nonzero) > 0, f"{recipe_id}: ZERO nonzero gradients (X6 defect guard!)"
+        opt.step()
+
+        changed = [n for n, p in model.named_parameters() if not torch.equal(before[n], p.detach())]
+        assert len(changed) > 0, f"{recipe_id}: no parameter updated"
+
+        # Save / reload exact parity
+        model.eval()
+        inp = torch.tensor(batch["initial"], dtype=torch.long)
+        prog = torch.tensor(batch["program"], dtype=torch.long)
+        demos = torch.tensor(batch["demos"], dtype=torch.long) if "demos" in batch else None
+        with torch.no_grad():
+            p1 = model(inp, program=prog, demos=demos)["final_logits"].clone()
+        buf = io.BytesIO()
+        torch.save(model.state_dict(), buf)
+        buf.seek(0)
+        model.load_state_dict(torch.load(buf, map_location="cpu", weights_only=True), strict=True)
+        with torch.no_grad():
+            p2 = model(inp, program=prog, demos=demos)["final_logits"]
+        assert torch.equal(p1, p2), f"{recipe_id}: save/reload mismatch"
+
+
+def test_reversible_interventions_change_outputs_on_r5_and_dg():
+    m_r5 = build_briareus("r5_integrated_joint", scale="tiny", seed=11)
+    m_r5.eval()
+    batch = _sample_batch(with_demos=True)
+    inp = torch.tensor(batch["initial"], dtype=torch.long)
+    prog = torch.tensor(batch["program"], dtype=torch.long)
+    adj = torch.tensor(batch["adj"], dtype=torch.float32)
+    demos = torch.tensor(batch["demos"], dtype=torch.long)
+    with torch.no_grad():
+        base_out = m_r5(inp, program=prog, adj=adj, demos=demos)["final_logits"]
+        with m_r5.ablate_mechanism("disable_relational"):
+            no_rel = m_r5(inp, program=prog, adj=adj, demos=demos)["final_logits"]
+        with m_r5.ablate_mechanism("disable_dg"):
+            no_dg = m_r5(inp, program=prog, adj=adj, demos=demos)["final_logits"]
+        with m_r5.ablate_mechanism("disable_shared"):
+            no_shr = m_r5(inp, program=prog, adj=adj, demos=demos)["final_logits"]
+        restored = m_r5(inp, program=prog, adj=adj, demos=demos)["final_logits"]
+    assert not torch.equal(base_out, no_rel)
+    assert not torch.equal(base_out, no_dg)
+    assert not torch.equal(base_out, no_shr)
+    assert torch.equal(base_out, restored)
+
+
+def test_subspace_protector_dsr_and_csb_gsnp_project_gradients():
+    for rid in ("r4_ab_dsr_n09_noreplay", "r4_ab_csb_gsnp_noreplay", "r4_ab_csb_gsnp_scope_shared_proj"):
+        m = build_briareus(rid, scale="tiny", seed=7)
+        b_a = make_r4_continual_batch("A", seed=7, step=0, batch_size=4)
+        loss_a, _ = compute_briareus_loss(m, b_a)
+        m.zero_grad()
+        loss_a.backward()
+        snap = {n: p.grad.detach().clone() for n, p in m.named_parameters() if p.grad is not None}
+        count = m.protector.consolidate(m, snap)
+        assert count > 0
+
+        b_b = make_r4_continual_batch("B", seed=7, step=1, batch_size=4)
+        loss_b, _ = compute_briareus_loss(m, b_b)
+        m.zero_grad()
+        loss_b.backward()
+        projected = m.protector.project_gradients(m)
+        assert projected > 0
+
+
+def test_novel_mod11_enumerator_and_zero_leakage_view():
+    ep_clean = make_r3_novel_mod11_episode("u1", ambiguous=False)
+    ep_amb = make_r3_novel_mod11_episode("u2", ambiguous=True)
+    # 3 distinct points uniquely pin a quadratic over GF(11)
+    assert ep_clean["identifiable"] is True
+    # 2 points leave quadratic underdetermined -> abstention expected
+    assert ep_amb["identifiable"] is False
+    assert ep_amb["abstain_expected"] is True
+
+    view = public_model_view(ep_clean)
+    assert "private_coeff" not in view
+    assert "abstain_expected" not in view
+    assert "identifiable" not in view
+
+    # Verify independent layout ladder inert padding check passes
+    ladder = make_layout_ladder_panel(seed=701, per_length=2)
+    assert len(ladder) == 12
+    check = enumerate_consistent_mod11_quadratics(ep_clean["model_demos"], ep_clean["model_query_x"])
+    assert check["identifiable"] is True

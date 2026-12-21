@@ -1,5 +1,7 @@
 # Elendril V9.5 | Can a learned operation travel?
 
+> **VX9.5 · Briareus amendment:** See [`research/vx95/BRIAREUS_OWNER_MANUAL.md`](../vx95/BRIAREUS_OWNER_MANUAL.md), [`EVIDENCE_LEDGER.md`](../vx95/EVIDENCE_LEDGER.md), and [`OLD_TO_NEW_REGISTRY_MAP.json`](../vx95/OLD_TO_NEW_REGISTRY_MAP.json) for the upgraded Briareus campaign (protocol `ELENDIL-VX9.5-BRIAREUS-v1`). The original V9.5 specification, registry (`research/v95/registry.json`), and legacy launchers below remain preserved and reproducible unchanged.
+
 **Decision — run Discovery as a hardware pilot. Hold promotion.** The question is whether two examples can define a temporary operation that survives renamed symbols, new arguments, repeated use and longer chains. The strongest outcome would be a learner that discovers the operation and routes it from syntax. Success with addresses supplied would locate a narrower ability.
 
 [Registry](registry.json) · [Mechanism controls](X_LINEAGE.md) · [Platform feedback](PALANTIRI_FEEDBACK.md) · [Frozen audit](frozen.json) · [Code](../../experiments/v95)

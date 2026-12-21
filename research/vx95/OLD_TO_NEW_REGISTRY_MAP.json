@@ -1,0 +1,3027 @@
+{
+  "schema": "elendil-vx95-old-to-new-registry-map-v1",
+  "protocol_id": "ELENDIL-VX9.5-BRIAREUS-v1",
+  "original_total_fits": 264,
+  "counts_by_status": {
+    "combined_operationally": 6,
+    "deferred": 12,
+    "gated": 87,
+    "retained": 45,
+    "revised": 108,
+    "superseded": 6
+  },
+  "entries": [
+    {
+      "original_id": "discovery-hybrid-701",
+      "original_volume": "discovery",
+      "original_arm": "hybrid",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Mapped to R1 shared execution anchor.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-shared-701",
+      "original_volume": "discovery",
+      "original_arm": "shared",
+      "seed": 701,
+      "status": "revised",
+      "reason": "Combined with P-Ref+ reader under common contract.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-registers-701",
+      "original_volume": "discovery",
+      "original_arm": "registers",
+      "seed": 701,
+      "status": "combined_operationally",
+      "reason": "Register bank integrated into R1 executor.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-unstructured-701",
+      "original_volume": "discovery",
+      "original_arm": "unstructured",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as matched non-iterative control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_terminal_ctrl-701"
+      ]
+    },
+    {
+      "original_id": "discovery-dependency-701",
+      "original_volume": "discovery",
+      "original_arm": "dependency",
+      "seed": 701,
+      "status": "revised",
+      "reason": "Upgraded with R-Ref directed messages & edge-perm falsifiers.",
+      "replacement_ids": [
+        "wave2_briareus_core-r2_rel_pre-701"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_first-701",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_first",
+      "seed": 701,
+      "status": "deferred",
+      "reason": "First-error supervision deferred pending R1 base screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_random-701",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_random",
+      "seed": 701,
+      "status": "deferred",
+      "reason": "Random-step supervision deferred pending R1 base screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_fixed-701",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_fixed",
+      "seed": 701,
+      "status": "superseded",
+      "reason": "Replaced by independent layout/length ladder panel.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_content-701",
+      "original_volume": "discovery",
+      "original_arm": "raw_content",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as raw reader anchor & open-scale eligible.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_pref_plus-701"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_relative-701",
+      "original_volume": "discovery",
+      "original_arm": "raw_relative",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as relative-address control.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_r_ref-701"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_sham-701",
+      "original_volume": "discovery",
+      "original_arm": "raw_sham",
+      "seed": 701,
+      "status": "revised",
+      "reason": "Replaced by edge-permuted relational falsifier.",
+      "replacement_ids": [
+        "wave2_briareus_core-r2_rel_permuted-701"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_fixed-701",
+      "original_volume": "discovery",
+      "original_arm": "raw_fixed",
+      "seed": 701,
+      "status": "superseded",
+      "reason": "Replaced by independent layout/length ladder panel.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pointer-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_pointer",
+      "seed": 701,
+      "status": "revised",
+      "reason": "Promoted into open-scale eligible R3 pointer.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_pointer-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pointer_sham-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_pointer_sham",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as sham routing control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_n07_sham-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pool-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_pool",
+      "seed": 701,
+      "status": "combined_operationally",
+      "reason": "Pooled pair encoder consolidated in R3.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_raw_pair_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pair-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_pair",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as raw pair induction control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_raw_pair_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_center-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_center",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as centered displacement bank.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as difference-feature induction control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_unpaired-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_unpaired",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as unpaired demo ablation.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_unpaired-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_shuffled-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_shuffled",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as shuffled demo ablation.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_shuffled-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel_first-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel_first",
+      "seed": 701,
+      "status": "deferred",
+      "reason": "Deferred pending R3 encoder screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel_random-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel_random",
+      "seed": 701,
+      "status": "deferred",
+      "reason": "Deferred pending R3 encoder screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_direct-701",
+      "original_volume": "discovery",
+      "original_arm": "demo_direct",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Preserved as direct neural update rival.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_direct_supplied-701"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid-727",
+      "original_volume": "discovery",
+      "original_arm": "hybrid",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Mapped to R1 shared execution anchor.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-shared-727",
+      "original_volume": "discovery",
+      "original_arm": "shared",
+      "seed": 727,
+      "status": "revised",
+      "reason": "Combined with P-Ref+ reader under common contract.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-registers-727",
+      "original_volume": "discovery",
+      "original_arm": "registers",
+      "seed": 727,
+      "status": "combined_operationally",
+      "reason": "Register bank integrated into R1 executor.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-unstructured-727",
+      "original_volume": "discovery",
+      "original_arm": "unstructured",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as matched non-iterative control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_terminal_ctrl-727"
+      ]
+    },
+    {
+      "original_id": "discovery-dependency-727",
+      "original_volume": "discovery",
+      "original_arm": "dependency",
+      "seed": 727,
+      "status": "revised",
+      "reason": "Upgraded with R-Ref directed messages & edge-perm falsifiers.",
+      "replacement_ids": [
+        "wave2_briareus_core-r2_rel_pre-727"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_first-727",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_first",
+      "seed": 727,
+      "status": "deferred",
+      "reason": "First-error supervision deferred pending R1 base screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_random-727",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_random",
+      "seed": 727,
+      "status": "deferred",
+      "reason": "Random-step supervision deferred pending R1 base screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_fixed-727",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_fixed",
+      "seed": 727,
+      "status": "superseded",
+      "reason": "Replaced by independent layout/length ladder panel.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_content-727",
+      "original_volume": "discovery",
+      "original_arm": "raw_content",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as raw reader anchor & open-scale eligible.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_pref_plus-727"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_relative-727",
+      "original_volume": "discovery",
+      "original_arm": "raw_relative",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as relative-address control.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_r_ref-727"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_sham-727",
+      "original_volume": "discovery",
+      "original_arm": "raw_sham",
+      "seed": 727,
+      "status": "revised",
+      "reason": "Replaced by edge-permuted relational falsifier.",
+      "replacement_ids": [
+        "wave2_briareus_core-r2_rel_permuted-727"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_fixed-727",
+      "original_volume": "discovery",
+      "original_arm": "raw_fixed",
+      "seed": 727,
+      "status": "superseded",
+      "reason": "Replaced by independent layout/length ladder panel.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pointer-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_pointer",
+      "seed": 727,
+      "status": "revised",
+      "reason": "Promoted into open-scale eligible R3 pointer.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_pointer-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pointer_sham-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_pointer_sham",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as sham routing control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_n07_sham-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pool-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_pool",
+      "seed": 727,
+      "status": "combined_operationally",
+      "reason": "Pooled pair encoder consolidated in R3.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_raw_pair_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pair-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_pair",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as raw pair induction control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_raw_pair_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_center-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_center",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as centered displacement bank.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as difference-feature induction control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_unpaired-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_unpaired",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as unpaired demo ablation.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_unpaired-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_shuffled-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_shuffled",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as shuffled demo ablation.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_shuffled-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel_first-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel_first",
+      "seed": 727,
+      "status": "deferred",
+      "reason": "Deferred pending R3 encoder screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel_random-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel_random",
+      "seed": 727,
+      "status": "deferred",
+      "reason": "Deferred pending R3 encoder screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_direct-727",
+      "original_volume": "discovery",
+      "original_arm": "demo_direct",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Preserved as direct neural update rival.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_direct_supplied-727"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid-751",
+      "original_volume": "discovery",
+      "original_arm": "hybrid",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Mapped to R1 shared execution anchor.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-shared-751",
+      "original_volume": "discovery",
+      "original_arm": "shared",
+      "seed": 751,
+      "status": "revised",
+      "reason": "Combined with P-Ref+ reader under common contract.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-registers-751",
+      "original_volume": "discovery",
+      "original_arm": "registers",
+      "seed": 751,
+      "status": "combined_operationally",
+      "reason": "Register bank integrated into R1 executor.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-unstructured-751",
+      "original_volume": "discovery",
+      "original_arm": "unstructured",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as matched non-iterative control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_terminal_ctrl-751"
+      ]
+    },
+    {
+      "original_id": "discovery-dependency-751",
+      "original_volume": "discovery",
+      "original_arm": "dependency",
+      "seed": 751,
+      "status": "revised",
+      "reason": "Upgraded with R-Ref directed messages & edge-perm falsifiers.",
+      "replacement_ids": [
+        "wave2_briareus_core-r2_rel_pre-751"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_first-751",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_first",
+      "seed": 751,
+      "status": "deferred",
+      "reason": "First-error supervision deferred pending R1 base screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_random-751",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_random",
+      "seed": 751,
+      "status": "deferred",
+      "reason": "Random-step supervision deferred pending R1 base screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-hybrid_fixed-751",
+      "original_volume": "discovery",
+      "original_arm": "hybrid_fixed",
+      "seed": 751,
+      "status": "superseded",
+      "reason": "Replaced by independent layout/length ladder panel.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_content-751",
+      "original_volume": "discovery",
+      "original_arm": "raw_content",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as raw reader anchor & open-scale eligible.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_pref_plus-751"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_relative-751",
+      "original_volume": "discovery",
+      "original_arm": "raw_relative",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as relative-address control.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_r_ref-751"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_sham-751",
+      "original_volume": "discovery",
+      "original_arm": "raw_sham",
+      "seed": 751,
+      "status": "revised",
+      "reason": "Replaced by edge-permuted relational falsifier.",
+      "replacement_ids": [
+        "wave2_briareus_core-r2_rel_permuted-751"
+      ]
+    },
+    {
+      "original_id": "discovery-raw_fixed-751",
+      "original_volume": "discovery",
+      "original_arm": "raw_fixed",
+      "seed": 751,
+      "status": "superseded",
+      "reason": "Replaced by independent layout/length ladder panel.",
+      "replacement_ids": [
+        "wave2_briareus_core-r1_shared-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pointer-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_pointer",
+      "seed": 751,
+      "status": "revised",
+      "reason": "Promoted into open-scale eligible R3 pointer.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_pointer-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pointer_sham-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_pointer_sham",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as sham routing control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_n07_sham-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pool-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_pool",
+      "seed": 751,
+      "status": "combined_operationally",
+      "reason": "Pooled pair encoder consolidated in R3.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_raw_pair_supplied-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_pair-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_pair",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as raw pair induction control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_raw_pair_supplied-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_center-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_center",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as centered displacement bank.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_supplied-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as difference-feature induction control.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_unpaired-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_unpaired",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as unpaired demo ablation.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_unpaired-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_shuffled-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_shuffled",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as shuffled demo ablation.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_center_shuffled-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel_first-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel_first",
+      "seed": 751,
+      "status": "deferred",
+      "reason": "Deferred pending R3 encoder screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_kernel_random-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_kernel_random",
+      "seed": 751,
+      "status": "deferred",
+      "reason": "Deferred pending R3 encoder screen.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_diff_supplied-751"
+      ]
+    },
+    {
+      "original_id": "discovery-demo_direct-751",
+      "original_volume": "discovery",
+      "original_arm": "demo_direct",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Preserved as direct neural update rival.",
+      "replacement_ids": [
+        "wave2_briareus_core-r3_direct_supplied-751"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_n07_adamw-7",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_n07_adamw",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_adamw-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_n07_muon-7",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_n07_muon",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_muon_v3-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_sham_adamw-7",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_sham_adamw",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_adamw-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_sham_muon-7",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_sham_muon",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_muon_v3-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_n07_adamw-7",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_n07_adamw",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_adamw-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_n07_muon-7",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_n07_muon",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_muon_v3-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_sham_adamw-7",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_sham_adamw",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_adamw-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_sham_muon-7",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_sham_muon",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_muon_v3-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_triplet_adamw-7",
+      "original_volume": "donors",
+      "original_arm": "x9_triplet_adamw",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_x9_triplet-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_triplet_muon-7",
+      "original_volume": "donors",
+      "original_arm": "x9_triplet_muon",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_x9_triplet-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_broad_n07_adamw-7",
+      "original_volume": "donors",
+      "original_arm": "x9_broad_n07_adamw",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_fresh_adamw-7"
+      ]
+    },
+    {
+      "original_id": "donors-x4_opbank-7",
+      "original_volume": "donors",
+      "original_arm": "x4_opbank",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-7"
+      ]
+    },
+    {
+      "original_id": "donors-x4_densectrl-7",
+      "original_volume": "donors",
+      "original_arm": "x4_densectrl",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-7"
+      ]
+    },
+    {
+      "original_id": "donors-x4_opbank_pointer_mute-7",
+      "original_volume": "donors",
+      "original_arm": "x4_opbank_pointer_mute",
+      "seed": 7,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-7"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_n07_adamw-19",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_n07_adamw",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_adamw-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_n07_muon-19",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_n07_muon",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_muon_v3-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_sham_adamw-19",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_sham_adamw",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_adamw-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_sham_muon-19",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_sham_muon",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_muon_v3-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_n07_adamw-19",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_n07_adamw",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_adamw-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_n07_muon-19",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_n07_muon",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_muon_v3-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_sham_adamw-19",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_sham_adamw",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_adamw-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_sham_muon-19",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_sham_muon",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_muon_v3-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_triplet_adamw-19",
+      "original_volume": "donors",
+      "original_arm": "x9_triplet_adamw",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_x9_triplet-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_triplet_muon-19",
+      "original_volume": "donors",
+      "original_arm": "x9_triplet_muon",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_x9_triplet-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_broad_n07_adamw-19",
+      "original_volume": "donors",
+      "original_arm": "x9_broad_n07_adamw",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_fresh_adamw-19"
+      ]
+    },
+    {
+      "original_id": "donors-x4_opbank-19",
+      "original_volume": "donors",
+      "original_arm": "x4_opbank",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-19"
+      ]
+    },
+    {
+      "original_id": "donors-x4_densectrl-19",
+      "original_volume": "donors",
+      "original_arm": "x4_densectrl",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-19"
+      ]
+    },
+    {
+      "original_id": "donors-x4_opbank_pointer_mute-19",
+      "original_volume": "donors",
+      "original_arm": "x4_opbank_pointer_mute",
+      "seed": 19,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-19"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_n07_adamw-41",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_n07_adamw",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_adamw-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_n07_muon-41",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_n07_muon",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_muon_v3-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_sham_adamw-41",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_sham_adamw",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_adamw-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_curator_sham_muon-41",
+      "original_volume": "donors",
+      "original_arm": "x9_curator_sham_muon",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_curated_muon_v3-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_n07_adamw-41",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_n07_adamw",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_adamw-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_n07_muon-41",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_n07_muon",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_muon_v3-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_sham_adamw-41",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_sham_adamw",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_adamw-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_fresh_sham_muon-41",
+      "original_volume": "donors",
+      "original_arm": "x9_fresh_sham_muon",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_permuted_muon_v3-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_triplet_adamw-41",
+      "original_volume": "donors",
+      "original_arm": "x9_triplet_adamw",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_x9_triplet-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_triplet_muon-41",
+      "original_volume": "donors",
+      "original_arm": "x9_triplet_muon",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_x9_triplet-41"
+      ]
+    },
+    {
+      "original_id": "donors-x9_broad_n07_adamw-41",
+      "original_volume": "donors",
+      "original_arm": "x9_broad_n07_adamw",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-donor_pool_fresh_adamw-41"
+      ]
+    },
+    {
+      "original_id": "donors-x4_opbank-41",
+      "original_volume": "donors",
+      "original_arm": "x4_opbank",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-41"
+      ]
+    },
+    {
+      "original_id": "donors-x4_densectrl-41",
+      "original_volume": "donors",
+      "original_arm": "x4_densectrl",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-41"
+      ]
+    },
+    {
+      "original_id": "donors-x4_opbank_pointer_mute-41",
+      "original_volume": "donors",
+      "original_arm": "x4_opbank_pointer_mute",
+      "seed": 41,
+      "status": "revised",
+      "reason": "Separated curation vs ordering over matched candidate pool and explicit optimizer receipts.",
+      "replacement_ids": [
+        "wave1_audit_anchors-r0_plain_core-41"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision0-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision0",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision1-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision1",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision2-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision2",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision0-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision0",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision1-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision1",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision2-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision2",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision0-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision0",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision1-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision1",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision2-601",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision2",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-601",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision0-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision0",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision1-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision1",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision2-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision2",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision0-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision0",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision1-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision1",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision2-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision2",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision0-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision0",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision1-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision1",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision2-601",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision2",
+      "seed": 601,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-601",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-601",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-601"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision0-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision0",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision1-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision1",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision2-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision2",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision0-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision0",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision1-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision1",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision2-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision2",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision0-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision0",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision1-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision1",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision2-617",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision2",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-617",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision0-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision0",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision1-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision1",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision2-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision2",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision0-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision0",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision1-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision1",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision2-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision2",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision0-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision0",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision1-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision1",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision2-617",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision2",
+      "seed": 617,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-617",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-617",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-617"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision0-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision0",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision1-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision1",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op0_decision2-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op0_decision2",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_noreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_noreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_noreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision0-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision0",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision1-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision1",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op1_decision2-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op1_decision2",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision0-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision0",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision1-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision1",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ab_op2_decision2-643",
+      "original_volume": "retention",
+      "original_arm": "ab_op2_decision2",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ab_none_primreplay-643",
+        "wave3_memory_invention-r4_ab_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ab_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision0-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision0",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision1-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision1",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op0_decision2-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op0_decision2",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_noreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_noreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_noreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision0-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision0",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision1-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision1",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op1_decision2-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op1_decision2",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision0-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision0",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision1-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision1",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "retention-ba_op2_decision2-643",
+      "original_volume": "retention",
+      "original_arm": "ba_op2_decision2",
+      "seed": 643,
+      "status": "revised",
+      "reason": "Upgraded to cross {none, DSR-N09, CSB-GSNP} x {noreplay, primreplay} in A->B and B->A + Briareus-DG.",
+      "replacement_ids": [
+        "wave3_memory_invention-r4_ba_none_primreplay-643",
+        "wave3_memory_invention-r4_ba_dsr_n09_primreplay-643",
+        "wave3_memory_invention-r4_ba_csb_gsnp_primreplay-643"
+      ]
+    },
+    {
+      "original_id": "byte-combo_low-701",
+      "original_volume": "byte",
+      "original_arm": "combo_low",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_combo_low-701"
+      ]
+    },
+    {
+      "original_id": "byte-combo_base-701",
+      "original_volume": "byte",
+      "original_arm": "combo_base",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_combo_base-701"
+      ]
+    },
+    {
+      "original_id": "byte-balance_low-701",
+      "original_volume": "byte",
+      "original_arm": "balance_low",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_balance_low-701"
+      ]
+    },
+    {
+      "original_id": "byte-digits_low-701",
+      "original_volume": "byte",
+      "original_arm": "digits_low",
+      "seed": 701,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_digits_low-701"
+      ]
+    },
+    {
+      "original_id": "byte-combo_low-727",
+      "original_volume": "byte",
+      "original_arm": "combo_low",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_combo_low-727"
+      ]
+    },
+    {
+      "original_id": "byte-combo_base-727",
+      "original_volume": "byte",
+      "original_arm": "combo_base",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_combo_base-727"
+      ]
+    },
+    {
+      "original_id": "byte-balance_low-727",
+      "original_volume": "byte",
+      "original_arm": "balance_low",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_balance_low-727"
+      ]
+    },
+    {
+      "original_id": "byte-digits_low-727",
+      "original_volume": "byte",
+      "original_arm": "digits_low",
+      "seed": 727,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_digits_low-727"
+      ]
+    },
+    {
+      "original_id": "byte-combo_low-751",
+      "original_volume": "byte",
+      "original_arm": "combo_low",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_combo_low-751"
+      ]
+    },
+    {
+      "original_id": "byte-combo_base-751",
+      "original_volume": "byte",
+      "original_arm": "combo_base",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_combo_base-751"
+      ]
+    },
+    {
+      "original_id": "byte-balance_low-751",
+      "original_volume": "byte",
+      "original_arm": "balance_low",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_balance_low-751"
+      ]
+    },
+    {
+      "original_id": "byte-digits_low-751",
+      "original_volume": "byte",
+      "original_arm": "digits_low",
+      "seed": 751,
+      "status": "retained",
+      "reason": "Retained and completed missing 2x2 factorial cell byte_plain_low.",
+      "replacement_ids": [
+        "wave1_audit_anchors-byte_digits_low-751"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid-701",
+      "original_volume": "replication",
+      "original_arm": "hybrid",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-registers-701",
+      "original_volume": "replication",
+      "original_arm": "registers",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-dependency-701",
+      "original_volume": "replication",
+      "original_arm": "dependency",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_first-701",
+      "original_volume": "replication",
+      "original_arm": "hybrid_first",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_random-701",
+      "original_volume": "replication",
+      "original_arm": "hybrid_random",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-raw_content-701",
+      "original_volume": "replication",
+      "original_arm": "raw_content",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-raw_relative-701",
+      "original_volume": "replication",
+      "original_arm": "raw_relative",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-raw_sham-701",
+      "original_volume": "replication",
+      "original_arm": "raw_sham",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer-701",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer_sham-701",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer_sham",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pool-701",
+      "original_volume": "replication",
+      "original_arm": "demo_pool",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pair-701",
+      "original_volume": "replication",
+      "original_arm": "demo_pair",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_center-701",
+      "original_volume": "replication",
+      "original_arm": "demo_center",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_kernel-701",
+      "original_volume": "replication",
+      "original_arm": "demo_kernel",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-demo_direct-701",
+      "original_volume": "replication",
+      "original_arm": "demo_direct",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid-727",
+      "original_volume": "replication",
+      "original_arm": "hybrid",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-registers-727",
+      "original_volume": "replication",
+      "original_arm": "registers",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-dependency-727",
+      "original_volume": "replication",
+      "original_arm": "dependency",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_first-727",
+      "original_volume": "replication",
+      "original_arm": "hybrid_first",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_random-727",
+      "original_volume": "replication",
+      "original_arm": "hybrid_random",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-raw_content-727",
+      "original_volume": "replication",
+      "original_arm": "raw_content",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-raw_relative-727",
+      "original_volume": "replication",
+      "original_arm": "raw_relative",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-raw_sham-727",
+      "original_volume": "replication",
+      "original_arm": "raw_sham",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer-727",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer_sham-727",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer_sham",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pool-727",
+      "original_volume": "replication",
+      "original_arm": "demo_pool",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pair-727",
+      "original_volume": "replication",
+      "original_arm": "demo_pair",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_center-727",
+      "original_volume": "replication",
+      "original_arm": "demo_center",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_kernel-727",
+      "original_volume": "replication",
+      "original_arm": "demo_kernel",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-demo_direct-727",
+      "original_volume": "replication",
+      "original_arm": "demo_direct",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid-751",
+      "original_volume": "replication",
+      "original_arm": "hybrid",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-registers-751",
+      "original_volume": "replication",
+      "original_arm": "registers",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-dependency-751",
+      "original_volume": "replication",
+      "original_arm": "dependency",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_first-751",
+      "original_volume": "replication",
+      "original_arm": "hybrid_first",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_random-751",
+      "original_volume": "replication",
+      "original_arm": "hybrid_random",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-raw_content-751",
+      "original_volume": "replication",
+      "original_arm": "raw_content",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-raw_relative-751",
+      "original_volume": "replication",
+      "original_arm": "raw_relative",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-raw_sham-751",
+      "original_volume": "replication",
+      "original_arm": "raw_sham",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer-751",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer_sham-751",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer_sham",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pool-751",
+      "original_volume": "replication",
+      "original_arm": "demo_pool",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pair-751",
+      "original_volume": "replication",
+      "original_arm": "demo_pair",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_center-751",
+      "original_volume": "replication",
+      "original_arm": "demo_center",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_kernel-751",
+      "original_volume": "replication",
+      "original_arm": "demo_kernel",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-demo_direct-751",
+      "original_volume": "replication",
+      "original_arm": "demo_direct",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid-773",
+      "original_volume": "replication",
+      "original_arm": "hybrid",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-registers-773",
+      "original_volume": "replication",
+      "original_arm": "registers",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-dependency-773",
+      "original_volume": "replication",
+      "original_arm": "dependency",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_first-773",
+      "original_volume": "replication",
+      "original_arm": "hybrid_first",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_random-773",
+      "original_volume": "replication",
+      "original_arm": "hybrid_random",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-raw_content-773",
+      "original_volume": "replication",
+      "original_arm": "raw_content",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-raw_relative-773",
+      "original_volume": "replication",
+      "original_arm": "raw_relative",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-raw_sham-773",
+      "original_volume": "replication",
+      "original_arm": "raw_sham",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer-773",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer_sham-773",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer_sham",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pool-773",
+      "original_volume": "replication",
+      "original_arm": "demo_pool",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pair-773",
+      "original_volume": "replication",
+      "original_arm": "demo_pair",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_center-773",
+      "original_volume": "replication",
+      "original_arm": "demo_center",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_kernel-773",
+      "original_volume": "replication",
+      "original_arm": "demo_kernel",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-demo_direct-773",
+      "original_volume": "replication",
+      "original_arm": "demo_direct",
+      "seed": 773,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-773"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid-797",
+      "original_volume": "replication",
+      "original_arm": "hybrid",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-registers-797",
+      "original_volume": "replication",
+      "original_arm": "registers",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-dependency-797",
+      "original_volume": "replication",
+      "original_arm": "dependency",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_first-797",
+      "original_volume": "replication",
+      "original_arm": "hybrid_first",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-hybrid_random-797",
+      "original_volume": "replication",
+      "original_arm": "hybrid_random",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-raw_content-797",
+      "original_volume": "replication",
+      "original_arm": "raw_content",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-raw_relative-797",
+      "original_volume": "replication",
+      "original_arm": "raw_relative",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-raw_sham-797",
+      "original_volume": "replication",
+      "original_arm": "raw_sham",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer-797",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pointer_sham-797",
+      "original_volume": "replication",
+      "original_arm": "demo_pointer_sham",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pool-797",
+      "original_volume": "replication",
+      "original_arm": "demo_pool",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_pair-797",
+      "original_volume": "replication",
+      "original_arm": "demo_pair",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_center-797",
+      "original_volume": "replication",
+      "original_arm": "demo_center",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_kernel-797",
+      "original_volume": "replication",
+      "original_arm": "demo_kernel",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "replication-demo_direct-797",
+      "original_volume": "replication",
+      "original_arm": "demo_direct",
+      "seed": 797,
+      "status": "gated",
+      "reason": "Gated on Wave 1-3 development evidence; 5-seed replication preserved for dynamically selected finalists.",
+      "replacement_ids": [
+        "wave4_integration_replication-r5_integrated_joint-797"
+      ]
+    },
+    {
+      "original_id": "scale-demo_center-701",
+      "original_volume": "scale",
+      "original_arm": "demo_center",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "scale-demo_pair-701",
+      "original_volume": "scale",
+      "original_arm": "demo_pair",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "scale-raw_content-701",
+      "original_volume": "scale",
+      "original_arm": "raw_content",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "scale-raw_relative-701",
+      "original_volume": "scale",
+      "original_arm": "raw_relative",
+      "seed": 701,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-701"
+      ]
+    },
+    {
+      "original_id": "scale-demo_center-727",
+      "original_volume": "scale",
+      "original_arm": "demo_center",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "scale-demo_pair-727",
+      "original_volume": "scale",
+      "original_arm": "demo_pair",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "scale-raw_content-727",
+      "original_volume": "scale",
+      "original_arm": "raw_content",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "scale-raw_relative-727",
+      "original_volume": "scale",
+      "original_arm": "raw_relative",
+      "seed": 727,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-727"
+      ]
+    },
+    {
+      "original_id": "scale-demo_center-751",
+      "original_volume": "scale",
+      "original_arm": "demo_center",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "scale-demo_pair-751",
+      "original_volume": "scale",
+      "original_arm": "demo_pair",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "scale-raw_content-751",
+      "original_volume": "scale",
+      "original_arm": "raw_content",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-751"
+      ]
+    },
+    {
+      "original_id": "scale-raw_relative-751",
+      "original_volume": "scale",
+      "original_arm": "raw_relative",
+      "seed": 751,
+      "status": "gated",
+      "reason": "Original 4-arm whitelist replaced by executable open selection function (retaining original contrast checks).",
+      "replacement_ids": [
+        "wave5_open_scale_confirm-r5_integrated_joint-751"
+      ]
+    }
+  ]
+}

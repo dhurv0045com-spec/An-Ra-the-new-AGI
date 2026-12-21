@@ -1,0 +1,145 @@
+{
+  "schema": "elendil-vx95-execution-survival-audit-v1",
+  "evidence_tier": "CPU-verified",
+  "scale": "tiny",
+  "seed": 7,
+  "traced_path": "experiments/v94/scaling.py:build -> experiments/x9/models.py:build_x9_model('X9-Metacog') -> experiments/v91/model.py:Utility",
+  "exclusion_report": {
+    "x9_metacog_total_params": 77774,
+    "utility_retained_from_base_params": 54336,
+    "utility_excluded_from_base_params": 23438,
+    "excluded_fraction": 0.30136,
+    "excluded_top_modules": [
+      "_x7_evidence",
+      "_x7_evidence_gate",
+      "base_proj",
+      "copy_gate",
+      "ctx_proj",
+      "executor",
+      "lm_bias",
+      "metacog",
+      "ptr_dec_q",
+      "ptr_k",
+      "router_v5",
+      "uncert_head",
+      "uncert_to_ctx"
+    ],
+    "excluded_module_param_counts": {
+      "_x7_evidence": 2304,
+      "_x7_evidence_gate": 1,
+      "base_proj": 784,
+      "copy_gate": 49,
+      "ctx_proj": 816,
+      "executor": 14884,
+      "lm_bias": 260,
+      "metacog": 97,
+      "ptr_dec_q": 784,
+      "ptr_k": 784,
+      "router_v5": 2497,
+      "uncert_head": 34,
+      "uncert_to_ctx": 144
+    },
+    "utility_own_params": 196,
+    "finding": "experiments/v91/model.py:Utility keeps ONLY base.core. Every X9-Metacog / P-Ref+ wrapper module outside base.core (including router_v5, executor, metacog, and wrapper projections) is silently excluded from forward, gradients, and optimizer updates."
+  },
+  "variants": [
+    {
+      "variant": "extracted_core",
+      "total_params": 54532,
+      "trainable_params": 54532,
+      "output_shape": [
+        4,
+        4
+      ],
+      "output_finite": true,
+      "output_norm": 2.837246,
+      "loss": 1.885821,
+      "nonzero_grad_param_count": 26,
+      "zero_or_none_grad_param_count": 0,
+      "zero_or_none_grad_sample": [],
+      "changed_param_count_after_1_step": 26,
+      "optimizer_ownership_verified": true,
+      "save_reload_max_abs_diff": 0.0,
+      "reversible_intervention_max_abs_diff": 0.0,
+      "intervention_type": "no_numeric_or_wrapper_channel",
+      "top_level_forward_calls": {
+        "actions": 1,
+        "core": 1
+      },
+      "router_v5_called": false,
+      "executor_called": false
+    },
+    {
+      "variant": "complete_wrapper",
+      "total_params": 90451,
+      "trainable_params": 90451,
+      "output_shape": [
+        4,
+        4
+      ],
+      "output_finite": true,
+      "output_norm": 1.277351,
+      "loss": 1.355535,
+      "nonzero_grad_param_count": 59,
+      "zero_or_none_grad_param_count": 8,
+      "zero_or_none_grad_sample": [
+        "base.router_v5.gate_net.0.weight",
+        "base.router_v5.gate_net.0.bias",
+        "base.router_v5.gate_net.1.weight",
+        "base.router_v5.gate_net.1.bias",
+        "base.metacog.stopping.net.0.weight",
+        "base.metacog.stopping.net.0.bias",
+        "base.metacog.stopping.net.2.weight",
+        "base.metacog.stopping.net.2.bias"
+      ],
+      "changed_param_count_after_1_step": 62,
+      "optimizer_ownership_verified": true,
+      "save_reload_max_abs_diff": 0.0,
+      "reversible_intervention_max_abs_diff": 4.736511,
+      "intervention_type": "mute_wrapper_copy_gate",
+      "top_level_forward_calls": {
+        "actions": 1,
+        "base": 1,
+        "wrapper_proj": 1
+      },
+      "router_v5_called": true,
+      "executor_called": true
+    },
+    {
+      "variant": "selected_subset",
+      "total_params": 90451,
+      "trainable_params": 72973,
+      "output_shape": [
+        4,
+        4
+      ],
+      "output_finite": true,
+      "output_norm": 2.837756,
+      "loss": 1.885913,
+      "nonzero_grad_param_count": 27,
+      "zero_or_none_grad_param_count": 18,
+      "zero_or_none_grad_sample": [
+        "base.lm_bias",
+        "base._x7_evidence_gate",
+        "base.base_proj.weight",
+        "base.base_proj.bias",
+        "base.ctx_proj.weight",
+        "base.ctx_proj.bias",
+        "base.uncert_head.weight",
+        "base.uncert_head.bias",
+        "base.uncert_to_ctx.weight",
+        "base.uncert_to_ctx.bias"
+      ],
+      "changed_param_count_after_1_step": 27,
+      "optimizer_ownership_verified": true,
+      "save_reload_max_abs_diff": 0.0,
+      "reversible_intervention_max_abs_diff": 0.000744,
+      "intervention_type": "mute_wrapper_copy_gate",
+      "top_level_forward_calls": {
+        "actions": 1
+      },
+      "router_v5_called": false,
+      "executor_called": false
+    }
+  ]
+}
