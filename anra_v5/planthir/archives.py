@@ -1124,10 +1124,209 @@ def export_v4_handoff_archive(
     )
 
 
+CHECKPOINT_CHUNK_MANIFEST_SCHEMA = "anra-planthir-chunk-manifest-v1"
+DEFAULT_CHECKPOINT_CHUNK_BYTES = 256 * 1024 * 1024
+
+
+def write_chunked_member_manifest(
+    src_path: Path | str,
+    out_dir: Path | str,
+    *,
+    member_name: str,
+    chunk_bytes: int = DEFAULT_CHECKPOINT_CHUNK_BYTES,
+) -> dict[str, Any]:
+    """Split a large file into authenticated ordered chunks below the 512 MiB member ceiling.
+
+    Never raises ``_SAFE_ARCHIVE_MEMBER_MAX_BYTES``; enforces ``1 <= chunk_bytes <= 512 MiB``.
+    """
+
+    src = win_long_path(src_path)
+    if not src.is_file():
+        raise FileNotFoundError(f"Chunk source file missing: {src_path}")
+    max_chunk = int(chunk_bytes)
+    if max_chunk <= 0 or max_chunk > _SAFE_ARCHIVE_MEMBER_MAX_BYTES:
+        raise ValueError(
+            f"chunk_bytes must satisfy 1 <= chunk_bytes <= {_SAFE_ARCHIVE_MEMBER_MAX_BYTES}, got {max_chunk}"
+        )
+    safe_member = PurePosixPath(str(member_name)).as_posix()
+    if PurePosixPath(safe_member).is_absolute() or ".." in PurePosixPath(safe_member).parts or "\\" in str(member_name):
+        raise ValueError(f"unsafe chunk member name: {member_name!r}")
+
+    out_root = Path(out_dir)
+    win_long_path(out_root).mkdir(parents=True, exist_ok=True)
+    total_hash = sha256()
+    total_size = 0
+    chunks: list[dict[str, Any]] = []
+    idx = 0
+
+    with src.open("rb") as fh:
+        while True:
+            remaining = max_chunk
+            part_name = f"{safe_member}.part{idx:03d}"
+            part_path = win_long_path(out_root / part_name)
+            part_path.parent.mkdir(parents=True, exist_ok=True)
+            part_hash = sha256()
+            part_size = 0
+            tmp_path = win_long_path(out_root / f".tmp-{Path(part_name).name}-{os.getpid()}")
+            with tmp_path.open("wb") as pf:
+                while remaining > 0:
+                    buf = fh.read(min(1024 * 1024, remaining))
+                    if not buf:
+                        break
+                    pf.write(buf)
+                    part_hash.update(buf)
+                    total_hash.update(buf)
+                    part_size += len(buf)
+                    remaining -= len(buf)
+            if part_size == 0 and idx > 0:
+                tmp_path.unlink(missing_ok=True)
+                break
+            _atomic_replace(tmp_path, part_path)
+            chunks.append(
+                {
+                    "index": idx,
+                    "filename": part_name,
+                    "size": part_size,
+                    "sha256": part_hash.hexdigest(),
+                }
+            )
+            total_size += part_size
+            idx += 1
+            if part_size < max_chunk:
+                break
+
+    manifest = {
+        "schema": CHECKPOINT_CHUNK_MANIFEST_SCHEMA,
+        "member_name": safe_member,
+        "chunk_bytes": max_chunk,
+        "max_member_ceiling_bytes": _SAFE_ARCHIVE_MEMBER_MAX_BYTES,
+        "total_size": total_size,
+        "total_sha256": total_hash.hexdigest(),
+        "chunk_count": len(chunks),
+        "chunks": chunks,
+    }
+    manifest_path = out_root / f"{safe_member}.chunks.json"
+    write_json_safe(win_long_path(manifest_path), manifest, indent=2, atomic=True)
+    return {"manifest_path": str(manifest_path), "manifest": manifest}
+
+
+def reassemble_chunked_member(
+    manifest_path: Path | str,
+    dest_path: Path | str,
+    *,
+    expected_total_sha256: str | None = None,
+    chunks_root: Path | str | None = None,
+) -> dict[str, Any]:
+    """Reassemble and authenticate a chunked member, rejecting missing, extra, reordered, or truncated parts."""
+
+    mp = win_long_path(manifest_path)
+    if not mp.is_file():
+        raise FileNotFoundError(f"Chunk manifest missing: {manifest_path}")
+    manifest = json.loads(mp.read_text(encoding="utf-8"))
+    if manifest.get("schema") != CHECKPOINT_CHUNK_MANIFEST_SCHEMA:
+        raise ValueError(f"Unexpected chunk manifest schema: {manifest.get('schema')!r}")
+    safe_member = str(manifest.get("member_name") or "")
+    if not safe_member or PurePosixPath(safe_member).is_absolute() or ".." in PurePosixPath(safe_member).parts:
+        raise ValueError(f"Unsafe member_name in chunk manifest: {safe_member!r}")
+
+    chunks = list(manifest.get("chunks") or ())
+    declared_count = int(manifest.get("chunk_count", -1))
+    if not chunks or declared_count != len(chunks):
+        raise ValueError(f"Chunk count mismatch: declared={declared_count}, actual={len(chunks)}")
+
+    expected_indices = list(range(len(chunks)))
+    actual_indices = [int(c.get("index", -1)) for c in chunks]
+    if actual_indices != expected_indices:
+        raise ValueError(f"Chunks are reordered, duplicated, or missing indices: {actual_indices} != {expected_indices}")
+
+    root = Path(chunks_root) if chunks_root is not None else mp.parent
+    # Compute base relative to manifest's member_name directory if chunks_root omitted
+    if chunks_root is None:
+        member_depth = len(PurePosixPath(safe_member).parts) - 1
+        base = Path(manifest_path).parent
+        for _ in range(member_depth):
+            base = base.parent
+        root = base
+
+    # Reject extra unexpected sibling part files
+    expected_names = {str(c["filename"]) for c in chunks}
+    prefix_dir = (root / PurePosixPath(safe_member)).parent
+    part_prefix = f"{PurePosixPath(safe_member).name}.part"
+    if win_long_path(prefix_dir).is_dir():
+        for sib in win_long_path(prefix_dir).iterdir():
+            if sib.is_file() and sib.name.startswith(part_prefix):
+                rel = PurePosixPath(*sib.relative_to(win_long_path(root)).parts).as_posix()
+                if rel not in expected_names:
+                    raise ValueError(f"Unexpected extra chunk member detected: {rel!r}")
+
+    dest = Path(dest_path)
+    win_long_path(dest).parent.mkdir(parents=True, exist_ok=True)
+    tmp_dest = win_long_path(dest.parent / f".tmp-reassemble-{dest.name}-{os.getpid()}")
+    total_hash = sha256()
+    total_size = 0
+    try:
+        with tmp_dest.open("wb") as out_fh:
+            for c in chunks:
+                fname = str(c.get("filename") or "")
+                exp_name = f"{safe_member}.part{int(c['index']):03d}"
+                if fname != exp_name:
+                    raise ValueError(f"Chunk filename mismatch at index {c['index']}: {fname!r} != {exp_name!r}")
+                part_size_exp = int(c.get("size", -1))
+                if part_size_exp > _SAFE_ARCHIVE_MEMBER_MAX_BYTES:
+                    raise ValueError(f"Chunk member exceeds 512 MiB ceiling: {fname!r}")
+                part_path = win_long_path(root / fname)
+                if not part_path.is_file():
+                    raise FileNotFoundError(f"Missing chunk member: {fname!r}")
+                part_hash = sha256()
+                part_size = 0
+                with part_path.open("rb") as pf:
+                    while buf := pf.read(1024 * 1024):
+                        out_fh.write(buf)
+                        part_hash.update(buf)
+                        total_hash.update(buf)
+                        part_size += len(buf)
+                if part_size != part_size_exp:
+                    raise ValueError(
+                        f"Chunk size mismatch/truncation for {fname!r}: actual={part_size} != expected={part_size_exp}"
+                    )
+                if part_hash.hexdigest() != str(c.get("sha256") or ""):
+                    raise ValueError(f"Chunk SHA-256 mismatch for {fname!r}")
+                total_size += part_size
+        if total_size != int(manifest.get("total_size", -1)):
+            raise ValueError(
+                f"Total reassembled size mismatch: actual={total_size} != expected={manifest.get('total_size')}"
+            )
+        final_sha = total_hash.hexdigest()
+        if final_sha != str(manifest.get("total_sha256") or ""):
+            raise ValueError(
+                f"Total reassembled SHA-256 mismatch: actual={final_sha} != expected={manifest.get('total_sha256')}"
+            )
+        if expected_total_sha256 is not None and final_sha != str(expected_total_sha256).lower():
+            raise ValueError(
+                f"Reassembled SHA-256 does not match caller expectation: {final_sha} != {expected_total_sha256}"
+            )
+        _atomic_replace(tmp_dest, win_long_path(dest))
+    except Exception:
+        tmp_dest.unlink(missing_ok=True)
+        raise
+
+    return {
+        "schema": CHECKPOINT_CHUNK_MANIFEST_SCHEMA,
+        "member_name": safe_member,
+        "dest_path": str(dest),
+        "total_size": total_size,
+        "total_sha256": final_sha,
+        "chunk_count": len(chunks),
+        "verified": True,
+    }
+
+
 __all__ = [
+    "CHECKPOINT_CHUNK_MANIFEST_SCHEMA",
     "CHECKPOINT_TYPES",
     "CHECKPOINT_TYPE_MANIFEST_NAME",
     "CHECKPOINT_TYPE_MANIFEST_SCHEMA",
+    "DEFAULT_CHECKPOINT_CHUNK_BYTES",
     "assert_exact_resume_capable",
     "audit_zip_binary_members",
     "collect_minimal_checkpoint_files",
@@ -1136,9 +1335,11 @@ __all__ = [
     "inspect_checkpoint_type",
     "mirror_to_working_dir",
     "prune_completed_job_artifacts",
+    "reassemble_chunked_member",
     "safe_extract_planthir_archive",
     "verify_and_load_weights",
     "verify_session_archive",
     "win_long_path",
+    "write_chunked_member_manifest",
     "write_typed_checkpoint_manifest",
 ]

@@ -1746,6 +1746,116 @@ class GauntletBridge:
             leaderboard_path=leaderboard_path,
         )
 
+    @staticmethod
+    def run_v95_stage0_gate(
+        adapter: Any,
+        cases: Sequence[Any],
+        *,
+        manifest: Any | None = None,
+        fail_fast: bool = True,
+    ) -> dict[str, Any]:
+        """Run GAUNTLET V9.5 Stage 0 (panel health + adapter contract) through Palantiri custody."""
+
+        from gauntlet.v95 import run_v95_stage0
+
+        raw = run_v95_stage0(adapter, cases, manifest=manifest, fail_fast=bool(fail_fast))
+        out = dict(sanitize_for_json(raw))
+        adp = out.get("adapter_contract") or {}
+        panel = out.get("panel_health") or {}
+        if adp.get("adapter_errors"):
+            cat = "ADAPTER_ERROR"
+        elif panel.get("broken_reasons"):
+            cat = "MODEL_FAIL"
+        elif not out.get("passed"):
+            cat = "INCOMPLETE_EVIDENCE"
+        else:
+            cat = "PASS"
+        out["outcome_category"] = cat
+        out["blocks_training"] = not bool(out.get("passed"))
+        return out
+
+    @staticmethod
+    def run_v95_stage1_eval(
+        adapter: Any,
+        cases: Sequence[Any],
+        *,
+        manifest: Any | None = None,
+        cache: Any | None = None,
+        limits: Any | None = None,
+        out_dir: Path | str | None = None,
+        gpu_seconds: float | None = None,
+        old_skill_before: Mapping[str, float] | None = None,
+        old_skill_after: Mapping[str, float] | None = None,
+        regrets_by_seed: Mapping[int, float] | None = None,
+        has_controlled_sham: bool = False,
+    ) -> dict[str, Any]:
+        """Run GAUNTLET V9.5 Stage 1 hot-device evaluation preserving no-cross-task-average semantics."""
+
+        from gauntlet.v95 import run_v95_stage1
+
+        raw = run_v95_stage1(
+            adapter,
+            cases,
+            manifest=manifest,
+            cache=cache,
+            limits=limits,
+            out_dir=out_dir,
+            gpu_seconds=gpu_seconds,
+            old_skill_before=old_skill_before,
+            old_skill_after=old_skill_after,
+            regrets_by_seed=regrets_by_seed,
+            has_controlled_sham=bool(has_controlled_sham),
+        )
+        out = dict(sanitize_for_json(raw))
+        out["no_cross_task_average"] = True
+        return out
+
+    @staticmethod
+    def cold_rescore_v95_bundle(
+        bundle_dir: Path | str,
+        cases: Sequence[Any],
+        *,
+        expected_manifest: Any | None = None,
+        limits: Any | None = None,
+    ) -> dict[str, Any]:
+        """Independently cold-rescore a GAUNTLET V9.5 RAW_PREDICTIONS.json bundle."""
+
+        from gauntlet.v95 import cold_rescore_bundle
+
+        return dict(
+            sanitize_for_json(
+                cold_rescore_bundle(
+                    bundle_dir,
+                    cases,
+                    expected_manifest=expected_manifest,
+                    limits=limits,
+                )
+            )
+        )
+
+    @staticmethod
+    def run_v95_stage2_comparison(
+        arm_results: Sequence[Mapping[str, Any]],
+        *,
+        baseline_arm_id: str | None = None,
+        out_dir: Path | str | None = None,
+        include_worked_example: bool = True,
+    ) -> dict[str, Any]:
+        """Run GAUNTLET V9.5 Stage 2 cross-arm comparison (enforces 2-cent per-seed guard)."""
+
+        from gauntlet.v95 import run_v95_stage2
+
+        return dict(
+            sanitize_for_json(
+                run_v95_stage2(
+                    arm_results,
+                    baseline_arm_id=baseline_arm_id,
+                    out_dir=out_dir,
+                    include_worked_example=bool(include_worked_example),
+                )
+            )
+        )
+
 
 __all__ = [
     "CONFIRMATION_EVIDENCE_SCHEMA",
