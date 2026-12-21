@@ -1,0 +1,32 @@
+{
+  "active": {},
+  "completed": [
+    "discovery-hybrid-701"
+  ],
+  "delivery_verified": true,
+  "failures": [],
+  "pending": [],
+  "registry": {
+    "discovery-hybrid-701": {
+      "arm": "hybrid",
+      "batch": 2,
+      "id": "discovery-hybrid-701",
+      "scale": "tiny",
+      "seed": 701,
+      "tiny": true,
+      "track": "program",
+      "updates": 4,
+      "volume": "discovery"
+    }
+  },
+  "scientific_status": "PENDING",
+  "source": "1173b012872c64d62b9dc614163573a7ca549503",
+  "status": "COMPLETE",
+  "volume": "discovery",
+  "zip_sha256": {
+    "analysis": "1cb41b7a4b9c4699b60a671fee8e7941f0ab98c3aa939eff615297020b3ba690",
+    "full": "6e6274d35745698a2c5abea23c180415850a1792559b8b229f8ac4f4076a0f30",
+    "summary": "eb0c0315f8abd3a620c673285c543058fa014fd2c6e1f2b8c1633ca0a7f61da9"
+  },
+  "scope": "Local four-update CPU smoke only. No campaign metrics."
+}

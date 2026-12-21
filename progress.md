@@ -882,3 +882,7 @@ Extended BILLION Gauntlet coverage with gradient parity, block bypass, norm cont
 Built a learned demonstration bank, raw address pointers, register controls, X4/X9 donors, retention swaps and byte-depth tests across six resumable volumes.
 Both frozen S50 checkpoints solved 8/8 teacher-forced traces at length 12 and 0/8 at five other lengths in the supplemental check.
 Verified three retention parents and tiny CPU recovery. See research/v95 for protocol, limits and platform feedback. GPU evidence pending.
+
+### 2026-12-21 | Codex | V9.5 notebook release
+Pinned six owner-controlled launchers to 1173b012872c64d62b9dc614163573a7ca549503 and checked their notebook schemas.
+Discovery dry run from GitHub, CPU smoke, final ZIP hashes and 34 tests passed on the clean checkout. T4 pilot pending.
