@@ -886,3 +886,8 @@ Verified three retention parents and tiny CPU recovery. See research/v95 for pro
 ### 2026-12-21 | Codex | V9.5 notebook release
 Pinned six owner-controlled launchers to 1173b012872c64d62b9dc614163573a7ca549503 and checked their notebook schemas.
 Discovery dry run from GitHub, CPU smoke, final ZIP hashes and 34 tests passed on the clean checkout. T4 pilot pending.
+
+### 2026-12-21 | Antigravity | Sync GAUNTLET v4/v95 (55321e89..d78c5957) from gauntlet
+Synced `gauntlet/v4/` (`numeric_readout` fix, Zip-Slip guard, exception hygiene, Ruff cleanup), `gauntlet/v95/` (independent V9.5 judge with dual interpreters, shortcut gates, 2-cent per-seed guard, cold rescoring), `GAUNTLET_V95_JUDGE_CONTRACT.md`, and matching tests verbatim from `origin/gauntlet` (`d78c5957`).
+Preserved all branch-specific files, manuals, and prior `progress.md` entries unchanged; zero imports from `experiments/` in `gauntlet/v95/`.
+Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
