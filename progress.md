@@ -896,3 +896,11 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 - Synced `anra_v5/planthir/{__init__.py,archives.py,gauntlet_bridge.py,v95_campaign.py}`, `research/planthir/V95_EXECUTION_RECOVERY_GUIDE.md`, and `tests/test_planthir_v95_execution_recovery.py` verbatim from `palantiri` (`4d6d8d2a`).
 - Preserved `gauntlet/` (`d78c5957`), branch manuals, and all `Elendril` experiments unchanged.
 - Verification running on CPU; live GPU/TPU execution remains pending.
+
+### 2026-12-21 | Antigravity | Build ELENDIL VX9.5 · Briareus (CODE_SHA `ea1b000b`)
+- Preserved original V9.5 protocol, `research/v95/registry.json` (264 fits), and all 6 legacy launchers untouched; recorded baseline snapshot at `a42fbf14`.
+- Published cross-branch evidence ledger, coverage/unresolved report, Mermaid lineage map, and code-verified optimizer identity audit across 18 remote branches (`AdamW`, `HexCoreMuonV2`, `HexCoreMuonV3` PyTorch; `HexCoreMuonV4` pure-Python ref only on `anra-hexcore`; `HexCoreMuonV5` absent).
+- Audited `experiments/v94/scaling.py -> experiments/v91/model.py:Utility` (`EXECUTION_SURVIVAL_AUDIT.json`): proved `Utility` silently drops 23,438/77,774 params (30.14%) across 13 modules and `complete_wrapper` leaves 8 trainable params (`router_v5.gate_net` & `metacog.stopping.net`) with zero gradient.
+- Implemented unified `BriareusModel` (`experiments/vx95/`): `R0`–`R5`, Open Invention `Briareus-DG` (task-ID-free JSD disagreement gate + 4 controls), novel non-affine mod-11 rule induction, completed byte factorial (`byte_plain_low`), 263-job 5-wave registry, full 264-fit reconciliation map, executable open selection function (no confirmation leakage), Gauntlet V9.5 + Palantiri V9.5 integration, results importer, and owner manual.
+- CPU-verified: `46 passed in 16.12s` across all VX9.5 + legacy V9.5/Gauntlet/Palantiri test suites; clean-checkout `git archive ea1b000b` verified bitwise interrupted-vs-resumed parity, wrong-answer cold-rescore rejection, export-only zero training, importer tamper rejection, and all 5 pinned T4×2 launchers (`SESSION_MINUTES=480`, `PILOT_ONLY=True`, `EXPORT_ONLY=False`).
+- Live T4×2 GPU pilot remains pending owner launch; zero GPU results fabricated or claimed.

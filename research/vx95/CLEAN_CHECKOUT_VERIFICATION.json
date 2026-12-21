@@ -1,0 +1,48 @@
+{
+  "schema": "elendil-vx95-clean-checkout-verification-v1",
+  "verified": true,
+  "code_sha": "ea1b000bbcf622de949937ad3946eeb6ae3117ac",
+  "checks": {
+    "wave1_pilot_jobs": 2,
+    "interrupted_resumed_bitwise_match": true,
+    "param_sha256": "31107b1469e866d2424bbd4448adbb7a9c39f76eaca073a6503c02c9f61de36c",
+    "gauntlet_cold_rescore_rejects_wrong_answer": true,
+    "export_only_zero_training": true,
+    "importer_verified": true,
+    "importer_rejects_tampered_sha": true
+  },
+  "notebooks": {
+    "ELENDRIL_VX95_WAVE1_AUDIT_AND_ANCHORS_KAGGLE_T4X2.ipynb": {
+      "bytes": 13315,
+      "sha256": "dc8626653c571ede92b71f3993fb4aab8c29b7c69549db258f60e70f5e038c07",
+      "pinned_source_commit": "ea1b000bbcf622de949937ad3946eeb6ae3117ac",
+      "all_code_cells_compiled": true
+    },
+    "ELENDRIL_VX95_WAVE2_BRIAREUS_CORE_KAGGLE_T4X2.ipynb": {
+      "bytes": 13307,
+      "sha256": "cd9be6324ea46bab74f0a9fc61c6f29a3cb9439a5753268088e25d79e1ef8195",
+      "pinned_source_commit": "ea1b000bbcf622de949937ad3946eeb6ae3117ac",
+      "all_code_cells_compiled": true
+    },
+    "ELENDRIL_VX95_WAVE3_MEMORY_AND_INVENTION_KAGGLE_T4X2.ipynb": {
+      "bytes": 13340,
+      "sha256": "d4a4b94174b9ae2657468e915fcf358425dcd792c9c322cb943f0805ff9fd033",
+      "pinned_source_commit": "ea1b000bbcf622de949937ad3946eeb6ae3117ac",
+      "all_code_cells_compiled": true
+    },
+    "ELENDRIL_VX95_WAVE4_INTEGRATION_AND_REPLICATION_KAGGLE_T4X2.ipynb": {
+      "bytes": 13421,
+      "sha256": "b008bd018361579b8ccf7bebe20d5b09b24ab198dd23f28865564d80a7e4985d",
+      "pinned_source_commit": "ea1b000bbcf622de949937ad3946eeb6ae3117ac",
+      "all_code_cells_compiled": true
+    },
+    "ELENDRIL_VX95_WAVE5_OPEN_SCALE_AND_CONFIRM_KAGGLE_T4X2.ipynb": {
+      "bytes": 13372,
+      "sha256": "5a39ed77ef0ff34413d7abd57e79861f71557e7dd1b23f71be44328a1a0c7962",
+      "pinned_source_commit": "ea1b000bbcf622de949937ad3946eeb6ae3117ac",
+      "all_code_cells_compiled": true
+    }
+  },
+  "legacy_v95_notebooks_preserved": 6,
+  "evidence_tier": "CPU-verified (T4x2 hardware pilot pending owner launch)"
+}
