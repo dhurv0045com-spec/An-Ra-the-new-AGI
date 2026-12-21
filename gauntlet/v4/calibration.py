@@ -409,10 +409,44 @@ def run_full_self_calibration() -> dict[str, Any]:
         if not (ok_p and ok_f and ok_e):
             failures.append({"test_id": tid, **details[tid]})
 
+    # Ensure G02 survives large asymmetric discordant counts (4,096 >= old 1,024 overflow boundary)
+    # before expensive training begins; exercises the exact_log_binomial path directly.
+    stress_ids = [f"s_{i}" for i in range(4096)]
+    stress_base = {
+        "model_id": "stress_base",
+        "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
+        "case_outcomes": {k: (i < 2100) for i, k in enumerate(stress_ids)},
+        "verdicts": good_c_verdicts,
+    }
+    stress_cand = {
+        "model_id": "stress_cand",
+        "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
+        "case_outcomes": {k: (i >= 2100) for i, k in enumerate(stress_ids)},
+        "verdicts": good_c_verdicts,
+    }
+    g02_stress = run_single_tester("G02", arm_reports=[stress_base, stress_cand])
+    stress_comp = (g02_stress.submetrics.get("completed_comparisons") or [{}])[0]
+    if (
+        g02_stress.status != VerdictStatus.PASS
+        or g02_stress.submetrics.get("n_shared_cases") != 4096
+        or stress_comp.get("computation_method") != "exact_log_binomial"
+    ):
+        failures.append(
+            {
+                "test_id": "G02_STRESS_4096",
+                "pass_status": g02_stress.status.value,
+                "reason": g02_stress.reason,
+                "computation_method": stress_comp.get("computation_method"),
+                "calibrated": False,
+            }
+        )
+    else:
+        details["G02"]["stress_4096_discordant"] = "PASS"
+
     return {
         "schema": "gauntlet-v4-self-calibration",
         "total_testers": len(V4_TESTER_SPECS),
-        "calibrated_count": len(V4_TESTER_SPECS) - len(failures),
+        "calibrated_count": len(V4_TESTER_SPECS) - sum(1 for f in failures if f["test_id"] in details),
         "passed": len(failures) == 0,
         "failures": failures,
         "details": details,

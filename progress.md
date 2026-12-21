@@ -679,3 +679,8 @@ Verified the source pin, notebook schema, CPU rejection, offline extraction, pub
 - Synced `anra_v5/planthir/{__init__.py,archives.py,design.py,notebooks.py,v95_campaign.py}` and `tests/test_planthir_v95_execution_recovery.py` from `palantiri` (`3a793912`): McNemar overflow fix, `summary_first`/`ENOSPC` archive fallback, and VX9.5 PF-1..PF-5.
 - Preserved `gauntlet/`, `anra_v5/palantiri/tpu.py`, and `experiments/avendi_y11/` unchanged.
 - Verified on CPU via `pytest` and `doctor` before pushing.
+
+### 2026-12-21 | Antigravity | Sync G02 McNemar overflow & Stage 2 statistical safety (f3a26b79) from gauntlet
+Synced `anra_v5/planthir/design.py` (log-space `exact_mcnemar_test` + `math.hypot`/`alpha` guard in `bootstrap_paired_families`), `gauntlet/scoring/stats.py` (`wilson_ci` boundary clamping), `gauntlet/v4/` (`StatisticalComputationError`, non-OOM diagnostics, multi-arm G02 error receipts, incremental `STAGE2_COMPARISONS.jsonl`, `replay_stage2_from_saved`, 4,096-discordant `calibrate-v4` check), and `tests/test_gauntlet_statistical_stress.py` from `origin/gauntlet` (`f3a26b79`).
+Verified PF-1..PF-5 fixes on target branch remain untouched (only the 7-line `exact_mcnemar_test` block was upgraded to the `computation_method` log-space version).
+Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
