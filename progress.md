@@ -874,3 +874,8 @@ Verified `python -m gauntlet calibrate-v4` passed `28/28` and `9 passed in 6.03s
 Fixed `ValueError: could not convert string to float: 'ANSWER:23'` on `numeric_readout` models in `gauntlet/v4/testers.py` and `runner.py`: added `_validate_numeric_output` for `I02` and standalone `E02`, marked `I03` and `A03` `NOT_APPLICABLE` (`_CA`) on `numeric_readout`, and skipped non-numeric `case_outcomes` parsing in `predict_cached`.
 Added `test_v4_numeric_readout_stage1_i02_i03_a03_e02_no_adapter_error` covering clean pass, parity FAIL, and NaN ADAPTER_ERROR.
 Verified `python -m gauntlet calibrate-v4` passed `28/28` and `10 passed in 11.62s` across v4 calibration and Palantiri integration tests on CPU; pushed to `origin/gauntlet`.
+
+### 2026-12-21 | Antigravity | Build GAUNTLET V9.5 independent judge on gauntlet
+Added `gauntlet/v95/` (`schema`, `worlds`, `audits`, `adapters`, `scoring`, `pipeline`) and `gauntlet/docs/GAUNTLET_V95_JUDGE_CONTRACT.md` without modifying `gauntlet/v4/`, historical scores, or importing `experiments/v95/`.
+Implemented 8 non-averaged tracks, 5 privilege boundaries, dual interpreters + exhaustive mod-p enumeration, A13/BILLION regressions, sealed split exclusion, dedup/shortcut/oracle panel rejection, identity-bound stale-rejecting cache, historical 2-cent per-seed guard + worked average-fails-guard example, cold rescoring, comparison matrix, and one-page owner report.
+Verified `test_gauntlet_v95_judge.py` (`6 passed`), `test_gauntlet_v4_calibration_and_gpu.py` + `test_planthir_gauntlet_v4_integration.py` (`10 passed`), `calibrate-v4` (`28/28`), and `selfcheck` (`passed: true`) on CPU; GPU timing remains unmeasured.
