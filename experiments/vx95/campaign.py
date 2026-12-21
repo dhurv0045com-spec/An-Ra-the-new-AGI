@@ -5,9 +5,11 @@ Key safety & scientific invariants:
     Configurable up to 600 min max; rejects any un-checkpointed >600 min (11h) uninterrupted run.
   - Uses LPT dual-T4 lane packing via `anra_v5.planthir.schedule_dual_t4_waves` and executes
     `worker_queues` across `cuda:0` / `cuda:1` when 2+ GPUs are available.
-  - Verifies dispatch multiset via `verify_dispatch_multiset` before executing.
+  - Emits exact `LifecycleState` `"state"` values into `job_states` so `FINAL_STATUS.json`
+    reports `SCIENTIFICALLY_RESOLVED` / `ATTEMPTED` / `PENDING` accurately (fixes V1 `"PENDING"` bug!).
+  - Dynamically hydrates Wave 4/5 jobs from verified `PRIOR_SELECTION.json` winner IDs.
   - Auto-locates and verifies matching `_RESUME.zip` under `VX95_RESUME_INPUT` or
-    `--kaggle-input-root` (default `/kaggle/input`), skips already-`COMPLETE` jobs, and resumes
+    `--kaggle-input-root` (default `/kaggle/input`), skips already-completed jobs, and resumes
     interrupted jobs from verified `exact_resume.pt`.
   - `--export-only` / `VX95_EXPORT_ONLY=1` exports verified bundles and NEVER triggers training.
   - Waves 4 & 5 fail closed without a verified `PRIOR_SELECTION.json` receipt.
@@ -27,6 +29,7 @@ from typing import Any
 import torch
 
 from anra_v5.palantiri import (
+    LifecycleState,
     reconstruct_campaign_from_exports,
     schedule_dual_t4_waves,
     validate_preflight_inputs,
@@ -34,7 +37,8 @@ from anra_v5.palantiri import (
 )
 from experiments.vx95 import VX95_PROTOCOL_ID
 from experiments.vx95.delivery import export_wave_bundles
-from experiments.vx95.registry import WAVES, build_wave_jobs
+from experiments.vx95.recipes import VX95_RECIPES
+from experiments.vx95.registry import WAVES, WAVE_DEFAULT_SCALE, WAVE_DEPENDENCIES, WAVE_SEEDS, build_wave_jobs
 from experiments.vx95.worker import run_job
 
 DEFAULT_SESSION_MINUTES = 480.0
@@ -61,6 +65,7 @@ def _wave_manifest(wave: str, source_commit: str, jobs: dict[str, dict[str, Any]
                 "scale": spec["scale"],
                 "seed": spec["seed"],
                 "recipe_id": spec["recipe_id"],
+                "requires_training": True,
                 "estimated_seconds": float(spec["estimated_minutes_t4"]) * 60.0,
             }
             for jid, spec in sorted(jobs.items())
@@ -69,6 +74,62 @@ def _wave_manifest(wave: str, source_commit: str, jobs: dict[str, dict[str, Any]
         "total_jobs": len(jobs),
         "legacy_s50_retraining": False,
     }
+
+
+def hydrate_wave_jobs_from_selection(
+    wave: str,
+    selection_doc: dict[str, Any],
+    *,
+    tiny: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Build Wave 4/5 active jobs dynamically from verified `selection.py` winners (+ baseline)."""
+    selected = selection_doc.get("selected") or []
+    winner_ids: list[str] = []
+    for entry in selected:
+        cid = str(entry.get("candidate_id", ""))
+        if cid in VX95_RECIPES and cid not in winner_ids:
+            winner_ids.append(cid)
+    if not winner_ids:
+        raise ValueError(f"Selection receipt contained no recognized VX95_RECIPES IDs: {selected}")
+    # Always preserve matched historical baseline anchor alongside winners
+    if "r0_pref_plus" not in winner_ids:
+        winner_ids.append("r0_pref_plus")
+
+    seeds = WAVE_SEEDS[wave][:1] if tiny else WAVE_SEEDS[wave]
+    scale = "tiny" if tiny else WAVE_DEFAULT_SCALE[wave]
+    jobs: dict[str, dict[str, Any]] = {}
+    for rid in winner_ids:
+        rec = VX95_RECIPES[rid]
+        for seed in seeds:
+            job_id = f"{wave}-{rid}-{seed}"
+            base_steps = {
+                "S9": rec.default_updates_s9,
+                "S20": rec.default_updates_s20,
+                "S50": rec.default_updates_s50,
+                "tiny": 4,
+            }[scale]
+            jobs[job_id] = {
+                "id": job_id,
+                "protocol_id": VX95_PROTOCOL_ID,
+                "wave": wave,
+                "recipe_id": rid,
+                "family": rec.family,
+                "seed": seed,
+                "scale": scale,
+                "updates": base_steps,
+                "batch": 2 if tiny else rec.batch_size,
+                "lr": rec.lr,
+                "optimizer": rec.optimizer,
+                "memory_policy": rec.memory_policy,
+                "replay_policy": rec.replay_policy,
+                "is_control": rec.is_control,
+                "is_invention": rec.is_invention,
+                "tiny": tiny,
+                "hydrated_from_selection": True,
+                "depends_on_waves": list(WAVE_DEPENDENCIES[wave]),
+                "estimated_minutes_t4": 0.2 if tiny else (28.0 if scale == "S20" else 75.0),
+            }
+    return jobs
 
 
 def validate_session_budget(session_minutes: float, export_reserve_minutes: float) -> float:
@@ -112,6 +173,13 @@ def locate_resume_archive(wave: str, kaggle_input_root: str | Path | None, out_d
     return None
 
 
+def _is_done_state(st: dict[str, Any]) -> bool:
+    return (
+        st.get("state") == LifecycleState.SCIENTIFICALLY_RESOLVED.value
+        or (st.get("status") == "COMPLETE" and bool(st.get("cold_rescore_verified", False)))
+    )
+
+
 def _restore_from_resume_archive(
     resume_zip: Path,
     stage_dir: Path,
@@ -130,7 +198,7 @@ def _restore_from_resume_archive(
     ckpt_files: dict[str, Path] = {}
     for jid, st in saved_states.items():
         ck_path = resume_root / "checkpoints" / jid / "exact_resume.pt"
-        if st.get("status") == "COMPLETE" and st.get("cold_rescore_verified", False):
+        if _is_done_state(st):
             completed_states[jid] = dict(st)
             if ck_path.is_file():
                 ckpt_files[f"checkpoints/{jid}/exact_resume.pt"] = ck_path
@@ -148,6 +216,32 @@ def _resolve_devices(device: str) -> list[str]:
     if device == "cuda" and torch.cuda.is_available() and torch.cuda.device_count() >= 2:
         return ["cuda:0", "cuda:1"]
     return [device]
+
+
+def _job_state_entry(res: dict[str, Any]) -> dict[str, Any]:
+    if res["status"] == "COMPLETE" and res.get("cold_rescore_verified", False):
+        state = LifecycleState.SCIENTIFICALLY_RESOLVED.value
+        status = "COMPLETE"
+    elif res["status"] == "COMPLETE":
+        state = LifecycleState.COMPLETED_UNTESTED.value
+        status = "TRAINING_COMPLETE_EVAL_INCOMPLETE"
+    else:
+        state = LifecycleState.ATTEMPTED.value
+        status = "RUNNING_RESUMABLE"
+    return {
+        "state": state,
+        "status": status,
+        "updates_done": res["updates_done"],
+        "planned_updates": res["planned_updates"],
+        "param_count": res.get("param_count"),
+        "cold_rescore_verified": bool(res.get("cold_rescore_verified", False)),
+        "final_loss": res.get("final_loss"),
+        "param_sha256": res.get("param_sha256"),
+        "optimizer_receipt": res.get("optimizer_receipt"),
+        "native_eval": res.get("native_eval"),
+        "retention_probes": res.get("retention_probes"),
+        "elapsed_seconds": res.get("elapsed_seconds"),
+    }
 
 
 def run_wave(
@@ -174,20 +268,28 @@ def run_wave(
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    selection_doc: dict[str, Any] | None = None
     if require_prior_selection and wave in GATED_WAVES:
         if prior_selection_path is None or not Path(prior_selection_path).is_file():
             raise ValueError(
                 f"{wave} is scientifically gated: attach verified prior selection receipt "
                 "from experiments.vx95.selection before running."
             )
-        sel = json.loads(Path(prior_selection_path).read_text(encoding="utf-8"))
-        if sel.get("status") != "CANDIDATES_QUALIFIED" or not sel.get("selected"):
+        selection_doc = json.loads(Path(prior_selection_path).read_text(encoding="utf-8"))
+        if selection_doc.get("status") != "CANDIDATES_QUALIFIED" or not selection_doc.get("selected"):
             raise ValueError(
-                f"{wave} blocked: prior selection status={sel.get('status')!r}, "
-                f"failed_mechanism={sel.get('failed_mechanism')!r}"
+                f"{wave} blocked: prior selection status={selection_doc.get('status')!r}, "
+                f"failed_mechanism={selection_doc.get('failed_mechanism')!r}"
             )
+    elif prior_selection_path is not None and Path(prior_selection_path).is_file():
+        selection_doc = json.loads(Path(prior_selection_path).read_text(encoding="utf-8"))
 
-    jobs = build_wave_jobs(wave, tiny=tiny)
+    # Dynamic Wave 4/5 hydration from verified PRIOR_SELECTION.json!
+    if wave in GATED_WAVES and selection_doc is not None and selection_doc.get("status") == "CANDIDATES_QUALIFIED":
+        jobs = hydrate_wave_jobs_from_selection(wave, selection_doc, tiny=tiny)
+    else:
+        jobs = build_wave_jobs(wave, tiny=tiny)
+
     selected_ids = sorted(jobs)
     if pilot_only:
         selected_ids = selected_ids[:2]
@@ -195,7 +297,6 @@ def run_wave(
         selected_ids = selected_ids[:max_jobs]
     active_jobs = {k: jobs[k] for k in selected_ids}
 
-    # Auto-locate and verify prior _RESUME.zip when present
     effective_resume_map: dict[str, str] = dict(resume_map or {})
     job_states: dict[str, dict[str, Any]] = {}
     checkpoint_files: dict[str, Path] = {}
@@ -283,36 +384,26 @@ def run_wave(
 
         for res in lane_results:
             jid = str(res["job_id"])
-            job_states[jid] = {
-                "status": "COMPLETE" if res["status"] == "COMPLETE" else "RUNNING_RESUMABLE",
-                "updates_done": res["updates_done"],
-                "planned_updates": res["planned_updates"],
-                "cold_rescore_verified": res.get("cold_rescore_verified", False),
-                "final_loss": res.get("final_loss"),
-                "param_sha256": res.get("param_sha256"),
-                "optimizer_receipt": res.get("optimizer_receipt"),
-                "elapsed_seconds": res.get("elapsed_seconds"),
-            }
+            job_states[jid] = _job_state_entry(res)
             ck = Path(res["checkpoint_path"])
             if ck.is_file():
                 checkpoint_files[f"checkpoints/{jid}/exact_resume.pt"] = ck
     elif export_only:
-        # Export-only path: NEVER invokes training! Reads existing JOB_RECEIPT.json files.
         for jid in selected_ids:
             rec_file = out_path / "jobs" / jid / "JOB_RECEIPT.json"
             if rec_file.is_file():
                 rec = json.loads(rec_file.read_text(encoding="utf-8"))
-                job_states[jid] = {
-                    "status": "COMPLETE" if rec["status"] == "COMPLETE" else "TRAINING_COMPLETE_EVAL_INCOMPLETE",
-                    "updates_done": rec.get("updates_done", 0),
-                    "planned_updates": rec.get("planned_updates", 0),
-                    "cold_rescore_verified": rec.get("cold_rescore_verified", False),
-                }
+                job_states[jid] = _job_state_entry(rec)
                 ck = out_path / "jobs" / jid / "exact_resume.pt"
                 if ck.is_file():
                     checkpoint_files[f"checkpoints/{jid}/exact_resume.pt"] = ck
             else:
-                job_states[jid] = {"status": "PENDING", "updates_done": 0, "planned_updates": active_jobs[jid]["updates"]}
+                job_states[jid] = {
+                    "state": LifecycleState.PENDING.value,
+                    "status": "PENDING",
+                    "updates_done": 0,
+                    "planned_updates": active_jobs[jid]["updates"],
+                }
 
     exported = export_wave_bundles(
         out_dir=out_path,
@@ -394,6 +485,7 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         "training_invoked": res["training_invoked"],
         "skipped_completed_jobs": res["skipped_completed_jobs"],
         "devices_used": res["devices_used"],
+        "completion": res["exported"]["completion"],
         "jobs": len(res["job_states"]),
     }, indent=2))
     return res

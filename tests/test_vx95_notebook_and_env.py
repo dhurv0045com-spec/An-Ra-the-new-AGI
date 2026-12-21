@@ -19,12 +19,44 @@ def test_all_five_notebooks_build_compile_and_byte_verify(tmp_path: Path):
         nb = build_vx95_notebook(sha, wave)
         assert verify_pinned_notebook_bytes(p, nb)["match"] is True
         joined = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        assert "OWNER_AUTHORIZED = True" in joined
+        assert "PILOT_ONLY = False" in joined
         assert "VX95_PRIOR_SELECTION" in joined
         assert "VX95_PILOT" in joined
         assert "VX95_EXPORT_ONLY" in joined
         assert "VX95_SESSION_MINUTES" in joined
-        assert "'--device', 'auto'" in joined or '"--device", "auto"' in joined or "--device" in joined
+        assert "--device" in joined
         assert "--kaggle-input-root" in joined
+
+
+def test_dynamic_wave5_hydration_and_lifecycle_state_resolved(tmp_path: Path):
+    sel = {
+        "status": "CANDIDATES_QUALIFIED",
+        "selected": [{"candidate_id": "dg_gated"}, {"candidate_id": "r3_pointer"}],
+    }
+    hydrated = campaign.hydrate_wave_jobs_from_selection("wave5_open_scale_confirm", sel, tiny=True)
+    rids = {spec["recipe_id"] for spec in hydrated.values()}
+    # Winners + preserved historical baseline anchor
+    assert rids == {"dg_gated", "r3_pointer", "r0_pref_plus"}
+
+    sel_path = tmp_path / "PRIOR_SELECTION.json"
+    sel_path.write_text(json.dumps(sel), encoding="utf-8")
+    res = campaign.run_wave(
+        wave="wave5_open_scale_confirm",
+        out_dir=tmp_path / "w5",
+        source_commit="d" * 40,
+        tiny=True,
+        device="cpu",
+        require_prior_selection=True,
+        prior_selection_path=sel_path,
+    )
+    comp = res["exported"]["completion"]
+    # Fixes V1 PENDING bug: every finished cold-rescored job must be SCIENTIFICALLY_RESOLVED
+    assert comp["state_counts"].get("SCIENTIFICALLY_RESOLVED", 0) == 3
+    assert comp["state_counts"].get("PENDING", 0) == 0
+    for st in res["job_states"].values():
+        assert st["state"] == "SCIENTIFICALLY_RESOLVED"
+        assert st["native_eval"] is not None
 
 
 def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkeypatch):

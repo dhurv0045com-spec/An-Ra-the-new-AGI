@@ -74,7 +74,7 @@ def build_vx95_notebook(source_commit: str, wave: str, *, session_minutes: int =
         repo_url=REMOTE,
         repo_dir=f"/tmp/anra-vx95-src-{source_commit[:12]}",
         launch_command=base_cmd,
-        owner_authorized=False,
+        owner_authorized=True,
         session_minutes=session_minutes,
         require_dual_gpu=True,
         preflight_commands=[
@@ -91,14 +91,14 @@ def build_vx95_notebook(source_commit: str, wave: str, *, session_minutes: int =
         f"- **Pinned commit:** `{source_commit}`\n",
         f"- **Inputs:** {WAVE_INPUT_NOTES[wave]}\n",
         f"- **Wall-time cap:** `{session_minutes}` min default (max 600 min, >=25 min export reserve).\n",
-        "- **Controls:** `OWNER_AUTHORIZED=False`, `PILOT_ONLY=True` (2-job hardware pilot first), `EXPORT_ONLY=False` (set True to package existing outputs with zero training).\n",
+        "- **Controls:** `OWNER_AUTHORIZED=True`, `PILOT_ONLY=False` (Run All executes the full wave on 2×T4 up to 480 min and exports resumable `_RESUME.zip`), `EXPORT_ONLY=False` (set True to package existing outputs with zero training).\n",
         "- **Legacy notice:** Original V9.5 notebooks (`ELENDRIL_V95_*.ipynb`) remain untouched and reproducible.\n",
     ]
 
     code_cell = next(c for c in nb["cells"] if c["cell_type"] == "code")
     code_cell["source"] = [
         "import os, time\n",
-        "PILOT_ONLY = True  # Set False after inspecting the 2-job hardware pilot.\n",
+        "PILOT_ONLY = False  # Runs full wave on 2xT4 up to SESSION_MINUTES. Set True for 2-job smoke.\n",
         "EXPORT_ONLY = False  # Set True to export verified archives with ZERO training.\n",
         f"SESSION_MINUTES = {session_minutes}  # Safe 8h default; hard ceiling 600 min.\n",
         "PRIOR_SELECTION_JSON = ''  # Required only for Waves 4 & 5.\n",

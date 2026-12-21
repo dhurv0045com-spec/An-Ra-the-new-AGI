@@ -5,7 +5,12 @@ import io
 import pytest
 import torch
 
-from experiments.vx95.briareus import build_briareus, compute_briareus_loss
+from experiments.vx95.briareus import (
+    SCALE_PARAM_TARGETS,
+    build_briareus,
+    compute_briareus_loss,
+    solve_width_for_scale,
+)
 from experiments.vx95.recipes import VX95_RECIPES
 from experiments.vx95.world_vx95 import (
     enumerate_consistent_mod11_quadratics,
@@ -133,3 +138,26 @@ def test_novel_mod11_enumerator_and_zero_leakage_view():
     assert len(ladder) == 12
     check = enumerate_consistent_mod11_quadratics(ep_clean["model_demos"], ep_clean["model_query_x"])
     assert check["identifiable"] is True
+
+
+def test_real_scale_width_solver_and_direct_n07_paths():
+    # S9/S20/S50 width solver must scale genuinely above toy widths (48/64/96)
+    rec = VX95_RECIPES["r1_shared"]
+    w9 = solve_width_for_scale(rec, "S9")
+    w20 = solve_width_for_scale(rec, "S20")
+    w50 = solve_width_for_scale(rec, "S50")
+    assert w9 > 500
+    assert w20 > w9
+    assert w50 > w20
+    assert SCALE_PARAM_TARGETS["S9"] == 9_000_000
+
+    # Matrix-free direct step for r3_direct_supplied
+    m_dir = build_briareus("r3_direct_supplied", scale="tiny", seed=7, modulus=11)
+    assert m_dir.demo_bank is None
+    assert m_dir.direct_step is not None
+
+    # N07 vs sham residual competence gate
+    m_n07 = build_briareus("r3_n07", scale="tiny", seed=7, modulus=11)
+    m_sham = build_briareus("r3_n07_sham", scale="tiny", seed=7, modulus=11)
+    assert m_n07.n07_gate is not None and m_n07.n07_mode is True
+    assert m_sham.n07_gate is not None and m_sham.n07_mode == "sham"

@@ -22,7 +22,45 @@ from torch.nn import functional as F
 
 from experiments.vx95.recipes import BriareusRecipe, VX95_RECIPES
 
-SCALE_WIDTHS = {"tiny": 16, "canary": 16, "S9": 48, "S20": 64, "S50": 96}
+SCALE_PARAM_TARGETS = {
+    "tiny": 8_000,
+    "canary": 8_000,
+    "S9": 9_000_000,
+    "S20": 20_000_000,
+    "S50": 50_000_000,
+}
+SCALE_WIDTHS = {"tiny": 16, "canary": 16}
+
+
+def _count_params_at_width(recipe: BriareusRecipe, width: int, modulus: int = 7) -> int:
+    # Fast analytical/meta parameter count without allocating multi-GB CPU tensors
+    m = BriareusModel(recipe, scale="tiny", modulus=modulus, _override_width=width)
+    return sum(p.numel() for p in m.parameters())
+
+
+def solve_width_for_scale(recipe: BriareusRecipe, scale: str, modulus: int = 7) -> int:
+    """Solve exact quadratic width matching S9=9M, S20=20M, S50=50M (matches v95/program.py)."""
+    if scale in SCALE_WIDTHS:
+        return SCALE_WIDTHS[scale]
+    target = SCALE_PARAM_TARGETS.get(scale)
+    if target is None:
+        raise ValueError(f"Unknown scale {scale!r}; expected one of {tuple(SCALE_PARAM_TARGETS)}")
+    w0, w1, w2 = 16, 32, 48
+    c0 = _count_params_at_width(recipe, w0, modulus)
+    c1 = _count_params_at_width(recipe, w1, modulus)
+    c2 = _count_params_at_width(recipe, w2, modulus)
+    step = float(w1 - w0)
+    a = (c2 - 2 * c1 + c0) / (2.0 * step * step)
+    b = (c1 - c0) / step - a * (w0 + w1)
+    c = c0 - a * w0 * w0 - b * w0
+    if a <= 1e-9:
+        w = max(16, int(round((target - c) / max(1.0, b))))
+    else:
+        disc = max(0.0, b * b + 4.0 * a * (target - c))
+        w = int(round((-b + math.sqrt(disc)) / (2.0 * a)))
+    # Round to multiple of 8 for tensor-core efficiency; clamp safely for 15GB T4 VRAM
+    w = max(16, min(2048, ((w + 4) // 8) * 8))
+    return w
 
 
 def _js_divergence(p: torch.Tensor, q: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
@@ -266,21 +304,32 @@ class DisagreementGate(nn.Module):
 class BriareusModel(nn.Module):
     """Unified, single-interface Briareus learner covering R0-R5, Briareus-DG, BYTE & DONOR."""
 
-    def __init__(self, recipe: BriareusRecipe, scale: str = "tiny", modulus: int = 7) -> None:
+    def __init__(
+        self,
+        recipe: BriareusRecipe,
+        scale: str = "tiny",
+        modulus: int = 7,
+        *,
+        _override_width: int | None = None,
+    ) -> None:
         super().__init__()
         self.recipe = recipe
         self.recipe_id = recipe.recipe_id
         self.family = recipe.family
         self.scale = scale
-        self.width = SCALE_WIDTHS.get(scale, 16)
         self.modulus = 11 if "mod11" in recipe.data_generator and scale == "mod11" else modulus
+        self.width = (
+            int(_override_width)
+            if _override_width is not None
+            else solve_width_for_scale(recipe, scale, self.modulus)
+        )
         w = self.width
         extra = recipe.extra or {}
 
-        # P-Ref+ evidence & value embeddings
-        self.value_emb = nn.Embedding(max(11, self.modulus), w)
+        # P-Ref+ evidence & value embeddings (260 supports full UTF-8 byte streams)
+        self.value_emb = nn.Embedding(max(13, self.modulus), w)
         self.op_emb = nn.Embedding(8, w)
-        self.byte_emb = nn.Embedding(64, w, padding_idx=0)
+        self.byte_emb = nn.Embedding(260, w, padding_idx=0)
         self.evidence_copy_proj = nn.Linear(w, w)
         self.evidence_gate = nn.Parameter(torch.tensor(0.5))
 
@@ -326,15 +375,29 @@ class BriareusModel(nn.Module):
                 nn.Linear(w, w),
                 nn.GELU(),
             )
-            self.demo_sym_emb = nn.Embedding(max(11, self.modulus), w)
-            self.demo_bank = ContractiveBank(
-                w, self.modulus, contractive=(self.demo_enc_kind == "hexcore")
-            )
+            self.demo_sym_emb = nn.Embedding(max(13, self.modulus), w)
+            if self.demo_enc_kind == "direct":
+                self.demo_bank = None
+                self.direct_step = nn.Sequential(
+                    nn.Linear(w + self.modulus, w),
+                    nn.GELU(),
+                    nn.Linear(w, self.modulus),
+                )
+            else:
+                self.demo_bank = ContractiveBank(
+                    w, self.modulus, contractive=(self.demo_enc_kind == "hexcore")
+                )
+                self.direct_step = None
+            self.n07_mode = extra.get("n07")
+            self.n07_gate = nn.Linear(w, 1) if self.n07_mode else None
             self.demo_abstain = nn.Linear(w * 2, 1)
         else:
             self.demo_encoder = None
             self.demo_sym_emb = None
             self.demo_bank = None
+            self.direct_step = None
+            self.n07_mode = None
+            self.n07_gate = None
             self.demo_abstain = None
 
         # Optional Open Invention: Briareus-DG
@@ -393,9 +456,8 @@ class BriareusModel(nn.Module):
             setattr(self, attr, prev)
 
     def _encode_demos(self, demos: torch.Tensor) -> torch.Tensor:
-        """Infer per-episode stochastic transition bank from (x, y) demonstration pairs."""
-        # demos: [B, K, 2]
-        assert self.demo_encoder is not None and self.demo_sym_emb is not None and self.demo_bank is not None
+        """Infer per-episode representation from (x, y) demonstration pairs."""
+        assert self.demo_encoder is not None and self.demo_sym_emb is not None
         ablation = (self.recipe.extra or {}).get("demo_ablation", "clean")
         d = demos
         if ablation == "shuffled" and self.training:
@@ -451,10 +513,13 @@ class BriareusModel(nn.Module):
         # Optional demonstration induction bank (R3)
         demo_h = None
         inferred_mat = None
-        if demos is not None and self.demo_encoder is not None and self.demo_bank is not None:
+        if demos is not None and self.demo_encoder is not None:
             demo_h = self._encode_demos(demos)
-            inferred_mat = self.demo_bank(demo_h)  # [B, M, M]
-            counts["demo_bank"] = 1
+            if self.demo_bank is not None:
+                inferred_mat = self.demo_bank(demo_h)  # [B, M, M]
+                counts["demo_bank"] = 1
+            elif self.direct_step is not None:
+                counts["direct_step"] = 1
 
         # Encode syntax/program context for learned routing
         if raw_tokens is not None:
@@ -510,13 +575,24 @@ class BriareusModel(nn.Module):
                 op_w = self.router_op(step_ctx).softmax(dim=-1)
                 counts["learned_route"] = counts.get("learned_route", 0) + 1
 
-            # Local transition path (V9.4 local operator matrix OR R3 inferred demo bank)
-            if inferred_mat is not None:
-                op_mat = inferred_mat
+            # Local transition path (V9.4 local operator matrix OR R3 inferred demo bank / direct step)
+            read_dist = torch.einsum("bs,bsm->bm", src_w, state_dist)
+            if self.direct_step is not None and demo_h is not None:
+                local_next = self.direct_step(torch.cat((demo_h, read_dist), dim=-1)).softmax(dim=-1)
+            elif inferred_mat is not None:
+                base_mat = torch.einsum("bk,kmn->bmn", op_w, self.local_ops.softmax(dim=-1))
+                if self.n07_gate is not None:
+                    # Competence-gated residual mixing; sham rolls gate across batch to decouple competence
+                    g_in = demo_h.roll(1, dims=0) if self.n07_mode == "sham" else demo_h
+                    g = torch.sigmoid(self.n07_gate(g_in)).unsqueeze(-1)
+                    op_mat = g * inferred_mat + (1.0 - g) * base_mat
+                    counts["n07_gate"] = counts.get("n07_gate", 0) + 1
+                else:
+                    op_mat = inferred_mat
+                local_next = torch.einsum("bm,bmn->bn", read_dist, op_mat)
             else:
                 op_mat = torch.einsum("bk,kmn->bmn", op_w, self.local_ops.softmax(dim=-1))
-            read_dist = torch.einsum("bs,bsm->bm", src_w, state_dist)
-            local_next = torch.einsum("bm,bmn->bn", read_dist, op_mat)
+                local_next = torch.einsum("bm,bmn->bn", read_dist, op_mat)
             local_upd = state_dist * (1.0 - dst_w.unsqueeze(-1)) + local_next.unsqueeze(1) * dst_w.unsqueeze(-1)
             local_logits = local_upd.clamp_min(1e-7).log()
 
@@ -606,7 +682,14 @@ def compute_briareus_loss(
 
     out = model(initial, program=program, raw_tokens=raw_tokens, adj=adj, demos=demos)
     logits = out["final_logits"]
-    ce = F.cross_entropy(logits.transpose(1, 2), target.clamp(0, model.modulus - 1))
+    ce_per = F.cross_entropy(logits.transpose(1, 2), target.clamp(0, model.modulus - 1), reduction="none")
+    if "sample_weights" in batch:
+        sw = torch.tensor(batch["sample_weights"], dtype=torch.float32, device=dev)
+        if sw.ndim == 1:
+            sw = sw.unsqueeze(1)
+        ce = (ce_per * sw).sum() / sw.sum().clamp_min(1.0)
+    else:
+        ce = ce_per.mean()
     if "abstain_target" in batch:
         ab_t = torch.tensor(batch["abstain_target"], dtype=torch.float32, device=dev)
         ab_loss = F.binary_cross_entropy_with_logits(out["abstain_logit"], ab_t)
@@ -628,7 +711,9 @@ __all__ = [
     "ContractiveBank",
     "DisagreementGate",
     "RelationalMessageBlock",
+    "SCALE_PARAM_TARGETS",
     "SubspaceProtector",
     "build_briareus",
     "compute_briareus_loss",
+    "solve_width_for_scale",
 ]
