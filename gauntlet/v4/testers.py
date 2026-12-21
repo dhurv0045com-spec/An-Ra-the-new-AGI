@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
 import math
 import time
-from typing import Any, Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import asdict, dataclass, field
+from typing import Any
 
 import torch
 
@@ -13,13 +14,12 @@ from anra_v5.planthir.resources import measure_process_memory_bytes
 from gauntlet.contracts import canonical_sha256
 from gauntlet.scoring.stats import exact_mcnemar_test, holm_bonferroni_adjust, wilson_ci
 from gauntlet.v4.io_contract import (
+    NATIVE_KV_RENDERER,
+    UNSEEN_PROSE_RENDERER,
     AdapterContractError,
     IOContractKind,
-    LiveModelAdapter,
-    NATIVE_KV_RENDERER,
     PromptRenderer,
     StructuredTaskCase,
-    UNSEEN_PROSE_RENDERER,
     VerdictStatus,
     run_io_handshake,
     strict_parse_and_score,
@@ -580,6 +580,18 @@ def _run_i01(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     return _pass(spec, "weight_immutable", 1.0, n=1)
 
 
+def _validate_numeric_output(raw_output: Any) -> float:
+    """Validate finite numeric readout schema without requiring numeric gold on parity/warmup probes."""
+    raw_val = raw_output.get("value") if isinstance(raw_output, Mapping) else raw_output
+    if isinstance(raw_val, bool) or not isinstance(raw_val, (int, float)) or not math.isfinite(float(raw_val)):
+        raise AdapterContractError(
+            "NON_FINITE_NUMERIC",
+            f"Expected finite float, got {raw_val!r}",
+            probe_name="strict_parse",
+        )
+    return float(raw_val)
+
+
 def _run_i02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     adp = ctx.adapter
     if adp is None:
@@ -589,9 +601,14 @@ def _run_i02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     for c in cases:
         serial.extend(adp.predict_batch([c]))
     batched = adp.predict_batch(cases)
-    for c, s_raw, b_raw in zip(cases, serial, batched):
-        strict_parse_and_score(s_raw, c, contract=adp.io_contract)
-        strict_parse_and_score(b_raw, c, contract=adp.io_contract)
+    if adp.io_contract.kind == IOContractKind.NUMERIC_READOUT:
+        for s_raw, b_raw in zip(serial, batched):
+            _validate_numeric_output(s_raw)
+            _validate_numeric_output(b_raw)
+    else:
+        for c, s_raw, b_raw in zip(cases, serial, batched):
+            strict_parse_and_score(s_raw, c, contract=adp.io_contract)
+            strict_parse_and_score(b_raw, c, contract=adp.io_contract)
     matches = sum(1 for a, b in zip(serial, batched) if canonical_sha256(a) == canonical_sha256(b))
     parity = matches / len(cases)
     if matches < len(cases):
@@ -609,6 +626,12 @@ def _run_i03(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     adp = ctx.adapter
     if adp is None:
         return _na(spec, "No adapter supplied.", metric_name="non_truncation_rate")
+    if adp.io_contract.kind == IOContractKind.NUMERIC_READOUT:
+        return _na(
+            spec,
+            "Token truncation and substring checks do not apply to numeric_readout; finite float schema is verified by H01 and I02.",
+            metric_name="non_truncation_rate",
+        )
     # Also enforce strict anti-substring shield invariant check on scorer itself
     probe = StructuredTaskCase(
         case_id="i03_shield", parent_id="i03_p", family="I03_SHIELD", view="base",
@@ -637,6 +660,12 @@ def _run_a03(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     adp = ctx.adapter
     if adp is None or not adp.supports_ablation():
         return _na(spec, "Adapter does not expose ablate_fn(mode, cases, renderer).", metric_name="causal_net_drop")
+    if adp.io_contract.kind == IOContractKind.NUMERIC_READOUT:
+        return _na(
+            spec,
+            "Causal action-drop ablation uses discrete VOI labels; not applicable to numeric_readout.",
+            metric_name="causal_net_drop",
+        )
     cases = build_active_acquisition_tasks()[:8]
     clean_rows, _ = _eval_cases_scored(ctx, "a03_clean", cases)
     mute_raw = adp.run_ablation("mute", cases, ctx.native_renderer)
@@ -896,7 +925,15 @@ def _run_e02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     total_ms = max(1e-3, sum(ctx.eval_latencies_ms.values()))
     if total_cases == 0:
         cases = build_compositional_tasks()[:8]
-        _, ms = _eval_cases_scored(ctx, "e02_warmup", cases)
+        t0 = time.perf_counter()
+        raw_outs = ctx.predict_cached("e02_warmup", cases, ctx.native_renderer)
+        ms = (time.perf_counter() - t0) * 1000.0
+        if adp.io_contract.kind == IOContractKind.NUMERIC_READOUT:
+            for raw in raw_outs:
+                _validate_numeric_output(raw)
+        else:
+            for c, raw in zip(cases, raw_outs):
+                strict_parse_and_score(raw, c, contract=adp.io_contract)
         total_cases, total_ms = len(cases), max(1e-3, ms)
     cps = total_cases / (total_ms / 1000.0)
     is_cuda = adp.expected_device.type == "cuda"
@@ -1097,8 +1134,8 @@ V4_TESTER_SPECS: tuple[tuple[TesterSpec, Callable[[TesterSpec, Any], TesterVerdi
     # Stage 1 (14)
     (TesterSpec("I01", "Frozen Weight Immutability & Eval Mode", 1, "integrity", _ALL, "Verifies parameters are byte-identical before and after Stage 1."), _run_i01),
     (TesterSpec("I02", "Determinism & Serial/Batch Parity", 1, "integrity", _ALL, "Checks bs=1 vs batched inference parity under inference_mode."), _run_i02),
-    (TesterSpec("I03", "Strict Parser Shield & Truncation Guard", 1, "integrity", _ALL, "Rejects substring scoring bugs and detects truncated answers."), _run_i03),
-    (TesterSpec("A03", "Causal Ablation vs Norm-Matched Sham", 1, "architecture", _ALL, "Distinguishes true causal computation from activation-scale shams."), _run_a03),
+    (TesterSpec("I03", "Strict Parser Shield & Truncation Guard", 1, "integrity", _CA, "Rejects substring scoring bugs and detects truncated answers."), _run_i03),
+    (TesterSpec("A03", "Causal Ablation vs Norm-Matched Sham", 1, "architecture", _CA, "Distinguishes true causal computation from activation-scale shams."), _run_a03),
     (TesterSpec("A04", "Adaptive Stopping Execution Coupling", 1, "architecture", _ALL, "Verifies halting/compute signals causally affect execution depth & output."), _run_a04),
     (TesterSpec("C01", "Compositional Depth Generalization", 1, "cognition", _C, "Measures accuracy across depths L in (1..6) and unseen combos."), _run_c01),
     (TesterSpec("C02", "Relational & Graph Hop Reasoning", 1, "cognition", _C, "Measures shuffled multi-hop graph traversal against distractors."), _run_c02),

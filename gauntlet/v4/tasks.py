@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import math
 import random
-from typing import Any, Sequence
+from collections.abc import Sequence
 
 from gauntlet.v4.io_contract import StructuredTaskCase
 

@@ -690,3 +690,8 @@ CPU concurrent divergent starts converged to identical next updates. All four se
 Two CPU workers with injected divergence matched all 12 X7 jobs. Altering the seed 41 digest reproduced the original audit rejection.
 Fresh GitHub CPU smoke completed 432 jobs and 121 comparisons. Both ZIPs verified with five G02 flags and zero adapter errors.
 The replacement notebook pins a243d574. Full Kaggle GPU execution remains pending.
+
+### 2026-12-21 | Antigravity | Sync GAUNTLET v4/v95 (55321e89..d78c5957) from gauntlet
+Synced `gauntlet/v4/` (`numeric_readout` fix, Zip-Slip guard, exception hygiene, Ruff cleanup), `gauntlet/v95/` (independent V9.5 judge with dual interpreters, shortcut gates, 2-cent per-seed guard, cold rescoring), `GAUNTLET_V95_JUDGE_CONTRACT.md`, and matching tests verbatim from `origin/gauntlet` (`d78c5957`).
+Preserved all branch-specific files, manuals, and prior `progress.md` entries unchanged; zero imports from `experiments/` in `gauntlet/v95/`.
+Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.

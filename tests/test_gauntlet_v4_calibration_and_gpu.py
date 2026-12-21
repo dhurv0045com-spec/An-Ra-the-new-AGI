@@ -254,3 +254,47 @@ def load_custom(checkpoint_path, device="cpu", io_contract=None, width=8):
     with pytest.raises(AdapterContractError) as exc_sha:
         load_handoff_bundle(dir_bundle, device="cpu")
     assert exc_sha.value.code == "CHECKPOINT_SHA_MISMATCH"
+
+
+def test_v4_numeric_readout_stage1_i02_i03_a03_e02_no_adapter_error() -> None:
+    """Verify NUMERIC_READOUT models run Stage 1 cleanly without float('ANSWER:...') ValueErrors."""
+    num_adp = LiveModelAdapter(
+        model_id="num_clean",
+        architecture_id="NumMLP",
+        io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        predict_numeric_fn=lambda ps: [1.5 + 0.1 * len(p) for p in ps],
+        ablate_fn=lambda mode, cases, rend: [0.0 for _ in cases],
+    )
+    rep = run_stage1_checkpoint(num_adp)
+    by_id = {v["test_id"]: v for v in rep["verdicts"]}
+    assert rep["counts"]["ADAPTER_ERROR"] == 0
+    assert by_id["I02"]["status"] == VerdictStatus.PASS.value
+    assert by_id["I03"]["status"] == VerdictStatus.NOT_APPLICABLE.value
+    assert by_id["A03"]["status"] == VerdictStatus.NOT_APPLICABLE.value
+    assert by_id["E01"]["status"] == VerdictStatus.PASS.value
+    assert by_id["E02"]["status"] == VerdictStatus.PASS.value
+
+    # Standalone E02 warmup on NUMERIC_READOUT must also pass cleanly without ValueError
+    assert run_single_tester("E02", adapter=num_adp).status == VerdictStatus.PASS
+
+    # Parity bug on NUMERIC_READOUT must report FAIL (not ADAPTER_ERROR)
+    num_parity_bug = LiveModelAdapter(
+        model_id="num_parity_bug",
+        architecture_id="NumMLP",
+        io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        predict_numeric_fn=lambda ps: [1.0 if len(ps) == 1 else 2.0 for _ in ps],
+    )
+    v_parity = run_single_tester("I02", adapter=num_parity_bug)
+    assert v_parity.status == VerdictStatus.FAIL
+    assert (v_parity.root_cause or {}).get("code") == "BATCH_SERIAL_PARITY_VIOLATION"
+
+    # Non-finite output on NUMERIC_READOUT must report ADAPTER_ERROR (NON_FINITE_NUMERIC)
+    num_nan = LiveModelAdapter(
+        model_id="num_nan",
+        architecture_id="NumMLP",
+        io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        predict_numeric_fn=lambda ps: [float("nan") for _ in ps],
+    )
+    v_nan = run_single_tester("I02", adapter=num_nan)
+    assert v_nan.status == VerdictStatus.ADAPTER_ERROR
+    assert (v_nan.root_cause or {}).get("code") == "NON_FINITE_NUMERIC"
