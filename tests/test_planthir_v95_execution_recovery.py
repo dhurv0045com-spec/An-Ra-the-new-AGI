@@ -662,3 +662,222 @@ def test_gauntlet_v95_bridge_end_to_end_wrong_device_and_external_panel(tmp_path
     assert (tmp_path / "v95_s2" / "V95_HANDOFF_CONTRACT.json").is_file()
     assert s2["matrix"]["no_cross_task_average"] is True
     assert len(s2["matrix"]["arms"]) == 2
+
+
+def test_exact_mcnemar_large_discordance_no_overflow() -> None:
+    from anra_v5.palantiri import exact_mcnemar_test
+
+    one_sided = exact_mcnemar_test([False] * 1024, [True] * 1024)
+    assert one_sided["discordant"] == 1024
+    assert one_sided["p_value"] == 2.0**-1023
+
+    balanced = exact_mcnemar_test([True, False] * 4096, [False, True] * 4096)
+    assert balanced["discordant"] == 8192
+    assert balanced["p_value"] == 1.0
+
+
+def test_export_session_archives_summary_first_and_enospc_fallback(tmp_path: Path, monkeypatch) -> None:
+    import errno
+    import zipfile as zf_mod
+
+    from anra_v5.palantiri import estimate_export_disk_bytes, export_session_archives
+
+    src_dir = tmp_path / "src"
+    out_dir = tmp_path / "out"
+    src_dir.mkdir()
+    summary_file = src_dir / "FINAL_STATUS.json"
+    summary_file.write_text('{"status": "PARTIAL"}\n', encoding="utf-8")
+    weights_file = src_dir / "weights.pt"
+    weights_payload = b"W" * 4096
+    weights_file.write_bytes(weights_payload)
+
+    f_map = {"FINAL_STATUS.json": summary_file, "jobs/j1/weights.pt": weights_file}
+    assert estimate_export_disk_bytes(f_map) == summary_file.stat().st_size + len(weights_payload)
+
+    # Inject ENOSPC only on the first _FULL.zip write attempt (after _SUMMARY.zip succeeds)
+    real_zip = zf_mod.ZipFile
+    failed_once = {"done": False}
+
+    class _FlakyZip(real_zip):  # type: ignore[misc,valid-type]
+        def __init__(self, file, mode="r", *args, **kwargs):
+            if mode == "w" and "FULL" in str(file) and not failed_once["done"]:
+                failed_once["done"] = True
+                raise OSError(errno.ENOSPC, "No space left on device")
+            super().__init__(file, mode, *args, **kwargs)
+
+    monkeypatch.setattr("anra_v5.planthir.archives.zipfile.ZipFile", _FlakyZip)
+    receipt = export_session_archives(
+        src_dir,
+        out_dir,
+        prefix="ENOSPCTEST",
+        full_files=f_map,
+        summary_files={"FINAL_STATUS.json": summary_file},
+        summary_first=True,
+        fallback_on_enospc=True,
+        min_free_bytes_headroom=0,
+    )
+    assert receipt["full_zip_split_for_enospc"] is True
+    assert receipt["storage_notice"] is not None
+    ext = receipt["storage_notice"]["external_weights"]
+    assert "jobs/j1/weights.pt" in ext
+    assert ext["jobs/j1/weights.pt"]["sha256"] == _sha256_bytes(weights_payload)
+    assert (out_dir / "ENOSPCTEST_SUMMARY.zip").is_file()
+    assert (out_dir / "ENOSPCTEST_FULL.zip").is_file()
+    with real_zip(out_dir / "ENOSPCTEST_FULL.zip", "r") as z:
+        names = set(z.namelist())
+        assert "STORAGE.json" in names
+        assert "jobs/j1/weights.pt" not in names
+
+
+def test_pf1_pf2_pf3_pf4_pf5_briareus_feedback_fixes(tmp_path: Path) -> None:
+    from anra_v5.palantiri import (
+        SelectionReceipt,
+        build_pinned_kaggle_notebook,
+        discover_resume_archive,
+        load_resume_state,
+        run_dual_gpu_campaign,
+        verify_selection_receipt,
+    )
+
+    # PF-1: save_exact_training_snapshot rejects missing, negative, or bool update_index at save time
+    m = _TinyNet()
+    opt = torch.optim.AdamW(m.parameters(), lr=1e-3)
+    for bad_cursor in ({}, {"update": 5}, {"update_index": -1}, {"update_index": True}):
+        with pytest.raises(ValueError, match="INVALID_CURSOR"):
+            save_exact_training_snapshot(
+                tmp_path / "bad_cur.pt",
+                parent_id="p1",
+                parent_sha256=None,
+                planned_updates=10,
+                effective_batch_size=4,
+                model=m,
+                optimizer=opt,
+                cursor=bad_cursor,
+            )
+
+    # PF-2: load_resume_state returns verified manifest, job_states, checkpoint_paths, and reassembled_paths
+    src = "a" * 40
+    proto = "b" * 64
+    manifest = build_v95_campaign_manifest(
+        source_commit=src,
+        protocol_sha256=proto,
+        s9_count=4,
+        s20_count=0,
+        s50_count=0,
+        include_frozen_audits=False,
+        include_cold_confirmation=False,
+    )
+    small_ckpt = tmp_path / "small.pt"
+    small_ckpt.write_bytes(b"S" * 64)
+    big_ckpt = tmp_path / "big.pt"
+    big_ckpt.write_bytes(b"B" * 9000)
+    bundles = export_v95_bundles(
+        tmp_path / "exp",
+        prefix="VX95_TEST",
+        manifest=manifest,
+        job_states={manifest["jobs"][0]["job_id"]: {"state": LifecycleState.EVALUATED.value}},
+        next_command="resume",
+        checkpoint_files={"ckpts/small.pt": small_ckpt, "ckpts/big.pt": big_ckpt},
+        chunk_bytes=4096,
+    )
+    loaded = load_resume_state(bundles["resume_zip"], tmp_path / "unpacked")
+    assert loaded["verified"] is True
+    assert loaded["manifest"]["source_commit"] == src
+    assert manifest["jobs"][0]["job_id"] in loaded["job_states"]
+    assert "ckpts/small.pt" in loaded["checkpoint_paths"]
+    assert loaded["checkpoint_paths"]["ckpts/small.pt"].is_file()
+    assert "ckpts/big.pt" in loaded["reassembled_paths"]
+    assert loaded["reassembled_paths"]["ckpts/big.pt"].read_bytes() == b"B" * 9000
+
+    # PF-3: discover_resume_archive + run_dual_gpu_campaign + notebook env knobs & shallow clone
+    nested = tmp_path / "kaggle_input" / "run1"
+    nested.mkdir(parents=True)
+    target_zip = nested / "VX95_TEST_RESUME.zip"
+    target_zip.write_bytes(Path(bundles["resume_zip"]).read_bytes())
+    found = discover_resume_archive([tmp_path / "kaggle_input"], prefix="VX95_TEST")
+    assert found == target_zip
+
+    exp_only = run_dual_gpu_campaign(manifest, run_job_fn=lambda j, d: {}, export_only=True)
+    assert exp_only["mode"] == "export_only" and exp_only["executed_job_ids"] == []
+
+    pilot_run = run_dual_gpu_campaign(
+        manifest,
+        run_job_fn=lambda j, d: {"state": LifecycleState.COMPLETED_UNTESTED.value, "updates_completed": j["updates"]},
+        pilot_only=True,
+        pilot_limit=2,
+        device_ids=["cpu", "cpu"],
+    )
+    assert pilot_run["mode"] == "pilot_only" and len(pilot_run["executed_job_ids"]) == 2
+
+    def _flaky_job(job, dev):
+        if job["job_id"] == manifest["jobs"][1]["job_id"]:
+            raise RuntimeError("boom")
+        return {"state": LifecycleState.COMPLETED_UNTESTED.value, "updates_completed": job["updates"]}
+
+    full_run = run_dual_gpu_campaign(
+        manifest,
+        run_job_fn=_flaky_job,
+        num_workers=2,
+        strategy="lpt",
+        device_ids=["cpu:0", "cpu:1"],
+    )
+    assert len(full_run["executed_job_ids"]) == 4
+    assert len(full_run["failures"]) == 1
+    assert full_run["failures"][0]["state"] == LifecycleState.FAILED_INFRA.value
+
+    nb = build_pinned_kaggle_notebook(
+        source_commit=src,
+        title="VX9.5 Test",
+        repo_url="https://example.com/repo.git",
+        launch_command=["python", "-m", "experiments.vx95.campaign"],
+        branch_name="Elendril",
+        pilot_only=True,
+        export_only=False,
+        prior_selection="/kaggle/input/sel/PRIOR_SELECTION.json",
+        resume_input_root="/kaggle/input",
+        owner_authorized=False,
+    )
+    setup_src = "".join(nb["cells"][1]["source"])
+    assert "'--depth', '1', '--single-branch', '--branch', 'Elendril'" in setup_src
+    assert "PILOT_ONLY = True" in setup_src
+    assert "EXPORT_ONLY = False" in setup_src
+    assert "PLANTHIR_PRIOR_SELECTION" in setup_src
+    assert "PLANTHIR_RESUME_INPUT_ROOT" in setup_src
+
+    # PF-4: SelectionReceipt verification + dynamic selected_wave hydration
+    bad_sel = SelectionReceipt(
+        status="UNQUALIFIED",
+        protocol_sha256=proto,
+        source_commit=src,
+        selected_candidates=({"arm": "cand_a"},),
+    )
+    assert verify_selection_receipt(bad_sel, expected_protocol_sha256=proto, expected_source_commit=src)["valid"] is False
+    with pytest.raises(ValueError, match="INVALID_SELECTION_RECEIPT"):
+        build_v95_campaign_manifest(source_commit=src, protocol_sha256=proto, s9_count=2, s20_count=0, s50_count=0, selection_receipt=bad_sel)
+
+    good_sel = SelectionReceipt(
+        status="CANDIDATES_QUALIFIED",
+        protocol_sha256=proto,
+        source_commit=src,
+        selected_candidates=({"arm": "cand_a", "seed": 701, "scale": "S20"}, {"arm": "cand_b", "seed": 727, "scale": "S20"}),
+    )
+    hyd_m = build_v95_campaign_manifest(
+        source_commit=src, protocol_sha256=proto, s9_count=2, s20_count=0, s50_count=0, selection_receipt=good_sel
+    )
+    assert hyd_m["summary_counts"]["selected_wave_fits"] == 2
+    assert any(j["volume"] == "selected_wave" for j in hyd_m["jobs"])
+
+    # PF-5: max_session_minutes hard cap & min_export_reserve_minutes check
+    cap_res = validate_preflight_inputs(
+        required_inputs=[],
+        effective_session_minutes=660.0,
+        export_reserve_minutes=10.0,
+        max_session_minutes=600.0,
+        min_export_reserve_minutes=25.0,
+        selection_receipt=bad_sel,
+        expected_protocol_sha256=proto,
+        expected_commit=src,
+    )
+    assert cap_res["passed"] is False
+    cap_codes = {e["code"] for e in cap_res["errors"]}
+    assert {"SESSION_BUDGET_EXCEEDS_CAP", "EXPORT_RESERVE_TOO_SMALL", "INVALID_SELECTION_RECEIPT"} <= cap_codes

@@ -904,3 +904,8 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 - Implemented unified `BriareusModel` (`experiments/vx95/`): `R0`–`R5`, Open Invention `Briareus-DG` (task-ID-free JSD disagreement gate + 4 controls), novel non-affine mod-11 rule induction, completed byte factorial (`byte_plain_low`), 263-job 5-wave registry, full 264-fit reconciliation map, executable open selection function (no confirmation leakage), Gauntlet V9.5 + Palantiri V9.5 integration, results importer, and owner manual.
 - CPU-verified: `46 passed in 16.12s` across all VX9.5 + legacy V9.5/Gauntlet/Palantiri test suites; clean-checkout `git archive ea1b000b` verified bitwise interrupted-vs-resumed parity, wrong-answer cold-rescore rejection, export-only zero training, importer tamper rejection, and all 5 pinned T4×2 launchers (`SESSION_MINUTES=480`, `PILOT_ONLY=True`, `EXPORT_ONLY=False`).
 - Live T4×2 GPU pilot remains pending owner launch; zero GPU results fabricated or claimed.
+
+### 2026-12-21 | Antigravity | Sync Palantiri feedback fixes (3a793912)
+- Synced `anra_v5/planthir/{__init__.py,archives.py,design.py,notebooks.py,v95_campaign.py}` and `tests/test_planthir_v95_execution_recovery.py` from `palantiri` (`3a793912`): McNemar overflow fix, `summary_first`/`ENOSPC` archive fallback, and VX9.5 PF-1..PF-5.
+- Preserved `gauntlet/`, `experiments/vx95/`, and pinned notebooks unchanged.
+- Verified on CPU via `pytest` and `doctor` before pushing.

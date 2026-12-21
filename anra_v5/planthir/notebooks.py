@@ -112,6 +112,11 @@ def build_pinned_kaggle_notebook(
     backend_modules: Sequence[str] = (),
     preflight_cuda_canary: bool = False,
     output_root: str | None = None,
+    branch_name: str | None = None,
+    pilot_only: bool | None = None,
+    export_only: bool | None = None,
+    prior_selection: str | None = None,
+    resume_input_root: str | None = None,
 ) -> dict[str, Any]:
     """Generate a deterministic, pinned Kaggle 2xT4 `.ipynb` executing preflight gates BEFORE launch."""
 
@@ -133,6 +138,31 @@ def build_pinned_kaggle_notebook(
         require_dual_gpu or preflight_canary_backend or backend_mods or preflight_cmds or preflight_cuda_canary
     )
 
+    if branch_name is not None:
+        clone_cmd = (
+            f"subprocess.check_call(['git', 'clone', '--depth', '1', '--single-branch', "
+            f"'--branch', {str(branch_name)!r}, '--no-checkout', REPO_URL, str(rp)])\n"
+        )
+    else:
+        clone_cmd = "subprocess.check_call(['git', 'clone', '--no-checkout', REPO_URL, str(rp)])\n"
+
+    knob_header: list[str] = []
+    knob_env: list[str] = []
+    if pilot_only is not None:
+        knob_header.append(f"PILOT_ONLY = {bool(pilot_only)!r}\n")
+        knob_env.append("run_env['PLANTHIR_PILOT_ONLY'] = '1' if PILOT_ONLY else '0'\n")
+    if export_only is not None:
+        knob_header.append(f"EXPORT_ONLY = {bool(export_only)!r}\n")
+        knob_env.append("run_env['PLANTHIR_EXPORT_ONLY'] = '1' if EXPORT_ONLY else '0'\n")
+    if prior_selection is not None:
+        knob_header.append(f"PRIOR_SELECTION = {prior_selection!r}\n")
+        knob_env.append("if PRIOR_SELECTION is not None:\n")
+        knob_env.append("    run_env['PLANTHIR_PRIOR_SELECTION'] = str(PRIOR_SELECTION)\n")
+    if resume_input_root is not None:
+        knob_header.append(f"RESUME_INPUT_ROOT = {resume_input_root!r}\n")
+        knob_env.append("if RESUME_INPUT_ROOT is not None:\n")
+        knob_env.append("    run_env['PLANTHIR_RESUME_INPUT_ROOT'] = str(RESUME_INPUT_ROOT)\n")
+
     code_lines = [
         f"SOURCE_SHA = {source_commit!r}\n",
         f"OWNER_AUTHORIZED = {auth_val}\n",
@@ -141,6 +171,7 @@ def build_pinned_kaggle_notebook(
         f"CAMPAIGN_MODE = {str(campaign_mode)!r}\n",
         f"SESSION_MINUTES = {int(session_minutes)!r}\n",
         f"RESUME_INPUT = {resume_input!r}\n",
+        *knob_header,
         f"DISCOVER_INPUTS = {input_names!r}\n",
         f"MIRROR_WORKING = {bool(mirror_outputs_to_working)!r}\n",
         f"OUTPUT_ROOT = {output_root!r}\n",
@@ -157,7 +188,7 @@ def build_pinned_kaggle_notebook(
         "if REPO_URL:\n",
         "    rp = Path(REPO_DIR)\n",
         "    if not (rp / '.git').exists():\n",
-        "        subprocess.check_call(['git', 'clone', '--no-checkout', REPO_URL, str(rp)])\n",
+        f"        {clone_cmd}",
         "    if subprocess.run(['git', 'fetch', '--depth', '1', 'origin', SOURCE_SHA], cwd=str(rp)).returncode != 0:\n",
         "        subprocess.check_call(['git', 'fetch', 'origin'], cwd=str(rp))\n",
         "    subprocess.check_call(['git', 'checkout', '--detach', SOURCE_SHA], cwd=str(rp))\n",
@@ -174,6 +205,7 @@ def build_pinned_kaggle_notebook(
         "run_env['PLANTHIR_SESSION_MINUTES'] = str(SESSION_MINUTES)\n",
         "if RESUME_INPUT is not None:\n",
         "    run_env['PLANTHIR_RESUME_INPUT'] = str(RESUME_INPUT)\n",
+        *knob_env,
         "if not OWNER_AUTHORIZED:\n",
         "    print('NOT LAUNCHED: set OWNER_AUTHORIZED = True before running GPU launch.')\n",
         "    if INVENTORY_CMD:\n",
