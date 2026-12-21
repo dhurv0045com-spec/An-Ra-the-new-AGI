@@ -657,3 +657,8 @@ Doc-only sync; no code or notebook edits.
 - Synced root `PALANTIRI_AGENT.md` (3-way byte-identical mirrors), root `GAUNTLET_AGENT.md` (linking untouched `gauntlet/` docs), updated `AGENTS.md`/`orchestrator_agent.md`/`execution_agent.md`, `anra_v5/planthir/gauntlet_bridge.py` (`coverage_summary` + warnings), `GAUNTLET_INTEGRATION_GUIDE.md`, and 7 test files from `palantiri`.
 - Removed nested `anra_v5/planthir/agent.md` and `research/planthir/agent.md`; replaced root `agent.md` with a concise `hitchhiker` branch guide.
 - Preserved `anra_v5/palantiri/tpu.py` and `experiments/avendi_y11/` untouched; no `gauntlet/` files mutated. Verification running on CPU.
+
+### 2026-12-21 | Antigravity | Sync GAUNTLET v4/v95 (55321e89..d78c5957) from gauntlet
+Synced `gauntlet/v4/` (`numeric_readout` fix, Zip-Slip guard, exception hygiene, Ruff cleanup), `gauntlet/v95/` (independent V9.5 judge with dual interpreters, shortcut gates, 2-cent per-seed guard, cold rescoring), `GAUNTLET_V95_JUDGE_CONTRACT.md`, and matching tests verbatim from `origin/gauntlet` (`d78c5957`).
+Preserved all branch-specific files, manuals, and prior `progress.md` entries unchanged; zero imports from `experiments/` in `gauntlet/v95/`.
+Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
