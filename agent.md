@@ -26,3 +26,7 @@
 **Working agreement.** Use Palantiri where it helps. Write custom code when necessary. Keep every agreed arm, hard case, control and seed. Record blocked work. Never silently override `C01â€“C07` to `NOT_APPLICABLE`, and always include `stage2.json` and `GAUNTLET_GPU_SCORECARD.{md,json}` in `*_SUMMARY.zip`. Keep costly training, sealed evaluation and promotion under owner control.
 
 **Leave a useful handoff.** Record what changed, what failed, evidence paths, uncertainty and the next decision in the existing report and progress register. If a tool fell short, include `PALANTIRI_FEEDBACK` or `GAUNTLET_FEEDBACK` with the gap, workaround and smallest regression test.
+
+## Magneto Kaggle feedback · 2026-12-21
+
+See [PALANTIRI_FEEDBACK and GAUNTLET_FEEDBACK](research/green/MAGNETO.md#palantiri_gaps_and_overrides) for the G02 integer overflow, missing pair diagnostics and disk exhaustion during export. Test large disagreements and low-space delivery before spending GPU time.

@@ -20,19 +20,19 @@
     "sealed": false,
     "training_complete": false
   },
-  "source": "a243d574d011316fbe201a22a2e70c01bdd2f6a9",
+  "source": "60e1e673fa09b3fa4e7608d65de3dcfdfc23193f",
   "pins": {
     "Elendril": "0bd08a0660085fd5a31a0f48784a6460dbd82c69",
-    "gauntlet": "55321e89b4b4bf255bc4e5bcc31addde7d9aa802",
+    "gauntlet": "d78c595747c3ffb8650114da50a9e1fbb0a4dc5f",
     "hitchhiker": "2ee42f3744169725c7a7cc15c413cfc2e2841230",
-    "palantiri": "8cc53733f68b8794498e12bc961ccfabb2579025"
+    "palantiri": "4d6d8d2ae64e74e622076dec22ed6872b242ae75"
   },
   "devices": [],
   "case_rows": 114120,
   "optimizer_updates": 1680,
   "hashes": {
-    "GREEN_SMOKE_FULL.zip": "164b782dff322a5fefb249a8665e004f1b9b850cf13ff6f5cdc1962a5db51da3",
-    "GREEN_SMOKE_SUMMARY.zip": "c8759b1f5ec9052d2784574c72ebe99c183ab8f5ded8c09b4d7ca90f19c69811"
+    "GREEN_SMOKE_FULL.zip": "80ac5d458bf4c9b3998b8d633672b2d98a61a6fdffaae812fb2ca1ca4df2bec2",
+    "GREEN_SMOKE_SUMMARY.zip": "1894b369708696154fd327f95c4e75ed1763a252c20f90f2992daa8a9afee536"
   },
   "coverage": {
     "stage0": {
@@ -99,6 +99,6 @@
       "Candidate E01-E01_true_prefix-19 dropped -0.083 vs E01-E01_terminal_only-19 (Holm p=0.0000)."
     ]
   ],
-  "notebook_bytes": 15098,
-  "notebook_sha256": "c29400d87eaca6482560c58ca84822752dd30c4ca495b07c19555cacff6e41ad"
+  "notebook_bytes": 15145,
+  "notebook_sha256": "6ec954b556eea76180829f00ce9bacdd854ce2968aeba0e8f03fecceec1b8e51"
 }

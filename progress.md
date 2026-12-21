@@ -708,3 +708,7 @@ Added summary-first export, disk fallback, a saved-job rescorer and paired error
 ### 2026-12-21 - Codex - Restore preflight compatibility
 Fresh launch caught a removed spectral guard. Restored the qualified FP64 guard and hard-reset scan implementation.
 Six full-shape CPU gates, reference replay, large G02 and simulated disk exhaustion passed. Indexed both Palantiri feedback entries.
+
+### 2026-12-21 - Codex - Publish repaired Kaggle notebook
+Kaggle smoke rescore matched all 121 native contrasts. Local cold launch completed 432 reduced jobs and both ZIPs verified.
+PALANTIRI_FEEDBACK and GAUNTLET_FEEDBACK are in research/green/MAGNETO.md and linked in agent.md. GPU rerun unverified.

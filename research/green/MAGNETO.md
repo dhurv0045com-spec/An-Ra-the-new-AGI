@@ -4,11 +4,55 @@
 
 This release schedules 228 Magneto jobs first, then retains the [204 GREEN jobs](green204.json). The three seeds are 7, 19 and 41. Across both sets there are 144 configurations, 432 jobs, 420 fits at 1,024 requested updates each, 12 fixed evaluations and 121 candidate-to-control contrasts. The 430,080 requested updates exclude admission, smoke and auxiliary work. The interventions target finite predictions from Magneto. A successful run cannot establish all 23 mathematical results or demonstrate general intelligence.
 
-## Kaggle correction on 2026-12-21
+## Four-hour Kaggle failure and recovery
+
+The log for a243d57 reached 431/432 and printed the last result at 13,965.6 seconds. Analysis failed at 14,024.3 seconds in evidence.score. At 14,067.6 seconds the attempt to write a second copy of the run failed with ENOSPC. The supplied GREEN_SMOKE_FULL.zip reports SMOKE and training_complete=false. Full results cannot be reconstructed from those four-update fits.
+
+The supplied Kaggle smoke archive was independently rescored with the corrected code. All 121 native contrasts matched. One I02 failure on X6 sham seed 41 (3/4 serial versus batched matches) and three G02 failures against the policy oracle remain recorded. These differ from the local CPU receipt below. The pasted console excerpt yielded only 65 unique rounded full-job scores.
+
+For surviving original Kaggle jobs use [rescore_saved.py](rescore_saved.py) in the prepared Linux runtime with HEX_GREEN=1 and the same import paths as the notebook. Run `python -B research/green/rescore_saved.py /kaggle/working/jobs /kaggle/working/recovered` from the corrected repository. This checks the original source, protocol and job hashes and produces GREEN_RECOVERED_SUMMARY.zip without starting any training. Keep the original files. Do not pass a smoke ZIP to RESUME.
+
+For a new run confirm checkout 60e1e67. Keep GREEN_SUMMARY.zip and GREEN_FULL.zip with sidecars. Check STORAGE.json. When external_weights is populated, keep the jobs/ folder alongside GREEN_FULL.zip for verification and resume. The ZIP retains cases, metrics, restart checkpoints and X7 warm states. Only final weights remain external in this mode. The worker stops accepting new fits below 3 GiB free. The reserve reduces exposure to disk exhaustion but cannot guarantee storage for every environment. The registered 432 jobs still test I�III. The newer reference suite checks 38 certificates separately.
+
+The cold launch after the V9.5 branch sync also caught the missing spectral_guard_norm import before admission. This release restores the FP64 norm guard and the reset-safe scan from the previously qualified campaign. The [failure tests](../../tests/test_green_delivery.py) cover the G02 bridge and forced disk exhaustion. The Palantiri feedback index and command-line brief surfaced both records below.
+
+### PALANTIRI_GAPS_AND_OVERRIDES
+
+```text
+PALANTIRI_FEEDBACK
+experiment_id: magneto-neural-123
+component: anra_v5.planthir.design.exact_mcnemar_test
+gap_or_bug: G02 raises OverflowError at 1024 discordant pairs because float(1 << discordant) overflows. Reproduced on the synced Palantiri 4d6d8d2a code.
+rule_overridden: Only the numerical implementation changed. Preserve two-sided exact McNemar, Holm, all cases and all decision thresholds.
+local_workaround: Sum integer binomial terms by recurrence and divide twice the tail by the integer denominator once. Applied in anra-hexcore.
+suggested_upstream_fix: Port the ratio to Palantiri. Test 1024 one-sided disagreements for 2**-1023 and 8192 balanced disagreements for 1.
+```
+
+```text
+PALANTIRI_FEEDBACK
+experiment_id: magneto-neural-123
+component: anra_v5.planthir.archives.export_session_archives
+gap_or_bug: GREEN requested a full copy before summary with no disk budget. ENOSPC masked the scoring error and suppressed summary delivery.
+rule_overridden: GREEN publishes a verified summary before attempting FULL. Disable automatic summary truncation and label incomplete rescores.
+local_workaround: Check free space, retry ENOSPC with a compact archive and include paths and job hashes for retained weights.
+suggested_upstream_fix: Support summary-first delivery and a disk estimator. Inject ENOSPC on the first full write and verify summary, cases and weights.
+```
+
+```text
+GAUNTLET_FEEDBACK
+experiment_id: magneto-neural-123
+component: gauntlet.v4.testers.G02
+gap_or_bug: TESTER_RUNTIME_EXCEPTION advised reducing batch size for integer overflow in the imported Palantiri helper. The original exception lacked pair IDs.
+rule_overridden: None. Scoring errors remain blocking.
+local_workaround: Run large-discordance fixtures during admission. Preserve both job IDs in STAGE2_ERROR.json.
+suggested_upstream_fix: Add a real G02 regression with 4096 discordant outcomes and report pair IDs and discordant count on failure.
+```
+
+## Earlier warm-parent correction on 2026-12-21
 
 The original 432-job notebook stopped during smoke analysis at about 266 seconds. The first exception was `ValueError: Unmatched warm parent Mx7-Mx7_parent-41`. The later subprocess errors propagated that failure. Full training had not started. Successful ZIP integrity checks only confirmed that the files were readable.
 
-Use a fresh Kaggle session with the replacement notebook. Confirm the checkout prints `a243d57`. Leave RESUME unset for this restart. Never attach the failed smoke archive as training state.
+The warm-parent repair first shipped in `a243d57` and remains in this release. Leave RESUME unset for this restart. Never attach the failed smoke archive as training state.
 
 Previously each X7 variant independently trained its warm parent. The log establishes differing parameter bytes. It cannot identify the particular GPU operation responsible. Now each variant still performs the scheduled warm-up. The first worker to atomically publish a complete checkpoint for that seed supplies the common parent buffers, parameters and AdamW moments. Every variant reloads it before its first treatment update. The donor remains arm-specific. The three seed files are separate in smoke and full mode. The full archive includes them for recovery.
 
@@ -16,7 +60,7 @@ The audit rejects mismatched parent hashes and checks each job against its share
 
 ## Run and recover
 
-1. Import HEXCORE_MAGNETO.ipynb into a fresh Kaggle notebook. Enable Internet and GPU T4 ×2. One GPU also works with a smaller throughput budget. Leave MODE at FULL and RESUME at None. Run All. The small launcher downloads public code pinned to a243d574d011316fbe201a22a2e70c01bdd2f6a9. The plan records bee0c2ce as its design baseline. The notebook metadata records dependency revisions.
+1. Import HEXCORE_MAGNETO.ipynb into a fresh Kaggle notebook. Enable Internet and GPU T4 ×2. One GPU also works with a smaller throughput budget. Leave MODE at FULL and RESUME at None. Run All. The current launcher pins 60e1e673fa09b3fa4e7608d65de3dcfdfc23193f. The plan records bee0c2ce as its design baseline. The notebook metadata records dependency revisions.
 2. Check GREEN_ADMISSION.json. Six full-shape checks cover Mcore, Mscale, Mwide, Mx7, X6 and G7 before the reduced suite. If startup fails, keep GREEN_LAUNCH.json, GREEN_ADMISSION.json, CRASH_RECEIPT.json and the failing admission directory including stage0.json. The earlier Kaggle log omitted the tester receipt, so the original GPU failure remains unconfirmed.
 3. The budget is 660 minutes including startup. Dispatch stops at minute 625, with a worker cutoff at 635 and 25 minutes reserved for scoring and export. A finished run exits early. T4 runtime is unmeasured. Download GREEN_FULL.zip, GREEN_SUMMARY.zip and both .sha256 files. Check STATUS.json for pending jobs and training_complete. A partial run provides evidence only for completed work.
 4. For a partial run attach that trusted GREEN_FULL.zip intact in a fresh matching session and set RESUME to its mounted path. Keep the same notebook, device configuration and software. Recovery uses completed jobs and complete 128-update checkpoints. Old archives and smoke outputs are incompatible. A sudden VM loss before export can lose progress.
