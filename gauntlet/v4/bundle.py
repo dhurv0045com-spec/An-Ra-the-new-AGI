@@ -2,22 +2,21 @@
 
 from __future__ import annotations
 
-from hashlib import sha256
-import importlib
 import json
-from pathlib import Path
 import shutil
-import sys
 import tempfile
-from typing import Any, Mapping, Sequence
 import zipfile
+from collections.abc import Mapping, Sequence
+from hashlib import sha256
+from pathlib import Path
+from typing import Any
 
 import torch
 
 from gauntlet.contracts import serialize_json
 from gauntlet.v4.io_contract import (
-    AdapterContractError,
     HANDOFF_MANIFEST_SCHEMA,
+    AdapterContractError,
     IOContract,
     LiveModelAdapter,
     resolve_device,
@@ -43,7 +42,7 @@ def validate_handoff_manifest(manifest: Mapping[str, Any]) -> list[str]:
     if isinstance(manifest.get("io_contract"), Mapping):
         try:
             IOContract.from_dict(manifest["io_contract"])
-        except Exception as exc:
+        except (KeyError, ValueError, TypeError) as exc:
             errors.append(f"Invalid io_contract: {exc}")
     loader = manifest.get("loader")
     if isinstance(loader, Mapping):
@@ -163,9 +162,22 @@ def load_handoff_bundle(
     tmp_extract: Path | None = None
     if bp.is_file() and bp.suffix.lower() == ".zip":
         tmp_extract = Path(tempfile.mkdtemp(prefix="gauntlet_unzip_"))
-        with zipfile.ZipFile(bp, "r") as zf:
-            zf.extractall(tmp_extract)
-        root = tmp_extract
+        try:
+            base_resolved = tmp_extract.resolve()
+            with zipfile.ZipFile(bp, "r") as zf:
+                for member in zf.infolist():
+                    dest = (tmp_extract / member.filename).resolve()
+                    if dest != base_resolved and base_resolved not in dest.parents:
+                        raise AdapterContractError(
+                            "ZIP_PATH_TRAVERSAL",
+                            f"Refusing unsafe zip member path: {member.filename!r}",
+                            probe_name="bundle_loader",
+                        )
+                zf.extractall(tmp_extract)
+            root = tmp_extract
+        except Exception:
+            shutil.rmtree(tmp_extract, ignore_errors=True)
+            raise
     elif bp.is_file() and bp.name == "EVALUATION_HANDOFF_MANIFEST.json":
         root = bp.parent
     elif bp.is_dir():

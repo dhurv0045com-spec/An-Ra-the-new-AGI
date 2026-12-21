@@ -521,3 +521,8 @@ No code edits or hardware runs; doc-only sync.
 - Added root-visible `GAUNTLET_AGENT.md` pointing to untouched `gauntlet/AGENT.md`, `gauntlet/GAUNTLET.md`, and v4.0 spec without mutating `gauntlet/`.
 - Kept root `agent.md` strictly as the branch guide; updated `AGENTS.md`, `orchestrator_agent.md`, `execution_agent.md`, and all 6 manual-parity test files.
 - Verification run pending background pytest completion on `palantiri` and `anra-hexcore`.
+
+### 2026-12-21 | Antigravity | Sync GAUNTLET v4/v95 (55321e89..d78c5957) from gauntlet
+Synced `gauntlet/v4/` (`numeric_readout` fix, Zip-Slip guard, exception hygiene, Ruff cleanup), `gauntlet/v95/` (independent V9.5 judge with dual interpreters, shortcut gates, 2-cent per-seed guard, cold rescoring), `GAUNTLET_V95_JUDGE_CONTRACT.md`, and matching tests verbatim from `origin/gauntlet` (`d78c5957`).
+Preserved all branch-specific files, manuals, and prior `progress.md` entries unchanged; zero imports from `experiments/` in `gauntlet/v95/`.
+Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
