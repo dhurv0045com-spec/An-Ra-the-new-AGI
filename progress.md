@@ -538,3 +538,9 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 - Added `GauntletBridge.run_v95_stage0_gate`, `run_v95_stage1_eval`, `cold_rescore_v95_bundle`, and `run_v95_stage2_comparison` to `anra_v5/planthir/gauntlet_bridge.py` with end-to-end test + wrong-device `AdapterContractError`/`ADAPTER_ERROR` checks.
 - Cleared all `ruff` errors in `anra_v5/planthir/v95_campaign.py` and `tests/test_planthir_v95_execution_recovery.py`.
 - Verified `ruff` (0 errors) and `39 passed in 13.04s` on CPU; live CUDA/TPU execution remains pending owner hardware.
+
+### 2026-12-21 | Antigravity | Fix VX9.5 Briareus (PF-1..PF-5) and Hexcore Magneto feedback items
+- Fixed `exact_mcnemar_test` integer-overflow in `anra_v5/planthir/design.py` (exact binomial recurrence ratio; verified 1024 one-sided = `2**-1023`, 8192 balanced = `1.0`).
+- Added `estimate_export_disk_bytes`, `summary_first`, and `fallback_on_enospc` (`STORAGE.json` external weights split) to `export_session_archives` in `anra_v5/planthir/archives.py`.
+- Implemented PF-1..PF-5 in `anra_v5/planthir/v95_campaign.py` (`cursor['update_index']` save guard, `load_resume_state`, `discover_resume_archive`, `run_dual_gpu_campaign`, `SelectionReceipt` + `verify_selection_receipt` dynamic wave hydration, `max_session_minutes`/`min_export_reserve_minutes` caps) and `build_pinned_kaggle_notebook` (`branch_name`, `pilot_only`, `export_only`, `prior_selection`, `resume_input_root`); re-exported in `__init__.py`.
+- Verified `ruff` (0 errors) and `42 passed in 15.55s` + `doctor` `GREEN_SIGNAL` on CPU; `GAUNTLET_FEEDBACK` (`GF-1` and `G02` 4096-discordant test/pair IDs) handed back untouched.
