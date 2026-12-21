@@ -522,6 +522,11 @@ No code edits or hardware runs; doc-only sync.
 - Kept root `agent.md` strictly as the branch guide; updated `AGENTS.md`, `orchestrator_agent.md`, `execution_agent.md`, and all 6 manual-parity test files.
 - Verification run pending background pytest completion on `palantiri` and `anra-hexcore`.
 
+### 2026-12-21 | Antigravity | Sync GAUNTLET v4/v95 (55321e89..d78c5957) from gauntlet
+Synced `gauntlet/v4/` (`numeric_readout` fix, Zip-Slip guard, exception hygiene, Ruff cleanup), `gauntlet/v95/` (independent V9.5 judge with dual interpreters, shortcut gates, 2-cent per-seed guard, cold rescoring), `GAUNTLET_V95_JUDGE_CONTRACT.md`, and matching tests verbatim from `origin/gauntlet` (`d78c5957`).
+Preserved all branch-specific files, manuals, and prior `progress.md` entries unchanged; zero imports from `experiments/` in `gauntlet/v95/`.
+Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
+
 ### 2026-12-21 | Antigravity | Build ELENDIL V9.5 execution, recovery, warm-parent & bundle engine
 - Synced upstream `gauntlet/` verbatim from `origin/gauntlet` (`55321e89` numeric_readout fix + `a9ab811d` `gauntlet/v95/` judge) with zero local edits inside `gauntlet/`.
 - Added authenticated 256 MiB chunked archive helpers (`write_chunked_member_manifest`, `reassemble_chunked_member`) to `anra_v5/planthir/archives.py` while keeping the 512 MiB member ceiling intact.
@@ -532,4 +537,4 @@ No code edits or hardware runs; doc-only sync.
 - Synced upstream `origin/gauntlet` (`d78c5957`: v95/v4 edge-case fixes, zip-slip guard, ruff-clean `gauntlet/v4` & `gauntlet/v95`) verbatim into `palantiri` with zero local edits inside `gauntlet/`.
 - Added `GauntletBridge.run_v95_stage0_gate`, `run_v95_stage1_eval`, `cold_rescore_v95_bundle`, and `run_v95_stage2_comparison` to `anra_v5/planthir/gauntlet_bridge.py` with end-to-end test + wrong-device `AdapterContractError`/`ADAPTER_ERROR` checks.
 - Cleared all `ruff` errors in `anra_v5/planthir/v95_campaign.py` and `tests/test_planthir_v95_execution_recovery.py`.
-- Verification running on CPU; live CUDA/TPU execution remains pending owner hardware.
+- Verified `ruff` (0 errors) and `39 passed in 13.04s` on CPU; live CUDA/TPU execution remains pending owner hardware.
