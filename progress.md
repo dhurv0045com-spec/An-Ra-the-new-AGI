@@ -877,3 +877,8 @@ Published the audit and Palantiri feedback. No promotion.
 
 ### 2026-12-20 · Codex
 Extended BILLION Gauntlet coverage with gradient parity, block bypass, norm controls and paired campaign checks. No promotion.
+
+### 2026-12-21 | Codex | V9.5 operation induction
+Built a learned demonstration bank, raw address pointers, register controls, X4/X9 donors, retention swaps and byte-depth tests across six resumable volumes.
+Both frozen S50 checkpoints solved 8/8 teacher-forced traces at length 12 and 0/8 at five other lengths in the supplemental check.
+Verified three retention parents and tiny CPU recovery. See research/v95 for protocol, limits and platform feedback. GPU evidence pending.

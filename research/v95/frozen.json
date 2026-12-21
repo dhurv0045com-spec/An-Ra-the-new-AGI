@@ -1,0 +1,180 @@
+{
+  "source": "df5efe94e58f42f071e3af1711cb654f0f635143",
+  "archive": "151fa90bf4db28bfb3ee37a7e4495459dba17182d75671785a6fad3397b38258",
+  "n_per_cell": 8,
+  "seed": 940019,
+  "results": {
+    "budget-S50-adamw-701-layout": {
+      "4": {
+        "base": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "8": {
+        "base": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "12": {
+        "base": {
+          "first_correct": 8,
+          "trace_exact_teacher_forced": 8
+        },
+        "suffix_replaced": {
+          "first_correct": 8,
+          "trace_exact_teacher_forced": 8
+        },
+        "first_changed": {
+          "first_correct": 8,
+          "trace_exact_teacher_forced": 8
+        }
+      },
+      "16": {
+        "base": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "24": {
+        "base": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "32": {
+        "base": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        }
+      }
+    },
+    "budget-S50-muon_v3-701-layout": {
+      "4": {
+        "base": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 0,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "8": {
+        "base": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "12": {
+        "base": {
+          "first_correct": 8,
+          "trace_exact_teacher_forced": 8
+        },
+        "suffix_replaced": {
+          "first_correct": 8,
+          "trace_exact_teacher_forced": 8
+        },
+        "first_changed": {
+          "first_correct": 8,
+          "trace_exact_teacher_forced": 8
+        }
+      },
+      "16": {
+        "base": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "24": {
+        "base": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        }
+      },
+      "32": {
+        "base": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "suffix_replaced": {
+          "first_correct": 2,
+          "trace_exact_teacher_forced": 0
+        },
+        "first_changed": {
+          "first_correct": 1,
+          "trace_exact_teacher_forced": 0
+        }
+      }
+    }
+  }
+}

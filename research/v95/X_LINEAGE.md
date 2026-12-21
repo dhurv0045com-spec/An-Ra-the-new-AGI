@@ -1,0 +1,17 @@
+# X-series donor screen
+
+Eight arms use X9-N07v5 versus its sham, AdamW versus HexCoreMuonV3, and paired versus shuffled presentations of the same 32 original curator_v2 batches per epoch. Each full 32-step epoch sees the same examples; prefixes may differ. This tests ordering and grouping, not curator selection versus independently generated broad_fresh. Each epoch generates a new block; shuffled presentations are not independently fresh sampling. An extra broad arm uses the original broad_fresh generator and is not pool matched. A true matched candidate-pool selection screen, distribution audits, equal-time optimizer comparison, ELMOL correction, and adaptive-depth comparisons remain outstanding.
+
+Separate Triplet AdamW and Muon arms follow A15 registry architecture, objective, and optimizer and the original streaming curator_v2 batches. Tiny uses batch 2 and tiny architecture; S9 uses batch 8. Evaluation uses X9 exact-string dev, confirm, and length panels. Transfer construction does not enforce train-bucket exclusion. These arms do not reproduce historical claims.
+
+
+## Retention controls
+
+The 18 retention arms cross order AB/BA with operator auxiliary 0/1/2 and decision auxiliary 0/1/2. During phase two all arms use one-third primary dense operator loss, one-third auxiliary operator loss, and one-third decision cross entropy. Operator 0 repeats the current task as a filler, 1 rehearses first-phase cases, and 2 uses first-phase cases with labels shifted by one state. Decision 0 has zero auxiliary gradient, 1 uses true decision labels, and 2 shifts labels by one action. Decision rehearsal is fresh sampled decision data, not an exact replay of prior cases. The decision-off arm has no auxiliary decision gradient, while retaining the same primary and operator weights; example counts and runtime need not match effective gradient exposure. Phase one trains only the primary operator task.
+
+Restoration probes temporarily restore boundary decision local readout (base.actions), shared core (base.core), or both; endpoint and each intervention use the same decision panel. State and training mode are restored even on failure. Additional restorations swap maps, to_map, or both, and a sham cycles map identities. Each includes raw operator evaluation and local-only, projection-only, and combined soft and discrete transition readouts. These component swaps are diagnostic, not independently trained local/shared readouts. Tiny uses a smaller public decision panel and an untrained tiny base. S20 requires the pinned mix-S20-byte_value_combo seed-matched parent through V94_PARENTS. Original X9 length transfer is not guaranteed train-disjoint.
+
+
+## Historical X4 operator bank
+
+The x4_opbank and x4_densectrl arms instantiate the actual X4CognitiveModel architectures P1-OpBank and P1-OpBank-DenseCtrl with X9 tiny/S9 backbone specs, AdamW, the X9 curator stream and matched X9 byte CE. x4_opbank_pointer_mute uses the same OpBank model but disables the pointer in training and evaluation. This is a modified cross-lineage test, not a reproduction of X4's original S20, D4-ECCO, or training data. The tiny smoke checks nonzero OpBank gradient and parameter update. All donor evaluations store raw predicted text, with held-out prompts regenerated at replay and checked using the independent public oracle; this does not prove genuine length transfer because X9's length panel is not guaranteed disjoint from all training streams. X4's own greedy decoding returns cleaned text, not raw generated token IDs.
