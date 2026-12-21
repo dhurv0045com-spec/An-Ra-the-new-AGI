@@ -2,21 +2,27 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from gauntlet.contracts import canonical_sha256, serialize_json
-from gauntlet.v95.adapters import V95Prediction, V95PredictionCache, V95SubjectAdapter, verify_adapter_contract
+from gauntlet.v95.adapters import (
+    V95Prediction,
+    V95PredictionCache,
+    V95SubjectAdapter,
+    verify_adapter_contract,
+)
 from gauntlet.v95.audits import validate_panel_health
 from gauntlet.v95.schema import (
+    V95_BENCHMARK_VERSION,
+    V95_PROTOCOL_VERSION,
     CanonicalCase,
     CaseStatus,
     ExpectedCaseManifest,
     PredeclaredLimits,
-    V95_BENCHMARK_VERSION,
-    V95_PROTOCOL_VERSION,
 )
 from gauntlet.v95.scoring import (
     build_worked_average_vs_guard_example,
@@ -74,7 +80,7 @@ def run_v95_stage1(
     """Stage 1 hot-device evaluation with strict identity-bound caching and custody bundle export."""
     exp_manifest = manifest or ExpectedCaseManifest.from_cases("v95_stage1", cases)
     dig = adapter.parameter_digest()
-    meta_sig = f"{dig}:{canonical_sha256(adapter.decoder_config)}:{V95_PROTOCOL_VERSION}"
+    meta_sig = V95PredictionCache.metadata_signature(parameter_digest=dig, decoder_config=adapter.decoder_config)
     preds: list[V95Prediction] = []
     cache_hits = 0
 
@@ -162,20 +168,9 @@ def cold_rescore_bundle(
         }
     )
     digest_ok = (recomputed_digest == raw_doc["bundle_digest"]) and (raw_doc["manifest_digest"] == exp_manifest.digest)
-    preds = [
-        V95Prediction(
-            case_id=d["case_id"],
-            status=CaseStatus(d["status"]),
-            answer=d.get("answer"),
-            trace=tuple(d.get("trace") or ()),
-            confidence=d.get("confidence"),
-            numeric_value=d.get("numeric_value"),
-            error_code=d.get("error_code"),
-            error_detail=d.get("error_detail"),
-        )
-        for d in raw_doc["predictions"]
-    ]
+    preds = [V95Prediction.from_dict(d) for d in raw_doc["predictions"]]
     rescored = score_v95_predictions(cases, preds, expected_manifest=exp_manifest, limits=limits)
+    digest_ok = digest_ok and bool(rescored["manifest_coverage"]["ok"])
     return {
         "schema": "gauntlet-v95-cold-rescore-v1",
         "digest_verified": digest_ok,
@@ -187,7 +182,7 @@ def cold_rescore_bundle(
 
 def _render_owner_report_md(matrix: Mapping[str, Any]) -> str:
     lines = [
-        f"# GAUNTLET V9.5 Independent Evaluation — One-Page Owner Report",
+        "# GAUNTLET V9.5 Independent Evaluation — One-Page Owner Report",
         "",
         f"- **Benchmark:** `{matrix['benchmark_version']}` | **Protocol:** `{matrix['protocol_version']}` | **Generated:** `{matrix['generated_at']}`",
         "- **Rule:** Distinct tracks are NEVER averaged into one scalar percentage.",
@@ -266,10 +261,11 @@ def run_v95_stage2(
             }
         )
         if arm["subject_id"] != base["subject_id"]:
+            shared_seeds = len(set(base_reg) & set(arm_reg)) if (base_reg and arm_reg) else (len(arm_reg) or 1)
             cmp = compare_clustered_arms(
                 base_parents,
                 arm["scores"]["parent_joint_outcomes"],
-                n_independent_seeds=len(arm_reg) or 1,
+                n_independent_seeds=shared_seeds,
             )
             comparisons.append({"baseline": base["subject_id"], "candidate": arm["subject_id"], **cmp})
 
@@ -277,7 +273,7 @@ def run_v95_stage2(
         "schema": "gauntlet-v95-comparison-matrix-v1",
         "benchmark_version": V95_BENCHMARK_VERSION,
         "protocol_version": V95_PROTOCOL_VERSION,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "no_cross_task_average": True,
         "baseline_arm_id": base["subject_id"],
         "arms": arms_out,

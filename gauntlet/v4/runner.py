@@ -2,20 +2,21 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from pathlib import Path
 import time
 import traceback
-from typing import Any, Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 import torch
 
 from gauntlet.v4.io_contract import (
+    NATIVE_KV_RENDERER,
     AdapterContractError,
     IOContractKind,
     LiveModelAdapter,
-    NATIVE_KV_RENDERER,
     PromptRenderer,
     StructuredTaskCase,
     VerdictStatus,
@@ -24,9 +25,9 @@ from gauntlet.v4.io_contract import (
 from gauntlet.v4.scorecard import write_gpu_scorecard
 from gauntlet.v4.testers import (
     TESTERS_BY_ID,
+    V4_TESTER_SPECS,
     TesterSpec,
     TesterVerdict,
-    V4_TESTER_SPECS,
 )
 
 
@@ -60,7 +61,7 @@ class LiveEvalContext:
         if self.initial_digest is None and self.adapter is not None:
             try:
                 self.initial_digest = self.adapter.get_parameter_digest()
-            except BaseException as exc:
+            except Exception as exc:  # noqa: BLE001 - intentional isolation boundary for user adapter digest hook
                 self.initial_digest_error = exc
 
     @property
@@ -103,18 +104,21 @@ def _execute_tester_isolated(
 ) -> TesterVerdict:
     """Execute one tester with strict 4-state crash and CUDA OOM isolation."""
     t0 = time.perf_counter()
-    if spec.applicable_contracts is not None and ctx.adapter is not None:
-        if ctx.adapter.io_contract.kind not in spec.applicable_contracts:
-            return TesterVerdict(
-                test_id=spec.test_id,
-                name=spec.name,
-                stage=spec.stage,
-                category=spec.category,
-                status=VerdictStatus.NOT_APPLICABLE,
-                metric_name="score",
-                elapsed_ms=round((time.perf_counter() - t0) * 1000.0, 3),
-                reason=f"Contract {ctx.adapter.io_contract.kind.value!r} not in {[c.value for c in spec.applicable_contracts]}",
-            )
+    if (
+        spec.applicable_contracts is not None
+        and ctx.adapter is not None
+        and ctx.adapter.io_contract.kind not in spec.applicable_contracts
+    ):
+        return TesterVerdict(
+            test_id=spec.test_id,
+            name=spec.name,
+            stage=spec.stage,
+            category=spec.category,
+            status=VerdictStatus.NOT_APPLICABLE,
+            metric_name="score",
+            elapsed_ms=round((time.perf_counter() - t0) * 1000.0, 3),
+            reason=f"Contract {ctx.adapter.io_contract.kind.value!r} not in {[c.value for c in spec.applicable_contracts]}",
+        )
     try:
         verdict = fn(spec, ctx)
         dt = round((time.perf_counter() - t0) * 1000.0, 3)
@@ -148,7 +152,7 @@ def _execute_tester_isolated(
             root_cause={"code": exc.code, "subsystem": f"adapter@{exc.probe_name}", "detail": exc.detail, "next_action": "Fix adapter IOContract / device / output schema."},
             g_corr_hint=f"FIX_ADAPTER_{exc.code}",
         )
-    except BaseException as exc:
+    except Exception as exc:  # noqa: BLE001 - intentional per-tester crash/OOM isolation into ADAPTER_ERROR
         if _is_oom_error(exc) and torch.cuda.is_available():
             torch.cuda.empty_cache()
         code = "CUDA_OOM" if _is_oom_error(exc) else "TESTER_RUNTIME_EXCEPTION"
@@ -191,7 +195,7 @@ def _build_stage_report(
     return {
         "schema": "gauntlet-v4-stage-report",
         "stage": stage,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "model_id": model_id,
         "architecture_id": architecture_id,
         "device": device,

@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
-from gauntlet.scoring.stats import compute_ece_and_brier, exact_mcnemar_test, holm_bonferroni_adjust
+from gauntlet.scoring.stats import (
+    compute_ece_and_brier,
+    exact_mcnemar_test,
+    holm_bonferroni_adjust,
+)
 from gauntlet.v95.adapters import V95Prediction
 from gauntlet.v95.schema import (
     CanonicalCase,
     CaseStatus,
-    EvalTrack,
     ExpectedCaseManifest,
     PredeclaredLimits,
 )
@@ -90,6 +94,8 @@ def _explain_verdict(
     first_fail_counts: Mapping[str, int],
     regret_mean: float | None,
     has_controlled_sham: bool,
+    missing_count: int = 0,
+    duplicate_count: int = 0,
 ) -> dict[str, Any]:
     """Attach symptom, possible cause, rival explanation, and cheapest discriminating test."""
     if status == CaseStatus.PASS.value:
@@ -106,6 +112,14 @@ def _explain_verdict(
             "evidence_for_cause": "Adapter contract, device, schema, or unsupported track/intervention.",
             "rival_explanation": "Model capability itself remains unmeasured on this scenario.",
             "cheapest_discriminating_test": "Fix adapter contract and re-run verify_adapter_contract before judging.",
+            "causal_claim_allowed": False,
+        }
+    if duplicate_count > 0 or missing_count > 0:
+        return {
+            "observed_symptom": f"{scenario} has incomplete/duplicate prediction coverage (missing={missing_count}, duplicates={duplicate_count}).",
+            "evidence_for_cause": "Evaluation bundle omitted expected case IDs or recorded duplicate predictions.",
+            "rival_explanation": "Resume/cache collision or interrupted worker export.",
+            "cheapest_discriminating_test": "Rebuild RAW_PREDICTIONS.json from scratch and check ExpectedCaseManifest coverage.",
             "causal_claim_allowed": False,
         }
     if first_fail_counts.get("0", 0) > 0:
@@ -195,7 +209,6 @@ def score_v95_predictions(
                 continue
             if p.status == CaseStatus.UNSUPPORTED:
                 unsupported += 1
-                fam_parents.setdefault(c.parent_id, []).append(False)
                 continue
             if p.status == CaseStatus.ADAPTER_ERROR:
                 invalid += 1
@@ -241,15 +254,24 @@ def score_v95_predictions(
         reg_mean = (sum(regrets) / len(regrets)) if regrets else None
         cal = compute_ece_and_brier(confs, outcomes) if (outcomes and any(x is not None for x in confs)) else {"ece": None, "brier": None}
 
+        sc_dups = sum(1 for c in sc_cases if c.case_id in manifest_check.get("duplicates", ()))
         if invalid > 0:
             status = CaseStatus.ADAPTER_ERROR.value
             elig = "BLOCKED_ADAPTER_ERROR"
+        elif sc_dups > 0:
+            status = CaseStatus.ADAPTER_ERROR.value
+            elig = "DUPLICATE_PREDICTIONS"
         elif unsupported == tot:
             status = CaseStatus.UNSUPPORTED.value
             elig = "UNSUPPORTED_CAPABILITY"
         elif missing > 0:
             status = CaseStatus.FAIL.value
             elig = "INCOMPLETE_COVERAGE"
+        elif unsupported > 0:
+            ok_acc = (comp_acc is not None and comp_acc >= lim.min_complete_family_acc)
+            ok_reg = (reg_mean is None or reg_mean <= lim.max_old_decision_regret_increase_cents)
+            status = CaseStatus.PASS.value if (ok_acc and ok_reg) else CaseStatus.FAIL.value
+            elig = "PARTIAL_UNSUPPORTED"
         else:
             ok_acc = (comp_acc is not None and comp_acc >= lim.min_complete_family_acc)
             ok_reg = (reg_mean is None or reg_mean <= lim.max_old_decision_regret_increase_cents)
@@ -262,6 +284,8 @@ def score_v95_predictions(
             first_fail_counts=first_fail_counter,
             regret_mean=reg_mean,
             has_controlled_sham=has_controlled_sham,
+            missing_count=missing,
+            duplicate_count=sc_dups,
         )
 
         row = {

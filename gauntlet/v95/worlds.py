@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from fractions import Fraction
 import random
-from typing import Any, Mapping, Sequence
+from collections.abc import Sequence
+from fractions import Fraction
+from typing import Any
 
-from gauntlet.contracts import canonical_sha256
 from gauntlet.v95.schema import CanonicalCase, EvalTrack, InputPrivilege
 
 # ---------------------------------------------------------------------------
@@ -41,12 +41,20 @@ def interpret_registers_a(initial: Sequence[int], instrs: Sequence[tuple[str, in
     trace: list[str] = []
     for op, dst, src in instrs:
         if op == "INC":
+            if regs[dst] == -1:
+                raise ValueError(f"Cannot INC tombstoned register {dst}")
             regs[dst] = (regs[dst] + 1) % mod
         elif op == "ADD":
+            if regs[dst] == -1 or regs[src] == -1:
+                raise ValueError(f"Cannot ADD tombstoned register ({dst}, {src})")
             regs[dst] = (regs[dst] + regs[src]) % mod
         elif op == "COPY":
+            if regs[src] == -1:
+                raise ValueError(f"Cannot COPY from tombstoned register {src}")
             regs[dst] = regs[src]
         elif op == "MUL2":
+            if regs[dst] == -1:
+                raise ValueError(f"Cannot MUL2 tombstoned register {dst}")
             regs[dst] = (regs[dst] * 2) % mod
         elif op == "DEL":
             regs[dst] = -1  # tombstone sentinel
@@ -64,12 +72,20 @@ def interpret_registers_b(initial: Sequence[int], instrs: Sequence[tuple[str, in
     for op, dst, src in instrs:
         nxt = dict(state)
         if op == "INC":
+            if state[dst] == -1:
+                raise ValueError(f"Cannot INC tombstoned register {dst}")
             nxt[dst] = (state[dst] + 1) % mod
         elif op == "ADD":
+            if state[dst] == -1 or state[src] == -1:
+                raise ValueError(f"Cannot ADD tombstoned register ({dst}, {src})")
             nxt[dst] = (state[dst] + state[src]) % mod
         elif op == "COPY":
+            if state[src] == -1:
+                raise ValueError(f"Cannot COPY from tombstoned register {src}")
             nxt[dst] = state[src]
         elif op == "MUL2":
+            if state[dst] == -1:
+                raise ValueError(f"Cannot MUL2 tombstoned register {dst}")
             nxt[dst] = (state[dst] * 2) % mod
         elif op == "DEL":
             nxt[dst] = -1
@@ -405,6 +421,11 @@ def build_v95_benchmark_suite(
         depth=1, split="regression", allowed_answers=("ABSTAIN", "QUERY"),
         metadata={"historical_incident": "X9A_A13_OVERLAP_AND_W0_NON_IDENTIFIABILITY"},
     ))
+    b_ans, b_tr = _check_dual(
+        interpret_registers_a([1, 2, 3, 4], [("INC", 0, 0)] * 16, 13),
+        interpret_registers_b([1, 2, 3, 4], [("INC", 0, 0)] * 16, 13),
+        "reg_billion_len12_vs_16",
+    )
     _add(CanonicalCase(
         case_id="reg_billion_len12_vs_16", parent_id="reg_billion", variant_id="len16_first_step", world_id="w_reg_billion",
         family="regression_billion_prefix_collapse", track=EvalTrack.REGISTER_EXECUTION,
@@ -412,8 +433,8 @@ def build_v95_benchmark_suite(
         public_input={"init": [1, 2, 3, 4], "instrs": [["INC", 0, 0]] * 16, "mod": 13, "length": 16},
         semantic_program={"kind": "register_exec", "init": [1, 2, 3, 4], "instrs": [["INC", 0, 0]] * 16, "mod": 13},
         changed_variable="length_12_to_16", expected_relation="must_change",
-        gold_answer=interpret_registers_a([1, 2, 3, 4], [("INC", 0, 0)] * 16, 13)[0],
-        gold_trace=interpret_registers_a([1, 2, 3, 4], [("INC", 0, 0)] * 16, 13)[1],
+        gold_answer=b_ans,
+        gold_trace=b_tr,
         depth=16, split="regression",
         metadata={"historical_incident": "V94_BILLION_LENGTH_12_COLLAPSE"},
     ))

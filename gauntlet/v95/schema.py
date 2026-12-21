@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from gauntlet.contracts import canonical_sha256
 
@@ -179,7 +180,7 @@ class ExpectedCaseManifest:
     digest: str
 
     @classmethod
-    def from_cases(cls, manifest_id: str, cases: Sequence[CanonicalCase]) -> "ExpectedCaseManifest":
+    def from_cases(cls, manifest_id: str, cases: Sequence[CanonicalCase]) -> ExpectedCaseManifest:
         cids = tuple(c.case_id for c in cases)
         if len(set(cids)) != len(cids):
             raise ValueError("Duplicate case_id in ExpectedCaseManifest")

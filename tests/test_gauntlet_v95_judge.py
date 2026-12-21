@@ -179,6 +179,7 @@ def test_stage0_stage1_cache_cold_rescore_and_stage2_reports(tmp_path: Path) -> 
 
     # Stage 2 outputs matrix, one-page owner report & handoff contract
     s2 = run_v95_stage2([s1_uncached, s1_unsup], baseline_arm_id="good_oracle", out_dir=tmp_path / "stage2")
+    assert "GAUNTLET V9.5 Independent Evaluation" in s2["owner_report_md"]
     assert (tmp_path / "stage2" / "V95_COMPARISON_MATRIX.json").is_file()
     assert (tmp_path / "stage2" / "V95_OWNER_REPORT.md").is_file()
     assert (tmp_path / "stage2" / "V95_HANDOFF_CONTRACT.json").is_file()
@@ -208,3 +209,61 @@ def test_two_cent_guard_worked_example_and_clustered_stats() -> None:
     res = score_v95_predictions(cases, [V95Prediction(case_id=cases[0].case_id, status=CaseStatus.PASS, answer=cases[0].gold_answer)], expected_manifest=manifest)
     assert res["manifest_coverage"]["ok"] is False
     assert res["manifest_coverage"]["missing"] == [cases[1].case_id]
+
+
+def test_regression_guards_partial_unsupported_duplicates_tombstone_and_zip_slip(tmp_path: Path) -> None:
+    import zipfile
+
+    from gauntlet.v4.bundle import load_handoff_bundle
+
+    # 1. Partial UNSUPPORTED must not be scored as a 0% model failure
+    all_cases = build_v95_benchmark_suite()
+    fam_cases = [c for c in all_cases if c.track == EvalTrack.PARSED_STATE_UPDATE and c.family == "unseen_rule_family"]
+    assert len(fam_cases) >= 2
+    preds = [
+        V95Prediction(case_id=fam_cases[0].case_id, status=CaseStatus.PASS, answer=fam_cases[0].gold_answer, trace=fam_cases[0].gold_trace),
+        *[V95Prediction(case_id=c.case_id, status=CaseStatus.UNSUPPORTED, error_code="TRACK_UNSUPPORTED") for c in fam_cases[1:]],
+    ]
+    sc = score_v95_predictions(fam_cases, preds)
+    row = sc["scenarios"][0]
+    assert row["eligibility"] == "PARTIAL_UNSUPPORTED"
+    assert row["status"] == CaseStatus.PASS.value
+    assert row["complete_family_accuracy"] == 1.0
+
+    # 2. Duplicate prediction case_id must NEVER silently PASS
+    dup_preds = [
+        V95Prediction(case_id=fam_cases[0].case_id, status=CaseStatus.PASS, answer=fam_cases[0].gold_answer, trace=fam_cases[0].gold_trace),
+        V95Prediction(case_id=fam_cases[0].case_id, status=CaseStatus.PASS, answer=fam_cases[0].gold_answer, trace=fam_cases[0].gold_trace),
+    ]
+    dup_sc = score_v95_predictions([fam_cases[0]], dup_preds)
+    assert dup_sc["manifest_coverage"]["duplicates"] == [fam_cases[0].case_id]
+    assert dup_sc["scenarios"][0]["status"] == CaseStatus.ADAPTER_ERROR.value
+    assert dup_sc["scenarios"][0]["eligibility"] == "DUPLICATE_PREDICTIONS"
+
+    # 3. Reading or doing arithmetic on a tombstoned register must raise in BOTH interpreters
+    for fn in (interpret_registers_a, interpret_registers_b):
+        with pytest.raises(ValueError, match="tombstoned"):
+            fn([1, 2], [("DEL", 0, 0), ("INC", 0, 0)], 13)
+        with pytest.raises(ValueError, match="tombstoned"):
+            fn([1, 2], [("DEL", 0, 0), ("COPY", 1, 0)], 13)
+    # Overwriting a deleted dst from a live src remains valid
+    assert interpret_registers_a([1, 2], [("DEL", 0, 0), ("COPY", 0, 1)], 13) == (
+        interpret_registers_b([1, 2], [("DEL", 0, 0), ("COPY", 0, 1)], 13)
+    )
+
+    # 4. Cache metadata signature includes protocol version consistently
+    sig = V95PredictionCache.metadata_signature(parameter_digest="abc", decoder_config={"temp": 0.0})
+    assert "gauntlet-v95-protocol-v1" in sig
+
+    # 5. Zip-slip traversal must be blocked in load_handoff_bundle
+    bad_zip = tmp_path / "evil.zip"
+    with zipfile.ZipFile(bad_zip, "w") as zf:
+        zf.writestr("../escape.txt", "boom")
+    with pytest.raises(AdapterContractError) as exc:
+        load_handoff_bundle(bad_zip)
+    assert exc.value.code == "ZIP_PATH_TRAVERSAL"
+
+    # 6. Zero intra-split exact duplicates in canonical V9.5 suite
+    health = validate_panel_health(all_cases)
+    assert health["accepted"] is True
+    assert health["dedup"]["intra_split_exact_duplicates"] == 0

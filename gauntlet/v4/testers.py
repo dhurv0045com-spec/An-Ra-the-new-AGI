@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
 import math
 import time
-from typing import Any, Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import asdict, dataclass, field
+from typing import Any
 
 import torch
 
@@ -13,13 +14,12 @@ from anra_v5.planthir.resources import measure_process_memory_bytes
 from gauntlet.contracts import canonical_sha256
 from gauntlet.scoring.stats import exact_mcnemar_test, holm_bonferroni_adjust, wilson_ci
 from gauntlet.v4.io_contract import (
+    NATIVE_KV_RENDERER,
+    UNSEEN_PROSE_RENDERER,
     AdapterContractError,
     IOContractKind,
-    LiveModelAdapter,
-    NATIVE_KV_RENDERER,
     PromptRenderer,
     StructuredTaskCase,
-    UNSEEN_PROSE_RENDERER,
     VerdictStatus,
     run_io_handshake,
     strict_parse_and_score,

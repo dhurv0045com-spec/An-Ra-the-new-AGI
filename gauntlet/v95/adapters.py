@@ -2,16 +2,25 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import math
-from typing import Any, Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
 
 import torch
 
 from gauntlet.contracts import canonical_sha256
-from gauntlet.v4.io_contract import AdapterContractError, compute_module_parameter_digest
-from gauntlet.v95.schema import CanonicalCase, CaseStatus, EvalTrack, InputPrivilege, V95_PROTOCOL_VERSION
-from gauntlet.v95.worlds import exact_decision_q_values, solve_case_oracle_b
+from gauntlet.v4.io_contract import (
+    AdapterContractError,
+    compute_module_parameter_digest,
+)
+from gauntlet.v95.schema import (
+    V95_PROTOCOL_VERSION,
+    CanonicalCase,
+    CaseStatus,
+    EvalTrack,
+)
+from gauntlet.v95.worlds import exact_decision_q_values
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +63,39 @@ class V95Prediction:
             "error_detail": self.error_detail,
             "from_cache": self.from_cache,
         }
+
+    @classmethod
+    def from_dict(cls, payload: Mapping[str, Any]) -> V95Prediction:
+        if not isinstance(payload, Mapping) or not payload.get("case_id"):
+            raise AdapterContractError("INVALID_PREDICTION_RECORD", "Prediction record must be a mapping with non-empty case_id", probe_name="cold_rescore")
+        status = CaseStatus(str(payload["status"]))
+        nv = payload.get("numeric_value")
+        if nv is not None:
+            if isinstance(nv, bool) or not isinstance(nv, (int, float)) or not math.isfinite(float(nv)):
+                raise AdapterContractError("NON_FINITE_NUMERIC", f"Invalid numeric_value {nv!r}", probe_name="cold_rescore")
+            nv = float(nv)
+        conf = payload.get("confidence")
+        if conf is not None:
+            if isinstance(conf, bool) or not isinstance(conf, (int, float)) or not math.isfinite(float(conf)):
+                raise AdapterContractError("NON_FINITE_CONFIDENCE", f"Invalid confidence {conf!r}", probe_name="cold_rescore")
+            conf = float(conf)
+        trace_raw = payload.get("trace") or ()
+        if not isinstance(trace_raw, (list, tuple)) or any(not isinstance(x, str) for x in trace_raw):
+            raise AdapterContractError("INVALID_TRACE_TYPE", "trace must be a sequence of strings", probe_name="cold_rescore")
+        ans = payload.get("answer")
+        if ans is not None and not isinstance(ans, str):
+            raise AdapterContractError("INVALID_ANSWER_TYPE", f"answer must be str, got {type(ans).__name__}", probe_name="cold_rescore")
+        return cls(
+            case_id=str(payload["case_id"]),
+            status=status,
+            answer=ans,
+            trace=tuple(trace_raw),
+            confidence=conf,
+            numeric_value=nv,
+            error_code=payload.get("error_code"),
+            error_detail=payload.get("error_detail"),
+            from_cache=bool(payload.get("from_cache", False)),
+        )
 
 
 class V95SubjectAdapter:
@@ -165,7 +207,7 @@ class V95SubjectAdapter:
                 error_code=exc.code,
                 error_detail=exc.detail,
             )
-        except BaseException as exc:
+        except Exception as exc:  # noqa: BLE001 - intentional isolation of user predict_fn into ADAPTER_ERROR
             return V95Prediction(
                 case_id=case.case_id,
                 status=CaseStatus.ADAPTER_ERROR,
@@ -193,7 +235,7 @@ class V95SubjectAdapter:
             return {"status": CaseStatus.PASS.value, "shape": list(out.shape)}
         except AdapterContractError as exc:
             return {"status": CaseStatus.ADAPTER_ERROR.value, "code": exc.code, "detail": exc.detail}
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - intentional isolation of user logits_fn into ADAPTER_ERROR
             return {"status": CaseStatus.ADAPTER_ERROR.value, "code": "MISSING_LOGITS", "detail": str(exc)}
 
     def run_intervention(self, case: CanonicalCase, mode: str) -> V95Prediction:
@@ -210,7 +252,7 @@ class V95SubjectAdapter:
             return self._coerce_output(case, raw)
         except AdapterContractError as exc:
             return V95Prediction(case_id=case.case_id, status=CaseStatus.ADAPTER_ERROR, error_code=exc.code, error_detail=exc.detail)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - intentional isolation of user intervention_fn into ADAPTER_ERROR
             return V95Prediction(case_id=case.case_id, status=CaseStatus.ADAPTER_ERROR, error_code="INTERVENTION_ERROR", error_detail=str(exc))
 
 
@@ -241,6 +283,15 @@ class V95PredictionCache:
                 "protocol_version": protocol_version,
             }
         )
+
+    @staticmethod
+    def metadata_signature(
+        *,
+        parameter_digest: str,
+        decoder_config: Mapping[str, Any],
+        protocol_version: str = V95_PROTOCOL_VERSION,
+    ) -> str:
+        return f"{parameter_digest}:{canonical_sha256(dict(decoder_config))}:{protocol_version}"
 
     def put(self, key: str, pred: V95Prediction, *, metadata_signature: str) -> None:
         self._store[key] = {"pred": pred.to_dict(), "meta_sig": metadata_signature}
@@ -295,13 +346,14 @@ def verify_adapter_contract(adapter: V95SubjectAdapter, sample_cases: Sequence[C
     # Prove cached and uncached predictions agree identically
     cache = V95PredictionCache()
     dig = adapter.parameter_digest()
+    meta_sig = cache.metadata_signature(parameter_digest=dig, decoder_config=adapter.decoder_config)
     for c, p in zip(sample_cases, preds_uncached):
         k = cache.build_key(subject_id=adapter.subject_id, parameter_digest=dig, decoder_config=adapter.decoder_config, case=c)
-        cache.put(k, p, metadata_signature=f"{dig}:{canonical_sha256(adapter.decoder_config)}")
+        cache.put(k, p, metadata_signature=meta_sig)
     cache_ok = True
     for c, p_unc in zip(sample_cases, preds_uncached):
         k = cache.build_key(subject_id=adapter.subject_id, parameter_digest=dig, decoder_config=adapter.decoder_config, case=c)
-        p_c = cache.get(k, expected_meta_sig=f"{dig}:{canonical_sha256(adapter.decoder_config)}")
+        p_c = cache.get(k, expected_meta_sig=meta_sig)
         if p_c is None or p_c.answer != p_unc.answer or p_c.trace != p_unc.trace or p_c.status != p_unc.status:
             cache_ok = False
     checks["cache_equivalence"] = cache_ok
