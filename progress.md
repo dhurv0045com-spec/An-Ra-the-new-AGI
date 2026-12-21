@@ -671,3 +671,6 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 ### 2026-12-21 | Codex + Luna + Terra | Port Y11 to dual T4 and add discrete feedback
 Preserved all four S50 budgets. Added Palantiri V9.5 dispatch/snapshots, live GAUNTLET stages, paired rollout controls, compact replay and a separate GPU notebook builder.
 4 CPU tests passed including partial FULL recovery and cold replay. Both full-size CPU Stage 0 probes passed 10/10. No CUDA training or private confirmation.
+
+### 2026-12-21 | Codex | Publish standalone Y11 T4 x2
+Verified the source pin, notebook schema, CPU rejection, offline extraction, public preflight and Downloads copy. Full Kaggle training remains pending.
