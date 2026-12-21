@@ -1,5 +1,9 @@
 # Hitchhiker research handoff
 
+## Y11 dual T4 release | 2026-12-21
+
+[Run All notebook](notebooks/AVENDI_Y11_T4X2.ipynb) | [Design, evidence and recovery](research/avendi/AVENDI_Y11_T4X2.md). Four S50 fits, Palantiri V9.5 recovery, live GAUNTLET v4 and a discrete feedback probe. No inputs for a fresh run. GPU results pending.
+
 ## V8-Y10 owner results | 2026-12-17
 
 **152/152 fits completed.** [Detailed owner report](Experiment%20Result/Avendi-V8-Y10/owner-run/RESULTS.md) · [Per-seed metrics and verification](Experiment%20Result/Avendi-V8-Y10/owner-run/METRICS.json)

@@ -667,3 +667,7 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 - Synced `anra_v5/planthir/{__init__.py,archives.py,gauntlet_bridge.py,v95_campaign.py}`, `research/planthir/V95_EXECUTION_RECOVERY_GUIDE.md`, and `tests/test_planthir_v95_execution_recovery.py` verbatim from `palantiri` (`4d6d8d2a`).
 - Preserved `gauntlet/` (`d78c5957`), `anra_v5/palantiri/tpu.py`, and `experiments/avendi_y11/` unchanged.
 - Verification running on CPU; live GPU/TPU execution remains pending.
+
+### 2026-12-21 | Codex + Luna + Terra | Port Y11 to dual T4 and add discrete feedback
+Preserved all four S50 budgets. Added Palantiri V9.5 dispatch/snapshots, live GAUNTLET stages, paired rollout controls, compact replay and a separate GPU notebook builder.
+4 CPU tests passed including partial FULL recovery and cold replay. Both full-size CPU Stage 0 probes passed 10/10. No CUDA training or private confirmation.
