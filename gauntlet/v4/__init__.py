@@ -19,6 +19,7 @@ from gauntlet.v4.io_contract import (
     IOContractKind,
     LiveModelAdapter,
     PromptRenderer,
+    StatisticalComputationError,
     StructuredTaskCase,
     VerdictStatus,
     run_io_handshake,
@@ -26,6 +27,7 @@ from gauntlet.v4.io_contract import (
 )
 from gauntlet.v4.runner import (
     LiveEvalContext,
+    replay_stage2_from_saved,
     run_single_tester,
     run_stage0_preflight,
     run_stage1_checkpoint,
@@ -64,6 +66,7 @@ __all__ = [
     "LiveEvalContext",
     "LiveModelAdapter",
     "PromptRenderer",
+    "StatisticalComputationError",
     "StructuredTaskCase",
     "TesterSpec",
     "TesterVerdict",
@@ -77,6 +80,7 @@ __all__ = [
     "build_relational_tasks",
     "list_v4_testers",
     "load_handoff_bundle",
+    "replay_stage2_from_saved",
     "run_full_self_calibration",
     "run_io_handshake",
     "run_single_tester",

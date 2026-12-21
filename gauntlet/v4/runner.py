@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 import traceback
 from collections.abc import Callable, Mapping, Sequence
@@ -12,12 +13,14 @@ from typing import Any
 
 import torch
 
+from gauntlet.contracts import serialize_json
 from gauntlet.v4.io_contract import (
     NATIVE_KV_RENDERER,
     AdapterContractError,
     IOContractKind,
     LiveModelAdapter,
     PromptRenderer,
+    StatisticalComputationError,
     StructuredTaskCase,
     VerdictStatus,
     strict_parse_and_score,
@@ -50,6 +53,7 @@ class LiveEvalContext:
     arm_reports: Sequence[Mapping[str, Any]] = ()
     sealed_cases: Mapping[str, Any] | None = None
     limits: Mapping[str, Any] = field(default_factory=dict)
+    comparisons_path: Path | None = None
     initial_digest: str | None = None
     initial_digest_error: BaseException | None = None
     _cache: dict[tuple[str, str], list[Any]] = field(default_factory=dict)
@@ -152,10 +156,28 @@ def _execute_tester_isolated(
             root_cause={"code": exc.code, "subsystem": f"adapter@{exc.probe_name}", "detail": exc.detail, "next_action": "Fix adapter IOContract / device / output schema."},
             g_corr_hint=f"FIX_ADAPTER_{exc.code}",
         )
-    except Exception as exc:  # noqa: BLE001 - intentional per-tester crash/OOM isolation into ADAPTER_ERROR
-        if _is_oom_error(exc) and torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        code = "CUDA_OOM" if _is_oom_error(exc) else "TESTER_RUNTIME_EXCEPTION"
+    except StatisticalComputationError as exc:
+        dt = round((time.perf_counter() - t0) * 1000.0, 3)
+        return TesterVerdict(
+            test_id=spec.test_id,
+            name=spec.name,
+            stage=spec.stage,
+            category=spec.category,
+            status=VerdictStatus.ADAPTER_ERROR,
+            metric_name="score",
+            elapsed_ms=dt,
+            reason=exc.detail,
+            root_cause={
+                "code": exc.code,
+                "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                "subsystem": "statistics",
+                "detail": exc.detail,
+                "next_action": "Fix numerical stability in the statistical implementation (do NOT reduce batch size or blame the model).",
+                "context": exc.context,
+            },
+            g_corr_hint="FIX_STATISTICAL_IMPLEMENTATION",
+        )
+    except ArithmeticError as exc:
         dt = round((time.perf_counter() - t0) * 1000.0, 3)
         tb_tail = "".join(traceback.format_exception_only(type(exc), exc)).strip()
         return TesterVerdict(
@@ -167,7 +189,45 @@ def _execute_tester_isolated(
             metric_name="score",
             elapsed_ms=dt,
             reason=tb_tail,
-            root_cause={"code": code, "subsystem": "runtime_execution", "detail": tb_tail, "next_action": "Reduce batch size or inspect failing runtime hook."},
+            root_cause={
+                "code": "STATISTICAL_COMPUTATION_ERROR",
+                "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                "subsystem": "statistics",
+                "detail": tb_tail,
+                "next_action": "Fix numerical overflow/precision in the statistical calculation (do NOT reduce batch size or blame the model).",
+            },
+            g_corr_hint="FIX_STATISTICAL_IMPLEMENTATION",
+        )
+    except Exception as exc:  # noqa: BLE001 - intentional per-tester crash/OOM isolation into ADAPTER_ERROR
+        is_oom = _is_oom_error(exc)
+        if is_oom and torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        code = "CUDA_OOM" if is_oom else "TESTER_RUNTIME_EXCEPTION"
+        error_class = "GPU_MEMORY_FAILURE" if is_oom else "RUNTIME_EXECUTION_FAILURE"
+        subsystem = "gpu_memory" if is_oom else "runtime_execution"
+        next_action = (
+            "Reduce batch size or free CUDA VRAM, then retry."
+            if is_oom
+            else "Inspect the failing runtime traceback and error context (this is NOT a CUDA OOM failure)."
+        )
+        dt = round((time.perf_counter() - t0) * 1000.0, 3)
+        tb_tail = "".join(traceback.format_exception_only(type(exc), exc)).strip()
+        return TesterVerdict(
+            test_id=spec.test_id,
+            name=spec.name,
+            stage=spec.stage,
+            category=spec.category,
+            status=VerdictStatus.ADAPTER_ERROR,
+            metric_name="score",
+            elapsed_ms=dt,
+            reason=tb_tail,
+            root_cause={
+                "code": code,
+                "error_class": error_class,
+                "subsystem": subsystem,
+                "detail": tb_tail,
+                "next_action": next_action,
+            },
             g_corr_hint=f"RESOLVE_{code}",
         )
 
@@ -303,24 +363,86 @@ def run_stage2_campaign(
     sealed_cases: Mapping[str, Any] | None = None,
     out_dir: str | Path | None = None,
     leaderboard_path: str | Path | None = None,
+    comparisons_path: str | Path | None = None,
+    predictions_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Stage 2 (Campaign End): Matched exposure, paired stats, regression matrix, sealed confirmation."""
+    """Stage 2 (Campaign End): Matched exposure, paired stats, regression matrix, sealed confirmation.
+
+    Persists comparisons incrementally (JSONL) and saves replay inputs for independent Stage 2 replay
+    without retraining whenever `out_dir` (or explicit paths) is supplied.
+    """
     t0 = time.perf_counter()
-    ctx = LiveEvalContext(arm_reports=list(arm_reports), sealed_cases=sealed_cases)
+    out_p = Path(out_dir) if out_dir is not None else None
+    if out_p is not None:
+        out_p.mkdir(parents=True, exist_ok=True)
+    comp_p = Path(comparisons_path) if comparisons_path is not None else (out_p / "STAGE2_COMPARISONS.jsonl" if out_p is not None else None)
+    if comp_p is not None:
+        comp_p.parent.mkdir(parents=True, exist_ok=True)
+        # Start fresh JSONL for this Stage 2 invocation so re-runs do not silently duplicate lines
+        comp_p.write_text("", encoding="utf-8")
+
+    replay_p = Path(predictions_path) if predictions_path is not None else (out_p / "STAGE2_REPLAY_INPUTS.json" if out_p is not None else None)
+    if replay_p is not None:
+        replay_p.parent.mkdir(parents=True, exist_ok=True)
+        replay_payload = {
+            "schema": "gauntlet-v4-stage2-replay-inputs-v1",
+            "saved_at": datetime.now(UTC).isoformat(),
+            "arm_reports": [
+                dict(r) if isinstance(r, Mapping) else r
+                for r in arm_reports
+            ],
+            "sealed_cases_included": False,
+        }
+        replay_p.write_text(serialize_json(replay_payload), encoding="utf-8")
+
+    ctx = LiveEvalContext(arm_reports=list(arm_reports), sealed_cases=sealed_cases, comparisons_path=comp_p)
     verdicts = [_execute_tester_isolated(spec, fn, ctx) for spec, fn in V4_TESTER_SPECS if spec.stage == 2]
     rep = _build_stage_report(
         stage=2,
         model_id=f"campaign_{len(arm_reports)}_arms",
         architecture_id="cross_arm",
-        device=str(arm_reports[0].get("device", "unknown")) if arm_reports else "unknown",
-        contract_kind=arm_reports[0].get("contract_kind") if arm_reports else None,
+        device=str(arm_reports[0].get("device", "unknown")) if (arm_reports and isinstance(arm_reports[0], Mapping)) else "unknown",
+        contract_kind=arm_reports[0].get("contract_kind") if (arm_reports and isinstance(arm_reports[0], Mapping)) else None,
         verdicts=verdicts,
         ctx=ctx,
         elapsed_ms=(time.perf_counter() - t0) * 1000.0,
     )
-    if out_dir is not None:
-        paths = write_gpu_scorecard(list(arm_reports) + [rep], out_dir, leaderboard_path=leaderboard_path)
+    if comp_p is not None:
+        rep["comparisons_path"] = str(comp_p)
+    if replay_p is not None:
+        rep["replay_inputs_path"] = str(replay_p)
+    if out_p is not None:
+        paths = write_gpu_scorecard(list(arm_reports) + [rep], out_p, leaderboard_path=leaderboard_path)
         rep["scorecard_paths"] = {k: str(v) for k, v in paths.items()}
+    return rep
+
+
+def replay_stage2_from_saved(
+    inputs_path: str | Path,
+    *,
+    sealed_cases: Mapping[str, Any] | None = None,
+    out_dir: str | Path | None = None,
+    leaderboard_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Independently replay Stage 2 cross-arm comparisons from saved predictions without retraining."""
+    p = Path(inputs_path)
+    if p.is_dir():
+        p = p / "STAGE2_REPLAY_INPUTS.json"
+    if not p.is_file():
+        raise FileNotFoundError(f"Saved Stage 2 replay inputs not found: {p}")
+    payload = json.loads(p.read_text(encoding="utf-8"))
+    if payload.get("schema") != "gauntlet-v4-stage2-replay-inputs-v1":
+        raise ValueError(f"Unexpected replay inputs schema: {payload.get('schema')!r}")
+    arm_reports = payload.get("arm_reports")
+    if not isinstance(arm_reports, Sequence) or isinstance(arm_reports, (str, bytes)):
+        raise TypeError("Saved replay inputs missing valid 'arm_reports' sequence")
+    rep = run_stage2_campaign(
+        arm_reports,
+        sealed_cases=sealed_cases,
+        out_dir=out_dir,
+        leaderboard_path=leaderboard_path,
+    )
+    rep["replayed_from"] = str(p)
     return rep
 
 
