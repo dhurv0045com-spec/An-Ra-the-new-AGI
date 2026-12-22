@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 22M model, training and results](Experiment%20Result/Xavier/README.md)
+
 [Source reliability and shared errors](Experiment%20Result/Hexcore-Source-Trust/README.md)
 
 [Robust novelty under unreliable evidence](Experiment%20Result/Hexcore-Robust-Novelty/README.md)

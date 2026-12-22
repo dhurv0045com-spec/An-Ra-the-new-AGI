@@ -1,0 +1,30 @@
+{
+  "seed": 2401,
+  "steps": 128,
+  "trainable": 22086149,
+  "initial": {
+    "state_accuracy": 0.2197265625,
+    "exact": 2,
+    "rows": 256,
+    "neural_exact": 2,
+    "hits": 0
+  },
+  "with_memory": {
+    "state_accuracy": 0.2255859375,
+    "exact": 4,
+    "rows": 256,
+    "neural_exact": 2,
+    "hits": 2
+  },
+  "trained": {
+    "state_accuracy": 0.970703125,
+    "exact": 230,
+    "rows": 256,
+    "neural_exact": 230,
+    "hits": 2
+  },
+  "retained": 16,
+  "memory_bytes": 14293,
+  "frozen": 940,
+  "reload_ok": true
+}

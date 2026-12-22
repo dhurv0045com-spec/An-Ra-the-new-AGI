@@ -768,3 +768,7 @@ Four colluders fooled the default in every case. The stricter setting abstained 
 ### 2026-12-23 - Codex - Source reliability and shared errors
 Ran 96 CPU comparisons and 38 tests. Learned scheduling preserved passive recall and 205 skills in 14,308 persistent tensor bytes.
 Delayed copying fooled static profiles 252 times. Independent monitoring made zero errors and abstained 364 times in that condition.
+
+### 2026-12-23 - Codex - Xavier 22M integrated CPU model
+Trained 128 updates with replay, restored the pilot checkpoint, ran 44 tests and verified the standalone ZIP demo.
+Xavier scored 332/384 on fresh ordinary rules against 342 for centroids. Eight anchors per draw restored 332 after channel permutation.
