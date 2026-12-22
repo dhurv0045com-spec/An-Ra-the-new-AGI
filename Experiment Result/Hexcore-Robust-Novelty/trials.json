@@ -1,0 +1,1831 @@
+[
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 856,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4280,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4280,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17120,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 856,
+    "false_novel": 17,
+    "false_familiar": 13,
+    "correct": 226
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4290,
+    "correct": 255,
+    "false_novel": 1
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5789,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26661,
+    "uncertain": 56,
+    "correct": 200
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 998,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4280,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5585,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 11180,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 998,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 247,
+    "false_familiar": 7,
+    "false_novel": 2
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7619,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 28616,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 998,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4990,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6409,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 998,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4990,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5806,
+    "false_novel": 48,
+    "false_familiar": 208
+  },
+  {
+    "seed": 2201,
+    "size": 48,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 11180,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 868,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4340,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4340,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17360,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 855,
+    "correct": 229,
+    "false_familiar": 17,
+    "false_novel": 10
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4345,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5817,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26988,
+    "uncertain": 48,
+    "correct": 208
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1008,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4340,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5645,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10760,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1008,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4345,
+    "correct": 251,
+    "false_novel": 4,
+    "false_familiar": 1
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7513,
+    "correct": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 28008,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1008,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5040,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6262,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1008,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5040,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5847,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2201,
+    "size": 205,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10760,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 872,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4360,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4360,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17440,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 872,
+    "correct": 229,
+    "false_familiar": 15,
+    "false_novel": 12
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4365,
+    "correct": 254,
+    "false_novel": 1,
+    "false_familiar": 1
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5812,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26979,
+    "correct": 202,
+    "uncertain": 54
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 983,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4360,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5665,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 9720,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 983,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4380,
+    "correct": 246,
+    "false_familiar": 8,
+    "false_novel": 2
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7569,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 27905,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 983,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4915,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5898,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 983,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4915,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5722,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2202,
+    "size": 48,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 9720,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 896,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4480,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4480,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17920,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 883,
+    "correct": 224,
+    "false_familiar": 19,
+    "false_novel": 13
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4480,
+    "correct": 255,
+    "false_novel": 1
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5935,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 27626,
+    "uncertain": 66,
+    "correct": 190
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 996,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4480,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5790,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10660,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 996,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4495,
+    "correct": 248,
+    "false_familiar": 3,
+    "false_novel": 5
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7692,
+    "correct": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 27058,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 996,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4980,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6227,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 996,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4980,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5781,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2202,
+    "size": 205,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10660,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 860,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17200,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 865,
+    "correct": 232,
+    "false_novel": 10,
+    "false_familiar": 14
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 255,
+    "false_familiar": 1
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5568,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26412,
+    "correct": 205,
+    "uncertain": 51
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 975,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5625,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10100,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 975,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4325,
+    "correct": 248,
+    "false_familiar": 8
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7312,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26260,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 975,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4875,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6031,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 975,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4875,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5700,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2203,
+    "size": 48,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10100,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 852,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4260,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4260,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17040,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 855,
+    "correct": 226,
+    "false_familiar": 16,
+    "false_novel": 14
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4255,
+    "correct": 255,
+    "false_familiar": 1
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5526,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26179,
+    "correct": 212,
+    "uncertain": 44
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1000,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4260,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5560,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 11220,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1000,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4290,
+    "correct": 251,
+    "false_novel": 5
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7181,
+    "correct": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 27754,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1000,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5000,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6423,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1000,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5000,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5810,
+    "false_novel": 205,
+    "false_familiar": 51
+  },
+  {
+    "seed": 2203,
+    "size": 205,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 11220,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 860,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17200,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 857,
+    "correct": 220,
+    "false_familiar": 22,
+    "false_novel": 14
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4295,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5648,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26557,
+    "correct": 211,
+    "uncertain": 45
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1011,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4300,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5615,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 11120,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1011,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4305,
+    "correct": 252,
+    "false_familiar": 2,
+    "false_novel": 2
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7391,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 27178,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1011,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5055,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6388,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1011,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5055,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5868,
+    "false_familiar": 208,
+    "false_novel": 48
+  },
+  {
+    "seed": 2204,
+    "size": 48,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 11120,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "clean",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 892,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "clean",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4460,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "clean",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 4460,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "clean",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 17840,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "noise",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 892,
+    "correct": 229,
+    "false_familiar": 18,
+    "false_novel": 9
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "noise",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4455,
+    "correct": 255,
+    "false_familiar": 1
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "noise",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5848,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "noise",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 27466,
+    "correct": 197,
+    "uncertain": 59
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "liar",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1001,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "liar",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4460,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "liar",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5775,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "liar",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10780,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "mixed",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1001,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "mixed",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 4495,
+    "correct": 244,
+    "false_novel": 10,
+    "false_familiar": 2
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "mixed",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 7417,
+    "correct": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "mixed",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 26672,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "split",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1001,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "split",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5005,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "split",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 6269,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "split",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 3840,
+    "uncertain": 256
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "collusion",
+    "mode": "single",
+    "bytes": 14311,
+    "queries": 1001,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "collusion",
+    "mode": "vote",
+    "bytes": 14311,
+    "queries": 5005,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "collusion",
+    "mode": "robust",
+    "bytes": 14311,
+    "queries": 5806,
+    "false_familiar": 51,
+    "false_novel": 205
+  },
+  {
+    "seed": 2204,
+    "size": 205,
+    "case": "collusion",
+    "mode": "strict",
+    "bytes": 14311,
+    "queries": 10780,
+    "uncertain": 256
+  }
+]

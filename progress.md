@@ -760,3 +760,7 @@ Related contexts gained 172 exact answers with no correct losses under clean evi
 ### 2026-12-23 - Codex - Adaptive novelty detection
 Screened 8,192 synthetic rule cases with 26,120 clean requests, zero incorrect decisions and at most 14,336 persistent tensor bytes.
 Passed 27 tests and reproduced 128 rows after adding evidence reuse. A three-request cap left 3,644 cases uncertain.
+
+### 2026-12-23 - Codex - Robust novelty with unreliable sources
+Ran 192 CPU comparisons and 33 tests. Default screening resolved all 2,048 mixed cases correctly and preserved stored tensors.
+Four colluders fooled the default in every case. The stricter setting abstained in every collusion case.

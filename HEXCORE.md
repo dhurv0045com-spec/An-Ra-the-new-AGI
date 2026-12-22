@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Robust novelty under unreliable evidence](Experiment%20Result/Hexcore-Robust-Novelty/README.md)
+
 [Evidence-efficient novelty detection](Experiment%20Result/Hexcore-Novelty/README.md)
 
 [Guarded transfer to related contexts](Experiment%20Result/Hexcore-Transfer/README.md)
