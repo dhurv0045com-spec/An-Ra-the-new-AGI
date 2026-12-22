@@ -752,3 +752,7 @@ Ran 160 CPU streams. Elastic retained prior answers over 97,259 correct-probe ch
 ### 2026-12-22 - Codex - Evidence-driven self-correction
 Added budgeted context audits and exact-view corrections. Passed 17 CPU tests and reproduced 32 trials byte for byte.
 Risk ranking repaired 355 wrong hits versus 165 at equal query cost. Fresh unaudited predictions stayed unchanged.
+
+### 2026-12-23 - Codex - Guarded transfer of verified corrections
+Ran 120 development and 144 final CPU trials. Reproduced final results byte for byte and passed 22 tests.
+Related contexts gained 172 exact answers with no correct losses under clean evidence. Conflict probes saw 15 wrong-to-wrong switches.

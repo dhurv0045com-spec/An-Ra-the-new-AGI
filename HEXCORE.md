@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Guarded transfer to related contexts](Experiment%20Result/Hexcore-Transfer/README.md)
+
 [Evidence-driven self-correction](Experiment%20Result/Hexcore-Correction/README.md)
 
 [Consolidation and stress tests](Experiment%20Result/Hexcore-Consolidation/README.md)
