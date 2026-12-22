@@ -76,8 +76,24 @@ class NeuralMemory(nn.Module):
         h = x if self.policy == "raw" else F.pad(self.net(x), (0, 4))
         return F.normalize(h, dim=1)
 
+    def candidates(self):
+        return self.hypotheses
+
+    def rule_table(self):
+        h, v = self.decoded()
+        return (h.tanh() @ v).argmax(2)
+
+    def key_table(self):
+        return self.keys
+
+    def route_scores(self, z):
+        return z @ self.keys.T
+
+    def route_limit(self):
+        return len(self.keys)
+
     def routes(self, z):
-        score = z @ self.keys.T
+        score = self.route_scores(z)
         valid = (score >= self.threshold) & (self.refs >= 0)
         idx = (
             valid.long().argmax(1)
@@ -90,9 +106,8 @@ class NeuralMemory(nn.Module):
     def predict(self, x):
         # Each row is the prediction for all four input states. -1 means abstain.
         route = self.routes(self.encode(x))
-        h, v = self.decoded()
-        rules = (h.tanh() @ v).argmax(2)
-        return torch.where(route[:, None] >= 0, rules[route], -1)
+        rules = self.rule_table()
+        return torch.where(route[:, None] >= 0, rules[route.long()], -1)
 
     @torch.enable_grad()
     def train_skill(self, labels):
@@ -128,17 +143,16 @@ class NeuralMemory(nn.Module):
         if route >= 0:
             return "hit", 0, False
         s, k = map(int, self.cursor)
-        if s == len(self.keys) and self.policy != "fifo":
+        if s == self.route_limit() and self.policy != "fifo":
             return "route_full", 0, False
         used = (self.refs >= 0).nonzero().flatten()
-        h, v = self.decoded()
         donor = None
-        choices = self.hypotheses
+        choices = self.candidates()
         weights = torch.full((len(choices),), 1 / len(choices), dtype=torch.float64)
         if len(used):
-            slot = used[(self.keys[used] @ z[0]).argmax()]
+            slot = used[(self.key_table()[used] @ z[0]).argmax()]
             i = self.refs[slot]
-            donor = (h[i].tanh() @ v[i]).argmax(1)
+            donor = self.rule_table()[int(i)]
             weights *= 0.5
             weights[(choices == donor).all(1)] += 0.5
 
@@ -210,10 +224,9 @@ class NeuralMemory(nn.Module):
             raise ValueError("clean protected resolution requires 0..4 probes")
         z = self.encode(view.reshape(1, 16))
         candidates = self.refs[
-            ((self.keys @ z[0]) >= self.threshold) & (self.refs >= 0)
+            (self.route_scores(z)[0] >= self.threshold) & (self.refs >= 0)
         ].unique()
-        h, v = self.decoded()
-        rules = (h[candidates].tanh() @ v[candidates]).argmax(2).unique(dim=0)
+        rules = self.rule_table()[candidates.long()].unique(dim=0)
         evidence = {}
         while len(evidence) < budget:
             if not len(rules) and not learn:

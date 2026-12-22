@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Consolidation and stress tests](Experiment%20Result/Hexcore-Consolidation/README.md)
+
 [Neural context discovery and bounded continual learning](Experiment%20Result/Hexcore-Neural-Memory/README.md)
 
 [Adaptive learner, query budgets and retention tests](Experiment%20Result/Hexcore-Adaptive-Learner/README.md)
