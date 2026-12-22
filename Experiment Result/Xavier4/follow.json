@@ -1,0 +1,731 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "rows": [
+    {
+      "seed": 6201,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1952,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 727,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6201,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 727,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6201,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 727,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6202,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1824,
+      "complete": 1920,
+      "rollout16": 32,
+      "planned": 64,
+      "goals": 14,
+      "actions": 743,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6202,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 753,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6202,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1816,
+      "complete": 1920,
+      "rollout16": 32,
+      "planned": 64,
+      "goals": 14,
+      "actions": 743,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6203,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 7,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1952,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 754,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6203,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 7,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 754,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6203,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 7,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 754,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6204,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1888,
+      "complete": 1984,
+      "rollout16": 48,
+      "planned": 64,
+      "goals": 26,
+      "actions": 720,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6204,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 742,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6204,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1880,
+      "complete": 1984,
+      "rollout16": 48,
+      "planned": 64,
+      "goals": 26,
+      "actions": 720,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6205,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1952,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 713,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6205,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 713,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6205,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 713,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6206,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1952,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 731,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6206,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 731,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6206,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 6,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 731,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6207,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1888,
+      "complete": 1984,
+      "rollout16": 50,
+      "planned": 64,
+      "goals": 23,
+      "actions": 697,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6207,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 723,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6207,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 723,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6208,
+      "domain": "cargo",
+      "mode": "full",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 0,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1952,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 714,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6208,
+      "domain": "cargo",
+      "mode": "targeted",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 714,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "seed": 6208,
+      "domain": "cargo",
+      "mode": "random",
+      "records": 96,
+      "consumed": 96,
+      "divergences": 5,
+      "violations": 0,
+      "probes": 8,
+      "distinct": 104,
+      "held": 1944,
+      "correct": 1944,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 714,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    }
+  ],
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  }
+}

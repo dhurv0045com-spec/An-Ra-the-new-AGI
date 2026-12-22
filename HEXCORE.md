@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 4 replay, interface alignment and targeted repair](Experiment%20Result/Xavier4/README.md)
+
 [Xavier 3 learned worlds, exploration and transfer](Experiment%20Result/Xavier3/README.md)
 
 [Xavier 2 continual learning and local GPU checks](Experiment%20Result/Xavier2/README.md)

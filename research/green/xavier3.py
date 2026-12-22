@@ -238,10 +238,20 @@ class Xavier3(nn.Module):
     def plan(self, name, start, goals):
         return compose(self.worlds[name].table().tolist(), start, goals)
 
+    FORMAT = "xavier-3"
+
+    def _records(self):
+        return {}
+
+    def _restore_records(self, records):
+        if records:
+            raise ValueError("unsupported replay records")
+
     def save(self, path):
         torch.save(
             {
-                "format": "xavier-3",
+                "format": self.FORMAT,
+                "records": self._records(),
                 "threshold": self.learner.memory.bank.threshold,
                 "core": self.learner.core.state_dict(),
                 "memory": self.learner.memory.state_dict(),
@@ -257,7 +267,7 @@ class Xavier3(nn.Module):
         from .xavier_memory import XavierMemory
 
         data = torch.load(path, map_location="cpu", weights_only=True)
-        if data["format"] not in ("xavier-2", "xavier-3"):
+        if data["format"] not in ("xavier-2", "xavier-3", cls.FORMAT):
             raise ValueError("expected Xavier 2 or 3")
         model = cls(
             Xavier2(XavierMemory.restore(encoder(), data["memory"], data["threshold"]))
@@ -266,6 +276,7 @@ class Xavier3(nn.Module):
         model.learner.accelerate(device)
         for name, state in data.get("worlds", {}).items():
             model.add_world(name).load_state_dict(state)
+        model._restore_records(data.get("records", {}))
         return model.eval()
 
 

@@ -784,3 +784,7 @@ Added an interaction-only domain and tests of sparse action prerequisites for th
 ### 2026-12-23 - Codex - Xavier 3 GPU experiments and release
 Completed 84 local GPU fits including diagnostics. Applied sparse transfer and tested sensor rereading, then verified the extracted CUDA demo.
 Passed 54 tests. Warehouse transfer completed 235/256 missions. Grid transfer tied two-feature fitting at 242/256. No sealed evaluation.
+
+### 2026-12-23 - Codex - Xavier 4 branch synthesis and verified repair
+Reviewed Elendril VX9.5 and Hitchhiker Y10. Ran 80 local CUDA comparisons and 58 regression tests. Verified the extracted ZIP demo.
+Full operation replay solved 486/512 cargo missions. A separate resettable probe study solved 512/512 with targeted queries.
