@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Neural context discovery and bounded continual learning](Experiment%20Result/Hexcore-Neural-Memory/README.md)
+
 [Adaptive learner, query budgets and retention tests](Experiment%20Result/Hexcore-Adaptive-Learner/README.md)
 
 [Adaptive growth, all-start execution and hidden-rule transfer](Experiment%20Result/Hexcore-Adaptive-Transfer/README.md)

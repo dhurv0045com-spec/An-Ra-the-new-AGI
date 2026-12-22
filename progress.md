@@ -740,3 +740,7 @@ The adaptive schedule gained 2.35 points over yoked schedules but lost shared-ta
 Implemented adaptive evidence requests, donor rejection, exact slot reuse, abstention and append-only growth.
 Checked 280 finite rules, 3,072 main streams and 128 fresh noise stress streams. No prior changes in 44,540 main adaptive checks.
 Supplied donor IDs, a finite hypothesis class and known noise remain limitations. No GPU or sealed confirmation.
+
+### 2026-12-22 - Codex - Neural context discovery and protected growth
+Ran 480 synthetic CPU streams. The 14,336-byte INT8 bank retained prior predictions over 39,534 correct-probe checks.
+Reproduced 432 passive streams and passed five test groups. Ambiguous cues require additional evidence. No sealed evaluation.
