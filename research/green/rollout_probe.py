@@ -19,16 +19,21 @@ def panel(seed, n, length, reversible):
     return d, (ops + d[:, None]) % 3, torch.stack(y, 1)
 
 
-def fit(seed, mode):
+def fit(seed, mode, paired=False, holdout=False):
     torch.manual_seed(seed)
     # Low rank shared embedding for domain and symbol, nonlinear dictionary.
     model = torch.nn.Sequential(
-        torch.nn.Linear(7, 12), torch.nn.Tanh(), torch.nn.Linear(12, 16)
+        torch.nn.Linear(12 if paired else 7, 10 if paired else 12),
+        torch.nn.Tanh(),
+        torch.nn.Linear(10 if paired else 12, 16),
     )
     opt = torch.optim.AdamW(model.parameters(), lr=0.015)
     features = torch.cat(
         (torch.eye(4).repeat_interleave(3, 0), torch.eye(3).repeat(4, 1)), 1
     )
+
+    if paired:
+        features = torch.eye(12)
 
     def bank():
         return model(features).view(4, 3, 4, 4).softmax(-1)
@@ -36,6 +41,13 @@ def fit(seed, mode):
     for t in range(160):
         L = (2, 4, 8)[t % 3]
         d, o, y = panel(seed * 10000 + t, 32, L, t % 2 == 0)
+        if holdout:
+            # Withhold only (domain 3, symbol 0). Fill those rows from domain 0
+            # which has the same operator coding. All 32 labels remain valid.
+            d = torch.where((d == 3) & (o == 0).any(1), 0, d)
+            assert not ((d == 3) & (o == 0).any(1)).any()
+            if paired == "shared":
+                d = d % 3
         p = F.one_hot(y[:, 0], 4).float()
         a = bank()[d[:, None], o]
         trace = []

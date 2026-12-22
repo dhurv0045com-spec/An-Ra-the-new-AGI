@@ -26,7 +26,7 @@ def schedule(seed, timing):
     return (1, 3, 5) if timing == "early" else (2, 4, 6)
 
 
-def fit(seed, reverse, timing, replay):
+def fit(seed, reverse, timing, replay, curriculum=None, activations=None):
     torch.manual_seed(seed)
     m = Learner(8)
     if timing == "wide":
@@ -35,6 +35,11 @@ def fit(seed, reverse, timing, replay):
     opt = torch.optim.Adam(m.parameters(), lr=0.01)
     events = schedule(seed, timing)
     order = list(range(8))[:: (-1 if reverse else 1)]
+
+    if curriculum is not None:
+        assert sorted(curriculum) == list(range(8))
+        order = curriculum
+        events = activations
 
     def sample(task, split, n=16):
         x, y = batch(seed, task, n, split, "cpu")

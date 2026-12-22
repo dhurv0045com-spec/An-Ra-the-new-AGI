@@ -731,3 +731,7 @@ External weights, fresh GPU inference and sealed confirmation remain outside thi
 ### 2026-12-22 - Codex - Growth and operator execution follow-up
 Reviewed Elendril 31b11050 and Hitchhiker f9b08455. Completed 180 growth and 24 neural operator CPU fits.
 Checked 24,576 crossed inputs, saved-case policy ceilings and correlated error formulas. The conditional GPU grid remains proposed.
+
+### 2026-12-22 - Codex - Adaptive growth and missing-rule transfer
+Ran 148 distinct CPU fits with shuffled curricula, all-start scoring and withheld rules. Checked finite query limits.
+The adaptive schedule gained 2.35 points over yoked schedules but lost shared-task accuracy. No GPU or sealed confirmation.

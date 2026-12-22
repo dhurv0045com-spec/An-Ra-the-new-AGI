@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Adaptive growth, all-start execution and hidden-rule transfer](Experiment%20Result/Hexcore-Adaptive-Transfer/README.md)
+
 [Growth, operator execution and the next controlled study](Experiment%20Result/Hexcore-Growth-Execution/README.md)
 
 [Full Kaggle results, scale diagnosis and next experiments](Experiment%20Result/Hexcore-Magneto-Full/README.md)

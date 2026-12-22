@@ -1,0 +1,170 @@
+[
+ {
+  "seed": 601,
+  "kind": "factor",
+  "held": 1,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 601,
+  "kind": "pair",
+  "held": 0,
+  "seen": 8,
+  "families": 9
+ },
+ {
+  "seed": 601,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 607,
+  "kind": "factor",
+  "held": 1,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 607,
+  "kind": "pair",
+  "held": 2,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 607,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 613,
+  "kind": "factor",
+  "held": 0,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 613,
+  "kind": "pair",
+  "held": 0,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 613,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 617,
+  "kind": "factor",
+  "held": 2,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 617,
+  "kind": "pair",
+  "held": 2,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 617,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 619,
+  "kind": "factor",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 619,
+  "kind": "pair",
+  "held": 2,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 619,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 631,
+  "kind": "factor",
+  "held": 0,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 631,
+  "kind": "pair",
+  "held": 0,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 631,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 641,
+  "kind": "factor",
+  "held": 0,
+  "seen": 8,
+  "families": 7
+ },
+ {
+  "seed": 641,
+  "kind": "pair",
+  "held": 1,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 641,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ },
+ {
+  "seed": 643,
+  "kind": "factor",
+  "held": 2,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 643,
+  "kind": "pair",
+  "held": 3,
+  "seen": 8,
+  "families": 0
+ },
+ {
+  "seed": 643,
+  "kind": "shared",
+  "held": 4,
+  "seen": 8,
+  "families": 256
+ }
+]

@@ -1,0 +1,113 @@
+{
+ "two_alternatives": [
+  {
+   "observations": 0,
+   "classes": 1,
+   "worst_remaining": 2,
+   "identifiable": 0,
+   "uniform_exact": 0.5
+  },
+  {
+   "observations": 1,
+   "classes": 2,
+   "worst_remaining": 1,
+   "identifiable": 2,
+   "uniform_exact": 1.0
+  },
+  {
+   "observations": 2,
+   "classes": 2,
+   "worst_remaining": 1,
+   "identifiable": 2,
+   "uniform_exact": 1.0
+  },
+  {
+   "observations": 3,
+   "classes": 2,
+   "worst_remaining": 1,
+   "identifiable": 2,
+   "uniform_exact": 1.0
+  },
+  {
+   "observations": 4,
+   "classes": 2,
+   "worst_remaining": 1,
+   "identifiable": 2,
+   "uniform_exact": 1.0
+  }
+ ],
+ "permutation": [
+  {
+   "observations": 0,
+   "classes": 1,
+   "worst_remaining": 24,
+   "identifiable": 0,
+   "uniform_exact": 0.041666666666666664
+  },
+  {
+   "observations": 1,
+   "classes": 4,
+   "worst_remaining": 6,
+   "identifiable": 0,
+   "uniform_exact": 0.16666666666666666
+  },
+  {
+   "observations": 2,
+   "classes": 12,
+   "worst_remaining": 2,
+   "identifiable": 0,
+   "uniform_exact": 0.5
+  },
+  {
+   "observations": 3,
+   "classes": 24,
+   "worst_remaining": 1,
+   "identifiable": 24,
+   "uniform_exact": 1.0
+  },
+  {
+   "observations": 4,
+   "classes": 24,
+   "worst_remaining": 1,
+   "identifiable": 24,
+   "uniform_exact": 1.0
+  }
+ ],
+ "any_map": [
+  {
+   "observations": 0,
+   "classes": 1,
+   "worst_remaining": 256,
+   "identifiable": 0,
+   "uniform_exact": 0.00390625
+  },
+  {
+   "observations": 1,
+   "classes": 4,
+   "worst_remaining": 64,
+   "identifiable": 0,
+   "uniform_exact": 0.015625
+  },
+  {
+   "observations": 2,
+   "classes": 16,
+   "worst_remaining": 16,
+   "identifiable": 0,
+   "uniform_exact": 0.0625
+  },
+  {
+   "observations": 3,
+   "classes": 64,
+   "worst_remaining": 4,
+   "identifiable": 0,
+   "uniform_exact": 0.25
+  },
+  {
+   "observations": 4,
+   "classes": 256,
+   "worst_remaining": 1,
+   "identifiable": 256,
+   "uniform_exact": 1.0
+  }
+ ]
+}
