@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Growth, operator execution and the next controlled study](Experiment%20Result/Hexcore-Growth-Execution/README.md)
+
 [Full Kaggle results, scale diagnosis and next experiments](Experiment%20Result/Hexcore-Magneto-Full/README.md)
 
 [Run HEXCORE MAGNETO on Kaggle](notebooks/HEXCORE_MAGNETO.ipynb) · [432-job plan, CPU results and recovery](research/green/MAGNETO.md)

@@ -727,3 +727,7 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 Recomputed 432 primary scores and 121 comparisons from saved predictions. Checked 3,006 archive hashes and preserved 18 G02 flags.
 Measured scale losses conditional on correct binding. Proposed targeted follow-ups in Experiment Result/Hexcore-Magneto-Full.
 External weights, fresh GPU inference and sealed confirmation remain outside this analysis.
+
+### 2026-12-22 - Codex - Growth and operator execution follow-up
+Reviewed Elendril 31b11050 and Hitchhiker f9b08455. Completed 180 growth and 24 neural operator CPU fits.
+Checked 24,576 crossed inputs, saved-case policy ceilings and correlated error formulas. The conditional GPU grid remains proposed.

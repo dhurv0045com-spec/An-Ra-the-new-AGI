@@ -1,0 +1,5910 @@
+{
+ "torch": "2.14.0+cpu",
+ "steps": 1024,
+ "rows": [
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    121,
+    124,
+    124,
+    127,
+    125,
+    72,
+    101
+   ],
+   "after_task": [
+    124,
+    125,
+    124,
+    127,
+    127,
+    128,
+    86,
+    101
+   ],
+   "accuracy": 0.896484375,
+   "shared": 0.9700520833333334,
+   "novel": 0.67578125,
+   "forgetting": 0.026785714285714284
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    117,
+    126,
+    126,
+    123,
+    126,
+    122,
+    84,
+    65
+   ],
+   "after_task": [
+    124,
+    124,
+    124,
+    128,
+    127,
+    128,
+    85,
+    65
+   ],
+   "accuracy": 0.8681640625,
+   "shared": 0.9635416666666666,
+   "novel": 0.58203125,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    117,
+    125,
+    123,
+    127,
+    124,
+    100,
+    75
+   ],
+   "after_task": [
+    124,
+    124,
+    124,
+    128,
+    127,
+    127,
+    100,
+    75
+   ],
+   "accuracy": 0.8935546875,
+   "shared": 0.9635416666666666,
+   "novel": 0.68359375,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    67,
+    116,
+    91,
+    127,
+    98,
+    128,
+    79
+   ],
+   "after_task": [
+    124,
+    66,
+    127,
+    84,
+    128,
+    110,
+    127,
+    79
+   ],
+   "accuracy": 0.810546875,
+   "shared": 0.8111979166666666,
+   "novel": 0.80859375,
+   "forgetting": 0.016741071428571428
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    117,
+    66,
+    119,
+    76,
+    122,
+    90,
+    124,
+    100
+   ],
+   "after_task": [
+    124,
+    62,
+    127,
+    79,
+    128,
+    109,
+    127,
+    100
+   ],
+   "accuracy": 0.794921875,
+   "shared": 0.7682291666666666,
+   "novel": 0.875,
+   "forgetting": 0.046875
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    68,
+    116,
+    86,
+    127,
+    102,
+    125,
+    84
+   ],
+   "after_task": [
+    124,
+    62,
+    127,
+    72,
+    128,
+    91,
+    127,
+    84
+   ],
+   "accuracy": 0.8125,
+   "shared": 0.8111979166666666,
+   "novel": 0.81640625,
+   "forgetting": -0.018973214285714284
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    120,
+    124,
+    122,
+    122,
+    126,
+    98,
+    126
+   ],
+   "after_task": [
+    124,
+    125,
+    124,
+    128,
+    127,
+    128,
+    94,
+    126
+   ],
+   "accuracy": 0.939453125,
+   "shared": 0.9609375,
+   "novel": 0.875,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    117,
+    122,
+    126,
+    122,
+    124,
+    122,
+    76,
+    125
+   ],
+   "after_task": [
+    124,
+    124,
+    124,
+    128,
+    128,
+    128,
+    88,
+    125
+   ],
+   "accuracy": 0.912109375,
+   "shared": 0.9544270833333334,
+   "novel": 0.78515625,
+   "forgetting": 0.0390625
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    126,
+    125,
+    125,
+    122,
+    125,
+    90,
+    126
+   ],
+   "after_task": [
+    124,
+    124,
+    124,
+    127,
+    128,
+    127,
+    86,
+    126
+   ],
+   "accuracy": 0.9404296875,
+   "shared": 0.97265625,
+   "novel": 0.84375,
+   "forgetting": 0.0033482142857142855
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    67,
+    124,
+    63,
+    127,
+    57,
+    64,
+    73
+   ],
+   "after_task": [
+    124,
+    66,
+    124,
+    63,
+    127,
+    57,
+    65,
+    73
+   ],
+   "accuracy": 0.6826171875,
+   "shared": 0.7317708333333334,
+   "novel": 0.53515625,
+   "forgetting": 0.0
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    117,
+    66,
+    124,
+    62,
+    127,
+    51,
+    62,
+    61
+   ],
+   "after_task": [
+    124,
+    62,
+    124,
+    61,
+    127,
+    56,
+    69,
+    61
+   ],
+   "accuracy": 0.654296875,
+   "shared": 0.7122395833333334,
+   "novel": 0.48046875,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    68,
+    126,
+    65,
+    127,
+    65,
+    66,
+    61
+   ],
+   "after_task": [
+    124,
+    62,
+    124,
+    61,
+    127,
+    56,
+    69,
+    61
+   ],
+   "accuracy": 0.685546875,
+   "shared": 0.7486979166666666,
+   "novel": 0.49609375,
+   "forgetting": -0.020089285714285716
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    68,
+    117,
+    86,
+    127,
+    96,
+    126,
+    80
+   ],
+   "after_task": [
+    124,
+    62,
+    127,
+    70,
+    128,
+    87,
+    127,
+    80
+   ],
+   "accuracy": 0.8046875,
+   "shared": 0.8046875,
+   "novel": 0.8046875,
+   "forgetting": -0.021205357142857144
+  },
+  {
+   "seed": 113,
+   "reverse": false,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    68,
+    116,
+    83,
+    126,
+    97,
+    126,
+    82
+   ],
+   "after_task": [
+    124,
+    62,
+    127,
+    70,
+    128,
+    89,
+    127,
+    82
+   ],
+   "accuracy": 0.802734375,
+   "shared": 0.7994791666666666,
+   "novel": 0.8125,
+   "forgetting": -0.014508928571428572
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    124,
+    127,
+    122,
+    128,
+    90,
+    62,
+    123
+   ],
+   "after_task": [
+    126,
+    125,
+    125,
+    86,
+    127,
+    73,
+    125,
+    123
+   ],
+   "accuracy": 0.880859375,
+   "shared": 0.93359375,
+   "novel": 0.72265625,
+   "forgetting": 0.008928571428571428
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    124,
+    127,
+    116,
+    127,
+    96,
+    67,
+    120
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    98,
+    127,
+    74,
+    124,
+    123
+   ],
+   "accuracy": 0.8818359375,
+   "shared": 0.9322916666666666,
+   "novel": 0.73046875,
+   "forgetting": 0.0234375
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    127,
+    119,
+    126,
+    119,
+    128,
+    110,
+    65,
+    121
+   ],
+   "after_task": [
+    127,
+    112,
+    125,
+    77,
+    127,
+    73,
+    124,
+    123
+   ],
+   "accuracy": 0.8935546875,
+   "shared": 0.94921875,
+   "novel": 0.7265625,
+   "forgetting": -0.030133928571428572
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    95,
+    126,
+    76,
+    126,
+    64,
+    126,
+    59,
+    123
+   ],
+   "after_task": [
+    95,
+    127,
+    75,
+    127,
+    61,
+    127,
+    66,
+    123
+   ],
+   "accuracy": 0.7763671875,
+   "shared": 0.7981770833333334,
+   "novel": 0.7109375,
+   "forgetting": 0.006696428571428571
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    123,
+    124,
+    122,
+    80,
+    72,
+    116,
+    69,
+    120
+   ],
+   "after_task": [
+    123,
+    126,
+    95,
+    126,
+    58,
+    126,
+    67,
+    123
+   ],
+   "accuracy": 0.806640625,
+   "shared": 0.8294270833333334,
+   "novel": 0.73828125,
+   "forgetting": 0.020089285714285716
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    113,
+    121,
+    95,
+    105,
+    64,
+    122,
+    69,
+    121
+   ],
+   "after_task": [
+    113,
+    126,
+    81,
+    125,
+    61,
+    126,
+    67,
+    123
+   ],
+   "accuracy": 0.791015625,
+   "shared": 0.8072916666666666,
+   "novel": 0.7421875,
+   "forgetting": 0.013392857142857142
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    126,
+    128,
+    126,
+    123,
+    70,
+    67,
+    123
+   ],
+   "after_task": [
+    126,
+    126,
+    124,
+    126,
+    82,
+    73,
+    125,
+    123
+   ],
+   "accuracy": 0.8681640625,
+   "shared": 0.91015625,
+   "novel": 0.7421875,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    126,
+    114,
+    127,
+    111,
+    51,
+    63,
+    120
+   ],
+   "after_task": [
+    126,
+    124,
+    113,
+    125,
+    74,
+    74,
+    124,
+    123
+   ],
+   "accuracy": 0.818359375,
+   "shared": 0.8528645833333334,
+   "novel": 0.71484375,
+   "forgetting": 0.05022321428571429
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    124,
+    65,
+    127,
+    61,
+    75,
+    110,
+    121
+   ],
+   "after_task": [
+    126,
+    125,
+    76,
+    126,
+    56,
+    73,
+    124,
+    123
+   ],
+   "accuracy": 0.7900390625,
+   "shared": 0.7526041666666666,
+   "novel": 0.90234375,
+   "forgetting": 0.022321428571428572
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    71,
+    62,
+    70,
+    71,
+    62,
+    69,
+    59,
+    123
+   ],
+   "after_task": [
+    71,
+    57,
+    75,
+    65,
+    60,
+    70,
+    66,
+    123
+   ],
+   "accuracy": 0.5732421875,
+   "shared": 0.52734375,
+   "novel": 0.7109375,
+   "forgetting": 0.0
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    69,
+    56,
+    66,
+    71,
+    49,
+    51,
+    69,
+    120
+   ],
+   "after_task": [
+    69,
+    59,
+    75,
+    70,
+    59,
+    70,
+    67,
+    123
+   ],
+   "accuracy": 0.5380859375,
+   "shared": 0.4713541666666667,
+   "novel": 0.73828125,
+   "forgetting": 0.04575892857142857
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    69,
+    57,
+    59,
+    70,
+    61,
+    72,
+    69,
+    121
+   ],
+   "after_task": [
+    69,
+    59,
+    75,
+    70,
+    59,
+    70,
+    67,
+    123
+   ],
+   "accuracy": 0.564453125,
+   "shared": 0.5052083333333334,
+   "novel": 0.7421875,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    99,
+    124,
+    74,
+    117,
+    63,
+    123,
+    69,
+    121
+   ],
+   "after_task": [
+    99,
+    126,
+    81,
+    126,
+    61,
+    127,
+    67,
+    123
+   ],
+   "accuracy": 0.771484375,
+   "shared": 0.78125,
+   "novel": 0.7421875,
+   "forgetting": 0.022321428571428572
+  },
+  {
+   "seed": 113,
+   "reverse": true,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    96,
+    121,
+    83,
+    111,
+    63,
+    121,
+    69,
+    121
+   ],
+   "after_task": [
+    96,
+    127,
+    81,
+    125,
+    61,
+    126,
+    67,
+    123
+   ],
+   "accuracy": 0.7666015625,
+   "shared": 0.7747395833333334,
+   "novel": 0.7421875,
+   "forgetting": 0.0234375
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    128,
+    126,
+    128,
+    122,
+    125,
+    125,
+    88,
+    85
+   ],
+   "after_task": [
+    128,
+    126,
+    127,
+    126,
+    125,
+    127,
+    97,
+    85
+   ],
+   "accuracy": 0.9052734375,
+   "shared": 0.9817708333333334,
+   "novel": 0.67578125,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    128,
+    123,
+    124,
+    118,
+    123,
+    125,
+    76,
+    76
+   ],
+   "after_task": [
+    128,
+    126,
+    126,
+    123,
+    125,
+    128,
+    74,
+    76
+   ],
+   "accuracy": 0.8720703125,
+   "shared": 0.96484375,
+   "novel": 0.59375,
+   "forgetting": 0.014508928571428572
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    128,
+    118,
+    125,
+    121,
+    123,
+    122,
+    93,
+    91
+   ],
+   "after_task": [
+    128,
+    126,
+    126,
+    123,
+    125,
+    128,
+    94,
+    91
+   ],
+   "accuracy": 0.8994140625,
+   "shared": 0.9596354166666666,
+   "novel": 0.71875,
+   "forgetting": 0.022321428571428572
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    62,
+    106,
+    121,
+    111,
+    120,
+    126,
+    117
+   ],
+   "after_task": [
+    128,
+    61,
+    126,
+    92,
+    124,
+    125,
+    126,
+    117
+   ],
+   "accuracy": 0.8701171875,
+   "shared": 0.84375,
+   "novel": 0.94921875,
+   "forgetting": 0.008928571428571428
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    59,
+    104,
+    112,
+    101,
+    119,
+    125,
+    122
+   ],
+   "after_task": [
+    128,
+    59,
+    125,
+    88,
+    125,
+    127,
+    124,
+    122
+   ],
+   "accuracy": 0.849609375,
+   "shared": 0.8111979166666666,
+   "novel": 0.96484375,
+   "forgetting": 0.03125
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    59,
+    112,
+    115,
+    104,
+    119,
+    124,
+    120
+   ],
+   "after_task": [
+    128,
+    59,
+    125,
+    90,
+    126,
+    128,
+    124,
+    120
+   ],
+   "accuracy": 0.8603515625,
+   "shared": 0.8294270833333334,
+   "novel": 0.953125,
+   "forgetting": 0.021205357142857144
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    128,
+    128,
+    127,
+    116,
+    126,
+    71,
+    126
+   ],
+   "after_task": [
+    128,
+    126,
+    127,
+    128,
+    125,
+    126,
+    68,
+    126
+   ],
+   "accuracy": 0.927734375,
+   "shared": 0.98046875,
+   "novel": 0.76953125,
+   "forgetting": 0.004464285714285714
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    125,
+    123,
+    123,
+    110,
+    126,
+    101,
+    127
+   ],
+   "after_task": [
+    128,
+    126,
+    126,
+    125,
+    126,
+    128,
+    85,
+    127
+   ],
+   "accuracy": 0.9404296875,
+   "shared": 0.95703125,
+   "novel": 0.890625,
+   "forgetting": 0.008928571428571428
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    121,
+    125,
+    123,
+    120,
+    126,
+    65,
+    125
+   ],
+   "after_task": [
+    128,
+    126,
+    126,
+    125,
+    126,
+    128,
+    61,
+    125
+   ],
+   "accuracy": 0.9111328125,
+   "shared": 0.9674479166666666,
+   "novel": 0.7421875,
+   "forgetting": 0.013392857142857142
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    128,
+    62,
+    128,
+    56,
+    125,
+    50,
+    55,
+    76
+   ],
+   "after_task": [
+    128,
+    61,
+    127,
+    58,
+    125,
+    50,
+    54,
+    76
+   ],
+   "accuracy": 0.6640625,
+   "shared": 0.71484375,
+   "novel": 0.51171875,
+   "forgetting": -0.0011160714285714285
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    128,
+    59,
+    123,
+    62,
+    127,
+    63,
+    58,
+    68
+   ],
+   "after_task": [
+    128,
+    59,
+    127,
+    66,
+    125,
+    50,
+    56,
+    68
+   ],
+   "accuracy": 0.671875,
+   "shared": 0.7317708333333334,
+   "novel": 0.4921875,
+   "forgetting": -0.010044642857142858
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    128,
+    59,
+    128,
+    55,
+    127,
+    62,
+    62,
+    68
+   ],
+   "after_task": [
+    128,
+    59,
+    127,
+    66,
+    125,
+    50,
+    56,
+    68
+   ],
+   "accuracy": 0.6728515625,
+   "shared": 0.7278645833333334,
+   "novel": 0.5078125,
+   "forgetting": -0.011160714285714286
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    59,
+    109,
+    91,
+    106,
+    94,
+    124,
+    113
+   ],
+   "after_task": [
+    128,
+    59,
+    125,
+    74,
+    126,
+    112,
+    124,
+    113
+   ],
+   "accuracy": 0.8046875,
+   "shared": 0.7643229166666666,
+   "novel": 0.92578125,
+   "forgetting": 0.041294642857142856
+  },
+  {
+   "seed": 127,
+   "reverse": false,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    59,
+    109,
+    106,
+    103,
+    116,
+    125,
+    124
+   ],
+   "after_task": [
+    128,
+    59,
+    125,
+    82,
+    126,
+    124,
+    124,
+    124
+   ],
+   "accuracy": 0.849609375,
+   "shared": 0.80859375,
+   "novel": 0.97265625,
+   "forgetting": 0.024553571428571428
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    128,
+    118,
+    125,
+    99,
+    127,
+    54,
+    64,
+    127
+   ],
+   "after_task": [
+    128,
+    114,
+    125,
+    62,
+    126,
+    78,
+    127,
+    127
+   ],
+   "accuracy": 0.822265625,
+   "shared": 0.84765625,
+   "novel": 0.74609375,
+   "forgetting": 0.05022321428571429
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    128,
+    117,
+    125,
+    121,
+    123,
+    118,
+    60,
+    126
+   ],
+   "after_task": [
+    128,
+    123,
+    126,
+    117,
+    126,
+    74,
+    125,
+    127
+   ],
+   "accuracy": 0.896484375,
+   "shared": 0.953125,
+   "novel": 0.7265625,
+   "forgetting": 0.03125
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    128,
+    116,
+    125,
+    123,
+    123,
+    117,
+    64,
+    128
+   ],
+   "after_task": [
+    128,
+    126,
+    127,
+    96,
+    126,
+    73,
+    125,
+    127
+   ],
+   "accuracy": 0.90234375,
+   "shared": 0.953125,
+   "novel": 0.75,
+   "forgetting": 0.004464285714285714
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    127,
+    113,
+    107,
+    70,
+    66,
+    118,
+    55,
+    127
+   ],
+   "after_task": [
+    127,
+    127,
+    100,
+    126,
+    56,
+    126,
+    55,
+    127
+   ],
+   "accuracy": 0.7646484375,
+   "shared": 0.7825520833333334,
+   "novel": 0.7109375,
+   "forgetting": 0.06808035714285714
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    112,
+    109,
+    77,
+    60,
+    118,
+    72,
+    126
+   ],
+   "after_task": [
+    124,
+    127,
+    80,
+    126,
+    64,
+    128,
+    55,
+    127
+   ],
+   "accuracy": 0.779296875,
+   "shared": 0.78125,
+   "novel": 0.7734375,
+   "forgetting": 0.036830357142857144
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    118,
+    81,
+    97,
+    60,
+    123,
+    73,
+    128
+   ],
+   "after_task": [
+    125,
+    126,
+    74,
+    126,
+    58,
+    128,
+    55,
+    127
+   ],
+   "accuracy": 0.7861328125,
+   "shared": 0.7864583333333334,
+   "novel": 0.78515625,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    127,
+    126,
+    127,
+    124,
+    76,
+    55,
+    127
+   ],
+   "after_task": [
+    128,
+    126,
+    125,
+    126,
+    86,
+    78,
+    127,
+    127
+   ],
+   "accuracy": 0.869140625,
+   "shared": 0.921875,
+   "novel": 0.7109375,
+   "forgetting": 0.036830357142857144
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    127,
+    125,
+    106,
+    122,
+    98,
+    83,
+    61,
+    126
+   ],
+   "after_task": [
+    127,
+    127,
+    116,
+    123,
+    78,
+    74,
+    125,
+    127
+   ],
+   "accuracy": 0.828125,
+   "shared": 0.8606770833333334,
+   "novel": 0.73046875,
+   "forgetting": 0.0546875
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    128,
+    120,
+    111,
+    124,
+    89,
+    58,
+    63,
+    128
+   ],
+   "after_task": [
+    128,
+    127,
+    108,
+    124,
+    75,
+    73,
+    125,
+    127
+   ],
+   "accuracy": 0.8017578125,
+   "shared": 0.8203125,
+   "novel": 0.74609375,
+   "forgetting": 0.07366071428571429
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    53,
+    59,
+    66,
+    62,
+    55,
+    74,
+    55,
+    127
+   ],
+   "after_task": [
+    53,
+    59,
+    66,
+    66,
+    54,
+    78,
+    55,
+    127
+   ],
+   "accuracy": 0.5380859375,
+   "shared": 0.48046875,
+   "novel": 0.7109375,
+   "forgetting": 0.0078125
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    53,
+    59,
+    72,
+    58,
+    57,
+    60,
+    72,
+    126
+   ],
+   "after_task": [
+    53,
+    59,
+    55,
+    68,
+    70,
+    78,
+    55,
+    127
+   ],
+   "accuracy": 0.5439453125,
+   "shared": 0.4674479166666667,
+   "novel": 0.7734375,
+   "forgetting": 0.008928571428571428
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    53,
+    59,
+    66,
+    63,
+    54,
+    55,
+    73,
+    128
+   ],
+   "after_task": [
+    53,
+    59,
+    55,
+    68,
+    70,
+    78,
+    55,
+    127
+   ],
+   "accuracy": 0.5380859375,
+   "shared": 0.4557291666666667,
+   "novel": 0.78515625,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    119,
+    84,
+    97,
+    58,
+    124,
+    73,
+    128
+   ],
+   "after_task": [
+    124,
+    127,
+    74,
+    126,
+    57,
+    128,
+    55,
+    127
+   ],
+   "accuracy": 0.7880859375,
+   "shared": 0.7890625,
+   "novel": 0.78515625,
+   "forgetting": 0.012276785714285714
+  },
+  {
+   "seed": 127,
+   "reverse": true,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    123,
+    118,
+    84,
+    97,
+    60,
+    123,
+    73,
+    128
+   ],
+   "after_task": [
+    123,
+    126,
+    72,
+    126,
+    60,
+    128,
+    55,
+    127
+   ],
+   "accuracy": 0.787109375,
+   "shared": 0.7877604166666666,
+   "novel": 0.78515625,
+   "forgetting": 0.012276785714285714
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    120,
+    125,
+    120,
+    128,
+    124,
+    80,
+    111
+   ],
+   "after_task": [
+    126,
+    126,
+    125,
+    126,
+    127,
+    126,
+    105,
+    111
+   ],
+   "accuracy": 0.912109375,
+   "shared": 0.9674479166666666,
+   "novel": 0.74609375,
+   "forgetting": 0.04241071428571429
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    122,
+    118,
+    124,
+    117,
+    124,
+    121,
+    101,
+    81
+   ],
+   "after_task": [
+    126,
+    126,
+    125,
+    126,
+    128,
+    126,
+    109,
+    81
+   ],
+   "accuracy": 0.88671875,
+   "shared": 0.9453125,
+   "novel": 0.7109375,
+   "forgetting": 0.04352678571428571
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    124,
+    127,
+    123,
+    124,
+    123,
+    76,
+    111
+   ],
+   "after_task": [
+    126,
+    126,
+    125,
+    126,
+    128,
+    126,
+    88,
+    111
+   ],
+   "accuracy": 0.912109375,
+   "shared": 0.97265625,
+   "novel": 0.73046875,
+   "forgetting": 0.024553571428571428
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    72,
+    107,
+    120,
+    114,
+    121,
+    123,
+    100
+   ],
+   "after_task": [
+    126,
+    72,
+    127,
+    84,
+    126,
+    125,
+    126,
+    100
+   ],
+   "accuracy": 0.8623046875,
+   "shared": 0.859375,
+   "novel": 0.87109375,
+   "forgetting": 0.0033482142857142855
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    122,
+    49,
+    112,
+    80,
+    102,
+    73,
+    126,
+    123
+   ],
+   "after_task": [
+    126,
+    69,
+    126,
+    77,
+    125,
+    118,
+    127,
+    123
+   ],
+   "accuracy": 0.7685546875,
+   "shared": 0.7005208333333334,
+   "novel": 0.97265625,
+   "forgetting": 0.11607142857142858
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    49,
+    111,
+    87,
+    114,
+    106,
+    123,
+    114
+   ],
+   "after_task": [
+    126,
+    69,
+    126,
+    79,
+    124,
+    121,
+    127,
+    114
+   ],
+   "accuracy": 0.810546875,
+   "shared": 0.7721354166666666,
+   "novel": 0.92578125,
+   "forgetting": 0.0625
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    123,
+    125,
+    125,
+    123,
+    123,
+    69,
+    126
+   ],
+   "after_task": [
+    126,
+    126,
+    125,
+    126,
+    126,
+    127,
+    67,
+    126
+   ],
+   "accuracy": 0.91796875,
+   "shared": 0.9700520833333334,
+   "novel": 0.76171875,
+   "forgetting": 0.010044642857142858
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    122,
+    119,
+    124,
+    123,
+    113,
+    121,
+    102,
+    125
+   ],
+   "after_task": [
+    126,
+    126,
+    125,
+    126,
+    127,
+    124,
+    103,
+    125
+   ],
+   "accuracy": 0.9267578125,
+   "shared": 0.9401041666666666,
+   "novel": 0.88671875,
+   "forgetting": 0.036830357142857144
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    126,
+    127,
+    123,
+    117,
+    123,
+    89,
+    127
+   ],
+   "after_task": [
+    126,
+    126,
+    125,
+    126,
+    127,
+    127,
+    90,
+    127
+   ],
+   "accuracy": 0.935546875,
+   "shared": 0.9661458333333334,
+   "novel": 0.84375,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    126,
+    72,
+    124,
+    53,
+    126,
+    49,
+    58,
+    62
+   ],
+   "after_task": [
+    126,
+    72,
+    124,
+    56,
+    126,
+    70,
+    57,
+    62
+   ],
+   "accuracy": 0.654296875,
+   "shared": 0.7161458333333334,
+   "novel": 0.46875,
+   "forgetting": 0.025669642857142856
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    122,
+    49,
+    122,
+    57,
+    127,
+    54,
+    61,
+    60
+   ],
+   "after_task": [
+    126,
+    69,
+    124,
+    53,
+    126,
+    74,
+    67,
+    60
+   ],
+   "accuracy": 0.63671875,
+   "shared": 0.69140625,
+   "novel": 0.47265625,
+   "forgetting": 0.052455357142857144
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    126,
+    49,
+    127,
+    67,
+    126,
+    74,
+    67,
+    60
+   ],
+   "after_task": [
+    126,
+    69,
+    124,
+    53,
+    126,
+    74,
+    67,
+    60
+   ],
+   "accuracy": 0.6796875,
+   "shared": 0.7408854166666666,
+   "novel": 0.49609375,
+   "forgetting": 0.0033482142857142855
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    49,
+    113,
+    94,
+    118,
+    97,
+    123,
+    99
+   ],
+   "after_task": [
+    126,
+    69,
+    126,
+    75,
+    124,
+    113,
+    127,
+    99
+   ],
+   "accuracy": 0.7998046875,
+   "shared": 0.77734375,
+   "novel": 0.8671875,
+   "forgetting": 0.044642857142857144
+  },
+  {
+   "seed": 139,
+   "reverse": false,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    49,
+    115,
+    106,
+    116,
+    108,
+    123,
+    90
+   ],
+   "after_task": [
+    126,
+    69,
+    126,
+    79,
+    124,
+    122,
+    127,
+    90
+   ],
+   "accuracy": 0.8134765625,
+   "shared": 0.8072916666666666,
+   "novel": 0.83203125,
+   "forgetting": 0.033482142857142856
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    127,
+    126,
+    126,
+    127,
+    126,
+    71,
+    127
+   ],
+   "after_task": [
+    126,
+    128,
+    126,
+    118,
+    128,
+    76,
+    126,
+    127
+   ],
+   "accuracy": 0.93359375,
+   "shared": 0.9869791666666666,
+   "novel": 0.7734375,
+   "forgetting": -0.0011160714285714285
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    127,
+    118,
+    126,
+    81,
+    124,
+    120,
+    67,
+    122
+   ],
+   "after_task": [
+    127,
+    123,
+    125,
+    105,
+    126,
+    72,
+    125,
+    127
+   ],
+   "accuracy": 0.8642578125,
+   "shared": 0.90625,
+   "novel": 0.73828125,
+   "forgetting": 0.05022321428571429
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    81,
+    125,
+    62,
+    127,
+    74,
+    112,
+    126
+   ],
+   "after_task": [
+    126,
+    92,
+    125,
+    66,
+    125,
+    70,
+    125,
+    127
+   ],
+   "accuracy": 0.8134765625,
+   "shared": 0.7747395833333334,
+   "novel": 0.9296875,
+   "forgetting": 0.025669642857142856
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    77,
+    128,
+    54,
+    127,
+    69,
+    127,
+    70,
+    127
+   ],
+   "after_task": [
+    77,
+    128,
+    54,
+    128,
+    60,
+    125,
+    70,
+    127
+   ],
+   "accuracy": 0.7607421875,
+   "shared": 0.7578125,
+   "novel": 0.76953125,
+   "forgetting": -0.011160714285714286
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    78,
+    123,
+    56,
+    126,
+    64,
+    123,
+    59,
+    122
+   ],
+   "after_task": [
+    78,
+    126,
+    55,
+    127,
+    53,
+    125,
+    61,
+    127
+   ],
+   "accuracy": 0.7333984375,
+   "shared": 0.7421875,
+   "novel": 0.70703125,
+   "forgetting": 0.0011160714285714285
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    78,
+    123,
+    59,
+    126,
+    64,
+    119,
+    61,
+    126
+   ],
+   "after_task": [
+    78,
+    126,
+    56,
+    127,
+    54,
+    125,
+    61,
+    127
+   ],
+   "accuracy": 0.73828125,
+   "shared": 0.7408854166666666,
+   "novel": 0.73046875,
+   "forgetting": -0.002232142857142857
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    125,
+    128,
+    125,
+    125,
+    75,
+    55,
+    127
+   ],
+   "after_task": [
+    125,
+    127,
+    107,
+    127,
+    68,
+    76,
+    126,
+    127
+   ],
+   "accuracy": 0.8642578125,
+   "shared": 0.9153645833333334,
+   "novel": 0.7109375,
+   "forgetting": -0.002232142857142857
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    122,
+    61,
+    124,
+    63,
+    109,
+    83,
+    122
+   ],
+   "after_task": [
+    126,
+    126,
+    85,
+    127,
+    60,
+    72,
+    125,
+    127
+   ],
+   "accuracy": 0.791015625,
+   "shared": 0.7877604166666666,
+   "novel": 0.80078125,
+   "forgetting": 0.04241071428571429
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    4,
+    7
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    128,
+    62,
+    127,
+    61,
+    74,
+    111,
+    126
+   ],
+   "after_task": [
+    126,
+    127,
+    57,
+    127,
+    56,
+    70,
+    125,
+    127
+   ],
+   "accuracy": 0.7958984375,
+   "shared": 0.7526041666666666,
+   "novel": 0.92578125,
+   "forgetting": 0.0
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    70,
+    69,
+    54,
+    64,
+    55,
+    73,
+    70,
+    127
+   ],
+   "after_task": [
+    70,
+    79,
+    54,
+    64,
+    53,
+    74,
+    70,
+    127
+   ],
+   "accuracy": 0.568359375,
+   "shared": 0.5013020833333334,
+   "novel": 0.76953125,
+   "forgetting": 0.010044642857142858
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    70,
+    57,
+    55,
+    67,
+    62,
+    54,
+    59,
+    122
+   ],
+   "after_task": [
+    70,
+    79,
+    54,
+    76,
+    54,
+    73,
+    61,
+    127
+   ],
+   "accuracy": 0.533203125,
+   "shared": 0.4752604166666667,
+   "novel": 0.70703125,
+   "forgetting": 0.05357142857142857
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    70,
+    56,
+    54,
+    68,
+    60,
+    74,
+    61,
+    126
+   ],
+   "after_task": [
+    70,
+    79,
+    54,
+    76,
+    54,
+    73,
+    61,
+    127
+   ],
+   "accuracy": 0.5556640625,
+   "shared": 0.4973958333333333,
+   "novel": 0.73046875,
+   "forgetting": 0.027901785714285716
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    78,
+    126,
+    59,
+    126,
+    65,
+    120,
+    61,
+    126
+   ],
+   "after_task": [
+    78,
+    126,
+    56,
+    127,
+    56,
+    125,
+    61,
+    127
+   ],
+   "accuracy": 0.7431640625,
+   "shared": 0.7473958333333334,
+   "novel": 0.73046875,
+   "forgetting": -0.005580357142857143
+  },
+  {
+   "seed": 139,
+   "reverse": true,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    78,
+    125,
+    63,
+    124,
+    63,
+    120,
+    61,
+    126
+   ],
+   "after_task": [
+    78,
+    126,
+    58,
+    127,
+    55,
+    125,
+    61,
+    127
+   ],
+   "accuracy": 0.7421875,
+   "shared": 0.74609375,
+   "novel": 0.73046875,
+   "forgetting": -0.0033482142857142855
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    121,
+    123,
+    121,
+    127,
+    124,
+    80,
+    112
+   ],
+   "after_task": [
+    124,
+    126,
+    123,
+    123,
+    127,
+    126,
+    87,
+    112
+   ],
+   "accuracy": 0.91015625,
+   "shared": 0.9635416666666666,
+   "novel": 0.75,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    114,
+    121,
+    119,
+    126,
+    120,
+    74,
+    119
+   ],
+   "after_task": [
+    124,
+    127,
+    123,
+    125,
+    126,
+    126,
+    84,
+    119
+   ],
+   "accuracy": 0.8955078125,
+   "shared": 0.9427083333333334,
+   "novel": 0.75390625,
+   "forgetting": 0.041294642857142856
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    118,
+    119,
+    120,
+    125,
+    121,
+    82,
+    102
+   ],
+   "after_task": [
+    124,
+    127,
+    123,
+    126,
+    126,
+    125,
+    90,
+    102
+   ],
+   "accuracy": 0.8896484375,
+   "shared": 0.9466145833333334,
+   "novel": 0.71875,
+   "forgetting": 0.03571428571428571
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    60,
+    105,
+    84,
+    111,
+    115,
+    123,
+    111
+   ],
+   "after_task": [
+    124,
+    60,
+    128,
+    81,
+    127,
+    125,
+    124,
+    111
+   ],
+   "accuracy": 0.8134765625,
+   "shared": 0.7799479166666666,
+   "novel": 0.9140625,
+   "forgetting": 0.052455357142857144
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    70,
+    119,
+    94,
+    118,
+    109,
+    123,
+    81
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    72,
+    126,
+    123,
+    125,
+    81
+   ],
+   "accuracy": 0.818359375,
+   "shared": 0.8255208333333334,
+   "novel": 0.796875,
+   "forgetting": 0.0
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    72,
+    115,
+    99,
+    123,
+    117,
+    127,
+    51
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    85,
+    126,
+    123,
+    125,
+    51
+   ],
+   "accuracy": 0.80859375,
+   "shared": 0.8463541666666666,
+   "novel": 0.6953125,
+   "forgetting": -0.0078125
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    60,
+    105,
+    84,
+    111,
+    115,
+    123,
+    111
+   ],
+   "after_task": [
+    124,
+    60,
+    128,
+    81,
+    127,
+    125,
+    124,
+    111
+   ],
+   "accuracy": 0.8134765625,
+   "shared": 0.7799479166666666,
+   "novel": 0.9140625,
+   "forgetting": 0.052455357142857144
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    70,
+    119,
+    94,
+    118,
+    109,
+    123,
+    81
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    72,
+    126,
+    123,
+    125,
+    81
+   ],
+   "accuracy": 0.818359375,
+   "shared": 0.8255208333333334,
+   "novel": 0.796875,
+   "forgetting": 0.0
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    72,
+    115,
+    99,
+    123,
+    117,
+    127,
+    51
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    85,
+    126,
+    123,
+    125,
+    51
+   ],
+   "accuracy": 0.80859375,
+   "shared": 0.8463541666666666,
+   "novel": 0.6953125,
+   "forgetting": -0.0078125
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    60,
+    123,
+    57,
+    127,
+    59,
+    74,
+    53
+   ],
+   "after_task": [
+    124,
+    60,
+    123,
+    68,
+    127,
+    61,
+    75,
+    53
+   ],
+   "accuracy": 0.6611328125,
+   "shared": 0.7161458333333334,
+   "novel": 0.49609375,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    70,
+    121,
+    61,
+    126,
+    64,
+    73,
+    48
+   ],
+   "after_task": [
+    124,
+    60,
+    123,
+    57,
+    127,
+    64,
+    75,
+    48
+   ],
+   "accuracy": 0.6708984375,
+   "shared": 0.7369791666666666,
+   "novel": 0.47265625,
+   "forgetting": -0.010044642857142858
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    72,
+    120,
+    58,
+    126,
+    64,
+    73,
+    48
+   ],
+   "after_task": [
+    124,
+    60,
+    123,
+    57,
+    127,
+    64,
+    75,
+    48
+   ],
+   "accuracy": 0.6689453125,
+   "shared": 0.734375,
+   "novel": 0.47265625,
+   "forgetting": -0.0078125
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    72,
+    113,
+    94,
+    124,
+    118,
+    127,
+    76
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    77,
+    127,
+    126,
+    125,
+    76
+   ],
+   "accuracy": 0.828125,
+   "shared": 0.83984375,
+   "novel": 0.79296875,
+   "forgetting": -0.006696428571428571
+  },
+  {
+   "seed": 151,
+   "reverse": false,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    72,
+    109,
+    88,
+    124,
+    121,
+    127,
+    76
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    80,
+    127,
+    125,
+    125,
+    76
+   ],
+   "accuracy": 0.8212890625,
+   "shared": 0.8307291666666666,
+   "novel": 0.79296875,
+   "forgetting": 0.0033482142857142855
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    122,
+    126,
+    96,
+    127,
+    92,
+    66,
+    124
+   ],
+   "after_task": [
+    126,
+    123,
+    126,
+    81,
+    128,
+    69,
+    126,
+    124
+   ],
+   "accuracy": 0.8583984375,
+   "shared": 0.8971354166666666,
+   "novel": 0.7421875,
+   "forgetting": 0.026785714285714284
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    107,
+    127,
+    112,
+    125,
+    64,
+    62,
+    124
+   ],
+   "after_task": [
+    126,
+    116,
+    125,
+    82,
+    126,
+    68,
+    126,
+    124
+   ],
+   "accuracy": 0.8271484375,
+   "shared": 0.8606770833333334,
+   "novel": 0.7265625,
+   "forgetting": 0.05133928571428571
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    70,
+    127,
+    61,
+    127,
+    63,
+    116,
+    124
+   ],
+   "after_task": [
+    124,
+    60,
+    127,
+    64,
+    127,
+    70,
+    126,
+    124
+   ],
+   "accuracy": 0.79296875,
+   "shared": 0.7447916666666666,
+   "novel": 0.9375,
+   "forgetting": 0.011160714285714286
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    84,
+    123,
+    70,
+    122,
+    59,
+    116,
+    61,
+    124
+   ],
+   "after_task": [
+    84,
+    124,
+    69,
+    126,
+    57,
+    126,
+    53,
+    124
+   ],
+   "accuracy": 0.7412109375,
+   "shared": 0.7473958333333334,
+   "novel": 0.72265625,
+   "forgetting": 0.004464285714285714
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    111,
+    121,
+    100,
+    103,
+    60,
+    108,
+    53,
+    124
+   ],
+   "after_task": [
+    111,
+    124,
+    88,
+    126,
+    54,
+    126,
+    59,
+    124
+   ],
+   "accuracy": 0.76171875,
+   "shared": 0.78515625,
+   "novel": 0.69140625,
+   "forgetting": 0.03571428571428571
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    98,
+    125,
+    98,
+    113,
+    56,
+    114,
+    53,
+    124
+   ],
+   "after_task": [
+    98,
+    123,
+    85,
+    125,
+    56,
+    126,
+    59,
+    124
+   ],
+   "accuracy": 0.7626953125,
+   "shared": 0.7864583333333334,
+   "novel": 0.69140625,
+   "forgetting": 0.016741071428571428
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    84,
+    123,
+    70,
+    122,
+    59,
+    116,
+    61,
+    124
+   ],
+   "after_task": [
+    84,
+    124,
+    69,
+    126,
+    57,
+    126,
+    53,
+    124
+   ],
+   "accuracy": 0.7412109375,
+   "shared": 0.7473958333333334,
+   "novel": 0.72265625,
+   "forgetting": 0.004464285714285714
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    111,
+    121,
+    100,
+    103,
+    60,
+    108,
+    53,
+    124
+   ],
+   "after_task": [
+    111,
+    124,
+    88,
+    126,
+    54,
+    126,
+    59,
+    124
+   ],
+   "accuracy": 0.76171875,
+   "shared": 0.78515625,
+   "novel": 0.69140625,
+   "forgetting": 0.03571428571428571
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    98,
+    125,
+    98,
+    113,
+    56,
+    114,
+    53,
+    124
+   ],
+   "after_task": [
+    98,
+    123,
+    85,
+    125,
+    56,
+    126,
+    59,
+    124
+   ],
+   "accuracy": 0.7626953125,
+   "shared": 0.7864583333333334,
+   "novel": 0.69140625,
+   "forgetting": 0.016741071428571428
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    69,
+    67,
+    69,
+    63,
+    52,
+    65,
+    61,
+    124
+   ],
+   "after_task": [
+    69,
+    65,
+    70,
+    64,
+    56,
+    73,
+    53,
+    124
+   ],
+   "accuracy": 0.556640625,
+   "shared": 0.5013020833333334,
+   "novel": 0.72265625,
+   "forgetting": 0.004464285714285714
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    72,
+    64,
+    60,
+    57,
+    59,
+    64,
+    53,
+    124
+   ],
+   "after_task": [
+    72,
+    68,
+    68,
+    66,
+    59,
+    70,
+    59,
+    124
+   ],
+   "accuracy": 0.5400390625,
+   "shared": 0.4895833333333333,
+   "novel": 0.69140625,
+   "forgetting": 0.036830357142857144
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    72,
+    64,
+    61,
+    60,
+    59,
+    61,
+    53,
+    124
+   ],
+   "after_task": [
+    72,
+    68,
+    68,
+    66,
+    59,
+    70,
+    59,
+    124
+   ],
+   "accuracy": 0.541015625,
+   "shared": 0.4908854166666667,
+   "novel": 0.69140625,
+   "forgetting": 0.03571428571428571
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    92,
+    122,
+    87,
+    116,
+    56,
+    114,
+    53,
+    124
+   ],
+   "after_task": [
+    92,
+    123,
+    82,
+    126,
+    48,
+    126,
+    59,
+    124
+   ],
+   "accuracy": 0.74609375,
+   "shared": 0.7643229166666666,
+   "novel": 0.69140625,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 151,
+   "reverse": true,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    91,
+    120,
+    90,
+    115,
+    56,
+    112,
+    53,
+    124
+   ],
+   "after_task": [
+    91,
+    123,
+    85,
+    125,
+    50,
+    126,
+    59,
+    124
+   ],
+   "accuracy": 0.7431640625,
+   "shared": 0.7604166666666666,
+   "novel": 0.69140625,
+   "forgetting": 0.024553571428571428
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    125,
+    125,
+    126,
+    126,
+    125,
+    74,
+    67
+   ],
+   "after_task": [
+    124,
+    126,
+    125,
+    128,
+    126,
+    127,
+    77,
+    67
+   ],
+   "accuracy": 0.87109375,
+   "shared": 0.9778645833333334,
+   "novel": 0.55078125,
+   "forgetting": 0.008928571428571428
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    124,
+    121,
+    125,
+    122,
+    123,
+    119,
+    61,
+    84
+   ],
+   "after_task": [
+    124,
+    126,
+    125,
+    127,
+    126,
+    122,
+    80,
+    84
+   ],
+   "accuracy": 0.8583984375,
+   "shared": 0.9557291666666666,
+   "novel": 0.56640625,
+   "forgetting": 0.0390625
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    119,
+    120,
+    126,
+    121,
+    127,
+    124,
+    68,
+    84
+   ],
+   "after_task": [
+    124,
+    126,
+    125,
+    126,
+    126,
+    122,
+    79,
+    84
+   ],
+   "accuracy": 0.8681640625,
+   "shared": 0.9596354166666666,
+   "novel": 0.59375,
+   "forgetting": 0.025669642857142856
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    82,
+    115,
+    82,
+    114,
+    108,
+    125,
+    111
+   ],
+   "after_task": [
+    124,
+    82,
+    128,
+    95,
+    127,
+    121,
+    125,
+    111
+   ],
+   "accuracy": 0.8408203125,
+   "shared": 0.8138020833333334,
+   "novel": 0.921875,
+   "forgetting": 0.05803571428571429
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    69,
+    118,
+    117,
+    122,
+    113,
+    123,
+    65
+   ],
+   "after_task": [
+    124,
+    82,
+    128,
+    106,
+    127,
+    123,
+    124,
+    65
+   ],
+   "accuracy": 0.8310546875,
+   "shared": 0.86328125,
+   "novel": 0.734375,
+   "forgetting": 0.03125
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    119,
+    82,
+    120,
+    95,
+    122,
+    83,
+    124,
+    115
+   ],
+   "after_task": [
+    124,
+    82,
+    128,
+    83,
+    128,
+    101,
+    125,
+    115
+   ],
+   "accuracy": 0.83984375,
+   "shared": 0.80859375,
+   "novel": 0.93359375,
+   "forgetting": 0.029017857142857144
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    3,
+    4,
+    5
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    82,
+    126,
+    126,
+    114,
+    124,
+    78,
+    102
+   ],
+   "after_task": [
+    124,
+    82,
+    126,
+    127,
+    127,
+    127,
+    92,
+    102
+   ],
+   "accuracy": 0.85546875,
+   "shared": 0.90625,
+   "novel": 0.703125,
+   "forgetting": 0.03459821428571429
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    3,
+    4,
+    5
+   ],
+   "active_steps": 3584,
+   "correct": [
+    124,
+    69,
+    126,
+    121,
+    118,
+    123,
+    74,
+    67
+   ],
+   "after_task": [
+    124,
+    82,
+    126,
+    127,
+    128,
+    123,
+    90,
+    67
+   ],
+   "accuracy": 0.802734375,
+   "shared": 0.88671875,
+   "novel": 0.55078125,
+   "forgetting": 0.05022321428571429
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    3,
+    4,
+    5
+   ],
+   "active_steps": 3584,
+   "correct": [
+    119,
+    82,
+    125,
+    117,
+    118,
+    122,
+    69,
+    76
+   ],
+   "after_task": [
+    124,
+    82,
+    126,
+    127,
+    128,
+    124,
+    88,
+    76
+   ],
+   "accuracy": 0.80859375,
+   "shared": 0.8893229166666666,
+   "novel": 0.56640625,
+   "forgetting": 0.052455357142857144
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    82,
+    126,
+    60,
+    127,
+    61,
+    68,
+    53
+   ],
+   "after_task": [
+    124,
+    82,
+    126,
+    61,
+    127,
+    61,
+    68,
+    53
+   ],
+   "accuracy": 0.6845703125,
+   "shared": 0.7552083333333334,
+   "novel": 0.47265625,
+   "forgetting": 0.0011160714285714285
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    124,
+    69,
+    126,
+    55,
+    124,
+    58,
+    59,
+    53
+   ],
+   "after_task": [
+    124,
+    82,
+    126,
+    60,
+    127,
+    59,
+    68,
+    53
+   ],
+   "accuracy": 0.65234375,
+   "shared": 0.7239583333333334,
+   "novel": 0.4375,
+   "forgetting": 0.03459821428571429
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    119,
+    82,
+    125,
+    68,
+    127,
+    61,
+    68,
+    53
+   ],
+   "after_task": [
+    124,
+    82,
+    126,
+    60,
+    127,
+    59,
+    68,
+    53
+   ],
+   "accuracy": 0.6865234375,
+   "shared": 0.7578125,
+   "novel": 0.47265625,
+   "forgetting": -0.004464285714285714
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    119,
+    82,
+    122,
+    88,
+    123,
+    75,
+    124,
+    117
+   ],
+   "after_task": [
+    124,
+    82,
+    128,
+    81,
+    128,
+    94,
+    125,
+    117
+   ],
+   "accuracy": 0.830078125,
+   "shared": 0.79296875,
+   "novel": 0.94140625,
+   "forgetting": 0.03236607142857143
+  },
+  {
+   "seed": 163,
+   "reverse": false,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    119,
+    82,
+    120,
+    96,
+    121,
+    84,
+    123,
+    116
+   ],
+   "after_task": [
+    124,
+    82,
+    128,
+    83,
+    128,
+    95,
+    125,
+    116
+   ],
+   "accuracy": 0.8408203125,
+   "shared": 0.8098958333333334,
+   "novel": 0.93359375,
+   "forgetting": 0.022321428571428572
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    116,
+    127,
+    115,
+    127,
+    39,
+    90,
+    127
+   ],
+   "after_task": [
+    126,
+    109,
+    126,
+    69,
+    127,
+    64,
+    125,
+    127
+   ],
+   "accuracy": 0.8466796875,
+   "shared": 0.8463541666666666,
+   "novel": 0.84765625,
+   "forgetting": 0.006696428571428571
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    127,
+    128,
+    117,
+    128,
+    124,
+    53,
+    120
+   ],
+   "after_task": [
+    126,
+    125,
+    127,
+    97,
+    126,
+    66,
+    125,
+    127
+   ],
+   "accuracy": 0.9013671875,
+   "shared": 0.9765625,
+   "novel": 0.67578125,
+   "forgetting": -0.004464285714285714
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    127,
+    86,
+    127,
+    68,
+    126,
+    79,
+    110,
+    127
+   ],
+   "after_task": [
+    127,
+    86,
+    127,
+    66,
+    126,
+    65,
+    125,
+    127
+   ],
+   "accuracy": 0.830078125,
+   "shared": 0.7981770833333334,
+   "novel": 0.92578125,
+   "forgetting": -0.0011160714285714285
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    107,
+    125,
+    87,
+    108,
+    77,
+    115,
+    59,
+    127
+   ],
+   "after_task": [
+    107,
+    127,
+    96,
+    128,
+    74,
+    125,
+    59,
+    127
+   ],
+   "accuracy": 0.7861328125,
+   "shared": 0.8059895833333334,
+   "novel": 0.7265625,
+   "forgetting": 0.04241071428571429
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    70,
+    127,
+    69,
+    121,
+    59,
+    123,
+    64,
+    120
+   ],
+   "after_task": [
+    70,
+    127,
+    69,
+    125,
+    65,
+    123,
+    64,
+    127
+   ],
+   "accuracy": 0.7353515625,
+   "shared": 0.7408854166666666,
+   "novel": 0.71875,
+   "forgetting": 0.018973214285714284
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    82,
+    125,
+    66,
+    123,
+    66,
+    115,
+    59,
+    127
+   ],
+   "after_task": [
+    82,
+    127,
+    71,
+    125,
+    67,
+    123,
+    64,
+    127
+   ],
+   "accuracy": 0.7451171875,
+   "shared": 0.7513020833333334,
+   "novel": 0.7265625,
+   "forgetting": 0.025669642857142856
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    3,
+    4,
+    5
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    125,
+    127,
+    125,
+    127,
+    64,
+    59,
+    127
+   ],
+   "after_task": [
+    125,
+    125,
+    126,
+    128,
+    128,
+    64,
+    59,
+    127
+   ],
+   "accuracy": 0.8583984375,
+   "shared": 0.90234375,
+   "novel": 0.7265625,
+   "forgetting": 0.0033482142857142855
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    3,
+    4,
+    5
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    127,
+    128,
+    121,
+    128,
+    58,
+    64,
+    120
+   ],
+   "after_task": [
+    126,
+    127,
+    127,
+    125,
+    127,
+    63,
+    64,
+    127
+   ],
+   "accuracy": 0.8515625,
+   "shared": 0.8958333333333334,
+   "novel": 0.71875,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    3,
+    4,
+    5
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    127,
+    128,
+    121,
+    125,
+    66,
+    59,
+    127
+   ],
+   "after_task": [
+    125,
+    126,
+    127,
+    125,
+    127,
+    63,
+    64,
+    127
+   ],
+   "accuracy": 0.857421875,
+   "shared": 0.9010416666666666,
+   "novel": 0.7265625,
+   "forgetting": 0.006696428571428571
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    56,
+    62,
+    66,
+    55,
+    71,
+    64,
+    59,
+    127
+   ],
+   "after_task": [
+    56,
+    63,
+    68,
+    64,
+    62,
+    64,
+    59,
+    127
+   ],
+   "accuracy": 0.546875,
+   "shared": 0.4869791666666667,
+   "novel": 0.7265625,
+   "forgetting": 0.0033482142857142855
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    59,
+    68,
+    66,
+    69,
+    58,
+    58,
+    64,
+    120
+   ],
+   "after_task": [
+    59,
+    61,
+    67,
+    68,
+    62,
+    63,
+    64,
+    127
+   ],
+   "accuracy": 0.548828125,
+   "shared": 0.4921875,
+   "novel": 0.71875,
+   "forgetting": 0.010044642857142858
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    59,
+    82,
+    64,
+    77,
+    66,
+    66,
+    59,
+    127
+   ],
+   "after_task": [
+    59,
+    61,
+    67,
+    68,
+    62,
+    63,
+    64,
+    127
+   ],
+   "accuracy": 0.5859375,
+   "shared": 0.5390625,
+   "novel": 0.7265625,
+   "forgetting": -0.03236607142857143
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    77,
+    127,
+    66,
+    123,
+    66,
+    120,
+    59,
+    127
+   ],
+   "after_task": [
+    77,
+    127,
+    71,
+    125,
+    62,
+    124,
+    64,
+    127
+   ],
+   "accuracy": 0.7470703125,
+   "shared": 0.75390625,
+   "novel": 0.7265625,
+   "forgetting": 0.013392857142857142
+  },
+  {
+   "seed": 163,
+   "reverse": true,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    80,
+    126,
+    66,
+    123,
+    66,
+    117,
+    59,
+    127
+   ],
+   "after_task": [
+    80,
+    127,
+    71,
+    125,
+    62,
+    124,
+    64,
+    127
+   ],
+   "accuracy": 0.74609375,
+   "shared": 0.7526041666666666,
+   "novel": 0.7265625,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    125,
+    123,
+    124,
+    123,
+    123,
+    119,
+    88,
+    105
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    127,
+    123,
+    121,
+    93,
+    105
+   ],
+   "accuracy": 0.908203125,
+   "shared": 0.9596354166666666,
+   "novel": 0.75390625,
+   "forgetting": 0.018973214285714284
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    112,
+    120,
+    124,
+    121,
+    115,
+    102,
+    81
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    127,
+    124,
+    120,
+    100,
+    81
+   ],
+   "accuracy": 0.8798828125,
+   "shared": 0.9348958333333334,
+   "novel": 0.71484375,
+   "forgetting": 0.03236607142857143
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    113,
+    123,
+    121,
+    122,
+    116,
+    110,
+    107
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    127,
+    123,
+    120,
+    118,
+    107
+   ],
+   "accuracy": 0.916015625,
+   "shared": 0.9388020833333334,
+   "novel": 0.84765625,
+   "forgetting": 0.0390625
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    63,
+    115,
+    121,
+    119,
+    118,
+    126,
+    96
+   ],
+   "after_task": [
+    126,
+    59,
+    125,
+    75,
+    127,
+    120,
+    127,
+    96
+   ],
+   "accuracy": 0.8623046875,
+   "shared": 0.8606770833333334,
+   "novel": 0.8671875,
+   "forgetting": -0.03125
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    61,
+    104,
+    110,
+    121,
+    117,
+    126,
+    75
+   ],
+   "after_task": [
+    126,
+    58,
+    126,
+    92,
+    127,
+    122,
+    127,
+    75
+   ],
+   "accuracy": 0.8203125,
+   "shared": 0.83203125,
+   "novel": 0.78515625,
+   "forgetting": 0.014508928571428572
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    69,
+    120,
+    77,
+    115,
+    109,
+    125,
+    98
+   ],
+   "after_task": [
+    126,
+    58,
+    126,
+    73,
+    126,
+    97,
+    127,
+    98
+   ],
+   "accuracy": 0.8193359375,
+   "shared": 0.8020833333333334,
+   "novel": 0.87109375,
+   "forgetting": -0.008928571428571428
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    5,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    125,
+    124,
+    128,
+    123,
+    128,
+    127,
+    81
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    128,
+    123,
+    122,
+    127,
+    81
+   ],
+   "accuracy": 0.9384765625,
+   "shared": 0.98046875,
+   "novel": 0.8125,
+   "forgetting": -0.002232142857142857
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    5,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    116,
+    118,
+    123,
+    122,
+    123,
+    126,
+    84
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    127,
+    124,
+    120,
+    127,
+    84
+   ],
+   "accuracy": 0.916015625,
+   "shared": 0.9479166666666666,
+   "novel": 0.8203125,
+   "forgetting": 0.024553571428571428
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    5,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    124,
+    121,
+    124,
+    121,
+    119,
+    125,
+    77
+   ],
+   "after_task": [
+    126,
+    127,
+    125,
+    128,
+    123,
+    120,
+    127,
+    77
+   ],
+   "accuracy": 0.9150390625,
+   "shared": 0.95703125,
+   "novel": 0.7890625,
+   "forgetting": 0.017857142857142856
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    125,
+    63,
+    125,
+    59,
+    119,
+    69,
+    61,
+    82
+   ],
+   "after_task": [
+    126,
+    59,
+    125,
+    58,
+    119,
+    69,
+    58,
+    82
+   ],
+   "accuracy": 0.6865234375,
+   "shared": 0.7291666666666666,
+   "novel": 0.55859375,
+   "forgetting": -0.0078125
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    126,
+    61,
+    123,
+    68,
+    123,
+    70,
+    65,
+    77
+   ],
+   "after_task": [
+    126,
+    58,
+    125,
+    60,
+    119,
+    69,
+    60,
+    77
+   ],
+   "accuracy": 0.6962890625,
+   "shared": 0.7434895833333334,
+   "novel": 0.5546875,
+   "forgetting": -0.021205357142857144
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    126,
+    69,
+    125,
+    68,
+    121,
+    75,
+    58,
+    77
+   ],
+   "after_task": [
+    126,
+    58,
+    125,
+    60,
+    119,
+    69,
+    60,
+    77
+   ],
+   "accuracy": 0.7021484375,
+   "shared": 0.7604166666666666,
+   "novel": 0.52734375,
+   "forgetting": -0.027901785714285716
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    69,
+    120,
+    73,
+    116,
+    104,
+    125,
+    102
+   ],
+   "after_task": [
+    126,
+    58,
+    127,
+    72,
+    126,
+    91,
+    127,
+    102
+   ],
+   "accuracy": 0.8154296875,
+   "shared": 0.7916666666666666,
+   "novel": 0.88671875,
+   "forgetting": -0.006696428571428571
+  },
+  {
+   "seed": 179,
+   "reverse": false,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    69,
+    121,
+    72,
+    116,
+    99,
+    125,
+    101
+   ],
+   "after_task": [
+    126,
+    58,
+    127,
+    74,
+    126,
+    90,
+    127,
+    101
+   ],
+   "accuracy": 0.8095703125,
+   "shared": 0.78515625,
+   "novel": 0.8828125,
+   "forgetting": 0.0
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "early",
+   "replay": "fresh",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    127,
+    126,
+    125,
+    128,
+    106,
+    61,
+    128
+   ],
+   "after_task": [
+    126,
+    127,
+    126,
+    106,
+    126,
+    60,
+    126,
+    128
+   ],
+   "accuracy": 0.9052734375,
+   "shared": 0.9609375,
+   "novel": 0.73828125,
+   "forgetting": -0.002232142857142857
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "early",
+   "replay": "prefix",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    120,
+    123,
+    118,
+    124,
+    76,
+    55,
+    125
+   ],
+   "after_task": [
+    126,
+    124,
+    123,
+    91,
+    124,
+    63,
+    126,
+    128
+   ],
+   "accuracy": 0.8466796875,
+   "shared": 0.89453125,
+   "novel": 0.703125,
+   "forgetting": 0.04241071428571429
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "early",
+   "replay": "rotate",
+   "events": [
+    1,
+    3,
+    5
+   ],
+   "active_steps": 3968,
+   "correct": [
+    126,
+    97,
+    125,
+    91,
+    126,
+    85,
+    83,
+    127
+   ],
+   "after_task": [
+    126,
+    99,
+    125,
+    69,
+    124,
+    67,
+    126,
+    128
+   ],
+   "accuracy": 0.83984375,
+   "shared": 0.8463541666666666,
+   "novel": 0.8203125,
+   "forgetting": 0.004464285714285714
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "late",
+   "replay": "fresh",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    121,
+    124,
+    95,
+    120,
+    66,
+    123,
+    57,
+    128
+   ],
+   "after_task": [
+    121,
+    127,
+    82,
+    128,
+    67,
+    126,
+    54,
+    128
+   ],
+   "accuracy": 0.814453125,
+   "shared": 0.8450520833333334,
+   "novel": 0.72265625,
+   "forgetting": -0.0011160714285714285
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "late",
+   "replay": "prefix",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    127,
+    119,
+    98,
+    77,
+    73,
+    118,
+    59,
+    125
+   ],
+   "after_task": [
+    127,
+    127,
+    96,
+    127,
+    70,
+    126,
+    56,
+    128
+   ],
+   "accuracy": 0.77734375,
+   "shared": 0.796875,
+   "novel": 0.71875,
+   "forgetting": 0.06808035714285714
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "late",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    121,
+    125,
+    69,
+    127,
+    70,
+    121,
+    60,
+    127
+   ],
+   "after_task": [
+    121,
+    128,
+    78,
+    128,
+    60,
+    126,
+    56,
+    128
+   ],
+   "accuracy": 0.80078125,
+   "shared": 0.82421875,
+   "novel": 0.73046875,
+   "forgetting": 0.005580357142857143
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "fresh",
+   "events": [
+    1,
+    5,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    126,
+    127,
+    126,
+    127,
+    64,
+    104,
+    63,
+    128
+   ],
+   "after_task": [
+    126,
+    127,
+    126,
+    107,
+    72,
+    60,
+    126,
+    128
+   ],
+   "accuracy": 0.8447265625,
+   "shared": 0.8776041666666666,
+   "novel": 0.74609375,
+   "forgetting": 0.0078125
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "prefix",
+   "events": [
+    1,
+    5,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    122,
+    123,
+    92,
+    75,
+    73,
+    75,
+    125
+   ],
+   "after_task": [
+    125,
+    126,
+    126,
+    86,
+    74,
+    63,
+    126,
+    128
+   ],
+   "accuracy": 0.791015625,
+   "shared": 0.7942708333333334,
+   "novel": 0.78125,
+   "forgetting": 0.049107142857142856
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "matched",
+   "replay": "rotate",
+   "events": [
+    1,
+    5,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    125,
+    124,
+    123,
+    78,
+    70,
+    73,
+    98,
+    127
+   ],
+   "after_task": [
+    125,
+    125,
+    126,
+    68,
+    74,
+    67,
+    126,
+    128
+   ],
+   "accuracy": 0.798828125,
+   "shared": 0.7721354166666666,
+   "novel": 0.87890625,
+   "forgetting": 0.0234375
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "fresh",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    70,
+    68,
+    71,
+    46,
+    70,
+    62,
+    57,
+    128
+   ],
+   "after_task": [
+    70,
+    72,
+    69,
+    68,
+    58,
+    67,
+    54,
+    128
+   ],
+   "accuracy": 0.55859375,
+   "shared": 0.50390625,
+   "novel": 0.72265625,
+   "forgetting": 0.015625
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "prefix",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    65,
+    64,
+    70,
+    82,
+    70,
+    73,
+    59,
+    125
+   ],
+   "after_task": [
+    65,
+    73,
+    67,
+    64,
+    58,
+    65,
+    56,
+    128
+   ],
+   "accuracy": 0.59375,
+   "shared": 0.5520833333333334,
+   "novel": 0.71875,
+   "forgetting": -0.03571428571428571
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "fixed",
+   "replay": "rotate",
+   "events": [],
+   "active_steps": 2048,
+   "correct": [
+    65,
+    68,
+    67,
+    82,
+    70,
+    73,
+    60,
+    127
+   ],
+   "after_task": [
+    65,
+    73,
+    67,
+    64,
+    58,
+    65,
+    56,
+    128
+   ],
+   "accuracy": 0.59765625,
+   "shared": 0.5533854166666666,
+   "novel": 0.73046875,
+   "forgetting": -0.04017857142857143
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "residual",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    121,
+    125,
+    69,
+    126,
+    70,
+    122,
+    60,
+    127
+   ],
+   "after_task": [
+    121,
+    128,
+    78,
+    128,
+    61,
+    126,
+    56,
+    128
+   ],
+   "accuracy": 0.80078125,
+   "shared": 0.82421875,
+   "novel": 0.73046875,
+   "forgetting": 0.006696428571428571
+  },
+  {
+   "seed": 179,
+   "reverse": true,
+   "timing": "sham",
+   "replay": "rotate",
+   "events": [
+    2,
+    4,
+    6
+   ],
+   "active_steps": 3584,
+   "correct": [
+    120,
+    124,
+    71,
+    126,
+    70,
+    120,
+    60,
+    127
+   ],
+   "after_task": [
+    120,
+    127,
+    80,
+    128,
+    66,
+    126,
+    56,
+    128
+   ],
+   "accuracy": 0.798828125,
+   "shared": 0.8216145833333334,
+   "novel": 0.73046875,
+   "forgetting": 0.014508928571428572
+  }
+ ]
+}
