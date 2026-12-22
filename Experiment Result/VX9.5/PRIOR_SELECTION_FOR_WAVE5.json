@@ -1,0 +1,76 @@
+{
+  "schema": "elendil-vx95-prior-selection-v1",
+  "status": "NO_CANDIDATE_QUALIFIED",
+  "source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
+  "evidence_archive_sha256": "3cbd9b5a72bf6e288cef45947ca988329337258de41564b018e93af2771e3823",
+  "analysis_archive_sha256": "8c0f55e9eafd517c7c8bd297b00bafc85d26b0e83c8eaf6547f1d89804acf809",
+  "selection_split": "public_test_dev_audit_no_sealed_confirm",
+  "selected": [],
+  "rejected": [
+    {
+      "candidate_id": "r2_rel_post",
+      "origin": "briareus",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.40158,
+      "mean_gain_pp": -2.498,
+      "reasons": [
+        "mean_gain_pp -2.50 < 5.00pp",
+        "non_regressing_seeds 1/5 < 4"
+      ],
+      "failed_component": "primary_generalization_gain"
+    },
+    {
+      "candidate_id": "r3_center_learned",
+      "origin": "briareus",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.03124,
+      "mean_gain_pp": -8.128,
+      "reasons": [
+        "mean_gain_pp -8.13 < 5.00pp",
+        "non_regressing_seeds 0/5 < 4"
+      ],
+      "failed_component": "primary_generalization_gain"
+    },
+    {
+      "candidate_id": "r3_pointer",
+      "origin": "pointer",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.03124,
+      "mean_gain_pp": -6.876,
+      "reasons": [
+        "mean_gain_pp -6.88 < 5.00pp",
+        "non_regressing_seeds 0/5 < 4"
+      ],
+      "failed_component": "primary_generalization_gain"
+    },
+    {
+      "candidate_id": "r4_ab_csb_gsnp_primreplay",
+      "origin": "briareus",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.3719,
+      "mean_gain_pp": 0.0,
+      "reasons": [
+        "prior_competence 0.366 < 0.600",
+        "mean_gain_pp 0.00 < 5.00pp"
+      ],
+      "failed_component": "primary_generalization_gain"
+    },
+    {
+      "candidate_id": "r4_ab_none_primreplay",
+      "origin": "briareus",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.3719,
+      "mean_gain_pp": -5.466,
+      "reasons": [
+        "prior_competence 0.369 < 0.600",
+        "mean_gain_pp -5.47 < 5.00pp",
+        "non_regressing_seeds 2/5 < 4"
+      ],
+      "failed_component": "primary_generalization_gain"
+    }
+  ],
+  "failed_mechanism": "primary_generalization_gain",
+  "next_discriminating_experiment": "Run R3 encoder-vs-route diagnostic (supplied vs learned route, mod-11 non-affine) to localize bottleneck.",
+  "gate_decision": "WAVE5_S50_BLOCKED_FAIL_CLOSED",
+  "rationale": "All 5 non-baseline Wave 4 finalists failed select_next_stage_candidates() over 5 seeds at S20 (~20M). r2_rel_post retained causal edge sensitivity (+11.25pp) but regressed -2.50pp vs r0_pref_plus; r3_center_learned and r3_pointer collapsed to 3.12% clean accuracy (loss ~ln(11)); r4_ab_csb_gsnp_primreplay tied r4_ab_none_primreplay identically across all 5 seeds while adding +18.9s/fit overhead and both failed the 0.60 prior_competence floor (0.366 / 0.369)."
+}

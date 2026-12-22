@@ -60,10 +60,21 @@ def test_dynamic_wave5_hydration_and_lifecycle_state_resolved(tmp_path: Path):
 
 
 def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkeypatch):
-    # Gated wave MUST fail closed when VX95_PRIOR_SELECTION is missing (Wave 5 has no committed receipt)
+    # Committed Wave 5 gate receipt (NO_CANDIDATE_QUALIFIED) MUST block Wave 5 fail-closed
     monkeypatch.delenv("VX95_PRIOR_SELECTION", raising=False)
     monkeypatch.setenv("VX95_EXPORT_ONLY", "0")
     monkeypatch.setenv("VX95_PILOT", "1")
+    with pytest.raises(ValueError, match="blocked"):
+        campaign.main([
+            "--wave", "wave5_open_scale_confirm",
+            "--out", str(tmp_path / "w5_blocked"),
+            "--tiny",
+            "--device", "cpu",
+            "--kaggle-input-root", str(tmp_path / "empty_input"),
+        ])
+
+    # Both Wave 5 and Wave 4 MUST fail closed if no repo-committed receipt exists
+    monkeypatch.setattr(campaign, "DEFAULT_REPO_ROOT", tmp_path / "no_repo")
     with pytest.raises(ValueError, match="scientifically gated"):
         campaign.main([
             "--wave", "wave5_open_scale_confirm",
@@ -72,9 +83,6 @@ def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkey
             "--device", "cpu",
             "--kaggle-input-root", str(tmp_path / "empty_input"),
         ])
-
-    # Wave 4 MUST also fail closed if no repo-committed receipt exists
-    monkeypatch.setattr(campaign, "DEFAULT_REPO_ROOT", tmp_path / "no_repo")
     with pytest.raises(ValueError, match="scientifically gated"):
         campaign.main([
             "--wave", "wave4_integration_replication",

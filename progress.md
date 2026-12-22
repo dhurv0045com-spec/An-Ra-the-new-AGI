@@ -940,3 +940,12 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 - Updated `experiments/vx95/notebook.py` Wave 4 notes and Cell-1 comment; Wave 4 now launches with zero manual dataset upload and zero Cell-1 edits while Wave 5 and missing/invalid receipts still fail closed.
 - Verified `29 passed in 16.03s` across all 5 `test_vx95_*.py` + `test_gauntlet_v95_judge.py`, and clean-checkout `git archive 1b6769cd` verified auto-discovery of 30 S20 jobs across 6 arms (`r0_pref_plus`, `r2_rel_post`, `r3_center_learned`, `r3_pointer`, `r4_ab_csb_gsnp_primreplay`, `r4_ab_none_primreplay`), Wave 5 fail-closed, and byte-verified all 5 repinned notebooks.
 
+### 2026-12-23 | Antigravity | Audit VX9.5 Wave 4 (30/30 S20 fits) & block Wave 5 fail-closed (`1b6769cd`)
+- Audited owner Kaggle 2×T4 Wave 4 archives (`ELENDRIL_VX95_WAVE4_INTEGRATION_REPLICATION_RESUME.zip` `82,314 B`, `sha256: 3cbd9b5a72bf6e28...`; `_ANALYSIS.zip` `2,623 B`, `sha256: 8c0f55e9eafd517c...`): **30/30** S20 (~20M) fits `SCIENTIFICALLY_RESOLVED`, `0` failures, `6,601.96` summed GPU-seconds; ENOSPC fix and Wave 4 auto-discovery both worked cleanly.
+- Ran `select_next_stage_candidates()` over all 5 matched seeds (`[701, 727, 751, 773, 797]`): **`NO_CANDIDATE_QUALIFIED`** (`failed_mechanism: primary_generalization_gain`), blocking Wave 5 S50 fail-closed.
+  - `r2_rel_post` replicated causal edge-perm sensitivity (`+11.25pp`, 5/5 seeds) vs `r0_pref_plus` (`0.00pp`), but regressed `-2.50pp` on clean R2 (`40.16%` vs `42.66%`) and `-21.25pp` at `L4`.
+  - `r3_center_learned` and `r3_pointer` collapsed to `3.12%` clean at S20 (loss `2.419`/`2.409 ≈ ln(11)`), `-8.13pp`/`-6.88pp` vs unpaired controls (0/5 seeds).
+  - `r4_ab_csb_gsnp_primreplay` tied `r4_ab_none_primreplay` **exactly** across all 5 seeds (`Task A 37.19%`, `Task B 43.44%`, `0.00pp` delta, `+18.9 s/fit` overhead); both failed `prior_competence >= 0.60`.
+- Published `Experiment Result/VX9.5/{WAVE4_REPORT.md,WAVE4_AUDIT.json,PRIOR_SELECTION_FOR_WAVE5.json}`. Staying at V9.5 pending optimization/horizon & R3 encoder-vs-route diagnostics.
+
+
