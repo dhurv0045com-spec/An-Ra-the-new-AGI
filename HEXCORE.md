@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 2 continual learning and local GPU checks](Experiment%20Result/Xavier2/README.md)
+
 [Xavier 22M model, training and results](Experiment%20Result/Xavier/README.md)
 
 [Source reliability and shared errors](Experiment%20Result/Hexcore-Source-Trust/README.md)

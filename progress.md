@@ -772,3 +772,7 @@ Delayed copying fooled static profiles 252 times. Independent monitoring made ze
 ### 2026-12-23 - Codex - Xavier 22M integrated CPU model
 Trained 128 updates with replay, restored the pilot checkpoint, ran 44 tests and verified the standalone ZIP demo.
 Xavier scored 332/384 on fresh ordinary rules against 342 for centroids. Eight anchors per draw restored 332 after channel permutation.
+
+### 2026-12-23 - Codex - Xavier 2 continual learner and local CUDA checks
+Ran the pilot core on an RTX 4050, added 256 verified records and restored all 272. Passed 49 tests and verified the extracted package.
+Eight fresh draws improved from 1,820 to 1,858 exact. The follow-up revision guard reached 1,889 with 104 clean queries.

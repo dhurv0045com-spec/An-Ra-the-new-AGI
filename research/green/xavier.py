@@ -74,7 +74,7 @@ class Xavier(nn.Module):
             ),
             dim=-1,
         )
-        values = self.core(features)
+        values = self.core(features.to(next(self.core.parameters()).device)).cpu()
         logits = values[:, :, :4]
         predicted = logits.argmax(-1)
         answer = torch.where(recall >= 0, recall, predicted)
