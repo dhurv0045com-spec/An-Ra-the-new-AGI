@@ -764,3 +764,7 @@ Passed 27 tests and reproduced 128 rows after adding evidence reuse. A three-req
 ### 2026-12-23 - Codex - Robust novelty with unreliable sources
 Ran 192 CPU comparisons and 33 tests. Default screening resolved all 2,048 mixed cases correctly and preserved stored tensors.
 Four colluders fooled the default in every case. The stricter setting abstained in every collusion case.
+
+### 2026-12-23 - Codex - Source reliability and shared errors
+Ran 96 CPU comparisons and 38 tests. Learned scheduling preserved passive recall and 205 skills in 14,308 persistent tensor bytes.
+Delayed copying fooled static profiles 252 times. Independent monitoring made zero errors and abstained 364 times in that condition.

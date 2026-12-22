@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Source reliability and shared errors](Experiment%20Result/Hexcore-Source-Trust/README.md)
+
 [Robust novelty under unreliable evidence](Experiment%20Result/Hexcore-Robust-Novelty/README.md)
 
 [Evidence-efficient novelty detection](Experiment%20Result/Hexcore-Novelty/README.md)
