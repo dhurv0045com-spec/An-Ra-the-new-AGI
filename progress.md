@@ -788,3 +788,7 @@ Passed 54 tests. Warehouse transfer completed 235/256 missions. Grid transfer ti
 ### 2026-12-23 - Codex - Xavier 4 branch synthesis and verified repair
 Reviewed Elendril VX9.5 and Hitchhiker Y10. Ran 80 local CUDA comparisons and 58 regression tests. Verified the extracted ZIP demo.
 Full operation replay solved 486/512 cargo missions. A separate resettable probe study solved 512/512 with targeted queries.
+
+### 2026-12-23 - Codex - Xavier 5 stream training and repair
+Fine-tuned the 22M stream core on CUDA. Added bounded version recall, online repair and a live single-trajectory demo.
+Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 272 archived predictions. Passed 62 tests.

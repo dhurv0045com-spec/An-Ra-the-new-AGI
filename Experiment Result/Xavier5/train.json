@@ -1,0 +1,45 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "steps": 192,
+  "gate": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "ADAPTER_ERROR": 0
+  },
+  "before": {
+    "pilot": 901,
+    "shift": 951,
+    "stress": 745,
+    "archive": 231
+  },
+  "archive_size": 272,
+  "trainable": 22086149,
+  "after": {
+    "pilot": 897,
+    "shift": 1005,
+    "stress": 919,
+    "archive": 262
+  },
+  "changed_tensors": 90,
+  "total_tensors": 90,
+  "peak": 448309248,
+  "baseline": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "updated": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  }
+}

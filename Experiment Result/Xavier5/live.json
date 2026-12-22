@@ -1,0 +1,74 @@
+[
+  {
+    "phase": 0,
+    "steps": 513,
+    "predicted": 385,
+    "correct": 376,
+    "events": [
+      [
+        128,
+        "acquire",
+        0
+      ]
+    ]
+  },
+  {
+    "phase": 1,
+    "steps": 479,
+    "predicted": 479,
+    "correct": 433,
+    "events": [
+      [
+        111,
+        "repair",
+        1
+      ],
+      [
+        143,
+        "repair",
+        2
+      ]
+    ]
+  },
+  {
+    "phase": 2,
+    "steps": 483,
+    "predicted": 483,
+    "correct": 433,
+    "events": [
+      [
+        80,
+        "repair",
+        3
+      ],
+      [
+        112,
+        "repair",
+        4
+      ],
+      [
+        128,
+        "repair",
+        5
+      ],
+      [
+        160,
+        "repair",
+        6
+      ]
+    ]
+  },
+  {
+    "phase": 0,
+    "steps": 464,
+    "predicted": 464,
+    "correct": 430,
+    "events": [
+      [
+        29,
+        "recall",
+        0
+      ]
+    ]
+  }
+]

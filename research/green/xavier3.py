@@ -267,7 +267,12 @@ class Xavier3(nn.Module):
         from .xavier_memory import XavierMemory
 
         data = torch.load(path, map_location="cpu", weights_only=True)
-        if data["format"] not in ("xavier-2", "xavier-3", cls.FORMAT):
+        if data["format"] not in (
+            "xavier-2",
+            "xavier-3",
+            *getattr(cls, "COMPATIBLE", ()),
+            cls.FORMAT,
+        ):
             raise ValueError("expected Xavier 2 or 3")
         model = cls(
             Xavier2(XavierMemory.restore(encoder(), data["memory"], data["threshold"]))
