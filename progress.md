@@ -792,3 +792,9 @@ Full operation replay solved 486/512 cargo missions. A separate resettable probe
 ### 2026-12-23 - Codex - Xavier 5 stream training and repair
 Fine-tuned the 22M stream core on CUDA. Added bounded version recall, online repair and a live single-trajectory demo.
 Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 272 archived predictions. Passed 62 tests.
+
+### 2026-12-23 | Antigravity (Neon) | Xavier 6 single-backbone adaptation, consolidation, unfamiliar rules & 2xT4 notebook
+- Replaced Xavier 5's duplicate 22M stream core with shared `learner.core` + `502,777` `Q1`-orthogonal two-timescale adapters (`92.57 MB`, `-47.65%`, `320 MB` peak VRAM, GAUNTLET v4 `7/0` preflight, `ADAPTER_ERROR=0`; `6/6` worlds & `272/272` archive preserved).
+- Completed local RTX 4050 suites (`Experiment Result/Xavier6/`): `pilot` `938` (`X5: 897`), Suite A `stress` `94.36%` (`+11.86 pp` vs X5), Suite C 20-world memory `91/96` phases / `0` refusals (`X5: 42/96`, `904` refusals), Suite D unfamiliar rules `97.0%` `xor_parity` & `94.2%–96.2%` held-out `nibble_rotate_add` (`24–40` step recall vs rolling `216–328`).
+- Built standalone offline 8-hour dual-T4 Kaggle notebook `notebooks/XAVIER6_KAGGLE_T4X2.ipynb` (`100,876` B, 22 bundled files, quick-verified `6/6` blocks in `22.55s`) for full-scale online drift (Suite B), 50-world memory, 8 unfamiliar families, dual-shift attribution, and 64 live goal missions.
+- Stopped further local GPU runs per owner request; fast Xavier 1–6 unit tests verified on `py -3.14` (`31` tests).

@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "xavier5_limit16": {
+      "recovered_phases": "42/96",
+      "worlds_17_to_20_recovered": "0/16",
+      "delayed_returns_recovered": "8/16",
+      "delayed_return_median_steps": 32.0,
+      "total_full_refusals": 904,
+      "mean_slots_used": 16,
+      "total_consolidations": 0
+    },
+    "xavier6_cap64": {
+      "recovered_phases": "91/96",
+      "worlds_17_to_20_recovered": "16/16",
+      "delayed_returns_recovered": "16/16",
+      "delayed_return_median_steps": 48.0,
+      "total_full_refusals": 0,
+      "mean_slots_used": 14.75,
+      "total_consolidations": 223
+    }
+  },
+  "rows": [
+    {
+      "seed": 7501,
+      "tracker": "xavier5_limit16",
+      "recovered_total": 15,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 0,
+      "delayed_returns_recovered": 3,
+      "delayed_return_latencies": [
+        32,
+        48,
+        48,
+        null
+      ],
+      "full_refusals": 155,
+      "slots_used": 16,
+      "consolidations": 0,
+      "evictions": 0
+    },
+    {
+      "seed": 7501,
+      "tracker": "xavier6_cap64",
+      "recovered_total": 24,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 4,
+      "delayed_returns_recovered": 4,
+      "delayed_return_latencies": [
+        192,
+        144,
+        304,
+        32
+      ],
+      "full_refusals": 0,
+      "slots_used": 11,
+      "consolidations": 56,
+      "evictions": 0
+    },
+    {
+      "seed": 7502,
+      "tracker": "xavier5_limit16",
+      "recovered_total": 10,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 0,
+      "delayed_returns_recovered": 2,
+      "delayed_return_latencies": [
+        16,
+        32,
+        null,
+        null
+      ],
+      "full_refusals": 224,
+      "slots_used": 16,
+      "consolidations": 0,
+      "evictions": 0
+    },
+    {
+      "seed": 7502,
+      "tracker": "xavier6_cap64",
+      "recovered_total": 21,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 4,
+      "delayed_returns_recovered": 4,
+      "delayed_return_latencies": [
+        32,
+        32,
+        96,
+        48
+      ],
+      "full_refusals": 0,
+      "slots_used": 13,
+      "consolidations": 77,
+      "evictions": 0
+    },
+    {
+      "seed": 7503,
+      "tracker": "xavier5_limit16",
+      "recovered_total": 10,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 0,
+      "delayed_returns_recovered": 2,
+      "delayed_return_latencies": [
+        32,
+        32,
+        null,
+        null
+      ],
+      "full_refusals": 233,
+      "slots_used": 16,
+      "consolidations": 0,
+      "evictions": 0
+    },
+    {
+      "seed": 7503,
+      "tracker": "xavier6_cap64",
+      "recovered_total": 22,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 4,
+      "delayed_returns_recovered": 4,
+      "delayed_return_latencies": [
+        192,
+        48,
+        32,
+        32
+      ],
+      "full_refusals": 0,
+      "slots_used": 17,
+      "consolidations": 57,
+      "evictions": 0
+    },
+    {
+      "seed": 7504,
+      "tracker": "xavier5_limit16",
+      "recovered_total": 7,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 0,
+      "delayed_returns_recovered": 1,
+      "delayed_return_latencies": [
+        32,
+        null,
+        null,
+        null
+      ],
+      "full_refusals": 292,
+      "slots_used": 16,
+      "consolidations": 0,
+      "evictions": 0
+    },
+    {
+      "seed": 7504,
+      "tracker": "xavier6_cap64",
+      "recovered_total": 24,
+      "total_phases": 24,
+      "worlds_17_to_20_recovered": 4,
+      "delayed_returns_recovered": 4,
+      "delayed_return_latencies": [
+        144,
+        48,
+        32,
+        48
+      ],
+      "full_refusals": 0,
+      "slots_used": 18,
+      "consolidations": 33,
+      "evictions": 0
+    }
+  ]
+}

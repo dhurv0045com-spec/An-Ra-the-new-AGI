@@ -1,0 +1,5306 @@
+{
+  "summary": {
+    "xor_parity": {
+      "xavier5_sparse_only": {
+        "unfam_p1_mean_edges": 1536,
+        "unfam_p1_edge_pct": 75.0,
+        "unfam_p1_rec95": "0/4",
+        "unfam_p1_rec98": "0/4",
+        "unfam_p3_mean_edges": 1536,
+        "unfam_p3_rec95": "0/4",
+        "unfam_p3_median_lat95": null,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 0
+      },
+      "rolling_neural": {
+        "unfam_p1_mean_edges": 2043,
+        "unfam_p1_edge_pct": 99.75,
+        "unfam_p1_rec95": "4/4",
+        "unfam_p1_rec98": "4/4",
+        "unfam_p3_mean_edges": 2048,
+        "unfam_p3_rec95": "4/4",
+        "unfam_p3_median_lat95": 216.0,
+        "familiar_edge_pct": 99.22,
+        "total_neural_acqs": 0
+      },
+      "xavier6_hybrid": {
+        "unfam_p1_mean_edges": 1987,
+        "unfam_p1_edge_pct": 97.02,
+        "unfam_p1_rec95": "3/4",
+        "unfam_p1_rec98": "2/4",
+        "unfam_p3_mean_edges": 1980,
+        "unfam_p3_rec95": "3/4",
+        "unfam_p3_median_lat95": 40,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 5
+      }
+    },
+    "coupled_swap_copy": {
+      "xavier5_sparse_only": {
+        "unfam_p1_mean_edges": 1516,
+        "unfam_p1_edge_pct": 74.02,
+        "unfam_p1_rec95": "0/4",
+        "unfam_p1_rec98": "0/4",
+        "unfam_p3_mean_edges": 1484,
+        "unfam_p3_rec95": "0/4",
+        "unfam_p3_median_lat95": null,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 0
+      },
+      "rolling_neural": {
+        "unfam_p1_mean_edges": 1665,
+        "unfam_p1_edge_pct": 81.3,
+        "unfam_p1_rec95": "2/4",
+        "unfam_p1_rec98": "2/4",
+        "unfam_p3_mean_edges": 1650,
+        "unfam_p3_rec95": "2/4",
+        "unfam_p3_median_lat95": 264.0,
+        "familiar_edge_pct": 99.22,
+        "total_neural_acqs": 0
+      },
+      "xavier6_hybrid": {
+        "unfam_p1_mean_edges": 1644,
+        "unfam_p1_edge_pct": 80.27,
+        "unfam_p1_rec95": "1/4",
+        "unfam_p1_rec98": "0/4",
+        "unfam_p3_mean_edges": 1576,
+        "unfam_p3_rec95": "1/4",
+        "unfam_p3_median_lat95": 40,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 4
+      }
+    },
+    "majority_3bit": {
+      "xavier5_sparse_only": {
+        "unfam_p1_mean_edges": 1704,
+        "unfam_p1_edge_pct": 83.2,
+        "unfam_p1_rec95": "0/4",
+        "unfam_p1_rec98": "0/4",
+        "unfam_p3_mean_edges": 1776,
+        "unfam_p3_rec95": "0/4",
+        "unfam_p3_median_lat95": null,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 0
+      },
+      "rolling_neural": {
+        "unfam_p1_mean_edges": 1918.5,
+        "unfam_p1_edge_pct": 93.68,
+        "unfam_p1_rec95": "2/4",
+        "unfam_p1_rec98": "1/4",
+        "unfam_p3_mean_edges": 1884,
+        "unfam_p3_rec95": "2/4",
+        "unfam_p3_median_lat95": 248.0,
+        "familiar_edge_pct": 99.22,
+        "total_neural_acqs": 0
+      },
+      "xavier6_hybrid": {
+        "unfam_p1_mean_edges": 1883,
+        "unfam_p1_edge_pct": 91.94,
+        "unfam_p1_rec95": "1/4",
+        "unfam_p1_rec98": "1/4",
+        "unfam_p3_mean_edges": 1908,
+        "unfam_p3_rec95": "3/4",
+        "unfam_p3_median_lat95": 24,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 3
+      }
+    },
+    "nibble_rotate_add": {
+      "xavier5_sparse_only": {
+        "unfam_p1_mean_edges": 1377.2,
+        "unfam_p1_edge_pct": 67.25,
+        "unfam_p1_rec95": "0/4",
+        "unfam_p1_rec98": "0/4",
+        "unfam_p3_mean_edges": 1414.2,
+        "unfam_p3_rec95": "0/4",
+        "unfam_p3_median_lat95": null,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 0
+      },
+      "rolling_neural": {
+        "unfam_p1_mean_edges": 1947.5,
+        "unfam_p1_edge_pct": 95.09,
+        "unfam_p1_rec95": "4/4",
+        "unfam_p1_rec98": "1/4",
+        "unfam_p3_mean_edges": 1878.5,
+        "unfam_p3_rec95": "3/4",
+        "unfam_p3_median_lat95": 328,
+        "familiar_edge_pct": 99.22,
+        "total_neural_acqs": 0
+      },
+      "xavier6_hybrid": {
+        "unfam_p1_mean_edges": 1929.5,
+        "unfam_p1_edge_pct": 94.21,
+        "unfam_p1_rec95": "2/4",
+        "unfam_p1_rec98": "0/4",
+        "unfam_p3_mean_edges": 1970,
+        "unfam_p3_rec95": "3/4",
+        "unfam_p3_median_lat95": 40,
+        "familiar_edge_pct": 100.0,
+        "total_neural_acqs": 6
+      }
+    }
+  },
+  "rows": [
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 395,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "repair"
+            ],
+            [
+              560,
+              "repair"
+            ],
+            [
+              608,
+              "recall"
+            ],
+            [
+              656,
+              "recall"
+            ],
+            [
+              688,
+              "recall"
+            ],
+            [
+              720,
+              "recall"
+            ],
+            [
+              768,
+              "repair"
+            ],
+            [
+              832,
+              "recall"
+            ],
+            [
+              848,
+              "recall"
+            ],
+            [
+              880,
+              "repair"
+            ],
+            [
+              912,
+              "recall"
+            ],
+            [
+              928,
+              "consolidate"
+            ],
+            [
+              960,
+              "consolidate"
+            ],
+            [
+              976,
+              "recall"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 388,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 124,
+          "recovery_98": 124,
+          "events": [
+            [
+              992,
+              "recall"
+            ],
+            [
+              1008,
+              "recall"
+            ],
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1056,
+              "repair"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1104,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 407,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1456,
+              "recall"
+            ],
+            [
+              1504,
+              "recall"
+            ],
+            [
+              1584,
+              "recall"
+            ],
+            [
+              1616,
+              "recall"
+            ],
+            [
+              1664,
+              "recall"
+            ],
+            [
+              1728,
+              "recall"
+            ],
+            [
+              1760,
+              "recall"
+            ],
+            [
+              1808,
+              "recall"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1872,
+              "repair"
+            ],
+            [
+              1920,
+              "consolidate"
+            ],
+            [
+              1952,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 290,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 505,
+          "answered": 560,
+          "final_edges": 2036,
+          "final_edge_frac": 0.9941,
+          "recovery_95": 220,
+          "recovery_98": 220,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 373,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 513,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 232,
+          "recovery_98": 264,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 495,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 332,
+          "recovery_98": 332,
+          "events": [
+            [
+              496,
+              "repair"
+            ],
+            [
+              560,
+              "repair"
+            ],
+            [
+              592,
+              "repair_neural"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              752,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 394,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 124,
+          "recovery_98": 124,
+          "events": [
+            [
+              1040,
+              "repair"
+            ],
+            [
+              1056,
+              "consolidate"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1104,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 540,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 72,
+          "recovery_98": 72,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1472,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 428,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              544,
+              "repair"
+            ],
+            [
+              656,
+              "consolidate"
+            ],
+            [
+              704,
+              "consolidate"
+            ],
+            [
+              720,
+              "consolidate"
+            ],
+            [
+              832,
+              "consolidate"
+            ],
+            [
+              848,
+              "consolidate"
+            ],
+            [
+              864,
+              "repair"
+            ],
+            [
+              896,
+              "recall"
+            ],
+            [
+              960,
+              "recall"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 399,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 300,
+          "recovery_98": 300,
+          "events": [
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1280,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 419,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1424,
+              "recall"
+            ],
+            [
+              1440,
+              "consolidate"
+            ],
+            [
+              1456,
+              "recall"
+            ],
+            [
+              1472,
+              "recall"
+            ],
+            [
+              1488,
+              "recall"
+            ],
+            [
+              1536,
+              "recall"
+            ],
+            [
+              1616,
+              "recall"
+            ],
+            [
+              1664,
+              "recall"
+            ],
+            [
+              1680,
+              "repair"
+            ],
+            [
+              1744,
+              "repair"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1936,
+              "repair"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 1936,
+          "final_edge_frac": 0.9453,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 515,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 220,
+          "recovery_98": 220,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 378,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 300,
+          "recovery_98": 300,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 518,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 200,
+          "recovery_98": 232,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 489,
+          "answered": 560,
+          "final_edges": 1984,
+          "final_edge_frac": 0.9688,
+          "recovery_95": 220,
+          "recovery_98": null,
+          "events": [
+            [
+              480,
+              "consolidate"
+            ],
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              544,
+              "repair"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "recall"
+            ],
+            [
+              624,
+              "repair_neural"
+            ],
+            [
+              640,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 397,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 300,
+          "recovery_98": 300,
+          "events": [
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1280,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 530,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 40,
+          "recovery_98": 392,
+          "events": [
+            [
+              1424,
+              "consolidate"
+            ],
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1792,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 401,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              608,
+              "repair"
+            ],
+            [
+              640,
+              "recall"
+            ],
+            [
+              672,
+              "repair"
+            ],
+            [
+              720,
+              "consolidate"
+            ],
+            [
+              752,
+              "recall"
+            ],
+            [
+              848,
+              "repair"
+            ],
+            [
+              864,
+              "repair"
+            ],
+            [
+              912,
+              "recall"
+            ],
+            [
+              928,
+              "repair"
+            ],
+            [
+              960,
+              "recall"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 390,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 172,
+          "recovery_98": 172,
+          "events": [
+            [
+              1008,
+              "recall"
+            ],
+            [
+              1040,
+              "repair"
+            ],
+            [
+              1072,
+              "recall"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1152,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 419,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1424,
+              "recall"
+            ],
+            [
+              1456,
+              "recall"
+            ],
+            [
+              1472,
+              "recall"
+            ],
+            [
+              1536,
+              "recall"
+            ],
+            [
+              1584,
+              "recall"
+            ],
+            [
+              1664,
+              "recall"
+            ],
+            [
+              1680,
+              "recall"
+            ],
+            [
+              1760,
+              "repair"
+            ],
+            [
+              1776,
+              "consolidate"
+            ],
+            [
+              1808,
+              "recall"
+            ],
+            [
+              1824,
+              "recall"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1888,
+              "recall"
+            ],
+            [
+              1952,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 287,
+          "answered": 292,
+          "final_edges": 2032,
+          "final_edge_frac": 0.9922,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 513,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 188,
+          "recovery_98": 220,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 380,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 528,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 200,
+          "recovery_98": 232,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 2,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 463,
+          "answered": 560,
+          "final_edges": 1868,
+          "final_edge_frac": 0.9121,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              608,
+              "repair"
+            ],
+            [
+              640,
+              "recall"
+            ],
+            [
+              656,
+              "repair_neural"
+            ],
+            [
+              704,
+              "consolidate"
+            ],
+            [
+              720,
+              "consolidate"
+            ],
+            [
+              960,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 390,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 172,
+          "recovery_98": 172,
+          "events": [
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1040,
+              "repair"
+            ],
+            [
+              1072,
+              "repair_neural"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1152,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 475,
+          "answered": 560,
+          "final_edges": 1776,
+          "final_edge_frac": 0.8672,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1424,
+              "recall"
+            ],
+            [
+              1472,
+              "recall"
+            ],
+            [
+              1536,
+              "recall"
+            ],
+            [
+              1552,
+              "recall"
+            ],
+            [
+              1808,
+              "recall"
+            ],
+            [
+              1872,
+              "recall"
+            ],
+            [
+              1888,
+              "recall"
+            ],
+            [
+              1920,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 427,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              576,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              656,
+              "repair"
+            ],
+            [
+              768,
+              "consolidate"
+            ],
+            [
+              800,
+              "consolidate"
+            ],
+            [
+              832,
+              "consolidate"
+            ],
+            [
+              848,
+              "recall"
+            ],
+            [
+              896,
+              "recall"
+            ],
+            [
+              928,
+              "consolidate"
+            ],
+            [
+              944,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 391,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 252,
+          "recovery_98": 252,
+          "events": [
+            [
+              1008,
+              "repair"
+            ],
+            [
+              1072,
+              "repair"
+            ],
+            [
+              1104,
+              "consolidate"
+            ],
+            [
+              1200,
+              "consolidate"
+            ],
+            [
+              1216,
+              "consolidate"
+            ],
+            [
+              1232,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 431,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1472,
+              "recall"
+            ],
+            [
+              1504,
+              "recall"
+            ],
+            [
+              1520,
+              "recall"
+            ],
+            [
+              1664,
+              "repair"
+            ],
+            [
+              1728,
+              "consolidate"
+            ],
+            [
+              1760,
+              "consolidate"
+            ],
+            [
+              1792,
+              "recall"
+            ],
+            [
+              1824,
+              "consolidate"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1872,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 521,
+          "answered": 560,
+          "final_edges": 2040,
+          "final_edge_frac": 0.9961,
+          "recovery_95": 188,
+          "recovery_98": 220,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 379,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 516,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 264,
+          "recovery_98": 424,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "xor_parity",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 500,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 364,
+          "recovery_98": 364,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              560,
+              "consolidate"
+            ],
+            [
+              576,
+              "consolidate"
+            ],
+            [
+              592,
+              "repair_neural"
+            ],
+            [
+              784,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 388,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 252,
+          "recovery_98": 252,
+          "events": [
+            [
+              1024,
+              "repair"
+            ],
+            [
+              1072,
+              "consolidate"
+            ],
+            [
+              1104,
+              "consolidate"
+            ],
+            [
+              1200,
+              "consolidate"
+            ],
+            [
+              1216,
+              "consolidate"
+            ],
+            [
+              1232,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 551,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 40,
+          "recovery_98": 40,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 393,
+          "answered": 560,
+          "final_edges": 1600,
+          "final_edge_frac": 0.7812,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              544,
+              "repair"
+            ],
+            [
+              560,
+              "repair"
+            ],
+            [
+              688,
+              "consolidate"
+            ],
+            [
+              704,
+              "consolidate"
+            ],
+            [
+              720,
+              "repair"
+            ],
+            [
+              736,
+              "consolidate"
+            ],
+            [
+              848,
+              "consolidate"
+            ],
+            [
+              864,
+              "consolidate"
+            ],
+            [
+              896,
+              "consolidate"
+            ],
+            [
+              944,
+              "consolidate"
+            ],
+            [
+              960,
+              "consolidate"
+            ],
+            [
+              976,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 367,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 124,
+          "recovery_98": 124,
+          "events": [
+            [
+              1040,
+              "recall"
+            ],
+            [
+              1104,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 450,
+          "answered": 560,
+          "final_edges": 1600,
+          "final_edge_frac": 0.7812,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1600,
+              "recall"
+            ],
+            [
+              1616,
+              "recall"
+            ],
+            [
+              1632,
+              "repair"
+            ],
+            [
+              1648,
+              "recall"
+            ],
+            [
+              1760,
+              "consolidate"
+            ],
+            [
+              1776,
+              "repair"
+            ],
+            [
+              1856,
+              "consolidate"
+            ],
+            [
+              1888,
+              "consolidate"
+            ],
+            [
+              1904,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 290,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 457,
+          "answered": 560,
+          "final_edges": 2032,
+          "final_edge_frac": 0.9922,
+          "recovery_95": 252,
+          "recovery_98": 252,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 306,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 444,
+          "answered": 560,
+          "final_edges": 2040,
+          "final_edge_frac": 0.9961,
+          "recovery_95": 264,
+          "recovery_98": 520,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 428,
+          "answered": 560,
+          "final_edges": 1984,
+          "final_edge_frac": 0.9688,
+          "recovery_95": 268,
+          "recovery_98": null,
+          "events": [
+            [
+              544,
+              "repair"
+            ],
+            [
+              560,
+              "repair"
+            ],
+            [
+              672,
+              "consolidate"
+            ],
+            [
+              688,
+              "repair_neural"
+            ],
+            [
+              880,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 367,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 124,
+          "recovery_98": 124,
+          "events": [
+            [
+              1040,
+              "recall"
+            ],
+            [
+              1104,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 518,
+          "answered": 560,
+          "final_edges": 1984,
+          "final_edge_frac": 0.9688,
+          "recovery_95": 40,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 311,
+          "answered": 560,
+          "final_edges": 1728,
+          "final_edge_frac": 0.8438,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              624,
+              "repair"
+            ],
+            [
+              656,
+              "repair"
+            ],
+            [
+              704,
+              "repair"
+            ],
+            [
+              736,
+              "recall"
+            ],
+            [
+              768,
+              "repair"
+            ],
+            [
+              784,
+              "consolidate"
+            ],
+            [
+              864,
+              "recall"
+            ],
+            [
+              896,
+              "repair"
+            ],
+            [
+              944,
+              "consolidate"
+            ],
+            [
+              960,
+              "consolidate"
+            ],
+            [
+              976,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 334,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 156,
+          "recovery_98": 156,
+          "events": [
+            [
+              1072,
+              "repair"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1136,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 451,
+          "answered": 560,
+          "final_edges": 1728,
+          "final_edge_frac": 0.8438,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1472,
+              "recall"
+            ],
+            [
+              1648,
+              "recall"
+            ],
+            [
+              1696,
+              "recall"
+            ],
+            [
+              1760,
+              "recall"
+            ],
+            [
+              1872,
+              "recall"
+            ],
+            [
+              1920,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 1936,
+          "final_edge_frac": 0.9453,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 418,
+          "answered": 560,
+          "final_edges": 2020,
+          "final_edge_frac": 0.9863,
+          "recovery_95": 348,
+          "recovery_98": 348,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 331,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 436,
+          "answered": 560,
+          "final_edges": 1936,
+          "final_edge_frac": 0.9453,
+          "recovery_95": 264,
+          "recovery_98": 264,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 364,
+          "answered": 560,
+          "final_edges": 1856,
+          "final_edge_frac": 0.9062,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              624,
+              "repair"
+            ],
+            [
+              656,
+              "repair_neural"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 336,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 156,
+          "recovery_98": 156,
+          "events": [
+            [
+              1072,
+              "repair"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1136,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 502,
+          "answered": 560,
+          "final_edges": 1856,
+          "final_edge_frac": 0.9062,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 402,
+          "answered": 560,
+          "final_edges": 1328,
+          "final_edge_frac": 0.6484,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              592,
+              "repair"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              640,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 361,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 252,
+          "recovery_98": 252,
+          "events": [
+            [
+              1056,
+              "recall"
+            ],
+            [
+              1120,
+              "repair"
+            ],
+            [
+              1232,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 514,
+          "answered": 560,
+          "final_edges": 1328,
+          "final_edge_frac": 0.6484,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 287,
+          "answered": 292,
+          "final_edges": 2032,
+          "final_edge_frac": 0.9922,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 464,
+          "answered": 560,
+          "final_edges": 1088,
+          "final_edge_frac": 0.5312,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 333,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 507,
+          "answered": 560,
+          "final_edges": 1088,
+          "final_edge_frac": 0.5312,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 402,
+          "answered": 560,
+          "final_edges": 1328,
+          "final_edge_frac": 0.6484,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              592,
+              "repair"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              640,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 361,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 252,
+          "recovery_98": 252,
+          "events": [
+            [
+              1056,
+              "recall"
+            ],
+            [
+              1120,
+              "repair"
+            ],
+            [
+              1232,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 514,
+          "answered": 560,
+          "final_edges": 1328,
+          "final_edge_frac": 0.6484,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 419,
+          "answered": 560,
+          "final_edges": 1408,
+          "final_edge_frac": 0.6875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              576,
+              "repair"
+            ],
+            [
+              624,
+              "consolidate"
+            ],
+            [
+              640,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 355,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": [
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1072,
+              "repair"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1120,
+              "consolidate"
+            ],
+            [
+              1200,
+              "consolidate"
+            ],
+            [
+              1216,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 476,
+          "answered": 560,
+          "final_edges": 1280,
+          "final_edge_frac": 0.625,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1456,
+              "recall"
+            ],
+            [
+              1520,
+              "recall"
+            ],
+            [
+              1568,
+              "recall"
+            ],
+            [
+              1760,
+              "consolidate"
+            ],
+            [
+              1776,
+              "consolidate"
+            ],
+            [
+              1920,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 466,
+          "answered": 560,
+          "final_edges": 1520,
+          "final_edge_frac": 0.7422,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 349,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 481,
+          "answered": 560,
+          "final_edges": 1536,
+          "final_edge_frac": 0.75,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "coupled_swap_copy",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 2,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 419,
+          "answered": 560,
+          "final_edges": 1408,
+          "final_edge_frac": 0.6875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              576,
+              "repair"
+            ],
+            [
+              624,
+              "consolidate"
+            ],
+            [
+              640,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 355,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": [
+            [
+              992,
+              "consolidate"
+            ],
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1072,
+              "repair"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1120,
+              "consolidate"
+            ],
+            [
+              1200,
+              "consolidate"
+            ],
+            [
+              1216,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 495,
+          "answered": 560,
+          "final_edges": 1136,
+          "final_edge_frac": 0.5547,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1456,
+              "recall"
+            ],
+            [
+              1520,
+              "recall"
+            ],
+            [
+              1552,
+              "repair_neural"
+            ],
+            [
+              1584,
+              "recall"
+            ],
+            [
+              1728,
+              "repair_neural"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 453,
+          "answered": 560,
+          "final_edges": 1664,
+          "final_edge_frac": 0.8125,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              624,
+              "repair"
+            ],
+            [
+              688,
+              "consolidate"
+            ],
+            [
+              736,
+              "repair"
+            ],
+            [
+              768,
+              "repair"
+            ],
+            [
+              800,
+              "consolidate"
+            ],
+            [
+              816,
+              "consolidate"
+            ],
+            [
+              896,
+              "recall"
+            ],
+            [
+              944,
+              "consolidate"
+            ],
+            [
+              976,
+              "recall"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 404,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 124,
+          "recovery_98": 124,
+          "events": [
+            [
+              1008,
+              "consolidate"
+            ],
+            [
+              1104,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 482,
+          "answered": 560,
+          "final_edges": 1792,
+          "final_edge_frac": 0.875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1472,
+              "consolidate"
+            ],
+            [
+              1488,
+              "recall"
+            ],
+            [
+              1536,
+              "repair"
+            ],
+            [
+              1568,
+              "recall"
+            ],
+            [
+              1600,
+              "recall"
+            ],
+            [
+              1616,
+              "recall"
+            ],
+            [
+              1664,
+              "consolidate"
+            ],
+            [
+              1680,
+              "repair"
+            ],
+            [
+              1728,
+              "repair"
+            ],
+            [
+              1776,
+              "recall"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1872,
+              "consolidate"
+            ],
+            [
+              1920,
+              "consolidate"
+            ],
+            [
+              1952,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 290,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 496,
+          "answered": 560,
+          "final_edges": 1904,
+          "final_edge_frac": 0.9297,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 379,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 496,
+          "answered": 560,
+          "final_edges": 1912,
+          "final_edge_frac": 0.9336,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7601,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 456,
+          "answered": 560,
+          "final_edges": 1900,
+          "final_edge_frac": 0.9277,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              512,
+              "consolidate"
+            ],
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              560,
+              "consolidate"
+            ],
+            [
+              576,
+              "consolidate"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              624,
+              "repair"
+            ],
+            [
+              688,
+              "consolidate"
+            ],
+            [
+              736,
+              "repair"
+            ],
+            [
+              768,
+              "repair"
+            ],
+            [
+              800,
+              "consolidate"
+            ],
+            [
+              816,
+              "consolidate"
+            ],
+            [
+              896,
+              "recall"
+            ],
+            [
+              928,
+              "consolidate"
+            ],
+            [
+              944,
+              "consolidate"
+            ],
+            [
+              960,
+              "repair_neural"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 404,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 124,
+          "recovery_98": 124,
+          "events": [
+            [
+              1008,
+              "consolidate"
+            ],
+            [
+              1104,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 484,
+          "answered": 560,
+          "final_edges": 1792,
+          "final_edge_frac": 0.875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1472,
+              "consolidate"
+            ],
+            [
+              1488,
+              "recall"
+            ],
+            [
+              1536,
+              "repair"
+            ],
+            [
+              1568,
+              "recall"
+            ],
+            [
+              1600,
+              "recall"
+            ],
+            [
+              1616,
+              "recall"
+            ],
+            [
+              1664,
+              "consolidate"
+            ],
+            [
+              1680,
+              "repair"
+            ],
+            [
+              1728,
+              "repair"
+            ],
+            [
+              1776,
+              "recall"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1872,
+              "consolidate"
+            ],
+            [
+              1920,
+              "consolidate"
+            ],
+            [
+              1952,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 469,
+          "answered": 560,
+          "final_edges": 1728,
+          "final_edge_frac": 0.8438,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "repair"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              672,
+              "consolidate"
+            ],
+            [
+              768,
+              "consolidate"
+            ],
+            [
+              784,
+              "consolidate"
+            ],
+            [
+              864,
+              "consolidate"
+            ],
+            [
+              976,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 400,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 204,
+          "events": [
+            [
+              1056,
+              "consolidate"
+            ],
+            [
+              1072,
+              "consolidate"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1120,
+              "repair"
+            ],
+            [
+              1184,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 465,
+          "answered": 560,
+          "final_edges": 1792,
+          "final_edge_frac": 0.875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1504,
+              "consolidate"
+            ],
+            [
+              1536,
+              "consolidate"
+            ],
+            [
+              1552,
+              "consolidate"
+            ],
+            [
+              1568,
+              "consolidate"
+            ],
+            [
+              1664,
+              "consolidate"
+            ],
+            [
+              1760,
+              "consolidate"
+            ],
+            [
+              1776,
+              "consolidate"
+            ],
+            [
+              1792,
+              "consolidate"
+            ],
+            [
+              1856,
+              "consolidate"
+            ],
+            [
+              1872,
+              "consolidate"
+            ],
+            [
+              1888,
+              "repair"
+            ],
+            [
+              1952,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 1936,
+          "final_edge_frac": 0.9453,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 482,
+          "answered": 560,
+          "final_edges": 1972,
+          "final_edge_frac": 0.9629,
+          "recovery_95": 540,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 391,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 204,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 496,
+          "answered": 560,
+          "final_edges": 1960,
+          "final_edge_frac": 0.957,
+          "recovery_95": 264,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7602,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 469,
+          "answered": 560,
+          "final_edges": 1728,
+          "final_edge_frac": 0.8438,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              496,
+              "consolidate"
+            ],
+            [
+              512,
+              "repair"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              672,
+              "consolidate"
+            ],
+            [
+              768,
+              "consolidate"
+            ],
+            [
+              784,
+              "consolidate"
+            ],
+            [
+              864,
+              "consolidate"
+            ],
+            [
+              880,
+              "consolidate"
+            ],
+            [
+              896,
+              "consolidate"
+            ],
+            [
+              912,
+              "consolidate"
+            ],
+            [
+              928,
+              "consolidate"
+            ],
+            [
+              944,
+              "consolidate"
+            ],
+            [
+              976,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 400,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 204,
+          "recovery_98": 204,
+          "events": [
+            [
+              1056,
+              "consolidate"
+            ],
+            [
+              1072,
+              "consolidate"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1120,
+              "repair"
+            ],
+            [
+              1184,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 494,
+          "answered": 560,
+          "final_edges": 2000,
+          "final_edge_frac": 0.9766,
+          "recovery_95": 344,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1504,
+              "consolidate"
+            ],
+            [
+              1536,
+              "consolidate"
+            ],
+            [
+              1552,
+              "consolidate"
+            ],
+            [
+              1568,
+              "consolidate"
+            ],
+            [
+              1664,
+              "consolidate"
+            ],
+            [
+              1728,
+              "consolidate"
+            ],
+            [
+              1744,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 447,
+          "answered": 560,
+          "final_edges": 1792,
+          "final_edge_frac": 0.875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              560,
+              "repair"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              640,
+              "consolidate"
+            ],
+            [
+              656,
+              "repair"
+            ],
+            [
+              688,
+              "consolidate"
+            ],
+            [
+              752,
+              "consolidate"
+            ],
+            [
+              816,
+              "recall"
+            ],
+            [
+              928,
+              "consolidate"
+            ],
+            [
+              960,
+              "recall"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 378,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 268,
+          "recovery_98": 268,
+          "events": [
+            [
+              992,
+              "repair"
+            ],
+            [
+              1056,
+              "consolidate"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1168,
+              "consolidate"
+            ],
+            [
+              1232,
+              "consolidate"
+            ],
+            [
+              1248,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 471,
+          "answered": 560,
+          "final_edges": 1792,
+          "final_edge_frac": 0.875,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1424,
+              "consolidate"
+            ],
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1504,
+              "repair"
+            ],
+            [
+              1520,
+              "consolidate"
+            ],
+            [
+              1552,
+              "recall"
+            ],
+            [
+              1600,
+              "recall"
+            ],
+            [
+              1648,
+              "recall"
+            ],
+            [
+              1664,
+              "recall"
+            ],
+            [
+              1696,
+              "consolidate"
+            ],
+            [
+              1760,
+              "recall"
+            ],
+            [
+              1792,
+              "recall"
+            ],
+            [
+              1824,
+              "consolidate"
+            ],
+            [
+              1840,
+              "recall"
+            ],
+            [
+              1856,
+              "consolidate"
+            ],
+            [
+              1872,
+              "recall"
+            ],
+            [
+              1920,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 287,
+          "answered": 292,
+          "final_edges": 2032,
+          "final_edge_frac": 0.9922,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 489,
+          "answered": 560,
+          "final_edges": 2002,
+          "final_edge_frac": 0.9775,
+          "recovery_95": 284,
+          "recovery_98": 412,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 359,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 268,
+          "recovery_98": 268,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 502,
+          "answered": 560,
+          "final_edges": 1760,
+          "final_edge_frac": 0.8594,
+          "recovery_95": 232,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7603,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 2,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 473,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 412,
+          "recovery_98": 412,
+          "events": [
+            [
+              528,
+              "consolidate"
+            ],
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              560,
+              "repair_neural"
+            ],
+            [
+              656,
+              "repair"
+            ],
+            [
+              688,
+              "consolidate"
+            ],
+            [
+              752,
+              "consolidate"
+            ],
+            [
+              816,
+              "consolidate"
+            ],
+            [
+              832,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 376,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 268,
+          "recovery_98": 268,
+          "events": [
+            [
+              1056,
+              "consolidate"
+            ],
+            [
+              1072,
+              "recall"
+            ],
+            [
+              1136,
+              "repair_neural"
+            ],
+            [
+              1152,
+              "consolidate"
+            ],
+            [
+              1184,
+              "consolidate"
+            ],
+            [
+              1232,
+              "consolidate"
+            ],
+            [
+              1248,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 553,
+          "answered": 560,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 24,
+          "recovery_98": 24,
+          "events": [
+            [
+              1424,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 470,
+          "answered": 560,
+          "final_edges": 1632,
+          "final_edge_frac": 0.7969,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              560,
+              "consolidate"
+            ],
+            [
+              576,
+              "repair"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              640,
+              "consolidate"
+            ],
+            [
+              832,
+              "consolidate"
+            ],
+            [
+              848,
+              "consolidate"
+            ],
+            [
+              864,
+              "consolidate"
+            ],
+            [
+              880,
+              "consolidate"
+            ],
+            [
+              896,
+              "consolidate"
+            ],
+            [
+              976,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 386,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 220,
+          "recovery_98": 220,
+          "events": [
+            [
+              1008,
+              "recall"
+            ],
+            [
+              1040,
+              "repair"
+            ],
+            [
+              1072,
+              "repair"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1200,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 489,
+          "answered": 560,
+          "final_edges": 1728,
+          "final_edge_frac": 0.8438,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1424,
+              "recall"
+            ],
+            [
+              1584,
+              "recall"
+            ],
+            [
+              1648,
+              "consolidate"
+            ],
+            [
+              1696,
+              "recall"
+            ],
+            [
+              1744,
+              "consolidate"
+            ],
+            [
+              1760,
+              "consolidate"
+            ],
+            [
+              1776,
+              "consolidate"
+            ],
+            [
+              1792,
+              "repair"
+            ],
+            [
+              1920,
+              "recall"
+            ],
+            [
+              1952,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 499,
+          "answered": 560,
+          "final_edges": 1796,
+          "final_edge_frac": 0.877,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 392,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 462,
+          "answered": 560,
+          "final_edges": 1904,
+          "final_edge_frac": 0.9297,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "majority_3bit",
+      "held_out": false,
+      "seed": 7604,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 490,
+          "answered": 560,
+          "final_edges": 1856,
+          "final_edge_frac": 0.9062,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              544,
+              "consolidate"
+            ],
+            [
+              560,
+              "consolidate"
+            ],
+            [
+              576,
+              "repair"
+            ],
+            [
+              592,
+              "consolidate"
+            ],
+            [
+              608,
+              "consolidate"
+            ],
+            [
+              624,
+              "consolidate"
+            ],
+            [
+              640,
+              "consolidate"
+            ],
+            [
+              752,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 388,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 220,
+          "recovery_98": 220,
+          "events": [
+            [
+              992,
+              "consolidate"
+            ],
+            [
+              1040,
+              "consolidate"
+            ],
+            [
+              1056,
+              "repair"
+            ],
+            [
+              1088,
+              "consolidate"
+            ],
+            [
+              1200,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 521,
+          "answered": 560,
+          "final_edges": 1792,
+          "final_edge_frac": 0.875,
+          "recovery_95": 24,
+          "recovery_98": null,
+          "events": [
+            [
+              1424,
+              "recall"
+            ],
+            [
+              1840,
+              "consolidate"
+            ],
+            [
+              1856,
+              "consolidate"
+            ],
+            [
+              1920,
+              "consolidate"
+            ],
+            [
+              1936,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7601,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 190,
+          "answered": 560,
+          "final_edges": 1425,
+          "final_edge_frac": 0.6958,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              736,
+              "repair"
+            ],
+            [
+              816,
+              "consolidate"
+            ],
+            [
+              864,
+              "consolidate"
+            ],
+            [
+              944,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 353,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 268,
+          "recovery_98": 268,
+          "events": [
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1088,
+              "repair"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1200,
+              "consolidate"
+            ],
+            [
+              1216,
+              "consolidate"
+            ],
+            [
+              1248,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 371,
+          "answered": 560,
+          "final_edges": 1425,
+          "final_edge_frac": 0.6958,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1456,
+              "recall"
+            ],
+            [
+              1712,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7601,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 290,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 376,
+          "answered": 560,
+          "final_edges": 1934,
+          "final_edge_frac": 0.9443,
+          "recovery_95": 380,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 271,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 321,
+          "answered": 560,
+          "final_edges": 1856,
+          "final_edge_frac": 0.9062,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7601,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": [
+            [
+              128,
+              "acquire"
+            ],
+            [
+              160,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 313,
+          "answered": 560,
+          "final_edges": 1952,
+          "final_edge_frac": 0.9531,
+          "recovery_95": 412,
+          "recovery_98": null,
+          "events": [
+            [
+              656,
+              "repair_neural"
+            ],
+            [
+              784,
+              "consolidate"
+            ],
+            [
+              800,
+              "consolidate"
+            ],
+            [
+              832,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 350,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 268,
+          "recovery_98": 268,
+          "events": [
+            [
+              1024,
+              "recall"
+            ],
+            [
+              1088,
+              "repair"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1200,
+              "consolidate"
+            ],
+            [
+              1216,
+              "consolidate"
+            ],
+            [
+              1248,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 507,
+          "answered": 560,
+          "final_edges": 1952,
+          "final_edge_frac": 0.9531,
+          "recovery_95": 40,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7602,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 140,
+          "answered": 560,
+          "final_edges": 1366,
+          "final_edge_frac": 0.667,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              816,
+              "repair"
+            ],
+            [
+              848,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 299,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 348,
+          "recovery_98": 348,
+          "events": [
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1120,
+              "consolidate"
+            ],
+            [
+              1296,
+              "consolidate"
+            ],
+            [
+              1312,
+              "consolidate"
+            ],
+            [
+              1328,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 278,
+          "answered": 560,
+          "final_edges": 1366,
+          "final_edge_frac": 0.667,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1536,
+              "recall"
+            ],
+            [
+              1680,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7602,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 289,
+          "answered": 292,
+          "final_edges": 1936,
+          "final_edge_frac": 0.9453,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 356,
+          "answered": 560,
+          "final_edges": 1920,
+          "final_edge_frac": 0.9375,
+          "recovery_95": 284,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 265,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 300,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 356,
+          "answered": 560,
+          "final_edges": 1832,
+          "final_edge_frac": 0.8945,
+          "recovery_95": 328,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7602,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 2,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 318,
+          "answered": 560,
+          "final_edges": 1850,
+          "final_edge_frac": 0.9033,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              640,
+              "repair_neural"
+            ],
+            [
+              704,
+              "repair_neural"
+            ],
+            [
+              848,
+              "consolidate"
+            ],
+            [
+              864,
+              "consolidate"
+            ],
+            [
+              912,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 298,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 348,
+          "recovery_98": 348,
+          "events": [
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1120,
+              "consolidate"
+            ],
+            [
+              1296,
+              "consolidate"
+            ],
+            [
+              1312,
+              "consolidate"
+            ],
+            [
+              1328,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 478,
+          "answered": 560,
+          "final_edges": 1940,
+          "final_edge_frac": 0.9473,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1776,
+              "consolidate"
+            ],
+            [
+              1920,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7603,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 229,
+          "answered": 560,
+          "final_edges": 1382,
+          "final_edge_frac": 0.6748,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              672,
+              "repair"
+            ],
+            [
+              784,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 343,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 140,
+          "recovery_98": 140,
+          "events": [
+            [
+              1040,
+              "recall"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1120,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 289,
+          "answered": 560,
+          "final_edges": 1425,
+          "final_edge_frac": 0.6958,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1568,
+              "recall"
+            ],
+            [
+              1680,
+              "recall"
+            ],
+            [
+              1728,
+              "repair"
+            ],
+            [
+              1760,
+              "repair"
+            ],
+            [
+              1776,
+              "consolidate"
+            ],
+            [
+              1792,
+              "consolidate"
+            ],
+            [
+              1808,
+              "recall"
+            ],
+            [
+              1872,
+              "recall"
+            ],
+            [
+              1952,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7603,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 287,
+          "answered": 292,
+          "final_edges": 2032,
+          "final_edge_frac": 0.9922,
+          "recovery_95": 160,
+          "recovery_98": 160,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 363,
+          "answered": 560,
+          "final_edges": 1944,
+          "final_edge_frac": 0.9492,
+          "recovery_95": 252,
+          "recovery_98": null,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 242,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 383,
+          "answered": 560,
+          "final_edges": 1874,
+          "final_edge_frac": 0.915,
+          "recovery_95": 232,
+          "recovery_98": 264,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7603,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 1,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 310,
+          "answered": 560,
+          "final_edges": 1928,
+          "final_edge_frac": 0.9414,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              672,
+              "repair_neural"
+            ],
+            [
+              880,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 339,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 140,
+          "recovery_98": 140,
+          "events": [
+            [
+              1040,
+              "recall"
+            ],
+            [
+              1104,
+              "repair"
+            ],
+            [
+              1120,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 493,
+          "answered": 560,
+          "final_edges": 2000,
+          "final_edge_frac": 0.9766,
+          "recovery_95": 472,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ],
+            [
+              1872,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7604,
+      "mode": "xavier5_sparse_only",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 95,
+          "answered": 560,
+          "final_edges": 1336,
+          "final_edge_frac": 0.6523,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              912,
+              "repair"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 335,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 156,
+          "recovery_98": 156,
+          "events": [
+            [
+              1056,
+              "recall"
+            ],
+            [
+              1088,
+              "repair"
+            ],
+            [
+              1104,
+              "recall"
+            ],
+            [
+              1120,
+              "repair"
+            ],
+            [
+              1136,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 336,
+          "answered": 560,
+          "final_edges": 1441,
+          "final_edge_frac": 0.7036,
+          "recovery_95": null,
+          "recovery_98": null,
+          "events": [
+            [
+              1472,
+              "recall"
+            ],
+            [
+              1840,
+              "repair"
+            ],
+            [
+              1920,
+              "repair"
+            ],
+            [
+              1936,
+              "consolidate"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7604,
+      "mode": "rolling_neural",
+      "neural_acquisitions": 0,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": []
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 381,
+          "answered": 560,
+          "final_edges": 1992,
+          "final_edge_frac": 0.9727,
+          "recovery_95": 316,
+          "recovery_98": 412,
+          "events": []
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 283,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 236,
+          "recovery_98": 236,
+          "events": []
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 363,
+          "answered": 560,
+          "final_edges": 1952,
+          "final_edge_frac": 0.9531,
+          "recovery_95": 360,
+          "recovery_98": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "family": "nibble_rotate_add",
+      "held_out": true,
+      "seed": 7604,
+      "mode": "xavier6_hybrid",
+      "neural_acquisitions": 2,
+      "phases": [
+        {
+          "phase_idx": 0,
+          "is_unfamiliar": false,
+          "correct": 292,
+          "answered": 292,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 128,
+          "recovery_98": 128,
+          "events": [
+            [
+              128,
+              "acquire"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 1,
+          "is_unfamiliar": true,
+          "correct": 337,
+          "answered": 560,
+          "final_edges": 1988,
+          "final_edge_frac": 0.9707,
+          "recovery_95": 412,
+          "recovery_98": null,
+          "events": [
+            [
+              640,
+              "repair_neural"
+            ],
+            [
+              656,
+              "repair_neural"
+            ],
+            [
+              832,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 2,
+          "is_unfamiliar": false,
+          "correct": 336,
+          "answered": 420,
+          "final_edges": 2048,
+          "final_edge_frac": 1.0,
+          "recovery_95": 156,
+          "recovery_98": 156,
+          "events": [
+            [
+              992,
+              "consolidate"
+            ],
+            [
+              1056,
+              "recall"
+            ],
+            [
+              1088,
+              "repair"
+            ],
+            [
+              1104,
+              "recall"
+            ],
+            [
+              1120,
+              "repair"
+            ],
+            [
+              1136,
+              "consolidate"
+            ]
+          ]
+        },
+        {
+          "phase_idx": 3,
+          "is_unfamiliar": true,
+          "correct": 513,
+          "answered": 560,
+          "final_edges": 1988,
+          "final_edge_frac": 0.9707,
+          "recovery_95": 40,
+          "recovery_98": null,
+          "events": [
+            [
+              1440,
+              "recall"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

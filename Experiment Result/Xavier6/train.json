@@ -1,0 +1,85 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch_version": "2.11.0+cu128",
+  "steps": 192,
+  "params": {
+    "core_params_shared": 22086149,
+    "adapter_params_trainable": 502777,
+    "context_params_frozen": 940,
+    "total_params": 22589866,
+    "protected_ranks": {
+      "in_proj": 8,
+      "l5_fc1": 3,
+      "l5_fc2": 3,
+      "l6_fc1": 3,
+      "l6_fc2": 3,
+      "l7_fc1": 3,
+      "l7_fc2": 3,
+      "head": 3
+    }
+  },
+  "protected_ranks": {
+    "in_proj": 8,
+    "l5_fc1": 3,
+    "l5_fc2": 3,
+    "l6_fc1": 3,
+    "l6_fc2": 3,
+    "l7_fc1": 3,
+    "l7_fc2": 3,
+    "head": 3
+  },
+  "xavier5_checkpoint_bytes": 176820889,
+  "xavier6_checkpoint_bytes": 92572911,
+  "memory_reduction_pct": 47.65,
+  "xavier6_checkpoint_sha256": "d73907b4fb24c0077512f1bfeeaae8279c3157a2ba1fd3628f48eb22261439ed",
+  "peak_cuda_bytes": 320231424,
+  "shared_base_core_unchanged": true,
+  "original_worlds_preserved": 6,
+  "archive_predictions_preserved": 272,
+  "before": {
+    "pilot": 908,
+    "moderate": 950,
+    "stress": 764,
+    "gain_crosstalk": 89,
+    "sign_shear": 600,
+    "archive": 231
+  },
+  "after": {
+    "pilot": 938,
+    "moderate": 1011,
+    "stress": 942,
+    "gain_crosstalk": 74,
+    "sign_shear": 894,
+    "archive": 263
+  },
+  "unseen_drift_regimes": [
+    "gain_crosstalk",
+    "sign_shear"
+  ],
+  "gauntlet": {
+    "preflight": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "baseline": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "updated": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "campaign": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    }
+  }
+}
