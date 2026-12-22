@@ -722,3 +722,8 @@ PALANTIRI_FEEDBACK and GAUNTLET_FEEDBACK are in research/green/MAGNETO.md and li
 Synced `anra_v5/planthir/design.py` (log-space `exact_mcnemar_test` + `math.hypot`/`alpha` guard in `bootstrap_paired_families`), `gauntlet/scoring/stats.py` (`wilson_ci` boundary clamping), `gauntlet/v4/` (`StatisticalComputationError`, non-OOM diagnostics, multi-arm G02 error receipts, incremental `STAGE2_COMPARISONS.jsonl`, `replay_stage2_from_saved`, 4,096-discordant `calibrate-v4` check), and `tests/test_gauntlet_statistical_stress.py` from `origin/gauntlet` (`f3a26b79`).
 Verified PF-1..PF-5 fixes on target branch remain untouched (only the 7-line `exact_mcnemar_test` block was upgraded to the `computation_method` log-space version).
 Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
+
+### 2026-12-22 - Codex - Full Magneto Kaggle findings
+Recomputed 432 primary scores and 121 comparisons from saved predictions. Checked 3,006 archive hashes and preserved 18 G02 flags.
+Measured scale losses conditional on correct binding. Proposed targeted follow-ups in Experiment Result/Hexcore-Magneto-Full.
+External weights, fresh GPU inference and sealed confirmation remain outside this analysis.

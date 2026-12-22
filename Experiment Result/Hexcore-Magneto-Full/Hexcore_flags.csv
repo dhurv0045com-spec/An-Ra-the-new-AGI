@@ -1,0 +1,19 @@
+control,candidate,test,reason
+Mscale-Mscale_fixed-41,Mscale-Mscale_joint-41,G02,Candidate Mscale-Mscale_joint-41 dropped -0.501 vs Mscale-Mscale_fixed-41 (Holm p=0.0000).
+Mwide-Mwide_no_whitening-7,Mwide-Mwide_joint-7,G02,Candidate Mwide-Mwide_joint-7 dropped -0.158 vs Mwide-Mwide_no_whitening-7 (Holm p=0.0000).
+Mwide-Mwide_no_whitening-41,Mwide-Mwide_joint-41,G02,Candidate Mwide-Mwide_joint-41 dropped -0.115 vs Mwide-Mwide_no_whitening-41 (Holm p=0.0000).
+Mwide-Mwide_fixed-7,Mwide-Mwide_joint-7,G02,Candidate Mwide-Mwide_joint-7 dropped -0.088 vs Mwide-Mwide_fixed-7 (Holm p=0.0000).
+Mgrow-Mgrow_growth-19,Mgrow-Mgrow_growth_replay-19,G02,Candidate Mgrow-Mgrow_growth_replay-19 dropped -0.057 vs Mgrow-Mgrow_growth-19 (Holm p=0.0009).
+Mgrow-Mgrow_random_growth-7,Mgrow-Mgrow_growth_replay-7,G02,Candidate Mgrow-Mgrow_growth_replay-7 dropped -0.092 vs Mgrow-Mgrow_random_growth-7 (Holm p=0.0002).
+Mgrow-Mgrow_random_growth-19,Mgrow-Mgrow_growth_replay-19,G02,Candidate Mgrow-Mgrow_growth_replay-19 dropped -0.082 vs Mgrow-Mgrow_random_growth-19 (Holm p=0.0001).
+Mgrow-Mgrow_random_growth-41,Mgrow-Mgrow_growth_replay-41,G02,Candidate Mgrow-Mgrow_growth_replay-41 dropped -0.086 vs Mgrow-Mgrow_random_growth-41 (Holm p=0.0001).
+Malloc-Malloc_facts_first-41,Malloc-Malloc_pareto-41,G02,Candidate Malloc-Malloc_pareto-41 dropped -0.067 vs Malloc-Malloc_facts_first-41 (Holm p=0.0000).
+Mpolicy-Mpolicy_oracle-7,Mpolicy-Mpolicy_pooled-7,G02,Candidate Mpolicy-Mpolicy_pooled-7 dropped -0.127 vs Mpolicy-Mpolicy_oracle-7 (Holm p=0.0000).
+Mpolicy-Mpolicy_oracle-19,Mpolicy-Mpolicy_pooled-19,G02,Candidate Mpolicy-Mpolicy_pooled-19 dropped -0.111 vs Mpolicy-Mpolicy_oracle-19 (Holm p=0.0000).
+Mpolicy-Mpolicy_oracle-41,Mpolicy-Mpolicy_pooled-41,G02,Candidate Mpolicy-Mpolicy_pooled-41 dropped -0.104 vs Mpolicy-Mpolicy_oracle-41 (Holm p=0.0000).
+E01-E01_collision_2to1-7,E01-E01_true_prefix-7,G02,Candidate E01-E01_true_prefix-7 dropped -0.090 vs E01-E01_collision_2to1-7 (Holm p=0.0000).
+E05-E05_attention-7,E05-E05_delta_sparse-7,G02,Candidate E05-E05_delta_sparse-7 dropped -0.205 vs E05-E05_attention-7 (Holm p=0.0000).
+E05-E05_attention-19,E05-E05_delta_sparse-19,G02,Candidate E05-E05_delta_sparse-19 dropped -0.477 vs E05-E05_attention-19 (Holm p=0.0000).
+E05-E05_attention-41,E05-E05_delta_sparse-41,G02,Candidate E05-E05_delta_sparse-41 dropped -0.457 vs E05-E05_attention-41 (Holm p=0.0000).
+X6-X6_parent-19,X6-X6_graft-19,G02,Candidate X6-X6_graft-19 dropped -0.054 vs X6-X6_parent-19 (Holm p=0.0079).
+G7-G7_language-7,G7-G7_autonomous-7,G02,Candidate G7-G7_autonomous-7 dropped -0.081 vs G7-G7_language-7 (Holm p=0.0000).

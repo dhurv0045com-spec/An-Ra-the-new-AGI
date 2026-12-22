@@ -1,0 +1,31 @@
+{
+  "source": "60e1e673fa09b3fa4e7608d65de3dcfdfc23193f",
+  "archive_sha256": "3ea77eecec14e91be5ab2782701898e5158ea88b941ccbc98e94a2dbcefc9ee4",
+  "manifest_matches": 3006,
+  "rows": 416496,
+  "updates": 430080,
+  "jobs": 432,
+  "comparisons": 121,
+  "flags": 18,
+  "external_weights": 432,
+  "coverage": {
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3633,
+      "PASS": 567
+    },
+    "stage1": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4200,
+      "PASS": 1680
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 18,
+      "NOT_APPLICABLE": 756,
+      "PASS": 630
+    }
+  }
+}
