@@ -1,0 +1,473 @@
+{
+  "schema": "elendil-vx95-prior-selection-v1",
+  "status": "CANDIDATES_QUALIFIED",
+  "source_commit": "bf2d16f8d993202b2491d47aabcdf7ab5c18a8c0",
+  "evidence_archive_sha256": "caa465c64495b940660771a05842f6a2f385809b71aa13aa69cfa15c73e182ee",
+  "selection_split": "public_test_dev_audit_no_sealed_confirm",
+  "selected": [
+    {
+      "candidate_id": "r3_center_learned",
+      "origin": "briareus",
+      "category": "QUALIFIED",
+      "evidence": "R3 mod-11 clean=0.1667 (+10.42pp vs r3_direct_learned, 3/3 seeds), abstention=1.000",
+      "caveat": "r3_center_unpaired reached 0.1458 -> investigate demo-to-query binding in Wave 4."
+    },
+    {
+      "candidate_id": "r3_pointer",
+      "origin": "pointer",
+      "category": "QUALIFIED",
+      "evidence": "R3 mod-11 clean=0.1562 (+9.37pp vs r3_direct_learned, 3/3 seeds), abstention=1.000, fastest qualified R3 (69.2s)"
+    },
+    {
+      "candidate_id": "r2_rel_post",
+      "origin": "briareus",
+      "category": "QUALIFIED",
+      "evidence": "Top R2 binding acc=0.4792, lowest R2 loss=1.4099, relational_gap=+0.1562 vs r2_rel_dense 0.4453 (0.000 gap)"
+    },
+    {
+      "candidate_id": "r4_ab_csb_gsnp_primreplay",
+      "origin": "briareus",
+      "category": "QUALIFIED",
+      "evidence": "Best S20 Wave 3 fit: loss=1.2644, Task A=0.4245, Task B=0.4427, B+0->final drop=0.26pp"
+    }
+  ],
+  "excluded_refuted": [
+    {
+      "candidate_id": "dg_gated",
+      "reason": "Open Invention refuted on S20: Task A 0.409 vs dg_dense_ctrl 0.417 & dg_fixed_mix 0.411."
+    },
+    {
+      "candidate_id": "r3_n07",
+      "reason": "Failed R3 mod-11: 0.052 vs r3_n07_sham 0.062 & r3_center_learned 0.167."
+    },
+    {
+      "candidate_id": "r3_direct_learned",
+      "reason": "Baseline defeated: 0.062 on R3 mod-11."
+    },
+    {
+      "candidate_id": "r3_direct_supplied",
+      "reason": "Defeated: 0.073 on R3 mod-11."
+    },
+    {
+      "candidate_id": "r3_center_unpaired",
+      "reason": "Negative ablation control (0.146); kept as diagnostic warning, NOT promoted."
+    }
+  ],
+  "baseline_anchor_auto_added_by_campaign": "r0_pref_plus",
+  "r2_selection_gate_raw": {
+    "status": "NO_CANDIDATE_QUALIFIED",
+    "selected": [],
+    "rejected": [
+      {
+        "candidate_id": "byte_balance_low",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.3776,
+        "mean_gain_pp": -7.03,
+        "reasons": [
+          "mean_gain_pp -7.03 < 5.00pp",
+          "non_regressing_seeds 0/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "byte_combo_base",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.3021,
+        "mean_gain_pp": -14.58,
+        "reasons": [
+          "mean_gain_pp -14.58 < 5.00pp",
+          "non_regressing_seeds 0/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "byte_combo_low",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.367167,
+        "mean_gain_pp": -8.073,
+        "reasons": [
+          "mean_gain_pp -8.07 < 5.00pp",
+          "non_regressing_seeds 0/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "byte_digits_low",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.3151,
+        "mean_gain_pp": -13.28,
+        "reasons": [
+          "mean_gain_pp -13.28 < 5.00pp",
+          "non_regressing_seeds 0/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "byte_plain_low",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.3776,
+        "mean_gain_pp": -7.03,
+        "reasons": [
+          "mean_gain_pp -7.03 < 5.00pp",
+          "non_regressing_seeds 0/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "donor_pool_curated_adamw",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4401,
+        "mean_gain_pp": -0.78,
+        "reasons": [
+          "mean_gain_pp -0.78 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "donor_pool_curated_muon_v3",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "donor_pool_fresh_adamw",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "donor_pool_permuted_adamw",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4323,
+        "mean_gain_pp": -1.56,
+        "reasons": [
+          "mean_gain_pp -1.56 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "donor_pool_permuted_muon_v3",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_adapter_dense",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_adapter_noop",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_byte_value",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_h_ref_plus",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4453,
+        "mean_gain_pp": -0.26,
+        "reasons": [
+          "mean_gain_pp -0.26 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_plain_core",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4375,
+        "mean_gain_pp": -1.04,
+        "reasons": [
+          "mean_gain_pp -1.04 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_r_ref",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.450533,
+        "mean_gain_pp": 0.263,
+        "reasons": [
+          "mean_gain_pp 0.26 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_v94_shared",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r0_x9_triplet",
+        "origin": "historical",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r1_shared",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r1_supplied_anchor",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r1_terminal_ctrl",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r2_rel_dense",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4453,
+        "mean_gain_pp": -0.26,
+        "reasons": [
+          "mean_gain_pp -0.26 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r2_rel_nomsg",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r2_rel_permuted",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.4479,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r2_rel_post",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.479167,
+        "mean_gain_pp": 3.127,
+        "reasons": [
+          "mean_gain_pp 3.13 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r2_rel_pre",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.416633,
+        "mean_gain_pp": -3.127,
+        "reasons": [
+          "mean_gain_pp -3.13 < 5.00pp",
+          "non_regressing_seeds 0/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      }
+    ],
+    "failed_mechanism": "primary_generalization_gain",
+    "next_discriminating_experiment": "Run R3 encoder-vs-route diagnostic (supplied vs learned route, mod-11 non-affine) to localize bottleneck."
+  },
+  "r3_selection_gate_raw": {
+    "status": "CANDIDATES_QUALIFIED",
+    "selected": [
+      {
+        "candidate_id": "r3_center_learned",
+        "origin": "briareus",
+        "category": "QUALIFIED",
+        "mean_score": 0.166667,
+        "mean_gain_pp": 10.417,
+        "non_regressing_seeds": "3/3",
+        "cost_seconds": 70.56,
+        "parameter_count": 9018126
+      },
+      {
+        "candidate_id": "r3_center_supplied",
+        "origin": "briareus",
+        "category": "QUALIFIED",
+        "mean_score": 0.166667,
+        "mean_gain_pp": 10.417,
+        "non_regressing_seeds": "3/3",
+        "cost_seconds": 71.04,
+        "parameter_count": 9018126
+      },
+      {
+        "candidate_id": "r3_pointer",
+        "origin": "pointer",
+        "category": "QUALIFIED",
+        "mean_score": 0.156233,
+        "mean_gain_pp": 9.373,
+        "non_regressing_seeds": "3/3",
+        "cost_seconds": 69.15,
+        "parameter_count": 9018126
+      },
+      {
+        "candidate_id": "r3_center_unpaired",
+        "origin": "briareus",
+        "category": "QUALIFIED",
+        "mean_score": 0.1458,
+        "mean_gain_pp": 8.33,
+        "non_regressing_seeds": "3/3",
+        "cost_seconds": 70.64,
+        "parameter_count": 9018126
+      }
+    ],
+    "rejected": [
+      {
+        "candidate_id": "r3_direct_supplied",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.072933,
+        "mean_gain_pp": 1.043,
+        "reasons": [
+          "mean_gain_pp 1.04 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r3_hexcore_supplied",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.083367,
+        "mean_gain_pp": 2.087,
+        "reasons": [
+          "mean_gain_pp 2.09 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r3_n07",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.052067,
+        "mean_gain_pp": -1.043,
+        "reasons": [
+          "mean_gain_pp -1.04 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r3_n07_sham",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.0625,
+        "mean_gain_pp": 0.0,
+        "reasons": [
+          "mean_gain_pp 0.00 < 5.00pp",
+          "non_regressing_seeds 2/3 < 3"
+        ],
+        "failed_component": "primary_generalization_gain"
+      },
+      {
+        "candidate_id": "r3_raw_pair_learned",
+        "origin": "briareus",
+        "category": "UNSUPPORTED_HYPOTHESIS",
+        "mean_score": 0.104167,
+        "mean_gain_pp": 4.167,
+        "reasons": [
+          "mean_gain_pp 4.17 < 5.00pp"
+        ],
+        "failed_component": "primary_generalization_gain"
+      }
+    ],
+    "failed_mechanism": null,
+    "next_discriminating_experiment": null,
+    "tie_break_rule": "Within 0.5pp of best mean gain, prefer lower cost_seconds then lower parameter_count."
+  }
+}
