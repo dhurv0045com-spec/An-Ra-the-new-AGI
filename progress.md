@@ -748,3 +748,7 @@ Reproduced 432 passive streams and passed five test groups. Ambiguous cues requi
 ### 2026-12-22 - Codex - Lossless four-state skill consolidation
 Verified 205 distinct rules within 14,336 persistent tensor bytes. Ten test groups passed.
 Ran 160 CPU streams. Elastic retained prior answers over 97,259 correct-probe checks. Fresh views still show routing errors.
+
+### 2026-12-22 - Codex - Evidence-driven self-correction
+Added budgeted context audits and exact-view corrections. Passed 17 CPU tests and reproduced 32 trials byte for byte.
+Risk ranking repaired 355 wrong hits versus 165 at equal query cost. Fresh unaudited predictions stayed unchanged.

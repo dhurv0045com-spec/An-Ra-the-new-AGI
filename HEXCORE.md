@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Evidence-driven self-correction](Experiment%20Result/Hexcore-Correction/README.md)
+
 [Consolidation and stress tests](Experiment%20Result/Hexcore-Consolidation/README.md)
 
 [Neural context discovery and bounded continual learning](Experiment%20Result/Hexcore-Neural-Memory/README.md)
