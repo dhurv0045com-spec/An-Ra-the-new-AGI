@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 3 learned worlds, exploration and transfer](Experiment%20Result/Xavier3/README.md)
+
 [Xavier 2 continual learning and local GPU checks](Experiment%20Result/Xavier2/README.md)
 
 [Xavier 22M model, training and results](Experiment%20Result/Xavier/README.md)

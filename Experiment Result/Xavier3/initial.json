@@ -1,0 +1,710 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "peak": 107277824,
+  "rows": [
+    {
+      "seed": 5101,
+      "arm": "source",
+      "loss": 0.0071119763888418674,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 655
+    },
+    {
+      "seed": 5101,
+      "arm": "random",
+      "loss": 0.006652619689702988,
+      "distinct": 434,
+      "held": 1614,
+      "correct": 1614,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 655
+    },
+    {
+      "seed": 5101,
+      "arm": "scratch",
+      "loss": 0.008219998329877853,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1510,
+      "complete": 1606,
+      "rollout16": 8,
+      "planned": 64,
+      "goals": 7,
+      "actions": 479
+    },
+    {
+      "seed": 5101,
+      "arm": "adapted",
+      "loss": 0.0006168034160509706,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1841,
+      "complete": 1937,
+      "rollout16": 36,
+      "planned": 64,
+      "goals": 23,
+      "actions": 596
+    },
+    {
+      "seed": 5101,
+      "arm": "unrelated",
+      "loss": 0.005096628796309233,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1076,
+      "complete": 1172,
+      "rollout16": 3,
+      "planned": 64,
+      "goals": 1,
+      "actions": 580
+    },
+    {
+      "seed": 5101,
+      "arm": "foreign_scratch",
+      "loss": 0.008248766884207726,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1466,
+      "complete": 1562,
+      "rollout16": 10,
+      "planned": 64,
+      "goals": 5,
+      "actions": 474
+    },
+    {
+      "seed": 5102,
+      "arm": "source",
+      "loss": 0.007122253533452749,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 668
+    },
+    {
+      "seed": 5102,
+      "arm": "random",
+      "loss": 0.006678428966552019,
+      "distinct": 404,
+      "held": 1644,
+      "correct": 1644,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 668
+    },
+    {
+      "seed": 5102,
+      "arm": "scratch",
+      "loss": 0.008443200029432774,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1403,
+      "complete": 1499,
+      "rollout16": 7,
+      "planned": 64,
+      "goals": 4,
+      "actions": 488
+    },
+    {
+      "seed": 5102,
+      "arm": "adapted",
+      "loss": 0.0006358667160384357,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1825,
+      "complete": 1921,
+      "rollout16": 31,
+      "planned": 64,
+      "goals": 19,
+      "actions": 591
+    },
+    {
+      "seed": 5102,
+      "arm": "unrelated",
+      "loss": 0.005957636050879955,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1566,
+      "complete": 1662,
+      "rollout16": 9,
+      "planned": 64,
+      "goals": 3,
+      "actions": 569
+    },
+    {
+      "seed": 5102,
+      "arm": "foreign_scratch",
+      "loss": 0.0078236423432827,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1676,
+      "complete": 1772,
+      "rollout16": 18,
+      "planned": 64,
+      "goals": 11,
+      "actions": 517
+    },
+    {
+      "seed": 5103,
+      "arm": "source",
+      "loss": 0.007078871596604586,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 630
+    },
+    {
+      "seed": 5103,
+      "arm": "random",
+      "loss": 0.00681371008977294,
+      "distinct": 421,
+      "held": 1627,
+      "correct": 1627,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 630
+    },
+    {
+      "seed": 5103,
+      "arm": "scratch",
+      "loss": 0.008637966588139534,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1477,
+      "complete": 1573,
+      "rollout16": 5,
+      "planned": 64,
+      "goals": 4,
+      "actions": 473
+    },
+    {
+      "seed": 5103,
+      "arm": "adapted",
+      "loss": 0.0005640864255838096,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1816,
+      "complete": 1912,
+      "rollout16": 36,
+      "planned": 64,
+      "goals": 27,
+      "actions": 573
+    },
+    {
+      "seed": 5103,
+      "arm": "unrelated",
+      "loss": 0.005764584522694349,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1390,
+      "complete": 1486,
+      "rollout16": 5,
+      "planned": 64,
+      "goals": 2,
+      "actions": 590
+    },
+    {
+      "seed": 5103,
+      "arm": "foreign_scratch",
+      "loss": 0.007684067822992802,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1659,
+      "complete": 1755,
+      "rollout16": 13,
+      "planned": 64,
+      "goals": 6,
+      "actions": 513
+    },
+    {
+      "seed": 5104,
+      "arm": "source",
+      "loss": 0.007087523117661476,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 656
+    },
+    {
+      "seed": 5104,
+      "arm": "random",
+      "loss": 0.0068054646253585815,
+      "distinct": 419,
+      "held": 1629,
+      "correct": 1629,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 656
+    },
+    {
+      "seed": 5104,
+      "arm": "scratch",
+      "loss": 0.008003940805792809,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1637,
+      "complete": 1733,
+      "rollout16": 12,
+      "planned": 64,
+      "goals": 14,
+      "actions": 547
+    },
+    {
+      "seed": 5104,
+      "arm": "adapted",
+      "loss": 0.0004651506897062063,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1739,
+      "complete": 1835,
+      "rollout16": 22,
+      "planned": 64,
+      "goals": 19,
+      "actions": 614
+    },
+    {
+      "seed": 5104,
+      "arm": "unrelated",
+      "loss": 0.005988833494484425,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1118,
+      "complete": 1214,
+      "rollout16": 4,
+      "planned": 64,
+      "goals": 3,
+      "actions": 584
+    },
+    {
+      "seed": 5104,
+      "arm": "foreign_scratch",
+      "loss": 0.008985767140984535,
+      "distinct": 96,
+      "held": 1952,
+      "correct": 1527,
+      "complete": 1623,
+      "rollout16": 8,
+      "planned": 64,
+      "goals": 10,
+      "actions": 494
+    }
+  ],
+  "checks": [
+    {
+      "name": "source",
+      "seed": 5101,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "random",
+      "seed": 5101,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "scratch",
+      "seed": 5101,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "adapted",
+      "seed": 5101,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "unrelated",
+      "seed": 5101,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "foreign_scratch",
+      "seed": 5101,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "source",
+      "seed": 5102,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "random",
+      "seed": 5102,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "scratch",
+      "seed": 5102,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "adapted",
+      "seed": 5102,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "unrelated",
+      "seed": 5102,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "foreign_scratch",
+      "seed": 5102,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "source",
+      "seed": 5103,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "random",
+      "seed": 5103,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "scratch",
+      "seed": 5103,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "adapted",
+      "seed": 5103,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "unrelated",
+      "seed": 5103,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "foreign_scratch",
+      "seed": 5103,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "source",
+      "seed": 5104,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "random",
+      "seed": 5104,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "scratch",
+      "seed": 5104,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "adapted",
+      "seed": 5104,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "unrelated",
+      "seed": 5104,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "foreign_scratch",
+      "seed": 5104,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    }
+  ],
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  }
+}

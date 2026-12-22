@@ -1,0 +1,482 @@
+[
+  {
+    "world": "source",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "aligned",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "remapped",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "grid",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "source",
+    "policy": "adaptive",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "aligned",
+    "policy": "adaptive",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "remapped",
+    "policy": "adaptive",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "grid",
+    "policy": "adaptive",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "source",
+    "policy": "random",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "aligned",
+    "policy": "random",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "remapped",
+    "policy": "random",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "grid",
+    "policy": "random",
+    "extra": 48,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "source",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "aligned",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "remapped",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "grid",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.0,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "source",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.3,
+    "states_correct": 351,
+    "states": 384,
+    "missions": 128,
+    "completed": 96
+  },
+  {
+    "world": "aligned",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.3,
+    "states_correct": 351,
+    "states": 384,
+    "missions": 128,
+    "completed": 96
+  },
+  {
+    "world": "remapped",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.3,
+    "states_correct": 351,
+    "states": 384,
+    "missions": 128,
+    "completed": 96
+  },
+  {
+    "world": "grid",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.3,
+    "states_correct": 351,
+    "states": 384,
+    "missions": 128,
+    "completed": 96
+  },
+  {
+    "world": "source",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "aligned",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "remapped",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "grid",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "source",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 383,
+    "states": 384,
+    "missions": 128,
+    "completed": 127
+  },
+  {
+    "world": "aligned",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 383,
+    "states": 384,
+    "missions": 128,
+    "completed": 127
+  },
+  {
+    "world": "remapped",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 383,
+    "states": 384,
+    "missions": 128,
+    "completed": 127
+  },
+  {
+    "world": "grid",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.3,
+    "states_correct": 383,
+    "states": 384,
+    "missions": 128,
+    "completed": 127
+  },
+  {
+    "world": "source",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "aligned",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "remapped",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "grid",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.3,
+    "states_correct": 384,
+    "states": 384,
+    "missions": 128,
+    "completed": 128
+  },
+  {
+    "world": "source",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.5,
+    "states_correct": 205,
+    "states": 384,
+    "missions": 128,
+    "completed": 20
+  },
+  {
+    "world": "aligned",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.5,
+    "states_correct": 205,
+    "states": 384,
+    "missions": 128,
+    "completed": 20
+  },
+  {
+    "world": "remapped",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.5,
+    "states_correct": 205,
+    "states": 384,
+    "missions": 128,
+    "completed": 20
+  },
+  {
+    "world": "grid",
+    "policy": "one",
+    "extra": 0,
+    "noise": 0.5,
+    "states_correct": 205,
+    "states": 384,
+    "missions": 128,
+    "completed": 20
+  },
+  {
+    "world": "source",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 317,
+    "states": 384,
+    "missions": 128,
+    "completed": 75
+  },
+  {
+    "world": "aligned",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 317,
+    "states": 384,
+    "missions": 128,
+    "completed": 75
+  },
+  {
+    "world": "remapped",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 317,
+    "states": 384,
+    "missions": 128,
+    "completed": 75
+  },
+  {
+    "world": "grid",
+    "policy": "adaptive",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 317,
+    "states": 384,
+    "missions": 128,
+    "completed": 75
+  },
+  {
+    "world": "source",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 311,
+    "states": 384,
+    "missions": 128,
+    "completed": 70
+  },
+  {
+    "world": "aligned",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 311,
+    "states": 384,
+    "missions": 128,
+    "completed": 70
+  },
+  {
+    "world": "remapped",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 311,
+    "states": 384,
+    "missions": 128,
+    "completed": 70
+  },
+  {
+    "world": "grid",
+    "policy": "random",
+    "extra": 384,
+    "noise": 0.5,
+    "states_correct": 311,
+    "states": 384,
+    "missions": 128,
+    "completed": 70
+  },
+  {
+    "world": "source",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.5,
+    "states_correct": 357,
+    "states": 384,
+    "missions": 128,
+    "completed": 104
+  },
+  {
+    "world": "aligned",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.5,
+    "states_correct": 357,
+    "states": 384,
+    "missions": 128,
+    "completed": 104
+  },
+  {
+    "world": "remapped",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.5,
+    "states_correct": 357,
+    "states": 384,
+    "missions": 128,
+    "completed": 104
+  },
+  {
+    "world": "grid",
+    "policy": "three",
+    "extra": 768,
+    "noise": 0.5,
+    "states_correct": 357,
+    "states": 384,
+    "missions": 128,
+    "completed": 104
+  }
+]

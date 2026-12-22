@@ -1,0 +1,654 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "peak": 188244992,
+  "rows": [
+    {
+      "seed": 5301,
+      "arm": "source",
+      "loss": 0.0070172022096812725,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 646
+    },
+    {
+      "seed": 5301,
+      "arm": "grid_raw",
+      "loss": 0.007022123783826828,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1733,
+      "complete": 1925,
+      "rollout16": 42,
+      "planned": 64,
+      "goals": 23,
+      "actions": 736
+    },
+    {
+      "seed": 5301,
+      "arm": "grid_sparse",
+      "loss": 0.007022123783826828,
+      "mapping": {},
+      "simplified": 60,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1752,
+      "complete": 1944,
+      "rollout16": 46,
+      "planned": 64,
+      "goals": 24,
+      "actions": 764
+    },
+    {
+      "seed": 5301,
+      "arm": "grid_pairs",
+      "loss": 0.007022123783826828,
+      "mapping": {},
+      "simplified": 64,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1856,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 750
+    },
+    {
+      "seed": 5301,
+      "arm": "grid_transfer",
+      "loss": 0.0035581595730036497,
+      "mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "simplified": 64,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1856,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 750
+    },
+    {
+      "seed": 5302,
+      "arm": "source",
+      "loss": 0.007075208239257336,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 617
+    },
+    {
+      "seed": 5302,
+      "arm": "grid_raw",
+      "loss": 0.008033284917473793,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1610,
+      "complete": 1802,
+      "rollout16": 32,
+      "planned": 64,
+      "goals": 20,
+      "actions": 601
+    },
+    {
+      "seed": 5302,
+      "arm": "grid_sparse",
+      "loss": 0.008033284917473793,
+      "mapping": {},
+      "simplified": 60,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1810,
+      "complete": 2002,
+      "rollout16": 49,
+      "planned": 64,
+      "goals": 43,
+      "actions": 701
+    },
+    {
+      "seed": 5302,
+      "arm": "grid_pairs",
+      "loss": 0.008033284917473793,
+      "mapping": {},
+      "simplified": 63,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1824,
+      "complete": 2016,
+      "rollout16": 53,
+      "planned": 64,
+      "goals": 50,
+      "actions": 709
+    },
+    {
+      "seed": 5302,
+      "arm": "grid_transfer",
+      "loss": 0.004016409628093243,
+      "mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "simplified": 63,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1824,
+      "complete": 2016,
+      "rollout16": 53,
+      "planned": 64,
+      "goals": 50,
+      "actions": 709
+    },
+    {
+      "seed": 5303,
+      "arm": "source",
+      "loss": 0.0071706525050103664,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 663
+    },
+    {
+      "seed": 5303,
+      "arm": "grid_raw",
+      "loss": 0.00786936841905117,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1705,
+      "complete": 1897,
+      "rollout16": 32,
+      "planned": 64,
+      "goals": 15,
+      "actions": 651
+    },
+    {
+      "seed": 5303,
+      "arm": "grid_sparse",
+      "loss": 0.00786936841905117,
+      "mapping": {},
+      "simplified": 60,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1764,
+      "complete": 1956,
+      "rollout16": 41,
+      "planned": 64,
+      "goals": 21,
+      "actions": 697
+    },
+    {
+      "seed": 5303,
+      "arm": "grid_pairs",
+      "loss": 0.00786936841905117,
+      "mapping": {},
+      "simplified": 64,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1856,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 727
+    },
+    {
+      "seed": 5303,
+      "arm": "grid_transfer",
+      "loss": 0.004115131683647633,
+      "mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "simplified": 64,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1856,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 727
+    },
+    {
+      "seed": 5304,
+      "arm": "source",
+      "loss": 0.0070947459898889065,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 512,
+      "held": 1536,
+      "correct": 1536,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 682
+    },
+    {
+      "seed": 5304,
+      "arm": "grid_raw",
+      "loss": 0.007622930221259594,
+      "mapping": {},
+      "simplified": 0,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1817,
+      "complete": 2009,
+      "rollout16": 47,
+      "planned": 64,
+      "goals": 35,
+      "actions": 740
+    },
+    {
+      "seed": 5304,
+      "arm": "grid_sparse",
+      "loss": 0.007622930221259594,
+      "mapping": {},
+      "simplified": 60,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1817,
+      "complete": 2009,
+      "rollout16": 47,
+      "planned": 64,
+      "goals": 35,
+      "actions": 740
+    },
+    {
+      "seed": 5304,
+      "arm": "grid_pairs",
+      "loss": 0.007622930221259594,
+      "mapping": {},
+      "simplified": 64,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1856,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 760
+    },
+    {
+      "seed": 5304,
+      "arm": "grid_transfer",
+      "loss": 0.003965640906244516,
+      "mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "simplified": 64,
+      "distinct": 192,
+      "held": 1856,
+      "correct": 1856,
+      "complete": 2048,
+      "rollout16": 64,
+      "planned": 64,
+      "goals": 64,
+      "actions": 760
+    }
+  ],
+  "checks": [
+    {
+      "name": "source",
+      "seed": 5301,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_raw",
+      "seed": 5301,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_sparse",
+      "seed": 5301,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_pairs",
+      "seed": 5301,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_transfer",
+      "seed": 5301,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "source",
+      "seed": 5302,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_raw",
+      "seed": 5302,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_sparse",
+      "seed": 5302,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_pairs",
+      "seed": 5302,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_transfer",
+      "seed": 5302,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "source",
+      "seed": 5303,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_raw",
+      "seed": 5303,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_sparse",
+      "seed": 5303,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_pairs",
+      "seed": 5303,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_transfer",
+      "seed": 5303,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "source",
+      "seed": 5304,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_raw",
+      "seed": 5304,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_sparse",
+      "seed": 5304,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_pairs",
+      "seed": 5304,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "grid_transfer",
+      "seed": 5304,
+      "gate": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    }
+  ],
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  }
+}

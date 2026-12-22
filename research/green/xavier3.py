@@ -207,6 +207,34 @@ class Xavier3(nn.Module):
             (digits < 0).any(1), -1, digits @ torch.tensor([64, 16, 4, 1])
         )
 
+    @torch.no_grad()
+    def sense(self, views, read_again, *, budget, threshold=0.98):
+        """Allocate up to two extra readings to low-confidence observations."""
+        if type(budget) is not int or budget < 0 or not 0 <= threshold <= 1:
+            raise ValueError("invalid sensor policy")
+        mean = views.clone()
+        calls = 0
+        for n in (1, 2):
+            if calls >= budget:
+                break
+            out = self.learner.decide(mean)
+            scores = out.logits.softmax(-1).amax(-1).prod(-1)
+            scores[(out.answer < 0).any(1)] = 0
+            if n == 1:
+                eligible = torch.ones(len(mean), dtype=torch.bool)
+            ids = torch.where(eligible & (scores < threshold))[0]
+            if not len(ids):
+                break
+            ids = ids[scores[ids].argsort()[: budget - calls]]
+            extra = read_again(ids, n)
+            if extra.shape != mean[ids].shape or not torch.isfinite(extra).all():
+                raise ValueError("bad repeated observations")
+            mean[ids] = (n * mean[ids] + extra) / (n + 1)
+            calls += len(ids)
+            eligible.zero_()
+            eligible[ids] = True
+        return self.perceive(mean), calls
+
     def plan(self, name, start, goals):
         return compose(self.worlds[name].table().tolist(), start, goals)
 

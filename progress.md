@@ -780,3 +780,7 @@ Eight fresh draws improved from 1,820 to 1,858 exact. The follow-up revision gua
 ### 2026-12-23 - Codex - Xavier 3 factored dynamics and gated transfer
 Ran GPU model preflights and fixed serial-batch parity after the exploratory campaign. The next 40 live checks had no failures.
 Added an interaction-only domain and tests of sparse action prerequisites for the next GPU run.
+
+### 2026-12-23 - Codex - Xavier 3 GPU experiments and release
+Completed 84 local GPU fits including diagnostics. Applied sparse transfer and tested sensor rereading, then verified the extracted CUDA demo.
+Passed 54 tests. Warehouse transfer completed 235/256 missions. Grid transfer tied two-feature fitting at 242/256. No sealed evaluation.
