@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Adaptive learner, query budgets and retention tests](Experiment%20Result/Hexcore-Adaptive-Learner/README.md)
+
 [Adaptive growth, all-start execution and hidden-rule transfer](Experiment%20Result/Hexcore-Adaptive-Transfer/README.md)
 
 [Growth, operator execution and the next controlled study](Experiment%20Result/Hexcore-Growth-Execution/README.md)

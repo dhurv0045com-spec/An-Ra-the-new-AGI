@@ -1,0 +1,1475 @@
+[
+ {
+  "seed": 907,
+  "space": "permutations",
+  "reverse": false,
+  "noise": 0.1,
+  "budget": 4,
+  "policy": "adaptive",
+  "counts": {
+   "episodes": 24,
+   "queries": 68,
+   "reuse": 18,
+   "correct": 21,
+   "wrong": 0,
+   "wrong_reuse": 0,
+   "novel": 5,
+   "new_correct": 3,
+   "reuse_correct": 18,
+   "conflicts": 12,
+   "reject_conflict": 11,
+   "reject_true": 0,
+   "program": 21,
+   "retention_checks": 233,
+   "changed": 0,
+   "abstain": 3,
+   "grow": 3,
+   "utility": 19.490000000000002
+  },
+  "trace": [
+   {
+    "key": 112,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9964042855415862,
+     "evidence": [
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 108,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.980153315138867,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 118,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "rejected": true,
+     "confidence": 0.9959081412809293,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 110,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "rejected": true,
+     "confidence": 0.9931265828553572,
+     "evidence": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 114,
+    "label": "second",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.9611566524686849,
+     "evidence": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 115,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.3503938228727365,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 101,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9801533151388667,
+     "evidence": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 109,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.980153315138867,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 122,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "rejected": true,
+     "confidence": 0.9959081412809296,
+     "evidence": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 116,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9801533151388666,
+     "evidence": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 100,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9801533151388664,
+     "evidence": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 123,
+    "label": "other",
+    "decision": {
+     "action": "grow",
+     "rule": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "rejected": true,
+     "confidence": 0.9898028741926111,
+     "evidence": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 106,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "rejected": true,
+     "confidence": 0.9950036960549999,
+     "evidence": [
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 105,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9893571428571428,
+     "evidence": [
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 102,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "rejected": true,
+     "confidence": 0.9944894294451493,
+     "evidence": [
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 103,
+    "label": "other",
+    "decision": {
+     "action": "grow",
+     "rule": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "rejected": true,
+     "confidence": 0.9910210794844256,
+     "evidence": [
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 111,
+    "label": "other",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "rejected": true,
+     "confidence": 0.9897688415775713,
+     "evidence": [
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 107,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": false,
+     "confidence": 0.7979737292599419,
+     "evidence": [
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 117,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9893571428571428,
+     "evidence": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 104,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9862173488485638,
+     "evidence": [
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 121,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9862173488485637,
+     "evidence": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 113,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.986217348848564,
+     "evidence": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 119,
+    "label": "other",
+    "decision": {
+     "action": "grow",
+     "rule": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "rejected": true,
+     "confidence": 0.9904448271234962,
+     "evidence": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 120,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "rejected": false,
+     "confidence": 0.9851751747683305,
+     "evidence": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   }
+  ]
+ },
+ {
+  "seed": 907,
+  "space": "maps",
+  "reverse": false,
+  "noise": 0.1,
+  "budget": 4,
+  "policy": "adaptive",
+  "counts": {
+   "episodes": 24,
+   "queries": 82,
+   "reuse": 17,
+   "correct": 17,
+   "wrong": 0,
+   "wrong_reuse": 0,
+   "novel": 6,
+   "new_correct": 0,
+   "reuse_correct": 17,
+   "conflicts": 12,
+   "reject_conflict": 11,
+   "reject_true": 0,
+   "program": 17,
+   "retention_checks": 205,
+   "changed": 0,
+   "abstain": 7,
+   "utility": 15.36
+  },
+  "trace": [
+   {
+    "key": 110,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "rejected": true,
+     "confidence": 0.9861062381696784,
+     "evidence": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 112,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "rejected": false,
+     "confidence": 0.9870374696132386,
+     "evidence": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 116,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "rejected": false,
+     "confidence": 0.993652987092438,
+     "evidence": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 111,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.8887337704718788,
+     "evidence": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 118,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      0,
+      3
+     ],
+     "rejected": true,
+     "confidence": 0.9861062381696778,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 121,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9936529870924412,
+     "evidence": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 100,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      0,
+      3
+     ],
+     "rejected": false,
+     "confidence": 0.9936529870924391,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 122,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "rejected": true,
+     "confidence": 0.9861062381696784,
+     "evidence": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 115,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": false,
+     "confidence": 0.7104025676751543,
+     "evidence": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 107,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.648617674627507,
+     "evidence": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 109,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9870374696132361,
+     "evidence": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 104,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      0,
+      3
+     ],
+     "rejected": false,
+     "confidence": 0.993652987092439,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 105,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "rejected": false,
+     "confidence": 0.993652987092438,
+     "evidence": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 108,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      0,
+      3
+     ],
+     "rejected": false,
+     "confidence": 0.993652987092439,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 103,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.5090509049947135,
+     "evidence": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       3
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 119,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.655271607252067,
+     "evidence": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 113,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      2,
+      3,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9936529870924371,
+     "evidence": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 106,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      2,
+      3,
+      0
+     ],
+     "rejected": true,
+     "confidence": 0.9861062381696781,
+     "evidence": [
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 120,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      2,
+      3,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9864536841782022,
+     "evidence": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 117,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "rejected": false,
+     "confidence": 0.9936529870924373,
+     "evidence": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 114,
+    "label": "second",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.8864514516031333,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 123,
+    "label": "other",
+    "decision": {
+     "action": "abstain",
+     "rule": null,
+     "rejected": true,
+     "confidence": 0.8887337704718788,
+     "evidence": [
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       3
+      ]
+     ]
+    },
+    "correct": false
+   },
+   {
+    "key": 102,
+    "label": "second",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      1,
+      3,
+      0,
+      3
+     ],
+     "rejected": true,
+     "confidence": 0.9861062381696778,
+     "evidence": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "correct": true
+   },
+   {
+    "key": 101,
+    "label": "top",
+    "decision": {
+     "action": "reuse",
+     "rule": [
+      0,
+      2,
+      3,
+      0
+     ],
+     "rejected": false,
+     "confidence": 0.9936529870924373,
+     "evidence": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "correct": true
+   }
+  ]
+ }
+]

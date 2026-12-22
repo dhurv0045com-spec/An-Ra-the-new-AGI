@@ -735,3 +735,8 @@ Checked 24,576 crossed inputs, saved-case policy ceilings and correlated error f
 ### 2026-12-22 - Codex - Adaptive growth and missing-rule transfer
 Ran 148 distinct CPU fits with shuffled curricula, all-start scoring and withheld rules. Checked finite query limits.
 The adaptive schedule gained 2.35 points over yoked schedules but lost shared-task accuracy. No GPU or sealed confirmation.
+
+### 2026-12-22 - Codex - Active rule acquisition and retention
+Implemented adaptive evidence requests, donor rejection, exact slot reuse, abstention and append-only growth.
+Checked 280 finite rules, 3,072 main streams and 128 fresh noise stress streams. No prior changes in 44,540 main adaptive checks.
+Supplied donor IDs, a finite hypothesis class and known noise remain limitations. No GPU or sealed confirmation.
