@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Evidence-efficient novelty detection](Experiment%20Result/Hexcore-Novelty/README.md)
+
 [Guarded transfer to related contexts](Experiment%20Result/Hexcore-Transfer/README.md)
 
 [Evidence-driven self-correction](Experiment%20Result/Hexcore-Correction/README.md)

@@ -756,3 +756,7 @@ Risk ranking repaired 355 wrong hits versus 165 at equal query cost. Fresh unaud
 ### 2026-12-23 - Codex - Guarded transfer of verified corrections
 Ran 120 development and 144 final CPU trials. Reproduced final results byte for byte and passed 22 tests.
 Related contexts gained 172 exact answers with no correct losses under clean evidence. Conflict probes saw 15 wrong-to-wrong switches.
+
+### 2026-12-23 - Codex - Adaptive novelty detection
+Screened 8,192 synthetic rule cases with 26,120 clean requests, zero incorrect decisions and at most 14,336 persistent tensor bytes.
+Passed 27 tests and reproduced 128 rows after adding evidence reuse. A three-request cap left 3,644 cases uncertain.
