@@ -46,6 +46,11 @@ DEFAULT_SESSION_MINUTES = 480.0
 MAX_ALLOWED_SESSION_MINUTES = 600.0
 MIN_EXPORT_RESERVE_MINUTES = 25.0
 GATED_WAVES = ("wave4_integration_replication", "wave5_open_scale_confirm")
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
+WAVE_SELECTION_FILENAMES = {
+    "wave4_integration_replication": ("PRIOR_SELECTION_FOR_WAVE4.json", "PRIOR_SELECTION.json"),
+    "wave5_open_scale_confirm": ("PRIOR_SELECTION_FOR_WAVE5.json", "PRIOR_SELECTION.json"),
+}
 
 
 def _wave_manifest(wave: str, source_commit: str, jobs: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -149,6 +154,40 @@ def validate_session_budget(session_minutes: float, export_reserve_minutes: floa
     if usable <= 0:
         raise ValueError("No usable training time left after subtracting export reserve")
     return usable
+
+
+def locate_prior_selection(
+    wave: str,
+    explicit_path: str | Path | None,
+    kaggle_input_root: str | Path | None,
+    repo_root: Path | None = None,
+) -> Path | None:
+    """Resolve prior selection receipt: explicit -> `/kaggle/input` -> repo-committed wave receipt."""
+    if explicit_path is not None and str(explicit_path).strip():
+        p = Path(explicit_path)
+        if not p.is_file():
+            raise ValueError(
+                f"{wave} is scientifically gated: explicit prior selection path not found: {p}"
+            )
+        return p
+    if wave not in WAVE_SELECTION_FILENAMES:
+        return None
+    fnames = WAVE_SELECTION_FILENAMES[wave]
+    if kaggle_input_root is not None:
+        root = Path(kaggle_input_root)
+        if root.exists():
+            for fname in fnames:
+                matches = sorted(root.rglob(fname))
+                if len(matches) > 1:
+                    raise ValueError(
+                        f"Multiple {fname} files found under {root}; set VX95_PRIOR_SELECTION"
+                    )
+                if len(matches) == 1:
+                    return matches[0]
+    repo_candidate = (repo_root or DEFAULT_REPO_ROOT) / "Experiment Result" / "VX9.5" / fnames[0]
+    if repo_candidate.is_file():
+        return repo_candidate
+    return None
 
 
 def locate_resume_archive(wave: str, kaggle_input_root: str | Path | None, out_dir: Path) -> Path | None:
@@ -287,21 +326,22 @@ def run_wave(
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    resolved_prior = locate_prior_selection(wave, prior_selection_path, kaggle_input_root)
     selection_doc: dict[str, Any] | None = None
     if require_prior_selection and wave in GATED_WAVES:
-        if prior_selection_path is None or not Path(prior_selection_path).is_file():
+        if resolved_prior is None or not resolved_prior.is_file():
             raise ValueError(
                 f"{wave} is scientifically gated: attach verified prior selection receipt "
                 "from experiments.vx95.selection before running."
             )
-        selection_doc = json.loads(Path(prior_selection_path).read_text(encoding="utf-8"))
+        selection_doc = json.loads(resolved_prior.read_text(encoding="utf-8"))
         if selection_doc.get("status") != "CANDIDATES_QUALIFIED" or not selection_doc.get("selected"):
             raise ValueError(
                 f"{wave} blocked: prior selection status={selection_doc.get('status')!r}, "
                 f"failed_mechanism={selection_doc.get('failed_mechanism')!r}"
             )
-    elif prior_selection_path is not None and Path(prior_selection_path).is_file():
-        selection_doc = json.loads(Path(prior_selection_path).read_text(encoding="utf-8"))
+    elif resolved_prior is not None and resolved_prior.is_file():
+        selection_doc = json.loads(resolved_prior.read_text(encoding="utf-8"))
 
     # Dynamic Wave 4/5 hydration from verified PRIOR_SELECTION.json!
     if wave in GATED_WAVES and selection_doc is not None and selection_doc.get("status") == "CANDIDATES_QUALIFIED":
@@ -443,6 +483,7 @@ def run_wave(
         "training_invoked": training_invoked,
         "skipped_completed_jobs": skipped_completed,
         "resumed_jobs": sorted(effective_resume_map),
+        "prior_selection_path": str(resolved_prior) if resolved_prior is not None else None,
         "preflight": preflight,
         "dispatch_check": dispatch_check,
         "schedule": schedule,
@@ -504,6 +545,7 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         "export_only": res["export_only"],
         "training_invoked": res["training_invoked"],
         "skipped_completed_jobs": res["skipped_completed_jobs"],
+        "prior_selection_path": res["prior_selection_path"],
         "devices_used": res["devices_used"],
         "completion": res["exported"]["completion"],
         "jobs": len(res["job_states"]),

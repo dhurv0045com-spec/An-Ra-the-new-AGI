@@ -37,7 +37,7 @@ WAVE_INPUT_NOTES = {
     "wave1_audit_anchors": "Fresh start allowed. No prior archive required for Wave 1 (R0 + Byte factorial incl. plain_low + Donor controls).",
     "wave2_briareus_core": "Fresh start allowed. Independent of Wave 1 (R1 shared, R2 relational + edge-perm, R3 induction + mod-11).",
     "wave3_memory_invention": "Fresh start allowed. Independent of Waves 1-2 (R4 A->B & B->A + Open Invention Briareus-DG + 4 controls).",
-    "wave4_integration_replication": "GATED: Attach verified Wave 1-3 `_ANALYSIS.zip` and `PRIOR_SELECTION.json` from `experiments.vx95.selection`.",
+    "wave4_integration_replication": "GATED (AUTO-RESOLVED): `Experiment Result/VX9.5/PRIOR_SELECTION_FOR_WAVE4.json` is bundled in the pinned repo checkout and auto-discovered (zero manual dataset upload or Cell-1 edits required; optional `PRIOR_SELECTION_JSON` override still supported).",
     "wave5_open_scale_confirm": "GATED: Attach verified Wave 4 `_ANALYSIS.zip` and open-qualified `PRIOR_SELECTION.json`. Zero legacy BILLION rerun.",
 }
 
@@ -101,7 +101,7 @@ def build_vx95_notebook(source_commit: str, wave: str, *, session_minutes: int =
         "PILOT_ONLY = False  # Runs full wave on 2xT4 up to SESSION_MINUTES. Set True for 2-job smoke.\n",
         "EXPORT_ONLY = False  # Set True to export verified archives with ZERO training.\n",
         f"SESSION_MINUTES = {session_minutes}  # Safe 8h default; hard ceiling 600 min.\n",
-        "PRIOR_SELECTION_JSON = ''  # Required only for Waves 4 & 5.\n",
+        "PRIOR_SELECTION_JSON = ''  # Auto-discovered from /kaggle/input or pinned repo for Wave 4; override if needed.\n",
         "os.environ['VX95_PILOT'] = '1' if PILOT_ONLY else '0'\n",
         "os.environ['VX95_EXPORT_ONLY'] = '1' if EXPORT_ONLY else '0'\n",
         "os.environ['VX95_SESSION_MINUTES'] = str(SESSION_MINUTES)\n",

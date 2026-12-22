@@ -60,10 +60,21 @@ def test_dynamic_wave5_hydration_and_lifecycle_state_resolved(tmp_path: Path):
 
 
 def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkeypatch):
-    # Gated wave MUST fail closed when VX95_PRIOR_SELECTION is missing
+    # Gated wave MUST fail closed when VX95_PRIOR_SELECTION is missing (Wave 5 has no committed receipt)
     monkeypatch.delenv("VX95_PRIOR_SELECTION", raising=False)
     monkeypatch.setenv("VX95_EXPORT_ONLY", "0")
     monkeypatch.setenv("VX95_PILOT", "1")
+    with pytest.raises(ValueError, match="scientifically gated"):
+        campaign.main([
+            "--wave", "wave5_open_scale_confirm",
+            "--out", str(tmp_path / "w5_missing"),
+            "--tiny",
+            "--device", "cpu",
+            "--kaggle-input-root", str(tmp_path / "empty_input"),
+        ])
+
+    # Wave 4 MUST also fail closed if no repo-committed receipt exists
+    monkeypatch.setattr(campaign, "DEFAULT_REPO_ROOT", tmp_path / "no_repo")
     with pytest.raises(ValueError, match="scientifically gated"):
         campaign.main([
             "--wave", "wave4_integration_replication",
@@ -128,3 +139,41 @@ def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkey
     ])
     assert res3["export_only"] is True
     assert res3["training_invoked"] is False
+
+
+def test_prior_selection_auto_discovery_for_wave4_and_kaggle_input(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("VX95_PRIOR_SELECTION", raising=False)
+    empty_in = tmp_path / "empty_input"
+    empty_in.mkdir()
+
+    # 1. Auto-discovers repo-committed Experiment Result/VX9.5/PRIOR_SELECTION_FOR_WAVE4.json
+    found_repo = campaign.locate_prior_selection("wave4_integration_replication", None, empty_in)
+    assert found_repo is not None
+    assert found_repo.is_file()
+    assert found_repo.name == "PRIOR_SELECTION_FOR_WAVE4.json"
+    assert found_repo.parent.name == "VX9.5"
+    doc = json.loads(found_repo.read_text(encoding="utf-8"))
+    hydrated = campaign.hydrate_wave_jobs_from_selection("wave4_integration_replication", doc, tiny=False)
+    assert len(hydrated) == 30
+    assert {spec["recipe_id"] for spec in hydrated.values()} == {
+        "r3_center_learned",
+        "r3_pointer",
+        "r2_rel_post",
+        "r4_ab_csb_gsnp_primreplay",
+        "r4_ab_none_primreplay",
+        "r0_pref_plus",
+    }
+    assert all(spec["scale"] == "S20" for spec in hydrated.values())
+
+    # 2. /kaggle/input receipt takes precedence over repo-committed file
+    kaggle_ds = tmp_path / "kaggle_in" / "ds"
+    kaggle_ds.mkdir(parents=True)
+    kaggle_sel = kaggle_ds / "PRIOR_SELECTION_FOR_WAVE4.json"
+    kaggle_sel.write_text(json.dumps({"status": "CANDIDATES_QUALIFIED", "selected": []}), encoding="utf-8")
+    found_kaggle = campaign.locate_prior_selection("wave4_integration_replication", None, tmp_path / "kaggle_in")
+    assert found_kaggle == kaggle_sel
+
+    # 3. Explicit missing path MUST fail closed instead of falling back
+    missing_explicit = tmp_path / "does_not_exist.json"
+    with pytest.raises(ValueError, match="scientifically gated"):
+        campaign.locate_prior_selection("wave4_integration_replication", missing_explicit, empty_in)
