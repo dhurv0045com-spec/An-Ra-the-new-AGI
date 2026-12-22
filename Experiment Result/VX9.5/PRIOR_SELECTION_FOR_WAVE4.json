@@ -29,6 +29,12 @@
       "origin": "briareus",
       "category": "QUALIFIED",
       "evidence": "Best S20 Wave 3 fit: loss=1.2644, Task A=0.4245, Task B=0.4427, B+0->final drop=0.26pp"
+    },
+    {
+      "candidate_id": "r4_ab_none_primreplay",
+      "origin": "briareus",
+      "category": "QUALIFIED",
+      "evidence": "Simpler Wave 3 winner (zero SVD overhead): loss=1.252, Task A=0.424, Task B=0.443, drop=+0.52pp; beat wholereplay (0.414/0.440, loss=1.654)."
     }
   ],
   "excluded_refuted": [
@@ -469,5 +475,8 @@
     "failed_mechanism": null,
     "next_discriminating_experiment": null,
     "tie_break_rule": "Within 0.5pp of best mean gain, prefer lower cost_seconds then lower parameter_count."
-  }
+  },
+  "wave3_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+  "wave3_resume_archive_sha256": "4df73c719e2427c6ecba87fc5870dce8ea70b44a8422e6e481a21eef7953b725",
+  "wave3_change_note": "Waiting for Wave 3 Session 2 (64/66) CHANGED the selection: plain primitive replay (`r4_ab_none_primreplay`, loss=1.252, A=0.424, B=0.443) matched both `csb_gsnp + primreplay` (loss=1.264) and `dsr_n09 + primreplay` (loss=1.266) with zero SVD overhead, and beat `wholereplay` (0.414/0.440, loss=1.654). Both `r4_ab_none_primreplay` and `r4_ab_csb_gsnp_primreplay` advance to Wave 4 head-to-head (5 seeds each at S20)."
 }
