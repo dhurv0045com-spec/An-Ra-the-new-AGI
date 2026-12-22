@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import os
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -199,9 +200,9 @@ def _restore_from_resume_archive(
     for jid, st in saved_states.items():
         ck_path = resume_root / "checkpoints" / jid / "exact_resume.pt"
         if _is_done_state(st):
+            # Do NOT re-pack completed optimizer .pt files back into _RESUME.zip
+            # (prevents Kaggle 20 GB /kaggle/working ENOSPC).
             completed_states[jid] = dict(st)
-            if ck_path.is_file():
-                ckpt_files[f"checkpoints/{jid}/exact_resume.pt"] = ck_path
         elif ck_path.is_file():
             resume_map[jid] = str(ck_path)
     return completed_states, resume_map, ckpt_files
@@ -216,6 +217,23 @@ def _resolve_devices(device: str) -> list[str]:
     if device == "cuda" and torch.cuda.is_available() and torch.cuda.device_count() >= 2:
         return ["cuda:0", "cuda:1"]
     return [device]
+
+
+def _compact_scores(res: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if res.get("final_loss") is not None:
+        out["final_loss"] = round(float(res["final_loss"]), 4)
+    ne = res.get("native_eval") or {}
+    if "r2_binding" in ne:
+        out["r2_clean"] = ne["r2_binding"].get("clean_acc")
+        out["r2_gap"] = ne["r2_binding"].get("relational_gap")
+    if "r3_mod11" in ne:
+        out["r3_clean"] = ne["r3_mod11"].get("clean", {}).get("exact_acc")
+        out["r3_ab"] = ne["r3_mod11"].get("ambiguous", {}).get("justified_abstention_rate")
+    if "r4_retention" in ne:
+        out["r4_A"] = ne["r4_retention"].get("task_A_acc")
+        out["r4_B"] = ne["r4_retention"].get("task_B_acc")
+    return out
 
 
 def _job_state_entry(res: dict[str, Any]) -> dict[str, Any]:
@@ -240,6 +258,7 @@ def _job_state_entry(res: dict[str, Any]) -> dict[str, Any]:
         "optimizer_receipt": res.get("optimizer_receipt"),
         "native_eval": res.get("native_eval"),
         "retention_probes": res.get("retention_probes"),
+        "partial_scores": _compact_scores(res),
         "elapsed_seconds": res.get("elapsed_seconds"),
     }
 
@@ -304,7 +323,8 @@ def run_wave(
 
     resume_zip = locate_resume_archive(wave, kaggle_input_root, out_path) if not export_only else None
     if resume_zip is not None:
-        stage_dir = out_path / "_resume_stage"
+        # Stage extraction in /tmp (not /kaggle/working) so resume stays well under 20 GB quota
+        stage_dir = Path(tempfile.gettempdir()) / f"vx95_resume_stage_{wave}"
         completed_states, auto_res_map, saved_ckpts = _restore_from_resume_archive(resume_zip, stage_dir)
         for jid in selected_ids:
             if jid in completed_states:
@@ -385,9 +405,9 @@ def run_wave(
         for res in lane_results:
             jid = str(res["job_id"])
             job_states[jid] = _job_state_entry(res)
-            ck = Path(res["checkpoint_path"])
-            if ck.is_file():
-                checkpoint_files[f"checkpoints/{jid}/exact_resume.pt"] = ck
+            cp = res.get("checkpoint_path")
+            if cp and Path(cp).is_file():
+                checkpoint_files[f"checkpoints/{jid}/exact_resume.pt"] = Path(cp)
     elif export_only:
         for jid in selected_ids:
             rec_file = out_path / "jobs" / jid / "JOB_RECEIPT.json"

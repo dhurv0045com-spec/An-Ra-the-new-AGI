@@ -387,19 +387,9 @@ def run_job(
             "gauntlet_eval": None,
         }
 
-    # Final exact snapshot + weights digest
-    save_exact_training_snapshot(
-        ckpt_path,
-        parent_id=parent_id,
-        parent_sha256=None,
-        planned_updates=total_updates,
-        effective_batch_size=eff_batch,
-        model=model,
-        optimizer=optimizer,
-        scaler=scaler,
-        cursor={"update_index": total_updates},
-        data_ownership={"job_id": job_id, "seed": seed},
-    )
+    # Prune completed optimizer snapshot (prevents Kaggle 20 GB /kaggle/working ENOSPC
+    # across 66 S20 fits); interrupted jobs still save full exact_resume.pt above.
+    ckpt_path.unlink(missing_ok=True)
     param_sha = _model_param_sha(model)
 
     native_eval = evaluate_native_panels(
@@ -435,7 +425,7 @@ def run_job(
         "param_count": param_count,
         "final_loss": history[-1]["total"] if history else None,
         "param_sha256": param_sha,
-        "checkpoint_path": str(ckpt_path),
+        "checkpoint_path": None,
         "optimizer_receipt": opt_receipt,
         "elapsed_seconds": elapsed_s,
         "native_eval": native_eval,

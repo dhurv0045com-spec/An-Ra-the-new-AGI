@@ -48,6 +48,9 @@ def test_interrupted_and_resumed_matches_uninterrupted_bitwise(tmp_path: Path):
     )
     assert r_res["status"] == "COMPLETE"
     assert r_res["param_sha256"] == r_full["param_sha256"], "Resumed weights must match uninterrupted bitwise on CPU!"
+    # Completed optimizer states are pruned to avoid Kaggle 20 GB /kaggle/working ENOSPC
+    assert r_res["checkpoint_path"] is None
+    assert not Path(r_mid["checkpoint_path"]).exists()
 
 
 def test_corrupt_and_mismatched_checkpoint_fails_closed(tmp_path: Path):
