@@ -776,3 +776,7 @@ Xavier scored 332/384 on fresh ordinary rules against 342 for centroids. Eight a
 ### 2026-12-23 - Codex - Xavier 2 continual learner and local CUDA checks
 Ran the pilot core on an RTX 4050, added 256 verified records and restored all 272. Passed 49 tests and verified the extracted package.
 Eight fresh draws improved from 1,820 to 1,858 exact. The follow-up revision guard reached 1,889 with 104 clean queries.
+
+### 2026-12-23 - Codex - Xavier 3 factored dynamics and gated transfer
+Ran GPU model preflights and fixed serial-batch parity after the exploratory campaign. The next 40 live checks had no failures.
+Added an interaction-only domain and tests of sparse action prerequisites for the next GPU run.
