@@ -1,46 +1,54 @@
 {
-  "schema": "elendil-vx95-clean-checkout-verification-v3",
+  "schema": "elendil-vx95-clean-checkout-verification-v4",
   "verified": true,
-  "code_sha": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+  "code_sha": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
   "checks": {
-    "wave1_state_counts": {
-      "SCIENTIFICALLY_RESOLVED": 2
-    },
-    "completed_optimizer_pruned": true,
-    "interrupted_resumed_bitwise_match": true,
-    "partial_scores_populated": true
+    "wave4_prior_selection_auto_discovered": true,
+    "wave4_prior_selection_relpath": "Experiment Result/VX9.5/PRIOR_SELECTION_FOR_WAVE4.json",
+    "wave4_hydrated_jobs": 30,
+    "wave4_hydrated_arms": [
+      "r0_pref_plus",
+      "r2_rel_post",
+      "r3_center_learned",
+      "r3_pointer",
+      "r4_ab_csb_gsnp_primreplay",
+      "r4_ab_none_primreplay"
+    ],
+    "wave4_scale": "S20",
+    "wave5_fails_closed_when_missing": true,
+    "all_notebooks_byte_verified": true
   },
   "notebooks": {
     "ELENDRIL_VX95_WAVE1_AUDIT_AND_ANCHORS_KAGGLE_T4X2.ipynb": {
-      "bytes": 13401,
-      "sha256": "e990b7fd0a41a8c3969efb2ae1d86ccd56030524f3d94e26ed0c1ac3cbeb97d0",
-      "pinned_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+      "bytes": 13452,
+      "sha256": "a9f8f9614680bb15b5037fa616eb23260172f55025c5b2054bc9a5f5b9447c3b",
+      "pinned_source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
       "all_code_cells_compiled": true
     },
     "ELENDRIL_VX95_WAVE2_BRIAREUS_CORE_KAGGLE_T4X2.ipynb": {
-      "bytes": 13393,
-      "sha256": "0877a6bf431c339600ba80a07d72fb76248d063ae871242a2a077daa22b2ecb7",
-      "pinned_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+      "bytes": 13444,
+      "sha256": "87787d093cd83ef61f8c0bac64349f4d17b1e0cae35f2791a4621df24995fa7b",
+      "pinned_source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
       "all_code_cells_compiled": true
     },
     "ELENDRIL_VX95_WAVE3_MEMORY_AND_INVENTION_KAGGLE_T4X2.ipynb": {
-      "bytes": 13426,
-      "sha256": "491f60de737c223f42994c9d42b141961289ccb66d07a0e1df5103cdd67e5c44",
-      "pinned_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+      "bytes": 13477,
+      "sha256": "ea201bdcc30fe151922b72a9998f14657403346f53a78b7ab3fb82d31d909d44",
+      "pinned_source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
       "all_code_cells_compiled": true
     },
     "ELENDRIL_VX95_WAVE4_INTEGRATION_AND_REPLICATION_KAGGLE_T4X2.ipynb": {
-      "bytes": 13507,
-      "sha256": "c0f01703d7b2dd89e6af9c9699c65bac97d2f892caea9fe7b53f78527f183904",
-      "pinned_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+      "bytes": 13700,
+      "sha256": "2e8fd15ce27fdeff8ae3652552907828e076eaa2eeec4b0084f38f353dcb118d",
+      "pinned_source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
       "all_code_cells_compiled": true
     },
     "ELENDRIL_VX95_WAVE5_OPEN_SCALE_AND_CONFIRM_KAGGLE_T4X2.ipynb": {
-      "bytes": 13458,
-      "sha256": "db32ce9674167b99f479931038a7c965099ee9e73bb4caba803f8772680c3bee",
-      "pinned_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
+      "bytes": 13509,
+      "sha256": "13b9ca66d41470402ca799f7ebdd8467f6febac5ebe94a49b9b5f68960cd817c",
+      "pinned_source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
       "all_code_cells_compiled": true
     }
   },
-  "evidence_tier": "CPU-verified (fixes Kaggle 20GB /kaggle/working ENOSPC)"
+  "evidence_tier": "CPU-verified (Wave 4 auto-discovers bundled PRIOR_SELECTION_FOR_WAVE4.json)"
 }
