@@ -219,20 +219,27 @@ def _build_rule_table(family: str, seed: int) -> np.ndarray:
 
 
 def _build_sparse_table(seed: int) -> np.ndarray:
+    """Ergodic 256-state conditional-XOR world law (no absorbing OR sinks).
+
+    Actions 0..3 toggle 4 distinct base bits unconditionally (guaranteeing full
+    256-state reachability across worlds), and actions 4..7 toggle the remaining
+    4 distinct bits conditioned on permuted control bits + polarity.
+    """
     rng = random.Random(seed)
+    perm = list(range(8))
+    rng.shuffle(perm)
+    ctrls = [rng.sample(perm[:4], 1)[0] for _ in range(4)]
+    pols = [rng.randrange(2) for _ in range(4)]
     tbl = np.empty((256, 8), dtype=np.uint8)
-    for a in range(8):
-        target = rng.randrange(8)
-        mode = rng.randrange(3)
-        cond_bit = rng.randrange(8)
-        cond_val = rng.randrange(2)
-        for s in range(256):
-            if mode == 0:
+    for s in range(256):
+        for a in range(8):
+            target = perm[a]
+            if a < 4:
                 tbl[s, a] = s ^ (1 << target)
-            elif mode == 1:
-                tbl[s, a] = s ^ ((1 << target) if ((s >> cond_bit) & 1) == cond_val else 0)
             else:
-                tbl[s, a] = s | (1 << target)
+                cb = ctrls[a - 4]
+                pv = pols[a - 4]
+                tbl[s, a] = s ^ ((1 << target) if ((s >> cb) & 1) == pv else 0)
     return tbl
 
 

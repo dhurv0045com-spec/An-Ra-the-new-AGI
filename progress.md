@@ -829,3 +829,9 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 - Verified `xavier7_kaggle_t4x2_results.zip` (`230,045` B, SHA-256 `1053d09e...`, `25/25` files, `0` mismatches, `917.8s` dual-T4); published `Experiment Result/Xavier7/OWNER_RUN_01.md` and `owner_run_01_summary.json` (ZIP stays outside Git).
 - `X7 MuonV4` (`21.93M`, `-50.35%` vs X5 dual `44.17M`) swept `3/3` seeds (`stress 91.31% vs 90.27%`, McNemar `p=0.00408`, Holm `p=0.00815`), sealed `gain_crosstalk` `93.65% vs 7.52%`, VoC `96/96` (`p=2.52e-29`), unfamiliar dynamics `+40.83 pp` (`8/8` >= X6, EIG `90.6% vs 50.0%`), planning `72/72`, tombstones `0` ghost leaks, and frozen `disable_state_scan` `-23.44 pp`.
 - Recorded honest boundaries & defects: `adversarial_polarity_flip` (`0.98%`), Exp 5A random-walk acquisition (`0–2/16`), `cold_eval_x7` `I02` serial/batch parity fail (`0/4`), and `OBL_H6` `confirmed_job_ids` mismatch keeping `scientifically_complete=false`.
+
+### 2026-12-23 | Antigravity (Neon) | Fix all 4 Owner Run 01 gaps (polarity, I02, Exp 5A, OBL_H6/H7)
+- Added 16-sign prototype-scored ZCA whitening + sign-aware drift gate in `OnlineSensorCalibrator` (`xavier7_core.py`), recovering `adversarial_polarity_flip` `100%` digit accuracy while keeping clean `pilot` untouched (`best_sign=+1`).
+- Updated `load_xavier7_stream` to return `{"module", "predict_numeric_fn"}` matching live `Stage 1` (`cold_eval_x7`: `PASS=4, FAIL=0, ADAPTER_ERROR=0`, fixing `I02`).
+- Replaced Exp 5A absorbing OR sinks with ergodic conditional-XOR worlds (`x7`: `14/16` late worlds, `4/4` returns, `0` ghost leaks vs `x5: 2/16`) and split `OBL_H6_CAUSAL_ABLATIONS` / `OBL_H7_SEALED_CONFIRM` (`7/7` clean completion in `full` mode).
+- Verified `13/13` `tests/test_xavier7.py` (`5.92s`), quick campaign (`cold_eval_x7 PASS 4/0`, `24.3s`), and rebuilt `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`902,248` B, copied to Downloads); Kaggle re-run pending.

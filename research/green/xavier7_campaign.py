@@ -160,12 +160,20 @@ def _register_obligations(ledger: ScientificObligationLedger) -> None:
             required_evidence_keys=("memory_and_tombstones", "compositional_planning"),
         ),
         ScientificObligation(
-            obligation_id="OBL_H6_CAUSAL_AND_CONFIRM",
+            obligation_id="OBL_H6_CAUSAL_ABLATIONS",
             program="XAVIER7_HEAD_TO_HEAD",
-            title="SHA-256 frozen causal ablations, GAUNTLET v4 handoff & sealed ConfirmLock",
+            title="SHA-256 frozen causal ablations & GAUNTLET v4 handoff verification",
+            kind=ObligationKind.CAUSAL_INTERVENTION.value,
+            required_job_ids=("exp6_causal_ablations",),
+            required_evidence_keys=("weights_immutable_verified",),
+        ),
+        ScientificObligation(
+            obligation_id="OBL_H7_SEALED_CONFIRM",
+            program="XAVIER7_HEAD_TO_HEAD",
+            title="Sealed ConfirmLock cold-rescored held-out confirmation",
             kind=ObligationKind.CONFIRMATION_EVALUATION.value,
-            required_job_ids=("exp6_causal_ablations", "sealed_confirm"),
-            required_evidence_keys=("weights_immutable_verified", "confirm_receipt"),
+            required_job_ids=("sealed_confirm",),
+            required_evidence_keys=("confirm_receipt",),
         ),
     ]
     ledger.register_many(obligations)
@@ -525,7 +533,8 @@ def run_campaign(
             ("OBL_H3_ACTIVE_VOI", "Zero-overlap 96-pair counterfactual VOI completed."),
             ("OBL_H4_UNFAMILIAR_EIG", "8 unfamiliar families (3 held-out) + EIG ablation completed."),
             ("OBL_H5_MEMORY_TOMBSTONE", "64-world tombstone memory + depth 2..12 planning completed."),
-            ("OBL_H6_CAUSAL_AND_CONFIRM", "SHA-256 causal ablations, GAUNTLET v4 handoff & sealed ConfirmLock completed."),
+            ("OBL_H6_CAUSAL_ABLATIONS", "SHA-256 frozen causal ablations & GAUNTLET v4 handoff completed."),
+            ("OBL_H7_SEALED_CONFIRM", "Sealed ConfirmLock cold-rescored held-out confirmation completed."),
         ):
             ledger.transition(
                 oid,

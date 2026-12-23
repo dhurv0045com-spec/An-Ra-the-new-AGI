@@ -140,6 +140,14 @@ class OnlineSensorCalibrator(nn.Module):
         self.drift_threshold = float(drift_threshold)
         self.min_count = int(min_count)
         self.enabled = True
+        self.register_buffer("canon_proto", _CANONICAL_PATTERN.clone())
+        self.register_buffer(
+            "sign_grid",
+            torch.tensor(
+                [[1.0 if (m >> b) & 1 == 0 else -1.0 for b in range(4)] for m in range(16)],
+                dtype=torch.float32,
+            ),
+        )
         self.register_buffer("canon_mean", _CANONICAL_PATTERN.mean(0).clone())
         c_centered = _CANONICAL_PATTERN - self.canon_mean
         c_cov = (c_centered.T @ c_centered) / 4.0 + 0.09 * torch.eye(4)
@@ -152,6 +160,7 @@ class OnlineSensorCalibrator(nn.Module):
         self.register_buffer("seen_count", torch.tensor(0, dtype=torch.long))
         self.register_buffer("last_drift", torch.tensor(0.0, dtype=torch.float32))
         self.register_buffer("whitening_mat", torch.eye(4, dtype=torch.float32))
+        self.register_buffer("best_sign", torch.ones(4, dtype=torch.float32))
         self.register_buffer("align_active", torch.tensor(False, dtype=torch.bool))
 
     def set_enabled(self, flag: bool) -> None:
@@ -180,27 +189,60 @@ class OnlineSensorCalibrator(nn.Module):
         self.seen_count.zero_()
         self.last_drift.zero_()
         self.whitening_mat.copy_(torch.eye(4, device=self.whitening_mat.device))
+        self.best_sign.fill_(1.0)
         self.align_active.fill_(False)
 
     @torch.no_grad()
-    def _recompute_transform(self) -> None:
+    def _recompute_transform(self, sample_x: torch.Tensor | None = None) -> None:
         mean_shift = (self.online_mean - self.canon_mean).norm()
         cov_shift = (self.online_cov - self.canon_cov).norm() / (
             self.canon_cov.norm().clamp_min(1e-6)
         )
         drift = mean_shift + cov_shift
         self.last_drift.copy_(drift)
-        if int(self.seen_count.item()) >= self.min_count and float(drift.item()) > self.drift_threshold:
-            cov_r = self.online_cov + self.reg * torch.eye(4, device=self.online_cov.device)
+        if int(self.seen_count.item()) >= self.min_count:
+            dev = self.online_cov.device
+            cov_r = self.online_cov + self.reg * torch.eye(4, device=dev)
             evals, evecs = torch.linalg.eigh(cov_r)
             inv_sqrt = evecs @ torch.diag(torch.clamp(evals, min=1e-4).rsqrt()) @ evecs.T
-            # Polar-stabilized alignment: match variance/cross-talk without flipping clean axes
-            mat = inv_sqrt @ self.canon_sqrt
-            self.whitening_mat.copy_(mat)
-            self.align_active.fill_(True)
-        else:
-            self.whitening_mat.copy_(torch.eye(4, device=self.whitening_mat.device))
-            self.align_active.fill_(False)
+            best_s = torch.ones(4, device=dev, dtype=torch.float32)
+            sign_gain = 0.0
+            if sample_x is not None and sample_x.shape[0] >= 16:
+                xf = sample_x.detach().float().to(dev).reshape(-1, 4)
+                xw = (xf - self.online_mean) @ inv_sqrt
+                proto = self.canon_proto.to(dev)
+                cm = self.canon_mean.to(dev)
+                cs = self.canon_sqrt.to(dev)
+                # Score all 16 diagonal polarity matrices S in {-1,+1}^4 by prototype fit
+                # with a mild Occam penalty (0.02 per flipped sign) so unflipped regimes keep +1.
+                best_score = float("inf")
+                plus_score = float("inf")
+                for si in range(16):
+                    s = self.sign_grid[si].to(dev)
+                    cand = (xw * s) @ cs + cm
+                    dist_e = float(torch.cdist(cand, proto).min(dim=1).values.square().mean().item())
+                    pen = 0.02 * float((s < 0).sum().item())
+                    sc = dist_e + pen
+                    if si == 0:
+                        plus_score = dist_e
+                    if sc < best_score:
+                        best_score = sc
+                        best_s = s
+                if bool((best_s < 0).any().item()):
+                    cand_b = (xw * best_s) @ cs + cm
+                    b_dist = float(torch.cdist(cand_b, proto).min(dim=1).values.square().mean().item())
+                    sign_gain = plus_score - b_dist
+            has_polarity_fix = bool((best_s < 0).any().item()) and sign_gain > 0.15
+            if float(drift.item()) > self.drift_threshold or has_polarity_fix:
+                use_s = best_s if (has_polarity_fix or not bool((best_s < 0).any().item())) else torch.ones(4, device=dev)
+                mat = inv_sqrt @ torch.diag(use_s) @ self.canon_sqrt
+                self.whitening_mat.copy_(mat)
+                self.best_sign.copy_(use_s)
+                self.align_active.fill_(True)
+                return
+        self.whitening_mat.copy_(torch.eye(4, device=self.whitening_mat.device))
+        self.best_sign.fill_(1.0)
+        self.align_active.fill_(False)
 
     @torch.no_grad()
     def observe_batch(self, x: torch.Tensor) -> float:
@@ -219,7 +261,7 @@ class OnlineSensorCalibrator(nn.Module):
         self.online_mean.lerp_(b_mean, alpha)
         self.online_cov.lerp_(b_cov, alpha)
         self.seen_count.add_(n)
-        self._recompute_transform()
+        self._recompute_transform(sample_x=xf)
         return float(self.last_drift.item())
 
     def apply(self, x: torch.Tensor) -> torch.Tensor:
@@ -229,27 +271,30 @@ class OnlineSensorCalibrator(nn.Module):
         xf = x.float().reshape(-1, 4, 4)
         flat = xf.reshape(-1, 4)
         dev = xf.device
-        # Per-batch drift gate: only apply stream whitening when incoming batch itself is
-        # closer to the drifted online distribution than to the canonical clean distribution.
-        # Prevents corrupting clean archive/replay anchor queries while a stream is drifted!
-        if flat.shape[0] >= 8:
-            b_mean = flat.mean(0)
-            om = self.online_mean.to(dev)
-            cm = self.canon_mean.to(dev)
-            dist_online = (b_mean - om).norm()
-            dist_canon = (b_mean - cm).norm()
-            if dist_canon * 1.15 < dist_online:
-                return x
-            if flat.shape[0] >= 16:
-                bc = flat - b_mean
-                b_cov = (bc.T @ bc) / flat.shape[0]
-                if (b_cov - self.canon_cov.to(dev)).norm() * 1.15 < (
-                    b_cov - self.online_cov.to(dev)
-                ).norm():
-                    return x
         aligned = (xf - self.online_mean.to(dev)) @ self.whitening_mat.to(
             dev
         ) + self.canon_mean.to(dev)
+        # Per-batch drift gate: prevent corrupting clean archive/replay anchor queries while drifted.
+        if flat.shape[0] >= 8:
+            if bool((self.best_sign < 0).any().item()):
+                proto = self.canon_proto.to(dev)
+                raw_d = float(torch.cdist(flat, proto).min(dim=1).values.square().mean().item())
+                aln_d = float(torch.cdist(aligned.reshape(-1, 4), proto).min(dim=1).values.square().mean().item())
+                if raw_d <= aln_d * 1.15:
+                    return x
+            else:
+                b_mean = flat.mean(0)
+                om = self.online_mean.to(dev)
+                cm = self.canon_mean.to(dev)
+                if (b_mean - cm).norm() * 1.15 < (b_mean - om).norm():
+                    return x
+                if flat.shape[0] >= 16:
+                    bc = flat - b_mean
+                    b_cov = (bc.T @ bc) / flat.shape[0]
+                    if (b_cov - self.canon_cov.to(dev)).norm() * 1.15 < (
+                        b_cov - self.online_cov.to(dev)
+                    ).norm():
+                        return x
         return aligned.reshape(shape).to(dtype=x.dtype)
 
 
@@ -1321,9 +1366,22 @@ class HexCoreMuonV4Torch(torch.optim.Optimizer):
 
 
 def load_xavier7_stream(checkpoint_path, device, io_contract):
-    """GAUNTLET v4 universal handoff loader entrypoint for Xavier7Core."""
+    """GAUNTLET v4 universal handoff loader entrypoint for Xavier7Core.
+
+    Returns the official hook dict with `predict_numeric_fn` matching live Stage 1
+    byte-padded decoding so cold-rescore handoff evaluations pass I02 serial/batch parity.
+    """
     payload = torch.load(checkpoint_path, weights_only=True, map_location="cpu")
     cfg = Xavier7Config(**payload["cfg"])
     model = Xavier7Core(cfg=cfg).to(device)
     model.restore_state(payload)
-    return model.eval()
+    model.eval()
+    dev = torch.device(device)
+
+    def predict_numeric(prompts):
+        values = [list(p.encode()[:16].ljust(16, b"\0")) for p in prompts]
+        x = torch.tensor(values, device=dev)
+        with torch.no_grad():
+            return model.decode(x)[0].tolist()
+
+    return {"module": model, "predict_numeric_fn": predict_numeric}
