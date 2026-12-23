@@ -604,11 +604,11 @@ class Xavier7Core(nn.Module):
         if context_net is not None:
             self.context = deepcopy(context_net).requires_grad_(False)
         else:
-            # Matches Xavier 4/5/6 StreamEncoder context projection (16 -> 64 -> 12)
+            # Matches research/green/neural_memory.py:encoder() (16 -> 32 -> 12)
             self.context = nn.Sequential(
-                nn.Linear(16, 64),
+                nn.Linear(16, 32),
                 nn.Tanh(),
-                nn.Linear(64, 12),
+                nn.Linear(32, 12),
             ).requires_grad_(False)
 
         self.calibrator = OnlineSensorCalibrator()
@@ -1061,6 +1061,15 @@ class Xavier7Core(nn.Module):
 
     def restore_state(self, payload: dict) -> None:
         sd = payload["state_dict"]
+        if "context.0.weight" in sd and "context.2.weight" in sd:
+            ckpt_w0 = sd["context.0.weight"]
+            ckpt_w2 = sd["context.2.weight"]
+            if self.context[0].weight.shape != ckpt_w0.shape or self.context[2].weight.shape != ckpt_w2.shape:
+                self.context = nn.Sequential(
+                    nn.Linear(int(ckpt_w0.shape[1]), int(ckpt_w0.shape[0])),
+                    nn.Tanh(),
+                    nn.Linear(int(ckpt_w2.shape[1]), int(ckpt_w2.shape[0])),
+                ).to(self.place.device).requires_grad_(False)
         for k, layer in self.subspace_layers().items():
             prefix = self._layer_prefix(layer)
             q_key = f"{prefix}.q1"
@@ -1212,7 +1221,7 @@ class HexCoreMuonV4Torch(torch.optim.Optimizer):
         momentum: float = 0.92,
         weight_decay: float = 0.01,
         ns_steps: int = 5,
-        weyl_check_every: int = 8,
+        weyl_check_every: int = 32,
     ):
         grouped: dict[tuple[str, float | None], list[nn.Parameter]] = {}
         for name, p in model.named_parameters():

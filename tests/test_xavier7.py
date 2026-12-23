@@ -214,6 +214,23 @@ class TestXavier7(unittest.TestCase):
         self.assertTrue(gate["preflight_passed"], msg=str(gate["verdicts"]))
         self.assertFalse(gate["has_adapter_error"])
 
+    def test_load_xavier7_stream_handles_context_widths_32_and_64(self):
+        from torch import nn
+        from research.green.neural_memory import encoder
+        from research.green.xavier7_core import load_xavier7_stream
+
+        x = torch.randn(4, 16)
+        ctx_32 = encoder()  # Real Xavier2().memory.bank.net (16 -> 32 -> 12)
+        ctx_64 = nn.Sequential(nn.Linear(16, 64), nn.Tanh(), nn.Linear(64, 12)).requires_grad_(False)
+        with tempfile.TemporaryDirectory() as tmp:
+            for tag, ctx_net in (("w32", ctx_32), ("w64", ctx_64)):
+                model = Xavier7Core(scale="tiny", context_net=ctx_net).eval()
+                ckpt = Path(tmp) / f"x7_{tag}.pt"
+                torch.save(model.export_state(), ckpt)
+                loaded = load_xavier7_stream(ckpt, device="cpu", io_contract="numeric_readout")
+                with torch.no_grad():
+                    self.assertTrue(torch.equal(model(x), loaded(x)))
+
 
 if __name__ == "__main__":
     unittest.main()

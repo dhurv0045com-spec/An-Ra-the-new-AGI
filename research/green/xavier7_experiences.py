@@ -262,7 +262,7 @@ def _make_x5_tiny_stream(seed: int = 1):
         def __init__(self, c):
             super().__init__()
             self.core = c
-            self.context = nn.Sequential(nn.Linear(16, 64), nn.Tanh(), nn.Linear(64, 12)).requires_grad_(False)
+            self.context = nn.Sequential(nn.Linear(16, 32), nn.Tanh(), nn.Linear(32, 12)).requires_grad_(False)
             self.register_buffer("place", torch.eye(4))
             self.register_buffer("digits", torch.tensor([64, 16, 4, 1]))
 

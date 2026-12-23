@@ -819,3 +819,8 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 - Upgraded `full` mode in `xavier7_experiences.py` (`1,600` steps x `batch_size=64` warmup+cosine decay with live milestone evals, `adapt_steps=24` x 6 drift regimes, 5 seeds x 8 unfamiliar families + EIG curves) and passed complete `verified_evidence` + auto `REPORT.md` + `.png` zipping in `xavier7_campaign.py`.
 - Rebuilt 6-cell `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`900,138` B / `879 KB`, still `<1 MB` via solid `tar.xz`+`base85`, copied to Downloads) with quiet preflight summary table, 6-panel `matplotlib` dashboard (`Cell 4`), and Markdown executive scorecard (`Cell 5`).
 - Verified isolated `cell1` (202/202 SHA-256 in `0.27s`), quiet `cell2` (all 5 gates `PASS`, `0` spam), zero-warning AST on all 5 code cells, and `cell5` table rendering (`matplotlib` dashboard execution awaits Kaggle).
+
+### 2026-12-23 | Antigravity (Neon) | Fix load_xavier7_stream context width mismatch and Weyl cadence
+- Observed Kaggle `2xT4` full run (`~22M`, `3` seeds x `1,600` steps): `X7 MuonV4` (`-50.34%` params) beat `X5` on `3/3` seeds (`stress 0.914 vs 0.902`, `pilot 0.914 vs 0.906`, `arch 1.000`), then failed cold-rescore handoff on `context` width `[32,16]` vs `[64,16]`.
+- Fixed default `context` width (`64 -> 32`) in `xavier7_core.py`/`xavier7_experiences.py`, added dynamic `context` rebuild in `Xavier7Core.restore_state`, and raised `HexCoreMuonV4Torch.weyl_check_every` (`8 -> 32`) for faster GPU runs.
+- Added `test_load_xavier7_stream_handles_context_widths_32_and_64`; verified `9/9` unit tests, rebuilt `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`900,418` B, copied to Downloads), and passed isolated `cell1`+`cell2` preflight.
