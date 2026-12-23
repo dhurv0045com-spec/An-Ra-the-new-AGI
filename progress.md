@@ -835,3 +835,7 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 - Updated `load_xavier7_stream` to return `{"module", "predict_numeric_fn"}` matching live `Stage 1` (`cold_eval_x7`: `PASS=4, FAIL=0, ADAPTER_ERROR=0`, fixing `I02`).
 - Replaced Exp 5A absorbing OR sinks with ergodic conditional-XOR worlds (`x7`: `14/16` late worlds, `4/4` returns, `0` ghost leaks vs `x5: 2/16`) and split `OBL_H6_CAUSAL_ABLATIONS` / `OBL_H7_SEALED_CONFIRM` (`7/7` clean completion in `full` mode).
 - Verified `13/13` `tests/test_xavier7.py` (`5.92s`), quick campaign (`cold_eval_x7 PASS 4/0`, `24.3s`), and rebuilt `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`902,248` B, copied to Downloads); Kaggle re-run pending.
+
+### 2026-12-23 - Codex - Xavier 9 signed sensor calibration
+Verified the Xavier 7 owner archive. Trained a fresh 21.93M core on CUDA. Cold I02 passed 4/4 and 83 regression tests passed.
+On two exploratory switching streams, 16-frame calibration reached 4947/5536 versus 3343/5536 at 64. Dropout remains open. No sealed confirmation.

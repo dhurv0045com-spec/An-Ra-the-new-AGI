@@ -1,0 +1,325 @@
+{
+  "trainable": 21932670,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "steps": 256,
+  "gate": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "ADAPTER_ERROR": 0
+  },
+  "before": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "rows": [
+    {
+      "seed": 9101,
+      "regime": "adversarial_polarity_flip",
+      "n": 512,
+      "frozen": 16,
+      "x7": 7,
+      "x9": 448
+    },
+    {
+      "seed": 9101,
+      "regime": "gradual_random_walk",
+      "n": 512,
+      "frozen": 227,
+      "x7": 386,
+      "x9": 492
+    },
+    {
+      "seed": 9101,
+      "regime": "gain_crosstalk",
+      "n": 512,
+      "frozen": 35,
+      "x7": 437,
+      "x9": 451
+    },
+    {
+      "seed": 9101,
+      "regime": "channel_dropout",
+      "n": 512,
+      "frozen": 299,
+      "x7": 304,
+      "x9": 299
+    },
+    {
+      "seed": 9101,
+      "regime": "stress",
+      "n": 512,
+      "frozen": 466,
+      "x7": 471,
+      "x9": 466
+    },
+    {
+      "seed": 9101,
+      "regime": "moderate",
+      "n": 512,
+      "frozen": 510,
+      "x7": 510,
+      "x9": 510
+    },
+    {
+      "seed": 9101,
+      "regime": "sign_shear",
+      "n": 512,
+      "frozen": 446,
+      "x7": 387,
+      "x9": 446
+    },
+    {
+      "seed": 9101,
+      "regime": "mild_crosstalk",
+      "n": 512,
+      "frozen": 503,
+      "x7": 508,
+      "x9": 510
+    },
+    {
+      "seed": 9101,
+      "regime": "unseen_signs",
+      "n": 512,
+      "frozen": 131,
+      "x7": 120,
+      "x9": 463
+    },
+    {
+      "seed": 9102,
+      "regime": "adversarial_polarity_flip",
+      "n": 512,
+      "frozen": 14,
+      "x7": 6,
+      "x9": 448
+    },
+    {
+      "seed": 9102,
+      "regime": "gradual_random_walk",
+      "n": 512,
+      "frozen": 238,
+      "x7": 397,
+      "x9": 498
+    },
+    {
+      "seed": 9102,
+      "regime": "gain_crosstalk",
+      "n": 512,
+      "frozen": 30,
+      "x7": 435,
+      "x9": 448
+    },
+    {
+      "seed": 9102,
+      "regime": "channel_dropout",
+      "n": 512,
+      "frozen": 299,
+      "x7": 303,
+      "x9": 299
+    },
+    {
+      "seed": 9102,
+      "regime": "stress",
+      "n": 512,
+      "frozen": 482,
+      "x7": 483,
+      "x9": 482
+    },
+    {
+      "seed": 9102,
+      "regime": "moderate",
+      "n": 512,
+      "frozen": 508,
+      "x7": 508,
+      "x9": 508
+    },
+    {
+      "seed": 9102,
+      "regime": "sign_shear",
+      "n": 512,
+      "frozen": 456,
+      "x7": 396,
+      "x9": 456
+    },
+    {
+      "seed": 9102,
+      "regime": "mild_crosstalk",
+      "n": 512,
+      "frozen": 505,
+      "x7": 510,
+      "x9": 510
+    },
+    {
+      "seed": 9102,
+      "regime": "unseen_signs",
+      "n": 512,
+      "frozen": 110,
+      "x7": 91,
+      "x9": 465
+    },
+    {
+      "seed": 9103,
+      "regime": "adversarial_polarity_flip",
+      "n": 512,
+      "frozen": 19,
+      "x7": 13,
+      "x9": 452
+    },
+    {
+      "seed": 9103,
+      "regime": "gradual_random_walk",
+      "n": 512,
+      "frozen": 230,
+      "x7": 364,
+      "x9": 488
+    },
+    {
+      "seed": 9103,
+      "regime": "gain_crosstalk",
+      "n": 512,
+      "frozen": 32,
+      "x7": 425,
+      "x9": 443
+    },
+    {
+      "seed": 9103,
+      "regime": "channel_dropout",
+      "n": 512,
+      "frozen": 316,
+      "x7": 320,
+      "x9": 316
+    },
+    {
+      "seed": 9103,
+      "regime": "stress",
+      "n": 512,
+      "frozen": 466,
+      "x7": 462,
+      "x9": 466
+    },
+    {
+      "seed": 9103,
+      "regime": "moderate",
+      "n": 512,
+      "frozen": 507,
+      "x7": 507,
+      "x9": 507
+    },
+    {
+      "seed": 9103,
+      "regime": "sign_shear",
+      "n": 512,
+      "frozen": 450,
+      "x7": 370,
+      "x9": 450
+    },
+    {
+      "seed": 9103,
+      "regime": "mild_crosstalk",
+      "n": 512,
+      "frozen": 500,
+      "x7": 506,
+      "x9": 508
+    },
+    {
+      "seed": 9103,
+      "regime": "unseen_signs",
+      "n": 512,
+      "frozen": 500,
+      "x7": 506,
+      "x9": 508
+    },
+    {
+      "seed": 9104,
+      "regime": "adversarial_polarity_flip",
+      "n": 512,
+      "frozen": 17,
+      "x7": 6,
+      "x9": 449
+    },
+    {
+      "seed": 9104,
+      "regime": "gradual_random_walk",
+      "n": 512,
+      "frozen": 231,
+      "x7": 396,
+      "x9": 497
+    },
+    {
+      "seed": 9104,
+      "regime": "gain_crosstalk",
+      "n": 512,
+      "frozen": 28,
+      "x7": 427,
+      "x9": 449
+    },
+    {
+      "seed": 9104,
+      "regime": "channel_dropout",
+      "n": 512,
+      "frozen": 307,
+      "x7": 315,
+      "x9": 307
+    },
+    {
+      "seed": 9104,
+      "regime": "stress",
+      "n": 512,
+      "frozen": 471,
+      "x7": 469,
+      "x9": 471
+    },
+    {
+      "seed": 9104,
+      "regime": "moderate",
+      "n": 512,
+      "frozen": 510,
+      "x7": 510,
+      "x9": 510
+    },
+    {
+      "seed": 9104,
+      "regime": "sign_shear",
+      "n": 512,
+      "frozen": 464,
+      "x7": 413,
+      "x9": 464
+    },
+    {
+      "seed": 9104,
+      "regime": "mild_crosstalk",
+      "n": 512,
+      "frozen": 504,
+      "x7": 510,
+      "x9": 510
+    },
+    {
+      "seed": 9104,
+      "regime": "unseen_signs",
+      "n": 512,
+      "frozen": 0,
+      "x7": 0,
+      "x9": 447
+    }
+  ],
+  "after": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  },
+  "cold": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  }
+}

@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 9 sensor calibration and switching tests](Experiment%20Result/Xavier9/README.md)
+
 [Xavier 5 reset-free adaptation and backbone training](Experiment%20Result/Xavier5/README.md)
 
 [Xavier 4 replay, interface alignment and targeted repair](Experiment%20Result/Xavier4/README.md)

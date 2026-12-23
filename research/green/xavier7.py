@@ -584,6 +584,8 @@ class Xavier7:
     """Complete unified single-backbone ~22M Xavier 7 agent."""
 
     FORMAT = "xavier-7"
+    CORE = Xavier7Core
+    CALIBRATE_AFTER_READ = False
 
     def __init__(
         self,
@@ -595,7 +597,7 @@ class Xavier7:
     ):
         dev = device if (device == "cuda" and torch.cuda.is_available()) else "cpu"
         self.device = dev
-        self.core = (core if core is not None else Xavier7Core(scale=scale)).to(dev)
+        self.core = (core if core is not None else self.CORE(scale=scale)).to(dev)
         self.voc_head = FactoredVoCHead(self.core.cfg.d_model).to(dev)
         self.tracker = Tracker7(device=dev, use_neural_fallback=use_neural_fallback)
         self._anchor_views: torch.Tensor | None = None
@@ -636,7 +638,7 @@ class Xavier7:
         + post-preconditioning CSB-GSNP v2 online neural weight adaptation.
         """
         v = view.detach().float().reshape(1, 16)
-        if use_whitening:
+        if use_whitening and not self.CALIBRATE_AFTER_READ:
             self.core.calibrator.observe_batch(v)
         self._seq_views.append(v.cpu())
         if action is not None:
@@ -652,6 +654,8 @@ class Xavier7:
             else:
                 pred_state = int(self.read(v)[0].item())
 
+        if use_whitening and self.CALIBRATE_AFTER_READ:
+            self.core.calibrator.observe_batch(v)
         if action is None:
             if self.tracker.previous is not None:
                 raise ValueError("stream already started")
@@ -767,7 +771,7 @@ class Xavier7:
         if payload.get("format") != cls.FORMAT:
             raise ValueError(f"unsupported checkpoint format: {payload.get('format')}")
         cfg = Xavier7Config(**payload["core"]["cfg"])
-        core = Xavier7Core(cfg=cfg)
+        core = cls.CORE(cfg=cfg)
         core.restore_state(payload["core"])
         agent = cls(core=core, device=device)
         agent.voc_head.load_state_dict(payload["voc_head"])
