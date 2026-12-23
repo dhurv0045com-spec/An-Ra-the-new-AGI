@@ -1,0 +1,195 @@
+{
+  "schema": "anra-xavier12-qualification-v1",
+  "timestamp_utc": "2026-12-23T12:44:38Z",
+  "source_commit": "1e12958240b702aff68c48666905a18a4bb31fb7",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "wall_seconds": 68.46,
+  "palantiri_shields": {
+    "passed": true,
+    "passed_shields": 10,
+    "total_shields": 10
+  },
+  "proofs": {
+    "q1_zero_forgetting_trunk": {
+      "hidden_dim_after_sfpe": 48,
+      "sfpe_max_drift": 3.814697265625e-06,
+      "nullspace_gnp_max_drift": 1.33514404296875e-05,
+      "passed": false
+    },
+    "q2_autonomous_noisy_and_procrustes": {
+      "autonomous_noisy_30pct_acc": 0.76172,
+      "est_noise_rate": 0.32,
+      "rotated_transfer_event": "shared",
+      "rotated_transfer_mode": "procrustes_rotation",
+      "distinct_heads_for_2_contexts": 1,
+      "rotated_heldout_acc": 0.94531,
+      "passed": true
+    },
+    "q3_unbounded_continual_retention": {
+      "distinct_heads_learned": 12,
+      "contexts_stored": 12,
+      "mean_heldout_acc": 0.93815,
+      "retention_exact_matches": 16896,
+      "retention_total_checks": 16896,
+      "retention_rate": 1.0,
+      "ood_false_answers": 0,
+      "passed": true
+    },
+    "q4_nested_and_rule_revision": {
+      "nested_child_id": 2,
+      "nested_subconcept_acc": 0.95703,
+      "parent_exterior_retained_exact": true,
+      "revision_old_acc_on_new_rule": 0.05078,
+      "revision_new_acc_on_new_rule": 0.91797,
+      "sibling_retained_exact": true,
+      "passed": true
+    },
+    "q5_beyond_binary_and_fast_kv": {
+      "multiclass_4_acc": 0.91992,
+      "regression_mse": 0.00216,
+      "fast_kv_write_err": 5.5e-07,
+      "fast_kv_tombstone_residual": 5.9e-07,
+      "fast_kv_unrelated_err": 6.4e-07,
+      "sleep_sfpe_max_drift": 0.0,
+      "anchor_retention_rate": 1.0,
+      "passed": true
+    },
+    "all_passed": false
+  },
+  "gauntlet_v4": {
+    "stage0": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_before": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_after": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage2": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "total_fail_or_adapter_error": 0
+  },
+  "palantiri_completion": {
+    "schema": "anra-planthir-obligation-ledger-v1",
+    "program": "XAVIER12_CONTINUAL_INTELLIGENCE",
+    "total_obligations": 3,
+    "counts_by_status": {
+      "PENDING": 2,
+      "COMPLETED": 1,
+      "REPLACED": 0,
+      "FALSIFIED": 0,
+      "BLOCKED": 0
+    },
+    "required_coverage": {
+      "completed": 1,
+      "total": 3
+    },
+    "optional_coverage": {
+      "completed": 0,
+      "total": 0
+    },
+    "core_complete": false,
+    "training_complete": false,
+    "delivery_verified": true,
+    "scientific_obligations_resolved": false,
+    "independent_replication_eligible": false,
+    "scientifically_complete": false,
+    "cause_status": "UNSPECIFIED",
+    "promotion_eligible": false,
+    "unresolved_obligation_ids": [
+      "OBL_X12_LARGE_REAL_WORLD",
+      "OBL_X12_MECHANISMS"
+    ],
+    "optional_unresolved_obligation_ids": [],
+    "missing_confirmation_obligations": [],
+    "defects": [],
+    "obligations": [
+      {
+        "obligation_id": "OBL_X12_GAUNTLET_V4",
+        "program": "XAVIER12_CONTINUAL_INTELLIGENCE",
+        "title": "GAUNTLET v4 Stage 0/1/2/cold-eval pass with 0 FAIL and 0 ADAPTER_ERROR",
+        "kind": "MECHANISM_AUDIT",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "g0",
+          "s1",
+          "cold"
+        ],
+        "required_evidence_keys": [
+          "zero_errors"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "f79cd5cfca5ce91636c3eb77a15acb990a1a66eba98a458fbe17cc87449d6d46",
+        "resolution_note": "Stage 0/1/2/cold-rescore passed with 0 FAIL and 0 ADAPTER_ERROR.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T12:44:38Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_X12_LARGE_REAL_WORLD",
+        "program": "XAVIER12_CONTINUAL_INTELLIGENCE",
+        "title": "Real-world multimodal continual pretraining & sealed held-out evaluation",
+        "kind": "CONFIRMATION_EVALUATION",
+        "status": "PENDING",
+        "required_job_ids": [
+          "real_world_confirm"
+        ],
+        "required_evidence_keys": [],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": null,
+        "resolution_note": "",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T12:44:38Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_X12_MECHANISMS",
+        "program": "XAVIER12_CONTINUAL_INTELLIGENCE",
+        "title": "Verify zero-forgetting trunk (SFPE+NullspaceGNP), autonomous noisy self-correction, Procrustes rotation transfer, 12-skill unbounded retention, nested discovery, rule revision, multiclass, regression, and FastDeltaKV erasure",
+        "kind": "MECHANISM_AUDIT",
+        "status": "PENDING",
+        "required_job_ids": [
+          "q1..5"
+        ],
+        "required_evidence_keys": [
+          "all_q_passed"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": null,
+        "resolution_note": "",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T12:44:38Z",
+        "is_optional": false
+      }
+    ]
+  }
+}
