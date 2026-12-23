@@ -956,5 +956,19 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
   - **R4 (400 steps):** `r4_ab_none_noreplay` `B+0 A=100.0% → final A=89.1%/B=100.0%` (`-10.9pp` real forgetting), `r4_ab_none_primreplay` **`A=97.7%/B=100.0%`** (was `37.19%/43.44%`), `r4_ab_csb_gsnp_primreplay` **`A=94.5%/B=100.0%`**.
 - Verified `30 passed in 33.09s` across all 6 pytest suites (`test_vx95_*.py` + `test_gauntlet_v95_judge.py`) and clean-checkout `git archive 596b24ec` (auto-discovers updated `PRIOR_SELECTION_FOR_WAVE4.json`, hydrates **45 S20 jobs** across 9 arms at `6,144` updates, Wave 5 stays fail-closed blocked, all 5 notebooks byte-verified & compiled).
 
+### 2026-12-23 | Antigravity | Audit complete 45/45 Wave 4 V3.2 S20 run (`596b24ec`)
+- Audited merged Sessions 1+2 (`ELENDRIL_VX95_WAVE4_INTEGRATION_REPLICATION_RESUME_(2).zip`, `126,339 B`, `sha256: 87b69d0b...`; `_ANALYSIS_(2).zip`, `3,018 B`, `sha256: b5615a7b...`): **45/45** S20 (~20M) fits `SCIENTIFICALLY_RESOLVED`, `0` failures, `20,320.81` summed GPU-seconds.
+- **Headline V2 → V3.2 gains (5 seeds each, 6,144 updates):**
+  - `r0_pref_plus`: R2 **`92.50%`** (was `42.66%`, 1/5 `100.00%`), `L4=40.62%`, `L32=22.50%`.
+  - `r2_rel_post`: R2 **`92.50%`** (was `40.16%`, 1/5 `100.00%`), **`L4=45.63%`** (`+5.00pp` vs `r0`, 4W-1L).
+  - `r2_rel_pre`: R2 **`92.03%`** (2/5 `100.00%`), `L4=40.63%`.
+  - `r4_ab_none_noreplay`: `B+0 100.00% → final A=59.38% / B=100.00%` (`-40.62pp` catastrophic forgetting).
+  - `r4_ab_none_primreplay`: `B+0 98.59% →` **`A=90.94% / B=100.00%`** (`+31.56pp` vs `noreplay`, 5W-0L).
+  - `r4_ab_csb_gsnp_primreplay`: `B+0 100.00% →` **`A=93.44% / B=100.00%`** (`+34.06pp` vs `noreplay`, 5W-0L; **`+2.50pp`** vs plain `none_primreplay`, 3W-1T-1L; ahead at `B+16`/`B+32`/`final`).
+  - `r3_center_learned` / `r3_pointer`: **`abs=100.0%/0.0%`** on 10/10 GPU runs, clean `5.00%/6.25%` (`loss=3.597=1.5*ln(11)`, width-scaled LR too small for 512 hypothesis tables).
+  - `r5_integrated_joint`: `gap=+12.81pp` (5/5), `R2=64.37%`, `R4=24.22%` (dummy `demos` hijacked `M₁@M₂`, no R4 training stream).
+- Strict preregistered `select_next_stage_candidates()` kept `PRIOR_SELECTION_FOR_WAVE5.json` at `NO_CANDIDATE_QUALIFIED` (`csb_gsnp` near-miss: `drop=6.56pp > 2.00pp`). Published `Experiment Result/VX9.5/{WAVE4_V32_REPORT.md,WAVE4_V32_AUDIT.json,PRIOR_SELECTION_FOR_WAVE5.json}`.
+
+
 
 

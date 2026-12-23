@@ -1,70 +1,92 @@
 {
   "schema": "elendil-vx95-prior-selection-v1",
   "status": "NO_CANDIDATE_QUALIFIED",
-  "source_commit": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
-  "evidence_archive_sha256": "3cbd9b5a72bf6e288cef45947ca988329337258de41564b018e93af2771e3823",
-  "analysis_archive_sha256": "8c0f55e9eafd517c7c8bd297b00bafc85d26b0e83c8eaf6547f1d89804acf809",
+  "version": "briareus-v3.2-wave4-audit",
+  "source_commit": "596b24ec7c84d9b5c3d9da53ae8e9554b0e6f06f",
+  "evidence_archive_sha256": "87b69d0b32665effaada910574dd5c1ae262fd565c5c8d6cf1fa069eca6fe7df",
+  "analysis_archive_sha256": "b5615a7b682841d67f8a62a639be71615db1b413924d167f5080acfe37ed8a63",
   "selection_split": "public_test_dev_audit_no_sealed_confirm",
   "selected": [],
   "rejected": [
     {
       "candidate_id": "r2_rel_post",
-      "origin": "briareus",
+      "origin": "briareus_v3",
       "category": "UNSUPPORTED_HYPOTHESIS",
-      "mean_score": 0.40158,
-      "mean_gain_pp": -2.498,
+      "mean_score": 0.92498,
+      "mean_gain_pp": 0.0,
       "reasons": [
-        "mean_gain_pp -2.50 < 5.00pp",
-        "non_regressing_seeds 1/5 < 4"
+        "mean_gain_pp 0.00 < 5.00pp",
+        "non_regressing_seeds 3/5 < 4"
+      ],
+      "failed_component": "primary_generalization_gain"
+    },
+    {
+      "candidate_id": "r2_rel_pre",
+      "origin": "briareus_v3",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.92032,
+      "mean_gain_pp": -0.466,
+      "reasons": [
+        "mean_gain_pp -0.47 < 5.00pp",
+        "non_regressing_seeds 3/5 < 4"
       ],
       "failed_component": "primary_generalization_gain"
     },
     {
       "candidate_id": "r3_center_learned",
-      "origin": "briareus",
+      "origin": "briareus_v3",
       "category": "UNSUPPORTED_HYPOTHESIS",
-      "mean_score": 0.03124,
-      "mean_gain_pp": -8.128,
+      "mean_score": 0.04998,
+      "mean_gain_pp": -9.378,
       "reasons": [
-        "mean_gain_pp -8.13 < 5.00pp",
+        "mean_gain_pp -9.38 < 5.00pp",
         "non_regressing_seeds 0/5 < 4"
       ],
       "failed_component": "primary_generalization_gain"
     },
     {
       "candidate_id": "r3_pointer",
-      "origin": "pointer",
+      "origin": "pointer_v3",
       "category": "UNSUPPORTED_HYPOTHESIS",
-      "mean_score": 0.03124,
-      "mean_gain_pp": -6.876,
+      "mean_score": 0.06252,
+      "mean_gain_pp": -4.372,
       "reasons": [
-        "mean_gain_pp -6.88 < 5.00pp",
-        "non_regressing_seeds 0/5 < 4"
-      ],
-      "failed_component": "primary_generalization_gain"
-    },
-    {
-      "candidate_id": "r4_ab_csb_gsnp_primreplay",
-      "origin": "briareus",
-      "category": "UNSUPPORTED_HYPOTHESIS",
-      "mean_score": 0.3719,
-      "mean_gain_pp": 0.0,
-      "reasons": [
-        "prior_competence 0.366 < 0.600",
-        "mean_gain_pp 0.00 < 5.00pp"
+        "mean_gain_pp -4.37 < 5.00pp",
+        "non_regressing_seeds 1/5 < 4"
       ],
       "failed_component": "primary_generalization_gain"
     },
     {
       "candidate_id": "r4_ab_none_primreplay",
-      "origin": "briareus",
-      "category": "UNSUPPORTED_HYPOTHESIS",
-      "mean_score": 0.3719,
-      "mean_gain_pp": -5.466,
+      "origin": "briareus_v3",
+      "category": "REGRESSION",
+      "mean_score": 0.90938,
+      "mean_gain_pp": 31.562,
       "reasons": [
-        "prior_competence 0.369 < 0.600",
-        "mean_gain_pp -5.47 < 5.00pp",
-        "non_regressing_seeds 2/5 < 4"
+        "old_task_drop_pp 7.66 > 2.00pp"
+      ],
+      "failed_component": "retention_forgetting"
+    },
+    {
+      "candidate_id": "r4_ab_csb_gsnp_primreplay",
+      "origin": "briareus_v3",
+      "category": "REGRESSION",
+      "mean_score": 0.93438,
+      "mean_gain_pp": 34.062,
+      "reasons": [
+        "old_task_drop_pp 6.56 > 2.00pp"
+      ],
+      "failed_component": "retention_forgetting"
+    },
+    {
+      "candidate_id": "r5_integrated_joint",
+      "origin": "briareus_v3",
+      "category": "UNSUPPORTED_HYPOTHESIS",
+      "mean_score": 0.64374,
+      "mean_gain_pp": -28.124,
+      "reasons": [
+        "mean_gain_pp -28.12 < 5.00pp",
+        "non_regressing_seeds 0/5 < 4"
       ],
       "failed_component": "primary_generalization_gain"
     }
@@ -72,5 +94,24 @@
   "failed_mechanism": "primary_generalization_gain",
   "next_discriminating_experiment": "Run R3 encoder-vs-route diagnostic (supplied vs learned route, mod-11 non-affine) to localize bottleneck.",
   "gate_decision": "WAVE5_S50_BLOCKED_FAIL_CLOSED",
-  "rationale": "All 5 non-baseline Wave 4 finalists failed select_next_stage_candidates() over 5 seeds at S20 (~20M). r2_rel_post retained causal edge sensitivity (+11.25pp) but regressed -2.50pp vs r0_pref_plus; r3_center_learned and r3_pointer collapsed to 3.12% clean accuracy (loss ~ln(11)); r4_ab_csb_gsnp_primreplay tied r4_ab_none_primreplay identically across all 5 seeds while adding +18.9s/fit overhead and both failed the 0.60 prior_competence floor (0.366 / 0.369)."
+  "near_miss_highlights": {
+    "r4_ab_csb_gsnp_primreplay": {
+      "prior_competence_A": 1.0,
+      "final_A": 0.93438,
+      "final_B": 1.0,
+      "gain_vs_noreplay_pp": 34.06,
+      "gain_vs_none_primreplay_pp": 2.5,
+      "old_task_drop_pp": 6.56,
+      "preregistered_drop_limit_pp": 2.0,
+      "note": "Massive +34.06pp gain over noreplay and +2.50pp over plain primreplay, blocked strictly by the preregistered <=2.00pp old-task drop ceiling."
+    },
+    "r2_rel_post": {
+      "r2_clean": 0.92498,
+      "r0_pref_plus_r2_clean": 0.92498,
+      "L4_acc": 0.4563,
+      "L4_gain_vs_r0_pp": 5.0,
+      "note": "Tied strong V3.2 r0_pref_plus anchor at 92.50% (both up ~+50pp from V2 Wave 4's 40-43%) and beat r0_pref_plus by +5.01pp on raw-token L4."
+    }
+  },
+  "rationale": "All 45/45 V3.2 S20 fits completed with zero failures. R0/R2 surged from ~40-43% to 92.03-92.50% and R4 surged from ~37%/43% to 93.44%/100.00% (+34.06pp over noreplay). Under the unchanged preregistered selection rules (<=2.0pp old-task drop and +5.0pp gain vs matched baseline), no arm auto-cleared Wave 5 S50."
 }
