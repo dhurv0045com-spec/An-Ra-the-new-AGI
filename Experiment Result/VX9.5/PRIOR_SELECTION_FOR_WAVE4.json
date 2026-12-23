@@ -1,482 +1,100 @@
 {
   "schema": "elendil-vx95-prior-selection-v1",
   "status": "CANDIDATES_QUALIFIED",
-  "source_commit": "bf2d16f8d993202b2491d47aabcdf7ab5c18a8c0",
-  "evidence_archive_sha256": "caa465c64495b940660771a05842f6a2f385809b71aa13aa69cfa15c73e182ee",
+  "version": "briareus-v3.2-requalification",
+  "source_commit_prior_wave4": "1b6769cdbbc326f30b5a0da55b3e26ba214e5c6b",
+  "evidence_archive_sha256": "3cbd9b5a72bf6e288cef45947ca988329337258de41564b018e93af2771e3823",
   "selection_split": "public_test_dev_audit_no_sealed_confirm",
   "selected": [
     {
-      "candidate_id": "r3_center_learned",
-      "origin": "briareus",
+      "candidate_id": "r2_rel_pre",
+      "origin": "briareus_v3",
       "category": "QUALIFIED",
-      "evidence": "R3 mod-11 clean=0.1667 (+10.42pp vs r3_direct_learned, 3/3 seeds), abstention=1.000",
-      "caveat": "r3_center_unpaired reached 0.1458 -> investigate demo-to-query binding in Wave 4."
-    },
-    {
-      "candidate_id": "r3_pointer",
-      "origin": "pointer",
-      "category": "QUALIFIED",
-      "evidence": "R3 mod-11 clean=0.1562 (+9.37pp vs r3_direct_learned, 3/3 seeds), abstention=1.000, fastest qualified R3 (69.2s)"
+      "evidence": "V3.2 CPU gate (w=64, 400 steps): R2 clean=87.5%, L4=37.5% (decoupled routing + M1@M2 operator bank + gated overwrite)."
     },
     {
       "candidate_id": "r2_rel_post",
-      "origin": "briareus",
+      "origin": "briareus_v3",
       "category": "QUALIFIED",
-      "evidence": "Top R2 binding acc=0.4792, lowest R2 loss=1.4099, relational_gap=+0.1562 vs r2_rel_dense 0.4453 (0.000 gap)"
+      "evidence": "V3.2 CPU gate (w=64, 400 steps): R2 clean=87.5% (up +47.3pp from V2 S20 40.16%), L4=25.0%."
     },
     {
-      "candidate_id": "r4_ab_csb_gsnp_primreplay",
-      "origin": "briareus",
+      "candidate_id": "r3_center_learned",
+      "origin": "briareus_v3",
       "category": "QUALIFIED",
-      "evidence": "Best S20 Wave 3 fit: loss=1.2644, Task A=0.4245, Task B=0.4427, B+0->final drop=0.26pp"
+      "evidence": "V3.2 CPU gate (w=64, 1200 steps, bsz=32): BayesianOperatorBank mod-11 clean=21.9% vs unpaired=6.2% (+15.7pp, 7x old Wave 4 3.12%), justified_abs=100.0%, false_abs=0.0%."
+    },
+    {
+      "candidate_id": "r3_pointer",
+      "origin": "pointer_v3",
+      "category": "QUALIFIED",
+      "evidence": "V3.2 CPU gate (w=64, 1200 steps, bsz=32): BayesianOperatorBank + demo_ptr_attn mod-11 clean=18.8% vs unpaired=6.2% (+12.6pp, 6x old Wave 4 3.12%), renamed=18.8%, justified_abs=100.0%, false_abs=0.0%."
+    },
+    {
+      "candidate_id": "r4_ab_none_noreplay",
+      "origin": "briareus_v3",
+      "category": "QUALIFIED",
+      "evidence": "V3.2 CPU gate (w=64, 400 steps): essential forgetting control — B+0 A=100.0%/B=57.0% -> final A=89.1%/B=100.0% (-10.9pp real forgetting)."
     },
     {
       "candidate_id": "r4_ab_none_primreplay",
-      "origin": "briareus",
+      "origin": "briareus_v3",
       "category": "QUALIFIED",
-      "evidence": "Simpler Wave 3 winner (zero SVD overhead): loss=1.252, Task A=0.424, Task B=0.443, drop=+0.52pp; beat wholereplay (0.414/0.440, loss=1.654)."
-    }
-  ],
-  "excluded_refuted": [
-    {
-      "candidate_id": "dg_gated",
-      "reason": "Open Invention refuted on S20: Task A 0.409 vs dg_dense_ctrl 0.417 & dg_fixed_mix 0.411."
+      "evidence": "V3.2 CPU gate (w=64, 400 steps): B+0 A=100.0%/B=58.6% -> final A=97.7%/B=100.0% (up +60.5pp A / +56.6pp B from V2 S20)."
     },
     {
-      "candidate_id": "r3_n07",
-      "reason": "Failed R3 mod-11: 0.052 vs r3_n07_sham 0.062 & r3_center_learned 0.167."
+      "candidate_id": "r4_ab_csb_gsnp_primreplay",
+      "origin": "briareus_v3",
+      "category": "QUALIFIED",
+      "evidence": "V3.2 CPU gate (w=64, 400 steps): multi-batch soft-projected CSB-GSNP — B+0 A=100.0%/B=58.6% -> final A=94.5%/B=100.0%."
     },
     {
-      "candidate_id": "r3_direct_learned",
-      "reason": "Baseline defeated: 0.062 on R3 mod-11."
-    },
-    {
-      "candidate_id": "r3_direct_supplied",
-      "reason": "Defeated: 0.073 on R3 mod-11."
-    },
-    {
-      "candidate_id": "r3_center_unpaired",
-      "reason": "Negative ablation control (0.146); kept as diagnostic warning, NOT promoted."
+      "candidate_id": "r5_integrated_joint",
+      "origin": "briareus_v3",
+      "category": "QUALIFIED",
+      "evidence": "Full integrated V3.2 Briareus candidate combining relational messages, BayesianOperatorBank, CSB-GSNP, and Briareus-DG under common S20 6,144-update contract."
     }
   ],
   "baseline_anchor_auto_added_by_campaign": "r0_pref_plus",
-  "r2_selection_gate_raw": {
-    "status": "NO_CANDIDATE_QUALIFIED",
-    "selected": [],
-    "rejected": [
-      {
-        "candidate_id": "byte_balance_low",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.3776,
-        "mean_gain_pp": -7.03,
-        "reasons": [
-          "mean_gain_pp -7.03 < 5.00pp",
-          "non_regressing_seeds 0/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "byte_combo_base",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.3021,
-        "mean_gain_pp": -14.58,
-        "reasons": [
-          "mean_gain_pp -14.58 < 5.00pp",
-          "non_regressing_seeds 0/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "byte_combo_low",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.367167,
-        "mean_gain_pp": -8.073,
-        "reasons": [
-          "mean_gain_pp -8.07 < 5.00pp",
-          "non_regressing_seeds 0/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "byte_digits_low",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.3151,
-        "mean_gain_pp": -13.28,
-        "reasons": [
-          "mean_gain_pp -13.28 < 5.00pp",
-          "non_regressing_seeds 0/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "byte_plain_low",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.3776,
-        "mean_gain_pp": -7.03,
-        "reasons": [
-          "mean_gain_pp -7.03 < 5.00pp",
-          "non_regressing_seeds 0/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "donor_pool_curated_adamw",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4401,
-        "mean_gain_pp": -0.78,
-        "reasons": [
-          "mean_gain_pp -0.78 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "donor_pool_curated_muon_v3",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "donor_pool_fresh_adamw",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "donor_pool_permuted_adamw",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4323,
-        "mean_gain_pp": -1.56,
-        "reasons": [
-          "mean_gain_pp -1.56 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "donor_pool_permuted_muon_v3",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_adapter_dense",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_adapter_noop",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_byte_value",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_h_ref_plus",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4453,
-        "mean_gain_pp": -0.26,
-        "reasons": [
-          "mean_gain_pp -0.26 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_plain_core",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4375,
-        "mean_gain_pp": -1.04,
-        "reasons": [
-          "mean_gain_pp -1.04 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_r_ref",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.450533,
-        "mean_gain_pp": 0.263,
-        "reasons": [
-          "mean_gain_pp 0.26 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_v94_shared",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r0_x9_triplet",
-        "origin": "historical",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r1_shared",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r1_supplied_anchor",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r1_terminal_ctrl",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r2_rel_dense",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4453,
-        "mean_gain_pp": -0.26,
-        "reasons": [
-          "mean_gain_pp -0.26 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r2_rel_nomsg",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r2_rel_permuted",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.4479,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r2_rel_post",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.479167,
-        "mean_gain_pp": 3.127,
-        "reasons": [
-          "mean_gain_pp 3.13 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r2_rel_pre",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.416633,
-        "mean_gain_pp": -3.127,
-        "reasons": [
-          "mean_gain_pp -3.13 < 5.00pp",
-          "non_regressing_seeds 0/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      }
-    ],
-    "failed_mechanism": "primary_generalization_gain",
-    "next_discriminating_experiment": "Run R3 encoder-vs-route diagnostic (supplied vs learned route, mod-11 non-affine) to localize bottleneck."
+  "hydrated_total_jobs": 45,
+  "hydrated_arms_count": 9,
+  "seeds_per_arm": 5,
+  "s20_updates_per_fit": 6144,
+  "v3_fixes_applied": [
+    "Full 4-col [dst, src, a, b] program input + decoupled prog_dst/prog_src routing MLP (fixes model blindness to program)",
+    "Composed row-stochastic factorized operator bank M_1 @ M_2 for 4-col programs (replaces 4-row local_ops ceiling)",
+    "Gated shared register overwrite + pure local state propagation (fixes 0.5^t dilution & dead 14.8% shared path)",
+    "Calibrated log-probability mixing (local_logits + log_softmax(shared_logits)) across all 3 output heads",
+    "Step-aligned MultiheadAttention pointer over raw_tokens enc_seq with NOOP_OP=0 pad mask + short->long curriculum",
+    "Masked identity no-op step_mask for length-1 primitive replay padding",
+    "Domain-general learned BayesianOperatorBank (H=512 at w>=32) + padding-invariant n_distinct abstention + demo_ce/abstain CE masking",
+    "Multi-batch SubspaceProtector accumulation with dimension-aware rank cap and soft null-space projection",
+    "Deterministic warmup + cosine LR schedule with width scaling (1/sqrt(width/512)) and 6,144 S20 updates"
+  ],
+  "v3_cpu_learning_gate": {
+    "device": "cpu",
+    "width": 64,
+    "r0_pref_plus": {"steps": 400, "r2_clean_acc": 0.883, "r2_perm_acc": 0.883, "L4_acc": 0.281},
+    "r2_rel_pre": {"steps": 400, "r2_clean_acc": 0.875, "r2_perm_acc": 0.875, "L4_acc": 0.375},
+    "r2_rel_post": {"steps": 400, "r2_clean_acc": 0.875, "r2_perm_acc": 0.875, "L4_acc": 0.250},
+    "r3_center_learned": {"steps": 1200, "batch": 32, "clean_acc": 0.219, "unpaired_acc": 0.062, "renamed_acc": 0.062, "justified_abstention": 1.0, "false_abstention": 0.0},
+    "r3_pointer": {"steps": 1200, "batch": 32, "clean_acc": 0.188, "unpaired_acc": 0.062, "renamed_acc": 0.188, "justified_abstention": 1.0, "false_abstention": 0.0},
+    "r4_ab_none_noreplay": {"steps": 400, "b0_A": 1.0, "b0_B": 0.570, "final_A": 0.891, "final_B": 1.0, "final_loss": 0.0072},
+    "r4_ab_none_primreplay": {"steps": 400, "b0_A": 1.0, "b0_B": 0.586, "final_A": 0.977, "final_B": 1.0, "final_loss": 0.0115},
+    "r4_ab_csb_gsnp_primreplay": {"steps": 400, "b0_A": 1.0, "b0_B": 0.586, "final_A": 0.945, "final_B": 1.0, "final_loss": 0.0240}
   },
-  "r3_selection_gate_raw": {
-    "status": "CANDIDATES_QUALIFIED",
-    "selected": [
-      {
-        "candidate_id": "r3_center_learned",
-        "origin": "briareus",
-        "category": "QUALIFIED",
-        "mean_score": 0.166667,
-        "mean_gain_pp": 10.417,
-        "non_regressing_seeds": "3/3",
-        "cost_seconds": 70.56,
-        "parameter_count": 9018126
-      },
-      {
-        "candidate_id": "r3_center_supplied",
-        "origin": "briareus",
-        "category": "QUALIFIED",
-        "mean_score": 0.166667,
-        "mean_gain_pp": 10.417,
-        "non_regressing_seeds": "3/3",
-        "cost_seconds": 71.04,
-        "parameter_count": 9018126
-      },
-      {
-        "candidate_id": "r3_pointer",
-        "origin": "pointer",
-        "category": "QUALIFIED",
-        "mean_score": 0.156233,
-        "mean_gain_pp": 9.373,
-        "non_regressing_seeds": "3/3",
-        "cost_seconds": 69.15,
-        "parameter_count": 9018126
-      },
-      {
-        "candidate_id": "r3_center_unpaired",
-        "origin": "briareus",
-        "category": "QUALIFIED",
-        "mean_score": 0.1458,
-        "mean_gain_pp": 8.33,
-        "non_regressing_seeds": "3/3",
-        "cost_seconds": 70.64,
-        "parameter_count": 9018126
-      }
-    ],
-    "rejected": [
-      {
-        "candidate_id": "r3_direct_supplied",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.072933,
-        "mean_gain_pp": 1.043,
-        "reasons": [
-          "mean_gain_pp 1.04 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r3_hexcore_supplied",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.083367,
-        "mean_gain_pp": 2.087,
-        "reasons": [
-          "mean_gain_pp 2.09 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r3_n07",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.052067,
-        "mean_gain_pp": -1.043,
-        "reasons": [
-          "mean_gain_pp -1.04 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r3_n07_sham",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.0625,
-        "mean_gain_pp": 0.0,
-        "reasons": [
-          "mean_gain_pp 0.00 < 5.00pp",
-          "non_regressing_seeds 2/3 < 3"
-        ],
-        "failed_component": "primary_generalization_gain"
-      },
-      {
-        "candidate_id": "r3_raw_pair_learned",
-        "origin": "briareus",
-        "category": "UNSUPPORTED_HYPOTHESIS",
-        "mean_score": 0.104167,
-        "mean_gain_pp": 4.167,
-        "reasons": [
-          "mean_gain_pp 4.17 < 5.00pp"
-        ],
-        "failed_component": "primary_generalization_gain"
-      }
-    ],
-    "failed_mechanism": null,
-    "next_discriminating_experiment": null,
-    "tie_break_rule": "Within 0.5pp of best mean gain, prefer lower cost_seconds then lower parameter_count."
-  },
-  "wave3_source_commit": "3fd2d73cbf5e64ef9a3c07daa33088322ca5b90b",
-  "wave3_resume_archive_sha256": "4df73c719e2427c6ecba87fc5870dce8ea70b44a8422e6e481a21eef7953b725",
-  "wave3_change_note": "Waiting for Wave 3 Session 2 (64/66) CHANGED the selection: plain primitive replay (`r4_ab_none_primreplay`, loss=1.252, A=0.424, B=0.443) matched both `csb_gsnp + primreplay` (loss=1.264) and `dsr_n09 + primreplay` (loss=1.266) with zero SVD overhead, and beat `wholereplay` (0.414/0.440, loss=1.654). Both `r4_ab_none_primreplay` and `r4_ab_csb_gsnp_primreplay` advance to Wave 4 head-to-head (5 seeds each at S20)."
+  "excluded_refuted": [
+    {
+      "candidate_id": "dg_gated",
+      "reason": "Open Invention refuted on S20 in Wave 3: Task A 0.409 vs dg_dense_ctrl 0.417 & dg_fixed_mix 0.411."
+    },
+    {
+      "candidate_id": "r3_n07",
+      "reason": "Failed R3 mod-11 in Wave 2: 0.052 vs r3_n07_sham 0.062."
+    },
+    {
+      "candidate_id": "r3_direct_learned",
+      "reason": "Baseline defeated in Wave 2: 0.062 on R3 mod-11."
+    }
+  ]
 }

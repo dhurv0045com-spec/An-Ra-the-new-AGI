@@ -34,7 +34,7 @@ class BriareusRecipe:
     learned_info: str
     gradient_reach: str
     default_updates_s9: int = 2048
-    default_updates_s20: int = 4096
+    default_updates_s20: int = 6144
     default_updates_s50: int = 8192
     batch_size: int = 16
     lr: float = 3e-4
@@ -165,6 +165,8 @@ def build_vx95_recipes() -> dict[str, BriareusRecipe]:
                 f"r3_{enc}_{route}", "R3", "r1_shared",
                 f"Demo-inferred op bank ({enc}) with {route} routing",
                 data_generator="vx95_r3_novel_mod11+mod7",
+                batch_size=32,
+                lr=1e-3,
                 extra={"encoder": enc, "route": route, "demo_ablation": "clean"},
                 defeater="Fails on novel non-affine mod-11 or survives scrambled/unpaired demos",
             ))
@@ -180,6 +182,8 @@ def build_vx95_recipes() -> dict[str, BriareusRecipe]:
         add(_r(
             rid, "R3", "r3_center_learned", delta,
             data_generator="vx95_r3_novel_mod11+mod7",
+            batch_size=32,
+            lr=1e-3,
             is_control=is_ctrl,
             extra=extra_cfg,
             defeater="If shuffled/unpaired match clean, model ignored demonstrations",

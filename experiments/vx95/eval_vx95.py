@@ -44,7 +44,7 @@ def eval_r2_binding(
 
     def _score(eps):
         init = torch.tensor([e["initial"] for e in eps], dtype=torch.long, device=dev)
-        prog = torch.tensor([[list(op[:3]) for op in e["program"]] for e in eps], dtype=torch.long, device=dev)
+        prog = torch.tensor([[list(op) for op in e["program"]] for e in eps], dtype=torch.long, device=dev)
         adj = torch.tensor([e["adj"] for e in eps], dtype=torch.float32, device=dev)
         tgt = torch.tensor([e["final"] for e in eps], dtype=torch.long, device=dev)
         out = model(init, program=prog, adj=adj)

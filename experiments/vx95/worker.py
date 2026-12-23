@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 import time
 from contextlib import nullcontext
@@ -43,6 +44,17 @@ from experiments.vx95.world_vx95 import (
 from experiments.x9.objectives import build_runtime_optimizer_receipt, build_x9_optimizer
 
 
+def _lr_schedule_mult(step: int, total_updates: int) -> float:
+    """Deterministic warmup + cosine decay multiplier (pure function of step for bitwise resume)."""
+    if total_updates < 20:
+        return 1.0
+    warmup = max(1, int(0.05 * total_updates))
+    if step < warmup:
+        return float(step + 1) / float(warmup)
+    progress = min(1.0, float(step - warmup) / float(max(1, total_updates - warmup)))
+    return 0.10 + 0.90 * 0.5 * (1.0 + math.cos(math.pi * progress))
+
+
 def _make_donor_pool(seed: int, epoch: int, bsz: int) -> list[dict[str, Any]]:
     pool: list[dict[str, Any]] = []
     for k in range(32):
@@ -52,7 +64,7 @@ def _make_donor_pool(seed: int, epoch: int, bsz: int) -> list[dict[str, Any]]:
         ]
         pool.append({
             "initial": [e["initial"] for e in eps],
-            "program": [[list(op[:3]) for op in e["program"]] for e in eps],
+            "program": [[list(op) for op in e["program"]] for e in eps],
             "adj": [e["adj"] for e in eps],
             "final": [e["final"] for e in eps],
         })
@@ -79,20 +91,23 @@ def _make_step_batch(job: Mapping[str, Any], step: int) -> dict[str, Any]:
             old_task = "A" if order == "ab" else "B"
             rep_len = 1 if rep_pol == "primitive" else (4 if rep_pol == "whole" else (1 if step % 2 == 0 else 4))
             rep_b = make_r4_continual_batch(old_task, seed=seed + 77, step=step, batch_size=max(1, bsz // 2), length=rep_len)
-            # Pad length-1 replay programs to match primary batch step count cleanly for shared forward
+            # Pad length-1 replay programs with masked identity steps (step_mask=0.0)
             primary_len = len(batch["program"][0])
-            padded_prog = [p + [p[-1]] * (primary_len - len(p)) for p in rep_b["program"]]
+            padded_prog = [p + [[0, 0, 0]] * (primary_len - len(p)) for p in rep_b["program"]]
             take = max(1, bsz // 2)
-            batch["initial"] = batch["initial"][: bsz - take] + rep_b["initial"][:take]
-            batch["program"] = batch["program"][: bsz - take] + padded_prog[:take]
-            batch["final"] = batch["final"][: bsz - take] + rep_b["final"][:take]
+            keep = bsz - take
+            primary_masks = [[1.0] * primary_len for _ in range(keep)]
+            replay_masks = [[1.0] * len(p) + [0.0] * (primary_len - len(p)) for p in rep_b["program"][:take]]
+            batch["initial"] = batch["initial"][:keep] + rep_b["initial"][:take]
+            batch["program"] = batch["program"][:keep] + padded_prog[:take]
+            batch["step_mask"] = primary_masks + replay_masks
+            batch["final"] = batch["final"][:keep] + rep_b["final"][:take]
         return batch
 
     if family == "R3":
-        # Real varied-gap non-affine mod-11 episodes (incl. 12.5% ambiguous for abstention)
-        amb_flag = (step % 8 == 7)
+        # Real varied-gap non-affine mod-11 episodes (25% ambiguous per batch for crisp abstention)
         eps = [
-            make_r3_novel_mod11_episode(f"r3-{seed}-{step}-{i}", ambiguous=amb_flag, split="train")
+            make_r3_novel_mod11_episode(f"r3-{seed}-{step}-{i}", ambiguous=(i % 4 == 3), split="train")
             for i in range(bsz)
         ]
         max_k = max(len(e["model_demos"]) for e in eps)
@@ -141,7 +156,7 @@ def _make_step_batch(job: Mapping[str, Any], step: int) -> dict[str, Any]:
             ]
             return {
                 "initial": [e["initial"] for e in eps],
-                "program": [[list(op[:3]) for op in e["program"]] for e in eps],
+                "program": [[list(op) for op in e["program"]] for e in eps],
                 "adj": [e["adj"] for e in eps],
                 "final": [e["final"] for e in eps],
             }
@@ -152,18 +167,46 @@ def _make_step_batch(job: Mapping[str, Any], step: int) -> dict[str, Any]:
             return pool[order_idx[step % len(pool)]]
         return pool[step % len(pool)]
 
-    # R0, R1, R2, R5: real variable-length binding episodes
-    length = 3 if tiny else rng.choice((4, 6, 8, 10, 12))
+    # R0, R1, R2, R5: real variable-length binding episodes with deterministic short->long curriculum
+    if tiny:
+        length = 3
+    else:
+        total_u = max(1, int(job.get("updates", 4096)))
+        frac = step / float(total_u)
+        if frac < 0.25:
+            length = rng.choice((2, 4))
+        elif frac < 0.50:
+            length = rng.choice((4, 6, 8))
+        else:
+            length = rng.choice((4, 6, 8, 10, 12))
+    use_raw = (family in ("R0", "R1", "R2", "R5")) and (rid != "r1_supplied_anchor") and (step % 5 == 4)
     eps = [
-        make_r2_binding_episode(f"{rid}-{seed}-{step}-{i}", length=length, slots=4, modulus=7, split="train")
+        make_r2_binding_episode(
+            f"{rid}-{seed}-{step}-{i}",
+            length=length,
+            slots=4,
+            modulus=7,
+            split="train",
+            inert_pad=(4 if (use_raw and i % 2 == 1) else 0),
+        )
         for i in range(bsz)
     ]
-    batch = {
-        "initial": [e["initial"] for e in eps],
-        "program": [[list(op[:3]) for op in e["program"]] for e in eps],
-        "adj": [e["adj"] for e in eps],
-        "final": [e["final"] for e in eps],
-    }
+    if use_raw:
+        raw_seqs = [e["raw_tokens"] for e in eps]
+        max_t = max(len(t) for t in raw_seqs)
+        batch = {
+            "initial": [e["initial"] for e in eps],
+            "raw_tokens": [t + [0] * (max_t - len(t)) for t in raw_seqs],
+            "adj": [e["adj"] for e in eps],
+            "final": [e["final"] for e in eps],
+        }
+    else:
+        batch = {
+            "initial": [e["initial"] for e in eps],
+            "program": [[list(op) for op in e["program"]] for e in eps],
+            "adj": [e["adj"] for e in eps],
+            "final": [e["final"] for e in eps],
+        }
     if family == "R5":
         r3_eps = [
             make_r3_novel_mod11_episode(f"r5d-{seed}-{step}-{i}", ambiguous=(step % 8 == 7), split="train")
@@ -232,10 +275,11 @@ def run_job(
         modulus=modulus,
     ).to(dev)
     param_count = sum(p.numel() for p in model.parameters())
+    base_lr = float(job["lr"]) * min(1.0, (512.0 / max(1, model.width)) ** 0.5)
     optimizer = build_x9_optimizer(
         model,
         optimizer_name=str(job["optimizer"]),
-        lr=float(job["lr"]),
+        lr=base_lr,
     )
     scaler = torch.amp.GradScaler("cuda", enabled=True) if use_amp else None
     opt_receipt = build_runtime_optimizer_receipt(optimizer)
@@ -295,6 +339,9 @@ def run_job(
     for step in range(start_step, total_updates):
         step_t0 = time.monotonic()
         torch.manual_seed(seed * 1000003 + step)
+        lr_t = base_lr * _lr_schedule_mult(step, total_updates)
+        for pg in optimizer.param_groups:
+            pg["lr"] = lr_t
         if rid == "r5_integrated_staged":
             _set_staged_requires_grad(model, 1 if step >= boundary else 0)
 
@@ -312,8 +359,10 @@ def run_job(
         else:
             loss.backward()
 
-        # Consolidate subspace at A->B / B->A boundary for R4 & DG
-        if family in ("R4", "DG") and step == boundary - 1:
+        # Accumulate multi-batch Task-A gradient subspace before boundary, consolidate at boundary
+        if family in ("R4", "DG") and max(0, boundary - 8) <= step < boundary - 1:
+            model.protector.accumulate_grad(model)
+        elif family in ("R4", "DG") and step == boundary - 1:
             snap_grads = {
                 n: p.grad.detach().clone()
                 for n, p in model.named_parameters()

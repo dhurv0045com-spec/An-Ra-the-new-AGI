@@ -162,16 +162,20 @@ def test_prior_selection_auto_discovery_for_wave4_and_kaggle_input(tmp_path: Pat
     assert found_repo.parent.name == "VX9.5"
     doc = json.loads(found_repo.read_text(encoding="utf-8"))
     hydrated = campaign.hydrate_wave_jobs_from_selection("wave4_integration_replication", doc, tiny=False)
-    assert len(hydrated) == 30
+    assert len(hydrated) == 45
     assert {spec["recipe_id"] for spec in hydrated.values()} == {
+        "r0_pref_plus",
+        "r2_rel_pre",
+        "r2_rel_post",
         "r3_center_learned",
         "r3_pointer",
-        "r2_rel_post",
-        "r4_ab_csb_gsnp_primreplay",
+        "r4_ab_none_noreplay",
         "r4_ab_none_primreplay",
-        "r0_pref_plus",
+        "r4_ab_csb_gsnp_primreplay",
+        "r5_integrated_joint",
     }
     assert all(spec["scale"] == "S20" for spec in hydrated.values())
+    assert all(spec["updates"] == 6144 for spec in hydrated.values())
 
     # 2. /kaggle/input receipt takes precedence over repo-committed file
     kaggle_ds = tmp_path / "kaggle_in" / "ds"

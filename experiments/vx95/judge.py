@@ -70,7 +70,13 @@ def make_briareus_adapter(
                 init_vals = [int(v) for v in pub.get("init", [0, 0, 0, 0])]
                 x = torch.tensor([init_vals], dtype=torch.long, device=dev)
                 n_steps = max(1, int(pub.get("length", 2)))
-                out = model(x, steps=n_steps)
+                raw_text = str(pub.get("text") or pub.get("instrs") or "")
+                raw_t = None
+                if raw_text:
+                    b_ids = [b + 1 for b in raw_text.encode("utf-8")[:256]]
+                    if b_ids:
+                        raw_t = torch.tensor([b_ids], dtype=torch.long, device=dev)
+                out = model(x, raw_tokens=raw_t, steps=n_steps)
                 pred_vals = out["final_logits"][0].argmax(dim=-1).tolist()
                 conf = float(out["final_logits"][0].softmax(dim=-1).max(dim=-1).values.mean().item())
                 return {"answer": ",".join(str(int(v)) for v in pred_vals), "confidence": conf}
@@ -80,7 +86,13 @@ def make_briareus_adapter(
                 x = torch.tensor([[x_val]], dtype=torch.long, device=dev)
                 ops = pub.get("ops") or []
                 n_steps = max(1, len(ops)) if isinstance(ops, (list, tuple)) else 1
-                out = model(x, steps=n_steps)
+                raw_text = str(pub.get("text") or "")
+                raw_t = None
+                if raw_text:
+                    b_ids = [b + 1 for b in raw_text.encode("utf-8")[:256]]
+                    if b_ids:
+                        raw_t = torch.tensor([b_ids], dtype=torch.long, device=dev)
+                out = model(x, raw_tokens=raw_t, steps=n_steps)
                 pred_v = int(out["final_logits"][0, 0].argmax(dim=-1).item())
                 conf = float(out["final_logits"][0, 0].softmax(dim=-1).max().item())
                 return {"answer": str(pred_v), "confidence": conf}
