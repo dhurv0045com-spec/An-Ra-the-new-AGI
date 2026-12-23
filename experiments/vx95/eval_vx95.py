@@ -35,12 +35,13 @@ def eval_r2_binding(
     seed: int,
     tiny: bool = False,
     device: str | torch.device = "cpu",
+    split: str = "public_test",
 ) -> dict[str, Any]:
     dev = torch.device(device)
     model.eval()
     n = 6 if tiny else 32
-    clean_eps = [make_r2_binding_episode(f"eval-r2-{seed}-{i}", length=4, slots=4, modulus=7, split="public_test", permute_edges=False) for i in range(n)]
-    perm_eps = [make_r2_binding_episode(f"eval-r2-{seed}-{i}", length=4, slots=4, modulus=7, split="public_test", permute_edges=True) for i in range(n)]
+    clean_eps = [make_r2_binding_episode(f"eval-r2-{split}-{seed}-{i}", length=4, slots=4, modulus=7, split=split, permute_edges=False) for i in range(n)]
+    perm_eps = [make_r2_binding_episode(f"eval-r2-{split}-{seed}-{i}", length=4, slots=4, modulus=7, split=split, permute_edges=True) for i in range(n)]
 
     def _score(eps):
         init = torch.tensor([e["initial"] for e in eps], dtype=torch.long, device=dev)
@@ -208,6 +209,7 @@ def evaluate_native_panels(
     *,
     boundary_state: Mapping[str, torch.Tensor] | None = None,
     device: str | torch.device = "cpu",
+    include_sealed: bool = False,
 ) -> dict[str, Any]:
     """Dispatch exact native zero-leakage Briareus evaluation panels for a finished job."""
     family = str(job["family"])
@@ -226,6 +228,21 @@ def evaluate_native_panels(
             panels["r4_diagnostic_swaps"] = eval_r4_diagnostic_swaps(
                 model, boundary_state, seed=seed, tiny=tiny, device=device
             )
+
+    if include_sealed:
+        # Independent sealed confirmation panels (offset seed, never opened in Waves 1-4)
+        s_seed = seed + 77777
+        sealed: dict[str, Any] = {"seed": s_seed, "split": "sealed_confirm"}
+        if family in ("R0", "R1", "R2", "R5", "DONOR", "BYTE"):
+            sealed["r2_binding"] = eval_r2_binding(
+                model, s_seed, tiny=tiny, device=device, split="sealed_confirm"
+            )
+            sealed["layout_ladder"] = eval_layout_ladder(model, s_seed, tiny=tiny, device=device)
+        if family in ("R3", "R5", "DG"):
+            sealed["r3_mod11"] = eval_r3_mod11_suite(model, s_seed, tiny=tiny, device=device)
+        if family in ("R4", "DG", "R5"):
+            sealed["r4_retention"] = eval_r4_retention(model, s_seed, tiny=tiny, device=device)
+        panels["sealed_confirm"] = sealed
     return panels
 
 

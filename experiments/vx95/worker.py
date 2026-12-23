@@ -441,11 +441,16 @@ def run_job(
     ckpt_path.unlink(missing_ok=True)
     param_sha = _model_param_sha(model)
 
+    is_wave5_confirm = (
+        str(job.get("wave", "")) == "wave5_open_scale_confirm"
+        and not bool(job.get("tiny", False))
+    )
     native_eval = evaluate_native_panels(
         model,
         job,
         boundary_state=boundary_state,
         device=dev,
+        include_sealed=is_wave5_confirm,
     )
 
     gauntlet_out = None
@@ -456,7 +461,9 @@ def run_job(
             seed=seed,
             device=dev,
             out_dir=eval_dir,
+            include_sealed=is_wave5_confirm,
             training_metadata={
+                "model_name": "Briareus",
                 "recipe_id": rid,
                 "optimizer": job["optimizer"],
                 "updates": total_updates,

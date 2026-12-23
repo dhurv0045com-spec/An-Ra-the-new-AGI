@@ -60,10 +60,16 @@ def test_dynamic_wave5_hydration_and_lifecycle_state_resolved(tmp_path: Path):
 
 
 def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkeypatch):
-    # Committed Wave 5 gate receipt (NO_CANDIDATE_QUALIFIED) MUST block Wave 5 fail-closed
+    # Explicit NO_CANDIDATE_QUALIFIED receipt MUST block Wave 5 fail-closed
     monkeypatch.delenv("VX95_PRIOR_SELECTION", raising=False)
     monkeypatch.setenv("VX95_EXPORT_ONLY", "0")
     monkeypatch.setenv("VX95_PILOT", "1")
+    blocked_sel = tmp_path / "blocked_w5.json"
+    blocked_sel.write_text(
+        json.dumps({"status": "NO_CANDIDATE_QUALIFIED", "selected": [], "failed_mechanism": "primary_generalization_gain"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("VX95_PRIOR_SELECTION", str(blocked_sel))
     with pytest.raises(ValueError, match="blocked"):
         campaign.main([
             "--wave", "wave5_open_scale_confirm",
@@ -74,6 +80,7 @@ def test_campaign_main_respects_env_knobs_and_gated_waves(tmp_path: Path, monkey
         ])
 
     # Both Wave 5 and Wave 4 MUST fail closed if no repo-committed receipt exists
+    monkeypatch.delenv("VX95_PRIOR_SELECTION", raising=False)
     monkeypatch.setattr(campaign, "DEFAULT_REPO_ROOT", tmp_path / "no_repo")
     with pytest.raises(ValueError, match="scientifically gated"):
         campaign.main([
@@ -189,3 +196,20 @@ def test_prior_selection_auto_discovery_for_wave4_and_kaggle_input(tmp_path: Pat
     missing_explicit = tmp_path / "does_not_exist.json"
     with pytest.raises(ValueError, match="scientifically gated"):
         campaign.locate_prior_selection("wave4_integration_replication", missing_explicit, empty_in)
+
+    # 4. Auto-discovers repo-committed Experiment Result/VX9.5/PRIOR_SELECTION_FOR_WAVE5.json (Briareus S50 Option A)
+    found_w5 = campaign.locate_prior_selection("wave5_open_scale_confirm", None, empty_in)
+    assert found_w5 is not None and found_w5.is_file()
+    assert found_w5.name == "PRIOR_SELECTION_FOR_WAVE5.json"
+    doc_w5 = json.loads(found_w5.read_text(encoding="utf-8"))
+    hydrated_w5 = campaign.hydrate_wave_jobs_from_selection("wave5_open_scale_confirm", doc_w5, tiny=False)
+    assert len(hydrated_w5) == 15
+    assert {spec["recipe_id"] for spec in hydrated_w5.values()} == {
+        "r0_pref_plus",
+        "r2_rel_post",
+        "r4_ab_none_noreplay",
+        "r4_ab_none_primreplay",
+        "r4_ab_csb_gsnp_primreplay",
+    }
+    assert all(spec["scale"] == "S50" for spec in hydrated_w5.values())
+    assert all(spec["updates"] == 8192 for spec in hydrated_w5.values())
