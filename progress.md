@@ -969,6 +969,12 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
   - `r5_integrated_joint`: `gap=+12.81pp` (5/5), `R2=64.37%`, `R4=24.22%` (dummy `demos` hijacked `M₁@M₂`, no R4 training stream).
 - Strict preregistered `select_next_stage_candidates()` kept `PRIOR_SELECTION_FOR_WAVE5.json` at `NO_CANDIDATE_QUALIFIED` (`csb_gsnp` near-miss: `drop=6.56pp > 2.00pp`). Published `Experiment Result/VX9.5/{WAVE4_V32_REPORT.md,WAVE4_V32_AUDIT.json,PRIOR_SELECTION_FOR_WAVE5.json}`.
 
+### 2026-12-23 | Antigravity | Unlock Briareus Wave 5 S50 (Option A waiver) & repin notebooks (`CODE_SHA_V6` `b75bb47f`)
+- Owner explicitly named the model **Briareus** and authorized **Option A** to scale the 5 winning/control arms to **S50 (~50M params, 8,192 updates)** with **independent sealed cold confirmation** strictly enabled for Wave 5 (`include_sealed=True` in `eval_vx95.py` + `worker.py` -> Gauntlet V9.5 + offset-seed native `sealed_confirm` panels; Waves 1–4 remain sealed).
+- Recorded explicit `owner_waiver` alongside preserved `strict_auto_gate_raw` in `Experiment Result/VX9.5/PRIOR_SELECTION_FOR_WAVE5.json` (**15 S50 fits**: `r0_pref_plus`, `r2_rel_post`, `r4_ab_none_noreplay`, `r4_ab_none_primreplay`, `r4_ab_csb_gsnp_primreplay` × 3 seeds `[701, 727, 751]`; exact params: `49.97M`–`50.07M`).
+- Verified `30 passed in 31.76s` across all 6 pytest suites and clean-checkout `git archive b75bb47f` (Wave 5 auto-discovers 15 S50 jobs with zero manual upload/edits, Wave 4 still resolves 45 S20 jobs, all 5 repinned notebooks byte-verified & compiled).
+
+
 
 
 
