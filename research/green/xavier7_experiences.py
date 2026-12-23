@@ -321,14 +321,29 @@ def _train_one_arm(
     batch_size: int,
     device: str,
     seed: int,
+    label: str = "",
+    use_cosine: bool = False,
+    warmup_steps: int = 100,
+    milestone_steps: tuple[int, ...] = (),
 ) -> dict:
     g = torch.Generator().manual_seed(seed + 500)
     t0 = time.perf_counter()
     if device.startswith("cuda") and torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats(device)
+    base_lrs = [pg["lr"] for pg in opt.param_groups]
     curve = []
+    milestone_set = set(milestone_steps)
     model.train()
     for step in range(steps):
+        if use_cosine and steps > 1:
+            s_cur = step + 1
+            if s_cur <= warmup_steps:
+                mult = max(0.05, float(s_cur) / float(max(1, warmup_steps)))
+            else:
+                prog = float(s_cur - warmup_steps) / float(max(1, steps - warmup_steps))
+                mult = 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog)))
+            for pg, blr in zip(opt.param_groups, base_lrs, strict=True):
+                pg["lr"] = blr * mult
         s_idx = (step * batch_size) % max(1, len(train_x) - batch_size)
         xb_new = train_x[s_idx : s_idx + batch_size]
         yb_new = train_y[s_idx : s_idx + batch_size]
@@ -348,8 +363,33 @@ def _train_one_arm(
             [p for p in model.parameters() if p.requires_grad], 1.0, error_if_nonfinite=True
         )
         opt.step()
-        if (step + 1) in (1, steps // 2, steps) or (steps >= 40 and (step + 1) % (steps // 4) == 0):
-            curve.append({"step": step + 1, "loss": round(float(loss.detach().item()), 5)})
+        s_cur = step + 1
+        if s_cur in milestone_set or s_cur in (1, steps // 2, steps) or (steps >= 40 and s_cur % (steps // 4) == 0):
+            entry = {"step": s_cur, "loss": round(float(loss.detach().item()), 5)}
+            if s_cur in milestone_set:
+                mh, mn, _ = _eval_model(model, *eval_sets["moderate"], device)
+                sh, sn, _ = _eval_model(model, *eval_sets["stress"], device)
+                ph, pn, _ = _eval_model(model, *eval_sets["pilot"], device)
+                ah, an, _ = _eval_model(model, *eval_sets["archive"], device)
+                model.train()
+                entry["pilot"] = round(ph / max(1, pn), 4)
+                entry["moderate"] = round(mh / max(1, mn), 4)
+                entry["stress"] = round(sh / max(1, sn), 4)
+                entry["archive"] = round(ah / max(1, an), 4)
+                if label:
+                    vram_mb = (
+                        torch.cuda.max_memory_allocated(device) / (1024**2)
+                        if (device.startswith("cuda") and torch.cuda.is_available())
+                        else 0.0
+                    )
+                    print(
+                        f"  [Exp1 {label}] step={s_cur}/{steps} loss={entry['loss']:.4f} "
+                        f"pilot={entry['pilot']:.3f} mod={entry['moderate']:.3f} "
+                        f"stress={entry['stress']:.3f} arch={entry['archive']:.3f} "
+                        f"t={time.perf_counter()-t0:.1f}s vram={vram_mb:.0f}MB",
+                        flush=True,
+                    )
+            curve.append(entry)
     wall_s = round(time.perf_counter() - t0, 3)
     peak_vram = (
         int(torch.cuda.max_memory_allocated(device))
@@ -389,11 +429,13 @@ def exp1_matched_20m_training_arena(
     seeds: list[int] | None = None,
 ) -> dict:
     scale = "20m" if preset == "full" else "tiny"
-    steps = 320 if preset == "full" else 10
-    batch_size = 48 if preset == "full" else 16
+    steps = 1600 if preset == "full" else 10
+    batch_size = 64 if preset == "full" else 16
     n_eval = 1024 if preset == "full" else 64
     n_arch = 256 if preset == "full" else 32
     seed_list = seeds if seeds is not None else ([7101, 7201, 7301] if preset == "full" else [7101])
+    milestones = (1, 200, 400, 800, 1200, 1600) if preset == "full" else ()
+    use_cosine = preset == "full"
 
     # Shared deterministic stream across ALL arms (exposure-matched!)
     g_data = torch.Generator().manual_seed(9001)
@@ -447,14 +489,20 @@ def exp1_matched_20m_training_arena(
         r_x5 = _train_one_arm(
             x5, opt_x5, train_x, train_y, anchor_x, anchor_y, eval_sets,
             steps=steps, batch_size=batch_size, device=device, seed=seed,
+            label=f"s={seed} x5_adamw" if preset == "full" else "",
+            use_cosine=use_cosine, warmup_steps=100, milestone_steps=milestones,
         )
         r_x7m = _train_one_arm(
             x7_muon, opt_x7_muon, train_x, train_y, anchor_x, anchor_y, eval_sets,
             steps=steps, batch_size=batch_size, device=device, seed=seed,
+            label=f"s={seed} x7_muonv4" if preset == "full" else "",
+            use_cosine=use_cosine, warmup_steps=100, milestone_steps=milestones,
         )
         r_x7a = _train_one_arm(
             x7_adam, opt_x7_adam, train_x, train_y, anchor_x, anchor_y, eval_sets,
             steps=steps, batch_size=batch_size, device=device, seed=seed,
+            label=f"s={seed} x7_adamw" if preset == "full" else "",
+            use_cosine=use_cosine, warmup_steps=100, milestone_steps=milestones,
         )
         r_x7m["muon_weyl"] = {
             "checks": opt_x7_muon.weyl_checks,
@@ -521,9 +569,9 @@ def exp2_online_sensor_drift_adaptation(
     preset: str = "quick",
     device: str = "cpu",
 ) -> dict:
-    n_stream = 192 if preset == "full" else 48
-    n_eval = 256 if preset == "full" else 48
-    adapt_steps = 8 if preset == "full" else 2
+    n_stream = 384 if preset == "full" else 48
+    n_eval = 512 if preset == "full" else 48
+    adapt_steps = 24 if preset == "full" else 2
     regimes = DRIFT_REGIMES if preset == "full" else ("mild_crosstalk", "gain_crosstalk", "sign_shear")
 
     # Verify M-THM-07 SFPE exact 0.0 logit drift on a cloned model
@@ -805,9 +853,9 @@ def exp3_paid_active_voi_counterfactual(
 def exp4_unfamiliar_dynamics_and_eig(*, preset: str = "quick", device: str = "cpu") -> dict:
     families = ALL_RULE_FAMILIES if preset == "full" else ("xor_parity", "nibble_rotate_add", "feistel_round")
     n_fit = 256 if preset == "full" else 160
-    fista_steps = 220 if preset == "full" else 90
-    mlp_steps = 180 if preset == "full" else 60
-    seeds = [101, 202, 303] if preset == "full" else [101]
+    fista_steps = 240 if preset == "full" else 90
+    mlp_steps = 200 if preset == "full" else 60
+    seeds = [101, 202, 303, 404, 505] if preset == "full" else [101]
 
     by_family = {}
     for fam in families:
@@ -849,23 +897,28 @@ def exp4_unfamiliar_dynamics_and_eig(*, preset: str = "quick", device: str = "cp
 
     # Active EIG vs Random exploration ablation on xor_parity
     exp_tbl = _build_rule_table("xor_parity", seed=777)
-    exp_steps = 192 if preset == "full" else 96
+    exp_steps = 256 if preset == "full" else 96
+    curve_pts = (64, 96, 128, 160, 192, 256) if preset == "full" else (48, 96)
     eig_scores = {}
     for strat in ("active_eig", "random"):
         rng = random.Random(4242)
-        tr = Tracker7(device=device, use_neural_fallback=True, neural_steps=80, mlp_steps=40)
+        tr = Tracker7(device=device, use_neural_fallback=True, neural_steps=100, mlp_steps=50)
         s = rng.randrange(256)
         tr.previous = s
         first_good = -1
+        curve_e = []
         for step in range(1, exp_steps + 1):
             a = tr.explore_action_eig() if strat == "active_eig" else rng.randrange(8)
             t = int(exp_tbl[s, a])
             tr.update(a, t)
             s = t
-            if first_good < 0 and tr.table is not None and float((tr.table == exp_tbl).mean()) >= 0.85:
+            acc_now = float((tr.table == exp_tbl).mean()) if tr.table is not None else 0.0
+            if first_good < 0 and acc_now >= 0.85:
                 first_good = step
+            if step in curve_pts:
+                curve_e.append({"step": step, "acc": round(acc_now, 5)})
         final_acc = float((tr.table == exp_tbl).mean()) if tr.table is not None else 0.0
-        eig_scores[strat] = {"final_acc": round(final_acc, 5), "steps_to_85pct": first_good}
+        eig_scores[strat] = {"final_acc": round(final_acc, 5), "steps_to_85pct": first_good, "curve": curve_e}
 
     return {
         "experience": "exp4_unfamiliar_dynamics_and_eig",

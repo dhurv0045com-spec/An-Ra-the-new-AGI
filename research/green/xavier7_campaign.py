@@ -542,11 +542,26 @@ def run_campaign(
                 note="Quick local qualification canary passed (tiny scale).",
             )
 
+    verified_evidence = {
+        "stream_sha256": exp1["stream_sha256"],
+        "mcnemar_exp1": stats_report["mcnemar_exp1_stress"],
+        "sfpe_exact_logit_drift": exp2["sfpe_exact_logit_drift"],
+        "regimes": exp2["regimes"],
+        "firewall_zero_overlap": exp3["firewall_zero_overlap"],
+        "mcnemar_voi": stats_report["mcnemar_exp3_voi"],
+        "families": exp4["families"],
+        "exploration_ablation": exp4["exploration_ablation"],
+        "memory_and_tombstones": exp5["memory_and_tombstones"],
+        "compositional_planning": exp5["compositional_planning"],
+        "weights_immutable_verified": exp6["weights_immutable_verified"],
+        "confirm_receipt": confirm_receipt,
+    }
     completion_status = ledger.evaluate_completion(
         completed_job_ids=completed_jobs,
         total_registered_jobs=len(completed_jobs),
         confirmed_job_ids=("sealed_confirm",) if mode == "full" else (),
         confirmation_executed=(mode == "full"),
+        verified_evidence=verified_evidence,
         delivery_verified=True,
     )
 
@@ -608,6 +623,38 @@ def run_campaign(
     summary_path = out_dir / "summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, default=str) + "\n", encoding="utf-8")
 
+    # Auto-generate concise Markdown report for the verified ZIP bundle
+    r0_arms = exp1["runs"][0]["arms"]
+    report_lines = [
+        f"# Xavier 7 (~21.9M) vs Xavier 5 (~22.1M) — Campaign Report ({mode})",
+        "",
+        f"- **Timestamp UTC:** `{summary['timestamp_utc']}` | **Wall Time:** `{summary['wall_seconds']}s` | **Commit:** `{source_commit[:12]}`",
+        f"- **Hardware:** `{summary['hardware']['gpu_count']}×` {', '.join(summary['hardware']['devices'])} (dual parallel: `{use_dual_gpu}`)",
+        f"- **20M Params:** X5 core `{param_audit_20m['xavier5_core_trainable_params']:,}` (dual `{param_audit_20m['xavier5_dual_backbone_total_params']:,}`) vs X7 `{param_audit_20m['xavier7_single_backbone_trainable_params']:,}` (**`-{param_audit_20m['total_memory_reduction_vs_xavier5_pct']}%`** total memory)",
+        f"- **GAUNTLET v4.0:** Stage 0 X5 `{g0_x5['counts']}` | X7 `{g0_x7['counts']}` | `ADAPTER_ERROR = 0`",
+        f"- **Palantiri Completion:** `scientifically_complete = {completion_status.get('scientifically_complete')}`",
+        "",
+        "## Exp 1 — Matched Training Arena (Seed 7101)",
+        "",
+        "| Arm | Pilot | Moderate | Stress | Archive | Peak VRAM (MB) |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for arm_name, adata in r0_arms.items():
+        sc = adata["scores"]
+        report_lines.append(
+            f"| `{arm_name}` | {sc['pilot']['acc']:.3%} | {sc['moderate']['acc']:.3%} | "
+            f"{sc['stress']['acc']:.3%} | {sc['archive']['acc']:.3%} | {adata['peak_vram_bytes']/1024**2:.1f} |"
+        )
+    report_lines += [
+        "",
+        "## Sealed Confirmation & Causal Ablation",
+        f"- **Stress:** X5 `{confirm_payload['xavier5_stress_acc']:.3%}` vs X7 `{confirm_payload['xavier7_stress_acc']:.3%}`",
+        f"- **Gain Crosstalk (zero labels):** X5 `{confirm_payload['xavier5_gain_crosstalk_acc']:.3%}` vs X7 `{confirm_payload['xavier7_gain_crosstalk_acc']:.3%}`",
+        f"- **SFPE Exact Logit Drift:** `{exp2['sfpe_exact_logit_drift']}` | **Weights Immutable:** `{exp6['weights_immutable_verified']}`",
+        f"- **McNemar stress p:** `{stats_report['mcnemar_exp1_stress']['p_value']:.4g}` | **McNemar VOI p:** `{stats_report['mcnemar_exp3_voi']['p_value']:.4g}`",
+    ]
+    (out_dir / "REPORT.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+
     if mode == "full":
         zip_dst = (
             Path("/kaggle/working/xavier7_kaggle_t4x2_results.zip")
@@ -617,7 +664,7 @@ def run_campaign(
         manifest = {}
         with zipfile.ZipFile(zip_dst, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
             for p in sorted(out_dir.rglob("*")):
-                if p.is_file() and p.suffix in (".json", ".md", ".txt") and p != zip_dst:
+                if p.is_file() and p.suffix in (".json", ".md", ".txt", ".png") and p != zip_dst:
                     rel = p.relative_to(out_dir).as_posix()
                     manifest[rel] = _file_sha256(p)
                     zf.write(p, arcname=rel)

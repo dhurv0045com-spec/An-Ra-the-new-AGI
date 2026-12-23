@@ -814,3 +814,8 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 - Exported `PYTHONPATH` and created `tests/__init__.py` in `cell1` of `research/green/build_xavier7_notebook.py` so Kaggle Python 3.13 child processes resolve unpacked `tests/` cleanly.
 - Switched `cell2` to run `unittest tests/test_xavier7.py -v` by file path and fixed literal `{{label}}`/`{{r.returncode}}` double braces.
 - Rebuilt `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`886,012` B, copied to Downloads); verified isolated `cell1` unpack, `tests/test_xavier7.py`, and `quick` canary (`7.43s`, `ADAPTER_ERROR=0`).
+
+### 2026-12-23 | Antigravity (Neon) | Upgrade Xavier 7 Kaggle notebook and full-mode depth
+- Upgraded `full` mode in `xavier7_experiences.py` (`1,600` steps x `batch_size=64` warmup+cosine decay with live milestone evals, `adapt_steps=24` x 6 drift regimes, 5 seeds x 8 unfamiliar families + EIG curves) and passed complete `verified_evidence` + auto `REPORT.md` + `.png` zipping in `xavier7_campaign.py`.
+- Rebuilt 6-cell `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`900,138` B / `879 KB`, still `<1 MB` via solid `tar.xz`+`base85`, copied to Downloads) with quiet preflight summary table, 6-panel `matplotlib` dashboard (`Cell 4`), and Markdown executive scorecard (`Cell 5`).
+- Verified isolated `cell1` (202/202 SHA-256 in `0.27s`), quiet `cell2` (all 5 gates `PASS`, `0` spam), zero-warning AST on all 5 code cells, and `cell5` table rendering (`matplotlib` dashboard execution awaits Kaggle).

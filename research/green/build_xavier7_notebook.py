@@ -1,5 +1,5 @@
-"""Build self-contained < 1 MB offline 8-hour dual-T4 Kaggle notebook for Xavier 7 vs Xavier 5
-with full Palantiri Level-8 and GAUNTLET v4.0 bundled via solid tar.xz + base85."""
+"""Build self-contained < 1 MB publication-grade offline 8-hour dual-T4 Kaggle notebook
+for Xavier 7 (~21.9M) vs Xavier 5 (~22.1M) with full Palantiri Level-8 & GAUNTLET v4.0."""
 
 from __future__ import annotations
 
@@ -61,16 +61,13 @@ def _walk_local_imports(seed_rels: list[str]) -> set[str]:
 
 def _collect_bundle_files() -> list[str]:
     files: set[str] = set()
-    # Explicit full packages required by Palantiri Level-8 & GAUNTLET v4.0
     for pkg in ("anra_v5/palantiri", "anra_v5/planthir", "gauntlet"):
         for p in (ROOT / pkg).rglob("*.py"):
             if "__pycache__" not in p.parts:
                 files.add(p.relative_to(ROOT).as_posix())
-    # Include anra_v5/__init__.py & research/__init__.py if present
     for rel in ("anra_v5/__init__.py", "research/__init__.py", "research/green/__init__.py"):
         if (ROOT / rel).is_file():
             files.add(rel)
-    # Include Xavier 5/6/7 code and tests
     seed_rels = sorted(files) + [
         "research/green/xavier7_campaign.py",
         "research/green/xavier7_experiences.py",
@@ -81,8 +78,6 @@ def _collect_bundle_files() -> list[str]:
         "tests/test_xavier6.py",
         "tests/test_xavier7.py",
     ]
-    # Walk all transitive repo-local imports (pulls minimal anra_v5/elendril + xavier1..6 deps)
-    # Repeat once after adding package __init__.py files so relative imports inside __init__.py are included
     files.update(_walk_local_imports(seed_rels))
     for _ in range(2):
         extras: set[str] = set()
@@ -133,19 +128,23 @@ def build() -> Path:
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     print(f"Compressed {len(files)} files: solid_tar_xz={len(raw_xz):,} B, b85={len(b85):,} B")
 
-    cell1 = f'''import base64, hashlib, io, json, lzma, os, sys, tarfile
+    cell1 = f'''# === Cell 1: Hardware Telemetry & Verified Offline Unpack ===
+import base64, hashlib, io, json, lzma, os, platform, shutil, sys, tarfile, time
 from pathlib import Path
 import torch
 
-print("PyTorch:", torch.__version__, "CUDA:", torch.cuda.is_available(), "GPUs:", torch.cuda.device_count())
+print(f"Python {{platform.python_version()}} | PyTorch {{torch.__version__}} | CUDA {{torch.cuda.is_available()}} | GPUs {{torch.cuda.device_count()}}")
 for i in range(torch.cuda.device_count()):
     props = torch.cuda.get_device_properties(i)
-    print(f"  cuda:{{i}}: {{props.name}} ({{props.total_memory / 1024**3:.2f}} GiB)")
+    print(f"  cuda:{{i}}: {{props.name}} ({{props.total_memory / 1024**3:.2f}} GiB VRAM)")
+disk_free_gb = shutil.disk_usage("/kaggle/working" if Path("/kaggle/working").is_dir() else ".").free / 1024**3
+print(f"  Free disk: {{disk_free_gb:.1f}} GiB")
 
 WORK = Path("/kaggle/working/xavier7_src") if Path("/kaggle/working").is_dir() else Path("xavier7_src")
 WORK.mkdir(parents=True, exist_ok=True)
 MANIFEST = json.loads({json.dumps(json.dumps(manifest))})
 PAYLOAD = {json.dumps(b85)}
+t0 = time.perf_counter()
 raw_tar = lzma.decompress(base64.b85decode(PAYLOAD))
 with tarfile.open(fileobj=io.BytesIO(raw_tar), mode="r:") as tf:
     for m in tf.getmembers():
@@ -163,29 +162,67 @@ if str(WORK) not in sys.path:
 (WORK / "tests" / "__init__.py").touch()
 os.environ["PYTHONPATH"] = str(WORK) + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
 os.chdir(WORK)
-print(f"Verified {{len(MANIFEST)}} pinned Xavier 7 + Palantiri L8 + GAUNTLET v4 files (source {commit[:8]})")
+print(f"OK — Unpacked & SHA-256 verified {{len(MANIFEST)}} files in {{time.perf_counter()-t0:.2f}}s (source {commit[:8]})")
 '''
 
-    cell2 = '''import subprocess, sys
-for label, cmd in (
-    ("gauntlet selfcheck", [sys.executable, "-B", "-m", "gauntlet", "selfcheck"]),
-    ("gauntlet calibrate-v4", [sys.executable, "-B", "-m", "gauntlet", "calibrate-v4"]),
-    ("palantiri doctor", [sys.executable, "-B", "-m", "anra_v5.palantiri", "doctor"]),
-    ("unit tests", [sys.executable, "-B", "-m", "unittest", "tests/test_xavier7.py", "-v"]),
-    ("quick canary", [sys.executable, "-B", "-m", "research.green.xavier7_campaign", "--mode", "quick", "--out", "/tmp/xavier7_quick"]),
-):
-    print(f"\\n=== {label} ===", flush=True)
-    r = subprocess.run(cmd)
-    if label == "palantiri doctor":
-        print(f"(doctor exit={r.returncode} — git provenance optional in offline unpack)")
+    cell2 = '''# === Cell 2: Clean Observatory Preflight (Quiet Logs + Hard Fail Gates) ===
+import json, subprocess, sys, time
+
+checks = [
+    ("GAUNTLET selfcheck", [sys.executable, "-B", "-m", "gauntlet", "selfcheck"], True),
+    ("GAUNTLET calibrate-v4", [sys.executable, "-B", "-m", "gauntlet", "calibrate-v4"], True),
+    ("Palantiri L8 doctor", [sys.executable, "-B", "-m", "anra_v5.palantiri", "doctor"], False),
+    ("Xavier 7 unit tests", [sys.executable, "-B", "-m", "unittest", "tests/test_xavier7.py", "-v"], True),
+    ("Quick canary (10-step)", [sys.executable, "-B", "-m", "research.green.xavier7_campaign", "--mode", "quick", "--out", "/tmp/xavier7_quick"], True),
+]
+print(f"{'Check':24s} | {'Status':6s} | {'Time':6s} | Summary")
+print("-" * 78)
+for name, cmd, strict in checks:
+    t0 = time.perf_counter()
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    dt = time.perf_counter() - t0
+    detail = ""
+    if name == "GAUNTLET selfcheck":
+        try:
+            d = json.loads(r.stdout)
+            detail = f"passed={d.get('passed')} panels={len(d.get('panels', {}))}"
+        except Exception:
+            detail = f"exit={r.returncode}"
+    elif name == "GAUNTLET calibrate-v4":
+        try:
+            d = json.loads(r.stdout)
+            detail = f"passed={d.get('passed')} calibrated={d.get('calibrated_count')}/{d.get('total_testers')}"
+        except Exception:
+            detail = f"exit={r.returncode}"
+    elif name == "Palantiri L8 doctor":
+        try:
+            d = json.loads(r.stdout)
+            sh = d["checks"]["level8_scientific_shield"]
+            rt = d["checks"]["runtime_and_resources"]
+            detail = f"status={d.get('status')} shields={sh['passed_shields']}/{sh['total_shields']} gpus={rt['cuda_device_count']}"
+        except Exception:
+            detail = f"exit={r.returncode}"
+    elif name == "Xavier 7 unit tests":
+        last = [ln for ln in (r.stderr or r.stdout).splitlines() if "Ran " in ln or ln.strip() == "OK"]
+        detail = " | ".join(last[-2:]) if last else f"exit={r.returncode}"
     else:
-        assert r.returncode == 0, f"{label} failed with exit {r.returncode}"
-print("\\nALL OBSERVATORY PREFLIGHT GATES PASSED!")
+        last = [ln for ln in r.stdout.splitlines() if "DONE" in ln or "Stage 0 PASSED" in ln]
+        detail = last[-1] if last else f"exit={r.returncode}"
+    ok = (r.returncode == 0) or (not strict and "GREEN_SIGNAL" in detail)
+    status = "PASS" if ok else "FAIL"
+    print(f"{name:24s} | {status:6s} | {dt:5.1f}s | {detail}", flush=True)
+    if not ok:
+        print("--- STDERR ---\\n" + r.stderr[-1500:])
+        raise RuntimeError(f"{name} failed (exit={r.returncode})")
+print("\\nALL PREFLIGHT GATES PASSED — launching full ~22M dual-T4 campaign next.")
 '''
 
-    cell3 = '''import subprocess, sys
+    cell3 = '''# === Cell 3: Full ~22M Head-to-Head Dual-T4 Campaign (Xavier 5 vs Xavier 7) ===
+import subprocess, sys, time
 from pathlib import Path
+
 OUT = Path("/kaggle/working/xavier7_full_out") if Path("/kaggle/working").is_dir() else Path("xavier7_full_out")
+t0 = time.perf_counter()
 cmd = [
     sys.executable, "-B", "-m", "research.green.xavier7_campaign",
     "--mode", "full",
@@ -194,45 +231,192 @@ cmd = [
     "--calibrate-v4",
 ]
 proc = subprocess.run(cmd)
+print(f"\\nCampaign finished in {(time.perf_counter()-t0)/60.0:.2f} min (exit={proc.returncode})")
 assert proc.returncode == 0, f"Campaign exited with {proc.returncode}"
 '''
 
-    cell4 = '''import json
+    cell4 = '''# === Cell 4: Publication-Quality Multi-Panel Dashboard & Plot Export ===
+import hashlib, json, zipfile
 from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
 OUT = Path("/kaggle/working/xavier7_full_out") if Path("/kaggle/working").is_dir() else Path("xavier7_full_out")
 summary = json.loads((OUT / "summary.json").read_text())
-print("=== 20M PARAMETER AUDIT ===")
-print(json.dumps(summary["param_audit_20m"], indent=2))
-print("\\n=== GAUNTLET v4 COUNTS ===")
-print(json.dumps(summary["gauntlet_v4"], indent=2))
-print("\\n=== PAIRED STATISTICS (McNemar / Bootstrap / Holm-Bonferroni) ===")
-print(json.dumps(summary["statistics"], indent=2))
-print("\\n=== SEALED CONFIRMATION ===")
-print(json.dumps(summary["sealed_confirmation"], indent=2))
-print("\\n=== PALANTIRI COMPLETION ===")
-print(json.dumps(summary["palantiri_completion"], indent=2))
+plots_dir = OUT / "plots"
+plots_dir.mkdir(parents=True, exist_ok=True)
+
+plt.rcParams.update({"figure.facecolor": "white", "axes.grid": True, "grid.alpha": 0.25, "font.size": 9})
+fig, axes = plt.subplots(2, 3, figsize=(16, 9.2))
+fig.suptitle(
+    f"Xavier 7 (~21.9M) vs Xavier 5 (~22.1M) — Palantiri L8 & GAUNTLET v4.0 ({summary['mode'].upper()})",
+    fontsize=13, fontweight="bold", y=0.98,
+)
+
+# Panel 1: Exp 1 Learning Curves (Seed 7101)
+ax = axes[0, 0]
+r0 = summary["experiences"]["exp1_matched_20m"]["runs"][0]["arms"]
+for arm, lbl, col in (
+    ("xavier5_adamw", "X5 AdamW (22.1M x2)", "#7f8c8d"),
+    ("xavier7_muonv4", "X7 MuonV4 (21.9M)", "#1f77b4"),
+    ("xavier7_adamw", "X7 AdamW (21.9M)", "#2ca02c"),
+):
+    pts = r0[arm]["curve"]
+    ax.plot([p["step"] for p in pts], [p["loss"] for p in pts], marker="o", label=lbl, color=col, linewidth=2)
+ax.set_title("Exp 1: Matched ~22M Training Loss")
+ax.set_xlabel("Update Step"); ax.set_ylabel("Loss"); ax.legend(fontsize=8)
+
+# Panel 2: Exp 1 Final Accuracy + Memory Savings
+ax = axes[0, 1]
+splits = ["pilot", "moderate", "stress", "archive"]
+x = np.arange(len(splits)); w = 0.25
+for idx, (arm, lbl, col) in enumerate((
+    ("xavier5_adamw", "X5 AdamW", "#7f8c8d"),
+    ("xavier7_muonv4", "X7 MuonV4", "#1f77b4"),
+    ("xavier7_adamw", "X7 AdamW", "#2ca02c"),
+)):
+    vals = [r0[arm]["scores"][s]["acc"] * 100 for s in splits]
+    ax.bar(x + (idx - 1) * w, vals, w, label=lbl, color=col)
+red_pct = summary["param_audit_20m"]["total_memory_reduction_vs_xavier5_pct"]
+ax.set_title(f"Exp 1: Accuracy (X7 -{red_pct:.1f}% Params vs X5 Dual)")
+ax.set_xticks(x); ax.set_xticklabels(splits); ax.set_ylabel("Exact Acc (%)"); ax.set_ylim(0, 105); ax.legend(fontsize=8)
+
+# Panel 3: Exp 2 Drift Adaptation (gain_crosstalk + mean across regimes)
+ax = axes[0, 2]
+regs = list(summary["experiences"]["exp2_online_drift"]["regimes"].keys())
+short_regs = [r.replace("_", "\\n") for r in regs]
+xr = np.arange(len(regs)); wr = 0.36
+x5_d = [summary["experiences"]["exp2_online_drift"]["regimes"][r]["xavier5_frozen"]["stream_acc"] * 100 for r in regs]
+x7_d = [summary["experiences"]["exp2_online_drift"]["regimes"][r]["xavier7_xavier7_consolidated"]["post_acc"] * 100 for r in regs]
+ax.bar(xr - wr/2, x5_d, wr, label="X5 Frozen", color="#7f8c8d")
+ax.bar(xr + wr/2, x7_d, wr, label="X7 Whitened+Online", color="#1f77b4")
+ax.set_title("Exp 2: Zero-Label Unseen Sensor Drift")
+ax.set_xticks(xr); ax.set_xticklabels(short_regs, fontsize=7); ax.set_ylabel("Exact Acc (%)"); ax.set_ylim(0, 105); ax.legend(fontsize=8)
+
+# Panel 4: Exp 3 Active VOI Counterfactual Utility & Switching
+ax = axes[1, 0]
+pols = summary["experiences"]["exp3_active_voi"]["policies"]
+pnames = list(pols.keys())
+xp = np.arange(len(pnames))
+sw = [pols[p]["both_sides_acc"] * 100 for p in pnames]
+colors_p = ["#1f77b4", "#7f8c8d", "#bcbd22", "#d62728", "#2ca02c"][:len(pnames)]
+ax.bar(xp, sw, color=colors_p)
+ax.set_title("Exp 3: Counterfactual Both-Sides Switching")
+ax.set_xticks(xp); ax.set_xticklabels([p.replace("_", "\\n") for p in pnames], fontsize=7)
+ax.set_ylabel("Both-Sides Switch (%)"); ax.set_ylim(0, 108)
+
+# Panel 5: Exp 4 Unfamiliar Dynamics (Dev + Held-Out)
+ax = axes[1, 1]
+fams = summary["experiences"]["exp4_unfamiliar_eig"]["families"]
+fnames = list(fams.keys())
+xf = np.arange(len(fnames)); wf = 0.26
+ax.bar(xf - wf, [fams[f]["xavier5_sparse"] * 100 for f in fnames], wf, label="X5 Sparse", color="#7f8c8d")
+ax.bar(xf, [fams[f]["xavier6_walsh"] * 100 for f in fnames], wf, label="X6 Walsh", color="#ff7f0e")
+ax.bar(xf + wf, [fams[f]["xavier7_huber_film"] * 100 for f in fnames], wf, label="X7 Huber+FiLM", color="#1f77b4")
+ax.set_title("Exp 4: Unfamiliar Non-Sparse Dynamics")
+ax.set_xticks(xf)
+ax.set_xticklabels([f"{f.replace('_', chr(10))}{'*' if fams[f]['split']=='heldout' else ''}" for f in fnames], fontsize=6.5)
+ax.set_ylabel("Exact Table Acc (%)"); ax.set_ylim(0, 108); ax.legend(fontsize=8)
+
+# Panel 6: Exp 6 Frozen SHA-256 Causal Ablations
+ax = axes[1, 2]
+e6 = summary["experiences"]["exp6_causal_ablations"]
+ab_names = ["baseline"] + list(e6["ablations"].keys())
+ab_vals = [e6["baseline_gain_crosstalk_acc"] * 100] + [e6["ablations"][k]["acc"] * 100 for k in e6["ablations"]]
+ab_cols = ["#2ca02c"] + ["#d62728"] * len(e6["ablations"])
+xa = np.arange(len(ab_names))
+ax.bar(xa, ab_vals, color=ab_cols)
+ax.set_title("Exp 6: Frozen Causal Ablations (gain_crosstalk)")
+ax.set_xticks(xa); ax.set_xticklabels([n.replace("_", "\\n") for n in ab_names], fontsize=7)
+ax.set_ylabel("Exact Acc (%)"); ax.set_ylim(0, max(50, max(ab_vals) + 15))
+
+fig.tight_layout(rect=[0, 0, 1, 0.95])
+dash_path = plots_dir / "xavier7_dashboard.png"
+fig.savefig(dash_path, dpi=160, bbox_inches="tight")
+plt.show()
+print(f"Saved dashboard: {dash_path} ({dash_path.stat().st_size:,} bytes)")
+
+# Refresh downloadable ZIP to include dashboard PNG & REPORT.md
 zip_dst = Path("/kaggle/working/xavier7_kaggle_t4x2_results.zip") if Path("/kaggle/working").is_dir() else OUT / "xavier7_kaggle_t4x2_results.zip"
-print("\\nDOWNLOAD:", zip_dst, "exists=", zip_dst.is_file(), "bytes=", zip_dst.stat().st_size if zip_dst.is_file() else 0)
+if zip_dst.is_file() or summary["mode"] == "full":
+    manifest = {}
+    with zipfile.ZipFile(zip_dst, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for p in sorted(OUT.rglob("*")):
+            if p.is_file() and p.suffix in (".json", ".md", ".txt", ".png") and p != zip_dst:
+                rel = p.relative_to(OUT).as_posix()
+                h = hashlib.sha256()
+                with p.open("rb") as fh:
+                    while ch := fh.read(1024 * 1024):
+                        h.update(ch)
+                manifest[rel] = h.hexdigest()
+                zf.write(p, arcname=rel)
+        zf.writestr("MANIFEST_SHA256.json", json.dumps(manifest, indent=2) + "\\n")
+    print(f"Updated ZIP with dashboard: {zip_dst} ({zip_dst.stat().st_size:,} bytes)")
+'''
+
+    cell5 = '''# === Cell 5: Executive Scorecard & Download Manifest ===
+import hashlib, json
+from pathlib import Path
+try:
+    from IPython.display import Markdown, display
+    show_md = lambda s: display(Markdown(s))
+except Exception:
+    show_md = print
+
+OUT = Path("/kaggle/working/xavier7_full_out") if Path("/kaggle/working").is_dir() else Path("xavier7_full_out")
+s = json.loads((OUT / "summary.json").read_text())
+pa = s["param_audit_20m"]; gv = s["gauntlet_v4"]; st = s["statistics"]; sc = s["sealed_confirmation"]; pc = s["palantiri_completion"]
+
+md = f"""### Executive Scorecard — Xavier 7 vs Xavier 5 (`{s['mode']}`, `{s['wall_seconds']:.1f}s`)
+| Metric | Value |
+|---|---|
+| **Xavier 5 core / dual total** | `{pa['xavier5_core_trainable_params']:,}` / `{pa['xavier5_dual_backbone_total_params']:,}` |
+| **Xavier 7 single backbone** | `{pa['xavier7_single_backbone_trainable_params']:,}` trainable / `{pa['xavier7_single_backbone_total_params']:,}` total (**`-{pa['total_memory_reduction_vs_xavier5_pct']}%`**) |
+| **GAUNTLET v4.0 Stage 0** | X5 `{gv['stage0_x5']}` / X7 `{gv['stage0_x7']}` |
+| **GAUNTLET v4.0 ADAPTER_ERROR** | **`{gv['adapter_errors_total']}`** |
+| **Sealed Confirm (Stress)** | X5 `{sc['xavier5_stress_acc']:.2%}` vs X7 **`{sc['xavier7_stress_acc']:.2%}`** |
+| **Sealed Confirm (Gain Crosstalk)** | X5 `{sc['xavier5_gain_crosstalk_acc']:.2%}` vs X7 **`{sc['xavier7_gain_crosstalk_acc']:.2%}`** |
+| **McNemar stress / VOI p-value** | `{st['mcnemar_exp1_stress']['p_value']:.4g}` / `{st['mcnemar_exp3_voi']['p_value']:.4g}` |
+| **Holm-Bonferroni adjusted** | `{st['holm_bonferroni']}` |
+| **SFPE Exact Logit Drift** | **`{s['experiences']['exp2_online_drift']['sfpe_exact_logit_drift']}`** |
+| **Tombstone Ghost Leaks** | **`{s['experiences']['exp5_memory_tombstone']['memory_and_tombstones']['x7']['ghost_leaks']}`** |
+| **Weights Immutable (SHA-256)** | **`{s['experiences']['exp6_causal_ablations']['weights_immutable_verified']}`** |
+| **Palantiri `scientifically_complete`** | **`{pc.get('scientifically_complete')}`** (`{pc['counts_by_status']}`) |
+"""
+show_md(md)
+
+zip_dst = Path("/kaggle/working/xavier7_kaggle_t4x2_results.zip") if Path("/kaggle/working").is_dir() else OUT / "xavier7_kaggle_t4x2_results.zip"
+if zip_dst.is_file():
+    h = hashlib.sha256(zip_dst.read_bytes()).hexdigest()
+    print(f"DOWNLOAD: {zip_dst} | {zip_dst.stat().st_size:,} bytes | SHA-256: {h}")
 '''
 
     nb = {
         "cells": [
             _md_cell(
-                "# Xavier 7 (~21.8M) vs Xavier 5 (~22.1M) — Palantiri Level-8 & GAUNTLET v4.0 Dual-T4 Kaggle Campaign\n\n"
-                "Self-contained offline notebook (full `anra_v5/palantiri`, `anra_v5/planthir`, `gauntlet v4.0`, and `xavier5..7` bundled via solid `tar.xz` + `base85` under 1 MB):\n"
-                "- **Architecture:** Unified single-backbone **Xavier 7** (`~21.76M` trainable params — `~50%` smaller than Xavier 5's duplicated `44.18M` core+stream!) featuring native in-block `ContractiveStateScan` (`HexBlock-v8`), RMSNorm + QK-Norm Attention, SwiGLU FFN, post-preconditioning `CSB-GSNP v2`, automatic asymmetric-init `SFPE` (`0.0` drift), `OnlineSensorCalibrator` ZCA whitening, vectorized `Viterbi-HMM` temporal decoding, detached `FactoredVoCHead`, `Tracker7` Projective Delta-Tombstone memory (`capacity=96`), `HuberWalshResidualDynamics`, Active EIG exploration, and `HexCoreMuonV4Torch`.\n"
-                "- **6 Diverse Scientific Experiences:**\n"
-                "  1. Exposure-matched `~22M` Training Arena (`Xavier5 AdamW` vs `Xavier7 MuonV4` vs `Xavier7 AdamW` control, 3 seeds)\n"
-                "  2. Zero-label Online Drift Adaptation across 6 unseen regimes × 5 arms + Viterbi lift + SFPE `0.0` drift\n"
-                "  3. Paid Active VOI Counterfactual Switching (zero-overlap OOD firewall, real interactive `QUERY`)\n"
-                "  4. 8 Unfamiliar Non-Sparse Dynamics Families (5 dev + 3 strictly held-out) + Active EIG vs Random\n"
-                "  5. 64-World Continual Tombstone Memory (`0.0%` ghost leak) + Compositional Planning depths `2..12`\n"
-                "  6. Palantiri SHA-256 Frozen-Weight Causal Ablations + Sealed `ConfirmLock` Cold-Rescored Confirmation\n"
+                "# Xavier 7 (~21.9M) vs Xavier 5 (~22.1M) — Palantiri Level-8 & GAUNTLET v4.0 Dual-T4 Research Notebook\n\n"
+                "> **Offline-first (< 1 MB):** All 202 files (`anra_v5/palantiri`, `anra_v5/planthir`, `gauntlet v4.0`, `xavier5..7`) are embedded via solid `tar.xz` + `base85` with per-file SHA-256 verification. **Internet can be OFF.**\n\n"
+                "| Dimension | Xavier 5 | **Xavier 7** |\n"
+                "|---|---|---|\n"
+                "| **Backbone** | Plain Transformer × 7 (duplicated `44.17M` total) | **Unified single backbone (`21.93M` total, `-50.34%` memory!)** |\n"
+                "| **State / FFN / Attn** | LayerNorm + MHA + GELU | **RMSNorm + QK-Norm + parallel `ContractiveStateScan` + SwiGLU** |\n"
+                "| **Continual protection** | Dual backbone freeze | **Post-preconditioning `CSB-GSNP v2` + asymmetric `SFPE` (`0.0` drift)** |\n"
+                "| **Drift & decoding** | Offline noise only | **Drift-gated `OnlineSensorCalibrator` ZCA + vectorized `Viterbi-HMM`** |\n"
+                "| **World memory & rules** | Sparse `LIMIT=16` | **`Tracker7` (`CAPACITY=96`, Tombstones `0` leak) + Huber-Walsh-FiLM + Active EIG** |\n"
+                "| **Metacognition & Opt** | Heuristic + AdamW | **Detached `FactoredVoCHead` + `HexCoreMuonV4Torch` (vs matched AdamW)** |\n\n"
+                "### Notebook Structure\n"
+                "1. **Cell 1:** Hardware telemetry + SHA-256-verified offline unpack (`PYTHONPATH` & `tests/__init__.py` configured).\n"
+                "2. **Cell 2:** Quiet, crisp observatory preflight table (`GAUNTLET selfcheck`, `calibrate-v4` 28/28, `Palantiri L8 doctor`, `tests/test_xavier7.py`, `quick` canary).\n"
+                "3. **Cell 3:** Full **`~22M`** dual-T4 campaign (`1,600` steps × `batch_size=64` × `3` paired seeds with warmup+cosine decay across all 6 experiences + `ConfirmLock`).\n"
+                "4. **Cell 4:** 6-panel publication-quality `matplotlib` dashboard (rendered inline & saved into results ZIP).\n"
+                "5. **Cell 5:** Executive scorecard Markdown table + downloadable ZIP SHA-256 manifest.\n\n"
+                "**Kaggle Settings:** Accelerator **`GPU T4 × 2`** · Persistence Optional · Internet **OFF** · Click **Save & Run All**.\n"
             ),
             _code_cell(cell1),
             _code_cell(cell2),
             _code_cell(cell3),
             _code_cell(cell4),
+            _code_cell(cell5),
         ],
         "metadata": {
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
