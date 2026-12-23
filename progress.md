@@ -804,3 +804,8 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 - Built 6-experience head-to-head campaign (`research/green/xavier7_campaign.py`) wired to Palantiri L8 (`10/10` shields, scorer canaries, `ScientificObligationLedger`, `ConfirmLock`, McNemar/bootstrap/Holm) and GAUNTLET v4.0 (`Stage 0/1/2` + cold-rescore handoff, `ADAPTER_ERROR=0`).
 - Bundled offline `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`1,367,484` B, 202 SHA-256-verified files via `ZIP_LZMA`); verified `39/39` unit tests (`test_xavier`..`7`) and isolated temp-dir quick canary (`12.6s`, `tiny` scale: `gain_crosstalk` `39.6%` vs `X5 2.1%` at `100%` archive retention, `disable_state_scan` `-20.8 pp`, VoC `24/24`).
 - Full 8-hour `2xT4` `~22M` Kaggle run remains pending owner launch (`scientifically_complete=false`); curated receipts saved in `Experiment Result/Xavier7/`.
+
+### 2026-12-23 | Antigravity (Neon) | Shrink XAVIER7_KAGGLE_T4X2.ipynb under 1 MB
+- Switched `research/green/build_xavier7_notebook.py` from per-file `ZIP_LZMA`+`base64` to solid `tar.xz` (`preset=9`)+`base85` with strict `< 1,000,000` B assertion and safe per-member path extraction.
+- Reduced `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (and Downloads copy) from `1,367,484` B to `885,825` B (`865 KB`) with all 202 files kept byte-for-byte identical.
+- Verified isolated temp-dir unpack, 202/202 SHA-256 checks, and `xavier7_campaign --mode quick` (`7.59s`, `Stage 0 PASS 7/0`, `ADAPTER_ERROR=0`).

@@ -1,5 +1,5 @@
-"""Build self-contained offline 8-hour dual-T4 Kaggle notebook for Xavier 7 vs Xavier 5
-with full Palantiri Level-8 and GAUNTLET v4.0 bundled via ZIP_LZMA."""
+"""Build self-contained < 1 MB offline 8-hour dual-T4 Kaggle notebook for Xavier 7 vs Xavier 5
+with full Palantiri Level-8 and GAUNTLET v4.0 bundled via solid tar.xz + base85."""
 
 from __future__ import annotations
 
@@ -8,10 +8,11 @@ import base64
 import hashlib
 import io
 import json
+import lzma
 from pathlib import Path
 import shutil
 import subprocess
-import zipfile
+import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_NB = ROOT / "notebooks" / "XAVIER7_KAGGLE_T4X2.ipynb"
@@ -117,19 +118,22 @@ def _md_cell(src: str) -> dict:
 
 def build() -> Path:
     files = _collect_bundle_files()
-    buf = io.BytesIO()
+    tar_buf = io.BytesIO()
     manifest: dict[str, str] = {}
-    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_LZMA) as zf:
+    with tarfile.open(fileobj=tar_buf, mode="w") as tf:
         for rel in files:
             data = (ROOT / rel).read_bytes()
             manifest[rel] = hashlib.sha256(data).hexdigest()
-            zf.writestr(rel, data)
-    raw_zip = buf.getvalue()
-    b64 = base64.b64encode(raw_zip).decode("ascii")
+            info = tarfile.TarInfo(name=rel)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    raw_xz = lzma.compress(tar_buf.getvalue(), preset=9)
+    b85 = base64.b85encode(raw_xz).decode("ascii")
+    assert '"' not in b85 and "\\" not in b85, "unexpected JSON-escaped char in base85"
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    print(f"Compressed {len(files)} files: raw_lzma={len(raw_zip):,} B, b64={len(b64):,} B")
+    print(f"Compressed {len(files)} files: solid_tar_xz={len(raw_xz):,} B, b85={len(b85):,} B")
 
-    cell1 = f'''import base64, hashlib, io, json, os, sys, zipfile
+    cell1 = f'''import base64, hashlib, io, json, lzma, os, sys, tarfile
 from pathlib import Path
 import torch
 
@@ -141,9 +145,16 @@ for i in range(torch.cuda.device_count()):
 WORK = Path("/kaggle/working/xavier7_src") if Path("/kaggle/working").is_dir() else Path("xavier7_src")
 WORK.mkdir(parents=True, exist_ok=True)
 MANIFEST = json.loads({json.dumps(json.dumps(manifest))})
-PAYLOAD = {json.dumps(b64)}
-with zipfile.ZipFile(io.BytesIO(base64.b64decode(PAYLOAD))) as zf:
-    zf.extractall(WORK)
+PAYLOAD = {json.dumps(b85)}
+raw_tar = lzma.decompress(base64.b85decode(PAYLOAD))
+with tarfile.open(fileobj=io.BytesIO(raw_tar), mode="r:") as tf:
+    for m in tf.getmembers():
+        dst = (WORK / m.name).resolve()
+        assert str(dst).startswith(str(WORK.resolve())), f"Unsafe path: {{m.name}}"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        src_fh = tf.extractfile(m)
+        if src_fh is not None:
+            dst.write_bytes(src_fh.read())
 for rel, sha in MANIFEST.items():
     got = hashlib.sha256((WORK / rel).read_bytes()).hexdigest()
     assert got == sha, f"SHA mismatch for {{rel}}"
@@ -206,7 +217,7 @@ print("\\nDOWNLOAD:", zip_dst, "exists=", zip_dst.is_file(), "bytes=", zip_dst.s
         "cells": [
             _md_cell(
                 "# Xavier 7 (~21.8M) vs Xavier 5 (~22.1M) — Palantiri Level-8 & GAUNTLET v4.0 Dual-T4 Kaggle Campaign\n\n"
-                "Self-contained offline notebook (full `anra_v5/palantiri`, `anra_v5/planthir`, `gauntlet v4.0`, and `xavier5..7` bundled via `ZIP_LZMA`):\n"
+                "Self-contained offline notebook (full `anra_v5/palantiri`, `anra_v5/planthir`, `gauntlet v4.0`, and `xavier5..7` bundled via solid `tar.xz` + `base85` under 1 MB):\n"
                 "- **Architecture:** Unified single-backbone **Xavier 7** (`~21.76M` trainable params — `~50%` smaller than Xavier 5's duplicated `44.18M` core+stream!) featuring native in-block `ContractiveStateScan` (`HexBlock-v8`), RMSNorm + QK-Norm Attention, SwiGLU FFN, post-preconditioning `CSB-GSNP v2`, automatic asymmetric-init `SFPE` (`0.0` drift), `OnlineSensorCalibrator` ZCA whitening, vectorized `Viterbi-HMM` temporal decoding, detached `FactoredVoCHead`, `Tracker7` Projective Delta-Tombstone memory (`capacity=96`), `HuberWalshResidualDynamics`, Active EIG exploration, and `HexCoreMuonV4Torch`.\n"
                 "- **6 Diverse Scientific Experiences:**\n"
                 "  1. Exposure-matched `~22M` Training Arena (`Xavier5 AdamW` vs `Xavier7 MuonV4` vs `Xavier7 AdamW` control, 3 seeds)\n"
@@ -232,7 +243,7 @@ print("\\nDOWNLOAD:", zip_dst, "exists=", zip_dst.is_file(), "bytes=", zip_dst.s
     OUT_NB.parent.mkdir(parents=True, exist_ok=True)
     OUT_NB.write_text(json.dumps(nb, indent=1) + "\n", encoding="utf-8")
     sz = OUT_NB.stat().st_size
-    assert sz < 2_500_000, f"Notebook exceeded 2.5 MB budget: {sz}"
+    assert sz < 1_000_000, f"Notebook exceeded 1 MB: {sz}"
     print(f"Built {OUT_NB} ({sz:,} bytes, {len(files)} bundled files)")
     dst_dl = Path(r"C:\Users\ankit\Downloads") / OUT_NB.name
     if dst_dl.parent.is_dir():

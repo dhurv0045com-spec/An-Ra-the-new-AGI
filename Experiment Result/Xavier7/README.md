@@ -34,7 +34,7 @@
 
 ## 4. Local Quick-Qualification Receipts (`Experiment Result/Xavier7/qualification.json`)
 
-Hardware note: executed strictly on `tiny` (`~105K` param) scale (`12.6s` wall time) inside a **100% isolated temporary directory** unpacked from `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`1,367,484` bytes, **202 SHA-256-verified bundled files**), respecting local laptop limits (`15.32 GB` RAM / 40W RTX 4050 6 GB).
+Hardware note: executed strictly on `tiny` (`~105K` param) scale (`7.6s` wall time after solid `tar.xz` + `base85` repack) inside a **100% isolated temporary directory** unpacked from `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`885,825` bytes / `865 KB`, **202 SHA-256-verified bundled files**), respecting local laptop limits (`15.32 GB` RAM / 40W RTX 4050 6 GB).
 
 - **20M Parameter Audit (exact CPU instantiation):**
   - `Xavier 5` core trainable: `22,086,149` (dual backbone: `44,172,298`)
