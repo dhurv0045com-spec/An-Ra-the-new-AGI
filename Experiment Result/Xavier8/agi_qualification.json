@@ -1,0 +1,236 @@
+{
+  "schema": "anra-xavier8-agi-lab-v1",
+  "timestamp_utc": "2026-12-23T12:08:01Z",
+  "scale": "tiny",
+  "device": "cpu",
+  "wall_seconds": 51.117,
+  "scaling_audit": {
+    "tiny": {
+      "scale": "tiny",
+      "total_params": 201931,
+      "trainable_params": 201931,
+      "adapter_params": 5120,
+      "effective_max_depth_layers": 8,
+      "d_model": 64,
+      "d_state": 32,
+      "d_kv_mem": 16,
+      "max_thought_steps": 6
+    },
+    "24m": {
+      "scale": "24m",
+      "total_params": 25365143,
+      "trainable_params": 25365143,
+      "adapter_params": 460800,
+      "effective_max_depth_layers": 28,
+      "d_model": 512,
+      "d_state": 256,
+      "d_kv_mem": 64,
+      "max_thought_steps": 8
+    },
+    "100m": {
+      "scale": "100m",
+      "total_params": 100157984,
+      "trainable_params": 100157984,
+      "adapter_params": 1677312,
+      "effective_max_depth_layers": 54,
+      "d_model": 896,
+      "d_state": 448,
+      "d_kv_mem": 64,
+      "max_thought_steps": 12
+    }
+  },
+  "palantiri_shields": {
+    "passed": true,
+    "passed_shields": 10,
+    "total_shields": 10
+  },
+  "agi_mechanisms": {
+    "agi1_delta_kv_and_tombstone": {
+      "wy_vs_seq_output_max_diff": 2.384185791015625e-07,
+      "wy_vs_seq_state_max_diff": 1.4901161193847656e-07,
+      "tombstone_erasure_residual": 5.723509275412653e-07,
+      "passed": true
+    },
+    "agi2_adaptive_thought_depth_extrapolation": {
+      "finite_through_k12": true,
+      "kl_k3": 0.074051,
+      "kl_k12": 0.146706,
+      "expected_steps_k12": 3.585,
+      "early_exit_steps_executed": 8,
+      "depth_delta_k1_to_k8": 0.280716,
+      "depth_delta_k3_to_k12": 0.092994,
+      "passed": true
+    },
+    "agi3_latent_world_imagination_planning": {
+      "greedy_action": 1,
+      "greedy_return": -0.09874,
+      "imagination_plan": [
+        1,
+        2,
+        1
+      ],
+      "imagination_action": 1,
+      "imagination_return": 1.78111,
+      "mean_epistemic_var": 1e-06,
+      "passed": true
+    },
+    "agi4_cross_alphabet_skill_transfer": {
+      "spectral_distance_relabeled": 0.0,
+      "exact_full_transfer": true,
+      "partial_transfer_6of8_ok": true,
+      "macro_skill_verified": true,
+      "passed": true
+    },
+    "agi5_verifiable_rlvr_grpo_self_improvement": {
+      "initial_mean_reward": 0.25,
+      "final_mean_reward": 0.4688,
+      "reward_gain": 0.2188,
+      "passed": true
+    },
+    "agi6_sleep_consolidation_and_multimodal_polarity": {
+      "sfpe_rank_added": 12,
+      "sfpe_logit_drift": 1.0728836059570312e-06,
+      "polarity_flip_digit_acc": 1.0,
+      "best_sign": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "gauntlet_v4": {
+    "io_contract": "choice_scorer",
+    "stage0_passed": false,
+    "stage0_counts": {
+      "PASS": 2,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 6,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_counts": {
+      "PASS": 7,
+      "FAIL": 7,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_coverage": {
+      "measured": 14,
+      "pass": 7,
+      "fail": 7,
+      "not_applicable": 0,
+      "adapter_error": 0,
+      "cognitive_measured": 7,
+      "cognitive_not_applicable": 0
+    },
+    "cold_eval_counts": {
+      "PASS": 7,
+      "FAIL": 7,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "adapter_errors_total": 0
+  },
+  "palantiri_completion": {
+    "schema": "anra-planthir-obligation-ledger-v1",
+    "program": "XAVIER8_AGI_LAB",
+    "total_obligations": 3,
+    "counts_by_status": {
+      "PENDING": 1,
+      "COMPLETED": 2,
+      "REPLACED": 0,
+      "FALSIFIED": 0,
+      "BLOCKED": 0
+    },
+    "required_coverage": {
+      "completed": 2,
+      "total": 3
+    },
+    "optional_coverage": {
+      "completed": 0,
+      "total": 0
+    },
+    "core_complete": false,
+    "training_complete": false,
+    "delivery_verified": true,
+    "scientific_obligations_resolved": false,
+    "independent_replication_eligible": false,
+    "scientifically_complete": false,
+    "cause_status": "UNSPECIFIED",
+    "promotion_eligible": false,
+    "unresolved_obligation_ids": [
+      "OBL_X8_LARGE_PRETRAIN"
+    ],
+    "optional_unresolved_obligation_ids": [],
+    "missing_confirmation_obligations": [],
+    "defects": [],
+    "obligations": [
+      {
+        "obligation_id": "OBL_X8_GAUNTLET_COVERAGE",
+        "program": "XAVIER8_AGI_LAB",
+        "title": "GAUNTLET v4 choice_scorer cognitive battery active with 0 ADAPTER_ERROR",
+        "kind": "MECHANISM_AUDIT",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "gauntlet_s1"
+        ],
+        "required_evidence_keys": [
+          "adapter_errors_zero"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "288b6948301f89bd57dc18e84865165fda63ec8f0d1b00e77407fc553736ad79",
+        "resolution_note": "All Stage 0/1/cold-eval ran with 0 ADAPTER_ERROR.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T12:08:01Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_X8_LARGE_PRETRAIN",
+        "program": "XAVIER8_AGI_LAB",
+        "title": "Large-scale 24M/100M multi-domain pretraining & held-out AGI eval",
+        "kind": "CONFIRMATION_EVALUATION",
+        "status": "PENDING",
+        "required_job_ids": [
+          "pretrain_24m_100m"
+        ],
+        "required_evidence_keys": [],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": null,
+        "resolution_note": "",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T12:08:01Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_X8_MECHANISMS",
+        "program": "XAVIER8_AGI_LAB",
+        "title": "6 AGI architectural mechanisms verified locally",
+        "kind": "MECHANISM_AUDIT",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "agi1..6"
+        ],
+        "required_evidence_keys": [
+          "agi_all_passed"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "288b6948301f89bd57dc18e84865165fda63ec8f0d1b00e77407fc553736ad79",
+        "resolution_note": "All 6 AGI mechanism proofs passed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T12:08:01Z",
+        "is_optional": false
+      }
+    ]
+  }
+}
