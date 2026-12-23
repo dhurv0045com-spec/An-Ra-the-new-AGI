@@ -809,3 +809,8 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 - Switched `research/green/build_xavier7_notebook.py` from per-file `ZIP_LZMA`+`base64` to solid `tar.xz` (`preset=9`)+`base85` with strict `< 1,000,000` B assertion and safe per-member path extraction.
 - Reduced `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (and Downloads copy) from `1,367,484` B to `885,825` B (`865 KB`) with all 202 files kept byte-for-byte identical.
 - Verified isolated temp-dir unpack, 202/202 SHA-256 checks, and `xavier7_campaign --mode quick` (`7.59s`, `Stage 0 PASS 7/0`, `ADAPTER_ERROR=0`).
+
+### 2026-12-23 | Antigravity (Neon) | Fix Kaggle cell2 tests shadowing and f-string braces
+- Exported `PYTHONPATH` and created `tests/__init__.py` in `cell1` of `research/green/build_xavier7_notebook.py` so Kaggle Python 3.13 child processes resolve unpacked `tests/` cleanly.
+- Switched `cell2` to run `unittest tests/test_xavier7.py -v` by file path and fixed literal `{{label}}`/`{{r.returncode}}` double braces.
+- Rebuilt `notebooks/XAVIER7_KAGGLE_T4X2.ipynb` (`886,012` B, copied to Downloads); verified isolated `cell1` unpack, `tests/test_xavier7.py`, and `quick` canary (`7.43s`, `ADAPTER_ERROR=0`).

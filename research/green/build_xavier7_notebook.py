@@ -160,6 +160,8 @@ for rel, sha in MANIFEST.items():
     assert got == sha, f"SHA mismatch for {{rel}}"
 if str(WORK) not in sys.path:
     sys.path.insert(0, str(WORK))
+(WORK / "tests" / "__init__.py").touch()
+os.environ["PYTHONPATH"] = str(WORK) + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
 os.chdir(WORK)
 print(f"Verified {{len(MANIFEST)}} pinned Xavier 7 + Palantiri L8 + GAUNTLET v4 files (source {commit[:8]})")
 '''
@@ -169,15 +171,15 @@ for label, cmd in (
     ("gauntlet selfcheck", [sys.executable, "-B", "-m", "gauntlet", "selfcheck"]),
     ("gauntlet calibrate-v4", [sys.executable, "-B", "-m", "gauntlet", "calibrate-v4"]),
     ("palantiri doctor", [sys.executable, "-B", "-m", "anra_v5.palantiri", "doctor"]),
-    ("unit tests", [sys.executable, "-B", "-m", "unittest", "tests.test_xavier7", "-v"]),
+    ("unit tests", [sys.executable, "-B", "-m", "unittest", "tests/test_xavier7.py", "-v"]),
     ("quick canary", [sys.executable, "-B", "-m", "research.green.xavier7_campaign", "--mode", "quick", "--out", "/tmp/xavier7_quick"]),
 ):
-    print(f"\\n=== {{label}} ===", flush=True)
+    print(f"\\n=== {label} ===", flush=True)
     r = subprocess.run(cmd)
     if label == "palantiri doctor":
-        print(f"(doctor exit={{r.returncode}} — git provenance optional in offline unpack)")
+        print(f"(doctor exit={r.returncode} — git provenance optional in offline unpack)")
     else:
-        assert r.returncode == 0, f"{{label}} failed with exit {{r.returncode}}"
+        assert r.returncode == 0, f"{label} failed with exit {r.returncode}"
 print("\\nALL OBSERVATORY PREFLIGHT GATES PASSED!")
 '''
 
