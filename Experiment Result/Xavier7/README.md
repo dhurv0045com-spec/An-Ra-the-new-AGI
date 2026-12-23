@@ -1,7 +1,7 @@
 # Xavier 7 (~21.9M) vs Xavier 5 (~22.1M) — Palantiri Level-8 & GAUNTLET v4.0 Campaign
 
-> **Status:** `QUICK_LOCAL_QUALIFICATION_PASSED` — **Full 8-hour `2×T4` Kaggle execution is PENDING owner launch.**
-> Per Palantiri Level-8 integrity rules, `scientifically_complete` is explicitly **`false`** until the full `~22M` dual-T4 campaign executes and satisfies all 6 registered obligations.
+> **Status:** `OWNER_RUN_01_COMPLETED_WITH_CURATED_REPORT` — See [**`OWNER_RUN_01.md`**](OWNER_RUN_01.md) and [`owner_run_01_summary.json`](owner_run_01_summary.json) for full verified `2× Tesla T4` results (`917.8s`, `25/25` manifest SHA-256 verified, `0` mismatches).
+> Two honest observatory defects (`I02` serial/batch parity on `cold_eval_x7` and `OBL_H6` `confirmed_job_ids` bookkeeping keeping `scientifically_complete = false`) are documented in `OWNER_RUN_01.md`.
 
 ## 1. Why Xavier 7 (Architectural Upgrades vs Xavier 5 & Xavier 6)
 

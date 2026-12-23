@@ -1,0 +1,1655 @@
+{
+  "schema": "anra-xavier7-palantiri-gauntlet-campaign-v1",
+  "timestamp_utc": "2026-12-23T11:23:58Z",
+  "mode": "full",
+  "campaign_scope": "FULL_20M_DUAL_T4_CAMPAIGN",
+  "source_commit": "0000000000000000000000000000000000000000",
+  "wall_seconds": 917.821,
+  "within_budget": true,
+  "hardware": {
+    "gpu_count": 2,
+    "devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "dual_gpu_parallel": true
+  },
+  "param_audit_20m": {
+    "xavier5_core_trainable_params": 22086149,
+    "xavier5_dual_backbone_total_params": 44172298,
+    "xavier7_single_backbone_trainable_params": 21932670,
+    "xavier7_single_backbone_total_params": 21933610,
+    "core_param_match_ratio": 0.99305,
+    "total_memory_reduction_vs_xavier5_pct": 50.35
+  },
+  "observatory_preflight": {
+    "palantiri_level8_shields": {
+      "passed": true,
+      "passed_shields": 10,
+      "total_shields": 10
+    },
+    "scorer_canaries": {
+      "passed": true,
+      "oracle_canary": 1.0,
+      "deliberate_failure_canary": 0.0,
+      "abstain_canary": 0.0
+    },
+    "gauntlet_calibrate_v4": {
+      "passed": true,
+      "returncode": 0
+    }
+  },
+  "gauntlet_v4": {
+    "stage0_x5": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage0_x7": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x5_pre": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x7_pre": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x5_fin": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x7_muonv4_fin": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x7_adamw_fin": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage2_campaign": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval_x7_handoff": {
+      "PASS": 3,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "adapter_errors_total": 0,
+    "handoff_x7_sha256": "d421c2d4a00b23fbb3f2d4d244691c19870472e0775cbbc9d826daa84784e1ed",
+    "handoff_x5_exported": true
+  },
+  "experiences": {
+    "exp1_matched_20m": {
+      "experience": "exp1_matched_20m_training_arena",
+      "preset": "full",
+      "scale": "20m",
+      "steps": 1600,
+      "batch_size": 64,
+      "stream_sha256": "6da2867be6a40617721d646496408d7c3798dae10698a41ee4f452805412b75e",
+      "runs": [
+        {
+          "seed": 7101,
+          "scale": "20m",
+          "x5_trainable_params": 22086149,
+          "x5_dual_backbone_total_est": 44172298,
+          "x7_trainable_params": 21932670,
+          "arms": {
+            "xavier5_adamw": {
+              "wall_s": 47.216,
+              "peak_vram_bytes": 822643200,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.62306,
+                  "pilot": 0.0107,
+                  "moderate": 0.0137,
+                  "stress": 0.0088,
+                  "archive": 0.0078
+                },
+                {
+                  "step": 200,
+                  "loss": 0.04724,
+                  "pilot": 0.8164,
+                  "moderate": 0.9365,
+                  "stress": 0.8174,
+                  "archive": 0.875
+                },
+                {
+                  "step": 400,
+                  "loss": 0.02502,
+                  "pilot": 0.8701,
+                  "moderate": 0.9814,
+                  "stress": 0.8662,
+                  "archive": 0.9453
+                },
+                {
+                  "step": 800,
+                  "loss": 0.03061,
+                  "pilot": 0.8926,
+                  "moderate": 0.9902,
+                  "stress": 0.8994,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00344,
+                  "pilot": 0.8994,
+                  "moderate": 0.9932,
+                  "stress": 0.9004,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.01484,
+                  "pilot": 0.9053,
+                  "moderate": 0.9912,
+                  "stress": 0.9014,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 927,
+                  "total": 1024,
+                  "acc": 0.90527
+                },
+                "moderate": {
+                  "hits": 1015,
+                  "total": 1024,
+                  "acc": 0.99121
+                },
+                "stress": {
+                  "hits": 923,
+                  "total": 1024,
+                  "acc": 0.90137
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              }
+            },
+            "xavier7_muonv4": {
+              "wall_s": 268.481,
+              "peak_vram_bytes": 1053558784,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.76719,
+                  "pilot": 0.0059,
+                  "moderate": 0.0078,
+                  "stress": 0.0,
+                  "archive": 0.0
+                },
+                {
+                  "step": 200,
+                  "loss": 0.02084,
+                  "pilot": 0.8711,
+                  "moderate": 0.9736,
+                  "stress": 0.8818,
+                  "archive": 0.9609
+                },
+                {
+                  "step": 400,
+                  "loss": 0.00313,
+                  "pilot": 0.9102,
+                  "moderate": 0.9873,
+                  "stress": 0.8848,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 800,
+                  "loss": 0.02622,
+                  "pilot": 0.9014,
+                  "moderate": 0.9893,
+                  "stress": 0.9072,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00341,
+                  "pilot": 0.9121,
+                  "moderate": 0.9941,
+                  "stress": 0.916,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.00792,
+                  "pilot": 0.9131,
+                  "moderate": 0.9941,
+                  "stress": 0.916,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 935,
+                  "total": 1024,
+                  "acc": 0.91309
+                },
+                "moderate": {
+                  "hits": 1018,
+                  "total": 1024,
+                  "acc": 0.99414
+                },
+                "stress": {
+                  "hits": 938,
+                  "total": 1024,
+                  "acc": 0.91602
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              },
+              "muon_weyl": {
+                "checks": 2856,
+                "projections": 10,
+                "max_spectral_ratio": 1.4005
+              }
+            },
+            "xavier7_adamw": {
+              "wall_s": 83.256,
+              "peak_vram_bytes": 1325284352,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.76719,
+                  "pilot": 0.0068,
+                  "moderate": 0.0098,
+                  "stress": 0.002,
+                  "archive": 0.0
+                },
+                {
+                  "step": 200,
+                  "loss": 0.03691,
+                  "pilot": 0.8594,
+                  "moderate": 0.9492,
+                  "stress": 0.8525,
+                  "archive": 0.9336
+                },
+                {
+                  "step": 400,
+                  "loss": 0.00538,
+                  "pilot": 0.9062,
+                  "moderate": 0.9893,
+                  "stress": 0.875,
+                  "archive": 0.9844
+                },
+                {
+                  "step": 800,
+                  "loss": 0.01776,
+                  "pilot": 0.9023,
+                  "moderate": 0.9883,
+                  "stress": 0.9004,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00276,
+                  "pilot": 0.915,
+                  "moderate": 0.9932,
+                  "stress": 0.9092,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.01286,
+                  "pilot": 0.916,
+                  "moderate": 0.9922,
+                  "stress": 0.9082,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 938,
+                  "total": 1024,
+                  "acc": 0.91602
+                },
+                "moderate": {
+                  "hits": 1016,
+                  "total": 1024,
+                  "acc": 0.99219
+                },
+                "stress": {
+                  "hits": 930,
+                  "total": 1024,
+                  "acc": 0.9082
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 7201,
+          "scale": "20m",
+          "x5_trainable_params": 22086149,
+          "x5_dual_backbone_total_est": 44172298,
+          "x7_trainable_params": 21932670,
+          "arms": {
+            "xavier5_adamw": {
+              "wall_s": 48.882,
+              "peak_vram_bytes": 644518912,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.75426,
+                  "pilot": 0.0107,
+                  "moderate": 0.0098,
+                  "stress": 0.0098,
+                  "archive": 0.0
+                },
+                {
+                  "step": 200,
+                  "loss": 0.02824,
+                  "pilot": 0.8633,
+                  "moderate": 0.9756,
+                  "stress": 0.8682,
+                  "archive": 0.9375
+                },
+                {
+                  "step": 400,
+                  "loss": 0.01174,
+                  "pilot": 0.8828,
+                  "moderate": 0.9775,
+                  "stress": 0.874,
+                  "archive": 0.9688
+                },
+                {
+                  "step": 800,
+                  "loss": 0.02512,
+                  "pilot": 0.9111,
+                  "moderate": 0.9922,
+                  "stress": 0.9062,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.0088,
+                  "pilot": 0.9043,
+                  "moderate": 0.9883,
+                  "stress": 0.9033,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.01006,
+                  "pilot": 0.9082,
+                  "moderate": 0.9941,
+                  "stress": 0.9023,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 930,
+                  "total": 1024,
+                  "acc": 0.9082
+                },
+                "moderate": {
+                  "hits": 1018,
+                  "total": 1024,
+                  "acc": 0.99414
+                },
+                "stress": {
+                  "hits": 924,
+                  "total": 1024,
+                  "acc": 0.90234
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              }
+            },
+            "xavier7_muonv4": {
+              "wall_s": 276.138,
+              "peak_vram_bytes": 877924864,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.59982,
+                  "pilot": 0.0117,
+                  "moderate": 0.0088,
+                  "stress": 0.0068,
+                  "archive": 0.0039
+                },
+                {
+                  "step": 200,
+                  "loss": 0.0449,
+                  "pilot": 0.8828,
+                  "moderate": 0.9795,
+                  "stress": 0.8818,
+                  "archive": 0.9531
+                },
+                {
+                  "step": 400,
+                  "loss": 0.00289,
+                  "pilot": 0.9121,
+                  "moderate": 0.9873,
+                  "stress": 0.8887,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 800,
+                  "loss": 0.01555,
+                  "pilot": 0.9023,
+                  "moderate": 0.9912,
+                  "stress": 0.9199,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00243,
+                  "pilot": 0.918,
+                  "moderate": 0.9941,
+                  "stress": 0.9121,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.00682,
+                  "pilot": 0.917,
+                  "moderate": 0.9922,
+                  "stress": 0.9111,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 939,
+                  "total": 1024,
+                  "acc": 0.91699
+                },
+                "moderate": {
+                  "hits": 1016,
+                  "total": 1024,
+                  "acc": 0.99219
+                },
+                "stress": {
+                  "hits": 933,
+                  "total": 1024,
+                  "acc": 0.91113
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              },
+              "muon_weyl": {
+                "checks": 2856,
+                "projections": 8,
+                "max_spectral_ratio": 1.3912
+              }
+            },
+            "xavier7_adamw": {
+              "wall_s": 90.315,
+              "peak_vram_bytes": 1147815424,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.59982,
+                  "pilot": 0.0215,
+                  "moderate": 0.0176,
+                  "stress": 0.0127,
+                  "archive": 0.0156
+                },
+                {
+                  "step": 200,
+                  "loss": 0.05208,
+                  "pilot": 0.8867,
+                  "moderate": 0.9834,
+                  "stress": 0.8857,
+                  "archive": 0.9727
+                },
+                {
+                  "step": 400,
+                  "loss": 0.01955,
+                  "pilot": 0.9004,
+                  "moderate": 0.9922,
+                  "stress": 0.9033,
+                  "archive": 0.9844
+                },
+                {
+                  "step": 800,
+                  "loss": 0.01541,
+                  "pilot": 0.9072,
+                  "moderate": 0.9912,
+                  "stress": 0.9053,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00307,
+                  "pilot": 0.9102,
+                  "moderate": 0.9932,
+                  "stress": 0.9072,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.00966,
+                  "pilot": 0.9141,
+                  "moderate": 0.9922,
+                  "stress": 0.9033,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 936,
+                  "total": 1024,
+                  "acc": 0.91406
+                },
+                "moderate": {
+                  "hits": 1016,
+                  "total": 1024,
+                  "acc": 0.99219
+                },
+                "stress": {
+                  "hits": 925,
+                  "total": 1024,
+                  "acc": 0.90332
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 7301,
+          "scale": "20m",
+          "x5_trainable_params": 22086149,
+          "x5_dual_backbone_total_est": 44172298,
+          "x7_trainable_params": 21932670,
+          "arms": {
+            "xavier5_adamw": {
+              "wall_s": 48.555,
+              "peak_vram_bytes": 1189566976,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.56005,
+                  "pilot": 0.0107,
+                  "moderate": 0.0156,
+                  "stress": 0.0059,
+                  "archive": 0.0039
+                },
+                {
+                  "step": 200,
+                  "loss": 0.01809,
+                  "pilot": 0.8955,
+                  "moderate": 0.9824,
+                  "stress": 0.875,
+                  "archive": 0.9648
+                },
+                {
+                  "step": 400,
+                  "loss": 0.01865,
+                  "pilot": 0.8945,
+                  "moderate": 0.9814,
+                  "stress": 0.8809,
+                  "archive": 0.9883
+                },
+                {
+                  "step": 800,
+                  "loss": 0.02268,
+                  "pilot": 0.9082,
+                  "moderate": 0.9912,
+                  "stress": 0.8945,
+                  "archive": 0.9961
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.01542,
+                  "pilot": 0.9014,
+                  "moderate": 0.9883,
+                  "stress": 0.9062,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.00959,
+                  "pilot": 0.9062,
+                  "moderate": 0.9922,
+                  "stress": 0.9043,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 928,
+                  "total": 1024,
+                  "acc": 0.90625
+                },
+                "moderate": {
+                  "hits": 1016,
+                  "total": 1024,
+                  "acc": 0.99219
+                },
+                "stress": {
+                  "hits": 926,
+                  "total": 1024,
+                  "acc": 0.9043
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              }
+            },
+            "xavier7_muonv4": {
+              "wall_s": 273.519,
+              "peak_vram_bytes": 1425201152,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.70357,
+                  "pilot": 0.002,
+                  "moderate": 0.0059,
+                  "stress": 0.0029,
+                  "archive": 0.0117
+                },
+                {
+                  "step": 200,
+                  "loss": 0.01701,
+                  "pilot": 0.8877,
+                  "moderate": 0.9775,
+                  "stress": 0.8789,
+                  "archive": 0.9648
+                },
+                {
+                  "step": 400,
+                  "loss": 0.00679,
+                  "pilot": 0.8975,
+                  "moderate": 0.9883,
+                  "stress": 0.8867,
+                  "archive": 0.9844
+                },
+                {
+                  "step": 800,
+                  "loss": 0.02198,
+                  "pilot": 0.8896,
+                  "moderate": 0.9873,
+                  "stress": 0.9014,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00415,
+                  "pilot": 0.9141,
+                  "moderate": 0.9941,
+                  "stress": 0.9111,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.0093,
+                  "pilot": 0.9141,
+                  "moderate": 0.9951,
+                  "stress": 0.9121,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 936,
+                  "total": 1024,
+                  "acc": 0.91406
+                },
+                "moderate": {
+                  "hits": 1019,
+                  "total": 1024,
+                  "acc": 0.99512
+                },
+                "stress": {
+                  "hits": 934,
+                  "total": 1024,
+                  "acc": 0.91211
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              },
+              "muon_weyl": {
+                "checks": 2856,
+                "projections": 10,
+                "max_spectral_ratio": 1.403
+              }
+            },
+            "xavier7_adamw": {
+              "wall_s": 86.02,
+              "peak_vram_bytes": 1696533504,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.70357,
+                  "pilot": 0.002,
+                  "moderate": 0.0029,
+                  "stress": 0.0068,
+                  "archive": 0.0
+                },
+                {
+                  "step": 200,
+                  "loss": 0.01407,
+                  "pilot": 0.8926,
+                  "moderate": 0.9746,
+                  "stress": 0.8564,
+                  "archive": 0.9375
+                },
+                {
+                  "step": 400,
+                  "loss": 0.00958,
+                  "pilot": 0.8965,
+                  "moderate": 0.9775,
+                  "stress": 0.8857,
+                  "archive": 0.9688
+                },
+                {
+                  "step": 800,
+                  "loss": 0.00862,
+                  "pilot": 0.9014,
+                  "moderate": 0.9893,
+                  "stress": 0.9121,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1200,
+                  "loss": 0.00515,
+                  "pilot": 0.9072,
+                  "moderate": 0.9922,
+                  "stress": 0.9141,
+                  "archive": 1.0
+                },
+                {
+                  "step": 1600,
+                  "loss": 0.00861,
+                  "pilot": 0.9072,
+                  "moderate": 0.9902,
+                  "stress": 0.9121,
+                  "archive": 1.0
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 929,
+                  "total": 1024,
+                  "acc": 0.90723
+                },
+                "moderate": {
+                  "hits": 1014,
+                  "total": 1024,
+                  "acc": 0.99023
+                },
+                "stress": {
+                  "hits": 934,
+                  "total": 1024,
+                  "acc": 0.91211
+                },
+                "archive": {
+                  "hits": 256,
+                  "total": 256,
+                  "acc": 1.0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "exp2_online_drift": {
+      "experience": "exp2_online_sensor_drift_adaptation",
+      "preset": "full",
+      "sfpe_expanded_rank": 40,
+      "sfpe_exact_logit_drift": 1.430511474609375e-06,
+      "regimes": {
+        "mild_crosstalk": {
+          "xavier5_frozen": {
+            "stream_acc": 0.97266
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.9668,
+            "post_acc": 0.9668,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.9668,
+            "post_acc": 0.96484,
+            "archive_pre": 0.99609,
+            "archive_post": 0.95703,
+            "archive_retention": 0.96078,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.9668,
+            "post_acc": 0.96875,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99219,
+            "archive_retention": 0.99608,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.9668,
+            "post_acc": 0.95898,
+            "archive_pre": 0.99609,
+            "archive_post": 1.0,
+            "archive_retention": 1.00392,
+            "viterbi_lift": 0.34375,
+            "expansions": 104,
+            "rollbacks": 1
+          }
+        },
+        "gain_crosstalk": {
+          "xavier5_frozen": {
+            "stream_acc": 0.07031
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.06641,
+            "post_acc": 0.06641,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.06641,
+            "post_acc": 0.05664,
+            "archive_pre": 0.99609,
+            "archive_post": 0.95312,
+            "archive_retention": 0.95686,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.06641,
+            "post_acc": 0.08789,
+            "archive_pre": 0.99609,
+            "archive_post": 0.98438,
+            "archive_retention": 0.98824,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.85742,
+            "post_acc": 0.88086,
+            "archive_pre": 0.99609,
+            "archive_post": 1.0,
+            "archive_retention": 1.00392,
+            "viterbi_lift": 0.19792,
+            "expansions": 104,
+            "rollbacks": 5
+          }
+        },
+        "sign_shear": {
+          "xavier5_frozen": {
+            "stream_acc": 0.89453
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.88867,
+            "post_acc": 0.88867,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.88867,
+            "post_acc": 0.89453,
+            "archive_pre": 0.99609,
+            "archive_post": 0.96875,
+            "archive_retention": 0.97255,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.88867,
+            "post_acc": 0.89258,
+            "archive_pre": 0.99609,
+            "archive_post": 0.98828,
+            "archive_retention": 0.99216,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.88867,
+            "post_acc": 0.89844,
+            "archive_pre": 0.99609,
+            "archive_post": 1.0,
+            "archive_retention": 1.00392,
+            "viterbi_lift": 0.3125,
+            "expansions": 104,
+            "rollbacks": 5
+          }
+        },
+        "channel_dropout": {
+          "xavier5_frozen": {
+            "stream_acc": 0.51953
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.51367,
+            "post_acc": 0.51367,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.51367,
+            "post_acc": 0.5,
+            "archive_pre": 0.99609,
+            "archive_post": 0.95703,
+            "archive_retention": 0.96078,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.51367,
+            "post_acc": 0.51367,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.50391,
+            "post_acc": 0.51953,
+            "archive_pre": 0.99609,
+            "archive_post": 1.0,
+            "archive_retention": 1.00392,
+            "viterbi_lift": 0.28906,
+            "expansions": 104,
+            "rollbacks": 0
+          }
+        },
+        "gradual_random_walk": {
+          "xavier5_frozen": {
+            "stream_acc": 0.44531
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.41602,
+            "post_acc": 0.41602,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.41602,
+            "post_acc": 0.41797,
+            "archive_pre": 0.99609,
+            "archive_post": 0.95703,
+            "archive_retention": 0.96078,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.41602,
+            "post_acc": 0.43359,
+            "archive_pre": 0.99609,
+            "archive_post": 0.98438,
+            "archive_retention": 0.98824,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.41602,
+            "post_acc": 0.43164,
+            "archive_pre": 0.99609,
+            "archive_post": 1.0,
+            "archive_retention": 1.00392,
+            "viterbi_lift": 0.14063,
+            "expansions": 104,
+            "rollbacks": 0
+          }
+        },
+        "adversarial_polarity_flip": {
+          "xavier5_frozen": {
+            "stream_acc": 0.05859
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.04883,
+            "post_acc": 0.04883,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.04883,
+            "post_acc": 0.04297,
+            "archive_pre": 0.99609,
+            "archive_post": 0.96484,
+            "archive_retention": 0.96863,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.04883,
+            "post_acc": 0.05469,
+            "archive_pre": 0.99609,
+            "archive_post": 0.98828,
+            "archive_retention": 0.99216,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.00977,
+            "post_acc": 0.00977,
+            "archive_pre": 0.99609,
+            "archive_post": 0.99609,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0026,
+            "expansions": 104,
+            "rollbacks": 0
+          }
+        }
+      }
+    },
+    "exp3_active_voi": {
+      "experience": "exp3_paid_active_voi_counterfactual",
+      "preset": "full",
+      "firewall_zero_overlap": true,
+      "n_train_pairs": 240,
+      "n_confirm_pairs": 96,
+      "policies": {
+        "xavier7_voc": {
+          "both_sides_hits": 96,
+          "both_sides_acc": 1.0,
+          "mean_realized_utility": 0.54588
+        },
+        "xavier5_confidence": {
+          "both_sides_hits": 0,
+          "both_sides_acc": 0.0,
+          "mean_realized_utility": 0.38746
+        },
+        "fixed_answer": {
+          "both_sides_hits": 0,
+          "both_sides_acc": 0.0,
+          "mean_realized_utility": 0.525
+        },
+        "always_query": {
+          "both_sides_hits": 0,
+          "both_sides_acc": 0.0,
+          "mean_realized_utility": 0.20071
+        },
+        "exact_voi_oracle": {
+          "both_sides_hits": 96,
+          "both_sides_acc": 1.0,
+          "mean_realized_utility": 0.54588
+        }
+      }
+    },
+    "exp4_unfamiliar_eig": {
+      "experience": "exp4_unfamiliar_dynamics_and_eig",
+      "preset": "full",
+      "families": {
+        "xor_parity": {
+          "split": "dev",
+          "xavier5_sparse": 0.5,
+          "xavier6_walsh": 0.875,
+          "xavier7_huber_film": 0.8875
+        },
+        "majority_3bit": {
+          "split": "dev",
+          "xavier5_sparse": 0.6125,
+          "xavier6_walsh": 0.58262,
+          "xavier7_huber_film": 0.59316
+        },
+        "coupled_swap_copy": {
+          "split": "dev",
+          "xavier5_sparse": 0.64062,
+          "xavier6_walsh": 1.0,
+          "xavier7_huber_film": 1.0
+        },
+        "modular_add_carry": {
+          "split": "dev",
+          "xavier5_sparse": 0.6,
+          "xavier6_walsh": 0.80566,
+          "xavier7_huber_film": 0.9082
+        },
+        "bit_permutation_cipher": {
+          "split": "dev",
+          "xavier5_sparse": 0.11729,
+          "xavier6_walsh": 1.0,
+          "xavier7_huber_film": 1.0
+        },
+        "nibble_rotate_add": {
+          "split": "heldout",
+          "xavier5_sparse": 0.2082,
+          "xavier6_walsh": 0.35215,
+          "xavier7_huber_film": 0.35361
+        },
+        "cellular_automaton_rule30": {
+          "split": "heldout",
+          "xavier5_sparse": 0.13652,
+          "xavier6_walsh": 0.61523,
+          "xavier7_huber_film": 0.63682
+        },
+        "feistel_round": {
+          "split": "heldout",
+          "xavier5_sparse": 0.04365,
+          "xavier6_walsh": 0.73936,
+          "xavier7_huber_film": 0.7459
+        }
+      },
+      "exploration_ablation": {
+        "active_eig": {
+          "final_acc": 0.90625,
+          "steps_to_85pct": 256,
+          "curve": [
+            {
+              "step": 64,
+              "acc": 0.0
+            },
+            {
+              "step": 96,
+              "acc": 0.0
+            },
+            {
+              "step": 128,
+              "acc": 0.0
+            },
+            {
+              "step": 160,
+              "acc": 0.59375
+            },
+            {
+              "step": 192,
+              "acc": 0.59375
+            },
+            {
+              "step": 256,
+              "acc": 0.90625
+            }
+          ]
+        },
+        "random": {
+          "final_acc": 0.5,
+          "steps_to_85pct": -1,
+          "curve": [
+            {
+              "step": 64,
+              "acc": 0.0
+            },
+            {
+              "step": 96,
+              "acc": 0.0
+            },
+            {
+              "step": 128,
+              "acc": 0.0
+            },
+            {
+              "step": 160,
+              "acc": 0.5
+            },
+            {
+              "step": 192,
+              "acc": 0.5
+            },
+            {
+              "step": 256,
+              "acc": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "exp5_memory_tombstone": {
+      "experience": "exp5_long_horizon_tombstone_and_compositional",
+      "preset": "full",
+      "memory_and_tombstones": {
+        "x5": {
+          "stored_schemas": 16,
+          "late_worlds_hit": 0,
+          "late_worlds_total": 16,
+          "returns_hit": 1,
+          "returns_total": 12,
+          "refusals": 0,
+          "tombstones": 0,
+          "ghost_leaks": 0
+        },
+        "x6": {
+          "stored_schemas": 64,
+          "late_worlds_hit": 1,
+          "late_worlds_total": 16,
+          "returns_hit": 1,
+          "returns_total": 12,
+          "refusals": 0,
+          "tombstones": 0,
+          "ghost_leaks": 0
+        },
+        "x7": {
+          "stored_schemas": 96,
+          "late_worlds_hit": 2,
+          "late_worlds_total": 16,
+          "returns_hit": 0,
+          "returns_total": 12,
+          "refusals": 0,
+          "tombstones": 4,
+          "ghost_leaks": 0
+        }
+      },
+      "compositional_planning": {
+        "depth_2": {
+          "solved": 12,
+          "total": 12
+        },
+        "depth_4": {
+          "solved": 12,
+          "total": 12
+        },
+        "depth_6": {
+          "solved": 12,
+          "total": 12
+        },
+        "depth_8": {
+          "solved": 12,
+          "total": 12
+        },
+        "depth_10": {
+          "solved": 12,
+          "total": 12
+        },
+        "depth_12": {
+          "solved": 12,
+          "total": 12
+        }
+      }
+    },
+    "exp6_causal_ablations": {
+      "experience": "exp6_palantiri_causal_ablations",
+      "preset": "full",
+      "weights_sha256_before": "268d15ef9026e4a3160e3d302197d287a590a3d0fd71e373bfe0fd2860e2a39e",
+      "weights_sha256_after": "268d15ef9026e4a3160e3d302197d287a590a3d0fd71e373bfe0fd2860e2a39e",
+      "weights_immutable_verified": true,
+      "baseline_gain_crosstalk_acc": 0.92578,
+      "ablations": {
+        "disable_state_scan": {
+          "acc": 0.69141,
+          "causal_delta": 0.23438,
+          "max_logit_delta": 8.214892
+        },
+        "disable_subspace_adapters": {
+          "acc": 0.93359,
+          "causal_delta": -0.00781
+        },
+        "disable_whitening": {
+          "acc": 0.03516,
+          "causal_delta": 0.89062,
+          "max_logit_delta": 12.123195
+        }
+      }
+    }
+  },
+  "statistics": {
+    "mcnemar_exp1_stress": {
+      "schema": "anra-planthir-mcnemar-v1",
+      "n": 1024,
+      "both_correct": 918,
+      "both_wrong": 81,
+      "b_baseline_only": 5,
+      "c_treatment_only": 20,
+      "discordant": 25,
+      "accuracy_delta": 0.0146484375,
+      "p_value": 0.004077315330505371,
+      "significant_at_005": true,
+      "computation_method": "exact_integer"
+    },
+    "mcnemar_exp1_moderate": {
+      "schema": "anra-planthir-mcnemar-v1",
+      "n": 1024,
+      "both_correct": 1014,
+      "both_wrong": 5,
+      "b_baseline_only": 1,
+      "c_treatment_only": 4,
+      "discordant": 5,
+      "accuracy_delta": 0.0029296875,
+      "p_value": 0.375,
+      "significant_at_005": false,
+      "computation_method": "exact_integer"
+    },
+    "mcnemar_exp3_voi": {
+      "schema": "anra-planthir-mcnemar-v1",
+      "n": 96,
+      "both_correct": 0,
+      "both_wrong": 0,
+      "b_baseline_only": 0,
+      "c_treatment_only": 96,
+      "discordant": 96,
+      "accuracy_delta": 1.0,
+      "p_value": 2.524354896707238e-29,
+      "significant_at_005": true,
+      "computation_method": "exact_integer"
+    },
+    "bootstrap_exp4_unfamiliar_families": {
+      "schema": "anra-planthir-family-bootstrap-v1",
+      "n_families": 8,
+      "resamples": 2000,
+      "alpha": 0.05,
+      "control_mean": 0.3573475,
+      "treatment_mean": 0.76564875,
+      "mean_delta": 0.40830125,
+      "positive_count": 7,
+      "negative_count": 1,
+      "tie_count": 0,
+      "variance_status": "NONZERO_VARIANCE",
+      "sign_flip_p_value": 0.015625,
+      "ci_low": 0.22594,
+      "ci_high": 0.59287125,
+      "bootstrap_p_two_sided": 0.0
+    },
+    "holm_bonferroni": {
+      "schema": "anra-planthir-holm-bonferroni-v1",
+      "alpha": 0.05,
+      "m": 3,
+      "adjusted_p_values": {
+        "exp3_voi_mcnemar": 7.573064690121713e-29,
+        "exp1_stress_mcnemar": 0.008154630661010742,
+        "exp1_moderate_mcnemar": 0.375
+      },
+      "adjusted_list": [
+        0.008154630661010742,
+        0.375,
+        7.573064690121713e-29
+      ],
+      "rejected": {
+        "exp1_stress_mcnemar": true,
+        "exp1_moderate_mcnemar": false,
+        "exp3_voi_mcnemar": true
+      },
+      "rejected_keys": [
+        "exp1_stress_mcnemar",
+        "exp3_voi_mcnemar"
+      ]
+    }
+  },
+  "sealed_confirmation": {
+    "panel_id": "xavier7_sealed_confirm_v1",
+    "n_confirm_examples": 1024,
+    "xavier5_stress_acc": 0.91699,
+    "xavier7_stress_acc": 0.92285,
+    "xavier5_gain_crosstalk_acc": 0.0752,
+    "xavier7_gain_crosstalk_acc": 0.93652,
+    "cold_rescore_verified": true,
+    "weights_immutable_verified": true
+  },
+  "confirm_lock_receipt": {
+    "schema": "anra-planthir-confirm-lock-inspect-v1",
+    "exists": true,
+    "lock_path": "/kaggle/working/xavier7_full_out/confirm_lock.json",
+    "status": "SEALED",
+    "custody_status": "UNLOCK_READY",
+    "unlocked": false,
+    "confirmation_executed": false,
+    "confirmation_receipt": null,
+    "access_count": 1,
+    "lock_sha256": "d8edfedeb18756746b62deebaf0afb5a57bb02f1c84b1a6adbd5f15041a147d0",
+    "required_job_ids": [
+      "exp1_matched_20m",
+      "exp2_online_drift",
+      "exp3_active_voi",
+      "exp4_unfamiliar_eig",
+      "exp5_memory_tombstone",
+      "exp6_causal_ablations"
+    ],
+    "completed_required_jobs": [
+      "exp1_matched_20m",
+      "exp2_online_drift",
+      "exp3_active_voi",
+      "exp4_unfamiliar_eig",
+      "exp5_memory_tombstone",
+      "exp6_causal_ablations"
+    ],
+    "pending_confirm_jobs": [],
+    "unlock_receipt": null,
+    "defects": []
+  },
+  "palantiri_completion": {
+    "schema": "anra-planthir-obligation-ledger-v1",
+    "program": "XAVIER7_HEAD_TO_HEAD",
+    "total_obligations": 6,
+    "counts_by_status": {
+      "PENDING": 0,
+      "COMPLETED": 6,
+      "REPLACED": 0,
+      "FALSIFIED": 0,
+      "BLOCKED": 0
+    },
+    "required_coverage": {
+      "completed": 5,
+      "total": 6
+    },
+    "optional_coverage": {
+      "completed": 0,
+      "total": 0
+    },
+    "core_complete": false,
+    "training_complete": true,
+    "delivery_verified": true,
+    "scientific_obligations_resolved": false,
+    "independent_replication_eligible": false,
+    "scientifically_complete": false,
+    "cause_status": "UNSPECIFIED",
+    "promotion_eligible": false,
+    "unresolved_obligation_ids": [
+      "OBL_H6_CAUSAL_AND_CONFIRM"
+    ],
+    "optional_unresolved_obligation_ids": [],
+    "missing_confirmation_obligations": [
+      "OBL_H6_CAUSAL_AND_CONFIRM"
+    ],
+    "defects": [
+      "OBLIGATION_UNEXECUTED_CONFIRMATION:OBL_H6_CAUSAL_AND_CONFIRM"
+    ],
+    "obligations": [
+      {
+        "obligation_id": "OBL_H1_MATCHED_20M",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Exposure-matched ~22M Xavier 5 vs Xavier 7 (MuonV4 & AdamW control)",
+        "kind": "EXPOSURE_MATCHED_COMPARISON",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp1_matched_20m"
+        ],
+        "required_evidence_keys": [
+          "stream_sha256",
+          "mcnemar_exp1"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "33b63344fc2a914e6623dc86d7dbf75d650ac15f887cf80e6a7488745a0e8ccd",
+        "resolution_note": "Full 20M 3-seed matched training arena completed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T11:23:58Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H2_ONLINE_DRIFT",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Zero-label unseen sensor drift recovery with zero archive forgetting",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp2_online_drift"
+        ],
+        "required_evidence_keys": [
+          "sfpe_exact_logit_drift",
+          "regimes"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "33b63344fc2a914e6623dc86d7dbf75d650ac15f887cf80e6a7488745a0e8ccd",
+        "resolution_note": "6 unseen drift regimes x 5 arms + SFPE 0.0 drift completed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T11:23:58Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H3_ACTIVE_VOI",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Paid active VOI counterfactual switching (zero-overlap OOD firewall)",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp3_active_voi"
+        ],
+        "required_evidence_keys": [
+          "firewall_zero_overlap",
+          "mcnemar_voi"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "33b63344fc2a914e6623dc86d7dbf75d650ac15f887cf80e6a7488745a0e8ccd",
+        "resolution_note": "Zero-overlap 96-pair counterfactual VOI completed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T11:23:58Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H4_UNFAMILIAR_EIG",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Held-out non-sparse dynamics & active EIG exploration",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp4_unfamiliar_eig"
+        ],
+        "required_evidence_keys": [
+          "families",
+          "exploration_ablation"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "33b63344fc2a914e6623dc86d7dbf75d650ac15f887cf80e6a7488745a0e8ccd",
+        "resolution_note": "8 unfamiliar families (3 held-out) + EIG ablation completed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T11:23:58Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H5_MEMORY_TOMBSTONE",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "64-world continual memory, 0% tombstone ghost leak & depth 2..12 planning",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp5_memory_tombstone"
+        ],
+        "required_evidence_keys": [
+          "memory_and_tombstones",
+          "compositional_planning"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "33b63344fc2a914e6623dc86d7dbf75d650ac15f887cf80e6a7488745a0e8ccd",
+        "resolution_note": "64-world tombstone memory + depth 2..12 planning completed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T11:23:58Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H6_CAUSAL_AND_CONFIRM",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "SHA-256 frozen causal ablations, GAUNTLET v4 handoff & sealed ConfirmLock",
+        "kind": "CONFIRMATION_EVALUATION",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp6_causal_ablations",
+          "sealed_confirm"
+        ],
+        "required_evidence_keys": [
+          "weights_immutable_verified",
+          "confirm_receipt"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "33b63344fc2a914e6623dc86d7dbf75d650ac15f887cf80e6a7488745a0e8ccd",
+        "resolution_note": "SHA-256 causal ablations, GAUNTLET v4 handoff & sealed ConfirmLock completed.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T11:23:58Z",
+        "is_optional": false
+      }
+    ]
+  }
+}
