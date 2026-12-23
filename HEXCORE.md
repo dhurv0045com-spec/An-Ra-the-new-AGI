@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 10 concept discovery, neural correction and consolidation](Experiment%20Result/Xavier10/README.md)
+
 [Xavier 9.1 active skill learning and metacognition](Experiment%20Result/Xavier91/README.md)
 
 [Xavier 9 sensor calibration and switching tests](Experiment%20Result/Xavier9/README.md)

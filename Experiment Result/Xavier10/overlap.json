@@ -1,0 +1,362 @@
+[
+  {
+    "seed": 11101,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11101,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11101,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3068,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11101,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2865,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11102,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11102,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11102,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3071,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11102,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2860,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11103,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11103,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11103,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3069,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11103,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2862,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11104,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11104,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11104,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3064,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11104,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2891,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11105,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11105,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11105,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3068,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11105,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2867,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11106,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11106,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11106,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3070,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11106,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2868,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11107,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11107,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11107,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3068,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11107,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2861,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11108,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11108,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11108,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3069,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11108,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2853,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11109,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11109,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11109,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3070,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11109,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2863,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11110,
+    "radius": 12,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11110,
+    "radius": 7,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3072,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11110,
+    "radius": 5,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 3070,
+    "answered": 3072,
+    "n": 3072
+  },
+  {
+    "seed": 11110,
+    "radius": 3,
+    "groups": 6,
+    "distinct": 6,
+    "hits": 2879,
+    "answered": 3072,
+    "n": 3072
+  }
+]
