@@ -1,0 +1,304 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "forecaster_parameters": 21936656,
+  "runs": [
+    {
+      "seed": 13201,
+      "arm": "head",
+      "initial": [
+        0.217982679605484
+      ],
+      "waves": [
+        {
+          "before": [
+            0.19362084567546844
+          ],
+          "after": [
+            0.08697154372930527
+          ],
+          "step": 24,
+          "blocks_changed": 0,
+          "unrouted": [
+            0.09372753649950027
+          ],
+          "test": [
+            0.09372753649950027
+          ]
+        }
+      ],
+      "energy": [
+        2.567296266555786
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13201,
+      "arm": "random",
+      "initial": [
+        0.217982679605484
+      ],
+      "waves": [
+        {
+          "before": [
+            0.19362084567546844
+          ],
+          "after": [
+            0.08499350398778915
+          ],
+          "step": 24,
+          "blocks_changed": 7,
+          "unrouted": [
+            0.08174070715904236
+          ],
+          "test": [
+            0.08174070715904236
+          ]
+        }
+      ],
+      "energy": [
+        2.567296028137207
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13201,
+      "arm": "matched_interaction",
+      "initial": [
+        0.217982679605484
+      ],
+      "waves": [
+        {
+          "before": [
+            0.19362084567546844
+          ],
+          "after": [
+            0.0771951824426651
+          ],
+          "step": 24,
+          "blocks_changed": 7,
+          "unrouted": [
+            0.08080953359603882
+          ],
+          "test": [
+            0.08080953359603882
+          ]
+        }
+      ],
+      "energy": [
+        2.567296266555786
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13202,
+      "arm": "head",
+      "initial": [
+        0.17785659432411194
+      ],
+      "waves": [
+        {
+          "before": [
+            0.16293255984783173
+          ],
+          "after": [
+            0.0757707878947258
+          ],
+          "step": 24,
+          "blocks_changed": 0,
+          "unrouted": [
+            0.09949415177106857
+          ],
+          "test": [
+            0.09949415177106857
+          ]
+        }
+      ],
+      "energy": [
+        2.524895191192627
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13202,
+      "arm": "random",
+      "initial": [
+        0.17785659432411194
+      ],
+      "waves": [
+        {
+          "before": [
+            0.16293255984783173
+          ],
+          "after": [
+            0.05862610787153244
+          ],
+          "step": 24,
+          "blocks_changed": 7,
+          "unrouted": [
+            0.0650234967470169
+          ],
+          "test": [
+            0.0650234967470169
+          ]
+        }
+      ],
+      "energy": [
+        2.524895668029785
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13202,
+      "arm": "matched_interaction",
+      "initial": [
+        0.17785659432411194
+      ],
+      "waves": [
+        {
+          "before": [
+            0.16293255984783173
+          ],
+          "after": [
+            0.06974981725215912
+          ],
+          "step": 24,
+          "blocks_changed": 7,
+          "unrouted": [
+            0.08240269869565964
+          ],
+          "test": [
+            0.08240269869565964
+          ]
+        }
+      ],
+      "energy": [
+        2.524895191192627
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13203,
+      "arm": "head",
+      "initial": [
+        0.2712588608264923
+      ],
+      "waves": [
+        {
+          "before": [
+            0.27798521518707275
+          ],
+          "after": [
+            0.17326752841472626
+          ],
+          "step": 24,
+          "blocks_changed": 0,
+          "unrouted": [
+            0.15237542986869812
+          ],
+          "test": [
+            0.15237542986869812
+          ]
+        }
+      ],
+      "energy": [
+        2.73848819732666
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13203,
+      "arm": "random",
+      "initial": [
+        0.2712588608264923
+      ],
+      "waves": [
+        {
+          "before": [
+            0.27798521518707275
+          ],
+          "after": [
+            0.14960631728172302
+          ],
+          "step": 24,
+          "blocks_changed": 7,
+          "unrouted": [
+            0.13226379454135895
+          ],
+          "test": [
+            0.13226379454135895
+          ]
+        }
+      ],
+      "energy": [
+        2.73848819732666
+      ],
+      "observations": 176
+    },
+    {
+      "seed": 13203,
+      "arm": "matched_interaction",
+      "initial": [
+        0.2712588608264923
+      ],
+      "waves": [
+        {
+          "before": [
+            0.27798521518707275
+          ],
+          "after": [
+            0.12966430187225342
+          ],
+          "step": 24,
+          "blocks_changed": 7,
+          "unrouted": [
+            0.12165577709674835
+          ],
+          "test": [
+            0.12165577709674835
+          ]
+        }
+      ],
+      "energy": [
+        2.73848819732666
+      ],
+      "observations": 176
+    }
+  ],
+  "gate": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "ADAPTER_ERROR": 0
+  },
+  "before": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "design": "matched_interaction",
+  "protected": {
+    "states": 512,
+    "concepts": 1536,
+    "skills": 24
+  },
+  "after": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  },
+  "cold": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "peak_bytes": 918444032
+}

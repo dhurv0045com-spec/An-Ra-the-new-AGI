@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 11 observation-driven experiment design and backbone updates](Experiment%20Result/Xavier11/README.md)
+
 [Xavier 10 concept discovery, neural correction and consolidation](Experiment%20Result/Xavier10/README.md)
 
 [Xavier 9.1 active skill learning and metacognition](Experiment%20Result/Xavier91/README.md)

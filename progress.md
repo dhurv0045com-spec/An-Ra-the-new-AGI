@@ -853,3 +853,7 @@ Ran fresh feedback and sensor controls on RTX 4050. Passed 92 tests. Dropout cov
 ### 2026-12-23 - Codex - Xavier 10 continuous concept discovery and neural correction
 Ran three RTX 4050 trials. Six classifiers served twelve discovered contexts per run. Consolidated accuracy 17161/18432, clean-only control 17075/18432.
 All 27648 repeated decisions matched. Verified 24 legacy tables after reload. Passed 106 tests. Synthetic feedback only, no sealed confirmation.
+
+### 2026-12-23 - Codex - Xavier 11 observation-driven experiment design
+Trained the experimental seven-block backbone on RTX 4050. Eight of nine active updates accepted. Routed retention and checkpoint checks passed.
+Active neural MSE 0.05945 versus random 0.05906 and readout-only 0.08355. Tested linear, quadratic and matched-energy controls. Passed 115 tests. No sealed confirmation.
