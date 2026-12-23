@@ -752,9 +752,16 @@ class Xavier7:
         cs["grand_total_params"] = cs["total_params"] + voc_p
         return cs
 
+    def _extra_state(self) -> dict:
+        return {}
+
+    def _load_extra(self, data: dict) -> None:
+        pass
+
     def save(self, path: str | Path) -> None:
         torch.save(
             {
+                **self._extra_state(),
                 "format": self.FORMAT,
                 "core": self.core.export_state(),
                 "voc_head": {k: v.detach().cpu() for k, v in self.voc_head.state_dict().items()},
@@ -778,4 +785,5 @@ class Xavier7:
         agent.tracker = Tracker7.restore(payload["tracker"], device=agent.device)
         agent.online_pseudo_accepted = int(payload.get("online_pseudo_accepted", 0))
         agent.online_pseudo_rejected = int(payload.get("online_pseudo_rejected", 0))
+        agent._load_extra(payload)
         return agent

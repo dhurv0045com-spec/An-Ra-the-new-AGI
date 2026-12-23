@@ -1,0 +1,410 @@
+{
+  "trainable": 21932670,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "steps": 0,
+  "gate": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "ADAPTER_ERROR": 0
+  },
+  "before": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "rules": 12506,
+  "tasks": [
+    {
+      "name": "skill-0",
+      "bits": [
+        3,
+        4,
+        2
+      ],
+      "mapping": 169,
+      "active": 21,
+      "active_hits": 128,
+      "random": 25,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-1",
+      "bits": [
+        6,
+        2,
+        5
+      ],
+      "mapping": 13,
+      "active": 22,
+      "active_hits": 128,
+      "random": 36,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-2",
+      "bits": [
+        0,
+        1,
+        2
+      ],
+      "mapping": 142,
+      "active": 21,
+      "active_hits": 128,
+      "random": 23,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-3",
+      "bits": [
+        4,
+        6,
+        5
+      ],
+      "mapping": 158,
+      "active": 22,
+      "active_hits": 128,
+      "random": 26,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-4",
+      "bits": [
+        2,
+        6,
+        5
+      ],
+      "mapping": 77,
+      "active": 21,
+      "active_hits": 128,
+      "random": 30,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-5",
+      "bits": [
+        3,
+        5,
+        1
+      ],
+      "mapping": 42,
+      "active": 22,
+      "active_hits": 128,
+      "random": 61,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-6",
+      "bits": [
+        0,
+        7,
+        5
+      ],
+      "mapping": 9,
+      "active": 22,
+      "active_hits": 128,
+      "random": 24,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-7",
+      "bits": [
+        4,
+        6,
+        1
+      ],
+      "mapping": 178,
+      "active": 21,
+      "active_hits": 128,
+      "random": 29,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-8",
+      "bits": [
+        6,
+        3,
+        5
+      ],
+      "mapping": 5,
+      "active": 22,
+      "active_hits": 128,
+      "random": 26,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-9",
+      "bits": [
+        0,
+        7,
+        3
+      ],
+      "mapping": 50,
+      "active": 22,
+      "active_hits": 128,
+      "random": 32,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-10",
+      "bits": [
+        1,
+        3,
+        5
+      ],
+      "mapping": 137,
+      "active": 22,
+      "active_hits": 128,
+      "random": 34,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-11",
+      "bits": [
+        2,
+        1,
+        3
+      ],
+      "mapping": 111,
+      "active": 22,
+      "active_hits": 128,
+      "random": 20,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-12",
+      "bits": [
+        7,
+        3,
+        2
+      ],
+      "mapping": 204,
+      "active": 24,
+      "active_hits": 128,
+      "random": 50,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-13",
+      "bits": [
+        4,
+        1,
+        3
+      ],
+      "mapping": 51,
+      "active": 24,
+      "active_hits": 128,
+      "random": 57,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-14",
+      "bits": [
+        1,
+        3,
+        2
+      ],
+      "mapping": 43,
+      "active": 21,
+      "active_hits": 128,
+      "random": 31,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-15",
+      "bits": [
+        3,
+        0,
+        4
+      ],
+      "mapping": 25,
+      "active": 22,
+      "active_hits": 128,
+      "random": 39,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-16",
+      "bits": [
+        1,
+        2,
+        3
+      ],
+      "mapping": 158,
+      "active": 22,
+      "active_hits": 128,
+      "random": 38,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-17",
+      "bits": [
+        7,
+        0,
+        4
+      ],
+      "mapping": 227,
+      "active": 22,
+      "active_hits": 128,
+      "random": 20,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-18",
+      "bits": [
+        6,
+        7,
+        1
+      ],
+      "mapping": 44,
+      "active": 22,
+      "active_hits": 128,
+      "random": 23,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-19",
+      "bits": [
+        5,
+        1,
+        7
+      ],
+      "mapping": 172,
+      "active": 22,
+      "active_hits": 128,
+      "random": 28,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-20",
+      "bits": [
+        4,
+        1,
+        5
+      ],
+      "mapping": 147,
+      "active": 22,
+      "active_hits": 128,
+      "random": 25,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-21",
+      "bits": [
+        7,
+        6,
+        5
+      ],
+      "mapping": 113,
+      "active": 21,
+      "active_hits": 128,
+      "random": 29,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-22",
+      "bits": [
+        7,
+        0,
+        3
+      ],
+      "mapping": 47,
+      "active": 22,
+      "active_hits": 128,
+      "random": 41,
+      "random_hits": 128
+    },
+    {
+      "name": "skill-23",
+      "bits": [
+        5,
+        4,
+        6
+      ],
+      "mapping": 88,
+      "active": 22,
+      "active_hits": 128,
+      "random": 29,
+      "random_hits": 128
+    }
+  ],
+  "retention_checks": 276,
+  "noisy": {
+    "moderate": {
+      "always": {
+        "answers": 1024,
+        "errors": 3
+      },
+      "score": {
+        "answers": 1014,
+        "errors": 1
+      },
+      "feedback": {
+        "answers": 1014,
+        "errors": 1
+      }
+    },
+    "stress": {
+      "always": {
+        "answers": 1024,
+        "errors": 21
+      },
+      "score": {
+        "answers": 982,
+        "errors": 13
+      },
+      "feedback": {
+        "answers": 982,
+        "errors": 13
+      }
+    },
+    "channel_dropout": {
+      "always": {
+        "answers": 1024,
+        "errors": 110
+      },
+      "score": {
+        "answers": 928,
+        "errors": 71
+      },
+      "feedback": {
+        "answers": 0,
+        "errors": 0
+      }
+    },
+    "adversarial_polarity_flip": {
+      "always": {
+        "answers": 1024,
+        "errors": 343
+      },
+      "score": {
+        "answers": 796,
+        "errors": 244
+      },
+      "feedback": {
+        "answers": 0,
+        "errors": 0
+      }
+    }
+  },
+  "unchanged": 512,
+  "after": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  },
+  "cold": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  }
+}
