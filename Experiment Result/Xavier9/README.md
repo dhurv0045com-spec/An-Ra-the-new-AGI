@@ -14,19 +14,21 @@ The previous live numeric adapter returned decoded states. Its cold loader retur
 
 ## Paired local results
 
-[Per-seed counts](local.json) cover four seeds and 2,048 exact-state predictions per row, including the uncalibrated first 64 frames of each 512-frame stream. All three columns share identical neural weights. X7 uses the original calibrator updated after each 64-frame block. X9 uses the signed fit. Frozen bypasses adaptation. These are sensor accuracy scores, independent of the planning and query heads.
+[Per-seed counts](local.json) cover four seeds and 2,048 exact-state predictions per row, including the uncalibrated first 64 frames of each 512-frame stream. All columns share identical neural weights. X7 original uses the original calibrator updated after each 64-frame block. X9 uses the signed fit. Frozen bypasses adaptation. These are sensor accuracy scores, independent of the planning and query heads.
 
-| Condition | Frozen | X7 calibration | X9 calibration |
-|---|---:|---:|---:|
-| Reversed polarity | 3.22% | 1.56% | 87.74% |
-| Gradual drift | 45.21% | 75.34% | 96.44% |
-| Gain and crosstalk | 6.10% | 84.18% | 87.45% |
-| Channel dropout | 59.62% | 60.64% | 59.62% |
-| Stress | 92.04% | 92.04% | 92.04% |
-| Moderate | 99.37% | 99.37% | 99.37% |
-| Sign shear | 88.67% | 76.46% | 88.67% |
-| Mild crosstalk | 98.24% | 99.32% | 99.51% |
-| Four additional sign masks | 36.18% | 35.01% | 91.94% |
+| Condition | Frozen | X7 original | X7 patched | X9 calibration |
+|---|---:|---:|---:|---:|
+| Reversed polarity | 3.22% | 1.56% | 87.55% | 87.74% |
+| Gradual drift | 45.21% | 75.34% | 75.34% | 96.44% |
+| Gain and crosstalk | 6.10% | 84.18% | 84.18% | 87.45% |
+| Channel dropout | 59.62% | 60.64% | 60.64% | 59.62% |
+| Stress | 92.04% | 92.04% | 92.04% | 92.04% |
+| Moderate | 99.37% | 99.37% | 99.37% | 99.37% |
+| Sign shear | 88.67% | 76.46% | 76.46% | 88.67% |
+| Mild crosstalk | 98.24% | 99.32% | 99.32% | 99.51% |
+| Four additional sign masks | 36.18% | 35.01% | 69.92% | 91.94% |
+
+The [patched comparison](patched.json) reruns the same checkpoint after integrating d7bc7583, which independently added signed whitening and corrected the Xavier 7 cold callback. All 36 frozen and Xavier 9 counts reproduced exactly. The patched polarity result is essentially tied. The strongest differences are on gradual drift and the four additional sign masks. Reproducing on the current branch uses the patched baseline.
 
 The 1.02 percentage point dropout regression remains open. Recovering missing measurements likely requires temporal evidence. Known prototypes and near-balanced digit frequencies limit the generality of this experiment.
 
@@ -35,7 +37,7 @@ The 1.02 percentage point dropout regression remains open. Recovering missing me
 The [follow-up](switch.json) changes polarity every 173 frames across all 16 sign masks, with no resets or phase hints. Each stream has 2,768 frames. The first stream motivated the shorter windows. A second uses a different order, states and noise. This exploratory comparison reuses the trained weights.
 
 | Calibration interval | Seed 9351 | Seed 9352 | Combined final 64 frames of each phase |
-|---|---:|---:|---:|
+|---|---:|---:|---:|---:|
 | 64 | 1624 | 1719 | 2037/2048 |
 | 32 | 2172 | 2169 | 2039/2048 |
 | 16 | 2476 | 2471 | 2035/2048 |

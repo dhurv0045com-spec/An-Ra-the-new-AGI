@@ -839,3 +839,4 @@ Recovered 32/32 moderate and 31/32 heavy phases. Preserved six prior tables and 
 ### 2026-12-23 - Codex - Xavier 9 signed sensor calibration
 Verified the Xavier 7 owner archive. Trained a fresh 21.93M core on CUDA. Cold I02 passed 4/4 and 83 regression tests passed.
 On two exploratory switching streams, 16-frame calibration reached 4947/5536 versus 3343/5536 at 64. Dropout remains open. No sealed confirmation.
+Integrated d7bc7583 and rescored the patched baseline. All 87 regression tests passed. Patched X7 essentially ties X9 on fixed polarity.
