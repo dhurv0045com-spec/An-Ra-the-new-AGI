@@ -948,4 +948,13 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
   - `r4_ab_csb_gsnp_primreplay` tied `r4_ab_none_primreplay` **exactly** across all 5 seeds (`Task A 37.19%`, `Task B 43.44%`, `0.00pp` delta, `+18.9 s/fit` overhead); both failed `prior_competence >= 0.60`.
 - Published `Experiment Result/VX9.5/{WAVE4_REPORT.md,WAVE4_AUDIT.json,PRIOR_SELECTION_FOR_WAVE5.json}`. Staying at V9.5 pending optimization/horizon & R3 encoder-vs-route diagnostics.
 
+### 2026-12-23 | Antigravity | Upgrade Briareus to V3.2, pass CPU learning gate, & repin Wave 4 (`CODE_SHA_V5` `596b24ec`)
+- Fixed all root-cause defects identified from Wave 4 (`briareus.py`, `worker.py`, `eval_vx95.py`, `recipes.py`, `judge.py`): full 4-col `[dst, src, a, b]` program input with decoupled `prog_dst/src` routing MLP, composed factorized `M₁ @ M₂` operator bank, gated shared register overwrite + pure local state propagation (fixed `0.5^t` dilution & dead `14.8%` shared path), calibrated log-prob mixing, step-aligned `MultiheadAttention` pointer over `raw_tokens` with short→long curriculum, masked identity no-op `step_mask` for primitive replay, domain-general learned `BayesianOperatorBank` (`H=512` at `w>=32`) with padding-invariant `n_distinct` abstention + `demo_ce`/ambiguous masking, multi-batch soft-projected `SubspaceProtector` with dimension-aware rank cap, deterministic warmup+cosine LR (`1/sqrt(width/512)`), `6,144` S20 updates (`batch=32, lr=1e-3` for R3), and real public `raw_tokens` wiring in Gauntlet adapter.
+- CPU learning gate (`w=64`, vs old Wave 4 S20 4,096 GPU steps):
+  - **R0/R2 (400 steps):** `r0_pref_plus` `88.3%` (was `42.66%`), `r2_rel_pre` `87.5%` (`L4=37.5%`), `r2_rel_post` `87.5%` (was `40.16%`).
+  - **R3 mod-11 (1,200 steps, `bsz=32`):** `r3_center_learned` **`21.9%`** vs `6.2%` unpaired (was `3.12%` vs `11.25%`), `r3_pointer` **`18.8%`** vs `6.2%` unpaired (`ren=18.8%`), both **`justified_abstention=100.0%, false_abstention=0.0%`**.
+  - **R4 (400 steps):** `r4_ab_none_noreplay` `B+0 A=100.0% → final A=89.1%/B=100.0%` (`-10.9pp` real forgetting), `r4_ab_none_primreplay` **`A=97.7%/B=100.0%`** (was `37.19%/43.44%`), `r4_ab_csb_gsnp_primreplay` **`A=94.5%/B=100.0%`**.
+- Verified `30 passed in 33.09s` across all 6 pytest suites (`test_vx95_*.py` + `test_gauntlet_v95_judge.py`) and clean-checkout `git archive 596b24ec` (auto-discovers updated `PRIOR_SELECTION_FOR_WAVE4.json`, hydrates **45 S20 jobs** across 9 arms at `6,144` updates, Wave 5 stays fail-closed blocked, all 5 notebooks byte-verified & compiled).
+
+
 
