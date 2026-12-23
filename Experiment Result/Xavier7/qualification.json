@@ -1,0 +1,837 @@
+{
+  "schema": "anra-xavier7-palantiri-gauntlet-campaign-v1",
+  "timestamp_utc": "2026-12-23T04:00:01Z",
+  "mode": "quick",
+  "campaign_scope": "QUICK_LOCAL_QUALIFICATION_PENDING_KAGGLE_20M",
+  "source_commit": "0000000000000000000000000000000000000000",
+  "wall_seconds": 12.595,
+  "within_budget": true,
+  "hardware": {
+    "gpu_count": 1,
+    "devices": [
+      "NVIDIA GeForce RTX 4050 Laptop GPU"
+    ],
+    "dual_gpu_parallel": false
+  },
+  "param_audit_20m": {
+    "xavier5_core_trainable_params": 22086149,
+    "xavier5_dual_backbone_total_params": 44172298,
+    "xavier7_single_backbone_trainable_params": 21932670,
+    "xavier7_single_backbone_total_params": 21934538,
+    "core_param_match_ratio": 0.99305,
+    "total_memory_reduction_vs_xavier5_pct": 50.34
+  },
+  "observatory_preflight": {
+    "palantiri_level8_shields": {
+      "passed": true,
+      "passed_shields": 10,
+      "total_shields": 10
+    },
+    "scorer_canaries": {
+      "passed": true,
+      "oracle_canary": 1.0,
+      "deliberate_failure_canary": 0.0,
+      "abstain_canary": 0.0
+    },
+    "gauntlet_calibrate_v4": {
+      "skipped": true
+    }
+  },
+  "gauntlet_v4": {
+    "stage0_x5": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage0_x7": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x5_pre": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x7_pre": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x5_fin": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x7_muonv4_fin": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_x7_adamw_fin": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage2_campaign": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval_x7_handoff": {
+      "PASS": 3,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "adapter_errors_total": 0,
+    "handoff_x7_sha256": "4373fe3dff0b54ffc12fe2406502ab4265aaead6b7d613483821390097295d7b",
+    "handoff_x5_exported": false
+  },
+  "experiences": {
+    "exp1_matched_20m": {
+      "experience": "exp1_matched_20m_training_arena",
+      "preset": "quick",
+      "scale": "tiny",
+      "steps": 10,
+      "batch_size": 16,
+      "stream_sha256": "14e47df6cba40c3687b189e2a344ae09626ffa00cfaf01ead30ba8d7d9397227",
+      "runs": [
+        {
+          "seed": 7101,
+          "scale": "tiny",
+          "x5_trainable_params": 69381,
+          "x5_dual_backbone_total_est": 138762,
+          "x7_trainable_params": 104846,
+          "arms": {
+            "xavier5_adamw": {
+              "wall_s": 0.366,
+              "peak_vram_bytes": 23701504,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.629
+                },
+                {
+                  "step": 5,
+                  "loss": 1.28296
+                },
+                {
+                  "step": 10,
+                  "loss": 0.72855
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 23,
+                  "total": 64,
+                  "acc": 0.35938
+                },
+                "moderate": {
+                  "hits": 24,
+                  "total": 64,
+                  "acc": 0.375
+                },
+                "stress": {
+                  "hits": 21,
+                  "total": 64,
+                  "acc": 0.32812
+                },
+                "archive": {
+                  "hits": 15,
+                  "total": 32,
+                  "acc": 0.46875
+                }
+              }
+            },
+            "xavier7_muonv4": {
+              "wall_s": 0.969,
+              "peak_vram_bytes": 25970688,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.7312
+                },
+                {
+                  "step": 5,
+                  "loss": 1.25595
+                },
+                {
+                  "step": 10,
+                  "loss": 0.82132
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 25,
+                  "total": 64,
+                  "acc": 0.39062
+                },
+                "moderate": {
+                  "hits": 30,
+                  "total": 64,
+                  "acc": 0.46875
+                },
+                "stress": {
+                  "hits": 16,
+                  "total": 64,
+                  "acc": 0.25
+                },
+                "archive": {
+                  "hits": 15,
+                  "total": 32,
+                  "acc": 0.46875
+                }
+              },
+              "muon_weyl": {
+                "checks": 32,
+                "projections": 4,
+                "max_spectral_ratio": 1.2947
+              }
+            },
+            "xavier7_adamw": {
+              "wall_s": 0.475,
+              "peak_vram_bytes": 26444288,
+              "curve": [
+                {
+                  "step": 1,
+                  "loss": 1.7312
+                },
+                {
+                  "step": 5,
+                  "loss": 1.09001
+                },
+                {
+                  "step": 10,
+                  "loss": 0.54404
+                }
+              ],
+              "scores": {
+                "pilot": {
+                  "hits": 48,
+                  "total": 64,
+                  "acc": 0.75
+                },
+                "moderate": {
+                  "hits": 40,
+                  "total": 64,
+                  "acc": 0.625
+                },
+                "stress": {
+                  "hits": 34,
+                  "total": 64,
+                  "acc": 0.53125
+                },
+                "archive": {
+                  "hits": 23,
+                  "total": 32,
+                  "acc": 0.71875
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "exp2_online_drift": {
+      "experience": "exp2_online_sensor_drift_adaptation",
+      "preset": "quick",
+      "sfpe_expanded_rank": 16,
+      "sfpe_exact_logit_drift": 0.0,
+      "regimes": {
+        "mild_crosstalk": {
+          "xavier5_frozen": {
+            "stream_acc": 0.47917
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.4375,
+            "post_acc": 0.4375,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.4375,
+            "post_acc": 0.33333,
+            "archive_pre": 0.46875,
+            "archive_post": 0.375,
+            "archive_retention": 0.8,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.4375,
+            "post_acc": 0.33333,
+            "archive_pre": 0.46875,
+            "archive_post": 0.40625,
+            "archive_retention": 0.86667,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.4375,
+            "post_acc": 0.4375,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 24,
+            "rollbacks": 0
+          }
+        },
+        "gain_crosstalk": {
+          "xavier5_frozen": {
+            "stream_acc": 0.02083
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.0,
+            "post_acc": 0.0,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.0,
+            "post_acc": 0.0,
+            "archive_pre": 0.46875,
+            "archive_post": 0.40625,
+            "archive_retention": 0.86667,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.0,
+            "post_acc": 0.0,
+            "archive_pre": 0.46875,
+            "archive_post": 0.4375,
+            "archive_retention": 0.93333,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.375,
+            "post_acc": 0.39583,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": -0.5,
+            "expansions": 24,
+            "rollbacks": 0
+          }
+        },
+        "sign_shear": {
+          "xavier5_frozen": {
+            "stream_acc": 0.10417
+          },
+          "xavier7_frozen": {
+            "pre_acc": 0.04167,
+            "post_acc": 0.04167,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_naive_online": {
+            "pre_acc": 0.04167,
+            "post_acc": 0.04167,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_replay_only": {
+            "pre_acc": 0.04167,
+            "post_acc": 0.04167,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.0,
+            "expansions": 0,
+            "rollbacks": 0
+          },
+          "xavier7_xavier7_consolidated": {
+            "pre_acc": 0.25,
+            "post_acc": 0.25,
+            "archive_pre": 0.46875,
+            "archive_post": 0.46875,
+            "archive_retention": 1.0,
+            "viterbi_lift": 0.20833,
+            "expansions": 24,
+            "rollbacks": 0
+          }
+        }
+      }
+    },
+    "exp3_active_voi": {
+      "experience": "exp3_paid_active_voi_counterfactual",
+      "preset": "quick",
+      "firewall_zero_overlap": true,
+      "n_train_pairs": 48,
+      "n_confirm_pairs": 24,
+      "policies": {
+        "xavier7_voc": {
+          "both_sides_hits": 24,
+          "both_sides_acc": 1.0,
+          "mean_realized_utility": 0.54556
+        },
+        "xavier5_confidence": {
+          "both_sides_hits": 0,
+          "both_sides_acc": 0.0,
+          "mean_realized_utility": 0.39352
+        },
+        "fixed_answer": {
+          "both_sides_hits": 0,
+          "both_sides_acc": 0.0,
+          "mean_realized_utility": 0.5
+        },
+        "always_query": {
+          "both_sides_hits": 0,
+          "both_sides_acc": 0.0,
+          "mean_realized_utility": 0.21504
+        },
+        "exact_voi_oracle": {
+          "both_sides_hits": 24,
+          "both_sides_acc": 1.0,
+          "mean_realized_utility": 0.54556
+        }
+      }
+    },
+    "exp4_unfamiliar_eig": {
+      "experience": "exp4_unfamiliar_dynamics_and_eig",
+      "preset": "quick",
+      "families": {
+        "xor_parity": {
+          "split": "dev",
+          "xavier5_sparse": 0.5,
+          "xavier6_walsh": 1.0,
+          "xavier7_huber_film": 1.0
+        },
+        "nibble_rotate_add": {
+          "split": "heldout",
+          "xavier5_sparse": 0.20801,
+          "xavier6_walsh": 0.42188,
+          "xavier7_huber_film": 0.42383
+        },
+        "feistel_round": {
+          "split": "heldout",
+          "xavier5_sparse": 0.0249,
+          "xavier6_walsh": 0.64551,
+          "xavier7_huber_film": 0.64648
+        }
+      },
+      "exploration_ablation": {
+        "active_eig": {
+          "final_acc": 0.0,
+          "steps_to_85pct": -1
+        },
+        "random": {
+          "final_acc": 0.0,
+          "steps_to_85pct": -1
+        }
+      }
+    },
+    "exp5_memory_tombstone": {
+      "experience": "exp5_long_horizon_tombstone_and_compositional",
+      "preset": "quick",
+      "memory_and_tombstones": {
+        "x5": {
+          "stored_schemas": 16,
+          "late_worlds_hit": 0,
+          "late_worlds_total": 16,
+          "returns_hit": 1,
+          "returns_total": 4,
+          "refusals": 0,
+          "tombstones": 0,
+          "ghost_leaks": 0
+        },
+        "x6": {
+          "stored_schemas": 41,
+          "late_worlds_hit": 0,
+          "late_worlds_total": 16,
+          "returns_hit": 0,
+          "returns_total": 4,
+          "refusals": 0,
+          "tombstones": 0,
+          "ghost_leaks": 0
+        },
+        "x7": {
+          "stored_schemas": 40,
+          "late_worlds_hit": 1,
+          "late_worlds_total": 16,
+          "returns_hit": 1,
+          "returns_total": 4,
+          "refusals": 0,
+          "tombstones": 2,
+          "ghost_leaks": 0
+        }
+      },
+      "compositional_planning": {
+        "depth_2": {
+          "solved": 4,
+          "total": 4
+        },
+        "depth_4": {
+          "solved": 4,
+          "total": 4
+        },
+        "depth_8": {
+          "solved": 4,
+          "total": 4
+        }
+      }
+    },
+    "exp6_causal_ablations": {
+      "experience": "exp6_palantiri_causal_ablations",
+      "preset": "quick",
+      "weights_sha256_before": "851f61ae26020e5d408eaf6bab5cb651d4f8f35128da02f8405d3932bd3369e9",
+      "weights_sha256_after": "851f61ae26020e5d408eaf6bab5cb651d4f8f35128da02f8405d3932bd3369e9",
+      "weights_immutable_verified": true,
+      "baseline_gain_crosstalk_acc": 0.39583,
+      "ablations": {
+        "disable_state_scan": {
+          "acc": 0.1875,
+          "causal_delta": 0.20833,
+          "max_logit_delta": 1.119619
+        },
+        "disable_subspace_adapters": {
+          "acc": 0.35417,
+          "causal_delta": 0.04167
+        },
+        "disable_whitening": {
+          "acc": 0.0,
+          "causal_delta": 0.39583,
+          "max_logit_delta": 2.680912
+        }
+      }
+    }
+  },
+  "statistics": {
+    "mcnemar_exp1_stress": {
+      "schema": "anra-planthir-mcnemar-v1",
+      "n": 64,
+      "both_correct": 10,
+      "both_wrong": 37,
+      "b_baseline_only": 11,
+      "c_treatment_only": 6,
+      "discordant": 17,
+      "accuracy_delta": -0.078125,
+      "p_value": 0.332305908203125,
+      "significant_at_005": false,
+      "computation_method": "exact_integer"
+    },
+    "mcnemar_exp1_moderate": {
+      "schema": "anra-planthir-mcnemar-v1",
+      "n": 64,
+      "both_correct": 11,
+      "both_wrong": 21,
+      "b_baseline_only": 13,
+      "c_treatment_only": 19,
+      "discordant": 32,
+      "accuracy_delta": 0.09375,
+      "p_value": 0.37708558747544885,
+      "significant_at_005": false,
+      "computation_method": "exact_integer"
+    },
+    "mcnemar_exp3_voi": {
+      "schema": "anra-planthir-mcnemar-v1",
+      "n": 24,
+      "both_correct": 0,
+      "both_wrong": 0,
+      "b_baseline_only": 0,
+      "c_treatment_only": 24,
+      "discordant": 24,
+      "accuracy_delta": 1.0,
+      "p_value": 1.1920928955078125e-07,
+      "significant_at_005": true,
+      "computation_method": "exact_integer"
+    },
+    "bootstrap_exp4_unfamiliar_families": {
+      "schema": "anra-planthir-family-bootstrap-v1",
+      "n_families": 3,
+      "resamples": 400,
+      "alpha": 0.05,
+      "control_mean": 0.24430333333333332,
+      "treatment_mean": 0.6901033333333334,
+      "mean_delta": 0.4458,
+      "positive_count": 3,
+      "negative_count": 0,
+      "tie_count": 0,
+      "variance_status": "NONZERO_VARIANCE",
+      "sign_flip_p_value": 0.25,
+      "ci_low": 0.3105466666666667,
+      "ci_high": 0.62158,
+      "bootstrap_p_two_sided": 0.0
+    },
+    "holm_bonferroni": {
+      "schema": "anra-planthir-holm-bonferroni-v1",
+      "alpha": 0.05,
+      "m": 3,
+      "adjusted_p_values": {
+        "exp3_voi_mcnemar": 3.5762786865234375e-07,
+        "exp1_stress_mcnemar": 0.66461181640625,
+        "exp1_moderate_mcnemar": 0.66461181640625
+      },
+      "adjusted_list": [
+        0.66461181640625,
+        0.66461181640625,
+        3.5762786865234375e-07
+      ],
+      "rejected": {
+        "exp1_stress_mcnemar": false,
+        "exp1_moderate_mcnemar": false,
+        "exp3_voi_mcnemar": true
+      },
+      "rejected_keys": [
+        "exp3_voi_mcnemar"
+      ]
+    }
+  },
+  "sealed_confirmation": {
+    "panel_id": "xavier7_sealed_confirm_v1",
+    "n_confirm_examples": 64,
+    "xavier5_stress_acc": 0.25,
+    "xavier7_stress_acc": 0.23438,
+    "xavier5_gain_crosstalk_acc": 0.0,
+    "xavier7_gain_crosstalk_acc": 0.46875,
+    "cold_rescore_verified": true,
+    "weights_immutable_verified": true
+  },
+  "confirm_lock_receipt": {
+    "schema": "anra-planthir-confirm-lock-inspect-v1",
+    "exists": true,
+    "lock_path": "C:\\Users\\ankit\\AppData\\Local\\Temp\\x7_nb_iso_u_bxh0vk\\out\\confirm_lock.json",
+    "status": "SEALED",
+    "custody_status": "UNLOCK_READY",
+    "unlocked": false,
+    "confirmation_executed": false,
+    "confirmation_receipt": null,
+    "access_count": 1,
+    "lock_sha256": "3f159a3e25797f995c278c691b769e0e6bf4d7362b87856544ba2239024ce0c8",
+    "required_job_ids": [
+      "exp1_matched_20m",
+      "exp2_online_drift",
+      "exp3_active_voi",
+      "exp4_unfamiliar_eig",
+      "exp5_memory_tombstone",
+      "exp6_causal_ablations"
+    ],
+    "completed_required_jobs": [
+      "exp1_matched_20m",
+      "exp2_online_drift",
+      "exp3_active_voi",
+      "exp4_unfamiliar_eig",
+      "exp5_memory_tombstone",
+      "exp6_causal_ablations"
+    ],
+    "pending_confirm_jobs": [],
+    "unlock_receipt": null,
+    "defects": []
+  },
+  "palantiri_completion": {
+    "schema": "anra-planthir-obligation-ledger-v1",
+    "program": "XAVIER7_HEAD_TO_HEAD",
+    "total_obligations": 6,
+    "counts_by_status": {
+      "PENDING": 2,
+      "COMPLETED": 4,
+      "REPLACED": 0,
+      "FALSIFIED": 0,
+      "BLOCKED": 0
+    },
+    "required_coverage": {
+      "completed": 0,
+      "total": 6
+    },
+    "optional_coverage": {
+      "completed": 0,
+      "total": 0
+    },
+    "core_complete": false,
+    "training_complete": true,
+    "delivery_verified": true,
+    "scientific_obligations_resolved": false,
+    "independent_replication_eligible": false,
+    "scientifically_complete": false,
+    "cause_status": "UNSPECIFIED",
+    "promotion_eligible": false,
+    "unresolved_obligation_ids": [
+      "OBL_H1_MATCHED_20M",
+      "OBL_H2_ONLINE_DRIFT",
+      "OBL_H3_ACTIVE_VOI",
+      "OBL_H4_UNFAMILIAR_EIG",
+      "OBL_H5_MEMORY_TOMBSTONE",
+      "OBL_H6_CAUSAL_AND_CONFIRM"
+    ],
+    "optional_unresolved_obligation_ids": [],
+    "missing_confirmation_obligations": [],
+    "defects": [
+      "OBLIGATION_MISSING_EVIDENCE:OBL_H2_ONLINE_DRIFT:['sfpe_exact_logit_drift', 'regimes']",
+      "OBLIGATION_MISSING_EVIDENCE:OBL_H3_ACTIVE_VOI:['firewall_zero_overlap', 'mcnemar_voi']",
+      "OBLIGATION_MISSING_EVIDENCE:OBL_H4_UNFAMILIAR_EIG:['families', 'exploration_ablation']",
+      "OBLIGATION_MISSING_EVIDENCE:OBL_H5_MEMORY_TOMBSTONE:['memory_and_tombstones', 'compositional_planning']"
+    ],
+    "obligations": [
+      {
+        "obligation_id": "OBL_H1_MATCHED_20M",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Exposure-matched ~22M Xavier 5 vs Xavier 7 (MuonV4 & AdamW control)",
+        "kind": "EXPOSURE_MATCHED_COMPARISON",
+        "status": "PENDING",
+        "required_job_ids": [
+          "exp1_matched_20m"
+        ],
+        "required_evidence_keys": [
+          "stream_sha256",
+          "mcnemar_exp1"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": null,
+        "resolution_note": "",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T03:59:50Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H2_ONLINE_DRIFT",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Zero-label unseen sensor drift recovery with zero archive forgetting",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp2_online_drift"
+        ],
+        "required_evidence_keys": [
+          "sfpe_exact_logit_drift",
+          "regimes"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "97c05a2330420d901d6072fd195d04e3a7386c2708a181166a85896bdf552ced",
+        "resolution_note": "Quick local qualification canary passed (tiny scale).",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T04:00:01Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H3_ACTIVE_VOI",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Paid active VOI counterfactual switching (zero-overlap OOD firewall)",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp3_active_voi"
+        ],
+        "required_evidence_keys": [
+          "firewall_zero_overlap",
+          "mcnemar_voi"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "97c05a2330420d901d6072fd195d04e3a7386c2708a181166a85896bdf552ced",
+        "resolution_note": "Quick local qualification canary passed (tiny scale).",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T04:00:01Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H4_UNFAMILIAR_EIG",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "Held-out non-sparse dynamics & active EIG exploration",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp4_unfamiliar_eig"
+        ],
+        "required_evidence_keys": [
+          "families",
+          "exploration_ablation"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "97c05a2330420d901d6072fd195d04e3a7386c2708a181166a85896bdf552ced",
+        "resolution_note": "Quick local qualification canary passed (tiny scale).",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T04:00:01Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H5_MEMORY_TOMBSTONE",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "64-world continual memory, 0% tombstone ghost leak & depth 2..12 planning",
+        "kind": "PRIMARY_HYPOTHESIS",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "exp5_memory_tombstone"
+        ],
+        "required_evidence_keys": [
+          "memory_and_tombstones",
+          "compositional_planning"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "97c05a2330420d901d6072fd195d04e3a7386c2708a181166a85896bdf552ced",
+        "resolution_note": "Quick local qualification canary passed (tiny scale).",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T04:00:01Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_H6_CAUSAL_AND_CONFIRM",
+        "program": "XAVIER7_HEAD_TO_HEAD",
+        "title": "SHA-256 frozen causal ablations, GAUNTLET v4 handoff & sealed ConfirmLock",
+        "kind": "CONFIRMATION_EVALUATION",
+        "status": "PENDING",
+        "required_job_ids": [
+          "exp6_causal_ablations",
+          "sealed_confirm"
+        ],
+        "required_evidence_keys": [
+          "weights_immutable_verified",
+          "confirm_receipt"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": null,
+        "resolution_note": "",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-23T03:59:50Z",
+        "is_optional": false
+      }
+    ]
+  }
+}
