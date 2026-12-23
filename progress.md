@@ -974,6 +974,13 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 - Recorded explicit `owner_waiver` alongside preserved `strict_auto_gate_raw` in `Experiment Result/VX9.5/PRIOR_SELECTION_FOR_WAVE5.json` (**15 S50 fits**: `r0_pref_plus`, `r2_rel_post`, `r4_ab_none_noreplay`, `r4_ab_none_primreplay`, `r4_ab_csb_gsnp_primreplay` × 3 seeds `[701, 727, 751]`; exact params: `49.97M`–`50.07M`).
 - Verified `30 passed in 31.76s` across all 6 pytest suites and clean-checkout `git archive b75bb47f` (Wave 5 auto-discovers 15 S50 jobs with zero manual upload/edits, Wave 4 still resolves 45 S20 jobs, all 5 repinned notebooks byte-verified & compiled).
 
+### 2026-12-24 | Antigravity | Audit Briareus Wave 5 S50 (15/15) + Sealed Confirmation (`b75bb47f`) — VX9.5 COMPLETE
+- Audited complete Wave 5 S50 (~50M params, `8,192` updates) archives (`ELENDRIL_VX95_WAVE5_OPEN_SCALE_CONFIRM_RESUME.zip`, `53,611 B`, `sha256: 95b482f4...`; `_ANALYSIS_(1).zip`, `2,137 B`, `sha256: f1c68157...`): **15/15** `SCIENTIFICALLY_RESOLVED`, `0` failures, `10,641.46` summed GPU-seconds, independent `sealed_confirm` split verified.
+- **`Briareus r2_rel_post` (`50.07M`):** scaled S20 `92.50%` → **`97.66%` public / `96.35%` sealed** (2/3 seeds **`100.00%`** on BOTH splits; loss `0.1212` vs `r0` `0.2308`).
+- **`Briareus r4_ab_csb_gsnp_primreplay` (`49.97M`):** `B+0 100.00%` → **`93.23%` public / `92.97%` sealed** Task A, **`100.00%` Task B (3/3)** (`+33.33pp` pub / `+29.17pp` sealed vs `noreplay`; `+2.61pp` pub / `+1.04pp` sealed vs plain `primreplay`; `+14.85pp` shock-wave shield at `B+8`). Diagnostic swaps localized 100% of forgetting inside `shared_update`/`shared_proj` (`swap_shared` restored Task A to `100.0%`).
+- Published `Experiment Result/VX9.5/{BRIAREUS_VX95_FINAL_REPORT.md,WAVE5_S50_AUDIT.json}` (`285` total real GPU fits across VX9.5 Waves 1–5).
+
+
 
 
 
