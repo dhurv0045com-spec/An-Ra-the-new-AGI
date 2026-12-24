@@ -21,6 +21,7 @@ from anra_v5.palantiri import (
 )
 from experiments.v10.briareus_v4 import build_v10_model, compute_v10_loss
 from experiments.v10.eval_v10 import eval_r4_abc_retention, evaluate_v10_panels
+from experiments.v10.gauntlet_v10_stress import evaluate_v10_gauntlet_stress
 from experiments.v10.judge_v10 import evaluate_v10_with_gauntlet
 from experiments.v10.world_v10 import (
     make_v10_binding_episode,
@@ -415,13 +416,19 @@ def run_v10_job(
     ckpt_path.unlink(missing_ok=True)
     param_sha = _model_param_sha(model)
 
-    is_wave3_confirm = str(job.get("wave", "")) == "v10_wave3_s50_sealed_confirm" and not bool(job.get("tiny", False))
+    is_s50_confirm = str(job.get("wave", "")) == "v10_s50_sealed_confirm" and not bool(job.get("tiny", False))
     native_eval = evaluate_v10_panels(
         model,
         job,
         boundary_state=boundary_state,
         device=dev,
-        include_sealed=is_wave3_confirm,
+        include_sealed=is_s50_confirm,
+    )
+    stress_bundle = evaluate_v10_gauntlet_stress(
+        model,
+        job,
+        device=dev,
+        include_sealed=is_s50_confirm,
     )
 
     gauntlet_out = None
@@ -432,7 +439,7 @@ def run_v10_job(
             seed=seed,
             device=dev,
             out_dir=eval_dir,
-            include_sealed=is_wave3_confirm,
+            include_sealed=is_s50_confirm,
             training_metadata={
                 "model_name": "Briareus-V4",
                 "recipe_id": rid,
@@ -456,12 +463,16 @@ def run_v10_job(
         "checkpoint_path": None,
         "elapsed_seconds": elapsed_s,
         "native_eval": native_eval,
+        "gauntlet_v10_stress": stress_bundle["stress"],
+        "component_audit": stress_bundle["component_audit"],
         "retention_probes": retention_probes,
         "gauntlet_eval_dir": str(eval_dir) if gauntlet_out is not None else None,
         "cold_rescore_verified": cold_ok if run_gauntlet_eval else False,
         "outcome": gauntlet_out["outcome"] if gauntlet_out is not None else None,
+        "_gauntlet_stage1": gauntlet_out["stage1"] if gauntlet_out is not None else None,
     }
-    (job_dir / "JOB_RECEIPT.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    disk_receipt = {k: v for k, v in receipt.items() if k != "_gauntlet_stage1"}
+    (job_dir / "JOB_RECEIPT.json").write_text(json.dumps(disk_receipt, indent=2), encoding="utf-8")
     print(f"[V10] DONE {job_id} status={receipt['status']} elapsed={elapsed_s:.2f}s", flush=True)
     return receipt
 

@@ -1,4 +1,4 @@
-"""GAUNTLET V9.5 independent judge integration for ELENDIL V10 · Briareus V4."""
+"""GAUNTLET V9.5 independent judge + Stage 2 comparison integration for ELENDIL V10 · Briareus V4."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from gauntlet.v95 import (
     cold_rescore_bundle,
     run_v95_stage0,
     run_v95_stage1,
+    run_v95_stage2,
 )
 
 
@@ -187,4 +188,19 @@ def evaluate_v10_with_gauntlet(
     }
 
 
-__all__ = ["evaluate_v10_with_gauntlet", "make_v10_adapter", "supported_tracks_for_v10_family"]
+def build_v10_stage2_comparison(
+    arm_stage1_results: Sequence[Mapping[str, Any]],
+    *,
+    baseline_arm_id: str | None = None,
+    out_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run Gauntlet V9.5 Stage 2 comparison matrix across completed V10 arms."""
+    return run_v95_stage2(arm_stage1_results, baseline_arm_id=baseline_arm_id, out_dir=out_dir)
+
+
+__all__ = [
+    "build_v10_stage2_comparison",
+    "evaluate_v10_with_gauntlet",
+    "make_v10_adapter",
+    "supported_tracks_for_v10_family",
+]

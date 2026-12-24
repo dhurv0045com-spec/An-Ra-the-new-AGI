@@ -1,4 +1,10 @@
-"""Source-pinned Kaggle T4x2 notebook builder for ELENDIL V10 · Briareus V4."""
+"""Source-pinned Kaggle T4x2 notebook builder for ELENDIL V10 · Briareus V4 (2 compressed waves).
+
+  1. `ELENDRIL_V10_S20_FULL_SUITE_KAGGLE_T4X2.ipynb` (39 S20 fits: all 5 pillars + falsifiers +
+     Unified Briareus V4 + matched Transformers + full Gauntlet V9.5/V10 anti-shortcut tests)
+  2. `ELENDRIL_V10_S50_SEALED_CONFIRM_KAGGLE_T4X2.ipynb` (15 S50 fits: open-scale confirmation on
+     both `public_test` and independent `sealed_confirm` + full Gauntlet V9.5/V10 suite)
+"""
 
 from __future__ import annotations
 
@@ -15,19 +21,26 @@ from experiments.v9.notebook import REMOTE
 from experiments.v10.registry_v10 import V10_WAVES
 
 V10_WAVE_FILENAMES = {
-    "v10_wave1_pillar_proofs": "ELENDRIL_V10_WAVE1_PILLAR_PROOFS_KAGGLE_T4X2.ipynb",
-    "v10_wave2_unified_bridge": "ELENDRIL_V10_WAVE2_UNIFIED_BRIDGE_KAGGLE_T4X2.ipynb",
-    "v10_wave3_s50_sealed_confirm": "ELENDRIL_V10_WAVE3_S50_SEALED_CONFIRM_KAGGLE_T4X2.ipynb",
+    "v10_s20_full_suite": "ELENDRIL_V10_S20_FULL_SUITE_KAGGLE_T4X2.ipynb",
+    "v10_s50_sealed_confirm": "ELENDRIL_V10_S50_SEALED_CONFIRM_KAGGLE_T4X2.ipynb",
 }
 
 V10_WAVE_NOTES = {
-    "v10_wave1_pillar_proofs": "Proves Pillars 1–3 at S20 (20M) with falsifiers & matched Transformer rival: RoPESpanParser, FactorizedBayesianBankV2 + R3-in-R2, and Surgical CSB-GSNP v2 (A -> B -> C).",
-    "v10_wave2_unified_bridge": "Tests ONE unified Briareus V4 (20M) checkpoint across all 5 pillars head-to-head against MatchedTransformerBaseline (20M) + mini-Python code-trace bridge.",
-    "v10_wave3_s50_sealed_confirm": "Open-scale S50 (50M) confirmation on independent `sealed_confirm` split (`seed + 77777`).",
+    "v10_s20_full_suite": (
+        "**39 S20 (20M) fits** covering ALL 5 pillars, all falsifiers, Unified Briareus V4, "
+        "Mini-Python code traces, and all 3 parameter-matched Transformer rivals (~5–6.5h dual-T4). "
+        "Includes full **GAUNTLET V9.5** (Stage 0/1/Cold Rescore/Stage 2) + **GAUNTLET V10 Anti-Shortcut Stress Suite** "
+        "(T1–T5 counterfactuals, copy-floor audits, unseen-src R3-in-R2, unique-op A/B/C, branch-flip Python, & per-component causal ablations)."
+    ),
+    "v10_s50_sealed_confirm": (
+        "**15 S50 (50M) fits** confirming Unified Briareus V4 vs Matched Transformer + top R2/R4/Code specialists (~3–4h dual-T4) "
+        "on BOTH `public_test` AND independent `sealed_confirm` (`seed + 77777`), with full **GAUNTLET V9.5** + "
+        "**GAUNTLET V10 Anti-Shortcut Stress Suite** & per-component causal ablations."
+    ),
 }
 
 
-def build_v10_notebook(source_commit: str, wave: str, *, session_minutes: int = 480) -> dict:
+def build_v10_notebook(source_commit: str, wave: str, *, session_minutes: int = 540) -> dict:
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError(f"Expected 40-char hex source commit, got {source_commit!r}")
     if wave not in V10_WAVES:
@@ -65,6 +78,7 @@ def build_v10_notebook(source_commit: str, wave: str, *, session_minutes: int = 
         preflight_commands=[
             ["python", "-B", "-m", "anra_v5.palantiri", "doctor"],
             ["python", "-B", "-m", "gauntlet", "selfcheck"],
+            ["python", "-B", "-m", "experiments.v10.gauntlet_v10_stress", "--selfcheck"],
         ],
         output_root=f"/kaggle/working/V10/{wave}",
     )
@@ -74,8 +88,8 @@ def build_v10_notebook(source_commit: str, wave: str, *, session_minutes: int = 
         "\n",
         f"- **Pinned commit:** `{source_commit}`\n",
         f"- **Scope:** {V10_WAVE_NOTES[wave]}\n",
-        f"- **Wall-time cap:** `{session_minutes}` min default (max 600 min, >=25 min export reserve).\n",
-        "- **Controls:** `OWNER_AUTHORIZED=True`, `PILOT_ONLY=False` (Run All launches full wave on 2×T4), `EXPORT_ONLY=False`.\n",
+        f"- **Wall-time cap:** `{session_minutes}` min (9h safe default inside Kaggle's 12h cap; auto-resumes via `_RESUME.zip`).\n",
+        "- **Controls:** `OWNER_AUTHORIZED=True`, `PILOT_ONLY=False` (Run All launches full suite on 2×T4), `EXPORT_ONLY=False`.\n",
     ]
 
     code_cell = next(c for c in nb["cells"] if c["cell_type"] == "code")
@@ -110,6 +124,11 @@ def build_v10_notebook(source_commit: str, wave: str, *, session_minutes: int = 
             "    assert status_path.is_file(), f'Missing {status_path}'\n",
             "    status = json.loads(status_path.read_text(encoding='utf-8'))\n",
             "    print('Wave:', status['wave'], '| Completion:', status['completion'])\n",
+            "    sc_path = Path(OUTPUT_ROOT) / 'GAUNTLET_V10_SCORECARD.json'\n",
+            "    if sc_path.is_file():\n",
+            "        sc = json.loads(sc_path.read_text(encoding='utf-8'))\n",
+            "        print('\\n=== GAUNTLET V10 ANTI-SHORTCUT SCORECARD ===')\n",
+            "        print(json.dumps(sc, indent=2)[:4000])\n",
             "    for key in ('resume_zip', 'analysis_zip'):\n",
             "        zp = status['bundle'].get(key)\n",
             "        if zp and Path(zp).is_file():\n",
@@ -139,7 +158,7 @@ def emit_all_v10_notebooks(source_commit: str, out_dir: Path = Path("notebooks")
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Emit all 3 source-pinned ELENDIL V10 Kaggle T4x2 notebooks")
+    p = argparse.ArgumentParser(description="Emit 2 compressed source-pinned ELENDIL V10 Kaggle T4x2 notebooks")
     p.add_argument("source_commit")
     p.add_argument("--out", type=Path, default=Path("notebooks"))
     args = p.parse_args()

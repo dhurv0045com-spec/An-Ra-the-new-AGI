@@ -24,10 +24,11 @@ from anra_v5.palantiri import (
     verify_dispatch_multiset,
 )
 from experiments.v10 import V10_PROTOCOL_ID
+from experiments.v10.judge_v10 import build_v10_stage2_comparison
 from experiments.v10.registry_v10 import V10_WAVES, build_v10_wave_jobs
 from experiments.v10.worker_v10 import run_v10_job
 
-DEFAULT_SESSION_MINUTES = 480.0
+DEFAULT_SESSION_MINUTES = 540.0
 MAX_ALLOWED_SESSION_MINUTES = 600.0
 MIN_EXPORT_RESERVE_MINUTES = 25.0
 
@@ -121,8 +122,107 @@ def _job_state_entry(res: dict[str, Any]) -> dict[str, Any]:
         "final_loss": res.get("final_loss"),
         "param_sha256": res.get("param_sha256"),
         "native_eval": res.get("native_eval"),
+        "gauntlet_v10_stress": res.get("gauntlet_v10_stress"),
+        "component_audit": res.get("component_audit"),
         "retention_probes": res.get("retention_probes"),
         "elapsed_seconds": res.get("elapsed_seconds"),
+    }
+
+
+def _build_gauntlet_v10_scorecard(
+    wave: str,
+    jobs: dict[str, dict[str, Any]],
+    job_states: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Aggregate anti-shortcut T1-T5 metrics and component audit deltas per arm."""
+    by_arm: dict[str, list[dict[str, Any]]] = {}
+    for jid, st in sorted(job_states.items()):
+        if st.get("status") != "COMPLETE" or jid not in jobs:
+            continue
+        rid = str(jobs[jid]["recipe_id"])
+        by_arm.setdefault(rid, []).append(st)
+
+    def _mean(vals: list[float]) -> float | None:
+        return round(sum(vals) / len(vals), 4) if vals else None
+
+    arms: dict[str, Any] = {}
+    for rid, items in sorted(by_arm.items()):
+        t1_aw, t1_pair, t1_gap = [], [], []
+        t2_l4, t2_l32, t2_p16_agr, t2_dist_agr = [], [], [], []
+        t3_clean, t3_pair, t3_margin, t3_ab_k2, t3_ab_k3, t3_comp = [], [], [], [], [], []
+        t4_ab_u, t4_cross = [], []
+        t5_aw, t5_bp, t5_comm, t5_l8 = [], [], [], []
+        sealed_t1, sealed_t3, sealed_t4, sealed_t5 = [], [], [], []
+        all_finite = True
+        all_restored = True
+
+        for it in items:
+            s = it.get("gauntlet_v10_stress") or {}
+            ca = it.get("component_audit") or {}
+            if not ca.get("all_finite", True):
+                all_finite = False
+            if not ca.get("weights_restored_exactly", True):
+                all_restored = False
+            if "T1_binding_counterfactual" in s:
+                t1 = s["T1_binding_counterfactual"]
+                t1_aw.append(t1["all_written_acc"])
+                t1_pair.append(t1["paired_both_correct"])
+                t1_gap.append(t1["relational_gap"])
+            if "T2_raw_invariance" in s:
+                t2 = s["T2_raw_invariance"]
+                t2_l4.append(t2["clean_by_length"].get("4", 0.0))
+                top_k = str(max(int(k) for k in t2["clean_by_length"]))
+                t2_l32.append(t2["clean_by_length"][top_k])
+                t2_p16_agr.append(t2["pad16_agreement_rate"])
+                t2_dist_agr.append(t2["distractor_agreement_rate"])
+            if "T3_induction_integrity" in s:
+                t3 = s["T3_induction_integrity"]
+                t3_clean.append(t3["unseen_query_acc"])
+                t3_pair.append(t3["paired_both_correct"])
+                t3_margin.append(t3["clean_minus_unpaired_margin"])
+                t3_ab_k2.append(t3["ab_just_k2"])
+                t3_ab_k3.append(t3["ab_just_k3"])
+                t3_comp.append(t3["r3_in_r2_unseen_src_acc"])
+            if "T4_continual_integrity" in s:
+                t4 = s["T4_continual_integrity"]
+                t4_ab_u.append(t4["mean_AB_unique"])
+                t4_cross.append(t4["cross_task_composed_acc"])
+            if "T5_code_trace_integrity" in s:
+                t5 = s["T5_code_trace_integrity"]
+                t5_aw.append(t5["all_written_clean_L4"])
+                t5_bp.append(t5["branch_paired_both_correct"])
+                t5_comm.append(t5["comment_distractor_agreement"])
+                t5_l8.append(t5["extrap_L8_acc"])
+            sc = s.get("sealed_confirm") or {}
+            if "T1_binding_counterfactual" in sc:
+                sealed_t1.append(sc["T1_binding_counterfactual"]["paired_both_correct"])
+            if "T3_induction_integrity" in sc:
+                sealed_t3.append(sc["T3_induction_integrity"]["unseen_query_acc"])
+            if "T4_continual_integrity" in sc:
+                sealed_t4.append(sc["T4_continual_integrity"]["mean_AB_unique"])
+            if "T5_code_trace_integrity" in sc:
+                sealed_t5.append(sc["T5_code_trace_integrity"]["branch_paired_both_correct"])
+
+        arms[rid] = {
+            "n_completed_seeds": len(items),
+            "all_finite": all_finite,
+            "weights_restored_exactly": all_restored,
+            "T1_binding": {"all_written_acc": _mean(t1_aw), "paired_both_correct": _mean(t1_pair), "relational_gap": _mean(t1_gap)},
+            "T2_raw": {"L4": _mean(t2_l4), "L_max": _mean(t2_l32), "pad16_agree": _mean(t2_p16_agr), "distractor_agree": _mean(t2_dist_agr)},
+            "T3_induction": {"unseen_acc": _mean(t3_clean), "paired_both": _mean(t3_pair), "clean_vs_unpaired": _mean(t3_margin), "ab_k2": _mean(t3_ab_k2), "ab_k3": _mean(t3_ab_k3), "r3_in_r2_unseen_src": _mean(t3_comp)},
+            "T4_continual": {"mean_AB_unique": _mean(t4_ab_u), "cross_task_composed": _mean(t4_cross)},
+            "T5_code": {"all_written_L4": _mean(t5_aw), "branch_paired_both": _mean(t5_bp), "comment_agree": _mean(t5_comm), "extrap_L8": _mean(t5_l8)},
+            "sealed_confirm": {
+                "T1_paired_both": _mean(sealed_t1),
+                "T3_unseen_acc": _mean(sealed_t3),
+                "T4_mean_AB_unique": _mean(sealed_t4),
+                "T5_branch_paired_both": _mean(sealed_t5),
+            } if any((sealed_t1, sealed_t3, sealed_t4, sealed_t5)) else None,
+        }
+    return {
+        "schema": "elendil-v10-gauntlet-scorecard-v1",
+        "wave": wave,
+        "arms": arms,
     }
 
 
@@ -133,6 +233,7 @@ def export_v10_bundles(
     manifest: dict[str, Any],
     job_states: dict[str, dict[str, Any]],
     checkpoint_files: dict[str, Path],
+    scorecard: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     prefix = f"ELENDRIL_V10_{wave.upper()}"
     completion = evaluate_campaign_completion(manifest, job_states)
@@ -146,11 +247,12 @@ def export_v10_bundles(
         chunk_bytes=V95_DEFAULT_CHUNK_BYTES,
     )
     final_status = {
-        "schema": "elendil-v10-final-status-v1",
+        "schema": "elendil-v10-final-status-v2",
         "protocol_id": V10_PROTOCOL_ID,
         "wave": wave,
         "prefix": prefix,
         "completion": completion,
+        "gauntlet_v10_scorecard": scorecard,
         "bundle": bundle,
     }
     (out_dir / "FINAL_STATUS.json").write_text(json.dumps(final_status, indent=2, default=str), encoding="utf-8")
@@ -267,14 +369,35 @@ def run_v10_wave(
     else:
         all_results.extend(_run_lane(devices[0], pending_ids))
 
+    stage1_results: list[dict[str, Any]] = []
     for res in all_results:
         jid = res["job_id"]
         job_states[jid] = _job_state_entry(res)
         if res["status"] == "INTERRUPTED_RESUMABLE" and res.get("checkpoint_path"):
             ckpt_files[jid] = Path(res["checkpoint_path"])
+        if res.get("_gauntlet_stage1") is not None:
+            stage1_results.append(res["_gauntlet_stage1"])
+
+    scorecard = _build_gauntlet_v10_scorecard(wave, jobs, job_states)
+    (out_path / "GAUNTLET_V10_SCORECARD.json").write_text(json.dumps(scorecard, indent=2), encoding="utf-8")
+
+    if len(stage1_results) >= 2:
+        try:
+            s2_dir = out_path / "gauntlet_stage2"
+            s2 = build_v10_stage2_comparison(stage1_results, out_dir=s2_dir)
+            (out_path / "GAUNTLET_STAGE2_REPORT.json").write_text(json.dumps(s2, indent=2, default=str), encoding="utf-8")
+        except Exception as exc:
+            (out_path / "GAUNTLET_STAGE2_ERROR.json").write_text(
+                json.dumps({"error": repr(exc)}, indent=2), encoding="utf-8"
+            )
 
     return export_v10_bundles(
-        out_dir=out_path, wave=wave, manifest=manifest, job_states=job_states, checkpoint_files=ckpt_files
+        out_dir=out_path,
+        wave=wave,
+        manifest=manifest,
+        job_states=job_states,
+        checkpoint_files=ckpt_files,
+        scorecard=scorecard,
     )
 
 

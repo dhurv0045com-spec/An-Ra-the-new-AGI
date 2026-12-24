@@ -56,13 +56,22 @@ Run via `experiments/v10/local_rtx4050_bench.py` (`torch.cuda.set_per_process_me
 
 ---
 
-## 5. Disciplined 3-Wave Kaggle 2×T4 Campaign Plan
+## 5. Compressed 2-Notebook Kaggle 2×T4 Campaign Plan (`54` Total Fits)
 
-| Wave | Scale | Contents | Seeds | Purpose |
-|---|---:|---|---:|---|
-| `v10_wave1_pillar_proofs` | S20 (20M) | Pillar specialists + falsifiers (`r2`, `r3`, `r4_abc`, `code_trace`, `transformer` rivals) | 3 | Prove every pillar upgrade at 20M under matched controls. |
-| `v10_wave2_unified_bridge` | S20 (20M) | `v10_briareus_v4_unified` vs `v10_transformer_unified` + top specialists | 3 | Verify one unified 20M Briareus V4 matches specialists and beats matched Transformer. |
-| `v10_wave3_s50_sealed_confirm` | S50 (50M) | Winning unified `Briareus V4` + `MatchedTransformerBaseline` + best R4/R2 anchors | 3 | Independent `sealed_confirm` (`seed + 77777`) open-scale verification. |
+| Notebook / Wave | Scale | Contents | Fits | Est. Dual-T4 Wall Time |
+|---|---:|---|---:|---:|
+| **`ELENDRIL_V10_S20_FULL_SUITE_KAGGLE_T4X2.ipynb`** (`v10_s20_full_suite`) | S20 (20M) | ALL 13 recipes × 3 seeds (all 5 pillars, all falsifiers, Unified Briareus V4, Mini-Python, and all 3 matched Transformers) | **39** | ~5–6.5h *(9h cap)* |
+| **`ELENDRIL_V10_S50_SEALED_CONFIRM_KAGGLE_T4X2.ipynb`** (`v10_s50_sealed_confirm`) | S50 (50M) | 5 recipes × 3 seeds (`briareus_v4_unified`, `transformer_unified`, `r2_rel_post`, `r4_abc_csb_v2_primreplay`, `code_trace_briareus`) on `public_test` + independent `sealed_confirm` | **15** | ~3–4h *(9h cap)* |
+
+Both notebooks automatically run **3 preflight self-checks** (`palantiri doctor`, `gauntlet selfcheck`, and `gauntlet_v10_stress --selfcheck`) and evaluate every completed model through:
+- **GAUNTLET V9.5**: Stage 0 adapter check → Stage 1 evaluation → independent cold rescore digest verification → Stage 2 cross-arm comparison (`GAUNTLET_STAGE2_REPORT.json`).
+- **GAUNTLET V10 Anti-Shortcut Stress Suite** (`GAUNTLET_V10_SCORECARD.json`, [gauntlet_v10_stress.py](../../experiments/v10/gauntlet_v10_stress.py)):
+  - **T1**: All-written-slot binding (`copy_floor ≈ 14.3%`) + multi-hop counterfactual `b`-flip pairs + edge-permuted relational gap.
+  - **T2**: Raw-token paired invariance (`inert_pad=0/8/16`, mid distractor `[200..201]`) + `L4..L32` extrapolation vs `copy_initial_floor`.
+  - **T3**: Unseen `query_x` rule induction + paired quadratic `a`-flip counterfactuals + order/rename invariance + padding-invariant abstention (`K=2` vs duplicate-padded `K=3`) + **unseen-source-only `R3-in-R2`** (eliminates the `demo_fit=1.0` lookup shortcut!).
+  - **T4**: `A → B → C` **unique-op-only** retention (`T`-only, `U`-only, `V`-only with ZERO shared `G`) + unseen cross-task `{T, U, V}` composition.
+  - **T5**: Mini-Python **paired branch-flip counterfactual** (identical code, `initial[r_c]` flips `t-1 ↔ t`) + comment-distractor immunity + `L8/L12` extrapolation.
+  - **Per-Component Causal Ablation Audit**: finite weights, exact pre/post weight hash restoration, `call_counts`, reversible ablations (`disable_evidence`, `disable_relational`, `disable_shared`, `disable_local`, `disable_parser_cursor`), `protector` status, and `demo_bank` memorization-gap audit.
 
 ---
 
