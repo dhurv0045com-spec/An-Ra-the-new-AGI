@@ -985,3 +985,10 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 
 
 
+
+### 2026-12-24 | Antigravity | V10 Briareus V4 S20 & S50 GAUNTLET V10 final audit
+
+- Audited 54/54 Kaggle 2xT4 fits (`39` S20 `078acaa1`, `15` S50 `2d192101`, ~`5.58h` dual-T4, 0 failures, Palantiri & cold rescore verified).
+- Verified wins: T1 sealed counterfactuals `100%/100%` (3/3 seeds, +100pp vs 50M Transformer); T4 unique-op `A->B->C` `98.57%` S20 / `89.97%` S50 sealed (+`97.14%/90.10%` unseen `{T,U,V}`); T3 abstention `100%/0%` & `R3-in-R2` unseen-src `75.78%` S20 / `56.25%` S50 sealed.
+- Honest failures caught by GAUNTLET V10: T2 raw-token & T5 mini-Python sat at copy floor (`0%` branch-flip); T3 unseen `GF(11)` stayed `8.3-15.6%` (`demo_fit=100%`); S20 zero-replay drifted (`42.6%`).
+- Published `Experiment Result/V10/V10_FINAL_REPORT.md` and `V10_AUDIT.json` with V11 Briareus V5 roadmap.
