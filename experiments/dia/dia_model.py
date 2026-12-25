@@ -1,26 +1,12 @@
-"""Core ANRQ · DIA-01 architectures and baselines (branch BALAH).
-
-Includes:
-  - `InterfaceBridge`: Sinkhorn doubly-stochastic alphabet alignment bridge.
-  - `CompositionalSkillCore`: Consolidated procedural operator bank + differentiable
-    compositional routing (`M_a @ M_b`) + targeted single-skill unlock for belief revision.
-  - `FlatContinualBaseline` & `EpisodicMemoryBaseline`: matched F1 control learners.
-  - `ActiveBayesLearner`: learned `[H, M, M]` hypothesis bank (zero hardcoded formulas!)
-    with exact deduplicated Bayesian inference & zero-oracle Expected Information Gain (`EIG`).
-  - `ExpandableDIACore`: exact function-preserving SwiGLU FFN widening (`50K -> 250K -> 1M`)
-    with tracked lifetime FLOPs.
-  - `MetacogControllerDIA`: utility-regret grounded 4-action controller (`ACT_FAST`,
-    `COMPUTE_MORE`, `QUERY_TEACHER`, `ABSTAIN`).
-"""
+"""Core ANRQ · DIA-01 Stage 0.5 & DIA-02 architectures and baselines (branch BALAH)."""
 
 from __future__ import annotations
-
-import math
-from typing import Any
 
 import torch
 from torch import nn
 from torch.nn import functional as F
+
+from experiments.dia.world_dia import ACTIVE_MODULUS, MODULUS, NUM_SLOTS
 
 
 class RMSNorm(nn.Module):
@@ -37,7 +23,7 @@ class RMSNorm(nn.Module):
 class InterfaceBridge(nn.Module):
     """Differentiable Sinkhorn doubly-stochastic alignment bridge between symbol alphabets."""
 
-    def __init__(self, num_values: int = 13, sinkhorn_iters: int = 8) -> None:
+    def __init__(self, num_values: int = MODULUS, sinkhorn_iters: int = 16) -> None:
         super().__init__()
         self.num_values = int(num_values)
         self.sinkhorn_iters = int(sinkhorn_iters)
@@ -57,7 +43,6 @@ class InterfaceBridge(nn.Module):
             self.align_logits.copy_(torch.eye(self.num_values, device=self.align_logits.device, dtype=self.align_logits.dtype) * 4.0)
 
     def matrix(self) -> torch.Tensor:
-        """Return doubly-stochastic `[M, M]` matrix in FP32."""
         log_u = self.align_logits.float()
         for _ in range(self.sinkhorn_iters):
             log_u = log_u - torch.logsumexp(log_u, dim=-1, keepdim=True)
@@ -66,9 +51,6 @@ class InterfaceBridge(nn.Module):
 
     def apply_forward(self, x_dist: torch.Tensor, core_table: torch.Tensor) -> torch.Tensor:
         u = self.matrix().to(device=x_dist.device, dtype=torch.float32)
-        # x_new -> x_canon via U^T, apply core_table, then x_canon -> x_new via U
-        # Verification: if U[canon, new] = 1 when new = perm[canon], then e_new @ U^T = e_canon,
-        # e_canon @ core_table = e_{f(canon)}, and e_{f(canon)} @ U = e_{perm[f(canon)]}.
         x_canon = x_dist.float() @ u.T
         y_canon = x_canon @ core_table.float()
         return y_canon @ u
@@ -79,7 +61,7 @@ class CompositionalSkillCore(nn.Module):
 
     def __init__(
         self,
-        num_values: int = 13,
+        num_values: int = MODULUS,
         max_skills: int = 32,
         *,
         compositional: bool = True,
@@ -95,7 +77,8 @@ class CompositionalSkillCore(nn.Module):
         self.skill_logits = nn.Parameter(torch.randn(self.max_skills, self.num_values, self.num_values) * 0.1)
         self.comp_left_logits = nn.Parameter(torch.zeros(self.max_skills, self.max_skills))
         self.comp_right_logits = nn.Parameter(torch.zeros(self.max_skills, self.max_skills))
-        self.comp_gate_logit = nn.Parameter(torch.zeros(self.max_skills))
+        # Initialize gate slightly toward composition once prior skills exist (+1.5 -> ~0.82)
+        self.comp_gate_logit = nn.Parameter(torch.full((self.max_skills,), 1.5))
 
         self.register_buffer("consolidated_mask", torch.zeros(self.max_skills, dtype=torch.bool))
         self.register_buffer(
@@ -104,7 +87,6 @@ class CompositionalSkillCore(nn.Module):
         )
 
     def skill_table(self, skill_id: int) -> torch.Tensor:
-        """Return effective row-stochastic transition table `[M, M]` in FP32 for skill `skill_id`."""
         k = int(skill_id)
         if self.consolidate_enabled and bool(self.consolidated_mask[k].item()):
             return self.consolidated_tables[k].float()
@@ -118,7 +100,6 @@ class CompositionalSkillCore(nn.Module):
         if not bool(prior_mask.any().item()):
             return res_mat
 
-        # Compose strictly over consolidated prior skills (row-vector convention: apply M1 then M2!)
         neg_inf = -1e4
         l_logits = self.comp_left_logits[k].float().masked_fill(~prior_mask, neg_inf)
         r_logits = self.comp_right_logits[k].float().masked_fill(~prior_mask, neg_inf)
@@ -137,11 +118,10 @@ class CompositionalSkillCore(nn.Module):
         return torch.stack([self.skill_table(sid) for sid in skill_ids], dim=0)
 
     def forward_single(self, skill_ids: torch.Tensor, xs: torch.Tensor, *, use_bridge: bool = False) -> torch.Tensor:
-        """Predict output log-probs `[B, M]` for `(skill_id, x)`."""
         m = self.num_values
         unique_sids = sorted({int(s) for s in skill_ids.detach().tolist()})
         tbl_cache = {sid: self.skill_table(sid) for sid in unique_sids}
-        mats = torch.stack([tbl_cache[int(s)] for s in skill_ids.detach().tolist()], dim=0)  # [B, M, M]
+        mats = torch.stack([tbl_cache[int(s)] for s in skill_ids.detach().tolist()], dim=0)
         x_oh = F.one_hot(xs.clamp(0, m - 1).long(), m).float()
         if use_bridge:
             u = self.bridge.matrix().to(device=xs.device, dtype=torch.float32)
@@ -161,7 +141,6 @@ class CompositionalSkillCore(nn.Module):
         *,
         use_bridge: bool = False,
     ) -> torch.Tensor:
-        """Execute multi-step register program returning final slot log-probs `[B, S, M]`."""
         b, s = initial.shape
         m = self.num_values
         t_len = skill_seq.shape[1]
@@ -174,7 +153,7 @@ class CompositionalSkillCore(nn.Module):
         tbl_cache = {sid: self.skill_table(sid) for sid in unique_sids}
         for t in range(t_len):
             sids_t = skill_seq[:, t].detach().tolist()
-            mats = torch.stack([tbl_cache[int(sid)] for sid in sids_t], dim=0)  # [B, M, M]
+            mats = torch.stack([tbl_cache[int(sid)] for sid in sids_t], dim=0)
             src_oh = F.one_hot(src_seq[:, t].clamp(0, s - 1).long(), s).float()
             dst_oh = F.one_hot(dst_seq[:, t].clamp(0, s - 1).long(), s).float()
             read_d = torch.einsum("bs,bsm->bm", src_oh, state)
@@ -189,27 +168,35 @@ class CompositionalSkillCore(nn.Module):
     def consolidate_skills(self, skill_ids: list[int]) -> None:
         if not self.consolidate_enabled:
             return
-        for sid in skill_ids:
-            k = int(sid)
-            if bool(self.consolidated_mask[k].item()):
-                continue
-            tbl = self.skill_table(k).detach()
+        pending = [int(sid) for sid in skill_ids if not bool(self.consolidated_mask[int(sid)].item())]
+        # Snapshot ALL tables BEFORE flipping any mask bit so intra-stage skills don't contaminate each other!
+        snaps = [(k, self.skill_table(k).detach().clone()) for k in pending]
+        for k, tbl in snaps:
             self.consolidated_tables[k].copy_(tbl)
             self.consolidated_mask[k] = True
 
     @torch.no_grad()
+    def consolidate_single_skill(self, skill_id: int, table_tensor: torch.Tensor) -> None:
+        """Directly consolidate an externally inferred operator table into procedural memory."""
+        k = int(skill_id)
+        t = table_tensor.detach().float().clamp_min(1e-7).to(self.consolidated_tables.device)
+        t = t / t.sum(dim=-1, keepdim=True)
+        self.consolidated_tables[k].copy_(t)
+        self.consolidated_mask[k] = True
+
+    @torch.no_grad()
     def unlock_skill_for_revision(self, skill_id: int) -> None:
-        """Unlock exactly ONE skill for targeted belief revision without touching any other."""
+        """Unlock & clear ONLY the invalidated skill's own parameters; zero collateral touch."""
         k = int(skill_id)
         self.consolidated_mask[k] = False
-        # Reset gate toward residual/fresh routing so contradicted belief can update cleanly
-        self.comp_gate_logit[k].fill_(0.0)
+        self.skill_logits[k].zero_()
+        self.comp_left_logits[k].zero_()
+        self.comp_right_logits[k].zero_()
+        self.comp_gate_logit[k].fill_(1.5)
 
 
 class FlatContinualBaseline(nn.Module):
-    """Plain neural MLP continual learner (no explicit skill bank, composition, or consolidation)."""
-
-    def __init__(self, num_values: int = 13, max_skills: int = 32, width: int = 64) -> None:
+    def __init__(self, num_values: int = MODULUS, max_skills: int = 32, width: int = 64) -> None:
         super().__init__()
         self.num_values = int(num_values)
         self.skill_emb = nn.Embedding(max_skills, width)
@@ -228,9 +215,7 @@ class FlatContinualBaseline(nn.Module):
 
 
 class EpisodicMemoryBaseline:
-    """Non-parametric episodic lookup table baseline (memorizes seen `(skill_id, x) -> y` only)."""
-
-    def __init__(self, num_values: int = 13) -> None:
+    def __init__(self, num_values: int = MODULUS) -> None:
         self.num_values = int(num_values)
         self.counts: dict[tuple[int, int], list[int]] = {}
 
@@ -247,10 +232,7 @@ class EpisodicMemoryBaseline:
         ok = 0
         for sid, x, y in zip(skill_ids, xs, ys):
             buf = self.counts.get((int(sid), int(x)))
-            if buf is None:
-                pred = 0
-            else:
-                pred = max(range(self.num_values), key=lambda i: buf[i])
+            pred = 0 if buf is None else max(range(self.num_values), key=lambda i: buf[i])
             if pred == int(y):
                 ok += 1
         return ok / float(max(1, len(ys)))
@@ -259,7 +241,7 @@ class EpisodicMemoryBaseline:
 class ActiveBayesLearner(nn.Module):
     """Learned `[H, M, M]` Bayesian hypothesis bank with zero-oracle EIG active querying."""
 
-    def __init__(self, num_values: int = 13, num_hypotheses: int = 64) -> None:
+    def __init__(self, num_values: int = ACTIVE_MODULUS, num_hypotheses: int = 64) -> None:
         super().__init__()
         self.num_values = int(num_values)
         self.num_hypotheses = int(num_hypotheses)
@@ -272,7 +254,6 @@ class ActiveBayesLearner(nn.Module):
         return log_p, log_p.exp()
 
     def posterior(self, obs_x: torch.Tensor, obs_y: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Exact deduplicated posterior over hypotheses (order & duplicate-padding invariant!)."""
         m = self.num_values
         h_cnt = self.num_hypotheses
         device = obs_x.device
@@ -286,8 +267,8 @@ class ActiveBayesLearner(nn.Module):
                 same = (xs.unsqueeze(2) == xs.unsqueeze(1)) & (ys.unsqueeze(2) == ys.unsqueeze(1))
                 pair_w = 1.0 / same.float().sum(dim=-1).clamp_min(1.0)
                 flat_idx = xs * m + ys
-                ll = log_p.reshape(h_cnt, m * m)[:, flat_idx].permute(1, 2, 0)  # [B, K, H]
-                ell = (ll * pair_w.unsqueeze(-1)).sum(dim=1)  # [B, H]
+                ll = log_p.reshape(h_cnt, m * m)[:, flat_idx].permute(1, 2, 0)
+                ell = (ll * pair_w.unsqueeze(-1)).sum(dim=1)
                 tau = (F.softplus(self.log_tau.float()) + 2.0).clamp(1.0, 24.0)
                 q = F.softmax(tau * ell, dim=-1)
             ent = -(q * q.clamp_min(1e-12).log()).sum(dim=-1)
@@ -297,43 +278,35 @@ class ActiveBayesLearner(nn.Module):
 
     @torch.no_grad()
     def select_query_eig(self, obs_x: list[int], obs_y: list[int], device: torch.device) -> int:
-        """Exact zero-oracle Expected Information Gain: argmax_x I(H; Y | x, D)."""
         m = self.num_values
         used = set(obs_x)
         bx = torch.tensor([obs_x], dtype=torch.long, device=device)
         by = torch.tensor([obs_y], dtype=torch.long, device=device)
         q, h_cur, pred_mats = self.posterior(bx, by)
-        q0 = q[0]  # [H]
+        q0 = q[0]
         h_now = float(h_cur[0].item())
-        _, p_tables = self._tables()  # [H, M, M]
-
-        best_x = -1
-        best_eig = -1e9
+        _, p_tables = self._tables()
+        best_x, best_eig = -1, -1e9
         for x in range(m):
             if x in used:
                 continue
-            py = pred_mats[0, x]  # [M]
-            # Exact expected posterior entropy E_{y ~ p(y|x,D)}[H(q | D U {(x,y)})]
-            like_h_y = p_tables[:, x, :]  # [H, M]
-            joint = q0.unsqueeze(1) * like_h_y  # [H, M]
-            marg = joint.sum(dim=0).clamp_min(1e-12)  # [M]
-            post = joint / marg.unsqueeze(0)  # [H, M]
-            post_ent = -(post * post.clamp_min(1e-12).log()).sum(dim=0)  # [M]
-            exp_ent = float((py * post_ent).sum().item())
-            eig = h_now - exp_ent
+            py = pred_mats[0, x]
+            joint = q0.unsqueeze(1) * p_tables[:, x, :]
+            marg = joint.sum(dim=0).clamp_min(1e-12)
+            post = joint / marg.unsqueeze(0)
+            post_ent = -(post * post.clamp_min(1e-12).log()).sum(dim=0)
+            eig = h_now - float((py * post_ent).sum().item())
             if eig > best_eig:
-                best_eig = eig
-                best_x = x
+                best_eig, best_x = eig, x
         return best_x if best_x >= 0 else 0
 
     @torch.no_grad()
     def select_query_naive_entropy(self, obs_x: list[int], obs_y: list[int], device: torch.device) -> int:
-        m = self.num_values
         used = set(obs_x)
         bx = torch.tensor([obs_x], dtype=torch.long, device=device)
         by = torch.tensor([obs_y], dtype=torch.long, device=device)
         _, _, pred_mats = self.posterior(bx, by)
-        py = pred_mats[0]  # [M, M]
+        py = pred_mats[0]
         ent = -(py * py.clamp_min(1e-12).log()).sum(dim=-1)
         for ux in used:
             ent[ux] = -1e9
@@ -341,7 +314,6 @@ class ActiveBayesLearner(nn.Module):
 
     @torch.no_grad()
     def select_query_learning_progress(self, obs_x: list[int], obs_y: list[int], device: torch.device) -> int:
-        """One-step expected predictive probability sharpening (proxy for learning progress)."""
         m = self.num_values
         used = set(obs_x)
         bx = torch.tensor([obs_x], dtype=torch.long, device=device)
@@ -350,30 +322,25 @@ class ActiveBayesLearner(nn.Module):
         q0 = q[0]
         _, p_tables = self._tables()
         cur_conf = float(pred_mats[0].max(dim=-1).values.mean().item())
-        best_x = -1
-        best_gain = -1e9
+        best_x, best_gain = -1, -1e9
         for x in range(m):
             if x in used:
                 continue
             py = pred_mats[0, x]
             joint = q0.unsqueeze(1) * p_tables[:, x, :]
             marg = joint.sum(dim=0).clamp_min(1e-12)
-            post = joint / marg.unsqueeze(0)  # [H, M]
-            # Expected average max-confidence across all inputs after observing y at x
-            next_pred = torch.einsum("hy,hmn->ymn", post, p_tables)  # [M, M, M]
-            exp_conf = float((py * next_pred.max(dim=-1).values.mean(dim=-1)).sum().item())
-            gain = exp_conf - cur_conf
+            post = joint / marg.unsqueeze(0)
+            next_pred = torch.einsum("hy,hmn->ymn", post, p_tables)
+            gain = float((py * next_pred.max(dim=-1).values.mean(dim=-1)).sum().item()) - cur_conf
             if gain > best_gain:
-                best_gain = gain
-                best_x = x
+                best_gain, best_x = gain, x
         return best_x if best_x >= 0 else 0
 
     def em_discovery_loss(self, all_x: torch.Tensor, all_y: torch.Tensor) -> torch.Tensor:
-        """Training-only EM slot discovery over full rule tables (ZERO hardcoded formulas!)."""
         m = self.num_values
         h_cnt = self.num_hypotheses
         log_p, _ = self._tables()
-        all_ll = log_p.reshape(h_cnt, m * m)[:, all_x.long() * m + all_y.long()].permute(1, 2, 0).sum(dim=1)  # [B, H]
+        all_ll = log_p.reshape(h_cnt, m * m)[:, all_x.long() * m + all_y.long()].permute(1, 2, 0).sum(dim=1)
         with torch.no_grad():
             usage = self.slot_usage_ema.float().to(all_x.device)
             scores = all_ll - 2.5 * (usage * float(h_cnt)).unsqueeze(0)
@@ -384,9 +351,6 @@ class ActiveBayesLearner(nn.Module):
         return -(resp * all_ll).sum(dim=-1).mean() / float(all_x.shape[1])
 
 
-# ---------------------------------------------------------------------------
-# F3: Function-Preserving Expandable Core (50K -> 250K -> 1M!)
-# ---------------------------------------------------------------------------
 class ExpandableSwiGLUBlock(nn.Module):
     """Residual SwiGLU block with exact zero-output-column function-preserving FFN widening."""
 
@@ -434,7 +398,14 @@ class ExpandableSwiGLUBlock(nn.Module):
 class ExpandableDIACore(nn.Module):
     """Multi-layer residual register-skill processor with exact function-preserving expansion."""
 
-    def __init__(self, num_values: int = 13, max_skills: int = 32, d_model: int = 64, init_ff: int = 64, n_layers: int = 3) -> None:
+    def __init__(
+        self,
+        num_values: int = MODULUS,
+        max_skills: int = 32,
+        d_model: int = 32,
+        init_ff: int = 16,
+        n_layers: int = 3,
+    ) -> None:
         super().__init__()
         self.num_values = int(num_values)
         self.d_model = int(d_model)
@@ -442,17 +413,19 @@ class ExpandableDIACore(nn.Module):
         self.n_layers = int(n_layers)
         self.skill_emb = nn.Embedding(max_skills, d_model)
         self.val_emb = nn.Embedding(num_values, d_model)
+        self.slot_emb = nn.Embedding(NUM_SLOTS, d_model)
         self.in_proj = nn.Linear(d_model * 2, d_model)
+        self.in_proj_multi = nn.Linear(d_model * 10, d_model)
         self.blocks = nn.ModuleList([ExpandableSwiGLUBlock(d_model, init_ff) for _ in range(n_layers)])
         self.out_norm = RMSNorm(d_model)
         self.head = nn.Linear(d_model, num_values)
+        self.head_multi = nn.Linear(d_model, NUM_SLOTS * num_values)
         self.lifetime_flops: float = 0.0
 
     def param_count(self) -> int:
         return sum(p.numel() for p in self.parameters())
 
     def flops_per_forward(self, batch_size: int) -> float:
-        # 2 * MACs for forward + ~2x for backward = ~6 * linear_params per sample
         return 6.0 * float(self.param_count()) * float(batch_size)
 
     def forward_single(self, skill_ids: torch.Tensor, xs: torch.Tensor, *, track_flops: bool = False) -> torch.Tensor:
@@ -463,6 +436,40 @@ class ExpandableDIACore(nn.Module):
             self.lifetime_flops += self.flops_per_forward(int(skill_ids.shape[0]))
         return F.log_softmax(self.head(self.out_norm(h)).float(), dim=-1)
 
+    def forward_multistep(
+        self,
+        initial: torch.Tensor,
+        sid1: torch.Tensor,
+        src1: torch.Tensor,
+        dst1: torch.Tensor,
+        sid2: torch.Tensor,
+        src2: torch.Tensor,
+        dst2: torch.Tensor,
+        *,
+        track_flops: bool = False,
+    ) -> torch.Tensor:
+        b = initial.shape[0]
+        v_emb = self.val_emb(initial.clamp(0, self.num_values - 1).long()).reshape(b, NUM_SLOTS * self.d_model)
+        feats = torch.cat(
+            (
+                v_emb,
+                self.skill_emb(sid1.long()),
+                self.slot_emb(src1.long()),
+                self.slot_emb(dst1.long()),
+                self.skill_emb(sid2.long()),
+                self.slot_emb(src2.long()),
+                self.slot_emb(dst2.long()),
+            ),
+            dim=-1,
+        )
+        h = self.in_proj_multi(feats)
+        for blk in self.blocks:
+            h = blk(h)
+        if track_flops and self.training:
+            self.lifetime_flops += self.flops_per_forward(b)
+        logits = self.head_multi(self.out_norm(h)).reshape(b, NUM_SLOTS, self.num_values)
+        return F.log_softmax(logits.float(), dim=-1)
+
     @torch.no_grad()
     def expand_ff(self, new_ff_dim: int, *, seed: int = 0) -> None:
         for i, blk in enumerate(self.blocks):
@@ -470,24 +477,22 @@ class ExpandableDIACore(nn.Module):
         self.ff_dim = int(new_ff_dim)
 
 
-# ---------------------------------------------------------------------------
-# F4: Utility-Regret Grounded Metacognitive Controller
-# ---------------------------------------------------------------------------
 class MetacogControllerDIA(nn.Module):
-    """Lightweight zero-oracle 4-action controller trained directly on utility regret."""
+    """Normalized residual 4-action controller trained directly on utility regret."""
 
-    def __init__(self, in_dim: int = 8, hidden: int = 48) -> None:
+    def __init__(self, in_dim: int = 8, hidden: int = 64) -> None:
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(in_dim, hidden),
-            nn.SiLU(),
-            nn.Linear(hidden, hidden),
-            nn.SiLU(),
-            nn.Linear(hidden, 4),
-        )
+        self.in_norm = nn.LayerNorm(in_dim)
+        self.in_proj = nn.Linear(in_dim, hidden)
+        self.res_norm = nn.LayerNorm(hidden)
+        self.res_fc1 = nn.Linear(hidden, hidden)
+        self.res_fc2 = nn.Linear(hidden, hidden)
+        self.out_head = nn.Linear(hidden, 4)
 
     def forward(self, features: torch.Tensor) -> torch.Tensor:
-        return self.net(features.float())
+        x = F.silu(self.in_proj(self.in_norm(features.float())))
+        x = x + self.res_fc2(F.silu(self.res_fc1(self.res_norm(x))))
+        return self.out_head(x)
 
 
 __all__ = [

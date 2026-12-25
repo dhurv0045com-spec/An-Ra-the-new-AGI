@@ -1,4 +1,4 @@
-"""Unit tests for ANRQ · DIA-01 on branch BALAH."""
+"""Unit tests for ANRQ · DIA-01 Stage 0.5 on branch BALAH."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from experiments.dia.dia_model import (
 )
 from experiments.dia.gauntlet_dia import score_gauntlet_dia
 from experiments.dia.world_dia import (
+    ACTIVE_MODULUS,
     ACTIVE_QUERY_RULES,
     MODULUS,
     SKILL_TABLES,
@@ -21,8 +22,11 @@ from experiments.dia.world_dia import (
     STAGE2_IDS,
     STAGE3_IDS,
     STAGE4_IDS,
+    TRAIN_XS,
+    UNSEEN_EVAL_XS,
     apply_skill_table,
     compute_action_utility,
+    make_growth_multistep_batch,
     make_heldout_perm,
     make_metacog_counterfactual_pairs,
     make_single_skill_batch,
@@ -31,10 +35,13 @@ from experiments.dia.world_dia import (
 
 
 def test_skill_world_disjointness_and_bijection() -> None:
+    assert MODULUS == 23 and ACTIVE_MODULUS == 13
     assert len(SKILL_TABLES) == 24
     tables = [tuple(t) for t in SKILL_TABLES.values()]
     assert len(set(tables)) == 24
     assert set(STAGE4_IDS).isdisjoint(STAGE1_IDS + STAGE2_IDS + STAGE3_IDS)
+    assert set(TRAIN_XS).isdisjoint(UNSEEN_EVAL_XS)
+    assert sorted(TRAIN_XS + UNSEEN_EVAL_XS) == list(range(MODULUS))
 
     perm = make_heldout_perm(701, 0)
     assert sorted(perm) == list(range(MODULUS))
@@ -58,7 +65,6 @@ def test_interface_bridge_sinkhorn_doubly_stochastic() -> None:
 def test_compositional_skill_core_consolidation_and_gradients() -> None:
     torch.manual_seed(7)
     core = CompositionalSkillCore(MODULUS, max_skills=32, compositional=True, consolidate=True)
-    # Consolidate Stage 1 primitives to exact ground-truth tables
     with torch.no_grad():
         for sid in STAGE1_IDS:
             tbl = torch.tensor(SKILL_TABLES[sid], dtype=torch.long)
@@ -66,13 +72,13 @@ def test_compositional_skill_core_consolidation_and_gradients() -> None:
             core.consolidated_mask[sid] = True
 
     frozen_snapshot = core.consolidated_tables[STAGE1_IDS].clone()
-    b = make_single_skill_batch(STAGE4_IDS, 701, 0, 16)
+    b = make_single_skill_batch(STAGE4_IDS, 701, 0, 16, allowed_xs=TRAIN_XS)
+    assert all(x in TRAIN_XS for x in b["x"])
     sids = torch.tensor(b["skill_id"], dtype=torch.long)
     xs = torch.tensor(b["x"], dtype=torch.long)
     ys = torch.tensor(b["y"], dtype=torch.long)
     core.zero_grad(set_to_none=True)
-    lp = core.forward_single(sids, xs)
-    loss = F.nll_loss(lp, ys)
+    loss = F.nll_loss(core.forward_single(sids, xs), ys)
     assert torch.isfinite(loss)
     loss.backward()
 
@@ -81,16 +87,28 @@ def test_compositional_skill_core_consolidation_and_gradients() -> None:
         g = getattr(core, name).grad
         assert g is not None and torch.isfinite(g).all() and float(g.abs().sum().item()) > 0.0
 
-    # Targeted unlock modifies only the unlocked skill
     core.unlock_skill_for_revision(STAGE1_IDS[0])
     assert not bool(core.consolidated_mask[STAGE1_IDS[0]].item())
     assert bool(core.consolidated_mask[STAGE1_IDS[1]].item())
 
 
+def test_consolidate_skills_atomic_snapshot_no_intra_stage_corruption() -> None:
+    """Regression guard: consolidating a stage must NEVER alter sibling skills mid-loop."""
+    torch.manual_seed(13)
+    core = CompositionalSkillCore(MODULUS, max_skills=32, compositional=True, consolidate=True)
+    with torch.no_grad():
+        before = {sid: core.skill_table(sid).clone() for sid in STAGE1_IDS}
+    core.consolidate_skills(STAGE1_IDS)
+    with torch.no_grad():
+        for sid in STAGE1_IDS:
+            after = core.skill_table(sid)
+            assert torch.allclose(before[sid], after, atol=1e-6), f"Skill {sid} corrupted during consolidate_skills!"
+
+
 def test_active_bayes_learner_invariance_and_eig() -> None:
     torch.manual_seed(11)
     assert len(ACTIVE_QUERY_RULES) == 64
-    learner = ActiveBayesLearner(MODULUS, num_hypotheses=64).eval()
+    learner = ActiveBayesLearner(ACTIVE_MODULUS, num_hypotheses=64).eval()
     obs_x = torch.tensor([[0, 2]], dtype=torch.long)
     obs_y = torch.tensor([[ACTIVE_QUERY_RULES[5][0], ACTIVE_QUERY_RULES[5][2]]], dtype=torch.long)
     obs_x_rev = obs_x.flip(dims=[1])
@@ -111,34 +129,40 @@ def test_active_bayes_learner_invariance_and_eig() -> None:
     assert (p0 - pd).abs().max().item() < 1e-5
 
     qx = learner.select_query_eig([0, 2], [ACTIVE_QUERY_RULES[5][0], ACTIVE_QUERY_RULES[5][2]], torch.device("cpu"))
-    assert 0 <= qx < MODULUS and qx not in (0, 2)
+    assert 0 <= qx < ACTIVE_MODULUS and qx not in (0, 2)
 
 
 def test_expandable_dia_core_exact_function_preservation() -> None:
     torch.manual_seed(19)
-    m = ExpandableDIACore(MODULUS, max_skills=32, d_model=64, init_ff=80, n_layers=3).eval()
-    sids = torch.tensor([0, 1, 2, 3, 6, 7], dtype=torch.long)
-    xs = torch.tensor([0, 3, 5, 7, 9, 11], dtype=torch.long)
-
+    m = ExpandableDIACore(MODULUS, max_skills=32, d_model=32, init_ff=16, n_layers=3).eval()
+    b = make_growth_multistep_batch(STAGE1_IDS, 701, 0, 8)
+    args = (
+        torch.tensor(b["initial"]),
+        torch.tensor(b["sid1"]),
+        torch.tensor(b["src1"]),
+        torch.tensor(b["dst1"]),
+        torch.tensor(b["sid2"]),
+        torch.tensor(b["src2"]),
+        torch.tensor(b["dst2"]),
+    )
     with torch.no_grad():
-        y0 = m.forward_single(sids, xs)
-    m.expand_ff(424, seed=101)
+        y0 = m.forward_multistep(*args)
+    m.expand_ff(256, seed=101)
     with torch.no_grad():
-        y1 = m.forward_single(sids, xs)
+        y1 = m.forward_multistep(*args)
     assert (y0 - y1).abs().max().item() < 1e-5
 
-    m.expand_ff(1720, seed=202)
+    m.expand_ff(1280, seed=202)
     with torch.no_grad():
-        y2 = m.forward_single(sids, xs)
+        y2 = m.forward_multistep(*args)
     assert (y1 - y2).abs().max().item() < 1e-5
 
-    # Verify newly added output slice receives non-zero gradient on step 1
     m.train()
     m.zero_grad(set_to_none=True)
-    lp = m.forward_single(sids, xs, track_flops=True)
-    loss = F.nll_loss(lp, torch.tensor([1, 2, 3, 4, 5, 6], dtype=torch.long))
+    lp = m.forward_multistep(*args, track_flops=True)
+    loss = F.nll_loss(lp.transpose(1, 2), torch.tensor(b["final"]))
     loss.backward()
-    g_new = m.blocks[0].w_down.weight.grad[:, 424:]
+    g_new = m.blocks[0].w_down.weight.grad[:, 256:]
     assert g_new is not None and float(g_new.abs().sum().item()) > 0.0
     assert m.lifetime_flops > 0.0
 
@@ -155,7 +179,7 @@ def test_metacog_counterfactual_pairs_and_gauntlet_scorer() -> None:
             )
             assert abs(u - ca["utilities"][a]) < 1e-3
 
-    ctrl = MetacogControllerDIA(in_dim=8, hidden=32)
+    ctrl = MetacogControllerDIA(in_dim=8, hidden=64)
     fx = torch.tensor([pairs[0][0]["features"]], dtype=torch.float32)
     out = ctrl(fx)
     out.sum().backward()
@@ -163,10 +187,10 @@ def test_metacog_counterfactual_pairs_and_gauntlet_scorer() -> None:
 
     dummy = {
         "F1_transfer": {"summary": {
-            "dia0": {"s4_steps_to_90": [20.0], "s4_final_acc": [0.95], "retention_s1_s3": [0.99], "s4_renamed_acc": [0.95], "s4_reached_90_rate": 1.0},
+            "dia0": {"s4_steps_to_90": [20.0], "s4_final_acc": [0.95], "s4_unseen_x_acc": [0.95], "retention_s1_s3": [0.99], "s4_renamed_acc": [0.95], "s4_reached_90_rate": 1.0},
             "dia0_canonical": {"s4_steps_to_90": [20.0]},
             "dia0_reversed": {"s4_steps_to_90": [20.0]},
-            "from_scratch": {"s4_steps_to_90": [80.0]},
+            "from_scratch": {"s4_steps_to_90": [80.0], "s4_unseen_x_acc": [0.05]},
             "extra_flops_control": {"s4_steps_to_90": [60.0]},
             "plain_continual": {"retention_s1_s3": [0.40]},
             "replay_only": {"retention_s1_s3": [0.75]},

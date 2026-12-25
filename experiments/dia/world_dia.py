@@ -1,19 +1,16 @@
-"""Developmental test worlds for ANRQ · DIA-01 (branch BALAH).
+"""Developmental test worlds for ANRQ · DIA-01 Stage 0.5 & DIA-02 (branch BALAH).
 
-Contains three clean, leak-free scientific environments:
-  1. Hierarchical 4-Stage Skill World (`F1 DIA-Transfer` & `F3 DIA-Growth`) over GF(13):
-       Stage 1 (`p0..p5`): 6 elementary ops
-       Stage 2 (`c0..c5`): 6 two-op compositions over Stage 1
-       Stage 3 (`d0..d5`): 6 three-op compositions over Stage 2 o Stage 1
-       Stage 4 (`h0..h5`): 6 strictly disjoint held-out unseen compositions
-     Supports held-out bijective symbol renamings (`perm != id`) and dual task orders.
-  2. Distinguishing-Input Active-Query World (`F2 DIA-ActiveTeacher`):
-     64 structured piecewise rules over GF(13) with non-uniform diagnostic power across
-     inputs `0..12` (so random/passive queries waste budget on uninformative points while
-     Bayesian Expected Information Gain isolates the true rule rapidly).
-  3. Counterfactual Metacognition & Belief-Revision World (`F4 DIA-Metacog`):
-     96 paired counterfactual cases (`ACT_FAST <-> QUERY_TEACHER`, `QUERY_TEACHER <-> ABSTAIN`,
-     `ACT_FAST <-> COMPUTE_MORE`) plus single-skill corruption & corrective revision stream.
+Upgrades over Stage 0:
+  1. F1 (`DIA-Transfer`): `MODULUS = 23` (529 entries/skill), strictly disjoint `S1..S4`
+     (24/24 unique), train-only `x in 0..17` vs strictly unseen `x in 18..22` split on Stage 4,
+     and 2-skill -> 16-skill zero-shot alphabet renaming bijections.
+  2. F2 (`DIA-ActiveTeacher`): 64 unique rules over `ACTIVE_MODULUS = 13` with clean
+     separation between diagnostic splits (`x=0..4`), high-entropy joint targets (`x=5..9`),
+     and genuinely low-information passive tail (`x=10..12`, 1 bit each).
+  3. F3 (`DIA-Growth`): Genuinely capacity-bound 2-step multi-register composition task
+     over `S=4` slots in `GF(23)` (`23^4 * 24^2 > 161M` state-program combinations).
+  4. F4 (`DIA-Metacog`): 96 paired counterfactual cases (`32` each of 3 flip types),
+     targeted single-skill belief revision, and adversarial polarity flip (`x -> -x mod 23`).
 """
 
 from __future__ import annotations
@@ -21,20 +18,23 @@ from __future__ import annotations
 import random
 from typing import Any
 
-MODULUS = 13
+MODULUS = 23
+ACTIVE_MODULUS = 13
 NUM_SLOTS = 4
+TRAIN_XS = list(range(0, 18))
+UNSEEN_EVAL_XS = list(range(18, 23))
 
 
-def _make_table(fn) -> list[int]:
-    return [int(fn(x) % MODULUS) for x in range(MODULUS)]
+def _make_table(fn, mod: int = MODULUS) -> list[int]:
+    return [int(fn(x) % mod) for x in range(mod)]
 
 
 def _compose_tables(t_first: list[int], t_second: list[int]) -> list[int]:
     """Row-vector composition: apply `t_first`, then `t_second`."""
-    return [t_second[t_first[x]] for x in range(MODULUS)]
+    return [t_second[t_first[x]] for x in range(len(t_first))]
 
 
-# Stage 1: 6 elementary GF(13) primitives (IDs 0..5)
+# Stage 1: 6 elementary GF(23) primitives (IDs 0..5)
 STAGE1_IDS = list(range(0, 6))
 _S1_TABLES = [
     _make_table(lambda x: 2 * x + 1),
@@ -66,7 +66,6 @@ def _build_all_skill_tables() -> dict[int, list[int]]:
         tables[sid] = _compose_tables(tables[a], tables[b])
     for sid, (a, b) in zip(STAGE4_IDS, STAGE4_SPECS):
         tables[sid] = _compose_tables(tables[a], tables[b])
-    # Verify strict pairwise uniqueness across all 24 skills
     seen: dict[tuple[int, ...], int] = {}
     for sid, tbl in tables.items():
         key = tuple(tbl)
@@ -90,13 +89,18 @@ TASK_ORDERS: dict[str, list[str]] = {
 }
 
 
-def make_heldout_perm(seed: int, idx: int = 0) -> list[int]:
-    rng = random.Random(f"dia-perm-{seed}-{idx}")
-    perm = list(range(MODULUS))
+def make_heldout_perm(seed: int, idx: int = 0, mod: int = MODULUS) -> list[int]:
+    rng = random.Random(f"dia-perm-{mod}-{seed}-{idx}")
+    perm = list(range(mod))
     while True:
         rng.shuffle(perm)
-        if perm != list(range(MODULUS)):
+        if perm != list(range(mod)):
             return perm
+
+
+def make_polarity_perm(mod: int = MODULUS) -> list[int]:
+    """Adversarial polarity reflection `x -> (-x) mod M` (hardening against Xavier-13 flip)."""
+    return [(-x) % mod for x in range(mod)]
 
 
 def _invert_perm(perm: list[int]) -> list[int]:
@@ -124,13 +128,9 @@ def make_stage_batch(
     override_tables: dict[int, list[int]] | None = None,
     split: str = "train",
 ) -> dict[str, Any]:
-    """Generate deterministic register-skill episodes over GF(13)."""
+    """Generate deterministic register-skill episodes over GF(23)."""
     rng = random.Random(f"dia-stage-{split}-{seed}-{step}-{tuple(skill_ids)}")
-    initials: list[list[int]] = []
-    skill_seq: list[list[int]] = []
-    src_seq: list[list[int]] = []
-    dst_seq: list[list[int]] = []
-    finals: list[list[int]] = []
+    initials, skill_seq, src_seq, dst_seq, finals = [], [], [], [], []
     inv_perm = _invert_perm(perm) if perm is not None else None
 
     for _ in range(batch_size):
@@ -164,6 +164,28 @@ def make_stage_batch(
     }
 
 
+def make_growth_multistep_batch(
+    skill_ids: list[int],
+    seed: int,
+    step: int,
+    batch_size: int,
+    *,
+    split: str = "train",
+) -> dict[str, Any]:
+    """Genuinely capacity-bound 2-step multi-register composition task over GF(23)."""
+    b = make_stage_batch(skill_ids, seed, step, batch_size, n_steps=2, split=split)
+    return {
+        "initial": b["initial"],
+        "sid1": [row[0] for row in b["skill_seq"]],
+        "src1": [row[0] for row in b["src_seq"]],
+        "dst1": [row[0] for row in b["dst_seq"]],
+        "sid2": [row[1] for row in b["skill_seq"]],
+        "src2": [row[1] for row in b["src_seq"]],
+        "dst2": [row[1] for row in b["dst_seq"]],
+        "final": b["final"],
+    }
+
+
 def make_single_skill_batch(
     skill_ids: list[int],
     seed: int,
@@ -171,16 +193,18 @@ def make_single_skill_batch(
     batch_size: int,
     *,
     perm: list[int] | None = None,
+    allowed_xs: list[int] | None = None,
     override_tables: dict[int, list[int]] | None = None,
     split: str = "train",
 ) -> dict[str, Any]:
-    """Single-step `(skill_id, x) -> y` episodes for clean skill acquisition & revision."""
-    rng = random.Random(f"dia-1step-{split}-{seed}-{step}-{tuple(skill_ids)}")
+    """Single-step `(skill_id, x) -> y` episodes supporting `allowed_xs` unseen-input splits."""
+    rng = random.Random(f"dia-1step-{split}-{seed}-{step}-{tuple(skill_ids)}-{tuple(allowed_xs) if allowed_xs else 'all'}")
     inv_perm = _invert_perm(perm) if perm is not None else None
+    domain = allowed_xs if allowed_xs is not None else list(range(MODULUS))
     sids, xs, ys = [], [], []
     for _ in range(batch_size):
         sid = rng.choice(skill_ids)
-        x = rng.randrange(MODULUS)
+        x = rng.choice(domain)
         tbl = override_tables[sid] if (override_tables and sid in override_tables) else SKILL_TABLES[sid]
         y = perm[tbl[inv_perm[x]]] if (perm is not None and inv_perm is not None) else tbl[x]
         sids.append(sid)
@@ -189,17 +213,28 @@ def make_single_skill_batch(
     return {"skill_id": sids, "x": xs, "y": ys}
 
 
+def make_polarity_flip_batch(
+    skill_ids: list[int],
+    seed: int,
+    step: int,
+    batch_size: int,
+    *,
+    split: str = "eval",
+) -> dict[str, Any]:
+    """Adversarial polarity-reflection batch `x -> (-x) mod 23` (tests Xavier-13 failure mode)."""
+    return make_single_skill_batch(skill_ids, seed, step, batch_size, perm=make_polarity_perm(MODULUS), split=split)
+
+
 # ---------------------------------------------------------------------------
-# F2: Distinguishing-Input Active-Query World (64 rules, non-uniform EIG!)
+# F2: Distinguishing-Input Active-Query World (64 rules, ACTIVE_MODULUS = 13)
 # ---------------------------------------------------------------------------
 def build_active_query_world() -> list[list[int]]:
-    """64 distinct rules over M=13 arranged as a binary diagnostic tree + affine tail.
+    """64 unique rules over M=13 with clean diagnostic vs low-information passive separation.
 
-    Inputs `0..2` carry coarse 3-bit region/family signatures (splitting the 64 rules cleanly
-    into ~equal halves each!), inputs `3..7` carry fine disambiguating affine parameters, and
-    inputs `8..12` are largely shared/low-information (`y = (x + bit0) % 13` or constant `x`)
-    except on specific subsets — so naive/random sampling wastes budget while Bayesian EIG
-    pinpoints the exact rule in very few queries.
+    - `x = 0, 1`: exact 3-bit diagnostic splits (8-way partition each -> full ID in 2 queries!).
+    - `x = 2, 3, 4`: 2-bit secondary splits.
+    - `x = 5..9`: high-entropy joint outputs depending on all 6 hidden bits.
+    - `x = 10, 11, 12`: genuinely low-information passive tail (1 bit each: `(x + b_i) % 13`).
     """
     rules: list[list[int]] = []
     seen: set[tuple[int, ...]] = set()
@@ -210,21 +245,17 @@ def build_active_query_world() -> list[list[int]]:
         b3 = (r_id >> 3) & 1
         b4 = (r_id >> 4) & 1
         b5 = (r_id >> 5) & 1
-        # Diagnostic tree bits at x = 0, 1, 2 (exact 50/50 information splits!)
-        tbl = [0] * MODULUS
-        tbl[0] = (b0 * 4 + b1 * 2 + b2) % MODULUS  # 8-way split! (3 bits in 1 query!)
-        tbl[1] = (b3 * 4 + b4 * 2 + b5) % MODULUS  # Remaining 3 bits in 1 query!
-        # Secondary partial diagnostic points (2 bits each)
-        tbl[2] = (b0 * 2 + b3) % MODULUS
-        tbl[3] = (b1 * 2 + b4) % MODULUS
-        tbl[4] = (b2 * 2 + b5) % MODULUS
-        # High-index points (5..12): noisy/low-information region sharing outputs across many rules
-        a_val = 1 + (b0 + 2 * b1)
-        c_val = b3 + 2 * b4 + 3 * b5
-        for x in range(5, 9):
-            tbl[x] = (x + b0 + b3) % MODULUS
-        for x in range(9, 13):
-            tbl[x] = (a_val * (x - 8) + c_val) % MODULUS
+        tbl = [0] * ACTIVE_MODULUS
+        tbl[0] = (b0 * 4 + b1 * 2 + b2) % ACTIVE_MODULUS
+        tbl[1] = (b3 * 4 + b4 * 2 + b5) % ACTIVE_MODULUS
+        tbl[2] = (b0 * 2 + b3) % ACTIVE_MODULUS
+        tbl[3] = (b1 * 2 + b4) % ACTIVE_MODULUS
+        tbl[4] = (b2 * 2 + b5) % ACTIVE_MODULUS
+        for x in range(5, 10):
+            tbl[x] = ((1 + b0 + 2 * b1 + 3 * b2) * (x - 4) + (b3 + 2 * b4 + 4 * b5) + (b0 * b4 + b1 * b5) * 2) % ACTIVE_MODULUS
+        tbl[10] = (10 + b0) % ACTIVE_MODULUS
+        tbl[11] = (11 + b1) % ACTIVE_MODULUS
+        tbl[12] = (12 + b2) % ACTIVE_MODULUS
         key = tuple(tbl)
         assert key not in seen, f"Duplicate active-query rule {r_id}"
         seen.add(key)
@@ -243,12 +274,11 @@ def oracle_best_query(
     """Oracle upper-bound query selector (NEVER passed to learner during eval!)."""
     obs_set = set(observed_xs)
     true_tbl = rule_tables[true_rule_id]
-    consistent = [
-        idx for idx, tbl in enumerate(rule_tables) if all(tbl[ox] == true_tbl[ox] for ox in obs_set)
-    ]
+    mod = len(true_tbl)
+    consistent = [idx for idx, tbl in enumerate(rule_tables) if all(tbl[ox] == true_tbl[ox] for ox in obs_set)]
     best_x = 0
     best_rem = len(rule_tables) + 1
-    for x in range(MODULUS):
+    for x in range(mod):
         if x in obs_set:
             continue
         ty = true_tbl[x]
@@ -300,19 +330,9 @@ def make_metacog_case(
         for a in range(4)
     ]
     best_action = int(max(range(4), key=lambda a: utils[a]))
-    # Zero-oracle observable internal features (NO gold action or oracle utility!)
     ent_proxy = max(0.0, min(1.0, 1.0 - p_fast))
     eig_proxy = max(0.0, min(1.0, p_post_query - p_fast))
-    features = [
-        ent_proxy,
-        p_fast,
-        eig_proxy,
-        p_fast,
-        p_deep,
-        query_cost,
-        compute_cost,
-        abstain_reward,
-    ]
+    features = [ent_proxy, p_fast, eig_proxy, p_fast, p_deep, query_cost, compute_cost, abstain_reward]
     return {
         "pair_type": pair_type,
         "features": [round(float(v), 5) for v in features],
@@ -380,13 +400,13 @@ def make_metacog_counterfactual_pairs(
 
 
 def make_corrupted_skill_override(skill_id: int = 8) -> dict[int, list[int]]:
-    """Corrupt one Stage-2 skill deterministically for F4 belief-revision testing."""
     true_tbl = SKILL_TABLES[skill_id]
-    corrupted = [(v + 5) % MODULUS for v in true_tbl]
+    corrupted = [(v + 7) % MODULUS for v in true_tbl]
     return {skill_id: corrupted}
 
 
 __all__ = [
+    "ACTIVE_MODULUS",
     "ACTIVE_QUERY_RULES",
     "METACOG_ACTIONS",
     "MODULUS",
@@ -398,13 +418,18 @@ __all__ = [
     "STAGE4_IDS",
     "STAGE_MAP",
     "TASK_ORDERS",
+    "TRAIN_XS",
+    "UNSEEN_EVAL_XS",
     "apply_skill_table",
     "build_active_query_world",
     "compute_action_utility",
-    "make_heldout_perm",
     "make_corrupted_skill_override",
+    "make_growth_multistep_batch",
+    "make_heldout_perm",
     "make_metacog_case",
     "make_metacog_counterfactual_pairs",
+    "make_polarity_flip_batch",
+    "make_polarity_perm",
     "make_single_skill_batch",
     "make_stage_batch",
     "oracle_best_query",
