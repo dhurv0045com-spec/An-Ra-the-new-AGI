@@ -701,6 +701,7 @@ def planthir_spec_schema() -> dict[str, Any]:
             "gauntlet-discover",
             "gauntlet-v4-discover",
             "gauntlet-v4-eval-bundle",
+            "gauntlet-ivil-discover",
             "tpu-info",
             "tpu-preflight",
             "obligations",
@@ -1775,6 +1776,18 @@ def planthir_doctor() -> dict[str, Any]:
                 g_ok = False
         except ImportError:
             v4_available = False
+        ivil_version: str | None = None
+        ivil_probes = 0
+        ivil_available = False
+        try:
+            ivil_disc = GauntletBridge.discover_ivil_probes()
+            ivil_version = ivil_disc.get("gauntlet_ivil_version")
+            ivil_probes = int(ivil_disc.get("total_probes", 0))
+            ivil_available = True
+            if ivil_probes < 28:
+                g_ok = False
+        except ImportError:
+            ivil_available = False
         checks["gauntlet_integration"] = {
             "passed": g_ok,
             "gauntlet_version": g_disc.get("gauntlet_version"),
@@ -1783,6 +1796,9 @@ def planthir_doctor() -> dict[str, Any]:
             "v4_available": v4_available,
             "gauntlet_v4_version": v4_version,
             "v4_testers": v4_testers,
+            "ivil_available": ivil_available,
+            "gauntlet_ivil_version": ivil_version,
+            "ivil_probes": ivil_probes,
         }
         if not g_ok:
             all_ok = False
@@ -1896,6 +1912,7 @@ def agent_info() -> dict[str, Any]:
             "gauntlet-discover": {"mutates_files": False, "trains": False},
             "gauntlet-v4-discover": {"mutates_files": False, "trains": False},
             "gauntlet-v4-eval-bundle": {"mutates_files": "only with --out or --leaderboard", "trains": False},
+            "gauntlet-ivil-discover": {"mutates_files": False, "trains": False},
             "tpu-info": {"mutates_files": False, "trains": False},
             "tpu-preflight": {"mutates_files": "only with --output", "trains": False},
             "obligations": {"mutates_files": "unless --read-only", "trains": False},

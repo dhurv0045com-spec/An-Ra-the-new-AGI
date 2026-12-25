@@ -16,7 +16,7 @@ The live evaluation engine in `gauntlet/v4/` has **28 calibrated testers**. Stag
 
 Stage 0 with `fail_fast=True` stops on either `FAIL` or `ADAPTER_ERROR`. Unrun checks provide no evidence. For offline replay, `python -m gauntlet eval-bundle ../bundle.zip --out ../gauntlet-results` loads `EVALUATION_HANDOFF_MANIFEST.json` and verifies the checkpoint digest. Preserve the training accelerator separately from the evaluation device.
 
-See the [operator workflow](AGENT.md) and [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md). Check the benchmark version in the producing checkout before comparing v3 panels.
+See the [operator workflow](AGENT.md), [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md), and the 28-probe first-principles Algorithm & Architecture engine in [GAUNTLET_IVIL.md](docs/GAUNTLET_IVIL.md). Check the benchmark version in the producing checkout before comparing v3 panels.
 
 ## Reading scorer 2.1 results
 

@@ -992,3 +992,8 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 - Verified wins: T1 sealed counterfactuals `100%/100%` (3/3 seeds, +100pp vs 50M Transformer); T4 unique-op `A->B->C` `98.57%` S20 / `89.97%` S50 sealed (+`97.14%/90.10%` unseen `{T,U,V}`); T3 abstention `100%/0%` & `R3-in-R2` unseen-src `75.78%` S20 / `56.25%` S50 sealed.
 - Honest failures caught by GAUNTLET V10: T2 raw-token & T5 mini-Python sat at copy floor (`0%` branch-flip); T3 unseen `GF(11)` stayed `8.3-15.6%` (`demo_fit=100%`); S20 zero-replay drifted (`42.6%`).
 - Published `Experiment Result/V10/V10_FINAL_REPORT.md` and `V10_AUDIT.json` with V11 Briareus V5 roadmap.
+
+### 2026-12-26 | Antigravity | Sync GAUNTLET IVIL v2.0.0 (c9bc3bb8) & Palantiri wrappers (e7fff73b)
+- Synced `gauntlet/` (`ivil/`, `v4/`, `scoring/stats.py`, `__main__.py`, `AGENT.md`, `GAUNTLET.md`, `docs/GAUNTLET_IVIL.md`), `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, and `tests/test_gauntlet_{ivil,statistical_stress}.py` verbatim from `origin/gauntlet` (`c9bc3bb8`).
+- Synced `GAUNTLET_AGENT.md`, `anra_v5/planthir/{__main__.py,agent_tools.py,design.py,gauntlet_bridge.py}`, `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, and `tests/test_planthir_gauntlet_ivil_integration.py` from `palantiri` (`e7fff73b`).
+- Preserved all `Elendril` experiments, reports, and pinned notebooks untouched; verified via CPU `pytest` and `doctor` before pushing.
