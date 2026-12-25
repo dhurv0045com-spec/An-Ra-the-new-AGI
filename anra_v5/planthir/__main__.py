@@ -287,6 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_g4e.add_argument("--batch-size", type=int, default=32)
     p_g4e.add_argument("--leaderboard", default=None)
 
+    p_ivd = sub.add_parser("gauntlet-ivil-discover", help="Discover GAUNTLET IVIL v2.0 probes and AGI primitives read-only.")
+    p_ivd.add_argument("--category", default=None)
+
     p_ob = sub.add_parser("obligations", help="Evaluate a persistent ScientificObligationLedger JSON file read-only.")
     p_ob.add_argument("--ledger", required=True)
     p_ob.add_argument("--completed-job", dest="completed_jobs", action="append", default=[])
@@ -737,6 +740,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         _emit(rep)
         return 0 if rep.get("passed") else 1
+
+    if args.command == "gauntlet-ivil-discover":
+        rep = GauntletBridge.discover_ivil_probes(category=args.category)
+        _emit(rep)
+        return 0
 
     if args.command == "tpu-info":
         rep = {
