@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 12 C++20 native zero-dependency model and training stack](Experiment%20Result/Xavier12-Cpp/README.md)
+
 [Xavier 12 zero-forgetting continual neural intelligence](Experiment%20Result/Xavier12/README.md)
 
 [Xavier 11 observation-driven experiment design and backbone updates](Experiment%20Result/Xavier11/README.md)

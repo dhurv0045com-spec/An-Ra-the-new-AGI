@@ -1,0 +1,313 @@
+{
+  "schema": "anra-xavier12-cpp-compare-v1",
+  "timestamp_utc": "2026-12-25T18:53:18Z",
+  "source_commit": "08fed53d40d2fc73b74ab3c2282d139cbddcb55f",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "speedups": {
+    "cpp_total_vs_pytorch_cpu_x": 5.78,
+    "cpp_total_vs_pytorch_cuda_x": 11.29,
+    "cpp_infer_throughput_vs_pytorch_cpu_x": 4.15
+  },
+  "cpp20_native": {
+    "backend": "cpp20_native",
+    "simd": "AVX2+FMA",
+    "total_wall_ms": 4834.0521,
+    "q1_zero_forgetting_trunk": {
+      "wall_ms": 76.6954,
+      "hidden_dim_after_sfpe": 48,
+      "sfpe_max_drift": 0.0,
+      "nullspace_gnp_max_drift": 0.0,
+      "passed": true
+    },
+    "q2_autonomous_noisy_and_procrustes": {
+      "wall_ms": 859.1354,
+      "autonomous_noisy_30pct_acc": 0.759766,
+      "est_noise_rate": 0.32,
+      "rotated_transfer_event": "shared",
+      "rotated_transfer_mode": "procrustes_rotation",
+      "distinct_heads_for_2_contexts": 1,
+      "rotated_heldout_acc": 0.9375,
+      "passed": true
+    },
+    "q3_unbounded_continual_retention": {
+      "wall_ms": 2705.3536,
+      "distinct_heads_learned": 12,
+      "contexts_stored": 12,
+      "mean_heldout_acc": 0.933268,
+      "retention_exact_matches": 16896,
+      "retention_total_checks": 16896,
+      "retention_rate": 1.0,
+      "ood_false_answers": 0,
+      "passed": true
+    },
+    "q4_nested_and_rule_revision": {
+      "wall_ms": 815.266,
+      "nested_child_id": 2,
+      "nested_subconcept_acc": 0.957031,
+      "parent_exterior_retained_exact": true,
+      "revision_old_acc_on_new_rule": 0.042969,
+      "revision_new_acc_on_new_rule": 0.919922,
+      "sibling_retained_exact": true,
+      "passed": true
+    },
+    "q5_beyond_binary_and_fast_kv": {
+      "wall_ms": 345.8585,
+      "multiclass_4_acc": 0.925781,
+      "regression_mse": 0.002504,
+      "fast_kv_write_err": 1.286674e-07,
+      "fast_kv_tombstone_residual": 6.677472e-16,
+      "fast_kv_unrelated_err": 1.317626e-07,
+      "sleep_sfpe_max_drift": 0.0,
+      "anchor_retention_rate": 1.0,
+      "passed": true
+    },
+    "q6_throughput_and_roundtrip": {
+      "batch_size": 100000,
+      "mean_forward_ms": 4.08166,
+      "samples_per_sec": 24499835.8511,
+      "binary_reload_exact": true
+    }
+  },
+  "pytorch_cpu": {
+    "backend": "pytorch_cpu",
+    "total_wall_ms": 27937.04,
+    "q1_zero_forgetting_trunk": {
+      "wall_ms": 2551.93,
+      "hidden_dim_after_sfpe": 48,
+      "sfpe_max_drift": 0.0,
+      "nullspace_gnp_max_drift": 3.814697265625e-06
+    },
+    "q2_autonomous_noisy_and_procrustes": {
+      "wall_ms": 3602.42,
+      "autonomous_noisy_30pct_acc": 0.767578,
+      "est_noise_rate": 0.32,
+      "rotated_transfer_event": "shared",
+      "rotated_transfer_mode": "procrustes_rotation",
+      "distinct_heads_for_2_contexts": 1,
+      "rotated_heldout_acc": 0.947266
+    },
+    "q3_unbounded_continual_retention": {
+      "wall_ms": 16190.71,
+      "distinct_heads_learned": 12,
+      "mean_heldout_acc": 0.931966,
+      "retention_exact_matches": 16896,
+      "retention_total_checks": 16896,
+      "retention_rate": 1.0,
+      "ood_false_answers": 0
+    },
+    "q4_nested_and_rule_revision": {
+      "wall_ms": 4511.78,
+      "nested_subconcept_acc": 0.953125,
+      "parent_exterior_retained_exact": true,
+      "revision_old_acc_on_new_rule": 0.04688,
+      "revision_new_acc_on_new_rule": 0.921875,
+      "sibling_retained_exact": true
+    },
+    "q5_beyond_binary_and_fast_kv": {
+      "wall_ms": 975.99,
+      "multiclass_4_acc": 0.9375,
+      "regression_mse": 0.00243,
+      "fast_kv_write_err": 5.85972202316043e-07,
+      "fast_kv_tombstone_residual": 6.223672812666337e-07,
+      "fast_kv_unrelated_err": 5.879301738787035e-07,
+      "sleep_sfpe_max_drift": 0.0,
+      "anchor_retention_rate": 1.0
+    },
+    "q6_throughput_and_roundtrip": {
+      "batch_size": 100000,
+      "mean_forward_ms": 16.9276,
+      "samples_per_sec": 5907526.0
+    }
+  },
+  "pytorch_cuda": {
+    "backend": "pytorch_cuda:0",
+    "total_wall_ms": 54553.77,
+    "q1_zero_forgetting_trunk": {
+      "wall_ms": 738.61,
+      "hidden_dim_after_sfpe": 48,
+      "sfpe_max_drift": 3.814697265625e-06,
+      "nullspace_gnp_max_drift": 1.33514404296875e-05
+    },
+    "q2_autonomous_noisy_and_procrustes": {
+      "wall_ms": 7075.71,
+      "autonomous_noisy_30pct_acc": 0.761719,
+      "est_noise_rate": 0.32,
+      "rotated_transfer_event": "shared",
+      "rotated_transfer_mode": "procrustes_rotation",
+      "distinct_heads_for_2_contexts": 1,
+      "rotated_heldout_acc": 0.949219
+    },
+    "q3_unbounded_continual_retention": {
+      "wall_ms": 34957.61,
+      "distinct_heads_learned": 12,
+      "mean_heldout_acc": 0.939453,
+      "retention_exact_matches": 16896,
+      "retention_total_checks": 16896,
+      "retention_rate": 1.0,
+      "ood_false_answers": 0
+    },
+    "q4_nested_and_rule_revision": {
+      "wall_ms": 9017.74,
+      "nested_subconcept_acc": 0.953125,
+      "parent_exterior_retained_exact": true,
+      "revision_old_acc_on_new_rule": 0.04688,
+      "revision_new_acc_on_new_rule": 0.917969,
+      "sibling_retained_exact": true
+    },
+    "q5_beyond_binary_and_fast_kv": {
+      "wall_ms": 2095.16,
+      "multiclass_4_acc": 0.9375,
+      "regression_mse": 0.00243,
+      "fast_kv_write_err": 5.490121566253947e-07,
+      "fast_kv_tombstone_residual": 5.915326823924261e-07,
+      "fast_kv_unrelated_err": 6.448088925026241e-07,
+      "sleep_sfpe_max_drift": 0.0,
+      "anchor_retention_rate": 1.0
+    },
+    "q6_throughput_and_roundtrip": {
+      "batch_size": 100000,
+      "mean_forward_ms": 9.3085,
+      "samples_per_sec": 10742915.6
+    }
+  },
+  "palantiri_shields": {
+    "passed": true,
+    "passed_shields": 10,
+    "total_shields": 10
+  },
+  "gauntlet_v4": {
+    "stage0": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_before": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_after": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage2": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "total_fail_or_adapter_error": 0
+  },
+  "palantiri_completion": {
+    "schema": "anra-planthir-obligation-ledger-v1",
+    "program": "XAVIER12_CPP20_STACK",
+    "total_obligations": 3,
+    "counts_by_status": {
+      "PENDING": 1,
+      "COMPLETED": 2,
+      "REPLACED": 0,
+      "FALSIFIED": 0,
+      "BLOCKED": 0
+    },
+    "required_coverage": {
+      "completed": 2,
+      "total": 3
+    },
+    "optional_coverage": {
+      "completed": 0,
+      "total": 0
+    },
+    "core_complete": false,
+    "training_complete": false,
+    "delivery_verified": true,
+    "scientific_obligations_resolved": false,
+    "independent_replication_eligible": false,
+    "scientifically_complete": false,
+    "cause_status": "UNSPECIFIED",
+    "promotion_eligible": false,
+    "unresolved_obligation_ids": [
+      "OBL_X12CPP_LARGE_REAL_WORLD"
+    ],
+    "optional_unresolved_obligation_ids": [],
+    "missing_confirmation_obligations": [],
+    "defects": [],
+    "obligations": [
+      {
+        "obligation_id": "OBL_X12CPP_GAUNTLET_V4",
+        "program": "XAVIER12_CPP20_STACK",
+        "title": "GAUNTLET v4 Stage 0/1/2/cold-eval pass with 0 FAIL and 0 ADAPTER_ERROR",
+        "kind": "MECHANISM_AUDIT",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "g0",
+          "s1",
+          "cold"
+        ],
+        "required_evidence_keys": [
+          "zero_errors"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "8ef522c6a295a2a3d6813917f16b78f8fdb406f285b85bc29f471bc249980150",
+        "resolution_note": "GAUNTLET v4 passed with 0 FAIL and 0 ADAPTER_ERROR.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-25T18:53:18Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_X12CPP_LARGE_REAL_WORLD",
+        "program": "XAVIER12_CPP20_STACK",
+        "title": "Large-scale real-world continual pretraining & sealed confirmation",
+        "kind": "CONFIRMATION_EVALUATION",
+        "status": "PENDING",
+        "required_job_ids": [
+          "real_world_confirm"
+        ],
+        "required_evidence_keys": [],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": null,
+        "resolution_note": "",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-25T18:53:18Z",
+        "is_optional": false
+      },
+      {
+        "obligation_id": "OBL_X12CPP_PARITY_AND_SPEED",
+        "program": "XAVIER12_CPP20_STACK",
+        "title": "Pure C++20 Xavier 12 beats PyTorch Xavier 12 in speed and zero-forgetting precision",
+        "kind": "MECHANISM_AUDIT",
+        "status": "COMPLETED",
+        "required_job_ids": [
+          "cpp_bench"
+        ],
+        "required_evidence_keys": [
+          "all_cpp_passed"
+        ],
+        "parent_obligation_id": null,
+        "origin_program": null,
+        "replacement_obligation_id": null,
+        "replacement_justification": null,
+        "resolution_evidence_sha256": "8ef522c6a295a2a3d6813917f16b78f8fdb406f285b85bc29f471bc249980150",
+        "resolution_note": "C++20 passed all 6 proofs; 5.78x vs PyTorch CPU.",
+        "blocking_reason": null,
+        "updated_utc": "2026-12-25T18:53:18Z",
+        "is_optional": false
+      }
+    ]
+  }
+}
