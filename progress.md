@@ -545,8 +545,13 @@ Verified `pytest` across `test_gauntlet_v95_judge.py`, `test_gauntlet_v4_calibra
 - Implemented PF-1..PF-5 in `anra_v5/planthir/v95_campaign.py` (`cursor['update_index']` save guard, `load_resume_state`, `discover_resume_archive`, `run_dual_gpu_campaign`, `SelectionReceipt` + `verify_selection_receipt` dynamic wave hydration, `max_session_minutes`/`min_export_reserve_minutes` caps) and `build_pinned_kaggle_notebook` (`branch_name`, `pilot_only`, `export_only`, `prior_selection`, `resume_input_root`); re-exported in `__init__.py`.
 - Verified `ruff` (0 errors) and `42 passed in 15.55s` + `doctor` `GREEN_SIGNAL` on CPU; `GAUNTLET_FEEDBACK` (`GF-1` and `G02` 4096-discordant test/pair IDs) handed back untouched.
 
+### 2026-12-21 | Antigravity | Sync G02 McNemar overflow & Stage 2 statistical safety (f3a26b79) from gauntlet
+Synced `anra_v5/planthir/design.py` (log-space `exact_mcnemar_test` + `math.hypot`/`alpha` guard in `bootstrap_paired_families`), `gauntlet/scoring/stats.py` (`wilson_ci` boundary clamping), `gauntlet/v4/` (`StatisticalComputationError`, non-OOM diagnostics, multi-arm G02 error receipts, incremental `STAGE2_COMPARISONS.jsonl`, `replay_stage2_from_saved`, 4,096-discordant `calibrate-v4` check), and `tests/test_gauntlet_statistical_stress.py` from `origin/gauntlet` (`f3a26b79`).
+Verified PF-1..PF-5 fixes on target branch remain untouched (only the 7-line `exact_mcnemar_test` block was upgraded to the `computation_method` log-space version).
+Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
+
 ### 2026-12-26 | Antigravity | Integrate GAUNTLET IVIL v2.0.0 (c9bc3bb8) into Palantiri Level 8
 - Synced `gauntlet/` (`ivil/`, `v4/`, `scoring/stats.py`, `__main__.py`, `AGENT.md`, `GAUNTLET.md`, `docs/GAUNTLET_IVIL.md`), `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, and `tests/test_gauntlet_{ivil,statistical_stress}.py` verbatim from `origin/gauntlet` (`c9bc3bb8`); zero local edits inside `gauntlet/`.
 - Reconciled `anra_v5/planthir/design.py` (`alpha` validation, `math.hypot`, `exact_mcnemar_test` `ldexp`/log-binomial + `computation_method`) and added `GauntletBridge.{discover_ivil_probes,calibrate_ivil,run_ivil_discovery}`, `doctor` IVIL readiness, CLI `gauntlet-ivil-discover`, and docs (`GAUNTLET_AGENT.md`, `GAUNTLET_INTEGRATION_GUIDE.md`).
 - Verified on CPU: `ruff` (0 errors), `selfcheck` PASS, `calibrate-v4` `28/28`, `calibrate-ivil` `28/28`, `doctor` `GREEN_SIGNAL` (`ivil_probes: 28`), and `62 passed in 17.88s` (including new `tests/test_planthir_gauntlet_ivil_integration.py`).
-- Live CUDA/TPU/Rust/C++20 hardware sweeps remain unexecuted locally; not yet committed/pushed.
+- Live CUDA/TPU/Rust/C++20 hardware sweeps remain unexecuted locally; pushed to `origin` across branches.

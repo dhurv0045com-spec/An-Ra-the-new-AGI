@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from hashlib import sha256
 import json
 import math
 import random
 import re
-from typing import Any, Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from hashlib import sha256
+from typing import Any
 
 ALLOWED_FACTOR_TYPES = (
     "architecture",
@@ -1874,6 +1875,9 @@ def exact_mcnemar_test(
             p_value = min(1.0, float(2.0 * tail))
             method = "exact_integer"
         else:
+            # Log-space downward recurrence from mode-facing tail boundary k -> 0.
+            # Avoids float(1 << discordant) OverflowError for discordant >= 1024
+            # and handles arbitrary sample sizes without integer blow-up.
             log_p_k = (
                 math.lgamma(discordant + 1)
                 - math.lgamma(k + 1)
