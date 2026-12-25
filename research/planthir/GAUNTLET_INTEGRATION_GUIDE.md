@@ -42,3 +42,12 @@ Scientific Question
 - `GauntletBridge.compare_subjects(...)` & `GauntletBridge.compare_cohorts(...)`: matched-exposure cohort comparisons with Holm-Bonferroni statistics.
 - `GauntletBridge.build_job_resolver(rules)` & `GauntletBridge.route_corrective_action(...)`: preregistered corrective routing on verified findings.
 - `GauntletBridge.execute_independent_confirmation(...)` & `GauntletBridge.build_scientific_report(...)`: enforces `ConfirmLock` (`pending_confirm_jobs == []`), loads checkpoints from disk, cold-rescores `CONFIRM_EVIDENCE.jsonl`, and distinguishes `training_complete` from `scientifically_complete` alongside `ScientificObligationLedger`.
+
+## 5. GAUNTLET IVIL v2.0.0 — First-Principles AGI Discovery & Cross-Runtime (`gauntlet/ivil/`)
+
+- **Preflight Gate:** Run `python -m gauntlet calibrate-ivil` (`28/28` PASS) alongside `selfcheck` and `calibrate-v4` whenever a campaign enables IVIL probes. See [`gauntlet/docs/GAUNTLET_IVIL.md`](../../gauntlet/docs/GAUNTLET_IVIL.md) for full probe and cross-runtime contracts.
+- **Additive `GauntletBridge` Wrappers:**
+  - `GauntletBridge.discover_ivil_probes(category=...)`: read-only discovery of all `28` `IVIL-ALG/ARCH/COG/INFRA` probes and `6` `AGI_PRIMITIVES` (`python -m anra_v5.palantiri gauntlet-ivil-discover`).
+  - `GauntletBridge.calibrate_ivil()`: runs `run_ivil_self_calibration()`.
+  - `GauntletBridge.run_ivil_discovery(subjects, probe_ids=..., out_dir=..., run_cross_runtime=True, batch_sizes=..., bench_repeats=...)`: calls `run_ivil_suite(...)`, emits `IVIL_RESULTS.json`, `IVIL_REPORT.md`, `IVIL_CROSS_RUNTIME.json`, and `IVIL_CROSS_RUNTIME.md`, and attaches `routing_summary` cleanly separating `adapter_errors` (with `error_class`) from `bottlenecks_by_subject` (`root_codes`, `recommended_mutations`), `shared_frontier_blind_spots`, and evidence-gated `donor_hybrid_proposals`.
+- **Honesty & Hygiene Rules:** Never coerce `UNMEASURED`, `UNSUPPORTED`, or `ADAPTER_ERROR` to `0.0` or `FAIL`; keep native C++20/Rust compiled binaries (`.exe`/`.dll`/`.so`) and raw IVIL JSON outputs outside Git.

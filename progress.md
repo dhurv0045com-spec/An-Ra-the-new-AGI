@@ -684,3 +684,8 @@ Verified the source pin, notebook schema, CPU rejection, offline extraction, pub
 Synced `anra_v5/planthir/design.py` (log-space `exact_mcnemar_test` + `math.hypot`/`alpha` guard in `bootstrap_paired_families`), `gauntlet/scoring/stats.py` (`wilson_ci` boundary clamping), `gauntlet/v4/` (`StatisticalComputationError`, non-OOM diagnostics, multi-arm G02 error receipts, incremental `STAGE2_COMPARISONS.jsonl`, `replay_stage2_from_saved`, 4,096-discordant `calibrate-v4` check), and `tests/test_gauntlet_statistical_stress.py` from `origin/gauntlet` (`f3a26b79`).
 Verified PF-1..PF-5 fixes on target branch remain untouched (only the 7-line `exact_mcnemar_test` block was upgraded to the `computation_method` log-space version).
 Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v4_calibration_and_gpu.py`, and `test_planthir_gauntlet_v4_integration.py` on CPU before pushing.
+
+### 2026-12-26 | Antigravity | Sync GAUNTLET IVIL v2.0.0 (c9bc3bb8) & Palantiri wrappers (e7fff73b)
+- Synced `gauntlet/` (`ivil/`, `v4/`, `scoring/stats.py`, `__main__.py`, `AGENT.md`, `GAUNTLET.md`, `docs/GAUNTLET_IVIL.md`), `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, and `tests/test_gauntlet_{ivil,statistical_stress}.py` verbatim from `origin/gauntlet` (`c9bc3bb8`).
+- Synced `GAUNTLET_AGENT.md`, `anra_v5/planthir/{__main__.py,agent_tools.py,design.py,gauntlet_bridge.py}`, `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, and `tests/test_planthir_gauntlet_ivil_integration.py` from `palantiri` (`e7fff73b`).
+- Preserved `anra_v5/palantiri/tpu.py` and `experiments/avendi_y11/` untouched; verified via CPU `pytest` and `doctor` before pushing.
