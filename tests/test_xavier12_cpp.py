@@ -18,8 +18,10 @@ from research.green.xavier12_core import ConceptSkillModule
 from research.green.xavier12_cpp.build import build_xavier12_cpp
 from research.green.xavier12_cpp_bridge import (
     NativeConceptNetHandle,
+    NativeSeqModelHandle,
     NativeXavier12Lib,
     Xavier12CppSkillBridge,
+    Xavier12SeqCppBridge,
 )
 
 
@@ -104,6 +106,21 @@ class TestXavier12Cpp(unittest.TestCase):
             s1 = GauntletBridge.run_v4_stage1_checkpoint(adapter, out_dir=Path(td) / "s1")
             self.assertFalse(s1["has_adapter_error"])
             self.assertEqual(s1["counts"]["FAIL"], 0)
+
+    def test_seq_selftest_finite_diff_gradients_and_roundtrip(self):
+        res = subprocess.run([str(self.exe), "--selftest-seq"], capture_output=True, text=True, check=True)
+        self.assertIn("status=PASS", res.stdout)
+
+    def test_seq_dll_score_choices_and_ablation(self):
+        nat = NativeSeqModelHandle.create(self.lib, d_model=32, d_ff=64, max_k=3, max_seq=64, seed=12801)
+        bridge = Xavier12SeqCppBridge(nat).eval()
+        h0 = nat.weight_hash()
+        s_clean = bridge.score_choices(["x0=2 ; ops=add2"], [["ANSWER:4", "ANSWER:5"]], ablation_mode=0)[0]["ANSWER:4"]
+        s_mute = bridge.score_choices(["x0=2 ; ops=add2"], [["ANSWER:4", "ANSWER:5"]], ablation_mode=1)[0]["ANSWER:4"]
+        s_k1 = bridge.score_choices(["x0=2 ; ops=add2"], [["ANSWER:4", "ANSWER:5"]], max_k=1)[0]["ANSWER:4"]
+        self.assertGreater(abs(s_clean - s_mute), 1e-6)
+        self.assertGreater(abs(s_clean - s_k1), 1e-4)
+        self.assertEqual(h0, nat.weight_hash())
 
 
 if __name__ == "__main__":

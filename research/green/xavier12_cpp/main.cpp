@@ -1,4 +1,5 @@
 #include "agent.hpp"
+#include "seq_model.hpp"
 
 #include <chrono>
 #include <cmath>
@@ -379,13 +380,271 @@ static int run_bench(const std::string& ds_path, const std::string& out_path) {
     return 0;
 }
 
+static int run_selftest_seq() {
+    using namespace x12seq;
+    SeqConfig cfg;
+    cfg.vocab_size = 32;
+    cfg.d_model = 16;
+    cfg.n_heads = 2;
+    cfg.d_kv = 4;
+    cfg.d_ff = 24;
+    cfg.max_thought_steps = 3;
+    cfg.max_seq = 32;
+    Xavier12SeqModel model(cfg, 12801ULL);
+
+    std::vector<int> prompt = {1, 5, 12, 7, 3, 9, 14, 2};
+    std::vector<int> ans = {11, 20, 4};
+
+    // Analytic gradient
+    std::vector<float> grad(model.layout.total_params, 0.0f);
+    float loss0 = model.train_example_lm(prompt, ans, grad.data(), 0.05f, 1.0f);
+
+    // Central finite-difference check across ALL parameter groups!
+    x12::Rng rng(99ULL);
+    auto check_span = [&](const char* name, SpanRef sp) -> double {
+        double dot = 0.0, ng = 0.0, nfd = 0.0;
+        const size_t samples = std::min<size_t>(12, sp.size);
+        const float eps = 1e-3f;
+        for (size_t s = 0; s < samples; ++s) {
+            size_t idx = sp.offset + ((samples == sp.size) ? s : rng.uniform_idx(sp.size));
+            float orig = model.params[idx];
+            auto eval_loss = [&](float val) {
+                model.params[idx] = val;
+                std::vector<float> tmp_g(model.layout.total_params, 0.0f);
+                // Recompute forward loss including KL term matching train_example_lm
+                std::vector<int> seq = prompt;
+                seq.insert(seq.end(), ans.begin(), ans.end());
+                ForwardCache fc;
+                model.forward(seq, cfg.max_thought_steps, 0.0f, 0, fc);
+                double ce = 0.0;
+                const size_t V = cfg.vocab_size, pl = prompt.size();
+                for (size_t j = 0; j < ans.size(); ++j) {
+                    const float* lr = fc.logits.data() + (pl - 1 + j) * V;
+                    float mx = lr[0];
+                    for (size_t c = 1; c < V; ++c) if (lr[c] > mx) mx = lr[c];
+                    double sum = 0.0;
+                    for (size_t c = 0; c < V; ++c) sum += std::exp(static_cast<double>(lr[c] - mx));
+                    ce -= (static_cast<double>(lr[ans[j]] - mx) - std::log(sum));
+                }
+                double kl = 0.0;
+                float pr = 1.0f;
+                for (size_t k = 0; k < fc.K_run; ++k) {
+                    float prior_k = std::max(1e-6f, (k == fc.K_run - 1) ? pr : pr * 0.5f);
+                    pr -= prior_k;
+                    float pk = std::max(1e-6f, fc.thoughts[k].p_halt);
+                    kl += static_cast<double>(pk) * std::log(static_cast<double>(pk) / prior_k);
+                }
+                return ce / static_cast<double>(ans.size()) + 0.05 * kl;
+            };
+            double lp = eval_loss(orig + eps);
+            double lm = eval_loss(orig - eps);
+            model.params[idx] = orig;
+            double fd = (lp - lm) / (2.0 * eps);
+            double ag = grad[idx];
+            dot += ag * fd;
+            ng += ag * ag;
+            nfd += fd * fd;
+        }
+        double cos = (ng > 1e-18 && nfd > 1e-18) ? (dot / std::sqrt(ng * nfd)) : 1.0;
+        std::cout << "  fd[" << name << "] cos=" << std::fixed << std::setprecision(6) << cos << "\n";
+        return cos;
+    };
+
+    double c_emb = check_span("byte_emb", model.layout.byte_emb);
+    double c_wq = check_span("stem.wq", model.layout.stem.wq);
+    double c_mkq = check_span("stem.mk_q", model.layout.stem.mk_q);
+    double c_mkg = check_span("stem.mk_g", model.layout.stem.mk_g);
+    double c_mko = check_span("stem.mk_o", model.layout.stem.mk_o);
+    double c_ff = check_span("stem.w_gate", model.layout.stem.w_gate);
+    double c_twq = check_span("thought.wq", model.layout.thought.wq);
+    double c_tmk = check_span("thought.mk_v", model.layout.thought.mk_v);
+    double c_se = check_span("step_emb", model.layout.step_emb);
+    double c_hw = check_span("halt_w", model.layout.halt_w);
+    double c_fn = check_span("final_norm", model.layout.final_norm);
+    double c_lm = check_span("lm_head_w", model.layout.lm_head_w);
+
+    // Check A03 ablation & A04 thought-depth divergence
+    float sc_clean = model.score_candidate(prompt, ans, cfg.max_thought_steps, 0.0f, 0);
+    float sc_mute = model.score_candidate(prompt, ans, cfg.max_thought_steps, 0.0f, 1);
+    float sc_k1 = model.score_candidate(prompt, ans, 1, 0.0f, 0);
+    float a03_delta = std::abs(sc_clean - sc_mute);
+    float a04_delta = std::abs(sc_clean - sc_k1);
+
+    // Bit-exact save/load roundtrip
+    std::string tmp = "x12seq_selftest.x12s";
+    model.save_bin(tmp);
+    auto loaded = Xavier12SeqModel::load_bin(tmp);
+    std::remove(tmp.c_str());
+    bool hash_eq = (model.weight_hash() == loaded.weight_hash());
+
+    double min_cos = std::min({c_emb, c_wq, c_mkq, c_mkg, c_mko, c_ff, c_twq, c_tmk, c_se, c_hw, c_fn, c_lm});
+    bool ok = (min_cos > 0.999) && (a03_delta > 1e-6f) && (a04_delta > 1e-4f) && hash_eq;
+    std::cout << "Xavier12Seq C++20 Selftest [" << simd_name() << "]"
+              << " params=" << model.layout.total_params
+              << " loss0=" << loss0
+              << " min_cos=" << min_cos
+              << " a03_delta=" << a03_delta
+              << " a04_delta=" << a04_delta
+              << " hash_eq=" << (hash_eq ? 1 : 0)
+              << " status=" << (ok ? "PASS" : "FAIL") << "\n";
+    return ok ? 0 : 1;
+}
+
+static int run_train_seq(
+    const std::string& corpus_path,
+    int steps,
+    int batch_size,
+    float lr,
+    const std::string& save_path,
+    size_t d_model,
+    size_t d_ff,
+    size_t max_k,
+    size_t max_seq,
+    int n_threads
+) {
+    using namespace x12seq;
+    auto corpus = load_seq_corpus(corpus_path);
+    if (corpus.empty()) { std::cerr << "empty corpus\n"; return 1; }
+
+    SeqConfig cfg;
+    cfg.vocab_size = 260;
+    cfg.d_model = d_model;
+    cfg.n_heads = 4;
+    cfg.d_kv = 16;
+    cfg.d_ff = d_ff;
+    cfg.max_thought_steps = max_k;
+    cfg.max_seq = max_seq;
+    Xavier12SeqModel model(cfg, 12801ULL);
+
+    const size_t nt = (n_threads > 0) ? static_cast<size_t>(n_threads)
+                                      : std::min<size_t>(12, std::max<size_t>(1, std::thread::hardware_concurrency()));
+    std::cout << "[train-seq] corpus=" << corpus.size()
+              << " params=" << model.layout.total_params
+              << " d=" << cfg.d_model << " ff=" << cfg.d_ff << " K=" << cfg.max_thought_steps
+              << " steps=" << steps << " batch=" << batch_size << " threads=" << nt
+              << " simd=" << simd_name() << "\n" << std::flush;
+
+    x12::Rng rng(12809ULL);
+    auto t_start = Clock::now();
+    const float eta_min = lr * 0.1f;
+    const float pi = 3.14159265358979323846f;
+    std::vector<float> g_total(model.layout.total_params);
+    std::vector<std::vector<float>> g_locals(nt, std::vector<float>(model.layout.total_params));
+    std::vector<double> l_locals(nt, 0.0);
+
+    for (int step = 0; step < steps; ++step) {
+        std::vector<size_t> batch(static_cast<size_t>(batch_size));
+        for (int b = 0; b < batch_size; ++b) batch[static_cast<size_t>(b)] = rng.uniform_idx(corpus.size());
+
+        const size_t use_t = std::min(nt, batch.size());
+        const size_t chunk = (batch.size() + use_t - 1) / use_t;
+        const float inv_b = 1.0f / static_cast<float>(batch.size());
+        std::vector<std::thread> workers;
+        workers.reserve(use_t);
+
+        for (size_t ti = 0; ti < use_t; ++ti) {
+            size_t b0 = ti * chunk, b1 = std::min(batch.size(), b0 + chunk);
+            if (b0 >= b1) break;
+            workers.emplace_back([&, ti, b0, b1]() {
+                std::fill(g_locals[ti].begin(), g_locals[ti].end(), 0.0f);
+                double lsum = 0.0;
+                for (size_t bi = b0; bi < b1; ++bi) {
+                    const auto& ex = corpus[batch[bi]];
+                    // Find common prefix length across distractors to focus LM gradient on deciding bytes!
+                    size_t pref = 0;
+                    if (!ex.distractors.empty()) {
+                        pref = ex.gold.size();
+                        for (const auto& d : ex.distractors) {
+                            size_t m = std::min(pref, d.size());
+                            size_t k = 0;
+                            while (k < m && ex.gold[k] == d[k]) ++k;
+                            pref = k;
+                        }
+                        if (pref >= ex.gold.size()) pref = 0;
+                    }
+                    double l_lm = model.train_example_lm(ex.prompt, ex.gold, g_locals[ti].data(), 0.001f, inv_b * 0.5f, pref, 8.0f);
+                    double l_pw = 0.0;
+                    if (!ex.distractors.empty()) {
+                        size_t d_idx = (static_cast<size_t>(step) * 7 + bi) % ex.distractors.size();
+                        l_pw = model.train_example_pairwise(ex.prompt, ex.gold, ex.distractors[d_idx], g_locals[ti].data(), 0.001f, inv_b * 1.5f, 3.0f);
+                    }
+                    lsum += 0.5 * l_lm + 0.5 * l_pw;
+                }
+                l_locals[ti] = lsum;
+            });
+        }
+        for (auto& w : workers) w.join();
+
+        std::fill(g_total.begin(), g_total.end(), 0.0f);
+        double loss_step = 0.0;
+        for (size_t ti = 0; ti < use_t; ++ti) {
+            loss_step += l_locals[ti];
+            const auto& gl = g_locals[ti];
+            for (size_t i = 0; i < g_total.size(); ++i) g_total[i] += gl[i];
+        }
+        loss_step *= inv_b;
+        float cos_lr = eta_min + 0.5f * (lr - eta_min) * (1.0f + std::cos(pi * static_cast<float>(step) / std::max(1, steps)));
+        model.adamw_step(g_total, cos_lr, 0.01f, 1.0f);
+
+        if (step == 0 || (step + 1) % 100 == 0 || step == steps - 1) {
+            // Quick 32-example choice accuracy check
+            size_t hits = 0, chk = std::min<size_t>(32, corpus.size());
+            for (size_t i = 0; i < chk; ++i) {
+                const auto& ex = corpus[(static_cast<size_t>(step) * 31 + i) % corpus.size()];
+                float s_gold = model.score_candidate(ex.prompt, ex.gold, cfg.max_thought_steps, 0.0f, 0);
+                bool ok = true;
+                for (const auto& d : ex.distractors) {
+                    if (model.score_candidate(ex.prompt, d, cfg.max_thought_steps, 0.0f, 0) >= s_gold) { ok = false; break; }
+                }
+                if (ok) ++hits;
+            }
+            double elapsed_s = ms_since(t_start) / 1000.0;
+            std::cout << "  step=" << (step + 1) << "/" << steps
+                      << " loss=" << std::fixed << std::setprecision(4) << loss_step
+                      << " choice_acc=" << (static_cast<double>(hits) / chk)
+                      << " lr=" << std::scientific << std::setprecision(2) << cos_lr
+                      << " t=" << std::fixed << std::setprecision(1) << elapsed_s << "s"
+                      << " (" << ((step + 1) / std::max(0.01, elapsed_s)) << " step/s)\n" << std::flush;
+        }
+    }
+    model.save_bin(save_path);
+    std::cout << "[train-seq] SAVED " << save_path << " hash=" << model.weight_hash() << "\n" << std::flush;
+    return 0;
+}
+
 int main(int argc, char** argv) {
     if (argc >= 2 && std::string(argv[1]) == "--selftest") {
         return run_selftest();
     }
+    if (argc >= 2 && std::string(argv[1]) == "--selftest-seq") {
+        return run_selftest_seq();
+    }
     if (argc >= 5 && std::string(argv[1]) == "--bench" && std::string(argv[3]) == "--out") {
         return run_bench(argv[2], argv[4]);
     }
-    std::cerr << "Usage:\n  xavier12_cpp --selftest\n  xavier12_cpp --bench <data.x12bin> --out <results.json>\n";
+    if (argc >= 3 && std::string(argv[1]) == "--train-seq") {
+        std::string corpus = argv[2], save_path = "model.x12s";
+        int steps = 400, batch = 16, threads = 0;
+        float lr = 3e-3f;
+        size_t d_model = 48, d_ff = 96, max_k = 3, max_seq = 224;
+        for (int i = 3; i + 1 < argc; i += 2) {
+            std::string k = argv[i], v = argv[i + 1];
+            if (k == "--steps") steps = std::stoi(v);
+            else if (k == "--batch") batch = std::stoi(v);
+            else if (k == "--lr") lr = std::stof(v);
+            else if (k == "--save") save_path = v;
+            else if (k == "--d-model") d_model = std::stoul(v);
+            else if (k == "--d-ff") d_ff = std::stoul(v);
+            else if (k == "--max-k") max_k = std::stoul(v);
+            else if (k == "--max-seq") max_seq = std::stoul(v);
+            else if (k == "--threads") threads = std::stoi(v);
+        }
+        return run_train_seq(corpus, steps, batch, lr, save_path, d_model, d_ff, max_k, max_seq, threads);
+    }
+    std::cerr << "Usage:\n"
+              << "  xavier12_cpp --selftest\n"
+              << "  xavier12_cpp --selftest-seq\n"
+              << "  xavier12_cpp --bench <data.x12bin> --out <results.json>\n"
+              << "  xavier12_cpp --train-seq <corpus.x12seq> --steps N --batch B --lr LR --save <out.x12s>\n";
     return 2;
 }

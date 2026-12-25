@@ -1,0 +1,370 @@
+{
+  "schema": "anra-xavier12-cpp-seq-gauntlet-v4",
+  "timestamp_utc": "2026-12-25T19:07:55Z",
+  "source_commit": "47ffe0af1d7fde5740a94f31ef48ee79b0854ac9",
+  "simd": "AVX2+FMA",
+  "seq_params": 124485,
+  "seq_weight_hash": "2974393830212284695",
+  "train_config": {
+    "steps": 450,
+    "batch": 16,
+    "lr": 0.004,
+    "d_model": 64,
+    "d_ff": 128,
+    "max_k": 3,
+    "max_seq": 320,
+    "corpus_examples": 4800,
+    "prompt_collisions_vs_gauntlet": 0
+  },
+  "train_log": [
+    "[train-seq] corpus=4800 params=124485 d=64 ff=128 K=3 steps=450 batch=16 threads=12 simd=AVX2+FMA",
+    "  step=1/450 loss=3.2928 choice_acc=0.1875 lr=4.00e-03 t=1.6s (0.6 step/s)",
+    "  step=100/450 loss=1.1144 choice_acc=0.5000 lr=3.59e-03 t=30.3s (3.3 step/s)",
+    "  step=200/450 loss=1.0055 choice_acc=0.5625 lr=2.52e-03 t=59.5s (3.4 step/s)",
+    "  step=300/450 loss=0.6657 choice_acc=0.3750 lr=1.31e-03 t=89.2s (3.4 step/s)",
+    "  step=400/450 loss=0.5501 choice_acc=0.4688 lr=5.13e-04 t=118.7s (3.4 step/s)",
+    "  step=450/450 loss=0.7816 choice_acc=0.5625 lr=4.00e-04 t=134.0s (3.4 step/s)",
+    "[train-seq] SAVED C:\\Users\\ankit\\.gemini\\antigravity\\brain\\6db0c907-7893-4c42-b770-9ad821490954\\scratch\\xavier12_cpp_seq_v2\\xavier12_seq.x12s hash=2974393830212284695"
+  ],
+  "palantiri_shields": {
+    "passed": true,
+    "passed_shields": 10,
+    "total_shields": 10
+  },
+  "stage0_counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "ADAPTER_ERROR": 0
+  },
+  "stage1_live_counts": {
+    "PASS": 6,
+    "FAIL": 8,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "stage2_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  },
+  "cold_eval_counts": {
+    "PASS": 6,
+    "FAIL": 8,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "cold_eval_exact_parity": true,
+  "total_adapter_errors": 0,
+  "stage0_verdicts": [
+    {
+      "test_id": "H01",
+      "status": "PASS",
+      "metric_name": "handshake_pass",
+      "value": 1.0,
+      "n": 3,
+      "failure_code": null
+    },
+    {
+      "test_id": "D01",
+      "status": "PASS",
+      "metric_name": "oracle_solvability_rate",
+      "value": 1.0,
+      "n": 64,
+      "failure_code": null
+    },
+    {
+      "test_id": "D02",
+      "status": "PASS",
+      "metric_name": "split_disjoint_rate",
+      "value": 1.0,
+      "n": 64,
+      "failure_code": null
+    },
+    {
+      "test_id": "D03",
+      "status": "PASS",
+      "metric_name": "counterfactual_pair_validity",
+      "value": 1.0,
+      "n": 64,
+      "failure_code": null
+    },
+    {
+      "test_id": "D04",
+      "status": "PASS",
+      "metric_name": "effective_replication_ratio",
+      "value": 1.0,
+      "n": 64,
+      "failure_code": null
+    },
+    {
+      "test_id": "L01",
+      "status": "PASS",
+      "metric_name": "autograd_fd_cosine",
+      "value": 1.0,
+      "n": 4,
+      "failure_code": null
+    },
+    {
+      "test_id": "L02",
+      "status": "NOT_APPLICABLE",
+      "metric_name": "weight_sensitivity",
+      "value": null,
+      "n": 0,
+      "failure_code": null
+    },
+    {
+      "test_id": "L03",
+      "status": "NOT_APPLICABLE",
+      "metric_name": "microbatch_parity",
+      "value": null,
+      "n": 0,
+      "failure_code": null
+    },
+    {
+      "test_id": "A01",
+      "status": "NOT_APPLICABLE",
+      "metric_name": "causal_mask_invariance",
+      "value": null,
+      "n": 0,
+      "failure_code": null
+    },
+    {
+      "test_id": "A02",
+      "status": "PASS",
+      "metric_name": "reachable_param_fraction",
+      "value": 1.0,
+      "n": 8,
+      "failure_code": null
+    }
+  ],
+  "stage1_live_verdicts": [
+    {
+      "test_id": "I01",
+      "status": "PASS",
+      "metric_name": "weight_immutable",
+      "value": 1.0,
+      "n": 1,
+      "failure_code": null
+    },
+    {
+      "test_id": "I02",
+      "status": "PASS",
+      "metric_name": "serial_batch_parity",
+      "value": 1.0,
+      "n": 4,
+      "failure_code": null
+    },
+    {
+      "test_id": "I03",
+      "status": "PASS",
+      "metric_name": "non_truncation_rate",
+      "value": 1.0,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "A03",
+      "status": "FAIL",
+      "metric_name": "causal_net_drop",
+      "value": 0.0,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "A04",
+      "status": "PASS",
+      "metric_name": "stopping_coupling",
+      "value": 0.054943,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "C01",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.291667,
+      "n": 24,
+      "failure_code": null
+    },
+    {
+      "test_id": "C02",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.1875,
+      "n": 16,
+      "failure_code": null
+    },
+    {
+      "test_id": "C03",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.375,
+      "n": 16,
+      "failure_code": null
+    },
+    {
+      "test_id": "C04",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.25,
+      "n": 24,
+      "failure_code": null
+    },
+    {
+      "test_id": "C05",
+      "status": "FAIL",
+      "metric_name": "parent_joint_accuracy",
+      "value": 0.0,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "C06",
+      "status": "FAIL",
+      "metric_name": "clean_4shot_accuracy",
+      "value": 0.0,
+      "n": 32,
+      "failure_code": null
+    },
+    {
+      "test_id": "C07",
+      "status": "FAIL",
+      "metric_name": "unseen_renderer_accuracy",
+      "value": 0.3125,
+      "n": 16,
+      "failure_code": null
+    },
+    {
+      "test_id": "E01",
+      "status": "PASS",
+      "metric_name": "parameter_count",
+      "value": 3268.0,
+      "n": 1,
+      "failure_code": null
+    },
+    {
+      "test_id": "E02",
+      "status": "PASS",
+      "metric_name": "cases_per_sec",
+      "value": 19.922504,
+      "n": 192,
+      "failure_code": null
+    }
+  ],
+  "cold_eval_verdicts": [
+    {
+      "test_id": "I01",
+      "status": "PASS",
+      "metric_name": "weight_immutable",
+      "value": 1.0,
+      "n": 1,
+      "failure_code": null
+    },
+    {
+      "test_id": "I02",
+      "status": "PASS",
+      "metric_name": "serial_batch_parity",
+      "value": 1.0,
+      "n": 4,
+      "failure_code": null
+    },
+    {
+      "test_id": "I03",
+      "status": "PASS",
+      "metric_name": "non_truncation_rate",
+      "value": 1.0,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "A03",
+      "status": "FAIL",
+      "metric_name": "causal_net_drop",
+      "value": 0.0,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "A04",
+      "status": "PASS",
+      "metric_name": "stopping_coupling",
+      "value": 0.054943,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "C01",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.291667,
+      "n": 24,
+      "failure_code": null
+    },
+    {
+      "test_id": "C02",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.1875,
+      "n": 16,
+      "failure_code": null
+    },
+    {
+      "test_id": "C03",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.375,
+      "n": 16,
+      "failure_code": null
+    },
+    {
+      "test_id": "C04",
+      "status": "FAIL",
+      "metric_name": "accuracy",
+      "value": 0.25,
+      "n": 24,
+      "failure_code": null
+    },
+    {
+      "test_id": "C05",
+      "status": "FAIL",
+      "metric_name": "parent_joint_accuracy",
+      "value": 0.0,
+      "n": 8,
+      "failure_code": null
+    },
+    {
+      "test_id": "C06",
+      "status": "FAIL",
+      "metric_name": "clean_4shot_accuracy",
+      "value": 0.0,
+      "n": 32,
+      "failure_code": null
+    },
+    {
+      "test_id": "C07",
+      "status": "FAIL",
+      "metric_name": "unseen_renderer_accuracy",
+      "value": 0.3125,
+      "n": 16,
+      "failure_code": null
+    },
+    {
+      "test_id": "E01",
+      "status": "PASS",
+      "metric_name": "parameter_count",
+      "value": 3268.0,
+      "n": 1,
+      "failure_code": null
+    },
+    {
+      "test_id": "E02",
+      "status": "PASS",
+      "metric_name": "cases_per_sec",
+      "value": 18.756045,
+      "n": 192,
+      "failure_code": null
+    }
+  ]
+}
