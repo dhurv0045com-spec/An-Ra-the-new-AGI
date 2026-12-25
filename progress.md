@@ -992,3 +992,8 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 - Verified wins: T1 sealed counterfactuals `100%/100%` (3/3 seeds, +100pp vs 50M Transformer); T4 unique-op `A->B->C` `98.57%` S20 / `89.97%` S50 sealed (+`97.14%/90.10%` unseen `{T,U,V}`); T3 abstention `100%/0%` & `R3-in-R2` unseen-src `75.78%` S20 / `56.25%` S50 sealed.
 - Honest failures caught by GAUNTLET V10: T2 raw-token & T5 mini-Python sat at copy floor (`0%` branch-flip); T3 unseen `GF(11)` stayed `8.3-15.6%` (`demo_fit=100%`); S20 zero-replay drifted (`42.6%`).
 - Published `Experiment Result/V10/V10_FINAL_REPORT.md` and `V10_AUDIT.json` with V11 Briareus V5 roadmap.
+
+### 2026-12-26 | Antigravity | BALAH branch: Briareus V5 + ANRQ DIA-01/DIA-02 & first-principles docs
+- Published first-principles docs under `docs/BALAH/` (`VISION_AND_FIRST_PRINCIPLES.md`, `ARCHITECTURE_AND_MODELS.md`, `MECHANISM_REGISTRY_AND_CROSS_BRANCH_AUDIT.md`, `ROADMAP_TO_DIA03_AND_OPEN_WORLD.md`).
+- Committed `experiments/v11/` (`Briareus V5` RTX 4050 proof: `T2 100%/100%`, `T3 96.9%`, `T5 100%/90.6%`, Unified `T1/T2/T3/T4/T5` in `116.1 MB` VRAM) alongside `experiments/dia/` (`DIA-01/DIA-02`: `4/5 PROMOTE`, `F3_growth` honest `HOLD_OR_REJECT`, `30.4 MB` VRAM).
+- Verified `25 passed` across `test_dia_01.py`, `test_dia_02_unified.py`, `test_v10_briareus_v4.py`, and `test_v11_briareus_v5.py`; pushed branch `BALAH` to `origin`.

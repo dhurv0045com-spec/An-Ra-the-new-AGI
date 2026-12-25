@@ -1,0 +1,312 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "tests": {
+    "T2_raw_parser": {
+      "stats": {
+        "recipe_id": "v11_r2_raw_parser",
+        "width": 128,
+        "params": 1418090,
+        "updates": 1000,
+        "elapsed_s": 177.83,
+        "peak_vram_mb": 93.8,
+        "last_metrics": {
+          "ce": 0.0014,
+          "abstain": 0.0,
+          "aux_parse": 0.0001,
+          "unseen_rows": 0.0,
+          "anchor": 0.0,
+          "monotonic": 0.0,
+          "total": 0.0014
+        }
+      },
+      "T1": {
+        "n_pairs": 32,
+        "all_written_acc": 1.0,
+        "copy_initial_floor": 0.1641,
+        "above_copy_gain": 0.8359,
+        "paired_both_correct": 1.0,
+        "counterfactual_flip_rate": 1.0,
+        "edge_permuted_acc": 1.0,
+        "relational_gap": 0.0
+      },
+      "T2": {
+        "n_per_length": 16,
+        "clean_by_length": {
+          "4": 1.0,
+          "8": 1.0,
+          "16": 0.4375,
+          "32": 0.1094
+        },
+        "copy_initial_floor": {
+          "4": 0.1406,
+          "8": 0.0781,
+          "16": 0.125,
+          "32": 0.1562
+        },
+        "pad8_agreement_rate": 1.0,
+        "pad16_agreement_rate": 1.0,
+        "distractor_agreement_rate": 1.0,
+        "L32_above_copy_gain": -0.0468
+      },
+      "ablations": {
+        "disable_evidence": {
+          "metric": "r2_binding",
+          "baseline": 1.0,
+          "ablated": 1.0,
+          "delta": 0.0
+        },
+        "disable_relational": {
+          "metric": "r2_binding",
+          "baseline": 1.0,
+          "ablated": 1.0,
+          "delta": 0.0
+        },
+        "disable_shared": {
+          "metric": "r2_binding",
+          "baseline": 1.0,
+          "ablated": 1.0,
+          "delta": 0.0
+        },
+        "disable_local": {
+          "metric": "r2_binding",
+          "baseline": 1.0,
+          "ablated": 0.4062,
+          "delta": -0.5938
+        },
+        "disable_parser_cursor": {
+          "metric": "raw_L4",
+          "baseline": 1.0,
+          "ablated": 0.4531,
+          "delta": -0.5469
+        }
+      }
+    },
+    "T5_code_trace": {
+      "stats": {
+        "recipe_id": "v11_code_trace_briareus",
+        "width": 128,
+        "params": 1418090,
+        "updates": 1000,
+        "elapsed_s": 176.23,
+        "peak_vram_mb": 101.8,
+        "last_metrics": {
+          "ce": 0.0415,
+          "abstain": 0.0,
+          "aux_parse": 0.0231,
+          "unseen_rows": 0.0,
+          "anchor": 0.0,
+          "monotonic": 0.0,
+          "total": 0.0553
+        }
+      },
+      "T5": {
+        "n_cases": 32,
+        "all_written_clean_L4": 1.0,
+        "all_written_copy_floor_L4": 0.1484,
+        "comment_distractor_agreement": 1.0,
+        "branch_false_acc": 1.0,
+        "branch_true_acc": 0.9688,
+        "branch_paired_both_correct": 0.9062,
+        "branch_flip_sensitivity": 1.0,
+        "extrap_L8_acc": 0.9844,
+        "extrap_L8_copy_floor": 0.1719,
+        "extrap_L12_acc": 0.3672,
+        "extrap_L12_copy_floor": 0.1406
+      }
+    },
+    "T3_induction": {
+      "v11_r3_inducer": {
+        "stats": {
+          "recipe_id": "v11_r3_inducer",
+          "width": 128,
+          "params": 2089327,
+          "updates": 1500,
+          "elapsed_s": 128.74,
+          "peak_vram_mb": 51.3,
+          "last_metrics": {
+            "ce": 0.4622,
+            "abstain": 0.0,
+            "aux_parse": 0.0,
+            "unseen_rows": 0.0,
+            "anchor": 0.0,
+            "monotonic": 0.0,
+            "total": 0.4622
+          }
+        },
+        "T3": {
+          "n_pairs": 32,
+          "unseen_query_acc": 0.9688,
+          "paired_both_correct": 0.9688,
+          "prediction_flip_rate": 1.0,
+          "order_agreement_rate": 1.0,
+          "renamed_acc": 0.0625,
+          "scrambled_acc": 0.0938,
+          "unpaired_acc": 0.0,
+          "clean_minus_unpaired_margin": 0.9688,
+          "ab_just_k2": 1.0,
+          "ab_just_k3": 1.0,
+          "ab_false_k3": 0.0,
+          "ab_padding_agreement": 1.0,
+          "r3_in_r2_unseen_src_acc": 0.9688
+        }
+      },
+      "v11_r3_inducer_unpaired": {
+        "stats": {
+          "recipe_id": "v11_r3_inducer_unpaired",
+          "width": 128,
+          "params": 2089327,
+          "updates": 1500,
+          "elapsed_s": 155.39,
+          "peak_vram_mb": 50.8,
+          "last_metrics": {
+            "ce": 1.6297,
+            "abstain": 0.0,
+            "aux_parse": 0.0,
+            "unseen_rows": 0.0,
+            "anchor": 0.0,
+            "monotonic": 0.0,
+            "total": 1.6297
+          }
+        },
+        "T3": {
+          "n_pairs": 32,
+          "unseen_query_acc": 0.0938,
+          "paired_both_correct": 0.0,
+          "prediction_flip_rate": 0.9688,
+          "order_agreement_rate": 1.0,
+          "renamed_acc": 0.0312,
+          "scrambled_acc": 0.0312,
+          "unpaired_acc": 0.125,
+          "clean_minus_unpaired_margin": -0.0312,
+          "ab_just_k2": 1.0,
+          "ab_just_k3": 1.0,
+          "ab_false_k3": 0.0,
+          "ab_padding_agreement": 1.0,
+          "r3_in_r2_unseen_src_acc": 0.3906
+        }
+      }
+    },
+    "Unified_V5": {
+      "stats": {
+        "recipe_id": "v11_briareus_v5_unified",
+        "width": 128,
+        "params": 2089327,
+        "updates": 2700,
+        "elapsed_s": 407.92,
+        "peak_vram_mb": 116.1,
+        "last_metrics": {
+          "ce": 0.023,
+          "abstain": 0.0,
+          "aux_parse": 0.0,
+          "unseen_rows": 0.0,
+          "anchor": 0.0,
+          "monotonic": 0.0,
+          "total": 0.023
+        }
+      },
+      "T1": {
+        "n_pairs": 32,
+        "all_written_acc": 0.9922,
+        "copy_initial_floor": 0.1641,
+        "above_copy_gain": 0.8281,
+        "paired_both_correct": 0.875,
+        "counterfactual_flip_rate": 1.0,
+        "edge_permuted_acc": 0.9922,
+        "relational_gap": 0.0
+      },
+      "T2": {
+        "n_per_length": 16,
+        "clean_by_length": {
+          "4": 1.0,
+          "8": 0.9844,
+          "16": 0.3906,
+          "32": 0.2344
+        },
+        "copy_initial_floor": {
+          "4": 0.1406,
+          "8": 0.0781,
+          "16": 0.125,
+          "32": 0.1562
+        },
+        "pad8_agreement_rate": 1.0,
+        "pad16_agreement_rate": 1.0,
+        "distractor_agreement_rate": 1.0,
+        "L32_above_copy_gain": 0.0782
+      },
+      "T3": {
+        "n_pairs": 32,
+        "unseen_query_acc": 0.9062,
+        "paired_both_correct": 0.75,
+        "prediction_flip_rate": 0.9688,
+        "order_agreement_rate": 1.0,
+        "renamed_acc": 0.125,
+        "scrambled_acc": 0.0938,
+        "unpaired_acc": 0.0625,
+        "clean_minus_unpaired_margin": 0.8438,
+        "ab_just_k2": 1.0,
+        "ab_just_k3": 1.0,
+        "ab_false_k3": 0.0,
+        "ab_padding_agreement": 1.0,
+        "r3_in_r2_unseen_src_acc": 0.6094
+      },
+      "T4": {
+        "task_A_std": 0.8047,
+        "task_B_std": 0.875,
+        "task_C_std": 0.9766,
+        "task_A_unique": 0.6484,
+        "task_B_unique": 0.7812,
+        "task_C_unique": 1.0,
+        "mean_AB_unique": 0.7148,
+        "cross_task_composed_acc": 0.75,
+        "unique_copy_floor": 0.4271
+      },
+      "T5": {
+        "n_cases": 32,
+        "all_written_clean_L4": 0.9531,
+        "all_written_copy_floor_L4": 0.1484,
+        "comment_distractor_agreement": 1.0,
+        "branch_false_acc": 1.0,
+        "branch_true_acc": 0.9844,
+        "branch_paired_both_correct": 0.9375,
+        "branch_flip_sensitivity": 1.0,
+        "extrap_L8_acc": 0.9531,
+        "extrap_L8_copy_floor": 0.1719,
+        "extrap_L12_acc": 0.3438,
+        "extrap_L12_copy_floor": 0.1406
+      },
+      "ablations": {
+        "disable_evidence": {
+          "metric": "r2_binding",
+          "baseline": 0.9688,
+          "ablated": 0.9688,
+          "delta": 0.0
+        },
+        "disable_relational": {
+          "metric": "r2_binding",
+          "baseline": 0.9688,
+          "ablated": 0.9688,
+          "delta": 0.0
+        },
+        "disable_shared": {
+          "metric": "r2_binding",
+          "baseline": 0.9688,
+          "ablated": 0.9844,
+          "delta": 0.0156
+        },
+        "disable_local": {
+          "metric": "r2_binding",
+          "baseline": 0.9688,
+          "ablated": 0.3125,
+          "delta": -0.6562
+        },
+        "disable_parser_cursor": {
+          "metric": "raw_L4",
+          "baseline": 1.0,
+          "ablated": 0.4531,
+          "delta": -0.5469
+        }
+      }
+    }
+  }
+}
