@@ -29,7 +29,7 @@ Read `GAUNTLET_GPU_SCORECARD.md` and its JSON counterpart. A single bundle cover
 - **Output:** `GAUNTLET_GPU_SCORECARD.md` and `.json` (`gauntlet-gpu-scorecard-v4`) list every tester with its status, ranked failure root causes and `g_corr_hint` routing tokens, and optionally append to a persistent `GAUNTLET_LEADERBOARD.jsonl`.
 - **Honesty rules:** CPU hosts report `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`. No GPU speed or memory claim is made without a CUDA measurement. `ADAPTER_ERROR` is an instrumentation fault and must be fixed before reading any capability number.
 
-See the [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md) for schemas, the Kaggle TPU v5e-8 CPU mirror and the canonical v3.2 reference. The following instructions cover the older registry workflow.
+See the [Palantiri v4 handoff specification](docs/PALANTIRI_V4_GPU_HANDOFF_SPEC.md) for schemas, the Kaggle TPU v5e-8 CPU mirror and the canonical v3.2 reference. For the **28-probe first-principles Algorithm, Architecture & Infrastructure engine**, run `python -m gauntlet calibrate-ivil` and see [GAUNTLET_IVIL.md](docs/GAUNTLET_IVIL.md). The following instructions cover the older registry workflow.
 
 ## Start here for scorer 2.1
 

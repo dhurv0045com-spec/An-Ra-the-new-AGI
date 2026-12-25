@@ -28,10 +28,12 @@ def wilson_ci(successes: int, total: int, *, z: float = 1.959963984540054) -> di
     denom = 1.0 + (z * z) / total
     center = (p + (z * z) / (2.0 * total)) / denom
     half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * total)) / total)) / denom
+    ci_low = 0.0 if successes <= 0 else min(p, max(0.0, center - half))
+    ci_high = 1.0 if successes >= total else max(p, min(1.0, center + half))
     return {
         "rate": p,
-        "ci_low": max(0.0, center - half),
-        "ci_high": min(1.0, center + half),
+        "ci_low": ci_low,
+        "ci_high": ci_high,
         "n": int(total),
         "method": "wilson_95",
         "small_sample_warning": total < 30,

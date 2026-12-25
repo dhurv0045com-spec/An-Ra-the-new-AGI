@@ -83,7 +83,7 @@ def _render_scorecard_markdown(payload: Mapping[str, Any]) -> str:
             ci_s = f"[{ci[0]:.3f}, {ci[1]:.3f}]" if isinstance(ci, list) and len(ci) == 2 else "-"
             note = (v.get("reason") or "").replace("|", "/").replace("\n", " ")[:90]
             lines.append(
-                f"| `{v['test_id']}` | {v['stage']} | {v['category']} | **{v['status']}** | `{v['metric_name']}` | {val_s} | {ci_s} | {v.get('n', 0)} | {note} |"
+                f"| `{v.get('test_id', '-')}` | {v.get('stage', '-')} | {v.get('category', '-')} | **{v.get('status', '-')}** | `{v.get('metric_name', '-')}` | {val_s} | {ci_s} | {v.get('n', 0)} | {note} |"
             )
         lines.append("")
 

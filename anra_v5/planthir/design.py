@@ -1165,6 +1165,10 @@ def bootstrap_paired_families(
     else:
         raise TypeError("control_scores and treatment_scores must both be mappings or both be sequences")
 
+    alpha_f = float(alpha)
+    if not math.isfinite(alpha_f) or not (0.0 < alpha_f < 1.0):
+        raise ValueError("alpha must satisfy 0 < alpha < 1")
+
     deltas = [t - c for c, t in zip(ctrl_vals, trt_vals)]
     n = len(deltas)
     mean_d = float(sum(deltas) / n)
@@ -1190,7 +1194,7 @@ def bootstrap_paired_families(
                 extreme += 1
         sign_flip_p = float(extreme / total_signs)
     else:
-        denom = math.sqrt(sum(d * d for d in non_zero))
+        denom = math.hypot(*non_zero)
         z_eq = abs(sum(non_zero)) / denom if denom > 0.0 else 0.0
         sign_flip_p = float(math.erfc(z_eq / math.sqrt(2.0)))
 
@@ -1855,13 +1859,40 @@ def exact_mcnemar_test(
     discordant = b_only + t_only
     if discordant == 0:
         p_value = 1.0
+        method = "exact_zero_discordant"
     else:
         k = min(b_only, t_only)
-        term = total = 1
-        for i in range(1, k + 1):
-            term = term * (discordant - i + 1) // i
-            total += term
-        p_value = min(1.0, (2 * total) / (1 << discordant))
+        if 2 * k == discordant:
+            p_value = 1.0
+            method = "exact_symmetry"
+        elif k == 0:
+            p_value = min(1.0, math.ldexp(2.0, -discordant))
+            method = "exact_ldexp"
+        elif discordant <= 512:
+            num = sum(math.comb(discordant, i) for i in range(k + 1))
+            tail = math.ldexp(float(num), -discordant)
+            p_value = min(1.0, float(2.0 * tail))
+            method = "exact_integer"
+        else:
+            log_p_k = (
+                math.lgamma(discordant + 1)
+                - math.lgamma(k + 1)
+                - math.lgamma(discordant - k + 1)
+                - discordant * math.log(2.0)
+            )
+            ratio = 1.0
+            total_ratio = 1.0
+            for i in range(k, 0, -1):
+                ratio *= i / (discordant - i + 1)
+                total_ratio += ratio
+                if ratio < 1e-16 * total_ratio:
+                    break
+            log_tail = log_p_k + math.log(total_ratio)
+            if log_tail < -745.0:
+                p_value = 0.0
+            else:
+                p_value = min(1.0, float(2.0 * math.exp(log_tail)))
+            method = "exact_log_binomial"
 
     return {
         "schema": "anra-planthir-mcnemar-v1",
@@ -1874,6 +1905,7 @@ def exact_mcnemar_test(
         "accuracy_delta": float(t_only - b_only) / float(n),
         "p_value": p_value,
         "significant_at_005": p_value < 0.05,
+        "computation_method": method,
     }
 
 

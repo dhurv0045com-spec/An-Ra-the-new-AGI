@@ -19,6 +19,7 @@ from gauntlet.v4.io_contract import (
     AdapterContractError,
     IOContractKind,
     PromptRenderer,
+    StatisticalComputationError,
     StructuredTaskCase,
     VerdictStatus,
     run_io_handshake,
@@ -996,6 +997,29 @@ def _run_g01(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     return _pass(spec, "exposure_matched", 1.0, n=len(reports), submetrics={"reference_exposure": {k: ref_meta[k] for k in req_keys}})
 
 
+def _append_comparison_jsonl(path_like: Any, record: Mapping[str, Any]) -> None:
+    if path_like is None:
+        return
+    import json
+    from pathlib import Path
+
+    p = Path(path_like)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(dict(record), sort_keys=True, default=str) + "\n")
+        fh.flush()
+
+
+def _extract_report_seed(report: Mapping[str, Any]) -> Any:
+    if report.get("seed") is not None:
+        return report.get("seed")
+    meta = report.get("training_metadata") or {}
+    for k in ("seed", "init_seed", "order_seed"):
+        if meta.get(k) is not None:
+            return meta.get(k)
+    return None
+
+
 def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     reports = ctx.arm_reports
     if not reports:
@@ -1003,33 +1027,199 @@ def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     _validate_arm_reports(reports, "G02")
     if len(reports) < 2:
         return _na(spec, "Requires baseline + >=1 candidate arm report for paired statistical comparison.", metric_name="mean_paired_delta")
+
     base = reports[0]
-    cand = reports[1]
-    b_scores = base.get("case_outcomes") or {}
-    c_scores = cand.get("case_outcomes") or {}
-    shared = sorted(set(b_scores) & set(c_scores))
-    if not shared:
+    base_id = str(base.get("model_id", "baseline"))
+    base_scores = base.get("case_outcomes") or {}
+    base_seed = _extract_report_seed(base)
+    comparisons_path = getattr(ctx, "comparisons_path", None)
+
+    completed: list[dict[str, Any]] = []
+    failed_comps: list[dict[str, Any]] = []
+    skipped_disjoint: list[dict[str, Any]] = []
+
+    for idx, cand in enumerate(reports[1:], start=1):
+        cand_id = str(cand.get("model_id", f"candidate_{idx}"))
+        cand_scores = cand.get("case_outcomes") or {}
+        cand_seed = _extract_report_seed(cand)
+        comp_id = f"{base_id}__vs__{cand_id}"
+        shared = sorted(set(base_scores) & set(cand_scores))
+        if not shared:
+            rec_na = {
+                "comparison_id": comp_id,
+                "status": VerdictStatus.NOT_APPLICABLE.value,
+                "arm_ids": [base_id, cand_id],
+                "baseline_arm_id": base_id,
+                "candidate_arm_id": cand_id,
+                "seed": cand_seed if cand_seed is not None else base_seed,
+                "sample_count": 0,
+                "discordant_count": 0,
+                "reason": "Arms share zero common evaluated case IDs for paired statistics.",
+            }
+            skipped_disjoint.append(rec_na)
+            _append_comparison_jsonl(comparisons_path, rec_na)
+            continue
+
+        b_bools = [bool(base_scores[k]) for k in shared]
+        c_bools = [bool(cand_scores[k]) for k in shared]
+        discordant_count = sum(1 for b, c in zip(b_bools, c_bools) if b != c)
+        comp_ctx = {
+            "comparison_id": comp_id,
+            "arm_ids": [base_id, cand_id],
+            "baseline_arm_id": base_id,
+            "candidate_arm_id": cand_id,
+            "seed": cand_seed if cand_seed is not None else base_seed,
+            "baseline_seed": base_seed,
+            "candidate_seed": cand_seed,
+            "sample_count": len(shared),
+            "discordant_count": discordant_count,
+        }
+        try:
+            mc = exact_mcnemar_test(b_bools, c_bools)
+            p_mcnemar = float(mc["p_value"])
+            if not math.isfinite(p_mcnemar) or not (0.0 <= p_mcnemar <= 1.0):
+                raise StatisticalComputationError(
+                    "STATISTICAL_INVALID_PVALUE",
+                    f"exact_mcnemar_test returned non-finite or out-of-range p-value: {p_mcnemar!r}",
+                    probe_name="G02",
+                    context=comp_ctx,
+                )
+            b10 = int(mc["b_baseline_only"])
+            c10 = int(mc["c_treatment_only"])
+            delta = (sum(c_bools) - sum(b_bools)) / len(shared)
+            n_seeds = min(
+                int((base.get("training_metadata") or {}).get("n_seeds", 1)),
+                int((cand.get("training_metadata") or {}).get("n_seeds", 1)),
+            )
+            ci_status = "SUPPRESSED_BELOW_MIN_SEEDS" if n_seeds < 3 else "COMPUTED"
+            rec_ok = {
+                **comp_ctx,
+                "status": "COMPUTED",
+                "baseline_only": b10,
+                "candidate_only": c10,
+                "delta": delta,
+                "mcnemar_p": p_mcnemar,
+                "computation_method": mc.get("computation_method"),
+                "n_seeds": n_seeds,
+                "seed_ci_status": ci_status,
+            }
+            completed.append(rec_ok)
+            _append_comparison_jsonl(comparisons_path, rec_ok)
+        except Exception as exc:  # noqa: BLE001 - isolate statistical implementation failure without discarding completed comparisons
+            err_rec = {
+                **comp_ctx,
+                "status": VerdictStatus.ADAPTER_ERROR.value,
+                "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                "error_code": "STATISTICAL_COMPUTATION_ERROR",
+                "error_type": type(exc).__name__,
+                "error_detail": str(exc),
+            }
+            failed_comps.append(err_rec)
+            _append_comparison_jsonl(comparisons_path, err_rec)
+
+    if not completed and not failed_comps:
         return _na(spec, "Arms share zero common evaluated case IDs for paired statistics.", metric_name="mean_paired_delta")
-    b_bools = [bool(b_scores[k]) for k in shared]
-    c_bools = [bool(c_scores[k]) for k in shared]
-    mc = exact_mcnemar_test(b_bools, c_bools)
-    p_mcnemar = float(mc["p_value"])
-    p_holm = float(holm_bonferroni_adjust([p_mcnemar])["adjusted_list"][0])
-    b10 = int(mc["b_baseline_only"])
-    c10 = int(mc["c_treatment_only"])
-    delta = (sum(c_bools) - sum(b_bools)) / len(shared)
-    n_seeds = min(int((base.get("training_metadata") or {}).get("n_seeds", 1)), int((cand.get("training_metadata") or {}).get("n_seeds", 1)))
-    ci_status = "SUPPRESSED_BELOW_MIN_SEEDS" if n_seeds < 3 else "COMPUTED"
-    sub = {"n_shared_cases": len(shared), "baseline_only": b10, "candidate_only": c10, "mcnemar_p": round(p_mcnemar, 6), "holm_p": round(p_holm, 6), "n_seeds": n_seeds, "seed_ci_status": ci_status}
-    if delta < -0.05 and p_holm < 0.05:
+
+    # Apply Holm-Bonferroni strictly across all successfully computed comparisons
+    if completed:
+        p_raw_list = [float(r["mcnemar_p"]) for r in completed]
+        try:
+            holm_adj = holm_bonferroni_adjust(p_raw_list)["adjusted_list"]
+        except Exception as exc:  # noqa: BLE001 - classify Holm adjustment failure explicitly as statistical error
+            holm_ctx = {
+                "comparison_id": "holm_bonferroni_family",
+                "arm_ids": [base_id] + [r["candidate_arm_id"] for r in completed],
+                "baseline_arm_id": base_id,
+                "candidate_arm_id": None,
+                "seed": base_seed,
+                "sample_count": sum(int(r["sample_count"]) for r in completed),
+                "discordant_count": sum(int(r["discordant_count"]) for r in completed),
+            }
+            failed_comps.append(
+                {
+                    **holm_ctx,
+                    "status": VerdictStatus.ADAPTER_ERROR.value,
+                    "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                    "error_code": "STATISTICAL_COMPUTATION_ERROR",
+                    "error_type": type(exc).__name__,
+                    "error_detail": str(exc),
+                }
+            )
+            _append_comparison_jsonl(comparisons_path, failed_comps[-1])
+            holm_adj = [None for _ in completed]
+        for r, ph in zip(completed, holm_adj):
+            r["holm_p"] = round(float(ph), 6) if ph is not None else None
+            r["mcnemar_p"] = round(float(r["mcnemar_p"]), 6)
+
+    primary = completed[0] if completed else None
+    sub: dict[str, Any] = {
+        "n_shared_cases": primary["sample_count"] if primary else 0,
+        "baseline_only": primary["baseline_only"] if primary else 0,
+        "candidate_only": primary["candidate_only"] if primary else 0,
+        "mcnemar_p": primary["mcnemar_p"] if primary else None,
+        "holm_p": primary["holm_p"] if primary else None,
+        "n_seeds": primary["n_seeds"] if primary else 0,
+        "seed_ci_status": primary["seed_ci_status"] if primary else "NOT_EVALUATED",
+        "completed_comparisons": completed,
+        "failed_comparisons": failed_comps,
+        "skipped_disjoint_comparisons": skipped_disjoint,
+    }
+    if failed_comps:
+        first_err = failed_comps[0]
+        return TesterVerdict(
+            test_id=spec.test_id,
+            name=spec.name,
+            stage=spec.stage,
+            category=spec.category,
+            status=VerdictStatus.ADAPTER_ERROR,
+            metric_name="mean_paired_delta",
+            value=float(primary["delta"]) if primary is not None else None,
+            n=int(primary["sample_count"]) if primary is not None else 0,
+            reason=(
+                f"{len(failed_comps)} statistical comparison(s) failed; "
+                f"{len(completed)} completed comparison(s) preserved. "
+                f"First error: {first_err['error_type']}: {first_err['error_detail']} "
+                f"(comparison_id={first_err['comparison_id']}, discordant={first_err['discordant_count']})"
+            ),
+            root_cause={
+                "code": "STATISTICAL_COMPUTATION_ERROR",
+                "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                "subsystem": "statistics",
+                "detail": f"{first_err['error_type']}: {first_err['error_detail']}",
+                "next_action": "Fix numerical stability in the statistical implementation (do NOT reduce batch size or blame the model). Preserved completed comparisons remain valid.",
+                "context": {
+                    "arm_ids": first_err["arm_ids"],
+                    "baseline_arm_id": first_err["baseline_arm_id"],
+                    "candidate_arm_id": first_err["candidate_arm_id"],
+                    "seed": first_err["seed"],
+                    "comparison_id": first_err["comparison_id"],
+                    "sample_count": first_err["sample_count"],
+                    "discordant_count": first_err["discordant_count"],
+                },
+            },
+            submetrics=sub,
+            g_corr_hint="FIX_STATISTICAL_IMPLEMENTATION",
+        )
+
+    # Preserve strict scientific regression threshold (never relaxed)
+    regressed = [
+        r for r in completed
+        if r["delta"] < -0.05 and r["holm_p"] is not None and r["holm_p"] < 0.05
+    ]
+    if regressed:
+        worst = min(regressed, key=lambda r: float(r["delta"]))
         return _fail(
-            spec, "mean_paired_delta", delta, n=len(shared),
+            spec, "mean_paired_delta", float(worst["delta"]), n=int(worst["sample_count"]),
             code="STATISTICAL_REGRESSION_VS_BASELINE", subsystem="campaign_comparison",
-            detail=f"Candidate {cand.get('model_id')} dropped {delta:+.3f} vs {base.get('model_id')} (Holm p={p_holm:.4f}).",
+            detail=(
+                f"Candidate {worst['candidate_arm_id']} dropped {worst['delta']:+.3f} vs {worst['baseline_arm_id']} "
+                f"(Holm p={worst['holm_p']:.4f}; {len(regressed)}/{len(completed)} comparison(s) regressed)."
+            ),
             next_action="Reject candidate promotion; investigate trade-offs in failing axes.",
             g_corr_hint="REJECT_CANDIDATE_REGRESSION", submetrics=sub,
         )
-    return _pass(spec, "mean_paired_delta", delta, n=len(shared), submetrics=sub)
+    assert primary is not None
+    return _pass(spec, "mean_paired_delta", float(primary["delta"]), n=int(primary["sample_count"]), submetrics=sub)
 
 
 def _run_g03(spec: TesterSpec, ctx: Any) -> TesterVerdict:

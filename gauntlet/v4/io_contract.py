@@ -47,6 +47,24 @@ class AdapterContractError(RuntimeError):
         self.detail = str(detail)
 
 
+class StatisticalComputationError(RuntimeError):
+    """Raised when a statistical test or numerical aggregation fails (never a model or OOM error)."""
+
+    def __init__(
+        self,
+        code: str,
+        detail: str,
+        *,
+        probe_name: str = "statistics",
+        context: Mapping[str, Any] | None = None,
+    ) -> None:
+        super().__init__(f"[{code}@{probe_name}] {detail}")
+        self.code = str(code)
+        self.probe_name = str(probe_name)
+        self.detail = str(detail)
+        self.context = dict(context or {})
+
+
 @dataclass(frozen=True, slots=True)
 class IOContract:
     """Typed model I/O specification checked before and during scoring."""
