@@ -1,0 +1,152 @@
+"""Typed contracts, status taxonomy, and subject interface for GAUNTLET IVIL."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import asdict, dataclass, field
+from enum import Enum
+from typing import Any
+
+GAUNTLET_IVIL_VERSION = "1.0.0"
+IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v1"
+IVIL_CALIBRATION_SCHEMA = "gauntlet-ivil-calibration-v1"
+
+
+class IvilStatus(str, Enum):
+    """Strict 5-state disposition; UNSUPPORTED and ADAPTER_ERROR never count as PASS."""
+
+    PASS = "PASS"
+    FAIL = "FAIL"
+    UNSUPPORTED = "UNSUPPORTED"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+    ADAPTER_ERROR = "ADAPTER_ERROR"
+
+
+class IvilContractError(RuntimeError):
+    """Raised when a subject hook returns malformed, non-finite, or wrong-schema data."""
+
+    def __init__(self, code: str, detail: str, *, probe_id: str = "runtime") -> None:
+        super().__init__(f"[{code}@{probe_id}] {detail}")
+        self.code = str(code)
+        self.detail = str(detail)
+        self.probe_id = str(probe_id)
+
+
+@dataclass(frozen=True, slots=True)
+class IvilProbeSpec:
+    """Metadata specifying one first-principles GAUNTLET IVIL probe."""
+
+    probe_id: str
+    pillar: str  # algorithm | architecture | cognition | infrastructure
+    name: str
+    first_principle: str
+    description: str
+    required_capabilities: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["required_capabilities"] = list(self.required_capabilities)
+        return d
+
+
+@dataclass(frozen=True, slots=True)
+class IvilProbeResult:
+    """Structured result emitted by every GAUNTLET IVIL probe."""
+
+    probe_id: str
+    pillar: str
+    subject_id: str
+    status: IvilStatus
+    primary_metric: str
+    value: float | None = None
+    threshold: str | None = None
+    elapsed_ms: float = 0.0
+    submetrics: dict[str, Any] = field(default_factory=dict)
+    reason: str | None = None
+    root_cause: dict[str, Any] | None = None
+    agi_infra_signal: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["status"] = self.status.value
+        return d
+
+
+@dataclass(frozen=True, slots=True)
+class IvilFinding:
+    """Evidence-backed cross-model discovery about AGI algorithms or infrastructure."""
+
+    finding_id: str
+    category: str
+    title: str
+    claim: str
+    evidence: dict[str, Any]
+    subjects_compared: tuple[str, ...]
+    confidence: str  # measured | strong | suggestive
+    agi_infra_implication: str
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["subjects_compared"] = list(self.subjects_compared)
+        return d
+
+
+@dataclass
+class IvilSubject:
+    """Model/backend-agnostic subject wrapper for first-principles IVIL testing.
+
+    Zero top-level imports from `experiments/` or `research/` are required; each
+    loader binds only the capabilities the model genuinely supports.
+    """
+
+    subject_id: str
+    display_name: str
+    model_family: str
+    backend_kind: str  # pytorch_cpu | pytorch_cuda | cpp20_avx2 | rust_avx2 | fixture
+    source_branch: str
+    source_commit: str
+    device: str
+    actual_param_count: int
+    capabilities: frozenset[str] = field(default_factory=frozenset)
+    module: Any | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
+    # Typed optional probe hooks
+    native_selftest_fn: Callable[[], Mapping[str, Any]] | None = None
+    loss_step_fn: Callable[[], Mapping[str, Any]] | None = None
+    continual_probe_fn: Callable[[], Mapping[str, Any]] | None = None
+    kv_memory_probe_fn: Callable[[], Mapping[str, Any]] | None = None
+    hidden_states_fn: Callable[[], list[Any]] | None = None
+    ablation_fn: Callable[[], Mapping[str, Any]] | None = None
+    attribution_fn: Callable[[], Mapping[str, Any]] | None = None
+    halting_fn: Callable[[], Mapping[str, Any]] | None = None
+    score_choices_fn: Callable[[list[str], list[list[str]]], list[dict[str, float]]] | None = None
+    v10_stress_fn: Callable[[], Mapping[str, Any]] | None = None
+    batch_bench_fn: Callable[[int], Mapping[str, Any]] | None = None
+    memory_profile_fn: Callable[[], Mapping[str, Any]] | None = None
+    determinism_parity_fn: Callable[[], Mapping[str, Any]] | None = None
+    checkpoint_roundtrip_fn: Callable[[], Mapping[str, Any]] | None = None
+    # Deep algorithm & architecture hooks (IVIL-ALG06..10, IVIL-ARCH05..09)
+    hessian_probe_fn: Callable[[], Mapping[str, Any]] | None = None
+    grad_conflict_fn: Callable[[], Mapping[str, Any]] | None = None
+    optimizer_audit_fn: Callable[[], Mapping[str, Any]] | None = None
+    objective_audit_fn: Callable[[], Mapping[str, Any]] | None = None
+    trajectory_probe_fn: Callable[[], Mapping[str, Any]] | None = None
+    causal_mask_fn: Callable[[], Mapping[str, Any]] | None = None
+    signal_prop_fn: Callable[[], Mapping[str, Any]] | None = None
+    noncomm_sep_fn: Callable[[], Mapping[str, Any]] | None = None
+    memory_horizon_fn: Callable[[], Mapping[str, Any]] | None = None
+    interchange_fn: Callable[[], Mapping[str, Any]] | None = None
+
+    def identity(self) -> dict[str, Any]:
+        return {
+            "subject_id": self.subject_id,
+            "display_name": self.display_name,
+            "model_family": self.model_family,
+            "backend_kind": self.backend_kind,
+            "source_branch": self.source_branch,
+            "source_commit": self.source_commit,
+            "device": self.device,
+            "actual_param_count": int(self.actual_param_count),
+            "capabilities": sorted(self.capabilities),
+            "metadata": dict(self.metadata),
+        }
