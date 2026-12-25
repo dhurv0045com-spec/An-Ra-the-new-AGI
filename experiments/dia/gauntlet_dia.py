@@ -6,7 +6,7 @@ import hashlib
 import json
 from typing import Any
 
-from experiments.dia import DIA_BRANCH, DIA_PROTOCOL_ID
+from experiments.dia import DIA_BRANCH, DIA_MODEL_NAME, DIA_PROTOCOL_ID
 
 
 def _mean(vals: list[float]) -> float:
@@ -199,6 +199,7 @@ def score_gauntlet_dia(results: dict[str, Any]) -> dict[str, Any]:
     payload = {
         "protocol_id": DIA_PROTOCOL_ID,
         "branch": DIA_BRANCH,
+        "model_name": DIA_MODEL_NAME,
         "metrics_A_to_J": metrics_aj,
         "gates": gates,
     }

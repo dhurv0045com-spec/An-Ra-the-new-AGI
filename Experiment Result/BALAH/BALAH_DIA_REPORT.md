@@ -1,5 +1,6 @@
-# ANRQ · BALAH — Developmental Intelligence Architecture (`DIA-01` & `DIA-02`) Official Research Report
+# ANRQ · BALAH — `Optimus-1` (`DIA-01` & `DIA-02`) Official Research Report
 
+> **Official Model Name:** **`Optimus-1`** (`AnRqUnifiedMind`, alias `Optimus1`)
 > **Branch:** `BALAH` (branched cleanly from `origin/Elendril` `1f771785`; `Elendril` untouched)
 > **Protocol:** `ANRQ-DIA-01-BALAH-v1`
 > **Hardware:** Local `NVIDIA GeForce RTX 4050 Laptop GPU` (`55%` VRAM cap enforced, peak **`30.4 MB`** VRAM, `404.05s` wall time)
@@ -17,7 +18,7 @@
 | **F2 — `DIA-ActiveTeacher`** | Learned hypothesis library (`EM`, zero hardcoded formulas) + zero-oracle `EIG` active querying beats passive/random teaching after the teacher is removed. | **`PROMOTE`** | `K=2` strictly unqueried accuracy: `oracle = 92.00%`, **`LP = 91.62%`**, **`naive_ent = 91.43%`**, **`EIG = 90.77%`** (**`+30.35pp` vs random `60.42%`**, **`+62.79pp` vs passive `27.98%`**). |
 | **F3 — `DIA-Growth`** | Function-preserving FFN widening (`22.8K → 92K → 386.8K`) preserves exact outputs, saves lifetime FLOPs, and unlocks accuracy on a capacity-bound 2-step `GF(23)` task. | **`HOLD_OR_REJECT`** *(honest scientific finding)* | Exact bit-for-bit preservation (**`max_preservation_diff = 0.00e+00`**) and **`2.95×` fewer lifetime FLOPs** (`90.59 GF` vs `267.36 GF`), **but** flat MLP plateaued at **`58.89% / 58.95% / 59.15%`** across `22.8K / expanded / 386.8K` — proving a **representational bottleneck**, not a width bottleneck. |
 | **F4 — `DIA-Metacog`** | Normalized residual controller trained directly on utility regret (zero validity-proxy!) flips decisions across counterfactual pairs; targeted unlock revises a corrupted belief with zero collateral damage. | **`PROMOTE`** | **`paired_both_correct = 100.00%`** (`min = 100.00%`, **288/288 pairs**), **`utility_regret = 0.0000`** (vs always-ACT `0.1766`), ALL 3 types `1.000 / 1.000 / 1.000`; **`belief_revision = 100.00%`**, **`collateral_forgetting = 0.00%`**. |
-| **F5 — `DIA-02 Unified Lifecycle`** | ONE `AnRqUnifiedMind` instance completes Stages `0 → 7`: birth, primitives, compositions, active querying, contradiction revision, random-alphabet transfer, polarity-flip recovery, and unseen-input transfer. | **`PROMOTE`** | `birth=6.03%` → `s1=100.0%` → `s123=100.0%` → `active_K2=89.63%` → `rev=100.0% (col=0.0%)` → **`ren_3→15=100.0%`** → **`polarity_flip=100.0%`** → **`s4_unseen_x=93.85%` (vs fresh `5.13%`)** → **`final_ret=100.0%`**. |
+| **F5 — `DIA-02 Unified Lifecycle`** | ONE **`Optimus-1`** (`AnRqUnifiedMind`) instance completes Stages `0 → 7`: birth, primitives, compositions, active querying, contradiction revision, random-alphabet transfer, polarity-flip recovery, and unseen-input transfer. | **`PROMOTE`** | `birth=6.03%` → `s1=100.0%` → `s123=100.0%` → `active_K2=89.63%` → `rev=100.0% (col=0.0%)` → **`ren_3→15=100.0%`** → **`polarity_flip=100.0%`** → **`s4_unseen_x=93.85%` (vs fresh `5.13%`)** → **`final_ret=100.0%`**. |
 
 ---
 
@@ -67,7 +68,7 @@
 
 ---
 
-## 5. `F5` — `DIA-02` Unified 7-Stage Lifecycle (`AnRqUnifiedMind`, Per-Seed Table)
+## 5. `F5` — `DIA-02` Unified 7-Stage Lifecycle (`Optimus-1` / `AnRqUnifiedMind`, Per-Seed Table)
 
 | Seed | Stage 0 Birth | Stage 1 `S1` | Stage 2 `S1..S3` | Stage 3 Active `K=2` | Stage 4 Rev (Col) | Stage 5 `3→15` Perm | Stage 6 Polarity Flip | Stage 7 `S4` Steps (vs Fresh*) | Stage 7 Unseen-`x` (vs Fresh) | Stage 7 Ret `S1..S3` |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

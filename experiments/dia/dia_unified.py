@@ -1,4 +1,4 @@
-"""DIA-02: `AnRqUnifiedMind` — single unified 7-stage developmental lifecycle (branch BALAH).
+"""DIA-02: `Optimus-1` (`AnRqUnifiedMind`) — unified 7-stage developmental lifecycle (branch BALAH).
 
 Integrates verified discoveries & failure-lessons across all prior branches:
   - Elendril (Briareus V4/V5): compositional procedural skill core + Sinkhorn InterfaceBridge
@@ -15,6 +15,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from experiments.dia import DIA_MODEL_NAME
 from experiments.dia.dia_model import (
     ActiveBayesLearner,
     CompositionalSkillCore,
@@ -39,7 +40,9 @@ from experiments.dia.world_dia import (
 
 
 class AnRqUnifiedMind(nn.Module):
-    """Single unified developmental agent uniting perception bridge, memory, curiosity & growth."""
+    """Optimus-1: unified developmental agent uniting perception bridge, memory, curiosity & growth."""
+
+    MODEL_NAME = DIA_MODEL_NAME
 
     def __init__(self) -> None:
         super().__init__()
@@ -47,6 +50,9 @@ class AnRqUnifiedMind(nn.Module):
         self.active_learner = ActiveBayesLearner(num_values=ACTIVE_MODULUS, num_hypotheses=64)
         self.metacog = MetacogControllerDIA(in_dim=8, hidden=64)
         self.expandable_core = ExpandableDIACore(num_values=MODULUS, max_skills=40, d_model=32, init_ff=16, n_layers=3)
+
+
+Optimus1 = AnRqUnifiedMind
 
 
 @torch.no_grad()
@@ -227,6 +233,7 @@ def run_unified_7stage_lifecycle(seed: int, device: torch.device) -> dict[str, A
     fresh_unseen_x = _eval_core(fresh.skill_core, STAGE4_IDS, seed + 72, device, allowed_xs=UNSEEN_EVAL_XS)
 
     return {
+        "model_name": DIA_MODEL_NAME,
         "seed": seed,
         "stage0_birth_acc": round(birth_acc, 4),
         "stage1_s1_acc": round(s1_acc, 4),
@@ -245,4 +252,4 @@ def run_unified_7stage_lifecycle(seed: int, device: torch.device) -> dict[str, A
     }
 
 
-__all__ = ["AnRqUnifiedMind", "run_unified_7stage_lifecycle"]
+__all__ = ["AnRqUnifiedMind", "Optimus1", "run_unified_7stage_lifecycle"]

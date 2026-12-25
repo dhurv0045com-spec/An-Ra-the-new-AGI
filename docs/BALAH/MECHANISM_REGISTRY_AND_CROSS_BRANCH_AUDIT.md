@@ -15,7 +15,7 @@ This document preserves the verified evidence ledger across **Elendril (V10/V11 
 | **Atomic Consolidation + Compositional Routing** (`dia_model.py`) | Frozen consolidated tables become differentiable `M1 @ M2` building blocks for future skills. | `DIA F1`: `12.83` steps vs `180.0` cap, **`unseen_x = 98.65%` vs `5.21%`**, `ret = 100.0%`. `F4/F5`: **`rev = 100.0%`, `col = 0.0%`**. | Discrete `O(M²)` matrix representation; needs continuous latent lift in `DIA-03`. | Cumulative transfer + zero-collateral revision. |
 | **Subspace Protection (`CSB-GSNP v3`)** (`briareus_v5.py`) | SVD null-space projection protects consolidated multi-task subspaces. | V10 S20/S50 `T4`: `98.6%` S20 / `90.0%` S50 sealed `mABu` (`3W-0L` vs plain replay); V11 Unified `71.5%`. | Needs replay synergy (`42.6%` without replay); does not accelerate new skills alone. | Retention hook for continuous non-tabular backbones. |
 | **VOI Halt Head (`X9A A13`)** | Auxiliary halting/retry controller manages compute vs query. | **Negative result:** `83.3%` seen collapsed to `37.5–40.6%` counterfactual; learned *surface format validity*, not utility. | Invalid proxy loss fails decision flips. | Replaced by direct utility-regret `MetacogControllerDIA` (**`100.0%`, `regret=0.0000`**). |
-| **Modular Strategy Selection (`Xavier-13`)** | Separate world/sensor/executive modules with validation-based selection. | Local `20M`: MSE `0.0013` vs neural `0.0034` (`w=4`), `gate 7/7 PASS`. | `choice` failed `8/14`; **`adversarial_polarity_flip = 5 / 448` (`1.1%`)**. | Motivated Stage 6 polarity-flip test in `AnRqUnifiedMind` (**`100.0%`**). |
+| **Modular Strategy Selection (`Xavier-13`)** | Separate world/sensor/executive modules with validation-based selection. | Local `20M`: MSE `0.0013` vs neural `0.0034` (`w=4`), `gate 7/7 PASS`. | `choice` failed `8/14`; **`adversarial_polarity_flip = 5 / 448` (`1.1%`)**. | Motivated Stage 6 polarity-flip test in **`Optimus-1`** (**`100.0%`**). |
 | **Function-Preserving Growth (`Avendi Y8B` / `ExpandableDIACore`)** | Zero-output-column widening preserves learned function while adding capacity. | `Avendi Y8B` preserved `25K → 19M`. `DIA F3`: **`max_diff = 0.00e+00`**, **`2.95×` fewer FLOPs**. | `Y11` feedback induction still partial/unverified; `DIA F3` flat MLP stuck at `58.9–59.2%`. | Growth hook ready; needs *compositional* expandable core in `DIA-03`. |
 
 ---
@@ -31,7 +31,7 @@ This document preserves the verified evidence ledger across **Elendril (V10/V11 
 7. **Dead/restrictive components identified:** V11 `demo_attn`/`demo_ptr_attn` (~500K params unused by `LearnedHypothesisBayesSynthesizer`), V10/V11 `evidence_copy_proj` (`0.0pp` delta at 2M/S20), and flat MLP widening (`F3`: `+0.26pp` for `16×` width).
 8. **Critical cross-branch rescues:** `DIA` resolved V11's `renamed_acc = 6–12%` (`→ 100.0%`), `X9A A13`'s counterfactual failure (`→ 100.0%`, `0.0000` regret), and `Xavier-13`'s polarity-flip collapse (`→ 100.0%`).
 9. **Core architectural principle:** Decouple *interface*, *consolidated compositional operators*, *Bayesian uncertainty*, and *utility-grounded metacognition* instead of throwing width at a flat MLP.
-10. **Smallest viable developmental proof:** `AnRqUnifiedMind` (`DIA-02`, peak **`30.4 MB` VRAM**, `404.05s` on RTX 4050) — **`4 / 5` `PROMOTE`**, `1` honest `HOLD_OR_REJECT`.
+10. **Smallest viable developmental proof:** **`Optimus-1`** (`AnRqUnifiedMind`, `DIA-02`, peak **`30.4 MB` VRAM**, `404.05s` on RTX 4050) — **`4 / 5` `PROMOTE`**, `1` honest `HOLD_OR_REJECT`.
 
 ---
 

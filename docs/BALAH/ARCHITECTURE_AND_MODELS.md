@@ -2,11 +2,11 @@
 
 This document covers **both** new model suites committed on branch **`BALAH`**:
 1. **ELENDIL V11 · Briareus V5** (`experiments/v11/`) — raw-token parsing, shared-symbol bridging, learned Bayesian hypothesis bank, and width-proportional continual subspace protection.
-2. **ANRQ DIA-01 / DIA-02 · `AnRqUnifiedMind`** (`experiments/dia/`) — compositional skill consolidation, Sinkhorn alphabet alignment, zero-oracle `EIG` active querying, utility-regret metacognition, and exact function-preserving expansion.
+2. **ANRQ DIA-01 / DIA-02 · `Optimus-1`** (`AnRqUnifiedMind` / alias `Optimus1` in `experiments/dia/`) — compositional skill consolidation, Sinkhorn alphabet alignment, zero-oracle `EIG` active querying, utility-regret metacognition, and exact function-preserving expansion.
 
 ---
 
-## 1. ANRQ DIA-01 / DIA-02 · `AnRqUnifiedMind` (`experiments/dia/`)
+## 1. ANRQ DIA-01 / DIA-02 · `Optimus-1` (`experiments/dia/`)
 
 Source files:
 - [world_dia.py](../../experiments/dia/world_dia.py)
@@ -42,7 +42,7 @@ flowchart LR
 - **`F2_active_teacher` = `PROMOTE`:** `K=2` unqueried accuracy: `oracle = 92.00%`, **`LP = 91.62%`**, **`naive_ent = 91.43%`**, **`EIG = 90.77%`**, `random = 60.42%`, `passive = 27.98%`.
 - **`F3_growth` = `HOLD_OR_REJECT`:** `max_preservation_diff = 0.00e+00`, `expanded = 90.59 GF` vs `fixed_large = 267.36 GF` (`2.95×` savings), but accuracy plateaued at `58.89% / 58.95% / 59.15%` (flat MLP representational ceiling on 2-step `GF(23)` multi-register task).
 - **`F4_metacog` = `PROMOTE`:** `paired_both_correct = 100.00%` (`min = 100.00%`, `288/288` pairs), `utility_regret = 0.0000` (vs `always_act = 0.1766`), all 3 boundaries `1.000 / 1.000 / 1.000`; `belief_revision = 100.00%`, `collateral = 0.00%`.
-- **`F5_unified_lifecycle` (`AnRqUnifiedMind`) = `PROMOTE` (`3/3` seeds):** `birth = 6.03%` → `S1 = 100.0%` → `S1..S3 = 100.0%` → `active_K2 = 89.63%` → `revision = 100.0% (0.0% col)` → `3→15 perm = 100.0%` → `polarity_flip = 100.0%` → `S4 = 12.0 steps` vs fresh `33.0` (`unseen_x = 93.85%` vs fresh `5.13%`) → `final_ret = 100.0%`.
+- **`F5_unified_lifecycle` (`Optimus-1` / `AnRqUnifiedMind`) = `PROMOTE` (`3/3` seeds):** `birth = 6.03%` → `S1 = 100.0%` → `S1..S3 = 100.0%` → `active_K2 = 89.63%` → `revision = 100.0% (0.0% col)` → `3→15 perm = 100.0%` → `polarity_flip = 100.0%` → `S4 = 12.0 steps` vs fresh `33.0` (`unseen_x = 93.85%` vs fresh `5.13%`) → `final_ret = 100.0%`.
 
 ---
 

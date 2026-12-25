@@ -1,6 +1,6 @@
 # BALAH · Roadmap to `DIA-03` & Open-World Developmental Learning
 
-The verified `BALAH` results (`Briareus V5` + `DIA-01/DIA-02`) prove **core developmental mechanisms** at `1–2M` / `<31 MB–116 MB` VRAM. They do **not** yet prove open-vocabulary language, real-world software engineering, or open-ended program synthesis. This document defines the exact falsifiable steps to bridge that gap.
+The verified `BALAH` results (**`Briareus V5`** + **`Optimus-1`** / `DIA-01/DIA-02`) prove **core developmental mechanisms** at `1–2M` / `<31 MB–116 MB` VRAM. They do **not** yet prove open-vocabulary language, real-world software engineering, or open-ended program synthesis. This document defines the exact falsifiable steps to bridge that gap.
 
 ---
 

@@ -1,6 +1,7 @@
 # BALAH · Developmental Intelligence Architecture (DIA) — Vision & First Principles
 
 > **Branch:** `BALAH` (branched from `origin/Elendril` at `1f771785`)
+> **Official Unified Model Name:** **`Optimus-1`** (`AnRqUnifiedMind`, alias `Optimus1`)
 > **Protocol:** `ANRQ-DIA-01-BALAH-v1` · **V11 Companion Protocol:** `ELENDIL-V11-BRIAREUS-V5-v1`
 > **Scientific Status:** Local RTX 4050 mechanism proofs complete (`Briareus V5` + `DIA-01 Stage 0.5` + `DIA-02`). **Not consciousness, not sentience, and not solved AGI.**
 

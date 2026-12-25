@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import torch
 
-from experiments.dia.dia_unified import AnRqUnifiedMind
+from experiments.dia.dia_unified import AnRqUnifiedMind, Optimus1
 from experiments.dia.gauntlet_dia import score_gauntlet_dia
 from experiments.dia.world_dia import (
     MODULUS,
@@ -15,7 +15,9 @@ from experiments.dia.world_dia import (
 
 
 def test_unified_mind_components_and_consolidation() -> None:
-    mind = AnRqUnifiedMind()
+    assert Optimus1 is AnRqUnifiedMind
+    assert Optimus1.MODEL_NAME == "Optimus-1"
+    mind = Optimus1()
     assert mind.skill_core.num_values == MODULUS
     tbl = torch.eye(MODULUS)
     mind.skill_core.consolidate_single_skill(0, tbl)
@@ -68,5 +70,6 @@ def test_gauntlet_dia_f5_gate() -> None:
         }},
     }
     sc = score_gauntlet_dia(dummy)
+    assert sc["model_name"] == "Optimus-1"
     assert sc["gates"]["F5_unified_lifecycle"]["passed"] is True
     assert all(g["passed"] for g in sc["gates"].values())
