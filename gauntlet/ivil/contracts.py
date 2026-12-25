@@ -7,9 +7,10 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
-GAUNTLET_IVIL_VERSION = "1.0.0"
-IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v1"
+GAUNTLET_IVIL_VERSION = "2.0.0"
+IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v2"
 IVIL_CALIBRATION_SCHEMA = "gauntlet-ivil-calibration-v1"
+IVIL_CROSS_RUNTIME_SCHEMA = "gauntlet-ivil-cross-runtime-v1"
 
 
 class IvilStatus(str, Enum):
@@ -91,6 +92,74 @@ class IvilFinding:
         return d
 
 
+@dataclass(frozen=True, slots=True)
+class AgiPrimitiveAssessment:
+    """Status of one orthogonal first-principles AGI computational primitive.
+
+    Status is strictly one of VERIFIED | FAILED | PARTIAL | UNMEASURED | ADAPTER_ERROR.
+    Missing/unsupported probes are never coerced to 0.0 or FAILED.
+    """
+
+    primitive_id: str
+    name: str
+    status: str
+    probes_passed: int
+    probes_failed: int
+    probes_unsupported: int
+    probes_error: int
+    measured_probe_ids: tuple[str, ...]
+    missing_probe_ids: tuple[str, ...]
+    evidence_summary: str
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["measured_probe_ids"] = list(self.measured_probe_ids)
+        d["missing_probe_ids"] = list(self.missing_probe_ids)
+        return d
+
+
+@dataclass(frozen=True, slots=True)
+class BottleneckDiagnosis:
+    """Earliest causal failure stage and concrete architectural/algorithmic mutations."""
+
+    subject_id: str
+    earliest_stage_index: int | None
+    earliest_stage_name: str
+    failing_probes: tuple[str, ...]
+    root_codes: tuple[str, ...]
+    competing_hypotheses: tuple[str, ...]
+    recommended_mutations: tuple[str, ...]
+    evidence_level: str
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["failing_probes"] = list(self.failing_probes)
+        d["root_codes"] = list(self.root_codes)
+        d["competing_hypotheses"] = list(self.competing_hypotheses)
+        d["recommended_mutations"] = list(self.recommended_mutations)
+        return d
+
+
+@dataclass(frozen=True, slots=True)
+class HybridProposal:
+    """Evidence-gated donor-to-recipient architectural/algorithmic mechanism transfer."""
+
+    proposal_id: str
+    target_primitive: str
+    donor_subject_id: str
+    recipient_subject_id: str
+    donor_mechanism_evidence: tuple[str, ...]
+    verification_probes: tuple[str, ...]
+    rationale: str
+    confidence: str
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["donor_mechanism_evidence"] = list(self.donor_mechanism_evidence)
+        d["verification_probes"] = list(self.verification_probes)
+        return d
+
+
 @dataclass
 class IvilSubject:
     """Model/backend-agnostic subject wrapper for first-principles IVIL testing.
@@ -137,12 +206,24 @@ class IvilSubject:
     memory_horizon_fn: Callable[[], Mapping[str, Any]] | None = None
     interchange_fn: Callable[[], Mapping[str, Any]] | None = None
 
+    @property
+    def runtime_language(self) -> str:
+        bk = str(self.backend_kind).lower()
+        if bk.startswith("rust"):
+            return "rust"
+        if bk.startswith("cpp"):
+            return "cpp20"
+        if bk.startswith(("pytorch", "python")):
+            return "python"
+        return str(self.metadata.get("runtime_language", "unknown"))
+
     def identity(self) -> dict[str, Any]:
         return {
             "subject_id": self.subject_id,
             "display_name": self.display_name,
             "model_family": self.model_family,
             "backend_kind": self.backend_kind,
+            "runtime_language": self.runtime_language,
             "source_branch": self.source_branch,
             "source_commit": self.source_commit,
             "device": self.device,

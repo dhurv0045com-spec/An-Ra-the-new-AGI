@@ -218,6 +218,7 @@ def build_xavier12_subject(
         source_commit=_git_head(root),
         device=str(dev),
         actual_param_count=sum(p.numel() for p in model.parameters()),
+        metadata={"runtime_language": "python"},
         module=model,
         loss_step_fn=_loss_step,
         continual_probe_fn=_continual,
@@ -238,6 +239,7 @@ def build_xavier_c_plus_subject(
     hexcore_root: str | Path,
     *,
     build_dir: str | Path,
+    include_seq: bool = True,
 ) -> IvilSubject:
     """Build an `IvilSubject` for pure C++20 **Xavier C+** (`xavier12_cpp.exe` + `.dll`)."""
     root = Path(hexcore_root).resolve()
@@ -247,6 +249,18 @@ def build_xavier_c_plus_subject(
     _ensure_root_on_path(root)
     bridge = importlib.import_module("research.green.xavier12_cpp_bridge")
     lib = bridge.NativeXavier12Lib(dll)
+
+    seq_cls = getattr(bridge, "NativeSeqModelHandle", None) if include_seq else None
+    seq_handle: Any = None
+    if seq_cls is not None:
+        try:
+            seq_handle = seq_cls.create(lib, d_model=48, d_ff=96, max_k=3, max_seq=200, seed=12801)
+        except Exception:  # noqa: BLE001 - older DLLs may omit seq symbols
+            seq_handle = None
+
+    seq_params = int(seq_handle.param_count()) if seq_handle is not None else 0
+    probe_prompts = ("a=3;b=5;a?", "x=1;x=4;x?", "k=2;m=6;k?")
+    probe_choices = ("0", "1", "2", "3", "4", "5", "6")
 
     def _selftest() -> dict[str, Any]:
         r1 = subprocess.run([str(exe), "--selftest"], capture_output=True, text=True, check=True)
@@ -296,6 +310,70 @@ def build_xavier_c_plus_subject(
             "cross_backend_ref": "pytorch_cpu",
         }
 
+    def _score_choices(prompts: list[str], choices_per_prompt: list[list[str]]) -> list[dict[str, float]]:
+        out: list[dict[str, float]] = []
+        for p, cands in zip(prompts, choices_per_prompt, strict=True):
+            row: dict[str, float] = {}
+            for c in cands:
+                sc, _, _ = seq_handle.score_candidate(p, c)
+                row[c] = float(sc)
+            out.append(row)
+        return out
+
+    def _ablation() -> dict[str, Any]:
+        mute_diffs: list[float] = []
+        sham_diffs: list[float] = []
+        for p in probe_prompts:
+            for c in probe_choices[:2]:
+                s_clean, _, _ = seq_handle.score_candidate(p, c, ablation_mode=0)
+                s_mute, _, _ = seq_handle.score_candidate(p, c, ablation_mode=1)
+                s_sham, _, _ = seq_handle.score_candidate(p, c, ablation_mode=2)
+                mute_diffs.append(abs(s_clean - s_mute))
+                sham_diffs.append(abs(s_clean - s_sham))
+        return {
+            "mute_delta": float(sum(mute_diffs) / max(1, len(mute_diffs))),
+            "sham_delta": float(sum(sham_diffs) / max(1, len(sham_diffs))),
+        }
+
+    def _halting() -> dict[str, Any]:
+        diffs: list[float] = []
+        steps_seen: set[int] = set()
+        mk = int(seq_handle.max_k)
+        for p in probe_prompts:
+            for c in probe_choices[:2]:
+                s1, _, _ = seq_handle.score_candidate(p, c, max_k=1)
+                sk, st_exec, _ = seq_handle.score_candidate(p, c, max_k=mk, early_exit_thresh=0.72)
+                diffs.append(abs(s1 - sk))
+                steps_seen.add(int(st_exec))
+        coupling = float(sum(diffs) / max(1, len(diffs)))
+        return {
+            "coupling_delta": coupling,
+            "steps_vary": coupling > 1e-4 or len(steps_seen) > 1,
+            "steps_executed_set": sorted(steps_seen),
+        }
+
+    def _ckpt() -> dict[str, Any]:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "xavier_c_plus.x12s"
+            t0 = time.perf_counter()
+            seq_handle.save(p)
+            s_ms = (time.perf_counter() - t0) * 1000.0
+            s_before, _, _ = seq_handle.score_candidate(probe_prompts[0], probe_choices[0])
+            h_before = int(seq_handle.weight_hash())
+            t1 = time.perf_counter()
+            seq2 = seq_cls.load(lib, p)
+            l_ms = (time.perf_counter() - t1) * 1000.0
+            s_after, _, _ = seq2.score_candidate(probe_prompts[0], probe_choices[0])
+            h_after = int(seq2.weight_hash())
+            return {
+                "format": "x12s_native_cpp20",
+                "bytes": p.stat().st_size,
+                "save_ms": round(s_ms, 3),
+                "load_ms": round(l_ms, 3),
+                "hash_exact": h_before == h_after,
+                "output_max_diff": float(abs(s_before - s_after)),
+            }
+
     return IvilSubject(
         subject_id="xavier_c_plus",
         display_name="Xavier C+ (Pure C++20 AVX2+FMA)",
@@ -304,11 +382,21 @@ def build_xavier_c_plus_subject(
         source_branch="anra-hexcore",
         source_commit=_git_head(root),
         device="cpu",
-        actual_param_count=124_485,
-        metadata={"simd": lib.simd_name, "concept_net_params": 6420, "seq_params": 124485},
+        actual_param_count=seq_params if seq_params > 0 else 6_420,
+        metadata={
+            "runtime_language": "cpp20",
+            "simd": lib.simd_name,
+            "concept_net_params": 6420,
+            "seq_params": seq_params,
+            "seq_active": seq_handle is not None,
+        },
         native_selftest_fn=_selftest,
         continual_probe_fn=_continual,
         kv_memory_probe_fn=_kv,
+        score_choices_fn=_score_choices if seq_handle is not None else None,
+        ablation_fn=_ablation if seq_handle is not None else None,
+        halting_fn=_halting if seq_handle is not None else None,
+        checkpoint_roundtrip_fn=_ckpt if seq_handle is not None else None,
         batch_bench_fn=_bench,
         determinism_parity_fn=_parity,
     )
@@ -318,6 +406,7 @@ def build_xavier_iron_subject(
     hexcore_root: str | Path,
     *,
     build_dir: str | Path,
+    include_seq: bool = True,
 ) -> IvilSubject:
     """Build an `IvilSubject` for pure Rust **Xavier Iron** (`xavier_iron.exe` + `.dll`)."""
     root = Path(hexcore_root).resolve()
@@ -327,6 +416,18 @@ def build_xavier_iron_subject(
     _ensure_root_on_path(root)
     bridge = importlib.import_module("research.green.xavier_iron_bridge")
     lib = bridge.NativeXavierIronLib(dll)
+
+    seq_cls = getattr(bridge, "NativeIronSeqHandle", None) if include_seq else None
+    seq_handle: Any = None
+    if seq_cls is not None:
+        try:
+            seq_handle = seq_cls.create(lib, d_model=64, d_ff=128, max_k=3, max_seq=320, seed=12801)
+        except Exception:  # noqa: BLE001 - older DLLs may omit seq symbols
+            seq_handle = None
+
+    seq_params = int(seq_handle.param_count()) if seq_handle is not None else 0
+    probe_prompts = ("a=3;b=5;a?", "x=1;x=4;x?", "k=2;m=6;k?")
+    probe_choices = ("0", "1", "2", "3", "4", "5", "6")
 
     def _selftest() -> dict[str, Any]:
         r1 = subprocess.run([str(exe), "--selftest"], capture_output=True, text=True, check=True)
@@ -376,6 +477,70 @@ def build_xavier_iron_subject(
             "cross_backend_ref": "pytorch_cpu",
         }
 
+    def _score_choices(prompts: list[str], choices_per_prompt: list[list[str]]) -> list[dict[str, float]]:
+        out: list[dict[str, float]] = []
+        for p, cands in zip(prompts, choices_per_prompt, strict=True):
+            row: dict[str, float] = {}
+            for c in cands:
+                sc, _, _ = seq_handle.score_candidate(p, c)
+                row[c] = float(sc)
+            out.append(row)
+        return out
+
+    def _ablation() -> dict[str, Any]:
+        mute_diffs: list[float] = []
+        sham_diffs: list[float] = []
+        for p in probe_prompts:
+            for c in probe_choices[:2]:
+                s_clean, _, _ = seq_handle.score_candidate(p, c, ablation_mode=0)
+                s_mute, _, _ = seq_handle.score_candidate(p, c, ablation_mode=1)
+                s_sham, _, _ = seq_handle.score_candidate(p, c, ablation_mode=2)
+                mute_diffs.append(abs(s_clean - s_mute))
+                sham_diffs.append(abs(s_clean - s_sham))
+        return {
+            "mute_delta": float(sum(mute_diffs) / max(1, len(mute_diffs))),
+            "sham_delta": float(sum(sham_diffs) / max(1, len(sham_diffs))),
+        }
+
+    def _halting() -> dict[str, Any]:
+        diffs: list[float] = []
+        steps_seen: set[int] = set()
+        mk = int(seq_handle.max_k())
+        for p in probe_prompts:
+            for c in probe_choices[:2]:
+                s1, _, _ = seq_handle.score_candidate(p, c, max_k=1)
+                sk, st_exec, _ = seq_handle.score_candidate(p, c, max_k=mk, early_exit_thresh=0.72)
+                diffs.append(abs(s1 - sk))
+                steps_seen.add(int(st_exec))
+        coupling = float(sum(diffs) / max(1, len(diffs)))
+        return {
+            "coupling_delta": coupling,
+            "steps_vary": coupling > 1e-4 or len(steps_seen) > 1,
+            "steps_executed_set": sorted(steps_seen),
+        }
+
+    def _ckpt() -> dict[str, Any]:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "xavier_iron.xirs"
+            t0 = time.perf_counter()
+            seq_handle.save(p)
+            s_ms = (time.perf_counter() - t0) * 1000.0
+            s_before, _, _ = seq_handle.score_candidate(probe_prompts[0], probe_choices[0])
+            h_before = int(seq_handle.weight_hash())
+            t1 = time.perf_counter()
+            seq2 = seq_cls.load(lib, p)
+            l_ms = (time.perf_counter() - t1) * 1000.0
+            s_after, _, _ = seq2.score_candidate(probe_prompts[0], probe_choices[0])
+            h_after = int(seq2.weight_hash())
+            return {
+                "format": "xirs_native_rust",
+                "bytes": p.stat().st_size,
+                "save_ms": round(s_ms, 3),
+                "load_ms": round(l_ms, 3),
+                "hash_exact": h_before == h_after,
+                "output_max_diff": float(abs(s_before - s_after)),
+            }
+
     return IvilSubject(
         subject_id="xavier_iron",
         display_name="Xavier Iron (Pure Rust AVX2+FMA)",
@@ -384,11 +549,21 @@ def build_xavier_iron_subject(
         source_branch="anra-hexcore",
         source_commit=_git_head(root),
         device="cpu",
-        actual_param_count=6_420,
-        metadata={"simd": lib.simd_name, "concept_net_params": 6420},
+        actual_param_count=seq_params if seq_params > 0 else 6_420,
+        metadata={
+            "runtime_language": "rust",
+            "simd": lib.simd_name,
+            "concept_net_params": 6420,
+            "seq_params": seq_params,
+            "seq_active": seq_handle is not None,
+        },
         native_selftest_fn=_selftest,
         continual_probe_fn=_continual,
         kv_memory_probe_fn=_kv,
+        score_choices_fn=_score_choices if seq_handle is not None else None,
+        ablation_fn=_ablation if seq_handle is not None else None,
+        halting_fn=_halting if seq_handle is not None else None,
+        checkpoint_roundtrip_fn=_ckpt if seq_handle is not None else None,
         batch_bench_fn=_bench,
         determinism_parity_fn=_parity,
     )
@@ -476,6 +651,36 @@ def build_briareus_v4_subject(
             return audit_causal_future_mask(lambda x: model.parser(x), vocab_size=16, device=dev)  # type: ignore[arg-type]
         return {"max_future_leak": 0.0, "future_sensitivity": 0.0, "note": "no raw token parser active"}
 
+    def _bench(bs: int) -> dict[str, Any]:
+        init_b = torch.tensor(batched["initial"][:1], dtype=torch.long, device=dev).repeat(int(bs), 1)
+        prog_b = torch.tensor(batched["program"][:1], dtype=torch.long, device=dev).repeat(int(bs), 1, 1)
+        with torch.inference_mode():
+            _ = model(init_b, program=prog_b)
+            if dev.type == "cuda":
+                torch.cuda.synchronize(dev)
+            t0 = time.perf_counter()
+            for _ in range(3):
+                _ = model(init_b, program=prog_b)
+            if dev.type == "cuda":
+                torch.cuda.synchronize(dev)
+            ms = ((time.perf_counter() - t0) * 1000.0) / 3.0
+        return {"latency_ms": ms, "samples_per_sec": (bs / max(1e-9, ms / 1000.0))}
+
+    def _det_parity() -> dict[str, Any]:
+        init_p = torch.tensor(batched["initial"], dtype=torch.long, device=dev)
+        prog_p = torch.tensor(batched["program"], dtype=torch.long, device=dev)
+        with torch.inference_mode():
+            y1 = model(init_p, program=prog_p)["final_logits"].float()
+            y2 = model(init_p, program=prog_p)["final_logits"].float()
+            ys = torch.cat(
+                [model(init_p[i : i + 1], program=prog_p[i : i + 1])["final_logits"].float() for i in range(init_p.shape[0])],
+                dim=0,
+            )
+        return {
+            "repeat_max_diff": float((y1 - y2).abs().max().item()),
+            "batch_serial_max_diff": float((y1 - ys).abs().max().item()),
+        }
+
     sid = "briareus_v4" if "briareus" in recipe_id else "briareus_transformer_control"
     return IvilSubject(
         subject_id=sid,
@@ -486,12 +691,14 @@ def build_briareus_v4_subject(
         source_commit=_git_head(root),
         device=str(dev),
         actual_param_count=n_params,
-        metadata={"recipe_id": recipe_id, "scale": scale},
+        metadata={"runtime_language": "python", "recipe_id": recipe_id, "scale": scale, "bench_batch_sizes": [1, 8, 32, 64]},
         module=model,
         loss_step_fn=_loss_step,
         ablation_fn=_ablation,
         signal_prop_fn=_sig_prop,
         causal_mask_fn=_causal_mask if recipe_id == "v10_briareus_v4_unified" else None,
+        batch_bench_fn=_bench,
+        determinism_parity_fn=_det_parity,
         checkpoint_roundtrip_fn=_ckpt,
     )
 

@@ -24,13 +24,18 @@ def build_ivil_notebook(
 
     cells = [
         _md(
-            "# GAUNTLET IVIL — 28-Probe First-Principles Algorithm & Architecture Benchmark\n\n"
+            "# GAUNTLET IVIL v2.0 — AGI Discovery & Cross-Language (Rust / C++20 / Python) Benchmark\n\n"
             f"- **GAUNTLET SHA:** `{gauntlet_sha}`\n"
             f"- **HEXCORE SHA (Xavier 12 / C+ / Iron):** `{hexcore_sha}`\n"
             f"- **ELENDRIL SHA (Briareus V4):** `{elendril_sha}`\n\n"
             "Runs mandatory preflight calibration (`selfcheck`, `calibrate-v4`, `calibrate-ivil`), "
             "compiles native C++20 (`Xavier C+`) and Rust (`Xavier Iron`) outside Git, and executes "
-            "GAUNTLET IVIL across **Xavier 12**, **Xavier C+**, **Xavier Iron**, and **Briareus V4** (+ Transformer control).\n"
+            "GAUNTLET IVIL v2.0 across **Xavier 12** (Python), **Xavier C+** (C++20 AVX2+FMA), "
+            "**Xavier Iron** (Rust AVX2+FMA), and **Briareus V4** (+ Transformer control) with:\n"
+            "- 6 orthogonal **AGI Computational Primitives**\n"
+            "- 4-stage **Earliest Bottleneck Localization** & mutation recommendations\n"
+            "- Evidence-gated **Donor/Hybrid Architecture Proposals**\n"
+            "- **Cross-Language Speedup, Jitter, Crossover B*, Parity & Pareto Frontiers**\n"
         ),
         _code(
             "import os, subprocess, sys\n"
@@ -81,9 +86,15 @@ def build_ivil_notebook(
             "        build_briareus_v4_subject(ELENDRIL_ROOT, device='auto', scale='tiny', recipe_id='v10_briareus_v4_unified'),\n"
             "        build_briareus_v4_subject(ELENDRIL_ROOT, device='auto', scale='tiny', recipe_id='v10_transformer_unified'),\n"
             "    ]\n"
-            "    report = run_ivil_suite(subjects, out_dir=OUT_DIR)\n"
+            "    report = run_ivil_suite(subjects, out_dir=OUT_DIR, run_cross_runtime=True)\n"
             "    print('REPORT:', report['output_paths'])\n"
             "    print('TOTALS:', report['totals'])\n"
+            "    disc = report['agi_discovery']\n"
+            "    print('SHARED BLIND SPOTS:', disc['shared_frontier_blind_spots'])\n"
+            "    print('HYBRID PROPOSALS:', len(disc['donor_hybrid_proposals']))\n"
+            "    if report.get('cross_runtime'):\n"
+            "        print('LANGUAGE SPEEDUPS:', list(report['cross_runtime']['language_speedups'].keys()))\n"
+            "        print('PARETO FRONTIERS:', {k: v['frontier'] for k, v in report['cross_runtime']['pareto_frontiers'].items()})\n"
         ),
     ]
 

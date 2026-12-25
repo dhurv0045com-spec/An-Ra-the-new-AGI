@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
-from typing import Any, Sequence
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
 
 from gauntlet.adapters import (
     CheckpointArtifactAdapter,
@@ -20,7 +21,7 @@ from gauntlet.adapters import (
     load_builtin_policy,
     load_subject_from_manifest,
 )
-from gauntlet.contracts import TestTier, serialize_json
+from gauntlet.contracts import serialize_json
 from gauntlet.planner import analyze_git_diff, build_execution_plan
 from gauntlet.protocols import build_budget_spec, build_panel
 from gauntlet.registry import build_default_registry
@@ -217,6 +218,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_ivil.add_argument("--iron-build-dir", default=None)
     p_ivil.add_argument("--device", default="auto")
     p_ivil.add_argument("--scale", default="tiny")
+    p_ivil.add_argument("--no-cross-runtime", action="store_true", default=False)
+    p_ivil.add_argument("--batch-sizes", default="1,8,64,512,4096", help="Comma-separated batch sizes for cross-runtime latency matrix")
     p_ivil.add_argument("--out", default=None)
 
     p_eb = sub.add_parser("eval-bundle", help="Evaluate any universal checkpoint bundle/zip governed by EVALUATION_HANDOFF_MANIFEST.json")
@@ -501,12 +504,39 @@ def main(argv: Sequence[str] | None = None) -> int:
                 subjs.append(build_briareus_v4_subject(args.elendril_root, device=args.device, scale=args.scale, recipe_id=rec))
             else:
                 raise SystemExit(f"Unknown IVIL subject: {sname!r}")
-        rep = run_ivil_suite(subjs, out_dir=args.out)
-        print(serialize_json({"totals": rep["totals"], "output_paths": rep.get("output_paths"), "findings_count": len(rep["findings"])}))
+        b_sizes = tuple(int(x.strip()) for x in str(args.batch_sizes).split(",") if x.strip())
+        rep = run_ivil_suite(
+            subjs,
+            out_dir=args.out,
+            run_cross_runtime=not args.no_cross_runtime,
+            batch_sizes=b_sizes or (1, 8, 64, 512, 4096),
+        )
+        disc = rep.get("agi_discovery") or {}
+        bs = disc.get("shared_frontier_blind_spots") or {}
+        print(
+            serialize_json(
+                {
+                    "totals": rep["totals"],
+                    "output_paths": rep.get("output_paths"),
+                    "findings_count": len(rep["findings"]),
+                    "agi_discovery_summary": {
+                        "blind_spot_primitives": len(bs.get("primitives", ())),
+                        "blind_spot_probes": len(bs.get("probes", ())),
+                        "hybrid_proposals": len(disc.get("donor_hybrid_proposals", ())),
+                    },
+                    "cross_runtime_outputs": (rep.get("cross_runtime") or {}).get("output_paths"),
+                }
+            )
+        )
         return 0
 
     if args.command == "eval-bundle":
-        from gauntlet.v4 import load_handoff_bundle, run_stage0_preflight, run_stage1_checkpoint, write_gpu_scorecard
+        from gauntlet.v4 import (
+            load_handoff_bundle,
+            run_stage0_preflight,
+            run_stage1_checkpoint,
+            write_gpu_scorecard,
+        )
 
         adp = load_handoff_bundle(args.bundle, device=args.device, batch_size=args.batch_size)
         s0 = run_stage0_preflight(adp, tester_ids=("H01", "A01", "A02"))

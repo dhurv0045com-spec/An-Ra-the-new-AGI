@@ -15,6 +15,8 @@ from gauntlet.ivil.contracts import (
     IvilStatus,
     IvilSubject,
 )
+from gauntlet.ivil.cross_runtime import run_cross_runtime_comparison
+from gauntlet.ivil.discovery import AGI_PRIMITIVES, compare_agi_architectures
 from gauntlet.ivil.probes import IVIL_PROBE_SPECS, execute_ivil_probe
 
 
@@ -239,21 +241,83 @@ def synthesize_agi_infra_findings(subject_reports: Sequence[dict[str, Any]]) -> 
 
 def _render_ivil_markdown(report: dict[str, Any]) -> str:
     lines = [
-        f"# GAUNTLET IVIL v{report['gauntlet_ivil_version']} — First-Principles Evaluation Report",
+        f"# GAUNTLET IVIL v{report['gauntlet_ivil_version']} — AGI Discovery & Cross-Language Report",
         "",
         f"- **Generated (UTC):** `{report['generated_at']}` | **Schema:** `{report['schema']}`",
         f"- **Totals:** PASS=`{report['totals']['PASS']}` | FAIL=`{report['totals']['FAIL']}` | UNSUPPORTED=`{report['totals']['UNSUPPORTED']}` | N/A=`{report['totals']['NOT_APPLICABLE']}` | ADAPTER_ERROR=`{report['totals']['ADAPTER_ERROR']}`",
         "",
         "## Subject Inventory",
-        "| Subject | Family | Backend | Device | True Params | PASS | FAIL | UNSUP | ERR |",
-        "|---|---|---|---|---:|---:|---:|---:|---:|",
+        "| Subject | Family | Lang | Backend | Device | True Params | PASS | FAIL | UNSUP | ERR |",
+        "|---|---|---|---|---|---:|---:|---:|---:|---:|",
     ]
     for sr in report["subjects"]:
         idn = sr["identity"]
         cnt = sr["counts"]
         lines.append(
-            f"| `{idn['subject_id']}` | {idn['model_family']} | `{idn['backend_kind']}` | `{idn['device']}` | {idn['actual_param_count']:,} | {cnt['PASS']} | {cnt['FAIL']} | {cnt['UNSUPPORTED']} | {cnt['ADAPTER_ERROR']} |"
+            f"| `{idn['subject_id']}` | {idn['model_family']} | `{idn.get('runtime_language', 'unknown')}` | `{idn['backend_kind']}` | `{idn['device']}` | {idn['actual_param_count']:,} | {cnt['PASS']} | {cnt['FAIL']} | {cnt['UNSUPPORTED']} | {cnt['ADAPTER_ERROR']} |"
         )
+
+    disc = report.get("agi_discovery")
+    if disc:
+        lines.extend(["", "## AGI Computational Primitive Matrix"])
+        sids = [sr["identity"]["subject_id"] for sr in report["subjects"]]
+        lines.append("| Primitive | " + " | ".join(f"`{s}`" for s in sids) + " |")
+        lines.append("|---|" + "|".join(["---"] * len(sids)) + "|")
+        for pid in AGI_PRIMITIVES:
+            cells = [f"`{disc['primitive_profiles'][s]['primitives'][pid]['status']}`" for s in sids]
+            lines.append(f"| `{pid}` | " + " | ".join(cells) + " |")
+
+        lines.extend(["", "## Earliest AGI Bottleneck Localization", ""])
+        for s in sids:
+            bn = disc["bottlenecks"][s]
+            lines.append(f"### `{s}` — {bn['earliest_stage_name']} (`{bn['evidence_level']}`)")
+            if bn["failing_probes"]:
+                lines.append(f"- **Failing Probes:** `{bn['failing_probes']}` | **Root Codes:** `{bn['root_codes']}`")
+            if bn["competing_hypotheses"]:
+                lines.append(f"- **Hypotheses:** {'; '.join(bn['competing_hypotheses'])}")
+            if bn["recommended_mutations"]:
+                lines.append(f"- **Recommended Mutations:** {'; '.join(bn['recommended_mutations'])}")
+            lines.append("")
+
+        bs = disc.get("shared_frontier_blind_spots") or {}
+        if bs.get("primitives") or bs.get("probes"):
+            lines.extend([
+                "## Shared AGI Frontier Blind Spots",
+                f"- **Primitives failed by all measured subjects:** `{bs.get('primitives', [])}`",
+                f"- **Probes failed by all measured subjects:** `{bs.get('probes', [])}`",
+                "",
+            ])
+        hyb = disc.get("donor_hybrid_proposals") or []
+        if hyb:
+            lines.extend(["## Evidence-Gated Donor/Hybrid Proposals", ""])
+            for hp in hyb:
+                lines.append(f"- **`{hp['proposal_id']}`** (`{hp['confidence']}`): {hp['rationale']}")
+            lines.append("")
+
+    cr = report.get("cross_runtime")
+    if cr:
+        lines.extend([
+            "## Cross-Language Runtime Comparison (Rust vs C++20 vs Python)",
+            "| Subject | Lang | Backend | B=1 p50 (ms) | B=1 p99 (ms) | Jitter | Peak Throughput (sps) |",
+            "|---|---|---|---:|---:|---:|---:|",
+        ])
+        for row in cr.get("runtime_profiles", ()):
+            p50 = f"{row['b1_p50_ms']:.4f}" if isinstance(row.get("b1_p50_ms"), (int, float)) else "N/A"
+            p99 = f"{row['b1_p99_ms']:.4f}" if isinstance(row.get("b1_p99_ms"), (int, float)) else "N/A"
+            jit = f"{row['b1_jitter_ratio']:.3f}" if isinstance(row.get("b1_jitter_ratio"), (int, float)) else "N/A"
+            pk = f"{row['peak_samples_per_sec']:,.1f}" if isinstance(row.get("peak_samples_per_sec"), (int, float)) else "N/A"
+            lines.append(f"| `{row['subject_id']}` | `{row['runtime_language']}` | `{row['backend_kind']}` | {p50} | {p99} | {jit} | {pk} |")
+        if cr.get("language_speedups"):
+            lines.append("")
+            for k, info in sorted(cr["language_speedups"].items()):
+                cx = info["crossover"]["crossover_batch"]
+                lines.append(f"- **`{k}`**: `{info['smallest_b_speedup']:.3f}x` at smallest B, `{info['largest_b_speedup']:.3f}x` at largest B (crossover B*: `{cx if cx is not None else 'none'}`)")
+        if cr.get("pareto_frontiers"):
+            lines.append("")
+            for pname, pinfo in sorted(cr["pareto_frontiers"].items()):
+                lines.append(f"- **Pareto `{pname}`**: `{pinfo['frontier']}`")
+        lines.append("")
+
     lines.extend(["", "## Per-Probe Matrix"])
     header = "| Probe | Pillar | Name | " + " | ".join(f"`{sr['identity']['subject_id']}`" for sr in report["subjects"]) + " |"
     sep = "|---|---|---|" + "|".join(["---"] * len(report["subjects"])) + "|"
@@ -288,8 +352,11 @@ def run_ivil_suite(
     *,
     probe_ids: Sequence[str] | None = None,
     out_dir: str | Path | None = None,
+    run_cross_runtime: bool = True,
+    batch_sizes: Sequence[int] = (1, 8, 64, 512, 4096),
+    bench_repeats: int = 5,
 ) -> dict[str, Any]:
-    """Execute GAUNTLET IVIL across one or more subjects with full crash & error isolation."""
+    """Execute GAUNTLET IVIL v2.0 across subjects with AGI discovery & cross-runtime comparison."""
     wanted = set(probe_ids) if probe_ids is not None else None
     subject_reports: list[dict[str, Any]] = []
     totals = {s.value: 0 for s in IvilStatus}
@@ -312,6 +379,21 @@ def run_ivil_suite(
             }
         )
 
+    agi_discovery = compare_agi_architectures(subject_reports)
+    has_cr_hooks = any(
+        (s.batch_bench_fn is not None or s.determinism_parity_fn is not None or s.checkpoint_roundtrip_fn is not None)
+        for s in subjects
+    )
+    cross_runtime: dict[str, Any] | None = None
+    if run_cross_runtime and has_cr_hooks:
+        cross_runtime = run_cross_runtime_comparison(
+            subjects,
+            subject_reports=subject_reports,
+            batch_sizes=batch_sizes,
+            repeats=bench_repeats,
+            out_dir=out_dir,
+        )
+
     findings = [f.to_dict() for f in synthesize_agi_infra_findings(subject_reports)]
     report: dict[str, Any] = {
         "schema": IVIL_SCHEMA_VERSION,
@@ -319,6 +401,8 @@ def run_ivil_suite(
         "generated_at": datetime.now(UTC).isoformat(),
         "totals": totals,
         "subjects": subject_reports,
+        "agi_discovery": agi_discovery,
+        "cross_runtime": cross_runtime,
         "findings": findings,
     }
     if out_dir is not None:
@@ -326,8 +410,12 @@ def run_ivil_suite(
         od.mkdir(parents=True, exist_ok=True)
         (od / "IVIL_RESULTS.json").write_text(serialize_json(report), encoding="utf-8")
         (od / "IVIL_REPORT.md").write_text(_render_ivil_markdown(report), encoding="utf-8")
-        report["output_paths"] = {
+        out_paths = {
             "json": str(od / "IVIL_RESULTS.json"),
             "md": str(od / "IVIL_REPORT.md"),
         }
+        if cross_runtime and cross_runtime.get("output_paths"):
+            out_paths["cross_runtime_json"] = cross_runtime["output_paths"]["json"]
+            out_paths["cross_runtime_md"] = cross_runtime["output_paths"]["md"]
+        report["output_paths"] = out_paths
     return report
