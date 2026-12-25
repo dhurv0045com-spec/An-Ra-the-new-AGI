@@ -1,0 +1,244 @@
+{
+  "schema": "anra-xavier-iron-4way-benchmark-v1",
+  "timestamp_utc": "2026-12-25T19:58:28Z",
+  "source_commit": "71301c87688c7d92d805e9fb913029c233aeebd7",
+  "dataset_x12bin_bytes": 8775907,
+  "palantiri_shields": {
+    "passed": true,
+    "passed_shields": 10,
+    "total_shields": 10
+  },
+  "backends": {
+    "rust_xavier_iron": {
+      "backend": "rust_native",
+      "model": "xavier_iron",
+      "simd": "AVX2+FMA",
+      "total_wall_ms": 11438.6237,
+      "q1_zero_forgetting_trunk": {
+        "wall_ms": 142.8066,
+        "hidden_dim_after_sfpe": 48,
+        "sfpe_max_drift": 0.0,
+        "nullspace_gnp_max_drift": 0.0,
+        "passed": true
+      },
+      "q2_autonomous_noisy_and_procrustes": {
+        "wall_ms": 2246.991,
+        "autonomous_noisy_30pct_acc": 0.769531,
+        "est_noise_rate": 0.311458,
+        "rotated_transfer_event": "shared",
+        "rotated_transfer_mode": "procrustes_rotation",
+        "distinct_heads_for_2_contexts": 1,
+        "rotated_heldout_acc": 0.933594,
+        "passed": true
+      },
+      "q3_unbounded_continual_retention": {
+        "wall_ms": 6051.1174,
+        "distinct_heads_learned": 12,
+        "contexts_stored": 12,
+        "mean_heldout_acc": 0.930664,
+        "retention_exact_matches": 16896,
+        "retention_total_checks": 16896,
+        "retention_rate": 1.0,
+        "ood_false_answers": 0,
+        "passed": true
+      },
+      "q4_nested_and_rule_revision": {
+        "wall_ms": 1955.22,
+        "nested_child_id": 2,
+        "nested_subconcept_acc": 0.960938,
+        "parent_exterior_retained_exact": true,
+        "revision_old_acc_on_new_rule": 0.058594,
+        "revision_new_acc_on_new_rule": 0.933594,
+        "sibling_retained_exact": true,
+        "passed": true
+      },
+      "q5_beyond_binary_and_fast_kv": {
+        "wall_ms": 937.9504,
+        "multiclass_4_acc": 0.923828,
+        "regression_mse": 0.002592,
+        "fast_kv_write_err": 1.286674e-07,
+        "fast_kv_tombstone_residual": 5.138449e-16,
+        "fast_kv_unrelated_err": 1.317626e-07,
+        "sleep_sfpe_max_drift": 0.0,
+        "anchor_retention_rate": 1.0,
+        "passed": true
+      },
+      "q6_throughput_and_roundtrip": {
+        "batch_size": 100000,
+        "mean_forward_ms": 13.58802,
+        "samples_per_sec": 7359423.963168,
+        "binary_reload_exact": true
+      }
+    },
+    "cpp20_xavier12": {
+      "backend": "cpp20_native",
+      "simd": "AVX2+FMA",
+      "total_wall_ms": 11004.921,
+      "q1_zero_forgetting_trunk": {
+        "wall_ms": 152.5829,
+        "hidden_dim_after_sfpe": 48,
+        "sfpe_max_drift": 0.0,
+        "nullspace_gnp_max_drift": 0.0,
+        "passed": true
+      },
+      "q2_autonomous_noisy_and_procrustes": {
+        "wall_ms": 2186.2273,
+        "autonomous_noisy_30pct_acc": 0.759766,
+        "est_noise_rate": 0.32,
+        "rotated_transfer_event": "shared",
+        "rotated_transfer_mode": "procrustes_rotation",
+        "distinct_heads_for_2_contexts": 1,
+        "rotated_heldout_acc": 0.9375,
+        "passed": true
+      },
+      "q3_unbounded_continual_retention": {
+        "wall_ms": 6097.6535,
+        "distinct_heads_learned": 12,
+        "contexts_stored": 12,
+        "mean_heldout_acc": 0.933268,
+        "retention_exact_matches": 16896,
+        "retention_total_checks": 16896,
+        "retention_rate": 1.0,
+        "ood_false_answers": 0,
+        "passed": true
+      },
+      "q4_nested_and_rule_revision": {
+        "wall_ms": 1763.0701,
+        "nested_child_id": 2,
+        "nested_subconcept_acc": 0.957031,
+        "parent_exterior_retained_exact": true,
+        "revision_old_acc_on_new_rule": 0.042969,
+        "revision_new_acc_on_new_rule": 0.919922,
+        "sibling_retained_exact": true,
+        "passed": true
+      },
+      "q5_beyond_binary_and_fast_kv": {
+        "wall_ms": 744.8605,
+        "multiclass_4_acc": 0.925781,
+        "regression_mse": 0.002504,
+        "fast_kv_write_err": 1.286674e-07,
+        "fast_kv_tombstone_residual": 6.677472e-16,
+        "fast_kv_unrelated_err": 1.317626e-07,
+        "sleep_sfpe_max_drift": 0.0,
+        "anchor_retention_rate": 1.0,
+        "passed": true
+      },
+      "q6_throughput_and_roundtrip": {
+        "batch_size": 100000,
+        "mean_forward_ms": 8.37828,
+        "samples_per_sec": 11935624.018295,
+        "binary_reload_exact": true
+      }
+    },
+    "pytorch_cpu": {
+      "backend": "pytorch_cpu",
+      "total_wall_ms": 52226.35,
+      "q1_zero_forgetting_trunk": {
+        "wall_ms": 4019.38,
+        "hidden_dim_after_sfpe": 48,
+        "sfpe_max_drift": 0.0,
+        "nullspace_gnp_max_drift": 3.814697265625e-06
+      },
+      "q2_autonomous_noisy_and_procrustes": {
+        "wall_ms": 9108.25,
+        "autonomous_noisy_30pct_acc": 0.767578,
+        "est_noise_rate": 0.32,
+        "rotated_transfer_event": "shared",
+        "rotated_transfer_mode": "procrustes_rotation",
+        "distinct_heads_for_2_contexts": 1,
+        "rotated_heldout_acc": 0.947266
+      },
+      "q3_unbounded_continual_retention": {
+        "wall_ms": 30718.62,
+        "distinct_heads_learned": 12,
+        "mean_heldout_acc": 0.931966,
+        "retention_exact_matches": 16896,
+        "retention_total_checks": 16896,
+        "retention_rate": 1.0,
+        "ood_false_answers": 0
+      },
+      "q4_nested_and_rule_revision": {
+        "wall_ms": 6844.39,
+        "nested_subconcept_acc": 0.953125,
+        "parent_exterior_retained_exact": true,
+        "revision_old_acc_on_new_rule": 0.04688,
+        "revision_new_acc_on_new_rule": 0.921875,
+        "sibling_retained_exact": true
+      },
+      "q5_beyond_binary_and_fast_kv": {
+        "wall_ms": 1431.08,
+        "multiclass_4_acc": 0.9375,
+        "regression_mse": 0.00243,
+        "fast_kv_write_err": 5.85972202316043e-07,
+        "fast_kv_tombstone_residual": 6.223672812666337e-07,
+        "fast_kv_unrelated_err": 5.879301738787035e-07,
+        "sleep_sfpe_max_drift": 0.0,
+        "anchor_retention_rate": 1.0
+      },
+      "q6_throughput_and_roundtrip": {
+        "batch_size": 100000,
+        "mean_forward_ms": 16.0773,
+        "samples_per_sec": 6219942.1
+      }
+    },
+    "pytorch_cuda": {
+      "backend": "pytorch_cuda:0",
+      "total_wall_ms": 96833.02,
+      "q1_zero_forgetting_trunk": {
+        "wall_ms": 1535.59,
+        "hidden_dim_after_sfpe": 48,
+        "sfpe_max_drift": 3.814697265625e-06,
+        "nullspace_gnp_max_drift": 1.33514404296875e-05
+      },
+      "q2_autonomous_noisy_and_procrustes": {
+        "wall_ms": 15230.39,
+        "autonomous_noisy_30pct_acc": 0.761719,
+        "est_noise_rate": 0.32,
+        "rotated_transfer_event": "shared",
+        "rotated_transfer_mode": "procrustes_rotation",
+        "distinct_heads_for_2_contexts": 1,
+        "rotated_heldout_acc": 0.949219
+      },
+      "q3_unbounded_continual_retention": {
+        "wall_ms": 60914.06,
+        "distinct_heads_learned": 12,
+        "mean_heldout_acc": 0.939453,
+        "retention_exact_matches": 16896,
+        "retention_total_checks": 16896,
+        "retention_rate": 1.0,
+        "ood_false_answers": 0
+      },
+      "q4_nested_and_rule_revision": {
+        "wall_ms": 14002.07,
+        "nested_subconcept_acc": 0.953125,
+        "parent_exterior_retained_exact": true,
+        "revision_old_acc_on_new_rule": 0.04688,
+        "revision_new_acc_on_new_rule": 0.917969,
+        "sibling_retained_exact": true
+      },
+      "q5_beyond_binary_and_fast_kv": {
+        "wall_ms": 3103.47,
+        "multiclass_4_acc": 0.9375,
+        "regression_mse": 0.00243,
+        "fast_kv_write_err": 5.490121566253947e-07,
+        "fast_kv_tombstone_residual": 5.915326823924261e-07,
+        "fast_kv_unrelated_err": 6.448088925026241e-07,
+        "sleep_sfpe_max_drift": 0.0,
+        "anchor_retention_rate": 1.0
+      },
+      "q6_throughput_and_roundtrip": {
+        "batch_size": 100000,
+        "mean_forward_ms": 20.2556,
+        "samples_per_sec": 4936916.1
+      }
+    }
+  },
+  "speedups_vs_rust": {
+    "vs_cpp20_total": 0.962,
+    "vs_pytorch_cpu_total": 4.566,
+    "vs_pytorch_cuda_total": 8.465,
+    "tp_vs_cpp20": 0.617,
+    "tp_vs_pytorch_cpu": 1.183,
+    "tp_vs_pytorch_cuda": 1.491
+  }
+}

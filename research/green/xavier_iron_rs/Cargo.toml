@@ -1,0 +1,22 @@
+[package]
+name = "xavier_iron"
+version = "0.1.0"
+edition = "2021"
+description = "Xavier Iron: zero-dependency pure Rust continual-learning & adaptive-thought sequence transformer"
+
+[lib]
+name = "xavier_iron"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "xavier_iron"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
