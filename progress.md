@@ -914,3 +914,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-26 - Codex - Xavier 13 GPU comparison
 Byte 6/14, hybrid live and cold 14/14. Frozen state and measured original evaluations matched. All 99 Python Xavier tests passed from the pilot archive. Sorted imports and expanded regex flags for lint.
+
+### 2026-12-26 - Codex - Xavier 13 Level 9 notebook delivery
+Published paired scores, regression details and the offline handoff. Rechecked the Level 9 archive, platform gates, 14 focused tests and GPU cold evaluation (14/14).

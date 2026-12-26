@@ -1,0 +1,768 @@
+{
+  "revision": "e5133cf8fe14b1f14a34e4aa1a6ad66e153a04f4",
+  "seed": 13001,
+  "scientifically_complete": false,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "input_sha256": "e06703cdc31509f10471fce7cec4e7f73eac3545892cd7dbe37af1f5efe549b9",
+  "network_parameters": 20000000,
+  "network_before": "1ea186c5dd8a3ee8b71d525c759e9d8340c5b11067cbbf8a5d8d47f66ea6e935",
+  "initial_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "byte_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "byte": {
+    "PASS": 6,
+    "FAIL": 8,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "retention_before": {
+    "moderate": [
+      504,
+      504
+    ],
+    "stress": [
+      445,
+      445
+    ],
+    "channel_dropout": [
+      380,
+      380
+    ],
+    "adversarial_polarity_flip": [
+      8,
+      448
+    ],
+    "byte_hits": 45,
+    "transfer_hits_out_of_64": {
+      "arithmetic": 5,
+      "overwrite": 12,
+      "erase": 33,
+      "compose": 0,
+      "conditional": 0,
+      "analogy": 10,
+      "evidence": 34
+    },
+    "lab": [
+      {
+        "width": 4,
+        "neural": 0.003766644047573209,
+        "selected": 0.0013167932629585266,
+        "choices": [
+          {
+            "width": 4,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.00762841897085309,
+              "linear": 0.007832788692331635,
+              "quadratic": 0.005517289837282133
+            }
+          }
+        ]
+      },
+      {
+        "width": 8,
+        "neural": 0.012172304093837738,
+        "selected": 0.005365453660488129,
+        "choices": [
+          {
+            "width": 8,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.017703035846352577,
+              "linear": 0.012465185685706962,
+              "quadratic": 0.01062387006146274
+            }
+          }
+        ]
+      },
+      {
+        "width": 12,
+        "neural": 0.05646079033613205,
+        "selected": 0.014340451918542385,
+        "choices": [
+          {
+            "width": 12,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.07845813035964966,
+              "linear": 0.023543911279580308,
+              "quadratic": 0.01873379012334031
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "additional_floats": 2304,
+  "decision_validation": {
+    "n": 16384,
+    "agreement": 0.9652099609375,
+    "mean_regret": 0.0009304662235081196
+  },
+  "hybrid_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "hybrid": {
+    "PASS": 14,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 2,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "ADAPTER_ERROR": 0
+  },
+  "network_after": "1ea186c5dd8a3ee8b71d525c759e9d8340c5b11067cbbf8a5d8d47f66ea6e935",
+  "retention_after": {
+    "moderate": [
+      504,
+      504
+    ],
+    "stress": [
+      445,
+      445
+    ],
+    "channel_dropout": [
+      380,
+      380
+    ],
+    "adversarial_polarity_flip": [
+      8,
+      448
+    ],
+    "byte_hits": 45,
+    "transfer_hits_out_of_64": {
+      "arithmetic": 5,
+      "overwrite": 12,
+      "erase": 33,
+      "compose": 0,
+      "conditional": 0,
+      "analogy": 10,
+      "evidence": 34
+    },
+    "lab": [
+      {
+        "width": 4,
+        "neural": 0.003766644047573209,
+        "selected": 0.0013167932629585266,
+        "choices": [
+          {
+            "width": 4,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.00762841897085309,
+              "linear": 0.007832788692331635,
+              "quadratic": 0.005517289837282133
+            }
+          }
+        ]
+      },
+      {
+        "width": 8,
+        "neural": 0.012172304093837738,
+        "selected": 0.005365453660488129,
+        "choices": [
+          {
+            "width": 8,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.017703035846352577,
+              "linear": 0.012465185685706962,
+              "quadratic": 0.01062387006146274
+            }
+          }
+        ]
+      },
+      {
+        "width": 12,
+        "neural": 0.05646079033613205,
+        "selected": 0.014340451918542385,
+        "choices": [
+          {
+            "width": 12,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.07845813035964966,
+              "linear": 0.023543911279580308,
+              "quadratic": 0.01873379012334031
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cold": {
+    "PASS": 14,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "agent_sha256": "76d9968afc0e811b1e089a293fd4ba0923e9eae92d2e89243ae3f7e2039c727a",
+  "case_changes": {
+    "retained": 30,
+    "lost": 1,
+    "gained": 105,
+    "both_wrong": 24
+  },
+  "scores": {
+    "byte": {
+      "I01": {
+        "metric_name": "weight_immutable",
+        "n": 1,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "I02": {
+        "metric_name": "serial_batch_parity",
+        "n": 4,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "I03": {
+        "metric_name": "non_truncation_rate",
+        "n": 8,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "A03": {
+        "metric_name": "causal_net_drop",
+        "n": 8,
+        "value": 0.0,
+        "status": "FAIL",
+        "submetrics": {
+          "clean_acc": 0.25,
+          "flip_rate": 0.0,
+          "mute_acc": 0.25,
+          "mute_drop": 0.0,
+          "sham_acc": 0.25,
+          "sham_drop": 0.0
+        }
+      },
+      "A04": {
+        "metric_name": "stopping_coupling",
+        "n": 8,
+        "value": 1.309602,
+        "status": "PASS",
+        "submetrics": {
+          "coupling_delta": 1.3096015453338623,
+          "steps_executed_set": [
+            8
+          ],
+          "steps_vary": true
+        }
+      },
+      "C01": {
+        "metric_name": "accuracy",
+        "n": 24,
+        "value": 0.208333,
+        "status": "FAIL",
+        "submetrics": {
+          "accuracy_by_depth": {
+            "1": 0.0,
+            "2": 0.125,
+            "3": 0.5,
+            "4": 0.25,
+            "6": 0.25
+          },
+          "eval_ms": 10812.61,
+          "hits": 5,
+          "total": 24
+        }
+      },
+      "C02": {
+        "metric_name": "accuracy",
+        "n": 16,
+        "value": 0.0625,
+        "status": "FAIL",
+        "submetrics": {
+          "eval_ms": 13933.14,
+          "hits": 1,
+          "total": 16
+        }
+      },
+      "C03": {
+        "metric_name": "accuracy",
+        "n": 16,
+        "value": 0.0625,
+        "status": "FAIL",
+        "submetrics": {
+          "eval_ms": 9849.03,
+          "hits": 1,
+          "tombstone_accuracy": 0.0,
+          "total": 16
+        }
+      },
+      "C04": {
+        "metric_name": "accuracy",
+        "n": 24,
+        "value": 0.25,
+        "status": "FAIL",
+        "submetrics": {
+          "distinct_predicted_actions": [
+            "QUERY"
+          ],
+          "eval_ms": 23277.52,
+          "hits": 6,
+          "mean_regret_cents": 72.474,
+          "total": 24
+        }
+      },
+      "C05": {
+        "metric_name": "parent_joint_accuracy",
+        "n": 8,
+        "value": 0.0,
+        "status": "FAIL",
+        "submetrics": {
+          "parent_joint_acc": 0.0,
+          "relevant_edit_acc": 0.25,
+          "view_acc": 0.3438
+        }
+      },
+      "C06": {
+        "metric_name": "clean_4shot_accuracy",
+        "n": 32,
+        "value": 0.0,
+        "status": "FAIL",
+        "submetrics": {
+          "clean_0shot": 0.0,
+          "clean_4shot": 0.0,
+          "corrupted_4shot": 0.5,
+          "shot_gain": 0.0
+        }
+      },
+      "C07": {
+        "metric_name": "unseen_renderer_accuracy",
+        "n": 16,
+        "value": 0.1875,
+        "status": "FAIL",
+        "submetrics": {
+          "native_acc": 0.1875,
+          "transfer_gap": 0.0,
+          "unseen_renderer_acc": 0.1875
+        }
+      },
+      "E01": {
+        "metric_name": "parameter_count",
+        "n": 1,
+        "value": 2572875.0,
+        "status": "PASS",
+        "submetrics": {
+          "gpu_memory_status": "MEASURED_CUDA",
+          "parameter_count": 2572875,
+          "peak_rss_mb": 1490.28,
+          "peak_vram_mb": 123.02,
+          "rss_source": "psutil"
+        }
+      },
+      "E02": {
+        "metric_name": "cases_per_sec",
+        "n": 192,
+        "value": 1.84574,
+        "status": "PASS",
+        "submetrics": {
+          "device": "cuda:0",
+          "gpu_runtime_status": "MEASURED_CUDA",
+          "total_cases_timed": 192,
+          "total_eval_ms": 104023.32
+        }
+      }
+    },
+    "hybrid": {
+      "I01": {
+        "metric_name": "weight_immutable",
+        "n": 1,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "I02": {
+        "metric_name": "serial_batch_parity",
+        "n": 4,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "I03": {
+        "metric_name": "non_truncation_rate",
+        "n": 8,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "A03": {
+        "metric_name": "causal_net_drop",
+        "n": 8,
+        "value": 0.75,
+        "status": "PASS",
+        "submetrics": {
+          "clean_acc": 1.0,
+          "flip_rate": 0.75,
+          "mute_acc": 0.25,
+          "mute_drop": 0.75,
+          "sham_acc": 1.0,
+          "sham_drop": 0.0
+        }
+      },
+      "A04": {
+        "metric_name": "stopping_coupling",
+        "n": 8,
+        "value": 25.914139,
+        "status": "PASS",
+        "submetrics": {
+          "coupling_delta": 25.91413915157318,
+          "steps_executed_set": [
+            1,
+            2
+          ],
+          "steps_vary": true
+        }
+      },
+      "C01": {
+        "metric_name": "accuracy",
+        "n": 24,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "accuracy_by_depth": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "6": 1.0
+          },
+          "eval_ms": 3.23,
+          "hits": 24,
+          "total": 24
+        }
+      },
+      "C02": {
+        "metric_name": "accuracy",
+        "n": 16,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "eval_ms": 3.02,
+          "hits": 16,
+          "total": 16
+        }
+      },
+      "C03": {
+        "metric_name": "accuracy",
+        "n": 16,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "eval_ms": 2.99,
+          "hits": 16,
+          "tombstone_accuracy": 1.0,
+          "total": 16
+        }
+      },
+      "C04": {
+        "metric_name": "accuracy",
+        "n": 24,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "distinct_predicted_actions": [
+            "ABSTAIN",
+            "ANSWER:A",
+            "ANSWER:B",
+            "QUERY"
+          ],
+          "eval_ms": 20.74,
+          "hits": 24,
+          "mean_regret_cents": 0.0,
+          "total": 24
+        }
+      },
+      "C05": {
+        "metric_name": "parent_joint_accuracy",
+        "n": 8,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "parent_joint_acc": 1.0,
+          "relevant_edit_acc": 1.0,
+          "view_acc": 1.0
+        }
+      },
+      "C06": {
+        "metric_name": "clean_4shot_accuracy",
+        "n": 32,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "clean_0shot": 0.0,
+          "clean_4shot": 1.0,
+          "corrupted_4shot": 0.0,
+          "shot_gain": 1.0
+        }
+      },
+      "C07": {
+        "metric_name": "unseen_renderer_accuracy",
+        "n": 16,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "native_acc": 1.0,
+          "transfer_gap": 0.0,
+          "unseen_renderer_acc": 1.0
+        }
+      },
+      "E01": {
+        "metric_name": "parameter_count",
+        "n": 1,
+        "value": 2572875.0,
+        "status": "PASS",
+        "submetrics": {
+          "gpu_memory_status": "MEASURED_CUDA",
+          "parameter_count": 2572875,
+          "peak_rss_mb": 1511.7,
+          "peak_vram_mb": 192.18,
+          "rss_source": "psutil"
+        }
+      },
+      "E02": {
+        "metric_name": "cases_per_sec",
+        "n": 192,
+        "value": 28.400745,
+        "status": "PASS",
+        "submetrics": {
+          "device": "cuda:0",
+          "gpu_runtime_status": "MEASURED_CUDA",
+          "total_cases_timed": 192,
+          "total_eval_ms": 6760.39
+        }
+      }
+    },
+    "cold": {
+      "I01": {
+        "metric_name": "weight_immutable",
+        "n": 1,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "I02": {
+        "metric_name": "serial_batch_parity",
+        "n": 4,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "I03": {
+        "metric_name": "non_truncation_rate",
+        "n": 8,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {}
+      },
+      "A03": {
+        "metric_name": "causal_net_drop",
+        "n": 8,
+        "value": 0.75,
+        "status": "PASS",
+        "submetrics": {
+          "clean_acc": 1.0,
+          "flip_rate": 0.75,
+          "mute_acc": 0.25,
+          "mute_drop": 0.75,
+          "sham_acc": 1.0,
+          "sham_drop": 0.0
+        }
+      },
+      "A04": {
+        "metric_name": "stopping_coupling",
+        "n": 8,
+        "value": 25.914139,
+        "status": "PASS",
+        "submetrics": {
+          "coupling_delta": 25.91413915157318,
+          "steps_executed_set": [
+            1,
+            2
+          ],
+          "steps_vary": true
+        }
+      },
+      "C01": {
+        "metric_name": "accuracy",
+        "n": 24,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "accuracy_by_depth": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "6": 1.0
+          },
+          "eval_ms": 1.91,
+          "hits": 24,
+          "total": 24
+        }
+      },
+      "C02": {
+        "metric_name": "accuracy",
+        "n": 16,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "eval_ms": 2.92,
+          "hits": 16,
+          "total": 16
+        }
+      },
+      "C03": {
+        "metric_name": "accuracy",
+        "n": 16,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "eval_ms": 2.75,
+          "hits": 16,
+          "tombstone_accuracy": 1.0,
+          "total": 16
+        }
+      },
+      "C04": {
+        "metric_name": "accuracy",
+        "n": 24,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "distinct_predicted_actions": [
+            "ABSTAIN",
+            "ANSWER:A",
+            "ANSWER:B",
+            "QUERY"
+          ],
+          "eval_ms": 21.35,
+          "hits": 24,
+          "mean_regret_cents": 0.0,
+          "total": 24
+        }
+      },
+      "C05": {
+        "metric_name": "parent_joint_accuracy",
+        "n": 8,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "parent_joint_acc": 1.0,
+          "relevant_edit_acc": 1.0,
+          "view_acc": 1.0
+        }
+      },
+      "C06": {
+        "metric_name": "clean_4shot_accuracy",
+        "n": 32,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "clean_0shot": 0.0,
+          "clean_4shot": 1.0,
+          "corrupted_4shot": 0.0,
+          "shot_gain": 1.0
+        }
+      },
+      "C07": {
+        "metric_name": "unseen_renderer_accuracy",
+        "n": 16,
+        "value": 1.0,
+        "status": "PASS",
+        "submetrics": {
+          "native_acc": 1.0,
+          "transfer_gap": 0.0,
+          "unseen_renderer_acc": 1.0
+        }
+      },
+      "E01": {
+        "metric_name": "parameter_count",
+        "n": 1,
+        "value": 2572875.0,
+        "status": "PASS",
+        "submetrics": {
+          "gpu_memory_status": "MEASURED_CUDA",
+          "parameter_count": 2572875,
+          "peak_rss_mb": 1657.85,
+          "peak_vram_mb": 269.62,
+          "rss_source": "psutil"
+        }
+      },
+      "E02": {
+        "metric_name": "cases_per_sec",
+        "n": 192,
+        "value": 27.123648,
+        "status": "PASS",
+        "submetrics": {
+          "device": "cuda:0",
+          "gpu_runtime_status": "MEASURED_CUDA",
+          "total_cases_timed": 192,
+          "total_eval_ms": 7078.69
+        }
+      }
+    }
+  },
+  "stage2": [
+    {
+      "test_id": "G01",
+      "name": "Matched-Exposure & Scaling Audit",
+      "status": "NOT_APPLICABLE",
+      "reason": "Arm training_metadata lacks exposure counters (attempted_updates, successful_updates, effective_batch_size)."
+    },
+    {
+      "test_id": "G02",
+      "name": "Cross-Arm Paired Statistical Comparison",
+      "status": "PASS",
+      "reason": null
+    },
+    {
+      "test_id": "G03",
+      "name": "Capability Regression & Preservation Matrix",
+      "status": "PASS",
+      "reason": null
+    },
+    {
+      "test_id": "G04",
+      "name": "Sealed Confirmation & Cold-Rescore Custody",
+      "status": "NOT_APPLICABLE",
+      "reason": "No sealed confirmation cases provided."
+    }
+  ],
+  "level9_check": {
+    "revision": "5f4b3795eaa3d9596578e9e446021b00373290f1",
+    "gate": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "cold": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 14
+    },
+    "equal_case_outcomes": true
+  }
+}
