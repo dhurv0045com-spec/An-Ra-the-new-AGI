@@ -1015,3 +1015,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Gauntlet data gates 4/4, calibrations, Palantiri shields, 8 tests and notebook source validation passed. No live neural scoring.
 - Ran 16 pilot lifetimes and 16 follow-ups. Shared edit counts helped matched transfers and hurt under shift. See docs/BALAH/JANUS_PILOT.md.
 - Exploratory only. Larger 32-seed screen and separate confirmation pending.
+
+### 2026-12-26 | Codex | Janus Echo trust and changing-world studies
+- Added matched disagreement worlds, six neural arms, analytical filters, GPU custody and paired 72-fit scheduling.
+- Six restrained RTX 4050 pilots ran. Ordinary recurrence beat two-moment Echo on both matched worlds. Adaptive filters helped both switches in exploratory rescoring.
+- Seventeen CPU tests passed including interrupted continuation, cold replay and Stage 2 packaging. See docs/BALAH/ECHO.md for limitations.
+- Kaggle execution and independent confirmation pending.

@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Janus Echo](docs/BALAH/ECHO.md)** | Six RTX 4050 pilots measured. The 72-fit T4 x2 campaign tests whether a learner can separate rule changes from teacher errors.
+
 [Janus pilot and results](docs/BALAH/JANUS_PILOT.md) | [Teach Janus](docs/BALAH/JANUS.md) | [CPU notebook](notebooks/BALAH_JANUS.ipynb) | [Optimus-1 and Briareus V5](docs/BALAH/ARCHITECTURE_AND_MODELS.md) | [Research lineage](docs/BALAH/JANUS_LINEAGE.md)
 
 Janus tests whether past corrections change how a learner interprets new evidence. The small CPU pilots are exploratory. The larger screen and independent confirmation remain open.
