@@ -2650,6 +2650,246 @@ def run_level8_scientific_shield_suite() -> dict[str, Any]:
     }
 
 
+def run_level9_scientific_shield_suite() -> dict[str, Any]:
+    """Run all 10 Level-8 shields PLUS 5 adversarial Level-9 shields (15/15)."""
+
+    import json
+
+    from .archives import export_session_archives, verify_session_archive
+    from .native_runtime import (
+        audit_attempted_vs_successful_retries,
+        audit_no_tracked_native_binaries,
+        audit_serial_vs_batched_parity,
+        audit_true_parameter_count,
+        compile_ivil_hybrid_plan,
+        compute_module_weight_digest,
+        verify_ablation_weight_restoration,
+    )
+
+    l8 = run_level8_scientific_shield_suite()
+    cases: list[dict[str, Any]] = [dict(c) for c in l8.get("shields", [])]
+
+    # 11. Native proxy parameter hiding & tracked binary hygiene guard
+    bad_params = audit_true_parameter_count(124491, reported_param_count=3268)
+    ok_params = audit_true_parameter_count(124491, reported_param_count=124491)
+    bad_bins = audit_no_tracked_native_binaries(["a.py", "build/xavier.dll", "ckpt.xirs"])
+    ok_bins = audit_no_tracked_native_binaries(["a.py", "report.md"])
+    cases.append(
+        {
+            "shield_id": "native_proxy_parameter_hiding_guard",
+            "passed": bool(
+                bad_params["passed"] is False
+                and bad_params["status"] == "PROXY_PARAMETER_HIDING_DETECTED"
+                and ok_params["passed"] is True
+                and bad_bins["passed"] is False
+                and bad_bins["violation_count"] == 2
+                and ok_bins["passed"] is True
+            ),
+            "proxy_hiding_detected": bad_params["passed"] is False,
+            "tracked_binary_violations": bad_bins["violation_count"],
+        }
+    )
+
+    # 12. Ablation weight hash restoration guard
+    mod_ab = torch.nn.Linear(4, 2)
+    before_sha = compute_module_weight_digest(mod_ab)
+    orig_w = mod_ab.weight.detach().clone()
+    with torch.no_grad():
+        mod_ab.weight.add_(0.25)
+    leak_res = verify_ablation_weight_restoration(before_sha, mod_ab)
+    with torch.no_grad():
+        mod_ab.weight.copy_(orig_w)
+    restored_res = verify_ablation_weight_restoration(before_sha, mod_ab)
+    cases.append(
+        {
+            "shield_id": "ablation_weight_hash_restoration_guard",
+            "passed": bool(
+                leak_res["passed"] is False
+                and leak_res["status"] == "ABLATION_WEIGHT_MUTATION_LEAK"
+                and restored_res["passed"] is True
+                and restored_res["status"] == "WEIGHTS_RESTORED"
+            ),
+            "mutation_leak_detected": leak_res["passed"] is False,
+            "restoration_verified": restored_res["passed"] is True,
+        }
+    )
+
+    # 13. Serial vs batched parity hard gate (Y11 1/4 collapse guard)
+    bad_parity = audit_serial_vs_batched_parity(["A", "B", "C", "D"], ["A", "X", "Y", "Z"])
+    ok_parity = audit_serial_vs_batched_parity(["A", "B", "C", "D"], ["A", "B", "C", "D"])
+    cases.append(
+        {
+            "shield_id": "serial_vs_batched_parity_hard_gate",
+            "passed": bool(
+                bad_parity["passed"] is False
+                and abs(float(bad_parity["exact_match_rate"]) - 0.25) < 1e-9
+                and ok_parity["passed"] is True
+                and abs(float(ok_parity["exact_match_rate"]) - 1.0) < 1e-9
+            ),
+            "mismatch_detected": bad_parity["passed"] is False,
+            "bad_match_rate": bad_parity["exact_match_rate"],
+        }
+    )
+
+    # 14. Attempted vs successful retry exposure audit (Y11 15248/15246 skew + overflow guard)
+    skew_ret = audit_attempted_vs_successful_retries(
+        [
+            {"arm_id": "a", "attempted_updates": 15248, "successful_updates": 15246},
+            {"arm_id": "b", "attempted_updates": 15248, "successful_updates": 15248},
+        ]
+    )
+    overflow_ret = audit_attempted_vs_successful_retries(
+        [{"arm_id": "a", "attempted_updates": 100, "successful_updates": 80}],
+        require_exact_successful_match=False,
+    )
+    clean_ret = audit_attempted_vs_successful_retries(
+        [
+            {"arm_id": "a", "attempted_updates": 1000, "successful_updates": 1000},
+            {"arm_id": "b", "attempted_updates": 1000, "successful_updates": 1000},
+        ]
+    )
+    skew_codes = {d["code"] for d in skew_ret["defects"]}
+    overflow_codes = {d["code"] for d in overflow_ret["defects"]}
+    cases.append(
+        {
+            "shield_id": "attempted_vs_successful_retry_exposure_audit",
+            "passed": bool(
+                skew_ret["passed"] is False
+                and "RETRY_EXPOSURE_SKEW" in skew_codes
+                and overflow_ret["passed"] is False
+                and "EXCESSIVE_GRAD_OVERFLOW_RETRIES" in overflow_codes
+                and clean_ret["passed"] is True
+            ),
+            "skew_detected": "RETRY_EXPOSURE_SKEW" in skew_codes,
+            "overflow_detected": "EXCESSIVE_GRAD_OVERFLOW_RETRIES" in overflow_codes,
+        }
+    )
+
+    # 15. IVIL donor hybrid evidence gate + ENOSPC summary-first STORAGE.json custody
+    unverified_rep = {
+        "subjects": [
+            {"identity": {"subject_id": "donor_a"}, "probes": [{"probe_id": "IVIL-COG03", "status": "PASS"}]},
+            {"identity": {"subject_id": "recip_b"}, "probes": [{"probe_id": "IVIL-COG03", "status": "FAIL"}]},
+        ],
+        "agi_discovery": {
+            "donor_hybrid_proposals": [
+                {
+                    "proposal_id": "p_unverified",
+                    "target_primitive": "state_persistence_and_overwrite",
+                    "donor_subject_id": "donor_a",
+                    "recipient_subject_id": "recip_b",
+                    "donor_mechanism_evidence": ["IVIL-COG03"],
+                }
+            ]
+        },
+    }
+    ae_rep = {
+        "subjects": [
+            {
+                "identity": {"subject_id": "donor_a"},
+                "probes": [
+                    {
+                        "probe_id": "IVIL-ARCH02",
+                        "status": "ADAPTER_ERROR",
+                        "root_cause": {"error_class": "ADAPTER_CONTRACT_FAILURE", "code": "BAD_SHAPE"},
+                    }
+                ],
+            }
+        ],
+        "agi_discovery": {"donor_hybrid_proposals": []},
+    }
+    verified_rep = {
+        "subjects": [
+            {"identity": {"subject_id": "donor_a"}, "probes": [{"probe_id": "IVIL-ARCH02", "status": "PASS"}]},
+            {"identity": {"subject_id": "recip_b"}, "probes": [{"probe_id": "IVIL-ARCH02", "status": "FAIL"}]},
+        ],
+        "agi_discovery": {
+            "primitive_profiles": {
+                "donor_a": {"primitives": {"state_persistence_and_overwrite": {"status": "VERIFIED"}}}
+            },
+            "donor_hybrid_proposals": [
+                {
+                    "proposal_id": "p_verified",
+                    "target_primitive": "state_persistence_and_overwrite",
+                    "donor_subject_id": "donor_a",
+                    "recipient_subject_id": "recip_b",
+                    "donor_mechanism_evidence": ["IVIL-ARCH02"],
+                    "verification_probes": ["IVIL-ARCH02", "IVIL-COG03"],
+                }
+            ],
+        },
+    }
+    hyb_unv = compile_ivil_hybrid_plan(unverified_rep, source_commit="9" * 40, protocol_sha256="p" * 64)
+    hyb_ae = compile_ivil_hybrid_plan(ae_rep, source_commit="9" * 40, protocol_sha256="p" * 64)
+    hyb_ok = compile_ivil_hybrid_plan(verified_rep, source_commit="9" * 40, protocol_sha256="p" * 64)
+    arms_ok = (
+        hyb_ok["passed"] is True
+        and hyb_ok["accepted_count"] == 1
+        and len(hyb_ok["accepted_hybrids"][0]["required_arms"]) == 4
+        and any("sham" in a for a in hyb_ok["accepted_hybrids"][0]["required_arms"])
+    )
+
+    with tempfile.TemporaryDirectory(prefix="l9sh_", ignore_cleanup_errors=True) as tmp_dir:
+        tmp = Path(tmp_dir)
+        src_dir = tmp / "src"
+        out_dir = tmp / "out"
+        src_dir.mkdir(parents=True, exist_ok=True)
+        summary_f = src_dir / "SUMMARY.json"
+        summary_f.write_text('{"shield": 9}\n', encoding="utf-8")
+        weight_f = src_dir / "checkpoint.pt"
+        weight_f.write_bytes(b"MOCK_WEIGHTS_L9")
+        exp = export_session_archives(
+            src_dir,
+            out_dir,
+            prefix="L9SH",
+            summary_files={"SUMMARY.json": summary_f},
+            full_files={"SUMMARY.json": summary_f, "checkpoint.pt": weight_f},
+            status="COMPLETE",
+            source_commit="9" * 40,
+            summary_first=True,
+            fallback_on_enospc=True,
+            min_free_bytes_headroom=10**18,
+        )
+        ver_sum = verify_session_archive(exp["archives"]["summary"], expected_source_commit="9" * 40)
+        storage_path = out_dir / "STORAGE.json"
+        storage_ok = False
+        if storage_path.is_file():
+            st_doc = json.loads(storage_path.read_text(encoding="utf-8"))
+            storage_ok = bool(
+                exp.get("full_zip_split_for_enospc") is True
+                and ver_sum["verified"] is True
+                and st_doc.get("external_weights")
+            )
+
+    cases.append(
+        {
+            "shield_id": "ivil_donor_hybrid_evidence_and_enospc_summary_custody",
+            "passed": bool(
+                hyb_unv["passed"] is False
+                and hyb_unv["rejected_count"] == 1
+                and hyb_ae["passed"] is False
+                and hyb_ae["status"] == "BLOCKED_ADAPTER_ERROR"
+                and arms_ok
+                and storage_ok
+            ),
+            "unverified_donor_rejected": hyb_unv["passed"] is False,
+            "adapter_error_blocked": hyb_ae["status"] == "BLOCKED_ADAPTER_ERROR",
+            "verified_hybrid_accepted": arms_ok,
+            "enospc_summary_storage_ok": storage_ok,
+        }
+    )
+
+    passed = all(c["passed"] for c in cases)
+    return {
+        "schema": "anra-planthir-level9-shield-v1",
+        "passed": passed,
+        "status": "LEVEL9_SHIELD_PASS" if passed else "LEVEL9_SHIELD_FAILED",
+        "total_shields": len(cases),
+        "passed_shields": sum(1 for c in cases if c["passed"]),
+        "shields": cases,
+    }
+
+
 __all__ = [
     "ADVERSARIAL_BYTE_SEQUENCES",
     "amp_autocast_context",
@@ -2658,6 +2898,7 @@ __all__ = [
     "run_fault_injection_suite",
     "run_level7_runtime_shield_suite",
     "run_level8_scientific_shield_suite",
+    "run_level9_scientific_shield_suite",
     "run_scientific_shortcut_calibration",
     "score_crossover_panel",
     "validate_byte_decoder_resilience",
