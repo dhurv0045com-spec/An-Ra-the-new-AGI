@@ -8,13 +8,13 @@ import torch
 
 from research.green.xavier13_reasoning import (
     execute,
+    fit_policy,
     infer,
+    population,
+    predict,
     route,
     score,
     utilities,
-    population,
-    predict,
-    fit_policy,
 )
 
 

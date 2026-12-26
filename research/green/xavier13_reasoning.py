@@ -78,7 +78,10 @@ def fields(text):
     out = {}
     for line in text.splitlines():
         line = re.sub(
-            r"^(?:facts:\s*|[-*]\s*(?:given\s+)?)", "", line.strip(), flags=re.I
+            r"^(?:facts:\s*|[-*]\s*(?:given\s+)?)",
+            "",
+            line.strip(),
+            flags=re.IGNORECASE,
         )
         for part in re.split(r";\s*(?=[a-zA-Z_]\w*\s*=)", line):
             m = re.fullmatch(r"([\w ]+?)\s*[:=]\s*(.+)", part.strip().rstrip("."))
@@ -148,7 +151,9 @@ def execute(f, limit=64):
             return None, limit
         for event in events:
             m = re.fullmatch(
-                r"(SET|DEL)\(\s*(\w+)\s*(?:,\s*([-\w]+)\s*)?\)", event.strip(), re.I
+                r"(SET|DEL)\(\s*(\w+)\s*(?:,\s*([-\w]+)\s*)?\)",
+                event.strip(),
+                re.IGNORECASE,
             )
             if not m or (m[1].upper() == "SET") != (m[3] is not None):
                 return None, 0

@@ -8,10 +8,10 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from .xavier13 import Xavier13Agent
-from .xavier13_train import Bridge, evaluate, record, revision
-from .xavier13_reasoning import hooks, fit_policy, population, utilities, predict
 from .xavier8_core import build_xavier8_hooks
+from .xavier13 import Xavier13Agent
+from .xavier13_reasoning import fit_policy, hooks, population, predict, utilities
+from .xavier13_train import Bridge, evaluate, record, revision
 
 
 def fingerprint(net):

@@ -911,3 +911,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Preserved upstream 6d746245 (Xavier 13), branch gent.md, gauntlet/, and prior progress.md history unchanged.
 - Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
 
+
+### 2026-12-26 - Codex - Xavier 13 GPU comparison
+Byte 6/14, hybrid live and cold 14/14. Frozen state and measured original evaluations matched. All 99 Python Xavier tests passed from the pilot archive. Sorted imports and expanded regex flags for lint.
