@@ -69,7 +69,10 @@ def test_two_agent_manuals_mirror_parity_quality_override_and_branch_neutrality(
         assert needle in guide, f"missing {needle!r} in PALANTIRI_AGENT.md"
 
     for lvl8_needle in (
-        "PLANTHIR_LEVEL = 8",
+        "PLANTHIR_LEVEL = 9",
+        "level9-shield",
+        "calibrate-ivil",
+        "native-audit",
         "shield",
         "scientific-shield",
         "GauntletBridge",

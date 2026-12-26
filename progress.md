@@ -692,3 +692,11 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 
 ### 2026-12-26 | Codex | Publish Y11 dual T4 owner results
 Recorded four completed fits and the failed primary screen. Verified 56 checksums and replayed native and feedback metrics from predictions. Independent confirmation remains open.
+
+### 2026-12-26 | Antigravity | Sync Palantiri Level 9 (3da89b73) from palantiri
+- Synced nra_v5/planthir (incl. 
+ative_runtime.py, 15-shield instrument.py, studio.py, gent_tools.py, gauntlet_bridge.py, CLI level9-shield/gauntlet-ivil-calibrate/
+ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGENTS.md, esearch/planthir, and Level 6-9 / manual tests from palantiri (3da89b73).
+- Preserved branch gent.md, gauntlet/, Y11 results (765e6cb1), and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
+
