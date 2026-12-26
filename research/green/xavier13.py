@@ -388,6 +388,7 @@ class Xavier13Agent(Xavier10):
         super().__init__(core=network.core, device=device)
         self.voc_head = network.policy
         self.lab = ExperimentBook(network)
+        self.decision_memory = None
         self._archive = None
         self._continual = None
 
@@ -487,12 +488,18 @@ class Xavier13Agent(Xavier10):
     def from_core_checkpoint(cls, path, device="cpu"):
         return cls(Xavier13.load(path, device), device)
 
+    def score_choices(self, prompts, choices_per_prompt):
+        from .xavier13_reasoning import score
+
+        return score(self, prompts, choices_per_prompt)[0]
+
     def save(self, path):
         torch.save(
             {
                 "format": self.FORMAT,
                 "model": self.network.state_dict(),
                 "archive": self.archive_state(),
+                "decision_memory": self.decision_memory,
                 "continual": self.continual_state(),
                 "graph": self.network.graph_state(),
                 "lab": self.lab.state(),
@@ -517,6 +524,10 @@ class Xavier13Agent(Xavier10):
             from .xavier12_agent import Xavier12
 
             agent._continual = Xavier12.load(BytesIO(data["continual"]), agent.device)
+        if data.get("decision_memory") is not None:
+            agent.decision_memory = {
+                k: v.to(agent.device) for k, v in data["decision_memory"].items()
+            }
         agent.restore_archive(data.get("archive"))
         agent.lab.restore(data["lab"])
         agent._load_extra(data["extra"])
