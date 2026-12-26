@@ -925,3 +925,10 @@ Published paired scores, regression details and the offline handoff. Rechecked t
 - Implemented `research/green/ivil_5model_20m.py` with bit-faithful PyTorch CUDA mirrors of Rust `XIRS` and C++20 `X12S` (`max_diff=4.77e-07`), scaled Xavier 10/12 (`20.17M–20.53M` verified), and `tests/test_ivil_5model_20m.py` (`5/5` pass).
 - Passed all 7 mandatory Level-9/GAUNTLET gates and local discovery (`IVIL v2.0`: `62` PASS / `15` FAIL / `0` `ADAPTER_ERROR`; `IVIL+`: `33` PASS / `15` FAIL / `0` `ADAPTER_ERROR`; RTX 4050 20M smoke `<=343 MB` VRAM).
 - Full 20M training awaits owner execution via `< 1 MB` pinned `notebooks/XAVIER_5MODEL_20M_IVIL_L9_KAGGLE_T4X2.ipynb`; curated reports archived under `Experiment Result/IVIL-5Model-20M/` and `Experiment Result/Gauntlet/`.
+
+### 2026-12-26 | Antigravity (Neon) | Frontier AGI curriculum, 7 stress tests & defect fixes
+
+- Added `research/green/agi_frontier_suite.py` (7 disjoint AGI families across Stages A/B/C + alien D, counterfactual margin loss, 7 stress tests `CF_4V`/`NONCOMM`/`L_EXTRAP`/`ICL_NEG`/`MECH_CAUSAL`/`TTT_ADAPT`/`TTC_SCALING`, and joint `AGI_DISCOVERY_SYNTHESIS.md` generator).
+- Fixed Xavier 10 μP `shifts` zero-init spike (`IVIL-EXT-ALG12`) and moved Xavier 12 nullspace gradient projection to `float64` (`IVIL-ALG04`); wired cosine warmup, 3-stage `A->B->C` continual chain, `--resume`, and joint cross-model Level-9 synthesis into `research/green/ivil_5model_20m.py`.
+- Upgraded `tests/test_ivil_5model_20m.py` (`8/8` pass in `8.954s`, bit-exact `TTT_ADAPT` restore, `calibrate-v4`/`calibrate-ivil`/`native-audit` PASS); zero edits to `gauntlet/`.
+- Regenerated and pinned `< 1 MB` `notebooks/XAVIER_5MODEL_20M_IVIL_L9_KAGGLE_T4X2.ipynb` (copied to Downloads) for full dual-T4 execution.

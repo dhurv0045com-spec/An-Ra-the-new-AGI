@@ -48,6 +48,14 @@ from anra_v5.planthir.native_runtime import (
     audit_true_parameter_count,
     verify_native_binary_custody,
 )
+from research.green.agi_frontier_suite import (
+    AGI_FAMILIES_7,
+    compute_counterfactual_margin_loss,
+    make_agi_episode_v2,
+    run_agi_frontier_battery,
+    sample_batch_v2,
+    synthesize_agi_blueprint,
+)
 from research.green.ivil_deep_extension import (
     IvilExtSubject,
     calibrate_ivil_extension,
@@ -578,7 +586,8 @@ class _ConceptExpertLayer(nn.Module):
         self.norm2 = nn.RMSNorm(d_model)
         # Learnable concept centroids & per-concept shifts (mirrors Xavier 10 `Concepts`)
         self.centers = nn.Parameter(torch.randn(n_experts, d_model) * 0.05)
-        self.shifts = nn.Parameter(torch.zeros(n_experts, d_model))
+        # Small non-zero init prevents step-1 ||dW||/||W|| muP ratio-spread explosion (IVIL-EXT-ALG12)
+        self.shifts = nn.Parameter(torch.randn(n_experts, d_model) * 1e-2)
         self.gate_temp = nn.Parameter(torch.tensor(math.sqrt(float(d_model))))
         # K nonlinear ConceptNet-style SiLU expert MLPs
         self.experts = nn.ModuleList(
@@ -739,10 +748,18 @@ class Xavier12Scaled20M(nn.Module):
         return self.forward_with_meta(tokens)["logits"]
 
     def project_all_nullspace(self) -> float:
+        """Project gradients strictly onto nullspace in float64 to prevent fp32 retraction drift (IVIL-ALG04)."""
         total = 0.0
         for m in self.modules():
-            if isinstance(m, OrthogonalSubspaceLinear):
-                total += m.project_grad_nullspace()
+            if isinstance(m, OrthogonalSubspaceLinear) and m.weight.grad is not None:
+                if m.u_old.shape[1] > 0:
+                    g64 = m.weight.grad.detach().double()
+                    u64 = m.u_old.detach().double()
+                    proj64 = (g64 @ u64) @ u64.T
+                    total += float(proj64.norm().item())
+                    m.weight.grad.copy_((g64 - proj64).to(m.weight.grad.dtype))
+                if bool(m.frozen_mask.any().item()):
+                    m.weight.grad.masked_fill_(m.frozen_mask, 0.0)
         return total
 
     @torch.no_grad()
@@ -980,9 +997,15 @@ def sample_batch(
 
 
 def verify_disjoint_from_gauntlet(num_samples: int = 200) -> dict[str, Any]:
-    """Assert zero exact-prompt collisions with GAUNTLET prompt benchmarks."""
+    """Assert zero exact-prompt collisions across all 7 AGI families & Stages A/B/C/D vs GAUNTLET."""
     rng = random.Random(99911)
-    generated = {make_agi_episode(rng, fam, stage=st)[0] for _ in range(num_samples) for fam in ("binding", "arith", "memory", "code", "abstain") for st in ("A", "B")}
+    generated = {
+        make_agi_episode_v2(rng, fam, stage=st)[0]
+        for _ in range(num_samples)
+        for fam in AGI_FAMILIES_7
+        for st in ("A", "B", "C")
+    }
+    generated.update(make_agi_episode_v2(rng, "binding", stage="D")[0] for _ in range(min(32, num_samples)))
     gauntlet_prompts: set[str] = set()
     try:
         from gauntlet.v4.probes import V4_PROBES  # type: ignore[attr-defined]
@@ -1414,33 +1437,56 @@ def _train_one_20m_worker(
     out_dir: Path,
     steps_a: int,
     steps_b: int,
+    steps_c: int = 300,
     batch_size: int,
     seq_len: int,
     seed: int,
+    resume: bool = False,
     cpp_dll: Path | None = None,
     rust_dll: Path | None = None,
 ) -> dict[str, Any]:
-    """Train a single ~20M model (Stage A -> Stage B continual shift) + evaluate + export."""
+    """Train a single ~20M model (3-stage A->B->C continual + CF margin + 7 frontier AGI stress tests)."""
+    mdir = out_dir / "models" / model_id
+    mdir.mkdir(parents=True, exist_ok=True)
+    sum_path = mdir / "summary.json"
+    if resume and sum_path.is_file():
+        print(f"[{model_id}] RESUME: reusing completed {sum_path}", flush=True)
+        return json.loads(sum_path.read_text(encoding="utf-8"))
+
     dev = torch.device(device_str)
     torch.manual_seed(seed)
     rng = random.Random(seed)
-    mdir = out_dir / "models" / model_id
-    mdir.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
 
     model = build_20m_model(model_id, seed=seed).to(dev)
     true_n = sum(p.numel() for p in model.parameters())
-    opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
+    base_lr = 3e-4
+    opt = torch.optim.AdamW(model.parameters(), lr=base_lr, weight_decay=0.01)
     scaler = torch.amp.GradScaler("cuda", enabled=(dev.type == "cuda"))
+
+    def _set_stage_lr(step: int, n_steps: int, peak_lr: float) -> None:
+        warmup = max(1, int(0.05 * n_steps))
+        if step <= warmup:
+            lr = peak_lr * (step / warmup)
+        else:
+            prog = (step - warmup) / max(1, n_steps - warmup)
+            lr = peak_lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog))))
+        for pg in opt.param_groups:
+            pg["lr"] = lr
 
     def _eval_acc(stage: str, *, long_horizon: bool = False, n_eval: int = 32) -> float:
         model.eval()
-        erng = random.Random(50000 + (0 if stage == "A" else 1) + (100 if long_horizon else 0))
+        erng = random.Random(50000 + ord(stage[0]) + (100 if long_horizon else 0))
         ok = 0
         with torch.inference_mode():
             for _ in range(n_eval):
-                p, g, dists = make_agi_episode(erng, erng.choice(("binding", "arith", "memory", "code")), stage=stage, long_horizon=long_horizon)
-                p_ids = _encode_bytes(p, seq_len)
+                p, g, dists = make_agi_episode_v2(
+                    erng,
+                    erng.choice(("binding", "noncomm", "fewshot", "memory", "code")),
+                    stage=stage,
+                    long_horizon=long_horizon,
+                )
+                p_ids = _encode_bytes(p, max(seq_len, 128))
                 cands = [g] + dists
                 best_c, best_s = None, -1e30
                 for c in cands:
@@ -1455,16 +1501,20 @@ def _train_one_20m_worker(
         model.train()
         return ok / max(1, n_eval)
 
-    def _run_stage(stage: str, n_steps: int, *, use_nullspace: bool = False) -> float:
+    def _run_stage(stage: str, n_steps: int, *, use_nullspace: bool = False, peak_lr: float = base_lr, use_cf_margin: bool = False) -> float:
         last_loss = 0.0
         for step in range(1, n_steps + 1):
-            x, y, m = sample_batch(rng, batch_size, seq_len, stage=stage)
+            _set_stage_lr(step, n_steps, peak_lr)
+            x, y, m = sample_batch_v2(rng, batch_size, seq_len, stage=stage, families=AGI_FAMILIES_7)
             x, y, m = x.to(dev), y.to(dev), m.to(dev)
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast(device_type=dev.type, dtype=torch.float16, enabled=(dev.type == "cuda")):
                 logits = model(x).float()
                 per = F.cross_entropy(logits.reshape(-1, VOCAB_SIZE), y.reshape(-1), reduction="none").reshape(y.shape)
                 loss = (per * m).sum() / m.sum().clamp_min(1.0)
+                if use_cf_margin and (step % 4 == 0):
+                    cf_loss = compute_counterfactual_margin_loss(model, rng, dev, stage=stage, max_seq=seq_len, n_pairs=2, margin=1.0)
+                    loss = loss + 0.25 * cf_loss
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
             if use_nullspace and isinstance(model, Xavier12Scaled20M):
@@ -1474,25 +1524,32 @@ def _train_one_20m_worker(
             scaler.update()
             last_loss = float(loss.detach().item())
             if step == 1 or step % max(1, n_steps // 4) == 0 or step == n_steps:
-                print(f"[{model_id} {device_str} stage={stage}] step={step}/{n_steps} loss={last_loss:.4f} t={time.perf_counter()-t0:.1f}s", flush=True)
+                print(f"[{model_id} {device_str} stage={stage}] step={step}/{n_steps} loss={last_loss:.4f} lr={opt.param_groups[0]['lr']:.2e} t={time.perf_counter()-t0:.1f}s", flush=True)
         return last_loss
 
-    loss_a = _run_stage("A", steps_a, use_nullspace=False)
+    def _consolidate(stage: str) -> None:
+        cx, _, _ = sample_batch_v2(rng, min(8, batch_size), seq_len, stage=stage)
+        cx = cx.to(dev)
+        if isinstance(model, Xavier12Scaled20M):
+            model.consolidate_all(cx, max_rank=32)
+        elif isinstance(model, Xavier10Scaled20M):
+            model.consolidate_centroids(cx)
+
+    # Stage A -> consolidate -> Stage B -> consolidate -> Stage C (3-stage continual chain!)
+    loss_a = _run_stage("A", steps_a, use_nullspace=False, peak_lr=base_lr, use_cf_margin=True)
     acc_a_pre = _eval_acc("A")
     acc_a_long = _eval_acc("A", long_horizon=True)
+    _consolidate("A")
 
-    # Model-native continual consolidation between Stage A and Stage B
-    cx, _, _ = sample_batch(rng, min(8, batch_size), seq_len, stage="A")
-    cx = cx.to(dev)
-    if isinstance(model, Xavier12Scaled20M):
-        model.consolidate_all(cx, max_rank=32)
-    elif isinstance(model, Xavier10Scaled20M):
-        model.consolidate_centroids(cx)
+    loss_b = _run_stage("B", steps_b, use_nullspace=True, peak_lr=base_lr * 0.7, use_cf_margin=True)
+    acc_a_after_b = _eval_acc("A")
+    acc_b_after_b = _eval_acc("B")
+    _consolidate("B")
 
-    loss_b = _run_stage("B", steps_b, use_nullspace=True)
-    acc_a_post = _eval_acc("A")
-    acc_b_post = _eval_acc("B")
-    forgetting = acc_a_pre - acc_a_post
+    loss_c = _run_stage("C", steps_c, use_nullspace=True, peak_lr=base_lr * 0.5, use_cf_margin=True)
+    acc_a_after_c = _eval_acc("A")
+    acc_b_after_c = _eval_acc("B")
+    acc_c_after_c = _eval_acc("C")
 
     ckpt_pt = mdir / f"{model_id}.pt"
     torch.save(model.state_dict(), ckpt_pt)
@@ -1500,14 +1557,18 @@ def _train_one_20m_worker(
     native_export: dict[str, Any] = {}
     if isinstance(model, Xavier12SeqCppTorch):
         x12p = mdir / f"{model_id}.x12s"
-        model.export_x12s(x12p, opt_step=steps_a + steps_b)
+        model.export_x12s(x12p, opt_step=steps_a + steps_b + steps_c)
         native_export = {"format": "x12s", "bytes": x12p.stat().st_size}
     elif isinstance(model, XavierIronSeqTorch):
         xirp = mdir / f"{model_id}.xirs"
         model.export_xirs(xirp)
         native_export = {"format": "xirs", "bytes": xirp.stat().st_size}
 
-    # Run per-model IVIL v2.0 + IVIL+ Deep on the trained ~20M checkpoint
+    # 7 Post-Training Frontier AGI Stress Tests
+    frontier = run_agi_frontier_battery(model, model_id, dev, seq_len=seq_len, n_episodes=16, ttt_steps=5)
+    (mdir / "frontier_battery.json").write_text(json.dumps(frontier, indent=2), encoding="utf-8")
+
+    # Per-model IVIL v2.0 + IVIL+ Deep on the trained ~20M checkpoint
     ivil_subj = _build_seq_ivil_subject(model_id, model, dev, seq_len=min(64, seq_len))
     ext_subj = _build_seq_ivil_ext_subject(model_id, model, dev, seq_len=min(64, seq_len))
     ivil_rep = GauntletBridge.run_ivil_discovery([ivil_subj], out_dir=mdir / "ivil", run_cross_runtime=False, batch_sizes=(1, 4, 8))
@@ -1519,20 +1580,29 @@ def _train_one_20m_worker(
         "true_params": int(true_n),
         "steps_a": steps_a,
         "steps_b": steps_b,
+        "steps_c": steps_c,
         "loss_a": round(loss_a, 4),
         "loss_b": round(loss_b, 4),
+        "loss_c": round(loss_c, 4),
         "acc_a_pre": round(acc_a_pre, 4),
         "acc_a_long": round(acc_a_long, 4),
-        "acc_a_post": round(acc_a_post, 4),
-        "acc_b_post": round(acc_b_post, 4),
-        "forgetting_a": round(forgetting, 4),
+        "acc_a_post": round(acc_a_after_b, 4),
+        "acc_a_after_b": round(acc_a_after_b, 4),
+        "acc_b_after_b": round(acc_b_after_b, 4),
+        "acc_a_after_c": round(acc_a_after_c, 4),
+        "acc_b_after_c": round(acc_b_after_c, 4),
+        "acc_c_after_c": round(acc_c_after_c, 4),
+        "acc_b_post": round(acc_b_after_b, 4),
+        "forgetting_a": round(acc_a_pre - acc_a_after_c, 4),
+        "forgetting_a_after_b": round(acc_a_pre - acc_a_after_b, 4),
+        "frontier_battery": frontier,
         "ivil_counts": ivil_rep["totals"],
         "ivil_ext_counts": ext_rep["totals"],
         "native_export": native_export,
         "elapsed_s": round(time.perf_counter() - t0, 2),
         "checkpoint_pt": str(ckpt_pt),
     }
-    (mdir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    sum_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
 
@@ -1648,14 +1718,16 @@ def run_local_discover(out_dir: Path, cpp_build: Path | None, rust_build: Path |
 def run_kaggle_20m(
     out_dir: Path,
     *,
-    steps_a: int = 800,
-    steps_b: int = 400,
+    steps_a: int = 1200,
+    steps_b: int = 450,
+    steps_c: int = 300,
     batch_size: int = 8,
     seq_len: int = 96,
+    resume: bool = False,
     cpp_build: Path | None = None,
     rust_build: Path | None = None,
 ) -> dict[str, Any]:
-    """Full dual-T4 parallel wave runner for all 6 ~20M models + GAUNTLET + IVIL + Level-9 export."""
+    """Full dual-T4 parallel wave runner + joint IVIL v2.0 / IVIL+ / Level-9 AGI Blueprint synthesis."""
     out_dir.mkdir(parents=True, exist_ok=True)
     n_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 0
     if n_gpus == 0:
@@ -1667,7 +1739,7 @@ def run_kaggle_20m(
     ]
     all_summaries: dict[str, Any] = {}
     for w_idx, pair in enumerate(waves, start=1):
-        print(f"=== WAVE {w_idx}/3: {pair} (gpus={n_gpus}) ===", flush=True)
+        print(f"=== WAVE {w_idx}/3: {pair} (gpus={n_gpus} resume={resume}) ===", flush=True)
         if n_gpus >= 2:
             procs = []
             for gi, mid in enumerate(pair):
@@ -1679,10 +1751,13 @@ def run_kaggle_20m(
                     "--out-dir", str(out_dir),
                     "--steps-a", str(steps_a),
                     "--steps-b", str(steps_b),
+                    "--steps-c", str(steps_c),
                     "--batch-size", str(batch_size),
                     "--seq-len", str(seq_len),
                     "--seed", str(20260 + w_idx * 100 + gi),
                 ]
+                if resume:
+                    cmd.append("--resume")
                 procs.append((mid, subprocess.Popen(cmd)))
             for mid, pr in procs:
                 rc = pr.wait()
@@ -1697,31 +1772,59 @@ def run_kaggle_20m(
                     out_dir=out_dir,
                     steps_a=steps_a,
                     steps_b=steps_b,
+                    steps_c=steps_c,
                     batch_size=batch_size,
                     seq_len=seq_len,
                     seed=20260 + w_idx * 100 + gi,
+                    resume=resume,
                 )
 
-    # Combined ranking & report
+    # Combined 3-stage + 7-frontier-test leaderboard
     lines = [
-        "# 5-Model + Control 20M AGI & Continual Benchmark Leaderboard",
+        "# 5-Model + Control 20M AGI & 3-Stage Continual Leaderboard",
         "",
-        "| Model | True Params | Loss A | Acc A (pre) | Acc A (long) | Acc A (post) | Acc B (post) | Forgetting A | IVIL P/F/E | IVIL+ P/F/E |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        "| Model | Params | Acc A (pre) | A->C | B->C | C | Forget A | CF_4V | NONCOMM | D12 | ICL Gain | TTT Gain | TTC Gain | IVIL P/F/E |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for mid in MODEL_IDS_6:
         s = all_summaries[mid]
+        fb = s.get("frontier_battery") or {}
         ic = s["ivil_counts"]
-        ec = s["ivil_ext_counts"]
         lines.append(
-            f"| `{mid}` | {s['true_params']:,} | {s['loss_a']:.4f} | {s['acc_a_pre']:.3f} | {s['acc_a_long']:.3f} | "
-            f"{s['acc_a_post']:.3f} | {s['acc_b_post']:.3f} | {s['forgetting_a']:+.3f} | "
-            f"{ic['PASS']}/{ic['FAIL']}/{ic['ADAPTER_ERROR']} | {ec['PASS']}/{ec['FAIL']}/{ec['ADAPTER_ERROR']} |"
+            f"| `{mid}` | {s['true_params']:,} | {s['acc_a_pre']:.3f} | {s.get('acc_a_after_c', s['acc_a_post']):.3f} | "
+            f"{s.get('acc_b_after_c', s['acc_b_post']):.3f} | {s.get('acc_c_after_c', 0.0):.3f} | {s['forgetting_a']:+.3f} | "
+            f"{(fb.get('CF_4V') or {}).get('joint_acc', 0.0):.3f} | {(fb.get('NONCOMM') or {}).get('joint_acc', 0.0):.3f} | "
+            f"{((fb.get('L_EXTRAP') or {}).get('curve_by_depth') or {}).get('12', 0.0):.3f} | "
+            f"{(fb.get('ICL_NEG') or {}).get('icl_gain', 0.0):+.3f} | {(fb.get('TTT_ADAPT') or {}).get('adaptation_gain', 0.0):+.3f} | "
+            f"{(fb.get('TTC_SCALING') or {}).get('ttc_gain', 0.0):+.3f} | {ic['PASS']}/{ic['FAIL']}/{ic['ADAPTER_ERROR']} |"
         )
     (out_dir / "CAMPAIGN_20M_LEADERBOARD.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out_dir / "CAMPAIGN_20M_SUMMARY.json").write_text(json.dumps(all_summaries, indent=2), encoding="utf-8")
 
-    # Summary-first archive export via Palantiri Level-9
+    # Joint cross-model IVIL v2.0 + IVIL+ Deep + Level-9 Hybrid Plan + AGI Blueprint Synthesis
+    print("=== JOINT CROSS-MODEL LEVEL-9 SYNTHESIS ===", flush=True)
+    eval_dev = torch.device("cuda:0")
+    joint_ivil_subjects = []
+    joint_ext_subjects = []
+    for mid in MODEL_IDS_6:
+        m = build_20m_model(mid, seed=2026).to(eval_dev)
+        ckpt = Path(all_summaries[mid]["checkpoint_pt"])
+        if ckpt.is_file():
+            m.load_state_dict(torch.load(ckpt, map_location=eval_dev, weights_only=True), strict=True)
+        m.eval()
+        joint_ivil_subjects.append(_build_seq_ivil_subject(mid, m, eval_dev, seq_len=min(64, seq_len)))
+        joint_ext_subjects.append(_build_seq_ivil_ext_subject(mid, m, eval_dev, seq_len=min(64, seq_len)))
+    joint_ivil = GauntletBridge.run_ivil_discovery(
+        joint_ivil_subjects, out_dir=out_dir / "joint_ivil_v2", run_cross_runtime=True, batch_sizes=(1, 4, 8), bench_repeats=3
+    )
+    joint_ext = run_ivil_deep_extension(joint_ext_subjects, out_dir=out_dir / "joint_ivil_ext")
+    proto_sha = hashlib.sha256(json.dumps(sorted(MODEL_IDS_6)).encode()).hexdigest()
+    hybrid_plan = GauntletBridge.compile_ivil_hybrid_plan(
+        joint_ivil, source_commit=_git_head(), protocol_sha256=proto_sha, require_mechanistic_proof=True, reject_on_adapter_error=True
+    )
+    (out_dir / "HYBRID_PLAN.json").write_text(json.dumps(hybrid_plan, indent=2), encoding="utf-8")
+    synthesize_agi_blueprint(all_summaries, joint_ivil, joint_ext, hybrid_plan, out_dir)
+
     try:
         from anra_v5.palantiri import export_session_archives
         export_session_archives(out_dir, prefix="XAVIER_5MODEL_20M_IVIL_L9", summary_first=True, fallback_on_enospc=True)
@@ -1738,8 +1841,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--rust-build", type=Path, default=None)
     ap.add_argument("--model-id", type=str, default=None)
     ap.add_argument("--device", type=str, default="auto")
-    ap.add_argument("--steps-a", type=int, default=800)
-    ap.add_argument("--steps-b", type=int, default=400)
+    ap.add_argument("--steps-a", type=int, default=1200)
+    ap.add_argument("--steps-b", type=int, default=450)
+    ap.add_argument("--steps-c", type=int, default=300)
+    ap.add_argument("--resume", action="store_true")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--seq-len", type=int, default=96)
     ap.add_argument("--seed", type=int, default=2026)
@@ -1766,9 +1871,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_dir=args.out_dir,
             steps_a=args.steps_a,
             steps_b=args.steps_b,
+            steps_c=args.steps_c,
             batch_size=args.batch_size,
             seq_len=args.seq_len,
             seed=args.seed,
+            resume=args.resume,
         )
         print(json.dumps(res, indent=2))
         return 0
@@ -1776,8 +1883,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.out_dir,
         steps_a=args.steps_a,
         steps_b=args.steps_b,
+        steps_c=args.steps_c,
         batch_size=args.batch_size,
         seq_len=args.seq_len,
+        resume=args.resume,
         cpp_build=args.cpp_build,
         rust_build=args.rust_build,
     )
