@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-03 study](docs/BALAH/DIA03.md)** | [Teach AnRq a private rule](notebooks/BALAH_LOOM.ipynb) | A CPU notebook for testing which abilities survive restart and how earlier lessons change later ones.
+
 **[Janus Echo](docs/BALAH/ECHO.md)** | [Kaggle T4 x2 notebook](notebooks/BALAH_ECHO_T4X2.ipynb) | Six RTX 4050 pilots measured. The 72-fit T4 x2 campaign tests whether a learner can separate rule changes from teacher errors.
 
 [Janus pilot and results](docs/BALAH/JANUS_PILOT.md) | [Teach Janus](docs/BALAH/JANUS.md) | [CPU notebook](notebooks/BALAH_JANUS.ipynb) | [Optimus-1 and Briareus V5](docs/BALAH/ARCHITECTURE_AND_MODELS.md) | [Research lineage](docs/BALAH/JANUS_LINEAGE.md)

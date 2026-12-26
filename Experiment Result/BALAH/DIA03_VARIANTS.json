@@ -1,0 +1,1383 @@
+{
+  "learned": [
+    {
+      "terms": [
+        [
+          "u",
+          1
+        ],
+        [
+          "v",
+          -1
+        ]
+      ],
+      "bias": 0
+    },
+    {
+      "terms": [
+        [
+          "u",
+          2
+        ],
+        [
+          "v",
+          -1
+        ]
+      ],
+      "bias": -1
+    },
+    {
+      "terms": [
+        [
+          "uu",
+          1
+        ],
+        [
+          "vv",
+          -1
+        ]
+      ],
+      "bias": 0
+    }
+  ],
+  "candidates": 72,
+  "included": 35,
+  "n_test": 3072,
+  "warm_cheaper": 14,
+  "cold_cheaper": 10,
+  "summary": {
+    "warm": {
+      "exact": 35,
+      "all_exact": 35,
+      "mean_checks": 426.0571428571429,
+      "errors": 0
+    },
+    "desk_warm": {
+      "exact": 35,
+      "all_exact": 35,
+      "mean_checks": null,
+      "errors": 0
+    },
+    "drop": {
+      "exact": 33,
+      "all_exact": 33,
+      "mean_checks": 1749.942857142857,
+      "errors": 502
+    },
+    "desk_drop": {
+      "exact": 32,
+      "all_exact": 32,
+      "mean_checks": null,
+      "errors": 476
+    },
+    "cold": {
+      "exact": 33,
+      "all_exact": 33,
+      "mean_checks": 1621.942857142857,
+      "errors": 502
+    },
+    "desk_cold": {
+      "exact": 32,
+      "all_exact": 32,
+      "mean_checks": null,
+      "errors": 476
+    }
+  },
+  "rows": [
+    {
+      "task": "0/u/3",
+      "positives": 0,
+      "short_positives": 12,
+      "results": {
+        "warm": {
+          "checks": 256,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 256,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 128,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/v/3",
+      "positives": 0,
+      "short_positives": 12,
+      "results": {
+        "warm": {
+          "checks": 256,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 256,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 128,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/uu/0",
+      "positives": 6,
+      "short_positives": 7,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/uu/1",
+      "positives": 60,
+      "short_positives": 37,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/uu/2",
+      "positives": 120,
+      "short_positives": 26,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/uv/1",
+      "positives": 25,
+      "short_positives": 22,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/uv/2",
+      "positives": 100,
+      "short_positives": 38,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/uv/3",
+      "positives": 100,
+      "short_positives": 9,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 100,
+          "other_errors": 33
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 100,
+          "other_errors": 33
+        }
+      }
+    },
+    {
+      "task": "0/vu/1",
+      "positives": 25,
+      "short_positives": 22,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/vu/2",
+      "positives": 100,
+      "short_positives": 38,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/vu/3",
+      "positives": 100,
+      "short_positives": 9,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/vv/0",
+      "positives": 6,
+      "short_positives": 7,
+      "results": {
+        "warm": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/vv/1",
+      "positives": 60,
+      "short_positives": 37,
+      "results": {
+        "warm": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "0/vv/2",
+      "positives": 120,
+      "short_positives": 26,
+      "results": {
+        "warm": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "1/uv/2",
+      "positives": 63,
+      "short_positives": 2,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 384,
+          "errors": 313,
+          "other_errors": 90
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 313,
+          "other_errors": 90
+        },
+        "cold": {
+          "checks": 256,
+          "errors": 313,
+          "other_errors": 90
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 313,
+          "other_errors": 90
+        }
+      }
+    },
+    {
+      "task": "1/vu/2",
+      "positives": 63,
+      "short_positives": 2,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 576,
+          "errors": 189,
+          "other_errors": 45
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 63,
+          "other_errors": 9
+        },
+        "cold": {
+          "checks": 448,
+          "errors": 189,
+          "other_errors": 45
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 63,
+          "other_errors": 9
+        }
+      }
+    },
+    {
+      "task": "1/vv/2",
+      "positives": 0,
+      "short_positives": 0,
+      "results": {
+        "warm": {
+          "checks": 576,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 768,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 640,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/u/2",
+      "positives": 0,
+      "short_positives": 0,
+      "results": {
+        "warm": {
+          "checks": 256,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/u/3",
+      "positives": 0,
+      "short_positives": 17,
+      "results": {
+        "warm": {
+          "checks": 256,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/v/2",
+      "positives": 0,
+      "short_positives": 0,
+      "results": {
+        "warm": {
+          "checks": 320,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/v/3",
+      "positives": 0,
+      "short_positives": 17,
+      "results": {
+        "warm": {
+          "checks": 320,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uu/0",
+      "positives": 4,
+      "short_positives": 11,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uu/1",
+      "positives": 72,
+      "short_positives": 60,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uu/2",
+      "positives": 192,
+      "short_positives": 54,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uu/3",
+      "positives": 112,
+      "short_positives": 2,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uv/1",
+      "positives": 27,
+      "short_positives": 30,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uv/2",
+      "positives": 132,
+      "short_positives": 66,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/uv/3",
+      "positives": 172,
+      "short_positives": 29,
+      "results": {
+        "warm": {
+          "checks": 448,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vu/1",
+      "positives": 27,
+      "short_positives": 30,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vu/2",
+      "positives": 132,
+      "short_positives": 66,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vu/3",
+      "positives": 172,
+      "short_positives": 29,
+      "results": {
+        "warm": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 4800,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 4672,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vv/0",
+      "positives": 4,
+      "short_positives": 11,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vv/1",
+      "positives": 72,
+      "short_positives": 60,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vv/2",
+      "positives": 192,
+      "short_positives": 54,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    },
+    {
+      "task": "2/vv/3",
+      "positives": 112,
+      "short_positives": 2,
+      "results": {
+        "warm": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_warm": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "drop": {
+          "checks": 512,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_drop": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "cold": {
+          "checks": 384,
+          "errors": 0,
+          "other_errors": 0
+        },
+        "desk_cold": {
+          "checks": null,
+          "errors": 0,
+          "other_errors": 0
+        }
+      }
+    }
+  ]
+}
