@@ -1025,3 +1025,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-26 | Codex | Janus Echo T4 x2 notebook
 - Pinned BALAH_ECHO_T4X2.ipynb to 4252b88d using Palantiri. Passed byte verification, nbformat validation, compilation and mocked launch-order checks.
 - Return Echo/ECHO_SUMMARY.zip and keep Echo/ECHO_RESUME.zip for continuation. Kaggle execution pending.
+
+### 2026-12-26 | Antigravity | ANRQ Optimus-2 (`BALAH`): 5/6 PROMOTE on RTX 4050 (`37.5 MB` VRAM)
+- Built `experiments/optimus2/` (`ContinuousLatentOp`, live `CausalDAGSkillCore`, fused `RoPESpanParserV5`, `GF(61)` linear-transport Sinkhorn bridge, `15%` noisy `NoisyActiveBayesLearner`, `GAUNTLET-OP2`) + `tests/test_optimus2.py`.
+- Verified live on RTX 4050 (`3` seeds `[701,727,751]`, `1003.45s`, `37.5 MB` peak VRAM, `gauntlet_op2_sha256: 53169219...`): **5/6 PROMOTE** — `G1` (`s4_unseen_x=1.000` vs `0.0286`), `G2` (`causal_p8/prop16/prop24/loc16/keep8/keep24=1.000`, `col=0.0000` 3/3), `G4` (`expanded=1.000`, `65.09 GF` vs `116.55 GF`, `diff=4.29e-6`), `G5` (`raw_L2/pad16/dist/pol_4to20/perm_4to20=1.000` 3/3), `G6` (`paired=1.000`, `regret=0.0000`).
+- Honest `HOLD_OR_REJECT`: `G3` `15%` noisy teacher at `K=3` (`eig=0.8128` vs `rnd=0.6766` = `+13.62pp < 15pp`, `pas=0.3047` = `+50.81pp`; `K=2` gap `+26.70pp`).
+- Published `Experiment Result/BALAH/{OPTIMUS2_PROOF.json,OPTIMUS2_REPORT.md}` and `docs/BALAH/OPTIMUS2_SPEC.md`.

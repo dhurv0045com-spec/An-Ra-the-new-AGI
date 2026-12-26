@@ -1,0 +1,200 @@
+{
+  "protocol_id": "ANRQ-OPTIMUS-2-BALAH-v1",
+  "model_name": "Optimus-2",
+  "branch": "BALAH",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "seeds": [
+    701,
+    727,
+    751
+  ],
+  "elapsed_s": 1003.45,
+  "peak_vram_mb": 37.5,
+  "peak_vram_by_family_mb": {
+    "G1_G2": 21.2,
+    "G3": 16.7,
+    "G4": 22.0,
+    "G5": 37.5,
+    "G6": 19.1
+  },
+  "exact_reference_audit_gf61": {
+    "modulus": 61,
+    "ordered_pairs": 576,
+    "distinct_functions": 542,
+    "support_per_skill": {
+      "1": {
+        "skill_support_pairs": 1600,
+        "unique_pair_fraction": 0.0,
+        "expected_unseen_accuracy": 0.126599
+      },
+      "2": {
+        "skill_support_pairs": 1600,
+        "unique_pair_fraction": 0.866875,
+        "expected_unseen_accuracy": 0.929935
+      },
+      "3": {
+        "skill_support_pairs": 1600,
+        "unique_pair_fraction": 0.99875,
+        "expected_unseen_accuracy": 0.999395
+      },
+      "4": {
+        "skill_support_pairs": 1600,
+        "unique_pair_fraction": 1.0,
+        "expected_unseen_accuracy": 1.0
+      }
+    },
+    "changed_rows_if_parent_8_propagates": {
+      "16": 61,
+      "24": 61
+    }
+  },
+  "gauntlet_op2": {
+    "protocol_id": "ANRQ-OPTIMUS-2-BALAH-v1",
+    "branch": "BALAH",
+    "model_name": "Optimus-2",
+    "passed_gates": 5,
+    "total_gates": 6,
+    "gates": {
+      "G1_latent_transfer_and_fewshot": {
+        "verdict": "PROMOTE",
+        "passed": true
+      },
+      "G2_causal_dag_vs_local_override": {
+        "verdict": "PROMOTE",
+        "passed": true
+      },
+      "G3_noisy_active_teacher": {
+        "verdict": "HOLD_OR_REJECT",
+        "passed": false
+      },
+      "G4_compositional_growth": {
+        "verdict": "PROMOTE",
+        "passed": true
+      },
+      "G5_raw_parser_and_interface_bridge": {
+        "verdict": "PROMOTE",
+        "passed": true
+      },
+      "G6_metacog_counterfactual": {
+        "verdict": "PROMOTE",
+        "passed": true
+      }
+    },
+    "gauntlet_op2_sha256": "5316921908e03312684a6d720e9d7e7a75a535d6bf7072752ac23c3957fd7df2"
+  },
+  "families": {
+    "G1_latent_transfer": {
+      "s4_full_mean": 1.0,
+      "s4_unseen_x_mean": 1.0,
+      "from_scratch_unseen_x_mean": 0.0286,
+      "retention_s1_s3_mean": 1.0,
+      "fewshot_unseen_x_mean": {
+        "2": 0.8333,
+        "3": 0.9583,
+        "4": 0.9609
+      },
+      "dag_edges": [
+        {
+          "seed": 701,
+          "s1_acc": 1.0,
+          "skill_16_edge": [
+            1,
+            8,
+            5
+          ],
+          "skill_24_edge": [
+            1,
+            8,
+            2
+          ]
+        },
+        {
+          "seed": 727,
+          "s1_acc": 1.0,
+          "skill_16_edge": [
+            1,
+            8,
+            5
+          ],
+          "skill_24_edge": [
+            1,
+            8,
+            2
+          ]
+        },
+        {
+          "seed": 751,
+          "s1_acc": 1.0,
+          "skill_16_edge": [
+            1,
+            8,
+            5
+          ],
+          "skill_24_edge": [
+            1,
+            8,
+            2
+          ]
+        }
+      ]
+    },
+    "G2_causal_dag_revision": {
+      "causal_parent_revised_mean": 1.0,
+      "causal_child16_zero_retrain_mean": 1.0,
+      "causal_child24_zero_retrain_mean": 1.0,
+      "causal_unrelated_collateral_mean": 0.0,
+      "local_override_child16_mean": 1.0,
+      "local_override_parent8_unchanged_mean": 1.0,
+      "local_override_sibling24_unchanged_mean": 1.0
+    },
+    "G3_noisy_active_teacher": {
+      "noise_rate": 0.15,
+      "eig_k3_clean_mean": 0.8128,
+      "random_k3_clean_mean": 0.6766,
+      "passive_k3_clean_mean": 0.3047,
+      "by_strategy_and_budget": {
+        "eig": {
+          "1": 0.3728,
+          "2": 0.7625,
+          "3": 0.8128,
+          "4": 0.8681
+        },
+        "random": {
+          "1": 0.3296,
+          "2": 0.4955,
+          "3": 0.6766,
+          "4": 0.7581
+        },
+        "passive": {
+          "1": 0.2418,
+          "2": 0.2545,
+          "3": 0.3047,
+          "4": 0.6901
+        }
+      }
+    },
+    "G4_compositional_growth": {
+      "max_preservation_diff": 4.291534423828125e-06,
+      "fixed_small_final_mean": 0.2618,
+      "expanded_final_mean": 1.0,
+      "fixed_large_final_mean": 1.0,
+      "fixed_small_gflops": 3.5389,
+      "expanded_gflops": 65.0851,
+      "fixed_large_gflops": 116.5492
+    },
+    "G5_raw_parser_and_bridge": {
+      "raw_L2_acc_mean": 1.0,
+      "pad16_agreement_mean": 1.0,
+      "distractor_agreement_mean": 1.0,
+      "polarity_4to20_zeroshot_mean": 1.0,
+      "random_perm_4to20_zeroshot_mean": 1.0
+    },
+    "G6_metacog": {
+      "paired_both_correct_mean": 1.0,
+      "paired_min": 1.0,
+      "utility_regret_mean": 0.0,
+      "always_act_regret_mean": 0.1766
+    }
+  }
+}
