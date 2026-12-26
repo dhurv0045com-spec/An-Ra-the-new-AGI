@@ -82,14 +82,14 @@ def _run_cli(args: list[str], *, expect_rc: int = 0) -> subprocess.CompletedProc
 
 
 def test_level8_facade_doctor_cli_and_scientific_shield(tmp_path: Path) -> None:
-    assert PLANTHIR_LEVEL == 8
-    assert Palantiri.level == 8
-    assert "Level 8" in PLANTHIR_LEVEL_NAME
+    assert PLANTHIR_LEVEL == 9
+    assert Palantiri.level == 9
+    assert "Level 9" in PLANTHIR_LEVEL_NAME
     assert list(pal.__all__) == list(pla.__all__) == list(plt_pkg.__all__)
 
     info = level_info()
-    assert info["schema"] == "anra-planthir-level8-v1"
-    assert info["level"] == 8
+    assert info["schema"] == "anra-planthir-level9-v1"
+    assert info["level"] == 9
     assert {"gauntlet_bridge", "obligations"}.issubset(set(info["subsystems"]))
     assert {
         "native_gauntlet_bridge",
@@ -112,7 +112,7 @@ def test_level8_facade_doctor_cli_and_scientific_shield(tmp_path: Path) -> None:
     assert Palantiri.scientific_shield()["passed_shields"] == 10
 
     doc = planthir_doctor()
-    assert doc["platform_level"] == 8 and doc["green_signal"] is True
+    assert doc["platform_level"] == 9 and doc["green_signal"] is True
     assert doc["checks"]["level7_runtime_shield"]["passed_shields"] == 5
     assert doc["checks"]["level8_scientific_shield"]["passed_shields"] == 10
     assert doc["checks"]["gauntlet_integration"]["passed"] is True
@@ -120,7 +120,7 @@ def test_level8_facade_doctor_cli_and_scientific_shield(tmp_path: Path) -> None:
     assert doc["checks"]["gauntlet_integration"]["gauntlet_version"] == "2.0.0"
 
     lvl = json.loads(_run_cli(["level"]).stdout)
-    assert lvl["level"] == 8 and lvl["schema"] == "anra-planthir-level8-v1"
+    assert lvl["level"] == 9 and lvl["schema"] == "anra-planthir-level9-v1"
     sc8_cli = json.loads(_run_cli(["scientific-shield"]).stdout)
     assert sc8_cli["status"] == "LEVEL8_SHIELD_PASS" and sc8_cli["passed_shields"] == 10
     sh_flag = json.loads(_run_cli(["shield", "--level", "8"]).stdout)
@@ -1123,7 +1123,7 @@ def test_level8_manual_sync_and_gauntlet_feedback_docs() -> None:
         assert root_b == (REPO_ROOT / "anra_v5/planthir" / doc_name).read_bytes()
         assert root_b == (REPO_ROOT / "research/planthir" / doc_name).read_bytes()
         txt = root_b.decode("utf-8")
-        assert "PLANTHIR_LEVEL = 8" in txt
+        assert "PLANTHIR_LEVEL = 9" in txt
         assert "Independent confirmation" in txt
 
 
