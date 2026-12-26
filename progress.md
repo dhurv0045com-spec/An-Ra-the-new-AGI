@@ -689,3 +689,6 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 - Synced `gauntlet/` (`ivil/`, `v4/`, `scoring/stats.py`, `__main__.py`, `AGENT.md`, `GAUNTLET.md`, `docs/GAUNTLET_IVIL.md`), `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, and `tests/test_gauntlet_{ivil,statistical_stress}.py` verbatim from `origin/gauntlet` (`c9bc3bb8`).
 - Synced `GAUNTLET_AGENT.md`, `anra_v5/planthir/{__main__.py,agent_tools.py,design.py,gauntlet_bridge.py}`, `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, and `tests/test_planthir_gauntlet_ivil_integration.py` from `palantiri` (`e7fff73b`).
 - Preserved `anra_v5/palantiri/tpu.py` and `experiments/avendi_y11/` untouched; verified via CPU `pytest` and `doctor` before pushing.
+
+### 2026-12-26 | Codex | Publish Y11 dual T4 owner results
+Recorded four completed fits and the failed primary screen. Verified 56 checksums and replayed native and feedback metrics from predictions. Independent confirmation remains open.

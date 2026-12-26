@@ -1,8 +1,12 @@
 # Hitchhiker research handoff
 
-## Y11 dual T4 release | 2026-12-21
+## V8-Y11 dual T4 owner results | 2026-12-26
 
-[Run All notebook](notebooks/AVENDI_Y11_T4X2.ipynb) | [Design, evidence and recovery](research/avendi/AVENDI_Y11_T4X2.md). Four S50 fits, Palantiri V9.5 recovery, live GAUNTLET v4 and a discrete feedback probe. No inputs for a fresh run. GPU results pending.
+**4/4 S50 fits completed.** [Detailed owner report](Experiment%20Result/Avendi-V8-Y11/owner-run/RESULTS.md) | [Metrics and provenance](Experiment%20Result/Avendi-V8-Y11/owner-run/METRICS.json) | [Run All notebook](notebooks/AVENDI_Y11_T4X2.ipynb) | [Design and recovery](research/avendi/AVENDI_Y11_T4X2.md)
+
+The primary direct-composition screen failed on both seeds. At 12 hops the induction models answered 5/256 and 8/256 questions correctly in one pass. Repeating one-step queries with the previous prediction raised those counts to 230/256 and 256/256. The loop supplied the step count. Independent confirmation remains open.
+
+No training jobs remain. Preserve the four weights outside Git. Recheck serial versus batched predictions before interpreting Gauntlet scores. Test context length and edge position separately, then compare feedback with equal-compute controls on fresh graphs. No promotion.
 
 ## V8-Y10 owner results | 2026-12-17
 

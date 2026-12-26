@@ -1,0 +1,2662 @@
+{
+  "archive_sha256": "50ed948e5830399f1277c69239cd8f63d12895d1da18dc47b3248a8022642f60",
+  "models": {
+    "induction-19": {
+      "attempts": 15246,
+      "feedback": {
+        "1": {
+          "direct_cell": 1.0,
+          "direct_family": 1.0,
+          "free": {
+            "family_prefix_survival": [
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0
+            ],
+            "step_accuracy": [
+              1.0
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0
+            ],
+            "step_accuracy": [
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0
+            ],
+            "step_accuracy": [
+              0.0
+            ]
+          }
+        },
+        "12": {
+          "direct_cell": 0.03125,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "step_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "step_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "3": {
+          "direct_cell": 0.0,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "step_accuracy": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "step_accuracy": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "8": {
+          "direct_cell": 0.0390625,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "step_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "step_accuracy": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "final_answer_ce": 2.5811569690704346,
+      "native_metrics": {
+        "1-compact-native": {
+          "cell": 0.4384765625,
+          "family": 0.0,
+          "last_copy": 0.4912109375,
+          "lost_correct": 0.5615234375,
+          "query_change": 0.267578125,
+          "swap_change": 0.17578125
+        },
+        "1-first-native": {
+          "cell": 1.0,
+          "family": 1.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.0,
+          "query_change": 1.0,
+          "swap_change": 1.0
+        },
+        "1-last-native": {
+          "cell": 1.0,
+          "family": 1.0,
+          "last_copy": 0.5,
+          "lost_correct": 0.0,
+          "query_change": 1.0,
+          "swap_change": 1.0
+        },
+        "1-random-anti": {
+          "cell": 0.013671875,
+          "family": 0.0,
+          "last_copy": 0.00390625,
+          "lost_correct": 0.986328125,
+          "query_change": 0.1796875,
+          "swap_change": 0.05859375
+        },
+        "1-random-native": {
+          "cell": 1.0,
+          "family": 1.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 1.0,
+          "swap_change": 1.0
+        },
+        "1-random-toggle": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0029296875,
+          "lost_correct": 0.9833984375,
+          "query_change": 0.166015625,
+          "swap_change": 0.064453125
+        },
+        "1-rename-native": {
+          "cell": 1.0,
+          "family": 1.0,
+          "last_copy": 0.017578125,
+          "lost_correct": null,
+          "query_change": 1.0,
+          "swap_change": 1.0
+        },
+        "1-reverse-native": {
+          "cell": 1.0,
+          "family": 1.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 1.0,
+          "swap_change": 1.0
+        },
+        "1-sham-native": {
+          "cell": 1.0,
+          "family": 1.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 1.0,
+          "swap_change": 1.0
+        },
+        "12-compact-native": {
+          "cell": 0.494140625,
+          "family": 0.0,
+          "last_copy": 0.447265625,
+          "lost_correct": 0.5714285714285714,
+          "query_change": 0.3046875,
+          "swap_change": 0.21484375
+        },
+        "12-first-native": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.0322265625,
+          "lost_correct": 0.6428571428571429,
+          "query_change": 0.734375,
+          "swap_change": 0.126953125
+        },
+        "12-last-native": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0224609375,
+          "lost_correct": 0.2857142857142857,
+          "query_change": 0.75390625,
+          "swap_change": 0.12109375
+        },
+        "12-random-anti": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.00390625,
+          "lost_correct": 1.0,
+          "query_change": 0.43359375,
+          "swap_change": 0.0859375
+        },
+        "12-random-native": {
+          "cell": 0.013671875,
+          "family": 0.0,
+          "last_copy": 0.0302734375,
+          "lost_correct": 0.0,
+          "query_change": 0.7421875,
+          "swap_change": 0.08203125
+        },
+        "12-random-toggle": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.00390625,
+          "lost_correct": 1.0,
+          "query_change": 0.427734375,
+          "swap_change": 0.068359375
+        },
+        "12-rename-native": {
+          "cell": 0.0234375,
+          "family": 0.0,
+          "last_copy": 0.03125,
+          "lost_correct": null,
+          "query_change": 0.7109375,
+          "swap_change": 0.08984375
+        },
+        "12-reverse-native": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.0322265625,
+          "lost_correct": 0.5,
+          "query_change": 0.72265625,
+          "swap_change": 0.095703125
+        },
+        "12-sham-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0302734375,
+          "lost_correct": 0.07142857142857142,
+          "query_change": 0.728515625,
+          "swap_change": 0.123046875
+        },
+        "3-compact-native": {
+          "cell": 0.455078125,
+          "family": 0.00390625,
+          "last_copy": 0.431640625,
+          "lost_correct": 0.5882352941176471,
+          "query_change": 0.39453125,
+          "swap_change": 0.123046875
+        },
+        "3-first-native": {
+          "cell": 0.013671875,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.6470588235294118,
+          "query_change": 0.5390625,
+          "swap_change": 0.0625
+        },
+        "3-last-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.11764705882352941,
+          "query_change": 0.537109375,
+          "swap_change": 0.076171875
+        },
+        "3-random-anti": {
+          "cell": 0.029296875,
+          "family": 0.0,
+          "last_copy": 0.01171875,
+          "lost_correct": 0.8235294117647058,
+          "query_change": 0.3046875,
+          "swap_change": 0.060546875
+        },
+        "3-random-native": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.025390625,
+          "lost_correct": 0.0,
+          "query_change": 0.490234375,
+          "swap_change": 0.037109375
+        },
+        "3-random-toggle": {
+          "cell": 0.03125,
+          "family": 0.0,
+          "last_copy": 0.0126953125,
+          "lost_correct": 0.8235294117647058,
+          "query_change": 0.318359375,
+          "swap_change": 0.06640625
+        },
+        "3-rename-native": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.0185546875,
+          "lost_correct": null,
+          "query_change": 0.546875,
+          "swap_change": 0.064453125
+        },
+        "3-reverse-native": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0166015625,
+          "lost_correct": 0.5294117647058824,
+          "query_change": 0.548828125,
+          "swap_change": 0.05078125
+        },
+        "3-sham-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.025390625,
+          "lost_correct": 0.058823529411764705,
+          "query_change": 0.505859375,
+          "swap_change": 0.060546875
+        },
+        "8-compact-native": {
+          "cell": 0.2548828125,
+          "family": 0.0,
+          "last_copy": 0.2333984375,
+          "lost_correct": 0.6060606060606061,
+          "query_change": 0.724609375,
+          "swap_change": 0.19140625
+        },
+        "8-first-native": {
+          "cell": 0.0283203125,
+          "family": 0.0,
+          "last_copy": 0.009765625,
+          "lost_correct": 0.3939393939393939,
+          "query_change": 0.462890625,
+          "swap_change": 0.078125
+        },
+        "8-last-native": {
+          "cell": 0.03125,
+          "family": 0.0,
+          "last_copy": 0.03125,
+          "lost_correct": 0.12121212121212122,
+          "query_change": 0.529296875,
+          "swap_change": 0.109375
+        },
+        "8-random-anti": {
+          "cell": 0.021484375,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.9090909090909091,
+          "query_change": 0.248046875,
+          "swap_change": 0.078125
+        },
+        "8-random-native": {
+          "cell": 0.0322265625,
+          "family": 0.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 0.529296875,
+          "swap_change": 0.052734375
+        },
+        "8-random-toggle": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.9090909090909091,
+          "query_change": 0.255859375,
+          "swap_change": 0.07421875
+        },
+        "8-rename-native": {
+          "cell": 0.029296875,
+          "family": 0.0,
+          "last_copy": 0.0224609375,
+          "lost_correct": null,
+          "query_change": 0.572265625,
+          "swap_change": 0.08203125
+        },
+        "8-reverse-native": {
+          "cell": 0.0302734375,
+          "family": 0.0,
+          "last_copy": 0.013671875,
+          "lost_correct": 0.3939393939393939,
+          "query_change": 0.478515625,
+          "swap_change": 0.06640625
+        },
+        "8-sham-native": {
+          "cell": 0.03125,
+          "family": 0.0,
+          "last_copy": 0.021484375,
+          "lost_correct": 0.06060606060606061,
+          "query_change": 0.521484375,
+          "swap_change": 0.06640625
+        }
+      },
+      "tokens": 999161856,
+      "updates": 15246,
+      "weights_sha256": "39ae78429b5395c19cd89fd437732f2b471384b140f11ec1a6360ea8ed484146"
+    },
+    "induction-7": {
+      "attempts": 15248,
+      "feedback": {
+        "1": {
+          "direct_cell": 1.0,
+          "direct_family": 1.0,
+          "free": {
+            "family_prefix_survival": [
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0
+            ],
+            "step_accuracy": [
+              1.0
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              1.0
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              1.0
+            ],
+            "step_accuracy": [
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0
+            ],
+            "step_accuracy": [
+              0.0
+            ]
+          }
+        },
+        "12": {
+          "direct_cell": 0.01953125,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.96875,
+              0.921875,
+              0.890625,
+              0.875,
+              0.875,
+              0.875,
+              0.859375,
+              0.84375,
+              0.8125,
+              0.796875,
+              0.796875,
+              0.796875
+            ],
+            "final_cell": 0.8984375,
+            "final_family": 0.796875,
+            "prefix_survival": [
+              0.984375,
+              0.9609375,
+              0.9453125,
+              0.9375,
+              0.9375,
+              0.9375,
+              0.9296875,
+              0.921875,
+              0.90625,
+              0.8984375,
+              0.8984375,
+              0.8984375
+            ],
+            "step_accuracy": [
+              0.984375,
+              0.9609375,
+              0.9453125,
+              0.9375,
+              0.9375,
+              0.9375,
+              0.9296875,
+              0.921875,
+              0.90625,
+              0.8984375,
+              0.8984375,
+              0.8984375
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.96875,
+              0.921875,
+              0.890625,
+              0.875,
+              0.875,
+              0.875,
+              0.859375,
+              0.84375,
+              0.8125,
+              0.796875,
+              0.796875,
+              0.796875
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              0.984375,
+              0.9609375,
+              0.9453125,
+              0.9375,
+              0.9375,
+              0.9375,
+              0.9296875,
+              0.921875,
+              0.90625,
+              0.8984375,
+              0.8984375,
+              0.8984375
+            ],
+            "step_accuracy": [
+              0.984375,
+              0.9765625,
+              0.984375,
+              0.9921875,
+              1.0,
+              1.0,
+              0.9921875,
+              0.9921875,
+              0.984375,
+              0.9921875,
+              1.0,
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "3": {
+          "direct_cell": 0.03515625,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.984375,
+              0.96875,
+              0.96875
+            ],
+            "final_cell": 0.984375,
+            "final_family": 0.96875,
+            "prefix_survival": [
+              0.9921875,
+              0.984375,
+              0.984375
+            ],
+            "step_accuracy": [
+              0.9921875,
+              0.984375,
+              0.984375
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.984375,
+              0.96875,
+              0.96875
+            ],
+            "final_cell": 1.0,
+            "final_family": 1.0,
+            "prefix_survival": [
+              0.9921875,
+              0.984375,
+              0.984375
+            ],
+            "step_accuracy": [
+              0.9921875,
+              0.9921875,
+              1.0
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "8": {
+          "direct_cell": 0.01171875,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.96875,
+              0.9375,
+              0.90625,
+              0.90625,
+              0.90625,
+              0.90625,
+              0.890625,
+              0.890625
+            ],
+            "final_cell": 0.9375,
+            "final_family": 0.890625,
+            "prefix_survival": [
+              0.984375,
+              0.96875,
+              0.953125,
+              0.953125,
+              0.953125,
+              0.953125,
+              0.9453125,
+              0.9375
+            ],
+            "step_accuracy": [
+              0.984375,
+              0.96875,
+              0.953125,
+              0.953125,
+              0.953125,
+              0.953125,
+              0.9453125,
+              0.9375
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.96875,
+              0.9375,
+              0.90625,
+              0.90625,
+              0.90625,
+              0.90625,
+              0.890625,
+              0.890625
+            ],
+            "final_cell": 0.9921875,
+            "final_family": 0.984375,
+            "prefix_survival": [
+              0.984375,
+              0.96875,
+              0.953125,
+              0.953125,
+              0.953125,
+              0.953125,
+              0.9453125,
+              0.9375
+            ],
+            "step_accuracy": [
+              0.984375,
+              0.984375,
+              0.984375,
+              1.0,
+              1.0,
+              1.0,
+              0.9921875,
+              0.9921875
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "final_answer_ce": 2.585024118423462,
+      "native_metrics": {
+        "1-compact-native": {
+          "cell": 0.416015625,
+          "family": 0.0,
+          "last_copy": 0.4599609375,
+          "lost_correct": 0.5845697329376854,
+          "query_change": 0.302734375,
+          "swap_change": 0.208984375
+        },
+        "1-first-native": {
+          "cell": 0.98828125,
+          "family": 0.97265625,
+          "last_copy": 0.00390625,
+          "lost_correct": 0.0,
+          "query_change": 0.99609375,
+          "swap_change": 0.990234375
+        },
+        "1-last-native": {
+          "cell": 0.986328125,
+          "family": 0.97265625,
+          "last_copy": 0.494140625,
+          "lost_correct": 0.0009891196834817012,
+          "query_change": 0.99609375,
+          "swap_change": 0.9921875
+        },
+        "1-random-anti": {
+          "cell": 0.0078125,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.9920870425321464,
+          "query_change": 0.150390625,
+          "swap_change": 0.080078125
+        },
+        "1-random-native": {
+          "cell": 0.9873046875,
+          "family": 0.97265625,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 0.99609375,
+          "swap_change": 0.990234375
+        },
+        "1-random-toggle": {
+          "cell": 0.009765625,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.990108803165183,
+          "query_change": 0.166015625,
+          "swap_change": 0.0859375
+        },
+        "1-rename-native": {
+          "cell": 0.99609375,
+          "family": 0.9921875,
+          "last_copy": 0.015625,
+          "lost_correct": null,
+          "query_change": 1.0,
+          "swap_change": 0.99609375
+        },
+        "1-reverse-native": {
+          "cell": 0.986328125,
+          "family": 0.97265625,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.0009891196834817012,
+          "query_change": 0.998046875,
+          "swap_change": 0.990234375
+        },
+        "1-sham-native": {
+          "cell": 0.9873046875,
+          "family": 0.97265625,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 0.998046875,
+          "swap_change": 0.994140625
+        },
+        "12-compact-native": {
+          "cell": 0.5078125,
+          "family": 0.0,
+          "last_copy": 0.525390625,
+          "lost_correct": 0.625,
+          "query_change": 0.25,
+          "swap_change": 0.1796875
+        },
+        "12-first-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.0244140625,
+          "lost_correct": 0.5625,
+          "query_change": 0.548828125,
+          "swap_change": 0.087890625
+        },
+        "12-last-native": {
+          "cell": 0.0146484375,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.25,
+          "query_change": 0.55859375,
+          "swap_change": 0.119140625
+        },
+        "12-random-anti": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.015625,
+          "lost_correct": 0.9375,
+          "query_change": 0.322265625,
+          "swap_change": 0.091796875
+        },
+        "12-random-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.0029296875,
+          "lost_correct": 0.0,
+          "query_change": 0.5546875,
+          "swap_change": 0.072265625
+        },
+        "12-random-toggle": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.015625,
+          "lost_correct": 0.9375,
+          "query_change": 0.31640625,
+          "swap_change": 0.080078125
+        },
+        "12-rename-native": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.0224609375,
+          "lost_correct": null,
+          "query_change": 0.564453125,
+          "swap_change": 0.072265625
+        },
+        "12-reverse-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.0234375,
+          "lost_correct": 0.5,
+          "query_change": 0.548828125,
+          "swap_change": 0.08203125
+        },
+        "12-sham-native": {
+          "cell": 0.013671875,
+          "family": 0.0,
+          "last_copy": 0.0029296875,
+          "lost_correct": 0.1875,
+          "query_change": 0.556640625,
+          "swap_change": 0.068359375
+        },
+        "3-compact-native": {
+          "cell": 0.5,
+          "family": 0.0,
+          "last_copy": 0.5,
+          "lost_correct": 0.5,
+          "query_change": 0.27734375,
+          "swap_change": 0.146484375
+        },
+        "3-first-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0126953125,
+          "lost_correct": 0.5,
+          "query_change": 0.513671875,
+          "swap_change": 0.09375
+        },
+        "3-last-native": {
+          "cell": 0.013671875,
+          "family": 0.0,
+          "last_copy": 0.0087890625,
+          "lost_correct": 0.25,
+          "query_change": 0.51171875,
+          "swap_change": 0.1328125
+        },
+        "3-random-anti": {
+          "cell": 0.021484375,
+          "family": 0.0,
+          "last_copy": 0.013671875,
+          "lost_correct": 0.875,
+          "query_change": 0.279296875,
+          "swap_change": 0.087890625
+        },
+        "3-random-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.009765625,
+          "lost_correct": 0.0,
+          "query_change": 0.4921875,
+          "swap_change": 0.05859375
+        },
+        "3-random-toggle": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.013671875,
+          "lost_correct": 0.875,
+          "query_change": 0.2734375,
+          "swap_change": 0.0859375
+        },
+        "3-rename-native": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.009765625,
+          "lost_correct": null,
+          "query_change": 0.58203125,
+          "swap_change": 0.060546875
+        },
+        "3-reverse-native": {
+          "cell": 0.0146484375,
+          "family": 0.0,
+          "last_copy": 0.0068359375,
+          "lost_correct": 0.5625,
+          "query_change": 0.5234375,
+          "swap_change": 0.064453125
+        },
+        "3-sham-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.0107421875,
+          "lost_correct": 0.0625,
+          "query_change": 0.50390625,
+          "swap_change": 0.0703125
+        },
+        "8-compact-native": {
+          "cell": 0.44921875,
+          "family": 0.0,
+          "last_copy": 0.4541015625,
+          "lost_correct": 0.5,
+          "query_change": 0.318359375,
+          "swap_change": 0.134765625
+        },
+        "8-first-native": {
+          "cell": 0.02734375,
+          "family": 0.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.34615384615384615,
+          "query_change": 0.55859375,
+          "swap_change": 0.095703125
+        },
+        "8-last-native": {
+          "cell": 0.0234375,
+          "family": 0.0,
+          "last_copy": 0.01953125,
+          "lost_correct": 0.15384615384615385,
+          "query_change": 0.525390625,
+          "swap_change": 0.119140625
+        },
+        "8-random-anti": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.9615384615384616,
+          "query_change": 0.271484375,
+          "swap_change": 0.08984375
+        },
+        "8-random-native": {
+          "cell": 0.025390625,
+          "family": 0.0,
+          "last_copy": 0.0009765625,
+          "lost_correct": 0.0,
+          "query_change": 0.529296875,
+          "swap_change": 0.068359375
+        },
+        "8-random-toggle": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.0068359375,
+          "lost_correct": 0.9615384615384616,
+          "query_change": 0.265625,
+          "swap_change": 0.083984375
+        },
+        "8-rename-native": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.0107421875,
+          "lost_correct": null,
+          "query_change": 0.578125,
+          "swap_change": 0.07421875
+        },
+        "8-reverse-native": {
+          "cell": 0.0263671875,
+          "family": 0.0,
+          "last_copy": 0.0185546875,
+          "lost_correct": 0.38461538461538464,
+          "query_change": 0.57421875,
+          "swap_change": 0.0703125
+        },
+        "8-sham-native": {
+          "cell": 0.02734375,
+          "family": 0.0,
+          "last_copy": 0.001953125,
+          "lost_correct": 0.0,
+          "query_change": 0.53515625,
+          "swap_change": 0.083984375
+        }
+      },
+      "tokens": 999161856,
+      "updates": 15246,
+      "weights_sha256": "33db8c346b8933ad4822552b6d6e1c0aa69a407091581cd22213e8d828853149"
+    },
+    "plain-19": {
+      "attempts": 15246,
+      "feedback": {
+        "1": {
+          "direct_cell": 0.0234375,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.0234375,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0234375
+            ],
+            "step_accuracy": [
+              0.0234375
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.0234375,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0234375
+            ],
+            "step_accuracy": [
+              0.0234375
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.0234375,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0234375
+            ],
+            "step_accuracy": [
+              0.0234375
+            ]
+          }
+        },
+        "12": {
+          "direct_cell": 0.01171875,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0078125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.03515625,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.03515625,
+              0.01953125,
+              0.0,
+              0.0078125,
+              0.0234375,
+              0.0078125,
+              0.015625,
+              0.01953125,
+              0.015625,
+              0.046875,
+              0.0078125,
+              0.0078125
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.015625,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.03515625,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.03515625,
+              0.0390625,
+              0.015625,
+              0.0234375,
+              0.0234375,
+              0.01171875,
+              0.0078125,
+              0.0390625,
+              0.0,
+              0.02734375,
+              0.0078125,
+              0.015625
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0078125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.046875,
+              0.0078125,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.046875,
+              0.04296875,
+              0.0078125,
+              0.0234375,
+              0.03125,
+              0.0078125,
+              0.01953125,
+              0.02734375,
+              0.0234375,
+              0.03125,
+              0.00390625,
+              0.0078125
+            ]
+          }
+        },
+        "3": {
+          "direct_cell": 0.015625,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01953125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.00390625,
+              0.01953125
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.015625,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.03515625,
+              0.015625
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01953125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0,
+              0.0078125,
+              0.01953125
+            ]
+          }
+        },
+        "8": {
+          "direct_cell": 0.04296875,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0390625,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0390625,
+              0.015625,
+              0.01171875,
+              0.0078125,
+              0.0234375,
+              0.00390625,
+              0.01171875,
+              0.01171875
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.03125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0390625,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0390625,
+              0.0234375,
+              0.01953125,
+              0.0390625,
+              0.015625,
+              0.02734375,
+              0.0078125,
+              0.03125
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0546875,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0546875,
+              0.0234375,
+              0.01171875,
+              0.01171875,
+              0.0234375,
+              0.0,
+              0.01171875,
+              0.01171875
+            ]
+          }
+        }
+      },
+      "final_answer_ce": 3.871121406555176,
+      "native_metrics": {
+        "1-compact-native": {
+          "cell": 0.4072265625,
+          "family": 0.0,
+          "last_copy": 0.365234375,
+          "lost_correct": 0.6111111111111112,
+          "query_change": 0.232421875,
+          "swap_change": 0.208984375
+        },
+        "1-first-native": {
+          "cell": 0.0302734375,
+          "family": 0.0,
+          "last_copy": 0.0341796875,
+          "lost_correct": 0.3888888888888889,
+          "query_change": 0.509765625,
+          "swap_change": 0.08203125
+        },
+        "1-last-native": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.02734375,
+          "lost_correct": 0.6666666666666666,
+          "query_change": 0.470703125,
+          "swap_change": 0.32421875
+        },
+        "1-random-anti": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.01171875,
+          "lost_correct": 0.1111111111111111,
+          "query_change": 0.5,
+          "swap_change": 0.087890625
+        },
+        "1-random-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.01171875,
+          "lost_correct": 0.0,
+          "query_change": 0.509765625,
+          "swap_change": 0.078125
+        },
+        "1-random-toggle": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.015625,
+          "lost_correct": 0.7222222222222222,
+          "query_change": 0.4453125,
+          "swap_change": 0.19140625
+        },
+        "1-rename-native": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.0126953125,
+          "lost_correct": null,
+          "query_change": 0.412109375,
+          "swap_change": 0.07421875
+        },
+        "1-reverse-native": {
+          "cell": 0.029296875,
+          "family": 0.0,
+          "last_copy": 0.0322265625,
+          "lost_correct": 0.4444444444444444,
+          "query_change": 0.537109375,
+          "swap_change": 0.08984375
+        },
+        "1-sham-native": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.009765625,
+          "lost_correct": 0.05555555555555555,
+          "query_change": 0.51171875,
+          "swap_change": 0.076171875
+        },
+        "12-compact-native": {
+          "cell": 0.2216796875,
+          "family": 0.0,
+          "last_copy": 0.162109375,
+          "lost_correct": 0.8947368421052632,
+          "query_change": 0.349609375,
+          "swap_change": 0.384765625
+        },
+        "12-first-native": {
+          "cell": 0.0146484375,
+          "family": 0.0,
+          "last_copy": 0.0234375,
+          "lost_correct": 0.631578947368421,
+          "query_change": 0.41796875,
+          "swap_change": 0.044921875
+        },
+        "12-last-native": {
+          "cell": 0.009765625,
+          "family": 0.0,
+          "last_copy": 0.009765625,
+          "lost_correct": 0.7368421052631579,
+          "query_change": 0.443359375,
+          "swap_change": 0.234375
+        },
+        "12-random-anti": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.10526315789473684,
+          "query_change": 0.439453125,
+          "swap_change": 0.05078125
+        },
+        "12-random-native": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.0068359375,
+          "lost_correct": 0.0,
+          "query_change": 0.4453125,
+          "swap_change": 0.0390625
+        },
+        "12-random-toggle": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.21052631578947367,
+          "query_change": 0.43359375,
+          "swap_change": 0.08203125
+        },
+        "12-rename-native": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.0166015625,
+          "lost_correct": null,
+          "query_change": 0.447265625,
+          "swap_change": 0.048828125
+        },
+        "12-reverse-native": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0185546875,
+          "lost_correct": 0.5263157894736842,
+          "query_change": 0.427734375,
+          "swap_change": 0.048828125
+        },
+        "12-sham-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0107421875,
+          "lost_correct": 0.05263157894736842,
+          "query_change": 0.421875,
+          "swap_change": 0.048828125
+        },
+        "3-compact-native": {
+          "cell": 0.4384765625,
+          "family": 0.00390625,
+          "last_copy": 0.384765625,
+          "lost_correct": 0.6111111111111112,
+          "query_change": 0.154296875,
+          "swap_change": 0.201171875
+        },
+        "3-first-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0185546875,
+          "lost_correct": 0.4444444444444444,
+          "query_change": 0.400390625,
+          "swap_change": 0.0625
+        },
+        "3-last-native": {
+          "cell": 0.0126953125,
+          "family": 0.0,
+          "last_copy": 0.0126953125,
+          "lost_correct": 0.4444444444444444,
+          "query_change": 0.486328125,
+          "swap_change": 0.283203125
+        },
+        "3-random-anti": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.017578125,
+          "lost_correct": 0.0,
+          "query_change": 0.501953125,
+          "swap_change": 0.0703125
+        },
+        "3-random-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0166015625,
+          "lost_correct": 0.0,
+          "query_change": 0.4765625,
+          "swap_change": 0.0859375
+        },
+        "3-random-toggle": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.5,
+          "query_change": 0.44921875,
+          "swap_change": 0.12890625
+        },
+        "3-rename-native": {
+          "cell": 0.0302734375,
+          "family": 0.0,
+          "last_copy": 0.02734375,
+          "lost_correct": null,
+          "query_change": 0.431640625,
+          "swap_change": 0.09375
+        },
+        "3-reverse-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.01953125,
+          "lost_correct": 0.4444444444444444,
+          "query_change": 0.388671875,
+          "swap_change": 0.06640625
+        },
+        "3-sham-native": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.015625,
+          "lost_correct": 0.05555555555555555,
+          "query_change": 0.46484375,
+          "swap_change": 0.091796875
+        },
+        "8-compact-native": {
+          "cell": 0.4287109375,
+          "family": 0.0,
+          "last_copy": 0.3056640625,
+          "lost_correct": 0.72,
+          "query_change": 0.16796875,
+          "swap_change": 0.314453125
+        },
+        "8-first-native": {
+          "cell": 0.0302734375,
+          "family": 0.0,
+          "last_copy": 0.015625,
+          "lost_correct": 0.48,
+          "query_change": 0.4453125,
+          "swap_change": 0.064453125
+        },
+        "8-last-native": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.01953125,
+          "lost_correct": 0.32,
+          "query_change": 0.46875,
+          "swap_change": 0.306640625
+        },
+        "8-random-anti": {
+          "cell": 0.02734375,
+          "family": 0.0,
+          "last_copy": 0.0283203125,
+          "lost_correct": 0.04,
+          "query_change": 0.462890625,
+          "swap_change": 0.06640625
+        },
+        "8-random-native": {
+          "cell": 0.0244140625,
+          "family": 0.0,
+          "last_copy": 0.029296875,
+          "lost_correct": 0.0,
+          "query_change": 0.46875,
+          "swap_change": 0.07421875
+        },
+        "8-random-toggle": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.0234375,
+          "lost_correct": 0.48,
+          "query_change": 0.443359375,
+          "swap_change": 0.134765625
+        },
+        "8-rename-native": {
+          "cell": 0.025390625,
+          "family": 0.0,
+          "last_copy": 0.0205078125,
+          "lost_correct": null,
+          "query_change": 0.47265625,
+          "swap_change": 0.087890625
+        },
+        "8-reverse-native": {
+          "cell": 0.029296875,
+          "family": 0.0,
+          "last_copy": 0.015625,
+          "lost_correct": 0.48,
+          "query_change": 0.443359375,
+          "swap_change": 0.0859375
+        },
+        "8-sham-native": {
+          "cell": 0.025390625,
+          "family": 0.0,
+          "last_copy": 0.025390625,
+          "lost_correct": 0.12,
+          "query_change": 0.47265625,
+          "swap_change": 0.099609375
+        }
+      },
+      "tokens": 999161856,
+      "updates": 15246,
+      "weights_sha256": "6e5162710e3b380192fe7d042b027047319b323e55fc6f4cc9c587092dddb756"
+    },
+    "plain-7": {
+      "attempts": 15246,
+      "feedback": {
+        "1": {
+          "direct_cell": 0.01171875,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.01171875
+            ],
+            "step_accuracy": [
+              0.01171875
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.01171875
+            ],
+            "step_accuracy": [
+              0.01171875
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.01171875
+            ],
+            "step_accuracy": [
+              0.01171875
+            ]
+          }
+        },
+        "12": {
+          "direct_cell": 0.0,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.03125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.015625,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.015625,
+              0.02734375,
+              0.0234375,
+              0.0234375,
+              0.015625,
+              0.0078125,
+              0.01171875,
+              0.01171875,
+              0.01953125,
+              0.01171875,
+              0.0234375,
+              0.03125
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01953125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.015625,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.015625,
+              0.0234375,
+              0.015625,
+              0.0390625,
+              0.03125,
+              0.03125,
+              0.03125,
+              0.01953125,
+              0.01171875,
+              0.01171875,
+              0.02734375,
+              0.01953125
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.02734375,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.01953125,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.01953125,
+              0.03515625,
+              0.03125,
+              0.015625,
+              0.01171875,
+              0.0,
+              0.015625,
+              0.0234375,
+              0.0390625,
+              0.0,
+              0.01171875,
+              0.02734375
+            ]
+          }
+        },
+        "3": {
+          "direct_cell": 0.0,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.0,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0546875,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0546875,
+              0.0078125,
+              0.0
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.00390625,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0546875,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0546875,
+              0.0,
+              0.00390625
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0390625,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0390625,
+              0.0,
+              0.01171875
+            ]
+          }
+        },
+        "8": {
+          "direct_cell": 0.0078125,
+          "direct_family": 0.0,
+          "free": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01171875,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0234375,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0234375,
+              0.0078125,
+              0.015625,
+              0.07421875,
+              0.03125,
+              0.0078125,
+              0.03125,
+              0.01171875
+            ]
+          },
+          "oracle_prefix": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.00390625,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0234375,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0234375,
+              0.03125,
+              0.02734375,
+              0.03125,
+              0.015625,
+              0.0078125,
+              0.0234375,
+              0.00390625
+            ]
+          },
+          "shuffled_parent": {
+            "family_prefix_survival": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "final_cell": 0.01953125,
+            "final_family": 0.0,
+            "prefix_survival": [
+              0.0234375,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "step_accuracy": [
+              0.0234375,
+              0.0,
+              0.0078125,
+              0.0625,
+              0.0234375,
+              0.0078125,
+              0.0234375,
+              0.01953125
+            ]
+          }
+        }
+      },
+      "final_answer_ce": 3.8718690872192383,
+      "native_metrics": {
+        "1-compact-native": {
+          "cell": 0.4296875,
+          "family": 0.0078125,
+          "last_copy": 0.4541015625,
+          "lost_correct": 0.6666666666666666,
+          "query_change": 0.234375,
+          "swap_change": 0.18359375
+        },
+        "1-first-native": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.7222222222222222,
+          "query_change": 0.447265625,
+          "swap_change": 0.091796875
+        },
+        "1-last-native": {
+          "cell": 0.0146484375,
+          "family": 0.0,
+          "last_copy": 0.013671875,
+          "lost_correct": 0.5555555555555556,
+          "query_change": 0.49609375,
+          "swap_change": 0.318359375
+        },
+        "1-random-anti": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.1111111111111111,
+          "query_change": 0.47265625,
+          "swap_change": 0.0625
+        },
+        "1-random-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.0,
+          "query_change": 0.474609375,
+          "swap_change": 0.056640625
+        },
+        "1-random-toggle": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.013671875,
+          "lost_correct": 0.3888888888888889,
+          "query_change": 0.482421875,
+          "swap_change": 0.1875
+        },
+        "1-rename-native": {
+          "cell": 0.02734375,
+          "family": 0.0,
+          "last_copy": 0.0107421875,
+          "lost_correct": null,
+          "query_change": 0.45703125,
+          "swap_change": 0.060546875
+        },
+        "1-reverse-native": {
+          "cell": 0.0107421875,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.7222222222222222,
+          "query_change": 0.44140625,
+          "swap_change": 0.072265625
+        },
+        "1-sham-native": {
+          "cell": 0.017578125,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.1111111111111111,
+          "query_change": 0.453125,
+          "swap_change": 0.0546875
+        },
+        "12-compact-native": {
+          "cell": 0.4267578125,
+          "family": 0.0,
+          "last_copy": 0.3740234375,
+          "lost_correct": 0.8888888888888888,
+          "query_change": 0.169921875,
+          "swap_change": 0.2578125
+        },
+        "12-first-native": {
+          "cell": 0.015625,
+          "family": 0.0,
+          "last_copy": 0.00390625,
+          "lost_correct": 0.3333333333333333,
+          "query_change": 0.46484375,
+          "swap_change": 0.048828125
+        },
+        "12-last-native": {
+          "cell": 0.0107421875,
+          "family": 0.0,
+          "last_copy": 0.0068359375,
+          "lost_correct": 0.3333333333333333,
+          "query_change": 0.482421875,
+          "swap_change": 0.240234375
+        },
+        "12-random-anti": {
+          "cell": 0.009765625,
+          "family": 0.0,
+          "last_copy": 0.0205078125,
+          "lost_correct": 0.0,
+          "query_change": 0.4609375,
+          "swap_change": 0.072265625
+        },
+        "12-random-native": {
+          "cell": 0.0087890625,
+          "family": 0.0,
+          "last_copy": 0.0205078125,
+          "lost_correct": 0.0,
+          "query_change": 0.474609375,
+          "swap_change": 0.076171875
+        },
+        "12-random-toggle": {
+          "cell": 0.0107421875,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.2222222222222222,
+          "query_change": 0.462890625,
+          "swap_change": 0.109375
+        },
+        "12-rename-native": {
+          "cell": 0.0146484375,
+          "family": 0.0,
+          "last_copy": 0.0166015625,
+          "lost_correct": null,
+          "query_change": 0.466796875,
+          "swap_change": 0.05859375
+        },
+        "12-reverse-native": {
+          "cell": 0.013671875,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.3333333333333333,
+          "query_change": 0.490234375,
+          "swap_change": 0.05078125
+        },
+        "12-sham-native": {
+          "cell": 0.0087890625,
+          "family": 0.0,
+          "last_copy": 0.0166015625,
+          "lost_correct": 0.0,
+          "query_change": 0.5,
+          "swap_change": 0.05859375
+        },
+        "3-compact-native": {
+          "cell": 0.439453125,
+          "family": 0.0,
+          "last_copy": 0.3037109375,
+          "lost_correct": 0.6153846153846154,
+          "query_change": 0.126953125,
+          "swap_change": 0.357421875
+        },
+        "3-first-native": {
+          "cell": 0.01953125,
+          "family": 0.0,
+          "last_copy": 0.0126953125,
+          "lost_correct": 0.6923076923076923,
+          "query_change": 0.466796875,
+          "swap_change": 0.10546875
+        },
+        "3-last-native": {
+          "cell": 0.0224609375,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.38461538461538464,
+          "query_change": 0.4609375,
+          "swap_change": 0.333984375
+        },
+        "3-random-anti": {
+          "cell": 0.0263671875,
+          "family": 0.0,
+          "last_copy": 0.009765625,
+          "lost_correct": 0.0,
+          "query_change": 0.41796875,
+          "swap_change": 0.072265625
+        },
+        "3-random-native": {
+          "cell": 0.025390625,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.0,
+          "query_change": 0.42578125,
+          "swap_change": 0.06640625
+        },
+        "3-random-toggle": {
+          "cell": 0.025390625,
+          "family": 0.0,
+          "last_copy": 0.0146484375,
+          "lost_correct": 0.34615384615384615,
+          "query_change": 0.4921875,
+          "swap_change": 0.11328125
+        },
+        "3-rename-native": {
+          "cell": 0.021484375,
+          "family": 0.0,
+          "last_copy": 0.0126953125,
+          "lost_correct": null,
+          "query_change": 0.46875,
+          "swap_change": 0.07421875
+        },
+        "3-reverse-native": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.6923076923076923,
+          "query_change": 0.46484375,
+          "swap_change": 0.0859375
+        },
+        "3-sham-native": {
+          "cell": 0.025390625,
+          "family": 0.0,
+          "last_copy": 0.0078125,
+          "lost_correct": 0.0,
+          "query_change": 0.43359375,
+          "swap_change": 0.07421875
+        },
+        "8-compact-native": {
+          "cell": 0.4658203125,
+          "family": 0.0,
+          "last_copy": 0.3798828125,
+          "lost_correct": 0.5454545454545454,
+          "query_change": 0.08984375,
+          "swap_change": 0.25
+        },
+        "8-first-native": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.0107421875,
+          "lost_correct": 0.5454545454545454,
+          "query_change": 0.419921875,
+          "swap_change": 0.080078125
+        },
+        "8-last-native": {
+          "cell": 0.0166015625,
+          "family": 0.0,
+          "last_copy": 0.01171875,
+          "lost_correct": 0.45454545454545453,
+          "query_change": 0.458984375,
+          "swap_change": 0.291015625
+        },
+        "8-random-anti": {
+          "cell": 0.0205078125,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.045454545454545456,
+          "query_change": 0.421875,
+          "swap_change": 0.087890625
+        },
+        "8-random-native": {
+          "cell": 0.021484375,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.0,
+          "query_change": 0.4375,
+          "swap_change": 0.080078125
+        },
+        "8-random-toggle": {
+          "cell": 0.0283203125,
+          "family": 0.0,
+          "last_copy": 0.0048828125,
+          "lost_correct": 0.22727272727272727,
+          "query_change": 0.453125,
+          "swap_change": 0.115234375
+        },
+        "8-rename-native": {
+          "cell": 0.021484375,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": null,
+          "query_change": 0.474609375,
+          "swap_change": 0.07421875
+        },
+        "8-reverse-native": {
+          "cell": 0.0185546875,
+          "family": 0.0,
+          "last_copy": 0.0087890625,
+          "lost_correct": 0.5454545454545454,
+          "query_change": 0.40625,
+          "swap_change": 0.052734375
+        },
+        "8-sham-native": {
+          "cell": 0.021484375,
+          "family": 0.0,
+          "last_copy": 0.005859375,
+          "lost_correct": 0.09090909090909091,
+          "query_change": 0.447265625,
+          "swap_change": 0.08984375
+        }
+      },
+      "tokens": 999161856,
+      "updates": 15246,
+      "weights_sha256": "b36060c0146f9ba4d25f308b3da8f7f371397c5b3e2d5845bd0505d5b50a261d"
+    }
+  },
+  "session": {
+    "decisions": {
+      "both_advantage": false,
+      "both_mechanism": false,
+      "both_repaired": false,
+      "pairs": {
+        "19": {
+          "advantage": false,
+          "family_gains": {
+            "1": 1.0,
+            "12": 0.0,
+            "3": 0.0,
+            "8": 0.0
+          },
+          "mechanism_screen": false,
+          "repair": false,
+          "sham_damage": 0.058823529411764705,
+          "toggle_drop": 0.0
+        },
+        "7": {
+          "advantage": false,
+          "family_gains": {
+            "1": 0.97265625,
+            "12": 0.0,
+            "3": 0.0,
+            "8": 0.0
+          },
+          "mechanism_screen": false,
+          "repair": false,
+          "sham_damage": 0.0625,
+          "toggle_drop": 0.0
+        }
+      }
+    },
+    "elapsed_seconds": 25725.530815839767,
+    "identity": {
+      "cuda": "13.0",
+      "hardware": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "numpy": "2.1.3",
+      "protocol": "97b1e5a77a875f6e18fe02ed8066ac517e1f07afd34e8b62d61f34e753711936",
+      "smoke": false,
+      "source": "c07f48166931f70910dfa4bf20f717cfbfa69d28",
+      "torch": "2.11.0+cu130"
+    },
+    "independent_confirmation": false,
+    "pending": [],
+    "promotion_eligible": false,
+    "status": "SCREEN_COMPLETE",
+    "unscored": []
+  }
+}
