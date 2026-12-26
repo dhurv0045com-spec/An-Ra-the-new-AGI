@@ -1021,3 +1021,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Six restrained RTX 4050 pilots ran. Ordinary recurrence beat two-moment Echo on both matched worlds. Adaptive filters helped both switches in exploratory rescoring.
 - Seventeen CPU tests passed including interrupted continuation, cold replay and Stage 2 packaging. See docs/BALAH/ECHO.md for limitations.
 - Kaggle execution and independent confirmation pending.
+
+### 2026-12-26 | Codex | Janus Echo T4 x2 notebook
+- Pinned BALAH_ECHO_T4X2.ipynb to 4252b88d using Palantiri. Passed byte verification, nbformat validation, compilation and mocked launch-order checks.
+- Return Echo/ECHO_SUMMARY.zip and keep Echo/ECHO_RESUME.zip for continuation. Kaggle execution pending.

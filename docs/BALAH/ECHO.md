@@ -10,11 +10,13 @@ Elendril's Briareus V4 separated evidence handling from the ability to answer ne
 
 ## Run one combined Kaggle campaign
 
-1. Import **BALAH_ECHO_T4X2.ipynb** into Kaggle. Select **GPU T4 ×2**, enable **Internet** for the pinned public source and choose **Save Version → Save & Run All**. No dataset or secret is needed for the first run.
+1. Import [BALAH_ECHO_T4X2.ipynb](../../notebooks/BALAH_ECHO_T4X2.ipynb) into Kaggle. Select **GPU T4 ×2**, enable **Internet** for the pinned public source and choose **Save Version → Save & Run All**. No dataset or secret is needed for the first run.
 2. The notebook checks the pinned commit, both GPUs, Palantiri doctor and shields, Gauntlet selfcheck, v4 and IVIL calibrations, and the Echo tests. Each worker independently checks Stage 0 before fitting. A failure is logged separately from performance. The notebook expects Python 3.11+, PyTorch with CUDA, NumPy and pytest.
 3. The two workers have a 325-minute training budget after preflight, plus 20 minutes reserved for export. This is a budget, not a measured T4 duration. Each worker prints projected training time at 512-update intervals. The 36 fits per lane need roughly 44 ms per update or faster for a single session, before per-fit overhead. Smaller widths come first. No filler work is scheduled.
 4. Return **Echo/ECHO_SUMMARY.zip** from the output. Keep **Echo/ECHO_RESUME.zip**. The summary contains per-arm curves, test metrics, preflight and live scorecards, Stage 2 comparison, failure receipts and pending jobs. Resume contains full in-progress checkpoints and completed handoff bundles. Each **result.json** records the model fingerprint and replay result.
 5. If partial, attach one matching resume archive as input in the next session and run the same notebook. It accepts either the ZIP or its expanded directory. Restore only your own outputs. Keep the same source, accelerator type and PyTorch version. Completed results are skipped, and unfinished jobs load model, AdamW, RNG and step cursor. An interrupted open interval may repeat. After an abrupt kernel termination before export, recovery depends on what Kaggle persisted.
+
+Pinned source is `4252b88dc2a41e433dbf66dbf22ee3d3e4644fb7`. The notebook passed Palantiri byte and parsed-content checks, nbformat validation, cell compilation and a dry run of the launch sequence with the two devices and external calls simulated. Dual-T4 performance is unmeasured.
 
 ## Two worlds with identical one-step disagreement
 
