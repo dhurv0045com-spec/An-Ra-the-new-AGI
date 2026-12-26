@@ -1,0 +1,256 @@
+{
+  "start": 951,
+  "histories": 8,
+  "summary": {
+    "familiar": {
+      "raw": {
+        "exact": 29,
+        "wrong": 0,
+        "labels": 3855,
+        "symbols": 32520,
+        "tried": 29,
+        "limited": 0,
+        "n": 32,
+        "early": 29,
+        "outcomes": "++++++++++++++++++++---+++++++++",
+        "restricted": 420
+      },
+      "fixed": {
+        "exact": 29,
+        "wrong": 0,
+        "labels": 3855,
+        "symbols": 32520,
+        "tried": 31,
+        "limited": 0,
+        "n": 32,
+        "early": 29,
+        "outcomes": "++++++++++++++++++++---+++++++++",
+        "restricted": 420
+      },
+      "rank": {
+        "exact": 29,
+        "wrong": 0,
+        "labels": 3855,
+        "symbols": 32511,
+        "tried": 43,
+        "limited": 0,
+        "n": 32,
+        "early": 26,
+        "outcomes": "++++++++++++++++++++---+++++++++",
+        "restricted": 436
+      },
+      "pause": {
+        "exact": 29,
+        "wrong": 0,
+        "labels": 3857,
+        "symbols": 32517,
+        "tried": 52,
+        "limited": 0,
+        "n": 32,
+        "early": 25,
+        "outcomes": "++++++++++++++++++++---+++++++++",
+        "restricted": 450
+      }
+    },
+    "shift": {
+      "raw": {
+        "exact": 3,
+        "wrong": 0,
+        "labels": 4050,
+        "symbols": 31338,
+        "tried": 31,
+        "limited": 0,
+        "n": 32,
+        "early": 2,
+        "outcomes": "-----------------++------------+",
+        "restricted": 3432
+      },
+      "fixed": {
+        "exact": 25,
+        "wrong": 0,
+        "labels": 3861,
+        "symbols": 32572,
+        "tried": 279,
+        "limited": 0,
+        "n": 32,
+        "early": 5,
+        "outcomes": "+++++-+++-+++-+-+-++++-++-++++++",
+        "restricted": 616
+      },
+      "rank": {
+        "exact": 31,
+        "wrong": 0,
+        "labels": 3858,
+        "symbols": 32582,
+        "tried": 103,
+        "limited": 0,
+        "n": 32,
+        "early": 24,
+        "outcomes": "++++++++++++++++++++++-+++++++++",
+        "restricted": 355
+      },
+      "pause": {
+        "exact": 29,
+        "wrong": 0,
+        "labels": 3866,
+        "symbols": 32457,
+        "tried": 83,
+        "limited": 2,
+        "n": 32,
+        "early": 24,
+        "outcomes": "++++++++-+++++++++++-+-+++++++++",
+        "restricted": 545
+      }
+    },
+    "independent": {
+      "raw": {
+        "exact": 3,
+        "wrong": 0,
+        "labels": 4027,
+        "symbols": 31586,
+        "tried": 30,
+        "limited": 0,
+        "n": 32,
+        "early": 1,
+        "outcomes": "--------+-----------------+---+-",
+        "restricted": 3513
+      },
+      "fixed": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 4036,
+        "symbols": 31424,
+        "tried": 269,
+        "limited": 0,
+        "n": 32,
+        "early": 1,
+        "outcomes": "--------+-----------------+-----",
+        "restricted": 3639
+      },
+      "rank": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 4036,
+        "symbols": 31424,
+        "tried": 269,
+        "limited": 0,
+        "n": 32,
+        "early": 1,
+        "outcomes": "--------+-----------------+-----",
+        "restricted": 3639
+      },
+      "pause": {
+        "exact": 3,
+        "wrong": 0,
+        "labels": 4026,
+        "symbols": 31519,
+        "tried": 168,
+        "limited": 13,
+        "n": 32,
+        "early": 1,
+        "outcomes": "--------+-----------------+---+-",
+        "restricted": 3518
+      }
+    },
+    "return": {
+      "raw": {
+        "exact": 30,
+        "wrong": 0,
+        "labels": 3847,
+        "symbols": 32552,
+        "tried": 30,
+        "limited": 0,
+        "n": 32,
+        "early": 30,
+        "outcomes": "++++++++++++++++++++-+-+++++++++",
+        "restricted": 378
+      },
+      "fixed": {
+        "exact": 30,
+        "wrong": 0,
+        "labels": 3847,
+        "symbols": 32552,
+        "tried": 36,
+        "limited": 0,
+        "n": 32,
+        "early": 30,
+        "outcomes": "++++++++++++++++++++-+-+++++++++",
+        "restricted": 378
+      },
+      "rank": {
+        "exact": 30,
+        "wrong": 0,
+        "labels": 3844,
+        "symbols": 32541,
+        "tried": 62,
+        "limited": 0,
+        "n": 32,
+        "early": 25,
+        "outcomes": "++++++++++++++++++++-+-+++++++++",
+        "restricted": 418
+      },
+      "pause": {
+        "exact": 30,
+        "wrong": 0,
+        "labels": 3844,
+        "symbols": 32546,
+        "tried": 84,
+        "limited": 0,
+        "n": 32,
+        "early": 25,
+        "outcomes": "++++++++++++++++++++-+-+++++++++",
+        "restricted": 450
+      }
+    },
+    "all": {
+      "raw": {
+        "exact": 65,
+        "wrong": 0,
+        "labels": 15779,
+        "symbols": 127996,
+        "tried": 120,
+        "limited": 0,
+        "n": 128,
+        "early": 62,
+        "outcomes": "++++--------++++--------+++++++++++++-------++++--------++++++++++++-----++-++++-----------+-+-+++++--+-----++++--+----+++++++++",
+        "restricted": 7743
+      },
+      "fixed": {
+        "exact": 86,
+        "wrong": 0,
+        "labels": 15599,
+        "symbols": 129068,
+        "tried": 615,
+        "limited": 0,
+        "n": 128,
+        "early": 65,
+        "outcomes": "++++----++++++++----+-+++++++++++++++---+-++++++----+-+-++++++++++++----+-++++++----++-+---+-+-+++++--+-+-++++++----++++++++++++",
+        "restricted": 5053
+      },
+      "rank": {
+        "exact": 92,
+        "wrong": 0,
+        "labels": 15593,
+        "symbols": 129058,
+        "tried": 477,
+        "limited": 0,
+        "n": 128,
+        "early": 76,
+        "outcomes": "++++----++++++++----+++++++++++++++++---++++++++----++++++++++++++++----++++++++----++-+---+-+-+++++--+-++++++++----++++++++++++",
+        "restricted": 4848
+      },
+      "pause": {
+        "exact": 91,
+        "wrong": 0,
+        "labels": 15593,
+        "symbols": 129039,
+        "tried": 387,
+        "limited": 15,
+        "n": 128,
+        "early": 75,
+        "outcomes": "++++----++++++++----+++++++++++++++++----+++++++----++++++++++++++++----++++++++-----+-+---+-+-+++++--+-++++++++--+-++++++++++++",
+        "restricted": 4963
+      }
+    }
+  }
+}

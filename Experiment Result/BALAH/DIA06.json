@@ -1,0 +1,291 @@
+{
+  "start": 901,
+  "histories": 6,
+  "summary": {
+    "familiar": {
+      "raw": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2903,
+        "symbols": 24468,
+        "tried": 24,
+        "n": 24,
+        "early": 24,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 96
+      },
+      "fixed": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2903,
+        "symbols": 24468,
+        "tried": 29,
+        "n": 24,
+        "early": 24,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 96
+      },
+      "persistent": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2902,
+        "symbols": 24459,
+        "tried": 53,
+        "n": 24,
+        "early": 21,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 130
+      },
+      "rank": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2903,
+        "symbols": 24464,
+        "tried": 50,
+        "n": 24,
+        "early": 21,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 127
+      },
+      "adaptive": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2903,
+        "symbols": 24464,
+        "tried": 50,
+        "n": 24,
+        "early": 21,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 127
+      }
+    },
+    "shift": {
+      "raw": {
+        "exact": 3,
+        "wrong": 0,
+        "labels": 2975,
+        "symbols": 23659,
+        "tried": 24,
+        "n": 24,
+        "early": 2,
+        "outcomes": "+------------+--+-------",
+        "restricted": 2427
+      },
+      "fixed": {
+        "exact": 22,
+        "wrong": 0,
+        "labels": 2862,
+        "symbols": 24468,
+        "tried": 179,
+        "n": 24,
+        "early": 4,
+        "outcomes": "+++++++++++++++-+++++-++",
+        "restricted": 320
+      },
+      "persistent": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2889,
+        "symbols": 24472,
+        "tried": 65,
+        "n": 24,
+        "early": 19,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 153
+      },
+      "rank": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2888,
+        "symbols": 24466,
+        "tried": 64,
+        "n": 24,
+        "early": 20,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 151
+      },
+      "adaptive": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2888,
+        "symbols": 24466,
+        "tried": 64,
+        "n": 24,
+        "early": 20,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 151
+      }
+    },
+    "independent": {
+      "raw": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 3033,
+        "symbols": 23603,
+        "tried": 24,
+        "n": 24,
+        "early": 0,
+        "outcomes": "--------------------+-+-",
+        "restricted": 2682
+      },
+      "fixed": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 3039,
+        "symbols": 23530,
+        "tried": 231,
+        "n": 24,
+        "early": 0,
+        "outcomes": "--------------------+-+-",
+        "restricted": 2689
+      },
+      "persistent": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 3039,
+        "symbols": 23530,
+        "tried": 231,
+        "n": 24,
+        "early": 0,
+        "outcomes": "--------------------+-+-",
+        "restricted": 2689
+      },
+      "rank": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 3039,
+        "symbols": 23530,
+        "tried": 231,
+        "n": 24,
+        "early": 0,
+        "outcomes": "--------------------+-+-",
+        "restricted": 2689
+      },
+      "adaptive": {
+        "exact": 2,
+        "wrong": 0,
+        "labels": 3039,
+        "symbols": 23530,
+        "tried": 231,
+        "n": 24,
+        "early": 0,
+        "outcomes": "--------------------+-+-",
+        "restricted": 2689
+      }
+    },
+    "return": {
+      "raw": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2900,
+        "symbols": 24495,
+        "tried": 24,
+        "n": 24,
+        "early": 24,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 96
+      },
+      "fixed": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2900,
+        "symbols": 24495,
+        "tried": 25,
+        "n": 24,
+        "early": 24,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 96
+      },
+      "persistent": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2899,
+        "symbols": 24485,
+        "tried": 28,
+        "n": 24,
+        "early": 24,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 99
+      },
+      "rank": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2899,
+        "symbols": 24486,
+        "tried": 31,
+        "n": 24,
+        "early": 22,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 104
+      },
+      "adaptive": {
+        "exact": 24,
+        "wrong": 0,
+        "labels": 2899,
+        "symbols": 24486,
+        "tried": 31,
+        "n": 24,
+        "early": 22,
+        "outcomes": "++++++++++++++++++++++++",
+        "restricted": 104
+      }
+    },
+    "all": {
+      "raw": {
+        "exact": 53,
+        "wrong": 0,
+        "labels": 11811,
+        "symbols": 96225,
+        "tried": 96,
+        "n": 96,
+        "early": 50,
+        "outcomes": "+---++++----++++++++--------++++----++++----++++++++-+------+++++---++++----++++++++----+-+-++++",
+        "restricted": 5301
+      },
+      "fixed": {
+        "exact": 72,
+        "wrong": 0,
+        "labels": 11704,
+        "symbols": 96961,
+        "tried": 464,
+        "n": 96,
+        "early": 52,
+        "outcomes": "++++++++----++++++++++++----++++++++++++----+++++++++++-----++++++++++++----+++++++++-+++-+-++++",
+        "restricted": 3201
+      },
+      "persistent": {
+        "exact": 74,
+        "wrong": 0,
+        "labels": 11729,
+        "symbols": 96946,
+        "tried": 377,
+        "n": 96,
+        "early": 64,
+        "outcomes": "++++++++----++++++++++++----++++++++++++----++++++++++++----++++++++++++----+++++++++++++-+-++++",
+        "restricted": 3071
+      },
+      "rank": {
+        "exact": 74,
+        "wrong": 0,
+        "labels": 11729,
+        "symbols": 96946,
+        "tried": 376,
+        "n": 96,
+        "early": 63,
+        "outcomes": "++++++++----++++++++++++----++++++++++++----++++++++++++----++++++++++++----+++++++++++++-+-++++",
+        "restricted": 3071
+      },
+      "adaptive": {
+        "exact": 74,
+        "wrong": 0,
+        "labels": 11729,
+        "symbols": 96946,
+        "tried": 376,
+        "n": 96,
+        "early": 63,
+        "outcomes": "++++++++----++++++++++++----++++++++++++----++++++++++++----++++++++++++----+++++++++++++-+-++++",
+        "restricted": 3071
+      }
+    }
+  }
+}
