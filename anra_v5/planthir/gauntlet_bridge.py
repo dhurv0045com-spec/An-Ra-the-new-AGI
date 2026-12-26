@@ -1856,6 +1856,116 @@ class GauntletBridge:
             )
         )
 
+    @staticmethod
+    def discover_ivil_probes(
+        *,
+        category: str | None = None,
+    ) -> dict[str, Any]:
+        """Discover GAUNTLET IVIL v2.0 first-principles probes and AGI primitives read-only."""
+
+        from gauntlet.ivil import (
+            AGI_PRIMITIVES,
+            GAUNTLET_IVIL_VERSION,
+            IVIL_PROBE_SPECS,
+        )
+
+        cat_norm = category.strip().lower() if isinstance(category, str) and category.strip() else None
+        probes: list[dict[str, Any]] = []
+        for spec, _ in IVIL_PROBE_SPECS:
+            pillar = str(getattr(spec, "pillar", "")).lower()
+            if cat_norm is not None and pillar != cat_norm:
+                continue
+            probes.append(
+                {
+                    "probe_id": str(spec.probe_id),
+                    "pillar": str(getattr(spec, "pillar", "")),
+                    "name": str(spec.name),
+                    "description": str(getattr(spec, "description", "")),
+                }
+            )
+        return {
+            "schema": "anra-planthir-gauntlet-ivil-discovery-v1",
+            "gauntlet_ivil_version": str(GAUNTLET_IVIL_VERSION),
+            "total_probes": len(IVIL_PROBE_SPECS),
+            "matched_count": len(probes),
+            "agi_primitives": list(AGI_PRIMITIVES),
+            "probes": probes,
+        }
+
+    @staticmethod
+    def calibrate_ivil() -> dict[str, Any]:
+        """Run GAUNTLET IVIL v2.0 self-calibration across all registered probes."""
+
+        from gauntlet.ivil import run_ivil_self_calibration
+
+        return dict(sanitize_for_json(run_ivil_self_calibration()))
+
+    @staticmethod
+    def run_ivil_discovery(
+        subjects: Sequence[Any],
+        *,
+        probe_ids: Sequence[str] | None = None,
+        out_dir: Path | str | None = None,
+        run_cross_runtime: bool = True,
+        batch_sizes: Sequence[int] = (1, 8, 64, 512, 4096),
+        bench_repeats: int = 5,
+    ) -> dict[str, Any]:
+        """Run GAUNTLET IVIL v2.0 suite with honest routing_summary separating ADAPTER_ERROR from model failures."""
+
+        from gauntlet.ivil import GAUNTLET_IVIL_VERSION, run_ivil_suite
+
+        raw = run_ivil_suite(
+            subjects,
+            probe_ids=probe_ids,
+            out_dir=out_dir,
+            run_cross_runtime=bool(run_cross_runtime),
+            batch_sizes=tuple(int(b) for b in batch_sizes),
+            bench_repeats=int(bench_repeats),
+        )
+        rep = dict(sanitize_for_json(raw))
+
+        adapter_errors: list[dict[str, Any]] = []
+        for sr in rep.get("subjects") or ():
+            sid = str((sr.get("identity") or {}).get("subject_id") or "")
+            for pr in sr.get("probes") or ():
+                if str(pr.get("status")) == "ADAPTER_ERROR":
+                    rc = dict(pr.get("root_cause") or {})
+                    adapter_errors.append(
+                        {
+                            "subject_id": sid,
+                            "probe_id": str(pr.get("probe_id") or ""),
+                            "error_class": str(rc.get("error_class") or "RUNTIME_EXECUTION_FAILURE"),
+                            "code": str(rc.get("code") or "ADAPTER_ERROR"),
+                            "detail": str(rc.get("detail") or pr.get("reason") or ""),
+                        }
+                    )
+
+        agi = dict(rep.get("agi_discovery") or {})
+        bottlenecks_by_subject: dict[str, dict[str, Any]] = {}
+        for sid, bn in dict(agi.get("bottlenecks") or {}).items():
+            bn_d = dict(bn or {})
+            bottlenecks_by_subject[str(sid)] = {
+                "earliest_stage_index": bn_d.get("earliest_stage_index"),
+                "earliest_stage_name": bn_d.get("earliest_stage_name"),
+                "failing_probes": list(bn_d.get("failing_probes") or ()),
+                "root_codes": list(bn_d.get("root_codes") or ()),
+                "recommended_mutations": list(bn_d.get("recommended_mutations") or ()),
+            }
+
+        artifact_files = dict(rep.get("output_paths") or {})
+        rep["gauntlet_ivil_version"] = str(rep.get("gauntlet_ivil_version") or GAUNTLET_IVIL_VERSION)
+        rep["routing_summary"] = {
+            "schema": "anra-planthir-ivil-routing-v1",
+            "totals": dict(rep.get("totals") or {}),
+            "adapter_errors": adapter_errors,
+            "has_adapter_error": bool(adapter_errors),
+            "bottlenecks_by_subject": bottlenecks_by_subject,
+            "shared_frontier_blind_spots": dict(agi.get("shared_frontier_blind_spots") or {}),
+            "donor_hybrid_proposals": list(agi.get("donor_hybrid_proposals") or ()),
+            "artifact_files": artifact_files,
+        }
+        return rep
+
 
 __all__ = [
     "CONFIRMATION_EVIDENCE_SCHEMA",

@@ -1,5 +1,15 @@
 # Hexcore research index
 
+[Xavier Iron (pure Rust zero-dependency engine) 4-way benchmark](Experiment%20Result/Xavier-Iron/README.md)
+
+[Xavier Iron `XavierIronSeq` (pure Rust) GAUNTLET v4.0 report (`7/14` PASS, `C03=1.0000`)](Experiment%20Result/Gauntlet/XAVIER_IRON_SEQ_GAUNTLET_V4.md)
+
+[Xavier Iron sensor MLP (pure Rust) GAUNTLET v4.0 report](Experiment%20Result/Gauntlet/XAVIER_IRON_GAUNTLET_V4.md)
+
+[Xavier 12 C++20 sequence transformer (`Xavier12SeqCpp`) GAUNTLET v4.0 report](Experiment%20Result/Gauntlet/XAVIER12_CPP_SEQ_GAUNTLET_V4.md)
+
+[Xavier 12 C++20 native zero-dependency model and training stack](Experiment%20Result/Xavier12-Cpp/README.md)
+
 [Xavier 12 zero-forgetting continual neural intelligence](Experiment%20Result/Xavier12/README.md)
 
 [Xavier 11 observation-driven experiment design and backbone updates](Experiment%20Result/Xavier11/README.md)

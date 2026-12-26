@@ -1866,6 +1866,9 @@ def exact_mcnemar_test(
         if 2 * k == discordant:
             p_value = 1.0
             method = "exact_symmetry"
+        elif k == 0:
+            p_value = min(1.0, math.ldexp(2.0, -discordant))
+            method = "exact_ldexp"
         elif discordant <= 512:
             num = sum(math.comb(discordant, i) for i in range(k + 1))
             tail = math.ldexp(float(num), -discordant)

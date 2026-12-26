@@ -1,0 +1,695 @@
+{
+  "schema": "anra-xavier12-cpp-gauntlet-v4-summary",
+  "timestamp_utc": "2026-12-25T18:56:15Z",
+  "source_commit": "5714c4d07d6b6266788117f806644fdf22245ef0",
+  "simd": "AVX2+FMA",
+  "selfcheck_passed": true,
+  "calibrate_v4_passed": true,
+  "calibrate_v4_total_testers": 28,
+  "palantiri_shields": {
+    "passed": true,
+    "passed_shields": 10,
+    "total_shields": 10
+  },
+  "total_adapter_errors": 0,
+  "numeric_readout_suite": {
+    "stage0_counts": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_before_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_after_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "stage2_counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 10,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval_exact_parity": true,
+    "stage0_verdicts": [
+      {
+        "test_id": "H01",
+        "name": "3-Probe CUDA & IOContract Handshake",
+        "status": "PASS",
+        "metric_name": "handshake_pass",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D01",
+        "name": "Dataset Schema & Oracle Solvability",
+        "status": "PASS",
+        "metric_name": "oracle_solvability_rate",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D02",
+        "name": "Train/Eval Leakage & Dedup Audit",
+        "status": "PASS",
+        "metric_name": "split_disjoint_rate",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D03",
+        "name": "Counterfactual Pair Validity & Shortcuts",
+        "status": "PASS",
+        "metric_name": "counterfactual_pair_validity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D04",
+        "name": "Identifiability & n_eff Replication Guard",
+        "status": "PASS",
+        "metric_name": "effective_replication_ratio",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "L01",
+        "name": "Autograd vs Finite-Diff Gradient Parity",
+        "status": "PASS",
+        "metric_name": "autograd_fd_cosine",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "L02",
+        "name": "Objective Cancellation & Balance Guard",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "weight_sensitivity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "L03",
+        "name": "Microbatch & Exact-Resume Parity",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "microbatch_parity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A01",
+        "name": "Causal Mask, Shape & Dtype Stability",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "causal_mask_invariance",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A02",
+        "name": "Parameter & Mechanism Gradient Reachability",
+        "status": "PASS",
+        "metric_name": "reachable_param_fraction",
+        "metric_value": null,
+        "failure_code": null
+      }
+    ],
+    "stage1_after_verdicts": [
+      {
+        "test_id": "I01",
+        "name": "Frozen Weight Immutability & Eval Mode",
+        "status": "PASS",
+        "metric_name": "weight_immutable",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I02",
+        "name": "Determinism & Serial/Batch Parity",
+        "status": "PASS",
+        "metric_name": "serial_batch_parity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I03",
+        "name": "Strict Parser Shield & Truncation Guard",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A03",
+        "name": "Causal Ablation vs Norm-Matched Sham",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A04",
+        "name": "Adaptive Stopping Execution Coupling",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "stopping_coupling",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C01",
+        "name": "Compositional Depth Generalization",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C02",
+        "name": "Relational & Graph Hop Reasoning",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C03",
+        "name": "Non-Monotonic Tombstone Memory Revision",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C04",
+        "name": "Active Information Acquisition (Bellman VOI)",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C05",
+        "name": "4-View Counterfactual Evidence Incorporation",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C06",
+        "name": "Few-Shot Rule Adaptation & Controls",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C07",
+        "name": "Unseen-Renderer Format Transfer",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E01",
+        "name": "Parameter, VRAM & RSS Footprint",
+        "status": "PASS",
+        "metric_name": "parameter_count",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E02",
+        "name": "Batched Inference Throughput & Hardware",
+        "status": "PASS",
+        "metric_name": "cases_per_sec",
+        "metric_value": null,
+        "failure_code": null
+      }
+    ],
+    "cold_eval_verdicts": [
+      {
+        "test_id": "I01",
+        "name": "Frozen Weight Immutability & Eval Mode",
+        "status": "PASS",
+        "metric_name": "weight_immutable",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I02",
+        "name": "Determinism & Serial/Batch Parity",
+        "status": "PASS",
+        "metric_name": "serial_batch_parity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I03",
+        "name": "Strict Parser Shield & Truncation Guard",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A03",
+        "name": "Causal Ablation vs Norm-Matched Sham",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A04",
+        "name": "Adaptive Stopping Execution Coupling",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "stopping_coupling",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C01",
+        "name": "Compositional Depth Generalization",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C02",
+        "name": "Relational & Graph Hop Reasoning",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C03",
+        "name": "Non-Monotonic Tombstone Memory Revision",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C04",
+        "name": "Active Information Acquisition (Bellman VOI)",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C05",
+        "name": "4-View Counterfactual Evidence Incorporation",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C06",
+        "name": "Few-Shot Rule Adaptation & Controls",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C07",
+        "name": "Unseen-Renderer Format Transfer",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "score",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E01",
+        "name": "Parameter, VRAM & RSS Footprint",
+        "status": "PASS",
+        "metric_name": "parameter_count",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E02",
+        "name": "Batched Inference Throughput & Hardware",
+        "status": "PASS",
+        "metric_name": "cases_per_sec",
+        "metric_value": null,
+        "failure_code": null
+      }
+    ]
+  },
+  "choice_scorer_suite": {
+    "stage0_counts": {
+      "PASS": 7,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 3,
+      "ADAPTER_ERROR": 0
+    },
+    "stage1_live_counts": {
+      "PASS": 5,
+      "FAIL": 8,
+      "NOT_APPLICABLE": 1,
+      "ADAPTER_ERROR": 0
+    },
+    "stage2_counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 4,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval_counts": {
+      "PASS": 5,
+      "FAIL": 8,
+      "NOT_APPLICABLE": 1,
+      "ADAPTER_ERROR": 0
+    },
+    "cold_eval_exact_parity": true,
+    "stage0_verdicts": [
+      {
+        "test_id": "H01",
+        "name": "3-Probe CUDA & IOContract Handshake",
+        "status": "PASS",
+        "metric_name": "handshake_pass",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D01",
+        "name": "Dataset Schema & Oracle Solvability",
+        "status": "PASS",
+        "metric_name": "oracle_solvability_rate",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D02",
+        "name": "Train/Eval Leakage & Dedup Audit",
+        "status": "PASS",
+        "metric_name": "split_disjoint_rate",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D03",
+        "name": "Counterfactual Pair Validity & Shortcuts",
+        "status": "PASS",
+        "metric_name": "counterfactual_pair_validity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "D04",
+        "name": "Identifiability & n_eff Replication Guard",
+        "status": "PASS",
+        "metric_name": "effective_replication_ratio",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "L01",
+        "name": "Autograd vs Finite-Diff Gradient Parity",
+        "status": "PASS",
+        "metric_name": "autograd_fd_cosine",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "L02",
+        "name": "Objective Cancellation & Balance Guard",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "weight_sensitivity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "L03",
+        "name": "Microbatch & Exact-Resume Parity",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "microbatch_parity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A01",
+        "name": "Causal Mask, Shape & Dtype Stability",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "causal_mask_invariance",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A02",
+        "name": "Parameter & Mechanism Gradient Reachability",
+        "status": "PASS",
+        "metric_name": "reachable_param_fraction",
+        "metric_value": null,
+        "failure_code": null
+      }
+    ],
+    "stage1_live_verdicts": [
+      {
+        "test_id": "I01",
+        "name": "Frozen Weight Immutability & Eval Mode",
+        "status": "PASS",
+        "metric_name": "weight_immutable",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I02",
+        "name": "Determinism & Serial/Batch Parity",
+        "status": "PASS",
+        "metric_name": "serial_batch_parity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I03",
+        "name": "Strict Parser Shield & Truncation Guard",
+        "status": "PASS",
+        "metric_name": "non_truncation_rate",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A03",
+        "name": "Causal Ablation vs Norm-Matched Sham",
+        "status": "FAIL",
+        "metric_name": "causal_net_drop",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A04",
+        "name": "Adaptive Stopping Execution Coupling",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "stopping_coupling",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C01",
+        "name": "Compositional Depth Generalization",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C02",
+        "name": "Relational & Graph Hop Reasoning",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C03",
+        "name": "Non-Monotonic Tombstone Memory Revision",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C04",
+        "name": "Active Information Acquisition (Bellman VOI)",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C05",
+        "name": "4-View Counterfactual Evidence Incorporation",
+        "status": "FAIL",
+        "metric_name": "parent_joint_accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C06",
+        "name": "Few-Shot Rule Adaptation & Controls",
+        "status": "FAIL",
+        "metric_name": "clean_4shot_accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C07",
+        "name": "Unseen-Renderer Format Transfer",
+        "status": "FAIL",
+        "metric_name": "unseen_renderer_accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E01",
+        "name": "Parameter, VRAM & RSS Footprint",
+        "status": "PASS",
+        "metric_name": "parameter_count",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E02",
+        "name": "Batched Inference Throughput & Hardware",
+        "status": "PASS",
+        "metric_name": "cases_per_sec",
+        "metric_value": null,
+        "failure_code": null
+      }
+    ],
+    "cold_eval_verdicts": [
+      {
+        "test_id": "I01",
+        "name": "Frozen Weight Immutability & Eval Mode",
+        "status": "PASS",
+        "metric_name": "weight_immutable",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I02",
+        "name": "Determinism & Serial/Batch Parity",
+        "status": "PASS",
+        "metric_name": "serial_batch_parity",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "I03",
+        "name": "Strict Parser Shield & Truncation Guard",
+        "status": "PASS",
+        "metric_name": "non_truncation_rate",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A03",
+        "name": "Causal Ablation vs Norm-Matched Sham",
+        "status": "FAIL",
+        "metric_name": "causal_net_drop",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "A04",
+        "name": "Adaptive Stopping Execution Coupling",
+        "status": "NOT_APPLICABLE",
+        "metric_name": "stopping_coupling",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C01",
+        "name": "Compositional Depth Generalization",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C02",
+        "name": "Relational & Graph Hop Reasoning",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C03",
+        "name": "Non-Monotonic Tombstone Memory Revision",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C04",
+        "name": "Active Information Acquisition (Bellman VOI)",
+        "status": "FAIL",
+        "metric_name": "accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C05",
+        "name": "4-View Counterfactual Evidence Incorporation",
+        "status": "FAIL",
+        "metric_name": "parent_joint_accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C06",
+        "name": "Few-Shot Rule Adaptation & Controls",
+        "status": "FAIL",
+        "metric_name": "clean_4shot_accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "C07",
+        "name": "Unseen-Renderer Format Transfer",
+        "status": "FAIL",
+        "metric_name": "unseen_renderer_accuracy",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E01",
+        "name": "Parameter, VRAM & RSS Footprint",
+        "status": "PASS",
+        "metric_name": "parameter_count",
+        "metric_value": null,
+        "failure_code": null
+      },
+      {
+        "test_id": "E02",
+        "name": "Batched Inference Throughput & Hardware",
+        "status": "PASS",
+        "metric_name": "cases_per_sec",
+        "metric_value": null,
+        "failure_code": null
+      }
+    ]
+  }
+}
