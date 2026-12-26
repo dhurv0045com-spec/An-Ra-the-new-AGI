@@ -486,7 +486,8 @@ class AdaptiveLatentThoughtCore(nn.Module):
         steps = max(1, steps)
         bsz, seq, _ = h0.shape
         h = h0
-        rem = h0.new_ones(bsz)
+        # A global halting decision leaks future tokens into each prefix.
+        rem = h0.new_ones((bsz, seq if causal else 1))
         halt_probs = []
         states = []
         res_norms = []
@@ -505,8 +506,12 @@ class AdaptiveLatentThoughtCore(nn.Module):
             states.append(h)
             steps_executed = k + 1
 
-            pooled = self.halt_norm(h.mean(dim=1))
-            lam_k = torch.sigmoid(self.halt_head(pooled)).squeeze(-1)  # [B]
+            if causal:
+                count = torch.arange(1, seq + 1, device=h.device).view(1, seq, 1)
+                pooled = self.halt_norm((h.float().cumsum(1) / count).to(h.dtype))
+            else:
+                pooled = self.halt_norm(h.mean(dim=1, keepdim=True))
+            lam_k = torch.sigmoid(self.halt_head(pooled)).squeeze(-1)  # [B, T or 1]
             if k == steps - 1:
                 pk = rem
             else:
@@ -515,15 +520,15 @@ class AdaptiveLatentThoughtCore(nn.Module):
             rem = (rem - pk).clamp_min(0.0)
 
             if (not self.training) and (early_exit_threshold is not None) and (k + 1 < steps):
-                if float((1.0 - rem).mean().item()) >= early_exit_threshold:
-                    # Allocate residual mass cleanly to final executed step
-                    halt_probs[-1] = halt_probs[-1] + rem
-                    rem = torch.zeros_like(rem)
+                done = (1.0 - rem) >= early_exit_threshold
+                halt_probs[-1] = halt_probs[-1] + rem * done
+                rem = rem.masked_fill(done, 0.0)
+                if bool(done.all()):
                     break
 
-        p_mat = torch.stack(halt_probs, dim=1)  # [B, K]
-        st_stack = torch.stack(states, dim=1)  # [B, K, T, D]
-        h_out = (p_mat[:, :, None, None] * st_stack).sum(dim=1)
+        p_mat = torch.stack(halt_probs, dim=1)  # [B, K, T or 1]
+        st_stack = torch.stack(states, dim=1)
+        h_out = (p_mat.unsqueeze(-1) * st_stack).sum(dim=1)
 
         if self.ablation_mode == "sham":
             # Norm-matched sham replacing thought delta
@@ -538,7 +543,7 @@ class AdaptiveLatentThoughtCore(nn.Module):
         q_list = [((1.0 - lp) ** j) * lp for j in range(k_exec - 1)]
         q_list.append(max(1e-8, 1.0 - sum(q_list)))
         q_vec = torch.tensor(q_list, device=h0.device, dtype=torch.float32).clamp_min(1e-8)
-        p_fp = p_mat.float().clamp_min(1e-8)
+        p_fp = p_mat.transpose(1, 2).reshape(-1, k_exec).float().clamp_min(1e-8)
         halt_kl = (p_fp * (p_fp.log() - q_vec.log())).sum(dim=1).mean()
         step_idx = torch.arange(1, k_exec + 1, device=h0.device, dtype=torch.float32)
         expected_steps = float((p_fp * step_idx[None, :]).sum(dim=1).mean().detach().item())

@@ -147,9 +147,12 @@ class Laboratory:
         finally:
             del self.history[start:]
         if self.width and width > self.width:
-            self.frozen[self.width] = deepcopy(self.model).eval().requires_grad_(False)
+            self._seal_width()
         self.width = width
         self.history.append((torch.cat(xs), torch.cat(ys), audit, check))
+
+    def _seal_width(self):
+        self.frozen[self.width] = deepcopy(self.model).eval().requires_grad_(False)
 
     @torch.no_grad()
     def predict(self, x):
