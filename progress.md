@@ -1071,3 +1071,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Added bounded inference over group counts. Three-rule screen solved 76/96 versus 56/96 fixed two-group. Preferred three groups on 43/48 later trials.
 - A single exception left a second group active. See docs/BALAH/DIA10.md. Next compare provisional versus persistent explanations on matched histories and repeat three-rule tests.
 - Five CPU panels and 72 tests passed execution. No GPU, remote training or neural changes.
+
+### 2026-12-27 | Codex | DIA-11 rare skill retention
+- Keep DIA-10 adaptive voting. Suppressing singleton votes tied 47/60 after an exception and lost 11/18 vs 13/18 on rare returns. Three-rule repeat 79 vs 81/96.
+- With identical correct evidence, suppression worsened rare rank 49 times and improved it 14 times in 128 pairs. See docs/BALAH/DIA11.md.
+- CPU only. 77 tests, Ruff, Gauntlet and Palantiri through Level 9 passed. Next compare active example selection with random selection on held-out queries.
