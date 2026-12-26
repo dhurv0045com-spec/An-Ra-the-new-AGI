@@ -1001,3 +1001,11 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 ### 2026-12-26 | Antigravity | Sync GAUNTLET IVIL v2.0.0 & Palantiri wrappers onto BALAH
 Synced the 23 canonical paths from `5c497841` (`gauntlet/ivil/`, `gauntlet/__main__.py`, `gauntlet/AGENT.md`, `gauntlet/GAUNTLET.md`, `gauntlet/docs/GAUNTLET_IVIL.md`, `GAUNTLET_AGENT.md`, `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, `anra_v5/planthir/{__main__,agent_tools,design,gauntlet_bridge}.py`, `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, `tests/test_gauntlet_ivil.py`, and `tests/test_planthir_gauntlet_ivil_integration.py`) — bringing GAUNTLET IVIL v2.0.0 (`c9bc3bb8`) and Palantiri wrappers (`e7fff73b`) onto `BALAH` with zero conflicts and zero edits to Optimus-1 / DIA / Briareus V5 files.
 Verified on CPU: `selfcheck` (`True`), `calibrate-v4` (`28/28`), `calibrate-ivil` (`28/28`), and `50 passed in 28.69s` across IVIL, Palantiri IVIL/v4 integration, v4 calibration, statistical stress, and v95 tests.
+
+### 2026-12-26 | Antigravity | Sync Palantiri Level 9 (3da89b73) from palantiri
+- Synced nra_v5/planthir (incl. 
+ative_runtime.py, 15-shield instrument.py, studio.py, gent_tools.py, gauntlet_bridge.py, CLI level9-shield/gauntlet-ivil-calibrate/
+ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGENTS.md, esearch/planthir, and Level 6-9 / manual tests from palantiri (3da89b73).
+- Preserved branch gent.md, gauntlet/, Optimus-1/BALAH files (901f7d51), and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
+

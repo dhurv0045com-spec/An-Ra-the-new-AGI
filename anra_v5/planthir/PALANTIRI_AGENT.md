@@ -1,6 +1,6 @@
-# Palantiri Agent Constitution (`PALANTIRI_AGENT.md` — `PLANTHIR_LEVEL = 8`)
+# Palantiri Agent Constitution (`PALANTIRI_AGENT.md` — `PLANTHIR_LEVEL = 9`)
 
-> **Start here for every AN-RA experiment.** AN-RA is an ML research and engineering project working toward AGI. **Palantiri (`anra_v5.palantiri` / `anra_v5.planthir` / `anra_v5.planter`, `PLANTHIR_LEVEL = 8`)** owns execution, custody, and reproducibility; **GAUNTLET ([`GAUNTLET_AGENT.md`](GAUNTLET_AGENT.md), v2/v3 `73` testers + v4.0 `28` self-calibrated live-GPU testers)** owns independent scientific judgment. Mirrors are kept byte-identical at `PALANTIRI_AGENT.md`, `anra_v5/planthir/PALANTIRI_AGENT.md`, and `research/planthir/PALANTIRI_AGENT.md`. (Branch-specific guidance lives separately in each branch's [`agent.md`](agent.md).)
+> **Start here for every AN-RA experiment.** AN-RA is an ML research and engineering project working toward AGI. **Palantiri (`anra_v5.palantiri` / `anra_v5.planthir` / `anra_v5.planter`, `PLANTHIR_LEVEL = 9`)** owns execution, multi-language runtime custody, recovery, and reproducibility; **GAUNTLET ([`GAUNTLET_AGENT.md`](GAUNTLET_AGENT.md), v2/v3 `73` testers + v4.0 `28` live-GPU testers + v95 judge + IVIL v2.0.0 `28` first-principles probes)** owns independent scientific judgment. Mirrors are kept byte-identical at `PALANTIRI_AGENT.md`, `anra_v5/planthir/PALANTIRI_AGENT.md`, and `research/planthir/PALANTIRI_AGENT.md`. (Branch-specific guidance lives separately in each branch's [`agent.md`](agent.md).)
 
 ---
 
@@ -36,8 +36,10 @@
    python -m anra_v5.palantiri doctor
    python -m anra_v5.palantiri shield
    python -m anra_v5.palantiri scientific-shield
+   python -m anra_v5.palantiri level9-shield
    python -m gauntlet selfcheck
    python -m gauntlet calibrate-v4
+   python -m gauntlet calibrate-ivil
    ```
 
 ---
@@ -85,14 +87,19 @@ Use the connected 3-stage pipeline inside every GPU run (keeps the trained `nn.M
                                checkpoint_path=ckpt_pt, io_contract="choice_scorer",
                                loader_entrypoint="mod:load_fn", snapshot_files=[model_py])
      ```
-   - **Level-8 Scientific Lifecycle:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification -> Palantiri execution -> GAUNTLET measurement -> Diagnostic feedback -> Controlled correction -> Independent confirmation`.
+   - **Level-9 Scientific Lifecycle:** `Scientific question -> Registered hypothesis -> GAUNTLET qualification (v4 + IVIL v2.0) -> Palantiri execution (Python / C++20 / Rust / 2xT4 / TPU v5e-8) -> GAUNTLET measurement -> Diagnostic feedback & evidence-gated hybrid planning -> Controlled correction -> Independent confirmation`.
+   - **Level-9 Multi-Language, IVIL Discovery & Post-V10/Y11 Safeguards:**
+     - **GAUNTLET IVIL v2.0.0 Discovery & Hybrid Compiler:** Call `GauntletBridge.run_ivil_discovery(...)` to map the 6 AGI primitives and 4-stage earliest causal bottlenecks, then `GauntletBridge.compile_ivil_hybrid_plan(ivil_report, source_commit=..., protocol_sha256=...)` to turn only verified donor proposals (citing passing `IVIL-ARCH02`/`ARCH09`/`ALG04`/`ALG05` mechanistic proof, zero `ADAPTER_ERROR`s) into 4-arm preregistered hybrid plans (baseline, donor, hybrid, norm-matched sham).
+     - **Native Multi-Language Runtime Custody (`anra_v5/planthir/native_runtime.py`):** Wrap Python/C++20/Rust engines with `NativeRuntimeSpec`, reject proxy parameter underreporting via `audit_true_parameter_count`, verify compiled binary SHA-256 via `verify_native_binary_custody`, and block tracked `.exe`/`.dll`/`.so`/`.xirs`/`.x12s` via `audit_no_tracked_native_binaries` (`python -m anra_v5.palantiri native-audit ...`).
+     - **Post-V10 / Post-Y11 Hard Gates:** Confirm causal ablations restore weights identically (`compute_module_weight_digest` + `verify_ablation_weight_restoration`), enforce serial-vs-batched parity before cognitive scoring (`audit_serial_vs_batched_parity`), and reject FP16 overflow retry skew across arms (`audit_attempted_vs_successful_retries`).
+     - **V9.5 / VX9.5 Unified Multi-Session Recovery:** Use `run_dual_gpu_campaign`, `load_resume_state`, `discover_resume_archive`, `SelectionReceipt` + `verify_selection_receipt`, `exact_dedup_key`, `estimate_export_disk_bytes`, and `export_session_archives(..., summary_first=True, fallback_on_enospc=True)` (`STORAGE.json` external weight split).
 
 ---
 
 ## 4. Two-Agent Protocol, Paths 1–2 & Quality-First Override Law
 
 Use [`orchestrator_agent.md`](orchestrator_agent.md) to design hypotheses, controls, obligations, and compute budgets, and [`execution_agent.md`](execution_agent.md) to build, run, verify, and archive on `git branch --show-current`.
-- **Path 1 (Existing arms / CLI):** `doctor`, `schema`, `init`, `validate`, `preflight`, `design`, `brief`, `shield`, `scientific-shield`, `gauntlet-discover`, `gauntlet-v4-discover`, `tpu-info`, `tpu-preflight`, `compile-plan`, `run`, `resume`, `inspect-run`, `status`, `obligations`, `plan-notebooks`, `verify-bundle --bundle-dir <dir>`, `replay-bundle --bundle-dir <dir>`, `gauntlet-v4-eval-bundle --bundle <zip>`, `verify-archive --archive <zip>`, `replay-archive --archive <zip>`, `replay-v91 <zip>`, `explain-error --code <CODE>`.
+- **Path 1 (Existing arms / CLI):** `doctor`, `schema`, `init`, `validate`, `preflight`, `design`, `brief`, `shield`, `scientific-shield`, `level9-shield`, `gauntlet-discover`, `gauntlet-v4-discover`, `gauntlet-ivil-discover`, `gauntlet-ivil-calibrate`, `native-audit`, `tpu-info`, `tpu-preflight`, `compile-plan`, `run`, `resume`, `inspect-run`, `status`, `obligations`, `plan-notebooks`, `verify-bundle --bundle-dir <dir>`, `replay-bundle --bundle-dir <dir>`, `gauntlet-v4-eval-bundle --bundle <zip>`, `verify-archive --archive <zip>`, `replay-archive --archive <zip>`, `replay-v91 <zip>`, `explain-error --code <CODE>`.
 - **Path 2 (New architecture / env / loss):** Governed by the **6-Rule Zero-Degradation Specification** (preserve question, treatment, matched controls, hard cases, compute budget, decision rule; compile via `CampaignDesignSpec` or `ExperimentModule`, check `diff_planned_vs_resolved_scope`, verify cold replay via `replay_archive` + `verify.py`).
 
 ### Quality-First Override Law & Closed Feedback Loop
