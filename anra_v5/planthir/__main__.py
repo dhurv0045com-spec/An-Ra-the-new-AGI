@@ -52,6 +52,13 @@ from .instrument import (
     run_fault_injection_suite,
     run_level7_runtime_shield_suite,
     run_level8_scientific_shield_suite,
+    run_level9_scientific_shield_suite,
+)
+from .native_runtime import (
+    NativeRuntimeSpec,
+    audit_no_tracked_native_binaries,
+    audit_true_parameter_count,
+    verify_native_binary_custody,
 )
 from .registry import build_historical_atlas
 from .replay import ReplayVerificationError, build_custody_receipt, independent_replay_bundle
@@ -145,7 +152,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_lvl = sub.add_parser("level", help="Print Level-8 platform architecture, subsystems, backends, and quickstart CLI.")
+    p_lvl = sub.add_parser("level", help="Print Level-9 platform architecture, subsystems, backends, and quickstart CLI.")
     p_ai = sub.add_parser("agent-info", help="Print read-only contract derived from dataclasses and registered backends.")
     p_doc = sub.add_parser("doctor", help="Run fast read-only binding & installation integrity self-check (`green_signal`).")
     p_sch = sub.add_parser("schema", help="Print strict anra-planthir-spec-v1 data-only JSON schema.")
@@ -250,9 +257,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--code", required=True)
 
     sub.add_parser("calibrate", help="Run the 6-fault controlled instrument calibration suite + Level-7 shield on CPU.")
-    p_shd = sub.add_parser("shield", help="Run adversarial Level-7 runtime or Level-8 scientific shield suite.")
-    p_shd.add_argument("--level", type=int, choices=(7, 8), default=7, help="Shield suite level (7 runtime shields or 8 scientific shields).")
+    p_shd = sub.add_parser("shield", help="Run adversarial Level-7 runtime, Level-8 scientific, or Level-9 shield suite.")
+    p_shd.add_argument("--level", type=int, choices=(7, 8, 9), default=7, help="Shield suite level (7 runtime, 8 scientific, or 9 full).")
     sub.add_parser("scientific-shield", help="Run all 10 Level-8 scientific & runtime integrity shields on CPU.")
+    sub.add_parser("level9-shield", help="Run all 15 Level-9 scientific, native runtime, parity, retry, and IVIL shields on CPU.")
 
     p_gd = sub.add_parser("gauntlet-discover", help="Discover registered GAUNTLET testers read-only.")
     p_gd.add_argument("--category", default=None)
@@ -289,6 +297,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_ivd = sub.add_parser("gauntlet-ivil-discover", help="Discover GAUNTLET IVIL v2.0 probes and AGI primitives read-only.")
     p_ivd.add_argument("--category", default=None)
+
+    sub.add_parser("gauntlet-ivil-calibrate", help="Run GAUNTLET IVIL v2.0 self-calibration across all 28 probes.")
+
+    p_na = sub.add_parser("native-audit", help="Audit multi-language native runtime binary hygiene, true param count, and SHA-256 custody.")
+    p_na.add_argument("--path", dest="paths", action="append", default=[], help="Candidate tracked file path(s) to check for binary extensions.")
+    p_na.add_argument("--declared-params", type=int, default=None, help="True native parameter count.")
+    p_na.add_argument("--reported-params", type=int, default=None, help="Reported/proxy parameter count to compare against --declared-params.")
+    p_na.add_argument("--binary", default=None, help="Compiled native binary path (.dll/.so/.exe) for SHA-256 custody check.")
+    p_na.add_argument("--expected-sha256", default=None, help="Expected SHA-256 hex digest for --binary.")
+    p_na.add_argument("--language", choices=("python", "cpp20", "rust"), default="rust")
+    p_na.add_argument("--subject-id", default="native_subject")
 
     p_ob = sub.add_parser("obligations", help="Evaluate a persistent ScientificObligationLedger JSON file read-only.")
     p_ob.add_argument("--ledger", required=True)
@@ -703,12 +722,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0 if report["all_detected"] else 1
 
     if args.command == "shield":
-        report = run_level8_scientific_shield_suite() if int(getattr(args, "level", 7)) >= 8 else run_level7_runtime_shield_suite()
+        lvl_choice = int(getattr(args, "level", 7))
+        if lvl_choice >= 9:
+            report = run_level9_scientific_shield_suite()
+        elif lvl_choice == 8:
+            report = run_level8_scientific_shield_suite()
+        else:
+            report = run_level7_runtime_shield_suite()
         _emit(report)
         return 0 if report["passed"] else 1
 
     if args.command == "scientific-shield":
         report = run_level8_scientific_shield_suite()
+        _emit(report)
+        return 0 if report["passed"] else 1
+
+    if args.command == "level9-shield":
+        report = run_level9_scientific_shield_suite()
         _emit(report)
         return 0 if report["passed"] else 1
 
@@ -745,6 +775,49 @@ def main(argv: Sequence[str] | None = None) -> int:
         rep = GauntletBridge.discover_ivil_probes(category=args.category)
         _emit(rep)
         return 0
+
+    if args.command == "gauntlet-ivil-calibrate":
+        rep = GauntletBridge.calibrate_ivil()
+        _emit(rep)
+        return 0 if rep.get("passed") else 1
+
+    if args.command == "native-audit":
+        checks_out: dict[str, Any] = {}
+        passed_all = True
+        if args.paths:
+            hyg = audit_no_tracked_native_binaries(args.paths)
+            checks_out["binary_hygiene"] = hyg
+            if not hyg["passed"]:
+                passed_all = False
+        if args.declared_params is not None:
+            p_res = audit_true_parameter_count(
+                int(args.declared_params),
+                reported_param_count=args.reported_params,
+            )
+            checks_out["parameter_count"] = p_res
+            if not p_res["passed"]:
+                passed_all = False
+        if args.binary is not None:
+            spec = NativeRuntimeSpec(
+                subject_id=str(args.subject_id),
+                runtime_language=str(args.language),
+                backend_kind="cli_native_audit",
+                actual_param_count=int(args.declared_params) if args.declared_params is not None else 1,
+                binary_path=str(args.binary),
+            )
+            c_res = verify_native_binary_custody(spec, expected_sha256=args.expected_sha256)
+            checks_out["binary_custody"] = c_res
+            if not c_res["passed"]:
+                passed_all = False
+        _emit(
+            {
+                "schema": "anra-planthir-native-audit-cli-v1",
+                "passed": passed_all,
+                "status": "PASS" if passed_all else "AUDIT_FAILED",
+                "checks": checks_out,
+            }
+        )
+        return 0 if passed_all else 1
 
     if args.command == "tpu-info":
         rep = {

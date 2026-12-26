@@ -133,6 +133,17 @@ Building on Level 7 (`schema = "anra-planthir-level8-v1"`), Level 8 converts the
 
 ---
 
+## 7e. Level-9 Multi-Language Native Runtimes, IVIL v2.0 Discovery Orchestration & 15-Shield Custody (`PLANTHIR_LEVEL = 9`)
+
+Building on Level 8 (`schema = "anra-planthir-level9-v1"`), Level 9 consolidates lessons from Elendril V10 (Briareus V4), Hexcore (Xavier C++20 / Rust Iron + Magneto), Hitchhiker Y11, V9.5/VX9.5 recovery, Kaggle TPU v5e-8, and GAUNTLET IVIL v2.0.0:
+
+- **Native Multi-Language Runtime Custody (`native_runtime.py`):** `NativeRuntimeSpec`, `audit_true_parameter_count` (blocks proxy parameter hiding), `verify_native_binary_custody` (streaming SHA-256), and `audit_no_tracked_native_binaries` (rejects `.exe`/`.dll`/`.so`/`.xirs`/`.x12s` inside Git), surfaced via CLI `native-audit`.
+- **Post-V10 / Post-Y11 Integrity Audits (`native_runtime.py`):** `compute_module_weight_digest` + `verify_ablation_weight_restoration` (bfloat16-safe), `audit_serial_vs_batched_parity` (hard pre-scoring gate), and `audit_attempted_vs_successful_retries` (flags FP16 overflow retry skew).
+- **Evidence-Gated IVIL Hybridization Compiler (`native_runtime.py`, `gauntlet_bridge.py`):** `compile_ivil_hybrid_plan` converts GAUNTLET IVIL v2.0 `donor_hybrid_proposals` into deterministic 4-arm `HybridExperimentSpec` plans (baseline, donor, hybrid, norm-matched sham) while failing closed on `ADAPTER_ERROR` or missing mechanistic proof (`IVIL-ARCH02`/`ARCH09`/`ALG04`/`ALG05`).
+- **Unified Multi-Session Recovery & 15-Shield Suite (`v95_campaign.py`, `archives.py`, `instrument.py`):** Integrates `run_dual_gpu_campaign`, `load_resume_state`, `SelectionReceipt`, `summary_first`/`ENOSPC` `STORAGE.json` fallback, exact `ldexp`/log-binomial `exact_mcnemar_test`, Kaggle TPU v5e-8 (`tpu.py`), and `run_level9_scientific_shield_suite()` (`15/15` shields, CLI `level9-shield`).
+
+---
+
 ## 8. Minimal Extension Guide (`< 50` Lines for Future AN-RA Programs)
 
 To bring a **V9 architecture**, **continual learning scheduler**, **external episodic memory bank**, or **metacognitive confidence predictor** into Planthir without changing core observatory, causal, or evidence code:
