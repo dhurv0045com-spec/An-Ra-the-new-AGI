@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-09 study](docs/BALAH/DIA09.md)** | [Run the offline CPU notebook](notebooks/BALAH_SELECTOR.ipynb) | When should conflicting observations be stored as separate explanations?
+
 **[DIA-04 study](docs/BALAH/DIA04.md)** | [Run Apprentice on CPU](notebooks/BALAH_APPRENTICE.ipynb) | When do earlier procedures improve the questions AnRq asks next?
 
 **[DIA-03 study](docs/BALAH/DIA03.md)** | [Teach AnRq a private rule](notebooks/BALAH_LOOM.ipynb) | A CPU notebook for testing which abilities survive restart and how earlier lessons change later ones.
