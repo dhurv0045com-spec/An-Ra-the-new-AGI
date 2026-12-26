@@ -1076,3 +1076,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Keep DIA-10 adaptive voting. Suppressing singleton votes tied 47/60 after an exception and lost 11/18 vs 13/18 on rare returns. Three-rule repeat 79 vs 81/96.
 - With identical correct evidence, suppression worsened rare rank 49 times and improved it 14 times in 128 pairs. See docs/BALAH/DIA11.md.
 - CPU only. 77 tests, Ruff, Gauntlet and Palantiri through Level 9 passed. Next compare active example selection with random selection on held-out queries.
+
+### 2026-12-27 | Codex | BALAH handoff and DIA-12 registration
+- Replaced inherited branch directions with BALAH evidence and registered active teaching, cost controls, fixed seeds and decision criteria in docs/BALAH/DIA12_PLAN.md.
+- Palantiri through Level 9, Gauntlet selfcheck, both calibrations and tracked native audit passed. Study pending.
