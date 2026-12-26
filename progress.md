@@ -901,3 +901,6 @@ Verified 260 manifest hashes, 92 Python tests and resumed 96 steps on RTX 4050. 
 
 ### 2026-12-26 - Codex - Xavier 13 structured reasoning pilot
 Added agent-level interpretation, independently fitted utility memory and paired GPU qualification with retained controls. Doctor, both shields, Gauntlet selfcheck and calibration succeeded.
+
+### 2026-12-26 - Codex - Independent transfer checks
+All 14 focused Xavier 13 tests passed, including deeper programs, longer paths, symbol changes, memory isolation and fallback.
