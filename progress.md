@@ -1009,3 +1009,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Preserved branch gent.md, gauntlet/, Optimus-1/BALAH files (901f7d51), and prior progress.md history unchanged.
 - Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
 
+
+### 2026-12-26 | Codex | BALAH Janus revision and uncertainty pilots
+- Added an exact comparison learner, teaching console, checkpointed matched histories, competing explanations and CPU notebook.
+- Gauntlet data gates 4/4, calibrations, Palantiri shields, 8 tests and notebook source validation passed. No live neural scoring.
+- Ran 16 pilot lifetimes and 16 follow-ups. Shared edit counts helped matched transfers and hurt under shift. See docs/BALAH/JANUS_PILOT.md.
+- Exploratory only. Larger 32-seed screen and separate confirmation pending.
