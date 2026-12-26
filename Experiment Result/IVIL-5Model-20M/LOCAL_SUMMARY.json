@@ -1,0 +1,85 @@
+{
+  "mode": "local_discover",
+  "generated_at": "2026-12-26T13:08:48.685344+00:00",
+  "source_commit": "13671a9ce927b806dbd035f77f8f03eea24887d9",
+  "ext_calibration": {
+    "schema": "anra-ivil-deep-ext-calibration-v1",
+    "version": "1.0.0",
+    "total_probes": 8,
+    "calibrated_count": 8,
+    "passed": true,
+    "failures": [],
+    "probes": {
+      "IVIL-EXT-ALG11": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ALG12": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ALG13": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ALG14": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ARCH10": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ARCH11": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ARCH12": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      },
+      "IVIL-EXT-ARCH13": {
+        "calibrated": true,
+        "pass": "PASS",
+        "fail": "FAIL",
+        "error": "ADAPTER_ERROR"
+      }
+    }
+  },
+  "disjoint_check": {
+    "checked_generated": 1340,
+    "checked_gauntlet": 0,
+    "collisions": 0,
+    "passed": true
+  },
+  "ivil_totals": {
+    "PASS": 62,
+    "FAIL": 15,
+    "UNSUPPORTED": 91,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "ivil_ext_totals": {
+    "PASS": 33,
+    "FAIL": 15,
+    "UNSUPPORTED": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "hybrid_plan_status": "NO_ELIGIBLE_HYBRIDS",
+  "hybrid_accepted": 0,
+  "qual_20m_all_passed": true
+}

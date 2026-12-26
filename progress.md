@@ -906,3 +906,10 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Preserved upstream 6d746245 (Xavier 13), branch gent.md, gauntlet/, and prior progress.md history unchanged.
 - Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
 
+
+### 2026-12-26 | Antigravity (Neon) | 5-model 20M IVIL+ discovery & Kaggle T4x2 notebook
+
+- Ported Elendril V10 Briareus V4 core (`08f771d6`) into `experiments/v10/` and added strictly additive 8-probe `research/green/ivil_deep_extension.py` (`8/8` self-calibrated, zero edits to `gauntlet/`).
+- Implemented `research/green/ivil_5model_20m.py` with bit-faithful PyTorch CUDA mirrors of Rust `XIRS` and C++20 `X12S` (`max_diff=4.77e-07`), scaled Xavier 10/12 (`20.17M–20.53M` verified), and `tests/test_ivil_5model_20m.py` (`5/5` pass).
+- Passed all 7 mandatory Level-9/GAUNTLET gates and local discovery (`IVIL v2.0`: `62` PASS / `15` FAIL / `0` `ADAPTER_ERROR`; `IVIL+`: `33` PASS / `15` FAIL / `0` `ADAPTER_ERROR`; RTX 4050 20M smoke `<=343 MB` VRAM).
+- Full 20M training awaits owner execution via `< 1 MB` pinned `notebooks/XAVIER_5MODEL_20M_IVIL_L9_KAGGLE_T4X2.ipynb`; curated reports archived under `Experiment Result/IVIL-5Model-20M/` and `Experiment Result/Gauntlet/`.

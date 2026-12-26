@@ -1,0 +1,351 @@
+{
+  "schema": "anra-planthir-ivil-hybrid-plan-v1",
+  "passed": false,
+  "status": "NO_ELIGIBLE_HYBRIDS",
+  "source_commit": "13671a9ce927b806dbd035f77f8f03eea24887d9",
+  "protocol_sha256": "28961fdc43e0a2e05c143abee8afb599be8d5eab22d94dde5224cd8f56c7c073",
+  "adapter_error_count": 0,
+  "adapter_errors": [],
+  "accepted_count": 0,
+  "rejected_count": 18,
+  "accepted_hybrids": [],
+  "rejected_proposals": [
+    {
+      "proposal_id": "HYB-STATE_PERSISTENCE_AND_OVERWRITE-xavier_12_pytorch_cuda-TO-xavier_c_plus",
+      "donor_subject_id": "xavier_12_pytorch_cuda",
+      "recipient_subject_id": "xavier_c_plus",
+      "target_primitive": "state_persistence_and_overwrite",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-STATE_PERSISTENCE_AND_OVERWRITE-xavier_12_pytorch_cuda-TO-xavier_iron",
+      "donor_subject_id": "xavier_12_pytorch_cuda",
+      "recipient_subject_id": "xavier_iron",
+      "target_primitive": "state_persistence_and_overwrite",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-VARIABLE_BINDING_AND_MEDIATION-briareus_v4-TO-briareus_transformer_control",
+      "donor_subject_id": "briareus_v4",
+      "recipient_subject_id": "briareus_transformer_control",
+      "target_primitive": "variable_binding_and_mediation",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-VARIABLE_BINDING_AND_MEDIATION-briareus_v4-TO-xavier_c_plus",
+      "donor_subject_id": "briareus_v4",
+      "recipient_subject_id": "xavier_c_plus",
+      "target_primitive": "variable_binding_and_mediation",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-VARIABLE_BINDING_AND_MEDIATION-briareus_v4-TO-xavier_iron",
+      "donor_subject_id": "briareus_v4",
+      "recipient_subject_id": "xavier_iron",
+      "target_primitive": "variable_binding_and_mediation",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-IDENTIFIABILITY_AND_ADAPTIVE_COMPUTE-xavier_10_pytorch_cuda-TO-xavier_c_plus",
+      "donor_subject_id": "xavier_10_pytorch_cuda",
+      "recipient_subject_id": "xavier_c_plus",
+      "target_primitive": "identifiability_and_adaptive_compute",
+      "reason": "MISSING_MECHANISTIC_PROOF_CITATION",
+      "required_any_of": [
+        "IVIL-ARCH02",
+        "IVIL-ARCH09",
+        "IVIL-ALG04",
+        "IVIL-ALG05"
+      ]
+    },
+    {
+      "proposal_id": "HYB-IDENTIFIABILITY_AND_ADAPTIVE_COMPUTE-xavier_10_pytorch_cuda-TO-xavier_iron",
+      "donor_subject_id": "xavier_10_pytorch_cuda",
+      "recipient_subject_id": "xavier_iron",
+      "target_primitive": "identifiability_and_adaptive_compute",
+      "reason": "MISSING_MECHANISTIC_PROOF_CITATION",
+      "required_any_of": [
+        "IVIL-ARCH02",
+        "IVIL-ARCH09",
+        "IVIL-ALG04",
+        "IVIL-ALG05"
+      ]
+    },
+    {
+      "proposal_id": "HYB-IDENTIFIABILITY_AND_ADAPTIVE_COMPUTE-xavier_12_pytorch_cuda-TO-xavier_c_plus",
+      "donor_subject_id": "xavier_12_pytorch_cuda",
+      "recipient_subject_id": "xavier_c_plus",
+      "target_primitive": "identifiability_and_adaptive_compute",
+      "reason": "MISSING_MECHANISTIC_PROOF_CITATION",
+      "required_any_of": [
+        "IVIL-ARCH02",
+        "IVIL-ARCH09",
+        "IVIL-ALG04",
+        "IVIL-ALG05"
+      ]
+    },
+    {
+      "proposal_id": "HYB-IDENTIFIABILITY_AND_ADAPTIVE_COMPUTE-xavier_12_pytorch_cuda-TO-xavier_iron",
+      "donor_subject_id": "xavier_12_pytorch_cuda",
+      "recipient_subject_id": "xavier_iron",
+      "target_primitive": "identifiability_and_adaptive_compute",
+      "reason": "MISSING_MECHANISTIC_PROOF_CITATION",
+      "required_any_of": [
+        "IVIL-ARCH02",
+        "IVIL-ARCH09",
+        "IVIL-ALG04",
+        "IVIL-ALG05"
+      ]
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_10_pytorch_cuda-TO-briareus_transformer_control",
+      "donor_subject_id": "xavier_10_pytorch_cuda",
+      "recipient_subject_id": "briareus_transformer_control",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_10_pytorch_cuda-TO-briareus_v4",
+      "donor_subject_id": "xavier_10_pytorch_cuda",
+      "recipient_subject_id": "briareus_v4",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_10_pytorch_cuda-TO-xavier_12_pytorch_cuda",
+      "donor_subject_id": "xavier_10_pytorch_cuda",
+      "recipient_subject_id": "xavier_12_pytorch_cuda",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_c_plus-TO-briareus_transformer_control",
+      "donor_subject_id": "xavier_c_plus",
+      "recipient_subject_id": "briareus_transformer_control",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_c_plus-TO-briareus_v4",
+      "donor_subject_id": "xavier_c_plus",
+      "recipient_subject_id": "briareus_v4",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_c_plus-TO-xavier_12_pytorch_cuda",
+      "donor_subject_id": "xavier_c_plus",
+      "recipient_subject_id": "xavier_12_pytorch_cuda",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_iron-TO-briareus_transformer_control",
+      "donor_subject_id": "xavier_iron",
+      "recipient_subject_id": "briareus_transformer_control",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_iron-TO-briareus_v4",
+      "donor_subject_id": "xavier_iron",
+      "recipient_subject_id": "briareus_v4",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    },
+    {
+      "proposal_id": "HYB-CONTINUAL_PLASTICITY_STABILITY-xavier_iron-TO-xavier_12_pytorch_cuda",
+      "donor_subject_id": "xavier_iron",
+      "recipient_subject_id": "xavier_12_pytorch_cuda",
+      "target_primitive": "continual_plasticity_stability",
+      "reason": "DONOR_PRIMITIVE_NOT_VERIFIED",
+      "observed_status": "PARTIAL"
+    }
+  ],
+  "shared_frontier_blind_spots": {
+    "primitives": [
+      "noncommutative_operator_composition",
+      "counterfactual_evidence_sensitivity"
+    ],
+    "probes": [
+      "IVIL-COG01",
+      "IVIL-COG02",
+      "IVIL-COG03",
+      "IVIL-COG04",
+      "IVIL-COG05"
+    ]
+  },
+  "bottlenecks_by_subject": {
+    "xavier_12_pytorch_cuda": {
+      "subject_id": "xavier_12_pytorch_cuda",
+      "earliest_stage_index": 2,
+      "earliest_stage_name": "Stage 2 \u2014 Internal Mechanism Coupling, Memory & Continual Precision",
+      "failing_probes": [
+        "IVIL-ALG04"
+      ],
+      "root_codes": [
+        "CONTINUAL_SUBSPACE_DRIFT"
+      ],
+      "competing_hypotheses": [
+        "Unresolved cause for IVIL-ALG04 (CONTINUAL_SUBSPACE_DRIFT): isolate via controlled single-factor ablation."
+      ],
+      "recommended_mutations": [
+        "Inspect submetrics for IVIL-ALG04 and run matched positive/negative control fixture."
+      ],
+      "evidence_level": "partial"
+    },
+    "xavier_10_pytorch_cuda": {
+      "subject_id": "xavier_10_pytorch_cuda",
+      "earliest_stage_index": null,
+      "earliest_stage_name": "NONE_DETECTED",
+      "failing_probes": [],
+      "root_codes": [],
+      "competing_hypotheses": [],
+      "recommended_mutations": [
+        "No measured bottlenecks detected; advance to harder out-of-distribution challenge panels."
+      ],
+      "evidence_level": "measured"
+    },
+    "briareus_v4": {
+      "subject_id": "briareus_v4",
+      "earliest_stage_index": 0,
+      "earliest_stage_name": "Stage 0 \u2014 Optimization, Calculus & Loss Identifiability",
+      "failing_probes": [
+        "IVIL-ALG01",
+        "IVIL-ALG03"
+      ],
+      "root_codes": [
+        "GRAD_FINITE_DIFF_MISMATCH",
+        "DEAD_GRADIENT_PATHWAYS"
+      ],
+      "competing_hypotheses": [
+        "Unresolved cause for IVIL-ALG01 (GRAD_FINITE_DIFF_MISMATCH): isolate via controlled single-factor ablation.",
+        "Unresolved cause for IVIL-ALG03 (DEAD_GRADIENT_PATHWAYS): isolate via controlled single-factor ablation."
+      ],
+      "recommended_mutations": [
+        "Inspect submetrics for IVIL-ALG01 and run matched positive/negative control fixture.",
+        "Inspect submetrics for IVIL-ALG03 and run matched positive/negative control fixture."
+      ],
+      "evidence_level": "partial"
+    },
+    "briareus_transformer_control": {
+      "subject_id": "briareus_transformer_control",
+      "earliest_stage_index": 0,
+      "earliest_stage_name": "Stage 0 \u2014 Optimization, Calculus & Loss Identifiability",
+      "failing_probes": [
+        "IVIL-ALG01"
+      ],
+      "root_codes": [
+        "GRAD_FINITE_DIFF_MISMATCH"
+      ],
+      "competing_hypotheses": [
+        "Unresolved cause for IVIL-ALG01 (GRAD_FINITE_DIFF_MISMATCH): isolate via controlled single-factor ablation."
+      ],
+      "recommended_mutations": [
+        "Inspect submetrics for IVIL-ALG01 and run matched positive/negative control fixture."
+      ],
+      "evidence_level": "partial"
+    },
+    "xavier_c_plus": {
+      "subject_id": "xavier_c_plus",
+      "earliest_stage_index": 3,
+      "earliest_stage_name": "Stage 3 \u2014 Anti-Shortcut Cognition, Composition & Generalization",
+      "failing_probes": [
+        "IVIL-COG01",
+        "IVIL-COG02",
+        "IVIL-COG03",
+        "IVIL-COG04",
+        "IVIL-COG05"
+      ],
+      "root_codes": [
+        "COMPOSITIONAL_DEPTH_FAILURE",
+        "RELATIONAL_BINDING_FAILURE",
+        "RECENCY_SINK_TOMBSTONE_FAILURE",
+        "STALE_EVIDENCE_FAILURE",
+        "NO_FEWSHOT_RULE_INDUCTION"
+      ],
+      "competing_hypotheses": [
+        "Model memorizes shallow terminal mappings instead of learning reusable operators.",
+        "Hidden state capacity saturates before required compositional depth.",
+        "Model exploits positional/copy-initial shortcuts instead of tracking entity-slot bindings.",
+        "Cross-entity interference blurs overwritten slot states.",
+        "Memory retains overwritten values (ghost interference) or drops early keys under load.",
+        "Attention sink bias overwhelms explicit key-value binding.",
+        "Model relies on memorized priors or unedited template features instead of updated evidence.",
+        "Insufficient counterfactual pair variance in training data.",
+        "Model memorizes fixed task mappings rather than binding in-context demonstrations.",
+        "Output distribution ignores novel label conventions from prompt context."
+      ],
+      "recommended_mutations": [
+        "Train on depth curriculum with held-out deeper evaluations (k -> k+2).",
+        "Evaluate recurrent/looped operator-sharing blocks vs fixed-depth stacks.",
+        "Randomize entity names and graph layouts with overwritten-slot paired episodes.",
+        "Evaluate explicit slot-keyed relational attention or Delta-KV binding.",
+        "Adopt exact algebraic Delta-KV or differentiable tombstone stack memory.",
+        "Train with explicit write/overwrite/DELETE sequences beyond recency horizon.",
+        "Train with 4-view counterfactual pairs (orig, equiv, relevant edit, irrelevant edit).",
+        "Add paired margin loss between relevant-edit and stale answers.",
+        "Meta-train on randomized symbol-mapping episodes with length-matched controls.",
+        "Include corrupted-label negative controls to penalize blind copying."
+      ],
+      "evidence_level": "measured"
+    },
+    "xavier_iron": {
+      "subject_id": "xavier_iron",
+      "earliest_stage_index": 3,
+      "earliest_stage_name": "Stage 3 \u2014 Anti-Shortcut Cognition, Composition & Generalization",
+      "failing_probes": [
+        "IVIL-COG01",
+        "IVIL-COG02",
+        "IVIL-COG03",
+        "IVIL-COG04",
+        "IVIL-COG05"
+      ],
+      "root_codes": [
+        "COMPOSITIONAL_DEPTH_FAILURE",
+        "RELATIONAL_BINDING_FAILURE",
+        "RECENCY_SINK_TOMBSTONE_FAILURE",
+        "STALE_EVIDENCE_FAILURE",
+        "NO_FEWSHOT_RULE_INDUCTION"
+      ],
+      "competing_hypotheses": [
+        "Model memorizes shallow terminal mappings instead of learning reusable operators.",
+        "Hidden state capacity saturates before required compositional depth.",
+        "Model exploits positional/copy-initial shortcuts instead of tracking entity-slot bindings.",
+        "Cross-entity interference blurs overwritten slot states.",
+        "Memory retains overwritten values (ghost interference) or drops early keys under load.",
+        "Attention sink bias overwhelms explicit key-value binding.",
+        "Model relies on memorized priors or unedited template features instead of updated evidence.",
+        "Insufficient counterfactual pair variance in training data.",
+        "Model memorizes fixed task mappings rather than binding in-context demonstrations.",
+        "Output distribution ignores novel label conventions from prompt context."
+      ],
+      "recommended_mutations": [
+        "Train on depth curriculum with held-out deeper evaluations (k -> k+2).",
+        "Evaluate recurrent/looped operator-sharing blocks vs fixed-depth stacks.",
+        "Randomize entity names and graph layouts with overwritten-slot paired episodes.",
+        "Evaluate explicit slot-keyed relational attention or Delta-KV binding.",
+        "Adopt exact algebraic Delta-KV or differentiable tombstone stack memory.",
+        "Train with explicit write/overwrite/DELETE sequences beyond recency horizon.",
+        "Train with 4-view counterfactual pairs (orig, equiv, relevant edit, irrelevant edit).",
+        "Add paired margin loss between relevant-edit and stale answers.",
+        "Meta-train on randomized symbol-mapping episodes with length-matched controls.",
+        "Include corrupted-label negative controls to penalize blind copying."
+      ],
+      "evidence_level": "measured"
+    }
+  }
+}

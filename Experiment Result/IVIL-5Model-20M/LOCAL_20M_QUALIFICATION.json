@@ -1,0 +1,126 @@
+{
+  "device": "cuda",
+  "models": {
+    "xavier_iron_20m": {
+      "true_params": 20204171,
+      "in_20m_band": true,
+      "param_audit_passed": true,
+      "loss": 4.9196,
+      "grad_norm": 88.7304,
+      "finite": true,
+      "peak_vram_mb": 201.8,
+      "elapsed_s": 1.02
+    },
+    "xavier_cpp_20m": {
+      "true_params": 20204165,
+      "in_20m_band": true,
+      "param_audit_passed": true,
+      "loss": 5.6012,
+      "grad_norm": 70.1475,
+      "finite": true,
+      "peak_vram_mb": 343.4,
+      "elapsed_s": 0.74
+    },
+    "xavier10_20m": {
+      "true_params": 20199114,
+      "in_20m_band": true,
+      "param_audit_passed": true,
+      "loss": 4.8713,
+      "grad_norm": 17.6962,
+      "finite": true,
+      "peak_vram_mb": 307.2,
+      "elapsed_s": 0.41
+    },
+    "xavier12_20m": {
+      "true_params": 20185860,
+      "in_20m_band": true,
+      "param_audit_passed": true,
+      "loss": 5.4717,
+      "grad_norm": 19.5918,
+      "finite": true,
+      "peak_vram_mb": 338.0,
+      "elapsed_s": 0.85
+    },
+    "briareus_v4_20m": {
+      "true_params": 20168654,
+      "in_20m_band": true,
+      "param_audit_passed": true,
+      "loss": 5.4903,
+      "grad_norm": 15.8332,
+      "finite": true,
+      "peak_vram_mb": 269.2,
+      "elapsed_s": 0.47
+    },
+    "transformer_control_20m": {
+      "true_params": 20528013,
+      "in_20m_band": true,
+      "param_audit_passed": true,
+      "loss": 6.0936,
+      "grad_norm": 20.5632,
+      "finite": true,
+      "peak_vram_mb": 188.7,
+      "elapsed_s": 0.35
+    }
+  },
+  "native_parity": {
+    "cpp20_x12s": {
+      "backend": "cpp20_x12s",
+      "params": 124485,
+      "max_diff": 4.76837158203125e-07,
+      "passed": true,
+      "rows": [
+        {
+          "prompt": "a=3;b=5;a?",
+          "cand": "3",
+          "cpp": -5.11719,
+          "torch": -5.117191,
+          "diff": 4.76837158203125e-07
+        },
+        {
+          "prompt": "x=1;y=4;x?",
+          "cand": "1",
+          "cpp": -5.383367,
+          "torch": -5.383368,
+          "diff": 4.76837158203125e-07
+        },
+        {
+          "prompt": "m=2;n=6;n?",
+          "cand": "6",
+          "cpp": -5.769181,
+          "torch": -5.769181,
+          "diff": 0.0
+        }
+      ]
+    },
+    "rust_xirs": {
+      "backend": "rust_xirs",
+      "params": 124491,
+      "max_diff": 4.76837158203125e-07,
+      "passed": true,
+      "rows": [
+        {
+          "prompt": "a=3;b=5;a?",
+          "cand": "3",
+          "rust": -7.889921,
+          "torch": -7.889922,
+          "diff": 4.76837158203125e-07
+        },
+        {
+          "prompt": "x=1;y=4;x?",
+          "cand": "1",
+          "rust": -5.040332,
+          "torch": -5.040332,
+          "diff": 4.76837158203125e-07
+        },
+        {
+          "prompt": "m=2;n=6;n?",
+          "cand": "6",
+          "rust": -5.436198,
+          "torch": -5.436198,
+          "diff": 0.0
+        }
+      ]
+    }
+  },
+  "all_passed": true
+}
