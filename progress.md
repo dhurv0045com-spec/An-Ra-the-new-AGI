@@ -997,3 +997,11 @@ Verified `pytest` across `test_gauntlet_statistical_stress.py`, `test_gauntlet_v
 - Synced `gauntlet/` (`ivil/`, `v4/`, `scoring/stats.py`, `__main__.py`, `AGENT.md`, `GAUNTLET.md`, `docs/GAUNTLET_IVIL.md`), `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, and `tests/test_gauntlet_{ivil,statistical_stress}.py` verbatim from `origin/gauntlet` (`c9bc3bb8`).
 - Synced `GAUNTLET_AGENT.md`, `anra_v5/planthir/{__main__.py,agent_tools.py,design.py,gauntlet_bridge.py}`, `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, and `tests/test_planthir_gauntlet_ivil_integration.py` from `palantiri` (`e7fff73b`).
 - Preserved all `Elendril` experiments, reports, and pinned notebooks untouched; verified via CPU `pytest` and `doctor` before pushing.
+
+### 2026-12-26 | Antigravity | Sync Palantiri Level 9 (3da89b73) from palantiri
+- Synced nra_v5/planthir (incl. 
+ative_runtime.py, 15-shield instrument.py, studio.py, gent_tools.py, gauntlet_bridge.py, CLI level9-shield/gauntlet-ivil-calibrate/
+ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGENTS.md, esearch/planthir, and Level 6-9 / manual tests from palantiri (3da89b73).
+- Preserved branch gent.md, gauntlet/, experiments, and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
+

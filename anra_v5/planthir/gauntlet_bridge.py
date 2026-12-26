@@ -1966,6 +1966,27 @@ class GauntletBridge:
         }
         return rep
 
+    @staticmethod
+    def compile_ivil_hybrid_plan(
+        ivil_report: Mapping[str, Any],
+        *,
+        source_commit: str,
+        protocol_sha256: str,
+        require_mechanistic_proof: bool = True,
+        reject_on_adapter_error: bool = True,
+    ) -> dict[str, Any]:
+        """Compile evidence-gated Level-9 hybridization plans from a GAUNTLET IVIL v2.0 report."""
+
+        from .native_runtime import compile_ivil_hybrid_plan as _compile_plan
+
+        return _compile_plan(
+            ivil_report,
+            source_commit=source_commit,
+            protocol_sha256=protocol_sha256,
+            require_mechanistic_proof=require_mechanistic_proof,
+            reject_on_adapter_error=reject_on_adapter_error,
+        )
+
 
 __all__ = [
     "CONFIRMATION_EVIDENCE_SCHEMA",

@@ -38,9 +38,21 @@ from .instrument import (
     audit_fp16_autocast_source,
     run_level7_runtime_shield_suite,
     run_level8_scientific_shield_suite,
+    run_level9_scientific_shield_suite,
     validate_byte_decoder_resilience,
     validate_end_to_end_lifecycle,
     validate_fp16_autocast_forward_backward,
+)
+from .native_runtime import (
+    NativeRuntimeSpec,
+    audit_attempted_vs_successful_retries,
+    audit_no_tracked_native_binaries,
+    audit_serial_vs_batched_parity,
+    audit_true_parameter_count,
+    compile_ivil_hybrid_plan,
+    compute_module_weight_digest,
+    verify_ablation_weight_restoration,
+    verify_native_binary_custody,
 )
 from .notebooks import build_pinned_kaggle_notebook, verify_pinned_notebook_bytes
 from .obligations import ScientificObligationLedger
@@ -66,30 +78,33 @@ from .scoring import (
     solve_bellman_dp,
 )
 
-PLANTHIR_LEVEL = 8
+PLANTHIR_LEVEL = 9
 PLANTHIR_LEVEL_NAME = (
-    "Level 8 — Native GAUNTLET Integration, Obligation Ledgers, Dynamic GPU Scheduling & Scientific Custody"
+    "Level 9 — Multi-Language Native Runtime Custody, IVIL v2 AGI Discovery, Unified Multi-Session Recovery & 15-Shield Governance"
 )
 _VALID_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,48}$")
 
 
 def level_info() -> dict[str, Any]:
-    """Return Level-8 architecture metadata, subsystems, registered backends, capabilities, and quickstart CLI."""
+    """Return Level-9 architecture metadata, subsystems, registered backends, capabilities, and quickstart CLI."""
 
     return {
-        "schema": "anra-planthir-level8-v1",
+        "schema": "anra-planthir-level9-v1",
         "level": PLANTHIR_LEVEL,
         "name": PLANTHIR_LEVEL_NAME,
         "subsystems": {
-            "archives": "Streaming v6 archives, 5 typed checkpoint classes + exact-resume enforcement, compaction protection, win_long_path",
+            "archives": "Streaming v6 archives, 5 typed checkpoint classes + exact-resume enforcement, compaction protection, summary_first/ENOSPC split, win_long_path",
             "custody": "ConfirmLock execution-bound confirmation & access logs, CampaignLedgerVerifier & structural split disjointness",
-            "gauntlet_bridge": "Read-only independent GAUNTLET integration (discover, qualify, evaluate, compare, corrective routing, cold-rescored confirmation)",
+            "gauntlet_bridge": "Read-only independent GAUNTLET integration (v2/v3, v4 live-GPU, v95 judge, IVIL v2.0 discovery & evidence-gated hybrid compiler)",
+            "native_runtime": "Multi-language Python/C++20/Rust runtime custody, proxy-param hiding guard, binary hygiene, ablation hash restoration, serial-batch parity & retry audit",
             "obligations": "Persistent cross-version ScientificObligationLedger separating training completion from scientific completion",
-            "notebooks": "Preflight-before-launch Kaggle 2xT4 notebook generator (determinism env, output_root mirroring, crash salvage) & multi-notebook planner",
-            "reporting": "Analyst-first campaign & integrated scientific reports, archive rescoring & live Level-8 dashboard",
+            "notebooks": "Preflight-before-launch Kaggle 2xT4 & TPU v5e-8 notebook generator (determinism env, output_root mirroring, crash salvage) & multi-notebook planner",
+            "reporting": "Analyst-first campaign & integrated scientific reports, archive rescoring & live Level-9 dashboard",
             "runtime": "ExperimentModule, GenericExperimentTrainer (explicit optimizers, honest receipts, token/update accounting), DynamicLaneScheduler, CampaignOrchestrator",
             "scoring": "Length-aware batched greedy generation, candidate batching, EvaluationCache, resumable ShardedEvaluationRunner, typed scoring & Bellman DP",
-            "causal_science": "McNemar + Holm-Bonferroni, linear+MLP probe manifolds, N-hop decomposition, matched-exposure S20/S50 audit",
+            "tpu": "Kaggle TPU v5e-8 SWEEP_8WAY / SPMD_8CHIP engine, StaticShapeBucketer, XlaCompileGuard, native BF16 gate & portable checkpoints",
+            "v95_campaign": "Unified multi-session dual-T4 campaign runner, SelectionReceipt hydration, atomic os.link warm-parent sharing, exact resume & 256 MiB chunking",
+            "causal_science": "McNemar (exact ldexp/log-binomial) + Holm-Bonferroni, linear+MLP probe manifolds, N-hop decomposition, matched-exposure S20/S50 audit",
             "studio": "Unified Palantiri facade, read-only status dashboard & runnable plugin scaffolder",
         },
         "registered_backends": sorted(list_backends()),
@@ -143,6 +158,15 @@ def level_info() -> dict[str, Any]:
             "level8_scientific_shield_suite",
             "gauntlet_v2_rating_profiles_and_cohorts",
             "dynamic_optimizer_migration_and_partial_freeze",
+            "native_multilang_runtime_custody",
+            "proxy_parameter_hiding_guard",
+            "ablation_weight_hash_restoration_guard",
+            "serial_vs_batched_parity_hard_gate",
+            "retry_exposure_overflow_audit",
+            "gauntlet_ivil_v2_discovery_and_hybrid_compiler",
+            "v95_dual_gpu_recovery_and_enospc_summary_first",
+            "kaggle_tpu_v5e8_xla_orchestration",
+            "level9_fifteen_shield_suite",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
@@ -150,7 +174,12 @@ def level_info() -> dict[str, Any]:
             "python -m anra_v5.palantiri calibrate",
             "python -m anra_v5.palantiri shield",
             "python -m anra_v5.palantiri scientific-shield",
+            "python -m anra_v5.palantiri level9-shield",
             "python -m anra_v5.palantiri gauntlet-discover",
+            "python -m anra_v5.palantiri gauntlet-ivil-discover",
+            "python -m anra_v5.palantiri gauntlet-ivil-calibrate",
+            "python -m anra_v5.palantiri native-audit --declared-params 124491 --reported-params 124491",
+            "python -m anra_v5.palantiri tpu-info",
             "python -m anra_v5.palantiri preflight --total-updates 1024 --num-jobs 12 --parallel-workers 2",
             "python -m anra_v5.palantiri plan-notebooks --num-jobs 40 --updates 1024",
             "python -m anra_v5.palantiri status --work-root <dir>",
@@ -765,6 +794,49 @@ class Palantiri:
     @staticmethod
     def scientific_shield() -> dict[str, Any]:
         return run_level8_scientific_shield_suite()
+
+    @staticmethod
+    def level9_shield() -> dict[str, Any]:
+        return run_level9_scientific_shield_suite()
+
+    @staticmethod
+    def audit_true_parameter_count(declared_actual_params: int, **kwargs: Any) -> dict[str, Any]:
+        return audit_true_parameter_count(declared_actual_params, **kwargs)
+
+    @staticmethod
+    def verify_native_binary_custody(spec: NativeRuntimeSpec, **kwargs: Any) -> dict[str, Any]:
+        return verify_native_binary_custody(spec, **kwargs)
+
+    @staticmethod
+    def audit_no_tracked_native_binaries(paths: Sequence[str | Path]) -> dict[str, Any]:
+        return audit_no_tracked_native_binaries(paths)
+
+    @staticmethod
+    def compute_module_weight_digest(module: Any) -> str:
+        return compute_module_weight_digest(module)
+
+    @staticmethod
+    def verify_ablation_weight_restoration(before: Any, after: Any) -> dict[str, Any]:
+        return verify_ablation_weight_restoration(before, after)
+
+    @staticmethod
+    def audit_serial_vs_batched_parity(
+        serial_outputs: Sequence[Any],
+        batched_outputs: Sequence[Any],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return audit_serial_vs_batched_parity(serial_outputs, batched_outputs, **kwargs)
+
+    @staticmethod
+    def audit_attempted_vs_successful_retries(
+        arm_exposures: Sequence[Mapping[str, Any]],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return audit_attempted_vs_successful_retries(arm_exposures, **kwargs)
+
+    @staticmethod
+    def compile_ivil_hybrid_plan(ivil_report: Mapping[str, Any], **kwargs: Any) -> dict[str, Any]:
+        return compile_ivil_hybrid_plan(ivil_report, **kwargs)
 
     @staticmethod
     def audit_matched_exposure(arm_receipts: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:

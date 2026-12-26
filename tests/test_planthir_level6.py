@@ -53,29 +53,32 @@ def test_level6_facade_metadata_and_alias_parity() -> None:
     import anra_v5.planter as plt
     import anra_v5.planthir as pla
 
-    assert PLANTHIR_LEVEL == 8
-    assert "Level 8" in PLANTHIR_LEVEL_NAME
-    assert Palantiri.level == 8
+    assert PLANTHIR_LEVEL == 9
+    assert "Level 9" in PLANTHIR_LEVEL_NAME
+    assert Palantiri.level == 9
     assert list(pal.__all__) == list(pla.__all__) == list(plt.__all__)
     assert pal.Palantiri is pla.Palantiri
     assert plt.ConfirmLock is pla.ConfirmLock
 
     info = level_info()
-    assert info["schema"] == "anra-planthir-level8-v1"
-    assert info["level"] == 8
+    assert info["schema"] == "anra-planthir-level9-v1"
+    assert info["level"] == 9
     assert set(info["subsystems"]) >= {
         "archives",
         "custody",
         "gauntlet_bridge",
+        "native_runtime",
         "notebooks",
         "obligations",
         "reporting",
         "runtime",
+        "tpu",
+        "v95_campaign",
         "causal_science",
         "studio",
     }
-    assert Palantiri.doctor()["platform_level"] == 8
-    assert agent_info()["platform_level"] == 8
+    assert Palantiri.doctor()["platform_level"] == 9
+    assert agent_info()["platform_level"] == 9
 
 
 def test_confirm_lock_custody_and_run_registered_plan_integration(tmp_path: Path) -> None:
@@ -502,7 +505,7 @@ def test_cli_level_status_verify_archive_and_scaffold_subprocess(tmp_path: Path)
     # 1. `level` CLI
     p_lvl = _run_cli(["level"])
     lvl_doc = json.loads(p_lvl.stdout)
-    assert lvl_doc["level"] == 8 and lvl_doc["schema"] == "anra-planthir-level8-v1"
+    assert lvl_doc["level"] == 9 and lvl_doc["schema"] == "anra-planthir-level9-v1"
 
     # 2. `scaffold` CLI -> runnable `--backend-module` doctor + init + validate
     pkg_root = tmp_path / "scaffolds"
