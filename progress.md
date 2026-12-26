@@ -1080,3 +1080,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | BALAH handoff and DIA-12 registration
 - Replaced inherited branch directions with BALAH evidence and registered active teaching, cost controls, fixed seeds and decision criteria in docs/BALAH/DIA12_PLAN.md.
 - Palantiri through Level 9, Gauntlet selfcheck, both calibrations and tracked native audit passed. Study pending.
+
+### 2026-12-27 | Codex | DIA-12 learner, scoring and recovery
+- Added within-group example choice, eight alternatives, fixed-cost binary and demonstration interfaces, trajectory and procedure checks and Palantiri custody.
+- Fixed JSON plan comparison on resume. A fresh process replayed all 122 smoke jobs. Three pilot ZIPs verified. Gauntlet measured six checks, eight unavailable. No Stage 1.
+- Passed 19 focused tests and Ruff. Registered studies remain pending.
