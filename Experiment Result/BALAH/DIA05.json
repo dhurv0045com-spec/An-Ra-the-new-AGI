@@ -1,0 +1,932 @@
+[
+  {
+    "start": 511,
+    "variable": false,
+    "scale": 1,
+    "education": [
+      15,
+      15,
+      15,
+      13,
+      15,
+      13,
+      13,
+      15
+    ],
+    "summary": {
+      "suffix": {
+        "ordered": {
+          "top": 24,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24472,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2954,
+          "exact_excluding_repeats": 24
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 23325,
+          "outcomes": "-----+-------------+----",
+          "labels": 3061,
+          "exact_excluding_repeats": 2
+        },
+        "insert": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 24197,
+          "outcomes": "-------------------++---",
+          "labels": 2980,
+          "exact_excluding_repeats": 2
+        },
+        "empty": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 23361,
+          "outcomes": "-----+-------------+----",
+          "labels": 3061,
+          "exact_excluding_repeats": 2
+        }
+      },
+      "prefix": {
+        "ordered": {
+          "top": 24,
+          "exact": 0,
+          "wrong": 23,
+          "symbols": 24492,
+          "outcomes": "xxxxxxxxxxxxxxxxxxx-xxxx",
+          "labels": 2950,
+          "exact_excluding_repeats": 0
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 0,
+          "symbols": 23391,
+          "outcomes": "------------------------",
+          "labels": 3063,
+          "exact_excluding_repeats": 0
+        },
+        "insert": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 0,
+          "symbols": 24228,
+          "outcomes": "------------------------",
+          "labels": 2959,
+          "exact_excluding_repeats": 0
+        },
+        "empty": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 1,
+          "symbols": 23490,
+          "outcomes": "--x---------------------",
+          "labels": 3042,
+          "exact_excluding_repeats": 0
+        }
+      },
+      "unrelated": {
+        "ordered": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23428,
+          "outcomes": "-----++------------+----",
+          "labels": 3052
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23445,
+          "outcomes": "-----++------------+----",
+          "labels": 3053
+        },
+        "insert": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 24221,
+          "outcomes": "-----++----------------+",
+          "labels": 2975
+        },
+        "empty": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23489,
+          "outcomes": "-----++------------+----",
+          "labels": 3054
+        }
+      }
+    },
+    "repeat_indices": []
+  },
+  {
+    "start": 611,
+    "variable": false,
+    "scale": 1,
+    "education": [
+      16,
+      14,
+      15,
+      15,
+      13,
+      12,
+      14,
+      12
+    ],
+    "summary": {
+      "suffix": {
+        "challenge": {
+          "top": 24,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24456,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2954,
+          "exact_excluding_repeats": 24
+        },
+        "ordered": {
+          "top": 24,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24456,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2954,
+          "exact_excluding_repeats": 24
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 1,
+          "wrong": 0,
+          "symbols": 23609,
+          "outcomes": "---------+--------------",
+          "labels": 3072,
+          "exact_excluding_repeats": 1
+        },
+        "insert": {
+          "top": 1,
+          "exact": 5,
+          "wrong": 0,
+          "symbols": 24344,
+          "outcomes": "---+------------+--+++--",
+          "labels": 2990,
+          "exact_excluding_repeats": 5
+        },
+        "empty": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 23663,
+          "outcomes": "-----+---+--------------",
+          "labels": 3068,
+          "exact_excluding_repeats": 2
+        }
+      },
+      "prefix": {
+        "challenge": {
+          "top": 24,
+          "exact": 0,
+          "wrong": 22,
+          "symbols": 24487,
+          "outcomes": "x-xxxxxxxxxxx-xxxxxxxxxx",
+          "labels": 2943,
+          "exact_excluding_repeats": 0
+        },
+        "ordered": {
+          "top": 24,
+          "exact": 0,
+          "wrong": 22,
+          "symbols": 24487,
+          "outcomes": "x-xxxxxxxxxxx-xxxxxxxxxx",
+          "labels": 2943,
+          "exact_excluding_repeats": 0
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 0,
+          "symbols": 23649,
+          "outcomes": "------------------------",
+          "labels": 3067,
+          "exact_excluding_repeats": 0
+        },
+        "insert": {
+          "top": 1,
+          "exact": 0,
+          "wrong": 3,
+          "symbols": 24348,
+          "outcomes": "---x------------x---x---",
+          "labels": 2949,
+          "exact_excluding_repeats": 0
+        },
+        "empty": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 1,
+          "symbols": 23717,
+          "outcomes": "-----x------------------",
+          "labels": 3063,
+          "exact_excluding_repeats": 0
+        }
+      },
+      "unrelated": {
+        "challenge": {
+          "top": 0,
+          "exact": 1,
+          "wrong": 0,
+          "symbols": 23545,
+          "outcomes": "-------+----------------",
+          "labels": 3064
+        },
+        "ordered": {
+          "top": 0,
+          "exact": 1,
+          "wrong": 0,
+          "symbols": 23546,
+          "outcomes": "-------+----------------",
+          "labels": 3065
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 0,
+          "symbols": 23434,
+          "outcomes": "------------------------",
+          "labels": 3072
+        },
+        "insert": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 0,
+          "symbols": 24330,
+          "outcomes": "------------------------",
+          "labels": 2926
+        },
+        "empty": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 0,
+          "symbols": 23425,
+          "outcomes": "------------------------",
+          "labels": 3071
+        }
+      }
+    },
+    "repeat_indices": []
+  },
+  {
+    "start": 711,
+    "variable": false,
+    "scale": 1,
+    "education": [
+      15,
+      13,
+      15,
+      12,
+      15,
+      12,
+      12,
+      14
+    ],
+    "summary": {
+      "suffix": {
+        "boundary": {
+          "top": 22,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24468,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2957,
+          "exact_excluding_repeats": 24
+        },
+        "challenge": {
+          "top": 22,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24500,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2965,
+          "exact_excluding_repeats": 24
+        },
+        "ordered": {
+          "top": 22,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24500,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2965,
+          "exact_excluding_repeats": 24
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23677,
+          "outcomes": "------+----------+-----+",
+          "labels": 3050,
+          "exact_excluding_repeats": 3
+        },
+        "insert": {
+          "top": 1,
+          "exact": 1,
+          "wrong": 0,
+          "symbols": 24303,
+          "outcomes": "-----+------------------",
+          "labels": 2932,
+          "exact_excluding_repeats": 1
+        },
+        "empty": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 23652,
+          "outcomes": "------+----------+------",
+          "labels": 3055,
+          "exact_excluding_repeats": 2
+        }
+      },
+      "prefix": {
+        "boundary": {
+          "top": 22,
+          "exact": 24,
+          "wrong": 0,
+          "symbols": 24464,
+          "outcomes": "++++++++++++++++++++++++",
+          "labels": 2817,
+          "exact_excluding_repeats": 24
+        },
+        "challenge": {
+          "top": 22,
+          "exact": 1,
+          "wrong": 23,
+          "symbols": 24502,
+          "outcomes": "xxxxxx+xxxxxxxxxxxxxxxxx",
+          "labels": 2944,
+          "exact_excluding_repeats": 1
+        },
+        "ordered": {
+          "top": 22,
+          "exact": 1,
+          "wrong": 23,
+          "symbols": 24502,
+          "outcomes": "xxxxxx+xxxxxxxxxxxxxxxxx",
+          "labels": 2944,
+          "exact_excluding_repeats": 1
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 4,
+          "symbols": 23824,
+          "outcomes": "--x----x---------x-----x",
+          "labels": 3010,
+          "exact_excluding_repeats": 0
+        },
+        "insert": {
+          "top": 1,
+          "exact": 0,
+          "wrong": 2,
+          "symbols": 24433,
+          "outcomes": "-----x--------------x---",
+          "labels": 2899,
+          "exact_excluding_repeats": 0
+        },
+        "empty": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 3,
+          "symbols": 23850,
+          "outcomes": "--x--------------x-----x",
+          "labels": 3012,
+          "exact_excluding_repeats": 0
+        }
+      },
+      "unrelated": {
+        "boundary": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23564,
+          "outcomes": "-+---+--------+---------",
+          "labels": 3043
+        },
+        "challenge": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23567,
+          "outcomes": "-+---+--------+---------",
+          "labels": 3046
+        },
+        "ordered": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23554,
+          "outcomes": "-+---+--------+---------",
+          "labels": 3046
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 5,
+          "wrong": 0,
+          "symbols": 23702,
+          "outcomes": "-+-+-+-------+----+-----",
+          "labels": 3034
+        },
+        "insert": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 24381,
+          "outcomes": "-+---+------------------",
+          "labels": 2924
+        },
+        "empty": {
+          "top": 0,
+          "exact": 5,
+          "wrong": 0,
+          "symbols": 23733,
+          "outcomes": "-+-+-+-------+----+-----",
+          "labels": 3035
+        }
+      }
+    },
+    "repeat_indices": []
+  },
+  {
+    "start": 811,
+    "variable": true,
+    "scale": 1,
+    "education": [
+      12,
+      11,
+      13,
+      14,
+      14,
+      15,
+      13,
+      15
+    ],
+    "summary": {
+      "suffix": {
+        "boundary": {
+          "top": 18,
+          "exact": 10,
+          "wrong": 0,
+          "symbols": 24098,
+          "outcomes": "-------+-+-++-+++-+---++",
+          "labels": 2891,
+          "exact_excluding_repeats": 10
+        },
+        "no_history": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23545,
+          "outcomes": "------------+--+------+-",
+          "labels": 3069,
+          "exact_excluding_repeats": 3
+        },
+        "mispaired": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23539,
+          "outcomes": "------------+--+------+-",
+          "labels": 3069,
+          "exact_excluding_repeats": 3
+        },
+        "challenge": {
+          "top": 18,
+          "exact": 10,
+          "wrong": 0,
+          "symbols": 24009,
+          "outcomes": "-------+-+-++-+++-+---++",
+          "labels": 2885,
+          "exact_excluding_repeats": 10
+        },
+        "ordered": {
+          "top": 18,
+          "exact": 10,
+          "wrong": 0,
+          "symbols": 24009,
+          "outcomes": "-------+-+-++-+++-+---++",
+          "labels": 2885,
+          "exact_excluding_repeats": 10
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 4,
+          "wrong": 0,
+          "symbols": 23514,
+          "outcomes": "-------+----+--+------+-",
+          "labels": 3068,
+          "exact_excluding_repeats": 4
+        },
+        "insert": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23724,
+          "outcomes": "---------+-----+------+-",
+          "labels": 3004,
+          "exact_excluding_repeats": 3
+        },
+        "empty": {
+          "top": 0,
+          "exact": 4,
+          "wrong": 0,
+          "symbols": 23519,
+          "outcomes": "-------+----+--+------+-",
+          "labels": 3068,
+          "exact_excluding_repeats": 4
+        }
+      },
+      "prefix": {
+        "boundary": {
+          "top": 18,
+          "exact": 10,
+          "wrong": 0,
+          "symbols": 24319,
+          "outcomes": "-------+-+-++-+++-+---++",
+          "labels": 2789,
+          "exact_excluding_repeats": 10
+        },
+        "no_history": {
+          "top": 0,
+          "exact": 1,
+          "wrong": 0,
+          "symbols": 23821,
+          "outcomes": "----------------------+-",
+          "labels": 3005,
+          "exact_excluding_repeats": 1
+        },
+        "mispaired": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 23836,
+          "outcomes": "---------------+------+-",
+          "labels": 3001,
+          "exact_excluding_repeats": 2
+        },
+        "challenge": {
+          "top": 18,
+          "exact": 2,
+          "wrong": 15,
+          "symbols": 24226,
+          "outcomes": "------xxx+-xxxx+xxxxxxxx",
+          "labels": 2844,
+          "exact_excluding_repeats": 2
+        },
+        "ordered": {
+          "top": 18,
+          "exact": 2,
+          "wrong": 15,
+          "symbols": 24226,
+          "outcomes": "------xxx+-xxxx+xxxxxxxx",
+          "labels": 2844,
+          "exact_excluding_repeats": 2
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 1,
+          "wrong": 1,
+          "symbols": 23763,
+          "outcomes": "---------------+------x-",
+          "labels": 3003,
+          "exact_excluding_repeats": 1
+        },
+        "insert": {
+          "top": 0,
+          "exact": 1,
+          "wrong": 1,
+          "symbols": 23835,
+          "outcomes": "---------------+------x-",
+          "labels": 2980,
+          "exact_excluding_repeats": 1
+        },
+        "empty": {
+          "top": 0,
+          "exact": 0,
+          "wrong": 1,
+          "symbols": 23752,
+          "outcomes": "----------------------x-",
+          "labels": 3004,
+          "exact_excluding_repeats": 0
+        }
+      },
+      "unrelated": {
+        "boundary": {
+          "top": 0,
+          "exact": 2,
+          "wrong": 0,
+          "symbols": 23531,
+          "outcomes": "---+-----------+--------",
+          "labels": 3072
+        },
+        "no_history": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23536,
+          "outcomes": "---+-----------+------+-",
+          "labels": 3072
+        },
+        "mispaired": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23531,
+          "outcomes": "---+-----------+------+-",
+          "labels": 3072
+        },
+        "challenge": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23527,
+          "outcomes": "---+-----------+------+-",
+          "labels": 3072
+        },
+        "ordered": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23528,
+          "outcomes": "---+-----------+------+-",
+          "labels": 3072
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23530,
+          "outcomes": "---+-----------+------+-",
+          "labels": 3072
+        },
+        "insert": {
+          "top": 0,
+          "exact": 4,
+          "wrong": 0,
+          "symbols": 23569,
+          "outcomes": "-----------++--+------+-",
+          "labels": 2997
+        },
+        "empty": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 0,
+          "symbols": 23538,
+          "outcomes": "---+-----------+------+-",
+          "labels": 3072
+        }
+      }
+    },
+    "repeat_indices": [
+      17
+    ]
+  },
+  {
+    "start": 811,
+    "variable": true,
+    "scale": 2,
+    "education": [
+      12,
+      11,
+      13,
+      14,
+      14,
+      15,
+      13,
+      15
+    ],
+    "summary": {
+      "suffix": {
+        "boundary": {
+          "top": 18,
+          "exact": 20,
+          "wrong": 0,
+          "symbols": 49072,
+          "outcomes": "-+-+--++++++++++++++++++",
+          "labels": 5781,
+          "exact_excluding_repeats": 19
+        },
+        "no_history": {
+          "top": 0,
+          "exact": 9,
+          "wrong": 0,
+          "symbols": 49044,
+          "outcomes": "-+-+---+-+--+-++------++",
+          "labels": 5964,
+          "exact_excluding_repeats": 9
+        },
+        "mispaired": {
+          "top": 0,
+          "exact": 9,
+          "wrong": 0,
+          "symbols": 49044,
+          "outcomes": "-+-+---+-+--+-++------++",
+          "labels": 5965,
+          "exact_excluding_repeats": 9
+        },
+        "challenge": {
+          "top": 18,
+          "exact": 20,
+          "wrong": 0,
+          "symbols": 49046,
+          "outcomes": "-+-+--++++++++++++++++++",
+          "labels": 5782,
+          "exact_excluding_repeats": 19
+        },
+        "ordered": {
+          "top": 18,
+          "exact": 20,
+          "wrong": 0,
+          "symbols": 49048,
+          "outcomes": "-+-+--++++++++++++++++++",
+          "labels": 5783,
+          "exact_excluding_repeats": 19
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 9,
+          "wrong": 0,
+          "symbols": 49032,
+          "outcomes": "-+-+---+-+--+-++------++",
+          "labels": 5972,
+          "exact_excluding_repeats": 9
+        },
+        "insert": {
+          "top": 0,
+          "exact": 12,
+          "wrong": 0,
+          "symbols": 49018,
+          "outcomes": "---+---+-+---+++++-+-+++",
+          "labels": 5624,
+          "exact_excluding_repeats": 11
+        },
+        "empty": {
+          "top": 0,
+          "exact": 9,
+          "wrong": 0,
+          "symbols": 49032,
+          "outcomes": "-+-+---+-+--+-++------++",
+          "labels": 5970,
+          "exact_excluding_repeats": 9
+        }
+      },
+      "prefix": {
+        "boundary": {
+          "top": 18,
+          "exact": 21,
+          "wrong": 0,
+          "symbols": 49060,
+          "outcomes": "--++-+++++++++++++++++++",
+          "labels": 5569,
+          "exact_excluding_repeats": 20
+        },
+        "no_history": {
+          "top": 0,
+          "exact": 7,
+          "wrong": 0,
+          "symbols": 49065,
+          "outcomes": "--++-+++-------+------+-",
+          "labels": 5795,
+          "exact_excluding_repeats": 7
+        },
+        "mispaired": {
+          "top": 0,
+          "exact": 7,
+          "wrong": 0,
+          "symbols": 49067,
+          "outcomes": "--++-+++-------+------+-",
+          "labels": 5792,
+          "exact_excluding_repeats": 7
+        },
+        "challenge": {
+          "top": 18,
+          "exact": 9,
+          "wrong": 11,
+          "symbols": 49077,
+          "outcomes": "--x+-xxxx+xx+x+++x+xx-++",
+          "labels": 5648,
+          "exact_excluding_repeats": 9
+        },
+        "ordered": {
+          "top": 18,
+          "exact": 9,
+          "wrong": 11,
+          "symbols": 49077,
+          "outcomes": "--x+-xxxx+xx+x+++x+xx-++",
+          "labels": 5648,
+          "exact_excluding_repeats": 9
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 5,
+          "symbols": 49066,
+          "outcomes": "--x+-xxxx------+------+-",
+          "labels": 5837,
+          "exact_excluding_repeats": 3
+        },
+        "insert": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 8,
+          "symbols": 49024,
+          "outcomes": "--x--x---+--xx-+xx-x-x+-",
+          "labels": 5557,
+          "exact_excluding_repeats": 3
+        },
+        "empty": {
+          "top": 0,
+          "exact": 3,
+          "wrong": 5,
+          "symbols": 49068,
+          "outcomes": "--x+-xxxx------+------+-",
+          "labels": 5837,
+          "exact_excluding_repeats": 3
+        }
+      },
+      "unrelated": {
+        "boundary": {
+          "top": 0,
+          "exact": 5,
+          "wrong": 0,
+          "symbols": 49050,
+          "outcomes": "+--+-----+-----+------+-",
+          "labels": 5982
+        },
+        "no_history": {
+          "top": 0,
+          "exact": 6,
+          "wrong": 0,
+          "symbols": 49062,
+          "outcomes": "+--+-----+-----+------++",
+          "labels": 5977
+        },
+        "mispaired": {
+          "top": 0,
+          "exact": 6,
+          "wrong": 0,
+          "symbols": 49057,
+          "outcomes": "+--+-----+-----+------++",
+          "labels": 5979
+        },
+        "challenge": {
+          "top": 0,
+          "exact": 6,
+          "wrong": 0,
+          "symbols": 49067,
+          "outcomes": "+--+-----+-----+------++",
+          "labels": 5983
+        },
+        "ordered": {
+          "top": 0,
+          "exact": 6,
+          "wrong": 0,
+          "symbols": 49064,
+          "outcomes": "+--+-----+-----+------++",
+          "labels": 5983
+        },
+        "rotated": {
+          "top": 0,
+          "exact": 7,
+          "wrong": 0,
+          "symbols": 49070,
+          "outcomes": "+--+--+--+-----+------++",
+          "labels": 5981
+        },
+        "insert": {
+          "top": 0,
+          "exact": 9,
+          "wrong": 0,
+          "symbols": 48933,
+          "outcomes": "-----+---+-++--+--++--++",
+          "labels": 5602
+        },
+        "empty": {
+          "top": 0,
+          "exact": 7,
+          "wrong": 0,
+          "symbols": 49073,
+          "outcomes": "+--+--+--+-----+------++",
+          "labels": 5979
+        }
+      }
+    },
+    "repeat_indices": [
+      17
+    ]
+  }
+]
