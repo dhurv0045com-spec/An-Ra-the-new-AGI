@@ -2,6 +2,10 @@
 
 [Notebook agent instructions](NOTEBOOK_HANDOFF.md) · [Pilot report](qualification.json) · [Model](../../research/green/xavier13.py) · [Training](../../research/green/xavier13_train.py) · [Tests](../../tests/test_xavier13.py)
 
+## 26 December follow-up
+
+[Structured reasoning comparison and limitations](../Gauntlet/XAVIER13_HYBRID.md). The hybrid agent passed 14/14 live and on cold reload. The frozen byte control remained at 6/14. Follow section 2b of the updated notebook handoff to add the reasoning layer after training. The original baseline follows.
+
 ## Scope
 
 One Python agent combines a fixed neural network with optional stateful learning systems. The network starts from scratch. This release carries forward mechanisms and preserves prior Python implementations for comparison. It does not import earlier trained weights or run every historical algorithm on each forward pass. The separate C++ and Rust engines are comparison projects.

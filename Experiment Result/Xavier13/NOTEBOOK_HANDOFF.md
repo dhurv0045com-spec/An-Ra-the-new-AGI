@@ -1,6 +1,8 @@
 # Xavier 13 | Notebook agent handoff
 
-Build a small offline Kaggle launcher for the existing Python model. Keep the saved notebook below 900,000 bytes without outputs. Attach **Xavier13-source.tar.xz** as a private dataset. Use the pinned archive for every arm. It includes the Python model, old Python variants, tests, Palantiri and Gauntlet. No pretrained checkpoint is required. Separate native comparison projects live in Git.
+Build a small offline Kaggle launcher for the existing Python model. Keep the saved notebook below 900,000 bytes without outputs. Attach **Xavier13-L9.tar.xz** as a private dataset. Use the pinned archive for every arm. It includes the Python model, old Python variants, tests, Palantiri and Gauntlet. No pretrained checkpoint is required. Separate native comparison projects live in Git.
+
+**26 December update**. Run section 2b after every completed base job. The local seed 13001 pilot achieved 6/14 byte-only and 14/14 hybrid live and cold. One corrupted demonstration outcome regressed. These are reference results for diagnosis. Keep every negative result. Do not tune on the public panel. The full multi-seed and longitudinal experiments remain open.
 
 ## 1. Pin and verify
 
@@ -10,17 +12,17 @@ Use a fresh writable extraction on each kernel start. Require Python with tarfil
 import hashlib, json, os, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
-bundle, = Path("/kaggle/input").rglob("Xavier13-source.tar.xz")
+bundle, = Path("/kaggle/input").rglob("Xavier13-L9.tar.xz")
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-if sha(bundle) != "df67c834806f45c03151b6f06569be5e3a56a490282e87a81b561f60d945bdc4":
+if sha(bundle) != "05387cb1abe6d5ef966b96a51764041303e710ac9cc4abb3dcf4d17062007e96":
     raise ValueError("Wrong source archive")
 root = Path(tempfile.mkdtemp(prefix="x13-"))
 with tarfile.open(bundle, "r:xz") as tf:
     tf.extractall(root, filter="data")
 manifest = json.loads((root / "X13_MANIFEST.json").read_text())
-if len(manifest) != 260 or any(sha(root / k) != h for k,h in manifest.items()):
+if len(manifest) != 264 or any(sha(root / k) != h for k,h in manifest.items()):
     raise ValueError("Source integrity failure")
-assert (root / "X13_REVISION").read_text().strip() == "f1167fa70728d76d0d9d06018f7c2027fb855a14"
+assert (root / "X13_REVISION").read_text().strip() == "5f4b3795eaa3d9596578e9e446021b00373290f1"
 out = Path("/kaggle/working/x13")
 out.mkdir(exist_ok=True)
 
@@ -37,11 +39,11 @@ Use one child per GPU. The child sees cuda:0 after masking. On two T4s run two i
 ## 2. Gate before spending the budget
 
 ~~~python
-for check in ("doctor", "shield", "scientific-shield"):
+for check in ("doctor", "shield", "scientific-shield", "level9-shield"):
     run(0, check, "anra_v5.palantiri", check)
-for check in ("selfcheck", "calibrate-v4"):
+for check in ("selfcheck", "calibrate-v4", "calibrate-ivil"):
     run(0, check, "gauntlet", check)
-run(0, "tests", "unittest", "tests.test_xavier13")
+run(0, "tests", "unittest", "tests.test_xavier13", "tests.test_xavier13_reasoning")
 ~~~
 
 Inspect structured results as well as process exits. An offline extraction has no Git history. Use X13_REVISION for provenance and perform repository checks on the pinned checkout where needed. Record unavailable capabilities. Block scientific confirmation on failed or unavailable required checks. Local doctor returned green_signal=true while a capability check reported cuda_production_ready=false and the shields reported FP16 overflow. Keep FP32 and rerun checks on target hardware. Keep the training smoke separate from production approval.
@@ -56,6 +58,40 @@ run(0, "restart", *smoke, "--resume")
 ~~~
 
 Require 96 steps, 528 instrument observations, widths 4/8/12, finite losses, all parameter tensors receiving a finite nonzero gradient at step one, no adapter errors, successful numeric and choice preflights, equality of saved agent evaluation on reload and successful cold numeric export. Inspect every applicable check, including negative results. Repeat uninterrupted in a fresh directory and compare evaluation and loss to the resumed run under the same hardware. Record any nondeterminism. Passing restart alone does not establish bitwise equivalence.
+
+## 2b. Required reasoning upgrade for each completed base job
+
+The base trainer still measures the byte-only control. Run this second command after each successful smoke and full job. A completed original Xavier 13 agent.pt also works directly. Never resume a base training checkpoint across source revisions. Keep each original and derived directory.
+
+~~~python
+def upgrade(gpu, base, seed):
+    target = out / (base.name + "-hybrid")
+    run(gpu, target.name, "research.green.xavier13_upgrade",
+        "--agent", base/"agent.pt", "--out", target, "--seed", seed)
+    r = json.loads((target/"upgrade.json").read_text())
+    assert r["network_before"] == r["network_after"]
+    assert r["retention_before"] == r["retention_after"]
+    assert r["agent_sha256"] == sha(target/"agent.pt")
+    for k in ("byte","hybrid","cold","campaign"):
+        assert r[k]["ADAPTER_ERROR"] == 0
+        print(k, r[k])
+    return target
+
+pilot = upgrade(0, out/"smoke", 13001)
+# After train(gpu, seed, design, curriculum), call
+# upgrade(gpu, out/f"{seed}-{design}-{curriculum}", seed)
+~~~
+
+Use the same seed as the base run. If interrupted, rerun this short second stage from the unchanged base agent. Budget time for repeated scoring. Save upgrade.json, hybrid.zip, separate byte, hybrid, cold and campaign scorecards, and the upgraded agent.pt. Use the extracted source environment to load it.
+
+~~~python
+# In a child launched from root with GPU masking
+from research.green.xavier13 import Xavier13Agent
+agent = Xavier13Agent.load("/kaggle/working/x13/smoke-hybrid/agent.pt","cuda")
+print(agent.score_choices(["x0=9; ops=mul3,sub4"], [["23","22","21"]]))
+~~~
+
+The hybrid uses explicit structured operators and a separately fitted neural utility model. The 20M weights stay frozen during this stage. Report byte-only and hybrid scores separately. The model's public grammar was developed with knowledge of the benchmark. Use independently authored formats and operators for confirmation. Include incomplete and ambiguous facts, shuffled orders, unseen symbols, deeper chains and variable penalties. Report unsupported requests and wrong overrides of previously correct answers. Compare stakes decisions against optimal utility, abstain and always-query. Check whether the conclusions hold under stronger norm-preserving perturbations. Do not equate the public choice score with unrestricted language reasoning.
 
 ## 3. Main experiment
 

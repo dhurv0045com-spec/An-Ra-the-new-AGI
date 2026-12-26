@@ -899,6 +899,11 @@ Fixed pre-1980 timestamps exposed by cold ZIP export and isolated native compari
 ### 2026-12-23 - Codex - Xavier 13 offline qualification and notebook handoff
 Verified 260 manifest hashes, 92 Python tests and resumed 96 steps on RTX 4050. Published the notebook protocol, numeric results and 8 of 14 choice failures. Multi-seed testing remains open.
 
+### 2026-12-26 - Codex - Xavier 13 structured reasoning pilot
+Added agent-level interpretation, independently fitted utility memory and paired GPU qualification with retained controls. Doctor, both shields, Gauntlet selfcheck and calibration succeeded.
+
+### 2026-12-26 - Codex - Independent transfer checks
+All 14 focused Xavier 13 tests passed, including deeper programs, longer paths, symbol changes, memory isolation and fallback.
 ### 2026-12-26 | Antigravity | Sync Palantiri Level 9 (3da89b73) from palantiri
 - Synced nra_v5/planthir (incl. 
 ative_runtime.py, 15-shield instrument.py, studio.py, gent_tools.py, gauntlet_bridge.py, CLI level9-shield/gauntlet-ivil-calibrate/
@@ -907,9 +912,17 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Verified on CPU (doctor GREEN_SIGNAL platform_level: 9, 	est_planthir_level9.py + 	est_planthir_two_agent_manuals.py pass, git diff origin/gauntlet -- gauntlet/ empty); live CUDA/TPU/native Rust+C++20 runs remain unexecuted locally.
 
 
+<<<<<<< HEAD
 ### 2026-12-26 | Antigravity (Neon) | 5-model 20M IVIL+ discovery & Kaggle T4x2 notebook
 
 - Ported Elendril V10 Briareus V4 core (`08f771d6`) into `experiments/v10/` and added strictly additive 8-probe `research/green/ivil_deep_extension.py` (`8/8` self-calibrated, zero edits to `gauntlet/`).
 - Implemented `research/green/ivil_5model_20m.py` with bit-faithful PyTorch CUDA mirrors of Rust `XIRS` and C++20 `X12S` (`max_diff=4.77e-07`), scaled Xavier 10/12 (`20.17M–20.53M` verified), and `tests/test_ivil_5model_20m.py` (`5/5` pass).
 - Passed all 7 mandatory Level-9/GAUNTLET gates and local discovery (`IVIL v2.0`: `62` PASS / `15` FAIL / `0` `ADAPTER_ERROR`; `IVIL+`: `33` PASS / `15` FAIL / `0` `ADAPTER_ERROR`; RTX 4050 20M smoke `<=343 MB` VRAM).
 - Full 20M training awaits owner execution via `< 1 MB` pinned `notebooks/XAVIER_5MODEL_20M_IVIL_L9_KAGGLE_T4X2.ipynb`; curated reports archived under `Experiment Result/IVIL-5Model-20M/` and `Experiment Result/Gauntlet/`.
+=======
+### 2026-12-26 - Codex - Xavier 13 GPU comparison
+Byte 6/14, hybrid live and cold 14/14. Frozen state and measured original evaluations matched. All 99 Python Xavier tests passed from the pilot archive. Sorted imports and expanded regex flags for lint.
+
+### 2026-12-26 - Codex - Xavier 13 Level 9 notebook delivery
+Published paired scores, regression details and the offline handoff. Rechecked the Level 9 archive, platform gates, 14 focused tests and GPU cold evaluation (14/14).
+>>>>>>> origin/anra-hexcore
