@@ -1055,3 +1055,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Learned ordering solved 48/48 later stable trials twice. Fresh-history shuffle solved 16/48. Changing mappings gave 20/48 versus 15/48 shuffled.
 - Reject automatic backoff for now. The supplied pool assumes fixed length and symbol counts. Neural models unchanged.
 - Local CPU only. Passed 55 tests, Ruff, Gauntlet selfcheck and both calibrations, Palantiri through Level 9.
+
+### 2026-12-26 | Codex | DIA-08 variable-length question ranking
+- Learned output widths and copy/flip preferences from paid prior lessons. Exact after reload 48/48 and 43/48 versus DIA-07 12/48 and 19/48, cold 19/48 and 14/48.
+- Stable 47/48 fell to 22/48 under drift. Missing-context repair improved replay only. Keep optional. See docs/BALAH/DIA08.md.
+- Passed 60 regression tests, Ruff, Gauntlet checks and Palantiri through Level 9. CPU only. Local changes only.

@@ -1,0 +1,1400 @@
+{
+  "a": {
+    "histories": [
+      {
+        "seed": 1201,
+        "pairs": 8,
+        "calibration_labels": 2019,
+        "calibration_symbols": 16292
+      },
+      {
+        "seed": 1202,
+        "pairs": 7,
+        "calibration_labels": 2007,
+        "calibration_symbols": 16290
+      },
+      {
+        "seed": 1203,
+        "pairs": 8,
+        "calibration_labels": 1936,
+        "calibration_symbols": 16335
+      },
+      {
+        "seed": 1204,
+        "pairs": 8,
+        "calibration_labels": 2033,
+        "calibration_symbols": 16307
+      },
+      {
+        "seed": 1205,
+        "pairs": 8,
+        "calibration_labels": 2009,
+        "calibration_symbols": 16308
+      },
+      {
+        "seed": 1206,
+        "pairs": 8,
+        "calibration_labels": 1938,
+        "calibration_symbols": 16353
+      }
+    ],
+    "overall": {
+      "dia07": {
+        "exact": 12,
+        "wrong": 0,
+        "labels": 6117,
+        "symbols": 46600,
+        "n": 48,
+        "early": 0,
+        "outcomes": "+++-++-+---+-------------++++---+---------------"
+      },
+      "cold": {
+        "exact": 19,
+        "wrong": 0,
+        "labels": 6106,
+        "symbols": 47070,
+        "n": 48,
+        "early": 1,
+        "outcomes": "++++++++--+-------+-----++++-+++++--------------"
+      },
+      "length": {
+        "exact": 21,
+        "wrong": 0,
+        "labels": 6128,
+        "symbols": 45176,
+        "n": 48,
+        "early": 1,
+        "outcomes": "-++++++-+---+-+---+-----+++++++++-+----+--------"
+      },
+      "broken": {
+        "exact": 23,
+        "wrong": 0,
+        "labels": 6126,
+        "symbols": 45374,
+        "n": 48,
+        "early": 2,
+        "outcomes": "++++++++--+--+-+--------+++++++++-+---+-----+---"
+      },
+      "learn": {
+        "exact": 48,
+        "wrong": 0,
+        "labels": 6010,
+        "symbols": 47394,
+        "n": 48,
+        "early": 48,
+        "outcomes": "++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "novel": {
+      "dia07": {
+        "exact": 12,
+        "wrong": 0,
+        "labels": 6117,
+        "symbols": 46600,
+        "n": 48,
+        "early": 0,
+        "outcomes": "+++-++-+---+-------------++++---+---------------"
+      },
+      "cold": {
+        "exact": 19,
+        "wrong": 0,
+        "labels": 6106,
+        "symbols": 47070,
+        "n": 48,
+        "early": 1,
+        "outcomes": "++++++++--+-------+-----++++-+++++--------------"
+      },
+      "length": {
+        "exact": 21,
+        "wrong": 0,
+        "labels": 6128,
+        "symbols": 45176,
+        "n": 48,
+        "early": 1,
+        "outcomes": "-++++++-+---+-+---+-----+++++++++-+----+--------"
+      },
+      "broken": {
+        "exact": 23,
+        "wrong": 0,
+        "labels": 6126,
+        "symbols": 45374,
+        "n": 48,
+        "early": 2,
+        "outcomes": "++++++++--+--+-+--------+++++++++-+---+-----+---"
+      },
+      "learn": {
+        "exact": 48,
+        "wrong": 0,
+        "labels": 6010,
+        "symbols": 47394,
+        "n": 48,
+        "early": 48,
+        "outcomes": "++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "widths": {
+      "6": {
+        "dia07": {
+          "exact": 10,
+          "wrong": 0,
+          "labels": 2035,
+          "symbols": 15495,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+++-++-+-++++---"
+        },
+        "cold": {
+          "exact": 15,
+          "wrong": 0,
+          "labels": 2035,
+          "symbols": 15635,
+          "n": 16,
+          "early": 0,
+          "outcomes": "++++++++++++-+++"
+        },
+        "length": {
+          "exact": 14,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14715,
+          "n": 16,
+          "early": 0,
+          "outcomes": "-++++++-++++++++"
+        },
+        "broken": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2045,
+          "symbols": 14856,
+          "n": 16,
+          "early": 1,
+          "outcomes": "++++++++++++++++"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15229,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "7": {
+        "dia07": {
+          "exact": 2,
+          "wrong": 0,
+          "labels": 2039,
+          "symbols": 15509,
+          "n": 16,
+          "early": 0,
+          "outcomes": "---+----+-------"
+        },
+        "cold": {
+          "exact": 3,
+          "wrong": 0,
+          "labels": 2039,
+          "symbols": 15696,
+          "n": 16,
+          "early": 1,
+          "outcomes": "--+-----++------"
+        },
+        "length": {
+          "exact": 6,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14722,
+          "n": 16,
+          "early": 1,
+          "outcomes": "+---+-+-+-+----+"
+        },
+        "broken": {
+          "exact": 6,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14782,
+          "n": 16,
+          "early": 1,
+          "outcomes": "--+--+-++-+---+-"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2047,
+          "symbols": 15862,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "8": {
+        "dia07": {
+          "exact": 0,
+          "wrong": 0,
+          "labels": 2043,
+          "symbols": 15596,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------------"
+        },
+        "cold": {
+          "exact": 1,
+          "wrong": 0,
+          "labels": 2032,
+          "symbols": 15739,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+-------------"
+        },
+        "length": {
+          "exact": 1,
+          "wrong": 0,
+          "labels": 2032,
+          "symbols": 15739,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+-------------"
+        },
+        "broken": {
+          "exact": 1,
+          "wrong": 0,
+          "labels": 2033,
+          "symbols": 15736,
+          "n": 16,
+          "early": 0,
+          "outcomes": "------------+---"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 1915,
+          "symbols": 16303,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      }
+    },
+    "drift": false
+  },
+  "b": {
+    "histories": [
+      {
+        "seed": 1301,
+        "pairs": 8,
+        "calibration_labels": 2040,
+        "calibration_symbols": 16346
+      },
+      {
+        "seed": 1302,
+        "pairs": 7,
+        "calibration_labels": 1999,
+        "calibration_symbols": 16292
+      },
+      {
+        "seed": 1303,
+        "pairs": 4,
+        "calibration_labels": 1974,
+        "calibration_symbols": 16274
+      },
+      {
+        "seed": 1304,
+        "pairs": 8,
+        "calibration_labels": 2036,
+        "calibration_symbols": 16133
+      },
+      {
+        "seed": 1305,
+        "pairs": 8,
+        "calibration_labels": 2023,
+        "calibration_symbols": 16212
+      },
+      {
+        "seed": 1306,
+        "pairs": 7,
+        "calibration_labels": 1957,
+        "calibration_symbols": 16315
+      }
+    ],
+    "overall": {
+      "dia07": {
+        "exact": 19,
+        "wrong": 0,
+        "labels": 6102,
+        "symbols": 46960,
+        "n": 48,
+        "early": 3,
+        "outcomes": "+++-++++--+-+---+--------++---+++--++++---------"
+      },
+      "cold": {
+        "exact": 14,
+        "wrong": 0,
+        "labels": 6100,
+        "symbols": 46939,
+        "n": 48,
+        "early": 0,
+        "outcomes": "-+-+--+-+---+---+--------+++--+-++----+-+-------"
+      },
+      "length": {
+        "exact": 22,
+        "wrong": 0,
+        "labels": 6121,
+        "symbols": 44739,
+        "n": 48,
+        "early": 0,
+        "outcomes": "-+++++++-+-+----+-------++++-++++-+---+++-------"
+      },
+      "broken": {
+        "exact": 22,
+        "wrong": 0,
+        "labels": 6087,
+        "symbols": 45030,
+        "n": 48,
+        "early": 0,
+        "outcomes": "+++-++++--------+-------+-++++++--+++++---+---+-"
+      },
+      "learn": {
+        "exact": 43,
+        "wrong": 0,
+        "labels": 6063,
+        "symbols": 47140,
+        "n": 48,
+        "early": 40,
+        "outcomes": "+++++++++++++++++---+-+-++++++++++++++++++++++++"
+      }
+    },
+    "novel": {
+      "dia07": {
+        "exact": 19,
+        "wrong": 0,
+        "labels": 6102,
+        "symbols": 46960,
+        "n": 48,
+        "early": 3,
+        "outcomes": "+++-++++--+-+---+--------++---+++--++++---------"
+      },
+      "cold": {
+        "exact": 14,
+        "wrong": 0,
+        "labels": 6100,
+        "symbols": 46939,
+        "n": 48,
+        "early": 0,
+        "outcomes": "-+-+--+-+---+---+--------+++--+-++----+-+-------"
+      },
+      "length": {
+        "exact": 22,
+        "wrong": 0,
+        "labels": 6121,
+        "symbols": 44739,
+        "n": 48,
+        "early": 0,
+        "outcomes": "-+++++++-+-+----+-------++++-++++-+---+++-------"
+      },
+      "broken": {
+        "exact": 22,
+        "wrong": 0,
+        "labels": 6087,
+        "symbols": 45030,
+        "n": 48,
+        "early": 0,
+        "outcomes": "+++-++++--------+-------+-++++++--+++++---+---+-"
+      },
+      "learn": {
+        "exact": 43,
+        "wrong": 0,
+        "labels": 6063,
+        "symbols": 47140,
+        "n": 48,
+        "early": 40,
+        "outcomes": "+++++++++++++++++---+-+-++++++++++++++++++++++++"
+      }
+    },
+    "widths": {
+      "6": {
+        "dia07": {
+          "exact": 11,
+          "wrong": 0,
+          "labels": 2036,
+          "symbols": 15601,
+          "n": 16,
+          "early": 2,
+          "outcomes": "+++-++++-++---++"
+        },
+        "cold": {
+          "exact": 7,
+          "wrong": 0,
+          "labels": 2035,
+          "symbols": 15518,
+          "n": 16,
+          "early": 0,
+          "outcomes": "-+-+--+--+++--+-"
+        },
+        "length": {
+          "exact": 14,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14312,
+          "n": 16,
+          "early": 0,
+          "outcomes": "-+++++++++++-+++"
+        },
+        "broken": {
+          "exact": 14,
+          "wrong": 0,
+          "labels": 2034,
+          "symbols": 14365,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+++-+++++-++++++"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15067,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "7": {
+        "dia07": {
+          "exact": 7,
+          "wrong": 0,
+          "labels": 2027,
+          "symbols": 15749,
+          "n": 16,
+          "early": 1,
+          "outcomes": "--+-+---+--++++-"
+        },
+        "cold": {
+          "exact": 5,
+          "wrong": 0,
+          "labels": 2040,
+          "symbols": 15638,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+---+---++----+-"
+        },
+        "length": {
+          "exact": 6,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14644,
+          "n": 16,
+          "early": 0,
+          "outcomes": "-+-+----+-+---++"
+        },
+        "broken": {
+          "exact": 5,
+          "wrong": 0,
+          "labels": 2047,
+          "symbols": 14783,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------+++++-"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2044,
+          "symbols": 15959,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "8": {
+        "dia07": {
+          "exact": 1,
+          "wrong": 0,
+          "labels": 2039,
+          "symbols": 15610,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+---------------"
+        },
+        "cold": {
+          "exact": 2,
+          "wrong": 0,
+          "labels": 2025,
+          "symbols": 15783,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+-------+-------"
+        },
+        "length": {
+          "exact": 2,
+          "wrong": 0,
+          "labels": 2025,
+          "symbols": 15783,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+-------+-------"
+        },
+        "broken": {
+          "exact": 3,
+          "wrong": 0,
+          "labels": 2006,
+          "symbols": 15882,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+---------+---+-"
+        },
+        "learn": {
+          "exact": 11,
+          "wrong": 0,
+          "labels": 1971,
+          "symbols": 16114,
+          "n": 16,
+          "early": 8,
+          "outcomes": "+---+-+-++++++++"
+        }
+      }
+    },
+    "drift": false
+  },
+  "stable": {
+    "histories": [
+      {
+        "seed": 1401,
+        "pairs": 8,
+        "calibration_labels": 2036,
+        "calibration_symbols": 16313
+      },
+      {
+        "seed": 1402,
+        "pairs": 8,
+        "calibration_labels": 1992,
+        "calibration_symbols": 16331
+      },
+      {
+        "seed": 1403,
+        "pairs": 7,
+        "calibration_labels": 1962,
+        "calibration_symbols": 16252
+      },
+      {
+        "seed": 1404,
+        "pairs": 8,
+        "calibration_labels": 2034,
+        "calibration_symbols": 16309
+      },
+      {
+        "seed": 1405,
+        "pairs": 7,
+        "calibration_labels": 1973,
+        "calibration_symbols": 16285
+      },
+      {
+        "seed": 1406,
+        "pairs": 8,
+        "calibration_labels": 1943,
+        "calibration_symbols": 16355
+      }
+    ],
+    "overall": {
+      "dia07": {
+        "exact": 14,
+        "wrong": 0,
+        "labels": 6110,
+        "symbols": 46921,
+        "n": 48,
+        "early": 2,
+        "outcomes": "++-+--+-+---+-++------------+++--++--+----------"
+      },
+      "cold": {
+        "exact": 15,
+        "wrong": 0,
+        "labels": 6085,
+        "symbols": 47026,
+        "n": 48,
+        "early": 1,
+        "outcomes": "-+-++-++----++----+--++-----+-++------++--------"
+      },
+      "length": {
+        "exact": 23,
+        "wrong": 0,
+        "labels": 6118,
+        "symbols": 45333,
+        "n": 48,
+        "early": 0,
+        "outcomes": "++-++++----+------+--++-+++++++++++---++--------"
+      },
+      "broken": {
+        "exact": 16,
+        "wrong": 0,
+        "labels": 6129,
+        "symbols": 44683,
+        "n": 48,
+        "early": 1,
+        "outcomes": "+++++++++----------------+++++++----------------"
+      },
+      "learn": {
+        "exact": 47,
+        "wrong": 0,
+        "labels": 6013,
+        "symbols": 47259,
+        "n": 48,
+        "early": 45,
+        "outcomes": "++++++++++++++-+++++++++++++++++++++++++++++++++"
+      }
+    },
+    "novel": {
+      "dia07": {
+        "exact": 14,
+        "wrong": 0,
+        "labels": 6110,
+        "symbols": 46921,
+        "n": 48,
+        "early": 2,
+        "outcomes": "++-+--+-+---+-++------------+++--++--+----------"
+      },
+      "cold": {
+        "exact": 15,
+        "wrong": 0,
+        "labels": 6085,
+        "symbols": 47026,
+        "n": 48,
+        "early": 1,
+        "outcomes": "-+-++-++----++----+--++-----+-++------++--------"
+      },
+      "length": {
+        "exact": 23,
+        "wrong": 0,
+        "labels": 6118,
+        "symbols": 45333,
+        "n": 48,
+        "early": 0,
+        "outcomes": "++-++++----+------+--++-+++++++++++---++--------"
+      },
+      "broken": {
+        "exact": 16,
+        "wrong": 0,
+        "labels": 6129,
+        "symbols": 44683,
+        "n": 48,
+        "early": 1,
+        "outcomes": "+++++++++----------------+++++++----------------"
+      },
+      "learn": {
+        "exact": 47,
+        "wrong": 0,
+        "labels": 6013,
+        "symbols": 47259,
+        "n": 48,
+        "early": 45,
+        "outcomes": "++++++++++++++-+++++++++++++++++++++++++++++++++"
+      }
+    },
+    "widths": {
+      "6": {
+        "dia07": {
+          "exact": 7,
+          "wrong": 0,
+          "labels": 2035,
+          "symbols": 15511,
+          "n": 16,
+          "early": 2,
+          "outcomes": "++-+--+-----+++-"
+        },
+        "cold": {
+          "exact": 8,
+          "wrong": 0,
+          "labels": 2033,
+          "symbols": 15533,
+          "n": 16,
+          "early": 0,
+          "outcomes": "-+-++-++----+-++"
+        },
+        "length": {
+          "exact": 14,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14345,
+          "n": 16,
+          "early": 0,
+          "outcomes": "++-++++-++++++++"
+        },
+        "broken": {
+          "exact": 15,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14312,
+          "n": 16,
+          "early": 1,
+          "outcomes": "++++++++-+++++++"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15079,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "7": {
+        "dia07": {
+          "exact": 7,
+          "wrong": 0,
+          "labels": 2028,
+          "symbols": 15810,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+---+-++-++--+--"
+        },
+        "cold": {
+          "exact": 4,
+          "wrong": 0,
+          "labels": 2028,
+          "symbols": 15602,
+          "n": 16,
+          "early": 1,
+          "outcomes": "----++--------++"
+        },
+        "length": {
+          "exact": 6,
+          "wrong": 0,
+          "labels": 2046,
+          "symbols": 15097,
+          "n": 16,
+          "early": 0,
+          "outcomes": "---+----+++---++"
+        },
+        "broken": {
+          "exact": 1,
+          "wrong": 0,
+          "labels": 2047,
+          "symbols": 14636,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+---------------"
+        },
+        "learn": {
+          "exact": 15,
+          "wrong": 0,
+          "labels": 2045,
+          "symbols": 15884,
+          "n": 16,
+          "early": 13,
+          "outcomes": "++++++-+++++++++"
+        }
+      },
+      "8": {
+        "dia07": {
+          "exact": 0,
+          "wrong": 0,
+          "labels": 2047,
+          "symbols": 15600,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------------"
+        },
+        "cold": {
+          "exact": 3,
+          "wrong": 0,
+          "labels": 2024,
+          "symbols": 15891,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+--++---------"
+        },
+        "length": {
+          "exact": 3,
+          "wrong": 0,
+          "labels": 2024,
+          "symbols": 15891,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+--++---------"
+        },
+        "broken": {
+          "exact": 0,
+          "wrong": 0,
+          "labels": 2034,
+          "symbols": 15735,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------------"
+        },
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 1920,
+          "symbols": 16296,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      }
+    },
+    "drift": false
+  },
+  "change": {
+    "drift": true,
+    "histories": [
+      {
+        "seed": 1401,
+        "pairs": 8,
+        "calibration_labels": 2036,
+        "calibration_symbols": 16313
+      },
+      {
+        "seed": 1402,
+        "pairs": 8,
+        "calibration_labels": 1992,
+        "calibration_symbols": 16331
+      },
+      {
+        "seed": 1403,
+        "pairs": 7,
+        "calibration_labels": 1962,
+        "calibration_symbols": 16252
+      },
+      {
+        "seed": 1404,
+        "pairs": 8,
+        "calibration_labels": 2034,
+        "calibration_symbols": 16309
+      },
+      {
+        "seed": 1405,
+        "pairs": 7,
+        "calibration_labels": 1973,
+        "calibration_symbols": 16285
+      },
+      {
+        "seed": 1406,
+        "pairs": 8,
+        "calibration_labels": 1943,
+        "calibration_symbols": 16355
+      }
+    ],
+    "overall": {
+      "dia07": {
+        "exact": 16,
+        "wrong": 0,
+        "labels": 6101,
+        "symbols": 46918,
+        "n": 48,
+        "early": 2,
+        "outcomes": "--+-+-+-+-----++--------+-+-++++--++-++---------"
+      },
+      "cold": {
+        "exact": 16,
+        "wrong": 0,
+        "labels": 6117,
+        "symbols": 46993,
+        "n": 48,
+        "early": 1,
+        "outcomes": "+-+++-+---+--+----------+++++-++---+-+----------"
+      },
+      "length": {
+        "exact": 16,
+        "wrong": 0,
+        "labels": 6137,
+        "symbols": 45049,
+        "n": 48,
+        "early": 0,
+        "outcomes": "+-+-+++-++--------------+++-+++----+-++---------"
+      },
+      "broken": {
+        "exact": 20,
+        "wrong": 0,
+        "labels": 6094,
+        "symbols": 44942,
+        "n": 48,
+        "early": 1,
+        "outcomes": "++-+++++----------+----+-++++-+++--+++-+--------"
+      },
+      "learn": {
+        "exact": 22,
+        "wrong": 0,
+        "labels": 6112,
+        "symbols": 45313,
+        "n": 48,
+        "early": 0,
+        "outcomes": "++++++++--+-++---------++++-++++--++-+----------"
+      }
+    },
+    "novel": {
+      "dia07": {
+        "exact": 13,
+        "wrong": 0,
+        "labels": 5340,
+        "symbols": 40985,
+        "n": 42,
+        "early": 2,
+        "outcomes": "-+-+-+-+----++--------+-+-++--+-++--------"
+      },
+      "cold": {
+        "exact": 13,
+        "wrong": 0,
+        "labels": 5352,
+        "symbols": 41098,
+        "n": 42,
+        "early": 1,
+        "outcomes": "-+++-+---+-+----------++++++----+---------"
+      },
+      "length": {
+        "exact": 13,
+        "wrong": 0,
+        "labels": 5370,
+        "symbols": 39454,
+        "n": 42,
+        "early": 0,
+        "outcomes": "-+-+++-++-------------+++-++----++--------"
+      },
+      "broken": {
+        "exact": 17,
+        "wrong": 0,
+        "labels": 5326,
+        "symbols": 39426,
+        "n": 42,
+        "early": 0,
+        "outcomes": "+-+++++---------+----+-++++++--++-+-------"
+      },
+      "learn": {
+        "exact": 17,
+        "wrong": 0,
+        "labels": 5345,
+        "symbols": 39519,
+        "n": 42,
+        "early": 0,
+        "outcomes": "+++++++--+-+---------++++-++--+-+---------"
+      }
+    },
+    "widths": {
+      "6": {
+        "dia07": {
+          "exact": 9,
+          "wrong": 0,
+          "labels": 2037,
+          "symbols": 15477,
+          "n": 16,
+          "early": 1,
+          "outcomes": "--+-+-+-+-+-++++"
+        },
+        "cold": {
+          "exact": 12,
+          "wrong": 0,
+          "labels": 2036,
+          "symbols": 15593,
+          "n": 16,
+          "early": 1,
+          "outcomes": "+-+++-+-+++++-++"
+        },
+        "length": {
+          "exact": 11,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14399,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+-+-+++-+++-+++-"
+        },
+        "broken": {
+          "exact": 13,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14174,
+          "n": 16,
+          "early": 0,
+          "outcomes": "++-+++++-++++-++"
+        },
+        "learn": {
+          "exact": 15,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14581,
+          "n": 16,
+          "early": 0,
+          "outcomes": "+++++++++++-++++"
+        }
+      },
+      "7": {
+        "dia07": {
+          "exact": 7,
+          "wrong": 0,
+          "labels": 2029,
+          "symbols": 15784,
+          "n": 16,
+          "early": 1,
+          "outcomes": "+-----++--++-++-"
+        },
+        "cold": {
+          "exact": 4,
+          "wrong": 0,
+          "labels": 2039,
+          "symbols": 15594,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+--+-----+-+--"
+        },
+        "length": {
+          "exact": 5,
+          "wrong": 0,
+          "labels": 2047,
+          "symbols": 14844,
+          "n": 16,
+          "early": 0,
+          "outcomes": "++---------+-++-"
+        },
+        "broken": {
+          "exact": 5,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 14776,
+          "n": 16,
+          "early": 1,
+          "outcomes": "--------+--+++-+"
+        },
+        "learn": {
+          "exact": 6,
+          "wrong": 0,
+          "labels": 2047,
+          "symbols": 14821,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+-++----++-+--"
+        }
+      },
+      "8": {
+        "dia07": {
+          "exact": 0,
+          "wrong": 0,
+          "labels": 2035,
+          "symbols": 15657,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------------"
+        },
+        "cold": {
+          "exact": 0,
+          "wrong": 0,
+          "labels": 2042,
+          "symbols": 15806,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------------"
+        },
+        "length": {
+          "exact": 0,
+          "wrong": 0,
+          "labels": 2042,
+          "symbols": 15806,
+          "n": 16,
+          "early": 0,
+          "outcomes": "----------------"
+        },
+        "broken": {
+          "exact": 2,
+          "wrong": 0,
+          "labels": 1998,
+          "symbols": 15992,
+          "n": 16,
+          "early": 0,
+          "outcomes": "--+----+--------"
+        },
+        "learn": {
+          "exact": 1,
+          "wrong": 0,
+          "labels": 2017,
+          "symbols": 15911,
+          "n": 16,
+          "early": 0,
+          "outcomes": "-------+--------"
+        }
+      }
+    }
+  },
+  "replay": {
+    "drift": false,
+    "histories": [
+      {
+        "seed": 1301,
+        "pairs": 8,
+        "calibration_labels": 2040,
+        "calibration_symbols": 16346
+      },
+      {
+        "seed": 1302,
+        "pairs": 7,
+        "calibration_labels": 1999,
+        "calibration_symbols": 16292
+      },
+      {
+        "seed": 1303,
+        "pairs": 4,
+        "calibration_labels": 1974,
+        "calibration_symbols": 16274
+      },
+      {
+        "seed": 1304,
+        "pairs": 8,
+        "calibration_labels": 2036,
+        "calibration_symbols": 16133
+      },
+      {
+        "seed": 1305,
+        "pairs": 8,
+        "calibration_labels": 2023,
+        "calibration_symbols": 16212
+      },
+      {
+        "seed": 1306,
+        "pairs": 7,
+        "calibration_labels": 1957,
+        "calibration_symbols": 16315
+      }
+    ],
+    "overall": {
+      "learn": {
+        "exact": 43,
+        "wrong": 0,
+        "labels": 6063,
+        "symbols": 47140,
+        "n": 48,
+        "early": 40,
+        "outcomes": "+++++++++++++++++---+-+-++++++++++++++++++++++++"
+      },
+      "recover": {
+        "exact": 48,
+        "wrong": 0,
+        "labels": 6016,
+        "symbols": 47332,
+        "n": 48,
+        "early": 40,
+        "outcomes": "++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "novel": {
+      "learn": {
+        "exact": 43,
+        "wrong": 0,
+        "labels": 6063,
+        "symbols": 47140,
+        "n": 48,
+        "early": 40,
+        "outcomes": "+++++++++++++++++---+-+-++++++++++++++++++++++++"
+      },
+      "recover": {
+        "exact": 48,
+        "wrong": 0,
+        "labels": 6016,
+        "symbols": 47332,
+        "n": 48,
+        "early": 40,
+        "outcomes": "++++++++++++++++++++++++++++++++++++++++++++++++"
+      }
+    },
+    "widths": {
+      "6": {
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15067,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        },
+        "recover": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15067,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "7": {
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2044,
+          "symbols": 15959,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        },
+        "recover": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2044,
+          "symbols": 15959,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "8": {
+        "learn": {
+          "exact": 11,
+          "wrong": 0,
+          "labels": 1971,
+          "symbols": 16114,
+          "n": 16,
+          "early": 8,
+          "outcomes": "+---+-+-++++++++"
+        },
+        "recover": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 1924,
+          "symbols": 16306,
+          "n": 16,
+          "early": 8,
+          "outcomes": "++++++++++++++++"
+        }
+      }
+    }
+  },
+  "fresh": {
+    "drift": false,
+    "histories": [
+      {
+        "seed": 1501,
+        "pairs": 8,
+        "calibration_labels": 2037,
+        "calibration_symbols": 16145
+      },
+      {
+        "seed": 1502,
+        "pairs": 8,
+        "calibration_labels": 2013,
+        "calibration_symbols": 16325
+      },
+      {
+        "seed": 1503,
+        "pairs": 8,
+        "calibration_labels": 1965,
+        "calibration_symbols": 16292
+      },
+      {
+        "seed": 1504,
+        "pairs": 8,
+        "calibration_labels": 2033,
+        "calibration_symbols": 16279
+      },
+      {
+        "seed": 1505,
+        "pairs": 7,
+        "calibration_labels": 2004,
+        "calibration_symbols": 16279
+      },
+      {
+        "seed": 1506,
+        "pairs": 7,
+        "calibration_labels": 1967,
+        "calibration_symbols": 16257
+      }
+    ],
+    "overall": {
+      "learn": {
+        "exact": 44,
+        "wrong": 0,
+        "labels": 6009,
+        "symbols": 47392,
+        "n": 48,
+        "early": 41,
+        "outcomes": "+++++++++++++++++++-+---++++++++++++++++++++++++"
+      },
+      "recover": {
+        "exact": 44,
+        "wrong": 0,
+        "labels": 6009,
+        "symbols": 47392,
+        "n": 48,
+        "early": 41,
+        "outcomes": "+++++++++++++++++++-+---++++++++++++++++++++++++"
+      }
+    },
+    "novel": {
+      "learn": {
+        "exact": 44,
+        "wrong": 0,
+        "labels": 6009,
+        "symbols": 47392,
+        "n": 48,
+        "early": 41,
+        "outcomes": "+++++++++++++++++++-+---++++++++++++++++++++++++"
+      },
+      "recover": {
+        "exact": 44,
+        "wrong": 0,
+        "labels": 6009,
+        "symbols": 47392,
+        "n": 48,
+        "early": 41,
+        "outcomes": "+++++++++++++++++++-+---++++++++++++++++++++++++"
+      }
+    },
+    "widths": {
+      "6": {
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15163,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        },
+        "recover": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2048,
+          "symbols": 15163,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "7": {
+        "learn": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2040,
+          "symbols": 15964,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        },
+        "recover": {
+          "exact": 16,
+          "wrong": 0,
+          "labels": 2040,
+          "symbols": 15964,
+          "n": 16,
+          "early": 16,
+          "outcomes": "++++++++++++++++"
+        }
+      },
+      "8": {
+        "learn": {
+          "exact": 12,
+          "wrong": 0,
+          "labels": 1921,
+          "symbols": 16265,
+          "n": 16,
+          "early": 9,
+          "outcomes": "+++-+---++++++++"
+        },
+        "recover": {
+          "exact": 12,
+          "wrong": 0,
+          "labels": 1921,
+          "symbols": 16265,
+          "n": 16,
+          "early": 9,
+          "outcomes": "+++-+---++++++++"
+        }
+      }
+    }
+  }
+}
