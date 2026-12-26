@@ -1037,3 +1037,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Notebook solver on fixed supports solved 32/32 two-class tasks versus 29/32 without the relevant prior. Learned question hints hurt under role reversal. Independent lessons pending.
 - Audited Optimus-1 composition and Hexcore suffix access. Optimus-2 G3 stays on hold after paired follow-ups. Original reports preserved.
 - Passed 30 tests, notebook replay, Gauntlet calibration and Palantiri checks through Level 9. Echo dual-T4 execution remains pending.
+
+### 2026-12-26 | Codex | DIA-04 transfer of questions from stored programs
+- Built a restartable finite-state Apprentice, CPU notebook, paired history experiments and write guard. Kept frozen Loom and neural models unchanged.
+- Fresh seeds with earlier programs solved 47/48 related tasks versus 23/48 empty. Independent endings regressed to 12/48 versus 16/48.
+- Deferred 30 wrong independent writes and all 48 genuine constants. Three wrong random machines still saved. See docs/BALAH/DIA04.md.
+- Passed 39 tests, notebook execution and validation, Gauntlet selfcheck and calibrations, and Palantiri through Level 9. CPU only.

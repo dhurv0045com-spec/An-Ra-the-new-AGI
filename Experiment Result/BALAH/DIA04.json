@@ -1,0 +1,1337 @@
+{
+  "limits": [
+    [
+      64,
+      480
+    ],
+    [
+      96,
+      768
+    ],
+    [
+      128,
+      1024
+    ]
+  ],
+  "key": "Seed then within-seed index. + exact, x wrong, - incomplete, ? deferred",
+  "replay31_40": {
+    "same": {
+      "transfer": {
+        "exact": [
+          0,
+          2,
+          6
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 977.9,
+        "wrong_commit": 3,
+        "abstain": 1,
+        "adaptive_vs_arm": {
+          "wins": 4,
+          "ties": 6,
+          "losses": 0
+        },
+        "outcomes": "+x+x-++x++"
+      },
+      "reset": {
+        "exact": [
+          0,
+          1,
+          5
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 965.3,
+        "wrong_commit": 4,
+        "abstain": 1,
+        "adaptive_vs_arm": {
+          "wins": 5,
+          "ties": 5,
+          "losses": 0
+        },
+        "outcomes": "+x+x-x+x++"
+      },
+      "fresh": {
+        "exact": [
+          0,
+          10,
+          10
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 927.6,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "uniform": {
+        "exact": [
+          0,
+          0,
+          0
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 987,
+        "wrong_commit": 9,
+        "abstain": 1,
+        "adaptive_vs_arm": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 0
+        },
+        "outcomes": "xxxx-xxxxx"
+      },
+      "static": {
+        "exact": [
+          0,
+          10,
+          10
+        ],
+        "mean_labels": 127.9,
+        "mean_symbols": 997.9,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "adaptive": {
+        "exact": [
+          0,
+          10,
+          10
+        ],
+        "mean_labels": 127.9,
+        "mean_symbols": 1000.4,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      }
+    },
+    "swap": {
+      "transfer": {
+        "exact": [
+          0,
+          0,
+          1
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 933.9,
+        "wrong_commit": 6,
+        "abstain": 3,
+        "adaptive_vs_arm": {
+          "wins": 9,
+          "ties": 1,
+          "losses": 0
+        },
+        "outcomes": "-xxx--+xxx"
+      },
+      "reset": {
+        "exact": [
+          0,
+          1,
+          4
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 964.3,
+        "wrong_commit": 4,
+        "abstain": 2,
+        "adaptive_vs_arm": {
+          "wins": 6,
+          "ties": 4,
+          "losses": 0
+        },
+        "outcomes": "+xxx--+++x"
+      },
+      "fresh": {
+        "exact": [
+          0,
+          10,
+          10
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 927.2,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "uniform": {
+        "exact": [
+          0,
+          0,
+          0
+        ],
+        "mean_labels": 127.9,
+        "mean_symbols": 994.1,
+        "wrong_commit": 10,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 0
+        },
+        "outcomes": "xxxxxxxxxx"
+      },
+      "static": {
+        "exact": [
+          0,
+          10,
+          10
+        ],
+        "mean_labels": 127.9,
+        "mean_symbols": 1007.6,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "adaptive": {
+        "exact": [
+          0,
+          10,
+          10
+        ],
+        "mean_labels": 127.9,
+        "mean_symbols": 1007.1,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      }
+    },
+    "random": {
+      "transfer": {
+        "exact": [
+          7,
+          9,
+          10
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 986.6,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "reset": {
+        "exact": [
+          8,
+          10,
+          10
+        ],
+        "mean_labels": 125.1,
+        "mean_symbols": 987.9,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "fresh": {
+        "exact": [
+          8,
+          9,
+          10
+        ],
+        "mean_labels": 124,
+        "mean_symbols": 1013.5,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "uniform": {
+        "exact": [
+          8,
+          10,
+          10
+        ],
+        "mean_labels": 125.4,
+        "mean_symbols": 998.8,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "static": {
+        "exact": [
+          7,
+          9,
+          10
+        ],
+        "mean_labels": 126,
+        "mean_symbols": 1009.8,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      },
+      "adaptive": {
+        "exact": [
+          7,
+          9,
+          10
+        ],
+        "mean_labels": 126,
+        "mean_symbols": 1009.8,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 10,
+          "losses": 0
+        },
+        "outcomes": "++++++++++"
+      }
+    }
+  },
+  "new101_124": {
+    "varied": {
+      "transfer": {
+        "exact": [
+          2,
+          5,
+          9
+        ],
+        "mean_labels": 126.58,
+        "mean_symbols": 968.12,
+        "wrong_commit": 14,
+        "abstain": 1,
+        "adaptive_vs_arm": {
+          "wins": 15,
+          "ties": 9,
+          "losses": 0
+        },
+        "outcomes": "x+xxx+++xxx++xx+xxx+-+xx"
+      },
+      "reset": {
+        "exact": [
+          0,
+          5,
+          8
+        ],
+        "mean_labels": 125,
+        "mean_symbols": 973.5,
+        "wrong_commit": 14,
+        "abstain": 2,
+        "adaptive_vs_arm": {
+          "wins": 16,
+          "ties": 8,
+          "losses": 0
+        },
+        "outcomes": "x+xxx+++xxx-+xxxxx+++-xx"
+      },
+      "fresh": {
+        "exact": [
+          0,
+          7,
+          23
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 957.38,
+        "wrong_commit": 0,
+        "abstain": 1,
+        "adaptive_vs_arm": {
+          "wins": 1,
+          "ties": 23,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++-+"
+      },
+      "uniform": {
+        "exact": [
+          0,
+          0,
+          7
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 939.17,
+        "wrong_commit": 13,
+        "abstain": 4,
+        "adaptive_vs_arm": {
+          "wins": 17,
+          "ties": 7,
+          "losses": 0
+        },
+        "outcomes": "++xxxx++xxxx+-++xx-x--xx"
+      },
+      "static": {
+        "exact": [
+          3,
+          16,
+          24
+        ],
+        "mean_labels": 125.71,
+        "mean_symbols": 1006.58,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      },
+      "adaptive": {
+        "exact": [
+          8,
+          21,
+          24
+        ],
+        "mean_labels": 125.67,
+        "mean_symbols": 1006.29,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      }
+    },
+    "lock": {
+      "transfer": {
+        "exact": [
+          0,
+          0,
+          0
+        ],
+        "mean_labels": 127.75,
+        "mean_symbols": 969.33,
+        "wrong_commit": 21,
+        "abstain": 3,
+        "adaptive_vs_arm": {
+          "wins": 24,
+          "ties": 0,
+          "losses": 0
+        },
+        "outcomes": "xxxxxxxxxx-xxxxx-xxx-xxx"
+      },
+      "reset": {
+        "exact": [
+          0,
+          0,
+          0
+        ],
+        "mean_labels": 127.96,
+        "mean_symbols": 963.25,
+        "wrong_commit": 19,
+        "abstain": 5,
+        "adaptive_vs_arm": {
+          "wins": 24,
+          "ties": 0,
+          "losses": 0
+        },
+        "outcomes": "xxxxxxxxxx-xx-x--xxx-xxx"
+      },
+      "fresh": {
+        "exact": [
+          0,
+          8,
+          16
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 944.67,
+        "wrong_commit": 4,
+        "abstain": 4,
+        "adaptive_vs_arm": {
+          "wins": 8,
+          "ties": 16,
+          "losses": 0
+        },
+        "outcomes": "++++-x++++xx++++--++++x-"
+      },
+      "uniform": {
+        "exact": [
+          0,
+          0,
+          0
+        ],
+        "mean_labels": 128,
+        "mean_symbols": 938.17,
+        "wrong_commit": 22,
+        "abstain": 2,
+        "adaptive_vs_arm": {
+          "wins": 24,
+          "ties": 0,
+          "losses": 0
+        },
+        "outcomes": "xxxx-xxxxxxxxxxx-xxxxxxx"
+      },
+      "static": {
+        "exact": [
+          0,
+          16,
+          24
+        ],
+        "mean_labels": 124.67,
+        "mean_symbols": 1011.96,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      },
+      "adaptive": {
+        "exact": [
+          8,
+          16,
+          24
+        ],
+        "mean_labels": 124.71,
+        "mean_symbols": 1011.88,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      }
+    },
+    "suffix": {
+      "transfer": {
+        "exact": [
+          0,
+          3,
+          6
+        ],
+        "mean_labels": 127.29,
+        "mean_symbols": 977.17,
+        "wrong_commit": 14,
+        "abstain": 4,
+        "adaptive_vs_arm": {
+          "wins": 2,
+          "ties": 21,
+          "losses": 1
+        },
+        "outcomes": "+x-xxx--xxxx++++xxx+-xxx"
+      },
+      "reset": {
+        "exact": [
+          1,
+          5,
+          8
+        ],
+        "mean_labels": 126.88,
+        "mean_symbols": 984.79,
+        "wrong_commit": 13,
+        "abstain": 3,
+        "adaptive_vs_arm": {
+          "wins": 2,
+          "ties": 19,
+          "losses": 3
+        },
+        "outcomes": "+x-xxx+-xxxx++++xxx+-x+x"
+      },
+      "fresh": {
+        "exact": [
+          1,
+          4,
+          8
+        ],
+        "mean_labels": 126.04,
+        "mean_symbols": 991,
+        "wrong_commit": 14,
+        "abstain": 2,
+        "adaptive_vs_arm": {
+          "wins": 3,
+          "ties": 17,
+          "losses": 4
+        },
+        "outcomes": "xx-+xx+-xxxx++xxxx++x++x"
+      },
+      "uniform": {
+        "exact": [
+          1,
+          4,
+          8
+        ],
+        "mean_labels": 126.04,
+        "mean_symbols": 985.67,
+        "wrong_commit": 14,
+        "abstain": 2,
+        "adaptive_vs_arm": {
+          "wins": 3,
+          "ties": 17,
+          "losses": 4
+        },
+        "outcomes": "xx-+xx+-xxxx++xxxx++x++x"
+      },
+      "static": {
+        "exact": [
+          1,
+          4,
+          7
+        ],
+        "mean_labels": 125.46,
+        "mean_symbols": 1015.92,
+        "wrong_commit": 12,
+        "abstain": 5,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "+x-+xx--xxxx++++xx+--xxx"
+      },
+      "adaptive": {
+        "exact": [
+          1,
+          4,
+          7
+        ],
+        "mean_labels": 125.46,
+        "mean_symbols": 1015.92,
+        "wrong_commit": 12,
+        "abstain": 5,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "+x-+xx--xxxx++++xx+--xxx"
+      }
+    },
+    "random": {
+      "transfer": {
+        "exact": [
+          13,
+          19,
+          24
+        ],
+        "mean_labels": 127.29,
+        "mean_symbols": 966.88,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      },
+      "reset": {
+        "exact": [
+          15,
+          20,
+          21
+        ],
+        "mean_labels": 127.5,
+        "mean_symbols": 975.04,
+        "wrong_commit": 1,
+        "abstain": 2,
+        "adaptive_vs_arm": {
+          "wins": 3,
+          "ties": 21,
+          "losses": 0
+        },
+        "outcomes": "+-++++x+++++++++-+++++++"
+      },
+      "fresh": {
+        "exact": [
+          15,
+          20,
+          22
+        ],
+        "mean_labels": 125.5,
+        "mean_symbols": 991.79,
+        "wrong_commit": 1,
+        "abstain": 1,
+        "adaptive_vs_arm": {
+          "wins": 2,
+          "ties": 22,
+          "losses": 0
+        },
+        "outcomes": "+++++++++++++x++-+++++++"
+      },
+      "uniform": {
+        "exact": [
+          17,
+          24,
+          24
+        ],
+        "mean_labels": 126.21,
+        "mean_symbols": 962.04,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      },
+      "static": {
+        "exact": [
+          17,
+          21,
+          24
+        ],
+        "mean_labels": 126.79,
+        "mean_symbols": 998.42,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      },
+      "adaptive": {
+        "exact": [
+          18,
+          21,
+          24
+        ],
+        "mean_labels": 126.79,
+        "mean_symbols": 998.96,
+        "wrong_commit": 0,
+        "abstain": 0,
+        "adaptive_vs_arm": {
+          "wins": 0,
+          "ties": 24,
+          "losses": 0
+        },
+        "outcomes": "++++++++++++++++++++++++"
+      }
+    }
+  },
+  "cross211_222": {
+    "0": {
+      "prior0": {
+        "exact": [
+          4,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 1006.7
+      },
+      "prior1": {
+        "exact": [
+          2,
+          3,
+          3
+        ],
+        "wrong": 9,
+        "mean_symbols": 1018.5
+      },
+      "prior2": {
+        "exact": [
+          1,
+          5,
+          8
+        ],
+        "wrong": 0,
+        "mean_symbols": 974.0
+      },
+      "prior3": {
+        "exact": [
+          2,
+          4,
+          8
+        ],
+        "wrong": 0,
+        "mean_symbols": 1006.1
+      },
+      "pair": {
+        "exact": [
+          4,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 1006.7
+      },
+      "fresh": {
+        "exact": [
+          2,
+          3,
+          9
+        ],
+        "wrong": 0,
+        "mean_symbols": 954.2
+      },
+      "static": {
+        "exact": [
+          4,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 1006.7
+      }
+    },
+    "1": {
+      "prior0": {
+        "exact": [
+          0,
+          0,
+          2
+        ],
+        "wrong": 8,
+        "mean_symbols": 1007.7
+      },
+      "prior1": {
+        "exact": [
+          0,
+          4,
+          8
+        ],
+        "wrong": 0,
+        "mean_symbols": 1018.2
+      },
+      "prior2": {
+        "exact": [
+          0,
+          0,
+          1
+        ],
+        "wrong": 11,
+        "mean_symbols": 1011.4
+      },
+      "prior3": {
+        "exact": [
+          0,
+          1,
+          3
+        ],
+        "wrong": 9,
+        "mean_symbols": 1011.3
+      },
+      "pair": {
+        "exact": [
+          0,
+          0,
+          2
+        ],
+        "wrong": 8,
+        "mean_symbols": 1007.7
+      },
+      "fresh": {
+        "exact": [
+          0,
+          1,
+          2
+        ],
+        "wrong": 9,
+        "mean_symbols": 995.8
+      },
+      "static": {
+        "exact": [
+          0,
+          4,
+          8
+        ],
+        "wrong": 0,
+        "mean_symbols": 1015.2
+      }
+    },
+    "2": {
+      "prior0": {
+        "exact": [
+          0,
+          2,
+          5
+        ],
+        "wrong": 4,
+        "mean_symbols": 1007.8
+      },
+      "prior1": {
+        "exact": [
+          0,
+          1,
+          1
+        ],
+        "wrong": 10,
+        "mean_symbols": 1016.3
+      },
+      "prior2": {
+        "exact": [
+          2,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 998.1
+      },
+      "prior3": {
+        "exact": [
+          0,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 1010.3
+      },
+      "pair": {
+        "exact": [
+          0,
+          2,
+          5
+        ],
+        "wrong": 4,
+        "mean_symbols": 1007.8
+      },
+      "fresh": {
+        "exact": [
+          0,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 999.0
+      },
+      "static": {
+        "exact": [
+          2,
+          8,
+          12
+        ],
+        "wrong": 0,
+        "mean_symbols": 983.0
+      }
+    },
+    "3": {
+      "prior0": {
+        "exact": [
+          0,
+          1,
+          2
+        ],
+        "wrong": 6,
+        "mean_symbols": 1011.9
+      },
+      "prior1": {
+        "exact": [
+          0,
+          1,
+          1
+        ],
+        "wrong": 8,
+        "mean_symbols": 1014.5
+      },
+      "prior2": {
+        "exact": [
+          0,
+          4,
+          9
+        ],
+        "wrong": 0,
+        "mean_symbols": 1010.2
+      },
+      "prior3": {
+        "exact": [
+          0,
+          4,
+          9
+        ],
+        "wrong": 0,
+        "mean_symbols": 1020.1
+      },
+      "pair": {
+        "exact": [
+          0,
+          1,
+          2
+        ],
+        "wrong": 6,
+        "mean_symbols": 1011.9
+      },
+      "fresh": {
+        "exact": [
+          0,
+          0,
+          0
+        ],
+        "wrong": 9,
+        "mean_symbols": 999.8
+      },
+      "static": {
+        "exact": [
+          0,
+          4,
+          9
+        ],
+        "wrong": 0,
+        "mean_symbols": 1019.0
+      }
+    }
+  },
+  "mixed211_222": {
+    "related": {
+      "distinct": 24,
+      "n": 48,
+      "in_queue": 40,
+      "scores": {
+        "adaptive": {
+          "exact": [
+            2,
+            19,
+            33
+          ],
+          "wrong": 9,
+          "analogy_vs_arm": {
+            "wins": 15,
+            "ties": 24,
+            "losses": 9
+          },
+          "outcomes": "+x+++x+++++++++++-+++x+++x+++x++-x+--x++-x++-x++",
+          "mean_symbols": 978.83
+        },
+        "fresh": {
+          "exact": [
+            2,
+            12,
+            23
+          ],
+          "wrong": 18,
+          "analogy_vs_arm": {
+            "wins": 25,
+            "ties": 14,
+            "losses": 9
+          },
+          "outcomes": "+x+x+++x+++x+x+x+-+x+x+x+x+x+x+x-x+--x+-+x+x-x+-",
+          "mean_symbols": 987.19
+        },
+        "analogy": {
+          "exact": [
+            12,
+            26,
+            39
+          ],
+          "wrong": 6,
+          "analogy_vs_arm": {
+            "wins": 0,
+            "ties": 48,
+            "losses": 0
+          },
+          "outcomes": "++++++x+++++++x+++x+++++++x+++-+++-+++x+++-+++x+",
+          "mean_symbols": 968.1
+        },
+        "permuted": {
+          "exact": [
+            2,
+            11,
+            15
+          ],
+          "wrong": 18,
+          "analogy_vs_arm": {
+            "wins": 24,
+            "ties": 24,
+            "losses": 0
+          },
+          "outcomes": "+-+-++x+-+++++x++-x-+-+-xx----xxxx-x-xx--xxxx+xx",
+          "mean_symbols": 909.33
+        }
+      }
+    },
+    "independent": {
+      "distinct": 44,
+      "n": 48,
+      "in_queue": 7,
+      "scores": {
+        "adaptive": {
+          "exact": [
+            2,
+            3,
+            5
+          ],
+          "wrong": 41,
+          "analogy_vs_arm": {
+            "wins": 5,
+            "ties": 41,
+            "losses": 2
+          },
+          "outcomes": "+x+xxxxxxxxxx+x-xxxxxxxxxxx+x-xxxxxxx+xxxxxxxxxx",
+          "mean_symbols": 1005.23
+        },
+        "fresh": {
+          "exact": [
+            2,
+            2,
+            7
+          ],
+          "wrong": 40,
+          "analogy_vs_arm": {
+            "wins": 5,
+            "ties": 39,
+            "losses": 4
+          },
+          "outcomes": "+x++xxxxxxxx+++xxxxxxxxxxxxx-xxxxxxxx+xxxxxxxxxx",
+          "mean_symbols": 1001.44
+        },
+        "analogy": {
+          "exact": [
+            2,
+            3,
+            8
+          ],
+          "wrong": 32,
+          "analogy_vs_arm": {
+            "wins": 0,
+            "ties": 48,
+            "losses": 0
+          },
+          "outcomes": "x++--+xx-xxx++-+xxxxx-xxx-x+-xxxxxxxxxxx+x-xxxxx",
+          "mean_symbols": 936.44
+        },
+        "permuted": {
+          "exact": [
+            1,
+            5,
+            11
+          ],
+          "wrong": 30,
+          "analogy_vs_arm": {
+            "wins": 3,
+            "ties": 39,
+            "losses": 6
+          },
+          "outcomes": "++++++xx+x-++++xxxxxxx-xx-xxx---xxxxxxxxxx-xxxxx",
+          "mean_symbols": 901.88
+        }
+      }
+    }
+  },
+  "generated311_322": {
+    "related": {
+      "distinct": 36,
+      "n": 48,
+      "in_queue": 48,
+      "scores": {
+        "adaptive": {
+          "exact": [
+            3,
+            13,
+            21
+          ],
+          "wrong": 20,
+          "analogy_vs_arm": {
+            "wins": 24,
+            "ties": 24,
+            "losses": 0
+          },
+          "outcomes": "xxx-+-x+x++x++x-++++xx+x++x++-x+xxxx--xx+x+-+x++",
+          "mean_symbols": 992.75
+        },
+        "fresh": {
+          "exact": [
+            2,
+            4,
+            9
+          ],
+          "wrong": 28,
+          "analogy_vs_arm": {
+            "wins": 36,
+            "ties": 12,
+            "losses": 0
+          },
+          "outcomes": "xxx-x+x+x+-x--xx++x+xxxx+xx+x-xxxx-x--xx+x--xxx-",
+          "mean_symbols": 989.62
+        },
+        "analogy": {
+          "exact": [
+            11,
+            26,
+            45
+          ],
+          "wrong": 0,
+          "analogy_vs_arm": {
+            "wins": 0,
+            "ties": 48,
+            "losses": 0
+          },
+          "outcomes": "++++++++-+++++++++++++++++-++++++++++++++-++++++",
+          "mean_symbols": 981.54
+        },
+        "permuted": {
+          "exact": [
+            6,
+            17,
+            30
+          ],
+          "wrong": 11,
+          "analogy_vs_arm": {
+            "wins": 15,
+            "ties": 33,
+            "losses": 0
+          },
+          "outcomes": "-xx-x+++x+x++--+++++++-+++x+x+-+-++x+++++x++xx++",
+          "mean_symbols": 969.31
+        }
+      }
+    },
+    "independent": {
+      "distinct": 46,
+      "n": 48,
+      "in_queue": 9,
+      "scores": {
+        "adaptive": {
+          "exact": [
+            0,
+            9,
+            12
+          ],
+          "wrong": 36,
+          "analogy_vs_arm": {
+            "wins": 2,
+            "ties": 40,
+            "losses": 6
+          },
+          "outcomes": "xxxxxx++xxxxxxxx+x++xx+++xxx++x+xxxxxxxx+xxxxxxx",
+          "mean_symbols": 999.23
+        },
+        "fresh": {
+          "exact": [
+            0,
+            7,
+            8
+          ],
+          "wrong": 35,
+          "analogy_vs_arm": {
+            "wins": 6,
+            "ties": 36,
+            "losses": 6
+          },
+          "outcomes": "xxx-x-x+xxxxxxxxx-+xxx+x-x-xx+x+xxxxxxx++xxxxx+x",
+          "mean_symbols": 993.08
+        },
+        "analogy": {
+          "exact": [
+            3,
+            5,
+            8
+          ],
+          "wrong": 30,
+          "analogy_vs_arm": {
+            "wins": 0,
+            "ties": 48,
+            "losses": 0
+          },
+          "outcomes": "xxx-x-x+x-x+x+xx+xx+xx+x+xx-+-xxx--xxxxx-xxxxx--",
+          "mean_symbols": 1000.12
+        },
+        "permuted": {
+          "exact": [
+            1,
+            5,
+            9
+          ],
+          "wrong": 35,
+          "analogy_vs_arm": {
+            "wins": 1,
+            "ties": 45,
+            "losses": 2
+          },
+          "outcomes": "xxxxx-x+xxx+x-xx+x-++x+x+xxx+xxxx+xxxxxxxxxxxx-x",
+          "mean_symbols": 989.21
+        }
+      }
+    }
+  },
+  "guard411_422": {
+    "constant": {
+      "empty": 48,
+      "fresh": 48,
+      "exact_before": 48,
+      "wrong_before": 0,
+      "incomplete": 0,
+      "ambiguous": 48,
+      "exact_saved": 0,
+      "wrong_saved": 0,
+      "outcomes": "????????????????????????????????????????????????",
+      "empty_exact": "111111111111111111111111111111111111111111111111",
+      "fresh_exact": "111111111111111111111111111111111111111111111111"
+    },
+    "independent": {
+      "empty": 16,
+      "fresh": 11,
+      "exact_before": 12,
+      "wrong_before": 30,
+      "incomplete": 6,
+      "ambiguous": 30,
+      "exact_saved": 12,
+      "wrong_saved": 0,
+      "outcomes": "???+??+-+?--+-???????????+???+???+++--+???????++",
+      "empty_exact": "010010101000110010000000010000010111010000010011",
+      "fresh_exact": "010000100000111010000000000000000111000000010010"
+    },
+    "random": {
+      "empty": 44,
+      "fresh": 42,
+      "exact_before": 44,
+      "wrong_before": 3,
+      "incomplete": 1,
+      "ambiguous": 0,
+      "exact_saved": 44,
+      "wrong_saved": 3,
+      "outcomes": "-+++++++++++x++++++++++x++++x+++++++++++++++++++",
+      "empty_exact": "011111111111011111111110111101111111111111111111",
+      "fresh_exact": "011111111011001111111110111101111111111111111111"
+    },
+    "related": {
+      "empty": 23,
+      "fresh": 15,
+      "exact_before": 47,
+      "wrong_before": 0,
+      "incomplete": 1,
+      "ambiguous": 0,
+      "exact_saved": 47,
+      "wrong_saved": 0,
+      "outcomes": "++++++++++-+++++++++++++++++++++++++++++++++++++",
+      "empty_exact": "110111101010000010000001111010110111000000001111",
+      "fresh_exact": "110011001010000010000001001000000111010000011000"
+    }
+  }
+}
