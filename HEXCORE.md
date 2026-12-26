@@ -1,5 +1,7 @@
 # Hexcore research index
 
+[Xavier 13 | 20M model, GPU qualification and notebook handoff](Experiment%20Result/Xavier13/README.md)
+
 [Xavier Iron (pure Rust zero-dependency engine) 4-way benchmark](Experiment%20Result/Xavier-Iron/README.md)
 
 [Xavier Iron `XavierIronSeq` (pure Rust) GAUNTLET v4.0 report (`7/14` PASS, `C03=1.0000`)](Experiment%20Result/Gauntlet/XAVIER_IRON_SEQ_GAUNTLET_V4.md)

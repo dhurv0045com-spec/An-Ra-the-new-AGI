@@ -895,3 +895,6 @@ Seven integration tests passed. Initial 96-step arithmetic pilot passed prefligh
 
 ### 2026-12-23 - Codex - Xavier 13 offline export
 Fixed pre-1980 timestamps exposed by cold ZIP export and isolated native comparison projects from the Python notebook payload.
+
+### 2026-12-23 - Codex - Xavier 13 offline qualification and notebook handoff
+Verified 260 manifest hashes, 92 Python tests and resumed 96 steps on RTX 4050. Published the notebook protocol, numeric results and 8 of 14 choice failures. Multi-seed testing remains open.

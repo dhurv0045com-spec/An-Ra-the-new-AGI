@@ -1,0 +1,212 @@
+{
+  "config": {
+    "format": "xavier-13.0",
+    "steps": 96,
+    "batch": 64,
+    "seed": 13001,
+    "design": "active",
+    "curriculum": "mixed",
+    "source": "f4690fb1d75d783cfba1c0d46a43bce7889f24bc426e3801e9874542ef7699c7"
+  },
+  "parameters": 20000000,
+  "trainable": 20000000,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "scientifically_complete": false,
+  "revision": "f1167fa70728d76d0d9d06018f7c2027fb855a14",
+  "waves": [
+    {
+      "step": 32,
+      "sensor_hits": 203,
+      "audit_mse": [
+        0.015855787321925163
+      ],
+      "hypothesis": {
+        "control": 2,
+        "output": 3,
+        "slope": -0.4157697260379791,
+        "priority": 0.0005483232089318335
+      }
+    },
+    {
+      "step": 64,
+      "sensor_hits": 223,
+      "audit_mse": [
+        0.008415290154516697,
+        0.0182441808283329
+      ],
+      "hypothesis": {
+        "control": 3,
+        "output": 3,
+        "slope": 0.5781311988830566,
+        "priority": 0.0005414948100224137
+      }
+    },
+    {
+      "step": 96,
+      "sensor_hits": 223,
+      "audit_mse": [
+        0.00762841897085309,
+        0.017703035846352577,
+        0.07845813035964966
+      ],
+      "hypothesis": {
+        "control": 8,
+        "output": 3,
+        "slope": -0.3154975473880768,
+        "priority": 0.0008278726018033922
+      }
+    }
+  ],
+  "torch": "2.11.0+cu128",
+  "parameter_groups": {
+    "core": 16982051,
+    "policy": 14357,
+    "reason": 2572875,
+    "sensor": 34688,
+    "world": 248834,
+    "executive": 10262,
+    "response": 136295,
+    "interactions": 608
+  },
+  "instrument_token": 30,
+  "gate": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "ADAPTER_ERROR": 0
+  },
+  "before": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "choice_preflight": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "loss": {
+    "sensor": 0.19080591201782227,
+    "risk": 0.19118531048297882,
+    "policy": 1.646999716758728,
+    "byte": 2.1065680980682373,
+    "executive": 2.160888433456421,
+    "world": 0.08808571845293045,
+    "lab": 0.023618057370185852
+  },
+  "evaluation": {
+    "moderate": [
+      504,
+      504
+    ],
+    "stress": [
+      445,
+      445
+    ],
+    "channel_dropout": [
+      380,
+      380
+    ],
+    "adversarial_polarity_flip": [
+      8,
+      448
+    ],
+    "byte_hits": 45,
+    "transfer_hits_out_of_64": {
+      "arithmetic": 5,
+      "overwrite": 12,
+      "erase": 33,
+      "compose": 0,
+      "conditional": 0,
+      "analogy": 10,
+      "evidence": 34
+    },
+    "lab": [
+      {
+        "width": 4,
+        "neural": 0.003766644047573209,
+        "selected": 0.0013167932629585266,
+        "choices": [
+          {
+            "width": 4,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.00762841897085309,
+              "linear": 0.007832788692331635,
+              "quadratic": 0.005517289837282133
+            }
+          }
+        ]
+      },
+      {
+        "width": 8,
+        "neural": 0.012172304093837738,
+        "selected": 0.005365453660488129,
+        "choices": [
+          {
+            "width": 8,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.017703035846352577,
+              "linear": 0.012465185685706962,
+              "quadratic": 0.01062387006146274
+            }
+          }
+        ]
+      },
+      {
+        "width": 12,
+        "neural": 0.05646079033613205,
+        "selected": 0.014340451918542385,
+        "choices": [
+          {
+            "width": 12,
+            "choice": "quadratic",
+            "validation": {
+              "neural": 0.07845813035964966,
+              "linear": 0.023543911279580308,
+              "quadratic": 0.01873379012334031
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "observations": 528,
+  "steps_completed": 96,
+  "after": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  },
+  "cold": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "ADAPTER_ERROR": 0
+  },
+  "choice_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "choice": {
+    "PASS": 6,
+    "FAIL": 8,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "peak_bytes": 768256000,
+  "wall_this_invocation": 152.8809959999635,
+  "checkpoint_sha256": "6c4816fef90e06dd64f98054941ed00283cbb321b702f5c2ad7adfd0736ffe2a"
+}
