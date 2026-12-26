@@ -22,7 +22,10 @@ def build(dest):
         ("anra_v5/planthir", "*.py"),
     ):
         files.update(
-            p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob(pattern)
+            p.relative_to(ROOT).as_posix()
+            for p in (ROOT / folder).rglob(pattern)
+            # Native comparison projects require separate compilers and source trees.
+            if not p.name.removeprefix("test_").startswith(("xavier12_cpp", "xavier_iron"))
         )
     files.update(
         (
@@ -48,6 +51,7 @@ def build(dest):
     with tarfile.open(fileobj=stream, mode="w") as archive:
         for k, v in sorted(data.items()):
             info = tarfile.TarInfo(k)
+            info.mtime = 946684800  # 2000 UTC, deterministic and ZIP-compatible in all zones
             info.size = len(v)
             archive.addfile(info, io.BytesIO(v))
     blob = lzma.compress(stream.getvalue(), preset=7)

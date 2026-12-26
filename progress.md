@@ -892,3 +892,6 @@ Seven integration tests passed. Initial 96-step arithmetic pilot passed prefligh
 - Synced `gauntlet/` (`ivil/`, `v4/`, `scoring/stats.py`, `__main__.py`, `AGENT.md`, `GAUNTLET.md`, `docs/GAUNTLET_IVIL.md`), `notebooks/GAUNTLET_IVIL_FOUR_MODEL_BENCHMARK.ipynb`, and `tests/test_gauntlet_{ivil,statistical_stress}.py` verbatim from `origin/gauntlet` (`c9bc3bb8`).
 - Synced `GAUNTLET_AGENT.md`, `anra_v5/planthir/{__main__.py,agent_tools.py,design.py,gauntlet_bridge.py}`, `research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`, and `tests/test_planthir_gauntlet_ivil_integration.py` from `palantiri` (`e7fff73b`).
 - Preserved all `anra-hexcore` Rust/C++/Python engines, experiments, and pinned notebooks untouched; verified via CPU `pytest` and `doctor` before pushing.
+
+### 2026-12-23 - Codex - Xavier 13 offline export
+Fixed pre-1980 timestamps exposed by cold ZIP export and isolated native comparison projects from the Python notebook payload.
