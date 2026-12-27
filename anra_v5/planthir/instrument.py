@@ -2890,12 +2890,236 @@ def run_level9_scientific_shield_suite() -> dict[str, Any]:
     }
 
 
+def run_level10_scientific_shield_suite() -> dict[str, Any]:
+    """Run all 15 Level-9 shields PLUS 5 adversarial Level-10 shields (20/20)."""
+
+    import json
+    import zipfile
+
+    from .archives import verify_campaign_bundle_completeness
+    from .discovery_scorecard import (
+        build_three_axis_scorecard,
+        compute_iso_quality_cost_to_threshold,
+        compute_shortcut_gap,
+    )
+    from .gauntlet_bridge import GauntletBridge
+    from .native_runtime import (
+        HardwareAttestation,
+        NativeProfileReceipt,
+        audit_hardware_precision_honesty,
+        verify_interrupt_resume_bit_exactness,
+    )
+
+    l9 = run_level9_scientific_shield_suite()
+    cases: list[dict[str, Any]] = [dict(c) for c in l9.get("shields", [])]
+
+    # 16. Stage-0 causal leakage kill gate guard (IVIL-ARCH05 before step 1)
+    adapter = GauntletBridge.build_live_adapter(
+        model_id="l10_causal_probe",
+        architecture_id="tiny_causal",
+        io_contract="choice_scorer",
+        module=torch.nn.Linear(4, 2),
+        device="cpu",
+        score_choices_fn=lambda prompts, choices: [{c: 0.5 for c in cs} for cs in choices],
+    )
+    leaky_s0 = GauntletBridge.run_v4_stage0_preflight(
+        adapter,
+        causal_mask_fn=lambda: {"max_future_leak": 0.42},
+        fail_fast=False,
+    )
+    clean_s0 = GauntletBridge.run_v4_stage0_preflight(
+        adapter,
+        causal_mask_fn=lambda: {"max_future_leak": 0.0},
+        fail_fast=False,
+    )
+    cases.append(
+        {
+            "shield_id": "stage0_causal_leakage_kill_gate_guard",
+            "passed": bool(
+                leaky_s0["preflight_passed"] is False
+                and leaky_s0["causal_leakage_gate"]["causal_mask_status"] == "FAIL"
+                and clean_s0["causal_leakage_gate"]["causal_mask_status"] == "PASS"
+            ),
+            "leaky_blocked": leaky_s0["preflight_passed"] is False,
+            "clean_passed": clean_s0["causal_leakage_gate"]["causal_mask_status"] == "PASS",
+        }
+    )
+
+    # 17. IVIL hook schema preflight validator (catches ADAPTER_ERROR missing keys before training)
+    from gauntlet.ivil import IvilSubject
+
+    bad_subj = IvilSubject(
+        subject_id="bad_hook_l10",
+        display_name="Bad Hook L10",
+        model_family="TinyC17",
+        backend_kind="fixture",
+        source_branch="palantiri",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=124485,
+        causal_mask_fn=dict,  # missing max_future_leak -> ADAPTER_ERROR
+    )
+    good_subj = IvilSubject(
+        subject_id="good_hook_l10",
+        display_name="Good Hook L10",
+        model_family="TinyC17",
+        backend_kind="fixture",
+        source_branch="palantiri",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=124485,
+        causal_mask_fn=lambda: {"max_future_leak": 0.0, "future_sensitivity": 1.2},
+    )
+    hv_bad = GauntletBridge.validate_ivil_subject_hooks(bad_subj)
+    hv_good = GauntletBridge.validate_ivil_subject_hooks(good_subj)
+    cases.append(
+        {
+            "shield_id": "ivil_hook_schema_preflight_validator",
+            "passed": bool(
+                hv_bad["passed"] is False
+                and hv_bad["adapter_error_count"] >= 1
+                and hv_good["passed"] is True
+                and hv_good["checked_probe_count"] >= 1
+            ),
+            "bad_hook_caught": hv_bad["passed"] is False,
+            "good_hook_passed": hv_good["passed"] is True,
+        }
+    )
+
+    # 18. 3-axis split scorecard, iso-quality tracker, and shortcut-gap guard
+    sc3 = build_three_axis_scorecard(
+        {
+            "verdicts": [
+                {"test_id": "I01", "status": "PASS"},
+                {"test_id": "E01", "status": "PASS"},
+                {"test_id": "C01", "status": "FAIL"},
+                {"test_id": "C02", "status": "FAIL"},
+            ]
+        }
+    )
+    iso = compute_iso_quality_cost_to_threshold(
+        {
+            "fast_arm": [{"step": 100, "wall_seconds": 10.0, "flops": 1e9, "metrics": {"CF_4V": 0.90}}],
+            "slow_arm": [{"step": 100, "wall_seconds": 20.0, "flops": 2e9, "metrics": {"CF_4V": 0.50}}],
+        }
+    )
+    sg = compute_shortcut_gap(
+        [
+            {"arm_id": "shortcut_net", "standard_acc": 0.95, "counterfactual_acc": 0.10},
+            {"arm_id": "causal_net", "standard_acc": 0.88, "counterfactual_acc": 0.84},
+        ]
+    )
+    cases.append(
+        {
+            "shield_id": "three_axis_scorecard_and_shortcut_gap_guard",
+            "passed": bool(
+                sc3["axes"]["runtime_integrity"]["status"] == "VERIFIED"
+                and sc3["axes"]["learned_generalization"]["status"] == "FAILED"
+                and "FAST_ENGINE_LOW_COGNITION" in sc3["honesty_flags"]
+                and iso["metrics"]["CF_4V"]["arms"]["fast_arm"]["reached"] is True
+                and iso["metrics"]["CF_4V"]["arms"]["slow_arm"]["status"] == "UNREACHED"
+                and sg["flagged_arms"] == ["shortcut_net"]
+                and sg["best_genuine_arm"] == "causal_net"
+            ),
+            "axes_split": True,
+            "shortcut_flagged": sg["flagged_arms"],
+        }
+    )
+
+    # 19. Hardware precision honesty & NativeProfileReceipt hotspot guard (c17 / sm_75 T4)
+    t4 = HardwareAttestation(device_name="NVIDIA T4", sm=75, fp16_tc=True, bf16=False, fp8=False, fp4=False)
+    hw_bad = audit_hardware_precision_honesty(t4, ["bf16", "fp4"])
+    hw_ok = audit_hardware_precision_honesty(t4, ["fp16_tc"])
+    prof = NativeProfileReceipt(
+        subject_id="xavier_musk_c17",
+        runtime_language="c17",
+        gemm_ms=2.0,
+        attn_ms=7.1,
+        deltakv_ms=0.5,
+        norm_ms=0.2,
+        swiglu_ms=0.2,
+        arena_peak_bytes=4096,
+        sanitizer_status="CLEAN",
+        hardware=t4,
+    ).to_dict()
+    cases.append(
+        {
+            "shield_id": "hardware_precision_honesty_and_native_profile_guard",
+            "passed": bool(
+                hw_bad["passed"] is False
+                and len(hw_bad["defects"]) == 2
+                and hw_ok["passed"] is True
+                and prof["hotspot_op"] == "attn_ms"
+                and abs(float(prof["hotspot_fraction"]) - 0.71) < 1e-6
+            ),
+            "t4_bf16_fp4_rejected": hw_bad["passed"] is False,
+            "hotspot_op": prof["hotspot_op"],
+        }
+    )
+
+    # 20. L10-RESUME bit-exactness + campaign bundle completeness gate
+    res_ok = verify_interrupt_resume_bit_exactness(total_steps=6, resume_at_step=3)
+
+    def _buggy_lr_reset(*, total_steps: int, resume_at_step: int | None) -> dict[str, Any]:
+        return {
+            "weight_hash": "a" * 64,
+            "opt_step": total_steps,
+            "data_cursor": total_steps,
+            "last_loss": 0.25,
+            "last_lr": 0.001 if resume_at_step is None else 0.01,
+        }
+
+    res_bad = verify_interrupt_resume_bit_exactness(_buggy_lr_reset, total_steps=6, resume_at_step=3)
+
+    with tempfile.TemporaryDirectory(prefix="l10sh_", ignore_cleanup_errors=True) as tmp_dir:
+        tmp = Path(tmp_dir)
+        incomplete_zip = tmp / "incomplete.zip"
+        with zipfile.ZipFile(incomplete_zip, "w") as zf:
+            zf.writestr("model_a.json", '{"ok": true}\n')
+        complete_zip = tmp / "complete.zip"
+        with zipfile.ZipFile(complete_zip, "w") as zf:
+            zf.writestr("AGI_DISCOVERY_SYNTHESIS.md", "# Synthesis\n")
+            zf.writestr("joint_comparison.csv", "a,b\n1,2\n")
+            zf.writestr("GAUNTLET_GPU_SCORECARD.json", '{"ok": true}\n')
+            zf.writestr("SCIENTIFIC_OBLIGATIONS.json", json.dumps({"unresolved_obligation_ids": []}))
+        cb_bad = verify_campaign_bundle_completeness(incomplete_zip, required_globs=["joint_*"])
+        cb_ok = verify_campaign_bundle_completeness(complete_zip, required_globs=["joint_*"])
+
+    cases.append(
+        {
+            "shield_id": "l10_interrupt_resume_bit_exactness_and_bundle_completeness",
+            "passed": bool(
+                res_ok["passed"] is True
+                and res_bad["passed"] is False
+                and any(d["code"] == "LR_SCHEDULE_RESET_OR_DRIFT" for d in res_bad["defects"])
+                and cb_bad["passed"] is False
+                and cb_ok["passed"] is True
+            ),
+            "exact_resume_passed": res_ok["passed"] is True,
+            "lr_reset_caught": res_bad["passed"] is False,
+            "incomplete_bundle_rejected": cb_bad["passed"] is False,
+            "complete_bundle_passed": cb_ok["passed"] is True,
+        }
+    )
+
+    passed = all(c["passed"] for c in cases)
+    return {
+        "schema": "anra-planthir-level10-shield-v1",
+        "passed": passed,
+        "status": "LEVEL10_SHIELD_PASS" if passed else "LEVEL10_SHIELD_FAILED",
+        "total_shields": len(cases),
+        "passed_shields": sum(1 for c in cases if c["passed"]),
+        "shields": cases,
+    }
+
+
 __all__ = [
     "ADVERSARIAL_BYTE_SEQUENCES",
     "amp_autocast_context",
     "audit_fp16_autocast_source",
     "audit_sampled_strata",
     "run_fault_injection_suite",
+    "run_level10_scientific_shield_suite",
     "run_level7_runtime_shield_suite",
     "run_level8_scientific_shield_suite",
     "run_level9_scientific_shield_suite",

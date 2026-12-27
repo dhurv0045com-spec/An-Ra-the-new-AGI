@@ -31,7 +31,7 @@ from .tpu import (
     plan_tpu_v5e8_sessions,
 )
 from .studio import inspect_campaign_status, level_info, scaffold_experiment_module
-from .archives import verify_session_archive
+from .archives import verify_campaign_bundle_completeness, verify_session_archive
 
 from .agent_tools import (
     LEGACY_GPU_ERROR,
@@ -53,6 +53,7 @@ from .instrument import (
     run_level7_runtime_shield_suite,
     run_level8_scientific_shield_suite,
     run_level9_scientific_shield_suite,
+    run_level10_scientific_shield_suite,
 )
 from .native_runtime import (
     NativeRuntimeSpec,
@@ -152,7 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_lvl = sub.add_parser("level", help="Print Level-9 platform architecture, subsystems, backends, and quickstart CLI.")
+    p_lvl = sub.add_parser("level", help="Print Level-10 platform architecture, subsystems, backends, and quickstart CLI.")
     p_ai = sub.add_parser("agent-info", help="Print read-only contract derived from dataclasses and registered backends.")
     p_doc = sub.add_parser("doctor", help="Run fast read-only binding & installation integrity self-check (`green_signal`).")
     p_sch = sub.add_parser("schema", help="Print strict anra-planthir-spec-v1 data-only JSON schema.")
@@ -257,10 +258,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--code", required=True)
 
     sub.add_parser("calibrate", help="Run the 6-fault controlled instrument calibration suite + Level-7 shield on CPU.")
-    p_shd = sub.add_parser("shield", help="Run adversarial Level-7 runtime, Level-8 scientific, or Level-9 shield suite.")
-    p_shd.add_argument("--level", type=int, choices=(7, 8, 9), default=7, help="Shield suite level (7 runtime, 8 scientific, or 9 full).")
+    p_shd = sub.add_parser("shield", help="Run adversarial Level-7 runtime, Level-8, Level-9, or Level-10 shield suite.")
+    p_shd.add_argument("--level", type=int, choices=(7, 8, 9, 10), default=7, help="Shield suite level (7, 8, 9, or 10).")
     sub.add_parser("scientific-shield", help="Run all 10 Level-8 scientific & runtime integrity shields on CPU.")
     sub.add_parser("level9-shield", help="Run all 15 Level-9 scientific, native runtime, parity, retry, and IVIL shields on CPU.")
+    sub.add_parser("level10-shield", help="Run all 20 Level-10 scientific, causal-kill, hook-preflight, precision, resume, and bundle shields on CPU.")
 
     p_gd = sub.add_parser("gauntlet-discover", help="Discover registered GAUNTLET testers read-only.")
     p_gd.add_argument("--category", default=None)
@@ -306,8 +308,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_na.add_argument("--reported-params", type=int, default=None, help="Reported/proxy parameter count to compare against --declared-params.")
     p_na.add_argument("--binary", default=None, help="Compiled native binary path (.dll/.so/.exe) for SHA-256 custody check.")
     p_na.add_argument("--expected-sha256", default=None, help="Expected SHA-256 hex digest for --binary.")
-    p_na.add_argument("--language", choices=("python", "cpp20", "rust"), default="rust")
+    p_na.add_argument("--language", choices=("python", "cpp20", "rust", "c17", "cuda_nvrtc"), default="rust")
     p_na.add_argument("--subject-id", default="native_subject")
+
+    p_cis = sub.add_parser("check-ivil-subject", help="Fast Stage-0 dry-run validator for IvilSubject hook schemas.")
+    p_cis.add_argument("--subject-factory", default=None, help="Dotted factory reference 'pkg.mod:build_subject'.")
+    p_cis.add_argument("--self-check", action="store_true", default=False, help="Run built-in valid+invalid hook schema self-check.")
+
+    p_vcb = sub.add_parser("verify-campaign-bundle", help="Pre-zip completeness gate verifying synthesis, joint tables, scorecard, and obligations.")
+    p_vcb.add_argument("--bundle", required=True, help="Path to campaign .zip archive or directory.")
+    p_vcb.add_argument("--require-member", dest="required_members", action="append", default=[])
+    p_vcb.add_argument("--require-glob", dest="required_globs", action="append", default=[])
+    p_vcb.add_argument("--no-synthesis", action="store_true", default=False)
+    p_vcb.add_argument("--no-obligations", action="store_true", default=False)
+    p_vcb.add_argument("--no-scorecard", action="store_true", default=False)
+    p_vcb.add_argument("--require-confirmation", action="store_true", default=False)
 
     p_ob = sub.add_parser("obligations", help="Evaluate a persistent ScientificObligationLedger JSON file read-only.")
     p_ob.add_argument("--ledger", required=True)
@@ -723,7 +738,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "shield":
         lvl_choice = int(getattr(args, "level", 7))
-        if lvl_choice >= 9:
+        if lvl_choice >= 10:
+            report = run_level10_scientific_shield_suite()
+        elif lvl_choice == 9:
             report = run_level9_scientific_shield_suite()
         elif lvl_choice == 8:
             report = run_level8_scientific_shield_suite()
@@ -741,6 +758,76 @@ def main(argv: Sequence[str] | None = None) -> int:
         report = run_level9_scientific_shield_suite()
         _emit(report)
         return 0 if report["passed"] else 1
+
+    if args.command == "level10-shield":
+        report = run_level10_scientific_shield_suite()
+        _emit(report)
+        return 0 if report["passed"] else 1
+
+    if args.command == "check-ivil-subject":
+        if args.subject_factory:
+            import importlib
+
+            mod_name, _, attr = str(args.subject_factory).partition(":")
+            if not mod_name or not attr:
+                _emit({"passed": False, "error": "INVALID_SUBJECT_FACTORY", "detail": "expected module:callable"})
+                return 2
+            factory = getattr(importlib.import_module(mod_name), attr)
+            subj = factory()
+            rep = GauntletBridge.validate_ivil_subject_hooks(subj)
+            _emit(rep)
+            return 0 if rep["passed"] else 1
+        if args.self_check or not args.subject_factory:
+            from gauntlet.ivil import IvilSubject
+
+            good = IvilSubject(
+                subject_id="self_check_valid",
+                display_name="Self Check Valid",
+                model_family="SelfCheck",
+                backend_kind="fixture",
+                source_branch="palantiri",
+                source_commit="0" * 40,
+                device="cpu",
+                actual_param_count=16,
+                causal_mask_fn=lambda: {"max_future_leak": 0.0, "future_sensitivity": 1.0},
+            )
+            bad = IvilSubject(
+                subject_id="self_check_missing_key",
+                display_name="Self Check Missing Key",
+                model_family="SelfCheck",
+                backend_kind="fixture",
+                source_branch="palantiri",
+                source_commit="0" * 40,
+                device="cpu",
+                actual_param_count=16,
+                causal_mask_fn=dict,
+            )
+            g_rep = GauntletBridge.validate_ivil_subject_hooks(good)
+            b_rep = GauntletBridge.validate_ivil_subject_hooks(bad)
+            ok = bool(g_rep["passed"] and (not b_rep["passed"]) and b_rep["adapter_error_count"] >= 1)
+            _emit(
+                {
+                    "schema": "anra-planthir-ivil-hook-selfcheck-v1",
+                    "passed": ok,
+                    "status": "PASS" if ok else "FAIL",
+                    "valid_subject": g_rep,
+                    "broken_subject": b_rep,
+                }
+            )
+            return 0 if ok else 1
+
+    if args.command == "verify-campaign-bundle":
+        rep = verify_campaign_bundle_completeness(
+            args.bundle,
+            required_members=list(args.required_members),
+            required_globs=list(args.required_globs),
+            require_synthesis=not bool(args.no_synthesis),
+            require_obligations_resolved=not bool(args.no_obligations),
+            require_gauntlet_scorecard=not bool(args.no_scorecard),
+            require_confirmation_receipt=bool(args.require_confirmation),
+        )
+        _emit(rep)
+        return 0 if rep["passed"] else 1
 
     if args.command == "gauntlet-discover":
         rep = GauntletBridge.discover_testers(

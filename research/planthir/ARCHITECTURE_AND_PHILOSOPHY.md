@@ -144,6 +144,18 @@ Building on Level 8 (`schema = "anra-planthir-level9-v1"`), Level 9 consolidates
 
 ---
 
+## 7f. Level-10 Stage-0 Causal Kill Gate, IVIL Hook Preflight, 3-Axis Iso-Quality Discovery & 20-Shield Custody (`PLANTHIR_LEVEL = 10`)
+
+Building on Level 9 (`schema = "anra-planthir-level10-v1"`), Level 10 resolves the 7 gaps surfaced by the Xavier Musk C17 and Kaggle 6×20M IVIL campaigns:
+
+- **Stage-0 Causal Kill Gate & Hook Preflight (`gauntlet_bridge.py`):** `run_v4_stage0_preflight(..., causal_subject=..., causal_mask_fn=..., require_causal_mask=...)` aborts future-token leakage before step 1; `validate_ivil_subject_hooks` (`check-ivil-subject`) dry-runs attached hooks and flags missing keys/types (`ADAPTER_ERROR`) early.
+- **Native True Param Count Override (`gauntlet_bridge.py`):** `build_live_adapter(..., true_param_count=..., param_count_fn=..., is_native_runtime=...)` enforces authoritative native counts and emits `native_param_audit` on Stage-1 reports.
+- **3-Axis Scorecard, Iso-Quality & Shortcut-Gap (`discovery_scorecard.py`):** `build_three_axis_scorecard` splits Runtime Integrity, Mechanism Causality, and Learned Generalization; `compute_iso_quality_cost_to_threshold` tracks wall/FLOPs/VRAM/examples to identical thresholds; `compute_shortcut_gap` ranks arms by genuine reasoning floor vs `delta_shortcut`.
+- **C17/CUDA-NVRTC Profiles, Hardware Precision Honesty & `L10-RESUME` (`native_runtime.py`):** Adds `c17`, `cuda_nvrtc`, `.xmsk`, `HardwareAttestation`, `NativeProfileReceipt` (automatic `hotspot_op`), `audit_hardware_precision_honesty` (blocks `bf16`/`fp4` on `sm_75` T4), and `verify_interrupt_resume_bit_exactness` (catches cosine-LR reset and gradient-order drift).
+- **Campaign Bundle Completeness & 20-Shield Suite (`archives.py`, `instrument.py`, `agent_tools.py`):** Adds `verify_campaign_bundle_completeness` (`verify-campaign-bundle`), `run_level10_scientific_shield_suite()` (`20/20` shields, CLI `level10-shield`), and consolidates `doctor` shield execution into a single `20/20` pass.
+
+---
+
 ## 8. Minimal Extension Guide (`< 50` Lines for Future AN-RA Programs)
 
 To bring a **V9 architecture**, **continual learning scheduler**, **external episodic memory bank**, or **metacognitive confidence predictor** into Planthir without changing core observatory, causal, or evidence code:

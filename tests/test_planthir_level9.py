@@ -57,9 +57,9 @@ def _run_cli(args: list[str], *, expect_rc: int = 0) -> subprocess.CompletedProc
 
 
 def test_level9_facade_namespace_parity_and_doctor() -> None:
-    assert PLANTHIR_LEVEL == 9
-    assert Palantiri.level == 9
-    assert "Level 9" in PLANTHIR_LEVEL_NAME
+    assert PLANTHIR_LEVEL == 10
+    assert Palantiri.level == 10
+    assert "Level 10" in PLANTHIR_LEVEL_NAME
     assert list(pal.__all__) == list(pla.__all__) == list(plt_pkg.__all__)
 
     for sym in (
@@ -79,8 +79,8 @@ def test_level9_facade_namespace_parity_and_doctor() -> None:
         assert hasattr(plt_pkg, sym), f"missing {sym} on anra_v5.planter"
 
     info = level_info()
-    assert info["schema"] == "anra-planthir-level9-v1"
-    assert info["level"] == 9
+    assert info["schema"] == "anra-planthir-level10-v1"
+    assert info["level"] == 10
     assert {"native_runtime", "v95_campaign", "tpu", "gauntlet_bridge"}.issubset(
         set(info["subsystems"])
     )
@@ -104,11 +104,12 @@ def test_level9_facade_namespace_parity_and_doctor() -> None:
     assert Palantiri.level9_shield()["passed_shields"] == 15
 
     doc = planthir_doctor()
-    assert doc["platform_level"] == 9
+    assert doc["platform_level"] == 10
     assert doc["green_signal"] is True
     assert doc["checks"]["level9_scientific_shield"]["passed_shields"] == 15
+    assert doc["checks"]["level10_scientific_shield"]["passed_shields"] == 20
     assert doc["checks"]["v95_recovery_and_native_custody"]["passed"] is True
-    assert agent_info()["platform_level"] == 9
+    assert agent_info()["platform_level"] == 10
     for cmd in ("level9-shield", "gauntlet-ivil-calibrate", "native-audit"):
         assert cmd in agent_info()["cli"]
 
@@ -373,7 +374,7 @@ def test_compile_ivil_hybrid_plan_evidence_gated_and_live_bridge() -> None:
 
 def test_level9_cli_commands_and_manuals_mirror_parity(tmp_path: Path) -> None:
     lvl = json.loads(_run_cli(["level"]).stdout)
-    assert lvl["level"] == 9 and lvl["schema"] == "anra-planthir-level9-v1"
+    assert lvl["level"] == 10 and lvl["schema"] == "anra-planthir-level10-v1"
 
     sh9 = json.loads(_run_cli(["level9-shield"]).stdout)
     assert sh9["status"] == "LEVEL9_SHIELD_PASS" and sh9["passed_shields"] == 15
@@ -428,7 +429,7 @@ def test_level9_cli_commands_and_manuals_mirror_parity(tmp_path: Path) -> None:
         rb = (REPO_ROOT / doc_name).read_bytes()
         assert rb == (REPO_ROOT / "anra_v5" / "planthir" / doc_name).read_bytes()
         assert rb == (REPO_ROOT / "research" / "planthir" / doc_name).read_bytes()
-        assert "PLANTHIR_LEVEL = 9" in rb.decode("utf-8")
+        assert "PLANTHIR_LEVEL = 10" in rb.decode("utf-8")
 
     spec_doc = REPO_ROOT / "research" / "planthir" / "LEVEL9_UPGRADE_SPEC.md"
     assert spec_doc.is_file()
