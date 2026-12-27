@@ -91,8 +91,17 @@ def freeze_common_offset(model):
 
 
 def run(
-    folder, weights, smoke, replay, drift=False, reset=False, trust=False, compact=False
+    folder,
+    weights,
+    smoke,
+    replay,
+    drift=False,
+    reset=False,
+    trust=False,
+    compact=False,
+    renewal=False,
 ):
+    compact = compact or renewal
     trust = trust or compact
     if trust and (reset or drift):
         raise ValueError("choose a single protocol")
@@ -107,9 +116,13 @@ def run(
             from functools import partial
 
             arms, contrasts = dia26.COMPACT_ARMS, dia26.COMPACT_PAIRS
-            study = partial(study, compact=True)
-            aggregate = partial(aggregate, compact=True)
+            study = partial(study, compact=True, renewal=renewal)
+            aggregate = partial(aggregate, compact=True, renewal=renewal)
             protocol = "docs/BALAH/DIA29_PLAN.md"
+            if renewal:
+                protocol = "docs/BALAH/DIA30_PLAN.md"
+                arms = (*arms, "renew")
+                contrasts = (*contrasts, ("renew", "compact"), ("renew", "cold"))
     elif drift:
         from experiments import dia24
 
@@ -159,7 +172,9 @@ def run(
     plan = compile_campaign_plan(
         CampaignDesignSpec(
             campaign_id=(
-                "BALAH-DIA29"
+                "BALAH-DIA30"
+                if renewal
+                else "BALAH-DIA29"
                 if compact
                 else "BALAH-DIA26-28"
                 if trust
@@ -299,4 +314,5 @@ if __name__ == "__main__":
     p.add_argument("--reset", action="store_true")
     p.add_argument("--trust", action="store_true")
     p.add_argument("--compact", action="store_true")
+    p.add_argument("--renewal", action="store_true")
     run(**vars(p.parse_args()))

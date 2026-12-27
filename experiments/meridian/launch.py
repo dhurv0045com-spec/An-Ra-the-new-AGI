@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 from experiments.echo.train import atomic
 from experiments.meridian.intake import ECHO
-from experiments.meridian.train import BASE
+from experiments.meridian.train import BASE, LEGACY
 from experiments.meridian.train import campaign_jobs as schedule
 
 OUT = Path("/kaggle/working")
@@ -64,6 +64,10 @@ def gates(repo):
         "-q",
         "tests/test_echo.py",
         "tests/test_meridian.py",
+        "tests/test_dia24.py",
+        "tests/test_dia26.py",
+        "tests/test_milestone3.py",
+        "tests/test_janus_unified.py",
         *sorted(str(p) for p in Path("tests").glob("test_dia[01][0-9].py")),
         env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1"),
     )
@@ -76,6 +80,7 @@ def prepare(version):
         "version": version,
         "jobs": schedule(),
     }
+    legacy = dict(plan, version=LEGACY)
     saved = ROOT / "meridian-plan.json"
     if not saved.exists():
         zips = list(INPUT.rglob("MERIDIAN_RESUME.zip"))
@@ -88,25 +93,38 @@ def prepare(version):
             return (
                 not p.is_absolute()
                 and ".." not in p.parts
-                and p.suffix in (".json", ".jsonl", ".md", ".zip", ".pt")
+                and p.suffix in (".json", ".jsonl", ".md", ".zip", ".pt", ".log")
             )
 
         if zips:
             with ZipFile(zips[0]) as z:
-                if json.loads(z.read(saved.name)) != plan or z.testzip():
+                if (
+                    json.loads(z.read(saved.name)) not in (plan, legacy)
+                    or z.testzip()
+                    or len(z.namelist()) != len(set(z.namelist()))
+                ):
                     raise ValueError("invalid Meridian restart")
                 for name in z.namelist():
                     if allowed(name):
                         z.extract(name, ROOT)
         if dirs:
             src = dirs[0]
-            if json.loads(src.read_text()) != plan:
+            if json.loads(src.read_text()) not in (plan, legacy) or not any(
+                src.parent.glob("*/handoff.zip")
+            ):
                 raise ValueError("wrong restart")
             for file in src.parent.rglob("*"):
                 rel = file.relative_to(src.parent)
                 if allowed(rel) and file.is_file():
                     (ROOT / rel).parent.mkdir(exist_ok=True, parents=True)
                     shutil.copyfile(file, ROOT / rel)
+    if saved.exists() and json.loads(saved.read_text()) == legacy:
+        atomic(ROOT / "original-plan.json", legacy)
+        for path in list(ROOT.rglob("*.error.json")):
+            dest = ROOT / "previous_errors" / path.relative_to(ROOT).with_suffix(".log")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            path.replace(dest)
+        atomic(saved, plan)
     if saved.exists() and json.loads(saved.read_text()) != plan:
         raise ValueError("different local run")
     ROOT.mkdir(exist_ok=True)
@@ -124,7 +142,10 @@ def launch(start, old_repo, version):
     end = start + 600 * 60
     cutoff = start + 390 * 60
     prepare(version)
-    for repo, expected in [(CODE, BASE), (old_repo, ECHO)]:
+    for repo, expected in [
+        (CODE, os.environ.get("MERIDIAN_SNAPSHOT", BASE)),
+        (old_repo, ECHO),
+    ]:
         if (
             subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=repo, text=True
@@ -151,7 +172,7 @@ def launch(start, old_repo, version):
         cutoff = end - 15 * 60
     gates(CODE)
     print(
-        "Verified both source pins. Launching two GPU lanes and one CPU study.",
+        "Verified both source pins. Launching two GPU lanes and two CPU queues.",
         flush=True,
     )
     ids = os.environ.get("CUDA_VISIBLE_DEVICES", "0,1").split(",")
@@ -169,6 +190,19 @@ def launch(start, old_repo, version):
                 env=dict(os.environ, CUDA_VISIBLE_DEVICES=gpu.strip()),
             )
         )
+    workers.append(
+        subprocess.Popen(
+            [
+                sys.executable,
+                "-u",
+                "-m",
+                "experiments.meridian.late",
+                str(ROOT / "late"),
+                str(cutoff),
+            ],
+            env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1"),
+        )
+    )
     while any(p.poll() is None for p in workers) and time.monotonic() < cutoff + 180:
         time.sleep(3)
     for p in workers:
@@ -232,7 +266,7 @@ def launch(start, old_repo, version):
             if z.testzip():
                 raise RuntimeError(f"check failed: {zip_path}")
     doc = json.loads((ROOT / "STATUS.json").read_text())
-    print("GPU 0 / GPU 1 / symbolic exit codes", codes)
+    print("GPU 0 / GPU 1 / symbolic / late study exit codes", codes)
     if (
         any(codes)
         or doc.get("errors")

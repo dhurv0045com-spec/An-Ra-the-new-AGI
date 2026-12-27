@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from experiments.dia13_study import compare
 from experiments.echo.train import atomic
 
-from .train import Bridge
+from .train import Bridge, LEGACY
 from .train import campaign_jobs as schedule
 
 
@@ -30,7 +30,7 @@ def review(root, echo, version, stage=True):
             r = read(path)
             if (
                 r["tag"]["cfg"] != c
-                or r["tag"]["version"] != version
+                or r["tag"]["version"] not in (version, LEGACY)
                 or not r["cold_replay"]
             ):
                 raise ValueError("receipt mismatch")
@@ -227,6 +227,9 @@ def review(root, echo, version, stage=True):
         "panels": panels,
         "scientifically_complete": False,
         "version": version,
+        "late_studies": read(root / "late/status.json")
+        if (root / "late/status.json").exists()
+        else {"state": "pending"},
     }
     atomic(root / "STATUS.json", doc)
     print(

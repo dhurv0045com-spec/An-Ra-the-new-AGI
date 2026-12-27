@@ -88,3 +88,16 @@ def test_compact_run():
         assert report["long"]["correct"][k][1] == sum(
             report[g]["correct"][k][1] for g in ("early_long", "late_long")
         )
+
+
+def test_renew():
+    from experiments.dia26 import clock_bank, renewing_clock
+
+    z = torch.rand(64, 2, dtype=torch.double)
+    for new, ref in zip(renewing_clock(z, 0), clock_bank(z), strict=True):
+        torch.testing.assert_close(new, ref[:, 0])
+    torch.testing.assert_close(renewing_clock(z[:21])[0], renewing_clock(z)[0][:21])
+    row = lifetime(Conditioned().eval(), 0, True, True, True)
+    assert 0 < sum(row["panels"]["missing"]["missing"]) < 64
+    assert row["panels"]["change"]["choices"] == row["panels"]["missing"]["choices"]
+    assert "DIA30" in summarize([row], True, True)["checks"]

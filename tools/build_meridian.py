@@ -1,6 +1,8 @@
 """Build a single importable Kaggle notebook with reviewable source cells."""
 
 import ast
+import sys
+import subprocess
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -15,7 +17,55 @@ FILES.extend(
     ROOT / "experiments/janus_unified" / name
     for name in ("__init__.py", "constraints.py", "lessons.py", "mind.py", "screen.py")
 )
+FILES.extend(
+    ROOT / "experiments" / (n + ".py")
+    for n in (
+        "dia19",
+        "dia19_campaign",
+        "dia19_study",
+        "milestone3",
+        "milestone3_run",
+        "dia24",
+        "dia26",
+        "janus_unified/train",
+    )
+)
+FILES.extend(
+    ROOT / "tests" / ("test_" + n + ".py")
+    for n in ("dia19", "milestone3", "dia24", "dia26", "janus_unified")
+)
+FILES.extend(
+    ROOT / "docs/BALAH" / (n + "_PLAN.md")
+    for n in (
+        "DIA19",
+        "DIA19D",
+        "MILESTONE3B",
+        "MILESTONE3C",
+        "DIA25",
+        "DIA26",
+        "DIA29",
+        "DIA30",
+    )
+)
+FILES.append(ROOT / "tools/janus_session.py")
+FILES.append(ROOT / "Experiment Result/BALAH/JANUS_UNIFIED_B.json")
 sources = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf8") for p in FILES}
+# Export the small reference as numeric data, never execute checkpoint code.
+python = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(sys.executable)
+weights = (
+    Path(sys.argv[2])
+    if len(sys.argv) > 2
+    else ROOT.parent / "J2U-5a3cc6b2-study/conditioned-307/weights.pt"
+)
+sources["conditioned.json"] = subprocess.check_output(
+    [
+        str(python),
+        "-c",
+        "import torch,json,sys; d=torch.load(sys.argv[1],map_location='cpu',weights_only=True); print(json.dumps(dict(d,weights={k:v.tolist() for k,v in d['weights'].items()})))",
+        str(weights),
+    ],
+    text=True,
+).strip()
 hashes = {key: sha256(value.encode()).hexdigest() for key, value in sources.items()}
 version = sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
 book = nb.v4.new_notebook(
@@ -48,17 +98,17 @@ def code(s):
 
 
 md("""
-# BALAH  /  Janus United + Meridian
-### Janus Unified B + Janus 2 · DIA-03 through DIA-18 · original Echo recovery
+# BALAH  /  Janus United + Meridian | Palantiri Level 9
+### Janus Unified B + Janus 2 · DIA-03 through DIA-30 · original Echo recovery
 
-**One session, two T4s, ten hours of wall time.** Attach your own **ECHO_RESUME.zip** as a private Kaggle input. An expanded copy is fine. Keep Internet on for two public Git checkouts. Choose **GPU T4 x2** and **Run All**. No API key, source edits or other dataset required.
+**One session, two T4s, ten hours of wall time.** Attach your own **MERIDIAN_RESUME.zip** to restore the interrupted training queue. Add **ECHO_RESUME.zip** for the earlier Echo queue. Both are optional for a fresh Meridian run. A summary cannot restore optimizer state. An expanded copy is fine. Keep Internet on for two public Git checkouts. Choose **GPU T4 x2** and **Run All**. No API key, source edits or other dataset required.
 
 The intake expects at least 60 completed fits and the two width-192 checkpoints. It requires the original runtime, Tesla T4 and PyTorch 2.11.0+cu130. A mismatch skips Echo recovery and lets the new queue run until minute 585. Duplicate copies are matched by checkpoint and handoff hashes. Conflicting copies are never merged. Do not attach the summary in place of the resume archive.
 
 | When | Work |
 |---|---|
 | Startup | Verify both pinned revisions, source checksums, hardware, recovery data, platform checks and tests |
-| Through minute 390 | Two GPU workers train from a priority queue. One CPU worker runs the original symbolic studies on fresh histories. |
+| Through minute 390 | Two GPU workers train from a priority queue. Separate CPU workers run symbolic studies and the Palantiri transfer queue. |
 | Around minute 390–400 | Save results and restart archives for the new studies. Early completion releases the GPUs immediately. |
 | Remaining time | Return to the untouched original Echo source. Skip completed fits, restore both interrupted fits and train pending jobs. Reserve 20 minutes within Echo for export, then refresh the combined comparison. |
 
@@ -68,6 +118,20 @@ This is a soft deadline. Measured throughput determines how much fits. Check the
 """)
 md("""
 ## 01  /  What the runs test
+
+The new CPU queue starts with DIA-30 and a fresh replication of DIA-29. Each registered study runs a smoke test, full study and exact replay of each. The historical protocols repeat their original seeds for reproducibility. The transfer studies use the embedded frozen 1,731-parameter Unified B reference, independent of the large GPU fits. See Meridian/late/status.json for completion and each study/report.json for evidence. A replayed result may still fail its hypothesis.
+
+| Study | Matched tests |
+|---|---|
+| DIA-19 and 19D | Intervention planning, noise, rewiring and matched readers |
+| DIA-20 to 23 | Practice, transfer, reversal, evidence overrides and planning |
+| DIA-24 and 25 | Unknown corruption, switch rates, selective forgetting and regular vs irregular schedules |
+| DIA-26 to 28 | Cautious trust, recovery after inversion and unknown repeating templates |
+| DIA-29 | Flexible vs rigid clocks, offset starts and long cycles |
+| DIA-30 | Changed cycle lengths with full or missing evidence, compared with DIA-29 and reset |
+
+The GPU queue retains the original 42 jobs. A fixed shape for numeric inference is tested before training and at handoff. The old restart is accepted only with a matching job plan and recognized source version. Migrated runs retain their provenance. Use only your own archives.
+
 
 | Line | Test and control |
 |---|---|
@@ -131,10 +195,17 @@ actual = {name:hashlib.sha256(body.encode()).hexdigest() for name,body in SOURCE
 if actual != EXPECTED or hashlib.sha256(json.dumps(actual,sort_keys=True).encode()).hexdigest()!=VERSION:
     raise ValueError("Missing or modified source cell. Run all cells from the original notebook.")
 for name,body in SOURCES.items():
-    compile(body,name,"exec")
+    if name.endswith(".py"): compile(body,name,"exec")
     dest=BASE/name
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_bytes(body.encode())
+# Give Palantiri a stable local source revision including the verified overlay.
+def snapshot_git(*args):
+    return subprocess.check_output(["git","-c","user.name=Meridian","-c","user.email=local@example.invalid",*args],cwd=BASE,text=True,
+        env=dict(os.environ,GIT_AUTHOR_DATE="2026-12-28T00:00:00Z",GIT_COMMITTER_DATE="2026-12-28T00:00:00Z")).strip()
+snapshot_git("add","-f","--",*SOURCES.keys())
+snapshot_git("commit","-q","-m","Verified Meridian "+VERSION)
+os.environ["MERIDIAN_SNAPSHOT"]=snapshot_git("rev-parse","HEAD")
 print("Verified Meridian package", VERSION, flush=True)
 subprocess.run([sys.executable,"-u","-m","experiments.meridian.launch",str(START),str(ECHO),VERSION],
                cwd=BASE,check=True)
@@ -146,6 +217,7 @@ root = Path("/kaggle/working")
 status = json.loads((root/"Meridian/STATUS.json").read_text())
 echo_file=root/"Echo/FINAL_STATUS.json"
 old=json.loads(echo_file.read_text()) if echo_file.exists() else dict(status="NOT RESUMED - check intake",completed="?",planned=72)
+print("DIA-19 through 30",status.get("late_studies","missing"))
 print("Elapsed minutes",round((time.monotonic()-START)/60,1))
 print("Echo",old["status"],old["completed"],"/",old["planned"])
 print("Meridian",status.get("new_complete"),"/ 42 | Symbolic",status.get("symbolic_files"),"/ 362")
@@ -173,7 +245,7 @@ for file in sorted([*root.glob("MERIDIAN*.zip"),*(root/"Echo").glob("ECHO*.zip")
 for i, cell in enumerate(book.cells):
     cell.id = f"meridian-{i:02d}"
 nb.validate(book)
-target = ROOT / "notebooks/BALAH_JANUS_UNITED_T4X2.ipynb"
+target = ROOT / "notebooks/BALAH_PALANTIRI_DIA30_T4X2.ipynb"
 nb.write(book, target)
 check = nb.read(target, as_version=4)
 nb.validate(check)

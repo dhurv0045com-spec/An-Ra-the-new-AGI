@@ -16,6 +16,7 @@ from gauntlet.v4.bundle import load_handoff_bundle
 
 from . import lessons, mind, united
 
+LEGACY = "ca8a6435ab7c43d1eaad21d70d635ed6dc99b71df04af3379951e68bce5cc1f0"
 SEEDS = (701, 727, 751)
 BASE = "f254dd707d45d18c50b64d139f124408a526fcc8"
 
@@ -186,7 +187,10 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
     ck = path / "resume.pt"
     if final.exists():
         doc = json.loads(final.read_text())
-        if tag != doc["tag"] or not (path / "handoff.zip").exists():
+        if (
+            doc["tag"] not in (tag, dict(tag, version=LEGACY))
+            or not (path / "handoff.zip").exists()
+        ):
             raise ValueError("stale result")
         return True
     torch.manual_seed(cfg["seed"])
@@ -196,6 +200,16 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
     n = sum(p.numel() for p in model.parameters())
     print(name, "actual parameters", n, flush=True)
     live = qualify(model, cfg, path / "stage0")
+    if gpu and cfg["arm"] != "janus2":
+        model.eval()
+        early = Bridge.run_v4_stage1_checkpoint(
+            live, batch_size=32, out_dir=path / "before_training"
+        )
+        if early["has_adapter_error"] or any(
+            v["status"] == "FAIL" and v["test_id"].startswith("I")
+            for v in early["verdicts"]
+        ):
+            raise RuntimeError(f"Pre-training integrity failure {early['counts']}")
     janus = cfg["arm"] == "janus2"
     lr = 0.003 if janus or not cfg["width"] else 0.0003
     opt = torch.optim.AdamW(model.parameters(), lr=lr)
@@ -204,8 +218,13 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
     elapsed = 0.0
     if ck.exists():
         state = torch.load(ck, map_location="cpu", weights_only=True)
-        if state["tag"] != tag:
+        if state["tag"] not in (tag, dict(tag, version=LEGACY)):
             raise ValueError("checkpoint identity changed")
+        if state["tag"]["version"] != version:
+            atomic(
+                path / "migration.json",
+                dict(original=state["tag"], step=state["next"], current=tag),
+            )
         model.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])
         start = state["next"]
@@ -225,8 +244,8 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
                 * (0.55 + 0.45 * math.cos(math.pi * i / cfg["steps"]))
             )
         opt.zero_grad(set_to_none=True)
-        l = loss(model, batch(cfg, i, device))
-        l.backward()
+        objective_value = loss(model, batch(cfg, i, device))
+        objective_value.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
         step = i + 1
@@ -235,7 +254,7 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
             if gpu:
                 torch.cuda.synchronize()
             seconds = elapsed + time.monotonic() - then
-            curve.append({"step": step, "seconds": seconds, "loss": float(l.detach())})
+            curve.append({"step": step, "seconds": seconds, "loss": float(objective_value.detach())})
             atomic(
                 ck,
                 {
@@ -320,6 +339,7 @@ def worker(root, lane, deadline, version):
         try:
             if not fit(root, cfg, deadline, version):
                 break
+            (root / (cfg["name"] + ".error.json")).unlink(missing_ok=True)
         except Exception:
             atomic(
                 root / (cfg["name"] + ".error.json"), {"error": traceback.format_exc()}

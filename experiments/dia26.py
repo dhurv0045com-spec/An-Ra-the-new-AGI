@@ -54,7 +54,10 @@ def stream(seed, initial, panel):
     pattern = None
     period = None
     g = torch.Generator().manual_seed(seed + 2000000)
-    if panel == "offset":
+    if panel in ("change", "missing"):
+        a, b = torch.randperm(8, generator=g)[:2] + 2
+        pattern = torch.where(idx < 32, idx // a, (idx - 32) // b) % 2 == 1
+    elif panel == "offset":
         dwell = int(torch.randint(2, 10, (), generator=g))
         shift = int(torch.randint(1, dwell, (), generator=g))
         pattern = ((idx + shift) // dwell) % 2 == 1
@@ -103,7 +106,27 @@ def templates(z):
     return torch.stack(post), torch.stack(evidence), mode
 
 
-def filters(z, start, compact=False):
+def renewing_clock(z, restart=0.05):
+    state = z.new_zeros(32, 32, 2)
+    state[:, 0] = 1 / 64
+    idx = torch.arange(32)
+    probs, mass = [], []
+    for t, row in enumerate(z):
+        if t:
+            ends = state[idx, idx].flip(-1)
+            state[idx, idx] = 0
+            state = state.roll(1, 1)
+            state[:, 0] = ends
+            state = torch.lerp(state, state.flip(-1), 0.02) * (1 - restart)
+            state[:, 0] += restart / 64
+        state *= row
+        mass.append(state.sum().log())
+        state /= state.sum()
+        probs.append(state[:, :, 0].sum())
+    return torch.stack(probs), torch.stack(mass).cumsum(0)
+
+
+def filters(z, start, compact=False, renewal=False):
     # Scaling each likelihood by the same factor for both regimes cancels in all odds.
     z = z / z.sum(1, keepdim=True)
     cold = track(z)
@@ -140,28 +163,51 @@ def filters(z, start, compact=False):
             odds = torch.stack((base + np.log(30), marginal, log_bank[:, j]), 1)
             components = torch.stack((reset, template, bank[:, j]), 1)
             predictions[name] = (odds.softmax(1) * components).sum(1)
+        if renewal:
+            prob, log_ev = renewing_clock(z)
+            odds = torch.stack((base + np.log(30), marginal, log_ev), 1)
+            predictions["renew"] = (
+                odds.softmax(1) * torch.stack((reset, template, prob), 1)
+            ).sum(1)
     return predictions, mode
 
 
 @torch.no_grad()
-def lifetime(model, i, smoke, compact=False):
+def lifetime(model, i, smoke, compact=False, renewal=False):
     arms = COMPACT_ARMS if compact else ARMS
     names = (*PANELS, "offset") if compact else PANELS
     offset = i + (100000 if smoke else 0) + (400000 if compact else 0)
+    if renewal:
+        offset += 800000
+        arms = (*arms, "renew")
+        names = (*names, "change", "missing")
     initial = i % 2 == 0
     h, x, y, q, *_ = sequence(1010000 + offset, 100, initial, "practice")
     acquire(model, h, x, y, q)
     starts = {k: track(hypotheses(h, k)[0])[-1] for k in (1, 3)}
     panels = {}
     for j, panel in enumerate(names):
-        seed = 1020000 + offset + 1000 * (4 if panel == "broken" else j)
+        seed = (
+            1020000
+            + offset
+            + 1000 * (4 if panel == "broken" else 9 if panel == "missing" else j)
+        )
         (h, x, y, q, target, _, _), period = stream(seed, initial, panel)
         _, choices = acquire(model, h, x, y, q)
+        hidden = torch.zeros(64, dtype=torch.bool)
+        if panel == "missing":
+            hidden = (
+                torch.rand(64, generator=torch.Generator().manual_seed(seed + 4000000))
+                < 0.3
+            )
+            h[hidden, 10:] = 0
         scores = {m: [] for m in arms}
         for count, start in starts.items():
             z, edges, _ = hypotheses(h, count)
+            if hidden.any():
+                z[hidden], edges[hidden], _ = hypotheses(h[hidden], 0)
             probs = (q[:, None].double() @ edges.transpose(-1, -2) + 1) / 2
-            estimates, mode = filters(z, start, compact)
+            estimates, mode = filters(z, start, compact, renewal)
             for m, w in estimates.items():
                 a = torch.lerp(probs[:, 1], probs[:, 0], w[:, None, None])
                 hit = ((a > 0.5) == (target > 0)).all(-1)
@@ -169,10 +215,12 @@ def lifetime(model, i, smoke, compact=False):
                     dict(first=bool(hit[0, 0]), trajectory=hit.sum(-1).tolist())
                 )
         panels[panel] = dict(scores=scores, choices=choices, period=period, mode=mode)
+        if renewal:
+            panels[panel]["missing"] = hidden.tolist()
     return {"panels": panels}
 
 
-def summarize(rows, compact=False):
+def summarize(rows, compact=False, renewal=False):
     groups = {p: ((p,), 0, 64) for p in PANELS}
     groups.update(
         irregular=(PANELS[:4], 0, 64),
@@ -185,11 +233,19 @@ def summarize(rows, compact=False):
             early_long=(("long",), 0, 32),
             late_long=(("long",), 32, 64),
         )
+    arms = COMPACT_ARMS if compact else ARMS
+    pairs = COMPACT_PAIRS if compact else PAIRS
+    if renewal:
+        arms = (*arms, "renew")
+        pairs = (*pairs, ("renew", "compact"), ("renew", "cold"))
+        for key in ("change", "missing"):
+            groups[key] = ((key,), 0, 64)
+            groups[key + "_after"] = ((key,), 32, 64)
     draws = np.random.default_rng(26).integers(len(rows), size=(10000, len(rows)))
     report = {}
     for name, (keys, left, right) in groups.items():
         scores = {}
-        for arm in COMPACT_ARMS if compact else ARMS:
+        for arm in arms:
             counts = np.array(
                 [
                     [
@@ -202,7 +258,7 @@ def summarize(rows, compact=False):
             scores[arm] = counts[:, :, :, left:right].sum((1, 3))
         n = 8 * (right - left) * len(keys)
         paired = {}
-        for a, b in COMPACT_PAIRS if compact else PAIRS:
+        for a, b in pairs:
             delta = (scores[a][:, 1] - scores[b][:, 1]) * 100 / n
             interval = np.percentile(delta[draws].mean(1), [2.5, 97.5])
             paired[a + "_vs_" + b] = [float(delta.mean()), *interval.tolist()]
@@ -244,5 +300,11 @@ def summarize(rows, compact=False):
             )
             >= -0.5
             and gain("motif", "compact_vs_template", 0) >= -0.5
+        )
+    if renewal:
+        report["checks"]["DIA30"] = (
+            min(gain(k + "_after", "renew_vs_compact") for k in ("change", "missing"))
+            > 0
+            and gain("periodic", "renew_vs_compact", 0) >= -0.5
         )
     return report

@@ -1276,3 +1276,10 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-30 registration
 - Read Palantiri guidance and passed eight gates. Registered missing evidence and changing dwell tests before implementation.
+
+### 2026-12-28 | Codex | Palantiri Meridian recovery
+- Added fixed-size numeric adapter batches, early integrity checks, recognized legacy migration and DIA-11 serialization. Six repaired symbolic jobs completed in a local summary copy, 362 of 362.
+- Built DIA-03 through DIA-30 dual T4 notebook with separate transfer runs and replay. All 146 startup tests passed in the offline reconstruction. Windows emitted memory probe diagnostics. T4 and actual resume archive verification pending.
+
+### 2026-12-28 | Codex | DIA-30 changing schedules
+- 64 lifetimes and exact replay passed on CPU. Gained 307 queries after a change, 215 with gaps and lost 84 on intact cycles. DIA-29 replicated. DIA-26 and DIA-28 missed their criteria.

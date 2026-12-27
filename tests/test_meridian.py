@@ -124,3 +124,40 @@ def test_united_scale():
         assert v.isfinite()
         v.backward()
         assert all(p.grad is not None for p in model.parameters())
+
+
+def test_legacy_plan_migration(tmp_path, monkeypatch):
+    from experiments.meridian import launch
+
+    root = tmp_path / "out"
+    monkeypatch.setattr(launch, "INPUT", tmp_path)
+    monkeypatch.setattr(launch, "ROOT", root)
+    plan = dict(
+        protocol="MERIDIAN-01",
+        base=train.BASE,
+        version=train.LEGACY,
+        jobs=train.campaign_jobs(),
+    )
+    with ZipFile(tmp_path / "MERIDIAN_RESUME.zip", "w") as z:
+        z.writestr("meridian-plan.json", json.dumps(plan))
+        z.writestr("symbolic/DIA11-27000.error.json", "{}")
+        z.writestr("symbolic/DIA03-27000.json", "{}")
+    launch.prepare("updated")
+    assert json.loads((root / "original-plan.json").read_text()) == plan
+    assert (root / "symbolic/DIA03-27000.json").exists()
+    assert not list(root.rglob("*.error.json"))
+    assert (root / "previous_errors/symbolic/DIA11-27000.error.log").exists()
+    with pytest.raises(ValueError):
+        launch.prepare("unexpected")
+
+
+def test_numeric_parity():
+    from gauntlet.v4.testers import build_compositional_tasks
+
+    cases = build_compositional_tasks()[:4]
+    for model in (
+        mind.Meridian(512, 6),
+        mind.make(dict(arm="united", width=512, depth=6)),
+    ):
+        live = mind.live_adapter(model.eval(), "parity")
+        assert live.predict_batch(cases) == [live.predict_batch([c])[0] for c in cases]

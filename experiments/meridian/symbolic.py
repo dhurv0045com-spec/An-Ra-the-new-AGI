@@ -127,6 +127,7 @@ def suite(root, deadline):
             begin = time.process_time()
             result = call()
             atomic(path, {"result": result, "cpu_seconds": time.process_time() - begin})
+            (root / (name + ".error.json")).unlink(missing_ok=True)
         except Exception:  # noqa: BLE001 - isolate each historical study and preserve its traceback
             atomic(root / (name + ".error.json"), {"error": traceback.format_exc()})
 
@@ -152,8 +153,8 @@ def suite(root, deadline):
         )
         run(
             f"DIA11-{s}",
-            lambda s=s, j=j: provisional_study.run(
-                s, ("once", "returns", "three")[j % 3]
+            lambda s=s, j=j: list(
+                provisional_study.run(s, ("once", "returns", "three")[j % 3])
             ),
         )
         if j < 2:

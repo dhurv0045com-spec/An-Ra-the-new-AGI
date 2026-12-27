@@ -109,7 +109,13 @@ def live_adapter(model, name):
     def read(prompts):
         tokens = [list(str(p).encode()[-32:]) or [0] for p in prompts]
         x = torch.tensor([r + [0] * (32 - len(r)) for r in tokens], device=device)
-        z = model(x).sigmoid()
+        # Fix the GPU kernel shape for short numeric readouts, including
+        # singleton calls. Each prompt remains an independent batch row.
+        chunks = []
+        for part in x.split(32):
+            block = F.pad(part, (0, 0, 0, 32 - len(part)))
+            chunks.append(model(block).sigmoid()[: len(part)])
+        z = torch.cat(chunks)
         return z[range(len(tokens)), [len(r) - 1 for r in tokens], 0].cpu().tolist()
 
     return GauntletBridge.build_live_adapter(

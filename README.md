@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-30 results](docs/BALAH/DIA30.md)** | [Palantiri dual-T4 recovery notebook](notebooks/BALAH_PALANTIRI_DIA30_T4X2.ipynb) covers DIA-03 through DIA-30.
+
 **[Milestone 3 | DIA-26 to DIA-29](docs/BALAH/DIA26_29.md)** | A flexible clock gained 326 correct answers after a pattern flipped. Independent replication pending.
 
 **[Milestone 3 | DIA-24 and DIA-25](docs/BALAH/DIA24_25.md)** | Resetting history helped transfer. Repeating schedules accounted for the entire gain from a timing model.
