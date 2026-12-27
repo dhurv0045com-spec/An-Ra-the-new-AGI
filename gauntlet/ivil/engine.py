@@ -14,10 +14,11 @@ from gauntlet.ivil.contracts import (
     IvilFinding,
     IvilStatus,
     IvilSubject,
+    Stage0KillGateReport,
 )
 from gauntlet.ivil.cross_runtime import run_cross_runtime_comparison
 from gauntlet.ivil.discovery import AGI_PRIMITIVES, compare_agi_architectures
-from gauntlet.ivil.probes import IVIL_PROBE_SPECS, execute_ivil_probe
+from gauntlet.ivil.probes import IVIL_PROBE_SPECS, IVIL_PROBES_BY_ID, execute_ivil_probe
 
 
 def _counts(results: Sequence[dict[str, Any]]) -> dict[str, int]:
@@ -345,6 +346,52 @@ def _render_ivil_markdown(report: dict[str, Any]) -> str:
             lines.append("")
 
     return "\n".join(lines) + "\n"
+
+
+def run_ivil_stage0_kill_gate(
+    subject: IvilSubject,
+    *,
+    require_causal_mask: bool = True,
+    fail_fast: bool = False,
+) -> Stage0KillGateReport:
+    """Mandatory Stage-0 pre-training kill gate centered on IVIL-ARCH05 (causal leakage).
+
+    Blocks training before step 1 if causal masking fails/errors (or is missing when
+    `require_causal_mask=True`) or if Stage-0 calculus/curvature probes fail or error.
+    """
+    gate_ids = ("IVIL-ARCH05", "IVIL-ALG01", "IVIL-ALG02", "IVIL-ALG06", "IVIL-ALG09")
+    probe_dicts: list[dict[str, Any]] = []
+    kill_reasons: list[str] = []
+    causal_status = "UNSUPPORTED"
+
+    for pid in gate_ids:
+        spec, fn = IVIL_PROBES_BY_ID[pid]
+        res = execute_ivil_probe(spec, fn, subject)
+        probe_dicts.append(res.to_dict())
+        if pid == "IVIL-ARCH05":
+            causal_status = res.status.value
+            if res.status == IvilStatus.FAIL:
+                kill_reasons.append(f"CAUSAL_LEAKAGE_KILL:{res.reason}")
+            elif res.status == IvilStatus.ADAPTER_ERROR:
+                kill_reasons.append(f"CAUSAL_MASK_ADAPTER_ERROR:{res.reason}")
+            elif require_causal_mask and res.status == IvilStatus.UNSUPPORTED:
+                kill_reasons.append("CAUSAL_MASK_UNVERIFIED:provide causal_mask_fn before training")
+        else:
+            if res.status in (IvilStatus.FAIL, IvilStatus.ADAPTER_ERROR):
+                kill_reasons.append(f"{pid}_{res.status.value}:{res.reason}")
+
+    blocked = len(kill_reasons) > 0
+    rep = Stage0KillGateReport(
+        subject_id=subject.subject_id,
+        passed=not blocked,
+        blocked_training=blocked,
+        causal_mask_status=causal_status,
+        kill_reasons=tuple(kill_reasons),
+        probes=tuple(probe_dicts),
+    )
+    if fail_fast and blocked:
+        raise RuntimeError(f"GAUNTLET IVIL Stage-0 Kill Gate blocked '{subject.subject_id}': {'; '.join(kill_reasons)}")
+    return rep
 
 
 def run_ivil_suite(
