@@ -1131,3 +1131,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Replayed 3,456 registered jobs and rescored 576 histories independently of the switch builder. 108 smoke jobs replayed, 18 tests passed, 6,912 candidate forecasts matched.
 - DIA-14 rare returns scored 297 vs 194 hits-only. DIA-15 late switches scored 245 vs 296 last-only. Jointly consistent histories accounted for 49 of 51 lost answers.
 - See docs/BALAH/DIA14_15.md. Exploratory symbolic CPU evidence only. No Meridian notebook change or Kaggle result claim.
+
+### 2026-12-27 | Codex | DIA-15B and DIA-16 design
+- Registered three memory variants and four final-purchase variants with fresh histories, matched teacher budgets and fixed decision criteria. Pending execution.
