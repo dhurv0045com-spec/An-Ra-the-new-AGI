@@ -7,6 +7,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from .xavier14 import Xavier14
+from .xavier14_online import Online
 
 OPS = ("add", "sub", "mul", "mod", "map", "read", "policy", "byte")
 ACTIONS = ("ANSWER:A", "ANSWER:B", "ABSTAIN", "QUERY")
@@ -38,6 +39,7 @@ class Neural14(nn.Module):
 
     def __init__(self, base):
         super().__init__()
+        self.online = Online()
         self.base = base.eval().requires_grad_(False)
         self.project = nn.Linear(base.width, 128)
         self.transition = nn.Sequential(
@@ -228,6 +230,10 @@ class Neural14(nn.Module):
         torch.save(obj["base"], buf)
         buf.seek(0)
         m = cls(Xavier14.load(buf))
+        m.online.restore(obj["extra"])
+        expected = {k for k in m.state_dict() if not k.startswith("base.")}
+        if set(obj["extra"]) != expected:
+            raise ValueError("missing or unexpected neural weights")
         m.load_state_dict({**m.state_dict(), **obj["extra"]})
         return m.to(device).eval()
 

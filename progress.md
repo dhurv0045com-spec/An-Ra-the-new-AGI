@@ -973,3 +973,6 @@ Final assisted scoring passed 14/14 live and cold. Neural core passed five with 
 
 ### 2026-12-27 - Codex - Neural Xavier 14 follow-up
 All seven platform and judge checks passed. Added shared neural transition head and paired qualification protocol.
+
+### 2026-12-27 - Codex - Neural depth and online learning
+First neural scorer passed all 14 checks but missed two previously correct long chains. Broadened generated operands to all valid intermediate states. Added isolated online predictors requiring validation.

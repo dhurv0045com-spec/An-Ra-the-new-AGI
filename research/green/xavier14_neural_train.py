@@ -21,12 +21,14 @@ def train_loss(m, byte):
         return torch.randint(n, (k,), device=dev)
 
     n = 512
-    x = sample(96, n)
+    x = sample(N, n)
     op = sample(4, n)
     k = sample(16, n) + 1
     k = torch.where(op == 2, 1 + k % 4, k)
-    x = torch.where(op == 2, x % 32, x)
-    x = torch.where(op == 1, x.maximum(k), x)
+    # Sample the whole representable input range for every operand.
+    x = torch.where(op == 2, x % ((N - 1) // k + 1), x)
+    x = torch.where(op == 0, x % (N - k), x)
+    x = torch.where(op == 1, k + x % (N - k), x)
     label = (
         torch.stack((x + k, x - k, x * k, x % k), 1).gather(1, op[:, None]).flatten()
     )
