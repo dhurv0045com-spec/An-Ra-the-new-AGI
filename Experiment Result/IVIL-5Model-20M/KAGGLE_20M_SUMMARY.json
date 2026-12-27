@@ -1,0 +1,556 @@
+{
+  "xavier_iron_20m": {
+    "model_id": "xavier_iron_20m",
+    "device": "cuda:0",
+    "true_params": 20204171,
+    "steps_a": 1200,
+    "steps_b": 450,
+    "steps_c": 300,
+    "loss_a": 1.5497,
+    "loss_b": 0.6807,
+    "loss_c": 1.5862,
+    "acc_a_pre": 0.4062,
+    "acc_a_long": 0.4688,
+    "acc_a_post": 0.2812,
+    "acc_a_after_b": 0.2812,
+    "acc_b_after_b": 0.375,
+    "acc_a_after_c": 0.2812,
+    "acc_b_after_c": 0.2188,
+    "acc_c_after_c": 0.4375,
+    "acc_b_post": 0.375,
+    "forgetting_a": 0.125,
+    "forgetting_a_after_b": 0.125,
+    "frontier_battery": {
+      "model_id": "xavier_iron_20m",
+      "CF_4V": {
+        "joint_acc": 0.0625,
+        "stale_prior_rate": 0.0,
+        "n_episodes": 16
+      },
+      "NONCOMM": {
+        "joint_acc": 0.0625,
+        "order_collapse_rate": 0.1875,
+        "n_episodes": 16
+      },
+      "L_EXTRAP": {
+        "curve_by_depth": {
+          "2": 0.625,
+          "4": 0.375,
+          "8": 0.0,
+          "12": 0.25
+        },
+        "retention_d12_vs_d2": 0.4
+      },
+      "ICL_NEG": {
+        "clean_4shot_acc": 0.375,
+        "zero_shot_acc": 0.125,
+        "corrupted_4shot_acc": 0.0,
+        "icl_gain": 0.25,
+        "corruption_sensitivity": 0.375
+      },
+      "MECH_CAUSAL": {
+        "acc_clean": 0.125,
+        "acc_mute": 0.25,
+        "acc_sham": 0.125,
+        "causal_drop_mute": -0.125,
+        "causal_drop_sham": 0.0
+      },
+      "TTT_ADAPT": {
+        "alien_d_step0": 0.0,
+        "alien_d_step5": 0.25,
+        "adaptation_gain": 0.25,
+        "stage_a_pre": 0.125,
+        "stage_a_post": 0.25,
+        "retention_drop": -0.125,
+        "weights_restored_exact": true
+      },
+      "TTC_SCALING": {
+        "mode": "recurrent_thought_depth",
+        "curve": {
+          "k=1": 0.125,
+          "k=2": 0.125,
+          "k=3": 0.125
+        },
+        "ttc_gain": 0.0
+      }
+    },
+    "ivil_counts": {
+      "PASS": 10,
+      "FAIL": 7,
+      "UNSUPPORTED": 9,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 2
+    },
+    "ivil_ext_counts": {
+      "PASS": 5,
+      "FAIL": 3,
+      "UNSUPPORTED": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "native_export": {
+      "format": "xirs",
+      "bytes": 80816732
+    },
+    "elapsed_s": 1169.31,
+    "checkpoint_pt": "/kaggle/working/ivil_5model_20m_out/models/xavier_iron_20m/xavier_iron_20m.pt"
+  },
+  "xavier_cpp_20m": {
+    "model_id": "xavier_cpp_20m",
+    "device": "cuda:1",
+    "true_params": 20204165,
+    "steps_a": 1200,
+    "steps_b": 450,
+    "steps_c": 300,
+    "loss_a": 0.4177,
+    "loss_b": 1.7748,
+    "loss_c": 1.805,
+    "acc_a_pre": 0.2812,
+    "acc_a_long": 0.375,
+    "acc_a_post": 0.2812,
+    "acc_a_after_b": 0.2812,
+    "acc_b_after_b": 0.2812,
+    "acc_a_after_c": 0.3125,
+    "acc_b_after_c": 0.125,
+    "acc_c_after_c": 0.4375,
+    "acc_b_post": 0.2812,
+    "forgetting_a": -0.0312,
+    "forgetting_a_after_b": 0.0,
+    "frontier_battery": {
+      "model_id": "xavier_cpp_20m",
+      "CF_4V": {
+        "joint_acc": 0.0625,
+        "stale_prior_rate": 0.0625,
+        "n_episodes": 16
+      },
+      "NONCOMM": {
+        "joint_acc": 0.3125,
+        "order_collapse_rate": 0.5,
+        "n_episodes": 16
+      },
+      "L_EXTRAP": {
+        "curve_by_depth": {
+          "2": 0.0,
+          "4": 0.5,
+          "8": 0.25,
+          "12": 0.0
+        },
+        "retention_d12_vs_d2": 0.0
+      },
+      "ICL_NEG": {
+        "clean_4shot_acc": 0.5,
+        "zero_shot_acc": 0.125,
+        "corrupted_4shot_acc": 0.125,
+        "icl_gain": 0.375,
+        "corruption_sensitivity": 0.375
+      },
+      "MECH_CAUSAL": {
+        "acc_clean": 0.125,
+        "acc_mute": 0.125,
+        "acc_sham": 0.125,
+        "causal_drop_mute": 0.0,
+        "causal_drop_sham": 0.0
+      },
+      "TTT_ADAPT": {
+        "alien_d_step0": 0.0,
+        "alien_d_step5": 0.25,
+        "adaptation_gain": 0.25,
+        "stage_a_pre": 0.0,
+        "stage_a_post": 0.0,
+        "retention_drop": 0.0,
+        "weights_restored_exact": true
+      },
+      "TTC_SCALING": {
+        "mode": "recurrent_thought_depth",
+        "curve": {
+          "k=1": 0.125,
+          "k=2": 0.125,
+          "k=3": 0.125
+        },
+        "ttc_gain": 0.0
+      }
+    },
+    "ivil_counts": {
+      "PASS": 10,
+      "FAIL": 7,
+      "UNSUPPORTED": 9,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 2
+    },
+    "ivil_ext_counts": {
+      "PASS": 5,
+      "FAIL": 3,
+      "UNSUPPORTED": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "native_export": {
+      "format": "x12s",
+      "bytes": 80816708
+    },
+    "elapsed_s": 1149.45,
+    "checkpoint_pt": "/kaggle/working/ivil_5model_20m_out/models/xavier_cpp_20m/xavier_cpp_20m.pt"
+  },
+  "xavier12_20m": {
+    "model_id": "xavier12_20m",
+    "device": "cuda:0",
+    "true_params": 20185860,
+    "steps_a": 1200,
+    "steps_b": 450,
+    "steps_c": 300,
+    "loss_a": 1.5656,
+    "loss_b": 1.8281,
+    "loss_c": 0.865,
+    "acc_a_pre": 0.4062,
+    "acc_a_long": 0.375,
+    "acc_a_post": 0.25,
+    "acc_a_after_b": 0.25,
+    "acc_b_after_b": 0.4062,
+    "acc_a_after_c": 0.2188,
+    "acc_b_after_c": 0.3438,
+    "acc_c_after_c": 0.5,
+    "acc_b_post": 0.4062,
+    "forgetting_a": 0.1875,
+    "forgetting_a_after_b": 0.1562,
+    "frontier_battery": {
+      "model_id": "xavier12_20m",
+      "CF_4V": {
+        "joint_acc": 1.0,
+        "stale_prior_rate": 0.0,
+        "n_episodes": 16
+      },
+      "NONCOMM": {
+        "joint_acc": 0.25,
+        "order_collapse_rate": 0.0625,
+        "n_episodes": 16
+      },
+      "L_EXTRAP": {
+        "curve_by_depth": {
+          "2": 0.625,
+          "4": 0.375,
+          "8": 0.375,
+          "12": 0.25
+        },
+        "retention_d12_vs_d2": 0.4
+      },
+      "ICL_NEG": {
+        "clean_4shot_acc": 0.375,
+        "zero_shot_acc": 0.375,
+        "corrupted_4shot_acc": 0.25,
+        "icl_gain": 0.0,
+        "corruption_sensitivity": 0.125
+      },
+      "MECH_CAUSAL": {
+        "acc_clean": 0.25,
+        "acc_mute": 0.25,
+        "acc_sham": 0.25,
+        "causal_drop_mute": 0.0,
+        "causal_drop_sham": 0.0
+      },
+      "TTT_ADAPT": {
+        "alien_d_step0": 0.0,
+        "alien_d_step5": 0.25,
+        "adaptation_gain": 0.25,
+        "stage_a_pre": 0.125,
+        "stage_a_post": 0.125,
+        "retention_drop": 0.0,
+        "weights_restored_exact": true
+      },
+      "TTC_SCALING": {
+        "mode": "multiview_self_consistency",
+        "curve": {
+          "v=1": 0.25,
+          "v=3": 0.25
+        },
+        "ttc_gain": 0.0
+      }
+    },
+    "ivil_counts": {
+      "PASS": 9,
+      "FAIL": 7,
+      "UNSUPPORTED": 10,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 2
+    },
+    "ivil_ext_counts": {
+      "PASS": 5,
+      "FAIL": 3,
+      "UNSUPPORTED": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "native_export": {},
+    "elapsed_s": 1763.32,
+    "checkpoint_pt": "/kaggle/working/ivil_5model_20m_out/models/xavier12_20m/xavier12_20m.pt"
+  },
+  "xavier10_20m": {
+    "model_id": "xavier10_20m",
+    "device": "cuda:1",
+    "true_params": 20199114,
+    "steps_a": 1200,
+    "steps_b": 450,
+    "steps_c": 300,
+    "loss_a": 0.5666,
+    "loss_b": 0.5049,
+    "loss_c": 0.7971,
+    "acc_a_pre": 0.4375,
+    "acc_a_long": 0.4375,
+    "acc_a_post": 0.3125,
+    "acc_a_after_b": 0.3125,
+    "acc_b_after_b": 0.1875,
+    "acc_a_after_c": 0.2812,
+    "acc_b_after_c": 0.25,
+    "acc_c_after_c": 0.4062,
+    "acc_b_post": 0.1875,
+    "forgetting_a": 0.1562,
+    "forgetting_a_after_b": 0.125,
+    "frontier_battery": {
+      "model_id": "xavier10_20m",
+      "CF_4V": {
+        "joint_acc": 0.875,
+        "stale_prior_rate": 0.0,
+        "n_episodes": 16
+      },
+      "NONCOMM": {
+        "joint_acc": 0.0,
+        "order_collapse_rate": 0.625,
+        "n_episodes": 16
+      },
+      "L_EXTRAP": {
+        "curve_by_depth": {
+          "2": 0.125,
+          "4": 0.25,
+          "8": 0.375,
+          "12": 0.0
+        },
+        "retention_d12_vs_d2": 0.0
+      },
+      "ICL_NEG": {
+        "clean_4shot_acc": 0.25,
+        "zero_shot_acc": 0.125,
+        "corrupted_4shot_acc": 0.125,
+        "icl_gain": 0.125,
+        "corruption_sensitivity": 0.125
+      },
+      "MECH_CAUSAL": {
+        "acc_clean": 0.5,
+        "acc_mute": 0.25,
+        "acc_sham": 0.5,
+        "causal_drop_mute": 0.25,
+        "causal_drop_sham": 0.0
+      },
+      "TTT_ADAPT": {
+        "alien_d_step0": 0.0,
+        "alien_d_step5": 0.25,
+        "adaptation_gain": 0.25,
+        "stage_a_pre": 0.25,
+        "stage_a_post": 0.125,
+        "retention_drop": 0.125,
+        "weights_restored_exact": true
+      },
+      "TTC_SCALING": {
+        "mode": "multiview_self_consistency",
+        "curve": {
+          "v=1": 0.125,
+          "v=3": 0.25
+        },
+        "ttc_gain": 0.125
+      }
+    },
+    "ivil_counts": {
+      "PASS": 10,
+      "FAIL": 6,
+      "UNSUPPORTED": 10,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 2
+    },
+    "ivil_ext_counts": {
+      "PASS": 5,
+      "FAIL": 3,
+      "UNSUPPORTED": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "native_export": {},
+    "elapsed_s": 282.85,
+    "checkpoint_pt": "/kaggle/working/ivil_5model_20m_out/models/xavier10_20m/xavier10_20m.pt"
+  },
+  "briareus_v4_20m": {
+    "model_id": "briareus_v4_20m",
+    "device": "cuda:0",
+    "true_params": 20168654,
+    "steps_a": 1200,
+    "steps_b": 450,
+    "steps_c": 300,
+    "loss_a": 0.2502,
+    "loss_b": 0.0002,
+    "loss_c": 0.2502,
+    "acc_a_pre": 0.1562,
+    "acc_a_long": 0.3125,
+    "acc_a_post": 0.125,
+    "acc_a_after_b": 0.125,
+    "acc_b_after_b": 0.2812,
+    "acc_a_after_c": 0.3438,
+    "acc_b_after_c": 0.0625,
+    "acc_c_after_c": 0.125,
+    "acc_b_post": 0.2812,
+    "forgetting_a": -0.1875,
+    "forgetting_a_after_b": 0.0312,
+    "frontier_battery": {
+      "model_id": "briareus_v4_20m",
+      "CF_4V": {
+        "joint_acc": 0.0,
+        "stale_prior_rate": 0.1875,
+        "n_episodes": 16
+      },
+      "NONCOMM": {
+        "joint_acc": 0.0,
+        "order_collapse_rate": 1.0,
+        "n_episodes": 16
+      },
+      "L_EXTRAP": {
+        "curve_by_depth": {
+          "2": 0.0,
+          "4": 0.25,
+          "8": 0.125,
+          "12": 0.125
+        },
+        "retention_d12_vs_d2": 125000.0
+      },
+      "ICL_NEG": {
+        "clean_4shot_acc": 0.125,
+        "zero_shot_acc": 0.125,
+        "corrupted_4shot_acc": 0.125,
+        "icl_gain": 0.0,
+        "corruption_sensitivity": 0.0
+      },
+      "MECH_CAUSAL": {
+        "acc_clean": 0.25,
+        "acc_mute": 1.0,
+        "acc_sham": 0.25,
+        "causal_drop_mute": -0.75,
+        "causal_drop_sham": 0.0
+      },
+      "TTT_ADAPT": {
+        "alien_d_step0": 0.125,
+        "alien_d_step5": 0.125,
+        "adaptation_gain": 0.0,
+        "stage_a_pre": 0.0,
+        "stage_a_post": 0.0,
+        "retention_drop": 0.0,
+        "weights_restored_exact": true
+      },
+      "TTC_SCALING": {
+        "mode": "multiview_self_consistency",
+        "curve": {
+          "v=1": 0.25,
+          "v=3": 0.25
+        },
+        "ttc_gain": 0.0
+      }
+    },
+    "ivil_counts": {
+      "PASS": 9,
+      "FAIL": 7,
+      "UNSUPPORTED": 10,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 2
+    },
+    "ivil_ext_counts": {
+      "PASS": 6,
+      "FAIL": 2,
+      "UNSUPPORTED": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "native_export": {},
+    "elapsed_s": 82.74,
+    "checkpoint_pt": "/kaggle/working/ivil_5model_20m_out/models/briareus_v4_20m/briareus_v4_20m.pt"
+  },
+  "transformer_control_20m": {
+    "model_id": "transformer_control_20m",
+    "device": "cuda:1",
+    "true_params": 20528013,
+    "steps_a": 1200,
+    "steps_b": 450,
+    "steps_c": 300,
+    "loss_a": 0.25,
+    "loss_b": 0.0001,
+    "loss_c": 0.2501,
+    "acc_a_pre": 0.125,
+    "acc_a_long": 0.1562,
+    "acc_a_post": 0.25,
+    "acc_a_after_b": 0.25,
+    "acc_b_after_b": 0.2188,
+    "acc_a_after_c": 0.3125,
+    "acc_b_after_c": 0.25,
+    "acc_c_after_c": 0.1875,
+    "acc_b_post": 0.2188,
+    "forgetting_a": -0.1875,
+    "forgetting_a_after_b": -0.125,
+    "frontier_battery": {
+      "model_id": "transformer_control_20m",
+      "CF_4V": {
+        "joint_acc": 0.0,
+        "stale_prior_rate": 0.1875,
+        "n_episodes": 16
+      },
+      "NONCOMM": {
+        "joint_acc": 0.0,
+        "order_collapse_rate": 1.0,
+        "n_episodes": 16
+      },
+      "L_EXTRAP": {
+        "curve_by_depth": {
+          "2": 0.125,
+          "4": 0.375,
+          "8": 0.25,
+          "12": 0.125
+        },
+        "retention_d12_vs_d2": 1.0
+      },
+      "ICL_NEG": {
+        "clean_4shot_acc": 0.5,
+        "zero_shot_acc": 0.125,
+        "corrupted_4shot_acc": 0.375,
+        "icl_gain": 0.375,
+        "corruption_sensitivity": 0.125
+      },
+      "MECH_CAUSAL": {
+        "acc_clean": 0.25,
+        "acc_mute": 1.0,
+        "acc_sham": 0.125,
+        "causal_drop_mute": -0.75,
+        "causal_drop_sham": 0.125
+      },
+      "TTT_ADAPT": {
+        "alien_d_step0": 0.125,
+        "alien_d_step5": 0.0,
+        "adaptation_gain": -0.125,
+        "stage_a_pre": 0.125,
+        "stage_a_post": 0.0,
+        "retention_drop": 0.125,
+        "weights_restored_exact": true
+      },
+      "TTC_SCALING": {
+        "mode": "multiview_self_consistency",
+        "curve": {
+          "v=1": 0.25,
+          "v=3": 0.25
+        },
+        "ttc_gain": 0.0
+      }
+    },
+    "ivil_counts": {
+      "PASS": 8,
+      "FAIL": 8,
+      "UNSUPPORTED": 10,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 2
+    },
+    "ivil_ext_counts": {
+      "PASS": 4,
+      "FAIL": 4,
+      "UNSUPPORTED": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "native_export": {},
+    "elapsed_s": 107.19,
+    "checkpoint_pt": "/kaggle/working/ivil_5model_20m_out/models/transformer_control_20m/transformer_control_20m.pt"
+  }
+}

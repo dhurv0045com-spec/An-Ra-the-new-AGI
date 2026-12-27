@@ -939,3 +939,10 @@ Published paired scores, regression details and the offline handoff. Rechecked t
 - Updated `research/green/build_ivil_5model_notebook.py` to export `PYTHONPATH`, wire `XAVIER12_CPP_DLL`/`XAVIER_IRON_DLL` after Linux `.so` builds, and run `tests/test_ivil_5model_20m.py -v` directly.
 - Verified locally (`8/8` pass via direct script execution with `PYTHONPATH` set) and `native-audit` PASS; zero edits to `gauntlet/`.
 - Re-pinned `< 1 MB` `notebooks/XAVIER_5MODEL_20M_IVIL_L9_KAGGLE_T4X2.ipynb` (copied to Downloads) and pushed to `origin/anra-hexcore`.
+
+### 2026-12-27 | Antigravity (Neon) | Analyze & publish Kaggle 2xT4 6x20M results
+
+- Curated Kaggle 2xT4 `results.zip` (all 6 ~20M models completed Waves 1-3; Linux discover `IVIL v2.0` `63/14/0`, `IVIL+` `33/15/0`, `X12S` parity `4.77e-07`, `XIRS` parity `9.54e-07`, Rust `12.24x` faster than CUDA at B=1) into `Experiment Result/IVIL-5Model-20M/` (zero binaries/ZIPs committed).
+- Observed findings: `xavier12_20m` hit `CF_4V=1.000`, `Stage C=0.500`, `TTT=+0.250` (`0.0` forgetting); `xavier10_20m` hit `CF_4V=0.875`, μP fix verified (`3.94e9->221.4`), `MECH_CAUSAL=+0.250`, `TTC=+0.125`; `xavier_cpp_20m` led `NONCOMM=0.312`/`ICL=+0.375`/`ARCH04=0.370`; `xavier_iron_20m` led `COG03=0.375`/`ALG14=2.00`.
+- Identified non-causal future-token leakage in `briareus_v4_20m`/`transformer_control_20m` (`loss=0.0001`, `CF_4V=0.0`), shared `ARCH11`/`ARCH12`/`ARCH13` bottlenecks, worker `ALG06`/`ARCH05` adapter errors, and missing `joint_*`/`AGI_DISCOVERY_SYNTHESIS.md` in archive.
+- Verified `native-audit` PASS; pushed report and curated metrics to `origin/anra-hexcore`.
