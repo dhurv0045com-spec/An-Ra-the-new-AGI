@@ -35,7 +35,7 @@ def test_control_known_rule():
         def __call__(self, h, q):
             return ((q + 1) / 2,)
 
-    actions = plans(Oracle(), torch.zeros(1,13,20), 0, start, goal)
+    actions = plans(Oracle(), torch.zeros(1, 13, 20), 0, start, goal)
     assert judge(actions["lookahead"], start, goal, identity) == 8
 
 
@@ -45,3 +45,15 @@ def test_strategy_update():
     p[:10, :, 0] = 1
     p[10:, :, 2] = 1
     assert learn(p, y) == {"ten": [0, 0], "hundred": [2, 2]}
+
+
+def test_no_future_readings():
+    from experiments.milestone3 import evidence
+
+    h, x, y, *_ = generate(890001, 32, True, True)
+    h[:, 10:, :8] = x[:, :3]
+    h[:, 10:, 8:16] = y[:, :3]
+    first = evidence(h, 1)
+    h[:, 11:, 8:16] *= -1
+    assert torch.equal(first, evidence(h, 1))
+    assert evidence(h, 3).isfinite().all()

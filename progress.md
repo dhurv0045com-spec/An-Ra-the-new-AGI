@@ -1231,3 +1231,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | First milestone 3 results and revision
 - Replayed 64 lifetimes. Fan-out improved to 4638/8192 but reversed environments fell to 918. Registered current-evidence override. Corrected a test fixture passing no history.
+
+### 2026-12-28 | Codex | Milestone 3B implementation
+- Added equal and experience-weighted evidence checks with no access to future readings. 29 tests passed.

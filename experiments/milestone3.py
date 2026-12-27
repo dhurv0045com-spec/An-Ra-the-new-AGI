@@ -5,7 +5,7 @@ import torch
 from experiments.janus_unified.lessons import teach
 
 READERS = ("janus", "history", "recent", "pooled")
-STAGES = ("birth", "ten", "hundred")
+STAGES = ("birth", "ten", "equal", "override", "hundred")
 PANELS = ("permutation", "fanout", "reversal")
 
 
@@ -120,9 +120,21 @@ def judge(actions, start, goal, rule):
     return int((state == goal).sum())
 
 
+def evidence(h, count):
+    # Marginalize independently over the eight possible parents of each bit.
+    past = h[:, :4, 8:16, None] == h[:, :4, None, :8]
+    old = past.all(1).double()
+    old = old / old.sum(-1, keepdim=True)
+    new = h[:, 10 : 10 + count]
+    errors = (new[:, :, 8:16, None] != new[:, :, None, :8]).sum(1).double()
+    same = (old * 0.15**errors * 0.85 ** (count - errors)).sum(-1)
+    changed = (0.005**errors * 0.995 ** (count - errors)).mean(-1)
+    return (same.log() - changed.log()).sum(-1)
+
+
 @torch.no_grad()
 def lifetime(model, i, smoke):
-    offset = 100000 if smoke else 0
+    offset = 150000 if smoke else 50000
     stable = i % 2 == 0
     h, x, y, q, t, _, _ = generate(410000 + offset + i, 100, stable, False)
     p, _ = acquire(model, h, x, y, q)
@@ -137,7 +149,16 @@ def lifetime(model, i, smoke):
         for m in (*READERS, *STAGES):
             scores[m] = []
             for k in range(2):
-                if m == "birth":
+                if m in ("equal", "override"):
+                    odds = evidence(h, 1 + 2 * k)
+                    if m == "override":
+                        odds += torch.log(torch.tensor(4.0)) * (
+                            -1 if selected["hundred"][k] == 2 else 1
+                        )
+                    pred = torch.where(
+                        (odds >= 0)[:, None, None], p[:, k, 3], p[:, k, 2]
+                    )
+                elif m == "birth":
                     pred = p[:, k].mean(1)
                 else:
                     idx = READERS.index(m) if m in READERS else selected[m][k]

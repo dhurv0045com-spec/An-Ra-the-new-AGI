@@ -47,6 +47,10 @@ def summary(rows):
             gains["one_vs_three"] = paired(
                 scores["hundred"][:, 0] - scores["janus"][:, 1]
             )
+            for control in ("equal", "hundred"):
+                gains["override_vs_" + control] = paired(
+                    scores["override"][:, 1] - scores[control][:, 1]
+                )
             plans = {
                 m: sum(r["plan"][m] for r in data) for m in ("greedy", "lookahead")
             }
@@ -67,6 +71,11 @@ def summary(rows):
     f = out["all"]["fanout"]
     out["reader_pass"] = all(f["gains"][m][1] > 0 for m in READERS)
     out["planning_pass"] = f["planning_gain"][1] > 0
+    out["override_pass"] = (
+        out["all"]["reversal"]["gains"]["override_vs_hundred"][1] > 0
+        and f["gains"]["override_vs_hundred"][0] >= -2
+        and f["gains"]["override_vs_equal"][1] > 0
+    )
     return out
 
 
@@ -81,7 +90,7 @@ def run(folder, weights, smoke, replay):
     source = (
         read(folder / "report.json")["source"] if replay else git("rev-parse", "HEAD")
     )
-    scope = ("experiments", "docs/BALAH/MILESTONE3_PLAN.md", "gauntlet", "anra_v5")
+    scope = ("experiments", "docs/BALAH/MILESTONE3B_PLAN.md", "gauntlet", "anra_v5")
     if git("status", "--porcelain", "--", *scope) or git(
         "diff", "--name-only", source, "HEAD", "--", *scope
     ):
@@ -97,7 +106,7 @@ def run(folder, weights, smoke, replay):
     seeds = tuple(range(4 if smoke else 64))
     plan = compile_campaign_plan(
         CampaignDesignSpec(
-            campaign_id="BALAH-M3" + ("-SMOKE" if smoke else ""),
+            campaign_id="BALAH-M3B" + ("-SMOKE" if smoke else ""),
             source_commit=source,
             question="Do past tasks improve strategy selection under transfer?",
             rival="One fixed rule suffices.",
@@ -124,6 +133,10 @@ def run(folder, weights, smoke, replay):
             ),
             contrasts=tuple(
                 {"control_arm": m, "treatment_arm": "hundred"} for m in READERS
+            )
+            + tuple(
+                {"control_arm": m, "treatment_arm": "override"}
+                for m in ("equal", "hundred")
             ),
             interventions=("history", "fanout", "reversal"),
             exposure={"tasks": 100, "purchases": 3},
@@ -131,7 +144,7 @@ def run(folder, weights, smoke, replay):
                 {
                     "weights": expected,
                     "plan": digest(
-                        (ROOT / "docs/BALAH/MILESTONE3_PLAN.md").read_text()
+                        (ROOT / "docs/BALAH/MILESTONE3B_PLAN.md").read_text()
                     ),
                 },
             ),
