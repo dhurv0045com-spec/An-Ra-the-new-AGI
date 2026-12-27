@@ -1178,3 +1178,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | JANUS Unified learner and harness
 - Added neural edge scoring, episodic trust, paid acquisition, confidence routing, matched teaching and cold handoffs.
 - Corrected the numeric adapter after A01 blocked it. Both models passed nine Stage 0 checks. Nine new tests passed.
+
+### 2026-12-27 | Codex | JANUS A pilot and revision B registration
+- All six trainings replayed. Full scored 5,445/6,912 on new structured schedules. Rejections and routing failed the gates.
+- Added paired GAUNTLET review and registered fresh tests of exact rejection conditioning before running revision B.
