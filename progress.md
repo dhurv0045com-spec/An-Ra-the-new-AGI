@@ -1122,3 +1122,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | DIA-14 and DIA-15 registration
 - Registered nine fresh 64-history blocks and matched decision criteria before execution. The Meridian queue and original Echo files remain unchanged.
+
+### 2026-12-27 | Codex | Shared inference and hidden-switch controls
+- Added DIA-14/15 shared order enumeration, positive and full evidence, last-only, consistent suffix and fixed 20% prior mixing. Six arms, three purchases, eight held-out queries.
+- Doctor, shields through Level 9, native audit, Gauntlet selfcheck and both calibrations passed. 17 tests passed including original DIA-13 parity in all nine conditions. Study pending.
