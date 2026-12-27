@@ -1266,3 +1266,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-28 | Codex | DIA-26 to DIA-28 replay and DIA-29 registration
 - Smoke and 64-lifetime replay matched. Caution and fallback passed. Templates gained 601 motif answers vs reset but only two on long runs.
 - Registered compact clocks, polarity changes, offset stress test and fresh replication.
+
+### 2026-12-28 | Codex | DIA-29 implementation
+- Added paired flexible and rigid clocks, offset sequences and independent-seed replication. Corrected a test-collection indentation error. Ruff and 34 tests passed.

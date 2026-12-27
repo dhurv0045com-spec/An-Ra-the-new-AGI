@@ -90,7 +90,10 @@ def freeze_common_offset(model):
     layer.register_buffer("bias", offset)
 
 
-def run(folder, weights, smoke, replay, drift=False, reset=False, trust=False):
+def run(
+    folder, weights, smoke, replay, drift=False, reset=False, trust=False, compact=False
+):
+    trust = trust or compact
     if trust and (reset or drift):
         raise ValueError("choose a single protocol")
     drift = drift or reset or trust
@@ -100,6 +103,13 @@ def run(folder, weights, smoke, replay, drift=False, reset=False, trust=False):
         arms, study, aggregate = dia26.ARMS, dia26.lifetime, dia26.summarize
         contrasts = dia26.PAIRS
         protocol = "docs/BALAH/DIA26_PLAN.md"
+        if compact:
+            from functools import partial
+
+            arms, contrasts = dia26.COMPACT_ARMS, dia26.COMPACT_PAIRS
+            study = partial(study, compact=True)
+            aggregate = partial(aggregate, compact=True)
+            protocol = "docs/BALAH/DIA29_PLAN.md"
     elif drift:
         from experiments import dia24
 
@@ -149,7 +159,9 @@ def run(folder, weights, smoke, replay, drift=False, reset=False, trust=False):
     plan = compile_campaign_plan(
         CampaignDesignSpec(
             campaign_id=(
-                "BALAH-DIA26-28"
+                "BALAH-DIA29"
+                if compact
+                else "BALAH-DIA26-28"
                 if trust
                 else "BALAH-DIA25"
                 if reset
@@ -286,4 +298,5 @@ if __name__ == "__main__":
     p.add_argument("--drift", action="store_true")
     p.add_argument("--reset", action="store_true")
     p.add_argument("--trust", action="store_true")
+    p.add_argument("--compact", action="store_true")
     run(**vars(p.parse_args()))

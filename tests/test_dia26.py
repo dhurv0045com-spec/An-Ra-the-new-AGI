@@ -9,9 +9,9 @@ def test_no_future_leakage_and_reference():
     z = torch.rand(
         64, 2, dtype=torch.double, generator=torch.Generator().manual_seed(23)
     )
-    full, modes = filters(z, None)
-    prefix, early = filters(z[:29], None)
-    flipped, _ = filters(z.flip(1), None)
+    full, modes = filters(z, None, True)
+    prefix, early = filters(z[:29], None, True)
+    flipped, _ = filters(z.flip(1), None, True)
     assert early == modes[:29]
     for arm, estimate in full.items():
         assert ((0 <= estimate) & (estimate <= 1)).all()
@@ -61,3 +61,30 @@ def test_lifetime():
                 record["trajectory"][:32]
                 == row["panels"]["periodic"]["scores"][arm][i]["trajectory"][:32]
             )
+
+
+def test_clock_bank_matches_explicit_paths():
+    from experiments.dia26 import clock_bank
+
+    z = torch.rand(
+        64, 2, dtype=torch.double, generator=torch.Generator().manual_seed(12)
+    )
+    estimate, log_z = clock_bank(z)
+    path = (torch.arange(64)[:, None] // torch.arange(1, 33)) % 2
+    path = torch.cat((path, 1 - path), 1)
+    likelihood = z.gather(1, path).cumprod(0)
+    torch.testing.assert_close(log_z[:, 1], likelihood.mean(1).log())
+    torch.testing.assert_close(
+        estimate[:, 1], (likelihood * (path == 0)).sum(1) / likelihood.sum(1)
+    )
+
+
+def test_compact_run():
+    row = lifetime(Conditioned().eval(), 0, True, compact=True)
+    report = summarize([row], compact=True)
+    assert report["offset"]["n"] == 512
+    assert len(report["checks"]) == 4
+    for k in report["long"]["correct"]:
+        assert report["long"]["correct"][k][1] == sum(
+            report[g]["correct"][k][1] for g in ("early_long", "late_long")
+        )
