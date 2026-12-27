@@ -41,3 +41,25 @@ def test_trial(name):
     assert evidence.shape[0] == 10 and np.all(evidence >= 0)
     if name != "independent":
         assert evidence.sum() > 0
+
+
+def test_cross_and_rescore():
+    from experiments import dia17_study
+    from experiments.dia17 import UNIFORM
+    from tools.dia17_cross import cross
+    from tools.dia17_diagnostics import diagnostics
+    from tools.verify_dia16 import check
+
+    seed = 172055
+    row = trial(panel("early", seed)) | {"seed": seed, "block": "early"}
+    weights = {"trained_active": frozen(), "uniform_active": UNIFORM}
+    assert len(cross(row, weights)) == 9
+    check(row, "early", seed, dia17_study)
+    stats = diagnostics([row])["calibration"]["trained_active"]
+    assert stats["scored"] == 8 and 0 <= stats["brier"] <= 1
+    row["arms"]["trained_active"]["first"][0] = "invalid"
+    with pytest.raises(ValueError, match="diagonal drift"):
+        cross(row, weights)
+    row["arms"]["trained_active"]["correct"] = -1
+    with pytest.raises(ValueError, match="bad score"):
+        check(row, "early", seed, dia17_study)

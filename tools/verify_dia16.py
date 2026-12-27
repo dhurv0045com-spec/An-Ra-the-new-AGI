@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from experiments import dia16_study, dia16b
+from experiments import dia16_study, dia16b, dia17_study
 from experiments.dia03.active_study import require, world
 from experiments.dia03.loom import digest
 from experiments.dia16_campaign import behavior, design
@@ -66,7 +66,7 @@ def check(row, name, seed, study=dia16_study):
         require(
             r["correct"] == sum(match) and match[0] == r["first_correct"], "bad score"
         )
-        if m in ("detect", "value", "entropy"):
+        if study is not dia17_study and m in ("detect", "value", "entropy"):
             best = max(row["scores"], key=lambda item, m=m: round(item[m], 12))
             x, guess = best["choice"]
             require(
@@ -79,7 +79,7 @@ def check(row, name, seed, study=dia16_study):
                 x == r["purchase"][0] and set(guess) == set(r["purchase"][1]) - {""},
                 "probe decision mismatch",
             )
-        if m in ("last", "fast", "size", "equal", "tilt"):
+        if m in ("last", "fast", "size", "equal", "tilt", "trained", "uniform"):
             require(
                 r["purchase"] == row["arms"]["filter"]["purchase"], "unequal transcript"
             )
@@ -93,7 +93,9 @@ def verify(folder):
     report = read("report.json")
     plan = read("plan.json")
     revised = plan["spec"]["campaign_id"] == "BALAH-DIA16B"
-    study = dia16b if revised else dia16_study
+    if plan["spec"]["campaign_id"] == "BALAH-DIA17":
+        revised = "learned"
+    study = dia17_study if revised == "learned" else dia16b if revised else dia16_study
     count = 48 if revised else 64
     n_histories = len(study.BLOCKS) * count
     require(

@@ -1,0 +1,112 @@
+{
+  "overall": {
+    "value/value": 1409,
+    "value/uniform_active": 1411,
+    "value/trained_active": 1407,
+    "uniform_active/value": 1371,
+    "uniform_active/uniform_active": 1368,
+    "uniform_active/trained_active": 1387,
+    "trained_active/value": 1422,
+    "trained_active/uniform_active": 1422,
+    "trained_active/trained_active": 1448
+  },
+  "rare": {
+    "value/value": 116,
+    "value/uniform_active": 115,
+    "value/trained_active": 115,
+    "uniform_active/value": 102,
+    "uniform_active/uniform_active": 92,
+    "uniform_active/trained_active": 88,
+    "trained_active/value": 119,
+    "trained_active/uniform_active": 117,
+    "trained_active/trained_active": 122
+  },
+  "repeat": {
+    "value/value": 113,
+    "value/uniform_active": 108,
+    "value/trained_active": 106,
+    "uniform_active/value": 94,
+    "uniform_active/uniform_active": 87,
+    "uniform_active/trained_active": 88,
+    "trained_active/value": 110,
+    "trained_active/uniform_active": 102,
+    "trained_active/trained_active": 104
+  },
+  "recurring": {
+    "value/value": 322,
+    "value/uniform_active": 319,
+    "value/trained_active": 320,
+    "uniform_active/value": 308,
+    "uniform_active/uniform_active": 307,
+    "uniform_active/trained_active": 308,
+    "trained_active/value": 303,
+    "trained_active/uniform_active": 303,
+    "trained_active/trained_active": 303
+  },
+  "stable": {
+    "value/value": 384,
+    "value/uniform_active": 384,
+    "value/trained_active": 384,
+    "uniform_active/value": 384,
+    "uniform_active/uniform_active": 384,
+    "uniform_active/trained_active": 384,
+    "trained_active/value": 384,
+    "trained_active/uniform_active": 384,
+    "trained_active/trained_active": 384
+  },
+  "independent": {
+    "value/value": 14,
+    "value/uniform_active": 12,
+    "value/trained_active": 12,
+    "uniform_active/value": 10,
+    "uniform_active/uniform_active": 12,
+    "uniform_active/trained_active": 13,
+    "trained_active/value": 11,
+    "trained_active/uniform_active": 13,
+    "trained_active/trained_active": 13
+  },
+  "switch": {
+    "value/value": 92,
+    "value/uniform_active": 107,
+    "value/trained_active": 107,
+    "uniform_active/value": 110,
+    "uniform_active/uniform_active": 114,
+    "uniform_active/trained_active": 121,
+    "trained_active/value": 131,
+    "trained_active/uniform_active": 128,
+    "trained_active/trained_active": 132
+  },
+  "switch_repeat": {
+    "value/value": 102,
+    "value/uniform_active": 98,
+    "value/trained_active": 98,
+    "uniform_active/value": 96,
+    "uniform_active/uniform_active": 101,
+    "uniform_active/trained_active": 113,
+    "trained_active/value": 108,
+    "trained_active/uniform_active": 112,
+    "trained_active/trained_active": 117
+  },
+  "to_rare": {
+    "value/value": 46,
+    "value/uniform_active": 46,
+    "value/trained_active": 46,
+    "uniform_active/value": 34,
+    "uniform_active/uniform_active": 35,
+    "uniform_active/trained_active": 39,
+    "trained_active/value": 34,
+    "trained_active/uniform_active": 39,
+    "trained_active/trained_active": 46
+  },
+  "early": {
+    "value/value": 220,
+    "value/uniform_active": 222,
+    "value/trained_active": 219,
+    "uniform_active/value": 233,
+    "uniform_active/uniform_active": 236,
+    "uniform_active/trained_active": 233,
+    "trained_active/value": 222,
+    "trained_active/uniform_active": 224,
+    "trained_active/trained_active": 227
+  }
+}

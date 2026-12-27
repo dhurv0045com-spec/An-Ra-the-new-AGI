@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-17](docs/BALAH/DIA17.md)** | Learned question choice improved over uniform weights. Both policies held against the full criteria.
+
 **[DIA-15 iterations and DIA-16](docs/BALAH/DIA16.md)** | Two fresh symbolic screens. Higher switch odds helped late changes but cost rare returns. All four proposals held.
 
 **[DIA-14 and DIA-15](docs/BALAH/DIA14_15.md)** | Rejected guesses helped on fresh rare returns. After late switches, the most recent purchase alone beat the filter.
