@@ -114,7 +114,7 @@ def live_adapter(model, name):
 
     return GauntletBridge.build_live_adapter(
         model_id=name,
-        architecture_id="meridian",
+        architecture_id="janus_united" if hasattr(model, "belief") else "meridian",
         io_contract="numeric_readout",
         module=model,
         device=str(device),
@@ -124,6 +124,10 @@ def live_adapter(model, name):
 
 
 def make(cfg):
+    if cfg["arm"] == "united":
+        from .united import United
+
+        return United(cfg["width"], cfg["depth"])
     return (
         Janus2(cfg["width"])
         if cfg["arm"] == "janus2"

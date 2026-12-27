@@ -22,7 +22,9 @@ def refine(p):
 def numeric(model, tokens):
     """Predict the next transformed word for every byte prefix."""
     b, t = tokens.shape
-    bits = ((tokens[..., None] >> torch.arange(8)) & 1).float() * 2 - 1
+    bits = (
+        (tokens[..., None] >> torch.arange(8, device=tokens.device)) & 1
+    ).float() * 2 - 1
     h = bits.new_zeros(b, t, 13, 20)
     for i in range(t):
         k = min(i // 2, 4)

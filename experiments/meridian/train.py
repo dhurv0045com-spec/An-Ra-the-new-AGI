@@ -14,7 +14,7 @@ from experiments.echo import judge, world
 from experiments.echo.train import atomic
 from gauntlet.v4.bundle import load_handoff_bundle
 
-from . import lessons, mind
+from . import lessons, mind, united
 
 SEEDS = (701, 727, 751)
 BASE = "f254dd707d45d18c50b64d139f124408a526fcc8"
@@ -56,6 +56,12 @@ def schedule():
     return jobs
 
 
+def campaign_jobs():
+    old = schedule()
+    new = united.tasks()
+    return new[:2] + old[:4] + new[2:4] + old[4:8] + new[4:] + old[8:]
+
+
 def task(cfg, i):
     if cfg["course"] == "blocked":
         return lessons.TRAIN[i // (cfg["steps"] // 8)]
@@ -66,6 +72,8 @@ def task(cfg, i):
 
 def batch(cfg, i, device, b=None):
     b = b or cfg["batch"]
+    if cfg["arm"] == "united":
+        return united.data(cfg, i, device, b)
     seed = cfg["seed"] * 1000000 + i
     if cfg["arm"] == "janus2":
         return (
@@ -84,6 +92,8 @@ def batch(cfg, i, device, b=None):
 
 
 def loss(model, data):
+    if isinstance(model, united.United):
+        return united.objective(model, *data)
     if len(data) == 1:
         return world.loss(model(data[0].flatten(1)), data[0])
     return lessons.objective(model, *data)
@@ -106,7 +116,23 @@ def qualify(model, cfg, path):
 
     model.eval()
     with torch.backends.cudnn.flags(enabled=False):
-        sample = data[0].flatten(1) if len(data) == 1 else data[0]
+        if cfg["arm"] == "united":
+            with torch.no_grad():
+                a, b, _ = data
+                torch.testing.assert_close(
+                    model(a, b)[0],
+                    torch.cat(
+                        [
+                            model(x, y)[0]
+                            for x, y in zip(a.split(1), b.split(1), strict=True)
+                        ]
+                    ),
+                    atol=1e-5,
+                    rtol=1e-4,
+                )
+            sample = torch.arange(24, device=device).reshape(4, 6)
+        else:
+            sample = data[0].flatten(1) if len(data) == 1 else data[0]
         with torch.no_grad():
             torch.testing.assert_close(
                 model(sample),
@@ -134,6 +160,8 @@ def qualify(model, cfg, path):
 
 
 def assess(model, cfg):
+    if cfg["arm"] == "united":
+        return united.assess(model, cfg)
     if cfg["arm"] == "janus2":
         return judge.measure(model, 500000000 + cfg["seed"] * 10, 1024, 32)
     seed = 2000000000 + cfg["seed"] * 10000
@@ -169,7 +197,7 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
     print(name, "actual parameters", n, flush=True)
     live = qualify(model, cfg, path / "stage0")
     janus = cfg["arm"] == "janus2"
-    lr = 0.003 if janus else 0.0003
+    lr = 0.003 if janus or not cfg["width"] else 0.0003
     opt = torch.optim.AdamW(model.parameters(), lr=lr)
     start = 0
     curve = []
@@ -257,7 +285,9 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
         checkpoint_path=blob,
         io_contract=live.io_contract,
         loader_entrypoint="experiments.meridian.mind:restore",
-        snapshot_files=[Path(mind.__file__)],
+        snapshot_files=[Path(mind.__file__), Path(united.__file__)]
+        if cfg["arm"] == "united"
+        else [Path(mind.__file__)],
     )
     restored = load_handoff_bundle(bundle, device=device)
     if (
@@ -284,7 +314,7 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
 
 
 def worker(root, lane, deadline, version):
-    for index, cfg in enumerate(schedule()):
+    for index, cfg in enumerate(campaign_jobs()):
         if (index // 2 + index) % 2 != lane or time.monotonic() + 90 >= deadline:
             continue
         try:

@@ -91,3 +91,36 @@ def test_restart(tmp_path, index, monkeypatch):
     review.package(path, tmp_path / "check.zip", True)
     with ZipFile(tmp_path / "check.zip") as z:
         assert cfg["name"] + "/handoff.zip" in z.namelist()
+
+
+def test_duplicate_recovery(tmp_path):
+    from experiments.meridian.intake import key, plan, select
+
+    jobs = plan()[:1]
+    sub = tmp_path / "expanded" / key(jobs[0])
+    sub.mkdir(parents=True)
+    torch.save({"next": 123}, sub / "resume.pt")
+    archive = tmp_path / "ECHO_RESUME.zip"
+    with ZipFile(archive, "w") as z:
+        z.write(sub / "resume.pt", key(jobs[0]) + "/resume.pt")
+    assert select([archive, sub.parent], jobs) == sub.parent
+    torch.save({"next": 124}, sub / "resume.pt")
+    assert select([archive, sub.parent], jobs) == sub.parent
+    torch.save({"next": 123, "other": 1}, sub / "resume.pt")
+    with pytest.raises(ValueError, match="unambiguous"):
+        select([archive, sub.parent], jobs)
+
+
+def test_united_scale():
+    jobs = train.campaign_jobs()
+    assert len({c["name"] for c in jobs}) == 42
+    assert [sum(p.numel() for p in mind.make(c).parameters()) for c in jobs[:2]] == [
+        20061979,
+        1731,
+    ]
+    for c in jobs[:2]:
+        model = mind.make(c)
+        v = train.loss(model, train.batch(c, 2, "cpu", 4))
+        assert v.isfinite()
+        v.backward()
+        assert all(p.grad is not None for p in model.parameters())

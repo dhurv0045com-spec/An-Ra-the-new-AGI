@@ -1,8 +1,10 @@
 """Validate owner Echo inputs before any new training."""
 
+import hashlib
 import json
 import shutil
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 from zipfile import ZipFile, is_zipfile
 
@@ -13,6 +15,63 @@ from experiments.echo.model import Echo
 from experiments.echo.train import atomic
 
 ECHO = "4252b88dc2a41e433dbf66dbf22ee3d3e4644fb7"
+
+
+def inventory(src, jobs):
+    marks = {}
+    with ZipFile(src) if src.is_file() else nullcontext() as z:
+        names = set(z.namelist()) if z else None
+        for cfg in jobs:
+            k = key(cfg)
+            for name in ("result.json", "resume.pt"):
+                rel = f"{k}/{name}"
+                if not (rel in names if z else (src / rel).is_file()):
+                    continue
+                with z.open(rel) if z else (src / rel).open("rb") as file:
+                    if name == "result.json":
+                        obj = json.load(file)
+                        if not obj.get("cold_replay") or obj["tag"]["config"] != cfg:
+                            raise ValueError(f"bad result {rel}")
+                        with (
+                            z.open(k + "/handoff.zip")
+                            if z
+                            else (src / k / "handoff.zip").open("rb")
+                        ) as f:
+                            identity = hashlib.file_digest(f, "sha256").hexdigest()
+                        marks[k] = (cfg["steps"] + 1, identity)
+                    else:
+                        identity = hashlib.file_digest(file, "sha256").hexdigest()
+                        file.seek(0)
+                        state = torch.load(file, map_location="cpu", weights_only=True)
+                        marks[k] = (state["next"], identity)
+                break
+    return marks
+
+
+def select(choices, jobs):
+    valid = []
+    for path in sorted(set(choices), key=lambda p: (p.is_file(), str(p))):
+        try:
+            marks = inventory(path, jobs)
+        except (OSError, RuntimeError, KeyError, ValueError, EOFError) as exc:
+            print("Ignoring unreadable Echo candidate", path, repr(exc), flush=True)
+            continue
+        print("Echo candidate", path, len(marks), "jobs", flush=True)
+        if marks:
+            valid.append((path, marks))
+    for path, marks in valid:
+        if all(
+            all(
+                k in marks and (marks[k][0] > v[0] or marks[k] == v)
+                for k, v in other.items()
+            )
+            for _, other in valid
+        ):
+            print("Selected Echo", path, flush=True)
+            return path
+    raise ValueError(
+        f"No unambiguous Echo recovery among {len(choices)} inputs. Attach one complete ECHO_RESUME.zip."
+    )
 
 
 def restore(folder, root, check_device=True):
@@ -35,11 +94,7 @@ def restore(folder, root, check_device=True):
                         and json.loads(z.read("plan.json")) == manifest
                     ):
                         choices.append(p)
-        if len(choices) != 1:
-            raise ValueError(
-                f"Need one matching ECHO_RESUME.zip or expanded dataset, found {len(choices)}. Do not use SUMMARY."
-            )
-        src = choices[0]
+        src = select(choices, jobs)
         root.mkdir(exist_ok=True, parents=True)
         if any(root.iterdir()):
             raise ValueError("Unverified local Echo folder. Start a clean session.")

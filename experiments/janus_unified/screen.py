@@ -25,12 +25,16 @@ def evaluate(model, seed, n, arm):
             if arm == "unified"
             else ("meridian",)
         ):
-            h = history.clone()
+            device = next(model.parameters()).device
+            pool, answers, queries, gold = (
+                x.to(device) for x in (pool, answers, queries, gold)
+            )
+            h = history.to(device).clone()
             if mode == "recent":
                 h[:, :4] = 0
             if mode == "positive":
                 h[h[:, :, 18] < 0] = 0
-            used = torch.zeros(n, 8, dtype=torch.bool)
+            used = torch.zeros(n, 8, dtype=torch.bool, device=device)
             choices = []
 
             def predict(q, h=h, mode=mode):
@@ -52,7 +56,7 @@ def evaluate(model, seed, n, arm):
                 pick = score.masked_fill(used, -1).argmax(-1)
                 used.scatter_(1, pick[:, None], True)
                 choices.append(pick.tolist())
-                rows = torch.arange(n)
+                rows = torch.arange(n, device=device)
                 teach(h, turn, pool[rows, pick], answers[rows, pick])
             p, conf, route, fast = predict(queries)
             correct = (p > 0.5) == gold.bool()

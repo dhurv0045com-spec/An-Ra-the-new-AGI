@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = sorted((ROOT / "experiments/meridian").glob("*.py")) + [
     ROOT / "tests/test_meridian.py"
 ]
+FILES.extend(
+    ROOT / "experiments/janus_unified" / name
+    for name in ("__init__.py", "constraints.py", "lessons.py", "mind.py", "screen.py")
+)
 sources = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf8") for p in FILES}
 hashes = {key: sha256(value.encode()).hexdigest() for key, value in sources.items()}
 version = sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
@@ -44,12 +48,12 @@ def code(s):
 
 
 md("""
-# BALAH  /  Meridian
-### Janus 2 · DIA-03 through DIA-18 · original Echo recovery
+# BALAH  /  Janus United + Meridian
+### Janus Unified B + Janus 2 · DIA-03 through DIA-18 · original Echo recovery
 
 **One session, two T4s, ten hours of wall time.** Attach your own **ECHO_RESUME.zip** as a private Kaggle input. An expanded copy is fine. Keep Internet on for two public Git checkouts. Choose **GPU T4 x2** and **Run All**. No API key, source edits or other dataset required.
 
-The intake expects at least 60 completed fits and the two width-192 checkpoints. It requires the original runtime, Tesla T4 and PyTorch 2.11.0+cu130. A mismatch stops before training. Do not attach the summary in place of the resume archive.
+The intake expects at least 60 completed fits and the two width-192 checkpoints. It requires the original runtime, Tesla T4 and PyTorch 2.11.0+cu130. A mismatch skips Echo recovery and lets the new queue run until minute 585. Duplicate copies are matched by checkpoint and handoff hashes. Conflicting copies are never merged. Do not attach the summary in place of the resume archive.
 
 | When | Work |
 |---|---|
@@ -78,7 +82,11 @@ md("""
 | DIA-17 | Measure bit Brier loss, confidence error, coverage and wrong accepted answers at a fixed 80% threshold. Joint confidence uses a product of marginal probabilities. |
 | DIA-18 | Compare blocked and interleaved training with the same examples and update count. Inspect retention across all eight training families and six challenge panels. |
 
-**Queue of 36 new fits** · 12 Janus 2 fits, 6 smaller Meridian controls and 18 large Meridian fits. The first 18 jobs interleave both model lines across three seeds. The final six extend training from 12,288 to 24,576 updates on new seeds. The schedule may end mid-pair. Use only completed pairs. Compare the two architectures on their own tasks. No combined intelligence score.
+**Janus United goes first.** Six new jobs compare three seeds of Janus Unified B at 20,061,979 parameters against the 1,731-parameter version. Both train from scratch for 4,096 updates of 64 episodes. They share examples, inference limits and held-out queries. The large model adds six 512-wide contextual blocks over the output positions. Both use the programmed permutation constraints. No Phase I weights or extra dataset are required.
+
+Score exact words on rare, alternating and third-rule returns (3,072 per seed). Check active vs random questions, memory removal, positive-only replies, one pass, always refine, fixed correlation and an exact recent solver. Inspect stable, reset and independent cases separately. Require gains over the small model across all three seeds before considering scale-up. Compare compute separately. Missing partners remain pending.
+
+**42 fits in total.** The six above are interleaved with the original 36 fits. · 12 Janus 2 fits, 6 smaller Meridian controls and 18 large Meridian fits. The first 18 original jobs interleave both model lines across three seeds. The final six extend training from 12,288 to 24,576 updates on new seeds. The schedule may end mid-pair. Use only completed pairs. Compare the two architectures on their own tasks. No combined intelligence score.
 
 **Decision guide** · Treat a Janus gain as promising only if it beats both Echo and continuous recurrence across all three seeds on both switch directions without a material stationary loss. Inspect each direction and width separately. For Meridian, compare against masked feedback on rare histories and inspect the random-rule control for shortcuts. The new neural tests are adaptations. The symbolic programs remain separate. All outcomes are exploratory pending independent confirmation.
 """)
@@ -136,10 +144,17 @@ md("## 05  /  Results and recovery")
 code("""
 root = Path("/kaggle/working")
 status = json.loads((root/"Meridian/STATUS.json").read_text())
-old = json.loads((root/"Echo/FINAL_STATUS.json").read_text())
+echo_file=root/"Echo/FINAL_STATUS.json"
+old=json.loads(echo_file.read_text()) if echo_file.exists() else dict(status="NOT RESUMED - check intake",completed="?",planned=72)
 print("Elapsed minutes",round((time.monotonic()-START)/60,1))
 print("Echo",old["status"],old["completed"],"/",old["planned"])
-print("Meridian",status.get("new_complete"),"/ 36 | Symbolic",status.get("symbolic_files"),"/ 362")
+print("Meridian",status.get("new_complete"),"/ 42 | Symbolic",status.get("symbolic_files"),"/ 362")
+for name,row in status.get("united",{}).items():
+    print(name,row["parameters"],"parameters. Exact words out of 3072",row["correct"])
+for seed in (307,311,313):
+    rows=status.get("united",{})
+    a,b=[rows.get(f"united-{w}-{seed}") for w in (512,0)]
+    print("United",seed,"large minus small",a["correct"]["full"]-b["correct"]["full"] if a and b else "pending")
 print("New jobs pending",status.get("pending"))
 print("Three-seed comparisons",status.get("complete_groups",{}))
 print("Incomplete comparison groups", status.get("incomplete_groups",{}))
@@ -158,7 +173,7 @@ for file in sorted([*root.glob("MERIDIAN*.zip"),*(root/"Echo").glob("ECHO*.zip")
 for i, cell in enumerate(book.cells):
     cell.id = f"meridian-{i:02d}"
 nb.validate(book)
-target = ROOT / "notebooks/BALAH_MERIDIAN_T4X2.ipynb"
+target = ROOT / "notebooks/BALAH_JANUS_UNITED_T4X2.ipynb"
 nb.write(book, target)
 check = nb.read(target, as_version=4)
 nb.validate(check)

@@ -9,7 +9,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from experiments.dia13_study import compare
 from experiments.echo.train import atomic
 
-from .train import Bridge, schedule
+from .train import Bridge
+from .train import campaign_jobs as schedule
 
 
 def read(path):
@@ -36,11 +37,16 @@ def review(root, echo, version, stage=True):
             results[c["name"]] = r
     stats = {}
     if stage:
-        for family in ("janus2", "meridian"):
+        for family in ("janus2", "meridian", "united"):
             arms = [
                 r["stage1"]
                 for r in results.values()
-                if (r["tag"]["cfg"]["arm"] == "janus2") == (family == "janus2")
+                if (
+                    r["tag"]["cfg"]["arm"]
+                    if r["tag"]["cfg"]["arm"] in ("janus2", "united")
+                    else "meridian"
+                )
+                == family
             ]
             if arms:
                 d = root / "stage2" / family
@@ -51,6 +57,41 @@ def review(root, echo, version, stage=True):
                     "counts": report["counts"],
                     "adapter_error": report["has_adapter_error"],
                 }
+        for seed in (307, 311, 313):
+            names = [f"united-{width}-{seed}" for width in (0, 512)]
+            if not all(name in results for name in names):
+                continue
+            reports = []
+            for name in names:
+                r = results[name]
+                cfg = r["tag"]["cfg"]
+                cases = {
+                    f"{panel}/{j}": outcome
+                    for panel in ("rare", "alternating", "third")
+                    for j, outcome in enumerate(r["metrics"][panel]["full"]["first"])
+                }
+                reports.append(
+                    {
+                        "model_id": name,
+                        "device": r["stage1"].get("device", "cuda:0"),
+                        "case_outcomes": cases,
+                        "training_metadata": {
+                            "seed": seed,
+                            "n_seeds": 1,
+                            "effective_batch_size": cfg["batch"],
+                            "attempted_updates": cfg["steps"],
+                            "successful_updates": cfg["steps"],
+                        },
+                    }
+                )
+            d = root / "stage2" / f"united-{seed}"
+            d.mkdir(parents=True, exist_ok=True)
+            score = Bridge.run_v4_stage2_campaign(reports, out_dir=d)
+            atomic(d / "campaign.json", score)
+            stats[f"united-{seed}"] = {
+                "counts": score["counts"],
+                "adapter_error": score["has_adapter_error"],
+            }
         atomic(root / "coverage.json", stats)
     elif (root / "coverage.json").exists():
         stats = read(root / "coverage.json")
@@ -160,6 +201,20 @@ def review(root, echo, version, stage=True):
         "complete_groups": complete,
         "incomplete_groups": incomplete,
         "new_complete": len(results),
+        "united": {
+            name: {
+                "parameters": r["parameters"],
+                "correct": {
+                    arm: sum(
+                        r["metrics"][k][arm]["correct"]
+                        for k in ("rare", "third", "alternating")
+                    )
+                    for arm in r["metrics"]["rare"]
+                },
+            }
+            for name, r in results.items()
+            if name.startswith("united-")
+        },
         "planned": len(schedule()),
         "pending": missing,
         "errors": errors,

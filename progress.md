@@ -1193,3 +1193,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | Phase I frozen transfer and handoff
 - Three frozen B models passed both local decoder screens. Cold replay reproduced 8,099/9,216 threshold and 8,148/9,216 weight-preserving words.
 - Live lesson got 3/8. No sealed or equal-FLOP claim. Report and Phase II proposal in docs/BALAH/JANUS_UNIFIED.md.
+
+### 2026-12-27 | Codex | Janus United dual T4 notebook
+- Resolve duplicate Echo candidates by progress and checkpoint identity, isolate recovery errors. Keep original 36 jobs plus three paired large and small Unified B fits.
+- CPU two-update training, evaluation and cold reload succeeded at 20,061,979 and 1,731 parameters. 20 tests, Ruff and notebook validation passed.
+- Full Kaggle run and original owner archive recovery remain unverified.

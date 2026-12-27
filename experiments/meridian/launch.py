@@ -12,7 +12,8 @@ from zipfile import ZipFile
 
 from experiments.echo.train import atomic
 from experiments.meridian.intake import ECHO
-from experiments.meridian.train import BASE, schedule
+from experiments.meridian.train import BASE
+from experiments.meridian.train import campaign_jobs as schedule
 
 OUT = Path("/kaggle/working")
 INPUT = Path("/kaggle/input")
@@ -131,7 +132,23 @@ def launch(start, old_repo, version):
             != expected
         ):
             raise ValueError("wrong revision")
-    call(CODE, "experiments.meridian.intake", INPUT, OLD)
+    echo_ready = True
+    try:
+        call(CODE, "experiments.meridian.intake", INPUT, OLD)
+    except subprocess.CalledProcessError:
+        echo_ready = False
+        print(
+            "Echo intake failed. Retain the original archive. Continuing independent jobs.",
+            flush=True,
+        )
+        atomic(
+            ROOT / "echo-intake.error.json",
+            {"error": "Echo unavailable, see intake log."},
+        )
+    if echo_ready:
+        (ROOT / "echo-intake.error.json").unlink(missing_ok=True)
+    else:
+        cutoff = end - 15 * 60
     gates(CODE)
     print(
         "Verified both source pins. Launching two GPU lanes and one CPU study.",
@@ -181,6 +198,10 @@ def launch(start, old_repo, version):
             traceback.print_exc()
 
     review("first")
+    if not echo_ready:
+        review("last")
+        print("Echo not resumed. New checkpoints exported separately.")
+        return
     remaining = int((end - time.monotonic()) // 60) - 6
     if remaining < 25:
         raise RuntimeError("Insufficient export reserve. Retain input.")
