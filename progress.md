@@ -1283,3 +1283,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-30 changing schedules
 - 64 lifetimes and exact replay passed on CPU. Gained 307 queries after a change, 215 with gaps and lost 84 on intact cycles. DIA-29 replicated. DIA-26 and DIA-28 missed their criteria.
+
+### 2026-12-28 | Codex | Extended Meridian registration
+- Registered DIA-31 missingness sweep and DIA-32 paired training controls, including stopping and decision rules.
