@@ -15,6 +15,11 @@ def sequence(seed, n, initial, panel):
     idx = torch.arange(n)
     if panel == "gradual":
         invert = torch.rand(n, generator=g) < idx / (n - 1)
+    elif panel in ("periodic", "variable"):
+        lengths = torch.randint(2, 10, (n,), generator=g)
+        if panel == "periodic":
+            lengths = lengths[0].expand_as(lengths)
+        invert = torch.searchsorted(lengths.cumsum(0), idx, right=True) % 2 == 1
     elif panel == "alternating":
         invert = (idx // 4) % 2 == 1
     else:
@@ -64,7 +69,25 @@ def track(z, start=None):
     return torch.stack(filtered)
 
 
-def predict(h, q, forecast, count, start, prior_choice):
+def periodic_filter(z):
+    # Joint filtering over uncertain dwell length, phase and Markov alternatives.
+    regular = torch.full((8, 2), 1 / 32, dtype=z.dtype)
+    markov = torch.full((3, 2), 1 / 12, dtype=z.dtype)
+    hazard = z.new_tensor([0.01, 0.1, 0.5])[:, None]
+    posterior = []
+    for t, row in enumerate(z):
+        markov = ((1 - hazard) * markov + hazard * markov.flip(-1)) * row
+        if t:
+            flip = (t % torch.arange(2, 10) == 0)[:, None]
+            regular = torch.where(flip, regular.flip(-1), regular)
+        regular = regular * row
+        total = markov.sum() + regular.sum()
+        regular, markov = regular / total, markov / total
+        posterior.append(regular[:, 0].sum() + markov[:, 0].sum())
+    return torch.stack(posterior)
+
+
+def predict(h, q, forecast, count, start, prior_choice, reset=False):
     z, edges, rates = hypotheses(h, count)
     probs = (q[:, None].double() @ edges.transpose(-1, -2) + 1) / 2
     warm = track(z, start)
@@ -75,6 +98,10 @@ def predict(h, q, forecast, count, start, prior_choice):
         "cold": cold[:, :, 0].sum(-1),
         "adaptive": warm[:, :, 0].sum(-1),
     }
+    if reset:
+        initial = start.sum(0).expand(3, 2) / 3
+        mix["partial"] = track(z, initial)[:, :, 0].sum(-1)
+        mix["periodic"] = periodic_filter(z)
     mix["hard"] = (mix["adaptive"] >= 0.5).double()
     out = {
         m: torch.lerp(probs[:, 1], probs[:, 0], w[:, None, None])
@@ -92,9 +119,16 @@ def predict(h, q, forecast, count, start, prior_choice):
     return out, w, torch.lerp(rates[:, 1], rates[:, 0], w), warm[-1].sum(-1)
 
 
+RESET_PANELS = (*PANELS[:3], "variable", "periodic")
+RESET_ARMS = (*ARMS, "partial", "periodic")
+RESET_PAIRS = tuple(
+    (a, b) for a in ("partial", "periodic") for b in ("adaptive", "cold")
+)
+
+
 @torch.no_grad()
-def lifetime(model, i, smoke):
-    offset = 100000 if smoke else 0
+def lifetime(model, i, smoke, reset=False):
+    offset = (100000 if smoke else 0) + (200000 if reset else 0)
     initial = i % 2 == 0
     h, x, y, q, t, _, _ = sequence(610000 + offset + i, 100, initial, "practice")
     p, _ = acquire(model, h, x, y, q)
@@ -102,15 +136,15 @@ def lifetime(model, i, smoke):
     # Each exposure curve uses only its own purchase count throughout.
     starts = [track(hypotheses(h, k)[0])[-1] for k in (1, 3)]
     panels = {}
-    for j, panel in enumerate(PANELS):
+    for j, panel in enumerate(RESET_PANELS if reset else PANELS):
         h, x, y, q, t, stable, rates = sequence(
             620000 + offset + 1000 * j + i, 32, initial, panel
         )
         p, choices = acquire(model, h, x, y, q)
-        scores = {m: [] for m in ARMS}
+        scores = {m: [] for m in (RESET_ARMS if reset else ARMS)}
         for b, count in enumerate((1, 3)):
             pred, w, noise, hazard = predict(
-                h, q, p[:, b], count, starts[b], selected[b]
+                h, q, p[:, b], count, starts[b], selected[b], reset
             )
             for m, a in pred.items():
                 hit = ((a > 0.5) == (t > 0)).all(-1)
@@ -132,12 +166,15 @@ def lifetime(model, i, smoke):
     return {"panels": panels, "practice_choice": selected}
 
 
-def summarize(rows):
+def summarize(rows, reset=False):
+    panel_names = RESET_PANELS if reset else PANELS
+    arms = RESET_ARMS if reset else ARMS
+    pairs = RESET_PAIRS if reset else [("adaptive", m) for m in ARMS[:-1]]
     result = {}
-    for name in (*PANELS, "overall"):
-        keys = PANELS if name == "overall" else (name,)
+    for name in (*panel_names, "overall"):
+        keys = panel_names if name == "overall" else (name,)
         detail = {}
-        for m in ARMS:
+        for m in arms:
             records = [r["panels"][k]["scores"][m] for r in rows for k in keys]
             detail[m] = {
                 "correct": [sum(x[b]["correct"] for x in records) for b in range(2)],
@@ -146,10 +183,10 @@ def summarize(rows):
                 "brier": float(np.mean([x[1]["brier"] for x in records])),
             }
         paired = {}
-        for m in ARMS[:-1]:
+        for a, m in pairs:
             delta = [
                 sum(
-                    r["panels"][k]["scores"]["adaptive"][1]["correct"]
+                    r["panels"][k]["scores"][a][1]["correct"]
                     - r["panels"][k]["scores"][m][1]["correct"]
                     for k in keys
                 )
@@ -158,7 +195,7 @@ def summarize(rows):
                 for r in rows
             ]
             sample = np.random.default_rng(24).choice(delta, (10000, len(rows))).mean(1)
-            paired[m] = [
+            paired[a + "_vs_" + m if reset else m] = [
                 float(v) for v in (np.mean(delta), *np.percentile(sample, [2.5, 97.5]))
             ]
         panels = [r["panels"][k] for r in rows for k in keys]
@@ -172,7 +209,7 @@ def summarize(rows):
         }
     result["checks"] = {
         m: result["overall"]["paired"][m][1] > 0
-        and min(result[k]["paired"][m][0] for k in PANELS) >= -2
-        for m in ARMS[:-1]
+        and min(result[k]["paired"][m][0] for k in panel_names) >= -2
+        for m in result["overall"]["paired"]
     }
     return result

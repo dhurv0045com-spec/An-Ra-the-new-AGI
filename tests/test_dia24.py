@@ -49,3 +49,20 @@ def test_bias_preserves_outputs():
     assert live.get_parameter_digest() == before
     assert "edge.4.bias" in dict(model.named_buffers())
     torch.testing.assert_close(model(h, q), old, rtol=0, atol=0)
+
+
+def test_periodic():
+    from experiments.dia24 import periodic_filter
+
+    z = torch.rand(32, 2, dtype=torch.double)
+    p = periodic_filter(z)
+    assert torch.equal(p[:12], periodic_filter(z[:12]))
+    torch.testing.assert_close(1 - p, periodic_filter(z.flip(-1)))
+    assert ((p >= 0) & (p <= 1)).all()
+
+
+def test_resets():
+    row = lifetime(Conditioned().eval(), 0, True, reset=True)
+    report = summarize([row], reset=True)
+    assert len(report["checks"]) == 4
+    assert report["overall"]["n"] == 1280

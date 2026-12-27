@@ -1250,3 +1250,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-24 replay and DIA-25 registration
 - All 25 tests passed. Cold replay matched original history digest. Carrying practice lost 431/65536 vs fresh filtering. Registered selective resets and independent dwell tests.
+
+### 2026-12-28 | Codex | DIA-25 selective resets
+- Implemented practice reset and periodic alternatives with unknown run length. Temporal invariance and symmetry checks passed, 27 tests total.

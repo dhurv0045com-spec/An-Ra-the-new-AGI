@@ -90,7 +90,8 @@ def freeze_common_offset(model):
     layer.register_buffer("bias", offset)
 
 
-def run(folder, weights, smoke, replay, drift=False):
+def run(folder, weights, smoke, replay, drift=False, reset=False):
+    drift = drift or reset
     if drift:
         from experiments import dia24
 
@@ -99,6 +100,14 @@ def run(folder, weights, smoke, replay, drift=False):
         aggregate = dia24.summarize
         protocol = "docs/BALAH/MILESTONE3C_PLAN.md"
         contrasts = [("adaptive", c) for c in arms[:-1]]
+        if reset:
+            from functools import partial
+
+            study = partial(study, reset=True)
+            aggregate = partial(aggregate, reset=True)
+            arms = dia24.RESET_ARMS
+            contrasts = dia24.RESET_PAIRS
+            protocol = "docs/BALAH/DIA25_PLAN.md"
     else:
         arms, study, aggregate = ARMS, lifetime, summary
         protocol = "docs/BALAH/MILESTONE3B_PLAN.md"
@@ -131,7 +140,9 @@ def run(folder, weights, smoke, replay, drift=False):
     seeds = tuple(range(4 if smoke else 64))
     plan = compile_campaign_plan(
         CampaignDesignSpec(
-            campaign_id=("BALAH-M3C" if drift else "BALAH-M3B")
+            campaign_id=(
+                "BALAH-DIA25" if reset else "BALAH-M3C" if drift else "BALAH-M3B"
+            )
             + ("-SMOKE" if smoke else ""),
             source_commit=source,
             question="Do past tasks improve strategy selection under transfer?",
@@ -259,4 +270,5 @@ if __name__ == "__main__":
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--replay", action="store_true")
     p.add_argument("--drift", action="store_true")
+    p.add_argument("--reset", action="store_true")
     run(**vars(p.parse_args()))
