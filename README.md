@@ -1,5 +1,9 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-12 results](docs/BALAH/DIA12.md)** | [Inspect the three choices offline](notebooks/BALAH_ACTIVE.ipynb) | [Branch handoff](context.md)
+
+AnRq chose teaching examples and answered 720/1,024 unseen questions correctly on the first guess, against 616/1,024 for random selection. The first block missed its repeatability threshold. Rare returns remain difficult. Keep [DIA-10](docs/BALAH/DIA10.md) and the [DIA-11 retention result](docs/BALAH/DIA11.md) as references.
+
 **[DIA-09 study](docs/BALAH/DIA09.md)** | [Run the offline CPU notebook](notebooks/BALAH_SELECTOR.ipynb) | When should conflicting observations be stored as separate explanations?
 
 **[DIA-04 study](docs/BALAH/DIA04.md)** | [Run Apprentice on CPU](notebooks/BALAH_APPRENTICE.ipynb) | When do earlier procedures improve the questions AnRq asks next?

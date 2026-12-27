@@ -199,3 +199,99 @@ def test_resume_and_missing_or_foreign_receipts(tmp_path):
     paths[0].write_text(json.dumps(doc), encoding="utf8")
     with pytest.raises(ValueError, match="foreign shard"):
         replay(plan, cases, tmp_path)
+
+
+def test_offline_viewer_matches_source_and_executes(tmp_path, monkeypatch):
+    from tools.build_active_notebook import NOTEBOOK, build
+
+    monkeypatch.chdir(tmp_path)
+    notebook = json.loads(NOTEBOOK.read_text(encoding="utf8"))
+    assert notebook == build()
+    env = {}
+    for c in notebook["cells"]:
+        if c["cell_type"] == "code":
+            exec(compile("".join(c["source"]), c["id"], "exec"), env)  # noqa: S102
+    assert not list(tmp_path.iterdir())
+    result = env["result"]
+    assert set(result["records"]) == set(ARMS)
+    c = world(env["PANEL"], env["SEED"])
+    for arm, record in result["records"].items():
+        assert score(c, env["SEED"], arm, False, record) == result["scores"][arm]
+
+
+def test_preflight_stops_on_corrupted_oracle(monkeypatch, tmp_path):
+    from experiments.dia03 import active_campaign as campaign
+
+    cases = {i: world("stable", i) for i in (1, 2)}
+    bad = preflight_data(cases)
+    bad["train"][0]["gold"] = flip(bad["train"][0]["gold"])
+    monkeypatch.setattr(campaign, "preflight_data", lambda _: bad)
+    with pytest.raises(ValueError, match="Stage 0"):
+        campaign.preflight(cases, tmp_path)
+    assert not (tmp_path / "raw").exists()
+    report = json.loads((tmp_path / "stage0.json").read_text(encoding="utf8"))
+    assert report["counts"]["FAIL"] == 1 and not report["preflight_passed"]
+
+
+def test_smoke_end_to_end_resume_and_archive_custody(tmp_path, monkeypatch):
+    from anra_v5.planthir.archives import verify_session_archive
+    from experiments.dia03 import active_campaign as campaign
+    from tools.verify_dia12 import check_bundle, from_zip
+
+    # Interrupt the first attempt after one complete history.
+    run_arm = campaign.run
+
+    def stop_on_second(case, seed, *args):
+        if seed == 102:
+            raise InterruptedError("deliberate interruption")
+        return run_arm(case, seed, *args)
+
+    monkeypatch.setattr(campaign, "run", stop_on_second)
+    with pytest.raises(InterruptedError):
+        campaign.campaign(tmp_path, smoke=True)
+    raw = tmp_path / "receipts" / "raw"
+    assert [p.name for p in raw.iterdir()] == ["recurring-101.json"]
+    first = (raw / "recurring-101.json").read_bytes()
+    assert not (tmp_path / "exports" / "VERIFIED.json").exists()
+    monkeypatch.setattr(campaign, "run", run_arm)
+    report = campaign.campaign(tmp_path, smoke=True)
+    assert report["jobs_replayed"] == 122 and not report["scientifically_complete"]
+    assert first == (raw / "recurring-101.json").read_bytes()
+    with pytest.raises(ValueError, match="verified results exist"):
+        campaign.campaign(tmp_path, smoke=True)
+    folder = tmp_path / "exports"
+    assert campaign.campaign(tmp_path, smoke=True, replay_only=True) == report
+    assert from_zip(check_bundle(folder, smoke=True), smoke=True) == report
+    summary = folder / "BALAH_DIA12_SMOKE_SUMMARY.zip"
+    receipt = verify_session_archive(
+        summary,
+        expected_source_commit=report["source"],
+        required_members=["stage2.json", "GAUNTLET_GPU_SCORECARD.md"],
+    )
+    assert receipt["verified"]
+    with pytest.raises(ValueError, match="SOURCE_COMMIT_MISMATCH"):
+        verify_session_archive(summary, expected_source_commit="a" * 40)
+    summary.write_bytes(summary.read_bytes()[:-5])
+    with pytest.raises(ValueError):
+        verify_session_archive(summary)
+    with pytest.raises(ValueError):
+        check_bundle(folder, smoke=True)
+
+
+def test_offline_intervention_leaves_behavior_and_receipts_unchanged():
+    from tools.dia12_diagnosis import intervene
+
+    case = world("rare", 4340)
+    record = run(case, 4340, "within")
+    evidence = score(case, 4340, "within", False, record)
+    snapshot = deepcopy(evidence)
+    result = intervene(case, evidence)
+    assert evidence == snapshot
+    assert evidence["positives"] == [0, 0, 0]
+    assert result["observed"] == 0 and result["reveal_misses"] == 4
+    assert result["filter_prior"] == 0 and result["both"] == 5
+    with pytest.raises(ValueError, match="stable return"):
+        intervene(world("independent", 4401), evidence)
+    evidence["trajectory"][-1]["top1"] = 2
+    with pytest.raises(ValueError, match="factual mismatch"):
+        intervene(case, evidence)
