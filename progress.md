@@ -1253,3 +1253,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-25 selective resets
 - Implemented practice reset and periodic alternatives with unknown run length. Temporal invariance and symmetry checks passed, 27 tests total.
+
+### 2026-12-28 | Codex | DIA-25 results
+- Smoke and full replay matched. The schedule mixture gained 244 periodic answers and lost 104 elsewhere vs reset. Retain reset as default, document the specialist and paired analysis.
