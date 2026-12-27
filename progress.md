@@ -1201,3 +1201,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | Phase II registration
 - Registered twin passive states, two intervention budget, noise, hidden rewiring and predictive comparisons. Eight health and calibration gates passed.
+
+### 2026-12-27 | Codex | DIA-19 causal learner
+- Added structural simulator, posterior intervention planners, leaf repair and independent effect checks. Six tests passed.
