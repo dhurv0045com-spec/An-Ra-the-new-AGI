@@ -1060,3 +1060,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Learned output widths and copy/flip preferences from paid prior lessons. Exact after reload 48/48 and 43/48 versus DIA-07 12/48 and 19/48, cold 19/48 and 14/48.
 - Stable 47/48 fell to 22/48 under drift. Missing-context repair improved replay only. Keep optional. See docs/BALAH/DIA08.md.
 - Passed 60 regression tests, Ruff, Gauntlet checks and Palantiri through Level 9. CPU only. Local changes only.
+
+### 2026-12-27 | Codex | DIA-09 strategy selection and grouping conflicting observations
+- Added online strategy comparisons, a two-group learner, offline notebook and 13 local CPU screens. See docs/BALAH/DIA09.md.
+- Fresh two-rule histories scored 116/128 exact versus 82/128 unsplit. Shared prior evidence gave 75/96 versus 50/96. Three rules gave 40/64 versus 41/64.
+- Recent-success weighting and coverage did not consistently improve on equal interleaving. No neural changes or remote execution.
+- Passed 69 tests including notebook execution and recorded trial parity, notebook validation, Ruff, Gauntlet checks and Palantiri through Level 9.
