@@ -1198,3 +1198,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Resolve duplicate Echo candidates by progress and checkpoint identity, isolate recovery errors. Keep original 36 jobs plus three paired large and small Unified B fits.
 - CPU two-update training, evaluation and cold reload succeeded at 20,061,979 and 1,731 parameters. 20 tests, Ruff and notebook validation passed.
 - Full Kaggle run and original owner archive recovery remain unverified.
+
+### 2026-12-27 | Codex | Phase II registration
+- Registered twin passive states, two intervention budget, noise, hidden rewiring and predictive comparisons. Eight health and calibration gates passed.
