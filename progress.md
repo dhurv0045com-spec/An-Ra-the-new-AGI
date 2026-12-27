@@ -1174,3 +1174,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | JANUS 2 Unified registration
 - Preserved Meridian Janus2. Registered three-seed neural comparisons and ablations after eight platform gates passed.
+
+### 2026-12-27 | Codex | JANUS Unified learner and harness
+- Added neural edge scoring, episodic trust, paid acquisition, confidence routing, matched teaching and cold handoffs.
+- Corrected the numeric adapter after A01 blocked it. Both models passed nine Stage 0 checks. Nine new tests passed.
