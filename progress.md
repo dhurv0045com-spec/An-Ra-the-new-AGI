@@ -970,3 +970,6 @@ First assisted pass returned 13 passes and A04 unavailable. Added measured opera
 
 ### 2026-12-27 - Codex - Xavier 14 results
 Final assisted scoring passed 14/14 live and cold. Neural core passed five with eight failures and one unavailable. Published the paired GPU report and curated scores. All 28 tests passed. Multi-seed confirmation remains open.
+
+### 2026-12-27 - Codex - Neural Xavier 14 follow-up
+All seven platform and judge checks passed. Added shared neural transition head and paired qualification protocol.
