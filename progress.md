@@ -985,3 +985,6 @@ RTX 4050 neural scorer passed 14/14 before and after online acquisition and cold
 
 ### 2026-12-27 - Codex - Raw Xavier 14
 Seven platform gates passed. Added equivalent opt-in parallel delta reads and a full-weight byte-only experiment with matched control.
+
+### 2026-12-27 - Codex - Autocast compatibility
+The first BF16 training forward exposed a halting-weight dtype mismatch. Match FP32 mixing operands.

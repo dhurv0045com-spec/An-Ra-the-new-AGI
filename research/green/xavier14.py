@@ -16,7 +16,7 @@ def prefix_mix(first, second, gate, bias):
     """Two-step PonderNet. Every position decides from its own prefix."""
     n = torch.arange(1, first.size(1) + 1, device=first.device)
     pooled = first.float().cumsum(1) / n[None, :, None]
-    stop = torch.sigmoid(F.linear(pooled, gate.float(), bias.float()))
+    stop = torch.sigmoid(F.linear(pooled, gate.float(), bias.float())).float()
     return torch.lerp(second.float(), first.float(), stop), stop
 
 
