@@ -1066,3 +1066,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Fresh two-rule histories scored 116/128 exact versus 82/128 unsplit. Shared prior evidence gave 75/96 versus 50/96. Three rules gave 40/64 versus 41/64.
 - Recent-success weighting and coverage did not consistently improve on equal interleaving. No neural changes or remote execution.
 - Passed 69 tests including notebook execution and recorded trial parity, notebook validation, Ruff, Gauntlet checks and Palantiri through Level 9.
+
+### 2026-12-27 | Codex | DIA-10 adaptive grouping
+- Added bounded inference over group counts. Three-rule screen solved 76/96 versus 56/96 fixed two-group. Preferred three groups on 43/48 later trials.
+- A single exception left a second group active. See docs/BALAH/DIA10.md. Next compare provisional versus persistent explanations on matched histories and repeat three-rule tests.
+- Five CPU panels and 72 tests passed execution. No GPU, remote training or neural changes.
