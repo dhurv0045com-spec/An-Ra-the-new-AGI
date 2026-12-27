@@ -1138,3 +1138,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | Alternative-group posterior and targeted purchases
 - Implemented higher renewal, size and equal-group switch inference, prediction-based guesses, entropy, switch information and expected first-answer utility.
 - Ten fixtures passed including nine frozen policy comparisons. Platform doctor, shields, native audit and Gauntlet checks and calibrations passed. Screen pending.
+
+### 2026-12-27 | Codex | DIA-15B and DIA-16 first screen
+- 5,184 jobs replayed and rescored. Equal-group scored 294, active value 329, last-only 333 on late switches. Both proposals held. G02 found pooled regression for last-only.
+- Registered the second screen on 336 new histories. No new Kaggle results.
