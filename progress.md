@@ -1049,3 +1049,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Fresh fixed-length trials gave 24/24 prefix and suffix after developer-added boundary checks. Original prefix result was 1/24 on those seeds.
 - Variable-length prefix rose from 10 to 21 of 24 with double budget. Unrelated endings still lagged empty memory. See docs/BALAH/DIA05.md for overlap audit.
 - Passed 46 tests on CPU. Local only.
+
+### 2026-12-26 | Codex | DIA-06 and DIA-07 local question selection
+- Checked Elendril, Hitchhiker and anra-hexcore. Added paid-feedback ranking, position learning and controls. See docs/BALAH/DIA06.md.
+- Learned ordering solved 48/48 later stable trials twice. Fresh-history shuffle solved 16/48. Changing mappings gave 20/48 versus 15/48 shuffled.
+- Reject automatic backoff for now. The supplied pool assumes fixed length and symbol counts. Neural models unchanged.
+- Local CPU only. Passed 55 tests, Ruff, Gauntlet selfcheck and both calibrations, Palantiri through Level 9.
