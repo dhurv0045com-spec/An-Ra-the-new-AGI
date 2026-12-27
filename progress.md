@@ -1114,3 +1114,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Passed 30 smoke jobs and 960 registered jobs in separate execution and replay processes. Rescored 320 persisted histories. Stage 0 and 2 passed six checks, eight unavailable.
 - Rare returns scored 318/1024 versus 235 hit-only and 166 DIA-12. Independent rules showed no improvement. Replicate before promotion. See docs/BALAH/DIA13.md.
 - Passed 46 targeted tests and Ruff after formatting the DIA-02 field list. No GPU training or sealed confirmation.
+
+### 2026-12-27 | Codex | Meridian dual-T4 campaign and Echo restart
+- Built BALAH_MERIDIAN_T4X2.ipynb with Janus 2, 1.83M and 19.22M lesson models, original DIA-03–13 studies, DIA-14–18 proposals and a bounded 36-fit queue before Echo.
+- Restored the owner ZIP and expanded directory on CPU with 60 completed fits and cursors 8040/7899. Checked new restart packaging and partial comparison accounting.
+- 97 targeted CPU tests passed with psutil. Validated notebook structure, source identity and both GitHub base revisions. Kaggle training, GPU preflight and confirmation pending.
