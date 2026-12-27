@@ -6,7 +6,7 @@ from pathlib import Path
 
 from anra_v5.palantiri import GauntletBridge, write_json_safe
 from anra_v5.planthir.compiler import CampaignDesignSpec, compile_campaign_plan
-from experiments import dia16_study, dia16b
+from experiments import dia16_study, dia16b, dia17_study
 from experiments.dia03.active_campaign import ROOT, git, preflight, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
@@ -14,11 +14,15 @@ from experiments.dia14_15_study import panel
 
 
 def design(source, smoke, revised=False):
-    study = dia16b if revised else dia16_study
-    label = "DIA16B" if revised else "DIA16"
+    study = dia17_study if revised == "learned" else dia16b if revised else dia16_study
+    label = "DIA17" if revised == "learned" else "DIA16B" if revised else "DIA16"
     blocks = []
     for i, (name, first) in enumerate(study.BLOCKS.items()):
-        start = (161500 if revised else 160100) + 10 * i if smoke else first
+        start = (
+            (171500 if revised == "learned" else 161500 if revised else 160100) + 10 * i
+            if smoke
+            else first
+        )
         blocks.append(
             {
                 "block_id": name,
@@ -33,7 +37,9 @@ def design(source, smoke, revised=False):
     plan = compile_campaign_plan(
         CampaignDesignSpec(
             campaign_id=f"BALAH-{label}" + ("-SMOKE" if smoke else ""),
-            question="Can an alternative prior and targeted third purchase beat recency?",
+            question="Can a learned schedule prior improve memory and choice?"
+            if revised == "learned"
+            else "Can an alternative prior and targeted third purchase beat recency?",
             rival="The old filter, last purchase or simple entropy suffice.",
             falsifier="Missed intervals, regressions or inferior results against simpler policies.",
             source_commit=source,
@@ -52,7 +58,7 @@ def design(source, smoke, revised=False):
             contrasts=tuple(
                 {"control_arm": c, "treatment_arm": t}
                 for t, c in (
-                    dia16b.PAIRS
+                    study.PAIRS
                     if revised
                     else (
                         ("equal", "filter"),
@@ -71,6 +77,15 @@ def design(source, smoke, revised=False):
                         (ROOT / f"docs/BALAH/{label}_PLAN.md").read_text(
                             encoding="utf8"
                         )
+                    ),
+                    **(
+                        {
+                            "frozen_weights": digest(
+                                read(ROOT / "experiments/dia17_weights.json")
+                            )
+                        }
+                        if revised == "learned"
+                        else {}
                     ),
                     "min_lower_bound_exclusive": 0,
                     "max_control_loss_pp": 2,
@@ -100,8 +115,8 @@ def behavior(record):
 
 
 def campaign(folder, smoke=False, replay=False, revised=False):
-    study = dia16b if revised else dia16_study
-    label = "DIA16B" if revised else "DIA16"
+    study = dia17_study if revised == "learned" else dia16b if revised else dia16_study
+    label = "DIA17" if revised == "learned" else "DIA16B" if revised else "DIA16"
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()), "keep receipts outside Git"
     )
@@ -238,13 +253,18 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--replay", action="store_true")
-    parser.add_argument("--revised", action="store_true")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--revised", action="store_true")
+    version.add_argument("--learned", action="store_true")
     args = parser.parse_args()
     print(
         {
             k: v
             for k, v in campaign(
-                args.folder, args.smoke, args.replay, args.revised
+                args.folder,
+                args.smoke,
+                args.replay,
+                "learned" if args.learned else args.revised,
             ).items()
             if k != "blocks"
         }

@@ -1153,3 +1153,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | DIA-17 protocol
 - Registered public evidence training, two fixed-weight controls, active choice and fresh evaluation before fitting.
+
+### 2026-12-27 | Codex | DIA-17 learned and uniform priors
+- Trained ten mixture weights on 336 historical exchanges and froze the result before fresh scoring. Added fixed and active controls. Ten fixtures and platform checks passed.
