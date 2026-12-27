@@ -1150,3 +1150,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Replayed and rescored 7,872 jobs across 912 histories in two rounds. G02 rejected last-only across the pooled first queries in both studies. No adapter failures.
 - Combined revision scored 255/768 vs 206 filter and 247 last-only after late switches. Rare returns lost 29/384 vs original value. All four registered proposals held.
 - 32 tests and Ruff passed. See docs/BALAH/DIA16.md for reproduction and limits. CPU symbolic evidence only. No notebook edits or remote launch.
+
+### 2026-12-27 | Codex | DIA-17 protocol
+- Registered public evidence training, two fixed-weight controls, active choice and fresh evaluation before fitting.
