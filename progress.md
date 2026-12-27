@@ -1104,3 +1104,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | DIA-13 fixed transcript design
 - Published nine local BALAH commits and the evidence checks in two GitHub updates through b6d5c575. Verified identical Git trees. Original hashes are in the messages.
 - Registered the negative evidence comparison, controls, seeds and thresholds in docs/BALAH/DIA13_PLAN.md. Execution pending.
+
+### 2026-12-27 | Codex | DIA-13 temporary votes and paired scoring
+- Implemented three arms, fixed purchases, independent labels, retention after reset, bootstrap decisions, Palantiri planning, Gauntlet checks and replay.
+- Doctor initially failed without memory telemetry. Repository environment with psutil passed doctor, shields through Level 9, native audit, selfcheck and both calibrations.
+- Four fixture checks passed before campaign integration. Smoke, cold replay and registered study pending.
