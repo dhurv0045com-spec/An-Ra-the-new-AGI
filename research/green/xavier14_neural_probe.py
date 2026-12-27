@@ -1,5 +1,6 @@
 """Independent challenge with deep programs and shuffled, renamed graph edges."""
 
+import itertools
 import json
 import random
 import sys
@@ -25,10 +26,10 @@ def run(root):
                 options.append(("mul", j, y * j))
                 name, k, y = rng.choice([op for op in options if 0 <= op[2] < 128])
                 ops.append(name + str(k))
-            logits, n = m.infer({"ops": ",".join(ops), "x0": start}, 0, 32)
+            logits, _n = m.infer({"ops": ",".join(ops), "x0": start}, 0, 32)
             exact += int(int(logits.argmax()) == y)
             nodes = rng.sample(range(1000), depth + 3)
-            edges = [f"node{i}->node{j}" for i, j in zip(nodes, nodes[1:])]
+            edges = [f"node{i}->node{j}" for i, j in itertools.pairwise(nodes)]
             rng.shuffle(edges)
             pred, _ = m.infer(
                 {"start": f"node{nodes[0]}", "edges": "|".join(edges), "hops": depth},

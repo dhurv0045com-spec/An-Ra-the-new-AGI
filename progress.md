@@ -979,3 +979,6 @@ First neural scorer passed all 14 checks but missed two previously correct long 
 
 ### 2026-12-27 - Codex - Neural Xavier 14 stability
 Wider training fixed depth-six misses. One previously correct one-shot answer changed. Preserve the prior for underdetermined or contradictory maps. Added matched measurements, deeper probes and six online transfer tasks.
+
+### 2026-12-27 - Codex - Xavier 14.1 neural results
+RTX 4050 neural scorer passed 14/14 before and after online acquisition and cold reload. 137/160 correct, 98 gains and zero losses. Six named tasks retained, noise rejected, 33 tests passed. Published known-panel limits and reproducible commands.

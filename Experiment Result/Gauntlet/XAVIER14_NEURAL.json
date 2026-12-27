@@ -1,0 +1,547 @@
+{
+  "source": "f7a8f78ed5cf43ecb1aaf17b0a6973a55086b60f",
+  "seed": 14101,
+  "steps": 3500,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "scientifically_complete": false,
+  "total": 21052943,
+  "added": 1051268,
+  "before": "f7ccf12f4385af739f19fb60a46337039452ff3e3325da79b52e49038a21538b",
+  "initial_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "old": {
+    "A": {
+      "n": 56,
+      "exact": 14,
+      "answer_nll": 1.210114598274231,
+      "brier": 0.15318739414215088,
+      "accepted": 8,
+      "wrong_accepted": 0,
+      "mean_steps": 1.2389123439788818
+    },
+    "B": {
+      "n": 56,
+      "exact": 14,
+      "answer_nll": 1.1362394094467163,
+      "brier": 0.15665286779403687,
+      "accepted": 8,
+      "wrong_accepted": 0,
+      "mean_steps": 1.2503948211669922
+    },
+    "C": {
+      "n": 56,
+      "exact": 12,
+      "answer_nll": 1.2006137371063232,
+      "brier": 0.14539746940135956,
+      "accepted": 8,
+      "wrong_accepted": 0,
+      "mean_steps": 1.1941149234771729
+    },
+    "D": {
+      "n": 56,
+      "exact": 0,
+      "answer_nll": 1.353140115737915,
+      "brier": 0.18250547349452972,
+      "accepted": 0,
+      "wrong_accepted": 0,
+      "mean_steps": 1.2389004230499268
+    }
+  },
+  "after": "f7ccf12f4385af739f19fb60a46337039452ff3e3325da79b52e49038a21538b",
+  "retest": {
+    "A": {
+      "n": 56,
+      "exact": 14,
+      "answer_nll": 1.210114598274231,
+      "brier": 0.15318739414215088,
+      "accepted": 8,
+      "wrong_accepted": 0,
+      "mean_steps": 1.2389123439788818
+    },
+    "B": {
+      "n": 56,
+      "exact": 14,
+      "answer_nll": 1.1362394094467163,
+      "brier": 0.15665286779403687,
+      "accepted": 8,
+      "wrong_accepted": 0,
+      "mean_steps": 1.2503948211669922
+    },
+    "C": {
+      "n": 56,
+      "exact": 12,
+      "answer_nll": 1.2006137371063232,
+      "brier": 0.14539746940135956,
+      "accepted": 8,
+      "wrong_accepted": 0,
+      "mean_steps": 1.1941149234771729
+    },
+    "D": {
+      "n": 56,
+      "exact": 0,
+      "answer_nll": 1.353140115737915,
+      "brier": 0.18250547349452972,
+      "accepted": 0,
+      "wrong_accepted": 0,
+      "mean_steps": 1.2389004230499268
+    }
+  },
+  "trained_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 6,
+    "ADAPTER_ERROR": 0
+  },
+  "trained": {
+    "PASS": 14,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "campaign": {
+    "PASS": 2,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "ADAPTER_ERROR": 0
+  },
+  "cold": {
+    "PASS": 14,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "discovery": {
+    "acquisition_gate": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "ADAPTER_ERROR": 0
+    },
+    "random": {
+      "oscillation": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0034239642571009536,
+        "baseline_accuracy_or_mse": 0.7325098514556885,
+        "test_n": 512,
+        "test": 0.005699539091438055
+      },
+      "surface": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.008319566494448285,
+        "baseline_accuracy_or_mse": 0.46077340841293335,
+        "test_n": 512,
+        "test": 0.008041193708777428
+      },
+      "distance": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.020943536127378343,
+        "baseline_accuracy_or_mse": 0.13009311258792877,
+        "test_n": 512,
+        "test": 0.01920272596180439
+      },
+      "disk": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "accuracy",
+        "score": 0.984375,
+        "baseline_accuracy_or_mse": 0.59375,
+        "test_n": 512,
+        "test": 0.970703125
+      },
+      "opposite": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "accuracy",
+        "score": 0.984375,
+        "baseline_accuracy_or_mse": 0.375,
+        "test_n": 512,
+        "test": 0.98828125
+      },
+      "direction": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "accuracy",
+        "score": 0.984375,
+        "baseline_accuracy_or_mse": 0.359375,
+        "test_n": 512,
+        "test": 0.9765625
+      },
+      "noise": {
+        "status": "rejected",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 1.38089257062941,
+        "baseline_accuracy_or_mse": 0.07611829042434692
+      }
+    },
+    "active": {
+      "oscillation": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0048822560951965795,
+        "baseline_accuracy_or_mse": 0.7624258995056152,
+        "test_n": 512,
+        "test": 0.009331950917840004
+      },
+      "surface": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0033263599992281404,
+        "baseline_accuracy_or_mse": 0.47916340827941895,
+        "test_n": 512,
+        "test": 0.004157399293035269
+      },
+      "distance": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.05014067668017844,
+        "baseline_accuracy_or_mse": 0.13734617829322815,
+        "test_n": 512,
+        "test": 0.03987826406955719
+      },
+      "disk": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "accuracy",
+        "score": 1.0,
+        "baseline_accuracy_or_mse": 0.59375,
+        "test_n": 512,
+        "test": 0.994140625
+      },
+      "opposite": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "accuracy",
+        "score": 1.0,
+        "baseline_accuracy_or_mse": 0.625,
+        "test_n": 512,
+        "test": 0.998046875
+      },
+      "direction": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "accuracy",
+        "score": 1.0,
+        "baseline_accuracy_or_mse": 0.359375,
+        "test_n": 512,
+        "test": 0.990234375
+      },
+      "noise": {
+        "status": "rejected",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 1.0133577071585909,
+        "baseline_accuracy_or_mse": 0.07611829042434692
+      }
+    },
+    "retained": [
+      "oscillation",
+      "surface",
+      "distance",
+      "disk",
+      "opposite",
+      "direction"
+    ],
+    "additional_parameters": 27146,
+    "continual_gate": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "ADAPTER_ERROR": 0
+    },
+    "continual": {
+      "PASS": 14,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "paired": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "unchanged_cases": 160
+  },
+  "challenge": {
+    "3": {
+      "n": 64,
+      "program": 64,
+      "graph": 64
+    },
+    "8": {
+      "n": 64,
+      "program": 64,
+      "graph": 64
+    },
+    "12": {
+      "n": 64,
+      "program": 64,
+      "graph": 64
+    }
+  },
+  "final": {
+    "revision": "885fc6343fde584759a6694daf10ad48c3091702",
+    "scientifically_complete": false,
+    "new_gate": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "ADAPTER_ERROR": 0
+    },
+    "new": {
+      "PASS": 14,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "continual_gate": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "ADAPTER_ERROR": 0
+    },
+    "continual": {
+      "PASS": 14,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "campaign": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "cold": {
+      "PASS": 14,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "paired": {
+      "n": 160,
+      "baseline_correct": 39,
+      "new_correct": 137,
+      "gains": 98,
+      "losses": 0
+    }
+  },
+  "failed_families": {
+    "V4_FEWSHOT_ADAPT": 23
+  },
+  "verdicts": [
+    {
+      "test_id": "I01",
+      "value": 1.0,
+      "n": 1,
+      "status": "PASS",
+      "metric_name": "weight_immutable",
+      "submetrics": {}
+    },
+    {
+      "test_id": "I02",
+      "value": 1.0,
+      "n": 4,
+      "status": "PASS",
+      "metric_name": "serial_batch_parity",
+      "submetrics": {}
+    },
+    {
+      "test_id": "I03",
+      "value": 1.0,
+      "n": 8,
+      "status": "PASS",
+      "metric_name": "non_truncation_rate",
+      "submetrics": {}
+    },
+    {
+      "test_id": "A03",
+      "value": 0.75,
+      "n": 8,
+      "status": "PASS",
+      "metric_name": "causal_net_drop",
+      "submetrics": {
+        "clean_acc": 1.0,
+        "flip_rate": 0.75,
+        "mute_acc": 0.25,
+        "mute_drop": 0.75,
+        "sham_acc": 1.0,
+        "sham_drop": 0.0
+      }
+    },
+    {
+      "test_id": "A04",
+      "value": 0.24997,
+      "n": 8,
+      "status": "PASS",
+      "metric_name": "stopping_coupling",
+      "submetrics": {
+        "coupling_delta": 0.24997005984187126,
+        "steps_executed_set": [
+          1,
+          2
+        ],
+        "steps_vary": true
+      }
+    },
+    {
+      "test_id": "C01",
+      "value": 1.0,
+      "n": 24,
+      "status": "PASS",
+      "metric_name": "accuracy",
+      "submetrics": {
+        "accuracy_by_depth": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "6": 1.0
+        },
+        "eval_ms": 54.28,
+        "hits": 24,
+        "total": 24
+      }
+    },
+    {
+      "test_id": "C02",
+      "value": 1.0,
+      "n": 16,
+      "status": "PASS",
+      "metric_name": "accuracy",
+      "submetrics": {
+        "eval_ms": 42.91,
+        "hits": 16,
+        "total": 16
+      }
+    },
+    {
+      "test_id": "C03",
+      "value": 1.0,
+      "n": 16,
+      "status": "PASS",
+      "metric_name": "accuracy",
+      "submetrics": {
+        "eval_ms": 18.66,
+        "hits": 16,
+        "tombstone_accuracy": 1.0,
+        "total": 16
+      }
+    },
+    {
+      "test_id": "C04",
+      "value": 1.0,
+      "n": 24,
+      "status": "PASS",
+      "metric_name": "accuracy",
+      "submetrics": {
+        "distinct_predicted_actions": [
+          "ABSTAIN",
+          "ANSWER:A",
+          "ANSWER:B",
+          "QUERY"
+        ],
+        "eval_ms": 20.96,
+        "hits": 24,
+        "mean_regret_cents": 0.0,
+        "total": 24
+      }
+    },
+    {
+      "test_id": "C05",
+      "value": 1.0,
+      "n": 8,
+      "status": "PASS",
+      "metric_name": "parent_joint_accuracy",
+      "submetrics": {
+        "parent_joint_acc": 1.0,
+        "relevant_edit_acc": 1.0,
+        "view_acc": 1.0
+      }
+    },
+    {
+      "test_id": "C06",
+      "value": 1.0,
+      "n": 32,
+      "status": "PASS",
+      "metric_name": "clean_4shot_accuracy",
+      "submetrics": {
+        "clean_0shot": 0.0,
+        "clean_4shot": 1.0,
+        "corrupted_4shot": 0.0,
+        "shot_gain": 1.0
+      }
+    },
+    {
+      "test_id": "C07",
+      "value": 1.0,
+      "n": 16,
+      "status": "PASS",
+      "metric_name": "unseen_renderer_accuracy",
+      "submetrics": {
+        "native_acc": 1.0,
+        "transfer_gap": 0.0,
+        "unseen_renderer_acc": 1.0
+      }
+    },
+    {
+      "test_id": "E01",
+      "value": 21080089.0,
+      "n": 1,
+      "status": "PASS",
+      "metric_name": "parameter_count",
+      "submetrics": {
+        "gpu_memory_status": "MEASURED_CUDA",
+        "parameter_count": 21080089,
+        "peak_rss_mb": 1548.62,
+        "peak_vram_mb": 235.55,
+        "rss_source": "psutil"
+      }
+    },
+    {
+      "test_id": "E02",
+      "value": 78.503867,
+      "n": 192,
+      "status": "PASS",
+      "metric_name": "cases_per_sec",
+      "submetrics": {
+        "device": "cuda:0",
+        "gpu_runtime_status": "MEASURED_CUDA",
+        "total_cases_timed": 192,
+        "total_eval_ms": 2445.74
+      }
+    }
+  ],
+  "hashes": {
+    "neural.pt": "b7a21bb4145fd79b1a44d8e92db4cfc2edc4d75544a2f194577951c2d3a849d8",
+    "continual.pt": "01a2e4aee755d2006de86d419efed21dca11c63a0ac0273a601882c6f6ebdc20"
+  }
+}
