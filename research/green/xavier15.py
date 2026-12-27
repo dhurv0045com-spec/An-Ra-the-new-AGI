@@ -29,6 +29,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from .xavier14_parallel import delta_read
 from .xavier15_bridge import (
     X15_BACKEND_CPU_AVX2,
     X15_BACKEND_SCALAR_REF,
@@ -116,13 +117,14 @@ def _rope_apply(x: torch.Tensor, rcos: torch.Tensor, rsin: torch.Tensor) -> torc
 class X15BlockTorch(nn.Module):
     """Exact PyTorch CUDA mirror of C17 `X15Block`."""
 
-    def __init__(self, cfg: Xavier15Config):
+    def __init__(self, cfg: Xavier15Config, *, parallel_delta: bool = True):
         super().__init__()
         D = cfg.d_model
         hd = D // cfg.n_heads
         TK = cfg.n_kv_heads * cfg.d_kv
         E, Fdim = cfg.n_experts, cfg.d_ff
         self.cfg = cfg
+        self.parallel_delta = parallel_delta
 
         self.norm1 = nn.Parameter(torch.ones(D))
         self.q_norm = nn.Parameter(torch.ones(hd))
@@ -190,18 +192,26 @@ class X15BlockTorch(nn.Module):
         lam = 0.5 + 0.49 * torch.sigmoid(mk_g[..., 0])
         beta = torch.sigmoid(mk_g[..., 1])
 
-        S = torch.zeros(B, Hkv, K, K, device=x.device, dtype=torch.float32)
-        ys = []
-        for t in range(T):
-            kt = mk_k[:, t, :, :]
-            vt = mk_v[:, t, :, :]
-            qt = mk_q[:, t, :, :]
-            pred = torch.einsum("bhij,bhj->bhi", S, kt)
-            et = vt - pred
-            S = lam[:, t, :, None, None] * S + beta[:, t, :, None, None] * et.unsqueeze(-1) * kt.unsqueeze(-2)
-            yt = torch.einsum("bhij,bhj->bhi", S, qt)
-            ys.append(yt)
-        mk_y = torch.stack(ys, dim=1)  # [B, T, Hkv, K]
+        if self.parallel_delta and T > 1:
+            qf = mk_q.transpose(1, 2).reshape(B * Hkv, T, K)
+            kf = mk_k.transpose(1, 2).reshape(B * Hkv, T, K)
+            vf = mk_v.transpose(1, 2).reshape(B * Hkv, T, K)
+            lf = lam.transpose(1, 2).reshape(B * Hkv, T)
+            bf = beta.transpose(1, 2).reshape(B * Hkv, T)
+            mk_y = delta_read(qf, kf, vf, lf, bf).view(B, Hkv, T, K).transpose(1, 2)
+        else:
+            S = torch.zeros(B, Hkv, K, K, device=x.device, dtype=torch.float32)
+            ys = []
+            for t in range(T):
+                kt = mk_k[:, t, :, :]
+                vt = mk_v[:, t, :, :]
+                qt = mk_q[:, t, :, :]
+                pred = torch.einsum("bhij,bhj->bhi", S, kt)
+                et = vt - pred
+                S = lam[:, t, :, None, None] * S + beta[:, t, :, None, None] * et.unsqueeze(-1) * kt.unsqueeze(-2)
+                yt = torch.einsum("bhij,bhj->bhi", S, qt)
+                ys.append(yt)
+            mk_y = torch.stack(ys, dim=1)  # [B, T, Hkv, K]
         if ablation_mode == 1:
             mk_y = torch.zeros_like(mk_y)
         elif ablation_mode == 2:
@@ -259,6 +269,10 @@ class Xavier15Torch(nn.Module):
         ang = pos[:, None] * inv[None, :]
         self.register_buffer("rope_cos", torch.cos(ang).float(), persistent=False)
         self.register_buffer("rope_sin", torch.sin(ang).float(), persistent=False)
+
+    @property
+    def max_thought_steps(self) -> int:
+        return self.cfg.max_thought_steps
 
     def param_count(self) -> int:
         return int(sum(p.numel() for p in self.parameters()))
@@ -427,11 +441,12 @@ def x15_composite_loss(
     mean_r = r.mean(dim=(1, 2))  # [L, E]
     l_spec = ((mean_r - (1.0 / E)) ** 2).sum(dim=-1).mean()
 
-    # Confidence calibration BCE against argmax correctness
-    with torch.no_grad():
-        corr = (logits.argmax(dim=-1) == targets).float()
-    conf = meta["conf"].float().clamp(1e-6, 1.0 - 1e-6)
-    l_conf = (F.binary_cross_entropy(conf, corr, reduction="none") * loss_mask.float()).sum() / denom
+    # Confidence calibration BCE against argmax correctness (autocast-safe FP32)
+    with torch.amp.autocast(device_type=logits.device.type, enabled=False):
+        with torch.no_grad():
+            corr = (logits.detach().float().argmax(dim=-1) == targets).float()
+        conf = meta["conf"].float().clamp(1e-6, 1.0 - 1e-6)
+        l_conf = (F.binary_cross_entropy(conf, corr, reduction="none") * loss_mask.float()).sum() / denom
 
     # Geometric prior KL halting regularization
     ph = meta["p_halt"].float().clamp(1e-6, 1.0)
@@ -493,7 +508,14 @@ class Xavier15DenseControl(nn.Module):
     def param_count(self) -> int:
         return int(sum(p.numel() for p in self.parameters()))
 
-    def forward_with_meta(self, tokens: torch.Tensor) -> dict[str, Any]:
+    def forward_with_meta(
+        self,
+        tokens: torch.Tensor,
+        *,
+        ablation_mode: int = 0,
+        max_k: int | None = None,
+    ) -> dict[str, Any]:
+        del ablation_mode, max_k
         B, T = tokens.shape
         H, hd = self.n_heads, self.d_model // self.n_heads
         x = self.emb(tokens.clamp(0, self.vocab_size - 1))
