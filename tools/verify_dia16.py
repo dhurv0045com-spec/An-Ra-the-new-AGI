@@ -3,14 +3,13 @@
 import json
 from pathlib import Path
 
+from experiments import dia16_study, dia16b
 from experiments.dia03.active_study import require, world
 from experiments.dia03.loom import digest
-from experiments.dia16 import ARMS
 from experiments.dia16_campaign import behavior, design
-from experiments.dia16_study import BLOCKS, summarize
 
 
-def check(row, name, seed):
+def check(row, name, seed, study=dia16_study):
     case = world(
         {
             "repeat": "rare",
@@ -42,7 +41,7 @@ def check(row, name, seed):
 
     gold = [answer(x, 3) for x in case.test]
     require(
-        row["gold"] == gold and set(row["arms"]) == set(ARMS),
+        row["gold"] == gold and set(row["arms"]) == set(study.ARMS),
         "gold or policies changed",
     )
     for m, r in row["arms"].items():
@@ -74,7 +73,13 @@ def check(row, name, seed):
                 x == r["purchase"][0] and set(guess) == set(r["purchase"][1]) - {""},
                 "wrong acquisition",
             )
-        if m in ("last", "fast", "size", "equal"):
+        if m in ("probe", "joint"):
+            _, x, guess = max(row["options"][m], key=lambda r: round(r[0], 12))
+            require(
+                x == r["purchase"][0] and set(guess) == set(r["purchase"][1]) - {""},
+                "probe decision mismatch",
+            )
+        if m in ("last", "fast", "size", "equal", "tilt"):
             require(
                 r["purchase"] == row["arms"]["filter"]["purchase"], "unequal transcript"
             )
@@ -82,29 +87,38 @@ def check(row, name, seed):
 
 
 def verify(folder):
-    read = lambda file: json.loads((folder / file).read_bytes())
+    def read(file):
+        return json.loads((folder / file).read_bytes())
+
     report = read("report.json")
     plan = read("plan.json")
+    revised = plan["spec"]["campaign_id"] == "BALAH-DIA16B"
+    study = dia16b if revised else dia16_study
+    count = 48 if revised else 64
+    n_histories = len(study.BLOCKS) * count
     require(
-        design(report["source"], False) == plan
+        design(report["source"], False, revised) == plan
         and report["protocol"] == plan["protocol_sha256"],
         "plan changed",
     )
     data = {}
     hashes = []
-    for name, start in BLOCKS.items():
+    for name, start in study.BLOCKS.items():
         data[name] = []
-        for s in range(start, start + 64):
+        for s in range(start, start + count):
             row = read(f"history-{s}.json")
             require(row["protocol"] == report["protocol"], "foreign protocol")
-            data[name].append(check(row, name, s))
+            data[name].append(check(row, name, s, study))
             hashes.append(digest(behavior(row)))
     require(
-        len(list(folder.glob("history-*.json"))) == 576 and report["jobs"] == 5184,
+        len(list(folder.glob("history-*.json"))) == n_histories
+        and report["jobs"] == n_histories * len(study.ARMS),
         "missing jobs",
     )
     require(digest(hashes) == report["history_digest"], "behavior drift")
-    require(all(report[k] == v for k, v in summarize(data).items()), "aggregate drift")
+    require(
+        all(report[k] == v for k, v in study.summarize(data).items()), "aggregate drift"
+    )
     for stage in ("execution", "replay"):
         require(read(stage + "/parity.json")["passed"], "parity failed")
         for n, count in ((0, 4), (2, 2)):

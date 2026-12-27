@@ -1,0 +1,539 @@
+{
+  "first": {
+    "post_hoc": true,
+    "groups": {
+      "late": {
+        "histories": 128,
+        "correct": {
+          "detect": 306,
+          "entropy": 287,
+          "equal": 294,
+          "fast": 274,
+          "filter": 225,
+          "last": 333,
+          "rerank": 280,
+          "size": 293,
+          "value": 329
+        },
+        "vs_filter": {
+          "detect": {
+            "delta_pp": 7.91015625,
+            "interval_pp": [
+              3.02734375,
+              12.6953125
+            ],
+            "wins": 63,
+            "losses": 33
+          },
+          "entropy": {
+            "delta_pp": 6.0546875,
+            "interval_pp": [
+              1.953125,
+              10.15625
+            ],
+            "wins": 49,
+            "losses": 28
+          },
+          "equal": {
+            "delta_pp": 6.73828125,
+            "interval_pp": [
+              4.296875,
+              9.1796875
+            ],
+            "wins": 42,
+            "losses": 8
+          },
+          "fast": {
+            "delta_pp": 4.78515625,
+            "interval_pp": [
+              2.63671875,
+              7.03125
+            ],
+            "wins": 30,
+            "losses": 5
+          },
+          "last": {
+            "delta_pp": 10.546875,
+            "interval_pp": [
+              6.93359375,
+              14.16015625
+            ],
+            "wins": 58,
+            "losses": 11
+          },
+          "rerank": {
+            "delta_pp": 5.37109375,
+            "interval_pp": [
+              2.44140625,
+              8.3984375
+            ],
+            "wins": 43,
+            "losses": 16
+          },
+          "size": {
+            "delta_pp": 6.640625,
+            "interval_pp": [
+              4.19921875,
+              9.1796875
+            ],
+            "wins": 39,
+            "losses": 7
+          },
+          "value": {
+            "delta_pp": 10.15625,
+            "interval_pp": [
+              6.0546875,
+              14.453125
+            ],
+            "wins": 54,
+            "losses": 23
+          }
+        }
+      },
+      "steady": {
+        "histories": 256,
+        "correct": {
+          "detect": 1109,
+          "entropy": 1195,
+          "equal": 1154,
+          "fast": 1122,
+          "filter": 1171,
+          "last": 734,
+          "rerank": 1162,
+          "size": 1153,
+          "value": 1197
+        },
+        "vs_filter": {
+          "detect": {
+            "delta_pp": -3.02734375,
+            "interval_pp": [
+              -5.322265625,
+              -0.78125
+            ],
+            "wins": 55,
+            "losses": 71
+          },
+          "entropy": {
+            "delta_pp": 1.171875,
+            "interval_pp": [
+              -0.830078125,
+              3.173828125
+            ],
+            "wins": 56,
+            "losses": 41
+          },
+          "equal": {
+            "delta_pp": -0.830078125,
+            "interval_pp": [
+              -1.708984375,
+              -0.048828125
+            ],
+            "wins": 9,
+            "losses": 19
+          },
+          "fast": {
+            "delta_pp": -2.392578125,
+            "interval_pp": [
+              -3.564453125,
+              -1.318359375
+            ],
+            "wins": 5,
+            "losses": 31
+          },
+          "last": {
+            "delta_pp": -21.337890625,
+            "interval_pp": [
+              -24.4140625,
+              -18.310546875
+            ],
+            "wins": 10,
+            "losses": 161
+          },
+          "rerank": {
+            "delta_pp": -0.439453125,
+            "interval_pp": [
+              -1.806640625,
+              0.87890625
+            ],
+            "wins": 25,
+            "losses": 30
+          },
+          "size": {
+            "delta_pp": -0.87890625,
+            "interval_pp": [
+              -1.66015625,
+              -0.1953125
+            ],
+            "wins": 8,
+            "losses": 20
+          },
+          "value": {
+            "delta_pp": 1.26953125,
+            "interval_pp": [
+              -0.927734375,
+              3.515625
+            ],
+            "wins": 59,
+            "losses": 46
+          }
+        }
+      },
+      "all": {
+        "histories": 576,
+        "correct": {
+          "detect": 1713,
+          "entropy": 1847,
+          "equal": 1794,
+          "fast": 1736,
+          "filter": 1721,
+          "last": 1333,
+          "rerank": 1807,
+          "size": 1798,
+          "value": 1891
+        },
+        "vs_filter": {
+          "detect": {
+            "delta_pp": -0.1736111111111111,
+            "interval_pp": [
+              -1.9097222222222223,
+              1.5190972222222223
+            ],
+            "wins": 157,
+            "losses": 161
+          },
+          "entropy": {
+            "delta_pp": 2.734375,
+            "interval_pp": [
+              1.2369791666666667,
+              4.253472222222222
+            ],
+            "wins": 149,
+            "losses": 107
+          },
+          "equal": {
+            "delta_pp": 1.5842013888888888,
+            "interval_pp": [
+              0.8029513888888888,
+              2.3871527777777777
+            ],
+            "wins": 72,
+            "losses": 37
+          },
+          "fast": {
+            "delta_pp": 0.3255208333333333,
+            "interval_pp": [
+              -0.5208333333333334,
+              1.171875
+            ],
+            "wins": 54,
+            "losses": 50
+          },
+          "last": {
+            "delta_pp": -8.42013888888889,
+            "interval_pp": [
+              -10.52517361111111,
+              -6.380208333333333
+            ],
+            "wins": 94,
+            "losses": 219
+          },
+          "rerank": {
+            "delta_pp": 1.8663194444444444,
+            "interval_pp": [
+              0.7595486111111112,
+              2.951388888888889
+            ],
+            "wins": 99,
+            "losses": 65
+          },
+          "size": {
+            "delta_pp": 1.6710069444444444,
+            "interval_pp": [
+              0.9114583333333334,
+              2.4739583333333335
+            ],
+            "wins": 70,
+            "losses": 35
+          },
+          "value": {
+            "delta_pp": 3.689236111111111,
+            "interval_pp": [
+              2.0833333333333335,
+              5.316840277777778
+            ],
+            "wins": 157,
+            "losses": 102
+          }
+        }
+      }
+    },
+    "late_reply_changes": {
+      "detect": 126,
+      "entropy": 127,
+      "equal": 120,
+      "fast": 120,
+      "filter": 120,
+      "last": 120,
+      "rerank": 121,
+      "size": 120,
+      "value": 124
+    },
+    "G02": {
+      "status": "FAIL",
+      "reason": "Candidate last dropped -0.092 vs filter (Holm p=0.0000; 1/8 comparison(s) regressed)."
+    }
+  },
+  "second": {
+    "post_hoc": true,
+    "groups": {
+      "late": {
+        "histories": 96,
+        "correct": {
+          "entropy": 219,
+          "equal": 227,
+          "filter": 206,
+          "joint": 255,
+          "last": 247,
+          "probe": 228,
+          "tilt": 254,
+          "value": 207
+        },
+        "vs_filter": {
+          "entropy": {
+            "delta_pp": 1.6927083333333333,
+            "interval_pp": [
+              -2.8645833333333335,
+              6.25
+            ],
+            "wins": 35,
+            "losses": 27
+          },
+          "equal": {
+            "delta_pp": 2.734375,
+            "interval_pp": [
+              1.171875,
+              4.427083333333333
+            ],
+            "wins": 18,
+            "losses": 4
+          },
+          "joint": {
+            "delta_pp": 6.380208333333333,
+            "interval_pp": [
+              1.5625,
+              11.458333333333334
+            ],
+            "wins": 39,
+            "losses": 21
+          },
+          "last": {
+            "delta_pp": 5.338541666666667,
+            "interval_pp": [
+              1.953125,
+              8.854166666666666
+            ],
+            "wins": 31,
+            "losses": 12
+          },
+          "probe": {
+            "delta_pp": 2.8645833333333335,
+            "interval_pp": [
+              -2.0833333333333335,
+              7.942708333333333
+            ],
+            "wins": 35,
+            "losses": 23
+          },
+          "tilt": {
+            "delta_pp": 6.25,
+            "interval_pp": [
+              3.90625,
+              8.723958333333334
+            ],
+            "wins": 30,
+            "losses": 2
+          },
+          "value": {
+            "delta_pp": 0.13020833333333334,
+            "interval_pp": [
+              -4.557291666666667,
+              4.817708333333333
+            ],
+            "wins": 29,
+            "losses": 27
+          }
+        }
+      },
+      "steady": {
+        "histories": 144,
+        "correct": {
+          "entropy": 830,
+          "equal": 780,
+          "filter": 784,
+          "joint": 811,
+          "last": 472,
+          "probe": 845,
+          "tilt": 777,
+          "value": 834
+        },
+        "vs_filter": {
+          "entropy": {
+            "delta_pp": 3.9930555555555554,
+            "interval_pp": [
+              1.2152777777777777,
+              6.944444444444445
+            ],
+            "wins": 29,
+            "losses": 14
+          },
+          "equal": {
+            "delta_pp": -0.3472222222222222,
+            "interval_pp": [
+              -1.3020833333333333,
+              0.3472222222222222
+            ],
+            "wins": 4,
+            "losses": 5
+          },
+          "joint": {
+            "delta_pp": 2.34375,
+            "interval_pp": [
+              -0.5208333333333334,
+              5.381944444444445
+            ],
+            "wins": 23,
+            "losses": 17
+          },
+          "last": {
+            "delta_pp": -27.083333333333332,
+            "interval_pp": [
+              -31.42361111111111,
+              -23.00347222222222
+            ],
+            "wins": 6,
+            "losses": 105
+          },
+          "probe": {
+            "delta_pp": 5.295138888888889,
+            "interval_pp": [
+              2.4305555555555554,
+              8.42013888888889
+            ],
+            "wins": 29,
+            "losses": 12
+          },
+          "tilt": {
+            "delta_pp": -0.6076388888888888,
+            "interval_pp": [
+              -1.7361111111111112,
+              0.3472222222222222
+            ],
+            "wins": 5,
+            "losses": 9
+          },
+          "value": {
+            "delta_pp": 4.340277777777778,
+            "interval_pp": [
+              1.6493055555555556,
+              7.291666666666667
+            ],
+            "wins": 30,
+            "losses": 13
+          }
+        }
+      },
+      "all": {
+        "histories": 336,
+        "correct": {
+          "entropy": 1275,
+          "equal": 1229,
+          "filter": 1199,
+          "joint": 1307,
+          "last": 871,
+          "probe": 1300,
+          "tilt": 1253,
+          "value": 1274
+        },
+        "vs_filter": {
+          "entropy": {
+            "delta_pp": 2.8273809523809526,
+            "interval_pp": [
+              0.5952380952380952,
+              5.096726190476191
+            ],
+            "wins": 89,
+            "losses": 62
+          },
+          "equal": {
+            "delta_pp": 1.1160714285714286,
+            "interval_pp": [
+              0.37202380952380953,
+              1.8601190476190477
+            ],
+            "wins": 37,
+            "losses": 17
+          },
+          "joint": {
+            "delta_pp": 4.017857142857143,
+            "interval_pp": [
+              1.7113095238095237,
+              6.324404761904762
+            ],
+            "wins": 96,
+            "losses": 56
+          },
+          "last": {
+            "delta_pp": -12.202380952380953,
+            "interval_pp": [
+              -15.066964285714286,
+              -9.486607142857142
+            ],
+            "wins": 51,
+            "losses": 147
+          },
+          "probe": {
+            "delta_pp": 3.7574404761904763,
+            "interval_pp": [
+              1.4136904761904763,
+              6.138392857142857
+            ],
+            "wins": 94,
+            "losses": 56
+          },
+          "tilt": {
+            "delta_pp": 2.0089285714285716,
+            "interval_pp": [
+              1.0044642857142858,
+              3.050595238095238
+            ],
+            "wins": 55,
+            "losses": 20
+          },
+          "value": {
+            "delta_pp": 2.7901785714285716,
+            "interval_pp": [
+              0.6324404761904762,
+              4.9851190476190474
+            ],
+            "wins": 87,
+            "losses": 59
+          }
+        }
+      }
+    },
+    "late_reply_changes": {
+      "entropy": 93,
+      "equal": 89,
+      "filter": 89,
+      "joint": 90,
+      "last": 89,
+      "probe": 88,
+      "tilt": 89,
+      "value": 90
+    },
+    "G02": {
+      "status": "FAIL",
+      "reason": "Candidate last dropped -0.095 vs filter (Holm p=0.0001; 1/7 comparison(s) regressed)."
+    }
+  }
+}

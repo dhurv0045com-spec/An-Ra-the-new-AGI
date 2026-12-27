@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-15 iterations and DIA-16](docs/BALAH/DIA16.md)** | Two fresh symbolic screens. Higher switch odds helped late changes but cost rare returns. All four proposals held.
+
 **[DIA-14 and DIA-15](docs/BALAH/DIA14_15.md)** | Rejected guesses helped on fresh rare returns. After late switches, the most recent purchase alone beat the filter.
 
 **[DIA-13 results](docs/BALAH/DIA13.md)** | Paid misses raised rare-return first guesses from 235 to 318 out of 1,024 against hit-only conditioning. Independent replication pending.

@@ -1,0 +1,318 @@
+{
+  "DIA15C": "HOLD",
+  "DIA16B": "HOLD",
+  "blocks": {
+    "early": {
+      "correct": {
+        "entropy": 184,
+        "equal": 176,
+        "filter": 170,
+        "joint": 184,
+        "last": 110,
+        "probe": 184,
+        "tilt": 173,
+        "value": 189
+      },
+      "paired": {
+        "joint_vs_value": {
+          "delta_pp": -1.3020833333333333,
+          "interval_pp": [
+            -7.291666666666667,
+            4.947916666666667
+          ],
+          "losses": 15,
+          "wins": 11
+        },
+        "tilt_vs_equal": {
+          "delta_pp": -0.78125,
+          "interval_pp": [
+            -3.3854166666666665,
+            1.5625
+          ],
+          "losses": 4,
+          "wins": 4
+        }
+      }
+    },
+    "rare": {
+      "correct": {
+        "entropy": 139,
+        "equal": 110,
+        "filter": 111,
+        "joint": 113,
+        "last": 51,
+        "probe": 143,
+        "tilt": 106,
+        "value": 142
+      },
+      "paired": {
+        "joint_vs_value": {
+          "delta_pp": -7.552083333333333,
+          "interval_pp": [
+            -13.020833333333334,
+            -2.6041666666666665
+          ],
+          "losses": 17,
+          "wins": 7
+        },
+        "tilt_vs_equal": {
+          "delta_pp": -1.0416666666666667,
+          "interval_pp": [
+            -3.125,
+            0.5208333333333334
+          ],
+          "losses": 4,
+          "wins": 2
+        }
+      }
+    },
+    "recurring": {
+      "correct": {
+        "entropy": 307,
+        "equal": 286,
+        "filter": 289,
+        "joint": 314,
+        "last": 146,
+        "probe": 318,
+        "tilt": 287,
+        "value": 308
+      },
+      "paired": {
+        "joint_vs_value": {
+          "delta_pp": 1.5625,
+          "interval_pp": [
+            -2.6041666666666665,
+            6.25
+          ],
+          "losses": 5,
+          "wins": 6
+        },
+        "tilt_vs_equal": {
+          "delta_pp": 0.2604166666666667,
+          "interval_pp": [
+            0.0,
+            0.78125
+          ],
+          "losses": 0,
+          "wins": 1
+        }
+      }
+    },
+    "stable": {
+      "correct": {
+        "entropy": 384,
+        "equal": 384,
+        "filter": 384,
+        "joint": 384,
+        "last": 275,
+        "probe": 384,
+        "tilt": 384,
+        "value": 384
+      },
+      "paired": {
+        "joint_vs_value": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "tilt_vs_equal": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        }
+      }
+    },
+    "switch": {
+      "correct": {
+        "entropy": 118,
+        "equal": 122,
+        "filter": 114,
+        "joint": 123,
+        "last": 123,
+        "probe": 114,
+        "tilt": 136,
+        "value": 106
+      },
+      "paired": {
+        "joint_vs_last": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            -5.729166666666667,
+            5.729166666666667
+          ],
+          "losses": 14,
+          "wins": 16
+        },
+        "joint_vs_probe": {
+          "delta_pp": 2.34375,
+          "interval_pp": [
+            -2.8645833333333335,
+            7.8125
+          ],
+          "losses": 11,
+          "wins": 13
+        },
+        "joint_vs_tilt": {
+          "delta_pp": -3.3854166666666665,
+          "interval_pp": [
+            -9.114583333333334,
+            2.34375
+          ],
+          "losses": 16,
+          "wins": 10
+        },
+        "joint_vs_value": {
+          "delta_pp": 4.427083333333333,
+          "interval_pp": [
+            -1.3020833333333333,
+            10.15625
+          ],
+          "losses": 9,
+          "wins": 18
+        },
+        "tilt_vs_equal": {
+          "delta_pp": 3.6458333333333335,
+          "interval_pp": [
+            1.3020833333333333,
+            6.770833333333333
+          ],
+          "losses": 0,
+          "wins": 8
+        },
+        "tilt_vs_last": {
+          "delta_pp": 3.3854166666666665,
+          "interval_pp": [
+            -1.0416666666666667,
+            7.8125
+          ],
+          "losses": 6,
+          "wins": 17
+        }
+      }
+    },
+    "switch_repeat": {
+      "correct": {
+        "entropy": 101,
+        "equal": 105,
+        "filter": 92,
+        "joint": 132,
+        "last": 124,
+        "probe": 114,
+        "tilt": 118,
+        "value": 101
+      },
+      "paired": {
+        "joint_vs_last": {
+          "delta_pp": 2.0833333333333335,
+          "interval_pp": [
+            -4.427083333333333,
+            8.59375
+          ],
+          "losses": 16,
+          "wins": 18
+        },
+        "joint_vs_probe": {
+          "delta_pp": 4.6875,
+          "interval_pp": [
+            0.2604166666666667,
+            9.114583333333334
+          ],
+          "losses": 8,
+          "wins": 17
+        },
+        "joint_vs_tilt": {
+          "delta_pp": 3.6458333333333335,
+          "interval_pp": [
+            -2.6041666666666665,
+            10.416666666666666
+          ],
+          "losses": 12,
+          "wins": 17
+        },
+        "joint_vs_value": {
+          "delta_pp": 8.072916666666666,
+          "interval_pp": [
+            2.6041666666666665,
+            13.541666666666666
+          ],
+          "losses": 10,
+          "wins": 24
+        },
+        "tilt_vs_equal": {
+          "delta_pp": 3.3854166666666665,
+          "interval_pp": [
+            1.3020833333333333,
+            5.989583333333333
+          ],
+          "losses": 1,
+          "wins": 10
+        },
+        "tilt_vs_last": {
+          "delta_pp": -1.5625,
+          "interval_pp": [
+            -6.770833333333333,
+            3.6458333333333335
+          ],
+          "losses": 14,
+          "wins": 12
+        }
+      }
+    },
+    "to_rare": {
+      "correct": {
+        "entropy": 42,
+        "equal": 46,
+        "filter": 39,
+        "joint": 57,
+        "last": 42,
+        "probe": 43,
+        "tilt": 49,
+        "value": 44
+      },
+      "paired": {
+        "joint_vs_value": {
+          "delta_pp": 3.3854166666666665,
+          "interval_pp": [
+            -0.2604166666666667,
+            7.03125
+          ],
+          "losses": 9,
+          "wins": 18
+        },
+        "tilt_vs_equal": {
+          "delta_pp": 0.78125,
+          "interval_pp": [
+            -0.2604166666666667,
+            1.8229166666666667
+          ],
+          "losses": 1,
+          "wins": 4
+        }
+      }
+    }
+  },
+  "history_digest": "efe1ee0894e84fa92007e88e23603051af1e5a6b164bda10eed6975cb76aed17",
+  "jobs": 2688,
+  "protocol": "bbb928b23c1a631405021c9895baf58bdc63524bdc0fef5efda277e0084b882b",
+  "scientifically_complete": false,
+  "source": "45b23b7e4aaf0775fc7e9caad5295729ef233266",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "timings": {
+    "acquisition_ns": 11250000000,
+    "ranking_ns": 2453125000,
+    "shared_ns": 17906250000
+  }
+}
