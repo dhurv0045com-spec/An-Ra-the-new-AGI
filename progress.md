@@ -961,3 +961,6 @@ Preflight caught an isolated confidence head before training. Added bounded conf
 
 ### 2026-12-27 - Codex - Xavier 14 paired training and native verification
 Both 48-step arms completed on CUDA. Initial I02 failed. Isolated per-prompt tensor shapes for rescoring. C, C++ and Rust prefix mixing agreed with CUDA within 4.77e-7.
+
+### 2026-12-27 - Codex - Xavier 14 active inquiry
+Verified six-query clean and corrupted transfer, 110 unseen predictions across twelve in-family rules, persisted the complete legacy agent, and passed 28 regression tests. Added separate assisted ranking evaluation.

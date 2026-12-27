@@ -1,5 +1,7 @@
 """Xavier 14. A causal continual learner paired with an optional frozen Xavier 13 agent."""
 
+from io import BytesIO
+
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -159,18 +161,53 @@ class Xavier14(Xavier12Scaled20M):
 
 
 class Xavier14Agent:
-    """Two independently versioned checkpoints, no destructive conversion."""
+    """A frozen legacy network and separately trained core, with bounded verified laws."""
 
     def __init__(self, network, legacy=None):
         self.network = network
         self.legacy = legacy
+        from .xavier14_inquiry import Inquiry
+
+        self.inquiry = Inquiry()
+
+    def learn_rule(self, key, domain, observe, **kwargs):
+        return self.inquiry.discover(
+            key, domain, observe, device=self.network.temperature.device, **kwargs
+        )
+
+    def save(self, path):
+        obj = self.network.export()
+        obj["verified_laws"] = self.inquiry.laws
+        if self.legacy is not None:
+            stream = BytesIO()
+            self.legacy.save(stream)
+            obj["legacy_agent"] = stream.getvalue()
+        torch.save(obj, path)
 
     @classmethod
     def load(cls, path, legacy_path=None, device="cpu"):
         from .xavier13 import Xavier13Agent
 
-        legacy = Xavier13Agent.load(legacy_path, device) if legacy_path else None
-        return cls(Xavier14.load(path, device), legacy)
+        obj = torch.load(path, map_location="cpu", weights_only=True)
+        if legacy_path is None and "legacy_agent" in obj:
+            legacy_path = BytesIO(obj["legacy_agent"])
+        legacy = (
+            Xavier13Agent.load(legacy_path, device) if legacy_path is not None else None
+        )
+        agent = cls(Xavier14.load(path, device), legacy)
+        agent.inquiry.laws = obj.get("verified_laws", {})
+        return agent
+
+    def rank(self, prompts, candidates, mode="clean"):
+        """Forced rankings are separate from selective deployment decisions."""
+        policy = self.legacy.decision_memory if self.legacy else None
+        results = []
+        for prompt, choices in zip(prompts, candidates, strict=True):
+            scores, _ = route(prompt, choices, policy, mode)
+            if scores is None:
+                scores = self.network.choices([prompt], [choices])[0]
+            results.append(scores)
+        return results
 
     def decide(self, prompt, choices):
         policy = self.legacy.decision_memory if self.legacy else None
@@ -220,3 +257,21 @@ def hooks(model):
 
 def load_bundle(checkpoint_path, device, io_contract):
     return hooks(Xavier14.load(checkpoint_path, device))
+
+
+def assisted_hooks(agent):
+    api = hooks(agent.network)
+
+    def ablation(mode, cases, renderer):
+        return agent.rank(
+            [renderer.render(c) for c in cases],
+            [list(c.candidates) for c in cases],
+            mode,
+        )
+
+    api.update(score_choices_fn=agent.rank, ablate_fn=ablation)
+    return api
+
+
+def load_assisted(checkpoint_path, device, io_contract):
+    return assisted_hooks(Xavier14Agent.load(checkpoint_path, device=device))
