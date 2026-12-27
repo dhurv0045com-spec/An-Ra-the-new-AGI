@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Phase II | DIA-19](docs/BALAH/DIA19.md)** | Adaptive probes gained 24/2,560 over matched preplanning. Wiring repair lost accuracy under sensor noise.
+
 **[Phase I | Janus 2 Unified](docs/BALAH/JANUS_UNIFIED.md)** | Revision B passed the local neural development and shifted transfer screens. Exact solver included. Sealed confirmation pending.
 
 **[DIA-18](docs/BALAH/DIA18.md)** | Three question strategies recovered recurring answers but lost more after late changes. DIA-17 kept the overall lead.

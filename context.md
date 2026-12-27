@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-19](docs/BALAH/DIA19.md) | Matched second-action adaptation gained 24/2,560. Hold wiring repair. Separate transient noise from persistent changes next. |
 | [DIA-09](docs/BALAH/DIA09.md) | Separating conflicts helped with two hidden mappings. The two-group limit failed to generalize to three. |
 | [DIA-10](docs/BALAH/DIA10.md) | A beam over group counts solved 76/96 three-rule lessons versus 56/96 with a fixed pair. |
 | [DIA-11](docs/BALAH/DIA11.md) | Keep singleton votes. Suppression lost two rare solves out of 18 and showed no common-task advantage. |
@@ -15,7 +16,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 | [DIA-17](docs/BALAH/DIA17.md) | Hold. Learned active scored 1,448/3,456 versus 1,409 for DIA-16. Recurring rules lost 19/384. |
 | [DIA-15B/C and DIA-16/B](docs/BALAH/DIA16.md) | Hold. The new combination scored 255/768 versus 206 for the filter and 247 for last-only on late switches, losing 29/384 versus the original selector on rare returns. |
 
-**Phase I** [Janus 2 Unified B](docs/BALAH/JANUS_UNIFIED.md) scored 8,099/9,216 exact words on shifted permutation histories. Keep the symbolic, Meridian and hybrid results separate. Next test causal interventions outside this rule family. Sealed confirmation remains open.
+**Phase I** [Janus 2 Unified B](docs/BALAH/JANUS_UNIFIED.md) scored 8,099/9,216 exact words on shifted permutation histories. Keep the symbolic, Meridian and hybrid results separate. See DIA-19 for the first causal intervention screens. Sealed confirmation remains open.
 
 For a worked example, run the [offline viewer](notebooks/BALAH_ACTIVE.ipynb) on panel `rare` with seed `4340`. See the [registered design](docs/BALAH/DIA12_PLAN.md), [results](Experiment%20Result/BALAH/DIA12.json), [archive verifier](tools/verify_dia12.py) and [Palantiri feedback](research/BALAH/PALANTIRI_FEEDBACK.md).
 

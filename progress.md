@@ -1211,3 +1211,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | DIA-19D matched controls
 - Added identical-first intervention comparisons, same-transcript reader swaps and prediction reversal counts.
+
+### 2026-12-27 | Codex | DIA-19D results
+- Replayed and rescored both screens across 1,024 worlds. Matched adaptive choice gained 24/2,560. Noisy sensor panel lost 27/640 versus fixed wiring.
+- Ten tests and Ruff passed. Symbolic only. No neural integration or sealed claim.
