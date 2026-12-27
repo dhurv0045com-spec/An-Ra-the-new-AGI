@@ -952,3 +952,6 @@ Found four leaking architectures and a 4.58M connected Briareus byte encoder. Fi
 
 ### 2026-12-27 - Codex - Causal rerun notebook
 Pinned the separate Kaggle rerun to 9fc981b5 and compiled its code cells. No Kaggle execution claimed.
+
+### 2026-12-27 - Codex - Xavier 14 paired pilot
+Built integrated neural path with bounded replay, projected Adam updates, structured agent routing and CUDA comparison. Platform gates passed. Initial GPU connectivity and causality checks passed before final width selection.
