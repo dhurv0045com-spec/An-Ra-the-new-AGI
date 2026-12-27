@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[DIA-18](docs/BALAH/DIA18.md)** | Three question strategies recovered recurring answers but lost more after late changes. DIA-17 kept the overall lead.
+
 **[DIA-17](docs/BALAH/DIA17.md)** | Learned question choice improved over uniform weights. Both policies held against the full criteria.
 
 **[DIA-15 iterations and DIA-16](docs/BALAH/DIA16.md)** | Two fresh symbolic screens. Higher switch odds helped late changes but cost rare returns. All four proposals held.

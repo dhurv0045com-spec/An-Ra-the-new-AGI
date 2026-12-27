@@ -33,3 +33,21 @@ def test_controls(name):
         for c in ("legacy", "trained_active"):
             if row["arms"][m]["purchase"] == row["arms"][c]["purchase"]:
                 assert row["arms"][m]["first"] == row["arms"][c]["first"]
+
+
+@pytest.mark.parametrize("block", ["recurring", "switch"])
+def test_counterfactual_timing(block):
+    from tools.dia18_changes import changes
+    from tools.dia18_twins import twin
+
+    seed = 183001
+    row = dia18.trial(panel(block, seed)) | {"seed": seed, "block": block}
+    scores = twin(row)
+    for m, (stay, switch, distinct, stay_hit, switch_hit) in scores.items():
+        assert (stay if block == "recurring" else switch) == row["arms"][m]["correct"]
+        assert distinct in (0, 1)
+        assert not distinct or stay_hit or switch_hit
+    assert changes([row], "floor", "floor") == {"same": 1}
+    row["arms"]["floor"]["purchase"] = ["invalid", {}]
+    with pytest.raises(ValueError, match="anticipates"):
+        twin(row)

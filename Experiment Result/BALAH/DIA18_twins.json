@@ -1,0 +1,77 @@
+{
+  "histories": 144,
+  "per_ending": 1152,
+  "arms": {
+    "filter": {
+      "stay_hits": 126,
+      "switch_hits": 90,
+      "stay_correct_on_hit": 846,
+      "switch_correct_on_hit": 211,
+      "stay": 885,
+      "switch": 270,
+      "distinguishable": 130,
+      "sum_of_minima": 232
+    },
+    "trained_active": {
+      "stay_hits": 132,
+      "switch_hits": 98,
+      "stay_correct_on_hit": 829,
+      "switch_correct_on_hit": 322,
+      "stay": 876,
+      "switch": 408,
+      "distinguishable": 139,
+      "sum_of_minima": 371
+    },
+    "legacy": {
+      "stay_hits": 137,
+      "switch_hits": 79,
+      "stay_correct_on_hit": 910,
+      "switch_correct_on_hit": 213,
+      "stay": 928,
+      "switch": 336,
+      "distinguishable": 140,
+      "sum_of_minima": 318
+    },
+    "value": {
+      "stay_hits": 137,
+      "switch_hits": 79,
+      "stay_correct_on_hit": 897,
+      "switch_correct_on_hit": 206,
+      "stay": 923,
+      "switch": 321,
+      "distinguishable": 140,
+      "sum_of_minima": 305
+    },
+    "floor": {
+      "stay_hits": 136,
+      "switch_hits": 82,
+      "stay_correct_on_hit": 888,
+      "switch_correct_on_hit": 232,
+      "stay": 917,
+      "switch": 356,
+      "distinguishable": 138,
+      "sum_of_minima": 334
+    },
+    "regret": {
+      "stay_hits": 134,
+      "switch_hits": 92,
+      "stay_correct_on_hit": 892,
+      "switch_correct_on_hit": 269,
+      "stay": 924,
+      "switch": 369,
+      "distinguishable": 142,
+      "sum_of_minima": 340
+    },
+    "mean": {
+      "stay_hits": 134,
+      "switch_hits": 92,
+      "stay_correct_on_hit": 889,
+      "switch_correct_on_hit": 270,
+      "stay": 922,
+      "switch": 373,
+      "distinguishable": 140,
+      "sum_of_minima": 344
+    }
+  },
+  "history_digest": "687cc03431d923867c069955f5e923c89b46b2c955f30ffbc99005f7dfdcb246"
+}

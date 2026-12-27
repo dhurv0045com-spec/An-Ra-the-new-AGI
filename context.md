@@ -11,6 +11,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 | [DIA-13](docs/BALAH/DIA13.md) | All replies scored 318/1,024 on rare returns versus 235 with hit-only conditioning and 166 for DIA-12. Both rare blocks passed. Independent rules showed no benefit. |
 | [DIA-14](docs/BALAH/DIA14_15.md) | Under shared search, negative replies raised rare solves from 194 to 297/1,024. Both fresh blocks passed. |
 | [DIA-15](docs/BALAH/DIA14_15.md) | Hold the 20% filter. Late switches scored 245/1,024 versus 296 for last only. On early switches the filter led 257 to 207/512. |
+| [DIA-18](docs/BALAH/DIA18.md) | Hold all three. Averaging gained 5 recurring answers but lost 34 after late changes against DIA-17. See the 144 paired endings. |
 | [DIA-17](docs/BALAH/DIA17.md) | Hold. Learned active scored 1,448/3,456 versus 1,409 for DIA-16. Recurring rules lost 19/384. |
 | [DIA-15B/C and DIA-16/B](docs/BALAH/DIA16.md) | Hold. The new combination scored 255/768 versus 206 for the filter and 247 for last-only on late switches, losing 29/384 versus the original selector on rare returns. |
 
