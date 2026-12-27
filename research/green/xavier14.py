@@ -63,14 +63,16 @@ class Xavier14(Xavier12Scaled20M):
                 second = first + (second - first).roll(1, -1)
             h, stop = prefix_mix(first, second, self.halt.weight, self.halt.bias)
         h = self.final_norm(h)
-        return dict(
-            logits=self.lm_head(h) / self.temperature,
-            hidden_states=hidden + [first, h],
-            confidence=self.confidence(h.detach()).squeeze(-1),
-            routes=torch.stack(weights),
-            exp_steps=2 - stop.squeeze(-1),
-            protection_input=self.layers[0].norm1(x),
-        )
+        confidence = self.confidence(h.detach())
+        scale = (0.75 + 0.5 * confidence.sigmoid()) / self.temperature
+        return {
+            "logits": self.lm_head(h) * scale,
+            "hidden_states": hidden + [first, h],
+            "confidence": confidence.squeeze(-1),
+            "routes": torch.stack(weights),
+            "exp_steps": 2 - stop.squeeze(-1),
+            "protection_input": self.layers[0].norm1(x),
+        }
 
     def protected(self):
         layer = self.layers[0]
@@ -202,12 +204,12 @@ def hooks(model):
             {"mute": 1, "sham": 2}[mode],
         )
 
-    return dict(
-        module=model,
-        forward_logits_fn=model,
-        score_choices_fn=model.choices,
-        ablate_fn=ablate,
-    )
+    return {
+        "module": model,
+        "forward_logits_fn": model,
+        "score_choices_fn": model.choices,
+        "ablate_fn": ablate,
+    }
 
 
 def load_bundle(checkpoint_path, device, io_contract):

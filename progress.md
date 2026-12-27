@@ -955,3 +955,6 @@ Pinned the separate Kaggle rerun to 9fc981b5 and compiled its code cells. No Kag
 
 ### 2026-12-27 - Codex - Xavier 14 paired pilot
 Built integrated neural path with bounded replay, projected Adam updates, structured agent routing and CUDA comparison. Platform gates passed. Initial GPU connectivity and causality checks passed before final width selection.
+
+### 2026-12-27 - Codex - Xavier 14 confidence
+Preflight caught an isolated confidence head before training. Added bounded confidence scaling to byte distributions.
