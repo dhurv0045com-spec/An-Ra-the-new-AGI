@@ -1259,3 +1259,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-26 to DIA-28 registration
 - Registered delayed trust, a fallback after unexpected changes, and learning repeated templates with fresh streams. Evaluation pending.
+
+### 2026-12-28 | Codex | DIA-26 to DIA-28 implementation
+- Added evidence-weighted clocks, fallback and unknown template inference with exact paired disruption. Eight health gates, Ruff and 32 tests passed. Full run pending.

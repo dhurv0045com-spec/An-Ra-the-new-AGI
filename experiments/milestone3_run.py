@@ -90,9 +90,17 @@ def freeze_common_offset(model):
     layer.register_buffer("bias", offset)
 
 
-def run(folder, weights, smoke, replay, drift=False, reset=False):
-    drift = drift or reset
-    if drift:
+def run(folder, weights, smoke, replay, drift=False, reset=False, trust=False):
+    if trust and (reset or drift):
+        raise ValueError("choose a single protocol")
+    drift = drift or reset or trust
+    if trust:
+        from experiments import dia26
+
+        arms, study, aggregate = dia26.ARMS, dia26.lifetime, dia26.summarize
+        contrasts = dia26.PAIRS
+        protocol = "docs/BALAH/DIA26_PLAN.md"
+    elif drift:
         from experiments import dia24
 
         arms = dia24.ARMS
@@ -141,7 +149,13 @@ def run(folder, weights, smoke, replay, drift=False, reset=False):
     plan = compile_campaign_plan(
         CampaignDesignSpec(
             campaign_id=(
-                "BALAH-DIA25" if reset else "BALAH-M3C" if drift else "BALAH-M3B"
+                "BALAH-DIA26-28"
+                if trust
+                else "BALAH-DIA25"
+                if reset
+                else "BALAH-M3C"
+                if drift
+                else "BALAH-M3B"
             )
             + ("-SMOKE" if smoke else ""),
             source_commit=source,
@@ -271,4 +285,5 @@ if __name__ == "__main__":
     p.add_argument("--replay", action="store_true")
     p.add_argument("--drift", action="store_true")
     p.add_argument("--reset", action="store_true")
+    p.add_argument("--trust", action="store_true")
     run(**vars(p.parse_args()))

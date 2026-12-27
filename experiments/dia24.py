@@ -10,10 +10,12 @@ ARMS = ("override", "equal", "grid", "fixed", "cold", "hard", "adaptive")
 RATES = torch.arange(7, dtype=torch.double) / 20
 
 
-def sequence(seed, n, initial, panel):
+def sequence(seed, n, initial, panel, *, pattern=None, break_at=None):
     g = torch.Generator().manual_seed(seed + 1000000)
     idx = torch.arange(n)
-    if panel == "gradual":
+    if pattern is not None:
+        invert = pattern
+    elif panel == "gradual":
         invert = torch.rand(n, generator=g) < idx / (n - 1)
     elif panel in ("periodic", "variable"):
         lengths = torch.randint(2, 10, (n,), generator=g)
@@ -24,6 +26,8 @@ def sequence(seed, n, initial, panel):
         invert = (idx // 4) % 2 == 1
     else:
         invert = torch.full((n,), panel == "reversal")
+    if break_at is not None:
+        invert = invert ^ (idx >= break_at)
     stable = invert ^ initial
     rates = 0.02 + 0.28 * torch.rand(n, generator=g)
     args = panel != "practice"
