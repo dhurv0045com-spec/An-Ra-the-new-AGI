@@ -9,8 +9,10 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 | [DIA-11](docs/BALAH/DIA11.md) | Keep singleton votes. Suppression lost two rare solves out of 18 and showed no common-task advantage. |
 | [DIA-12](docs/BALAH/DIA12.md) | Choosing examples improved first guesses on recurring rules, 720/1,024 versus 616/1,024. Hold the change. The first interval included zero. Rare returns scored 69/512 versus 71/512. |
 | [DIA-13](docs/BALAH/DIA13.md) | All replies scored 318/1,024 on rare returns versus 235 with hit-only conditioning and 166 for DIA-12. Both rare blocks passed. Independent rules showed no benefit. |
+| [DIA-14](docs/BALAH/DIA14_15.md) | Under shared search, negative replies raised rare solves from 194 to 297/1,024. Both fresh blocks passed. |
+| [DIA-15](docs/BALAH/DIA14_15.md) | Hold the 20% filter. Late switches scored 245/1,024 versus 296 for last only. On early switches the filter led 257 to 207/512. |
 
-**Next experiment** Replicate DIA-13 with fresh histories and a compute-matched rival. Then test changes of rule during the three purchases. Keep privileged labels outside the learner.
+**Next experiment** Choose the last purchase to distinguish rival rules under fixed feedback. Measure switch detection and the cost of false alarms on stationary lessons. Meridian uses separate seeds and remains a separate campaign.
 
 For a worked example, run the [offline viewer](notebooks/BALAH_ACTIVE.ipynb) on panel `rare` with seed `4340`. See the [registered design](docs/BALAH/DIA12_PLAN.md), [results](Experiment%20Result/BALAH/DIA12.json), [archive verifier](tools/verify_dia12.py) and [Palantiri feedback](research/BALAH/PALANTIRI_FEEDBACK.md).
 

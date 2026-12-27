@@ -50,3 +50,27 @@ def test_filter_keeps_soft_evidence():
     weights, length, _ = condition(prior, mask, mask)
     assert length == 3
     np.testing.assert_allclose(weights["filter"], [0.82, 0.18])
+
+
+def test_rescore_rejects_changed_reply_label_and_score():
+    from copy import deepcopy
+
+    from tools.verify_dia14_15 import validate
+
+    seed = 151011
+    row = trial(panel("to_rare", seed)) | {"seed": seed, "block": "to_rare"}
+    assert validate(row, "to_rare", seed) == row["arms"]
+    wrong = deepcopy(row)
+    replies = wrong["transcript"][1][1]
+    q = next(k for k in replies if k)
+    replies[q] = str(1 - int(replies[q]))
+    with pytest.raises(ValueError, match="stale reply"):
+        validate(wrong, "to_rare", seed)
+    wrong = deepcopy(row)
+    wrong["gold"][0] = "?"
+    with pytest.raises(ValueError, match="hidden answer mismatch"):
+        validate(wrong, "to_rare", seed)
+    wrong = deepcopy(row)
+    wrong["arms"]["filter"]["correct"] += 1
+    with pytest.raises(ValueError, match="wrong score"):
+        validate(wrong, "to_rare", seed)
