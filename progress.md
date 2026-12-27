@@ -1161,3 +1161,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Replayed 3,024 jobs and independently rescored 432 histories. Both policies held. Last-only failed G02.
 - Learned active gained 80 answers against uniform active and 39 against DIA-16. Recurring rules lost 19. Crossover suggests question selection matters.
 - 43 tests passed. See docs/BALAH/DIA17.md for calibration, limits and reproduction.
+
+### 2026-12-27 | Codex | DIA-18 protocol
+- Registered three paired purchase strategies with fixed reading, fresh seeds and a separate recurring-rule guard.
