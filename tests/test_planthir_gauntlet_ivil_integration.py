@@ -96,7 +96,7 @@ def test_doctor_and_cli_expose_ivil_v3(capsys) -> None:
     doc = planthir_doctor()
     assert doc["green_signal"] is True
     assert doc["status"] == "GREEN_SIGNAL"
-    assert doc["platform_level"] == 9
+    assert doc["platform_level"] == 10
     gi = doc["checks"]["gauntlet_integration"]
     assert gi["ivil_available"] is True
     assert gi["gauntlet_ivil_version"] == "3.0.0"

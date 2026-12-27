@@ -1011,3 +1011,10 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Preserved branch gent.md, frozen gauntlet/v3/, and prior progress.md history unchanged.
 - Verified on CPU (doctor GREEN_SIGNAL ivil_probes: 36 3.0.0, pytest 	est_planthir_gauntlet_ivil_integration.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
 
+
+### 2026-12-27 | Antigravity | Sync Palantiri Level 10 (59f8221d) from palantiri
+- Synced nra_v5/planthir (incl. discovery_scorecard.py, 
+ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bundle_completeness, gauntlet_bridge.py Stage-0 ARCH05 gate + check-ivil-subject + native 	rue_param_count, 20/20 shields, consolidated single-pass doctor), manuals, AGENTS.md, esearch/planthir, and Level 6-10 / IVIL / manual tests from palantiri (59f8221d).
+- Preserved branch gent.md, gauntlet/, and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL platform_level: 10 20/20, pytest 	est_planthir_level10.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
+

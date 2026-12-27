@@ -1495,10 +1495,34 @@ class GauntletBridge:
         ablate_fn: Callable[..., Sequence[Any]] | None = None,
         stopping_diag_fn: Callable[..., Mapping[str, Any]] | None = None,
         training_metadata: Mapping[str, Any] | None = None,
+        true_param_count: int | None = None,
+        param_count_fn: Callable[[], int] | None = None,
+        is_native_runtime: bool = False,
     ) -> Any:
         """Build a typed gauntlet.v4.LiveModelAdapter around a live CPU/GPU module or policy hook."""
 
         from gauntlet.v4 import LiveModelAdapter
+
+        resolved_true_params: int | None = None
+        if param_count_fn is not None:
+            resolved_true_params = int(param_count_fn())
+        elif true_param_count is not None:
+            resolved_true_params = int(true_param_count)
+
+        if is_native_runtime and resolved_true_params is None:
+            raise ValueError(
+                "NATIVE_ADAPTER_MISSING_TRUE_PARAM_COUNT: supply true_param_count or param_count_fn for native engines"
+            )
+
+        meta = dict(training_metadata or {})
+        if resolved_true_params is not None:
+            meta["actual_param_count"] = resolved_true_params
+            meta["is_native_runtime"] = bool(is_native_runtime)
+            if module is not None and callable(getattr(module, "parameters", None)):
+                try:
+                    meta["proxy_param_count"] = int(sum(int(p.numel()) for p in module.parameters()))
+                except Exception:  # noqa: BLE001
+                    pass
 
         contract = _coerce_v4_io_contract(io_contract)
         return LiveModelAdapter(
@@ -1515,7 +1539,7 @@ class GauntletBridge:
             forward_logits_fn=forward_logits_fn,
             ablate_fn=ablate_fn,
             stopping_diag_fn=stopping_diag_fn,
-            training_metadata=dict(training_metadata or {}),
+            training_metadata=meta,
         )
 
     @staticmethod
@@ -1580,10 +1604,49 @@ class GauntletBridge:
         out_dir: Path | str | None = None,
         fail_fast: bool = True,
         tester_ids: Sequence[str] | None = None,
+        causal_subject: Any = None,
+        causal_mask_fn: Callable[[], Mapping[str, Any]] | None = None,
+        require_causal_mask: bool = False,
     ) -> dict[str, Any]:
-        """Execute GAUNTLET v4 Stage 0 pre-train gate (handshake, data, algorithm, architecture)."""
+        """Execute GAUNTLET v4 Stage 0 pre-train gate (handshake, data, algorithm, architecture, causal leak)."""
 
         from gauntlet.v4 import run_stage0_preflight
+
+        causal_gate: dict[str, Any] | None = None
+        if causal_subject is not None or causal_mask_fn is not None or require_causal_mask:
+            if causal_subject is not None:
+                causal_gate = GauntletBridge.run_ivil_stage0_kill_gate(
+                    causal_subject,
+                    require_causal_mask=bool(require_causal_mask),
+                    fail_fast=False,
+                )
+            elif causal_mask_fn is not None:
+                cm_res = dict(causal_mask_fn())
+                leak_val = float(cm_res.get("max_future_leak", float("nan")))
+                ok_cm = (leak_val == leak_val) and leak_val <= 1e-6
+                causal_gate = {
+                    "passed": ok_cm,
+                    "blocked_training": not ok_cm,
+                    "causal_mask_status": "PASS" if ok_cm else "FAIL",
+                    "max_future_leak": leak_val if (leak_val == leak_val) else None,
+                    "kill_reasons": (
+                        []
+                        if ok_cm
+                        else [f"CAUSAL_LEAKAGE_KILL:max_future_leak={leak_val!r} > 1e-6"]
+                    ),
+                }
+            else:
+                causal_gate = {
+                    "passed": False,
+                    "blocked_training": True,
+                    "causal_mask_status": "UNSUPPORTED",
+                    "kill_reasons": ["CAUSAL_MASK_UNVERIFIED:provide causal_subject or causal_mask_fn"],
+                }
+
+        if causal_gate is not None and not causal_gate["passed"] and fail_fast:
+            raise RuntimeError(
+                f"STAGE0_CAUSAL_LEAKAGE_GATE_FAILED: {'; '.join(causal_gate.get('kill_reasons', ()))}"
+            )
 
         raw = run_stage0_preflight(
             adapter,
@@ -1596,7 +1659,12 @@ class GauntletBridge:
             fail_fast=bool(fail_fast),
             tester_ids=tester_ids,
         )
-        return _enrich_v4_report(raw)
+        enriched = _enrich_v4_report(raw)
+        if causal_gate is not None:
+            enriched["causal_leakage_gate"] = dict(sanitize_for_json(causal_gate))
+            if not causal_gate["passed"]:
+                enriched["preflight_passed"] = False
+        return enriched
 
     @staticmethod
     def run_v4_stage1_checkpoint(
@@ -1612,6 +1680,8 @@ class GauntletBridge:
 
         from gauntlet.v4 import run_stage1_checkpoint
 
+        from .discovery_scorecard import build_three_axis_scorecard
+
         raw = run_stage1_checkpoint(
             adapter,
             limits=limits,
@@ -1620,7 +1690,31 @@ class GauntletBridge:
             leaderboard_path=leaderboard_path,
             tester_overrides=tester_overrides,
         )
-        return _enrich_v4_report(raw)
+        enriched = _enrich_v4_report(raw)
+        enriched["three_axis_scorecard"] = build_three_axis_scorecard(enriched)
+
+        meta = getattr(adapter, "training_metadata", None) or {}
+        if isinstance(meta, Mapping) and meta.get("actual_param_count") is not None:
+            true_p = int(meta["actual_param_count"])
+            proxy_p = meta.get("proxy_param_count")
+            e01_val = None
+            for v in enriched.get("verdicts") or ():
+                if str(v.get("test_id")) == "E01":
+                    e01_val = v.get("value")
+                    break
+            overridden = bool(proxy_p is not None and int(proxy_p) != true_p)
+            enriched["native_param_audit"] = {
+                "true_param_count": true_p,
+                "proxy_param_count": int(proxy_p) if proxy_p is not None else None,
+                "e01_reported_value": e01_val,
+                "is_native_runtime": bool(meta.get("is_native_runtime", False)),
+                "status": (
+                    "E01_PROXY_PARAM_OVERRIDDEN_BY_TRUE_NATIVE_COUNT"
+                    if overridden
+                    else "PARAM_COUNT_MATCHED"
+                ),
+            }
+        return enriched
 
     @staticmethod
     def run_v4_stage2_campaign(
@@ -2052,6 +2146,56 @@ class GauntletBridge:
                     min_seeds=int(min_seeds),
                     out_dir=out_dir,
                 )
+            )
+        )
+
+    @staticmethod
+    def validate_ivil_subject_hooks(subject: Any) -> dict[str, Any]:
+        """Fast Stage-0 dry-run validator executing attached IvilSubject hooks to catch ADAPTER_ERROR early."""
+
+        from gauntlet.ivil import IVIL_PROBE_SPECS, IvilStatus, execute_ivil_probe
+
+        hook_errors: list[dict[str, Any]] = []
+        probe_statuses: dict[str, str] = {}
+        checked_count = 0
+        unsupported_count = 0
+
+        for spec, fn in IVIL_PROBE_SPECS:
+            res = execute_ivil_probe(spec, fn, subject)
+            st = res.status.value
+            probe_statuses[str(spec.probe_id)] = st
+            if res.status == IvilStatus.UNSUPPORTED:
+                unsupported_count += 1
+                continue
+            checked_count += 1
+            if res.status == IvilStatus.ADAPTER_ERROR:
+                rc = dict(res.root_cause or {})
+                hook_errors.append(
+                    {
+                        "probe_id": str(spec.probe_id),
+                        "code": str(rc.get("code") or "ADAPTER_ERROR"),
+                        "error_class": str(rc.get("error_class") or "ADAPTER_CONTRACT_FAILURE"),
+                        "detail": str(rc.get("detail") or res.reason or ""),
+                        "remediation": (
+                            f"Fix hook return schema/types for {spec.probe_id} before starting training."
+                        ),
+                    }
+                )
+
+        passed = len(hook_errors) == 0
+        return dict(
+            sanitize_for_json(
+                {
+                    "schema": "anra-planthir-ivil-hook-validation-v1",
+                    "passed": passed,
+                    "status": "HOOKS_VALID" if passed else "HOOK_SCHEMA_DEFECT",
+                    "subject_id": str(getattr(subject, "subject_id", "unknown")),
+                    "checked_probe_count": checked_count,
+                    "unsupported_probe_count": unsupported_count,
+                    "adapter_error_count": len(hook_errors),
+                    "hook_errors": hook_errors,
+                    "probe_statuses": probe_statuses,
+                }
             )
         )
 

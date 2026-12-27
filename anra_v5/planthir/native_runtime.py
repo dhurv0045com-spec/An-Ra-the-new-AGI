@@ -16,13 +16,16 @@ from .archives import win_long_path
 
 NATIVE_RUNTIME_SPEC_SCHEMA = "anra-planthir-native-runtime-spec-v1"
 NATIVE_BINARY_CUSTODY_SCHEMA = "anra-planthir-native-binary-custody-v1"
+NATIVE_PROFILE_RECEIPT_SCHEMA = "anra-planthir-native-profile-receipt-v1"
+HARDWARE_PRECISION_AUDIT_SCHEMA = "anra-planthir-hardware-precision-audit-v1"
+RESUME_BIT_EXACTNESS_SCHEMA = "anra-planthir-resume-bit-exactness-v1"
 PROXY_PARAM_AUDIT_SCHEMA = "anra-planthir-proxy-param-audit-v1"
 ABLATION_RESTORATION_AUDIT_SCHEMA = "anra-planthir-ablation-restoration-audit-v1"
 SERIAL_BATCH_PARITY_SCHEMA = "anra-planthir-serial-batch-parity-v1"
 RETRY_EXPOSURE_AUDIT_SCHEMA = "anra-planthir-retry-exposure-audit-v1"
 HYBRID_PLAN_SCHEMA = "anra-planthir-ivil-hybrid-plan-v1"
 
-SUPPORTED_NATIVE_LANGUAGES = ("python", "cpp20", "rust")
+SUPPORTED_NATIVE_LANGUAGES = ("python", "cpp20", "rust", "c17", "cuda_nvrtc")
 TRACKED_NATIVE_BINARY_EXTENSIONS = (
     ".exe",
     ".dll",
@@ -33,6 +36,7 @@ TRACKED_NATIVE_BINARY_EXTENSIONS = (
     ".lib",
     ".xirs",
     ".x12s",
+    ".xmsk",
 )
 MECHANISTIC_PROOF_PROBES = ("IVIL-ARCH02", "IVIL-ARCH09", "IVIL-ALG04", "IVIL-ALG05")
 
@@ -175,7 +179,7 @@ def verify_native_binary_custody(
     norm_expected = expected_sha256.strip().lower() if isinstance(expected_sha256, str) and expected_sha256.strip() else None
 
     if spec.binary_path is None:
-        if spec.runtime_language in ("cpp20", "rust") and require_binary_for_compiled:
+        if spec.runtime_language in ("cpp20", "rust", "c17", "cuda_nvrtc") and require_binary_for_compiled:
             defects.append(
                 {
                     "code": "NATIVE_BINARY_PATH_MISSING",
@@ -787,25 +791,292 @@ def compile_ivil_hybrid_plan(
     }
 
 
+@dataclass(frozen=True)
+class HardwareAttestation:
+    """Verified GPU/CPU hardware capability declaration for precision honesty audits."""
+
+    device_name: str
+    sm: int | None = None
+    fp16_tc: bool = False
+    bf16: bool = False
+    fp8: bool = False
+    fp4: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "device_name": self.device_name,
+            "sm": self.sm,
+            "fp16_tc": bool(self.fp16_tc),
+            "bf16": bool(self.bf16),
+            "fp8": bool(self.fp8),
+            "fp4": bool(self.fp4),
+        }
+
+
+@dataclass(frozen=True)
+class NativeProfileReceipt:
+    """Standard per-op profiling receipt for Python/C17/C++20/Rust/CUDA-NVRTC engines."""
+
+    subject_id: str
+    runtime_language: str
+    gemm_ms: float = 0.0
+    attn_ms: float = 0.0
+    deltakv_ms: float = 0.0
+    norm_ms: float = 0.0
+    swiglu_ms: float = 0.0
+    h2d_ms: float = 0.0
+    d2h_ms: float = 0.0
+    arena_peak_bytes: int = 0
+    sanitizer_status: str = "UNRUN"
+    hardware: HardwareAttestation | None = None
+    extra: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if self.runtime_language not in SUPPORTED_NATIVE_LANGUAGES:
+            raise ValueError(
+                f"unsupported runtime_language {self.runtime_language!r}; "
+                f"expected one of {SUPPORTED_NATIVE_LANGUAGES}"
+            )
+        object.__setattr__(self, "extra", dict(self.extra))
+
+    def to_dict(self) -> dict[str, Any]:
+        ops = {
+            "gemm_ms": float(self.gemm_ms),
+            "attn_ms": float(self.attn_ms),
+            "deltakv_ms": float(self.deltakv_ms),
+            "norm_ms": float(self.norm_ms),
+            "swiglu_ms": float(self.swiglu_ms),
+            "h2d_ms": float(self.h2d_ms),
+            "d2h_ms": float(self.d2h_ms),
+        }
+        total_ms = sum(ops.values())
+        hotspot_op = max(ops, key=lambda k: ops[k]) if total_ms > 0.0 else None
+        hotspot_frac = round(ops[hotspot_op] / total_ms, 6) if hotspot_op is not None and total_ms > 0.0 else 0.0
+        return {
+            "schema": NATIVE_PROFILE_RECEIPT_SCHEMA,
+            "subject_id": self.subject_id,
+            "runtime_language": self.runtime_language,
+            **ops,
+            "total_profiled_ms": round(total_ms, 6),
+            "hotspot_op": hotspot_op,
+            "hotspot_fraction": hotspot_frac,
+            "arena_peak_bytes": int(self.arena_peak_bytes),
+            "sanitizer_status": self.sanitizer_status,
+            "hardware": self.hardware.to_dict() if self.hardware is not None else None,
+            "extra": dict(self.extra),
+        }
+
+
+_SM_PRECISION_FLOORS: dict[str, int] = {
+    "fp16_tc": 70,
+    "bf16": 80,
+    "fp8": 89,
+    "fp4": 100,
+}
+
+
+def audit_hardware_precision_honesty(
+    hardware: HardwareAttestation | Mapping[str, Any],
+    claimed_precisions: Sequence[str],
+) -> dict[str, Any]:
+    """Reject unsupported precision acceleration claims (e.g., BF16/FP4 on sm_75 T4)."""
+
+    hw = hardware.to_dict() if isinstance(hardware, HardwareAttestation) else dict(hardware)
+    sm = int(hw["sm"]) if hw.get("sm") is not None else None
+    defects: list[dict[str, Any]] = []
+
+    for raw_p in claimed_precisions:
+        prec = str(raw_p).strip().lower()
+        if prec not in _SM_PRECISION_FLOORS:
+            continue
+        floor_sm = _SM_PRECISION_FLOORS[prec]
+        flag_ok = bool(hw.get(prec, False))
+        sm_ok = (sm is None) or (sm >= floor_sm)
+        if not flag_ok or not sm_ok:
+            reasons: list[str] = []
+            if not sm_ok:
+                reasons.append(f"sm_{sm} < required sm_{floor_sm}")
+            if not flag_ok:
+                reasons.append(f"hardware attestation {prec}=False")
+            defects.append(
+                {
+                    "code": "UNSUPPORTED_HARDWARE_PRECISION_CLAIM",
+                    "precision": prec,
+                    "device_name": str(hw.get("device_name") or "unknown"),
+                    "sm": sm,
+                    "required_sm": floor_sm,
+                    "detail": f"claimed {prec} rejected on {hw.get('device_name')!r}: {'; '.join(reasons)}",
+                }
+            )
+
+    passed = len(defects) == 0
+    return {
+        "schema": HARDWARE_PRECISION_AUDIT_SCHEMA,
+        "passed": passed,
+        "status": "PRECISION_ATTESTED" if passed else "UNSUPPORTED_HARDWARE_PRECISION_CLAIM",
+        "device_name": str(hw.get("device_name") or "unknown"),
+        "sm": sm,
+        "claimed_precisions": [str(p).strip().lower() for p in claimed_precisions],
+        "defects": defects,
+    }
+
+
+def _default_resume_step_runner(*, total_steps: int, resume_at_step: int | None) -> dict[str, Any]:
+    torch.manual_seed(17)
+    x_data = torch.randn(total_steps, 4, 8)
+    y_data = torch.randn(total_steps, 4, 2)
+    model = torch.nn.Linear(8, 2)
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps)
+    cursor = 0
+    opt_step = 0
+    last_loss = 0.0
+
+    def _run_step(m: torch.nn.Module, o: torch.optim.Optimizer, s: Any, idx: int) -> float:
+        o.zero_grad(set_to_none=True)
+        loss = torch.nn.functional.mse_loss(m(x_data[idx]), y_data[idx])
+        loss.backward()
+        o.step()
+        s.step()
+        return float(loss.detach().item())
+
+    stop_first = total_steps if resume_at_step is None else int(resume_at_step)
+    for _ in range(stop_first):
+        last_loss = _run_step(model, opt, sched, cursor)
+        cursor += 1
+        opt_step += 1
+
+    if resume_at_step is not None:
+        snap_m = {k: v.detach().clone() for k, v in model.state_dict().items()}
+        snap_o = opt.state_dict()
+        snap_s = sched.state_dict()
+        snap_cursor = cursor
+        snap_step = opt_step
+
+        model = torch.nn.Linear(8, 2)
+        model.load_state_dict(snap_m)
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+        opt.load_state_dict(snap_o)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps)
+        sched.load_state_dict(snap_s)
+        cursor = snap_cursor
+        opt_step = snap_step
+
+        for _ in range(total_steps - stop_first):
+            last_loss = _run_step(model, opt, sched, cursor)
+            cursor += 1
+            opt_step += 1
+
+    return {
+        "weight_hash": compute_module_weight_digest(model),
+        "opt_step": opt_step,
+        "data_cursor": cursor,
+        "last_loss": last_loss,
+        "last_lr": float(opt.param_groups[0]["lr"]),
+    }
+
+
+def verify_interrupt_resume_bit_exactness(
+    step_runner_factory: Any = None,
+    *,
+    total_steps: int = 8,
+    resume_at_step: int = 4,
+    loss_atol: float = 1e-6,
+    lr_atol: float = 1e-12,
+) -> dict[str, Any]:
+    """L10-RESUME shield verifying N uninterrupted steps match N/2 -> save -> reload -> N/2."""
+
+    runner = step_runner_factory if step_runner_factory is not None else _default_resume_step_runner
+    uninterrupted = dict(runner(total_steps=int(total_steps), resume_at_step=None))
+    resumed = dict(runner(total_steps=int(total_steps), resume_at_step=int(resume_at_step)))
+
+    defects: list[dict[str, Any]] = []
+    if str(uninterrupted.get("weight_hash")) != str(resumed.get("weight_hash")):
+        defects.append(
+            {
+                "code": "WEIGHT_HASH_DRIFT",
+                "uninterrupted": uninterrupted.get("weight_hash"),
+                "resumed": resumed.get("weight_hash"),
+            }
+        )
+    if int(uninterrupted.get("opt_step", -1)) != int(resumed.get("opt_step", -2)):
+        defects.append(
+            {
+                "code": "OPT_STEP_MISMATCH",
+                "uninterrupted": uninterrupted.get("opt_step"),
+                "resumed": resumed.get("opt_step"),
+            }
+        )
+    if int(uninterrupted.get("data_cursor", -1)) != int(resumed.get("data_cursor", -2)):
+        defects.append(
+            {
+                "code": "DATA_CURSOR_MISMATCH",
+                "uninterrupted": uninterrupted.get("data_cursor"),
+                "resumed": resumed.get("data_cursor"),
+            }
+        )
+    loss_diff = abs(float(uninterrupted.get("last_loss", 0.0)) - float(resumed.get("last_loss", 0.0)))
+    if not math.isfinite(loss_diff) or loss_diff > float(loss_atol):
+        defects.append(
+            {
+                "code": "LOSS_DRIFT_ON_RESUME",
+                "loss_diff": loss_diff,
+                "loss_atol": float(loss_atol),
+            }
+        )
+    if "last_lr" in uninterrupted or "last_lr" in resumed:
+        lr_diff = abs(float(uninterrupted.get("last_lr", 0.0)) - float(resumed.get("last_lr", 0.0)))
+        if not math.isfinite(lr_diff) or lr_diff > float(lr_atol):
+            defects.append(
+                {
+                    "code": "LR_SCHEDULE_RESET_OR_DRIFT",
+                    "uninterrupted_lr": uninterrupted.get("last_lr"),
+                    "resumed_lr": resumed.get("last_lr"),
+                    "lr_diff": lr_diff,
+                    "lr_atol": float(lr_atol),
+                }
+            )
+
+    passed = len(defects) == 0
+    return {
+        "schema": RESUME_BIT_EXACTNESS_SCHEMA,
+        "passed": passed,
+        "status": "RESUME_BIT_EXACT" if passed else "RESUME_DRIFT_DETECTED",
+        "total_steps": int(total_steps),
+        "resume_at_step": int(resume_at_step),
+        "loss_diff": loss_diff,
+        "uninterrupted": uninterrupted,
+        "resumed": resumed,
+        "defects": defects,
+    }
+
+
 __all__ = [
     "ABLATION_RESTORATION_AUDIT_SCHEMA",
+    "HARDWARE_PRECISION_AUDIT_SCHEMA",
     "HYBRID_PLAN_SCHEMA",
     "MECHANISTIC_PROOF_PROBES",
     "NATIVE_BINARY_CUSTODY_SCHEMA",
+    "NATIVE_PROFILE_RECEIPT_SCHEMA",
     "NATIVE_RUNTIME_SPEC_SCHEMA",
     "PROXY_PARAM_AUDIT_SCHEMA",
+    "RESUME_BIT_EXACTNESS_SCHEMA",
     "RETRY_EXPOSURE_AUDIT_SCHEMA",
     "SERIAL_BATCH_PARITY_SCHEMA",
     "SUPPORTED_NATIVE_LANGUAGES",
     "TRACKED_NATIVE_BINARY_EXTENSIONS",
+    "HardwareAttestation",
     "HybridExperimentSpec",
+    "NativeProfileReceipt",
     "NativeRuntimeSpec",
     "audit_attempted_vs_successful_retries",
+    "audit_hardware_precision_honesty",
     "audit_no_tracked_native_binaries",
     "audit_serial_vs_batched_parity",
     "audit_true_parameter_count",
     "compile_ivil_hybrid_plan",
     "compute_module_weight_digest",
     "verify_ablation_weight_restoration",
+    "verify_interrupt_resume_bit_exactness",
     "verify_native_binary_custody",
 ]
