@@ -1182,3 +1182,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | JANUS A pilot and revision B registration
 - All six trainings replayed. Full scored 5,445/6,912 on new structured schedules. Rejections and routing failed the gates.
 - Added paired GAUNTLET review and registered fresh tests of exact rejection conditioning before running revision B.
+
+### 2026-12-27 | Codex | JANUS B implementation
+- Added rejection counts and a stricter early-exit rule. Compared count matrices against all 40,320 permutations on eight histories at four prefix lengths. Eleven tests passed.

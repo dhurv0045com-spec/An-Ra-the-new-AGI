@@ -3,6 +3,7 @@
 import torch
 
 from .lessons import PANELS, UNSEEN, episode, teach
+from .mind import exact as solver
 from .mind import fixed
 
 MODES = ("full", "random", "recent", "positive", "single", "always", "fixed")
@@ -17,7 +18,13 @@ def evaluate(model, seed, n, arm):
             9000000 + 100 * seed + j, n, panel
         )
         block = {}
-        for mode in MODES if arm == "unified" else ("meridian",):
+        for mode in (
+            (*MODES, "exact")
+            if arm == "conditioned"
+            else MODES
+            if arm == "unified"
+            else ("meridian",)
+        ):
             h = history.clone()
             if mode == "recent":
                 h[:, :4] = 0
@@ -27,7 +34,13 @@ def evaluate(model, seed, n, arm):
             choices = []
 
             def predict(q, h=h, mode=mode):
-                return fixed(h, q) if mode == "fixed" else model(h, q, mode)
+                return (
+                    solver(h, q)
+                    if mode == "exact"
+                    else fixed(h, q)
+                    if mode == "fixed"
+                    else model(h, q, mode)
+                )
 
             work = 0
             for turn in range(3):
@@ -64,9 +77,10 @@ def evaluate(model, seed, n, arm):
 
 def summarize(results):
     seeds = sorted(results)
+    modes = (*MODES, "exact") if "exact" in results[seeds[0]]["stay"] else MODES
     totals = {}
     checks = {}
-    for m in (*MODES, "meridian"):
+    for m in (*modes, "meridian"):
         panels = {k: sum(results[s][k][m]["correct"] for s in seeds) for k in PANELS}
         rows = [results[s][k][m] for k in PANELS for s in seeds]
         wins = [sum(results[s][k][m]["correct"] for k in UNSEEN) for s in seeds]
@@ -82,7 +96,7 @@ def summarize(results):
             "calls": sum(r["calls"] for r in rows),
         }
     n = sum(results[s]["stay"]["full"]["words"] for s in seeds)
-    for m in (*MODES[1:], "meridian"):
+    for m in (*modes[1:], "meridian"):
         deltas = [
             a - b
             for a, b in zip(totals["full"]["unseen"], totals[m]["unseen"], strict=True)

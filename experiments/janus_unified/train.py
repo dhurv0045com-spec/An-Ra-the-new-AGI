@@ -20,7 +20,7 @@ from . import mind
 from .lessons import batch
 from .screen import MODES, evaluate, summarize
 
-ARMS = ("meridian", "unified")
+ARMS = ("meridian", "conditioned")
 
 
 def objective(model, h, q, y):
@@ -103,7 +103,7 @@ def fit(folder, arm, seed, steps, n, source):
     stage0 = qualify(model, live, path / "stage0")
     print(name, "stage0", stage0, flush=True)
     opt = torch.optim.AdamW(
-        model.parameters(), lr=0.003 if arm == "unified" else 0.0008
+        model.parameters(), lr=0.003 if arm == "conditioned" else 0.0008
     )
     start = time.perf_counter()
     curve = []
@@ -164,7 +164,10 @@ def fit(folder, arm, seed, steps, n, source):
         checkpoint_path=path / "weights.pt",
         io_contract=live.io_contract,
         loader_entrypoint="experiments.janus_unified.mind:restore",
-        snapshot_files=[Path(mind.__file__)],
+        snapshot_files=[
+            Path(mind.__file__),
+            Path(mind.__file__).with_name("constraints.py"),
+        ],
     )
     row = {
         "name": name,
@@ -198,7 +201,7 @@ def plan(source, seeds, steps):
         json.dumps(
             compile_campaign_plan(
                 CampaignDesignSpec(
-                    campaign_id=f"BALAH-J2U-{steps}",
+                    campaign_id=f"BALAH-J2UB-{steps}",
                     source_commit=source,
                     question="Can active neural mapping transfer across new rule histories?",
                     rival="A causal backbone or simpler policy suffices.",
@@ -224,14 +227,16 @@ def plan(source, seeds, steps):
                         },
                     ),
                     contrasts=(
-                        {"control_arm": "meridian", "treatment_arm": "unified"},
+                        {"control_arm": "meridian", "treatment_arm": "conditioned"},
                     ),
-                    interventions=MODES,
+                    interventions=(*MODES, "exact"),
                     required_observables=("correct", "brier", "refined"),
                     decision_gates=(
                         {
                             "registration": digest(
-                                (ROOT / "docs/BALAH/JANUS_UNIFIED_PLAN.md").read_text()
+                                (
+                                    ROOT / "docs/BALAH/JANUS_UNIFIED_B_PLAN.md"
+                                ).read_text()
                             )
                         },
                     ),
@@ -251,7 +256,7 @@ def run(folder, smoke, replay):
     torch.use_deterministic_algorithms(True)
     if folder.resolve().is_relative_to(ROOT.resolve()):
         raise ValueError("external receipts only")
-    seeds, steps, n = ((201,), 2, 4) if smoke else ((211, 223, 227), 256, 96)
+    seeds, steps, n = ((301,), 2, 4) if smoke else ((307, 311, 313), 256, 96)
     folder.mkdir(exist_ok=replay)
 
     def read(file):
@@ -262,7 +267,7 @@ def run(folder, smoke, replay):
         if replay
         else git("rev-parse", "HEAD")
     )
-    scope = ("experiments", "anra_v5", "gauntlet", "docs/BALAH/JANUS_UNIFIED_PLAN.md")
+    scope = ("experiments", "anra_v5", "gauntlet", "docs/BALAH/JANUS_UNIFIED_B_PLAN.md")
     if git("status", "--porcelain", "--", *scope) or git(
         "diff", "--name-only", source, "HEAD", "--", *scope
     ):

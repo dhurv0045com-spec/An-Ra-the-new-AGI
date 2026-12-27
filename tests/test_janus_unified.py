@@ -45,3 +45,36 @@ def test_controls():
         for row in rows.values():
             assert all(len(set(p)) == 3 for p in zip(*row["choices"], strict=True))
     torch.testing.assert_close(before, m.state_dict(), atol=0, rtol=0)
+
+
+def test_constraints_by_independent_enumeration():
+    from itertools import permutations
+
+    from experiments.janus_unified.constraints import counts
+    from experiments.janus_unified.lessons import teach
+
+    orders = torch.tensor(list(permutations(range(8))))
+    history, pool, answers, _, _ = episode(123, 8, "switch")
+    for turn in range(4):
+        base, accepted = counts(history)
+        for i, h in enumerate(history):
+            valid = (h[10:, :8][:, orders] == h[10:, 8:16][:, None, :]).all(-1).all(0)
+            truth = (h[4, :8][orders][None, :, :] == h[4:10, 8:16][:, None, :]).all(-1)
+            paid = (truth == (h[4:10, 18] > 0)[:, None]).all(0)
+            for selector, expected in ((valid, base[i]), (valid & paid, accepted[i])):
+                actual = torch.stack(
+                    [torch.bincount(c, minlength=8) for c in orders[selector].T]
+                )
+                assert torch.equal(actual, expected)
+        if turn < 3:
+            teach(history, turn, pool[:, turn], answers[:, turn])
+
+
+def test_contradiction_fallback():
+    from experiments.janus_unified.constraints import condition
+
+    h, _, _ = batch(123, 0, 5)
+    h[:, 10:] = 1
+    h[:, 11, 8:16] = -1
+    prior = torch.rand(5, 8, 8).softmax(-1)
+    assert torch.equal(condition(h, prior), prior)

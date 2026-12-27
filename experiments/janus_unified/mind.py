@@ -5,6 +5,8 @@ from torch import nn
 
 from experiments.meridian.mind import Meridian
 
+from .constraints import condition
+
 
 def read(weights, q):
     return ((q @ weights.transpose(-1, -2)) + 1).mul(0.5).clamp(0.0001, 0.9999)
@@ -80,12 +82,16 @@ class Unified(nn.Module):
         if q is None:
             return numeric(self, h)
         edges = self.belief(h)
+        if isinstance(self, Conditioned):
+            edges = condition(h, edges)
         fast = read(edges, q)
         cert = (fast - 0.5).abs() * 2
         stats = torch.stack([cert.mean(-1), cert.amin(-1), cert.amax(-1)], -1)
         confidence = self.critic(stats.detach()).squeeze(-1)
         # A shared refinement benefits the entire set of simultaneous queries.
         route = confidence.mean(-1) < 0.90
+        if isinstance(self, Conditioned):
+            route = route | ((edges.sum(-2) - 1).abs().amax(-1) > 0.05)
         if mode == "single":
             route = torch.zeros_like(route)
         if mode == "always" or self.training:
@@ -97,6 +103,15 @@ class Unified(nn.Module):
         else:
             p = fast
         return p, confidence, route, fast
+
+
+class Conditioned(Unified):
+    """Unified weights with explicit recent-label compatibility."""
+
+
+def exact(h, q):
+    p = read(condition(h), q)
+    return p, p.maximum(1 - p).mean(-1), torch.zeros(len(q), dtype=torch.bool), p
 
 
 class Backbone(Meridian):
@@ -123,7 +138,7 @@ def fixed(h, q):
 
 
 def build(arm):
-    return {"unified": Unified, "meridian": Backbone}[arm]()
+    return {"conditioned": Conditioned, "unified": Unified, "meridian": Backbone}[arm]()
 
 
 def adapter(model, name):

@@ -16,7 +16,7 @@ def review(folder):
     report = read("report.json")
     seeds = tuple(report["seeds"])
     steps = report["records"][0]["steps"]
-    if (seeds, steps) not in [((201,), 2), ((211, 223, 227), 256)] or plan(
+    if (seeds, steps) not in [((301,), 2), ((307, 311, 313), 256)] or plan(
         report["source"], seeds, steps
     ) != read("plan.json"):
         raise ValueError("unregistered screen")
@@ -36,7 +36,9 @@ def review(folder):
                 raise ValueError("job mismatch")
             for panel in PANELS:
                 block = job["metrics"][panel]
-                if set(block) != set(MODES if arm == "unified" else ("meridian",)):
+                if set(block) != set(
+                    (*MODES, "exact") if arm == "conditioned" else ("meridian",)
+                ):
                     raise ValueError("missing controls")
                 data[seed][panel].update(block)
                 for m, row in block.items():
