@@ -79,7 +79,21 @@ def summary(rows):
     return out
 
 
-def run(folder, weights, smoke, replay):
+def run(folder, weights, smoke, replay, drift=False):
+    if drift:
+        from experiments import dia24
+
+        arms = dia24.ARMS
+        study = dia24.lifetime
+        aggregate = dia24.summarize
+        protocol = "docs/BALAH/MILESTONE3C_PLAN.md"
+        contrasts = [("adaptive", c) for c in arms[:-1]]
+    else:
+        arms, study, aggregate = ARMS, lifetime, summary
+        protocol = "docs/BALAH/MILESTONE3B_PLAN.md"
+        contrasts = [("hundred", c) for c in READERS] + [
+            ("override", c) for c in ("equal", "hundred")
+        ]
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     if folder.resolve().is_relative_to(ROOT.resolve()):
@@ -90,7 +104,7 @@ def run(folder, weights, smoke, replay):
     source = (
         read(folder / "report.json")["source"] if replay else git("rev-parse", "HEAD")
     )
-    scope = ("experiments", "docs/BALAH/MILESTONE3B_PLAN.md", "gauntlet", "anra_v5")
+    scope = ("experiments", protocol, "gauntlet", "anra_v5")
     if git("status", "--porcelain", "--", *scope) or git(
         "diff", "--name-only", source, "HEAD", "--", *scope
     ):
@@ -106,7 +120,8 @@ def run(folder, weights, smoke, replay):
     seeds = tuple(range(4 if smoke else 64))
     plan = compile_campaign_plan(
         CampaignDesignSpec(
-            campaign_id="BALAH-M3B" + ("-SMOKE" if smoke else ""),
+            campaign_id=("BALAH-M3C" if drift else "BALAH-M3B")
+            + ("-SMOKE" if smoke else ""),
             source_commit=source,
             question="Do past tasks improve strategy selection under transfer?",
             rival="One fixed rule suffices.",
@@ -119,33 +134,29 @@ def run(folder, weights, smoke, replay):
                     "optimizer": "none",
                     "recipe": m,
                 }
-                for m in ARMS
+                for m in arms
             ),
             seeds=seeds,
             blocks=(
                 {
                     "block_id": "life",
-                    "arms": ARMS,
+                    "arms": arms,
                     "seeds": seeds,
                     "updates": 100,
                     "scale": "cpu",
                 },
             ),
             contrasts=tuple(
-                {"control_arm": m, "treatment_arm": "hundred"} for m in READERS
-            )
-            + tuple(
-                {"control_arm": m, "treatment_arm": "override"}
-                for m in ("equal", "hundred")
+                {"control_arm": c, "treatment_arm": m} for m, c in contrasts
             ),
-            interventions=("history", "fanout", "reversal"),
+            interventions=("noise", "drift", "history")
+            if drift
+            else ("history", "fanout", "reversal"),
             exposure={"tasks": 100, "purchases": 3},
             decision_gates=(
                 {
                     "weights": expected,
-                    "plan": digest(
-                        (ROOT / "docs/BALAH/MILESTONE3B_PLAN.md").read_text()
-                    ),
+                    "plan": digest((ROOT / protocol).read_text()),
                 },
             ),
         )
@@ -154,13 +165,13 @@ def run(folder, weights, smoke, replay):
         atomic(folder / "plan.json", plan)
     if read(folder / "plan.json") != json.loads(json.dumps(plan)) or len(
         plan["jobs"]
-    ) != len(seeds) * len(ARMS):
+    ) != len(seeds) * len(arms):
         raise ValueError("scope drift")
     model = adapter.module.eval()
     pre = qualify(model, adapter, stage / "stage0")
     rows = []
     for i in seeds:
-        row = lifetime(model, i, smoke)
+        row = study(model, i, smoke)
         path = folder / f"life-{i}.json"
         if not replay:
             atomic(path, row)
@@ -181,7 +192,9 @@ def run(folder, weights, smoke, replay):
             "model_id": m,
             "device": "cpu",
             "case_outcomes": {
-                str(i): r["panels"]["fanout"]["scores"][m][1]["first"]
+                str(i): r["panels"]["gradual" if drift else "fanout"]["scores"][m][1][
+                    "first"
+                ]
                 for i, r in enumerate(rows)
             },
             "training_metadata": {
@@ -192,7 +205,7 @@ def run(folder, weights, smoke, replay):
                 "unit": "public lesson exposures",
             },
         }
-        for m in ARMS
+        for m in arms
     ]
     gate = Bridge.run_v4_stage2_campaign(reports, out_dir=stage / "stage2")
     if (
@@ -204,7 +217,7 @@ def run(folder, weights, smoke, replay):
     ):
         raise ValueError(gate["counts"])
     report = dict(
-        summary(rows),
+        aggregate(rows),
         source=source,
         weights=expected,
         stage0=pre,
@@ -219,8 +232,7 @@ def run(folder, weights, smoke, replay):
         raise ValueError("report drift")
     print(
         report["history_digest"],
-        report["reader_pass"],
-        report["planning_pass"],
+        report["checks"] if drift else (report["reader_pass"], report["planning_pass"]),
         report["stage2"],
     )
 
@@ -231,4 +243,5 @@ if __name__ == "__main__":
     p.add_argument("weights", type=Path)
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--replay", action="store_true")
+    p.add_argument("--drift", action="store_true")
     run(**vars(p.parse_args()))

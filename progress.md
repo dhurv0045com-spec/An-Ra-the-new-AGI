@@ -1241,3 +1241,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-24 registration
 - Registered independent corruption and wiring changes, unknown-rate inference and transfer controls. Eight platform health gates passed.
+
+### 2026-12-28 | Codex | DIA-24 implementation
+- Marginalized unknown bit error rates, tracked switching likelihood and added chronological leakage checks. 24 tests passed.
