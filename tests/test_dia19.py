@@ -40,3 +40,14 @@ def test_same_first_probe():
     for m in rows[0]["arms"]:
         assert len({r["arms"][m][0]["action"] for r in rows}) == 1
         assert len({tuple(r["arms"][m][0]["pred"]) for r in rows}) == 1
+
+
+@pytest.mark.parametrize("panel", BLOCKS)
+def test_cross(panel):
+    row = trial(panel, 206002, True)
+    verify(row, True)
+    assert row["arms"]["pair"][0] == row["arms"]["repair"][0]
+    assert row["arms"]["repair_reader"][0]["pred"] == row["arms"]["repair"][0]["pred"]
+    row["arms"]["value_reader"][1]["action"] = -1
+    with pytest.raises(ValueError, match="unmatched"):
+        verify(row, True)

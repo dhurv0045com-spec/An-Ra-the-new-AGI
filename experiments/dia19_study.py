@@ -7,7 +7,25 @@ import numpy as np
 from experiments.dia19 import ACTIONS, TARGETS, Belief, N, effects, links
 
 BLOCKS = ("clean", "noisy", "rewired", "both")
-ARMS = ("random", "degree", "entropy", "value", "extended_random", "pair", "repair")
+ARMS = (
+    "random",
+    "degree",
+    "entropy",
+    "value",
+    "extended_random",
+    "pair",
+    "repair",
+)
+MATCHED = (
+    "extended_random",
+    "value",
+    "pair",
+    "repair",
+    "repair_reader",
+    "value_reader",
+)
+CROSS = (("repair_reader", "value"), ("value_reader", "repair"))
+MATCH_PAIRS = tuple(("repair", b) for b in MATCHED if b != "repair")
 PAIRS = (
     ("entropy", "random"),
     ("entropy", "degree"),
@@ -65,7 +83,7 @@ def world(panel, seed):
     return edges, actual, root, reply
 
 
-def trial(panel, seed):
+def trial(panel, seed, matched=False):
     edges, actual, root, replies = world(panel, seed)
     gold = [simulate(actual, root, t) for t in TARGETS]
     beliefs = [Belief(edges, False), Belief(edges, True)]
@@ -73,8 +91,8 @@ def trial(panel, seed):
     adj = links(edges)
     hub = sorted(ACTIONS, key=lambda k: -len(adj[k]))[:2]
     arms = {}
-    for m in ARMS:
-        model = beliefs[m in ("extended_random", "pair", "repair")]
+    for m in MATCHED if matched else ARMS:
+        model = beliefs[m in ("extended_random", "pair", "repair", "repair_reader")]
         mass = model.prior
         fixed = (
             random_pair
@@ -82,9 +100,18 @@ def trial(panel, seed):
             else hub
             if m == "degree"
             else model.choose(mass, ACTIONS, "pair")
-            if m == "pair"
+            if m == "pair" and not matched
             else None
         )
+        if matched and m == "pair":
+            first = model.choose(mass, ACTIONS, "repair")[0]
+            second = max(
+                (a for a in ACTIONS if a != first),
+                key=lambda a: round(model.utility(mass, (first, a)), 12),
+            )
+            fixed = (first, second)
+        if m in dict(CROSS):
+            fixed = [v["action"] for v in arms[dict(CROSS)[m]][:2]]
         history = []
         for i in range(3):
             pred, source = model.predict(mass)
@@ -119,14 +146,19 @@ def trial(panel, seed):
     }
 
 
-def verify(row):
+def verify(row, matched=False):
+    if matched:
+        for a, b in (*CROSS, ("pair", "repair")):
+            for i in range(1 if a == "pair" else 2):
+                if row["arms"][a][i]["action"] != row["arms"][b][i]["action"]:
+                    raise ValueError("unmatched actions")
     _e, a, r, y = world(row["panel"], row["seed"])
     truth = effects(a)[r].tolist()
     if (
         row["gold"] != truth[5:]
         or row["root"] != r
         or row["replies"] != y
-        or set(row["arms"]) != set(ARMS)
+        or set(row["arms"]) != set(MATCHED if matched else ARMS)
     ):
         raise ValueError("world drift")
     for hist in row["arms"].values():
@@ -142,18 +174,32 @@ def verify(row):
                 raise ValueError("score drift")
 
 
-def summarize(rows):
+def summarize(rows, matched=False):
     blocks = {}
     for panel in (*BLOCKS, "overall"):
         sample = [r for r in rows if panel == "overall" or r["panel"] == panel]
         scores = {}
-        for m in ARMS:
+        for m in MATCHED if matched else ARMS:
             histories = [r["arms"][m] for r in sample]
             scores[m] = {
                 "curve": [sum(h[t]["correct"] for h in histories) for t in range(3)],
                 "root": sum(
                     h[-1]["source"] == r["root"]
                     for h, r in zip(histories, sample, strict=True)
+                ),
+                "broke": sum(
+                    a == g and b != g
+                    for h, r in zip(histories, sample, strict=True)
+                    for a, b, g in zip(
+                        h[1]["pred"], h[2]["pred"], r["gold"], strict=True
+                    )
+                ),
+                "fixed": sum(
+                    a != g and b == g
+                    for h, r in zip(histories, sample, strict=True)
+                    for a, b, g in zip(
+                        h[1]["pred"], h[2]["pred"], r["gold"], strict=True
+                    )
                 ),
                 "second_changed": sum(
                     h[1]["action"] != r["arms"]["pair"][1]["action"]
@@ -162,7 +208,7 @@ def summarize(rows):
             }
         blocks[panel] = {"n": len(sample), "scores": scores}
     contrasts = {}
-    for a, b in PAIRS:
+    for a, b in MATCH_PAIRS if matched else PAIRS:
         diff = np.array(
             [r["arms"][a][-1]["correct"] - r["arms"][b][-1]["correct"] for r in rows]
         )

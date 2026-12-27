@@ -15,6 +15,8 @@ from experiments.dia19 import N, effects
 from experiments.dia19_study import (
     ARMS,
     BLOCKS,
+    MATCH_PAIRS,
+    MATCHED,
     PAIRS,
     simulate,
     summarize,
@@ -24,21 +26,27 @@ from experiments.dia19_study import (
 )
 
 
-def design(source, smoke):
+def design(source, smoke, matched=False):
+    arms = MATCHED if matched else ARMS
     blocks = []
     for i, p in enumerate(BLOCKS):
-        s = 195000 + i * 100 if smoke else 191000 + i * 1000
+        s = (
+            (205000 if matched else 195000) + i * 100
+            if smoke
+            else (201000 if matched else 191000) + i * 1000
+        )
         blocks.append(
             {
                 "block_id": p,
-                "arms": ARMS,
+                "arms": arms,
                 "updates": 2,
                 "scale": "symbolic",
                 "seeds": list(range(s, s + (8 if smoke else 128))),
             }
         )
     spec = CampaignDesignSpec(
-        campaign_id="BALAH-DIA19" + ("-SMOKE" if smoke else ""),
+        campaign_id=("BALAH-DIA19D" if matched else "BALAH-DIA19")
+        + ("-SMOKE" if smoke else ""),
         source_commit=source,
         question="Can an active learner predict unseen intervention effects?",
         rival="Random probes and a fixed graph suffice.",
@@ -51,15 +59,29 @@ def design(source, smoke):
                 "optimizer": "none",
                 "recipe": m,
             }
-            for m in ARMS
+            for m in arms
         ),
         blocks=tuple(blocks),
         seeds=tuple(s for b in blocks for s in b["seeds"]),
-        contrasts=tuple({"control_arm": b, "treatment_arm": a} for a, b in PAIRS),
+        contrasts=tuple(
+            {"control_arm": b, "treatment_arm": a}
+            for a, b in (MATCH_PAIRS if matched else PAIRS)
+        ),
         required_observables=("pred", "correct", "source"),
         interventions=("root", "edge", "sensor"),
         decision_gates=(
-            {"registration": digest((ROOT / "docs/BALAH/DIA19_PLAN.md").read_text())},
+            {
+                "registration": digest(
+                    (
+                        ROOT
+                        / (
+                            "docs/BALAH/DIA19D_PLAN.md"
+                            if matched
+                            else "docs/BALAH/DIA19_PLAN.md"
+                        )
+                    ).read_text()
+                )
+            },
         ),
         exposure={"interventions": 2, "unseen": 5},
     )
@@ -100,7 +122,8 @@ def preflight(blocks, stage):
     require(parity["passed"] and serial == batch, "oracle drift")
 
 
-def run(folder, smoke, replay):
+def run(folder, smoke, replay, matched=False):
+    arms = MATCHED if matched else ARMS
     require(not folder.resolve().is_relative_to(ROOT.resolve()), "outside Git only")
     folder.mkdir(exist_ok=replay)
     source = (
@@ -108,13 +131,18 @@ def run(folder, smoke, replay):
         if replay
         else git("rev-parse", "HEAD")
     )
-    scope = ("experiments", "anra_v5", "gauntlet", "docs/BALAH/DIA19_PLAN.md")
+    scope = (
+        "experiments",
+        "anra_v5",
+        "gauntlet",
+        ("docs/BALAH/DIA19D_PLAN.md" if matched else "docs/BALAH/DIA19_PLAN.md"),
+    )
     require(
         not git("status", "--porcelain", "--", *scope)
         and not git("diff", "--name-only", source, "HEAD", "--", *scope),
         "source drift",
     )
-    plan = design(source, smoke)
+    plan = design(source, smoke, matched)
     if not replay:
         write_json_safe(folder / "plan.json", plan)
     require(read(folder / "plan.json") == plan, "protocol drift")
@@ -128,15 +156,15 @@ def run(folder, smoke, replay):
         p = block["block_id"]
         print(p, flush=True)
         for seed in block["seeds"]:
-            row = trial(p, seed)
+            row = trial(p, seed, matched)
             path = folder / f"history-{seed}.json"
             if not replay:
                 write_json_safe(path, row)
             saved = read(path)
             require(digest(saved) == digest(row), "replay drift")
-            verify(saved)
+            verify(saved, matched)
             rows.append(saved)
-            jobs.extend(f"{p}-{m}-{seed}" for m in ARMS)
+            jobs.extend(f"{p}-{m}-{seed}" for m in arms)
     require(sorted(jobs) == sorted(j["job_id"] for j in plan["jobs"]), "scope mismatch")
     reports = [
         {
@@ -153,7 +181,7 @@ def run(folder, smoke, replay):
                 "effective_batch_size": 1,
             },
         }
-        for m in ARMS
+        for m in arms
     ]
     gate = Bridge.run_v4_stage2_campaign(reports)
     write_json_safe(stage / "stage2.json", gate)
@@ -166,7 +194,7 @@ def run(folder, smoke, replay):
         "campaign error",
     )
     result = dict(
-        summarize(rows),
+        summarize(rows, matched),
         source=source,
         jobs=len(jobs),
         stage2=gate["counts"],
@@ -184,4 +212,5 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--matched", action="store_true")
     run(**vars(parser.parse_args()))

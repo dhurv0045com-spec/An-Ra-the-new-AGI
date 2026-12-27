@@ -1208,3 +1208,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | DIA-19 evidence and registered follow-up
 - Replayed 3,584 jobs. Repair scored 2,023/2,560. Predictive value alone missed the comparison against entropy.
 - Registered a matched first-action control and crossed readers before fresh scoring.
+
+### 2026-12-27 | Codex | DIA-19D matched controls
+- Added identical-first intervention comparisons, same-transcript reader swaps and prediction reversal counts.
