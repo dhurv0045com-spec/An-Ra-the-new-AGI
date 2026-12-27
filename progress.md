@@ -1221,3 +1221,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | Janus 3 models
 - Added direct and residual four-expert reliability readers, separate sensor streams, registered CPU runner and replay checks. Training pending.
+
+### 2026-12-28 | Codex | Milestone 3 registration
+- Paused the separate Janus 3 pilot after seed 43 failed GAUNTLET serial parity. No promotion.
+- Registered DIA-20 through DIA-23 lifetime transfer and two-action testing using frozen Unified B.
