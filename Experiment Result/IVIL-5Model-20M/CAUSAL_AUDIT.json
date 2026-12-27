@@ -1,0 +1,120 @@
+{
+  "before": {
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "rows": {
+      "xavier_iron_20m": {
+        "max_future_leak": 1.704667091369629,
+        "future_sensitivity": 3.8619589805603027,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20204171,
+        "connected": 20204171,
+        "finite": true
+      },
+      "xavier_cpp_20m": {
+        "max_future_leak": 0.01253141462802887,
+        "future_sensitivity": 1.5071816444396973,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20204165,
+        "connected": 20204165,
+        "finite": true
+      },
+      "xavier10_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 3.2516298294067383,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20199114,
+        "connected": 20199114,
+        "finite": true
+      },
+      "xavier12_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 2.9215846061706543,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20185860,
+        "connected": 20185860,
+        "finite": true
+      },
+      "briareus_v4_20m": {
+        "max_future_leak": 0.4360058903694153,
+        "future_sensitivity": 2.803018093109131,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20168654,
+        "connected": 4579328,
+        "finite": true
+      },
+      "transformer_control_20m": {
+        "max_future_leak": 0.36159205436706543,
+        "future_sensitivity": 3.0919346809387207,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20528013,
+        "connected": 20498184,
+        "finite": true
+      }
+    }
+  },
+  "after": {
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "rows": {
+      "xavier_iron_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 3.581831932067871,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20204171,
+        "connected": 20204171,
+        "finite": true
+      },
+      "xavier_cpp_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 1.5059082508087158,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20204165,
+        "connected": 20204165,
+        "finite": true
+      },
+      "xavier10_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 3.2516298294067383,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20199114,
+        "connected": 20199114,
+        "finite": true
+      },
+      "xavier12_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 2.9215846061706543,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20185860,
+        "connected": 20185860,
+        "finite": true
+      },
+      "briareus_v4_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 3.110013246536255,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20168654,
+        "connected": 4579328,
+        "finite": true
+      },
+      "transformer_control_20m": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 3.059826135635376,
+        "cut_position": 8,
+        "seq_len": 16,
+        "total": 20528013,
+        "connected": 20498184,
+        "finite": true
+      }
+    }
+  }
+}

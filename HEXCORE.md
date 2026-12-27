@@ -1,5 +1,11 @@
 # Hexcore research index
 
+[Xavier 14.2 raw training and 16-skill retention](Experiment%20Result/Xavier14/RAW.md)
+
+[Xavier 14.1 neural reasoning and online acquisition](Experiment%20Result/Xavier14/NEURAL.md)
+
+[Xavier 14 | Paired continual training, native parity and assisted reasoning](Experiment%20Result/Xavier14/README.md)
+
 [Xavier 13 | 20M model, GPU qualification and notebook handoff](Experiment%20Result/Xavier13/README.md)
 
 [Xavier Iron (pure Rust zero-dependency engine) 4-way benchmark](Experiment%20Result/Xavier-Iron/README.md)

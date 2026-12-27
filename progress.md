@@ -947,6 +947,57 @@ Published paired scores, regression details and the offline handoff. Rechecked t
 - Identified non-causal future-token leakage in `briareus_v4_20m`/`transformer_control_20m` (`loss=0.0001`, `CF_4V=0.0`), shared `ARCH11`/`ARCH12`/`ARCH13` bottlenecks, worker `ALG06`/`ARCH05` adapter errors, and missing `joint_*`/`AGI_DISCOVERY_SYNTHESIS.md` in archive.
 - Verified `native-audit` PASS; pushed report and curated metrics to `origin/anra-hexcore`.
 
+### 2026-12-27 - Codex - Six-model causal follow-up
+Found four leaking architectures and a 4.58M connected Briareus byte encoder. Fixed PyTorch training paths, worker probes and ties. RTX 4050 suffix changes now leave all six prefixes unchanged. Ten tests passed. Native prefix parity and full retraining remain open.
+
+### 2026-12-27 - Codex - Causal rerun notebook
+Pinned the separate Kaggle rerun to 9fc981b5 and compiled its code cells. No Kaggle execution claimed.
+
+### 2026-12-27 - Codex - Xavier 14 paired pilot
+Built integrated neural path with bounded replay, projected Adam updates, structured agent routing and CUDA comparison. Platform gates passed. Initial GPU connectivity and causality checks passed before final width selection.
+
+### 2026-12-27 - Codex - Xavier 14 confidence
+Preflight caught an isolated confidence head before training. Added bounded confidence scaling to byte distributions.
+
+### 2026-12-27 - Codex - Xavier 14 paired training and native verification
+Both 48-step arms completed on CUDA. Initial I02 failed. Isolated per-prompt tensor shapes for rescoring. C, C++ and Rust prefix mixing agreed with CUDA within 4.77e-7.
+
+### 2026-12-27 - Codex - Xavier 14 active inquiry
+Verified six-query clean and corrupted transfer, 110 unseen predictions across twelve in-family rules, persisted the complete legacy agent, and passed 28 regression tests. Added separate assisted ranking evaluation.
+
+### 2026-12-27 - Codex - Assisted budget diagnostics
+First assisted pass returned 13 passes and A04 unavailable. Added measured operation counts and normalized score changes under a one-step budget.
+
+### 2026-12-27 - Codex - Xavier 14 results
+Final assisted scoring passed 14/14 live and cold. Neural core passed five with eight failures and one unavailable. Published the paired GPU report and curated scores. All 28 tests passed. Multi-seed confirmation remains open.
+
+### 2026-12-27 - Codex - Neural Xavier 14 follow-up
+All seven platform and judge checks passed. Added shared neural transition head and paired qualification protocol.
+
+### 2026-12-27 - Codex - Neural depth and online learning
+First neural scorer passed all 14 checks but missed two previously correct long chains. Broadened generated operands to all valid intermediate states. Added isolated online predictors requiring validation.
+
+### 2026-12-27 - Codex - Neural Xavier 14 stability
+Wider training fixed depth-six misses. One previously correct one-shot answer changed. Preserve the prior for underdetermined or contradictory maps. Added matched measurements, deeper probes and six online transfer tasks.
+
+### 2026-12-27 - Codex - Xavier 14.1 neural results
+RTX 4050 neural scorer passed 14/14 before and after online acquisition and cold reload. 137/160 correct, 98 gains and zero losses. Six named tasks retained, noise rejected, 33 tests passed. Published known-panel limits and reproducible commands.
+
+### 2026-12-27 - Codex - Raw Xavier 14
+Seven platform gates passed. Added equivalent opt-in parallel delta reads and a full-weight byte-only experiment with matched control.
+
+### 2026-12-27 - Codex - Autocast compatibility
+The first BF16 training forward exposed a halting-weight dtype mismatch. Match FP32 mixing operands.
+
+### 2026-12-27 - Codex - Continual storage and replay follow-up
+First raw run updated all weights but regressed. Added replay distillation and training-only attention supervision. Retained 16 predictors across 137 checks with eight resident slots.
+
+### 2026-12-27 - Codex - Isolate unseen mapping induction
+Two matched raw runs corrected six and four targeted cases with substantial regressions. Added induction-only synthetic curriculum with content-byte emphasis and teacher retention. Added raw-only and cache/gradient tests.
+
+### 2026-12-27 - Codex - Raw results and retention package
+Three full-network pilots, 115 changed tensors each. Best recovery 6/23 with other regressions. Published all results. Verified archive rankings and 16 skills, 37 tests passed. No promotion over 14.1.
+
 ### 2026-12-27 | Antigravity (Neon) | Build & verify Xavier Musk C17 + CUDA engine
 
 - Built portable C17 engine under `research/green/xavier_musk_c/` (zero-alloc `MuskArena`, deterministic `MuskThreadPool`, AVX2+FMA GEMMs/ops, exact f64 `NullspaceGNP`/`SFPE`/`DeltaKV`, standalone `xavier_musk_infer`, `X12S`/`XMSK` FNV-1a64 resume, dynamic `dlopen`/`LoadLibraryA` CUDA/cuBLAS/NVRTC with zero `nvcc`); untouched `xavier12_cpp/`, `xavier_iron_rs/`, and `gauntlet/`.

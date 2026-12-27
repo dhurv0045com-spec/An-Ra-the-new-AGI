@@ -129,7 +129,7 @@ class RoPETransformerBlock(nn.Module):
         ff_dim = max(width, (int(width * 8 / 3) + 7) // 8 * 8)
         self.ffn = SwiGLU(width, ff_dim, width)
 
-    def forward(self, x: torch.Tensor, key_padding_mask: torch.Tensor | None = None) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, key_padding_mask: torch.Tensor | None = None, *, causal: bool = False) -> torch.Tensor:
         b, t, d = x.shape
         h = self.norm1(x)
         qkv = self.qkv(h).reshape(b, t, 3, self.n_heads, self.head_dim)
@@ -149,6 +149,9 @@ class RoPETransformerBlock(nn.Module):
                 safe_pad[all_pad, 0] = False
             attn_mask = (~safe_pad)[:, None, None, :]  # [B, 1, 1, T]
 
+        if causal:
+            past = torch.ones(t, t, device=x.device, dtype=torch.bool).tril()
+            attn_mask = past if attn_mask is None else past & attn_mask
         out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
         out = out.transpose(1, 2).reshape(b, t, d)
         x = x + self.o_proj(out)
@@ -196,7 +199,7 @@ class RoPESpanParser(nn.Module):
         self.cond_head = nn.Linear(width, width)
         self.mode_head = nn.Linear(width, 1)
 
-    def encode_sequence(self, raw_tokens: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    def encode_sequence(self, raw_tokens: torch.Tensor, *, causal: bool = False) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         tok_clamped = raw_tokens.clamp(0, self.byte_emb.num_embeddings - 1)
         pad_mask = tok_clamped == 0
         all_pad = pad_mask.all(dim=1)
@@ -208,11 +211,17 @@ class RoPESpanParser(nn.Module):
 
         # Multi-scale local Conv1d byte stem (masked before & after so padding never leaks)
         et = emb.transpose(1, 2)  # [B, D, T]
-        c_out = (self.conv3(et) + self.conv5(et)).transpose(1, 2)
+        if causal:
+            def left(conv):
+                padded = F.pad(et, (conv.kernel_size[0] - 1, 0))
+                return F.conv1d(padded, conv.weight, conv.bias, groups=conv.groups)
+            c_out = (left(self.conv3) + left(self.conv5)).transpose(1, 2)
+        else:
+            c_out = (self.conv3(et) + self.conv5(et)).transpose(1, 2)
         h = self.stem_norm(emb + self.stem_proj(F.silu(c_out))) * valid_f.to(emb.dtype)
 
         for blk in self.blocks:
-            h = blk(h, key_padding_mask=pad_mask)
+            h = blk(h, key_padding_mask=pad_mask, causal=causal)
         h = self.out_norm(h)
         k = self.cursor_k(h)
         return h, k, pad_mask

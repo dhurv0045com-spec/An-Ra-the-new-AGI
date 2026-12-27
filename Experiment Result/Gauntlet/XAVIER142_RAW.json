@@ -1,0 +1,1082 @@
+{
+  "skills": {
+    "storage_gate": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "ADAPTER_ERROR": 0
+    },
+    "imported": [
+      "direction",
+      "disk",
+      "distance",
+      "opposite",
+      "oscillation",
+      "surface"
+    ],
+    "new": {
+      "field_0": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.00014569368781092658,
+        "baseline_accuracy_or_mse": 0.40887826681137085,
+        "test_relative_mse": 0.00012792479537893087
+      },
+      "field_1": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0003199803258358685,
+        "baseline_accuracy_or_mse": 0.40927058458328247,
+        "test_relative_mse": 0.00036874806392006576
+      },
+      "field_2": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.00034539322685277733,
+        "baseline_accuracy_or_mse": 0.35764792561531067,
+        "test_relative_mse": 0.000420600816141814
+      },
+      "field_3": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0003031887437853236,
+        "baseline_accuracy_or_mse": 0.4382464289665222,
+        "test_relative_mse": 0.00025425449712201953
+      },
+      "field_4": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0002141994306384035,
+        "baseline_accuracy_or_mse": 0.5113763809204102,
+        "test_relative_mse": 0.00026722310576587915
+      },
+      "field_5": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0009622314295684418,
+        "baseline_accuracy_or_mse": 0.4390329122543335,
+        "test_relative_mse": 0.0013263298897072673
+      },
+      "field_6": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.00030564668217997675,
+        "baseline_accuracy_or_mse": 0.5801904201507568,
+        "test_relative_mse": 0.00031009476515464485
+      },
+      "field_7": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.00024070550841448314,
+        "baseline_accuracy_or_mse": 0.45259368419647217,
+        "test_relative_mse": 0.00034547425457276404
+      },
+      "field_8": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 0.0005632001198541749,
+        "baseline_accuracy_or_mse": 0.5233190059661865,
+        "test_relative_mse": 0.00031417602440342307
+      },
+      "field_9": {
+        "status": "accepted",
+        "queries": 256,
+        "validation": 64,
+        "metric": "relative_mse",
+        "score": 7.543698040761691e-05,
+        "baseline_accuracy_or_mse": 0.5828316807746887,
+        "test_relative_mse": 0.00011067237937822938
+      }
+    },
+    "rechecks": 137,
+    "noise": {
+      "status": "rejected",
+      "queries": 256,
+      "validation": 64,
+      "metric": "relative_mse",
+      "score": 1.4329209324882761,
+      "baseline_accuracy_or_mse": 0.08258974552154541
+    },
+    "duplicate": {
+      "status": "protected",
+      "queries": 0
+    },
+    "count": 16,
+    "loads": 116,
+    "evictions": 109,
+    "limit": 8,
+    "bytes": 340677
+  },
+  "arms": {
+    "X142-full": {
+      "revision": "1619ce88a94305655a6fec50df3907f8cab529ea",
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "seed": 14201,
+      "steps": 1000,
+      "batch": 24,
+      "causal": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 4.858687400817871,
+        "cut_position": 8,
+        "seq_len": 16
+      },
+      "parallel_error": 1.9073486328125e-06,
+      "scientifically_complete": false,
+      "parameters": 20001675,
+      "measurements": [
+        {
+          "step": 250,
+          "results": {
+            "copy_0": 11,
+            "copy_1": 10,
+            "copy_2": 3,
+            "copy_3": 12,
+            "infer_0": 13,
+            "infer_1": 6,
+            "infer_2": 5,
+            "infer_3": 12,
+            "legacy": {
+              "A": 4,
+              "B": 8,
+              "C": 4,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 500,
+          "results": {
+            "copy_0": 6,
+            "copy_1": 12,
+            "copy_2": 15,
+            "copy_3": 12,
+            "infer_0": 7,
+            "infer_1": 7,
+            "infer_2": 8,
+            "infer_3": 5,
+            "legacy": {
+              "A": 9,
+              "B": 10,
+              "C": 9,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 750,
+          "results": {
+            "copy_0": 12,
+            "copy_1": 11,
+            "copy_2": 13,
+            "copy_3": 4,
+            "infer_0": 2,
+            "infer_1": 9,
+            "infer_2": 5,
+            "infer_3": 11,
+            "legacy": {
+              "A": 9,
+              "B": 7,
+              "C": 10,
+              "D": 8
+            }
+          }
+        },
+        {
+          "step": 1000,
+          "results": {
+            "copy_0": 13,
+            "copy_1": 16,
+            "copy_2": 13,
+            "copy_3": 12,
+            "infer_0": 2,
+            "infer_1": 7,
+            "infer_2": 8,
+            "infer_3": 7,
+            "legacy": {
+              "A": 9,
+              "B": 11,
+              "C": 6,
+              "D": 0
+            }
+          }
+        }
+      ],
+      "initial_gate": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "ADAPTER_ERROR": 0
+      },
+      "before": {
+        "copy_0": 0,
+        "copy_1": 0,
+        "copy_2": 0,
+        "copy_3": 0,
+        "infer_0": 0,
+        "infer_1": 0,
+        "infer_2": 0,
+        "infer_3": 0,
+        "legacy": {
+          "A": 14,
+          "B": 14,
+          "C": 12,
+          "D": 0
+        }
+      },
+      "tensor_count": 115,
+      "peak_bytes": 1220204544,
+      "raw_gate": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 5,
+        "FAIL": 8,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "campaign": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "cold": {
+        "PASS": 5,
+        "FAIL": 8,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "paired": {
+        "original": 39,
+        "now": 38,
+        "gained": 20,
+        "lost": 21
+      },
+      "changed_count": 115,
+      "previous_23": 6,
+      "vs_141_lost": 105,
+      "verdicts": {
+        "I01": [
+          "PASS",
+          1.0
+        ],
+        "I02": [
+          "PASS",
+          1.0
+        ],
+        "I03": [
+          "PASS",
+          1.0
+        ],
+        "A03": [
+          "FAIL",
+          0.0
+        ],
+        "A04": [
+          "NOT_APPLICABLE",
+          null
+        ],
+        "C01": [
+          "FAIL",
+          0.333333
+        ],
+        "C02": [
+          "FAIL",
+          0.125
+        ],
+        "C03": [
+          "FAIL",
+          0.0625
+        ],
+        "C04": [
+          "FAIL",
+          0.25
+        ],
+        "C05": [
+          "FAIL",
+          0.0
+        ],
+        "C06": [
+          "FAIL",
+          0.0
+        ],
+        "C07": [
+          "FAIL",
+          0.1875
+        ],
+        "E01": [
+          "PASS",
+          20001675.0
+        ],
+        "E02": [
+          "PASS",
+          30.662529
+        ]
+      }
+    },
+    "X142-retain": {
+      "revision": "d5fb68477606b9d5181d8c6f5307bcad4707e810",
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "seed": 14201,
+      "steps": 1000,
+      "batch": 24,
+      "causal": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 4.858687400817871,
+        "cut_position": 8,
+        "seq_len": 16
+      },
+      "parallel_error": 1.9073486328125e-06,
+      "scientifically_complete": false,
+      "parameters": 20001675,
+      "measurements": [
+        {
+          "step": 250,
+          "results": {
+            "copy_0": 10,
+            "copy_1": 14,
+            "copy_2": 21,
+            "copy_3": 10,
+            "infer_0": 2,
+            "infer_1": 6,
+            "infer_2": 2,
+            "infer_3": 8,
+            "legacy": {
+              "A": 17,
+              "B": 19,
+              "C": 15,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 500,
+          "results": {
+            "copy_0": 17,
+            "copy_1": 18,
+            "copy_2": 20,
+            "copy_3": 15,
+            "infer_0": 3,
+            "infer_1": 0,
+            "infer_2": 8,
+            "infer_3": 0,
+            "legacy": {
+              "A": 14,
+              "B": 13,
+              "C": 7,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 750,
+          "results": {
+            "copy_0": 64,
+            "copy_1": 9,
+            "copy_2": 22,
+            "copy_3": 17,
+            "infer_0": 1,
+            "infer_1": 0,
+            "infer_2": 0,
+            "infer_3": 0,
+            "legacy": {
+              "A": 15,
+              "B": 16,
+              "C": 7,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 1000,
+          "results": {
+            "copy_0": 63,
+            "copy_1": 23,
+            "copy_2": 14,
+            "copy_3": 22,
+            "infer_0": 6,
+            "infer_1": 0,
+            "infer_2": 0,
+            "infer_3": 0,
+            "legacy": {
+              "A": 16,
+              "B": 21,
+              "C": 8,
+              "D": 0
+            }
+          }
+        }
+      ],
+      "initial_gate": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "ADAPTER_ERROR": 0
+      },
+      "before": {
+        "copy_0": 0,
+        "copy_1": 0,
+        "copy_2": 0,
+        "copy_3": 0,
+        "infer_0": 0,
+        "infer_1": 0,
+        "infer_2": 0,
+        "infer_3": 0,
+        "legacy": {
+          "A": 14,
+          "B": 14,
+          "C": 12,
+          "D": 0
+        }
+      },
+      "retain": true,
+      "tensor_count": 115,
+      "peak_bytes": 1381237248,
+      "raw_gate": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 5,
+        "FAIL": 8,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "campaign": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "cold": {
+        "PASS": 5,
+        "FAIL": 8,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "paired": {
+        "original": 39,
+        "now": 39,
+        "gained": 8,
+        "lost": 8
+      },
+      "changed_count": 115,
+      "previous_23": 4,
+      "vs_141_lost": 102,
+      "verdicts": {
+        "I01": [
+          "PASS",
+          1.0
+        ],
+        "I02": [
+          "PASS",
+          1.0
+        ],
+        "I03": [
+          "PASS",
+          1.0
+        ],
+        "A03": [
+          "FAIL",
+          0.0
+        ],
+        "A04": [
+          "NOT_APPLICABLE",
+          null
+        ],
+        "C01": [
+          "FAIL",
+          0.333333
+        ],
+        "C02": [
+          "FAIL",
+          0.25
+        ],
+        "C03": [
+          "FAIL",
+          0.125
+        ],
+        "C04": [
+          "FAIL",
+          0.25
+        ],
+        "C05": [
+          "FAIL",
+          0.0
+        ],
+        "C06": [
+          "FAIL",
+          0.5
+        ],
+        "C07": [
+          "FAIL",
+          0.375
+        ],
+        "E01": [
+          "PASS",
+          20001675.0
+        ],
+        "E02": [
+          "PASS",
+          51.897874
+        ]
+      }
+    },
+    "X142-induction": {
+      "revision": "77adb941bc477891e2ea30b6ddde61c07326fd0c",
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "seed": 14201,
+      "steps": 1000,
+      "batch": 24,
+      "causal": {
+        "max_future_leak": 0.0,
+        "future_sensitivity": 4.858687400817871,
+        "cut_position": 8,
+        "seq_len": 16
+      },
+      "parallel_error": 1.9073486328125e-06,
+      "scientifically_complete": false,
+      "parameters": 20001675,
+      "measurements": [
+        {
+          "step": 250,
+          "results": {
+            "copy_0": 0,
+            "copy_1": 0,
+            "copy_2": 0,
+            "copy_3": 0,
+            "infer_0": 21,
+            "infer_1": 0,
+            "infer_2": 0,
+            "infer_3": 0,
+            "legacy": {
+              "A": 13,
+              "B": 16,
+              "C": 11,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 500,
+          "results": {
+            "copy_0": 0,
+            "copy_1": 0,
+            "copy_2": 0,
+            "copy_3": 0,
+            "infer_0": 24,
+            "infer_1": 16,
+            "infer_2": 16,
+            "infer_3": 20,
+            "legacy": {
+              "A": 13,
+              "B": 8,
+              "C": 8,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 750,
+          "results": {
+            "copy_0": 0,
+            "copy_1": 0,
+            "copy_2": 0,
+            "copy_3": 0,
+            "infer_0": 26,
+            "infer_1": 23,
+            "infer_2": 22,
+            "infer_3": 14,
+            "legacy": {
+              "A": 11,
+              "B": 6,
+              "C": 6,
+              "D": 0
+            }
+          }
+        },
+        {
+          "step": 1000,
+          "results": {
+            "copy_0": 0,
+            "copy_1": 0,
+            "copy_2": 0,
+            "copy_3": 0,
+            "infer_0": 24,
+            "infer_1": 20,
+            "infer_2": 24,
+            "infer_3": 25,
+            "legacy": {
+              "A": 13,
+              "B": 6,
+              "C": 5,
+              "D": 0
+            }
+          }
+        }
+      ],
+      "initial_gate": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "ADAPTER_ERROR": 0
+      },
+      "before": {
+        "copy_0": 0,
+        "copy_1": 0,
+        "copy_2": 0,
+        "copy_3": 0,
+        "infer_0": 0,
+        "infer_1": 0,
+        "infer_2": 0,
+        "infer_3": 0,
+        "legacy": {
+          "A": 14,
+          "B": 14,
+          "C": 12,
+          "D": 0
+        }
+      },
+      "retain": true,
+      "induction": true,
+      "tensor_count": 115,
+      "peak_bytes": 1375345152,
+      "raw_gate": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "ADAPTER_ERROR": 0
+      },
+      "live": {
+        "PASS": 5,
+        "FAIL": 8,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "campaign": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "cold": {
+        "PASS": 5,
+        "FAIL": 8,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "paired": {
+        "original": 39,
+        "now": 38,
+        "gained": 10,
+        "lost": 11
+      },
+      "changed_count": 115,
+      "previous_23": 4,
+      "vs_141_lost": 103,
+      "verdicts": {
+        "I01": [
+          "PASS",
+          1.0
+        ],
+        "I02": [
+          "PASS",
+          1.0
+        ],
+        "I03": [
+          "PASS",
+          1.0
+        ],
+        "A03": [
+          "FAIL",
+          0.0
+        ],
+        "A04": [
+          "NOT_APPLICABLE",
+          null
+        ],
+        "C01": [
+          "FAIL",
+          0.25
+        ],
+        "C02": [
+          "FAIL",
+          0.3125
+        ],
+        "C03": [
+          "FAIL",
+          0.0
+        ],
+        "C04": [
+          "FAIL",
+          0.25
+        ],
+        "C05": [
+          "FAIL",
+          0.0
+        ],
+        "C06": [
+          "FAIL",
+          0.0
+        ],
+        "C07": [
+          "FAIL",
+          0.25
+        ],
+        "E01": [
+          "PASS",
+          20001675.0
+        ],
+        "E02": [
+          "PASS",
+          54.577755
+        ]
+      }
+    }
+  },
+  "few_shot": [
+    {
+      "id": "fs_001",
+      "examples": 0,
+      "control": "clean",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_002",
+      "examples": 0,
+      "control": "shuffled_demos",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_003",
+      "examples": 0,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_004",
+      "examples": 0,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": true,
+      "X142-retain": true,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_005",
+      "examples": 1,
+      "control": "clean",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_006",
+      "examples": 1,
+      "control": "shuffled_demos",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": true,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_007",
+      "examples": 1,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_008",
+      "examples": 1,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": true,
+      "X142-retain": true,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_009",
+      "examples": 2,
+      "control": "clean",
+      "raw_before": false,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": true,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_010",
+      "examples": 2,
+      "control": "shuffled_demos",
+      "raw_before": false,
+      "previous": true,
+      "X142-full": true,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_011",
+      "examples": 2,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_012",
+      "examples": 2,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": true,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_013",
+      "examples": 4,
+      "control": "clean",
+      "raw_before": false,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_014",
+      "examples": 4,
+      "control": "shuffled_demos",
+      "raw_before": false,
+      "previous": true,
+      "X142-full": true,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_015",
+      "examples": 4,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_016",
+      "examples": 4,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": true,
+      "X142-retain": true,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_017",
+      "examples": 0,
+      "control": "clean",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": true,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_018",
+      "examples": 0,
+      "control": "shuffled_demos",
+      "raw_before": true,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_019",
+      "examples": 0,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_020",
+      "examples": 0,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_021",
+      "examples": 1,
+      "control": "clean",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_022",
+      "examples": 1,
+      "control": "shuffled_demos",
+      "raw_before": true,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_023",
+      "examples": 1,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_024",
+      "examples": 1,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_025",
+      "examples": 2,
+      "control": "clean",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_026",
+      "examples": 2,
+      "control": "shuffled_demos",
+      "raw_before": true,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_027",
+      "examples": 2,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_028",
+      "examples": 2,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_029",
+      "examples": 4,
+      "control": "clean",
+      "raw_before": false,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": true,
+      "X142-induction": false
+    },
+    {
+      "id": "fs_030",
+      "examples": 4,
+      "control": "shuffled_demos",
+      "raw_before": true,
+      "previous": true,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_031",
+      "examples": 4,
+      "control": "corrupted_labels",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": true,
+      "X142-retain": false,
+      "X142-induction": true
+    },
+    {
+      "id": "fs_032",
+      "examples": 4,
+      "control": "length_matched_irrelevant",
+      "raw_before": false,
+      "previous": false,
+      "X142-full": false,
+      "X142-retain": false,
+      "X142-induction": false
+    }
+  ]
+}

@@ -318,12 +318,14 @@ def _pick_best(
     max_seq: int = 192,
     max_k: int | None = None,
     ablation_mode: int = 0,
-) -> tuple[str, float]:
-    best_c, best_s = cands[0], -1e30
+) -> tuple[str | None, float]:
+    best_c, best_s = None, float('-inf')
     for c in cands:
         s = _score_choice(model, prompt, c, dev, max_seq=max_seq, max_k=max_k, ablation_mode=ablation_mode)
         if s > best_s:
             best_s, best_c = s, c
+        elif s == best_s and c != best_c:
+            best_c = None  # No evidence for a unique winner.
     return best_c, best_s
 
 

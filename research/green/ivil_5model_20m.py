@@ -305,35 +305,42 @@ class Xavier12SeqCppTorch(nn.Module):
         k_max = max(1, min(self.max_thought_steps, int(max_k) if max_k is not None else self.max_thought_steps))
         h_cur = h_stem
         h_mix = torch.zeros_like(h_stem)
-        rem = torch.ones(b, device=tokens.device, dtype=torch.float32)
-        cum = torch.zeros(b, device=tokens.device, dtype=torch.float32)
-        exp_steps = torch.zeros(b, device=tokens.device, dtype=torch.float32)
+        prefix = getattr(self, "prefix_halt", False)
+        rem = torch.ones((b, t) if prefix else (b,), device=tokens.device, dtype=torch.float32)
+        cum = torch.zeros_like(rem)
+        exp_steps = torch.zeros_like(rem)
         hidden_states = [h_stem]
         steps_exec = 0
         for k in range(k_max):
             h_in = h_cur + 0.25 * h_stem + self.step_emb[k].view(1, 1, -1)
             h_next = self.thought(h_in, ablation_mode=ablation_mode)
             hidden_states.append(h_next)
-            h_pool = h_next.float().mean(dim=1)  # [B, D]
+            if prefix:
+                lengths = torch.arange(1, t + 1, device=tokens.device).view(1, t, 1)
+                h_pool = h_next.float().cumsum(1) / lengths
+            else:
+                h_pool = h_next.float().mean(dim=1)
             hl = (h_pool * self.halt_w.float()).sum(dim=-1) + self.halt_b.float()[0]
             sig = torch.sigmoid(hl)
             force_stop = k == (k_max - 1)
             lam = torch.ones_like(sig) if force_stop else sig
             steps_exec += 1
-            if b == 1 and early_exit_thresh > 0.0 and not force_stop and float((cum + rem * lam).item()) >= early_exit_thresh:
+            if prefix and early_exit_thresh > 0.0:
+                lam = torch.where(cum + rem * lam >= early_exit_thresh, 1.0, lam)
+            if not prefix and b == 1 and early_exit_thresh > 0.0 and not force_stop and float((cum + rem * lam).item()) >= early_exit_thresh:
                 p_halt = rem
-                h_mix = h_mix + p_halt.view(b, 1, 1).to(h_next.dtype) * h_next
+                h_mix = h_mix + p_halt.reshape(b, -1, 1).to(h_next.dtype) * h_next
                 exp_steps = exp_steps + p_halt * float(k + 1)
                 break
             p_halt = rem * lam
             rem = rem * (1.0 - lam)
             cum = cum + p_halt
-            h_mix = h_mix + p_halt.view(b, 1, 1).to(h_next.dtype) * h_next
+            h_mix = h_mix + p_halt.reshape(b, -1, 1).to(h_next.dtype) * h_next
             exp_steps = exp_steps + p_halt * float(k + 1)
             h_cur = h_next
         nf = _rms_norm(h_mix, self.final_norm, self.eps)
         logits = F.linear(nf, self.lm_head_w, self.lm_head_b)
-        return {"logits": logits, "hidden_states": hidden_states, "steps_exec": steps_exec, "exp_steps": exp_steps}
+        return {"logits": logits, "hidden_states": hidden_states, "steps_exec": steps_exec, "exp_steps": exp_steps[:, -1] if prefix else exp_steps}
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         return self.forward_with_meta(tokens)["logits"]
@@ -420,19 +427,23 @@ class _IronSeqBlock(nn.Module):
         decay = 1.0 - alpha
         beta = torch.sigmoid(mg[..., 1])
 
-        s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
-        y_list = []
-        for ti in range(t):
-            kt = mk[:, ti, :]
-            qt = mq[:, ti, :]
-            vt = mv[:, ti, :]
-            dt = decay[:, ti].view(b, 1, 1)
-            bt = beta[:, ti].view(b, 1)
-            sk = torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
-            delta = vt - sk
-            s_mat = dt * s_mat + torch.bmm((bt * delta).unsqueeze(-1), kt.unsqueeze(1))
-            y_list.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
-        y_raw = torch.stack(y_list, dim=1)
+        if getattr(self, "parallel_delta", False):
+            from .xavier14_parallel import delta_read
+            y_raw = delta_read(mq, mk, mv, decay, beta)
+        else:
+            s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
+            y_list = []
+            for ti in range(t):
+                kt = mk[:, ti, :]
+                qt = mq[:, ti, :]
+                vt = mv[:, ti, :]
+                dt = decay[:, ti].view(b, 1, 1)
+                bt = beta[:, ti].view(b, 1)
+                sk = torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
+                delta = vt - sk
+                s_mat = dt * s_mat + torch.bmm((bt * delta).unsqueeze(-1), kt.unsqueeze(1))
+                y_list.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
+            y_raw = torch.stack(y_list, dim=1)
         if ablation_mode == 1:
             y_eff = torch.zeros_like(y_raw)
         elif ablation_mode == 2:
@@ -506,8 +517,9 @@ class XavierIronSeqTorch(nn.Module):
         h_stem = self.stem(h0, ablation_mode=ablation_mode)
         k_max = max(1, min(self.max_thought_steps, int(max_k) if max_k is not None else self.max_thought_steps))
         h_cur = h_stem
-        rem = torch.ones(b, device=tokens.device, dtype=torch.float32)
-        exp_steps = torch.zeros(b, device=tokens.device, dtype=torch.float32)
+        prefix = getattr(self, "prefix_halt", False)
+        rem = torch.ones((b, t) if prefix else (b,), device=tokens.device, dtype=torch.float32)
+        exp_steps = torch.zeros_like(rem)
         h_steps: list[torch.Tensor] = []
         halt_ps: list[torch.Tensor] = []
         hidden_states = [h_stem]
@@ -516,25 +528,27 @@ class XavierIronSeqTorch(nn.Module):
             h_in = h_cur + self.step_emb[k].view(1, 1, -1)
             h_cur = self.thought(h_in, ablation_mode=ablation_mode)
             hidden_states.append(h_cur)
-            last = h_cur[:, -1, :].float()
+            last = h_cur.float() if prefix else h_cur[:, -1, :].float()
             hz = (last * self.halt_w.float()).sum(dim=-1) + self.halt_b.float()[0]
             lam = torch.ones_like(hz) if k + 1 == k_max else torch.sigmoid(hz)
+            if prefix and early_exit_thresh > 0.0:
+                lam = torch.where(1 - rem + rem * lam >= early_exit_thresh, 1.0, lam)
             pk = rem * lam
             rem = rem * (1.0 - lam)
             halt_ps.append(pk)
             h_steps.append(h_cur)
             steps_exec += 1
             exp_steps = exp_steps + float(k + 1) * pk
-            if b == 1 and early_exit_thresh > 0.0 and float((1.0 - rem).item()) >= early_exit_thresh:
+            if not prefix and b == 1 and early_exit_thresh > 0.0 and float((1.0 - rem).item()) >= early_exit_thresh:
                 break
         psum = torch.stack(halt_ps, dim=0).sum(dim=0).clamp_min(1e-8)
         h_mix = torch.zeros_like(h_stem)
         for pk, hk in zip(halt_ps, h_steps, strict=True):
-            wk = (pk / psum).view(b, 1, 1).to(hk.dtype)
+            wk = (pk / psum).reshape(b, -1, 1).to(hk.dtype)
             h_mix = h_mix + wk * hk
         nf = _rms_norm(h_mix, self.final_norm, self.eps)
         logits = F.linear(nf, self.lm_head_w, self.lm_head_b)
-        return {"logits": logits, "hidden_states": hidden_states, "steps_exec": steps_exec, "exp_steps": exp_steps}
+        return {"logits": logits, "hidden_states": hidden_states, "steps_exec": steps_exec, "exp_steps": exp_steps[:, -1] if prefix else exp_steps}
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         return self.forward_with_meta(tokens)["logits"]
@@ -704,14 +718,18 @@ class _Xavier12GnpBlock(nn.Module):
         mg = self.mk_g(n1).float()
         lam = 0.5 + 0.49 * torch.sigmoid(mg[..., 0])
         beta = torch.sigmoid(mg[..., 1])
-        s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
-        ys = []
-        for ti in range(t):
-            kt, qt, vt = mk[:, ti, :], mq[:, ti, :], mv[:, ti, :]
-            err = vt - torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
-            s_mat = lam[:, ti].view(b, 1, 1) * s_mat + torch.bmm((beta[:, ti].view(b, 1) * err).unsqueeze(-1), kt.unsqueeze(1))
-            ys.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
-        y_raw = torch.stack(ys, dim=1)
+        if getattr(self, "parallel_delta", False):
+            from .xavier14_parallel import delta_read
+            y_raw = delta_read(mq, mk, mv, lam, beta)
+        else:
+            s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
+            ys = []
+            for ti in range(t):
+                kt, qt, vt = mk[:, ti, :], mq[:, ti, :], mv[:, ti, :]
+                err = vt - torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
+                s_mat = lam[:, ti].view(b, 1, 1) * s_mat + torch.bmm((beta[:, ti].view(b, 1) * err).unsqueeze(-1), kt.unsqueeze(1))
+                ys.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
+            y_raw = torch.stack(ys, dim=1)
         if ablation_mode == 1:
             y_eff = torch.zeros_like(y_raw)
         elif ablation_mode == 2:
@@ -791,13 +809,13 @@ class BriareusV4Seq20M(nn.Module):
     def encode_raw_bytes(self, tokens: torch.Tensor) -> torch.Tensor:
         tok = tokens.clamp(0, VOCAB_SIZE - 1).long()
         if hasattr(self.core, "rope_parser") and self.core.rope_parser is not None:
-            enc, _, _ = self.core.rope_parser.encode_sequence(tok)
+            enc, _, _ = self.core.rope_parser.encode_sequence(tok, causal=True)
             return enc
         # MatchedTransformerBaseline path
         x = self.core.byte_emb(tok)
         pad = tok == 0
         for blk in self.core.blocks:
-            x = blk(x, key_padding_mask=pad)
+            x = blk(x, key_padding_mask=pad, causal=True)
         return self.core.out_norm(x)
 
     def forward_with_meta(self, tokens: torch.Tensor, *, ablation_mode: int = 0) -> dict[str, Any]:
@@ -818,9 +836,13 @@ class BriareusV4Seq20M(nn.Module):
 def build_20m_model(model_id: str, *, seed: int = 2026) -> nn.Module:
     torch.manual_seed(seed)
     if model_id == "xavier_cpp_20m":
-        return Xavier12SeqCppTorch(**DEFAULT_20M_CFG)
+        model = Xavier12SeqCppTorch(**DEFAULT_20M_CFG)
+        model.prefix_halt = True  # Native parity probes retain legacy full-sequence halting.
+        return model
     if model_id == "xavier_iron_20m":
-        return XavierIronSeqTorch(**DEFAULT_20M_CFG)
+        model = XavierIronSeqTorch(**DEFAULT_20M_CFG)
+        model.prefix_halt = True  # Native parity probes retain legacy full-sequence halting.
+        return model
     if model_id == "xavier10_20m":
         # Sized cleanly to ~20.20M real parameters (6 centroid-routed experts x 6 layers)
         return Xavier10Scaled20M(d_model=512, n_layers=6, n_experts=6, expert_hidden=368, n_heads=8)
@@ -1260,7 +1282,9 @@ def _build_seq_ivil_subject(model_id: str, model: nn.Module, dev: torch.device, 
     probe_choices = ("0", "1", "2", "3", "4", "5", "6")
 
     def _ce(x: torch.Tensor = bx, y: torch.Tensor = by, m: torch.Tensor = bm) -> torch.Tensor:
-        logits = model(x).float()
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+        with torch.backends.cudnn.flags(enabled=False), sdpa_kernel(SDPBackend.MATH):
+            logits = model(x).float()
         per = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1), reduction="none").reshape(y.shape)
         return (per * m).sum() / m.sum().clamp_min(1.0)
 
@@ -1357,7 +1381,7 @@ def _build_seq_ivil_subject(model_id: str, model: nn.Module, dev: torch.device, 
         halting_fn=_halting if isinstance(model, (Xavier12SeqCppTorch, XavierIronSeqTorch)) else None,
         score_choices_fn=_score_choices,
         signal_prop_fn=_sig_prop,
-        causal_mask_fn=lambda: audit_causal_future_mask(lambda x: model(x), vocab_size=VOCAB_SIZE, device=dev),
+        causal_mask_fn=lambda: audit_causal_future_mask(model, vocab_size=VOCAB_SIZE, device=dev),
         hessian_probe_fn=lambda: estimate_hessian_top_eigenvalue(_ce, list(model.parameters()), learning_rate=3e-4),
         grad_conflict_fn=lambda: compute_gradient_conflict_matrix({"half_a": _ce(bx[:2], by[:2], bm[:2]), "half_b": _ce(bx[2:], by[2:], bm[2:])}, list(model.parameters())),
         hidden_states_fn=lambda: model.forward_with_meta(bx)["hidden_states"],
@@ -1460,6 +1484,12 @@ def _train_one_20m_worker(
 
     model = build_20m_model(model_id, seed=seed).to(dev)
     true_n = sum(p.numel() for p in model.parameters())
+    from gauntlet.ivil.diagnostics import audit_causal_future_mask
+
+    causal = audit_causal_future_mask(model, vocab_size=VOCAB_SIZE, device=dev)
+    if not (causal["max_future_leak"] <= 1e-6 and causal["future_sensitivity"] > 0):
+        raise RuntimeError(f"Invalid autoregressive path for {model_id}: {causal}")
+    connected = {}
     base_lr = 3e-4
     opt = torch.optim.AdamW(model.parameters(), lr=base_lr, weight_decay=0.01)
     scaler = torch.amp.GradScaler("cuda", enabled=(dev.type == "cuda"))
@@ -1496,6 +1526,8 @@ def _train_one_20m_worker(
                     sc = sum(float(lps[len(p_ids) + i - 1, c_ids[i]].item()) for i in range(len(c_ids)))
                     if sc > best_s:
                         best_s, best_c = sc, c
+                    elif sc == best_s and c != best_c:
+                        best_c = None
                 if best_c == g:
                     ok += 1
         model.train()
@@ -1517,6 +1549,8 @@ def _train_one_20m_worker(
                     loss = loss + 0.25 * cf_loss
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
+            if step == 1:
+                connected[stage] = sum(p.numel() for p in model.parameters() if p.grad is not None)
             if use_nullspace and isinstance(model, Xavier12Scaled20M):
                 model.project_all_nullspace()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -1564,6 +1598,9 @@ def _train_one_20m_worker(
         model.export_xirs(xirp)
         native_export = {"format": "xirs", "bytes": xirp.stat().st_size}
 
+    if native_export:
+        native_export.update(training_halt="prefix", native_halt="legacy_sequence", inference_parity_verified=False)
+
     # 7 Post-Training Frontier AGI Stress Tests
     frontier = run_agi_frontier_battery(model, model_id, dev, seq_len=seq_len, n_episodes=16, ttt_steps=5)
     (mdir / "frontier_battery.json").write_text(json.dumps(frontier, indent=2), encoding="utf-8")
@@ -1578,6 +1615,8 @@ def _train_one_20m_worker(
         "model_id": model_id,
         "device": device_str,
         "true_params": int(true_n),
+        "causal_preflight": causal,
+        "first_step_connected_params": connected,
         "steps_a": steps_a,
         "steps_b": steps_b,
         "steps_c": steps_c,
