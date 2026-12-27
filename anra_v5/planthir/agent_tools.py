@@ -1784,7 +1784,7 @@ def planthir_doctor() -> dict[str, Any]:
             ivil_version = ivil_disc.get("gauntlet_ivil_version")
             ivil_probes = int(ivil_disc.get("total_probes", 0))
             ivil_available = True
-            if ivil_probes < 28:
+            if ivil_probes < 36:
                 g_ok = False
         except ImportError:
             ivil_available = False
