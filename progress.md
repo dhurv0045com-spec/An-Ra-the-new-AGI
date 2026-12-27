@@ -1029,3 +1029,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Upgraded `research/green/build_xavier15_kaggle_notebook.py` (`notebooks/XAVIER15_20M_L10_IVIL3_KAGGLE_T4X2.ipynb`, <1 MB, dual C17 O3+UBSan builds, GEMM 1024/2048, attention-share check, unit tests, L10 gates, 2-stage continual learning, Frontier-7, GAUNTLET v4.0, IVIL v3.0.0 36 probes, IVIL+, 3-axis scorecard).
 - Verified locally on RTX 4050: `tests/test_xavier15.py` 7/7 OK (`26.1s`); `xavier_trilogy_20m_campaign.py --mode smoke` exit 0 in `1m49s` (`XavierMusk` 1.7s, `Xavier14` 3.2s, `Xavier15` 2.7s), `total_adapter_errors=0`, `cold_exact_parity=True` (3/3), `CAMPAIGN_BUNDLE_COMPLETE`; honestly records `XavierMusk` ARCH05 leak (2.1e-04) vs `Xavier14`/`Xavier15` (0.0) and marks `Xavier14` `IVIL-ALG06` `UNSUPPORTED` (`cdist` lacks double-backward).
 - Pending: full ~20M 6-arm Kaggle 2xT4 (`sm_75`, BF16=False/FP4=False) execution of the pinned notebook.
+
+### 2026-12-28 | Antigravity | Fix Linux C17 POSIX build & CUDA 13 loader for Kaggle
+- Added `#define _POSIX_C_SOURCE 200809L` in `research/green/xavier15_c/src/x15_arena.c` and `-D_POSIX_C_SOURCE=200809L` for non-Windows targets in `build.py` (fixes `clock_gettime`/`CLOCK_MONOTONIC`/`posix_memalign` under strict Linux `gcc -std=c17`), fixed `-Wmisleading-indentation` in `x15_cuda.c`, and added `.so.13` CUDA 13 dynamic loader fallback after `.so.12`.
+- Added Palantiri Level-10 `native-audit` gate and `level` summary printout to `research/green/build_xavier15_kaggle_notebook.py` Cell 5 (`xtri-gat-0005`).
+- Verified `x86_64-linux-gnu` cross-compile with `-std=c17 -O3 -mavx2 -mfma -Wall -Wextra -Werror` (0 warnings/errors across `xavier15`, `xavier15_infer`, `libxavier15.so`) plus Windows O3+UBSan rebuild and `tests/test_xavier15.py`.
+- Re-pinned `notebooks/XAVIER15_20M_L10_IVIL3_KAGGLE_T4X2.ipynb` (copied to Downloads); Kaggle 2xT4 execution pending.

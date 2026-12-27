@@ -43,7 +43,8 @@ def main() -> int:
     exe_ext = ".exe" if is_win else ""
     dll_name = "xavier15.dll" if is_win else "libxavier15.so"
 
-    base_flags = ["-std=c17", "-O3", "-march=native", "-Wall", "-Wextra", "-Wno-unused-parameter", f"-I{INC}"]
+    posix_defs = [] if is_win else ["-D_POSIX_C_SOURCE=200809L"]
+    base_flags = ["-std=c17", "-O3", "-march=native", "-Wall", "-Wextra", "-Wno-unused-parameter"] + posix_defs + [f"-I{INC}"]
     link_flags = [] if is_win else ["-lm", "-lpthread", "-ldl"]
 
     _run(cc + base_flags + [str(SRC / s) for s in CORE_SRCS] + [str(SRC / "x15_cli.c")] + link_flags + ["-o", str(out / f"xavier15{exe_ext}")])
@@ -52,7 +53,7 @@ def main() -> int:
     _run(cc + base_flags + sh_flags + [str(SRC / s) for s in CORE_SRCS] + [str(SRC / "x15_capi.c")] + link_flags + ["-o", str(out / dll_name)])
 
     if args.with_ubsan:
-        ub_flags = ["-std=c17", "-O1", "-g", "-fsanitize=undefined", "-fno-omit-frame-pointer", f"-I{INC}"]
+        ub_flags = ["-std=c17", "-O1", "-g", "-fsanitize=undefined", "-fno-omit-frame-pointer"] + posix_defs + [f"-I{INC}"]
         _run(cc + ub_flags + [str(SRC / s) for s in CORE_SRCS] + [str(SRC / "x15_cli.c")] + link_flags + ["-o", str(out / f"xavier15_ubsan{exe_ext}")])
 
     print(f"BUILT Xavier 15 C17 targets in {out}")

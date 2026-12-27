@@ -1,4 +1,9 @@
 /* Xavier 15 — Aligned arena, xoshiro128++ RNG, FNV-1a64, and persistent thread pool (C17). */
+#if !defined(_WIN32)
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+#endif
 #include "x15_types.h"
 
 #include <math.h>

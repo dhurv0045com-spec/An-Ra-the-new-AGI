@@ -161,9 +161,9 @@ X15CudaCtx* x15_cuda_create(int device_id, X15CudaCaps* out_caps, char* err_buf,
     if (!c->h_rtc) c->h_rtc = x15_dlopen("nvrtc64_120_0.alt.dll");
 #else
     c->h_drv = x15_dlopen("libcuda.so.1");
-    c->h_rt = x15_dlopen("libcudart.so.12"); if (!c->h_rt) c->h_rt = x15_dlopen("libcudart.so");
-    c->h_blas = x15_dlopen("libcublas.so.12"); if (!c->h_blas) c->h_blas = x15_dlopen("libcublas.so");
-    c->h_rtc = x15_dlopen("libnvrtc.so.12"); if (!c->h_rtc) c->h_rtc = x15_dlopen("libnvrtc.so");
+    c->h_rt = x15_dlopen("libcudart.so.12"); if (!c->h_rt) c->h_rt = x15_dlopen("libcudart.so.13"); if (!c->h_rt) c->h_rt = x15_dlopen("libcudart.so");
+    c->h_blas = x15_dlopen("libcublas.so.12"); if (!c->h_blas) c->h_blas = x15_dlopen("libcublas.so.13"); if (!c->h_blas) c->h_blas = x15_dlopen("libcublas.so");
+    c->h_rtc = x15_dlopen("libnvrtc.so.12"); if (!c->h_rtc) c->h_rtc = x15_dlopen("libnvrtc.so.13"); if (!c->h_rtc) c->h_rtc = x15_dlopen("libnvrtc.so");
 #endif
     if (!c->h_drv || !c->h_rt || !c->h_blas || !c->h_rtc) {
         set_err(err_buf, err_cap, "CUDA libraries not on loader path"); x15_cuda_destroy(c); return NULL;
@@ -288,7 +288,10 @@ X15Status x15_cuda_bench_gemm_nt(X15CudaCtx* ctx, const float* A_h, const float*
     if (!ctx || !A_h || !B_h || !C_h || reps <= 0) return X15_ERR_NULL;
     void *dA = NULL, *dB = NULL, *dC = NULL;
     if (ctx->p_malloc(&dA, M * K * 4) != 0 || ctx->p_malloc(&dB, N * K * 4) != 0 || ctx->p_malloc(&dC, M * N * 4) != 0) {
-        if (dA) ctx->p_free(dA); if (dB) ctx->p_free(dB); if (dC) ctx->p_free(dC); return X15_ERR_OOM;
+        if (dA) ctx->p_free(dA);
+        if (dB) ctx->p_free(dB);
+        if (dC) ctx->p_free(dC);
+        return X15_ERR_OOM;
     }
     double t0 = x15_now_ms();
     ctx->p_memcpy(dA, A_h, M * K * 4, CUDA_MEMCPY_H2D);
