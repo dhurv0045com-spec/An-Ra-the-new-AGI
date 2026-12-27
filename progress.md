@@ -1004,3 +1004,9 @@ Three full-network pilots, 115 changed tensors each. Best recovery 6/23 with oth
 - Verified `O3` + `UBSan` selftests PASS (`min_cos=0.999874`, `sfpe_drift=0.0`, `gnp_drift=2.22e-16`, `kv_erase=4.55e-16`, `cuda_sm=89`, `cuda_err=7.15e-07`) and `tests/test_xavier_musk.py` (`5/5` OK: `X12S` parity vs C++20 `0.0`, bit-exact multi-threaded cold `XMSK` resume, standalone infer + corrupt rejection, CUDA ConceptNet parity `< 1e-3`, honest `FP4=False`).
 - Measured 5-way benchmarks (`Experiment Result/Xavier-Musk-C/`): `MuskSeqModel` C17 AVX2+Pool hit `21.03 step/s` (`6.43x` vs C++20 `3.27 step/s`, infer `2.43 ms` vs `4.80 ms`); C17 CUDA ConceptNet beat PyTorch CUDA `7.02x` at `N=256` (`45.36 ms`) and `1.44x` at `N=2048` (`229.04 ms`); `1024^3` cuBLAS GEMM hit `4,778.9 GF/s`; profiled `attn_ms` (`~71%`) as top remaining CPU hotspot.
 - Passed GAUNTLET v4.0 (`Stage 0=7/0/3/0`, `Stage 1=6/8/0/0`, cold parity `True`, `ADAPTER_ERROR=0`), IVIL v2.0 (`9/5/14/0/0`, `INFRA02=124,485`), and Palantiri L9 (`GREEN_SIGNAL`, `native-audit` PASS); added `< 1 MB` pinned `notebooks/XAVIER_MUSK_C17_CUDA_KAGGLE_T4X2.ipynb` for scaled 2xT4 training & full GPU BPTT roadmap.
+
+### 2026-12-27 | Antigravity | Sync GAUNTLET IVIL v3.0.0 (acfbc265) & Palantiri Wrappers (0d5486ec)
+- Synced gauntlet/ivil/ (36 probes, incl. multiseed.py), gauntlet/docs/GAUNTLET_IVIL.md, 	ests/test_gauntlet_ivil.py, gauntlet_bridge.py (un_ivil_stage0_kill_gate, ssess_ivil_horizon, ggregate_ivil_multiseed), studio.py, gent_tools.py (ivil_probes >= 36), manuals, and 	ests/test_planthir_gauntlet_ivil_integration.py from palantiri ( d5486ec).
+- Preserved branch gent.md, frozen gauntlet/v3/, and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL ivil_probes: 36 3.0.0, pytest 	est_planthir_gauntlet_ivil_integration.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
+

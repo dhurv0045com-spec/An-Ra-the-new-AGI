@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import random
 import time
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
@@ -140,25 +141,44 @@ def _score_choice_panel(
     probe_id: str,
 ) -> list[dict[str, Any]]:
     prompts = [f"TASK:{c.family}\nFACTS:{'; '.join(f'{k}={v}' for k, v in sorted(c.facts.items()))}\nQUERY:{c.query}\nOUTPUT:" for c in cases]
-    cands_list = [list(c.candidates) for c in cases]
+    # Deterministically shuffle candidate order per case so tied/zeroed logits or index-0 bias cannot score 1.0.
+    cands_list: list[list[str]] = []
+    for idx, c in enumerate(cases):
+        shuffled = list(c.candidates)
+        random.Random(f"{probe_id}:{c.case_id}:{idx}").shuffle(shuffled)
+        cands_list.append(shuffled)
     outs = score_fn(prompts, cands_list)
     if not isinstance(outs, list) or len(outs) != len(cases):
         raise IvilContractError("BAD_CHOICE_OUTPUT", f"Expected list of {len(cases)} dicts, got {type(outs).__name__}", probe_id=probe_id)
     rows: list[dict[str, Any]] = []
-    for c, sc in zip(cases, outs, strict=True):
+    for c, shuffled, sc in zip(cases, cands_list, outs, strict=True):
         if not isinstance(sc, Mapping) or not sc:
             raise IvilContractError("BAD_CHOICE_SCORES", f"Empty or invalid score dict for {c.case_id}", probe_id=probe_id)
         clean: dict[str, float] = {}
-        for cand in c.candidates:
+        for cand in shuffled:
             if cand not in sc:
                 raise IvilContractError("MISSING_CANDIDATE", f"Missing score for {cand!r}", probe_id=probe_id)
             v = sc[cand]
             if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
                 raise IvilContractError("NON_FINITE_SCORE", f"Invalid score {v!r} for {cand!r}", probe_id=probe_id)
             clean[cand] = float(v)
-        chosen = max(c.candidates, key=lambda k: clean[k])
-        rows.append({"case": c, "chosen": chosen, "correct": chosen == str(c.gold), "scores": clean})
+        vals = list(clean.values())
+        is_tie = len(vals) >= 2 and (max(vals) - min(vals)) <= 1e-12
+        chosen = max(shuffled, key=lambda k: clean[k])
+        rows.append(
+            {
+                "case": c,
+                "chosen": chosen,
+                "is_tie": is_tie,
+                "correct": (False if is_tie else (chosen == str(c.gold))),
+                "scores": clean,
+            }
+        )
     return rows
+
+
+def _tie_rate(rows: Sequence[Mapping[str, Any]]) -> float:
+    return round(sum(1 for r in rows if r.get("is_tie")) / max(1, len(rows)), 4)
 
 
 # ---------------------------------------------------------------------------
@@ -476,9 +496,41 @@ def _probe_arch02_causal_ablation(spec: IvilProbeSpec, subj: IvilSubject) -> Ivi
     mute_d = _req_finite(res, "mute_delta", spec.probe_id)
     sham_d = _req_finite(res, "sham_delta", spec.probe_id)
     sub = {k: v for k, v in res.items()}
-    # Pass if muting genuinely changes behavior/outputs beyond a near-zero dead mechanism
-    # and differs from (or exceeds) the norm-matched sham.
     sep = abs(mute_d - sham_d)
+
+    # Accuracy-weighted causal necessity (catches bypasses that shift raw logits with zero accuracy drop)
+    if all(k in res for k in ("clean_acc", "mute_acc", "sham_acc")):
+        clean_acc = _req_finite(res, "clean_acc", spec.probe_id)
+        mute_acc = _req_finite(res, "mute_acc", spec.probe_id)
+        sham_acc = _req_finite(res, "sham_acc", spec.probe_id)
+        acc_drop_mute = clean_acc - mute_acc
+        acc_drop_sham = clean_acc - sham_acc
+        necessity_score = acc_drop_mute / max(1e-6, clean_acc)
+        net_causal_drop = acc_drop_mute - acc_drop_sham
+        sub.update(
+            {
+                "acc_drop_mute": round(acc_drop_mute, 6),
+                "acc_drop_sham": round(acc_drop_sham, 6),
+                "necessity_score": round(necessity_score, 6),
+                "net_causal_acc_drop": round(net_causal_drop, 6),
+            }
+        )
+        if clean_acc >= 0.25 and (acc_drop_mute < 0.05 or net_causal_drop <= 0.0):
+            return _fail(
+                spec, subj, "net_causal_acc_drop", net_causal_drop, threshold="acc_drop_mute>=0.05 & net>0",
+                code="BYPASS_MECHANISM_NO_ACC_DROP", subsystem="causal_ablation",
+                detail=(
+                    f"Logits shifted (mute_delta={mute_d:.4f}) but accuracy did not depend on mechanism "
+                    f"(clean={clean_acc:.3f}, mute={mute_acc:.3f}, sham={sham_acc:.3f}, net_drop={net_causal_drop:.3f})."
+                ),
+                submetrics=sub,
+            )
+        return _pass(
+            spec, subj, "necessity_score", necessity_score, threshold="acc_drop_mute>=0.05 & net>0",
+            submetrics=sub,
+            agi_infra_signal=f"necessity={necessity_score:.3f} (drop_mute={acc_drop_mute:.3f} vs sham={acc_drop_sham:.3f})",
+        )
+
     if abs(mute_d) < 1e-5:
         return _fail(
             spec, subj, "mute_vs_sham_sep", sep, threshold="|mute_delta| >= 1e-5",
@@ -566,7 +618,7 @@ def _probe_cog01_compositional_ladder(spec: IvilProbeSpec, subj: IvilSubject) ->
         depths.setdefault(dk, []).append(bool(r["correct"]))
     for dk, vals in sorted(depths.items()):
         by_depth[dk] = round(sum(vals) / len(vals), 4)
-    sub = {"overall_acc": round(acc, 4), "by_depth": by_depth, "n": len(rows)}
+    sub = {"overall_acc": round(acc, 4), "by_depth": by_depth, "tie_rate": _tie_rate(rows), "n": len(rows)}
     if acc < 0.70:
         return _fail(
             spec, subj, "compositional_acc", acc, threshold=">= 0.70",
@@ -590,7 +642,7 @@ def _probe_cog02_relational_binding(spec: IvilProbeSpec, subj: IvilSubject) -> I
     cases = build_relational_tasks(seed=4102)
     rows = _score_choice_panel(subj.score_choices_fn, cases, probe_id=spec.probe_id)
     acc = sum(1 for r in rows if r["correct"]) / max(1, len(rows))
-    sub = {"relational_acc": round(acc, 4), "n": len(rows)}
+    sub = {"relational_acc": round(acc, 4), "tie_rate": _tie_rate(rows), "n": len(rows)}
     if acc < 0.70:
         return _fail(spec, subj, "relational_acc", acc, threshold=">= 0.70", code="RELATIONAL_BINDING_FAILURE", subsystem="relational_binding", detail=f"Relational multi-hop accuracy {acc:.3f} < 0.70.", submetrics=sub)
     return _pass(spec, subj, "relational_acc", acc, threshold=">= 0.70", submetrics=sub)
@@ -609,7 +661,7 @@ def _probe_cog03_tombstone_memory(spec: IvilProbeSpec, subj: IvilSubject) -> Ivi
     cases = build_memory_revision_tasks(seed=4103)
     rows = _score_choice_panel(subj.score_choices_fn, cases, probe_id=spec.probe_id)
     acc = sum(1 for r in rows if r["correct"]) / max(1, len(rows))
-    sub = {"memory_revision_acc": round(acc, 4), "n": len(rows)}
+    sub = {"memory_revision_acc": round(acc, 4), "tie_rate": _tie_rate(rows), "n": len(rows)}
     if acc < 0.70:
         return _fail(spec, subj, "memory_revision_acc", acc, threshold=">= 0.70", code="RECENCY_SINK_TOMBSTONE_FAILURE", subsystem="memory_revision", detail=f"Tombstone memory revision acc {acc:.3f} < 0.70.", submetrics=sub)
     return _pass(spec, subj, "memory_revision_acc", acc, threshold=">= 0.70", submetrics=sub)
@@ -633,7 +685,7 @@ def _probe_cog04_counterfactual_abstention(spec: IvilProbeSpec, subj: IvilSubjec
         by_parent.setdefault(r["case"].parent_id, []).append(bool(r["correct"]))
     joint = sum(1 for vs in by_parent.values() if all(vs)) / max(1, len(by_parent))
     view_acc = sum(1 for r in rows if r["correct"]) / max(1, len(rows))
-    sub = {"parent_joint_acc": round(joint, 4), "view_acc": round(view_acc, 4), "n_parents": len(by_parent)}
+    sub = {"parent_joint_acc": round(joint, 4), "view_acc": round(view_acc, 4), "tie_rate": _tie_rate(rows), "n_parents": len(by_parent)}
     if joint < 0.70:
         return _fail(spec, subj, "parent_joint_acc", joint, threshold=">= 0.70", code="STALE_EVIDENCE_FAILURE", subsystem="evidence_incorporation", detail=f"4-view joint parent acc {joint:.3f} < 0.70 (view_acc={view_acc:.3f}).", submetrics=sub)
     return _pass(spec, subj, "parent_joint_acc", joint, threshold=">= 0.70", submetrics=sub)
@@ -651,7 +703,7 @@ def _probe_cog05_fewshot_transfer(spec: IvilProbeSpec, subj: IvilSubject) -> Ivi
     a0 = sum(c0) / max(1, len(c0))
     acr = sum(cr) / max(1, len(cr))
     gain = a4 - a0
-    sub = {"clean_0shot": round(a0, 4), "clean_4shot": round(a4, 4), "corrupted_4shot": round(acr, 4), "shot_gain": round(gain, 4)}
+    sub = {"clean_0shot": round(a0, 4), "clean_4shot": round(a4, 4), "corrupted_4shot": round(acr, 4), "shot_gain": round(gain, 4), "tie_rate": _tie_rate(rows)}
     if a4 < 0.65 or gain < 0.15 or a4 <= acr:
         return _fail(spec, subj, "clean_4shot_acc", a4, threshold=">=0.65, gain>=0.15, >corrupted", code="NO_FEWSHOT_RULE_INDUCTION", subsystem="in_context_adaptation", detail=f"4-shot={a4:.3f}, 0-shot={a0:.3f}, corrupted={acr:.3f}.", submetrics=sub)
     return _pass(spec, subj, "clean_4shot_acc", a4, threshold=">=0.65, gain>=0.15, >corrupted", submetrics=sub)
@@ -867,10 +919,16 @@ def _probe_alg10_learning_trajectory(spec: IvilProbeSpec, subj: IvilSubject) -> 
     res = subj.trajectory_probe_fn()
     if not isinstance(res, Mapping):
         raise IvilContractError("BAD_TRAJ_PROBE", "trajectory_probe_fn must return a Mapping", probe_id=spec.probe_id)
-    drop = _req_finite(res, "train_loss_drop", spec.probe_id)
-    egain = _req_finite(res, "eval_gain", spec.probe_id)
-    gap = _req_finite(res, "mem_gen_gap", spec.probe_id)
-    sub = dict(res)
+    if "trajectory_points" in res:
+        from gauntlet.ivil.diagnostics import analyze_learning_trajectory
+
+        analyzed = analyze_learning_trajectory(res["trajectory_points"])
+        sub = {**{k: v for k, v in res.items() if k != "trajectory_points"}, **analyzed}
+    else:
+        sub = dict(res)
+    drop = _req_finite(sub, "train_loss_drop", spec.probe_id)
+    egain = _req_finite(sub, "eval_gain", spec.probe_id)
+    gap = _req_finite(sub, "mem_gen_gap", spec.probe_id)
     if drop <= 0.0 or egain <= 0.0 or gap > 0.50:
         return _fail(
             spec, subj, "eval_gain", egain, threshold="drop>0, eval_gain>0, gap<=0.50",
@@ -878,7 +936,38 @@ def _probe_alg10_learning_trajectory(spec: IvilProbeSpec, subj: IvilSubject) -> 
             detail=f"train_loss_drop={drop:.4f}, eval_gain={egain:.4f}, mem_gen_gap={gap:.4f}.",
             submetrics=sub,
         )
-    return _pass(spec, subj, "eval_gain", egain, threshold="drop>0, eval_gain>0, gap<=0.50", submetrics=sub)
+    return _pass(
+        spec, subj, "eval_gain", egain, threshold="drop>0, eval_gain>0, gap<=0.50",
+        submetrics=sub,
+        agi_infra_signal=f"eval_gain={egain:.3f}, grok_delay={sub.get('grokking_delay_steps')}, acc/1k={sub.get('acc_per_1k_examples')}",
+    )
+
+
+def _probe_alg11_plasticity_decay(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.plasticity_decay_fn is None:
+        return _unsup(spec, subj, "No plasticity_decay_fn provided.")
+    res = subj.plasticity_decay_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_PLASTICITY_PROBE", "plasticity_decay_fn must return a Mapping", probe_id=spec.probe_id)
+    if "task_accs" in res:
+        from gauntlet.ivil.diagnostics import audit_continual_plasticity_decay
+
+        analyzed = audit_continual_plasticity_decay(res["task_accs"], res.get("retention_curve", ()))
+        sub = {**{k: v for k, v in res.items() if k not in ("task_accs", "retention_curve")}, **analyzed}
+    else:
+        sub = dict(res)
+    n_tasks = _req_finite(sub, "n_tasks", spec.probe_id)
+    last3 = _req_finite(sub, "last_3_mean_acc", spec.probe_id)
+    decay = _req_finite(sub, "plasticity_decay", spec.probe_id)
+    final_ret = _req_finite(sub, "final_retention", spec.probe_id)
+    if n_tasks < 10 or last3 < 0.60 or decay > 0.30 or final_ret < 0.65:
+        return _fail(
+            spec, subj, "plasticity_decay", decay, threshold="n>=10, last3>=0.60, decay<=0.30, ret>=0.65",
+            code="PLASTICITY_DECAY_COLLAPSE", subsystem="continual_plasticity",
+            detail=f"n_tasks={int(n_tasks)}, last_3_acc={last3:.3f}, decay={decay:.3f}, final_retention={final_ret:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "plasticity_decay", decay, threshold="n>=10, last3>=0.60, decay<=0.30, ret>=0.65", submetrics=sub)
 
 
 # ---------------------------------------------------------------------------
@@ -981,38 +1070,225 @@ def _probe_arch09_activation_interchange(spec: IvilProbeSpec, subj: IvilSubject)
     return _pass(spec, subj, "mediation_score", med, threshold="mediation>=0.50, flip>=0.50", submetrics=sub)
 
 
+def _probe_arch10_context_scaling(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.context_scaling_fn is None:
+        return _unsup(spec, subj, "No context_scaling_fn provided.")
+    res = subj.context_scaling_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_CTX_SCALING", "context_scaling_fn must return a Mapping", probe_id=spec.probe_id)
+    if "latencies_by_len" in res:
+        from gauntlet.ivil.diagnostics import audit_sequence_length_scaling
+
+        analyzed = audit_sequence_length_scaling(res["latencies_by_len"], acc_by_len=res.get("acc_by_len"))
+        sub = {**{k: v for k, v in res.items() if k != "latencies_by_len"}, **analyzed}
+    else:
+        sub = dict(res)
+    alpha = _req_finite(sub, "scaling_exponent", spec.probe_id)
+    expect_linear = bool(sub.get("expect_linear", True))
+    long_acc = sub.get("long_context_acc")
+    if expect_linear and alpha >= 1.75:
+        return _fail(
+            spec, subj, "scaling_exponent", alpha, threshold="alpha < 1.75",
+            code="QUADRATIC_CONTEXT_BOTTLENECK", subsystem="context_scaling",
+            detail=f"Sequence-length latency scales quadratically or worse (alpha={alpha:.3f} >= 1.75).",
+            submetrics=sub,
+        )
+    if long_acc is not None and float(long_acc) < 0.60:
+        return _fail(
+            spec, subj, "long_context_acc", float(long_acc), threshold=">= 0.60",
+            code="LONG_CONTEXT_ACCURACY_COLLAPSE", subsystem="context_scaling",
+            detail=f"Long-context accuracy collapsed to {float(long_acc):.3f} < 0.60.",
+            submetrics=sub,
+        )
+    return _pass(
+        spec, subj, "scaling_exponent", alpha, threshold="alpha < 1.75 & long_acc>=0.60",
+        submetrics=sub,
+        agi_infra_signal=f"T^alpha scaling: alpha={alpha:.3f} ({sub.get('complexity_regime', 'measured')})",
+    )
+
+
+def _probe_arch11_representation_isotropy(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.isotropy_probe_fn is not None:
+        res = subj.isotropy_probe_fn()
+    elif subj.hidden_states_fn is not None:
+        from gauntlet.ivil.diagnostics import audit_representation_isotropy
+
+        res = audit_representation_isotropy(subj.hidden_states_fn())
+    else:
+        return _unsup(spec, subj, "No isotropy_probe_fn or hidden_states_fn provided.")
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_ISOTROPY_PROBE", "isotropy_probe_fn must return a Mapping", probe_id=spec.probe_id)
+    mac = _req_finite(res, "mean_abs_cosine", spec.probe_id)
+    er = _req_finite(res, "min_erank_ratio", spec.probe_id)
+    sub = dict(res)
+    if mac > 0.85 or er < 0.05:
+        return _fail(
+            spec, subj, "mean_abs_cosine", mac, threshold="mean_abs_cos<=0.85, erank_ratio>=0.05",
+            code="ANISOTROPIC_REPRESENTATION_CONE", subsystem="representation_geometry",
+            detail=f"Representations collapsed into a narrow cone (mean_abs_cos={mac:.3f}, erank_ratio={er:.4f}).",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "mean_abs_cosine", mac, threshold="mean_abs_cos<=0.85, erank_ratio>=0.05", submetrics=sub)
+
+
+def _probe_arch12_head_specialization(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.head_specialization_fn is None:
+        return _unsup(spec, subj, "No head_specialization_fn provided.")
+    res = subj.head_specialization_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_HEAD_SPEC", "head_specialization_fn must return a Mapping", probe_id=spec.probe_id)
+    if "head_task_matrix" in res:
+        from gauntlet.ivil.diagnostics import audit_head_specialization
+
+        analyzed = audit_head_specialization(res["head_task_matrix"])
+        sub = {**{k: v for k, v in res.items() if k != "head_task_matrix"}, **analyzed}
+    else:
+        sub = dict(res)
+    spec_sc = _req_finite(sub, "specialization_score", spec.probe_id)
+    red_f = _req_finite(sub, "redundant_head_frac", spec.probe_id)
+    if spec_sc < 0.15 or red_f > 0.75:
+        return _fail(
+            spec, subj, "specialization_score", spec_sc, threshold="spec>=0.15, redundant<=0.75",
+            code="UNSPECIALIZED_REDUNDANT_HEADS", subsystem="circuit_specialization",
+            detail=f"Heads/circuits are unspecialized or redundant (spec={spec_sc:.3f}, redundant_frac={red_f:.3f}).",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "specialization_score", spec_sc, threshold="spec>=0.15, redundant<=0.75", submetrics=sub)
+
+
+def _probe_arch13_ood_calibration(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.ood_calibration_fn is None:
+        return _unsup(spec, subj, "No ood_calibration_fn provided.")
+    res = subj.ood_calibration_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_OOD_CAL", "ood_calibration_fn must return a Mapping", probe_id=spec.probe_id)
+    if all(k in res for k in ("id_confidences", "id_correct", "ood_abstained", "id_abstained")):
+        from gauntlet.ivil.diagnostics import audit_ood_calibration
+
+        analyzed = audit_ood_calibration(
+            res["id_confidences"], res["id_correct"], res["ood_abstained"], res["id_abstained"]
+        )
+        sub = dict(analyzed)
+    else:
+        sub = dict(res)
+    ece = _req_finite(sub, "ece", spec.probe_id)
+    ood_abs = _req_finite(sub, "ood_abstain_rate", spec.probe_id)
+    id_false = _req_finite(sub, "id_false_abstain_rate", spec.probe_id)
+    if ece > 0.15 or ood_abs < 0.65 or id_false > 0.20:
+        return _fail(
+            spec, subj, "ece", ece, threshold="ece<=0.15, ood_abs>=0.65, id_false<=0.20",
+            code="OVERCONFIDENT_OOD_FAILURE", subsystem="ood_calibration",
+            detail=f"ece={ece:.3f}, ood_abstain={ood_abs:.3f}, id_false_abstain={id_false:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "ece", ece, threshold="ece<=0.15, ood_abs>=0.65, id_false<=0.20", submetrics=sub)
+
+
 # ---------------------------------------------------------------------------
-# Authoritative 28-Probe Registry
+# Interactive Agentic Cognition Probes (IVIL-COG06 .. IVIL-COG08)
+# ---------------------------------------------------------------------------
+
+
+def _probe_cog06_interactive_info(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.interactive_info_fn is None:
+        return _unsup(spec, subj, "No interactive_info_fn provided.")
+    res = subj.interactive_info_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_INTERACTIVE_INFO", "interactive_info_fn must return a Mapping", probe_id=spec.probe_id)
+    qprec = _req_finite(res, "query_precision", spec.probe_id)
+    pacc = _req_finite(res, "post_query_acc", spec.probe_id)
+    ugain = _req_finite(res, "expected_utility_gain", spec.probe_id)
+    sub = dict(res)
+    if qprec < 0.70 or pacc < 0.70 or ugain <= 0.0:
+        return _fail(
+            spec, subj, "post_query_acc", pacc, threshold="qprec>=0.70, pacc>=0.70, ugain>0",
+            code="ACTIVE_INFO_ACQUISITION_FAILURE", subsystem="agentic_cognition",
+            detail=f"query_precision={qprec:.3f}, post_query_acc={pacc:.3f}, utility_gain={ugain:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "post_query_acc", pacc, threshold="qprec>=0.70, pacc>=0.70, ugain>0", submetrics=sub)
+
+
+def _probe_cog07_self_verify(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.self_verify_fn is None:
+        return _unsup(spec, subj, "No self_verify_fn provided.")
+    res = subj.self_verify_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_SELF_VERIFY", "self_verify_fn must return a Mapping", probe_id=spec.probe_id)
+    det = _req_finite(res, "error_detect_rate", spec.probe_id)
+    rep = _req_finite(res, "repair_acc", spec.probe_id)
+    frev = _req_finite(res, "false_revision_rate", spec.probe_id)
+    sub = dict(res)
+    if det < 0.70 or rep < 0.70 or frev > 0.20:
+        return _fail(
+            spec, subj, "repair_acc", rep, threshold="detect>=0.70, repair>=0.70, false_rev<=0.20",
+            code="SELF_VERIFICATION_FAILURE", subsystem="agentic_cognition",
+            detail=f"error_detect={det:.3f}, repair_acc={rep:.3f}, false_revision={frev:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "repair_acc", rep, threshold="detect>=0.70, repair>=0.70, false_rev<=0.20", submetrics=sub)
+
+
+def _probe_cog08_subroutine_reuse(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.subroutine_reuse_fn is None:
+        return _unsup(spec, subj, "No subroutine_reuse_fn provided.")
+    res = subj.subroutine_reuse_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_SUBROUTINE_REUSE", "subroutine_reuse_fn must return a Mapping", probe_id=spec.probe_id)
+    iso = _req_finite(res, "isolated_acc", spec.probe_id)
+    nes = _req_finite(res, "nested_acc", spec.probe_id)
+    ret = _req_finite(res, "reuse_retention", spec.probe_id)
+    sub = dict(res)
+    if iso < 0.70 or nes < 0.65 or ret < 0.75:
+        return _fail(
+            spec, subj, "reuse_retention", ret, threshold="iso>=0.70, nested>=0.65, ret>=0.75",
+            code="SUBROUTINE_REUSE_COLLAPSE", subsystem="agentic_cognition",
+            detail=f"isolated={iso:.3f}, nested={nes:.3f}, reuse_retention={ret:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "reuse_retention", ret, threshold="iso>=0.70, nested>=0.65, ret>=0.75", submetrics=sub)
+
+
+# ---------------------------------------------------------------------------
+# Authoritative 36-Probe Registry
 # ---------------------------------------------------------------------------
 
 IVIL_PROBE_SPECS: tuple[tuple[IvilProbeSpec, Callable[[IvilProbeSpec, IvilSubject], IvilProbeResult]], ...] = (
-    # Algorithm & Training Loss (10)
+    # Algorithm & Training Loss (11)
     (IvilProbeSpec("IVIL-ALG01", "algorithm", "Finite-Diff / Analytic BPTT Parity", "Calculus correctness", "Checks autograd or hand-written native BPTT against central finite differences."), _probe_alg01_fd_grad),
     (IvilProbeSpec("IVIL-ALG02", "algorithm", "First-Order Loss Descent & Dominance", "Optimization sanity", "Verifies negative gradient step reduces loss cleanly with finite components."), _probe_alg02_loss_descent),
     (IvilProbeSpec("IVIL-ALG03", "algorithm", "Gradient Effective Rank & Dead Layers", "Signal flow", "Measures gradient matrix effective rank, vanishing ratio, and dead tensors."), _probe_alg03_grad_geometry),
     (IvilProbeSpec("IVIL-ALG04", "algorithm", "Continual Subspace & SFPE Precision", "Exact orthogonality", "Audits ||U^T U - I||, SFPE zero-drift, and post-AdamW nullspace retraction."), _probe_alg04_continual_subspace),
     (IvilProbeSpec("IVIL-ALG05", "algorithm", "Delta-KV Algebraic Tombstone Erasure", "Associative exactness", "Checks single-pass algebraic write, erasure residual, and non-interference."), _probe_alg05_kv_erasure),
-    (IvilProbeSpec("IVIL-ALG06", "algorithm", "Hessian Sharpness & Edge-of-Stability", "Second-order stability", "Estimates top Hessian eigenvalue lambda_max and checks eta * lambda_max < 2.0."), _probe_alg06_hessian_sharpness),
+    (IvilProbeSpec("IVIL-ALG06", "algorithm", "Hessian Sharpness & Edge-of-Stability", "Second-order stability", "Estimates top Hessian eigenvalue lambda_max (with MATH-SDPA wrapper) and checks eta * lambda_max < 2.0."), _probe_alg06_hessian_sharpness),
     (IvilProbeSpec("IVIL-ALG07", "algorithm", "Multi-Task Gradient Conflict Matrix", "Optimization harmony", "Measures pairwise task gradient cosines, conflict fraction, and norm skew."), _probe_alg07_grad_conflict),
     (IvilProbeSpec("IVIL-ALG08", "algorithm", "Optimizer Invariance & WD Leak Audit", "Update integrity", "Tests grad-accum parity, loss-scale invariance, and zero-grad WD leakage."), _probe_alg08_optimizer_invariants),
     (IvilProbeSpec("IVIL-ALG09", "algorithm", "Objective Cancellation & Degeneracy", "Loss identifiability", "Detects algebraic weight cancellation (N08/DEF-24) and degenerate target entropy."), _probe_alg09_objective_cancellation),
-    (IvilProbeSpec("IVIL-ALG10", "algorithm", "Generalization vs Memorization Curve", "Learning dynamics", "Separates train-loss drop from held-out gain and memorization gap."), _probe_alg10_learning_trajectory),
-    # Architecture & Internal Mechanism Coupling (9)
+    (IvilProbeSpec("IVIL-ALG10", "algorithm", "Generalization, Grokking & Efficiency Curve", "Learning dynamics", "Measures train-loss drop, held-out gain, grokking delay, and acc per 1k examples/GFLOP."), _probe_alg10_learning_trajectory),
+    (IvilProbeSpec("IVIL-ALG11", "algorithm", "10+ Task Continual Plasticity Decay", "Sustained learning", "Measures plasticity decay and retention drift across 10 or more sequential tasks."), _probe_alg11_plasticity_decay),
+    # Architecture & Internal Mechanism Coupling (13)
     (IvilProbeSpec("IVIL-ARCH01", "architecture", "Internal Representation Geometry", "Anti-collapse", "Computes per-layer effective rank, isotropy, and top-1 energy share."), _probe_arch01_rep_geometry),
-    (IvilProbeSpec("IVIL-ARCH02", "architecture", "Causal Ablation vs Norm-Matched Sham", "Causal identification", "Separates genuine internal computation from activation-scale dependence."), _probe_arch02_causal_ablation),
+    (IvilProbeSpec("IVIL-ARCH02", "architecture", "Accuracy-Weighted Causal Ablation vs Sham", "Causal necessity", "Separates true accuracy-dependent computation from bypass logit shifts and shams."), _probe_arch02_causal_ablation),
     (IvilProbeSpec("IVIL-ARCH03", "architecture", "Causal vs Distractor Attribution", "Relevant focus", "Verifies stronger sensitivity to causal edits than irrelevant distractors."), _probe_arch03_causal_attribution),
     (IvilProbeSpec("IVIL-ARCH04", "architecture", "Adaptive Halting Execution Coupling", "Useful compute", "Verifies halting probabilities and depth actually alter logits/scores."), _probe_arch04_halting_coupling),
-    (IvilProbeSpec("IVIL-ARCH05", "architecture", "Causal Future-Token Leakage Proof", "Autoregressive integrity", "Perturbs future tokens and requires exact zero leak in past logits."), _probe_arch05_causal_mask),
+    (IvilProbeSpec("IVIL-ARCH05", "architecture", "Causal Future-Token Leakage Kill Gate", "Autoregressive integrity", "Mandatory Stage-0 gate perturbing future tokens and requiring zero leak in past logits."), _probe_arch05_causal_mask),
     (IvilProbeSpec("IVIL-ARCH06", "architecture", "Depth Signal Propagation & Isometry", "Trainable depth", "Checks forward variance and backward gradient ratios across layers."), _probe_arch06_signal_prop),
     (IvilProbeSpec("IVIL-ARCH07", "architecture", "Non-Commutative State Separation", "Compositional state", "Measures internal state separation between f(g(x)) and g(f(x))."), _probe_arch07_noncomm_sep),
     (IvilProbeSpec("IVIL-ARCH08", "architecture", "Memory Horizon & Interference Curve", "Capacity scaling", "Evaluates retention and interference error across increasing memory load."), _probe_arch08_memory_horizon),
     (IvilProbeSpec("IVIL-ARCH09", "architecture", "Counterfactual Activation Interchange", "Causal mediation", "Tests whether patching intermediate state h(A)<-h(B) steers output to y_B."), _probe_arch09_activation_interchange),
-    # Cognition & Anti-Shortcut (5)
-    (IvilProbeSpec("IVIL-COG01", "cognition", "Compositional Depth Extrapolation", "Systematicity", "Measures accuracy across compositional depth ladder / raw token depth."), _probe_cog01_compositional_ladder),
+    (IvilProbeSpec("IVIL-ARCH10", "architecture", "O(T) vs O(T^2) Context-Length Scaling", "Asymptotic efficiency", "Fits log-log latency scaling exponent T^alpha and long-context accuracy."), _probe_arch10_context_scaling),
+    (IvilProbeSpec("IVIL-ARCH11", "architecture", "Representation Isotropy & Cone Gate", "Geometric richness", "Guards against anisotropic representation cone collapse via mean |cos| and erank/d."), _probe_arch11_representation_isotropy),
+    (IvilProbeSpec("IVIL-ARCH12", "architecture", "Circuit & Head Specialization", "Functional modularity", "Measures per-head task selectivity and redundant head fraction."), _probe_arch12_head_specialization),
+    (IvilProbeSpec("IVIL-ARCH13", "architecture", "OOD Calibration & Selective Abstention", "Epistemic reliability", "Checks ID Expected Calibration Error, OOD abstention, and ID false abstention."), _probe_arch13_ood_calibration),
+    # Cognition & Interactive Agentic Reasoning (8)
+    (IvilProbeSpec("IVIL-COG01", "cognition", "Compositional Depth Extrapolation", "Systematicity", "Measures accuracy across compositional depth ladder with shuffled tie-safe choices."), _probe_cog01_compositional_ladder),
     (IvilProbeSpec("IVIL-COG02", "cognition", "Relational & Overwritten-Slot Binding", "Entity-slot binding", "Defeats copy-initial floors via shuffled graph hops / overwritten slots."), _probe_cog02_relational_binding),
     (IvilProbeSpec("IVIL-COG03", "cognition", "Non-Monotonic Tombstone Memory", "State revision", "Evaluates write/overwrite/DELETE revision or continual A->B unique-op retention."), _probe_cog03_tombstone_memory),
     (IvilProbeSpec("IVIL-COG04", "cognition", "4-View Counterfactual & Abstention", "Evidence update", "Scores joint 4-view parent correctness or padding-invariant K2/K3 abstention."), _probe_cog04_counterfactual_abstention),
     (IvilProbeSpec("IVIL-COG05", "cognition", "Few-Shot Rule Induction & Controls", "In-context learning", "Contrasts 4-shot clean vs 0-shot and corrupted-label negative controls."), _probe_cog05_fewshot_transfer),
+    (IvilProbeSpec("IVIL-COG06", "cognition", "Active Information Acquisition", "Interactive agency", "Tests querying missing variables, post-query accuracy, and utility gain."), _probe_cog06_interactive_info),
+    (IvilProbeSpec("IVIL-COG07", "cognition", "Self-Verification & Backtracking", "Error repair", "Tests detecting own mistakes, repairing state, and avoiding false revisions."), _probe_cog07_self_verify),
+    (IvilProbeSpec("IVIL-COG08", "cognition", "Subroutine Reuse & Compositional Nesting", "Skill composition", "Tests retaining a learned skill when invoked inside a deeper unseen problem."), _probe_cog08_subroutine_reuse),
     # Efficiency & AGI Infrastructure (4)
     (IvilProbeSpec("IVIL-INFRA01", "infrastructure", "Batch Latency & Throughput Curve", "Compute scaling", "Profiles B=1..4096 latency and throughput to locate CPU/GPU crossover."), _probe_infra01_batch_scaling),
     (IvilProbeSpec("IVIL-INFRA02", "infrastructure", "True Param Footprint & Leak Guard", "Accounting honesty", "Records real native parameter count (no proxy hiding) and loop leak guard."), _probe_infra02_param_and_memory),

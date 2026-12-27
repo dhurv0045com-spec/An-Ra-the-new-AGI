@@ -19,8 +19,10 @@ python -m gauntlet calibrate-v4
   - **Universal Offline Handoff CLI:** `python -m gauntlet eval-bundle path/to/bundle.zip --out out_dir --device auto` (`EVALUATION_HANDOFF_MANIFEST.json`, `schema = "gauntlet-handoff-manifest-v1"`).
   - **Strict 4-State Verdicts:** `PASS | FAIL | NOT_APPLICABLE | ADAPTER_ERROR`. Never treat `ADAPTER_ERROR` as a `0%` model score or route it into `G-CORR`.
 - **GAUNTLET v2/v3 (`73` testers + `gauntlet-scorer-v2.1` + `v3` knowledge extraction):** Follow the full 9-step procedure and CLI recipes in [`gauntlet/AGENT.md`](gauntlet/AGENT.md) (`plan`, `run --strict`, `verify --strict`, `compare --require-compatible`, `diagnose`, `inventory`, `extract`, `atlas`).
-- **GAUNTLET IVIL v2.0.0 (`gauntlet/ivil/`, `28` first-principles probes + 6 AGI primitives + Rust/C++20/Python cross-runtime engine):**
-  - Run `python -m gauntlet calibrate-ivil` (`28/28` PASS) and `python -m gauntlet ivil --list-probes` (or `python -m anra_v5.palantiri gauntlet-ivil-discover`).
+- **GAUNTLET IVIL v3.0.0 (`gauntlet/ivil/`, `36` calibrated probes: 11 algorithm, 13 architecture, 8 cognition, 4 infrastructure + 6 AGI primitives + Rust/C++20/Python cross-runtime engine + multi-seed power guard):**
+  - Run `python -m gauntlet calibrate-ivil` (`36/36` PASS) and `python -m gauntlet ivil --list-probes` (or `python -m anra_v5.palantiri gauntlet-ivil-discover`).
+  - Run mandatory Stage-0 causal-leakage kill gate before step 1 via `run_ivil_stage0_kill_gate(subject, require_causal_mask=True, fail_fast=True)` (or `GauntletBridge.run_ivil_stage0_kill_gate`).
+  - Aggregate multi-seed reports via `aggregate_multiseed_ivil_reports(arm_seed_reports, min_seeds=3, out_dir=...)` (or `GauntletBridge.aggregate_ivil_multiseed`) and check horizon adequacy via `assess_training_horizon_adequacy` (`CONFIRMED_LAW` vs `UNDERTRAINED_HORIZON` / `PRELIMINARY_LOW_SEED`).
   - See [`gauntlet/docs/GAUNTLET_IVIL.md`](gauntlet/docs/GAUNTLET_IVIL.md) for `run_ivil_suite`, 4-stage earliest bottleneck localization, evidence-gated `donor_hybrid_proposals`, and Pareto frontiers.
 - **Palantiri Integration & TPU v5e-8 Mirror:** See [`research/planthir/GAUNTLET_INTEGRATION_GUIDE.md`](research/planthir/GAUNTLET_INTEGRATION_GUIDE.md) and [`PALANTIRI_AGENT.md`](PALANTIRI_AGENT.md). For TPU-trained models, Palantiri's `build_tpu_gauntlet_adapter` supplies a SHA-verified `device="cpu"` mirror (`accelerator="tpu_v5e_8"`; `E02` honestly emits `GPU_RUNTIME_UNMEASURED_ON_CPU_HOST`).
 

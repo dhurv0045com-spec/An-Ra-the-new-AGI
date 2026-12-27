@@ -80,7 +80,7 @@ from .scoring import (
 
 PLANTHIR_LEVEL = 9
 PLANTHIR_LEVEL_NAME = (
-    "Level 9 — Multi-Language Native Runtime Custody, IVIL v2 AGI Discovery, Unified Multi-Session Recovery & 15-Shield Governance"
+    "Level 9 — Multi-Language Native Runtime Custody, IVIL v3.0 AGI Discovery, Unified Multi-Session Recovery & 15-Shield Governance"
 )
 _VALID_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,48}$")
 
@@ -95,7 +95,7 @@ def level_info() -> dict[str, Any]:
         "subsystems": {
             "archives": "Streaming v6 archives, 5 typed checkpoint classes + exact-resume enforcement, compaction protection, summary_first/ENOSPC split, win_long_path",
             "custody": "ConfirmLock execution-bound confirmation & access logs, CampaignLedgerVerifier & structural split disjointness",
-            "gauntlet_bridge": "Read-only independent GAUNTLET integration (v2/v3, v4 live-GPU, v95 judge, IVIL v2.0 discovery & evidence-gated hybrid compiler)",
+            "gauntlet_bridge": "Read-only independent GAUNTLET integration (v2/v3, v4 live-GPU, v95 judge, IVIL v3.0 36-probe discovery, Stage-0 kill gate, multi-seed aggregation & hybrid compiler)",
             "native_runtime": "Multi-language Python/C++20/Rust runtime custody, proxy-param hiding guard, binary hygiene, ablation hash restoration, serial-batch parity & retry audit",
             "obligations": "Persistent cross-version ScientificObligationLedger separating training completion from scientific completion",
             "notebooks": "Preflight-before-launch Kaggle 2xT4 & TPU v5e-8 notebook generator (determinism env, output_root mirroring, crash salvage) & multi-notebook planner",
@@ -837,6 +837,21 @@ class Palantiri:
     @staticmethod
     def compile_ivil_hybrid_plan(ivil_report: Mapping[str, Any], **kwargs: Any) -> dict[str, Any]:
         return compile_ivil_hybrid_plan(ivil_report, **kwargs)
+
+    @staticmethod
+    def ivil_stage0_kill_gate(subject: Any, **kwargs: Any) -> dict[str, Any]:
+        return GauntletBridge.run_ivil_stage0_kill_gate(subject, **kwargs)
+
+    @staticmethod
+    def ivil_assess_horizon(param_count: int, training_steps: int | None, **kwargs: Any) -> dict[str, Any]:
+        return GauntletBridge.assess_ivil_horizon(param_count, training_steps, **kwargs)
+
+    @staticmethod
+    def ivil_aggregate_multiseed(
+        arm_seed_reports: Mapping[str, Sequence[Mapping[str, Any]]],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return GauntletBridge.aggregate_ivil_multiseed(arm_seed_reports, **kwargs)
 
     @staticmethod
     def audit_matched_exposure(arm_receipts: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:

@@ -1987,6 +1987,74 @@ class GauntletBridge:
             reject_on_adapter_error=reject_on_adapter_error,
         )
 
+    @staticmethod
+    def run_ivil_stage0_kill_gate(
+        subject: Any,
+        *,
+        require_causal_mask: bool = True,
+        fail_fast: bool = False,
+    ) -> dict[str, Any]:
+        """Run mandatory GAUNTLET IVIL v3.0 Stage-0 causal-leakage & calculus kill gate."""
+
+        from dataclasses import asdict, is_dataclass
+
+        from gauntlet.ivil import run_ivil_stage0_kill_gate as _run_gate
+
+        rep = _run_gate(
+            subject,
+            require_causal_mask=bool(require_causal_mask),
+            fail_fast=bool(fail_fast),
+        )
+        if hasattr(rep, "to_dict"):
+            raw = rep.to_dict()
+        elif is_dataclass(rep):
+            raw = asdict(rep)
+        else:
+            raw = dict(rep)
+        return dict(sanitize_for_json(raw))
+
+    @staticmethod
+    def assess_ivil_horizon(
+        param_count: int,
+        training_steps: int | None,
+        *,
+        examples_seen: int | None = None,
+    ) -> dict[str, Any]:
+        """Evaluate GAUNTLET IVIL v3.0 training horizon adequacy (flags undertrained regimes)."""
+
+        from gauntlet.ivil import assess_training_horizon_adequacy
+
+        return dict(
+            sanitize_for_json(
+                assess_training_horizon_adequacy(
+                    int(param_count),
+                    None if training_steps is None else int(training_steps),
+                    examples_seen=None if examples_seen is None else int(examples_seen),
+                )
+            )
+        )
+
+    @staticmethod
+    def aggregate_ivil_multiseed(
+        arm_seed_reports: Mapping[str, Sequence[Mapping[str, Any]]],
+        *,
+        min_seeds: int = 3,
+        out_dir: Path | str | None = None,
+    ) -> dict[str, Any]:
+        """Aggregate multi-seed IVIL v3.0 reports with 95% Student-t CIs and power classification."""
+
+        from gauntlet.ivil import aggregate_multiseed_ivil_reports
+
+        return dict(
+            sanitize_for_json(
+                aggregate_multiseed_ivil_reports(
+                    arm_seed_reports,
+                    min_seeds=int(min_seeds),
+                    out_dir=out_dir,
+                )
+            )
+        )
+
 
 __all__ = [
     "CONFIRMATION_EVIDENCE_SCHEMA",

@@ -84,6 +84,24 @@ def detect_crossover_batch(
     }
 
 
+def detect_context_crossover_length(
+    curve_a: Mapping[int, float],
+    curve_b: Mapping[int, float],
+    *,
+    label_a: str = "linear",
+    label_b: str = "quadratic",
+) -> dict[str, Any]:
+    """Find the first sequence length T* where linear-time state memory beats quadratic attention."""
+    res = detect_crossover_batch(curve_a, curve_b, label_a=label_a, label_b=label_b)
+    return {
+        "has_crossover": res["has_crossover"],
+        "crossover_seq_len": res["crossover_batch"],
+        "faster_at_short_context": res["faster_at_small_batch"],
+        "faster_at_long_context": res["faster_at_large_batch"],
+        "shared_seq_lens": res["shared_batches"],
+    }
+
+
 def compute_pareto_frontier(
     points: Sequence[Mapping[str, Any]],
     *,
