@@ -946,3 +946,6 @@ Published paired scores, regression details and the offline handoff. Rechecked t
 - Observed findings: `xavier12_20m` hit `CF_4V=1.000`, `Stage C=0.500`, `TTT=+0.250` (`0.0` forgetting); `xavier10_20m` hit `CF_4V=0.875`, μP fix verified (`3.94e9->221.4`), `MECH_CAUSAL=+0.250`, `TTC=+0.125`; `xavier_cpp_20m` led `NONCOMM=0.312`/`ICL=+0.375`/`ARCH04=0.370`; `xavier_iron_20m` led `COG03=0.375`/`ALG14=2.00`.
 - Identified non-causal future-token leakage in `briareus_v4_20m`/`transformer_control_20m` (`loss=0.0001`, `CF_4V=0.0`), shared `ARCH11`/`ARCH12`/`ARCH13` bottlenecks, worker `ALG06`/`ARCH05` adapter errors, and missing `joint_*`/`AGI_DISCOVERY_SYNTHESIS.md` in archive.
 - Verified `native-audit` PASS; pushed report and curated metrics to `origin/anra-hexcore`.
+
+### 2026-12-27 - Codex - Six-model causal follow-up
+Found four leaking architectures and a 4.58M connected Briareus byte encoder. Fixed PyTorch training paths, worker probes and ties. RTX 4050 suffix changes now leave all six prefixes unchanged. Ten tests passed. Native prefix parity and full retraining remain open.
