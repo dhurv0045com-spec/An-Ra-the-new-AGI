@@ -1256,3 +1256,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-25 results
 - Smoke and full replay matched. The schedule mixture gained 244 periodic answers and lost 104 elsewhere vs reset. Retain reset as default, document the specialist and paired analysis.
+
+### 2026-12-28 | Codex | DIA-26 to DIA-28 registration
+- Registered delayed trust, a fallback after unexpected changes, and learning repeated templates with fresh streams. Evaluation pending.
