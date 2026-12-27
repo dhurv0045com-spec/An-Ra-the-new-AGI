@@ -1716,47 +1716,41 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["paired_comparison_preflight"] = {"passed": False, "error": str(exc)}
 
-    # 7. Level-7 runtime shield (0xB5 byte decode, FP16 -1e9, JSON NaN/Tensor, archive ordering)
+    # 7-10, 12. Run the consolidated Level-10 20-shield suite ONCE and slice for L7/L8/L9/L10 reporting (~3x faster)
     try:
-        from .instrument import run_level7_runtime_shield_suite
+        from .instrument import run_level10_scientific_shield_suite
 
-        l7 = run_level7_runtime_shield_suite()
-        l7_ok = bool(l7.get("passed", False))
-        checks["level7_runtime_shield"] = {
-            "passed": l7_ok,
-            "passed_shields": int(l7.get("passed_shields", 0)),
-            "total_shields": int(l7.get("total_shields", 0)),
-            "shields": [
-                {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
-                for s in l7.get("shields", [])
-            ],
-        }
-        if not l7_ok:
-            all_ok = False
+        l10 = run_level10_scientific_shield_suite()
+        all_sh = list(l10.get("shields", []))
+        for key, count in (
+            ("level7_runtime_shield", 5),
+            ("level8_scientific_shield", 10),
+            ("level9_scientific_shield", 15),
+            ("level10_scientific_shield", 20),
+        ):
+            sub_sh = all_sh[:count]
+            sub_passed = sum(1 for s in sub_sh if bool(s.get("passed", False)))
+            sub_ok = len(sub_sh) == count and sub_passed == count
+            checks[key] = {
+                "passed": sub_ok,
+                "passed_shields": sub_passed,
+                "total_shields": len(sub_sh),
+                "shields": [
+                    {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
+                    for s in sub_sh
+                ],
+            }
+            if not sub_ok:
+                all_ok = False
     except Exception as exc:
         all_ok = False
-        checks["level7_runtime_shield"] = {"passed": False, "error": str(exc)}
-
-    # 8. Level-8 scientific shield (10/10 runtime + scientific integrity safeguards)
-    try:
-        from .instrument import run_level8_scientific_shield_suite
-
-        l8 = run_level8_scientific_shield_suite()
-        l8_ok = bool(l8.get("passed", False))
-        checks["level8_scientific_shield"] = {
-            "passed": l8_ok,
-            "passed_shields": int(l8.get("passed_shields", 0)),
-            "total_shields": int(l8.get("total_shields", 0)),
-            "shields": [
-                {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
-                for s in l8.get("shields", [])
-            ],
-        }
-        if not l8_ok:
-            all_ok = False
-    except Exception as exc:
-        all_ok = False
-        checks["level8_scientific_shield"] = {"passed": False, "error": str(exc)}
+        for key in (
+            "level7_runtime_shield",
+            "level8_scientific_shield",
+            "level9_scientific_shield",
+            "level10_scientific_shield",
+        ):
+            checks[key] = {"passed": False, "error": str(exc)}
 
     # 9. Native GAUNTLET integration read-only discovery check (v2/v3 + v4 live-GPU)
     try:
@@ -1869,27 +1863,7 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["tpu_v5e8_readiness"] = {"passed": False, "error": str(exc)}
 
-    # 12. Level-9 scientific & native runtime shield (15/15 safeguards)
-    try:
-        from .instrument import run_level9_scientific_shield_suite
-
-        l9 = run_level9_scientific_shield_suite()
-        l9_ok = bool(l9.get("passed", False) and int(l9.get("passed_shields", 0)) == 15)
-        checks["level9_scientific_shield"] = {
-            "passed": l9_ok,
-            "passed_shields": int(l9.get("passed_shields", 0)),
-            "total_shields": int(l9.get("total_shields", 0)),
-            "shields": [
-                {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
-                for s in l9.get("shields", [])
-            ],
-        }
-        if not l9_ok:
-            all_ok = False
-    except Exception as exc:
-        all_ok = False
-        checks["level9_scientific_shield"] = {"passed": False, "error": str(exc)}
-
+    # 12. (populated above via consolidated 20-shield run to avoid 3x redundant execution)
     # 13. V9.5 recovery & multi-language native runtime custody self-check
     try:
         from .native_runtime import (
@@ -1932,7 +1906,7 @@ def planthir_doctor() -> dict[str, Any]:
 
     return {
         "schema": "anra-planthir-doctor-v1",
-        "platform_level": 9,
+        "platform_level": 10,
         "green_signal": all_ok,
         "status": "GREEN_SIGNAL" if all_ok else "CHECK_FAILED",
         "mutates_files": False,
@@ -1947,7 +1921,7 @@ def agent_info() -> dict[str, Any]:
     return {
         "schema": "anra-planthir-agent-info-v1",
         "before_experiment": "python -m anra_v5.palantiri design",
-        "platform_level": 9,
+        "platform_level": 10,
         "inputs": {
             "ExperimentCartridge": _fields(ExperimentCartridge),
             "CartridgeArmSpec": _fields(CartridgeArmSpec),
@@ -1971,6 +1945,9 @@ def agent_info() -> dict[str, Any]:
             "shield": {"mutates_files": False, "trains": False},
             "scientific-shield": {"mutates_files": False, "trains": False},
             "level9-shield": {"mutates_files": False, "trains": False},
+            "level10-shield": {"mutates_files": False, "trains": False},
+            "check-ivil-subject": {"mutates_files": False, "trains": False},
+            "verify-campaign-bundle": {"mutates_files": False, "trains": False},
             "gauntlet-discover": {"mutates_files": False, "trains": False},
             "gauntlet-v4-discover": {"mutates_files": False, "trains": False},
             "gauntlet-v4-eval-bundle": {"mutates_files": "only with --out or --leaderboard", "trains": False},

@@ -1410,7 +1410,191 @@ def reassemble_chunked_member(
     }
 
 
+CAMPAIGN_BUNDLE_COMPLETENESS_SCHEMA = "anra-planthir-campaign-bundle-completeness-v1"
+
+
+def verify_campaign_bundle_completeness(
+    bundle_path: Path | str,
+    *,
+    required_members: Sequence[str] = (),
+    required_globs: Sequence[str] = (),
+    require_synthesis: bool = True,
+    synthesis_names: Sequence[str] = ("AGI_DISCOVERY_SYNTHESIS.md", "SYNTHESIS.md", "RESULTS.md"),
+    require_obligations_resolved: bool = True,
+    require_confirmation_receipt: bool = False,
+    require_gauntlet_scorecard: bool = True,
+) -> dict[str, Any]:
+    """Verify a multi-model campaign ZIP or directory contains synthesis, cross-model, scorecard, and obligation custody."""
+
+    import fnmatch
+
+    target = Path(bundle_path)
+    lp_target = win_long_path(target)
+    if not lp_target.exists():
+        return {
+            "schema": CAMPAIGN_BUNDLE_COMPLETENESS_SCHEMA,
+            "passed": False,
+            "status": "CAMPAIGN_BUNDLE_INCOMPLETE",
+            "scientifically_complete_eligible": False,
+            "member_count": 0,
+            "matched_synthesis": [],
+            "missing_members": list(required_members),
+            "missing_globs": list(required_globs),
+            "defects": [{"code": "BUNDLE_PATH_MISSING", "detail": f"not found: {bundle_path}"}],
+        }
+
+    members: dict[str, Callable[[], bytes]] = {}
+    is_zip = lp_target.is_file() and target.suffix.lower() == ".zip"
+    zf_ref: zipfile.ZipFile | None = None
+    try:
+        if is_zip:
+            zf_ref = zipfile.ZipFile(lp_target, "r")
+            for info in zf_ref.infolist():
+                if info.is_dir() or info.file_size <= 0:
+                    continue
+                norm = info.filename.replace("\\", "/").lstrip("./")
+                members[norm] = (lambda n=info.filename: zf_ref.read(n))  # type: ignore[union-attr]
+        else:
+            for p in sorted(lp_target.rglob("*")):
+                if p.is_file() and p.stat().st_size > 0:
+                    rel = str(p.relative_to(lp_target)).replace("\\", "/")
+                    members[rel] = (lambda path=p: path.read_bytes())
+
+        names = sorted(members.keys())
+        basenames: dict[str, list[str]] = {}
+        for nm in names:
+            basenames.setdefault(nm.rsplit("/", 1)[-1], []).append(nm)
+
+        defects: list[dict[str, Any]] = []
+        matched_synthesis = [sn for sn in synthesis_names if sn in basenames]
+        if require_synthesis and not matched_synthesis:
+            defects.append(
+                {
+                    "code": "MISSING_SYNTHESIS_REPORT",
+                    "expected_any_of": list(synthesis_names),
+                    "detail": f"bundle lacks synthesis report (expected one of {list(synthesis_names)})",
+                }
+            )
+
+        missing_members: list[str] = []
+        for req in required_members:
+            req_norm = str(req).replace("\\", "/").lstrip("./")
+            req_base = req_norm.rsplit("/", 1)[-1]
+            if req_norm not in members and req_base not in basenames:
+                missing_members.append(req_norm)
+                defects.append(
+                    {
+                        "code": "MISSING_REQUIRED_MEMBER",
+                        "member": req_norm,
+                        "detail": f"required bundle member missing or empty: {req_norm}",
+                    }
+                )
+
+        missing_globs: list[str] = []
+        for pat in required_globs:
+            pat_s = str(pat)
+            if not any(
+                fnmatch.fnmatch(nm, pat_s) or fnmatch.fnmatch(nm.rsplit("/", 1)[-1], pat_s)
+                for nm in names
+            ):
+                missing_globs.append(pat_s)
+                defects.append(
+                    {
+                        "code": "MISSING_REQUIRED_GLOB",
+                        "pattern": pat_s,
+                        "detail": f"no bundle member matched required pattern: {pat_s}",
+                    }
+                )
+
+        if require_gauntlet_scorecard:
+            sc_hits = [
+                nm
+                for sc_name in ("GAUNTLET_GPU_SCORECARD.json", "stage2.json", "IVIL_RESULTS.json")
+                for nm in basenames.get(sc_name, ())
+            ]
+            if not sc_hits:
+                defects.append(
+                    {
+                        "code": "MISSING_GAUNTLET_SCORECARD",
+                        "expected_any_of": ["GAUNTLET_GPU_SCORECARD.json", "stage2.json", "IVIL_RESULTS.json"],
+                        "detail": "bundle lacks GAUNTLET scorecard/results JSON",
+                    }
+                )
+
+        if require_obligations_resolved:
+            ob_paths = basenames.get("SCIENTIFIC_OBLIGATIONS.json", ())
+            if not ob_paths:
+                defects.append(
+                    {
+                        "code": "MISSING_OBLIGATION_LEDGER",
+                        "detail": "SCIENTIFIC_OBLIGATIONS.json is missing from campaign bundle",
+                    }
+                )
+            else:
+                try:
+                    ob_doc = json.loads(members[ob_paths[0]]().decode("utf-8"))
+                    unresolved = list(ob_doc.get("unresolved_obligation_ids") or ())
+                    if not unresolved and isinstance(ob_doc.get("obligations"), list):
+                        unresolved = [
+                            str(o.get("obligation_id") or "")
+                            for o in ob_doc["obligations"]
+                            if isinstance(o, Mapping)
+                            and not bool(o.get("is_optional", False))
+                            and str(o.get("status") or "").lower() in ("pending", "open", "blocked")
+                        ]
+                    if unresolved:
+                        defects.append(
+                            {
+                                "code": "UNRESOLVED_SCIENTIFIC_OBLIGATIONS",
+                                "unresolved_obligation_ids": unresolved,
+                                "detail": f"unresolved required obligations in bundle: {unresolved}",
+                            }
+                        )
+                except Exception as exc:  # noqa: BLE001
+                    defects.append(
+                        {
+                            "code": "INVALID_OBLIGATION_LEDGER",
+                            "detail": str(exc),
+                        }
+                    )
+
+        if require_confirmation_receipt:
+            conf_ok = False
+            if basenames.get("CONFIRMATION_REPORT.json"):
+                conf_ok = True
+            elif basenames.get("CONFIRM_LOCK.json"):
+                try:
+                    cl_doc = json.loads(members[basenames["CONFIRM_LOCK.json"][0]]().decode("utf-8"))
+                    conf_ok = bool(cl_doc.get("confirmation_executed", False))
+                except Exception:  # noqa: BLE001
+                    conf_ok = False
+            if not conf_ok:
+                defects.append(
+                    {
+                        "code": "MISSING_CONFIRMATION_RECEIPT",
+                        "detail": "bundle lacks CONFIRMATION_REPORT.json or executed CONFIRM_LOCK.json",
+                    }
+                )
+    finally:
+        if zf_ref is not None:
+            zf_ref.close()
+
+    passed = len(defects) == 0
+    return {
+        "schema": CAMPAIGN_BUNDLE_COMPLETENESS_SCHEMA,
+        "passed": passed,
+        "status": "CAMPAIGN_BUNDLE_COMPLETE" if passed else "CAMPAIGN_BUNDLE_INCOMPLETE",
+        "scientifically_complete_eligible": passed,
+        "member_count": len(names),
+        "matched_synthesis": matched_synthesis,
+        "missing_members": missing_members,
+        "missing_globs": missing_globs,
+        "defects": defects,
+    }
+
+
 __all__ = [
+    "CAMPAIGN_BUNDLE_COMPLETENESS_SCHEMA",
     "CHECKPOINT_CHUNK_MANIFEST_SCHEMA",
     "CHECKPOINT_TYPES",
     "CHECKPOINT_TYPE_MANIFEST_NAME",
@@ -1428,6 +1612,7 @@ __all__ = [
     "reassemble_chunked_member",
     "safe_extract_planthir_archive",
     "verify_and_load_weights",
+    "verify_campaign_bundle_completeness",
     "verify_session_archive",
     "win_long_path",
     "write_chunked_member_manifest",

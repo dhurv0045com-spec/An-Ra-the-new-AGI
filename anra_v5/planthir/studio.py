@@ -17,11 +17,17 @@ from .archives import (
     mirror_to_working_dir,
     prune_completed_job_artifacts,
     verify_and_load_weights,
+    verify_campaign_bundle_completeness,
     verify_session_archive,
     win_long_path,
 )
 from .backend import get_backend, list_backends, load_backend_modules
 from .checkpoint_intelligence import CheckpointCatalog
+from .discovery_scorecard import (
+    build_three_axis_scorecard,
+    compute_iso_quality_cost_to_threshold,
+    compute_shortcut_gap,
+)
 from .custody import (
     CampaignLedgerVerifier,
     ConfirmLock,
@@ -39,6 +45,7 @@ from .instrument import (
     run_level7_runtime_shield_suite,
     run_level8_scientific_shield_suite,
     run_level9_scientific_shield_suite,
+    run_level10_scientific_shield_suite,
     validate_byte_decoder_resilience,
     validate_end_to_end_lifecycle,
     validate_fp16_autocast_forward_backward,
@@ -46,12 +53,14 @@ from .instrument import (
 from .native_runtime import (
     NativeRuntimeSpec,
     audit_attempted_vs_successful_retries,
+    audit_hardware_precision_honesty,
     audit_no_tracked_native_binaries,
     audit_serial_vs_batched_parity,
     audit_true_parameter_count,
     compile_ivil_hybrid_plan,
     compute_module_weight_digest,
     verify_ablation_weight_restoration,
+    verify_interrupt_resume_bit_exactness,
     verify_native_binary_custody,
 )
 from .notebooks import build_pinned_kaggle_notebook, verify_pinned_notebook_bytes
@@ -78,25 +87,26 @@ from .scoring import (
     solve_bellman_dp,
 )
 
-PLANTHIR_LEVEL = 9
+PLANTHIR_LEVEL = 10
 PLANTHIR_LEVEL_NAME = (
-    "Level 9 — Multi-Language Native Runtime Custody, IVIL v3.0 AGI Discovery, Unified Multi-Session Recovery & 15-Shield Governance"
+    "Level 10 — Stage-0 Causal Kill Gate, IVIL Hook Preflight, 3-Axis Iso-Quality Discovery, Hardware Honesty, L10-RESUME & 20-Shield Governance"
 )
 _VALID_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,48}$")
 
 
 def level_info() -> dict[str, Any]:
-    """Return Level-9 architecture metadata, subsystems, registered backends, capabilities, and quickstart CLI."""
+    """Return Level-10 architecture metadata, subsystems, registered backends, capabilities, and quickstart CLI."""
 
     return {
-        "schema": "anra-planthir-level9-v1",
+        "schema": "anra-planthir-level10-v1",
         "level": PLANTHIR_LEVEL,
         "name": PLANTHIR_LEVEL_NAME,
         "subsystems": {
-            "archives": "Streaming v6 archives, 5 typed checkpoint classes + exact-resume enforcement, compaction protection, summary_first/ENOSPC split, win_long_path",
+            "archives": "Streaming v6 archives, 5 typed checkpoint classes + exact-resume enforcement, compaction protection, summary_first/ENOSPC split, verify_campaign_bundle_completeness, win_long_path",
             "custody": "ConfirmLock execution-bound confirmation & access logs, CampaignLedgerVerifier & structural split disjointness",
-            "gauntlet_bridge": "Read-only independent GAUNTLET integration (v2/v3, v4 live-GPU, v95 judge, IVIL v3.0 36-probe discovery, Stage-0 kill gate, multi-seed aggregation & hybrid compiler)",
-            "native_runtime": "Multi-language Python/C++20/Rust runtime custody, proxy-param hiding guard, binary hygiene, ablation hash restoration, serial-batch parity & retry audit",
+            "discovery_scorecard": "3-axis split scorecard (runtime/mechanism/generalization), iso-quality cost-to-threshold ledger & shortcut-gap tracker",
+            "gauntlet_bridge": "Read-only independent GAUNTLET integration (v2/v3, v4 live-GPU + native true_param_count + Stage-0 ARCH05 gate, v95 judge, IVIL v3.0 36-probe discovery, hook preflight validator, multi-seed aggregation & hybrid compiler)",
+            "native_runtime": "Multi-language Python/C17/C++20/Rust/CUDA-NVRTC custody, NativeProfileReceipt, SM precision honesty audit, L10-RESUME bit-exactness, proxy-param hiding guard, binary hygiene, ablation hash restoration, serial-batch parity & retry audit",
             "obligations": "Persistent cross-version ScientificObligationLedger separating training completion from scientific completion",
             "notebooks": "Preflight-before-launch Kaggle 2xT4 & TPU v5e-8 notebook generator (determinism env, output_root mirroring, crash salvage) & multi-notebook planner",
             "reporting": "Analyst-first campaign & integrated scientific reports, archive rescoring & live Level-9 dashboard",
@@ -167,6 +177,15 @@ def level_info() -> dict[str, Any]:
             "v95_dual_gpu_recovery_and_enospc_summary_first",
             "kaggle_tpu_v5e8_xla_orchestration",
             "level9_fifteen_shield_suite",
+            "stage0_causal_leakage_kill_gate",
+            "ivil_hook_schema_preflight_validator",
+            "native_v4_true_param_count_override",
+            "three_axis_split_scorecard_and_iso_quality_ledger",
+            "shortcut_gap_tracker",
+            "c17_cuda_nvrtc_profile_and_hardware_precision_honesty",
+            "l10_interrupt_resume_bit_exactness_shield",
+            "campaign_bundle_completeness_gate",
+            "level10_twenty_shield_suite",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
@@ -175,6 +194,9 @@ def level_info() -> dict[str, Any]:
             "python -m anra_v5.palantiri shield",
             "python -m anra_v5.palantiri scientific-shield",
             "python -m anra_v5.palantiri level9-shield",
+            "python -m anra_v5.palantiri level10-shield",
+            "python -m anra_v5.palantiri check-ivil-subject --self-check",
+            "python -m anra_v5.palantiri verify-campaign-bundle --bundle <zip_or_dir>",
             "python -m anra_v5.palantiri gauntlet-discover",
             "python -m anra_v5.palantiri gauntlet-ivil-discover",
             "python -m anra_v5.palantiri gauntlet-ivil-calibrate",
@@ -852,6 +874,56 @@ class Palantiri:
         **kwargs: Any,
     ) -> dict[str, Any]:
         return GauntletBridge.aggregate_ivil_multiseed(arm_seed_reports, **kwargs)
+
+    @staticmethod
+    def level10_shield() -> dict[str, Any]:
+        return run_level10_scientific_shield_suite()
+
+    @staticmethod
+    def validate_ivil_subject_hooks(subject: Any) -> dict[str, Any]:
+        return GauntletBridge.validate_ivil_subject_hooks(subject)
+
+    @staticmethod
+    def build_three_axis_scorecard(
+        stage1_report: Mapping[str, Any] | None = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return build_three_axis_scorecard(stage1_report, **kwargs)
+
+    @staticmethod
+    def compute_iso_quality_cost_to_threshold(
+        arm_trajectories: Mapping[str, Sequence[Mapping[str, Any]]],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return compute_iso_quality_cost_to_threshold(arm_trajectories, **kwargs)
+
+    @staticmethod
+    def compute_shortcut_gap(
+        paired_records: Sequence[Mapping[str, Any]],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return compute_shortcut_gap(paired_records, **kwargs)
+
+    @staticmethod
+    def audit_hardware_precision_honesty(
+        hardware: Any,
+        claimed_precisions: Sequence[str],
+    ) -> dict[str, Any]:
+        return audit_hardware_precision_honesty(hardware, claimed_precisions)
+
+    @staticmethod
+    def verify_interrupt_resume_bit_exactness(
+        step_runner_factory: Any = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return verify_interrupt_resume_bit_exactness(step_runner_factory, **kwargs)
+
+    @staticmethod
+    def verify_campaign_bundle_completeness(
+        bundle_path: Path | str,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return verify_campaign_bundle_completeness(bundle_path, **kwargs)
 
     @staticmethod
     def audit_matched_exposure(arm_receipts: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
