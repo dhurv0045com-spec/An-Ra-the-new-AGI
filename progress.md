@@ -1134,3 +1134,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | DIA-15B and DIA-16 design
 - Registered three memory variants and four final-purchase variants with fresh histories, matched teacher budgets and fixed decision criteria. Pending execution.
+
+### 2026-12-27 | Codex | Alternative-group posterior and targeted purchases
+- Implemented higher renewal, size and equal-group switch inference, prediction-based guesses, entropy, switch information and expected first-answer utility.
+- Ten fixtures passed including nine frozen policy comparisons. Platform doctor, shields, native audit and Gauntlet checks and calibrations passed. Screen pending.
