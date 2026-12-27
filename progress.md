@@ -1218,3 +1218,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | Janus 3 registration
 - Registered two neural readers, matched controls, repeat measurements and shifted sensor noise after eight platform gates passed.
+
+### 2026-12-28 | Codex | Janus 3 models
+- Added direct and residual four-expert reliability readers, separate sensor streams, registered CPU runner and replay checks. Training pending.
