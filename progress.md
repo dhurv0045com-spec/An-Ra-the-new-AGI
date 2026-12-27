@@ -976,3 +976,6 @@ All seven platform and judge checks passed. Added shared neural transition head 
 
 ### 2026-12-27 - Codex - Neural depth and online learning
 First neural scorer passed all 14 checks but missed two previously correct long chains. Broadened generated operands to all valid intermediate states. Added isolated online predictors requiring validation.
+
+### 2026-12-27 - Codex - Neural Xavier 14 stability
+Wider training fixed depth-six misses. One previously correct one-shot answer changed. Preserve the prior for underdetermined or contradictory maps. Added matched measurements, deeper probes and six online transfer tasks.

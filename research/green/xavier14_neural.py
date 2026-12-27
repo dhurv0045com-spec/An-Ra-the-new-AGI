@@ -173,6 +173,11 @@ class Neural14(nn.Module):
                 m = re.fullmatch(r"(?:\w+:)?([0-8])->[A-Za-z_]*([0-8])", item.strip())
                 if m:
                     matrix[0, 9 * int(m[1]) + int(m[2])] = 1
+            # A single observation does not identify a mapping. Preserve the
+            # frozen neural prior on insufficient or contradictory evidence.
+            counts = matrix.view(9, 9).sum(1)
+            if (counts > 1).any() or (counts > 0).sum() < 2:
+                raise ValueError("ambiguous examples")
             return self.step(self.symbols[q : q + 1], 4, demos=matrix, mode=mode)[
                 0, :9
             ], 1
