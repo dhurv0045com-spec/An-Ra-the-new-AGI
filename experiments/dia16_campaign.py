@@ -1,4 +1,4 @@
-"""DIA-15B and DIA-16 CPU campaign. Run after repository qualification, outside Git."""
+"""DIA-15B through DIA-18 CPU campaign. Run after repository qualification, outside Git."""
 
 import argparse
 import json
@@ -6,23 +6,25 @@ from pathlib import Path
 
 from anra_v5.palantiri import GauntletBridge, write_json_safe
 from anra_v5.planthir.compiler import CampaignDesignSpec, compile_campaign_plan
-from experiments import dia16_study, dia16b, dia17_study
+from experiments import dia16_study, dia16b, dia17_study, dia18
 from experiments.dia03.active_campaign import ROOT, git, preflight, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
 from experiments.dia14_15_study import panel
 
+VERSIONS = {
+    False: (dia16_study, "DIA16", 160100),
+    True: (dia16b, "DIA16B", 161500),
+    "learned": (dia17_study, "DIA17", 171500),
+    "robust": (dia18, "DIA18", 181500),
+}
+
 
 def design(source, smoke, revised=False):
-    study = dia17_study if revised == "learned" else dia16b if revised else dia16_study
-    label = "DIA17" if revised == "learned" else "DIA16B" if revised else "DIA16"
+    study, label, smoke_start = VERSIONS[revised]
     blocks = []
     for i, (name, first) in enumerate(study.BLOCKS.items()):
-        start = (
-            (171500 if revised == "learned" else 161500 if revised else 160100) + 10 * i
-            if smoke
-            else first
-        )
+        start = smoke_start + 10 * i if smoke else first
         blocks.append(
             {
                 "block_id": name,
@@ -37,7 +39,9 @@ def design(source, smoke, revised=False):
     plan = compile_campaign_plan(
         CampaignDesignSpec(
             campaign_id=f"BALAH-{label}" + ("-SMOKE" if smoke else ""),
-            question="Can a learned schedule prior improve memory and choice?"
+            question="Can robust question choice protect recurring skills?"
+            if revised == "robust"
+            else "Can a learned schedule prior improve memory and choice?"
             if revised == "learned"
             else "Can an alternative prior and targeted third purchase beat recency?",
             rival="The old filter, last purchase or simple entropy suffice.",
@@ -84,7 +88,7 @@ def design(source, smoke, revised=False):
                                 read(ROOT / "experiments/dia17_weights.json")
                             )
                         }
-                        if revised == "learned"
+                        if revised in ("learned", "robust")
                         else {}
                     ),
                     "min_lower_bound_exclusive": 0,
@@ -115,8 +119,7 @@ def behavior(record):
 
 
 def campaign(folder, smoke=False, replay=False, revised=False):
-    study = dia17_study if revised == "learned" else dia16b if revised else dia16_study
-    label = "DIA17" if revised == "learned" else "DIA16B" if revised else "DIA16"
+    study, label, _ = VERSIONS[revised]
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()), "keep receipts outside Git"
     )
@@ -256,6 +259,7 @@ if __name__ == "__main__":
     version = parser.add_mutually_exclusive_group()
     version.add_argument("--revised", action="store_true")
     version.add_argument("--learned", action="store_true")
+    version.add_argument("--robust", action="store_true")
     args = parser.parse_args()
     print(
         {
@@ -264,7 +268,11 @@ if __name__ == "__main__":
                 args.folder,
                 args.smoke,
                 args.replay,
-                "learned" if args.learned else args.revised,
+                "robust"
+                if args.robust
+                else "learned"
+                if args.learned
+                else args.revised,
             ).items()
             if k != "blocks"
         }

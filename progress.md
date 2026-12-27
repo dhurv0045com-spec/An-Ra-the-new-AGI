@@ -1164,3 +1164,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | DIA-18 protocol
 - Registered three paired purchase strategies with fixed reading, fresh seeds and a separate recurring-rule guard.
+
+### 2026-12-27 | Codex | DIA-18 implementation
+- Added floor, regret and mean selectors. Verified control parity on nine panels and passed platform preflight and 11 tests.

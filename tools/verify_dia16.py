@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from experiments import dia16_study, dia16b, dia17_study
+from experiments import dia16_study, dia16b, dia17_study, dia18
 from experiments.dia03.active_study import require, world
 from experiments.dia03.loom import digest
 from experiments.dia16_campaign import behavior, design
@@ -66,13 +66,15 @@ def check(row, name, seed, study=dia16_study):
         require(
             r["correct"] == sum(match) and match[0] == r["first_correct"], "bad score"
         )
-        if study is not dia17_study and m in ("detect", "value", "entropy"):
+        if study not in (dia17_study, dia18) and m in ("detect", "value", "entropy"):
             best = max(row["scores"], key=lambda item, m=m: round(item[m], 12))
             x, guess = best["choice"]
             require(
                 x == r["purchase"][0] and set(guess) == set(r["purchase"][1]) - {""},
                 "wrong acquisition",
             )
+        if m == "legacy":
+            require(r["purchase"] == row["arms"]["value"]["purchase"], "buyer drift")
         if m in ("probe", "joint"):
             _, x, guess = max(row["options"][m], key=lambda r: round(r[0], 12))
             require(
@@ -95,7 +97,17 @@ def verify(folder):
     revised = plan["spec"]["campaign_id"] == "BALAH-DIA16B"
     if plan["spec"]["campaign_id"] == "BALAH-DIA17":
         revised = "learned"
-    study = dia17_study if revised == "learned" else dia16b if revised else dia16_study
+    if plan["spec"]["campaign_id"] == "BALAH-DIA18":
+        revised = "robust"
+    study = (
+        dia18
+        if revised == "robust"
+        else dia17_study
+        if revised == "learned"
+        else dia16b
+        if revised
+        else dia16_study
+    )
     count = 48 if revised else 64
     n_histories = len(study.BLOCKS) * count
     require(
