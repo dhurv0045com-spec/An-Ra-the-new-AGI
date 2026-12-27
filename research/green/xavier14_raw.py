@@ -50,6 +50,61 @@ def episode(rng, shots, kind, style):
     ), "SYM" + str(values[q])
 
 
+def aligned(rng, shots, style):
+    # Generate synthetic address labels together with the bytes. Used only
+    # for the auxiliary loss during training, never by inference or assessment.
+    keys = rng.sample(range(7), shots)
+    vals = rng.sample(range(7), shots)
+    j = rng.randrange(shots)
+    q = keys[j]
+    parts = [
+        f"{k}>{v}"
+        if style == 0
+        else f"input {k} maps to {v}"
+        if style == 2
+        else f"EX:{k}->SYM{v}"
+        for k, v in zip(keys, vals, strict=True)
+    ]
+    sep = [" ", " ; ", " | ", " ; "][style]
+    prefix = (
+        f"Examples from a new system {rng.randrange(10000)}\ndemos="
+        if style == 3
+        else ""
+    )
+    end = [
+        f" {q}>",
+        f" ; test_x={q}. Predict output:",
+        f". input {q} maps to ",
+        f" ; shots={shots}; test_x={q}\nPredict output token for test_x={q}.\nResponse:",
+    ][style]
+    prompt = prefix + sep.join(parts) + end
+    label = ("SYM" if style in (1, 3) else "") + str(vals[j])
+    return (
+        (prompt, label),
+        len(prefix + sep.join(parts[: j + 1])),
+        len(prompt) + len(label) - 1,
+    )
+
+
+def align_loss(model, hidden, targets):
+    from experiments.v10.briareus_v4 import _apply_rope
+
+    block = model.context[1]
+    n = len(targets)
+    h = block.norm1(hidden[:n].float())
+    projected = block.qkv(h).reshape(n, h.shape[1], 3, block.n_heads, block.head_dim)
+    q, k = _apply_rope(
+        projected[:, :, 0].transpose(1, 2), projected[:, :, 1].transpose(1, 2)
+    )
+    idx = torch.tensor(targets, device=h.device)
+    a = q[torch.arange(n, device=h.device), 0, idx[:, 1]]
+    scores = (k[:, 0] * a[:, None]).sum(-1) / math.sqrt(block.head_dim)
+    scores = scores.masked_fill(
+        torch.arange(h.shape[1], device=h.device)[None] > idx[:, 1, None], -1e9
+    )
+    return F.cross_entropy(scores, idx[:, 0])
+
+
 def panels():
     data = {}
     for i, kind in enumerate(("copy", "infer")):
@@ -112,6 +167,9 @@ def train(args):
     report["before"] = assess(m)
     print(report, flush=True)
     initial = {n: p.detach().cpu().clone() for n, p in m.named_parameters()}
+    if args.retain:
+        teacher = accelerate(Xavier14.load(args.source, "cuda")).requires_grad_(False)
+    report["retain"] = args.retain
     opt = torch.optim.AdamW(m.parameters(), lr=args.lr, weight_decay=0.01, fused=True)
     start = time.monotonic()
     for step in range(1, args.steps + 1):
@@ -125,6 +183,13 @@ def train(args):
             episode(rng, shots, "copy" if rng.random() < 0.55 else "infer", style)
             for _ in range(n - replay)
         ]
+        if args.retain:
+            replay = n // 4
+            ncopy = (n - replay) * 2 // 3
+            pairs = [aligned(rng, shots, style) for _ in range(ncopy)]
+            rows = [r for r, _, _ in pairs] + [
+                episode(rng, shots, "infer", style) for _ in range(n - replay - ncopy)
+            ]
         rows += examples(rng.choice("ABC"), replay, 1000000 + args.seed + step)
         x, y, mask, _ = batch(rows, "cuda")
         opt.zero_grad(set_to_none=True)
@@ -134,9 +199,21 @@ def train(args):
             * (0.2 + 0.8 * math.cos(progress * math.pi / 2) ** 2)
         )
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            logits = m(x).float()
+            result = m.forward_with_meta(x)
+            logits = result["logits"].float()
         per = F.cross_entropy(logits.transpose(1, 2), y, reduction="none")
         loss = (per * mask).sum() / mask.sum()
+        if args.retain:
+            with torch.no_grad():
+                target = teacher(x[-replay:]).softmax(-1)
+            kl = F.kl_div(
+                logits[-replay:].log_softmax(-1), target, reduction="none"
+            ).sum(-1)
+            preserve = kl[mask[-replay:]].mean()
+            align = align_loss(
+                m, result["hidden_states"][1], [(k, q) for _, k, q in pairs]
+            )
+            loss = loss + 0.7 * preserve + 0.25 * align
         loss.backward()
         if step == 1:
             missing = [
@@ -236,4 +313,5 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=24)
     parser.add_argument("--seed", type=int, default=14201)
     parser.add_argument("--lr", type=float, default=0.00015)
+    parser.add_argument("--retain", action="store_true")
     train(parser.parse_args())

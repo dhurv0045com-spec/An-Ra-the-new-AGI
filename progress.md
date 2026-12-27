@@ -988,3 +988,6 @@ Seven platform gates passed. Added equivalent opt-in parallel delta reads and a 
 
 ### 2026-12-27 - Codex - Autocast compatibility
 The first BF16 training forward exposed a halting-weight dtype mismatch. Match FP32 mixing operands.
+
+### 2026-12-27 - Codex - Continual storage and replay follow-up
+First raw run updated all weights but regressed. Added replay distillation and training-only attention supervision. Retained 16 predictors across 137 checks with eight resident slots.
