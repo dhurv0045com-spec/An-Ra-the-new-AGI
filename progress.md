@@ -1100,3 +1100,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Added python -m tools.verify_dia02 to recompute 14 lifecycle means for seeds 701/727/751 and verify the original checksum and current gates across the b3afc52c naming change.
 - GitHub BALAH at cbf45e10 matched local model, runner, scorer, unified tests and proof. F5 PROMOTE and F3 HOLD_OR_REJECT reproduced from archived data.
 - 18 tests passed including a fresh-core Stage 7 freeze invariant. No training, external job submission or independent confirmation.
+
+### 2026-12-27 | Codex | DIA-13 fixed transcript design
+- Published nine local BALAH commits and the evidence checks in two GitHub updates through b6d5c575. Verified identical Git trees. Original hashes are in the messages.
+- Registered the negative evidence comparison, controls, seeds and thresholds in docs/BALAH/DIA13_PLAN.md. Execution pending.
