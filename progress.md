@@ -964,3 +964,6 @@ Both 48-step arms completed on CUDA. Initial I02 failed. Isolated per-prompt ten
 
 ### 2026-12-27 - Codex - Xavier 14 active inquiry
 Verified six-query clean and corrupted transfer, 110 unseen predictions across twelve in-family rules, persisted the complete legacy agent, and passed 28 regression tests. Added separate assisted ranking evaluation.
+
+### 2026-12-27 - Codex - Assisted budget diagnostics
+First assisted pass returned 13 passes and A04 unavailable. Added measured operation counts and normalized score changes under a one-step budget.

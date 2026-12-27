@@ -198,14 +198,17 @@ class Xavier14Agent:
         agent.inquiry.laws = obj.get("verified_laws", {})
         return agent
 
-    def rank(self, prompts, candidates, mode="clean"):
+    def rank(self, prompts, candidates, mode="clean", budget=64, trace=None):
         """Forced rankings are separate from selective deployment decisions."""
         policy = self.legacy.decision_memory if self.legacy else None
         results = []
         for prompt, choices in zip(prompts, candidates, strict=True):
-            scores, _ = route(prompt, choices, policy, mode)
+            scores, depth = route(prompt, choices, policy, mode, limit=budget)
             if scores is None:
-                scores = self.network.choices([prompt], [choices])[0]
+                scores = self.network.choices([prompt], [choices], max_k=budget)[0]
+                depth = min(budget, 2)
+            if trace is not None:
+                trace.append(depth)
             results.append(scores)
         return results
 
@@ -269,7 +272,27 @@ def assisted_hooks(agent):
             mode,
         )
 
-    api.update(score_choices_fn=agent.rank, ablate_fn=ablation)
+    def stopping(cases, renderer):
+        prompts = [renderer.render(c) for c in cases]
+        choices = [list(c.candidates) for c in cases]
+        trace = []
+        full = agent.rank(prompts, choices, trace=trace)
+        limited = agent.rank(prompts, choices, budget=1)
+        # Compare normalized distributions across mixed scoring units.
+        differences = []
+        for a, b, cs in zip(full, limited, choices, strict=True):
+            pa = torch.tensor([a[c] for c in cs]).softmax(0)
+            pb = torch.tensor([b[c] for c in cs]).softmax(0)
+            differences.append(float((pa - pb).abs().mean()))
+        return {
+            "coupling_delta": sum(differences) / len(differences),
+            "steps_vary": len(set(trace)) > 1,
+            "steps_executed_set": sorted(set(trace)),
+        }
+
+    api.update(
+        score_choices_fn=agent.rank, ablate_fn=ablation, stopping_diag_fn=stopping
+    )
     return api
 
 
