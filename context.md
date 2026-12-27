@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md) | Learned preferences added 48 fan-out answers against neutral odds but lost 134 on reversal. Test unknown noise rates next. |
 | [DIA-19](docs/BALAH/DIA19.md) | Matched second-action adaptation gained 24/2,560. Hold wiring repair. Separate transient noise from persistent changes next. |
 | [DIA-09](docs/BALAH/DIA09.md) | Separating conflicts helped with two hidden mappings. The two-group limit failed to generalize to three. |
 | [DIA-10](docs/BALAH/DIA10.md) | A beam over group counts solved 76/96 three-rule lessons versus 56/96 with a fixed pair. |

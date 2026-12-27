@@ -1234,3 +1234,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | Milestone 3B implementation
 - Added equal and experience-weighted evidence checks with no access to future readings. 29 tests passed.
+
+### 2026-12-28 | Codex | DIA-20 to DIA-23 handoff
+- Two 64-lifetime studies replayed exactly. Registered evidence override and planning checks passed. Neutral odds remained better under reversal.
+- Archived fixtures from the paused Janus 3 attempt separately from milestone results. No notebook edits.

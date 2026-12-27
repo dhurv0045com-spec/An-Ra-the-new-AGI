@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone 3 | DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md)** | When prior experience misleads, fresh evidence recovered 3,544/8,192 predictions.
+
 **[Phase II | DIA-19](docs/BALAH/DIA19.md)** | Adaptive probes gained 24/2,560 over matched preplanning. Wiring repair lost accuracy under sensor noise.
 
 **[Phase I | Janus 2 Unified](docs/BALAH/JANUS_UNIFIED.md)** | Revision B passed the local neural development and shifted transfer screens. Exact solver included. Sealed confirmation pending.
