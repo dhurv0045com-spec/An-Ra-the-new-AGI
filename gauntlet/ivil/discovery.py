@@ -20,39 +20,39 @@ from gauntlet.ivil.contracts import (
 AGI_PRIMITIVES: dict[str, dict[str, Any]] = {
     "state_persistence_and_overwrite": {
         "name": "State Persistence, Overwrite & Tombstone Erasure",
-        "probes": ("IVIL-ALG05", "IVIL-ARCH08", "IVIL-COG03"),
+        "probes": ("IVIL-ALG05", "IVIL-ARCH08", "IVIL-ARCH10", "IVIL-COG03"),
         "mechanistic_evidence_probes": ("IVIL-ALG05",),
-        "description": "Exact algebraic write/overwrite/delete without ghost interference across horizon load.",
+        "description": "Exact algebraic write/overwrite/delete without ghost interference across horizon load and O(T) scaling.",
     },
     "noncommutative_operator_composition": {
-        "name": "Non-Commutative Operator Composition & Depth Extrapolation",
-        "probes": ("IVIL-ARCH07", "IVIL-COG01"),
+        "name": "Non-Commutative Operator Composition & Subroutine Reuse",
+        "probes": ("IVIL-ARCH07", "IVIL-COG01", "IVIL-COG08"),
         "mechanistic_evidence_probes": ("IVIL-ARCH07",),
-        "description": "Order-sensitive internal operator state f(g(x)) != g(f(x)) and systematic depth scaling.",
+        "description": "Order-sensitive internal operator state f(g(x)) != g(f(x)), depth scaling, and nested subroutine reuse.",
     },
     "variable_binding_and_mediation": {
-        "name": "Variable Binding & Directional Causal Mediation",
-        "probes": ("IVIL-ARCH02", "IVIL-ARCH09", "IVIL-COG02"),
+        "name": "Variable Binding, Circuit Specialization & Causal Mediation",
+        "probes": ("IVIL-ARCH02", "IVIL-ARCH09", "IVIL-ARCH12", "IVIL-COG02"),
         "mechanistic_evidence_probes": ("IVIL-ARCH02", "IVIL-ARCH09"),
-        "description": "Causal mechanism coupling vs norm-matched sham, activation interchange mediation, and slot binding.",
+        "description": "Accuracy-weighted causal ablation vs sham, activation interchange mediation, head specialization, and slot binding.",
     },
     "counterfactual_evidence_sensitivity": {
-        "name": "Counterfactual Evidence Sensitivity & Abstention",
-        "probes": ("IVIL-ARCH03", "IVIL-COG04"),
+        "name": "Counterfactual Evidence Sensitivity, Calibration & Abstention",
+        "probes": ("IVIL-ARCH03", "IVIL-ARCH13", "IVIL-COG04"),
         "mechanistic_evidence_probes": ("IVIL-ARCH03",),
-        "description": "Stronger sensitivity to causal edits than distractors and 4-view joint counterfactual updates.",
+        "description": "Stronger sensitivity to causal edits than distractors, OOD calibration, and 4-view counterfactual updates.",
     },
     "identifiability_and_adaptive_compute": {
-        "name": "Identifiability, Adaptive Compute & Rule Induction",
-        "probes": ("IVIL-ARCH04", "IVIL-ALG09", "IVIL-COG05"),
+        "name": "Identifiability, Active Info Acquisition & Self-Verification",
+        "probes": ("IVIL-ARCH04", "IVIL-ALG09", "IVIL-COG05", "IVIL-COG06", "IVIL-COG07"),
         "mechanistic_evidence_probes": ("IVIL-ARCH04", "IVIL-ALG09"),
-        "description": "Execution-coupled halting, non-canceling objectives, and clean-vs-corrupted few-shot induction.",
+        "description": "Execution-coupled halting, non-canceling objectives, few-shot induction, active querying, and error repair.",
     },
     "continual_plasticity_stability": {
         "name": "Continual Plasticity-Stability & Optimization Geometry",
-        "probes": ("IVIL-ALG01", "IVIL-ALG04", "IVIL-ALG06", "IVIL-ALG07", "IVIL-ALG10"),
+        "probes": ("IVIL-ALG01", "IVIL-ALG04", "IVIL-ALG06", "IVIL-ALG07", "IVIL-ALG10", "IVIL-ALG11"),
         "mechanistic_evidence_probes": ("IVIL-ALG04",),
-        "description": "Gradient exactness, nullspace/SFPE zero-forgetting precision, EoS curvature, conflict & generalization.",
+        "description": "Gradient exactness, nullspace/SFPE precision, EoS curvature, conflict, grokking efficiency & 10+ task plasticity.",
     },
 }
 
@@ -65,17 +65,17 @@ _BOTTLENECK_STAGES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
     (
         1,
         "Stage 1 — Representation Geometry, Masking & Depth Signal Flow",
-        ("IVIL-ARCH01", "IVIL-ARCH05", "IVIL-ARCH06"),
+        ("IVIL-ARCH01", "IVIL-ARCH05", "IVIL-ARCH06", "IVIL-ARCH11"),
     ),
     (
         2,
-        "Stage 2 — Internal Mechanism Coupling, Memory & Continual Precision",
-        ("IVIL-ALG04", "IVIL-ALG05", "IVIL-ARCH02", "IVIL-ARCH03", "IVIL-ARCH04", "IVIL-ARCH07", "IVIL-ARCH08", "IVIL-ARCH09"),
+        "Stage 2 — Internal Mechanism Coupling, Memory, Scaling & Continual Precision",
+        ("IVIL-ALG04", "IVIL-ALG05", "IVIL-ALG11", "IVIL-ARCH02", "IVIL-ARCH03", "IVIL-ARCH04", "IVIL-ARCH07", "IVIL-ARCH08", "IVIL-ARCH09", "IVIL-ARCH10", "IVIL-ARCH12", "IVIL-ARCH13"),
     ),
     (
         3,
-        "Stage 3 — Anti-Shortcut Cognition, Composition & Generalization",
-        ("IVIL-ALG10", "IVIL-COG01", "IVIL-COG02", "IVIL-COG03", "IVIL-COG04", "IVIL-COG05"),
+        "Stage 3 — Anti-Shortcut Cognition, Composition & Interactive Agency",
+        ("IVIL-ALG10", "IVIL-COG01", "IVIL-COG02", "IVIL-COG03", "IVIL-COG04", "IVIL-COG05", "IVIL-COG06", "IVIL-COG07", "IVIL-COG08"),
     ),
 )
 
@@ -147,6 +147,42 @@ _ROOT_CAUSE_PLAYBOOK: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "HALTING_UNCOUPLED": (
         ("Halting probabilities exist mathematically but do not gate executed compute or logits.", "Depth loop executes constant steps regardless of early-exit threshold."),
         ("Wire halting gate directly into forward loop termination and logit mixture.", "Re-verify K=1 vs K=max_k delta and executed step variance."),
+    ),
+    "BYPASS_MECHANISM_NO_ACC_DROP": (
+        ("Attention or residual skip bypasses the muted mechanism, shifting logits slightly without affecting accuracy.", "Mechanism was trained as a minor regularizer rather than a primary computation path."),
+        ("Route task-critical state exclusively through the target mechanism during ablation audits.", "Add dropout/gating pressure on bypass paths or remove the redundant branch."),
+    ),
+    "PLASTICITY_DECAY_COLLAPSE": (
+        ("Accumulated weight norms, dead units, or over-constrained nullspaces extinguish plasticity over 10+ tasks.", "Replay buffer or subspace capacity saturates before later tasks arrive."),
+        ("Apply periodic shrink-and-perturb / dormant-neuron reinitialization or SFPE expansion.", "Measure effective rank of trunk activations across task boundaries."),
+    ),
+    "QUADRATIC_CONTEXT_BOTTLENECK": (
+        ("Full quadratic attention dominates compute as sequence length scales T=64 -> 4096.", "Python loop over tokens prevents linear-time DeltaKV parallelism."),
+        ("Replace quadratic global attention with chunked/fused linear-time DeltaKV state memory.", "Benchmark exact T* crossover length via detect_context_crossover_length."),
+    ),
+    "ANISOTROPIC_REPRESENTATION_CONE": (
+        ("Hidden vectors collapse into a narrow cone (high mean |cos|, low erank/d).", "Unnormalized residual growth or dominant frequency token bias skews embedding geometry."),
+        ("Add Pre-RMSNorm / whitening regularization or cosine-margin contrastive objectives.", "Re-check IVIL-ARCH11 after training warmup."),
+    ),
+    "UNSPECIALIZED_REDUNDANT_HEADS": (
+        ("Attention heads learn near-identical uniform routing rather than distinct primitive circuits.", "Insufficient task diversity or head-level symmetry breaking."),
+        ("Introduce task-routed MoE/head gating or head-diversity orthogonality penalties.", "Prune redundant heads after verifying zero accuracy drop."),
+    ),
+    "OVERCONFIDENT_OOD_FAILURE": (
+        ("Softmax logits remain overconfident on unidentifiable or out-of-distribution inputs.", "Absence of explicit abstention supervision or temperature scaling."),
+        ("Add abstention-calibrated loss on unidentifiable inputs and verify ECE <= 0.15.", "Apply post-hoc temperature scaling as a baseline control."),
+    ),
+    "ACTIVE_INFO_ACQUISITION_FAILURE": (
+        ("Agent guesses under missing evidence rather than issuing targeted queries.", "Query cost or lack of closed-loop post-query feedback prevents learning value of information."),
+        ("Train with explicit closed-loop QUERY -> observation -> revision utility rewards.", "Compare against exact Bellman reference utility ceiling."),
+    ),
+    "SELF_VERIFICATION_FAILURE": (
+        ("Model cannot detect its own intermediate errors or overwrites valid answers blindly.", "Single-pass decoding lacks an error-localization feedback step."),
+        ("Train paired corrupted-state detection + localized repair supervision.", "Track false revision rate alongside repair accuracy."),
+    ),
+    "SUBROUTINE_REUSE_COLLAPSE": (
+        ("Skills acquired in isolation fail when invoked inside deeper unseen compositions.", "Surface template memorization prevents binding skill inputs/outputs inside nested contexts."),
+        ("Train on compositional nesting curricula with randomized interface symbols.", "Audit intermediate subroutine outputs via IVIL-ARCH09 interchange."),
     ),
 }
 
