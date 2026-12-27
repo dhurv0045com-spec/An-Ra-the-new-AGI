@@ -958,3 +958,6 @@ Built integrated neural path with bounded replay, projected Adam updates, struct
 
 ### 2026-12-27 - Codex - Xavier 14 confidence
 Preflight caught an isolated confidence head before training. Added bounded confidence scaling to byte distributions.
+
+### 2026-12-27 - Codex - Xavier 14 paired training and native verification
+Both 48-step arms completed on CUDA. Initial I02 failed. Isolated per-prompt tensor shapes for rescoring. C, C++ and Rust prefix mixing agreed with CUDA within 4.77e-7.

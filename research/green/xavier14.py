@@ -119,7 +119,13 @@ class Xavier14(Xavier12Scaled20M):
 
     @torch.no_grad()
     def choices(self, prompts, candidates, mode=0, max_k=None):
-        # Batch all alternatives. Length-independent prefix states, no future padding influence.
+        # Keep each prompt's alternatives together so GPU reduction shapes never
+        # depend on unrelated requests in the same batch.
+        if len(prompts) > 1:
+            return [
+                self.choices([p], [cs], mode, max_k)[0]
+                for p, cs in zip(prompts, candidates, strict=True)
+            ]
         seqs = []
         for p, cs in zip(prompts, candidates, strict=True):
             for choice in cs:
