@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone 3 | DIA-26 to DIA-29](docs/BALAH/DIA26_29.md)** | A flexible clock gained 326 correct answers after a pattern flipped. Independent replication pending.
+
 **[Milestone 3 | DIA-24 and DIA-25](docs/BALAH/DIA24_25.md)** | Resetting history helped transfer. Repeating schedules accounted for the entire gain from a timing model.
 
 **[Milestone 3 | DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md)** | When prior experience misleads, fresh evidence recovered 3,544/8,192 predictions.

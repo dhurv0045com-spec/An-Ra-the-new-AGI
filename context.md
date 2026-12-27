@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-26 to DIA-29](docs/BALAH/DIA26_29.md) | Caution and fallback replicated. Templates missed long runs. Test flexible clocks on changing run lengths next. |
 | [DIA-24 and DIA-25](docs/BALAH/DIA24_25.md) | Keep a fresh filter at transfer. Timing gained 244 on periodic tasks and lost 104 elsewhere. |
 | [DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md) | Learned preferences added 48 fan-out answers against neutral odds but lost 134 on reversal. Test unknown noise rates next. |
 | [DIA-19](docs/BALAH/DIA19.md) | Matched second-action adaptation gained 24/2,560. Hold wiring repair. Separate transient noise from persistent changes next. |

@@ -1269,3 +1269,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-29 implementation
 - Added paired flexible and rigid clocks, offset sequences and independent-seed replication. Corrected a test-collection indentation error. Ruff and 34 tests passed.
+
+### 2026-12-28 | Codex | DIA-29 results and replication
+- Both smoke and full histories matched on replay. Checked per-lifetime scores, purchase uniqueness and matched prefixes in both studies.
+- DIA-26 and DIA-27 passed twice. DIA-28 missed long runs twice. DIA-29 passed once, gaining 326 after flips and losing 15 on four nonperiodic panels vs reset. Independent DIA-29 testing remains pending.
