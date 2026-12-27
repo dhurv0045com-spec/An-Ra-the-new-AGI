@@ -1119,3 +1119,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Built BALAH_MERIDIAN_T4X2.ipynb with Janus 2, 1.83M and 19.22M lesson models, original DIA-03–13 studies, DIA-14–18 proposals and a bounded 36-fit queue before Echo.
 - Restored the owner ZIP and expanded directory on CPU with 60 completed fits and cursors 8040/7899. Checked new restart packaging and partial comparison accounting.
 - 97 targeted CPU tests passed with psutil. Validated notebook structure, source identity and both GitHub base revisions. Kaggle training, GPU preflight and confirmation pending.
+
+### 2026-12-27 | Codex | DIA-14 and DIA-15 registration
+- Registered nine fresh 64-history blocks and matched decision criteria before execution. The Meridian queue and original Echo files remain unchanged.
