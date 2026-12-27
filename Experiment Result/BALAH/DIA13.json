@@ -1,0 +1,220 @@
+{
+  "blocks": {
+    "independent": {
+      "arms": {
+        "all": {
+          "correct": 9,
+          "cpu_ns": 1531250000,
+          "examined": 290256,
+          "fallback": 8
+        },
+        "baseline": {
+          "correct": 10,
+          "cpu_ns": 468750000,
+          "examined": 0,
+          "fallback": 0
+        },
+        "positive": {
+          "correct": 12,
+          "cpu_ns": 2031250000,
+          "examined": 290256,
+          "fallback": 1
+        }
+      },
+      "comparisons": {
+        "baseline": {
+          "delta_pp": -0.1953125,
+          "interval_pp": [
+            -1.5625,
+            1.3671875
+          ],
+          "losses": 7,
+          "wins": 5
+        },
+        "positive": {
+          "delta_pp": -0.5859375,
+          "interval_pp": [
+            -2.1484375,
+            1.171875
+          ],
+          "losses": 10,
+          "wins": 6
+        }
+      }
+    },
+    "rare": {
+      "arms": {
+        "all": {
+          "correct": 163,
+          "cpu_ns": 1890625000,
+          "examined": 314123,
+          "fallback": 0
+        },
+        "baseline": {
+          "correct": 85,
+          "cpu_ns": 484375000,
+          "examined": 0,
+          "fallback": 0
+        },
+        "positive": {
+          "correct": 122,
+          "cpu_ns": 2171875000,
+          "examined": 314123,
+          "fallback": 0
+        }
+      },
+      "comparisons": {
+        "baseline": {
+          "delta_pp": 15.234375,
+          "interval_pp": [
+            10.15625,
+            20.703125
+          ],
+          "losses": 3,
+          "wins": 33
+        },
+        "positive": {
+          "delta_pp": 8.0078125,
+          "interval_pp": [
+            4.1015625,
+            12.3046875
+          ],
+          "losses": 5,
+          "wins": 23
+        }
+      }
+    },
+    "recurring": {
+      "arms": {
+        "all": {
+          "correct": 386,
+          "cpu_ns": 1703125000,
+          "examined": 306102,
+          "fallback": 0
+        },
+        "baseline": {
+          "correct": 348,
+          "cpu_ns": 828125000,
+          "examined": 0,
+          "fallback": 0
+        },
+        "positive": {
+          "correct": 365,
+          "cpu_ns": 1828125000,
+          "examined": 306102,
+          "fallback": 0
+        }
+      },
+      "comparisons": {
+        "baseline": {
+          "delta_pp": 7.421875,
+          "interval_pp": [
+            2.5390625,
+            12.6953125
+          ],
+          "losses": 4,
+          "wins": 16
+        },
+        "positive": {
+          "delta_pp": 4.1015625,
+          "interval_pp": [
+            0.0,
+            8.3984375
+          ],
+          "losses": 4,
+          "wins": 9
+        }
+      }
+    },
+    "repeat": {
+      "arms": {
+        "all": {
+          "correct": 155,
+          "cpu_ns": 1781250000,
+          "examined": 282058,
+          "fallback": 0
+        },
+        "baseline": {
+          "correct": 81,
+          "cpu_ns": 687500000,
+          "examined": 0,
+          "fallback": 0
+        },
+        "positive": {
+          "correct": 113,
+          "cpu_ns": 2093750000,
+          "examined": 282058,
+          "fallback": 0
+        }
+      },
+      "comparisons": {
+        "baseline": {
+          "delta_pp": 14.453125,
+          "interval_pp": [
+            9.765625,
+            19.3359375
+          ],
+          "losses": 7,
+          "wins": 35
+        },
+        "positive": {
+          "delta_pp": 8.203125,
+          "interval_pp": [
+            4.4921875,
+            12.109375
+          ],
+          "losses": 7,
+          "wins": 25
+        }
+      }
+    },
+    "stable": {
+      "arms": {
+        "all": {
+          "correct": 512,
+          "cpu_ns": 1937500000,
+          "examined": 342834,
+          "fallback": 0
+        },
+        "baseline": {
+          "correct": 512,
+          "cpu_ns": 1062500000,
+          "examined": 0,
+          "fallback": 0
+        },
+        "positive": {
+          "correct": 512,
+          "cpu_ns": 1875000000,
+          "examined": 342834,
+          "fallback": 0
+        }
+      },
+      "comparisons": {
+        "baseline": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "positive": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        }
+      }
+    }
+  },
+  "decision": "REPLICATE",
+  "history_digest": "d98f86d3e20eb001278168cb1f58c927d6819215ef4ed16f82fa726686587565",
+  "jobs": 960,
+  "protocol": "e73247bab0532b15a4e8d3aca60cbdeb1728bbe560053fdbfa4e558ea3aa5eaf",
+  "scientifically_complete": false,
+  "source": "b25d18bc1268a69446897d47ba769258dd03d07a"
+}

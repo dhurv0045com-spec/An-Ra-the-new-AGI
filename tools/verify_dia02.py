@@ -14,13 +14,22 @@ PROOF = (
 )
 FAMILY = "F5_unified_lifecycle"
 SEEDS = [701, 727, 751]
-FIELDS = """
-stage0_birth_acc stage1_s1_acc stage2_s123_acc stage3_active_k2_eig_acc
-stage4_revision_acc stage4_collateral_forgetting
-stage5_renamed_2to16_zeroshot_acc stage6_polarity_flip_recovery_acc
-stage7_s4_steps_to_90 stage7_fresh_steps_to_90 stage7_s4_full_acc
-stage7_s4_unseen_x_acc stage7_fresh_unseen_x_acc stage7_final_retention_s1_s3
-""".split()
+FIELDS = [
+    "stage0_birth_acc",
+    "stage1_s1_acc",
+    "stage2_s123_acc",
+    "stage3_active_k2_eig_acc",
+    "stage4_revision_acc",
+    "stage4_collateral_forgetting",
+    "stage5_renamed_2to16_zeroshot_acc",
+    "stage6_polarity_flip_recovery_acc",
+    "stage7_s4_steps_to_90",
+    "stage7_fresh_steps_to_90",
+    "stage7_s4_full_acc",
+    "stage7_s4_unseen_x_acc",
+    "stage7_fresh_unseen_x_acc",
+    "stage7_final_retention_s1_s3",
+]
 
 
 def verify(proof):
