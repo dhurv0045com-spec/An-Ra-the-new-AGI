@@ -79,6 +79,17 @@ def summary(rows):
     return out
 
 
+def freeze_common_offset(model):
+    # A shared scalar cancels in softmax. Preserve its exact forward rounding
+    # and checkpoint digest while removing the redundant degree of freedom.
+    layer = model.edge[-1]
+    if layer.out_features != 1:
+        raise ValueError("not a common offset")
+    offset = layer.bias.detach()
+    del layer.bias
+    layer.register_buffer("bias", offset)
+
+
 def run(folder, weights, smoke, replay, drift=False):
     if drift:
         from experiments import dia24
@@ -168,6 +179,10 @@ def run(folder, weights, smoke, replay, drift=False):
     ) != len(seeds) * len(arms):
         raise ValueError("scope drift")
     model = adapter.module.eval()
+    freeze_common_offset(model)
+    if adapter.get_parameter_digest() != expected:
+        raise ValueError("offset conversion altered the checkpoint")
+    torch.manual_seed(2400)
     pre = qualify(model, adapter, stage / "stage0")
     rows = []
     for i in seeds:

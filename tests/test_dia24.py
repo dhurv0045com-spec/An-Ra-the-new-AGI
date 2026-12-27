@@ -34,3 +34,18 @@ def test_small():
         assert all(len(set(x)) == 3 for x in zip(*panel["choices"], strict=True))
         for steps in panel["scores"].values():
             assert all(sum(s["trajectory"]) == s["correct"] for s in steps)
+
+
+def test_bias_preserves_outputs():
+    from experiments.janus_unified.mind import adapter
+    from experiments.milestone3_run import freeze_common_offset
+
+    model = Conditioned().eval()
+    h, _, _, q, *_ = sequence(901, 8, True, "stable")
+    old = model(h, q)
+    live = adapter(model, "test")
+    before = live.get_parameter_digest()
+    freeze_common_offset(model)
+    assert live.get_parameter_digest() == before
+    assert "edge.4.bias" in dict(model.named_buffers())
+    torch.testing.assert_close(model(h, q), old, rtol=0, atol=0)
