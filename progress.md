@@ -1085,3 +1085,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Added within-group example choice, eight alternatives, fixed-cost binary and demonstration interfaces, trajectory and procedure checks and Palantiri custody.
 - Fixed JSON plan comparison on resume. A fresh process replayed all 122 smoke jobs. Three pilot ZIPs verified. Gauntlet measured six checks, eight unavailable. No Stage 1.
 - Passed 19 focused tests and Ruff. Registered studies remain pending.
+
+### 2026-12-27 | Codex | DIA-12 completed and rescored
+- Replayed 3,904 jobs from 320 independent histories in the FULL ZIP. Verified all three exports and recorded the two platform issues plus Gauntlet coverage limits.
+- Within-group choice scored 720/1,024 versus 616/1,024 on recurring rules. Hold the change. The first block missed the registered interval criterion.
+- Rare returns scored 69/512. Revealing missed answers at fixed inputs raised this to 288/512 in a separate privileged replay. See docs/BALAH/DIA12.md.
+- Passed 101 selected tests and three Jupyter replays matching 26 archived trials. No neural campaign, sealed confirmation or promotion.

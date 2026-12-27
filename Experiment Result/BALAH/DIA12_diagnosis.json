@@ -1,0 +1,181 @@
+{
+  "source": "218ae51fd04ab5a45ee803c2c72d7ec520b6fe2b",
+  "protocol_sha256": "475bbc3f1fa97066431730859412942a11daf83d39c8a7f12c546e3c87a214fd",
+  "scope": "Exploratory. Fixed recorded choices. Privileged evidence, no policy credit.",
+  "panels": {
+    "recurring_pooled": {
+      "n_histories": 128,
+      "questions": 1024,
+      "correct": {
+        "observed": 720,
+        "reveal_misses": 873,
+        "filter_prior": 805,
+        "both": 921,
+        "no_prior": 284,
+        "no_prior_reveal": 379
+      },
+      "paired_vs_observed": {
+        "reveal_misses": {
+          "histories": 128,
+          "delta_pp": 14.9414,
+          "interval_pp": [
+            10.1562,
+            20.3125
+          ],
+          "better": 33,
+          "worse": 0,
+          "tie": 95
+        },
+        "filter_prior": {
+          "histories": 128,
+          "delta_pp": 8.3008,
+          "interval_pp": [
+            4.0039,
+            12.6953
+          ],
+          "better": 47,
+          "worse": 18,
+          "tie": 63
+        },
+        "both": {
+          "histories": 128,
+          "delta_pp": 19.6289,
+          "interval_pp": [
+            13.8672,
+            25.6836
+          ],
+          "better": 57,
+          "worse": 9,
+          "tie": 62
+        },
+        "no_prior": {
+          "histories": 128,
+          "delta_pp": -42.5781,
+          "interval_pp": [
+            -48.2422,
+            -36.8164
+          ],
+          "better": 10,
+          "worse": 108,
+          "tie": 10
+        },
+        "no_prior_reveal": {
+          "histories": 128,
+          "delta_pp": -33.3008,
+          "interval_pp": [
+            -40.4297,
+            -25.7812
+          ],
+          "better": 27,
+          "worse": 97,
+          "tie": 4
+        }
+      },
+      "histories_by_number_of_hits": [
+        8,
+        11,
+        25,
+        84
+      ],
+      "illustrations": []
+    },
+    "rare": {
+      "n_histories": 64,
+      "questions": 512,
+      "correct": {
+        "observed": 69,
+        "reveal_misses": 288,
+        "filter_prior": 118,
+        "both": 339,
+        "no_prior": 59,
+        "no_prior_reveal": 212
+      },
+      "paired_vs_observed": {
+        "reveal_misses": {
+          "histories": 64,
+          "delta_pp": 42.7734,
+          "interval_pp": [
+            34.7656,
+            50.9766
+          ],
+          "better": 49,
+          "worse": 0,
+          "tie": 15
+        },
+        "filter_prior": {
+          "histories": 64,
+          "delta_pp": 9.5703,
+          "interval_pp": [
+            4.1016,
+            15.2344
+          ],
+          "better": 27,
+          "worse": 11,
+          "tie": 26
+        },
+        "both": {
+          "histories": 64,
+          "delta_pp": 52.7344,
+          "interval_pp": [
+            44.5312,
+            60.5469
+          ],
+          "better": 58,
+          "worse": 3,
+          "tie": 3
+        },
+        "no_prior": {
+          "histories": 64,
+          "delta_pp": -1.9531,
+          "interval_pp": [
+            -7.6172,
+            3.3203
+          ],
+          "better": 16,
+          "worse": 17,
+          "tie": 31
+        },
+        "no_prior_reveal": {
+          "histories": 64,
+          "delta_pp": 27.9297,
+          "interval_pp": [
+            20.1172,
+            35.5469
+          ],
+          "better": 51,
+          "worse": 6,
+          "tie": 7
+        }
+      },
+      "histories_by_number_of_hits": [
+        25,
+        16,
+        16,
+        7
+      ],
+      "illustrations": [
+        {
+          "seed": 4340,
+          "choices": [
+            "rrsrrssr",
+            "ssrrssrs",
+            "rrsrssrr"
+          ],
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "correct": {
+            "observed": 0,
+            "reveal_misses": 4,
+            "filter_prior": 0,
+            "both": 5,
+            "no_prior": 0,
+            "no_prior_reveal": 2
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2610 @@
+{
+  "bootstrap_draws": 10000,
+  "decision": {
+    "advantage_over_all_three_rivals": false,
+    "inactive_loss_flag": [],
+    "independent_gain_flag": false,
+    "promotion": false,
+    "repeated_gain_over_random": false,
+    "wrong_saves": 0
+  },
+  "gauntlet": {
+    "stage0": {
+      "counts": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "PASS": 4
+      },
+      "coverage_summary": {
+        "adapter_error": 0,
+        "cognitive_measured": 0,
+        "cognitive_not_applicable": 0,
+        "fail": 0,
+        "measured": 4,
+        "not_applicable": 6,
+        "pass": 4
+      },
+      "warnings": [
+        "GAUNTLET_MAJORITY_NOT_APPLICABLE: 6 NOT_APPLICABLE vs 4 measured (PASS+FAIL)."
+      ]
+    },
+    "stage1": "Unrun. No compatible model or decoder. C01-C07 unmeasured.",
+    "stage2": {
+      "counts": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "PASS": 2
+      },
+      "coverage_summary": {
+        "adapter_error": 0,
+        "cognitive_measured": 0,
+        "cognitive_not_applicable": 0,
+        "fail": 0,
+        "measured": 2,
+        "not_applicable": 2,
+        "pass": 2
+      },
+      "warnings": []
+    }
+  },
+  "independent_histories": 320,
+  "jobs_replayed": 3904,
+  "paired_panels": 7,
+  "panels": {
+    "independent": {
+      "arms": {
+        "entropy": {
+          "abstain": 34,
+          "cpu_seconds": {
+            "acquisition": 1.844,
+            "forecast": 1.719,
+            "procedure": 0.578
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2578,
+          "mean_rank": 25.4609,
+          "positive_by_round": [
+            3,
+            4,
+            4
+          ],
+          "procedure_exact": 30,
+          "procedure_labels": 7919,
+          "procedure_symbols": 64446,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            259,
+            263,
+            267
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            14,
+            14,
+            13
+          ],
+          "top6": 87,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 42,
+          "cpu_seconds": {
+            "acquisition": 0.109,
+            "forecast": 0.312,
+            "procedure": 0.547
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2861,
+          "mean_rank": 27.2832,
+          "positive_by_round": [
+            10,
+            12,
+            9
+          ],
+          "procedure_exact": 22,
+          "procedure_labels": 7948,
+          "procedure_symbols": 64551,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            266,
+            278,
+            287
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "top6": 83,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 37,
+          "cpu_seconds": {
+            "acquisition": 0.062,
+            "forecast": 0.562,
+            "procedure": 0.578
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2532,
+          "mean_rank": 26.9336,
+          "positive_by_round": [
+            9,
+            9,
+            10
+          ],
+          "procedure_exact": 27,
+          "procedure_labels": 7923,
+          "procedure_symbols": 64417,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            265,
+            274,
+            284
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            13,
+            14,
+            12,
+            12
+          ],
+          "top6": 85,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 34,
+          "cpu_seconds": {
+            "acquisition": 0.266,
+            "forecast": 1.578,
+            "procedure": 0.703
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2562,
+          "mean_rank": 25.5137,
+          "positive_by_round": [
+            12,
+            11,
+            11
+          ],
+          "procedure_exact": 30,
+          "procedure_labels": 7910,
+          "procedure_symbols": 64504,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "top6": 86,
+          "wrong": 0
+        },
+        "hit": {
+          "abstain": 34,
+          "cpu_seconds": {
+            "acquisition": 2.219,
+            "forecast": 2.203,
+            "procedure": 0.531
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2569,
+          "mean_rank": 25.0977,
+          "positive_by_round": [
+            29,
+            19,
+            13
+          ],
+          "procedure_exact": 30,
+          "procedure_labels": 7900,
+          "procedure_symbols": 64406,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            285,
+            304,
+            317
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            17,
+            19,
+            21
+          ],
+          "top6": 94,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 34,
+          "cpu_seconds": {
+            "acquisition": 1.812,
+            "forecast": 1.953,
+            "procedure": 0.625
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2438,
+          "mean_rank": 25.252,
+          "positive_by_round": [
+            12,
+            10,
+            12
+          ],
+          "procedure_exact": 30,
+          "procedure_labels": 7892,
+          "procedure_symbols": 64570,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            268,
+            278,
+            290
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            17,
+            16,
+            16
+          ],
+          "top6": 90,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 34,
+          "cpu_seconds": {
+            "acquisition": 0.078,
+            "forecast": 0.422,
+            "procedure": 0.578
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2750,
+          "mean_rank": 26.334,
+          "positive_by_round": [
+            10,
+            14,
+            9
+          ],
+          "procedure_exact": 30,
+          "procedure_labels": 7929,
+          "procedure_symbols": 64438,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            10,
+            24,
+            33
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            14,
+            14,
+            16,
+            16
+          ],
+          "top6": 98,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 36,
+          "cpu_seconds": {
+            "acquisition": 2.359,
+            "forecast": 2.344,
+            "procedure": 0.672
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2610,
+          "mean_rank": 25.1426,
+          "positive_by_round": [
+            31,
+            25,
+            16
+          ],
+          "procedure_exact": 28,
+          "procedure_labels": 7911,
+          "procedure_symbols": 64381,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            287,
+            312,
+            328
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            17,
+            18,
+            18
+          ],
+          "top6": 99,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 32,
+          "cpu_seconds": {
+            "acquisition": 2.141,
+            "forecast": 2.125,
+            "procedure": 0.516
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2545,
+          "mean_rank": 25.3438,
+          "positive_by_round": [
+            20,
+            19,
+            9
+          ],
+          "procedure_exact": 32,
+          "procedure_labels": 7891,
+          "procedure_symbols": 64428,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            276,
+            295,
+            304
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            16,
+            16,
+            17
+          ],
+          "top6": 95,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 54,
+        "same": 0,
+        "second": 9,
+        "third": 1
+      },
+      "within_minus_random": {
+        "better": 4,
+        "delta_pp": 0.1953,
+        "histories": 64,
+        "interval_pp": [
+          -0.9766,
+          1.5625
+        ],
+        "tie": 56,
+        "worse": 4
+      }
+    },
+    "rare": {
+      "arms": {
+        "entropy": {
+          "abstain": 14,
+          "cpu_seconds": {
+            "acquisition": 1.484,
+            "forecast": 1.594,
+            "procedure": 0.5
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1186,
+          "inactive_top1": 183,
+          "mean_rank": 11.6719,
+          "positive_by_round": [
+            6,
+            12,
+            8
+          ],
+          "procedure_exact": 50,
+          "procedure_labels": 7722,
+          "procedure_symbols": 65192,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            262,
+            274,
+            282
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            28,
+            33,
+            38,
+            42
+          ],
+          "top6": 199,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 29,
+          "cpu_seconds": {
+            "acquisition": 0.109,
+            "forecast": 0.172,
+            "procedure": 0.453
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2312,
+          "inactive_top1": 21,
+          "mean_rank": 25.8242,
+          "positive_by_round": [
+            13,
+            11,
+            10
+          ],
+          "procedure_exact": 35,
+          "procedure_labels": 7855,
+          "procedure_symbols": 64754,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            269,
+            280,
+            290
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            13,
+            13,
+            13,
+            13
+          ],
+          "top6": 83,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 28,
+          "cpu_seconds": {
+            "acquisition": 0.109,
+            "forecast": 0.438,
+            "procedure": 0.375
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2078,
+          "inactive_top1": 140,
+          "mean_rank": 21.6387,
+          "positive_by_round": [
+            8,
+            12,
+            15
+          ],
+          "procedure_exact": 36,
+          "procedure_labels": 7864,
+          "procedure_symbols": 64588,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            264,
+            276,
+            291
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            27,
+            30,
+            34,
+            37
+          ],
+          "top6": 115,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 17,
+          "cpu_seconds": {
+            "acquisition": 0.156,
+            "forecast": 1.312,
+            "procedure": 0.484
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1316,
+          "inactive_top1": 208,
+          "mean_rank": 13.3848,
+          "positive_by_round": [
+            19,
+            19,
+            16
+          ],
+          "procedure_exact": 47,
+          "procedure_labels": 7746,
+          "procedure_symbols": 65175,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            28,
+            28,
+            28,
+            28
+          ],
+          "top6": 154,
+          "wrong": 0
+        },
+        "hit": {
+          "abstain": 5,
+          "cpu_seconds": {
+            "acquisition": 2.0,
+            "forecast": 2.203,
+            "procedure": 0.547
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 718,
+          "inactive_top1": 151,
+          "mean_rank": 6.7539,
+          "positive_by_round": [
+            50,
+            42,
+            44
+          ],
+          "procedure_exact": 59,
+          "procedure_labels": 7704,
+          "procedure_symbols": 65237,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            306,
+            348,
+            392
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            28,
+            41,
+            56,
+            101
+          ],
+          "top6": 338,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 12,
+          "cpu_seconds": {
+            "acquisition": 1.75,
+            "forecast": 1.828,
+            "procedure": 0.453
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 990,
+          "inactive_top1": 167,
+          "mean_rank": 9.3184,
+          "positive_by_round": [
+            19,
+            22,
+            26
+          ],
+          "procedure_exact": 52,
+          "procedure_labels": 7723,
+          "procedure_symbols": 65254,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            275,
+            297,
+            323
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            28,
+            41,
+            51,
+            71
+          ],
+          "top6": 254,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 18,
+          "cpu_seconds": {
+            "acquisition": 0.047,
+            "forecast": 0.391,
+            "procedure": 0.422
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1551,
+          "inactive_top1": 18,
+          "mean_rank": 18.0938,
+          "positive_by_round": [
+            13,
+            13,
+            18
+          ],
+          "procedure_exact": 46,
+          "procedure_labels": 7784,
+          "procedure_symbols": 65054,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            13,
+            26,
+            44
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            13,
+            20,
+            27,
+            42
+          ],
+          "top6": 167,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 5,
+          "cpu_seconds": {
+            "acquisition": 2.062,
+            "forecast": 2.109,
+            "procedure": 0.469
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 790,
+          "inactive_top1": 172,
+          "mean_rank": 7.4395,
+          "positive_by_round": [
+            44,
+            33,
+            33
+          ],
+          "procedure_exact": 59,
+          "procedure_labels": 7710,
+          "procedure_symbols": 65254,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            300,
+            333,
+            366
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            28,
+            39,
+            58,
+            73
+          ],
+          "top6": 299,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 7,
+          "cpu_seconds": {
+            "acquisition": 1.75,
+            "forecast": 1.75,
+            "procedure": 0.547
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 970,
+          "inactive_top1": 170,
+          "mean_rank": 9.0703,
+          "positive_by_round": [
+            21,
+            24,
+            24
+          ],
+          "procedure_exact": 57,
+          "procedure_labels": 7729,
+          "procedure_symbols": 65198,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            277,
+            301,
+            325
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            28,
+            35,
+            48,
+            69
+          ],
+          "top6": 260,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 57,
+        "same": 0,
+        "second": 6,
+        "third": 1
+      },
+      "inactive_delta": {
+        "better": 14,
+        "delta_pp": 0.5859,
+        "histories": 64,
+        "interval_pp": [
+          -3.9062,
+          5.0781
+        ],
+        "tie": 33,
+        "worse": 17
+      },
+      "within_minus_random": {
+        "better": 10,
+        "delta_pp": -0.3906,
+        "histories": 64,
+        "interval_pp": [
+          -4.8828,
+          4.2969
+        ],
+        "tie": 39,
+        "worse": 15
+      }
+    },
+    "recurring": {
+      "arms": {
+        "entropy": {
+          "abstain": 2,
+          "cpu_seconds": {
+            "acquisition": 1.422,
+            "forecast": 1.734,
+            "procedure": 0.422
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 500,
+          "inactive_top1": 55,
+          "mean_rank": 3.3887,
+          "positive_by_round": [
+            25,
+            36,
+            44
+          ],
+          "procedure_exact": 62,
+          "procedure_labels": 7693,
+          "procedure_symbols": 65287,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            281,
+            317,
+            361
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            77,
+            125,
+            214,
+            280
+          ],
+          "top6": 446,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 40,
+          "cpu_seconds": {
+            "acquisition": 0.062,
+            "forecast": 0.141,
+            "procedure": 0.359
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2602,
+          "inactive_top1": 17,
+          "mean_rank": 24.4375,
+          "positive_by_round": [
+            11,
+            9,
+            12
+          ],
+          "procedure_exact": 24,
+          "procedure_labels": 7897,
+          "procedure_symbols": 64549,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            267,
+            276,
+            288
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "top6": 102,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 19,
+          "cpu_seconds": {
+            "acquisition": 0.062,
+            "forecast": 0.469,
+            "procedure": 0.422
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1442,
+          "inactive_top1": 65,
+          "mean_rank": 12.4902,
+          "positive_by_round": [
+            28,
+            23,
+            33
+          ],
+          "procedure_exact": 45,
+          "procedure_labels": 7787,
+          "procedure_symbols": 64905,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            284,
+            307,
+            340
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            70,
+            89,
+            105,
+            125
+          ],
+          "top6": 261,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 8,
+          "cpu_seconds": {
+            "acquisition": 0.094,
+            "forecast": 1.125,
+            "procedure": 0.344
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 927,
+          "inactive_top1": 93,
+          "mean_rank": 7.3418,
+          "positive_by_round": [
+            43,
+            36,
+            38
+          ],
+          "procedure_exact": 56,
+          "procedure_labels": 7712,
+          "procedure_symbols": 65290,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            77,
+            77,
+            77,
+            77
+          ],
+          "top6": 296,
+          "wrong": 0
+        },
+        "hit": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 2.0,
+            "forecast": 2.266,
+            "procedure": 0.453
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 355,
+          "inactive_top1": 40,
+          "mean_rank": 1.9883,
+          "positive_by_round": [
+            60,
+            61,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7692,
+          "procedure_symbols": 65304,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            316,
+            377,
+            441
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            77,
+            116,
+            194,
+            296
+          ],
+          "top6": 497,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 2,
+          "cpu_seconds": {
+            "acquisition": 1.781,
+            "forecast": 1.734,
+            "procedure": 0.516
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 437,
+          "inactive_top1": 47,
+          "mean_rank": 2.627,
+          "positive_by_round": [
+            43,
+            46,
+            52
+          ],
+          "procedure_exact": 62,
+          "procedure_labels": 7688,
+          "procedure_symbols": 65286,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            299,
+            345,
+            397
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            77,
+            130,
+            214,
+            280
+          ],
+          "top6": 465,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 29,
+          "cpu_seconds": {
+            "acquisition": 0.047,
+            "forecast": 0.266,
+            "procedure": 0.438
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1817,
+          "inactive_top1": 13,
+          "mean_rank": 18.209,
+          "positive_by_round": [
+            11,
+            10,
+            18
+          ],
+          "procedure_exact": 35,
+          "procedure_labels": 7808,
+          "procedure_symbols": 64886,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            11,
+            21,
+            39
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            24,
+            29,
+            33,
+            41
+          ],
+          "top6": 167,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.922,
+            "forecast": 2.094,
+            "procedure": 0.578
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 359,
+          "inactive_top1": 37,
+          "mean_rank": 2.0156,
+          "positive_by_round": [
+            56,
+            54,
+            60
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7688,
+          "procedure_symbols": 65275,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            312,
+            366,
+            426
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            77,
+            125,
+            193,
+            276
+          ],
+          "top6": 498,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.781,
+            "forecast": 2.094,
+            "procedure": 0.516
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 368,
+          "inactive_top1": 36,
+          "mean_rank": 2.2598,
+          "positive_by_round": [
+            43,
+            51,
+            56
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7686,
+          "procedure_symbols": 65273,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            299,
+            350,
+            406
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            77,
+            115,
+            201,
+            316
+          ],
+          "top6": 482,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 57,
+        "same": 0,
+        "second": 5,
+        "third": 2
+      },
+      "inactive_delta": {
+        "better": 7,
+        "delta_pp": -2.1484,
+        "histories": 64,
+        "interval_pp": [
+          -6.0547,
+          0.9766
+        ],
+        "tie": 44,
+        "worse": 13
+      },
+      "within_minus_random": {
+        "better": 28,
+        "delta_pp": 7.0312,
+        "histories": 64,
+        "interval_pp": [
+          -2.5391,
+          16.9922
+        ],
+        "tie": 15,
+        "worse": 21
+      }
+    },
+    "recurring_demo": {
+      "arms": {
+        "entropy": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 2.031,
+            "forecast": 2.391,
+            "procedure": 0.672
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 262,
+          "inactive_top1": 18,
+          "mean_rank": 1.0469,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7685,
+          "procedure_symbols": 65266,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            77,
+            208,
+            432,
+            494
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 40,
+          "cpu_seconds": {
+            "acquisition": 0.031,
+            "forecast": 0.312,
+            "procedure": 0.359
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 2602,
+          "inactive_top1": 17,
+          "mean_rank": 24.4375,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 24,
+          "procedure_labels": 7897,
+          "procedure_symbols": 64549,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "top6": 102,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 4,
+          "cpu_seconds": {
+            "acquisition": 0.141,
+            "forecast": 0.547,
+            "procedure": 0.531
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 540,
+          "inactive_top1": 28,
+          "mean_rank": 4.0391,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 60,
+          "procedure_labels": 7695,
+          "procedure_symbols": 65295,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            70,
+            126,
+            196,
+            263
+          ],
+          "top6": 430,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 8,
+          "cpu_seconds": {
+            "acquisition": 0.188,
+            "forecast": 1.172,
+            "procedure": 0.5
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 927,
+          "inactive_top1": 93,
+          "mean_rank": 7.3418,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 56,
+          "procedure_labels": 7712,
+          "procedure_symbols": 65290,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            77,
+            77,
+            77,
+            77
+          ],
+          "top6": 296,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 2.078,
+            "forecast": 2.469,
+            "procedure": 0.672
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 301,
+          "inactive_top1": 25,
+          "mean_rank": 1.2598,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7690,
+          "procedure_symbols": 65290,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            77,
+            184,
+            318,
+            405
+          ],
+          "top6": 511,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 0.047,
+            "forecast": 0.609,
+            "procedure": 0.609
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 380,
+          "inactive_top1": 17,
+          "mean_rank": 2.4043,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7690,
+          "procedure_symbols": 65300,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            64,
+            128,
+            192
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            24,
+            45,
+            125,
+            206
+          ],
+          "top6": 492,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.969,
+            "forecast": 2.406,
+            "procedure": 0.594
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 276,
+          "inactive_top1": 25,
+          "mean_rank": 1.2051,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7687,
+          "procedure_symbols": 65271,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            77,
+            190,
+            335,
+            426
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 2.109,
+            "forecast": 2.359,
+            "procedure": 0.547
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 259,
+          "inactive_top1": 17,
+          "mean_rank": 1.0332,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7685,
+          "procedure_symbols": 65263,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            77,
+            213,
+            435,
+            495
+          ],
+          "top6": 512,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 58,
+        "same": 0,
+        "second": 5,
+        "third": 1
+      },
+      "inactive_delta": {
+        "better": 1,
+        "delta_pp": -1.5625,
+        "histories": 64,
+        "interval_pp": [
+          -4.2969,
+          0.1953
+        ],
+        "tie": 59,
+        "worse": 4
+      },
+      "within_minus_random": {
+        "better": 33,
+        "delta_pp": 17.5781,
+        "histories": 64,
+        "interval_pp": [
+          12.3047,
+          23.0469
+        ],
+        "tie": 30,
+        "worse": 1
+      }
+    },
+    "repeat": {
+      "arms": {
+        "entropy": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.469,
+            "forecast": 1.562,
+            "procedure": 0.547
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 459,
+          "inactive_top1": 42,
+          "mean_rank": 2.7598,
+          "positive_by_round": [
+            23,
+            39,
+            49
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7681,
+          "procedure_symbols": 65235,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            279,
+            318,
+            367
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            98,
+            136,
+            243,
+            344
+          ],
+          "top6": 455,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 36,
+          "cpu_seconds": {
+            "acquisition": 0.016,
+            "forecast": 0.25,
+            "procedure": 0.391
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2344,
+          "inactive_top1": 12,
+          "mean_rank": 23.707,
+          "positive_by_round": [
+            9,
+            16,
+            9
+          ],
+          "procedure_exact": 28,
+          "procedure_labels": 7833,
+          "procedure_symbols": 64577,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            265,
+            281,
+            290
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "top6": 99,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 18,
+          "cpu_seconds": {
+            "acquisition": 0.078,
+            "forecast": 0.375,
+            "procedure": 0.453
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1474,
+          "inactive_top1": 39,
+          "mean_rank": 11.209,
+          "positive_by_round": [
+            26,
+            32,
+            31
+          ],
+          "procedure_exact": 46,
+          "procedure_labels": 7774,
+          "procedure_symbols": 64895,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            282,
+            314,
+            345
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            74,
+            85,
+            107,
+            131
+          ],
+          "top6": 288,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 3,
+          "cpu_seconds": {
+            "acquisition": 0.109,
+            "forecast": 1.062,
+            "procedure": 0.469
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 820,
+          "inactive_top1": 85,
+          "mean_rank": 6.5039,
+          "positive_by_round": [
+            37,
+            44,
+            44
+          ],
+          "procedure_exact": 61,
+          "procedure_labels": 7698,
+          "procedure_symbols": 65281,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "top6": 328,
+          "wrong": 0
+        },
+        "hit": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 2.062,
+            "forecast": 2.188,
+            "procedure": 0.5
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 324,
+          "inactive_top1": 21,
+          "mean_rank": 1.6211,
+          "positive_by_round": [
+            64,
+            63,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7681,
+          "procedure_symbols": 65236,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            383,
+            447
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            98,
+            145,
+            239,
+            325
+          ],
+          "top6": 509,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.547,
+            "forecast": 1.859,
+            "procedure": 0.469
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 408,
+          "inactive_top1": 24,
+          "mean_rank": 2.4316,
+          "positive_by_round": [
+            37,
+            52,
+            55
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7684,
+          "procedure_symbols": 65264,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            293,
+            345,
+            400
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            98,
+            141,
+            240,
+            336
+          ],
+          "top6": 473,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 23,
+          "cpu_seconds": {
+            "acquisition": 0.109,
+            "forecast": 0.25,
+            "procedure": 0.422
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1685,
+          "inactive_top1": 13,
+          "mean_rank": 16.2617,
+          "positive_by_round": [
+            9,
+            19,
+            16
+          ],
+          "procedure_exact": 41,
+          "procedure_labels": 7779,
+          "procedure_symbols": 64881,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            9,
+            28,
+            44
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            11,
+            13,
+            21,
+            36
+          ],
+          "top6": 188,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.922,
+            "forecast": 2.172,
+            "procedure": 0.484
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 301,
+          "inactive_top1": 23,
+          "mean_rank": 1.5762,
+          "positive_by_round": [
+            61,
+            57,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7680,
+          "procedure_symbols": 65228,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            317,
+            374,
+            438
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            98,
+            150,
+            241,
+            348
+          ],
+          "top6": 510,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.75,
+            "forecast": 2.031,
+            "procedure": 0.453
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 324,
+          "inactive_top1": 29,
+          "mean_rank": 1.7891,
+          "positive_by_round": [
+            49,
+            54,
+            60
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7678,
+          "procedure_symbols": 65221,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            305,
+            359,
+            419
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            98,
+            163,
+            282,
+            404
+          ],
+          "top6": 490,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 58,
+        "same": 0,
+        "second": 5,
+        "third": 1
+      },
+      "inactive_delta": {
+        "better": 8,
+        "delta_pp": 0.9766,
+        "histories": 64,
+        "interval_pp": [
+          -1.7578,
+          3.9062
+        ],
+        "tie": 46,
+        "worse": 10
+      },
+      "within_minus_random": {
+        "better": 30,
+        "delta_pp": 13.2812,
+        "histories": 64,
+        "interval_pp": [
+          3.125,
+          23.6328
+        ],
+        "tie": 21,
+        "worse": 13
+      }
+    },
+    "repeat_demo": {
+      "arms": {
+        "entropy": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.578,
+            "forecast": 2.141,
+            "procedure": 0.5
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 257,
+          "inactive_top1": 6,
+          "mean_rank": 1.002,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7679,
+          "procedure_symbols": 65226,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            98,
+            259,
+            455,
+            511
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 36,
+          "cpu_seconds": {
+            "acquisition": 0.094,
+            "forecast": 0.203,
+            "procedure": 0.281
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 2344,
+          "inactive_top1": 12,
+          "mean_rank": 23.707,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 28,
+          "procedure_labels": 7833,
+          "procedure_symbols": 64577,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "top6": 99,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 5,
+          "cpu_seconds": {
+            "acquisition": 0.125,
+            "forecast": 0.406,
+            "procedure": 0.578
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 493,
+          "inactive_top1": 17,
+          "mean_rank": 3.4453,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 59,
+          "procedure_labels": 7685,
+          "procedure_symbols": 65237,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            74,
+            118,
+            193,
+            269
+          ],
+          "top6": 446,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 3,
+          "cpu_seconds": {
+            "acquisition": 0.078,
+            "forecast": 1.016,
+            "procedure": 0.578
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 820,
+          "inactive_top1": 85,
+          "mean_rank": 6.5039,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 61,
+          "procedure_labels": 7698,
+          "procedure_symbols": 65281,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "top6": 328,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.828,
+            "forecast": 2.156,
+            "procedure": 0.5
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 271,
+          "inactive_top1": 13,
+          "mean_rank": 1.168,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7681,
+          "procedure_symbols": 65226,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            98,
+            216,
+            348,
+            436
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 0.031,
+            "forecast": 0.516,
+            "procedure": 0.594
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 365,
+          "inactive_top1": 8,
+          "mean_rank": 2.1055,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7681,
+          "procedure_symbols": 65244,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            64,
+            128,
+            192
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            11,
+            41,
+            112,
+            235
+          ],
+          "top6": 502,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.656,
+            "forecast": 2.094,
+            "procedure": 0.609
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 264,
+          "inactive_top1": 7,
+          "mean_rank": 1.1113,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7679,
+          "procedure_symbols": 65225,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            98,
+            256,
+            371,
+            464
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 1.688,
+            "forecast": 2.109,
+            "procedure": 0.578
+          },
+          "guess_symbols": 0,
+          "histories": 64,
+          "hit_cost_129": 258,
+          "inactive_top1": 8,
+          "mean_rank": 1.0195,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7679,
+          "procedure_symbols": 65229,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1536,
+          "top1_by_round": [
+            98,
+            251,
+            459,
+            502
+          ],
+          "top6": 512,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 56,
+        "same": 0,
+        "second": 8,
+        "third": 0
+      },
+      "inactive_delta": {
+        "better": 1,
+        "delta_pp": -0.9766,
+        "histories": 64,
+        "interval_pp": [
+          -2.3438,
+          0.3906
+        ],
+        "tie": 57,
+        "worse": 6
+      },
+      "within_minus_random": {
+        "better": 26,
+        "delta_pp": 12.8906,
+        "histories": 64,
+        "interval_pp": [
+          7.8125,
+          17.9688
+        ],
+        "tie": 36,
+        "worse": 2
+      }
+    },
+    "stable": {
+      "arms": {
+        "entropy": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 2.828,
+            "forecast": 3.344,
+            "procedure": 0.531
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 256,
+          "mean_rank": 1.0039,
+          "positive_by_round": [
+            63,
+            63,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7685,
+          "procedure_symbols": 65265,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            319,
+            382,
+            446
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            320,
+            491,
+            508,
+            510
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "episodic": {
+          "abstain": 38,
+          "cpu_seconds": {
+            "acquisition": 0.078,
+            "forecast": 0.141,
+            "procedure": 0.453
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 2320,
+          "mean_rank": 25.3867,
+          "positive_by_round": [
+            11,
+            13,
+            6
+          ],
+          "procedure_exact": 26,
+          "procedure_labels": 7846,
+          "procedure_symbols": 64617,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            267,
+            280,
+            286
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "top6": 89,
+          "wrong": 0
+        },
+        "flat": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 0.109,
+            "forecast": 0.562,
+            "procedure": 0.609
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 257,
+          "mean_rank": 1.0449,
+          "positive_by_round": [
+            62,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7686,
+          "procedure_symbols": 65272,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            318,
+            382,
+            446
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            314,
+            404,
+            456,
+            489
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "frozen": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 0.375,
+            "forecast": 1.641,
+            "procedure": 0.625
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 294,
+          "mean_rank": 1.5176,
+          "positive_by_round": [
+            63,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7686,
+          "procedure_symbols": 65276,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            320,
+            320,
+            320,
+            320
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "hit": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 3.156,
+            "forecast": 3.5,
+            "procedure": 0.609
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 262,
+          "mean_rank": 1.1426,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7686,
+          "procedure_symbols": 65281,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            320,
+            366,
+            405,
+            443
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 3.016,
+            "forecast": 3.438,
+            "procedure": 0.641
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 257,
+          "mean_rank": 1.0391,
+          "positive_by_round": [
+            63,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7686,
+          "procedure_symbols": 65272,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            319,
+            383,
+            447
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            320,
+            413,
+            460,
+            492
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "scratch": {
+          "abstain": 26,
+          "cpu_seconds": {
+            "acquisition": 0.047,
+            "forecast": 0.203,
+            "procedure": 0.516
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 1802,
+          "mean_rank": 19.0645,
+          "positive_by_round": [
+            11,
+            16,
+            10
+          ],
+          "procedure_exact": 38,
+          "procedure_labels": 7793,
+          "procedure_symbols": 64888,
+          "questions": 512,
+          "stored_by_round": [
+            0,
+            11,
+            27,
+            37
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            15,
+            17,
+            26,
+            37
+          ],
+          "top6": 157,
+          "wrong": 0
+        },
+        "shape": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 3.234,
+            "forecast": 3.406,
+            "procedure": 0.656
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 258,
+          "mean_rank": 1.0879,
+          "positive_by_round": [
+            64,
+            64,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7686,
+          "procedure_symbols": 65273,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            320,
+            384,
+            448
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            320,
+            364,
+            436,
+            467
+          ],
+          "top6": 512,
+          "wrong": 0
+        },
+        "within": {
+          "abstain": 0,
+          "cpu_seconds": {
+            "acquisition": 3.0,
+            "forecast": 3.328,
+            "procedure": 0.625
+          },
+          "guess_symbols": 9216,
+          "histories": 64,
+          "hit_cost_129": 256,
+          "mean_rank": 1.002,
+          "positive_by_round": [
+            63,
+            63,
+            64
+          ],
+          "procedure_exact": 64,
+          "procedure_labels": 7685,
+          "procedure_symbols": 65265,
+          "questions": 512,
+          "stored_by_round": [
+            256,
+            319,
+            382,
+            446
+          ],
+          "teacher_bits": 1344,
+          "top1_by_round": [
+            320,
+            489,
+            508,
+            511
+          ],
+          "top6": 512,
+          "wrong": 0
+        }
+      },
+      "first_different_choice": {
+        "first": 56,
+        "same": 1,
+        "second": 7,
+        "third": 0
+      },
+      "within_minus_random": {
+        "better": 7,
+        "delta_pp": 3.7109,
+        "histories": 64,
+        "interval_pp": [
+          0.9766,
+          7.0312
+        ],
+        "tie": 56,
+        "worse": 1
+      }
+    }
+  },
+  "pooled_recurring_within_minus": {
+    "entropy": {
+      "better": 48,
+      "delta_pp": 9.375,
+      "histories": 128,
+      "interval_pp": [
+        1.8555,
+        16.7969
+      ],
+      "tie": 46,
+      "worse": 34
+    },
+    "episodic": {
+      "better": 113,
+      "delta_pp": 66.8945,
+      "histories": 128,
+      "interval_pp": [
+        60.1562,
+        73.0469
+      ],
+      "tie": 12,
+      "worse": 3
+    },
+    "exact_vs_random": {
+      "better": 2,
+      "delta_pp": 1.5625,
+      "histories": 128,
+      "interval_pp": [
+        0.0,
+        3.9062
+      ],
+      "tie": 126,
+      "worse": 0
+    },
+    "flat": {
+      "better": 94,
+      "delta_pp": 45.3125,
+      "histories": 128,
+      "interval_pp": [
+        37.9883,
+        52.3438
+      ],
+      "tie": 24,
+      "worse": 10
+    },
+    "frozen": {
+      "better": 105,
+      "delta_pp": 53.2227,
+      "histories": 128,
+      "interval_pp": [
+        46.7773,
+        59.4727
+      ],
+      "tie": 19,
+      "worse": 4
+    },
+    "hit": {
+      "better": 72,
+      "delta_pp": 9.668,
+      "histories": 128,
+      "interval_pp": [
+        2.5391,
+        16.3086
+      ],
+      "tie": 25,
+      "worse": 31
+    },
+    "random": {
+      "better": 58,
+      "delta_pp": 10.1562,
+      "histories": 128,
+      "interval_pp": [
+        2.9297,
+        17.0898
+      ],
+      "tie": 36,
+      "worse": 34
+    },
+    "scratch": {
+      "better": 112,
+      "delta_pp": 62.793,
+      "histories": 128,
+      "interval_pp": [
+        56.25,
+        69.043
+      ],
+      "tie": 13,
+      "worse": 3
+    },
+    "shape": {
+      "better": 62,
+      "delta_pp": 9.375,
+      "histories": 128,
+      "interval_pp": [
+        2.5391,
+        15.918
+      ],
+      "tie": 34,
+      "worse": 32
+    }
+  },
+  "protocol_sha256": "475bbc3f1fa97066431730859412942a11daf83d39c8a7f12c546e3c87a214fd",
+  "resources": {
+    "device": "CPU",
+    "invocation_cpu_s_before_zip": 445.453,
+    "invocation_wall_s_before_zip": 449.812,
+    "python": "3.11.15"
+  },
+  "scientifically_complete": false,
+  "scope": "Public CPU development screen. No neural or sealed confirmation.",
+  "source": "218ae51fd04ab5a45ee803c2c72d7ec520b6fe2b",
+  "study": "BALAH-DIA12"
+}
