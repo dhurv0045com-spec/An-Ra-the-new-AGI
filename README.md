@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Phase I | Janus 2 Unified](docs/BALAH/JANUS_UNIFIED.md)** | Revision B passed the local neural development and shifted transfer screens. Exact solver included. Sealed confirmation pending.
+
 **[DIA-18](docs/BALAH/DIA18.md)** | Three question strategies recovered recurring answers but lost more after late changes. DIA-17 kept the overall lead.
 
 **[DIA-17](docs/BALAH/DIA17.md)** | Learned question choice improved over uniform weights. Both policies held against the full criteria.

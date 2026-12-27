@@ -1,0 +1,548 @@
+{
+  "checkpoint_digest": "330b379e4c52f49ef2add5da5700d379f029ed61013dc40a3ac5ed9359f9f39f",
+  "words_per_policy": 9216,
+  "counts": {
+    "307": {
+      "rare": {
+        "full": {
+          "threshold": 924,
+          "preserve": 933,
+          "refined": 444
+        },
+        "positive": {
+          "threshold": 915,
+          "preserve": 927,
+          "refined": 449
+        },
+        "random": {
+          "threshold": 616,
+          "preserve": 679,
+          "refined": 498
+        },
+        "recent": {
+          "threshold": 651,
+          "preserve": 759,
+          "refined": 468
+        },
+        "always": {
+          "threshold": 927,
+          "preserve": 933,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 828,
+          "preserve": 918,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 584,
+          "preserve": 779,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 0,
+          "preserve": 29,
+          "refined": 0
+        }
+      },
+      "alternating": {
+        "full": {
+          "threshold": 957,
+          "preserve": 961,
+          "refined": 433
+        },
+        "positive": {
+          "threshold": 942,
+          "preserve": 954,
+          "refined": 438
+        },
+        "random": {
+          "threshold": 711,
+          "preserve": 779,
+          "refined": 500
+        },
+        "recent": {
+          "threshold": 651,
+          "preserve": 759,
+          "refined": 468
+        },
+        "always": {
+          "threshold": 957,
+          "preserve": 961,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 875,
+          "preserve": 935,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 584,
+          "preserve": 779,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 1,
+          "preserve": 32,
+          "refined": 0
+        }
+      },
+      "third": {
+        "full": {
+          "threshold": 821,
+          "preserve": 829,
+          "refined": 465
+        },
+        "positive": {
+          "threshold": 783,
+          "preserve": 799,
+          "refined": 472
+        },
+        "random": {
+          "threshold": 480,
+          "preserve": 524,
+          "refined": 508
+        },
+        "recent": {
+          "threshold": 651,
+          "preserve": 759,
+          "refined": 468
+        },
+        "always": {
+          "threshold": 821,
+          "preserve": 829,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 709,
+          "preserve": 793,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 584,
+          "preserve": 779,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 1,
+          "preserve": 32,
+          "refined": 0
+        }
+      }
+    },
+    "311": {
+      "rare": {
+        "full": {
+          "threshold": 939,
+          "preserve": 947,
+          "refined": 464
+        },
+        "positive": {
+          "threshold": 927,
+          "preserve": 934,
+          "refined": 461
+        },
+        "random": {
+          "threshold": 585,
+          "preserve": 648,
+          "refined": 505
+        },
+        "recent": {
+          "threshold": 662,
+          "preserve": 753,
+          "refined": 464
+        },
+        "always": {
+          "threshold": 939,
+          "preserve": 947,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 861,
+          "preserve": 922,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 564,
+          "preserve": 751,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 0,
+          "preserve": 25,
+          "refined": 0
+        }
+      },
+      "alternating": {
+        "full": {
+          "threshold": 921,
+          "preserve": 922,
+          "refined": 444
+        },
+        "positive": {
+          "threshold": 921,
+          "preserve": 926,
+          "refined": 451
+        },
+        "random": {
+          "threshold": 697,
+          "preserve": 740,
+          "refined": 504
+        },
+        "recent": {
+          "threshold": 662,
+          "preserve": 753,
+          "refined": 464
+        },
+        "always": {
+          "threshold": 921,
+          "preserve": 922,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 811,
+          "preserve": 916,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 564,
+          "preserve": 751,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 1,
+          "preserve": 23,
+          "refined": 0
+        }
+      },
+      "third": {
+        "full": {
+          "threshold": 826,
+          "preserve": 830,
+          "refined": 463
+        },
+        "positive": {
+          "threshold": 797,
+          "preserve": 806,
+          "refined": 470
+        },
+        "random": {
+          "threshold": 518,
+          "preserve": 559,
+          "refined": 508
+        },
+        "recent": {
+          "threshold": 662,
+          "preserve": 753,
+          "refined": 464
+        },
+        "always": {
+          "threshold": 828,
+          "preserve": 830,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 698,
+          "preserve": 824,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 564,
+          "preserve": 751,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 1,
+          "preserve": 24,
+          "refined": 0
+        }
+      }
+    },
+    "313": {
+      "rare": {
+        "full": {
+          "threshold": 947,
+          "preserve": 951,
+          "refined": 462
+        },
+        "positive": {
+          "threshold": 932,
+          "preserve": 941,
+          "refined": 467
+        },
+        "random": {
+          "threshold": 621,
+          "preserve": 685,
+          "refined": 506
+        },
+        "recent": {
+          "threshold": 706,
+          "preserve": 803,
+          "refined": 459
+        },
+        "always": {
+          "threshold": 947,
+          "preserve": 951,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 854,
+          "preserve": 924,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 622,
+          "preserve": 811,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 0,
+          "preserve": 26,
+          "refined": 0
+        }
+      },
+      "alternating": {
+        "full": {
+          "threshold": 951,
+          "preserve": 958,
+          "refined": 449
+        },
+        "positive": {
+          "threshold": 915,
+          "preserve": 933,
+          "refined": 455
+        },
+        "random": {
+          "threshold": 680,
+          "preserve": 736,
+          "refined": 499
+        },
+        "recent": {
+          "threshold": 706,
+          "preserve": 803,
+          "refined": 459
+        },
+        "always": {
+          "threshold": 951,
+          "preserve": 958,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 783,
+          "preserve": 927,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 622,
+          "preserve": 811,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 2,
+          "preserve": 27,
+          "refined": 0
+        }
+      },
+      "third": {
+        "full": {
+          "threshold": 813,
+          "preserve": 817,
+          "refined": 458
+        },
+        "positive": {
+          "threshold": 790,
+          "preserve": 807,
+          "refined": 464
+        },
+        "random": {
+          "threshold": 519,
+          "preserve": 558,
+          "refined": 504
+        },
+        "recent": {
+          "threshold": 706,
+          "preserve": 803,
+          "refined": 459
+        },
+        "always": {
+          "threshold": 813,
+          "preserve": 817,
+          "refined": 512
+        },
+        "single": {
+          "threshold": 650,
+          "preserve": 798,
+          "refined": 0
+        },
+        "exact": {
+          "threshold": 622,
+          "preserve": 811,
+          "refined": 0
+        },
+        "meridian": {
+          "threshold": 1,
+          "preserve": 26,
+          "refined": 0
+        }
+      }
+    }
+  },
+  "totals": {
+    "full": {
+      "threshold": [
+        2702,
+        2686,
+        2711
+      ],
+      "preserve": [
+        2723,
+        2699,
+        2726
+      ],
+      "refined": [
+        1342,
+        1371,
+        1369
+      ]
+    },
+    "positive": {
+      "threshold": [
+        2640,
+        2645,
+        2637
+      ],
+      "preserve": [
+        2680,
+        2666,
+        2681
+      ],
+      "refined": [
+        1359,
+        1382,
+        1386
+      ]
+    },
+    "random": {
+      "threshold": [
+        1807,
+        1800,
+        1820
+      ],
+      "preserve": [
+        1982,
+        1947,
+        1979
+      ],
+      "refined": [
+        1506,
+        1517,
+        1509
+      ]
+    },
+    "recent": {
+      "threshold": [
+        1953,
+        1986,
+        2118
+      ],
+      "preserve": [
+        2277,
+        2259,
+        2409
+      ],
+      "refined": [
+        1404,
+        1392,
+        1377
+      ]
+    },
+    "always": {
+      "threshold": [
+        2705,
+        2688,
+        2711
+      ],
+      "preserve": [
+        2723,
+        2699,
+        2726
+      ],
+      "refined": [
+        1536,
+        1536,
+        1536
+      ]
+    },
+    "single": {
+      "threshold": [
+        2412,
+        2370,
+        2287
+      ],
+      "preserve": [
+        2646,
+        2662,
+        2649
+      ],
+      "refined": [
+        0,
+        0,
+        0
+      ]
+    },
+    "exact": {
+      "threshold": [
+        1752,
+        1692,
+        1866
+      ],
+      "preserve": [
+        2337,
+        2253,
+        2433
+      ],
+      "refined": [
+        0,
+        0,
+        0
+      ]
+    },
+    "meridian": {
+      "threshold": [
+        2,
+        2,
+        3
+      ],
+      "preserve": [
+        93,
+        72,
+        79
+      ],
+      "refined": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "passed": {
+    "positive": true,
+    "random": true,
+    "recent": true,
+    "always": true,
+    "single": true,
+    "exact": true,
+    "meridian": true
+  },
+  "cpu_seconds": {
+    "full": 0.53125,
+    "positive": 0.53125,
+    "random": 0.59375,
+    "recent": 0.5,
+    "always": 0.5625,
+    "single": 0.484375,
+    "exact": 0.328125,
+    "meridian": 2.265625
+  },
+  "scientifically_complete": false
+}
