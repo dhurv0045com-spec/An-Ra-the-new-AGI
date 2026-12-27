@@ -262,6 +262,20 @@ def test_smoke_end_to_end_resume_and_archive_custody(tmp_path, monkeypatch):
     folder = tmp_path / "exports"
     assert campaign.campaign(tmp_path, smoke=True, replay_only=True) == report
     assert from_zip(check_bundle(folder, smoke=True), smoke=True) == report
+    delivery = folder / "DELIVERY_RECEIPT.json"
+    original = delivery.read_bytes()
+    for field, key, value, error in (
+        ("final_status", "source_commit", "0" * 40, "delivery receipt"),
+        ("archive_sha256", "full", "0" * 64, "delivery receipt"),
+        ("archives", "analysis", "other.zip", "delivery filename"),
+        ("summary_entries", 0, "unknown.json", "inventory mismatch"),
+    ):
+        changed = json.loads(original)
+        changed[field][key] = value
+        delivery.write_text(json.dumps(changed), encoding="utf8")
+        with pytest.raises(ValueError, match=error):
+            check_bundle(folder, smoke=True)
+    delivery.write_bytes(original)
     summary = folder / "BALAH_DIA12_SMOKE_SUMMARY.zip"
     receipt = verify_session_archive(
         summary,

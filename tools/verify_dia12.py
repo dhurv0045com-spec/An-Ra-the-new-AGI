@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
@@ -31,10 +31,25 @@ def check_bundle(path, *, smoke=False):
     require(status["status"] == "COMPLETE" and status["prefix"] == prefix, "bad status")
     require(not status["full_zip_split_for_enospc"], "incomplete full ZIP")
     require(set(hashes) == {"analysis", "full", "summary"}, "missing verified tier")
+    delivery = read(path / "DELIVERY_RECEIPT.json")
+    require(
+        delivery.get("schema") == "anra-planthir-delivery-receipt-v1"
+        and delivery.get("verified") is True
+        and delivery.get("final_status") == status
+        and delivery.get("archive_sha256") == hashes
+        and set(delivery.get("archives", {})) == set(hashes)
+        and delivery.get("full_zip_split_for_enospc") is False,
+        "inconsistent delivery receipt",
+    )
     previous = {}
     for tier in ("summary", "analysis", "full"):
         name = f"{prefix}_{tier.upper()}.zip"
         require(status[tier + "_zip"] == name, "unexpected ZIP name")
+        # Exports are portable. Never open an absolute path from the receipt.
+        require(
+            PureWindowsPath(delivery["archives"][tier]).name == name,
+            "unexpected delivery filename",
+        )
         file = path / name
         receipt = verify_session_archive(
             file,
@@ -60,6 +75,10 @@ def check_bundle(path, *, smoke=False):
                 for m in manifest["files"]
                 if m["name"] not in ("README_RESULTS.md", "SHA256SUMS")
             }
+            require(
+                sorted(contents) == sorted(delivery[tier + "_entries"]),
+                "delivery inventory mismatch",
+            )
             require(previous.items() <= contents.items(), "inconsistent ZIP tiers")
             previous = contents
     return file

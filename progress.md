@@ -1091,3 +1091,12 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Within-group choice scored 720/1,024 versus 616/1,024 on recurring rules. Hold the change. The first block missed the registered interval criterion.
 - Rare returns scored 69/512. Revealing missed answers at fixed inputs raised this to 288/512 in a separate privileged replay. See docs/BALAH/DIA12.md.
 - Passed 101 selected tests and three Jupyter replays matching 26 archived trials. No neural campaign, sealed confirmation or promotion.
+
+### 2026-12-27 | Codex | DIA-12 delivery receipt validation
+- Checked tier inventories, filenames, hashes and final status against DELIVERY_RECEIPT.json. All three original exports passed. Local verification cannot establish remote delivery.
+- 23 DIA-12 tests passed including stale receipt, resume and ZIP replay checks.
+
+### 2026-12-27 | Codex | DIA-02 Optimus-1 proof audit
+- Added python -m tools.verify_dia02 to recompute 14 lifecycle means for seeds 701/727/751 and verify the original checksum and current gates across the b3afc52c naming change.
+- GitHub BALAH at cbf45e10 matched local model, runner, scorer, unified tests and proof. F5 PROMOTE and F3 HOLD_OR_REJECT reproduced from archived data.
+- 18 tests passed including a fresh-core Stage 7 freeze invariant. No training, external job submission or independent confirmation.
