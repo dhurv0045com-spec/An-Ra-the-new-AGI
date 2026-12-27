@@ -1171,3 +1171,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | DIA-18 results
 - Replayed and rescored 3,024 jobs. All three proposals held. DIA-17 led with 1,419/3,456.
 - Tested opposite endings for 144 histories. Mean gained 46 on stays and lost 35 on switches. See docs/BALAH/DIA18.md.
+
+### 2026-12-27 | Codex | JANUS 2 Unified registration
+- Preserved Meridian Janus2. Registered three-seed neural comparisons and ablations after eight platform gates passed.
