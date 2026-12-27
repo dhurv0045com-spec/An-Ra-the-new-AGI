@@ -1043,3 +1043,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Fresh seeds with earlier programs solved 47/48 related tasks versus 23/48 empty. Independent endings regressed to 12/48 versus 16/48.
 - Deferred 30 wrong independent writes and all 48 genuine constants. Three wrong random machines still saved. See docs/BALAH/DIA04.md.
 - Passed 39 tests, notebook execution and validation, Gauntlet selfcheck and calibrations, and Palantiri through Level 9. CPU only.
+
+### 2026-12-26 | Codex | DIA-05 ordered lessons and boundary tests
+- Added local Scholar, paired controls and exact finite-machine evaluations. Kept neural models and existing notebooks unchanged.
+- Fresh fixed-length trials gave 24/24 prefix and suffix after developer-added boundary checks. Original prefix result was 1/24 on those seeds.
+- Variable-length prefix rose from 10 to 21 of 24 with double budget. Unrelated endings still lagged empty memory. See docs/BALAH/DIA05.md for overlap audit.
+- Passed 46 tests on CPU. Local only.
