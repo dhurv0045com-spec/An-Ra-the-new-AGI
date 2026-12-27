@@ -1114,3 +1114,9 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Passed 30 smoke jobs and 960 registered jobs in separate execution and replay processes. Rescored 320 persisted histories. Stage 0 and 2 passed six checks, eight unavailable.
 - Rare returns scored 318/1024 versus 235 hit-only and 166 DIA-12. Independent rules showed no improvement. Replicate before promotion. See docs/BALAH/DIA13.md.
 - Passed 46 targeted tests and Ruff after formatting the DIA-02 field list. No GPU training or sealed confirmation.
+
+### 2026-12-27 | Antigravity | Sync GAUNTLET IVIL v3.0.0 (acfbc265) & Palantiri Wrappers (0d5486ec)
+- Synced gauntlet/ivil/ (36 probes, incl. multiseed.py), gauntlet/docs/GAUNTLET_IVIL.md, 	ests/test_gauntlet_ivil.py, gauntlet_bridge.py (un_ivil_stage0_kill_gate, ssess_ivil_horizon, ggregate_ivil_multiseed), studio.py, gent_tools.py (ivil_probes >= 36), manuals, and 	ests/test_planthir_gauntlet_ivil_integration.py from palantiri ( d5486ec).
+- Preserved branch gent.md, DIA-13 (254dd70), and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL ivil_probes: 36 3.0.0, pytest 	est_planthir_gauntlet_ivil_integration.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
+

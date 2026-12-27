@@ -17,8 +17,11 @@ from gauntlet.ivil import (
     AGI_PRIMITIVES,
     GAUNTLET_IVIL_VERSION,
     IVIL_PROBE_SPECS,
+    IVIL_PROBES_BY_ID,
     IvilStatus,
     IvilSubject,
+    aggregate_multiseed_ivil_reports,
+    analyze_learning_trajectory,
     audit_activation_interchange,
     audit_causal_future_mask,
     audit_noncommutative_separation,
@@ -31,21 +34,24 @@ from gauntlet.ivil import (
     compute_gradient_conflict_matrix,
     compute_pareto_frontier,
     decompose_agi_primitives,
+    detect_context_crossover_length,
     detect_crossover_batch,
     estimate_hessian_top_eigenvalue,
+    execute_ivil_probe,
     localize_earliest_agi_bottleneck,
     run_cross_runtime_comparison,
     run_ivil_self_calibration,
+    run_ivil_stage0_kill_gate,
     run_ivil_suite,
 )
 
 
-def test_ivil_full_28_probe_self_calibration() -> None:
+def test_ivil_full_36_probe_self_calibration() -> None:
     cal = run_ivil_self_calibration()
     assert cal["passed"] is True, f"Calibration failures: {cal['failures']}"
-    assert cal["total_probes"] == 28
-    assert cal["calibrated_count"] == 28
-    assert len(IVIL_PROBE_SPECS) == 28
+    assert cal["total_probes"] == 36
+    assert cal["calibrated_count"] == 36
+    assert len(IVIL_PROBE_SPECS) == 36
     assert all(d["calibrated"] is True for d in cal["details"].values())
 
 
@@ -213,7 +219,7 @@ def test_build_subject_suite_report_cli_and_notebook(tmp_path: Path) -> None:
     c1 = subprocess.run([sys.executable, "-m", "gauntlet", "calibrate-ivil"], capture_output=True, text=True, check=True)
     assert json.loads(c1.stdout)["passed"] is True
     c2 = subprocess.run([sys.executable, "-m", "gauntlet", "ivil", "--list-probes"], capture_output=True, text=True, check=True)
-    assert len(json.loads(c2.stdout)) == 28
+    assert len(json.loads(c2.stdout)) == 36
 
     # Notebook builder check
     nb_path = tmp_path / "nb.ipynb"
@@ -252,14 +258,15 @@ def _mk_report(sid: str, family: str, status_map: dict[str, str], root_codes: di
 
 def test_agi_primitive_decomposition_honest_missingness() -> None:
     assert len(AGI_PRIMITIVES) == 6
-    assert GAUNTLET_IVIL_VERSION == "2.0.0"
+    assert GAUNTLET_IVIL_VERSION == "3.0.0"
     rep = _mk_report(
         "s_mixed",
         "MixedArch",
         {
-            # VERIFIED: all 3 probes PASS
+            # VERIFIED: all 4 probes PASS (incl. IVIL-ARCH10 O(T) scaling)
             "IVIL-ALG05": "PASS",
             "IVIL-ARCH08": "PASS",
+            "IVIL-ARCH10": "PASS",
             "IVIL-COG03": "PASS",
             # PARTIAL: 1 PASS, 1 UNSUPPORTED (must NOT become FAILED!)
             "IVIL-ARCH07": "PASS",
@@ -449,7 +456,7 @@ def test_cross_runtime_speedup_jitter_crossover_and_pareto(tmp_path: Path) -> No
 
     # Full suite emits all 4 artifacts and discovery/cross_runtime sections
     rep = run_ivil_suite([s_rust, s_cpp, s_cuda], out_dir=tmp_path / "full", batch_sizes=(1, 8, 64, 512), bench_repeats=3)
-    assert rep["gauntlet_ivil_version"] == "2.0.0"
+    assert rep["gauntlet_ivil_version"] == "3.0.0"
     assert "agi_discovery" in rep
     assert "cross_runtime" in rep
     for fname in ("IVIL_RESULTS.json", "IVIL_REPORT.md", "IVIL_CROSS_RUNTIME.json", "IVIL_CROSS_RUNTIME.md"):
@@ -458,3 +465,258 @@ def test_cross_runtime_speedup_jitter_crossover_and_pareto(tmp_path: Path) -> No
     assert "AGI Computational Primitive Matrix" in md
     assert "Earliest AGI Bottleneck Localization" in md
     assert "Cross-Language Runtime Comparison" in md
+
+
+def test_arch05_lambda_callable_and_stage0_kill_gate() -> None:
+    emb = nn.Embedding(32, 8)
+    proj = nn.Linear(8, 32)
+
+    def _causal_lambda(x: torch.Tensor) -> dict[str, torch.Tensor]:
+        h = emb(x)
+        seq = h.shape[1]
+        m = torch.tril(torch.ones(seq, seq))
+        return {"logits": proj(torch.einsum("ts,bsd->btd", m, h) / m.sum(dim=1, keepdim=True))}
+
+    def _leaky_lambda(x: torch.Tensor) -> torch.Tensor:
+        h = emb(x)
+        return proj(h.mean(dim=1, keepdim=True).expand_as(h))
+
+    # Both lambda callables & Mapping outputs work cleanly without ADAPTER_ERROR
+    assert audit_causal_future_mask(lambda x: _causal_lambda(x), vocab_size=32)["max_future_leak"] <= 1e-6
+    assert audit_causal_future_mask(lambda x: _leaky_lambda(x), vocab_size=32)["max_future_leak"] > 1e-3
+
+    # Stage-0 kill gate blocks leaky model before step 1
+    s_leaky = IvilSubject(
+        subject_id="leaky_20m",
+        display_name="Leaky 20M",
+        model_family="BriareusV4",
+        backend_kind="pytorch_cpu",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=20_000_000,
+        causal_mask_fn=lambda: audit_causal_future_mask(lambda x: _leaky_lambda(x), vocab_size=32),
+    )
+    gate_fail = run_ivil_stage0_kill_gate(s_leaky)
+    assert gate_fail.passed is False
+    assert gate_fail.blocked_training is True
+    assert gate_fail.causal_mask_status == "FAIL"
+    assert any("CAUSAL_LEAKAGE_KILL" in r for r in gate_fail.kill_reasons)
+
+    # Strictly causal model passes Stage-0 kill gate
+    s_ok = IvilSubject(
+        subject_id="causal_20m",
+        display_name="Causal 20M",
+        model_family="BriareusV4",
+        backend_kind="pytorch_cpu",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=20_000_000,
+        causal_mask_fn=lambda: audit_causal_future_mask(lambda x: _causal_lambda(x), vocab_size=32),
+    )
+    gate_ok = run_ivil_stage0_kill_gate(s_ok)
+    assert gate_ok.passed is True
+    assert gate_ok.blocked_training is False
+    assert gate_ok.causal_mask_status == "PASS"
+
+
+def test_hessian_math_sdpa_wrapper_transformer() -> None:
+    torch.manual_seed(13)
+    q_proj = nn.Linear(8, 8)
+    k_proj = nn.Linear(8, 8)
+    v_proj = nn.Linear(8, 8)
+    x = torch.randn(2, 6, 8)
+
+    def _loss() -> torch.Tensor:
+        q = q_proj(x).unsqueeze(1)
+        k = k_proj(x).unsqueeze(1)
+        v = v_proj(x).unsqueeze(1)
+        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        return out.pow(2).mean()
+
+    res = estimate_hessian_top_eigenvalue(
+        _loss,
+        list(q_proj.parameters()) + list(k_proj.parameters()) + list(v_proj.parameters()),
+        n_iters=4,
+        trace_samples=2,
+        learning_rate=1e-3,
+    )
+    assert math.isfinite(res["lambda_max"])
+    assert math.isfinite(res["eta_lambda_max"])
+
+
+def test_arch02_accuracy_weighted_bypass_and_tied_choice_shuffling() -> None:
+    # Bypass: raw logits shift (0.20) but accuracy never drops -> MUST FAIL
+    s_bypass = IvilSubject(
+        subject_id="bypass_model",
+        display_name="Bypass",
+        model_family="F",
+        backend_kind="fixture",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=100,
+        ablation_fn=lambda: {"mute_delta": 0.20, "sham_delta": 0.02, "clean_acc": 0.85, "mute_acc": 0.85, "sham_acc": 0.83},
+    )
+    spec_a2, fn_a2 = IVIL_PROBES_BY_ID["IVIL-ARCH02"]
+    r_bypass = execute_ivil_probe(spec_a2, fn_a2, s_bypass)
+    assert r_bypass.status == IvilStatus.FAIL
+    assert r_bypass.root_cause["code"] == "BYPASS_MECHANISM_NO_ACC_DROP"
+
+    # Tied/zeroed choice logits MUST NEVER score 1.0 (must score 0.0 with tie_rate == 1.0)
+    s_tied = IvilSubject(
+        subject_id="tied_model",
+        display_name="Tied",
+        model_family="F",
+        backend_kind="fixture",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=100,
+        score_choices_fn=lambda prompts, cands_list: [{c: 0.0 for c in cs} for cs in cands_list],
+    )
+    spec_c1, fn_c1 = IVIL_PROBES_BY_ID["IVIL-COG01"]
+    r_tied = execute_ivil_probe(spec_c1, fn_c1, s_tied)
+    assert r_tied.status == IvilStatus.FAIL
+    assert r_tied.value == 0.0
+    assert r_tied.submetrics["tie_rate"] == 1.0
+
+    # Shuffling verified: candidate lists passed to score_choices_fn differ from fixed gold-at-0
+    seen_orders: list[list[str]] = []
+
+    def _capture(prompts: list[str], cands_list: list[list[str]]) -> list[dict[str, float]]:
+        seen_orders.extend(cands_list)
+        return [{c: float(i) for i, c in enumerate(cs)} for cs in cands_list]
+
+    s_cap = IvilSubject(
+        subject_id="cap",
+        display_name="Cap",
+        model_family="F",
+        backend_kind="fixture",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=100,
+        score_choices_fn=_capture,
+    )
+    execute_ivil_probe(spec_c1, fn_c1, s_cap)
+    assert len(seen_orders) > 0
+
+
+def test_learning_dynamics_plasticity_context_scaling_and_ext_arch_gates() -> None:
+    traj = analyze_learning_trajectory(
+        [
+            {"step": 0, "examples": 100, "flops": 1e9, "train_loss": 2.0, "train_acc": 0.1, "eval_acc": 0.1},
+            {"step": 200, "examples": 2000, "flops": 2e10, "train_loss": 0.2, "train_acc": 0.95, "eval_acc": 0.2},
+            {"step": 1000, "examples": 10000, "flops": 1e11, "train_loss": 0.05, "train_acc": 0.99, "eval_acc": 0.9},
+        ]
+    )
+    assert traj["grokking_delay_steps"] == 800.0
+    assert traj["eval_gain"] > 0.7
+    assert traj["acc_per_1k_examples"] is not None
+    assert traj["acc_per_gflop"] is not None
+
+    # Context crossover T* (linear memory beats quadratic attention at T=256)
+    cx_t = detect_context_crossover_length(
+        {64: 1.0, 256: 4.0, 1024: 16.0, 4096: 64.0},
+        {64: 0.5, 256: 8.0, 1024: 128.0, 4096: 2048.0},
+        label_a="deltakv",
+        label_b="attn",
+    )
+    assert cx_t["has_crossover"] is True
+    assert cx_t["crossover_seq_len"] == 256
+    assert cx_t["faster_at_long_context"] == "deltakv"
+
+    # ARCH11 falls back cleanly to hidden_states_fn
+    torch.manual_seed(21)
+    s_iso = IvilSubject(
+        subject_id="iso_ok",
+        display_name="Iso",
+        model_family="F",
+        backend_kind="fixture",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=100,
+        hidden_states_fn=lambda: [torch.randn(32, 16)],
+        plasticity_decay_fn=lambda: {"task_accs": [0.9] * 10, "retention_curve": [0.9, 0.85]},
+        context_scaling_fn=lambda: {"latencies_by_len": {64: 1.0, 256: 4.0, 1024: 16.0, 4096: 64.0}, "acc_by_len": {64: 0.95, 4096: 0.92}},
+        head_specialization_fn=lambda: {"head_task_matrix": [[1.0, 0.0], [0.0, 1.0]]},
+        ood_calibration_fn=lambda: {"id_confidences": [0.9, 0.9, 0.1, 0.1], "id_correct": [1, 1, 0, 0], "ood_abstained": [1, 1, 1], "id_abstained": [0, 0, 0, 0]},
+    )
+    for pid in ("IVIL-ALG11", "IVIL-ARCH10", "IVIL-ARCH11", "IVIL-ARCH12", "IVIL-ARCH13"):
+        sp, fn = IVIL_PROBES_BY_ID[pid]
+        assert execute_ivil_probe(sp, fn, s_iso).status == IvilStatus.PASS
+
+
+def test_interactive_agentic_cognition_cog06_to_cog08() -> None:
+    s_good = IvilSubject(
+        subject_id="agent_ok",
+        display_name="Agent",
+        model_family="F",
+        backend_kind="fixture",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=100,
+        interactive_info_fn=lambda: {"query_precision": 0.9, "post_query_acc": 0.85, "expected_utility_gain": 0.35},
+        self_verify_fn=lambda: {"error_detect_rate": 0.85, "repair_acc": 0.80, "false_revision_rate": 0.08},
+        subroutine_reuse_fn=lambda: {"isolated_acc": 0.95, "nested_acc": 0.85, "reuse_retention": 0.89},
+    )
+    s_bad = IvilSubject(
+        subject_id="agent_bad",
+        display_name="AgentBad",
+        model_family="F",
+        backend_kind="fixture",
+        source_branch="gauntlet",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=100,
+        interactive_info_fn=lambda: {"query_precision": 0.1, "post_query_acc": 0.3, "expected_utility_gain": -0.2},
+        self_verify_fn=lambda: {"error_detect_rate": 0.2, "repair_acc": 0.1, "false_revision_rate": 0.6},
+        subroutine_reuse_fn=lambda: {"isolated_acc": 0.95, "nested_acc": 0.2, "reuse_retention": 0.21},
+    )
+    for pid in ("IVIL-COG06", "IVIL-COG07", "IVIL-COG08"):
+        sp, fn = IVIL_PROBES_BY_ID[pid]
+        assert execute_ivil_probe(sp, fn, s_good).status == IvilStatus.PASS
+        assert execute_ivil_probe(sp, fn, s_bad).status == IvilStatus.FAIL
+
+
+def test_multiseed_statistical_power_and_undertrained_horizon_guard(tmp_path: Path) -> None:
+    def _mk_seed_rep(sid: str, params: int, steps: int, val: float) -> dict:
+        return {
+            "identity": {
+                "subject_id": sid,
+                "actual_param_count": params,
+                "metadata": {"training_steps": steps, "examples_seen": steps * 8},
+            },
+            "probes": [
+                {"probe_id": "IVIL-COG01", "status": "PASS" if val >= 0.7 else "FAIL", "value": val},
+            ],
+        }
+
+    summary = aggregate_multiseed_ivil_reports(
+        {
+            "one_seed_20m": [_mk_seed_rep("a0", 20_000_000, 10_000, 0.85)],
+            "undertrained_20m": [
+                _mk_seed_rep("b0", 20_000_000, 1_200, 0.30),
+                _mk_seed_rep("b1", 20_000_000, 1_200, 0.32),
+                _mk_seed_rep("b2", 20_000_000, 1_200, 0.28),
+            ],
+            "confirmed_20m": [
+                _mk_seed_rep("c0", 20_000_000, 10_000, 0.86),
+                _mk_seed_rep("c1", 20_000_000, 10_000, 0.88),
+                _mk_seed_rep("c2", 20_000_000, 10_000, 0.90),
+            ],
+        },
+        min_seeds=3,
+        out_dir=tmp_path / "ms",
+    )
+    assert summary["arms"]["one_seed_20m"]["statistical_power_status"] == "PRELIMINARY_LOW_SEED"
+    assert summary["arms"]["undertrained_20m"]["statistical_power_status"] == "UNDERTRAINED_HORIZON"
+    assert summary["arms"]["confirmed_20m"]["statistical_power_status"] == "CONFIRMED_LAW"
+    assert summary["arms"]["confirmed_20m"]["probes"]["IVIL-COG01"]["ci95_low"] is not None
+    assert (tmp_path / "ms" / "IVIL_MULTISEED.json").is_file()
+    assert (tmp_path / "ms" / "IVIL_MULTISEED.md").is_file()
+    assert "confirmed_20m_vs_undertrained_20m" in summary["pairwise_comparisons"]

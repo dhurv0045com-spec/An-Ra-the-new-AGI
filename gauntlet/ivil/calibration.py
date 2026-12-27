@@ -145,8 +145,8 @@ def run_ivil_self_calibration() -> dict[str, Any]:
     )
     _reg(
         "IVIL-ARCH02",
-        {"ablation_fn": lambda: {"mute_delta": 0.25, "sham_delta": 0.05}},
-        {"ablation_fn": lambda: {"mute_delta": 0.0, "sham_delta": 0.0}},
+        {"ablation_fn": lambda: {"mute_delta": 0.25, "sham_delta": 0.05, "clean_acc": 0.90, "mute_acc": 0.30, "sham_acc": 0.85}},
+        {"ablation_fn": lambda: {"mute_delta": 0.20, "sham_delta": 0.02, "clean_acc": 0.85, "mute_acc": 0.85, "sham_acc": 0.83}},
         {"ablation_fn": lambda: {"mute_delta": float("inf"), "sham_delta": 0.0}},
     )
     _reg(
@@ -264,6 +264,55 @@ def run_ivil_self_calibration() -> dict[str, Any]:
         {"interchange_fn": lambda: {"mediation_score": 0.92, "flip_toward_target_rate": 0.95}},
         {"interchange_fn": lambda: {"mediation_score": 0.05, "flip_toward_target_rate": 0.0}},
         {"interchange_fn": lambda: {"mediation_score": float("nan"), "flip_toward_target_rate": 0.0}},
+    )
+    # IVIL v3.0 probes (IVIL-ALG11, IVIL-ARCH10..13, IVIL-COG06..08)
+    _reg(
+        "IVIL-ALG11",
+        {"plasticity_decay_fn": lambda: {"task_accs": [0.92, 0.90, 0.89, 0.88, 0.87, 0.86, 0.85, 0.85, 0.84, 0.84], "retention_curve": [0.92, 0.88, 0.84, 0.81]}},
+        {"plasticity_decay_fn": lambda: {"task_accs": [0.90, 0.88, 0.85, 0.70, 0.55, 0.45, 0.35, 0.30, 0.28, 0.25], "retention_curve": [0.90, 0.60, 0.40, 0.20]}},
+        {"plasticity_decay_fn": lambda: {"n_tasks": float("nan"), "last_3_mean_acc": 0.8, "plasticity_decay": 0.1, "final_retention": 0.8}},
+    )
+    _reg(
+        "IVIL-ARCH10",
+        {"context_scaling_fn": lambda: {"latencies_by_len": {64: 0.5, 256: 2.0, 1024: 8.0, 4096: 32.0}, "acc_by_len": {64: 0.95, 4096: 0.90}}},
+        {"context_scaling_fn": lambda: {"latencies_by_len": {64: 0.5, 256: 8.0, 1024: 128.0, 4096: 2048.0}, "acc_by_len": {64: 0.95, 4096: 0.40}}},
+        {"context_scaling_fn": lambda: {"scaling_exponent": float("nan")}},
+    )
+    _reg(
+        "IVIL-ARCH11",
+        {"isotropy_probe_fn": lambda: {"mean_abs_cosine": 0.22, "min_isotropy": 0.20, "min_erank_ratio": 0.65}},
+        {"isotropy_probe_fn": lambda: {"mean_abs_cosine": 0.97, "min_isotropy": 0.001, "min_erank_ratio": 0.02}},
+        {"isotropy_probe_fn": lambda: {"mean_abs_cosine": float("nan"), "min_erank_ratio": 0.5}},
+    )
+    _reg(
+        "IVIL-ARCH12",
+        {"head_specialization_fn": lambda: {"head_task_matrix": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}},
+        {"head_specialization_fn": lambda: {"head_task_matrix": [[0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]]}},
+        {"head_specialization_fn": lambda: {"specialization_score": float("nan"), "redundant_head_frac": 0.0}},
+    )
+    _reg(
+        "IVIL-ARCH13",
+        {"ood_calibration_fn": lambda: {"ece": 0.04, "ood_abstain_rate": 0.88, "id_false_abstain_rate": 0.03}},
+        {"ood_calibration_fn": lambda: {"ece": 0.32, "ood_abstain_rate": 0.10, "id_false_abstain_rate": 0.45}},
+        {"ood_calibration_fn": lambda: {"ece": float("nan"), "ood_abstain_rate": 0.9, "id_false_abstain_rate": 0.0}},
+    )
+    _reg(
+        "IVIL-COG06",
+        {"interactive_info_fn": lambda: {"query_precision": 0.90, "post_query_acc": 0.88, "expected_utility_gain": 0.42}},
+        {"interactive_info_fn": lambda: {"query_precision": 0.25, "post_query_acc": 0.40, "expected_utility_gain": -0.10}},
+        {"interactive_info_fn": lambda: {"query_precision": float("nan"), "post_query_acc": 0.9, "expected_utility_gain": 0.1}},
+    )
+    _reg(
+        "IVIL-COG07",
+        {"self_verify_fn": lambda: {"error_detect_rate": 0.86, "repair_acc": 0.84, "false_revision_rate": 0.05}},
+        {"self_verify_fn": lambda: {"error_detect_rate": 0.20, "repair_acc": 0.15, "false_revision_rate": 0.55}},
+        {"self_verify_fn": lambda: {"error_detect_rate": float("nan"), "repair_acc": 0.9, "false_revision_rate": 0.0}},
+    )
+    _reg(
+        "IVIL-COG08",
+        {"subroutine_reuse_fn": lambda: {"isolated_acc": 0.95, "nested_acc": 0.85, "reuse_retention": 0.895}},
+        {"subroutine_reuse_fn": lambda: {"isolated_acc": 0.90, "nested_acc": 0.25, "reuse_retention": 0.278}},
+        {"subroutine_reuse_fn": lambda: {"isolated_acc": float("nan"), "nested_acc": 0.8, "reuse_retention": 0.8}},
     )
 
     # Note: IVIL-INFRA01 measures scaling curves honestly without imposing an arbitrary hardware floor.

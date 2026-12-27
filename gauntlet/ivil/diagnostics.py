@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import math
 import tempfile
 from collections.abc import Callable, Mapping, Sequence
@@ -13,6 +14,16 @@ from torch import nn
 from torch.nn import functional as F
 
 from gauntlet.ivil.contracts import IvilSubject
+
+
+def _math_sdpa_context() -> contextlib.AbstractContextManager[Any]:
+    """Force MATH SDPA backend so Hessian double-backward (`create_graph=True`) never crashes."""
+    attn_mod = getattr(torch.nn, "attention", None)
+    if attn_mod is not None and hasattr(attn_mod, "sdpa_kernel") and hasattr(attn_mod, "SDPBackend"):
+        return attn_mod.sdpa_kernel(attn_mod.SDPBackend.MATH)
+    if torch.cuda.is_available() and hasattr(torch.backends.cuda, "sdp_kernel"):
+        return torch.backends.cuda.sdp_kernel(enable_flash=False, enable_mem_efficient=False, enable_math=True)
+    return contextlib.nullcontext()
 
 
 def _flatten_grads(grads: Sequence[torch.Tensor | None], params: Sequence[torch.Tensor]) -> torch.Tensor:
@@ -49,16 +60,17 @@ def estimate_hessian_top_eigenvalue(
     v = [t / v_norm for t in v]
 
     def _hvp(vec: Sequence[torch.Tensor]) -> list[torch.Tensor]:
-        loss = loss_fn()
-        grads = torch.autograd.grad(loss, plist, create_graph=True, allow_unused=True)
-        dot = sum(
-            (g * vi).sum()
-            for g, vi in zip(grads, vec, strict=True)
-            if g is not None
-        )
-        if not isinstance(dot, torch.Tensor):
-            return [torch.zeros_like(p) for p in plist]
-        hv = torch.autograd.grad(dot, plist, retain_graph=False, allow_unused=True)
+        with _math_sdpa_context():
+            loss = loss_fn()
+            grads = torch.autograd.grad(loss, plist, create_graph=True, allow_unused=True)
+            dot = sum(
+                (g * vi).sum()
+                for g, vi in zip(grads, vec, strict=True)
+                if g is not None
+            )
+            if not isinstance(dot, torch.Tensor):
+                return [torch.zeros_like(p) for p in plist]
+            hv = torch.autograd.grad(dot, plist, retain_graph=False, allow_unused=True)
         return [
             (h.detach() if h is not None else torch.zeros_like(p))
             for h, p in zip(hv, plist, strict=True)
@@ -276,30 +288,48 @@ def audit_objective_cancellation(
 
 
 def audit_causal_future_mask(
-    model: nn.Module,
+    model: nn.Module | Callable[[torch.Tensor], Any],
     *,
     seq_len: int = 16,
     vocab_size: int = 64,
     device: str | torch.device = "cpu",
     seed: int = 31,
 ) -> dict[str, Any]:
-    """Perturb future tokens `t >= seq_len // 2` and verify zero leak into past logits."""
+    """Perturb future tokens `t >= seq_len // 2` and verify zero leak into past logits.
+
+    Accepts either an `nn.Module` or any callable (e.g., `lambda x: model.parser(x)`),
+    and extracts logits from Mapping outputs (`"logits"` / `"final_logits"`).
+    """
     dev = torch.device(device)
-    was_train = bool(model.training)
-    model.eval()
+    is_module = isinstance(model, nn.Module)
+    was_train = bool(model.training) if is_module else False
+    if is_module:
+        model.eval()
     cut = max(1, int(seq_len) // 2)
     gen = torch.Generator(device="cpu").manual_seed(int(seed))
     x1 = torch.randint(0, int(vocab_size), (2, int(seq_len)), generator=gen, dtype=torch.long).to(dev)
     x2 = x1.clone()
     x2[:, cut:] = (x1[:, cut:] + 1 + torch.randint(0, max(1, int(vocab_size) - 1), (2, int(seq_len) - cut), generator=gen).to(dev)) % int(vocab_size)
+
+    def _extract_logits(out: Any) -> torch.Tensor:
+        if isinstance(out, Mapping):
+            if "logits" in out and isinstance(out["logits"], torch.Tensor):
+                return out["logits"]
+            if "final_logits" in out and isinstance(out["final_logits"], torch.Tensor):
+                return out["final_logits"]
+        if isinstance(out, torch.Tensor):
+            return out
+        raise ValueError(f"Model forward must return [B, T, V] tensor or Mapping with 'logits', got {type(out).__name__}")
+
     try:
         with torch.inference_mode():
-            y1 = model(x1)
-            y2 = model(x2)
+            y1 = _extract_logits(model(x1))
+            y2 = _extract_logits(model(x2))
     finally:
-        model.train(was_train)
-    if not isinstance(y1, torch.Tensor) or not isinstance(y2, torch.Tensor) or y1.ndim < 3:
-        raise ValueError("Model forward must return [B, T, V] logits tensor for causal mask audit")
+        if is_module:
+            model.train(was_train)
+    if y1.ndim < 3 or y2.ndim < 3:
+        raise ValueError(f"Model forward must return [B, T, V] logits tensor for causal mask audit, got shape {tuple(y1.shape)}")
     past_diff = float((y1[:, :cut, :].float() - y2[:, :cut, :].float()).abs().max().item())
     future_diff = float((y1[:, cut:, :].float() - y2[:, cut:, :].float()).abs().max().item())
     return {
@@ -398,6 +428,223 @@ def audit_activation_interchange(
         "n": int(ga.numel()),
         "mediation_score": float(mediation.mean().item()),
         "flip_toward_target_rate": float(flip_toward_b),
+    }
+
+
+def analyze_learning_trajectory(points: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Summarize grokking delay, memorization gap, and sample/FLOP efficiency from checkpoint logs."""
+    if len(points) < 2:
+        raise ValueError("analyze_learning_trajectory requires at least 2 trajectory points")
+    pts = sorted(points, key=lambda p: float(p.get("step", 0)))
+    tl0 = float(pts[0]["train_loss"])
+    tl1 = float(pts[-1]["train_loss"])
+    ea0 = float(pts[0]["eval_acc"])
+    ea1 = float(pts[-1]["eval_acc"])
+    ta1 = float(pts[-1].get("train_acc", ea1))
+
+    # Grokking delay: steps between first point train_acc>=0.90 (or loss<=0.25*tl0) and eval_acc>=0.80
+    fit_step: float | None = None
+    gen_step: float | None = None
+    for p in pts:
+        st = float(p.get("step", 0))
+        t_acc = p.get("train_acc")
+        t_loss = float(p.get("train_loss", tl0))
+        e_acc = float(p.get("eval_acc", 0.0))
+        if fit_step is None and ((t_acc is not None and float(t_acc) >= 0.90) or (tl0 > 0 and t_loss <= 0.25 * tl0)):
+            fit_step = st
+        if gen_step is None and e_acc >= 0.80:
+            gen_step = st
+    grokking_delay = (max(0.0, gen_step - fit_step) if (fit_step is not None and gen_step is not None) else None)
+
+    ex = float(pts[-1].get("examples", 0.0))
+    fl = float(pts[-1].get("flops", 0.0))
+    acc_per_1k = (ea1 / (ex / 1000.0)) if ex > 0 else None
+    acc_per_gflop = (ea1 / (fl / 1e9)) if fl > 0 else None
+    return {
+        "n_points": len(pts),
+        "train_loss_drop": float(tl0 - tl1),
+        "eval_gain": float(ea1 - ea0),
+        "mem_gen_gap": float(max(0.0, ta1 - ea1)),
+        "grokking_delay_steps": grokking_delay,
+        "acc_per_1k_examples": round(acc_per_1k, 6) if acc_per_1k is not None else None,
+        "acc_per_gflop": round(acc_per_gflop, 8) if acc_per_gflop is not None else None,
+    }
+
+
+def audit_continual_plasticity_decay(
+    task_accs: Sequence[float],
+    retention_curve: Sequence[float],
+) -> dict[str, Any]:
+    """Measure plasticity loss and retention drift across 10+ sequential continual-learning tasks."""
+    if not task_accs:
+        raise ValueError("audit_continual_plasticity_decay requires non-empty task_accs")
+    t_vals = [float(x) for x in task_accs]
+    r_vals = [float(x) for x in retention_curve] if retention_curve else list(t_vals)
+    k = min(3, len(t_vals))
+    first_3 = sum(t_vals[:k]) / k
+    last_3 = sum(t_vals[-k:]) / k
+    return {
+        "n_tasks": len(t_vals),
+        "first_3_mean_acc": round(first_3, 6),
+        "last_3_mean_acc": round(last_3, 6),
+        "plasticity_decay": round(first_3 - last_3, 6),
+        "initial_retention": round(r_vals[0], 6),
+        "final_retention": round(r_vals[-1], 6),
+    }
+
+
+def audit_sequence_length_scaling(
+    latencies_by_len: Mapping[int, float],
+    *,
+    acc_by_len: Mapping[int, float] | None = None,
+) -> dict[str, Any]:
+    """Fit OLS log-log complexity exponent alpha for latency ~ T^alpha (linear <=1.35, quadratic >=1.75)."""
+    pairs = sorted((int(t), float(ms)) for t, ms in latencies_by_len.items() if int(t) > 0 and float(ms) > 0)
+    if len(pairs) < 2:
+        raise ValueError("audit_sequence_length_scaling requires >= 2 positive (seq_len, latency_ms) points")
+    xs = [math.log(t) for t, _ in pairs]
+    ys = [math.log(ms) for _, ms in pairs]
+    mx = sum(xs) / len(xs)
+    my = sum(ys) / len(ys)
+    denom = sum((x - mx) ** 2 for x in xs)
+    alpha = (sum((x - mx) * (y - my) for x, y in zip(xs, ys, strict=True)) / denom) if denom > 1e-12 else 0.0
+    if alpha <= 1.35:
+        regime = "linear_or_sublinear"
+    elif alpha < 1.75:
+        regime = "superlinear"
+    else:
+        regime = "quadratic_or_worse"
+    max_len = pairs[-1][0]
+    long_acc = float(acc_by_len[max_len]) if (acc_by_len is not None and max_len in acc_by_len) else None
+    return {
+        "n_lengths": len(pairs),
+        "min_len": pairs[0][0],
+        "max_len": max_len,
+        "scaling_exponent": round(alpha, 4),
+        "complexity_regime": regime,
+        "latency_ratio_max_over_min": round(pairs[-1][1] / max(1e-12, pairs[0][1]), 4),
+        "long_context_acc": round(long_acc, 4) if long_acc is not None else None,
+    }
+
+
+def audit_representation_isotropy(hidden_states: Sequence[torch.Tensor]) -> dict[str, Any]:
+    """Measure anisotropy cone collapse via sampled pairwise |cos|, isotropy ratio, and erank/d."""
+    if not hidden_states:
+        raise ValueError("audit_representation_isotropy requires at least 1 tensor")
+    abs_cos_list: list[float] = []
+    iso_list: list[float] = []
+    erank_ratio_list: list[float] = []
+    for idx, t in enumerate(hidden_states):
+        if not isinstance(t, torch.Tensor) or not bool(torch.isfinite(t).all().item()):
+            raise FloatingPointError(f"Non-finite or invalid tensor at hidden_states[{idx}]")
+        x = t.detach().float()
+        if x.ndim > 2:
+            x = x.reshape(-1, x.shape[-1])
+        if x.ndim != 2 or x.shape[0] < 2 or x.shape[1] < 2:
+            continue
+        if x.shape[0] > 128:
+            step = max(1, x.shape[0] // 128)
+            x = x[::step][:128]
+        norms = x.norm(dim=1, keepdim=True).clamp_min(1e-12)
+        xn = x / norms
+        gram = (xn @ xn.T).abs()
+        n = gram.shape[0]
+        tri = gram[torch.triu(torch.ones(n, n, dtype=torch.bool, device=gram.device), diagonal=1)]
+        abs_cos_list.append(float(tri.mean().item()) if tri.numel() > 0 else 0.0)
+        xc = x - x.mean(dim=0, keepdim=True)
+        s = torch.linalg.svdvals(xc)
+        e = s.square()
+        tot = float(e.sum().item())
+        if tot > 1e-18:
+            p = (e / tot).clamp_min(1e-18)
+            erank = math.exp(-float((p * p.log()).sum().item()))
+            iso = float((s[-1] / s[0].clamp_min(1e-12)).item())
+            erank_ratio_list.append(erank / float(x.shape[1]))
+            iso_list.append(iso)
+        else:
+            erank_ratio_list.append(0.0)
+            iso_list.append(0.0)
+    if not erank_ratio_list:
+        return {"mean_abs_cosine": 0.0, "min_isotropy": 0.0, "min_erank_ratio": 0.0}
+    return {
+        "mean_abs_cosine": round(sum(abs_cos_list) / len(abs_cos_list), 6),
+        "min_isotropy": round(min(iso_list), 6),
+        "min_erank_ratio": round(min(erank_ratio_list), 6),
+    }
+
+
+def audit_head_specialization(head_task_matrix: Sequence[Sequence[float]]) -> dict[str, Any]:
+    """Measure circuit/head specialization selectivity and redundant head fraction from [H, T] scores."""
+    if not head_task_matrix:
+        raise ValueError("audit_head_specialization requires non-empty [n_heads, n_tasks] matrix")
+    mat = torch.tensor([[float(v) for v in row] for row in head_task_matrix], dtype=torch.float64).abs()
+    if mat.ndim != 2 or mat.shape[0] < 1 or mat.shape[1] < 2:
+        raise ValueError("head_task_matrix must have shape [n_heads >= 1, n_tasks >= 2]")
+    n_heads, n_tasks = mat.shape
+    sels: list[float] = []
+    for h in range(n_heads):
+        row = mat[h]
+        tot = float(row.sum().item())
+        if tot <= 1e-12:
+            sels.append(0.0)
+        else:
+            p = (row / tot).clamp_min(1e-18)
+            ent = -float((p * p.log()).sum().item())
+            sels.append(max(0.0, 1.0 - ent / math.log(float(n_tasks))))
+    redundant = 0
+    pairs = 0
+    for i in range(n_heads):
+        for j in range(i + 1, n_heads):
+            ni = float(mat[i].norm().item())
+            nj = float(mat[j].norm().item())
+            pairs += 1
+            if ni <= 1e-12 and nj <= 1e-12:
+                redundant += 1
+            elif ni > 1e-12 and nj > 1e-12:
+                c = float((torch.dot(mat[i], mat[j]) / (ni * nj)).item())
+                if c > 0.95:
+                    redundant += 1
+    return {
+        "n_heads": int(n_heads),
+        "n_tasks": int(n_tasks),
+        "specialization_score": round(sum(sels) / len(sels), 6),
+        "redundant_head_frac": round((redundant / pairs) if pairs > 0 else 0.0, 6),
+    }
+
+
+def audit_ood_calibration(
+    id_confidences: Sequence[float],
+    id_correct: Sequence[bool | int],
+    ood_abstained: Sequence[bool | int],
+    id_abstained: Sequence[bool | int],
+    *,
+    n_bins: int = 10,
+) -> dict[str, Any]:
+    """Compute Expected Calibration Error (ECE), OOD abstention rate, and ID false-abstain rate."""
+    if not id_confidences or len(id_confidences) != len(id_correct):
+        raise ValueError("id_confidences and id_correct must be non-empty and equal length")
+    n = len(id_confidences)
+    bins = max(1, int(n_bins))
+    ece = 0.0
+    for b in range(bins):
+        lo = b / bins
+        hi = (b + 1) / bins
+        idxs = [
+            i for i, c in enumerate(id_confidences)
+            if (lo <= float(c) < hi) or (b == bins - 1 and float(c) == 1.0)
+        ]
+        if not idxs:
+            continue
+        conf = sum(float(id_confidences[i]) for i in idxs) / len(idxs)
+        acc = sum(1.0 if bool(id_correct[i]) else 0.0 for i in idxs) / len(idxs)
+        ece += (len(idxs) / n) * abs(acc - conf)
+    ood_rate = (sum(1.0 if bool(x) else 0.0 for x in ood_abstained) / len(ood_abstained)) if ood_abstained else 0.0
+    id_abs_rate = (sum(1.0 if bool(x) else 0.0 for x in id_abstained) / len(id_abstained)) if id_abstained else 0.0
+    return {
+        "n_id": n,
+        "ece": round(ece, 6),
+        "ood_abstain_rate": round(ood_rate, 6),
+        "id_false_abstain_rate": round(id_abs_rate, 6),
     }
 
 
