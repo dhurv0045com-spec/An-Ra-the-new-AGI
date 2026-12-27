@@ -44,7 +44,7 @@ def hypotheses(rows, width=32):
 
 class AdaptiveGroups(Grouping):
     def rank(self, word, mode):
-        if mode != "adaptive":
+        if mode not in ("adaptive", "provisional"):
             return super().rank(word, mode)
         rows = [
             (x, y)
@@ -54,13 +54,22 @@ class AdaptiveGroups(Grouping):
         baseline = super().rank(word, "single")
         beam = hypotheses(rows)
         self.best_count = len(beam[0][1]) if beam else 0
+        self.active_count = len(active_groups(beam[0][1], mode)) if beam else 0
         scores = Counter()
         cache = {}
         for weight, groups in beam:
-            for ids in groups:
+            for ids in active_groups(groups, mode):
                 if ids not in cache:
                     cache[ids] = possibilities([rows[i] for i in ids], word)[1]
                 predictions = cache[ids]
                 for q in predictions:
                     scores[q] += weight * len(ids) / len(predictions)
         return sorted(baseline, key=lambda q: -scores[q])
+
+
+def active_groups(groups, mode):
+    """Withhold singleton votes only once some mapping has repeated support."""
+    if mode == "adaptive":
+        return groups
+    supported = tuple(ids for ids in groups if len(ids) >= 2)
+    return supported or groups

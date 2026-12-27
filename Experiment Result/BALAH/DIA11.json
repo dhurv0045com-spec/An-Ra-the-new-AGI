@@ -1,0 +1,7140 @@
+{
+  "three": {
+    "rows": [
+      {
+        "seed": 3401,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 29,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 29,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1014,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1014,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 35,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 26,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 37,
+            "exact": false,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1014,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 46,
+            "exact": false,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1016,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 4,
+            "active": 4
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 4,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3401,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 57,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 57,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 31,
+            "exact": false,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 31,
+            "exact": false,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 25,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 25,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 19,
+            "exact": false,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 19,
+            "exact": false,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 17,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 19,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 28,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 28,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1020,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1020,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 17,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1016,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1016,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3402,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1018,
+            "groups": 4,
+            "active": 4
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1018,
+            "groups": 4,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 62,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1010,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 62,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1010,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 68,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 976,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 68,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 976,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 20,
+            "exact": true,
+            "wrong": false,
+            "labels": 114,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 20,
+            "exact": true,
+            "wrong": false,
+            "labels": 114,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 49,
+            "exact": false,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1010,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 40,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1012,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 26,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 26,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1017,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3403,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1020,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1020,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 19,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 25,
+            "exact": false,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1014,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1014,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 17,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 67,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 62,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3404,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 68,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 68,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 41,
+            "exact": false,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1012,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 41,
+            "exact": false,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1012,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 83,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 983,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 89,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 985,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 29,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 32,
+            "exact": false,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1014,
+            "groups": 3,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1021,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 17,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1023,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1019,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1014,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1014,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3405,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1015,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 74,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 972,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 74,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 972,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 32,
+            "exact": false,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 32,
+            "exact": false,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 20,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 20,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 16,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 126,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1014,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1014,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 35,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 46,
+            "exact": false,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1018,
+            "groups": 3,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1022,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1016,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1016,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      },
+      {
+        "seed": 3406,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 3,
+            "active": 3
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 3,
+            "active": 3
+          }
+        }
+      }
+    ],
+    "metrics": {
+      "all": {
+        "adaptive": {
+          "exact": 81,
+          "wrong": 0,
+          "labels": 11603,
+          "symbols": 97659,
+          "n": 96,
+          "early": 27,
+          "outcomes": "+++++++++++-++++--+++-++++++++++-+-++-+++++-+++++++++++-++++++++-++++--++++++-++--++++++++++++++",
+          "hit_cost": 1609,
+          "multiple": 75,
+          "missing": 0
+        },
+        "provisional": {
+          "exact": 79,
+          "wrong": 0,
+          "labels": 11599,
+          "symbols": 97667,
+          "n": 96,
+          "early": 27,
+          "outcomes": "+++++++++++-++++--+++-++++++++++-+-++-+++++-+++++++-+++-++++++++-++++---++++++++--++++++++-+++++",
+          "hit_cost": 1616,
+          "multiple": 61,
+          "missing": 0
+        }
+      },
+      "late": {
+        "adaptive": {
+          "exact": 45,
+          "wrong": 0,
+          "labels": 5784,
+          "symbols": 48943,
+          "n": 48,
+          "early": 15,
+          "outcomes": "+++-+++++++++++++++-+++++++++++++++++-++++++++++",
+          "hit_cost": 523,
+          "multiple": 48,
+          "missing": 0
+        },
+        "provisional": {
+          "exact": 45,
+          "wrong": 0,
+          "labels": 5786,
+          "symbols": 48943,
+          "n": 48,
+          "early": 15,
+          "outcomes": "+++-+++++++++++++++-++++++++++++++++++++++-+++++",
+          "hit_cost": 528,
+          "multiple": 47,
+          "missing": 0
+        }
+      }
+    }
+  },
+  "once": {
+    "rows": [
+      {
+        "seed": 3501,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 40,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 40,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 108,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 987,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": 108,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 987,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 985,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 985,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1009,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1009,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 950,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 950,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 986,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 986,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 930,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 930,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 54,
+            "exact": false,
+            "wrong": false,
+            "labels": 107,
+            "symbols": 1014,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": 54,
+            "exact": false,
+            "wrong": false,
+            "labels": 107,
+            "symbols": 1014,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 55,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 55,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1016,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1016,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 31,
+            "exact": false,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1014,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 32,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 114,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 114,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 25,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1021,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 25,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1021,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 952,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 952,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 942,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 942,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 968,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 968,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 940,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 940,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 965,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 965,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 63,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 984,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": 63,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 984,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1013,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1013,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 963,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 963,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 31,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1023,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 31,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1023,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 38,
+            "exact": false,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 38,
+            "exact": false,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 80,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 966,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 83,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 958,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1014,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1014,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 14,
+            "exact": false,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 14,
+            "exact": false,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 59,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 59,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 19,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 19,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1020,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1020,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 85,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 973,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 76,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 986,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      }
+    ],
+    "metrics": {
+      "all": {
+        "adaptive": {
+          "exact": 66,
+          "wrong": 0,
+          "labels": 11728,
+          "symbols": 96842,
+          "n": 96,
+          "early": 55,
+          "outcomes": "+--------+----+--++++-++++++++++++--+--+-+-+++--+-+++-++++++++++--+++-++++++++++-++++-++++++++++",
+          "hit_cost": 3353,
+          "multiple": 40,
+          "missing": 20
+        },
+        "provisional": {
+          "exact": 66,
+          "wrong": 0,
+          "labels": 11729,
+          "symbols": 96855,
+          "n": 96,
+          "early": 55,
+          "outcomes": "+--------+----+--++++-++++++++++++--+--+-+-+++--+-+++-++++++++++--+++-++++++++++-++++-++++++++++",
+          "hit_cost": 3348,
+          "multiple": 0,
+          "missing": 20
+        }
+      },
+      "after": {
+        "adaptive": {
+          "exact": 47,
+          "wrong": 0,
+          "labels": 7282,
+          "symbols": 60613,
+          "n": 60,
+          "early": 46,
+          "outcomes": "---+----+-++++++++++-+-+-+++--++++++++++++++++++++++++++++++",
+          "hit_cost": 1729,
+          "multiple": 40,
+          "missing": 12
+        },
+        "provisional": {
+          "exact": 47,
+          "wrong": 0,
+          "labels": 7282,
+          "symbols": 60613,
+          "n": 60,
+          "early": 46,
+          "outcomes": "---+----+-++++++++++-+-+-+++--++++++++++++++++++++++++++++++",
+          "hit_cost": 1729,
+          "multiple": 0,
+          "missing": 12
+        }
+      }
+    }
+  },
+  "returns": {
+    "rows": [
+      {
+        "seed": 3501,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 40,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 40,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 108,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 987,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": 108,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 987,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 985,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 985,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1009,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1009,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 990,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 950,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 950,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 986,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 986,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 930,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 930,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 991,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 54,
+            "exact": false,
+            "wrong": false,
+            "labels": 107,
+            "symbols": 1014,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": 54,
+            "exact": false,
+            "wrong": false,
+            "labels": 107,
+            "symbols": 1014,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3501,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 19,
+            "exact": false,
+            "wrong": false,
+            "labels": 98,
+            "symbols": 1018,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": 19,
+            "exact": false,
+            "wrong": false,
+            "labels": 98,
+            "symbols": 1018,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 55,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 55,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1023,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1016,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1016,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1019,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 31,
+            "exact": false,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1014,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 32,
+            "exact": false,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 32,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 32,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 114,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 114,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3502,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 25,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1021,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 25,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1021,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 952,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 952,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 942,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 942,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 968,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 968,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 940,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 940,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 965,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 965,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 942,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 942,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 38,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 43,
+            "exact": false,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1021,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1013,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1013,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 963,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 963,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3503,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 31,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1023,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 31,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1023,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 38,
+            "exact": false,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 38,
+            "exact": false,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 80,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 966,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 83,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 958,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1015,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 115,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3504,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          },
+          "provisional": {
+            "hit": null,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 980,
+            "groups": null,
+            "active": null
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1014,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 23,
+            "exact": false,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1014,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 8,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 119,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 125,
+            "symbols": 1015,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 14,
+            "exact": false,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 14,
+            "exact": false,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1022,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1023,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 14,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 11,
+            "exact": true,
+            "wrong": false,
+            "labels": 122,
+            "symbols": 1018,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3505,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 7,
+            "exact": true,
+            "wrong": false,
+            "labels": 120,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 0,
+        "trials": {
+          "adaptive": {
+            "hit": 59,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          },
+          "provisional": {
+            "hit": 59,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 1002,
+            "groups": 0,
+            "active": 0
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 1,
+        "trials": {
+          "adaptive": {
+            "hit": 19,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 19,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 2,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1017,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 3,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1018,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 4,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1020,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 127,
+            "symbols": 1020,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 5,
+        "trials": {
+          "adaptive": {
+            "hit": 85,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 973,
+            "groups": 1,
+            "active": 1
+          },
+          "provisional": {
+            "hit": 76,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 986,
+            "groups": 1,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 6,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 7,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 8,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 9,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 116,
+            "symbols": 1022,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 10,
+        "trials": {
+          "adaptive": {
+            "hit": 37,
+            "exact": true,
+            "wrong": false,
+            "labels": 123,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 80,
+            "exact": false,
+            "wrong": false,
+            "labels": 128,
+            "symbols": 984,
+            "groups": 2,
+            "active": 1
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 11,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1016,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 12,
+        "trials": {
+          "adaptive": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 5,
+            "exact": true,
+            "wrong": false,
+            "labels": 124,
+            "symbols": 1019,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 13,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1020,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 14,
+        "trials": {
+          "adaptive": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 4,
+            "exact": true,
+            "wrong": false,
+            "labels": 121,
+            "symbols": 1021,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      },
+      {
+        "seed": 3506,
+        "index": 15,
+        "trials": {
+          "adaptive": {
+            "hit": 13,
+            "exact": true,
+            "wrong": false,
+            "labels": 118,
+            "symbols": 1024,
+            "groups": 2,
+            "active": 2
+          },
+          "provisional": {
+            "hit": 10,
+            "exact": true,
+            "wrong": false,
+            "labels": 117,
+            "symbols": 1017,
+            "groups": 2,
+            "active": 2
+          }
+        }
+      }
+    ],
+    "metrics": {
+      "all": {
+        "adaptive": {
+          "exact": 66,
+          "wrong": 0,
+          "labels": 11700,
+          "symbols": 96833,
+          "n": 96,
+          "early": 44,
+          "outcomes": "+--------+----+--++++-++++++++++++--+--+-+-+++--+-+++-++++++++++--+++-++++++++++-++++-++++++++++",
+          "hit_cost": 3460,
+          "multiple": 41,
+          "missing": 20
+        },
+        "provisional": {
+          "exact": 64,
+          "wrong": 0,
+          "labels": 11706,
+          "symbols": 96802,
+          "n": 96,
+          "early": 44,
+          "outcomes": "+--------+----+--++++-++++++++++++--+--+-+-+-+--+-+++-++++++++++--+++-++++++++++-++++-++++-+++++",
+          "hit_cost": 3500,
+          "multiple": 20,
+          "missing": 20
+        }
+      },
+      "first": {
+        "adaptive": {
+          "exact": 4,
+          "wrong": 0,
+          "labels": 746,
+          "symbols": 6023,
+          "n": 6,
+          "early": 1,
+          "outcomes": "-+-+++",
+          "hit_cost": 346,
+          "multiple": 4,
+          "missing": 2
+        },
+        "provisional": {
+          "exact": 3,
+          "wrong": 0,
+          "labels": 751,
+          "symbols": 5987,
+          "n": 6,
+          "early": 1,
+          "outcomes": "-+-++-",
+          "hit_cost": 389,
+          "multiple": 0,
+          "missing": 2
+        }
+      },
+      "later": {
+        "adaptive": {
+          "exact": 9,
+          "wrong": 0,
+          "labels": 1441,
+          "symbols": 12178,
+          "n": 12,
+          "early": 1,
+          "outcomes": "--+++-++++++",
+          "hit_cost": 392,
+          "multiple": 8,
+          "missing": 3
+        },
+        "provisional": {
+          "exact": 8,
+          "wrong": 0,
+          "labels": 1441,
+          "symbols": 12170,
+          "n": 12,
+          "early": 1,
+          "outcomes": "--++--++++++",
+          "hit_cost": 394,
+          "multiple": 8,
+          "missing": 3
+        }
+      },
+      "common": {
+        "adaptive": {
+          "exact": 15,
+          "wrong": 0,
+          "labels": 2158,
+          "symbols": 18183,
+          "n": 18,
+          "early": 15,
+          "outcomes": "--++++++-+++++++++",
+          "hit_cost": 372,
+          "multiple": 13,
+          "missing": 2
+        },
+        "provisional": {
+          "exact": 15,
+          "wrong": 0,
+          "labels": 2158,
+          "symbols": 18183,
+          "n": 18,
+          "early": 15,
+          "outcomes": "--++++++-+++++++++",
+          "hit_cost": 372,
+          "multiple": 12,
+          "missing": 2
+        }
+      }
+    }
+  }
+}
