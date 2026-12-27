@@ -427,19 +427,23 @@ class _IronSeqBlock(nn.Module):
         decay = 1.0 - alpha
         beta = torch.sigmoid(mg[..., 1])
 
-        s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
-        y_list = []
-        for ti in range(t):
-            kt = mk[:, ti, :]
-            qt = mq[:, ti, :]
-            vt = mv[:, ti, :]
-            dt = decay[:, ti].view(b, 1, 1)
-            bt = beta[:, ti].view(b, 1)
-            sk = torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
-            delta = vt - sk
-            s_mat = dt * s_mat + torch.bmm((bt * delta).unsqueeze(-1), kt.unsqueeze(1))
-            y_list.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
-        y_raw = torch.stack(y_list, dim=1)
+        if getattr(self, "parallel_delta", False):
+            from .xavier14_parallel import delta_read
+            y_raw = delta_read(mq, mk, mv, decay, beta)
+        else:
+            s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
+            y_list = []
+            for ti in range(t):
+                kt = mk[:, ti, :]
+                qt = mq[:, ti, :]
+                vt = mv[:, ti, :]
+                dt = decay[:, ti].view(b, 1, 1)
+                bt = beta[:, ti].view(b, 1)
+                sk = torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
+                delta = vt - sk
+                s_mat = dt * s_mat + torch.bmm((bt * delta).unsqueeze(-1), kt.unsqueeze(1))
+                y_list.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
+            y_raw = torch.stack(y_list, dim=1)
         if ablation_mode == 1:
             y_eff = torch.zeros_like(y_raw)
         elif ablation_mode == 2:
@@ -714,14 +718,18 @@ class _Xavier12GnpBlock(nn.Module):
         mg = self.mk_g(n1).float()
         lam = 0.5 + 0.49 * torch.sigmoid(mg[..., 0])
         beta = torch.sigmoid(mg[..., 1])
-        s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
-        ys = []
-        for ti in range(t):
-            kt, qt, vt = mk[:, ti, :], mq[:, ti, :], mv[:, ti, :]
-            err = vt - torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
-            s_mat = lam[:, ti].view(b, 1, 1) * s_mat + torch.bmm((beta[:, ti].view(b, 1) * err).unsqueeze(-1), kt.unsqueeze(1))
-            ys.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
-        y_raw = torch.stack(ys, dim=1)
+        if getattr(self, "parallel_delta", False):
+            from .xavier14_parallel import delta_read
+            y_raw = delta_read(mq, mk, mv, lam, beta)
+        else:
+            s_mat = x.new_zeros((b, self.d_kv, self.d_kv), dtype=torch.float32)
+            ys = []
+            for ti in range(t):
+                kt, qt, vt = mk[:, ti, :], mq[:, ti, :], mv[:, ti, :]
+                err = vt - torch.bmm(s_mat, kt.unsqueeze(-1)).squeeze(-1)
+                s_mat = lam[:, ti].view(b, 1, 1) * s_mat + torch.bmm((beta[:, ti].view(b, 1) * err).unsqueeze(-1), kt.unsqueeze(1))
+                ys.append(torch.bmm(s_mat, qt.unsqueeze(-1)).squeeze(-1))
+            y_raw = torch.stack(ys, dim=1)
         if ablation_mode == 1:
             y_eff = torch.zeros_like(y_raw)
         elif ablation_mode == 2:

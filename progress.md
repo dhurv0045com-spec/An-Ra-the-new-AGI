@@ -982,3 +982,6 @@ Wider training fixed depth-six misses. One previously correct one-shot answer ch
 
 ### 2026-12-27 - Codex - Xavier 14.1 neural results
 RTX 4050 neural scorer passed 14/14 before and after online acquisition and cold reload. 137/160 correct, 98 gains and zero losses. Six named tasks retained, noise rejected, 33 tests passed. Published known-panel limits and reproducible commands.
+
+### 2026-12-27 - Codex - Raw Xavier 14
+Seven platform gates passed. Added equivalent opt-in parallel delta reads and a full-weight byte-only experiment with matched control.
