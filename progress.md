@@ -1109,3 +1109,8 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Implemented three arms, fixed purchases, independent labels, retention after reset, bootstrap decisions, Palantiri planning, Gauntlet checks and replay.
 - Doctor initially failed without memory telemetry. Repository environment with psutil passed doctor, shields through Level 9, native audit, selfcheck and both calibrations.
 - Four fixture checks passed before campaign integration. Smoke, cold replay and registered study pending.
+
+### 2026-12-27 | Codex | DIA-13 paired screen and cold replay
+- Passed 30 smoke jobs and 960 registered jobs in separate execution and replay processes. Rescored 320 persisted histories. Stage 0 and 2 passed six checks, eight unavailable.
+- Rare returns scored 318/1024 versus 235 hit-only and 166 DIA-12. Independent rules showed no improvement. Replicate before promotion. See docs/BALAH/DIA13.md.
+- Passed 46 targeted tests and Ruff after formatting the DIA-02 field list. No GPU training or sealed confirmation.
