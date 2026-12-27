@@ -27,7 +27,7 @@ def summarize(workspace, out):
     if len(subset) != 23:
         raise ValueError("need original panel")
     result = {"skills": read(workspace / "X142-memory/retention.json"), "arms": {}}
-    for name in ["X142-full", "X142-retain"]:
+    for name in ["X142-full", "X142-retain", "X142-induction"]:
         folder = workspace / name
         log = read(folder / "run.json")
         arm = read(folder / "live/GAUNTLET_GPU_SCORECARD.json")["arms"][0]

@@ -1,5 +1,7 @@
 # Xavier 14 | Local engineering pilot, 27 December 2026
 
+[Xavier 14.2 raw training and 16-skill retention](RAW.md)
+
 [Follow-up with neural scoring and six new tasks](NEURAL.md)
 
 [Measurements, digests and test scores](../Gauntlet/XAVIER14_PILOT.json) · [Model](../../research/green/xavier14.py) · [Training](../../research/green/xavier14_train.py) · [Experimental design](PLAN.md)

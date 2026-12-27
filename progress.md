@@ -994,3 +994,6 @@ First raw run updated all weights but regressed. Added replay distillation and t
 
 ### 2026-12-27 - Codex - Isolate unseen mapping induction
 Two matched raw runs corrected six and four targeted cases with substantial regressions. Added induction-only synthetic curriculum with content-byte emphasis and teacher retention. Added raw-only and cache/gradient tests.
+
+### 2026-12-27 - Codex - Raw results and retention package
+Three full-network pilots, 115 changed tensors each. Best recovery 6/23 with other regressions. Published all results. Verified archive rankings and 16 skills, 37 tests passed. No promotion over 14.1.
