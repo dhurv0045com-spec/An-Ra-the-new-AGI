@@ -949,3 +949,6 @@ Published paired scores, regression details and the offline handoff. Rechecked t
 
 ### 2026-12-27 - Codex - Six-model causal follow-up
 Found four leaking architectures and a 4.58M connected Briareus byte encoder. Fixed PyTorch training paths, worker probes and ties. RTX 4050 suffix changes now leave all six prefixes unchanged. Ten tests passed. Native prefix parity and full retraining remain open.
+
+### 2026-12-27 - Codex - Causal rerun notebook
+Pinned the separate Kaggle rerun to 9fc981b5 and compiled its code cells. No Kaggle execution claimed.
