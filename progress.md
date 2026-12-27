@@ -1225,3 +1225,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-28 | Codex | Milestone 3 registration
 - Paused the separate Janus 3 pilot after seed 43 failed GAUNTLET serial parity. No promotion.
 - Registered DIA-20 through DIA-23 lifetime transfer and two-action testing using frozen Unified B.
+
+### 2026-12-28 | Codex | Milestone 3 implementation
+- Added lifetime strategy selection, graph-free parent estimation, two-step control and frozen Janus acquisition. Evaluation pending.
