@@ -6,30 +6,33 @@ from pathlib import Path
 
 from anra_v5.palantiri import GauntletBridge, write_json_safe
 from anra_v5.planthir.compiler import CampaignDesignSpec, compile_campaign_plan
+from experiments import dia16_study, dia16b
 from experiments.dia03.active_campaign import ROOT, git, preflight, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
 from experiments.dia14_15_study import panel
-from experiments.dia16 import ARMS
-from experiments.dia16_study import BLOCKS, summarize, trial
 
 
-def design(source, smoke):
+def design(source, smoke, revised=False):
+    study = dia16b if revised else dia16_study
+    label = "DIA16B" if revised else "DIA16"
     blocks = []
-    for i, (name, first) in enumerate(BLOCKS.items()):
-        start = 160100 + 10 * i if smoke else first
+    for i, (name, first) in enumerate(study.BLOCKS.items()):
+        start = (161500 if revised else 160100) + 10 * i if smoke else first
         blocks.append(
             {
                 "block_id": name,
-                "arms": ARMS,
+                "arms": study.ARMS,
                 "updates": 3,
                 "scale": "symbolic",
-                "seeds": list(range(start, start + (2 if smoke else 64))),
+                "seeds": list(
+                    range(start, start + (2 if smoke else (48 if revised else 64)))
+                ),
             }
         )
     plan = compile_campaign_plan(
         CampaignDesignSpec(
-            campaign_id="BALAH-DIA16-SMOKE" if smoke else "BALAH-DIA16",
+            campaign_id=f"BALAH-{label}" + ("-SMOKE" if smoke else ""),
             question="Can an alternative prior and targeted third purchase beat recency?",
             rival="The old filter, last purchase or simple entropy suffice.",
             falsifier="Missed intervals, regressions or inferior results against simpler policies.",
@@ -38,22 +41,26 @@ def design(source, smoke):
             arms=tuple(
                 {
                     "arm_id": m,
-                    "architecture": "DIA16",
+                    "architecture": label,
                     "optimizer": "none",
                     "recipe": m,
                 }
-                for m in ARMS
+                for m in study.ARMS
             ),
             seeds=tuple(s for b in blocks for s in b["seeds"]),
             blocks=tuple(blocks),
             contrasts=tuple(
                 {"control_arm": c, "treatment_arm": t}
                 for t, c in (
-                    ("equal", "filter"),
-                    ("equal", "last"),
-                    ("value", "equal"),
-                    ("value", "entropy"),
-                    ("value", "rerank"),
+                    dia16b.PAIRS
+                    if revised
+                    else (
+                        ("equal", "filter"),
+                        ("equal", "last"),
+                        ("value", "equal"),
+                        ("value", "entropy"),
+                        ("value", "rerank"),
+                    )
                 )
             ),
             required_observables=("first", "correct", "fallback", "examined", "cpu_ns"),
@@ -61,7 +68,9 @@ def design(source, smoke):
             decision_gates=(
                 {
                     "plan_text_digest": digest(
-                        (ROOT / "docs/BALAH/DIA16_PLAN.md").read_text(encoding="utf8")
+                        (ROOT / f"docs/BALAH/{label}_PLAN.md").read_text(
+                            encoding="utf8"
+                        )
                     ),
                     "min_lower_bound_exclusive": 0,
                     "max_control_loss_pp": 2,
@@ -90,7 +99,9 @@ def behavior(record):
     }
 
 
-def campaign(folder, smoke=False, replay=False):
+def campaign(folder, smoke=False, replay=False, revised=False):
+    study = dia16b if revised else dia16_study
+    label = "DIA16B" if revised else "DIA16"
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()), "keep receipts outside Git"
     )
@@ -102,7 +113,7 @@ def campaign(folder, smoke=False, replay=False):
             "experiments",
             "anra_v5",
             "gauntlet",
-            "docs/BALAH/DIA16_PLAN.md",
+            f"docs/BALAH/{label}_PLAN.md",
         ),
         "commit source first",
     )
@@ -127,11 +138,11 @@ def campaign(folder, smoke=False, replay=False):
             "experiments",
             "anra_v5",
             "gauntlet",
-            "docs/BALAH/DIA16_PLAN.md",
+            f"docs/BALAH/{label}_PLAN.md",
         ),
         "source drift",
     )
-    plan = design(source, smoke)
+    plan = design(source, smoke, revised)
     if path.exists():
         require(plan == read(path), "plan changed")
     else:
@@ -152,7 +163,7 @@ def campaign(folder, smoke=False, replay=False):
         for s in b["seeds"]:
             shard = folder / f"history-{s}.json"
             require(not replay or shard.exists(), "missing history")
-            record = trial(cases[s]) | {
+            record = study.trial(cases[s]) | {
                 "seed": s,
                 "block": name,
                 "protocol": plan["protocol_sha256"],
@@ -168,11 +179,11 @@ def campaign(folder, smoke=False, replay=False):
                 timings[k] += record[k]
             timings["ranking_ns"] += sum(a["cpu_ns"] for a in record["arms"].values())
             data[name].append(record["arms"])
-            jobs.extend(f"{name}-{m}-{s}" for m in ARMS)
+            jobs.extend(f"{name}-{m}-{s}" for m in study.ARMS)
     require(sorted(jobs) == sorted(j["job_id"] for j in plan["jobs"]), "job mismatch")
     require(len(list(folder.glob("history-*.json"))) == len(cases), "extra histories")
     reports = []
-    for mode in ARMS:
+    for mode in study.ARMS:
         outcomes = {
             str(s): row[mode]["first_correct"]
             for b in blocks
@@ -205,7 +216,7 @@ def campaign(folder, smoke=False, replay=False):
     result = (
         {"decision": "SMOKE", "scientifically_complete": False}
         if smoke
-        else summarize(data)
+        else study.summarize(data)
     )
     result.update(
         source=source,
@@ -227,11 +238,14 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--revised", action="store_true")
     args = parser.parse_args()
     print(
         {
             k: v
-            for k, v in campaign(args.folder, args.smoke, args.replay).items()
+            for k, v in campaign(
+                args.folder, args.smoke, args.replay, args.revised
+            ).items()
             if k != "blocks"
         }
     )

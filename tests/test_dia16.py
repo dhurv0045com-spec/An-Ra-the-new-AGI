@@ -41,3 +41,25 @@ def test_choice_needs_no_hidden_answers():
     b, _ = state.choices(pool, (pool[-1], ["bad"]))
     for mode in ("value", "detect", "entropy"):
         assert a[mode] == b[mode]
+
+
+@pytest.mark.parametrize("name", ["rare", "switch", "early", "independent"])
+def test_revision(name):
+    from experiments.dia16 import encode
+    from experiments.dia16b import probes
+    from experiments.dia16b import trial as revised
+
+    case = panel(name, 163002)
+    public = [x for x, _ in case.prior] + list(case.pool)
+    classes = lambda words: {min(encode(x), 255 - encode(x)) for x in words}
+    assert len(classes(probes(public))) == 24 and not classes(public) & classes(
+        probes(public)
+    )
+    row = revised(case)
+    assert row == json.loads(json.dumps(row))
+    assert row["arms"]["tilt"]["purchase"] == row["arms"]["equal"]["purchase"]
+    for m in ("joint", "probe"):
+        x, reply = row["arms"][m]["purchase"]
+        assert len(reply) == 7 and all(
+            v == str(int(q == case.answer(x))) for q, v in reply.items()
+        )

@@ -1142,3 +1142,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-27 | Codex | DIA-15B and DIA-16 first screen
 - 5,184 jobs replayed and rescored. Equal-group scored 294, active value 329, last-only 333 on late switches. Both proposals held. G02 found pooled regression for last-only.
 - Registered the second screen on 336 new histories. No new Kaggle results.
+
+### 2026-12-27 | Codex | DIA-15C and DIA-16B implementation
+- Added higher switch odds, synthetic probe utility and their combination. Added tests for probe isolation and matched purchase budgets. Fresh screen pending.
