@@ -1185,3 +1185,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-27 | Codex | JANUS B implementation
 - Added rejection counts and a stricter early-exit rule. Compared count matrices against all 40,320 permutations on eight histories at four prefix lengths. Eleven tests passed.
+
+### 2026-12-27 | Codex | JANUS B screen and transfer plan
+- B passed its development screen at 5,644/6,912. Both paired GAUNTLET checks passed. 82 tests passed.
+- Added interactive lesson API. Registered independent generator, shifted rule positions and a second decoder before exposure.

@@ -78,3 +78,40 @@ def test_contradiction_fallback():
     h[:, 11, 8:16] = -1
     prior = torch.rand(5, 8, 8).softmax(-1)
     assert torch.equal(condition(h, prior), prior)
+
+
+def test_session(tmp_path):
+    from experiments.janus_unified.lessons import teach
+    from tools.janus_session import Session, load
+
+    model = build("conditioned").eval()
+    path = tmp_path / "weights.pt"
+    torch.save({"arm": "conditioned", "weights": model.state_dict()}, path)
+    h, x, y, q, _ = episode(782, 1, "rare")
+
+    def word(t):
+        return "".join(str(int(bit)) for bit in t > 0)
+
+    prior = [(word(r[:8]), word(r[8:16])) for r in h[0, :4]]
+    replies = [(word(r[8:16]), bool(r[18] > 0)) for r in h[0, 4:10]]
+    pool = list(map(word, x[0]))
+    session = Session(load(path), prior, word(h[0, 4, :8]), replies, pool)
+    with pytest.raises(ValueError):
+        session.observe(pool[0], word(y[0, 0]))
+    with pytest.raises(ValueError):
+        session.predict(list(map(word, q[0])))
+    for i in range(3):
+        ask = session.ask()
+        assert session.ask() == ask
+        idx = pool.index(ask)
+        session.observe(ask, word(y[0, idx]))
+        teach(h, i, x[:, idx], y[:, idx])
+    with pytest.raises(ValueError):
+        session.ask()
+    assert torch.equal(session.h, h)
+    result = session.predict(list(map(word, q[0])))
+    torch.testing.assert_close(
+        torch.tensor(result["bit_probabilities"]), model(h, q)[0][0]
+    )
+    with pytest.raises(ValueError):
+        session.predict([pool[0]])
