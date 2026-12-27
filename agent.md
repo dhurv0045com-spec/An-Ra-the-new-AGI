@@ -1,13 +1,11 @@
-# `Elendril` Branch Guide (`agent.md`)
+# BALAH branch guide
 
-> This file is the **branch-level guide** for `Elendril` only. Platform and judge manuals live separately at the repository root so agents never confuse them:
+Start with [AGENTS.md](AGENTS.md), [the vision](docs/BALAH/VISION_AND_FIRST_PRINCIPLES.md) and [the current handoff](context.md). Check the branch and local history before editing. Older Elendril campaigns in this checkout are historical references.
 
-| Manual | Role |
-|---|---|
-| [`PALANTIRI_AGENT.md`](PALANTIRI_AGENT.md) | **Palantiri Level-8** execution, custody, orchestration & TPU v5e-8 constitution (mirrored in `anra_v5/planthir/` and `research/planthir/`) |
-| [`GAUNTLET_AGENT.md`](GAUNTLET_AGENT.md) | **GAUNTLET** independent scientific judge entrypoint (links untouched [`gauntlet/AGENT.md`](gauntlet/AGENT.md), [`gauntlet/GAUNTLET.md`](gauntlet/GAUNTLET.md), and v4.0 spec) |
-| [`orchestrator_agent.md`](orchestrator_agent.md) | Experiment design & planning playbook |
-| [`execution_agent.md`](execution_agent.md) | Experiment build, execution, verification & archive runbook |
-| [`AGENTS.md`](AGENTS.md) | Repository-wide commit, `progress.md`, and safety rules |
+**Research question**  Does learning one skill reduce the cost of acquiring another while preserving old skills and allowing corrections?
 
-On `Elendril`, focus on learner architectures, X-series/V9.x experiments, and testing whether mechanisms survive unfamiliar worlds. Follow `PALANTIRI_AGENT.md` and `GAUNTLET_AGENT.md` for all execution, custody, and evaluation gates; never silently override `C01–C07` to `NOT_APPLICABLE`, and always include `stage2.json` and `GAUNTLET_GPU_SCORECARD.{md,json}` in `*_SUMMARY.zip`.
+- Keep the learner separate from the teacher and judge. Give it only the public interface and paid replies. Score transfer on new inputs before feedback. Check stored procedures again after a cold restart.
+- Match experience, record computation separately and compare with a simpler strategy. Keep losses, abstentions, wrong writes and negative controls. State which mechanism was supplied by the programmer.
+- For the current symbolic line, read [DIA-10](docs/BALAH/DIA10.md) and [DIA-11](docs/BALAH/DIA11.md). Use the existing [learner](experiments/dia03/) and its independent finite-state judge. Keep Optimus-1, Janus and the symbolic screens distinct in claims.
+- Follow [Palantiri Level 9](PALANTIRI_AGENT.md), [design](orchestrator_agent.md), [execution](execution_agent.md) and [Gauntlet](GAUNTLET_AGENT.md) in order. Expose unsupported tests and substitutions, plus feedback for both tools. Preserve the platform manuals and benchmark definitions.
+- Keep raw evidence outside Git. Save focused findings under [docs/BALAH](docs/BALAH/) and [Experiment Result/BALAH](Experiment%20Result/BALAH/). Append a dated entry to [progress.md](progress.md) before committing.
