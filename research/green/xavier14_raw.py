@@ -170,6 +170,7 @@ def train(args):
     if args.retain:
         teacher = accelerate(Xavier14.load(args.source, "cuda")).requires_grad_(False)
     report["retain"] = args.retain
+    report["induction"] = args.induction
     opt = torch.optim.AdamW(m.parameters(), lr=args.lr, weight_decay=0.01, fused=True)
     start = time.monotonic()
     for step in range(1, args.steps + 1):
@@ -190,6 +191,12 @@ def train(args):
             rows = [r for r, _, _ in pairs] + [
                 episode(rng, shots, "infer", style) for _ in range(n - replay - ncopy)
             ]
+        if args.induction:
+            # Focus on novel inputs. Generate independent affine maps, reshuffle examples
+            # and avoid giving the learner a stable world identifier.
+            style = 0 if progress < 0.4 else rng.choice((0, 1, 2, 3))
+            shots = rng.choice([2, 3, 4, 4, 5])
+            rows = [episode(rng, shots, "infer", style) for _ in range(n - replay)]
         rows += examples(rng.choice("ABC"), replay, 1000000 + args.seed + step)
         x, y, mask, _ = batch(rows, "cuda")
         opt.zero_grad(set_to_none=True)
@@ -210,10 +217,19 @@ def train(args):
                 logits[-replay:].log_softmax(-1), target, reduction="none"
             ).sum(-1)
             preserve = kl[mask[-replay:]].mean()
-            align = align_loss(
-                m, result["hidden_states"][1], [(k, q) for _, k, q in pairs]
+            loss = loss + 0.7 * preserve
+            if not args.induction:
+                align = align_loss(
+                    m, result["hidden_states"][1], [(k, q) for _, k, q in pairs]
+                )
+                loss = loss + 0.25 * align
+        if args.induction:
+            # Balance variable-length answers by emphasizing the last content byte.
+            position = mask.long().sum(1) + mask.long().argmax(1) - 2
+            ids = torch.arange(n - replay, device=x.device)
+            loss = loss + F.cross_entropy(
+                logits[ids, position[: n - replay]], y[ids, position[: n - replay]]
             )
-            loss = loss + 0.7 * preserve + 0.25 * align
         loss.backward()
         if step == 1:
             missing = [
@@ -314,4 +330,5 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=14201)
     parser.add_argument("--lr", type=float, default=0.00015)
     parser.add_argument("--retain", action="store_true")
+    parser.add_argument("--induction", action="store_true")
     train(parser.parse_args())

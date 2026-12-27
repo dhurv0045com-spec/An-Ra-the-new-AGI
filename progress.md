@@ -991,3 +991,6 @@ The first BF16 training forward exposed a halting-weight dtype mismatch. Match F
 
 ### 2026-12-27 - Codex - Continual storage and replay follow-up
 First raw run updated all weights but regressed. Added replay distillation and training-only attention supervision. Retained 16 predictors across 137 checks with eight resident slots.
+
+### 2026-12-27 - Codex - Isolate unseen mapping induction
+Two matched raw runs corrected six and four targeted cases with substantial regressions. Added induction-only synthetic curriculum with content-byte emphasis and teacher retention. Added raw-only and cache/gradient tests.
