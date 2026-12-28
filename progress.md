@@ -1423,3 +1423,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - With two incorrect initial labels, adaptive Repair recovered 116/192 versus 70 fixed. Both exploratory checks passed. Union of earlier candidates did not improve recovery.
 - Five searches instead of one, with clean final answers. All primary and exploratory histories replayed. Independently rescored all worlds and checked input relevance and query separation.
 - Added the 24/32-example interview with saved replies. All 54 tests passed. Raw histories are outside Git in ../M4-a67805db. No neural training or sealed confirmation.
+
+### 2026-12-29 | Codex | DIA-38 | Register late contradictions and recovery
+- Froze five matched policies, four balanced flip positions, clean, late and mixed controls, localization metrics and decision criteria.
+- Palantiri brief and design completed. Platform preflight running. No DIA-38 outcomes yet.
