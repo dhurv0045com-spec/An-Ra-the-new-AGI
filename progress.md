@@ -1293,3 +1293,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | Local Windows resource diagnostic
 - The Windows fallback emitted invalid-handle diagnostics under pytest. Typed the native process handle and verified positive current and peak working-set values. Linux notebook path unchanged.
+
+### 2026-12-28 | Codex | DIA-33 registration
+- Registered symbolic hypothesis generation with a matched blind-search budget, fixed selection, ID3, shuffled labels and a fresh replication.
