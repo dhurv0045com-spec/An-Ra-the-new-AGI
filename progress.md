@@ -1427,3 +1427,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-38 | Register late contradictions and recovery
 - Froze five matched policies, four balanced flip positions, clean, late and mixed controls, localization metrics and decision criteria.
 - Palantiri brief and design completed. Platform preflight running. No DIA-38 outcomes yet.
+
+### 2026-12-29 | Codex | DIA-38 | Implement matched policies and late error tracing
+- Added fixed, last, active, review and guard with shared public fits, candidate tracking, balanced late and mixed cases, clean false alarms and per-turn curves.
+- Platform commands exited zero. Direct ARCH05 and Stage 0 checks passed. Fixed a lint finding on sharing the Active transcript with Review. Ruff and four focused tests passed including DIA-37 parity, resume and temporal checks. Full runs pending.

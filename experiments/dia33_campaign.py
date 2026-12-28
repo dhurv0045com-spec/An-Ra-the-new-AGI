@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36, dia37
+from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36, dia37, dia38
 from experiments.dia33 import (
     FULL,
     probe,
@@ -212,16 +212,22 @@ def run(
     pruning=False,
     unknown_size=False,
     reliability=False,
+    recovery=False,
 ):
-    extended = pruning or unknown_size or reliability
+    extended = pruning or unknown_size or reliability or recovery
     if (
         extended
-        and sum((active, reverse, refresh, pruning, unknown_size, reliability)) > 1
+        and sum(
+            (active, reverse, refresh, pruning, unknown_size, reliability, recovery)
+        )
+        > 1
     ):
         raise ValueError("choose one study")
     active = active or extended or refresh
     study = (
-        dia37
+        dia38
+        if recovery
+        else dia37
         if reliability
         else dia36
         if unknown_size
@@ -257,6 +263,7 @@ def run(
         "docs/BALAH/DIA35_PLAN.md",
         "docs/BALAH/DIA36_PLAN.md",
         "docs/BALAH/DIA37_PLAN.md",
+        "docs/BALAH/DIA38_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
@@ -280,7 +287,7 @@ def run(
     pre = preflight(
         blocks, stage, active, subject, study.world if extended else dia34.world
     )
-    times = dict.fromkeys(arms, 0.0)
+    times = {} if recovery else dict.fromkeys(arms, 0.0)
     rows = []
     jobs = []
     for b in blocks:
@@ -333,7 +340,7 @@ def run(
         costs = study.timing(times, len(rows))
         write_json_safe(stage / "budget.json", costs)
         require(costs["passed"], "CPU allowance exceeded")
-    elif pruning:
+    elif pruning or recovery:
         write_json_safe(stage / "cpu_seconds.json", times)
     if refresh or extended:
         report.update(checks, **study.diagnostics(rows, report["primary"]))
@@ -354,4 +361,5 @@ if __name__ == "__main__":
     parser.add_argument("--pruning", action="store_true")
     parser.add_argument("--unknown-size", action="store_true")
     parser.add_argument("--reliability", action="store_true")
+    parser.add_argument("--recovery", action="store_true")
     run(**vars(parser.parse_args()))
