@@ -1456,3 +1456,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-39 | preflight and policy tests
 - Platform and GAUNTLET command checks exited zero. All six tests and Ruff passed including Guard parity, balanced corruption, final-answer chronology, resume and echo behavior.
 - Full campaigns and replay pending.
+
+### 2026-12-29 | Codex | DIA-39 | separate public shuffle and mixed corruption
+- The initial study lift over Split was 3.01 points with a paired interval including zero. Observed that the mixed early position equaled the first shuffled value divided by eight, rounded down, on 225/225 cases.
+- Registered a separate random stream, paired reruns and unchanged clean and late cases before inspecting repeat.
