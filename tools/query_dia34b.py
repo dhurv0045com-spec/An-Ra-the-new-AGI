@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from experiments import dia34, dia34b
+from experiments import dia34, dia34b, dia35
 from tools.discover_dia33 import discover
 
 
@@ -19,9 +19,19 @@ def save(path, state):
 
 
 def interview(
-    examples, answer, *, policy="frozen", seed=34, budget=12, checkpoint=None, pool=None
+    examples,
+    answer,
+    *,
+    policy="frozen",
+    seed=34,
+    budget=12,
+    checkpoint=None,
+    pool=None,
+    refit="current",
 ):
     """Use a deterministic shuffled pool by default. Explicit pools keep their supplied order."""
+    if refit not in dia35.ARMS:
+        raise ValueError("unknown refit")
     examples = [list(pair) for pair in examples]
     initial = discover(examples)
     mask = dia34.bits(x for x, _ in examples)
@@ -53,7 +63,7 @@ def interview(
     history, _ = dia34b.session(
         mask, labels, pool, policy, answer, search=search, prior=prior, stop=budget
     )
-    final = discover(examples + [(h["x"], h["y"]) for h in history])
+    final = discover(examples + [(h["x"], h["y"]) for h in history], refit=refit)
     return dict(
         policy=policy,
         initial=initial["expression"],
@@ -71,6 +81,7 @@ if __name__ == "__main__":
     parser.add_argument("--budget", type=int, default=12)
     parser.add_argument("--seed", type=int, default=34)
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--refit", choices=dia35.ARMS, default="current")
     args = parser.parse_args()
 
     def ask(x):
@@ -85,6 +96,7 @@ if __name__ == "__main__":
                 json.loads(args.examples.read_text(encoding="utf8")),
                 ask,
                 policy=args.policy,
+                refit=args.refit,
                 seed=args.seed,
                 budget=args.budget,
                 checkpoint=args.checkpoint,

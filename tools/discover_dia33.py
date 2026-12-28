@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from experiments import dia35
 from experiments.dia33 import search, execute
 from experiments.dia33b import reverse
 
@@ -19,7 +20,7 @@ def explain(program):
     return stack[0]
 
 
-def discover(examples):
+def discover(examples, *, refit="current"):
     mask = labels = 0
     for x, y in examples:
         if (
@@ -35,14 +36,19 @@ def discover(examples):
         labels |= y << x
     if not mask:
         raise ValueError("no observations")
-    forward, _, n = search(mask, labels)
-    (program, _, table), extra = reverse(mask, labels, forward)
+    if refit == "current":
+        forward, _, n = search(mask, labels)
+        (program, _, table), extra = reverse(mask, labels, forward)
+        proposals = n + extra
+    else:
+        _, (program, _, table), counts, _, _ = dia35.search(mask, labels, refit)
+        proposals = counts[-1]
     return dict(
         expression=explain(program),
         postfix=program,
         observations=mask.bit_count(),
         mistakes=((table ^ labels) & mask).bit_count(),
-        proposals=n + extra,
+        proposals=proposals,
         unseen_predictions={
             x: execute(program, x) for x in range(256) if not mask >> x & 1
         },
@@ -56,5 +62,11 @@ if __name__ == "__main__":
         type=Path,
         help="JSON list of [x,y] pairs. x0 is the least significant bit.",
     )
+    p.add_argument("--refit", choices=dia35.ARMS, default="current")
     args = p.parse_args()
-    print(json.dumps(discover(json.loads(args.observations.read_text())), indent=2))
+    print(
+        json.dumps(
+            discover(json.loads(args.observations.read_text()), refit=args.refit),
+            indent=2,
+        )
+    )

@@ -101,3 +101,29 @@ def test_catalog():
     _, gold, mask, labels, _, _ = dia35.world("chain", 620000)
     assert compatible(mask, labels) == sum(t & mask == labels for t in tables)
     assert compatible(dia33.FULL, gold) == 1
+
+
+def test_opt_in_refit_reuses_checkpoint(tmp_path):
+    from tools.discover_dia33 import discover
+    from tools.query_dia34b import interview
+
+    panel = "split"
+    seed = dia35.seeds(panel, "smoke")[0]
+    _, gold, mask, labels, pool, _ = dia35.world(panel, seed)
+    examples = [(x, labels >> x & 1) for x in range(256) if mask >> x & 1]
+    path = tmp_path / "interview.json"
+    old = interview(examples, lambda x: gold >> x & 1, checkpoint=path, pool=pool)
+    new = interview(
+        examples,
+        lambda x: pytest.fail("teacher called"),
+        checkpoint=path,
+        pool=pool,
+        refit="context",
+    )
+    assert new["queries"] == old["queries"]
+    full = examples + [(h["x"], h["y"]) for h in new["queries"]]
+    answer = discover(full, refit="context")
+    assert answer["expression"] == new["final"]
+    assert answer["postfix"] == dia35.trial(panel, seed)["arms"]["context"]["program"]
+    with pytest.raises(ValueError):
+        interview(examples, lambda x: pytest.fail("teacher called"), refit="unknown")

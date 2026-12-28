@@ -1376,3 +1376,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-28 | Codex | DIA-35 | Implement the last-question comparison
 - First full study replay matched. Added a public-only selector and required one final purchase, with refit parity on unchanged inputs and no teacher catalog exposure.
 - Eight DIA-35 tests passed, including flipping the last answer and checking the external catalog against enumeration. Exploratory comparison pending.
+
+### 2026-12-28 | Codex | DIA-35 | Two cohorts, exact replays and optional Context refit
+- Context recovered 241/256 twice versus Wide 155 and 167 at equal proposals and roughly twice the CPU time. Both Wide and Distinct comparisons cleared the gates.
+- Independent audit of 141,120 teacher functions found 22 ambiguous misses out of 30. Exploratory last question recovered 250 and 253 with no exact regressions. All replays matched.
+- Added --refit context to discovery and saved interviews. All 37 targeted tests passed. Raw evidence in ../M4-b56454bc. Symbolic CPU only, no sealed or neural confirmation.
