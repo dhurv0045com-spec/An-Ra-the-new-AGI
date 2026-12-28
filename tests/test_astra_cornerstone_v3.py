@@ -182,6 +182,105 @@ class TestAstraCornerstoneV3(unittest.TestCase):
         alg11 = [p for sr in rep["subjects"] for p in sr["probes"] if p["probe_id"] == "IVIL-ALG11"][0]
         self.assertEqual(alg11["status"], "PASS")
 
+    def test_07_safe_delta_read_moe_parity_and_resume_opt_binding(self) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+        import json
+        import subprocess
+        import sys
+        import torch.nn.functional as F
+        from research.green.xavier16_cornerstone.astra_v3.campaign_v3 import _save_shards, _train_one_cell
+        from research.green.xavier16_cornerstone.astra_v3.model_v3 import _safe_delta_read
+
+        # 1) Thread-safe _safe_delta_read under 2 concurrent threads (CUDA if available)
+        dev = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        def _thr(_: int) -> float:
+            q = torch.randn(4, 16, 8, device=dev)
+            k = torch.randn(4, 16, 8, device=dev)
+            q = q / q.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+            k = k / k.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+            v = torch.randn(4, 16, 8, device=dev)
+            lam = torch.full((4, 16), 0.9, device=dev)
+            beta = torch.full((4, 16), 0.2, device=dev)
+            return float(_safe_delta_read(q, k, v, lam, beta).abs().sum().item())
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            vals = list(pool.map(_thr, [0, 1]))
+        self.assertEqual(len(vals), 2)
+
+        # 2) Exact dispatched_top2 bmm parity vs naive reference loop
+        m = AstraCornerstoneV3(AstraCornerstoneV3Config.compact()).eval()
+        rb = m.reasoner
+        x = torch.randn(2, 10, m.cfg.d_model)
+        bel = torch.zeros(2, 10, m.cfg.d_belief)
+        with torch.no_grad():
+            y_bmm, _, _, br = rb(x, bel, m.rope_cos, m.rope_sin)
+            self.assertEqual(br, 2 * 10 * 2)
+            # Recompute naive loop MoE output using exact same mid/n2/routing
+            D, E, top_k = m.cfg.d_model, m.cfg.n_experts, m.cfg.top_k
+            from research.green.xavier16_cornerstone.astra_v3.model_v3 import _rmsnorm, _rope_apply
+            n1 = _rmsnorm(x, rb.norm1, m.cfg.eps)
+            H, hd = m.cfg.n_heads, D // m.cfg.n_heads
+            q = _rope_apply(_rmsnorm(rb.wq(n1).view(2, 10, H, hd), rb.q_norm, m.cfg.eps), m.rope_cos, m.rope_sin).transpose(1, 2)
+            k = _rope_apply(_rmsnorm(rb.wk(n1).view(2, 10, H, hd), rb.k_norm, m.cfg.eps), m.rope_cos, m.rope_sin).transpose(1, 2)
+            v = rb.wv(n1).view(2, 10, H, hd).transpose(1, 2)
+            attn_out = rb.wo(F.scaled_dot_product_attention(q, k, v, is_causal=True).transpose(1, 2).contiguous().view(2, 10, D))
+            Hkv, K = m.cfg.n_kv_heads, m.cfg.d_kv
+            mqr = rb.mk_q(n1).float().view(2, 10, Hkv, K); mkr = rb.mk_k(n1).float().view(2, 10, Hkv, K); mv = rb.mk_v(n1).float().view(2, 10, Hkv, K)
+            mg = rb.mk_g(n1).float().view(2, 10, Hkv, 2)
+            mq = mqr / torch.sqrt((mqr * mqr).sum(-1, keepdim=True) + 1e-6)
+            mk = mkr / torch.sqrt((mkr * mkr).sum(-1, keepdim=True) + 1e-6)
+            lm = (0.5 + 0.49 * torch.sigmoid(mg[..., 0])) * torch.sigmoid(rb.mk_reset(n1).float())
+            bt = torch.sigmoid(mg[..., 1])
+            my = _safe_delta_read(mq.transpose(1, 2).reshape(2 * Hkv, 10, K), mk.transpose(1, 2).reshape(2 * Hkv, 10, K), mv.transpose(1, 2).reshape(2 * Hkv, 10, K), lm.transpose(1, 2).reshape(2 * Hkv, 10), bt.transpose(1, 2).reshape(2 * Hkv, 10)).view(2, Hkv, 10, K).transpose(1, 2)
+            mo = rb.mk_o(my.reshape(2, 10, Hkv * K).type_as(x))
+            bc = torch.tanh(rb.belief_in(n1)); bg = torch.sigmoid(rb.belief_gate(torch.cat([bel, n1], dim=-1)))
+            bo = rb.belief_o((1.0 - bg) * bel + bg * bc)
+            mid = x + attn_out + mo + bo
+            n2 = _rmsnorm(mid, rb.norm2, m.cfg.eps)
+            p_raw = F.softmax(F.linear(n2.float(), rb.centroids.float()) * (1.0 / (D ** 0.5)), dim=-1)
+            tv, ti = torch.topk(p_raw, k=top_k, dim=-1)
+            tv = (tv / tv.sum(-1, keepdim=True).clamp_min(1e-6)).type_as(n2)
+            fx, fi, fw = n2.reshape(20, D), ti.reshape(20, top_k), tv.reshape(20, top_k)
+            out_ref = torch.zeros_like(fx)
+            for e in range(E):
+                for s in range(top_k):
+                    sel = (fi[:, s] == e).nonzero(as_tuple=False).squeeze(-1)
+                    if sel.numel() == 0:
+                        continue
+                    xs = fx.index_select(0, sel); ws = fw.index_select(0, sel)[:, s:s+1]
+                    fe = F.linear(F.silu(F.linear(xs, rb.w_gate[e])) * F.linear(xs, rb.w_up[e]), rb.w_down[e])
+                    out_ref.index_add_(0, sel, fe * ws)
+            y_ref = mid + out_ref.view(2, 10, D)
+            self.assertLess(float((y_bmm - y_ref).abs().max().item()), 1e-5)
+
+        # 3) _train_one_cell resume binds optimizer to loaded model & updates weights!
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            eps = {st: build_clean_episodes(st, n_episodes=16, seed=16901 + i) for i, st in enumerate(("A", "B", "C"))}
+            shs = {st: build_intact_shard(eps[st], stage=st, fmt="direct", packing_mode="intact_block_masked", n_rows=8, seq_len=96, seed=16901 + i) for i, st in enumerate(("A", "B", "C"))}
+            r1 = _train_one_cell(arm="C01_AstraV3", seed=16901, mode="smoke", shards=shs, stage_steps={"A": 2, "B": 0, "C": 0}, eff_batch=2, microbatch=2, lr=1e-3, dev=torch.device("cpu"), state_dir=tdp, deadline_ts=1e18)
+            cp1 = Path(r1["checkpoint"]["path"])
+            m_before, _ = load_astra_v3_checkpoint(cp1, device="cpu")
+            w_before = m_before.lm_head.weight.detach().clone()
+            r2 = _train_one_cell(arm="C01_AstraV3", seed=16901, mode="smoke", shards=shs, stage_steps={"A": 2, "B": 0, "C": 0}, eff_batch=2, microbatch=2, lr=1e-3, dev=torch.device("cpu"), state_dir=tdp, deadline_ts=1e18, resume_ckpt=cp1)
+            m_after, _ = load_astra_v3_checkpoint(r2["checkpoint"]["path"], device="cpu")
+            self.assertGreater(float((m_after.lm_head.weight - w_before).abs().max().item()), 1e-6)
+
+            # 4) Isolated subprocess --worker-mode executes cleanly end-to-end
+            sp_path = tdp / "shared_shards.pt"; _save_shards(sp_path, shs)
+            res_json = tdp / "worker_res.json"
+            proc = subprocess.run([
+                sys.executable, "-B", "-m", "research.green.xavier16_cornerstone.astra_v3.campaign_v3",
+                "--worker-mode", "--worker-gpu", "0", "--worker-shards", str(sp_path),
+                "--worker-stage-steps", json.dumps({"A": 1, "B": 1, "C": 0}),
+                "--worker-jobs", json.dumps([["C01_AstraV3", 16902]]),
+                "--worker-result", str(res_json), "--worker-deadline-epoch", str(1e12),
+                "--mode", "smoke", "--eff-batch", "2", "--microbatch", "2", "--lr", "1e-3",
+                "--raw-out", str(tdp / "raw"), "--out-dir", str(tdp / "out"), "--export-dir", str(tdp / "exp"),
+            ], capture_output=True, text=True, check=False)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            payload = json.loads(res_json.read_text(encoding="utf-8"))
+            self.assertEqual(payload["cells"][0]["status"], "COMPLETED")
+
 
 if __name__ == "__main__":
     unittest.main()

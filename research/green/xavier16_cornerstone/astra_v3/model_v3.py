@@ -24,6 +24,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import threading
 import time
 from typing import Any
 
@@ -37,6 +38,35 @@ from .utf8_packing import BOS, EOS, PAD, SEP, VOCAB_SIZE, encode_utf8_bytes
 
 VOI_ACTIONS = ("ANSWER", "REUSE", "QUERY", "REVISE", "RESET_BELIEF")
 ASTRA_V3_FORMAT = "astra_v3.0"
+
+_LINALG_WARM_LOCK = threading.Lock()
+_LINALG_WARMED_DEVICES: set[tuple[str, int | None]] = set()
+
+
+def _safe_delta_read(
+    query: torch.Tensor,
+    key: torch.Tensor,
+    value: torch.Tensor,
+    decay: torch.Tensor,
+    beta: torch.Tensor,
+) -> torch.Tensor:
+    """Thread-safe wrapper around `xavier14_parallel.delta_read`.
+
+    Prevents PyTorch's CUDA `RuntimeError: lazy wrapper should be called at most once`
+    by eagerly initializing `torch.linalg.solve_triangular` once per device under a lock.
+    """
+    dev = query.device
+    if dev.type == "cuda":
+        dkey = (dev.type, dev.index)
+        if dkey not in _LINALG_WARMED_DEVICES:
+            with _LINALG_WARM_LOCK:
+                if dkey not in _LINALG_WARMED_DEVICES:
+                    eye = torch.eye(2, device=dev, dtype=torch.float32)
+                    rhs = torch.ones(2, 1, device=dev, dtype=torch.float32)
+                    with torch.amp.autocast(device_type="cuda", enabled=False):
+                        _ = torch.linalg.solve_triangular(eye, rhs, upper=False, unitriangular=True)
+                    _LINALG_WARMED_DEVICES.add(dkey)
+    return delta_read(query, key, value, decay, beta)
 
 
 @dataclass(frozen=True)
@@ -239,39 +269,41 @@ class _AstraGlobalBlock(nn.Module):
 
         rel_out = self.rel_o(F.silu(self.rel_a(n1)) * self.rel_b(n1)) if self.cfg.use_rel_gate else torch.zeros_like(attn_out)
 
-        mk_qr = self.mk_q(n1).float().view(B, T, Hkv, K)
-        mk_kr = self.mk_k(n1).float().view(B, T, Hkv, K)
-        mk_v = self.mk_v(n1).float().view(B, T, Hkv, K)
-        mk_g = self.mk_g(n1).float().view(B, T, Hkv, 2)
-        mk_q = mk_qr / torch.sqrt((mk_qr * mk_qr).sum(dim=-1, keepdim=True) + 1e-6)
-        mk_k = mk_kr / torch.sqrt((mk_kr * mk_kr).sum(dim=-1, keepdim=True) + 1e-6)
-        lam = 0.5 + 0.49 * torch.sigmoid(mk_g[..., 0])
-        reset_gate = torch.sigmoid(self.mk_reset(n1).float()) if self.cfg.use_trust_reset else torch.ones_like(lam)
-        # Hard reset Delta-KV decay at document boundaries!
-        if doc_ids is not None and T > 1:
-            same_prev = (doc_ids[:, 1:] == doc_ids[:, :-1]).float()
-            doc_keep = torch.cat([torch.ones(B, 1, device=x.device), same_prev], dim=1).unsqueeze(-1)
-            lam = lam * doc_keep
-        lam = lam * reset_gate
-        beta = torch.sigmoid(mk_g[..., 1])
-        if T > 1:
-            mk_y = delta_read(
-                mk_q.transpose(1, 2).reshape(B * Hkv, T, K),
-                mk_k.transpose(1, 2).reshape(B * Hkv, T, K),
-                mk_v.transpose(1, 2).reshape(B * Hkv, T, K),
-                lam.transpose(1, 2).reshape(B * Hkv, T),
-                beta.transpose(1, 2).reshape(B * Hkv, T),
-            ).view(B, Hkv, T, K).transpose(1, 2)
-        else:
-            mk_y = (beta[:, 0:1, :, None, None] * mk_v[:, 0:1].unsqueeze(-1) * mk_k[:, 0:1].unsqueeze(-2) @ mk_q[:, 0:1].unsqueeze(-1)).squeeze(-1)
         if not self.cfg.use_memory or ablation_mode == 1:
-            mk_y = torch.zeros_like(mk_y)
-        elif ablation_mode == 2:
-            mk_y = torch.roll(mk_y, shifts=-1, dims=-1)
+            mk_y = torch.zeros(B, T, Hkv, K, device=x.device, dtype=torch.float32)
+        else:
+            mk_qr = self.mk_q(n1).float().view(B, T, Hkv, K)
+            mk_kr = self.mk_k(n1).float().view(B, T, Hkv, K)
+            mk_v = self.mk_v(n1).float().view(B, T, Hkv, K)
+            mk_g = self.mk_g(n1).float().view(B, T, Hkv, 2)
+            mk_q = mk_qr / torch.sqrt((mk_qr * mk_qr).sum(dim=-1, keepdim=True) + 1e-6)
+            mk_k = mk_kr / torch.sqrt((mk_kr * mk_kr).sum(dim=-1, keepdim=True) + 1e-6)
+            lam = 0.5 + 0.49 * torch.sigmoid(mk_g[..., 0])
+            reset_gate = torch.sigmoid(self.mk_reset(n1).float()) if self.cfg.use_trust_reset else torch.ones_like(lam)
+            # Hard reset Delta-KV decay at document boundaries!
+            if doc_ids is not None and T > 1:
+                same_prev = (doc_ids[:, 1:] == doc_ids[:, :-1]).float()
+                doc_keep = torch.cat([torch.ones(B, 1, device=x.device), same_prev], dim=1).unsqueeze(-1)
+                lam = lam * doc_keep
+            lam = lam * reset_gate
+            beta = torch.sigmoid(mk_g[..., 1])
+            if T > 1:
+                mk_y = _safe_delta_read(
+                    mk_q.transpose(1, 2).reshape(B * Hkv, T, K),
+                    mk_k.transpose(1, 2).reshape(B * Hkv, T, K),
+                    mk_v.transpose(1, 2).reshape(B * Hkv, T, K),
+                    lam.transpose(1, 2).reshape(B * Hkv, T),
+                    beta.transpose(1, 2).reshape(B * Hkv, T),
+                ).view(B, Hkv, T, K).transpose(1, 2)
+            else:
+                mk_y = (beta[:, 0:1, :, None, None] * mk_v[:, 0:1].unsqueeze(-1) * mk_k[:, 0:1].unsqueeze(-2) @ mk_q[:, 0:1].unsqueeze(-1)).squeeze(-1)
+            if ablation_mode == 2:
+                mk_y = torch.roll(mk_y, shifts=-1, dims=-1)
+            g_reset_mean = reset_gate.detach().mean()
         mk_out = self.mk_o(mk_y.reshape(B, T, Hkv * K).type_as(x))
         x = x + attn_out + rel_out + mk_out
         x = x + self.ffn(_rmsnorm(x, self.norm2, self.cfg.eps))
-        return x, n1, {"rel_norm": rel_out.detach().float().norm(dim=-1).mean(), "reset_mean": reset_gate.detach().mean()}
+        return x, n1, {"rel_norm": rel_out.detach().float().norm(dim=-1).mean(), "reset_mean": g_reset_mean if (self.cfg.use_memory and ablation_mode != 1) else x.new_tensor(1.0)}
 
 
 class _AstraReasonerBlock(nn.Module):
@@ -332,33 +364,34 @@ class _AstraReasonerBlock(nn.Module):
         ctx = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=(mask is None))
         attn_out = self.wo(ctx.transpose(1, 2).contiguous().view(B, T, D))
 
-        mk_qr = self.mk_q(n1).float().view(B, T, Hkv, K)
-        mk_kr = self.mk_k(n1).float().view(B, T, Hkv, K)
-        mk_v = self.mk_v(n1).float().view(B, T, Hkv, K)
-        mk_g = self.mk_g(n1).float().view(B, T, Hkv, 2)
-        mk_q = mk_qr / torch.sqrt((mk_qr * mk_qr).sum(dim=-1, keepdim=True) + 1e-6)
-        mk_k = mk_kr / torch.sqrt((mk_kr * mk_kr).sum(dim=-1, keepdim=True) + 1e-6)
-        lam = 0.5 + 0.49 * torch.sigmoid(mk_g[..., 0])
-        if self.cfg.use_trust_reset:
-            lam = lam * torch.sigmoid(self.mk_reset(n1).float())
-        if doc_ids is not None and T > 1:
-            same_prev = (doc_ids[:, 1:] == doc_ids[:, :-1]).float()
-            lam = lam * torch.cat([torch.ones(B, 1, device=x.device), same_prev], dim=1).unsqueeze(-1)
-        beta = torch.sigmoid(mk_g[..., 1])
-        if T > 1:
-            mk_y = delta_read(
-                mk_q.transpose(1, 2).reshape(B * Hkv, T, K),
-                mk_k.transpose(1, 2).reshape(B * Hkv, T, K),
-                mk_v.transpose(1, 2).reshape(B * Hkv, T, K),
-                lam.transpose(1, 2).reshape(B * Hkv, T),
-                beta.transpose(1, 2).reshape(B * Hkv, T),
-            ).view(B, Hkv, T, K).transpose(1, 2)
-        else:
-            mk_y = (beta[:, 0:1, :, None, None] * mk_v[:, 0:1].unsqueeze(-1) * mk_k[:, 0:1].unsqueeze(-2) @ mk_q[:, 0:1].unsqueeze(-1)).squeeze(-1)
         if not self.cfg.use_memory or ablation_mode == 1:
-            mk_y = torch.zeros_like(mk_y)
-        elif ablation_mode == 2:
-            mk_y = torch.roll(mk_y, shifts=-1, dims=-1)
+            mk_y = torch.zeros(B, T, Hkv, K, device=x.device, dtype=torch.float32)
+        else:
+            mk_qr = self.mk_q(n1).float().view(B, T, Hkv, K)
+            mk_kr = self.mk_k(n1).float().view(B, T, Hkv, K)
+            mk_v = self.mk_v(n1).float().view(B, T, Hkv, K)
+            mk_g = self.mk_g(n1).float().view(B, T, Hkv, 2)
+            mk_q = mk_qr / torch.sqrt((mk_qr * mk_qr).sum(dim=-1, keepdim=True) + 1e-6)
+            mk_k = mk_kr / torch.sqrt((mk_kr * mk_kr).sum(dim=-1, keepdim=True) + 1e-6)
+            lam = 0.5 + 0.49 * torch.sigmoid(mk_g[..., 0])
+            if self.cfg.use_trust_reset:
+                lam = lam * torch.sigmoid(self.mk_reset(n1).float())
+            if doc_ids is not None and T > 1:
+                same_prev = (doc_ids[:, 1:] == doc_ids[:, :-1]).float()
+                lam = lam * torch.cat([torch.ones(B, 1, device=x.device), same_prev], dim=1).unsqueeze(-1)
+            beta = torch.sigmoid(mk_g[..., 1])
+            if T > 1:
+                mk_y = _safe_delta_read(
+                    mk_q.transpose(1, 2).reshape(B * Hkv, T, K),
+                    mk_k.transpose(1, 2).reshape(B * Hkv, T, K),
+                    mk_v.transpose(1, 2).reshape(B * Hkv, T, K),
+                    lam.transpose(1, 2).reshape(B * Hkv, T),
+                    beta.transpose(1, 2).reshape(B * Hkv, T),
+                ).view(B, Hkv, T, K).transpose(1, 2)
+            else:
+                mk_y = (beta[:, 0:1, :, None, None] * mk_v[:, 0:1].unsqueeze(-1) * mk_k[:, 0:1].unsqueeze(-2) @ mk_q[:, 0:1].unsqueeze(-1)).squeeze(-1)
+            if ablation_mode == 2:
+                mk_y = torch.roll(mk_y, shifts=-1, dims=-1)
         mk_out = self.mk_o(mk_y.reshape(B, T, Hkv * K).type_as(x))
 
         b_cand = torch.tanh(self.belief_in(n1))
@@ -383,21 +416,30 @@ class _AstraReasonerBlock(nn.Module):
                 p_sel = p_raw
             topv, topi = torch.topk(p_sel, k=top_k, dim=-1)  # [B, T, top_k]
             topv = (topv / topv.sum(dim=-1, keepdim=True).clamp_min(1e-6)).type_as(n2)
-            flat_x = n2.reshape(B * T, D)
-            flat_i = topi.reshape(B * T, top_k)
-            flat_w = topv.reshape(B * T, top_k)
-            out_flat = torch.zeros_like(flat_x)
-            for e in range(E):
-                for s in range(top_k):
-                    sel = (flat_i[:, s] == e).nonzero(as_tuple=False).squeeze(-1)
-                    if sel.numel() == 0:
-                        continue
-                    xs = flat_x.index_select(0, sel)
-                    ws = flat_w.index_select(0, sel)[:, s : s + 1]
-                    fe = F.linear(F.silu(F.linear(xs, self.w_gate[e])) * F.linear(xs, self.w_up[e]), self.w_down[e])
-                    out_flat.index_add_(0, sel, fe * ws)
-                    bytes_routed += int(sel.numel())
-            f_out = out_flat.view(B, T, D)
+            N = B * T
+            flat_x = n2.reshape(N, D)
+            tok_idx = torch.arange(N, device=x.device).unsqueeze(1).expand(N, top_k).reshape(-1)
+            exp_idx = topi.reshape(-1)
+            wts = topv.reshape(-1, 1)
+            # Single argsort + single bincount max sync (replaces E*top_k .nonzero() syncs!)
+            order = torch.argsort(exp_idx, stable=False)
+            sorted_tok = tok_idx.index_select(0, order)
+            sorted_exp = exp_idx.index_select(0, order)
+            sorted_wts = wts.index_select(0, order)
+            counts = torch.bincount(sorted_exp, minlength=E)
+            max_c = int(counts.max().item())
+            starts = torch.cumsum(counts, 0) - counts
+            pos_in_exp = torch.arange(N * top_k, device=x.device) - starts.index_select(0, sorted_exp)
+            x_pad = torch.zeros(E, max_c, D, device=x.device, dtype=flat_x.dtype)
+            x_pad[sorted_exp, pos_in_exp] = flat_x.index_select(0, sorted_tok)
+            g = torch.bmm(x_pad, self.w_gate.to(x_pad.dtype).transpose(1, 2))
+            u = torch.bmm(x_pad, self.w_up.to(x_pad.dtype).transpose(1, 2))
+            y = torch.bmm(F.silu(g) * u, self.w_down.to(x_pad.dtype).transpose(1, 2))
+            out_all = y[sorted_exp, pos_in_exp] * sorted_wts.to(y.dtype)
+            out_flat = torch.zeros(N, D, device=x.device, dtype=out_all.dtype)
+            out_flat.index_add_(0, sorted_tok, out_all)
+            f_out = out_flat.view(B, T, D).type_as(mid)
+            bytes_routed = N * top_k
             rprob = p_raw
         elif mode == "dense_shared":
             # Single shared expert 0 across all tokens (equal-time control!)

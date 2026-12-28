@@ -77,6 +77,7 @@ assert unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadT
     c4 = """import os, subprocess, sys, time
 from pathlib import Path
 SRC = Path("/kaggle/working/anra_src"); WORK = Path("/kaggle/working")
+RESUME_MANIFEST = ""  # Optional: path to RUN_MANIFEST_INIT.json to resume cleanly
 env = dict(os.environ); env["PYTHONPATH"] = str(SRC); env["PYTHONUNBUFFERED"] = "1"
 cmd = [
     sys.executable, "-B", "-m", "research.green.xavier16_cornerstone.astra_v3.campaign_v3",
@@ -86,7 +87,13 @@ cmd = [
     "--out-dir", str(WORK / "astra_v3_results"),
     "--export-dir", str(WORK),
 ]
-rc = subprocess.call(cmd, cwd=str(SRC), env=env)
+if RESUME_MANIFEST:
+    cmd += ["--resume-manifest", RESUME_MANIFEST]
+p = subprocess.Popen(cmd, cwd=str(SRC), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+assert p.stdout is not None
+for line in p.stdout:
+    print(line, end="", flush=True)
+rc = p.wait()
 assert rc == 0, f"campaign_v3 failed rc={rc}"
 rc2 = subprocess.call([
     sys.executable, "-B", "-m", "research.green.xavier16_cornerstone.astra_v3.cold_importer",
