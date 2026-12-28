@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34, dia34b, dia35
+from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36
 from experiments.dia33 import (
     FULL,
     probe,
@@ -124,7 +124,7 @@ def qualify_policy(source, stage, study=dia34b):
 
     subject = IvilSubject(
         subject_id=study.__name__.split(".")[-1],
-        display_name="DIA-35" if study is dia35 else "DIA-34B",
+        display_name=study.__name__.split(".")[-1].upper().replace("DIA", "DIA-"),
         model_family="symbolic",
         backend_kind="python",
         source_branch="BALAH",
@@ -203,14 +203,25 @@ def preflight(blocks, stage, active=False, subject=None, active_world=dia34.worl
 
 
 def run(
-    folder, cohort, replay, reverse=False, active=False, refresh=False, pruning=False
+    folder,
+    cohort,
+    replay,
+    reverse=False,
+    active=False,
+    refresh=False,
+    pruning=False,
+    unknown_size=False,
 ):
-    if pruning and (active or reverse or refresh):
+    if sum((active, reverse, refresh, pruning, unknown_size)) > 1 and (
+        pruning or unknown_size
+    ):
         raise ValueError("choose one study")
-    active = active or pruning
-    active = active or refresh
+    extended = pruning or unknown_size
+    active = active or extended or refresh
     study = (
-        dia35
+        dia36
+        if unknown_size
+        else dia35
         if pruning
         else dia34b
         if refresh
@@ -240,6 +251,7 @@ def run(
         "docs/BALAH/DIA34_PLAN.md",
         "docs/BALAH/DIA34B_PLAN.md",
         "docs/BALAH/DIA35_PLAN.md",
+        "docs/BALAH/DIA36_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
@@ -247,8 +259,8 @@ def run(
         "source drift",
     )
     plan = (
-        dia35.design(source, cohort)
-        if pruning
+        study.design(source, cohort)
+        if extended
         else design(source, cohort, reverse, active, refresh)
     )
     if not replay:
@@ -258,10 +270,10 @@ def run(
     stage.mkdir(exist_ok=True)
     blocks = plan["spec"]["blocks"]
     subject, checks = (
-        qualify_policy(source, stage, study) if refresh or pruning else (None, {})
+        qualify_policy(source, stage, study) if refresh or extended else (None, {})
     )
     pre = preflight(
-        blocks, stage, active, subject, dia35.world if pruning else dia34.world
+        blocks, stage, active, subject, study.world if extended else dia34.world
     )
     times = dict.fromkeys(arms, 0.0)
     rows = []
@@ -269,7 +281,7 @@ def run(
     for b in blocks:
         p = b["block_id"]
         for seed in b["seeds"]:
-            r = study.trial(p, seed, times) if pruning else study.trial(p, seed)
+            r = study.trial(p, seed, times) if extended else study.trial(p, seed)
             path = folder / f"history-{seed}.json"
             if not replay:
                 write_json_safe(path, r)
@@ -312,9 +324,13 @@ def run(
         stage2=gate["counts"],
         scientifically_complete=False,
     )
-    if pruning:
+    if unknown_size:
+        costs = study.timing(times, len(rows))
+        write_json_safe(stage / "budget.json", costs)
+        require(costs["passed"], "CPU allowance exceeded")
+    elif pruning:
         write_json_safe(stage / "cpu_seconds.json", times)
-    if refresh or pruning:
+    if refresh or extended:
         report.update(checks, **study.diagnostics(rows, report["primary"]))
     if not replay:
         write_json_safe(folder / "report.json", report)
@@ -331,4 +347,5 @@ if __name__ == "__main__":
     parser.add_argument("--active", action="store_true")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--pruning", action="store_true")
+    parser.add_argument("--unknown-size", action="store_true")
     run(**vars(parser.parse_args()))

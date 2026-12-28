@@ -1385,3 +1385,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-28 | Codex | DIA-36 | Register unknown input counts and noisy acquisition
 - Froze four selectors, mixed-size targets, matched proposal and CPU allowances and decision criteria. Independent last-question comparison includes noise during acquisition.
 - Platform checks started. No study outcomes yet.
+
+### 2026-12-29 | Codex | DIA-36 | Implement size-flexible search and acquisition
+- Added three common-grammar refits plus a separate last question, both clean and noisy interviews, workload and CPU checks, scorecards, causal and exact recovery probes.
+- Palantiri checks and GAUNTLET calibrations exited zero. Stage 0, scalar parity and direct ARCH05 passed. Ruff clean and 43 tests passed. Full runs pending.
