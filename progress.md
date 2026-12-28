@@ -1336,3 +1336,6 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 
 ### 2026-12-28 | Codex | BALAH integration
 - Combined DIA-34 and earlier work with remote Palantiri Level 10 and IVIL updates. Retained both activity histories.
+
+### 2026-12-28 | Codex | DIA-34B registration
+- Registered matched committee regeneration, frozen ranking updates and exploration on fresh inputs with noisy and clean twins. No outcomes inspected.
