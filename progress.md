@@ -1318,3 +1318,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-34 implementation
 - Eight platform gates passed. Added adaptive disagreement sampling, static and random controls, and observation traces. Evaluation pending.
+
+### 2026-12-28 | Codex | DIA-34 replication and public interface
+- Three exact replays and 20 tests passed. Audited all 512 histories. Adaptive recovered 228 and 215 versus 178 and 178 random. Repeat missed the planned comparison and parity guard.
+- Added query CLI and documented candidate coverage on parity. Independent sealed confirmation remains pending.

@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-34](docs/BALAH/DIA34.md) | Reordering questions helped noisy cases. Repeat missed the fixed-plan and parity gates. Test regenerating rival programs. |
 | [DIA-33 and DIA-33B](docs/BALAH/DIA33.md) | Reverse search improved exact chain recovery. G02 flags weaker comparison arms. Test selecting discriminating observations next. |
 | [DIA-30](docs/BALAH/DIA30.md) | Changing cycle length gained 307 exact answers, or 215 with gaps. Intact cycles lost 84. GPU verification pending. |
 | [DIA-26 to DIA-29](docs/BALAH/DIA26_29.md) | Caution and fallback replicated. Templates missed long runs. Test flexible clocks on changing run lengths next. |
