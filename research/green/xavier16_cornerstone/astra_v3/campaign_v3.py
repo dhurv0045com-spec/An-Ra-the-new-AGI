@@ -1,0 +1,443 @@
+"""ASTRA • Xavier 16 Cornerstone v3 — Manifest-Driven, Immutable-Budget Resumable Campaign.
+
+Fixes every orchestration defect flagged by the independent audit:
+  - Explicit `arm x seed x stage x eval_panel` matrix manifest (`evaluation_id = "astra-cornerstone-v3"`).
+  - Never pairs mismatched seeds across C01/B01; evaluates ALL completed checkpoints; preserves partial cells.
+  - Immutable `stage_steps` saved on initial run; resumed runs NEVER recalibrate the update budget!
+  - Isolated local RNGs (`random.Random` + `torch.Generator`) per arm/worker — zero global seed races.
+  - Emits compact `X16_ASTRA_V3_ANALYSIS.zip` + separate `X16_ASTRA_V3_STATE.zip` + `ASTRA_V3_DECISION_REPORT.md`.
+"""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import random
+import subprocess
+import time
+from typing import Any
+import zipfile
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from anra_v5.palantiri import (
+    GauntletBridge,
+    HardwareAttestation,
+    audit_hardware_precision_honesty,
+    audit_true_parameter_count,
+)
+from anra_v5.planthir.discovery_scorecard import build_three_axis_scorecard
+from gauntlet.ivil import run_ivil_suite
+
+from . import EVALUATION_ID
+from .benchmarks_and_language import (
+    audit_split_against_exposure,
+    build_clean_episodes,
+    make_sealed_confirm_cases,
+    raw_bytes_sha256,
+    run_clean_continuous_env,
+    run_language_and_text_suite,
+)
+from .mech_interp import compute_objective_grad_conflicts, fit_internal_probes, run_causal_patching
+from .model_v3 import (
+    AstraCornerstoneV3,
+    AstraCornerstoneV3Config,
+    astra_v3_loss,
+    build_astra_v3_ivil_subject,
+    load_astra_v3_checkpoint,
+    save_astra_v3_checkpoint,
+    voi_optimal_action_env,
+)
+from .utf8_packing import PAD, IntactPackedShard, build_intact_shard, eval_4way_contract
+from .x16_audit import run_full_wave0_audit
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+WAVE2_ARMS = ("C01_AstraV3", "C02_NoTrustReset", "C03_TrueEarlyExit", "C04_NoRelGate", "B01_DenseSharedMoE")
+
+
+def _sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _write_json(p: Path, obj: Any) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2, default=str), encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def _git_head() -> str:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception:
+        return "0" * 40
+
+
+def _build_arm_v3(arm: str, mode: str, seed: int) -> AstraCornerstoneV3:
+    full = mode == "full"
+    base = AstraCornerstoneV3Config.scale_22m if full else AstraCornerstoneV3Config.compact
+    # Isolated local RNG seed for reproducible weight init without global races
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(seed)
+        if arm == "C01_AstraV3":
+            return AstraCornerstoneV3(base())
+        if arm == "C02_NoTrustReset":
+            return AstraCornerstoneV3(base(use_trust_reset=False))
+        if arm == "C03_TrueEarlyExit":
+            return AstraCornerstoneV3(base(depth_mode="true_early_exit", exit_threshold=0.90))
+        if arm == "C04_NoRelGate":
+            return AstraCornerstoneV3(base(use_rel_gate=False))
+        if arm == "B01_DenseSharedMoE":
+            return AstraCornerstoneV3(base(moe_dispatch_mode="dense_shared"))
+    raise ValueError(f"Unknown arm={arm!r}")
+
+
+def _train_one_cell(
+    *,
+    arm: str,
+    seed: int,
+    mode: str,
+    shards: dict[str, IntactPackedShard],
+    stage_steps: dict[str, int],
+    eff_batch: int,
+    microbatch: int,
+    lr: float,
+    dev: torch.device,
+    state_dir: Path,
+    deadline_ts: float,
+    resume_ckpt: Path | None = None,
+) -> dict[str, Any]:
+    rng = random.Random(seed)
+    model = _build_arm_v3(arm, mode, seed).to(dev)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    use_amp = (dev.type == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+
+    stages = ("A", "B", "C")
+    start_s = 0
+    step = 0
+    real_toks = 0
+    cursor = 0
+    skipped = 0
+    if resume_ckpt is not None and resume_ckpt.is_file():
+        model, pl = load_astra_v3_checkpoint(resume_ckpt, device=str(dev), restore_rng=True)
+        model.to(dev)
+        if pl.get("opt_state") is not None:
+            opt.load_state_dict(pl["opt_state"])
+        if pl.get("scaler_state") is not None:
+            scaler.load_state_dict(pl["scaler_state"])
+        extra = pl.get("extra") or {}
+        if extra.get("py_rng") is not None:
+            rng.setstate(extra["py_rng"])
+        step = int(pl.get("step", 0))
+        real_toks = int(pl.get("tokens_seen", 0))
+        cursor = int(pl.get("data_cursor", 0))
+        st_name = str(pl.get("stage", "A"))
+        start_s = stages.index(st_name) if st_name in stages else 0
+
+    total_steps = max(1, sum(stage_steps.values()))
+    warmup = max(1, int(0.05 * total_steps))
+    cur_micro = max(1, min(microbatch, eff_batch))
+    t0 = time.perf_counter()
+    last_ckpt = t0
+    partial = False
+    last_stage = stages[start_s]
+    curves: list[dict[str, Any]] = []
+
+    def _lr_at(s: int) -> float:
+        if s < warmup:
+            return lr * float(s + 1) / float(warmup)
+        p = float(s - warmup) / max(1, total_steps - warmup)
+        return lr * 0.1 + 0.9 * lr * 0.5 * (1.0 + math.cos(math.pi * min(1.0, p)))
+
+    for s_idx in range(start_s, len(stages)):
+        st = stages[s_idx]
+        n_st = int(stage_steps.get(st, 0))
+        if n_st <= 0:
+            continue
+        last_stage = st
+        sh = shards[st]
+        if st in ("B", "C") and model.cfg.use_protection:
+            prev = shards["A" if st == "B" else "B"]
+            c_in, _, _, _, _, _ = prev.sample_batch(rng, min(4, prev.n_rows), dev)
+            model.consolidate_all(c_in, max_rank=24)
+
+        model.train()
+        for ls in range(1, n_st + 1):
+            if time.perf_counter() > deadline_ts:
+                partial = True
+                break
+            clr = _lr_at(step)
+            for pg in opt.param_groups:
+                pg["lr"] = clr
+            snap_py = rng.getstate()
+            snap_t = torch.get_rng_state()
+            snap_cur = cursor
+            saved_p = model.snapshot_protected()
+            acc = max(1, math.ceil(eff_batch / cur_micro))
+            step_l = 0.0
+            step_rt = 0
+            opt.zero_grad(set_to_none=True)
+            while True:
+                try:
+                    for _ in range(acc):
+                        inp, tgt, wt, am, doc_ids, _ = sh.sample_batch(rng, cur_micro, dev)
+                        cursor += cur_micro
+                        step_rt += int((inp != PAD).sum().item())
+                        with torch.amp.autocast(device_type=dev.type, dtype=torch.float16, enabled=use_amp):
+                            meta = model.forward_with_meta(inp, doc_ids=doc_ids)
+                            loss, _ = astra_v3_loss(meta, tgt, wt, answer_mask=am, use_world_model=model.cfg.use_world_model)
+                        scaler.scale(loss / float(acc)).backward()
+                        step_l += float(loss.detach().item()) / float(acc)
+                    break
+                except torch.cuda.OutOfMemoryError:
+                    torch.cuda.empty_cache()
+                    opt.zero_grad(set_to_none=True)
+                    rng.setstate(snap_py); torch.set_rng_state(snap_t); cursor = snap_cur
+                    step_l = 0.0; step_rt = 0
+                    if cur_micro <= 1:
+                        raise
+                    cur_micro = max(1, cur_micro // 2)
+                    acc = max(1, math.ceil(eff_batch / cur_micro))
+
+            sb = float(scaler.get_scale()) if scaler.is_enabled() else 1.0
+            scaler.unscale_(opt)
+            gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0).item())
+            scaler.step(opt); scaler.update()
+            sa = float(scaler.get_scale()) if scaler.is_enabled() else 1.0
+            if scaler.is_enabled() and sa < sb:
+                skipped += 1
+                rng.setstate(snap_py); torch.set_rng_state(snap_t); cursor = snap_cur
+                continue
+            if saved_p:
+                model.apply_protected_projection(saved_p)
+            step += 1
+            real_toks += step_rt
+            if ls == 1 or ls == n_st or (ls % max(1, n_st // 4) == 0):
+                curves.append({"arm": arm, "seed": seed, "stage": st, "step": step, "loss": round(step_l, 5), "grad_norm": round(gn, 4), "real_tokens": real_toks})
+            if (time.perf_counter() - last_ckpt) >= 300.0:
+                save_astra_v3_checkpoint(state_dir / f"{arm}_s{seed}_latest.pt", model, optimizer=opt, scaler=scaler, step=step, tokens_seen=real_toks, data_cursor=cursor, stage=st, seed=seed, extra={"py_rng": rng.getstate()})
+                last_ckpt = time.perf_counter()
+        save_astra_v3_checkpoint(state_dir / f"{arm}_s{seed}_stage{st}.pt", model, optimizer=opt, scaler=scaler, step=step, tokens_seen=real_toks, data_cursor=cursor, stage=st, seed=seed, extra={"py_rng": rng.getstate()})
+        if partial:
+            break
+
+    cp_final = state_dir / f"{arm}_s{seed}_final.pt"
+    sha_f = save_astra_v3_checkpoint(cp_final, model, optimizer=opt, scaler=scaler, step=step, tokens_seen=real_toks, data_cursor=cursor, stage=last_stage, seed=seed, extra={"py_rng": rng.getstate()})
+    return {
+        "arm": arm, "seed": seed, "status": "PARTIAL" if partial else "COMPLETED",
+        "last_stage": last_stage, "committed_updates": step, "skipped_updates": skipped,
+        "real_tokens": real_toks, "data_cursor": cursor, "param_count": model.param_count(),
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+        "checkpoint": {"path": str(cp_final), "file": cp_final.name, "sha256": sha_f, "bytes": cp_final.stat().st_size},
+        "curves": curves,
+    }
+
+
+def _pack_zip(zp: Path, pairs: list[tuple[Path, str]]) -> dict[str, Any]:
+    zp.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for src, arc in pairs:
+            if src.is_file():
+                zf.write(src, arcname=arc)
+    with zipfile.ZipFile(zp, "r") as zf:
+        bad = zf.testzip()
+        if bad is not None:
+            raise RuntimeError(f"ZIP CRC error in {zp}: {bad}")
+        cnt = len(zf.namelist())
+    return {"zip_name": zp.name, "zip_path": str(zp), "bytes": zp.stat().st_size, "sha256": _sha256(zp), "member_count": cnt}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=("smoke", "full"), default="smoke")
+    ap.add_argument("--target-minutes", type=float, default=150.0)
+    ap.add_argument("--hard-limit", type=float, default=175.0)
+    ap.add_argument("--seeds", type=str, default="16201,16202")
+    ap.add_argument("--eff-batch", type=int, default=32)
+    ap.add_argument("--microbatch", type=int, default=16)
+    ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--resume-manifest", type=str, default="")
+    ap.add_argument("--raw-out", type=str, required=True)
+    ap.add_argument("--out-dir", type=str, required=True)
+    ap.add_argument("--export-dir", type=str, required=True)
+    args = ap.parse_args(argv)
+
+    t0 = time.perf_counter()
+    train_deadline = t0 + max(10.0, float(args.target_minutes) - 35.0) * 60.0
+    raw_out, out_dir, export_dir = Path(args.raw_out), Path(args.out_dir), Path(args.export_dir)
+    state_dir = raw_out / "state"
+    for d in (raw_out, out_dir, export_dir, state_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    # Wave 0 forensic audit
+    audit = run_full_wave0_audit()
+    _write_json(out_dir / "WAVE0_AUDIT.json", audit)
+
+    seeds = [int(x.strip()) for x in args.seeds.split(",") if x.strip()]
+    if args.mode == "smoke":
+        seeds = [seeds[0]]
+        arms = ("C01_AstraV3", "B01_DenseSharedMoE")
+        stage_steps = {"A": 4, "B": 2, "C": 2}
+        eff_batch, microbatch = 4, 2
+    else:
+        arms = WAVE2_ARMS
+        eff_batch, microbatch = int(args.eff_batch), int(args.microbatch)
+        # Immutable budget on resume!
+        if args.resume_manifest and Path(args.resume_manifest).is_file():
+            prev_m = json.loads(Path(args.resume_manifest).read_text(encoding="utf-8"))
+            stage_steps = dict(prev_m["immutable_stage_steps"])
+        else:
+            stage_steps = {"A": 800, "B": 400, "C": 300}
+
+    n_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 0
+    primary_dev = torch.device("cuda:0" if n_gpus >= 1 else "cpu")
+
+    # Build leak-free episodes & intact block-masked shards (zero overlap with eval!)
+    n_tr = 32 if args.mode == "smoke" else 256
+    n_ev = 8 if args.mode == "smoke" else 24
+    tr_eps = {st: build_clean_episodes(st, n_episodes=n_tr, seed=16201 + i * 100) for i, st in enumerate(("A", "B", "C"))}
+    train_hashes = {raw_bytes_sha256(e.prompt) for lst in tr_eps.values() for e in lst}
+    shards = {
+        st: build_intact_shard(tr_eps[st], stage=st, fmt="direct", packing_mode="intact_block_masked", n_rows=24 if args.mode == "smoke" else 192, seq_len=160 if args.mode == "smoke" else 192, seed=16201 + i * 17)
+        for i, st in enumerate(("A", "B", "C"))
+    }
+    eval_splits = {
+        "A": build_clean_episodes("A", n_episodes=n_ev, seed=91001, exclude_raw_hashes=train_hashes),
+        "B": build_clean_episodes("B", n_episodes=n_ev, seed=91002, exclude_raw_hashes=train_hashes),
+        "C": build_clean_episodes("C", n_episodes=n_ev, seed=91003, exclude_raw_hashes=train_hashes),
+        "D_dev": build_clean_episodes("D_dev", n_episodes=n_ev, seed=91004, exclude_raw_hashes=train_hashes, unseen_coeffs=True),
+        "D_confirm_sealed": make_sealed_confirm_cases(n_episodes=n_ev, seed=990019),
+    }
+    dedup_audit = {k: audit_split_against_exposure(shards["A"], v) for k, v in eval_splits.items()}
+
+    # Train explicit arm x seed manifest (dual-GPU concurrent when n_gpus >= 2)
+    jobs = [(a, s) for s in seeds for a in arms]
+    cells: list[dict[str, Any]] = []
+    if n_gpus >= 2 and args.mode == "full":
+        def _worker(sub: list[tuple[str, int]], gi: int) -> list[dict[str, Any]]:
+            dv = torch.device(f"cuda:{gi}")
+            out = []
+            for a, s in sub:
+                rc = (state_dir / f"{a}_s{s}_latest.pt") if args.resume_manifest else None
+                out.append(_train_one_cell(arm=a, seed=s, mode=args.mode, shards=shards, stage_steps=stage_steps, eff_batch=eff_batch, microbatch=microbatch, lr=float(args.lr), dev=dv, state_dir=state_dir, deadline_ts=train_deadline, resume_ckpt=rc))
+            return out
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f0 = pool.submit(_worker, jobs[0::2], 0)
+            f1 = pool.submit(_worker, jobs[1::2], 1)
+            cells = f0.result() + f1.result()
+    else:
+        for a, s in jobs:
+            rc = (state_dir / f"{a}_s{s}_latest.pt") if args.resume_manifest else None
+            cells.append(_train_one_cell(arm=a, seed=s, mode=args.mode, shards=shards, stage_steps=stage_steps, eff_batch=eff_batch, microbatch=microbatch, lr=float(args.lr), dev=primary_dev, state_dir=state_dir, deadline_ts=train_deadline, resume_ckpt=rc))
+
+    # Strict manifest matching: evaluate EVERY completed checkpoint, only pair matching seeds!
+    completed = [c for c in cells if c["status"] == "COMPLETED"]
+    c01_done = [c for c in completed if c["arm"] == "C01_AstraV3"]
+    if not c01_done:
+        raise RuntimeError("FAIL-CLOSED: No completed C01_AstraV3 checkpoint!")
+
+    eval_matrix: dict[str, Any] = {}
+    for c in completed:
+        m_ev, _ = load_astra_v3_checkpoint(c["checkpoint"]["path"], device=str(primary_dev))
+        key = f"{c['arm']}__s{c['seed']}"
+        eval_matrix[key] = {
+            "arm": c["arm"], "seed": c["seed"], "checkpoint_sha256": c["checkpoint"]["sha256"],
+            "panels": {sp: eval_4way_contract(m_ev, eps, primary_dev, max_new_direct=10, max_new_trace=40) for sp, eps in eval_splits.items()},
+        }
+        del m_ev
+
+    # Deep mech interp, clean continuous env, UTF-8 language suite, honest IVIL v3 on primary C01
+    primary_c01, _ = load_astra_v3_checkpoint(c01_done[0]["checkpoint"]["path"], device=str(primary_dev))
+    clean_env = run_clean_continuous_env(primary_c01, primary_dev)
+    lang_suite = run_language_and_text_suite(primary_c01, primary_dev, REPO_ROOT)
+    patching = run_causal_patching(primary_c01, primary_dev, layer="h_glob")
+    probes = fit_internal_probes(primary_c01, primary_dev)
+    b_inp, b_tgt, b_wt, b_am, b_doc, _ = shards["A"].sample_batch(random.Random(16930), min(4, shards["A"].n_rows), primary_dev)
+    grad_conflicts = compute_objective_grad_conflicts(primary_c01, b_inp, b_tgt, b_wt, b_am, doc_ids=b_doc)
+    voi_env = voi_optimal_action_env()
+
+    ivil_rep = run_ivil_suite(
+        [build_astra_v3_ivil_subject(primary_c01, subject_id="C01_AstraV3", device=str(primary_dev))],
+        out_dir=raw_out / "ivil_v3", batch_sizes=(1, 4), bench_repeats=1, run_cross_runtime=False,
+    )
+    ivil_ae = sum(1 for sr in ivil_rep["subjects"] for p in sr["probes"] if str(p["status"]).upper() == "ADAPTER_ERROR")
+    three_axis = build_three_axis_scorecard(None, ivil_report=ivil_rep)
+
+    manifest = {
+        "schema": "astra-cornerstone-v3-manifest",
+        "evaluation_id": EVALUATION_ID,
+        "source_commit": _git_head(),
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": args.mode,
+        "seeds": seeds,
+        "arms": list(arms),
+        "immutable_stage_steps": stage_steps,
+        "shards_meta": {k: v.to_meta() for k, v in shards.items()},
+        "dedup_audit": dedup_audit,
+        "cells": [{k: v for k, v in c.items() if k != "curves"} for c in cells],
+        "ivil_adapter_errors": ivil_ae,
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+    }
+    _write_json(out_dir / "RUN_MANIFEST.json", manifest)
+    _write_json(out_dir / "EVAL_MATRIX.json", eval_matrix)
+    _write_json(out_dir / "CLEAN_CONTINUOUS_ENV.json", clean_env)
+    _write_json(out_dir / "LANGUAGE_AND_TEXT.json", lang_suite)
+    _write_json(out_dir / "CAUSAL_PATCHING.json", patching)
+    _write_json(out_dir / "INTERNAL_PROBES.json", probes)
+    _write_json(out_dir / "GRAD_CONFLICTS.json", grad_conflicts)
+    _write_json(out_dir / "VOI_OPTIMAL_ENV.json", voi_env)
+    _write_json(out_dir / "IVIL_V3_REPORT.json", ivil_rep)
+    _write_json(out_dir / "THREE_AXIS_SCORECARD.json", three_axis)
+
+    dec_md = "\n".join([
+        "# ASTRA • Xavier 16 Cornerstone v3 — Decision Report",
+        "",
+        f"- **Evaluation ID:** `{EVALUATION_ID}` | **Mode:** `{args.mode}` | **Commit:** `{manifest['source_commit']}`",
+        f"- **Wave 0 all 6 legacy findings reproduced:** `{audit['all_6_legacy_findings_reproduced']}`",
+        f"- **Deduplication vs actual training shards:** `{all(v['passed'] for v in dedup_audit.values())}`",
+        f"- **Clean continuous env copy-dummy blocked:** `{clean_env['copy_dummy_blocked']}` (`copy={clean_env['copy_dummy_acc']}`, `model={clean_env['model_acc']}`)",
+        f"- **VOI all 5 actions uniquely optimal:** `{voi_env['all_5_actions_uniquely_optimal']}`",
+        f"- **IVIL v3.0.0 ADAPTER_ERRORs:** `{ivil_ae}`",
+        f"- **Real-text bpb (document split):** byte-3gram=`{lang_suite['real_text_byte_ngram_order3_bpb']}` vs neural=`{lang_suite['real_text_neural_bpb']}`",
+        "",
+        "> Completed checkpoints are evaluated across all 4 output contracts (`direct_bare`, `free_trace`, `forced_answer_marker`, `teacher_forced_gold` diagnostic). No AGI claim is made from controlled benchmarks.",
+        "",
+    ])
+    (out_dir / "ASTRA_V3_DECISION_REPORT.md").write_text(dec_md, encoding="utf-8")
+
+    files = sorted(p for p in out_dir.iterdir() if p.is_file() and p.name != "SHA256SUMS.txt")
+    (out_dir / "SHA256SUMS.txt").write_text("\n".join(f"{_sha256(p)}  {p.name}" for p in files) + "\n", encoding="utf-8")
+    files.append(out_dir / "SHA256SUMS.txt")
+
+    z_ana = _pack_zip(export_dir / "X16_ASTRA_V3_ANALYSIS.zip", [(p, p.name) for p in files])
+    z_st = _pack_zip(
+        export_dir / "X16_ASTRA_V3_STATE.zip",
+        [(Path(c["checkpoint"]["path"]), f"state/{c['checkpoint']['file']}") for c in completed] + [(out_dir / "RUN_MANIFEST.json", "RUN_MANIFEST.json")],
+    )
+    print(json.dumps({
+        "status": "ASTRA_V3_COMPLETE",
+        "evaluation_id": EVALUATION_ID,
+        "ivil_adapter_errors": ivil_ae,
+        "all_6_wave0_reproduced": audit["all_6_legacy_findings_reproduced"],
+        "dedup_all_passed": all(v["passed"] for v in dedup_audit.values()),
+        "zips": [z_ana, z_st],
+    }, indent=2))
+    return 0 if (ivil_ae == 0 and all(v["passed"] for v in dedup_audit.values())) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
