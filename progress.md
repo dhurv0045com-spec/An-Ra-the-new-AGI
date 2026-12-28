@@ -1431,3 +1431,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-38 | Implement matched policies and late error tracing
 - Added fixed, last, active, review and guard with shared public fits, candidate tracking, balanced late and mixed cases, clean false alarms and per-turn curves.
 - Platform commands exited zero. Direct ARCH05 and Stage 0 checks passed. Fixed a lint finding on sharing the Active transcript with Review. Ruff and four focused tests passed including DIA-37 parity, resume and temporal checks. Full runs pending.
+
+### 2026-12-29 | Codex | DIA-38 | Register conditional verification
+- Late Guard reached 47/72 versus Active 42/72 in the study. The paired interval included zero. Registered a separate extra-label check on ambiguous cases before inspecting repeat.
+- Added an independent audit for timing, flag consistency, scalar predictions and recovery. Verification running.
