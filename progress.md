@@ -1448,3 +1448,11 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-39 | Register conditional verification within 36 labels
 - Registered a common 35-label interview, stopping and verification policies, a full Guard control, and exact marginalization over reliable, independent and echoed replies.
 - Fixed hypotheses, exposure, query costs and paired gates before outcomes. Platform preflight in progress.
+
+### 2026-12-29 | Codex | DIA-39 | implement conditional verification
+- Commit a choice from 35 public observations and evaluate both possible replies with exact weights.
+- Preserve GAUNTLET's full exposure verdict and require G01 on the matched controls.
+
+### 2026-12-29 | Codex | DIA-39 | preflight and policy tests
+- Platform and GAUNTLET command checks exited zero. All six tests and Ruff passed including Guard parity, balanced corruption, final-answer chronology, resume and echo behavior.
+- Full campaigns and replay pending.

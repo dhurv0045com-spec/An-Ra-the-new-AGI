@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36, dia37, dia38
+from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36, dia37, dia38, dia39
 from experiments.dia33 import (
     FULL,
     probe,
@@ -213,19 +213,31 @@ def run(
     unknown_size=False,
     reliability=False,
     recovery=False,
+    verification=False,
 ):
-    extended = pruning or unknown_size or reliability or recovery
+    extended = pruning or unknown_size or reliability or recovery or verification
     if (
         extended
         and sum(
-            (active, reverse, refresh, pruning, unknown_size, reliability, recovery)
+            (
+                active,
+                reverse,
+                refresh,
+                pruning,
+                unknown_size,
+                reliability,
+                recovery,
+                verification,
+            )
         )
         > 1
     ):
         raise ValueError("choose one study")
     active = active or extended or refresh
     study = (
-        dia38
+        dia39
+        if verification
+        else dia38
         if recovery
         else dia37
         if reliability
@@ -264,6 +276,7 @@ def run(
         "docs/BALAH/DIA36_PLAN.md",
         "docs/BALAH/DIA37_PLAN.md",
         "docs/BALAH/DIA38_PLAN.md",
+        "docs/BALAH/DIA39_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
@@ -287,7 +300,7 @@ def run(
     pre = preflight(
         blocks, stage, active, subject, study.world if extended else dia34.world
     )
-    times = {} if recovery else dict.fromkeys(arms, 0.0)
+    times = {} if recovery or verification else dict.fromkeys(arms, 0.0)
     rows = []
     jobs = []
     for b in blocks:
@@ -301,6 +314,12 @@ def run(
             rows.append(r)
             jobs.extend(f"{p}-{m}-{seed}" for m in arms)
     require(sorted(jobs) == sorted(j["job_id"] for j in plan["jobs"]), "scope mismatch")
+    exposure = {
+        m: sum(r["cases"]["late"]["outcomes"][m]["labels"] for r in rows)
+        if verification
+        else (36 if active else 48) * len(rows)
+        for m in arms
+    }
     reports = [
         dict(
             model_id=m,
@@ -308,23 +327,39 @@ def run(
             case_outcomes={str(r["seed"]): r["arms"][m]["first"] for r in rows},
             training_metadata=dict(
                 n_seeds=len(rows),
-                attempted_updates=(36 if active else 48) * len(rows),
-                successful_updates=(36 if active else 48) * len(rows),
+                attempted_updates=exposure[m],
+                successful_updates=exposure[m],
                 effective_batch_size=1,
             ),
         )
         for m in arms
     ]
-    gate = Bridge.run_v4_stage2_campaign(reports)
-    write_json_safe(stage / "stage2.json", gate)
-    require(
-        not gate["has_adapter_error"]
-        and gate["coverage_summary"]["measured"] == 2
-        and any(
-            v["test_id"] == "G01" and v["status"] == "PASS" for v in gate["verdicts"]
-        ),
-        "stage2",
-    )
+
+    def check_exposure(reports, filename, expected):
+        gate = Bridge.run_v4_stage2_campaign(reports)
+        write_json_safe(stage / filename, gate)
+        require(
+            not gate["has_adapter_error"]
+            and gate["coverage_summary"]["measured"] == 2
+            and any(
+                v["test_id"] == "G01" and v["status"] == expected
+                for v in gate["verdicts"]
+            ),
+            filename,
+        )
+        return gate
+
+    # Variable stopping is an intervention in DIA-39. Keep the full G01
+    # failure visible and separately require equal cost for its matched arms.
+    mismatch = verification and len(set(exposure.values())) > 1
+    gate = check_exposure(reports, "stage2.json", "FAIL" if mismatch else "PASS")
+    if verification:
+        matched = check_exposure(
+            [r for r in reports if r["model_id"] in study.MATCHED],
+            "stage2_matched.json",
+            "PASS",
+        )
+        checks.update(stage2_matched=matched["counts"], late_exposure=exposure)
     report = dict(
         study.summarize(rows),
         source=source,
@@ -340,7 +375,7 @@ def run(
         costs = study.timing(times, len(rows))
         write_json_safe(stage / "budget.json", costs)
         require(costs["passed"], "CPU allowance exceeded")
-    elif pruning or recovery:
+    elif pruning or recovery or verification:
         write_json_safe(stage / "cpu_seconds.json", times)
     if refresh or extended:
         report.update(checks, **study.diagnostics(rows, report["primary"]))
@@ -362,4 +397,5 @@ if __name__ == "__main__":
     parser.add_argument("--unknown-size", action="store_true")
     parser.add_argument("--reliability", action="store_true")
     parser.add_argument("--recovery", action="store_true")
+    parser.add_argument("--verification", action="store_true")
     run(**vars(parser.parse_args()))
