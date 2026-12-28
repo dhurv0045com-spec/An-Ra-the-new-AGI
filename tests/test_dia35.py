@@ -68,3 +68,36 @@ def test_pair_packing():
         dia35.search(1, 2, "context")
     with pytest.raises(ValueError):
         dia35.transcript(1, 0, [dict(x=0, y=1)])
+
+
+def test_last_question():
+    from tools.last_dia35 import last
+
+    panel = "stress"
+    seed = dia35.seeds(panel, "smoke")[0]
+    _, gold, mask, labels, pool, _ = dia35.world(panel, seed)
+    _, committee = dia34.committee(mask, labels)
+    h = dia34.acquire("adaptive", committee, pool, lambda x: gold >> x & 1)
+    choices = []
+    for y in (0, 1):
+        seen = []
+
+        def buy(x):
+            seen.append(x)
+            return y
+
+        result = last(mask, labels, pool, h[:11], h[11]["x"], buy)
+        assert seen == [result["x"]]
+        assert result["x"] in set(pool) - {q["x"] for q in h[:11]}
+        choices.append(result["x"])
+    assert choices[0] == choices[1]
+
+
+def test_catalog():
+    from tools.audit_dia35 import catalog, compatible
+
+    tables, _ = catalog()
+    assert len(tables) == 141120
+    _, gold, mask, labels, _, _ = dia35.world("chain", 620000)
+    assert compatible(mask, labels) == sum(t & mask == labels for t in tables)
+    assert compatible(dia33.FULL, gold) == 1

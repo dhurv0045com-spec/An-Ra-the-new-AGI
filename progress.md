@@ -1372,3 +1372,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-28 | Codex | DIA-35 | Study observations and follow-up registration
 - Smoke replay matched. Context recovered 241/256 study targets versus 155 Wide and considered the truth in all 256. Independent post-run catalog audit found ten ambiguous Context misses.
 - Registered an exploratory last-question intervention before examining repeat. Raw observations remain outside Git.
+
+### 2026-12-28 | Codex | DIA-35 | Implement the last-question comparison
+- First full study replay matched. Added a public-only selector and required one final purchase, with refit parity on unchanged inputs and no teacher catalog exposure.
+- Eight DIA-35 tests passed, including flipping the last answer and checking the external catalog against enumeration. Exploratory comparison pending.
