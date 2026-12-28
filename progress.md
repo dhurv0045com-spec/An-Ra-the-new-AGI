@@ -1410,3 +1410,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-37 | Implement observation repair and trusted-source ablations
 - Shared DIA-36 grammar and selection logic, added grouped contradiction and label repair scoring, fixed public inputs, reversed reliability controls and an isolated final rerank.
 - All required platform checks exited zero, direct ARCH05, Stage 0, scalar and resume checks passed. Ruff clean and 52 tests passed including legacy Flex parity. Full results pending.
+
+### 2026-12-29 | Codex | DIA-37 | Register a question selection diagnostic
+- Initial study under initial noise retained 65/96 correct functions with Repair versus 47 with Flex but selected only 36 versus 34.
+- Registered the last four purchases and a cumulative candidate comparison before inspecting repeat. Keep the fixed study unchanged.
