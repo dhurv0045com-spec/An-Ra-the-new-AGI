@@ -1435,3 +1435,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-38 | Register conditional verification
 - Late Guard reached 47/72 versus Active 42/72 in the study. The paired interval included zero. Registered a separate extra-label check on ambiguous cases before inspecting repeat.
 - Added an independent audit for timing, flag consistency, scalar predictions and recovery. Verification running.
+
+### 2026-12-29 | Codex | DIA-38 | Implement the extra verification comparison
+- Repeat Guard reached 47/72 versus Active 44/72 on late errors. Neither cohort established a positive lower bound.
+- Added a targeted and shuffled verification comparison with equal extra purchases. Five tests passed, including changing the extra answer and detecting corrupt histories.

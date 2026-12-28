@@ -91,3 +91,31 @@ def test_chronology_and_resume():
     assert dia38.causal_probe()["max_future_leak"] == 0
     state = dia38.resume_runner(12, None)
     assert state == dia38.resume_runner(12, 6) == dia38.resume_runner(12, 10)
+
+
+def test_verification_and_audit():
+    from tools.verify_dia38 import verify
+    from tools.audit_dia38 import rescore
+
+    a, b = dia34.execute("0", 1), dia34.execute("1", 1)
+    assert a != b
+    from experiments.dia33 import LEAVES
+
+    for reply in (0, 1):
+        calls = []
+
+        def answer(x):
+            calls.append(x)
+            return reply
+
+        expr, q = verify(LEAVES[:2], [0, 1, 2], "3", "targeted", answer)
+        assert q["x"] == 1 and calls == [1]
+        assert expr == str(1 - reply)
+    assert verify(
+        LEAVES[:1], [1], "0", "random", lambda x: pytest.fail("unexpected")
+    ) == ("0", None)
+    r = dia38.trial("four", 920000)
+    rescore(r)
+    r["cases"]["late"]["outcomes"]["guard"]["history"][0]["y"] ^= 1
+    with pytest.raises(ValueError):
+        rescore(r)
