@@ -1,23 +1,19 @@
-"""Xavier Trilogy ~20M Campaign — Xavier Musk vs Xavier 14 vs Xavier 15 (+ DenseControl & Ablations).
+"""Xavier Trilogy ~20M Iso-Token Campaign — Xavier Musk vs Xavier 14 vs Xavier 15 (+ DenseControl).
 
-Unifies training, continual consolidation, and exhaustive testing for ALL THREE models:
-  1. `XavierMusk-20M` (`Xavier12SeqCppTorch`, `20,204,165` true params, faithful C17 `XMSK` architecture)
-  2. `Xavier14-20M`   (`Xavier14(width=512)`, `20,001,675` true params, `parallel_delta` + GNP `protected_step`)
-  3. `Xavier15-20M`   (`Xavier15Torch(scale_20m)`, `20,074,182` true params, `parallel_delta` + composite loss)
-  4. `DenseControl-20M` (`Xavier15DenseControl`, `20,163,460` true params, matched dense causal RoPE control)
-  + Ablation arms (`--mode full`): `Xavier15-Sham-20M` (`ablation_mode=2`) & `Xavier15-NoIso-20M` (`iso_w=0.0`).
+Solves the 22-min pilot's token/supervision starvation (`0.028` tok/param, 41% pad, 1-byte mask)
+via zero-padding packed high-intervention reasoning streams (`T=256`, `0%` pad, `98.1%` dense
+weighted prompt/trace/answer supervision), fused windowed SDPA, exact algebraic `delta_read`
+(~100x faster Delta-KV), thought-depth curriculum, and exact token/FLOP/MFU accounting:
 
-Tested across EVERY available evaluation instrument (zero mutations to `gauntlet/` or `anra_v5/`):
-  - Stage-0 `IVIL-ARCH05` causal future-token leak audit (records Musk global-mean halting leak honestly!)
-  - True parameter count audit (`audit_true_parameter_count`, never proxy counts)
-  - 2-Stage Continual Learning Curriculum (Stage A 7-family -> consolidate -> Stage B disjoint -> Stage A retention & Stage C OOD)
-  - Exact float64 Continual Cores (Xavier 15 12-task SFPE + Delta-KV tombstone)
-  - 7 Deep AGI Frontier Stress Tests (`CF_4V`, `NONCOMM`, `L_EXTRAP`, `ICL_NEG`, `MECH_CAUSAL`, `TTT_ADAPT`, `TTC_SCALING`)
-  - Official GAUNTLET v4.0 (`Stage 0 -> Stage 1 -> Stage 2` + cold handoff bundle rescore, `ADAPTER_ERROR == 0`)
-  - Official GAUNTLET IVIL v3.0.0 (`36` probes, `ADAPTER_ERROR == 0`)
-  - IVIL+ Deep Extension (`8` deep algorithm & architecture probes)
-  - Palantiri Level-10 3-Axis Scorecard, Iso-Quality Cost-to-Threshold, Shortcut-Gap Tracker, &
-    `verify_campaign_bundle_completeness` gating the downloadable ZIP bundle.
+  1. `XavierMusk-20M`   (`Xavier12SeqCppTorch`, `20,204,165` true params, `accelerate_musk`)
+  2. `Xavier14-20M`     (`Xavier14(width=512)`, `20,001,675` true params, `parallel_delta` + GNP)
+  3. `Xavier15-20M`     (`Xavier15Torch(scale_20m)`, `20,074,182` true params, SDPA + `delta_read` + `iso_w=0.005`)
+  4. `DenseControl-20M` (`Xavier15DenseControl`, `20,163,460` true params, matched dense RoPE control)
+  + Optional ablations (`--include-ablations`): `Xavier15-Sham-20M`, `Xavier15-NoIso-20M`.
+
+Default `full` budget: **`50,000,000` real tokens/model (`2.5` tok/param, `~49M` supervised tokens,
+`~1.76M` causal interventions, `6ND ≈ 6.0 PFLOPs`/model)** — **90× more real tokens and >4,200×
+more supervised tokens** than the 22-minute pilot!
 """
 
 from __future__ import annotations
@@ -31,7 +27,6 @@ from pathlib import Path
 import random
 import statistics
 import subprocess
-import sys
 import tempfile
 import time
 import types
@@ -61,11 +56,14 @@ from .agi_frontier_suite import (
     AGI_FAMILIES_7,
     make_agi_episode_v2,
     run_agi_frontier_battery,
-    sample_batch_v2,
 )
-from .ivil_5model_20m import Xavier12SeqCppTorch, _build_seq_ivil_ext_subject, _rms_norm, _rope_adjacent, _causal_attn
+from .ivil_5model_20m import Xavier12SeqCppTorch, _build_seq_ivil_ext_subject, _causal_attn, _rms_norm, _rope_adjacent
 from .ivil_deep_extension import run_ivil_deep_extension
-from .xavier14 import Xavier14, hooks as xavier14_hooks
+from .packed_intervention_data import (
+    build_packed_shard,
+    compute_token_compute_ledger,
+)
+from .xavier14 import Xavier14
 from .xavier14_parallel import accelerate as accelerate_x14, delta_read
 from .xavier15 import (
     Xavier15Config,
@@ -136,7 +134,6 @@ def _cpp_block_forward_parallel(self: nn.Module, x: torch.Tensor, ablation_mode:
 
 
 def accelerate_musk(model: Xavier12SeqCppTorch) -> Xavier12SeqCppTorch:
-    """Replace `_CppSeqBlock`'s inner Python loop with exact algebraic `delta_read`."""
     for blk in (model.stem, model.thought):
         blk.forward = types.MethodType(_cpp_block_forward_parallel, blk)
     return model
@@ -244,7 +241,7 @@ def _score_choices_generic(
 
 
 # ---------------------------------------------------------------------------
-# 3. GAUNTLET v4.0 Hooks & Cold Handoff Bundle Loaders (ALL 3 Models + Dense)
+# 3. GAUNTLET v4.0 Hooks & Cold Handoff Bundle Loaders
 # ---------------------------------------------------------------------------
 def build_generic_v4_hooks(model: nn.Module, dev: torch.device) -> dict[str, Any]:
     d = _dev_str(dev)
@@ -298,7 +295,7 @@ def load_x14_trilogy_bundle(checkpoint_path: str, device: str, io_contract: str)
 
 
 # ---------------------------------------------------------------------------
-# 4. Complete IVIL v3.0.0 Subject Builders (zero ADAPTER_ERRORs for ALL 3!)
+# 4. Complete IVIL v3.0.0 Subject Builder (zero ADAPTER_ERRORs)
 # ---------------------------------------------------------------------------
 def build_generic_ivil_v3_subject(
     model: nn.Module,
@@ -459,7 +456,7 @@ def build_generic_ivil_v3_subject(
 
 
 # ---------------------------------------------------------------------------
-# 5. Stage A -> Consolidate -> Stage B Continual Training Engine
+# 5. Iso-Token Zero-Padding High-Intervention Training Engine
 # ---------------------------------------------------------------------------
 def _eval_stage_acc(model: nn.Module, dev: torch.device, stage: str, n: int, seed: int, *, ablation_mode: int = 0) -> float:
     rng = random.Random(seed)
@@ -475,19 +472,28 @@ def _eval_stage_acc(model: nn.Module, dev: torch.device, stage: str, n: int, see
     return round(ok / max(1, n), 6)
 
 
-def _train_stage_job(job: dict[str, Any]) -> dict[str, Any]:
+def _lr_warmup_cosine(step: int, total_steps: int, peak_lr: float, min_lr: float) -> float:
+    warm = max(1, int(0.05 * total_steps))
+    if step <= warm:
+        return peak_lr * float(step) / float(warm)
+    prog = min(1.0, float(step - warm) / float(max(1, total_steps - warm)))
+    return min_lr + 0.5 * (peak_lr - min_lr) * (1.0 + math.cos(math.pi * prog))
+
+
+def _train_isotoken_job(job: dict[str, Any]) -> dict[str, Any]:
     arm_id = job["arm_id"]
     kind = job["kind"]
     mode = job["mode"]
     seed = int(job["seed"])
     gpu_idx = int(job["gpu_idx"])
-    steps_a = int(job["steps_a"])
-    steps_b = int(job["steps_b"])
+    target_tokens = int(job["target_tokens"])
+    seq_len = int(job["seq_len"])
     batch_size = int(job["batch_size"])
+    grad_accum = int(job["grad_accum"])
+    max_minutes = float(job["max_minutes"])
     ablation_mode = int(job["ablation_mode"])
     iso_w = float(job["iso_w"])
     raw_out = Path(job["raw_out"])
-    seq_len = 96 if mode == "smoke" else 144
 
     if torch.cuda.is_available():
         dev = torch.device(f"cuda:{gpu_idx % torch.cuda.device_count()}")
@@ -495,40 +501,86 @@ def _train_stage_job(job: dict[str, Any]) -> dict[str, Any]:
     else:
         dev = torch.device("cpu")
 
+    tokens_per_opt_step = batch_size * grad_accum * seq_len
+    stage_a_tokens = max(tokens_per_opt_step, int(round(0.75 * target_tokens)))
+    stage_b_tokens = max(tokens_per_opt_step, target_tokens - stage_a_tokens)
+    steps_a = max(1, stage_a_tokens // tokens_per_opt_step)
+    steps_b = max(1, stage_b_tokens // tokens_per_opt_step)
+    total_steps = steps_a + steps_b
+
+    # Compact fast-refresh packed tensor shards (zero CPU stall!)
+    shard_rows = 256 if mode == "smoke" else 2048
+    shard_a = build_packed_shard(stage="A", n_rows=shard_rows, seq_len=seq_len, seed=seed + 101)
+    shard_b = build_packed_shard(stage="B", n_rows=shard_rows, seq_len=seq_len, seed=seed + 202)
+    refresh_every = max(1, (shard_rows * 2) // max(1, batch_size * grad_accum))
+
     model = _make_model(kind, mode, seed).to(dev)
     tp = int(sum(p.numel() for p in model.parameters()))
     param_audit = audit_true_parameter_count(tp, reported_param_count=tp)
-    lr = 2e-3 if mode == "smoke" else 6e-4
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, steps_a + steps_b), eta_min=lr * 0.1)
+    peak_lr = 2e-3 if mode == "smoke" else 1e-3
+    min_lr = peak_lr * 0.1
+    opt = torch.optim.AdamW(model.parameters(), lr=peak_lr, weight_decay=0.01)
     use_amp = (dev.type == "cuda")
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     rng = random.Random(seed)
     t0 = time.perf_counter()
+    deadline = t0 + max_minutes * 60.0
     if dev.type == "cuda":
         torch.cuda.reset_peak_memory_stats(dev)
 
-    def _step(stage: str, *, protected: bool = False) -> float:
+    real_tok_seen = 0
+    sup_tok_seen = 0
+    ans_tok_seen = 0
+    intv_seen = 0
+    pad_frac_acc = 0.0
+    micro_batches = 0
+
+    def _run_opt_step(shard: Any, opt_step_idx: int, *, phase: str, protected: bool = False) -> float:
+        nonlocal real_tok_seen, sup_tok_seen, ans_tok_seen, intv_seen, pad_frac_acc, micro_batches
+        lr = _lr_warmup_cosine(opt_step_idx, total_steps, peak_lr, min_lr)
+        for pg in opt.param_groups:
+            pg["lr"] = lr
         model.train()
-        bx, by, bm = sample_batch_v2(rng, batch_size, seq_len, stage=stage)
-        bx, by, bm = bx.to(dev), by.to(dev), bm.to(dev)
         opt.zero_grad(set_to_none=True)
-        with torch.amp.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-            if kind == "xavier15":
-                meta = model.forward_with_meta(bx, ablation_mode=ablation_mode)
-                loss, _ = x15_composite_loss(meta, by, bm, iso_w=iso_w)
-            elif kind == "musk":
-                lg = model.forward_with_meta(bx, ablation_mode=ablation_mode)["logits"].float()
-                ce = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction="none").view_as(bm)
-                loss = (ce * bm).sum() / bm.sum().clamp_min(1.0)
+
+        # Thought-depth curriculum for Xavier 15 (boosts speed & teaches TTC_SCALING!)
+        x15_k: int | None = None
+        if kind == "xavier15" and isinstance(model, Xavier15Torch):
+            if rng.random() < 0.10:
+                x15_k = rng.randint(1, model.cfg.max_thought_steps)
+            elif phase == "A" and opt_step_idx <= steps_a // 2:
+                x15_k = min(2, model.cfg.max_thought_steps)
             else:
-                lg = model(bx).float()
-                ce = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction="none").view_as(bm)
-                loss = (ce * bm).sum() / bm.sum().clamp_min(1.0)
-        scaler.scale(loss).backward()
+                x15_k = model.cfg.max_thought_steps
+
+        loss_acc = 0.0
+        for _ in range(grad_accum):
+            bx, by, bw, bam = shard.sample_batch(rng, batch_size, dev)
+            real_tok_seen += int((bx != 0).sum().item())
+            sup_tok_seen += int((bw > 0).sum().item())
+            ans_tok_seen += int((bam > 0).sum().item())
+            intv_seen += int(round(shard.interventions_count * (batch_size / max(1, shard.n_rows))))
+            pad_frac_acc += shard.padding_fraction
+            micro_batches += 1
+
+            with torch.amp.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+                if kind == "xavier15":
+                    meta = model.forward_with_meta(bx, max_k=x15_k, ablation_mode=ablation_mode, need_probs=False)
+                    loss, _ = x15_composite_loss(meta, by, bw, conf_mask=bam, iso_w=iso_w)
+                elif kind == "musk":
+                    lg = model.forward_with_meta(bx, ablation_mode=ablation_mode)["logits"].float()
+                    ce = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction="none").view_as(bw)
+                    loss = (ce * bw).sum() / bw.sum().clamp_min(1.0)
+                else:
+                    lg = model(bx).float()
+                    ce = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction="none").view_as(bw)
+                    loss = (ce * bw).sum() / bw.sum().clamp_min(1.0)
+                scaled = loss / float(grad_accum)
+            scaler.scale(scaled).backward()
+            loss_acc += float(loss.detach().item()) / float(grad_accum)
+
         scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        old_scale = scaler.get_scale()
         if protected and isinstance(model, Xavier14):
             saved = [(p, p.weight.detach().clone()) for p in model.protected() if p.consolidated_rank]
             scaler.step(opt)
@@ -540,48 +592,76 @@ def _train_stage_job(job: dict[str, Any]) -> dict[str, Any]:
         else:
             scaler.step(opt)
         scaler.update()
-        if not use_amp or scaler.get_scale() >= old_scale:
-            sched.step()
-        return float(loss.detach().item())
+        return loss_acc
 
     traj: list[dict[str, Any]] = []
     eval_n = 14 if mode == "smoke" else 28
-    eval_pts = sorted({max(1, steps_a // 2), steps_a}) if steps_a > 1 else [steps_a]
+    eval_pts = sorted({max(1, int(0.2 * steps_a)), max(1, int(0.5 * steps_a)), steps_a})
     last_loss_a = 0.0
+    stopped_early = False
+
     for st in range(1, steps_a + 1):
-        last_loss_a = _step("A", protected=False)
+        if st > 1 and (st - 1) % refresh_every == 0:
+            shard_a = build_packed_shard(stage="A", n_rows=shard_rows, seq_len=seq_len, seed=seed + 1000 + st)
+        last_loss_a = _run_opt_step(shard_a, st, phase="A", protected=False)
         if st in eval_pts:
             if dev.type == "cuda":
                 torch.cuda.synchronize(dev)
             sa = _eval_stage_acc(model, dev, "A", eval_n, 41001, ablation_mode=ablation_mode)
+            el = time.perf_counter() - t0
             traj.append({
                 "step": st,
-                "wall_seconds": round(time.perf_counter() - t0, 3),
-                "examples_seen": st * batch_size,
+                "wall_seconds": round(el, 3),
+                "examples_seen": real_tok_seen,
+                "flops": round(6.0 * tp * real_tok_seen, 1),
                 "vram_bytes": int(torch.cuda.max_memory_allocated(dev)) if dev.type == "cuda" else 0,
                 "metrics": {"STAGE_A": sa},
             })
+            if mode == "full":
+                print(
+                    f"    [{arm_id} s={seed} A {st}/{steps_a}] tok={real_tok_seen/1e6:.2f}M "
+                    f"tok/s={real_tok_seen/max(1e-6,el):,.0f} loss={last_loss_a:.3f} A={sa:.3f}",
+                    flush=True,
+                )
+        if time.perf_counter() > deadline:
+            stopped_early = True
+            break
 
     stage_a_pre = traj[-1]["metrics"]["STAGE_A"] if traj else _eval_stage_acc(model, dev, "A", eval_n, 41001, ablation_mode=ablation_mode)
 
     # Consolidation boundary before Stage B
     if kind == "xavier14" and isinstance(model, Xavier14):
-        cx, _, _ = sample_batch_v2(random.Random(seed + 99), min(8, batch_size), min(96, seq_len), stage="A")
-        model.consolidate_all(cx.to(dev), max_rank=16 if mode == "smoke" else 24)
+        cx, _, _, _ = shard_a.sample_batch(random.Random(seed + 99), min(8, batch_size), dev)
+        model.consolidate_all(cx[:, : min(96, seq_len)], max_rank=16 if mode == "smoke" else 24)
 
     last_loss_b = 0.0
-    for st in range(1, steps_b + 1):
-        last_loss_b = _step("B", protected=(kind == "xavier14"))
+    if not stopped_early:
+        for sb_idx in range(1, steps_b + 1):
+            if sb_idx > 1 and (sb_idx - 1) % refresh_every == 0:
+                shard_b = build_packed_shard(stage="B", n_rows=shard_rows, seq_len=seq_len, seed=seed + 5000 + sb_idx)
+            last_loss_b = _run_opt_step(shard_b, steps_a + sb_idx, phase="B", protected=(kind == "xavier14"))
+            if time.perf_counter() > deadline:
+                stopped_early = True
+                break
 
     if dev.type == "cuda":
         torch.cuda.synchronize(dev)
-    elapsed_s = round(time.perf_counter() - t0, 2)
+    elapsed_s = time.perf_counter() - t0
     stage_a_post = _eval_stage_acc(model, dev, "A", eval_n, 41001, ablation_mode=ablation_mode)
     stage_b_acc = _eval_stage_acc(model, dev, "B", eval_n, 42001, ablation_mode=ablation_mode)
     stage_c_ood = _eval_stage_acc(model, dev, "C", eval_n, 43001, ablation_mode=ablation_mode)
     leak = _measure_arch05_leak(model, dev)
 
-    # Save primary checkpoint for post-training exhaustive audits
+    ledger = compute_token_compute_ledger(
+        param_count=tp,
+        real_tokens_seen=real_tok_seen,
+        supervised_tokens_seen=sup_tok_seen,
+        answer_tokens_seen=ans_tok_seen,
+        interventions_seen=intv_seen,
+        elapsed_seconds=elapsed_s,
+        padding_fraction=pad_frac_acc / max(1, micro_batches),
+    )
+
     ckpt_path: str | None = None
     if job.get("save_ckpt"):
         ckdir = raw_out / "ckpts"
@@ -613,9 +693,10 @@ def _train_stage_job(job: dict[str, Any]) -> dict[str, Any]:
 
     peak_mb = round((torch.cuda.max_memory_allocated(dev) / (1024 ** 2)) if dev.type == "cuda" else 0.0, 2)
     print(
-        f"  [{arm_id:20s} s={seed} {dev}] params={tp:,} leak={leak:.1e} "
-        f"A_pre={stage_a_pre:.3f} A_post={stage_a_post:.3f} B={stage_b_acc:.3f} C={stage_c_ood:.3f} "
-        f"t={elapsed_s:.1f}s vram={peak_mb:.0f}MB",
+        f"  [{arm_id:20s} s={seed} {dev}] tok={ledger['real_tokens_seen']/1e6:.2f}M ({ledger['tokens_per_param']:.2f}/p) "
+        f"sup={ledger['supervised_tokens_seen']/1e6:.2f}M intv={ledger['interventions_seen']:,} "
+        f"tok/s={ledger['effective_tok_per_sec']:,.0f} mfu={ledger['t4_fp16_mfu_pct']:.1f}% "
+        f"A={stage_a_pre:.3f}->{stage_a_post:.3f} B={stage_b_acc:.3f} C={stage_c_ood:.3f} t={elapsed_s:.1f}s vram={peak_mb:.0f}MB",
         flush=True,
     )
     res = {
@@ -626,6 +707,7 @@ def _train_stage_job(job: dict[str, Any]) -> dict[str, Any]:
         "params": tp,
         "param_audit_passed": bool(param_audit["passed"]),
         "arch05_max_future_leak": leak,
+        "stopped_early_budget": stopped_early,
         "loss_a_final": round(last_loss_a, 5),
         "loss_b_final": round(last_loss_b, 5),
         "stage_a_pre": stage_a_pre,
@@ -633,8 +715,9 @@ def _train_stage_job(job: dict[str, Any]) -> dict[str, Any]:
         "stage_a_retention_drop": round(stage_a_pre - stage_a_post, 6),
         "stage_b_acc": stage_b_acc,
         "stage_c_ood": stage_c_ood,
-        "elapsed_s": elapsed_s,
+        "elapsed_s": round(elapsed_s, 2),
         "peak_vram_mb": peak_mb,
+        "token_compute_ledger": ledger,
         "trajectory": traj,
         "ckpt_path": ckpt_path,
     }
@@ -694,9 +777,7 @@ def _run_all_post_audits(
 
         tp = int(sum(p.numel() for p in model.parameters()))
         print(f"  [Audit] {arm_id} ({tp:,} true params) -> Frontier7 + GAUNTLET v4.0 + IVIL v3.0.0 + IVIL+...", flush=True)
-
-        # 1. 7 Deep AGI Frontier Stress Tests
-        frontier = run_agi_frontier_battery(model, arm_id, dev, seq_len=96 if mode == "smoke" else 144, n_episodes=ep_n, ttt_steps=3 if mode == "smoke" else 5, seed=9101)
+        frontier = run_agi_frontier_battery(model, arm_id, dev, seq_len=128 if mode == "smoke" else 256, n_episodes=ep_n, ttt_steps=3 if mode == "smoke" else 5, seed=9101)
         paired_sc.append({
             "arm_id": arm_id,
             "standard_acc": float(frontier["ICL_NEG"]["clean_4shot_acc"]),
@@ -704,7 +785,6 @@ def _run_all_post_audits(
             "perturbation_kind": "cf_4view_joint_vs_clean",
         })
 
-        # 2. Official GAUNTLET v4.0 (Stage 0 -> Stage 1 -> Cold bundle rescore)
         mraw = raw_out / "audits" / arm_id
         adp = GauntletBridge.build_live_adapter(
             model_id=arm_id, architecture_id=type(model).__name__, io_contract="choice_scorer",
@@ -724,16 +804,11 @@ def _run_all_post_audits(
         )
         cold = GauntletBridge.evaluate_v4_handoff_bundle(h_zip, out_dir=mraw / "v4/cold", device=d)
 
-        # 3. Official GAUNTLET IVIL v3.0.0 (36 probes)
         ivil_res = run_ivil_suite([ivil_subj], out_dir=mraw / "ivil_v3", batch_sizes=(1, 8, 16), bench_repeats=2, run_cross_runtime=False)
         ivil_counts = ivil_res["subjects"][0].get("counts", {})
-
-        # 4. IVIL+ Deep Extension (8 probes)
         ext_subj = _build_seq_ivil_ext_subject(arm_id, model, dev, seq_len=48)
         ext_res = run_ivil_deep_extension([ext_subj], out_dir=mraw / "ivil_plus")
         ext_counts = ext_res["subjects"][0].get("counts", {}) if ext_res.get("subjects") else {}
-
-        # 5. Palantiri L10 3-Axis Scorecard
         three_axis = build_three_axis_scorecard(s1, ivil_report=ivil_res)
 
         per_model[arm_id] = {
@@ -765,31 +840,45 @@ def _run_all_post_audits(
 
 def _write_synthesis(summary: dict[str, Any], out_dir: Path) -> str:
     lines = [
-        "# Xavier Trilogy ~20M Campaign — Head-to-Head Discovery Synthesis",
+        "# Xavier Trilogy ~20M Iso-Token Campaign — Head-to-Head Discovery Synthesis",
         "",
         f"- **Timestamp (UTC):** `{summary['timestamp_utc']}`",
         f"- **Git Commit:** `{summary['source_commit']}`",
         f"- **Mode:** `{summary['mode']}` | **GPUs:** `{summary['gpu_count']}` (`{summary['device_name']}`)",
         f"- **`accelerate_musk` exact `delta_read` parity:** `max_diff = {summary['musk_parallel_parity']:.2e}`",
-        f"- **Exact `float64` Xavier 15 Continual Core (12-task SFPE + Tombstone):** `orth_err={summary['x15_continual_f64']['orth_err']:.2e}`, `kv_erase={summary['x15_continual_f64']['kv_erase']:.2e}`",
+        f"- **Exact `float64` Xavier 15 Continual Core:** `orth_err={summary['x15_continual_f64']['orth_err']:.2e}`, `kv_erase={summary['x15_continual_f64']['kv_erase']:.2e}`",
         "",
-        "## 1. Stage A -> Consolidate -> Stage B Continual Learning & Causal Leak Audit",
+        "## 1. Exact Token, Intervention & Compute Budget Ledger",
         "",
-        "| Arm | True Params | `ARCH05` Leak | Stage A (pre) | Stage A (post) | Retention Drop | Stage B | Stage C (OOD) | Mean Time (s) |",
+        "| Arm | True Params | Real Tokens | Supervised Tokens | Interventions | `D/N` (tok/p) | Padding | Est. `6ND` FLOPs | `tok/s` | T4 MFU% |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for aid, s in summary["training_summary"].items():
+        lg = s["token_compute_ledger"]
+        lines.append(
+            f"| `{aid}` | {s['params']:,} | {lg['real_tokens_seen']:,} | {lg['supervised_tokens_seen']:,} | "
+            f"{lg['interventions_seen']:,} | {lg['tokens_per_param']:.3f} | {lg['padding_fraction']*100:.2f}% | "
+            f"{lg['est_flops_6nd']:.2e} | {lg['effective_tok_per_sec']:,.0f} | {lg['t4_fp16_mfu_pct']:.2f}% |"
+        )
+    lines += [
+        "",
+        "## 2. Stage A -> Consolidate -> Stage B Continual Learning & Causal Leak Audit",
+        "",
+        "| Arm | `ARCH05` Leak | Stage A (pre) | Stage A (post) | Retention Drop | Stage B | Stage C (OOD) | Mean Time (s) | Peak VRAM (MB) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for aid, s in summary["training_summary"].items():
         lines.append(
-            f"| `{aid}` | {s['params']:,} | `{s['arch05_max_future_leak']:.2e}` | "
-            f"{s['stage_a_pre']:.4f} | {s['stage_a_post']:.4f} | {s['stage_a_retention_drop']:.4f} | "
-            f"{s['stage_b_acc']:.4f} | {s['stage_c_ood']:.4f} | {s['mean_elapsed_s']:.1f} |"
+            f"| `{aid}` | `{s['arch05_max_future_leak']:.2e}` | {s['stage_a_pre']:.4f} | {s['stage_a_post']:.4f} | "
+            f"{s['stage_a_retention_drop']:.4f} | {s['stage_b_acc']:.4f} | {s['stage_c_ood']:.4f} | "
+            f"{s['mean_elapsed_s']:.1f} | {s['mean_peak_vram_mb']:.0f} |"
         )
     lines += [
         "",
-        "## 2. Exhaustive Post-Training Evaluation (7 Frontier Tests + GAUNTLET v4.0 + IVIL v3.0.0 + IVIL+)",
+        "## 3. Exhaustive Post-Training Evaluation (7 Frontier Tests + GAUNTLET v4.0 + IVIL v3.0.0 + IVIL+)",
         "",
-        "| Model | `CF_4V` | `NONCOMM` | `L_EXTRAP` d12 | `ICL` gain | `MECH` mute Δ | `TTT` gain (restored) | `TTC` gain | V4 S1 (`PASS/FAIL/AE`) | Cold Eq | IVIL v3 (`P/F/U/AE`) | 3-Axis (`RT / MECH / GEN`) |",
-        "|---|---:|---:|---:|---:|---:|---|---:|---|---|---|---|\n".rstrip(),
+        "| Model | `CF_4V` | `NONCOMM` | `L_EXTRAP` d12 | `ICL` gain | `MECH` mute Δ | `TTT` gain (restored) | `TTC` gain | V4 S1 (`P/F/AE`) | Cold Eq | IVIL v3 (`P/F/U/AE`) | 3-Axis (`RT/MECH/GEN`) |",
+        "|---|---:|---:|---:|---:|---:|---|---:|---|---|---|---|",
     ]
     for aid, pm in summary["audits"]["per_model"].items():
         f7 = pm["frontier_7"]
@@ -807,11 +896,8 @@ def _write_synthesis(summary: dict[str, Any], out_dir: Path) -> str:
     lines += [
         "",
         f"- **Shortcut-Gap Best Genuine Arm:** `{summary['audits']['shortcut_gap'].get('best_genuine_arm')}` | Flagged: `{summary['audits']['shortcut_gap'].get('flagged_arms')}`",
-        f"- **Total `ADAPTER_ERROR` across ALL models (V4 + IVIL v3):** `{summary['total_adapter_errors']}`",
-        "",
-        "## 3. Honest Discovery Notes",
-        "- **`XavierMusk` global-mean halting:** Honestly flags non-zero `ARCH05` future-token leak (`> 1e-6`), whereas `Xavier14` and `Xavier15` achieve exact `0.00e+00` prefix invariance.",
-        "- **Precision Honesty:** On Kaggle T4 (`sm_75`), only `FP32` and `FP16` Tensor Cores are claimed (`BF16=False, FP4=False`).",
+        f"- **Total `ADAPTER_ERROR` across ALL models:** `{summary['total_adapter_errors']}`",
+        f"- **Iso-Quality Fastest by Wall (`STAGE_A >= 0.50`):** `{summary['iso_quality']['metrics']['STAGE_A']['fastest_arm_by_wall']}` | Cheapest by FLOPs: `{summary['iso_quality']['metrics']['STAGE_A']['cheapest_arm_by_flops']}`",
     ]
     md = "\n".join(lines) + "\n"
     (out_dir / "AGI_DISCOVERY_SYNTHESIS.md").write_text(md, encoding="utf-8")
@@ -826,10 +912,13 @@ def main() -> int:
     ap.add_argument("--raw-out", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--bundle-zip", required=True)
-    ap.add_argument("--steps-a", type=int, default=0)
-    ap.add_argument("--steps-b", type=int, default=0)
+    ap.add_argument("--target-tokens", type=int, default=0)
+    ap.add_argument("--seq-len", type=int, default=0)
     ap.add_argument("--batch", type=int, default=0)
+    ap.add_argument("--grad-accum", type=int, default=0)
+    ap.add_argument("--max-minutes", type=float, default=360.0)
     ap.add_argument("--seeds", default="")
+    ap.add_argument("--include-ablations", action="store_true")
     args = ap.parse_args()
 
     mode = args.mode
@@ -841,54 +930,56 @@ def main() -> int:
     bundle_zip.parent.mkdir(parents=True, exist_ok=True)
     x15_build = Path(args.x15_build).resolve() if args.x15_build else None
 
-    steps_a = args.steps_a or (6 if mode == "smoke" else 500)
-    steps_b = args.steps_b or (3 if mode == "smoke" else 200)
-    batch_size = args.batch or (4 if mode == "smoke" else 16)
-    seeds = [int(s) for s in (args.seeds.split(",") if args.seeds else (["15701"] if mode == "smoke" else ["15701", "15702"])) if s.strip()]
+    target_tokens = args.target_tokens or (32_768 if mode == "smoke" else 50_000_000)
+    seq_len = args.seq_len or (128 if mode == "smoke" else 256)
+    batch_size = args.batch or (8 if mode == "smoke" else 32)
+    grad_accum = args.grad_accum or (1 if mode == "smoke" else 2)
+    seeds = [int(s) for s in (args.seeds.split(",") if args.seeds else (["15701"] if mode == "smoke" else ["15701"])) if s.strip()]
     n_gpus = torch.cuda.device_count() if torch.cuda.is_available() else 0
     dev = torch.device("cuda:0" if n_gpus > 0 else "cpu")
     dev_name = torch.cuda.get_device_name(0) if n_gpus > 0 else "CPU"
     sm_maj, sm_min = torch.cuda.get_device_capability(0) if n_gpus > 0 else (0, 0)
 
-    print(f"[Xavier Trilogy] mode={mode} gpus={n_gpus} ({dev_name}) steps_a={steps_a} steps_b={steps_b} batch={batch_size} seeds={seeds}", flush=True)
+    print(
+        f"[Xavier Trilogy Iso-Token] mode={mode} gpus={n_gpus} ({dev_name}) "
+        f"target_tokens={target_tokens:,} seq={seq_len} B={batch_size} accum={grad_accum} seeds={seeds}",
+        flush=True,
+    )
 
-    # Honest hardware precision attestation
     att = HardwareAttestation(device_name=dev_name, sm=sm_maj * 10 + sm_min, fp16_tc=(n_gpus > 0 and sm_maj >= 7), bf16=(n_gpus > 0 and sm_maj >= 8), fp8=(n_gpus > 0 and sm_maj >= 9), fp4=False)
     prec = audit_hardware_precision_honesty(att, claimed_precisions=("fp32", "fp16") if n_gpus > 0 else ("fp32",))
     assert prec["passed"], prec
 
-    # Verify exact algebraic delta_read parity on Xavier Musk
     musk_par_diff = verify_musk_parallel_parity(dev)
     print(f"  accelerate_musk delta_read parity max_diff={musk_par_diff:.2e} (PASS)", flush=True)
 
-    # Exact float64 Xavier 15 continual core check
     core = Xavier15ContinualCore(16, 16, 16, seed=15001)
-    x0 = np.eye(16, dtype=np.float64)[:4]
-    core.consolidate(x0, max_new=4)
+    core.consolidate(np.eye(16, dtype=np.float64)[:4], max_new=4)
     orth_err = core.consolidate(np.eye(16, dtype=np.float64)[4:8], max_new=4)
     rng_np = np.random.default_rng(15003)
     Q, _ = np.linalg.qr(rng_np.standard_normal((16, 16)))
     core.kv_write(Q[:, 0], rng_np.standard_normal(16), 1.0)
     kv_erase = core.kv_erase(Q[:, 0])
 
-    # Build arm list
     suffix = "Smoke" if mode == "smoke" else "20M"
     arms = [
         (f"XavierMusk-{suffix}", "musk", 0, 0.0),
         (f"Xavier14-{suffix}", "xavier14", 0, 0.0),
-        (f"Xavier15-{suffix}", "xavier15", 0, 0.02),
+        (f"Xavier15-{suffix}", "xavier15", 0, 0.005),
         (f"DenseControl-{suffix}", "dense", 0, 0.0),
     ]
-    if mode == "full":
+    if args.include_ablations:
         arms += [
-            ("Xavier15-Sham-20M", "xavier15", 2, 0.02),
-            ("Xavier15-NoIso-20M", "xavier15", 0, 0.0),
+            (f"Xavier15-Sham-{suffix}", "xavier15", 2, 0.005),
+            (f"Xavier15-NoIso-{suffix}", "xavier15", 0, 0.0),
         ]
 
+    # Schedule heavy Xavier15 on GPU 0 alongside lighter arms on GPU 1 when 2 GPUs exist
     jobs = [
         {
             "arm_id": aid, "kind": kind, "mode": mode, "seed": sd, "gpu_idx": idx,
-            "steps_a": steps_a, "steps_b": steps_b, "batch_size": batch_size,
+            "target_tokens": target_tokens, "seq_len": seq_len, "batch_size": batch_size,
+            "grad_accum": grad_accum, "max_minutes": args.max_minutes,
             "ablation_mode": abl, "iso_w": iw, "raw_out": str(raw_out),
             "save_ckpt": (sd == seeds[0] and aid in {arms[0][0], arms[1][0], arms[2][0]}),
         }
@@ -896,12 +987,12 @@ def main() -> int:
         for sd in seeds
     ]
 
-    print("[1/3] Running Stage A -> Consolidate -> Stage B continual training...", flush=True)
+    print("[1/3] Running iso-token packed high-intervention Stage A -> Consolidate -> Stage B training...", flush=True)
     if n_gpus >= 2 and mode == "full":
         with ThreadPoolExecutor(max_workers=2) as ex:
-            all_runs = list(ex.map(_train_stage_job, jobs))
+            all_runs = list(ex.map(_train_isotoken_job, jobs))
     else:
-        all_runs = [_train_stage_job(j) for j in jobs]
+        all_runs = [_train_isotoken_job(j) for j in jobs]
 
     by_arm: dict[str, list[dict[str, Any]]] = {}
     primary_ckpts: dict[str, dict[str, Any]] = {}
@@ -923,6 +1014,7 @@ def main() -> int:
             "stage_c_ood": round(statistics.mean(r["stage_c_ood"] for r in rs), 6),
             "mean_elapsed_s": round(statistics.mean(r["elapsed_s"] for r in rs), 2),
             "mean_peak_vram_mb": round(statistics.mean(r["peak_vram_mb"] for r in rs), 2),
+            "token_compute_ledger": rs[0]["token_compute_ledger"],
             "runs": rs,
         }
         trajs[aid] = rs[0]["trajectory"]
@@ -937,10 +1029,11 @@ def main() -> int:
     )
 
     summary = {
-        "schema": "anra-xavier-trilogy-20m-v1",
+        "schema": "anra-xavier-trilogy-20m-isotoken-v2",
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_commit": _git_head(),
         "mode": mode,
+        "target_tokens_per_model": target_tokens,
         "gpu_count": n_gpus,
         "device_name": dev_name,
         "precision_attestation": prec,

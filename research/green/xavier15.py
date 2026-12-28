@@ -125,6 +125,7 @@ class X15BlockTorch(nn.Module):
         E, Fdim = cfg.n_experts, cfg.d_ff
         self.cfg = cfg
         self.parallel_delta = parallel_delta
+        self._win_mask_cache: dict[tuple[int, str], torch.Tensor] = {}
 
         self.norm1 = nn.Parameter(torch.ones(D))
         self.q_norm = nn.Parameter(torch.ones(hd))
@@ -154,7 +155,8 @@ class X15BlockTorch(nn.Module):
         rsin: torch.Tensor,
         *,
         ablation_mode: int = 0,
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        need_probs: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None]:
         B, T, D = x.shape
         H, hd = self.cfg.n_heads, D // self.cfg.n_heads
         win = self.cfg.window
@@ -171,16 +173,32 @@ class X15BlockTorch(nn.Module):
         kr = _rope_apply(k, rcos, rsin).transpose(1, 2)
         vv = v.transpose(1, 2)
 
-        # FP16-safe windowed causal attention mask (never -1e9!)
-        idx = torch.arange(T, device=x.device)
-        diff = idx[:, None] - idx[None, :]
-        allowed = (diff >= 0) & (diff < win)
-        scores = torch.matmul(qr.float(), kr.float().transpose(-2, -1)) * (1.0 / math.sqrt(hd))
-        neg_val = -1e4 if scores.dtype == torch.float16 else -1e9
-        scores = scores.masked_fill(~allowed[None, None, :, :], neg_val)
-        probs = F.softmax(scores, dim=-1)
-        ctx = torch.matmul(probs, vv.float()).transpose(1, 2).contiguous().view(B, T, D)
-        attn_out = F.linear(ctx.type_as(x), self.wo)
+        if not need_probs:
+            if win >= T:
+                ctx = F.scaled_dot_product_attention(qr, kr, vv, is_causal=True)
+            else:
+                mkey = (T, str(x.device))
+                allowed = self._win_mask_cache.get(mkey)
+                if allowed is None:
+                    idx = torch.arange(T, device=x.device)
+                    diff = idx[:, None] - idx[None, :]
+                    allowed = (diff >= 0) & (diff < win)
+                    self._win_mask_cache[mkey] = allowed
+                ctx = F.scaled_dot_product_attention(qr, kr, vv, attn_mask=allowed)
+            probs = None
+            ctx = ctx.transpose(1, 2).contiguous().view(B, T, D)
+            attn_out = F.linear(ctx.type_as(x), self.wo)
+        else:
+            # Exact eager FP32 windowed causal attention (used only when probs are requested)
+            idx = torch.arange(T, device=x.device)
+            diff = idx[:, None] - idx[None, :]
+            allowed = (diff >= 0) & (diff < win)
+            scores = torch.matmul(qr.float(), kr.float().transpose(-2, -1)) * (1.0 / math.sqrt(hd))
+            neg_val = -1e4 if scores.dtype == torch.float16 else -1e9
+            scores = scores.masked_fill(~allowed[None, None, :, :], neg_val)
+            probs = F.softmax(scores, dim=-1)
+            ctx = torch.matmul(probs, vv.float()).transpose(1, 2).contiguous().view(B, T, D)
+            attn_out = F.linear(ctx.type_as(x), self.wo)
 
         # Multi-head Fast Delta-KV associative state (exact float32 recurrence)
         mk_qr = F.linear(n1, self.mk_q).float().view(B, T, Hkv, K)
@@ -354,6 +372,7 @@ class Xavier15Torch(nn.Module):
         *,
         max_k: int | None = None,
         ablation_mode: int = 0,
+        need_probs: bool = False,
     ) -> dict[str, Any]:
         B, T = tokens.shape
         tok = tokens.clamp(0, self.cfg.vocab_size - 1)
@@ -362,7 +381,7 @@ class Xavier15Torch(nn.Module):
         c5 = self._causal_conv(h_emb, self.conv5_w, self.conv5_b, 5)
         h0 = h_emb + F.silu(c3 + c5)
 
-        h_stem, r_stem, p_stem = self.stem(h0, self.rope_cos, self.rope_sin, ablation_mode=ablation_mode)
+        h_stem, r_stem, p_stem = self.stem(h0, self.rope_cos, self.rope_sin, ablation_mode=ablation_mode, need_probs=need_probs)
         K_max = self.cfg.max_thought_steps if max_k is None else min(int(max_k), self.cfg.max_thought_steps)
 
         h_cur = h_stem
@@ -377,7 +396,7 @@ class Xavier15Torch(nn.Module):
 
         for k in range(K_max):
             h_in = h_cur + 0.25 * h_stem + self.step_emb[k][None, None, :]
-            h_next, r_th, p_th = self.thought(h_in, self.rope_cos, self.rope_sin, ablation_mode=ablation_mode)
+            h_next, r_th, p_th = self.thought(h_in, self.rope_cos, self.rope_sin, ablation_mode=ablation_mode, need_probs=need_probs)
             hidden_states.append(h_next)
             attn_probs.append(p_th)
             routes.append(r_th)
@@ -415,6 +434,7 @@ def x15_composite_loss(
     targets: torch.Tensor,
     loss_mask: torch.Tensor,
     *,
+    conf_mask: torch.Tensor | None = None,
     iso_w: float = 0.02,
     spec_w: float = 0.01,
     kl_w: float = 0.001,
@@ -446,7 +466,9 @@ def x15_composite_loss(
         with torch.no_grad():
             corr = (logits.detach().float().argmax(dim=-1) == targets).float()
         conf = meta["conf"].float().clamp(1e-6, 1.0 - 1e-6)
-        l_conf = (F.binary_cross_entropy(conf, corr, reduction="none") * loss_mask.float()).sum() / denom
+        cm = conf_mask.float() if conf_mask is not None else loss_mask.float()
+        c_denom = cm.sum().clamp_min(1.0)
+        l_conf = (F.binary_cross_entropy(conf, corr, reduction="none") * cm).sum() / c_denom
 
     # Geometric prior KL halting regularization
     ph = meta["p_halt"].float().clamp(1e-6, 1.0)
