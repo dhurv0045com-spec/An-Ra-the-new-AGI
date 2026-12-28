@@ -1359,3 +1359,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Refresh recovered 228/256 and 241/256 versus frozen 219 and 237. Neither refresh nor exploration met the registered rule. Preserve frozen as default.
 - The uniform library recovered all 20 missed refresh parity rules without other exact changes. Mixed recovered none. All refits replayed. The targeted library includes every parity target.
 - Symbolic CPU only. No neural qualification or sealed confirmation. Raw histories remain outside Git in ../M4-a9e491e5.
+
+### 2026-12-28 | Codex | DIA-35 | Register the mixed-rule search comparison
+- Froze four arms and four panels, duplicate-function rejection, common fixed transcripts, matched proposal counts, failure attribution and gates before execution.
+- Palantiri brief and design completed. Platform preflight running. No results yet.
