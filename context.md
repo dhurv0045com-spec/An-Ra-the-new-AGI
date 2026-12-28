@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-39](docs/BALAH/DIA39.md) | Isolate missed replication. A recheck helped with independent errors but hurt with echo. Test a ranking policy learned from older decisions. |
 | [DIA-38](docs/BALAH/DIA38.md) | Keep Active as default. Guard flagged 53 late errors correctly and one falsely. Test verification within the same budget and with unreliable replies. |
 | [DIA-37](docs/BALAH/DIA37.md) | Fixed Repair missed replication. Four adaptive questions helped twice, at five searches per world. Test late corruption with matched computation. |
 | [DIA-36](docs/BALAH/DIA36.md) | Flex improved clean six-input search. Noisy five-input cases regressed. Test observation reliability during pruning on frozen transcripts. |

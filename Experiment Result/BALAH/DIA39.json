@@ -1,0 +1,3504 @@
+{
+  "study_id": "DIA-39",
+  "registration": "1dfc6a5d",
+  "correction": "8f441d3c",
+  "original": "6f486753",
+  "corrected_early_alignment": 9,
+  "original_alignment": 225,
+  "decision": "do not promote",
+  "score_units": "expected exact counts per cohort",
+  "cohorts": {
+    "smoke": {
+      "history_digest": "e4e77315a726296204dc2f815ee90b050b4df6734beed6c47b465e06619ee1c7",
+      "source": "53cd3006b6f2770e5a4423411c0f9e04ce258e5b",
+      "protocol": "4f80423ef6336e54dd6cfa7f9206d29bd8f8b8a9da77e0129a8f9ad8c0fdd096",
+      "jobs": 54,
+      "causal": {
+        "future_sensitivity": 0.16666666666666666,
+        "max_future_leak": 0.0
+      },
+      "resume": "RESUME_BIT_EXACT",
+      "stage0": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "PASS": 4
+      },
+      "stage2": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 2,
+        "PASS": 1
+      },
+      "stage2_matched": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "PASS": 2
+      },
+      "late_exposure": {
+        "guard": 324,
+        "hold": 315,
+        "isolate": 323,
+        "random": 323,
+        "repeat": 323,
+        "split": 323
+      },
+      "passes": false,
+      "scientifically_complete": false,
+      "distinct_fits": 144,
+      "logical_fits": 675,
+      "replayed": true,
+      "scalar_audit": {
+        "late": {
+          "worlds": 9,
+          "covered": 8,
+          "ambiguous": 8,
+          "absent_and_wrong": 1,
+          "singleton": 1,
+          "none": 0,
+          "wrong": 6
+        },
+        "clean": {
+          "worlds": 9,
+          "covered": 8,
+          "ambiguous": 7,
+          "absent_and_wrong": 1,
+          "singleton": 2,
+          "none": 0,
+          "wrong": 4
+        },
+        "mixed": {
+          "worlds": 9,
+          "covered": 4,
+          "ambiguous": 6,
+          "absent_and_wrong": 5,
+          "singleton": 3,
+          "none": 0,
+          "wrong": 7
+        }
+      },
+      "unchanged_clean_late": true,
+      "trial_cpu_seconds": 1.84375,
+      "replay_cpu_seconds": 1.78125
+    },
+    "study": {
+      "history_digest": "60b67fe49627db8fd150a998b854a68f87be0302697f5ef96716c51f59952c35",
+      "source": "53cd3006b6f2770e5a4423411c0f9e04ce258e5b",
+      "protocol": "d4f38a398c27a407dc435dd855c54a28a9e9f778c8c8cf14ef2726400d959a63",
+      "jobs": 648,
+      "causal": {
+        "future_sensitivity": 0.16666666666666666,
+        "max_future_leak": 0.0
+      },
+      "resume": "RESUME_BIT_EXACT",
+      "stage0": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "PASS": 4
+      },
+      "stage2": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 2,
+        "PASS": 1
+      },
+      "stage2_matched": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "PASS": 2
+      },
+      "late_exposure": {
+        "guard": 3888,
+        "hold": 3780,
+        "isolate": 3855,
+        "random": 3856,
+        "repeat": 3856,
+        "split": 3856
+      },
+      "passes": false,
+      "scientifically_complete": false,
+      "distinct_fits": 1728,
+      "logical_fits": 8100,
+      "replayed": true,
+      "scalar_audit": {
+        "late": {
+          "worlds": 108,
+          "covered": 90,
+          "ambiguous": 76,
+          "absent_and_wrong": 18,
+          "singleton": 32,
+          "none": 0,
+          "wrong": 54
+        },
+        "clean": {
+          "worlds": 108,
+          "covered": 90,
+          "ambiguous": 68,
+          "absent_and_wrong": 18,
+          "singleton": 40,
+          "none": 0,
+          "wrong": 26
+        },
+        "mixed": {
+          "worlds": 108,
+          "covered": 54,
+          "ambiguous": 64,
+          "absent_and_wrong": 50,
+          "singleton": 40,
+          "none": 4,
+          "wrong": 71
+        }
+      },
+      "unchanged_clean_late": true,
+      "trial_cpu_seconds": 31.859375,
+      "replay_cpu_seconds": 29.859375,
+      "primary": {
+        "clean": {
+          "ambiguous": 68,
+          "echo": {
+            "guard": {
+              "buys": 108,
+              "correct": 10125.0,
+              "damaged": 3.5,
+              "exact": 81.5,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 3.0,
+              "reserved_acc": 0.9765625,
+              "switches": 14.0,
+              "wasted": 94.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 10111.0,
+              "damaged": 0,
+              "exact": 82.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9752121913580247,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 68,
+              "correct": 10004.75,
+              "damaged": 11.0,
+              "exact": 72.5,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 1.5,
+              "reserved_acc": 0.9649643132716049,
+              "switches": 20.5,
+              "wasted": 47.5
+            },
+            "random": {
+              "buys": 68,
+              "correct": 10091.25,
+              "damaged": 0.75,
+              "exact": 81.25,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9733072916666666,
+              "switches": 1.75,
+              "wasted": 66.25
+            },
+            "repeat": {
+              "buys": 68,
+              "correct": 10135.0,
+              "damaged": 0,
+              "exact": 83.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 1.0,
+              "reserved_acc": 0.9775270061728395,
+              "switches": 2.0,
+              "wasted": 66.0
+            },
+            "split": {
+              "buys": 68,
+              "correct": 10098.25,
+              "damaged": 3.5,
+              "exact": 79.25,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0.75,
+              "reserved_acc": 0.9739824459876543,
+              "switches": 7.75,
+              "wasted": 60.25
+            }
+          },
+          "empty": 0,
+          "false_alarm": 1,
+          "independent": {
+            "guard": {
+              "buys": 108,
+              "correct": 10125.0,
+              "damaged": 3.5,
+              "exact": 81.5,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 3.0,
+              "reserved_acc": 0.9765625,
+              "switches": 14.0,
+              "wasted": 94.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 10111.0,
+              "damaged": 0,
+              "exact": 82.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9752121913580247,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 68,
+              "correct": 10004.75,
+              "damaged": 11.0,
+              "exact": 72.5,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 1.5,
+              "reserved_acc": 0.9649643132716049,
+              "switches": 20.5,
+              "wasted": 47.5
+            },
+            "random": {
+              "buys": 68,
+              "correct": 10091.25,
+              "damaged": 0.75,
+              "exact": 81.25,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9733072916666666,
+              "switches": 1.75,
+              "wasted": 66.25
+            },
+            "repeat": {
+              "buys": 68,
+              "correct": 10097.5,
+              "damaged": 4.0,
+              "exact": 78.75,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0.75,
+              "reserved_acc": 0.9739101080246914,
+              "switches": 7.75,
+              "wasted": 60.25
+            },
+            "split": {
+              "buys": 68,
+              "correct": 10098.25,
+              "damaged": 3.5,
+              "exact": 79.25,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0.75,
+              "reserved_acc": 0.9739824459876543,
+              "switches": 7.75,
+              "wasted": 60.25
+            }
+          },
+          "localized": 0,
+          "missed": 0,
+          "n": 108,
+          "reliable": {
+            "guard": {
+              "buys": 108,
+              "correct": 10175.0,
+              "damaged": 0,
+              "exact": 86.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 4.0,
+              "reserved_acc": 0.9813850308641975,
+              "switches": 10.0,
+              "wasted": 98.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 10111.0,
+              "damaged": 0,
+              "exact": 82.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9752121913580247,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 68,
+              "correct": 10132.0,
+              "damaged": 0,
+              "exact": 84.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 2.0,
+              "reserved_acc": 0.9772376543209876,
+              "switches": 6.0,
+              "wasted": 62.0
+            },
+            "random": {
+              "buys": 68,
+              "correct": 10102.0,
+              "damaged": 0,
+              "exact": 82.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9743441358024691,
+              "switches": 1.0,
+              "wasted": 67.0
+            },
+            "repeat": {
+              "buys": 68,
+              "correct": 10135.0,
+              "damaged": 0,
+              "exact": 83.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 1.0,
+              "reserved_acc": 0.9775270061728395,
+              "switches": 2.0,
+              "wasted": 66.0
+            },
+            "split": {
+              "buys": 68,
+              "correct": 10123.0,
+              "damaged": 0,
+              "exact": 83.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 1.0,
+              "reserved_acc": 0.9763695987654321,
+              "switches": 4.0,
+              "wasted": 64.0
+            }
+          }
+        },
+        "late": {
+          "ambiguous": 76,
+          "echo": {
+            "guard": {
+              "buys": 108,
+              "correct": 9764.5,
+              "damaged": 8.75,
+              "exact": 54.25,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 9.0,
+              "reserved_acc": 0.9417920524691358,
+              "switches": 36.0,
+              "wasted": 72.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9764.0,
+              "damaged": 0,
+              "exact": 54.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9417438271604939,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 75,
+              "correct": 9827.25,
+              "damaged": 6.25,
+              "exact": 58.25,
+              "fits": 432,
+              "labels": 3855,
+              "repaired": 10.5,
+              "reserved_acc": 0.9478443287037037,
+              "switches": 28.75,
+              "wasted": 46.25
+            },
+            "random": {
+              "buys": 76,
+              "correct": 9770.25,
+              "damaged": 0.25,
+              "exact": 54.5,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 0.75,
+              "reserved_acc": 0.9423466435185185,
+              "switches": 1.25,
+              "wasted": 74.75
+            },
+            "repeat": {
+              "buys": 76,
+              "correct": 9680.0,
+              "damaged": 12.0,
+              "exact": 43.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 1.0,
+              "reserved_acc": 0.933641975308642,
+              "switches": 14.0,
+              "wasted": 62.0
+            },
+            "split": {
+              "buys": 76,
+              "correct": 9791.25,
+              "damaged": 3.5,
+              "exact": 55.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 4.5,
+              "reserved_acc": 0.9443721064814815,
+              "switches": 10.5,
+              "wasted": 65.5
+            }
+          },
+          "empty": 0,
+          "false_alarm": 0,
+          "independent": {
+            "guard": {
+              "buys": 108,
+              "correct": 9764.5,
+              "damaged": 8.75,
+              "exact": 54.25,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 9.0,
+              "reserved_acc": 0.9417920524691358,
+              "switches": 36.0,
+              "wasted": 72.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9764.0,
+              "damaged": 0,
+              "exact": 54.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9417438271604939,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 75,
+              "correct": 9827.25,
+              "damaged": 6.25,
+              "exact": 58.25,
+              "fits": 432,
+              "labels": 3855,
+              "repaired": 10.5,
+              "reserved_acc": 0.9478443287037037,
+              "switches": 28.75,
+              "wasted": 46.25
+            },
+            "random": {
+              "buys": 76,
+              "correct": 9770.25,
+              "damaged": 0.25,
+              "exact": 54.5,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 0.75,
+              "reserved_acc": 0.9423466435185185,
+              "switches": 1.25,
+              "wasted": 74.75
+            },
+            "repeat": {
+              "buys": 76,
+              "correct": 9805.5,
+              "damaged": 3.25,
+              "exact": 56.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 5.25,
+              "reserved_acc": 0.9457465277777778,
+              "switches": 11.5,
+              "wasted": 64.5
+            },
+            "split": {
+              "buys": 76,
+              "correct": 9791.25,
+              "damaged": 3.5,
+              "exact": 55.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 4.5,
+              "reserved_acc": 0.9443721064814815,
+              "switches": 10.5,
+              "wasted": 65.5
+            }
+          },
+          "localized": 30,
+          "missed": 78,
+          "n": 108,
+          "reliable": {
+            "guard": {
+              "buys": 108,
+              "correct": 9911.0,
+              "damaged": 0,
+              "exact": 66.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 12.0,
+              "reserved_acc": 0.9559220679012346,
+              "switches": 28.0,
+              "wasted": 80.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9764.0,
+              "damaged": 0,
+              "exact": 54.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9417438271604939,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 75,
+              "correct": 9951.0,
+              "damaged": 0,
+              "exact": 68.0,
+              "fits": 432,
+              "labels": 3855,
+              "repaired": 14.0,
+              "reserved_acc": 0.9597800925925926,
+              "switches": 19.0,
+              "wasted": 56.0
+            },
+            "random": {
+              "buys": 76,
+              "correct": 9773.0,
+              "damaged": 0,
+              "exact": 55.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 1.0,
+              "reserved_acc": 0.9426118827160493,
+              "switches": 1.0,
+              "wasted": 75.0
+            },
+            "repeat": {
+              "buys": 76,
+              "correct": 9858.0,
+              "damaged": 0,
+              "exact": 61.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 7.0,
+              "reserved_acc": 0.9508101851851852,
+              "switches": 9.0,
+              "wasted": 67.0
+            },
+            "split": {
+              "buys": 76,
+              "correct": 9839.0,
+              "damaged": 0,
+              "exact": 60.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 6.0,
+              "reserved_acc": 0.9489776234567902,
+              "switches": 8.0,
+              "wasted": 68.0
+            }
+          }
+        },
+        "mixed": {
+          "ambiguous": 64,
+          "echo": {
+            "guard": {
+              "buys": 108,
+              "correct": 9473.75,
+              "damaged": 7.25,
+              "exact": 39.5,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 9.75,
+              "reserved_acc": 0.9137490354938271,
+              "switches": 42.75,
+              "wasted": 65.25
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9430.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9095293209876543,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 64,
+              "correct": 9540.25,
+              "damaged": 4.25,
+              "exact": 40.25,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 7.5,
+              "reserved_acc": 0.9201630015432098,
+              "switches": 29.25,
+              "wasted": 34.75
+            },
+            "random": {
+              "buys": 64,
+              "correct": 9441.25,
+              "damaged": 0.25,
+              "exact": 37.5,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 0.75,
+              "reserved_acc": 0.9106143904320988,
+              "switches": 2.5,
+              "wasted": 61.5
+            },
+            "repeat": {
+              "buys": 64,
+              "correct": 9426.0,
+              "damaged": 4.0,
+              "exact": 35.0,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 2.0,
+              "reserved_acc": 0.9091435185185185,
+              "switches": 11.0,
+              "wasted": 53.0
+            },
+            "split": {
+              "buys": 64,
+              "correct": 9519.5,
+              "damaged": 1.75,
+              "exact": 40.5,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 5.25,
+              "reserved_acc": 0.9181616512345679,
+              "switches": 13.0,
+              "wasted": 51.0
+            }
+          },
+          "empty": 4,
+          "false_alarm": 9,
+          "independent": {
+            "guard": {
+              "buys": 108,
+              "correct": 9473.75,
+              "damaged": 7.25,
+              "exact": 39.5,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 9.75,
+              "reserved_acc": 0.9137490354938271,
+              "switches": 42.75,
+              "wasted": 65.25
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9430.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9095293209876543,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 64,
+              "correct": 9540.25,
+              "damaged": 4.25,
+              "exact": 40.25,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 7.5,
+              "reserved_acc": 0.9201630015432098,
+              "switches": 29.25,
+              "wasted": 34.75
+            },
+            "random": {
+              "buys": 64,
+              "correct": 9441.25,
+              "damaged": 0.25,
+              "exact": 37.5,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 0.75,
+              "reserved_acc": 0.9106143904320988,
+              "switches": 2.5,
+              "wasted": 61.5
+            },
+            "repeat": {
+              "buys": 64,
+              "correct": 9509.5,
+              "damaged": 2.75,
+              "exact": 40.25,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 6.0,
+              "reserved_acc": 0.9171971450617284,
+              "switches": 14.5,
+              "wasted": 49.5
+            },
+            "split": {
+              "buys": 64,
+              "correct": 9519.5,
+              "damaged": 1.75,
+              "exact": 40.5,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 5.25,
+              "reserved_acc": 0.9181616512345679,
+              "switches": 13.0,
+              "wasted": 51.0
+            }
+          },
+          "localized": 25,
+          "missed": 83,
+          "n": 108,
+          "reliable": {
+            "guard": {
+              "buys": 108,
+              "correct": 9657.0,
+              "damaged": 0,
+              "exact": 50.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 13.0,
+              "reserved_acc": 0.9314236111111112,
+              "switches": 38.0,
+              "wasted": 70.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9430.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9095293209876543,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 64,
+              "correct": 9666.0,
+              "damaged": 1.0,
+              "exact": 46.0,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 10.0,
+              "reserved_acc": 0.9322916666666666,
+              "switches": 24.0,
+              "wasted": 40.0
+            },
+            "random": {
+              "buys": 64,
+              "correct": 9454.0,
+              "damaged": 0,
+              "exact": 38.0,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 1.0,
+              "reserved_acc": 0.9118441358024691,
+              "switches": 2.0,
+              "wasted": 62.0
+            },
+            "repeat": {
+              "buys": 64,
+              "correct": 9559.0,
+              "damaged": 2.0,
+              "exact": 43.0,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 8.0,
+              "reserved_acc": 0.9219714506172839,
+              "switches": 14.0,
+              "wasted": 50.0
+            },
+            "split": {
+              "buys": 64,
+              "correct": 9580.0,
+              "damaged": 1.0,
+              "exact": 43.0,
+              "fits": 432,
+              "labels": 3844,
+              "repaired": 7.0,
+              "reserved_acc": 0.9239969135802469,
+              "switches": 13.0,
+              "wasted": 51.0
+            }
+          }
+        }
+      },
+      "paired": {
+        "guard": {
+          "better": 22,
+          "ci95_pp": [
+            -1.3888888888888888,
+            8.796296296296296
+          ],
+          "delta_pp": 3.7037037037037037,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 76,
+          "worse": 10,
+          "worst_cell": "five/clean/independent",
+          "worst_reserved_pp": -1.432291666666674
+        },
+        "hold": {
+          "better": 14,
+          "ci95_pp": [
+            -1.3888888888888888,
+            9.722222222222223
+          ],
+          "delta_pp": 3.935185185185185,
+          "no_extra_cost": false,
+          "passes": false,
+          "tied": 69,
+          "worse": 25,
+          "worst_cell": "five/clean/independent",
+          "worst_reserved_pp": -1.699942129629639
+        },
+        "random": {
+          "better": 13,
+          "ci95_pp": [
+            -1.8518518518518516,
+            9.027777777777777
+          ],
+          "delta_pp": 3.4722222222222223,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 71,
+          "worse": 24,
+          "worst_cell": "five/clean/independent",
+          "worst_reserved_pp": -1.540798611111116
+        },
+        "repeat": {
+          "better": 8,
+          "ci95_pp": [
+            -2.083333333333333,
+            6.712962962962964
+          ],
+          "delta_pp": 2.0833333333333335,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 87,
+          "worse": 13,
+          "worst_cell": "five/clean/echo",
+          "worst_reserved_pp": -1.699942129629639
+        },
+        "split": {
+          "better": 8,
+          "ci95_pp": [
+            -0.6944444444444444,
+            7.4074074074074066
+          ],
+          "delta_pp": 3.009259259259259,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 89,
+          "worse": 11,
+          "worst_cell": "five/clean/independent",
+          "worst_reserved_pp": -1.584201388888895
+        }
+      },
+      "expected_exact": {
+        "clean": {
+          "guard": [
+            86.0,
+            84.2,
+            81.5,
+            78.8,
+            77.0
+          ],
+          "hold": [
+            82.0,
+            82.0,
+            82.0,
+            82.0,
+            82.0
+          ],
+          "isolate": [
+            84.0,
+            79.4,
+            72.5,
+            65.6,
+            61.0
+          ],
+          "random": [
+            82.0,
+            81.7,
+            81.25,
+            80.8,
+            80.5
+          ],
+          "repeat": [
+            83.0,
+            81.3,
+            78.75,
+            76.2,
+            74.5
+          ],
+          "split": [
+            83.0,
+            81.5,
+            79.25,
+            77.0,
+            75.5
+          ]
+        },
+        "late": {
+          "guard": [
+            66.0,
+            61.3,
+            54.25,
+            47.2,
+            42.5
+          ],
+          "hold": [
+            54.0,
+            54.0,
+            54.0,
+            54.0,
+            54.0
+          ],
+          "isolate": [
+            68.0,
+            64.1,
+            58.25,
+            52.4,
+            48.5
+          ],
+          "random": [
+            55.0,
+            54.8,
+            54.5,
+            54.2,
+            54.0
+          ],
+          "repeat": [
+            61.0,
+            59.0,
+            56.0,
+            53.0,
+            51.0
+          ],
+          "split": [
+            60.0,
+            58.0,
+            55.0,
+            52.0,
+            50.0
+          ]
+        },
+        "mixed": {
+          "guard": [
+            50.0,
+            45.8,
+            39.5,
+            33.2,
+            29.0
+          ],
+          "hold": [
+            37.0,
+            37.0,
+            37.0,
+            37.0,
+            37.0
+          ],
+          "isolate": [
+            46.0,
+            43.7,
+            40.25,
+            36.8,
+            34.5
+          ],
+          "random": [
+            38.0,
+            37.8,
+            37.5,
+            37.2,
+            37.0
+          ],
+          "repeat": [
+            43.0,
+            41.9,
+            40.25,
+            38.6,
+            37.5
+          ],
+          "split": [
+            43.0,
+            42.0,
+            40.5,
+            39.0,
+            38.0
+          ]
+        }
+      },
+      "independent_error_rates": [
+        0,
+        0.1,
+        0.25,
+        0.4,
+        0.5
+      ],
+      "panels": {
+        "five": {
+          "clean": {
+            "independent": {
+              "guard": [
+                26.75,
+                3371.75
+              ],
+              "hold": [
+                28.0,
+                3381.0
+              ],
+              "isolate": [
+                24.25,
+                3322.25
+              ],
+              "random": [
+                27.75,
+                3375.5
+              ],
+              "repeat": [
+                27.5,
+                3374.0
+              ],
+              "split": [
+                27.5,
+                3377.0
+              ]
+            },
+            "echo": {
+              "guard": [
+                26.75,
+                3371.75
+              ],
+              "hold": [
+                28.0,
+                3381.0
+              ],
+              "isolate": [
+                24.25,
+                3322.25
+              ],
+              "random": [
+                27.75,
+                3375.5
+              ],
+              "repeat": [
+                28.0,
+                3381.0
+              ],
+              "split": [
+                27.5,
+                3377.0
+              ]
+            },
+            "reliable": {
+              "guard": [
+                30.0,
+                3397.0
+              ],
+              "hold": [
+                28.0,
+                3381.0
+              ],
+              "isolate": [
+                28.0,
+                3373.0
+              ],
+              "random": [
+                28.0,
+                3381.0
+              ],
+              "repeat": [
+                28.0,
+                3381.0
+              ],
+              "split": [
+                28.0,
+                3381.0
+              ]
+            }
+          },
+          "late": {
+            "independent": {
+              "guard": [
+                13.5,
+                3206.5
+              ],
+              "hold": [
+                11.0,
+                3183.0
+              ],
+              "isolate": [
+                15.75,
+                3235.5
+              ],
+              "random": [
+                11.75,
+                3190.75
+              ],
+              "repeat": [
+                12.0,
+                3201.5
+              ],
+              "split": [
+                12.0,
+                3201.75
+              ]
+            },
+            "echo": {
+              "guard": [
+                13.5,
+                3206.5
+              ],
+              "hold": [
+                11.0,
+                3183.0
+              ],
+              "isolate": [
+                15.75,
+                3235.5
+              ],
+              "random": [
+                11.75,
+                3190.75
+              ],
+              "repeat": [
+                9.0,
+                3166.0
+              ],
+              "split": [
+                12.0,
+                3201.75
+              ]
+            },
+            "reliable": {
+              "guard": [
+                16.0,
+                3246.0
+              ],
+              "hold": [
+                11.0,
+                3183.0
+              ],
+              "isolate": [
+                18.0,
+                3283.0
+              ],
+              "random": [
+                12.0,
+                3192.0
+              ],
+              "repeat": [
+                13.0,
+                3219.0
+              ],
+              "split": [
+                13.0,
+                3219.0
+              ]
+            }
+          },
+          "mixed": {
+            "independent": {
+              "guard": [
+                10.25,
+                3108.5
+              ],
+              "hold": [
+                8.0,
+                3078.0
+              ],
+              "isolate": [
+                11.25,
+                3117.25
+              ],
+              "random": [
+                8.0,
+                3076.0
+              ],
+              "repeat": [
+                10.75,
+                3112.25
+              ],
+              "split": [
+                10.25,
+                3110.5
+              ]
+            },
+            "echo": {
+              "guard": [
+                10.25,
+                3108.5
+              ],
+              "hold": [
+                8.0,
+                3078.0
+              ],
+              "isolate": [
+                11.25,
+                3117.25
+              ],
+              "random": [
+                8.0,
+                3076.0
+              ],
+              "repeat": [
+                8.0,
+                3075.0
+              ],
+              "split": [
+                10.25,
+                3110.5
+              ]
+            },
+            "reliable": {
+              "guard": [
+                13.0,
+                3176.0
+              ],
+              "hold": [
+                8.0,
+                3078.0
+              ],
+              "isolate": [
+                13.0,
+                3173.0
+              ],
+              "random": [
+                8.0,
+                3078.0
+              ],
+              "repeat": [
+                12.0,
+                3148.0
+              ],
+              "split": [
+                11.0,
+                3142.0
+              ]
+            }
+          }
+        },
+        "four": {
+          "clean": {
+            "independent": {
+              "guard": [
+                34.5,
+                3439.25
+              ],
+              "hold": [
+                35.0,
+                3448.0
+              ],
+              "isolate": [
+                28.0,
+                3395.25
+              ],
+              "random": [
+                34.5,
+                3440.5
+              ],
+              "repeat": [
+                31.75,
+                3430.25
+              ],
+              "split": [
+                32.25,
+                3433.0
+              ]
+            },
+            "echo": {
+              "guard": [
+                34.5,
+                3439.25
+              ],
+              "hold": [
+                35.0,
+                3448.0
+              ],
+              "isolate": [
+                28.0,
+                3395.25
+              ],
+              "random": [
+                34.5,
+                3440.5
+              ],
+              "repeat": [
+                35.0,
+                3448.0
+              ],
+              "split": [
+                32.25,
+                3433.0
+              ]
+            },
+            "reliable": {
+              "guard": [
+                35.0,
+                3448.0
+              ],
+              "hold": [
+                35.0,
+                3448.0
+              ],
+              "isolate": [
+                35.0,
+                3448.0
+              ],
+              "random": [
+                35.0,
+                3448.0
+              ],
+              "repeat": [
+                35.0,
+                3448.0
+              ],
+              "split": [
+                35.0,
+                3448.0
+              ]
+            }
+          },
+          "late": {
+            "independent": {
+              "guard": [
+                25.25,
+                3331.5
+              ],
+              "hold": [
+                26.0,
+                3319.0
+              ],
+              "isolate": [
+                22.75,
+                3315.75
+              ],
+              "random": [
+                25.75,
+                3317.5
+              ],
+              "repeat": [
+                25.75,
+                3328.5
+              ],
+              "split": [
+                24.0,
+                3309.0
+              ]
+            },
+            "echo": {
+              "guard": [
+                25.25,
+                3331.5
+              ],
+              "hold": [
+                26.0,
+                3319.0
+              ],
+              "isolate": [
+                22.75,
+                3315.75
+              ],
+              "random": [
+                25.75,
+                3317.5
+              ],
+              "repeat": [
+                17.0,
+                3260.0
+              ],
+              "split": [
+                24.0,
+                3309.0
+              ]
+            },
+            "reliable": {
+              "guard": [
+                31.0,
+                3383.0
+              ],
+              "hold": [
+                26.0,
+                3319.0
+              ],
+              "isolate": [
+                29.0,
+                3367.0
+              ],
+              "random": [
+                26.0,
+                3319.0
+              ],
+              "repeat": [
+                29.0,
+                3352.0
+              ],
+              "split": [
+                27.0,
+                3327.0
+              ]
+            }
+          },
+          "mixed": {
+            "independent": {
+              "guard": [
+                17.75,
+                3244.5
+              ],
+              "hold": [
+                17.0,
+                3210.0
+              ],
+              "isolate": [
+                14.75,
+                3243.0
+              ],
+              "random": [
+                16.75,
+                3207.0
+              ],
+              "repeat": [
+                15.25,
+                3209.5
+              ],
+              "split": [
+                16.0,
+                3225.0
+              ]
+            },
+            "echo": {
+              "guard": [
+                17.75,
+                3244.5
+              ],
+              "hold": [
+                17.0,
+                3210.0
+              ],
+              "isolate": [
+                14.75,
+                3243.0
+              ],
+              "random": [
+                16.75,
+                3207.0
+              ],
+              "repeat": [
+                14.0,
+                3197.0
+              ],
+              "split": [
+                16.0,
+                3225.0
+              ]
+            },
+            "reliable": {
+              "guard": [
+                22.0,
+                3281.0
+              ],
+              "hold": [
+                17.0,
+                3210.0
+              ],
+              "isolate": [
+                18.0,
+                3283.0
+              ],
+              "random": [
+                17.0,
+                3210.0
+              ],
+              "repeat": [
+                16.0,
+                3210.0
+              ],
+              "split": [
+                17.0,
+                3237.0
+              ]
+            }
+          }
+        },
+        "six": {
+          "clean": {
+            "independent": {
+              "guard": [
+                20.25,
+                3314.0
+              ],
+              "hold": [
+                19.0,
+                3282.0
+              ],
+              "isolate": [
+                20.25,
+                3287.25
+              ],
+              "random": [
+                19.0,
+                3275.25
+              ],
+              "repeat": [
+                19.5,
+                3293.25
+              ],
+              "split": [
+                19.5,
+                3288.25
+              ]
+            },
+            "echo": {
+              "guard": [
+                20.25,
+                3314.0
+              ],
+              "hold": [
+                19.0,
+                3282.0
+              ],
+              "isolate": [
+                20.25,
+                3287.25
+              ],
+              "random": [
+                19.0,
+                3275.25
+              ],
+              "repeat": [
+                20.0,
+                3306.0
+              ],
+              "split": [
+                19.5,
+                3288.25
+              ]
+            },
+            "reliable": {
+              "guard": [
+                21.0,
+                3330.0
+              ],
+              "hold": [
+                19.0,
+                3282.0
+              ],
+              "isolate": [
+                21.0,
+                3311.0
+              ],
+              "random": [
+                19.0,
+                3273.0
+              ],
+              "repeat": [
+                20.0,
+                3306.0
+              ],
+              "split": [
+                20.0,
+                3294.0
+              ]
+            }
+          },
+          "late": {
+            "independent": {
+              "guard": [
+                15.5,
+                3226.5
+              ],
+              "hold": [
+                17.0,
+                3262.0
+              ],
+              "isolate": [
+                19.75,
+                3276.0
+              ],
+              "random": [
+                17.0,
+                3262.0
+              ],
+              "repeat": [
+                18.25,
+                3275.5
+              ],
+              "split": [
+                19.0,
+                3280.5
+              ]
+            },
+            "echo": {
+              "guard": [
+                15.5,
+                3226.5
+              ],
+              "hold": [
+                17.0,
+                3262.0
+              ],
+              "isolate": [
+                19.75,
+                3276.0
+              ],
+              "random": [
+                17.0,
+                3262.0
+              ],
+              "repeat": [
+                17.0,
+                3254.0
+              ],
+              "split": [
+                19.0,
+                3280.5
+              ]
+            },
+            "reliable": {
+              "guard": [
+                19.0,
+                3282.0
+              ],
+              "hold": [
+                17.0,
+                3262.0
+              ],
+              "isolate": [
+                21.0,
+                3301.0
+              ],
+              "random": [
+                17.0,
+                3262.0
+              ],
+              "repeat": [
+                19.0,
+                3287.0
+              ],
+              "split": [
+                20.0,
+                3293.0
+              ]
+            }
+          },
+          "mixed": {
+            "independent": {
+              "guard": [
+                11.5,
+                3120.75
+              ],
+              "hold": [
+                12.0,
+                3142.0
+              ],
+              "isolate": [
+                14.25,
+                3180.0
+              ],
+              "random": [
+                12.75,
+                3158.25
+              ],
+              "repeat": [
+                14.25,
+                3187.75
+              ],
+              "split": [
+                14.25,
+                3184.0
+              ]
+            },
+            "echo": {
+              "guard": [
+                11.5,
+                3120.75
+              ],
+              "hold": [
+                12.0,
+                3142.0
+              ],
+              "isolate": [
+                14.25,
+                3180.0
+              ],
+              "random": [
+                12.75,
+                3158.25
+              ],
+              "repeat": [
+                13.0,
+                3154.0
+              ],
+              "split": [
+                14.25,
+                3184.0
+              ]
+            },
+            "reliable": {
+              "guard": [
+                15.0,
+                3200.0
+              ],
+              "hold": [
+                12.0,
+                3142.0
+              ],
+              "isolate": [
+                15.0,
+                3210.0
+              ],
+              "random": [
+                13.0,
+                3166.0
+              ],
+              "repeat": [
+                15.0,
+                3201.0
+              ],
+              "split": [
+                15.0,
+                3201.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "repeat": {
+      "history_digest": "214dbd0d8d4f37e67e30e5d878934f4624b1af9c4d8b5c6127fd6a81db49abf1",
+      "source": "53cd3006b6f2770e5a4423411c0f9e04ce258e5b",
+      "protocol": "56ce76bb3730c4a8a3da2843e54758f436932693dfb14dafd0a56def21fc17fc",
+      "jobs": 648,
+      "causal": {
+        "future_sensitivity": 0.16666666666666666,
+        "max_future_leak": 0.0
+      },
+      "resume": "RESUME_BIT_EXACT",
+      "stage0": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 6,
+        "PASS": 4
+      },
+      "stage2": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 2,
+        "PASS": 1
+      },
+      "stage2_matched": {
+        "ADAPTER_ERROR": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "PASS": 2
+      },
+      "late_exposure": {
+        "guard": 3888,
+        "hold": 3780,
+        "isolate": 3856,
+        "random": 3856,
+        "repeat": 3856,
+        "split": 3856
+      },
+      "passes": false,
+      "scientifically_complete": false,
+      "distinct_fits": 1728,
+      "logical_fits": 8100,
+      "replayed": true,
+      "scalar_audit": {
+        "late": {
+          "worlds": 108,
+          "covered": 94,
+          "ambiguous": 76,
+          "absent_and_wrong": 14,
+          "singleton": 32,
+          "none": 0,
+          "wrong": 48
+        },
+        "clean": {
+          "worlds": 108,
+          "covered": 94,
+          "ambiguous": 68,
+          "absent_and_wrong": 12,
+          "singleton": 40,
+          "none": 0,
+          "wrong": 17
+        },
+        "mixed": {
+          "worlds": 108,
+          "covered": 56,
+          "ambiguous": 67,
+          "absent_and_wrong": 48,
+          "singleton": 32,
+          "none": 9,
+          "wrong": 71
+        }
+      },
+      "unchanged_clean_late": true,
+      "trial_cpu_seconds": 34.84375,
+      "replay_cpu_seconds": 35.34375,
+      "primary": {
+        "clean": {
+          "ambiguous": 68,
+          "echo": {
+            "guard": {
+              "buys": 108,
+              "correct": 10181.75,
+              "damaged": 5.25,
+              "exact": 88.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 2.25,
+              "reserved_acc": 0.9820360725308642,
+              "switches": 11.25,
+              "wasted": 96.75
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 10208.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9845679012345679,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 68,
+              "correct": 10072.5,
+              "damaged": 14.5,
+              "exact": 76.5,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9714988425925926,
+              "switches": 18.0,
+              "wasted": 50.0
+            },
+            "random": {
+              "buys": 68,
+              "correct": 10180.75,
+              "damaged": 2.0,
+              "exact": 89.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9819396219135802,
+              "switches": 2.0,
+              "wasted": 66.0
+            },
+            "repeat": {
+              "buys": 68,
+              "correct": 10208.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9845679012345679,
+              "switches": 0.0,
+              "wasted": 68.0
+            },
+            "split": {
+              "buys": 68,
+              "correct": 10184.25,
+              "damaged": 4.75,
+              "exact": 86.25,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9822771990740741,
+              "switches": 5.5,
+              "wasted": 62.5
+            }
+          },
+          "empty": 0,
+          "false_alarm": 2,
+          "independent": {
+            "guard": {
+              "buys": 108,
+              "correct": 10181.75,
+              "damaged": 5.25,
+              "exact": 88.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 2.25,
+              "reserved_acc": 0.9820360725308642,
+              "switches": 11.25,
+              "wasted": 96.75
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 10208.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9845679012345679,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 68,
+              "correct": 10072.5,
+              "damaged": 14.5,
+              "exact": 76.5,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9714988425925926,
+              "switches": 18.0,
+              "wasted": 50.0
+            },
+            "random": {
+              "buys": 68,
+              "correct": 10180.75,
+              "damaged": 2.0,
+              "exact": 89.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9819396219135802,
+              "switches": 2.0,
+              "wasted": 66.0
+            },
+            "repeat": {
+              "buys": 68,
+              "correct": 10172.5,
+              "damaged": 5.5,
+              "exact": 85.5,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9811439043209876,
+              "switches": 6.5,
+              "wasted": 61.5
+            },
+            "split": {
+              "buys": 68,
+              "correct": 10184.25,
+              "damaged": 4.75,
+              "exact": 86.25,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9822771990740741,
+              "switches": 5.5,
+              "wasted": 62.5
+            }
+          },
+          "localized": 0,
+          "missed": 0,
+          "n": 108,
+          "reliable": {
+            "guard": {
+              "buys": 108,
+              "correct": 10248.0,
+              "damaged": 0,
+              "exact": 94.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 3.0,
+              "reserved_acc": 0.9884259259259259,
+              "switches": 6.0,
+              "wasted": 102.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 10208.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9845679012345679,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 68,
+              "correct": 10214.0,
+              "damaged": 1.0,
+              "exact": 90.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9851466049382716,
+              "switches": 2.0,
+              "wasted": 66.0
+            },
+            "random": {
+              "buys": 68,
+              "correct": 10208.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9845679012345679,
+              "switches": 0.0,
+              "wasted": 68.0
+            },
+            "repeat": {
+              "buys": 68,
+              "correct": 10208.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9845679012345679,
+              "switches": 0.0,
+              "wasted": 68.0
+            },
+            "split": {
+              "buys": 68,
+              "correct": 10222.0,
+              "damaged": 0,
+              "exact": 91.0,
+              "fits": 432,
+              "labels": 3848,
+              "repaired": 0,
+              "reserved_acc": 0.9859182098765432,
+              "switches": 1.0,
+              "wasted": 67.0
+            }
+          }
+        },
+        "late": {
+          "ambiguous": 76,
+          "echo": {
+            "guard": {
+              "buys": 108,
+              "correct": 9834.5,
+              "damaged": 11.25,
+              "exact": 59.25,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 10.5,
+              "reserved_acc": 0.9485435956790124,
+              "switches": 37.0,
+              "wasted": 71.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9800.0,
+              "damaged": 0,
+              "exact": 60.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9452160493827161,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 76,
+              "correct": 9779.5,
+              "damaged": 7.75,
+              "exact": 58.25,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 6.0,
+              "reserved_acc": 0.9432388117283951,
+              "switches": 25.5,
+              "wasted": 50.5
+            },
+            "random": {
+              "buys": 76,
+              "correct": 9808.75,
+              "damaged": 1.25,
+              "exact": 59.5,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 0.75,
+              "reserved_acc": 0.9460599922839507,
+              "switches": 2.25,
+              "wasted": 73.75
+            },
+            "repeat": {
+              "buys": 76,
+              "correct": 9792.0,
+              "damaged": 3.0,
+              "exact": 59.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 2.0,
+              "reserved_acc": 0.9444444444444444,
+              "switches": 8.0,
+              "wasted": 68.0
+            },
+            "split": {
+              "buys": 76,
+              "correct": 9812.25,
+              "damaged": 2.75,
+              "exact": 61.75,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 4.5,
+              "reserved_acc": 0.9463975694444444,
+              "switches": 9.25,
+              "wasted": 66.75
+            }
+          },
+          "empty": 0,
+          "false_alarm": 1,
+          "independent": {
+            "guard": {
+              "buys": 108,
+              "correct": 9834.5,
+              "damaged": 11.25,
+              "exact": 59.25,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 10.5,
+              "reserved_acc": 0.9485435956790124,
+              "switches": 37.0,
+              "wasted": 71.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9800.0,
+              "damaged": 0,
+              "exact": 60.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9452160493827161,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 76,
+              "correct": 9779.5,
+              "damaged": 7.75,
+              "exact": 58.25,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 6.0,
+              "reserved_acc": 0.9432388117283951,
+              "switches": 25.5,
+              "wasted": 50.5
+            },
+            "random": {
+              "buys": 76,
+              "correct": 9808.75,
+              "damaged": 1.25,
+              "exact": 59.5,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 0.75,
+              "reserved_acc": 0.9460599922839507,
+              "switches": 2.25,
+              "wasted": 73.75
+            },
+            "repeat": {
+              "buys": 76,
+              "correct": 9828.5,
+              "damaged": 2.0,
+              "exact": 63.25,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 5.25,
+              "reserved_acc": 0.9479648919753086,
+              "switches": 9.25,
+              "wasted": 66.75
+            },
+            "split": {
+              "buys": 76,
+              "correct": 9812.25,
+              "damaged": 2.75,
+              "exact": 61.75,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 4.5,
+              "reserved_acc": 0.9463975694444444,
+              "switches": 9.25,
+              "wasted": 66.75
+            }
+          },
+          "localized": 30,
+          "missed": 78,
+          "n": 108,
+          "reliable": {
+            "guard": {
+              "buys": 108,
+              "correct": 10028.0,
+              "damaged": 0,
+              "exact": 74.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 14.0,
+              "reserved_acc": 0.9672067901234568,
+              "switches": 30.0,
+              "wasted": 78.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9800.0,
+              "damaged": 0,
+              "exact": 60.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9452160493827161,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 76,
+              "correct": 9890.0,
+              "damaged": 0,
+              "exact": 68.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 8.0,
+              "reserved_acc": 0.9538966049382716,
+              "switches": 12.0,
+              "wasted": 64.0
+            },
+            "random": {
+              "buys": 76,
+              "correct": 9828.0,
+              "damaged": 0,
+              "exact": 61.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 1.0,
+              "reserved_acc": 0.9479166666666666,
+              "switches": 1.0,
+              "wasted": 75.0
+            },
+            "repeat": {
+              "buys": 76,
+              "correct": 9865.0,
+              "damaged": 0,
+              "exact": 67.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 7.0,
+              "reserved_acc": 0.9514853395061729,
+              "switches": 7.0,
+              "wasted": 69.0
+            },
+            "split": {
+              "buys": 76,
+              "correct": 9859.0,
+              "damaged": 0,
+              "exact": 66.0,
+              "fits": 432,
+              "labels": 3856,
+              "repaired": 6.0,
+              "reserved_acc": 0.9509066358024691,
+              "switches": 7.0,
+              "wasted": 69.0
+            }
+          }
+        },
+        "mixed": {
+          "ambiguous": 67,
+          "echo": {
+            "guard": {
+              "buys": 108,
+              "correct": 9421.75,
+              "damaged": 6.5,
+              "exact": 40.25,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 9.75,
+              "reserved_acc": 0.9087336033950617,
+              "switches": 39.0,
+              "wasted": 69.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9398.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9064429012345679,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 67,
+              "correct": 9383.0,
+              "damaged": 4.25,
+              "exact": 36.5,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 3.75,
+              "reserved_acc": 0.9049961419753086,
+              "switches": 23.0,
+              "wasted": 44.0
+            },
+            "random": {
+              "buys": 67,
+              "correct": 9384.0,
+              "damaged": 0.25,
+              "exact": 36.75,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 0,
+              "reserved_acc": 0.9050925925925926,
+              "switches": 2.0,
+              "wasted": 65.0
+            },
+            "repeat": {
+              "buys": 67,
+              "correct": 9404.0,
+              "damaged": 2.0,
+              "exact": 35.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 0,
+              "reserved_acc": 0.9070216049382716,
+              "switches": 8.0,
+              "wasted": 59.0
+            },
+            "split": {
+              "buys": 67,
+              "correct": 9405.75,
+              "damaged": 2.0,
+              "exact": 38.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 3.0,
+              "reserved_acc": 0.9071903935185185,
+              "switches": 9.5,
+              "wasted": 57.5
+            }
+          },
+          "empty": 9,
+          "false_alarm": 8,
+          "independent": {
+            "guard": {
+              "buys": 108,
+              "correct": 9421.75,
+              "damaged": 6.5,
+              "exact": 40.25,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 9.75,
+              "reserved_acc": 0.9087336033950617,
+              "switches": 39.0,
+              "wasted": 69.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9398.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9064429012345679,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 67,
+              "correct": 9383.0,
+              "damaged": 4.25,
+              "exact": 36.5,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 3.75,
+              "reserved_acc": 0.9049961419753086,
+              "switches": 23.0,
+              "wasted": 44.0
+            },
+            "random": {
+              "buys": 67,
+              "correct": 9384.0,
+              "damaged": 0.25,
+              "exact": 36.75,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 0,
+              "reserved_acc": 0.9050925925925926,
+              "switches": 2.0,
+              "wasted": 65.0
+            },
+            "repeat": {
+              "buys": 67,
+              "correct": 9442.0,
+              "damaged": 1.25,
+              "exact": 38.75,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 3.0,
+              "reserved_acc": 0.9106867283950617,
+              "switches": 12.0,
+              "wasted": 55.0
+            },
+            "split": {
+              "buys": 67,
+              "correct": 9405.75,
+              "damaged": 2.0,
+              "exact": 38.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 3.0,
+              "reserved_acc": 0.9071903935185185,
+              "switches": 9.5,
+              "wasted": 57.5
+            }
+          },
+          "localized": 22,
+          "missed": 86,
+          "n": 108,
+          "reliable": {
+            "guard": {
+              "buys": 108,
+              "correct": 9538.0,
+              "damaged": 0,
+              "exact": 50.0,
+              "fits": 540,
+              "labels": 3888,
+              "repaired": 13.0,
+              "reserved_acc": 0.919945987654321,
+              "switches": 33.0,
+              "wasted": 75.0
+            },
+            "hold": {
+              "buys": 0,
+              "correct": 9398.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3780,
+              "repaired": 0,
+              "reserved_acc": 0.9064429012345679,
+              "switches": 0.0,
+              "wasted": 0.0
+            },
+            "isolate": {
+              "buys": 67,
+              "correct": 9469.0,
+              "damaged": 0,
+              "exact": 42.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 5.0,
+              "reserved_acc": 0.9132908950617284,
+              "switches": 12.0,
+              "wasted": 55.0
+            },
+            "random": {
+              "buys": 67,
+              "correct": 9397.0,
+              "damaged": 0,
+              "exact": 37.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 0,
+              "reserved_acc": 0.9063464506172839,
+              "switches": 1.0,
+              "wasted": 66.0
+            },
+            "repeat": {
+              "buys": 67,
+              "correct": 9467.0,
+              "damaged": 0,
+              "exact": 41.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 4.0,
+              "reserved_acc": 0.9130979938271605,
+              "switches": 12.0,
+              "wasted": 55.0
+            },
+            "split": {
+              "buys": 67,
+              "correct": 9437.0,
+              "damaged": 0,
+              "exact": 41.0,
+              "fits": 432,
+              "labels": 3847,
+              "repaired": 4.0,
+              "reserved_acc": 0.910204475308642,
+              "switches": 7.0,
+              "wasted": 60.0
+            }
+          }
+        }
+      },
+      "paired": {
+        "guard": {
+          "better": 18,
+          "ci95_pp": [
+            -5.787037037037037,
+            3.7037037037037033
+          ],
+          "delta_pp": -0.9259259259259259,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 80,
+          "worse": 10,
+          "worst_cell": "four/late/reliable",
+          "worst_reserved_pp": -3.385416666666674
+        },
+        "hold": {
+          "better": 8,
+          "ci95_pp": [
+            -6.018518518518518,
+            3.2407407407407405
+          ],
+          "delta_pp": -1.6203703703703705,
+          "no_extra_cost": false,
+          "passes": false,
+          "tied": 69,
+          "worse": 31,
+          "worst_cell": "four/clean/independent",
+          "worst_reserved_pp": -2.162905092592593
+        },
+        "random": {
+          "better": 7,
+          "ci95_pp": [
+            -5.092592592592593,
+            3.2407407407407405
+          ],
+          "delta_pp": -1.1574074074074074,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 75,
+          "worse": 26,
+          "worst_cell": "four/clean/independent",
+          "worst_reserved_pp": -1.671006944444442
+        },
+        "repeat": {
+          "better": 2,
+          "ci95_pp": [
+            -7.638888888888889,
+            -1.3888888888888888
+          ],
+          "delta_pp": -4.62962962962963,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 82,
+          "worse": 24,
+          "worst_cell": "four/clean/echo",
+          "worst_reserved_pp": -2.162905092592593
+        },
+        "split": {
+          "better": 2,
+          "ci95_pp": [
+            -5.787037037037037,
+            -0.4629629629629629
+          ],
+          "delta_pp": -3.240740740740741,
+          "no_extra_cost": true,
+          "passes": false,
+          "tied": 86,
+          "worse": 20,
+          "worst_cell": "four/clean/independent",
+          "worst_reserved_pp": -1.931423611111116
+        }
+      },
+      "expected_exact": {
+        "clean": {
+          "guard": [
+            94.0,
+            91.6,
+            88.0,
+            84.4,
+            82.0
+          ],
+          "hold": [
+            91.0,
+            91.0,
+            91.0,
+            91.0,
+            91.0
+          ],
+          "isolate": [
+            90.0,
+            84.6,
+            76.5,
+            68.4,
+            63.0
+          ],
+          "random": [
+            91.0,
+            90.2,
+            89.0,
+            87.8,
+            87.0
+          ],
+          "repeat": [
+            91.0,
+            88.8,
+            85.5,
+            82.2,
+            80.0
+          ],
+          "split": [
+            91.0,
+            89.1,
+            86.25,
+            83.4,
+            81.5
+          ]
+        },
+        "late": {
+          "guard": [
+            74.0,
+            68.1,
+            59.25,
+            50.4,
+            44.5
+          ],
+          "hold": [
+            60.0,
+            60.0,
+            60.0,
+            60.0,
+            60.0
+          ],
+          "isolate": [
+            68.0,
+            64.1,
+            58.25,
+            52.4,
+            48.5
+          ],
+          "random": [
+            61.0,
+            60.4,
+            59.5,
+            58.6,
+            58.0
+          ],
+          "repeat": [
+            67.0,
+            65.5,
+            63.25,
+            61.0,
+            59.5
+          ],
+          "split": [
+            66.0,
+            64.3,
+            61.75,
+            59.2,
+            57.5
+          ]
+        },
+        "mixed": {
+          "guard": [
+            50.0,
+            46.1,
+            40.25,
+            34.4,
+            30.5
+          ],
+          "hold": [
+            37.0,
+            37.0,
+            37.0,
+            37.0,
+            37.0
+          ],
+          "isolate": [
+            42.0,
+            39.8,
+            36.5,
+            33.2,
+            31.0
+          ],
+          "random": [
+            37.0,
+            36.9,
+            36.75,
+            36.6,
+            36.5
+          ],
+          "repeat": [
+            41.0,
+            40.1,
+            38.75,
+            37.4,
+            36.5
+          ],
+          "split": [
+            41.0,
+            39.8,
+            38.0,
+            36.2,
+            35.0
+          ]
+        }
+      },
+      "independent_error_rates": [
+        0,
+        0.1,
+        0.25,
+        0.4,
+        0.5
+      ],
+      "panels": {
+        "five": {
+          "clean": {
+            "independent": {
+              "guard": [
+                30.25,
+                3399.25
+              ],
+              "hold": [
+                31.0,
+                3417.0
+              ],
+              "isolate": [
+                26.0,
+                3363.0
+              ],
+              "random": [
+                30.25,
+                3406.75
+              ],
+              "repeat": [
+                28.0,
+                3390.75
+              ],
+              "split": [
+                28.25,
+                3393.5
+              ]
+            },
+            "echo": {
+              "guard": [
+                30.25,
+                3399.25
+              ],
+              "hold": [
+                31.0,
+                3417.0
+              ],
+              "isolate": [
+                26.0,
+                3363.0
+              ],
+              "random": [
+                30.25,
+                3406.75
+              ],
+              "repeat": [
+                31.0,
+                3417.0
+              ],
+              "split": [
+                28.25,
+                3393.5
+              ]
+            },
+            "reliable": {
+              "guard": [
+                33.0,
+                3429.0
+              ],
+              "hold": [
+                31.0,
+                3417.0
+              ],
+              "isolate": [
+                31.0,
+                3417.0
+              ],
+              "random": [
+                31.0,
+                3417.0
+              ],
+              "repeat": [
+                31.0,
+                3417.0
+              ],
+              "split": [
+                31.0,
+                3417.0
+              ]
+            }
+          },
+          "late": {
+            "independent": {
+              "guard": [
+                16.5,
+                3244.0
+              ],
+              "hold": [
+                17.0,
+                3233.0
+              ],
+              "isolate": [
+                18.75,
+                3260.25
+              ],
+              "random": [
+                17.75,
+                3254.0
+              ],
+              "repeat": [
+                19.0,
+                3259.0
+              ],
+              "split": [
+                18.0,
+                3249.25
+              ]
+            },
+            "echo": {
+              "guard": [
+                16.5,
+                3244.0
+              ],
+              "hold": [
+                17.0,
+                3233.0
+              ],
+              "isolate": [
+                18.75,
+                3260.25
+              ],
+              "random": [
+                17.75,
+                3254.0
+              ],
+              "repeat": [
+                17.0,
+                3226.0
+              ],
+              "split": [
+                18.0,
+                3249.25
+              ]
+            },
+            "reliable": {
+              "guard": [
+                21.0,
+                3312.0
+              ],
+              "hold": [
+                17.0,
+                3233.0
+              ],
+              "isolate": [
+                22.0,
+                3313.0
+              ],
+              "random": [
+                18.0,
+                3261.0
+              ],
+              "repeat": [
+                21.0,
+                3280.0
+              ],
+              "split": [
+                20.0,
+                3271.0
+              ]
+            }
+          },
+          "mixed": {
+            "independent": {
+              "guard": [
+                15.0,
+                3199.75
+              ],
+              "hold": [
+                15.0,
+                3174.0
+              ],
+              "isolate": [
+                14.75,
+                3160.5
+              ],
+              "random": [
+                15.0,
+                3167.0
+              ],
+              "repeat": [
+                15.5,
+                3198.25
+              ],
+              "split": [
+                15.0,
+                3174.75
+              ]
+            },
+            "echo": {
+              "guard": [
+                15.0,
+                3199.75
+              ],
+              "hold": [
+                15.0,
+                3174.0
+              ],
+              "isolate": [
+                14.75,
+                3160.5
+              ],
+              "random": [
+                15.0,
+                3167.0
+              ],
+              "repeat": [
+                13.0,
+                3185.0
+              ],
+              "split": [
+                15.0,
+                3174.75
+              ]
+            },
+            "reliable": {
+              "guard": [
+                19.0,
+                3261.0
+              ],
+              "hold": [
+                15.0,
+                3174.0
+              ],
+              "isolate": [
+                17.0,
+                3193.0
+              ],
+              "random": [
+                15.0,
+                3174.0
+              ],
+              "repeat": [
+                17.0,
+                3211.0
+              ],
+              "split": [
+                17.0,
+                3193.0
+              ]
+            }
+          }
+        },
+        "four": {
+          "clean": {
+            "independent": {
+              "guard": [
+                33.75,
+                3432.25
+              ],
+              "hold": [
+                35.0,
+                3443.0
+              ],
+              "isolate": [
+                27.25,
+                3368.25
+              ],
+              "random": [
+                33.75,
+                3426.0
+              ],
+              "repeat": [
+                33.25,
+                3432.0
+              ],
+              "split": [
+                33.75,
+                3435.0
+              ]
+            },
+            "echo": {
+              "guard": [
+                33.75,
+                3432.25
+              ],
+              "hold": [
+                35.0,
+                3443.0
+              ],
+              "isolate": [
+                27.25,
+                3368.25
+              ],
+              "random": [
+                33.75,
+                3426.0
+              ],
+              "repeat": [
+                35.0,
+                3443.0
+              ],
+              "split": [
+                33.75,
+                3435.0
+              ]
+            },
+            "reliable": {
+              "guard": [
+                36.0,
+                3456.0
+              ],
+              "hold": [
+                35.0,
+                3443.0
+              ],
+              "isolate": [
+                35.0,
+                3443.0
+              ],
+              "random": [
+                35.0,
+                3443.0
+              ],
+              "repeat": [
+                35.0,
+                3443.0
+              ],
+              "split": [
+                35.0,
+                3443.0
+              ]
+            }
+          },
+          "late": {
+            "independent": {
+              "guard": [
+                25.25,
+                3340.25
+              ],
+              "hold": [
+                26.0,
+                3303.0
+              ],
+              "isolate": [
+                20.25,
+                3249.25
+              ],
+              "random": [
+                24.75,
+                3290.75
+              ],
+              "repeat": [
+                25.0,
+                3295.0
+              ],
+              "split": [
+                24.5,
+                3284.75
+              ]
+            },
+            "echo": {
+              "guard": [
+                25.25,
+                3340.25
+              ],
+              "hold": [
+                26.0,
+                3303.0
+              ],
+              "isolate": [
+                20.25,
+                3249.25
+              ],
+              "random": [
+                24.75,
+                3290.75
+              ],
+              "repeat": [
+                24.0,
+                3296.0
+              ],
+              "split": [
+                24.5,
+                3284.75
+              ]
+            },
+            "reliable": {
+              "guard": [
+                32.0,
+                3420.0
+              ],
+              "hold": [
+                26.0,
+                3303.0
+              ],
+              "isolate": [
+                26.0,
+                3303.0
+              ],
+              "random": [
+                26.0,
+                3303.0
+              ],
+              "repeat": [
+                26.0,
+                3303.0
+              ],
+              "split": [
+                26.0,
+                3303.0
+              ]
+            }
+          },
+          "mixed": {
+            "independent": {
+              "guard": [
+                15.5,
+                3182.5
+              ],
+              "hold": [
+                15.0,
+                3174.0
+              ],
+              "isolate": [
+                13.25,
+                3156.5
+              ],
+              "random": [
+                14.75,
+                3167.5
+              ],
+              "repeat": [
+                14.75,
+                3172.75
+              ],
+              "split": [
+                14.5,
+                3166.25
+              ]
+            },
+            "echo": {
+              "guard": [
+                15.5,
+                3182.5
+              ],
+              "hold": [
+                15.0,
+                3174.0
+              ],
+              "isolate": [
+                13.25,
+                3156.5
+              ],
+              "random": [
+                14.75,
+                3167.5
+              ],
+              "repeat": [
+                15.0,
+                3169.0
+              ],
+              "split": [
+                14.5,
+                3166.25
+              ]
+            },
+            "reliable": {
+              "guard": [
+                19.0,
+                3216.0
+              ],
+              "hold": [
+                15.0,
+                3174.0
+              ],
+              "isolate": [
+                16.0,
+                3188.0
+              ],
+              "random": [
+                15.0,
+                3173.0
+              ],
+              "repeat": [
+                15.0,
+                3176.0
+              ],
+              "split": [
+                15.0,
+                3173.0
+              ]
+            }
+          }
+        },
+        "six": {
+          "clean": {
+            "independent": {
+              "guard": [
+                24.0,
+                3350.25
+              ],
+              "hold": [
+                25.0,
+                3348.0
+              ],
+              "isolate": [
+                23.25,
+                3341.25
+              ],
+              "random": [
+                25.0,
+                3348.0
+              ],
+              "repeat": [
+                24.25,
+                3349.75
+              ],
+              "split": [
+                24.25,
+                3355.75
+              ]
+            },
+            "echo": {
+              "guard": [
+                24.0,
+                3350.25
+              ],
+              "hold": [
+                25.0,
+                3348.0
+              ],
+              "isolate": [
+                23.25,
+                3341.25
+              ],
+              "random": [
+                25.0,
+                3348.0
+              ],
+              "repeat": [
+                25.0,
+                3348.0
+              ],
+              "split": [
+                24.25,
+                3355.75
+              ]
+            },
+            "reliable": {
+              "guard": [
+                25.0,
+                3363.0
+              ],
+              "hold": [
+                25.0,
+                3348.0
+              ],
+              "isolate": [
+                24.0,
+                3354.0
+              ],
+              "random": [
+                25.0,
+                3348.0
+              ],
+              "repeat": [
+                25.0,
+                3348.0
+              ],
+              "split": [
+                25.0,
+                3362.0
+              ]
+            }
+          },
+          "late": {
+            "independent": {
+              "guard": [
+                17.5,
+                3250.25
+              ],
+              "hold": [
+                17.0,
+                3264.0
+              ],
+              "isolate": [
+                19.25,
+                3270.0
+              ],
+              "random": [
+                17.0,
+                3264.0
+              ],
+              "repeat": [
+                19.25,
+                3274.5
+              ],
+              "split": [
+                19.25,
+                3278.25
+              ]
+            },
+            "echo": {
+              "guard": [
+                17.5,
+                3250.25
+              ],
+              "hold": [
+                17.0,
+                3264.0
+              ],
+              "isolate": [
+                19.25,
+                3270.0
+              ],
+              "random": [
+                17.0,
+                3264.0
+              ],
+              "repeat": [
+                18.0,
+                3270.0
+              ],
+              "split": [
+                19.25,
+                3278.25
+              ]
+            },
+            "reliable": {
+              "guard": [
+                21.0,
+                3296.0
+              ],
+              "hold": [
+                17.0,
+                3264.0
+              ],
+              "isolate": [
+                20.0,
+                3274.0
+              ],
+              "random": [
+                17.0,
+                3264.0
+              ],
+              "repeat": [
+                20.0,
+                3282.0
+              ],
+              "split": [
+                20.0,
+                3285.0
+              ]
+            }
+          },
+          "mixed": {
+            "independent": {
+              "guard": [
+                9.75,
+                3039.5
+              ],
+              "hold": [
+                7.0,
+                3050.0
+              ],
+              "isolate": [
+                8.5,
+                3066.0
+              ],
+              "random": [
+                7.0,
+                3049.5
+              ],
+              "repeat": [
+                8.5,
+                3071.0
+              ],
+              "split": [
+                8.5,
+                3064.75
+              ]
+            },
+            "echo": {
+              "guard": [
+                9.75,
+                3039.5
+              ],
+              "hold": [
+                7.0,
+                3050.0
+              ],
+              "isolate": [
+                8.5,
+                3066.0
+              ],
+              "random": [
+                7.0,
+                3049.5
+              ],
+              "repeat": [
+                7.0,
+                3050.0
+              ],
+              "split": [
+                8.5,
+                3064.75
+              ]
+            },
+            "reliable": {
+              "guard": [
+                12.0,
+                3061.0
+              ],
+              "hold": [
+                7.0,
+                3050.0
+              ],
+              "isolate": [
+                9.0,
+                3088.0
+              ],
+              "random": [
+                7.0,
+                3050.0
+              ],
+              "repeat": [
+                9.0,
+                3080.0
+              ],
+              "split": [
+                9.0,
+                3071.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "panel_units": [
+    "expected exact out of 36",
+    "expected correct reserved out of 3456"
+  ]
+}

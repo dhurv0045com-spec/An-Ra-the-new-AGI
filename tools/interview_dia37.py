@@ -1,15 +1,19 @@
-"""DIA-37/38 interview from 24 initial examples or a saved 32-example prefix."""
+"""DIA-37 through DIA-39 interview from 24 initial examples or a saved 32-example prefix."""
 
 import argparse
 import json
 from pathlib import Path
 import random
 
-from experiments import dia34, dia38
+from experiments import dia34, dia38, dia39
 from tools.discover_dia33 import explain
 from tools.query_dia34b import save
 from tools.query_dia37 import interview as complete
 from tools.verify_dia38 import candidates, verify
+
+
+VERIFY_POLICIES = tuple(m for m in dia39.ARMS if m != "guard")
+POLICIES = ("active", "review", "guard", *VERIFY_POLICIES)
 
 
 def interview(
@@ -22,7 +26,7 @@ def interview(
     policy="active",
     verify_extra=False,
 ):
-    if policy not in ("active", "review", "guard"):
+    if policy not in POLICIES:
         raise ValueError("unknown interview policy")
     if verify_extra and policy != "guard":
         raise ValueError("additional verification requires guard")
@@ -47,7 +51,11 @@ def interview(
     ):
         raise ValueError("expected distinct unseen inputs")
     identity = dict(
-        version="DIA38-guard-1" if policy == "guard" else "DIA37-1",
+        version=f"DIA39-{policy}-1"
+        if policy in VERIFY_POLICIES
+        else "DIA38-guard-1"
+        if policy == "guard"
+        else "DIA37-1",
         examples=examples,
         pool=pool,
     )
@@ -84,6 +92,26 @@ def interview(
     if policy == "active":
         _, result, _ = complete(mask, labels, purchased, pool[needed - 4 :], ask)
         (expr, used, table), n, _ = result
+    elif policy in VERIFY_POLICIES:
+        state = dia39.prepare(mask, labels, pool[needed - 4 :], ask)
+        decision = dia39.finish(state, policy, ask)
+        if len(replies) < len(old):
+            raise ValueError("unused verification answer")
+        expr = decision["program"]
+        table = dia38.scalar(expr)
+        used = sum(1 << int(ch) for ch in set(expr) if ch.isdigit())
+        n = 4 * dia38.PROPOSALS
+        x = decision["x"]
+        question = None if x is None else dict(x=x, y=decision["y"])
+        extra = dict(
+            policy=policy,
+            before_verification=explain(state.incumbent),
+            verification=question,
+            changed=table != dia38.scalar(state.incumbent),
+            candidates_before_check=len(state.survivors),
+            rechecked=x in dict(state.history),
+            stopped_at_35=x is None,
+        )
     else:
         history, points, initial_rules = dia38.session(
             mask, labels, pool[needed - 4 :], policy, ask
@@ -144,9 +172,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--seed", type=int, default=37)
     parser.add_argument("--checkpoint", type=Path)
-    parser.add_argument(
-        "--policy", choices=("active", "review", "guard"), default="active"
-    )
+    parser.add_argument("--policy", choices=POLICIES, default="active")
     parser.add_argument(
         "--verify-extra",
         action="store_true",

@@ -1464,3 +1464,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-39 | implement the correction and independent audit
 - Uncorrected study and repeat replays matched. Primary effects reversed in repeat. No promotion.
 - Named corruption stream reduced alignment from 225 to 9 cases. Included its registration in the plan. Added an independent choice and scalar branch audit. Eight tests passed. Full reruns pending.
+
+### 2026-12-29 | Codex | DIA-39 | verify both cohorts and resumable interviews
+- Corrected smoke, study and repeat replayed. All 225 independent audits matched, including unchanged clean and late branches. Raw runs outside Git in ../M4-53cd3006.
+- Isolate minus Split was +3.01 points then -3.24. G01 failed for variable exposure and passed on matched arms. Keep Active as default.
+- Added five CLI policies and interruption tests. All five new CLI tests passed.

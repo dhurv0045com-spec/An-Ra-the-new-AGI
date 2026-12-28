@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-39](docs/BALAH/DIA39.md)** | Under a 36-answer ceiling, the gain from isolating one rival reversed in repeat. Echoed replies made rechecking worse than stopping.
+
 **[Milestone IV | DIA-38](docs/BALAH/DIA38.md)** | Guard localized 53 of 144 late errors. A separate reliable verification recovered nine additional rules.
 
 **[Milestone IV | DIA-37](docs/BALAH/DIA37.md)** | Four adaptive questions raised recovery from 70 to 116 of 192 rules with noisy initial labels. Late errors remain untested.

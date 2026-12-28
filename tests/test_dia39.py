@@ -132,3 +132,45 @@ def test_scalar_rescore_detects_drift():
     r["cases"]["mixed"]["outcomes"]["guard"]["bad"]["correct"] += 1
     with pytest.raises(ValueError, match="score drift"):
         rescore(r)
+
+
+@pytest.mark.parametrize("policy", ["hold", "repeat", "split", "isolate", "random"])
+def test_public_cli_and_resume(policy, tmp_path):
+    from tools.interview_dia37 import interview
+
+    seed = 1010000
+    xs = dia35.order(seed)
+    gold = d.targets()["four", seed][2]
+    examples = [[x, gold >> x & 1] for x in xs[:24]]
+    calls = []
+
+    def answer(x):
+        calls.append(x)
+        return (gold >> x & 1) ^ int(len(calls) == 8 + d.corruption(seed)[0])
+
+    def interrupt(x):
+        if len(calls) == 10:
+            raise KeyboardInterrupt
+        return answer(x)
+
+    checkpoint = tmp_path / "test.json"
+
+    def run(teacher, method=policy):
+        return interview(
+            examples, teacher, pool=xs[24:160], checkpoint=checkpoint, policy=method
+        )
+
+    with pytest.raises(KeyboardInterrupt):
+        run(interrupt)
+    result = run(answer)
+    assert result == run(lambda x: pytest.fail("repurchased"))
+    assert result["observations"] == 24 + len(calls) in (35, 36)
+    ref = d.trial("four", seed)["cases"]["late"]["outcomes"][policy]
+    assert result["observations"] == ref["labels"]
+    assert result["postfix"] == ref["good"]["program"]
+    assert result["stopped_at_35"] == (ref["x"] is None)
+    if ref["x"] is not None:
+        assert result["rechecked"] == (policy == "repeat")
+        assert result["verification"] == {"x": ref["x"], "y": ref["truth"]}
+    with pytest.raises(ValueError, match="different interview"):
+        run(answer, "guard")
