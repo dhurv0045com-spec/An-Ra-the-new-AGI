@@ -1402,3 +1402,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Both full cohorts replayed identically. Flex recovered 168/192 clean vs Five 137 and Six 164. Noisy five-input reserved losses exceeded the two-point guard in both cohorts.
 - Last reached 180/192 clean but fell back on 191 noisy interviews. Tolerant gained 8 net exact noisy recoveries with intervals crossing zero. Secondary replays matched.
 - Enabled optional Flex refits on examples and saved interviews. All 46 tests passed. Raw results in ../M4-1f5e439a. No neural or sealed confirmation.
+
+### 2026-12-29 | Codex | DIA-37 | Register reliability and repair controls
+- Registered fixed label-independent interviews, three noise conditions, matched Flex, Repair and Trust search, and a final-only reranking control.
+- Palantiri brief and design completed. Required platform checks running. No experiment results yet.
