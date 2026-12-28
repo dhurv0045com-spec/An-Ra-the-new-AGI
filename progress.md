@@ -1312,3 +1312,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-28 | Codex | DIA-33B replay and public interface
 - All six runs replayed. Both registered screens passed. G02 flagged weaker controls against leading learners. G03 and G04 unavailable.
 - Hybrid recovered 414/512. Reproduced every hybrid program and unseen score through public inputs alone. Ruff and 13 tests passed.
+
+### 2026-12-28 | Codex | DIA-34 registration
+- Registered matched 12-query adaptive, fixed ranking and uniform controls with a common 96-query evaluation set.
