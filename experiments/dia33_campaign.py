@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34, dia34b
+from experiments import dia33, dia33b, dia34, dia34b, dia35
 from experiments.dia33 import (
     FULL,
     probe,
@@ -116,22 +116,22 @@ def design(source, cohort, reverse=False, active=False, refresh=False):
     return json.loads(json.dumps(compile_campaign_plan(spec)))
 
 
-def qualify_policy(source, stage):
+def qualify_policy(source, stage, study=dia34b):
     from functools import lru_cache
     from gauntlet.ivil import IvilSubject, IVIL_PROBE_SPECS, execute_ivil_probe
     from anra_v5.planthir.native_runtime import verify_interrupt_resume_bit_exactness
     from anra_v5.planthir.discovery_scorecard import build_three_axis_scorecard
 
     subject = IvilSubject(
-        subject_id="dia34b",
-        display_name="DIA-34B",
+        subject_id=study.__name__.split(".")[-1],
+        display_name="DIA-35" if study is dia35 else "DIA-34B",
         model_family="symbolic",
         backend_kind="python",
         source_branch="BALAH",
         source_commit=source,
         device="cpu",
         actual_param_count=0,
-        causal_mask_fn=lru_cache(maxsize=1)(dia34b.causal_probe),
+        causal_mask_fn=lru_cache(maxsize=1)(study.causal_probe),
     )
     # Only one hook applies to this parameter-free policy. IVIL-INFRA02
     # requires a positive neural parameter count and cannot qualify it.
@@ -145,7 +145,7 @@ def qualify_policy(source, stage):
     write_json_safe(stage / "ivil.json", gate)
     require(gate["passed"] and gate["causal_mask_status"] == "PASS", "causal leak")
     resume = verify_interrupt_resume_bit_exactness(
-        dia34b.resume_runner, total_steps=12, resume_at_step=6, loss_atol=0
+        study.resume_runner, total_steps=12, resume_at_step=6, loss_atol=0
     )
     write_json_safe(stage / "resume.json", resume)
     require(resume["passed"], "resume drift")
@@ -155,14 +155,14 @@ def qualify_policy(source, stage):
     )
 
 
-def preflight(blocks, stage, active=False, subject=None):
+def preflight(blocks, stage, active=False, subject=None, active_world=dia34.world):
     data = {"train": [], "eval": []}
     serial = []
     batch = []
     for b in blocks:
         for seed in b["seeds"]:
             if active:
-                target, table, mask, _, _, test = dia34.world(b["block_id"], seed)
+                target, table, mask, _, _, test = active_world(b["block_id"], seed)
                 evaluation = dia34.bits(test)
             else:
                 target, table, mask, _ = world(b["block_id"], seed)
@@ -202,9 +202,24 @@ def preflight(blocks, stage, active=False, subject=None):
     return gate["counts"]
 
 
-def run(folder, cohort, replay, reverse=False, active=False, refresh=False):
+def run(
+    folder, cohort, replay, reverse=False, active=False, refresh=False, pruning=False
+):
+    if pruning and (active or reverse or refresh):
+        raise ValueError("choose one study")
+    active = active or pruning
     active = active or refresh
-    study = dia34b if refresh else dia34 if active else dia33b if reverse else dia33
+    study = (
+        dia35
+        if pruning
+        else dia34b
+        if refresh
+        else dia34
+        if active
+        else dia33b
+        if reverse
+        else dia33
+    )
     arms = study.ARMS
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()),
@@ -224,27 +239,37 @@ def run(folder, cohort, replay, reverse=False, active=False, refresh=False):
         "docs/BALAH/DIA33B_PLAN.md",
         "docs/BALAH/DIA34_PLAN.md",
         "docs/BALAH/DIA34B_PLAN.md",
+        "docs/BALAH/DIA35_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
         and not git("diff", "--name-only", source, "HEAD", "--", *scope),
         "source drift",
     )
-    plan = design(source, cohort, reverse, active, refresh)
+    plan = (
+        dia35.design(source, cohort)
+        if pruning
+        else design(source, cohort, reverse, active, refresh)
+    )
     if not replay:
         write_json_safe(folder / "plan.json", plan)
     require(plan == read(folder / "plan.json"), "plan drift")
     stage = folder / ("replay" if replay else "execution")
     stage.mkdir(exist_ok=True)
     blocks = plan["spec"]["blocks"]
-    subject, checks = qualify_policy(source, stage) if refresh else (None, {})
-    pre = preflight(blocks, stage, active, subject)
+    subject, checks = (
+        qualify_policy(source, stage, study) if refresh or pruning else (None, {})
+    )
+    pre = preflight(
+        blocks, stage, active, subject, dia35.world if pruning else dia34.world
+    )
+    times = dict.fromkeys(arms, 0.0)
     rows = []
     jobs = []
     for b in blocks:
         p = b["block_id"]
         for seed in b["seeds"]:
-            r = study.trial(p, seed)
+            r = study.trial(p, seed, times) if pruning else study.trial(p, seed)
             path = folder / f"history-{seed}.json"
             if not replay:
                 write_json_safe(path, r)
@@ -287,8 +312,10 @@ def run(folder, cohort, replay, reverse=False, active=False, refresh=False):
         stage2=gate["counts"],
         scientifically_complete=False,
     )
-    if refresh:
-        report.update(checks, **dia34b.diagnostics(rows, report["primary"]))
+    if pruning:
+        write_json_safe(stage / "cpu_seconds.json", times)
+    if refresh or pruning:
+        report.update(checks, **study.diagnostics(rows, report["primary"]))
     if not replay:
         write_json_safe(folder / "report.json", report)
     require(read(folder / "report.json") == report, "aggregate mismatch")
@@ -303,4 +330,5 @@ if __name__ == "__main__":
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--active", action="store_true")
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--pruning", action="store_true")
     run(**vars(parser.parse_args()))

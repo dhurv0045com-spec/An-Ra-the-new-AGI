@@ -1363,3 +1363,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-28 | Codex | DIA-35 | Register the mixed-rule search comparison
 - Froze four arms and four panels, duplicate-function rejection, common fixed transcripts, matched proposal counts, failure attribution and gates before execution.
 - Palantiri brief and design completed. Platform preflight running. No results yet.
+
+### 2026-12-28 | Codex | DIA-35 | Implement public contradiction counts and held-out refits
+- Added mixed-rule worlds, common adaptive transcripts, matched wider beams, corruption pairs and counts for proposed and surviving subtrees. Integrated with the Palantiri campaign runner.
+- Required platform gates and calibrations exited zero, 528 distinct targets, direct ARCH05 and Stage 0 passed, exact transcript resume and scalar parity passed. Symbolic policy still outside neural INFRA02.
+- Ruff clean and 34 tests passed including comparison with scalar pair enumeration and legacy search. Full study pending.

@@ -1,0 +1,70 @@
+import pytest
+from experiments import dia33, dia34, dia35
+
+
+def test_design_and_targets():
+    targets = dia35.targets()
+    assert len({nodes[-1][2] for nodes in targets.values()}) == 528
+    assert all(
+        set(expr) & set(dia33.OPS) == set(dia33.OPS)
+        for nodes in targets.values()
+        for expr, _, _ in nodes[-1:]
+    )
+    plan = dia35.design("a" * 40, "study")
+    assert len(plan["jobs"]) == 1024
+    assert plan["spec"]["seeds"][0] == 610000
+
+
+@pytest.mark.parametrize("panel", dia35.PANELS)
+def test_equivalence(panel):
+    seed = dia35.seeds(panel, "smoke")[0]
+    _, gold, initial, public, pool, test = dia35.world(panel, seed)
+    r = dia35.trial(panel, seed)
+    assert len(set(pool + test)) == 232
+    assert {q["x"] for q in r["history"]} <= set(pool)
+    mask, labels = dia35.transcript(initial, public, r["history"])
+    assert mask.bit_count() == 36 and labels == gold & mask
+    assert not mask & dia34.bits(test)
+    for name, width in [("current", 16), ("wide", 32)]:
+        forward, _, n = dia33.search(mask, labels, width=width)
+        final, extra = dia35.reverse(mask, labels, forward)
+        assert r["arms"][name]["program"] == final[0]
+        assert r["arms"][name]["proposals"] == [n, n + extra]
+    for name, a in r["arms"].items():
+        assert a["correct"] == sum(
+            dia33.execute(a["program"], x) == (gold >> x & 1) for x in test
+        )
+        assert not a["better_target"] or not a["offered"]
+        assert all(kept <= offered for _, offered, kept in a["partial"])
+    assert r["noise"].keys() == r["arms"].keys()
+    nodes = dia35.targets()[panel, seed]
+    assert dia35.contradictions(mask, labels, nodes[:-1]) == [0, 0, 0]
+
+
+def test_pair_packing():
+    _, _, mask, labels, _, _ = dia35.world("fork", 621000)
+    pairs = [
+        (x, y)
+        for x in range(256)
+        if labels >> x & 1
+        for y in range(256)
+        if (mask ^ labels) >> y & 1
+    ]
+    nodes = dia33.PAIRS
+    expected = [
+        min(
+            sum(
+                (x ^ y) & rest == 0 and not ((table >> x ^ table >> y) & 1)
+                for x, y in pairs
+            )
+            for rest in dia35.residuals(used)
+        )
+        for _, used, table in nodes
+    ]
+    assert max(expected) > 0
+    assert dia35.contradictions(mask, labels, nodes) == expected
+    assert dia35.contradictions(mask, 0, nodes) == [0] * len(nodes)
+    with pytest.raises(ValueError):
+        dia35.search(1, 2, "context")
+    with pytest.raises(ValueError):
+        dia35.transcript(1, 0, [dict(x=0, y=1)])
