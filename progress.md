@@ -1481,3 +1481,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-40 | implement matched transfer campaign
 - Added the common Guard interview, decision alternatives, eight learned parameters per ranker, clustered bootstrap and new transfer mode. Five tests passed including optimizer checks, exact fallback parity, causal chronology and interrupted replay.
 - Fresh campaigns and independent audits pending.
+
+### 2026-12-29 | Codex | DIA-40 | register a clean-data safeguard
+- The first full cohort passed the primary threshold at +8.95 points against Guard. Clean prefixes lost 5.5 expected recoveries.
+- Registered a separate exploratory veto for decisions matching all public answers before inspecting repeat. No change to primary scoring.
