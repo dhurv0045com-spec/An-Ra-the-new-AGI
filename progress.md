@@ -1418,3 +1418,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-37 | Implement a four-question intervention
 - Main study and both fresh replays matched. Repair cleared its criterion only on repeat. Reranking with triple trust recovered 10/192 rules under purchase corruption.
 - Added a weighted disagreement policy and an ablation retaining all five searches. Seven DIA-37 tests passed including future-answer perturbations. Follow-up execution pending.
+
+### 2026-12-29 | Codex | DIA-37 | Verify both cohorts and deliver the resumable interview
+- With two incorrect initial labels, adaptive Repair recovered 116/192 versus 70 fixed. Both exploratory checks passed. Union of earlier candidates did not improve recovery.
+- Five searches instead of one, with clean final answers. All primary and exploratory histories replayed. Independently rescored all worlds and checked input relevance and query separation.
+- Added the 24/32-example interview with saved replies. All 54 tests passed. Raw histories are outside Git in ../M4-a67805db. No neural training or sealed confirmation.

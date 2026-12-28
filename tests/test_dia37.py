@@ -120,3 +120,48 @@ def test_active_query_chronology():
         assert normal[:k] == attempt(k)[:k]
     with pytest.raises(ValueError):
         interview(m, gold & m, bought, xs[31:160], lambda x: 0)
+
+
+def test_interview_resume_and_audit(tmp_path):
+    from tools.interview_dia37 import interview
+    from tools.query_dia37 import trial
+    from tools.audit_dia37 import audit_row
+
+    panel = "five"
+    seed = 821000
+    row = dia37.trial(panel, seed)
+    queries = {k: trial(row, k) for k in dia37.CONDITIONS}
+    audit_row(row, queries)
+    xs = dia35.order(seed)
+    _, gold, _, _, pool, _ = dia37.world(panel, seed)
+    labels = int(row["cases"]["initial"]["labels"], 16)
+    examples = [[x, labels >> x & 1] for x in xs[:24]]
+    path = tmp_path / "saved.json"
+    seen = []
+
+    def answer(x):
+        assert x not in seen
+        seen.append(x)
+        return gold >> x & 1
+
+    def interrupted(x):
+        if len(seen) == 10:
+            raise EOFError
+        return answer(x)
+
+    with pytest.raises(EOFError):
+        interview(examples, interrupted, pool=pool, checkpoint=path)
+    result = interview(examples, answer, pool=pool, checkpoint=path)
+    assert len(seen) == 12 and result["questions"][-4:] == queries["initial"]["history"]
+    assert result["postfix"] == queries["initial"]["active"]["program"]
+    assert result == interview(examples, answer, pool=pool, checkpoint=path)
+    prefix = examples + [[x, gold >> x & 1] for x in xs[24:32]]
+    assert (
+        interview(prefix, lambda x: gold >> x & 1, pool=pool[8:])["postfix"]
+        == result["postfix"]
+    )
+    with pytest.raises(ValueError):
+        interview(examples, answer, pool=pool[::-1], checkpoint=path)
+    queries["initial"]["history"][0]["x"] = xs[-1]
+    with pytest.raises(ValueError):
+        audit_row(row, queries)
