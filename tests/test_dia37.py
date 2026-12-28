@@ -91,3 +91,32 @@ def test_trial(panel):
 def test_resume():
     assert dia37.causal_probe()["max_future_leak"] == 0
     assert dia37.resume_runner(12, 6) == dia37.resume_runner(12, None)
+
+
+def test_active_query_chronology():
+    from tools.query_dia37 import interview
+
+    seed = 822000
+    xs = dia35.order(seed)
+    gold = dia37.targets()["six", seed][2]
+    m = dia34.bits(xs[:32])
+    bought = dia34.bits(xs[24:32])
+
+    def attempt(change):
+        seen = []
+
+        def answer(x):
+            seen.append(x)
+            return (gold >> x & 1) ^ int(len(seen) >= change)
+
+        h, final, union = interview(m, gold & m, bought, xs[32:160], answer)
+        assert [q["x"] for q in h] == seen
+        assert len(set(seen)) == 4 and set(seen) <= set(xs[32:160])
+        assert final[2] <= union[2] and final[1] == union[1] == 27100
+        return seen
+
+    normal = attempt(5)
+    for k in (1, 2, 4):
+        assert normal[:k] == attempt(k)[:k]
+    with pytest.raises(ValueError):
+        interview(m, gold & m, bought, xs[31:160], lambda x: 0)

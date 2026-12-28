@@ -1414,3 +1414,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-37 | Register a question selection diagnostic
 - Initial study under initial noise retained 65/96 correct functions with Repair versus 47 with Flex but selected only 36 versus 34.
 - Registered the last four purchases and a cumulative candidate comparison before inspecting repeat. Keep the fixed study unchanged.
+
+### 2026-12-29 | Codex | DIA-37 | Implement a four-question intervention
+- Main study and both fresh replays matched. Repair cleared its criterion only on repeat. Reranking with triple trust recovered 10/192 rules under purchase corruption.
+- Added a weighted disagreement policy and an ablation retaining all five searches. Seven DIA-37 tests passed including future-answer perturbations. Follow-up execution pending.
