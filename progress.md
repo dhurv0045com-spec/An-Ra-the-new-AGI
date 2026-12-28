@@ -1035,3 +1035,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Added Palantiri Level-10 `native-audit` gate and `level` summary printout to `research/green/build_xavier15_kaggle_notebook.py` Cell 5 (`xtri-gat-0005`).
 - Verified `x86_64-linux-gnu` cross-compile with `-std=c17 -O3 -mavx2 -mfma -Wall -Wextra -Werror` (0 warnings/errors across `xavier15`, `xavier15_infer`, `libxavier15.so`) plus Windows O3+UBSan rebuild and `tests/test_xavier15.py`.
 - Re-pinned `notebooks/XAVIER15_20M_L10_IVIL3_KAGGLE_T4X2.ipynb` (copied to Downloads); Kaggle 2xT4 execution pending.
+
+### 2026-12-28 | Antigravity | Publish Kaggle 2xT4 20M Trilogy pilot results & token audit
+- Published curated Kaggle 2xT4 (`sm_75`, 22 min, commit `5216da32`) results under `Experiment Result/Xavier15/TRILOGY_20M_PILOT_KAGGLE_T4X2/` and `Experiment Result/Gauntlet/XAVIER_TRILOGY_20M_PILOT_REPORT.md` (no raw ZIPs/binaries committed).
+- Observed verified outcomes: all 7 preflight gates PASS, both C17 engines O3+UBSan PASS (`xavier15_c` 2048^3 GEMM `4,151.3 GF/s`, `win_attn=15.97%`), `total_adapter_errors=0`, `CAMPAIGN_BUNDLE_COMPLETE`, `Xavier15-20M` 100% `CF_4V` / 0.00% forgetting / 2x sample efficiency, `Xavier14-20M` 37.5% `L_EXTRAP d12` / 31.2% `NONCOMM` / +37.5% `TTT` / `RT=VERIFIED`.
+- Token starvation audit diagnosed why run finished in 22 min: each ~20M model saw only `553,122` real non-pad bytes (`0.028` tok/param, 723x below Chinchilla 20N), 41.1% padding waste, and `11,445` supervised answer bytes (`~1` byte/example, ~66.4 TFLOPs).
+- Pending: implement zero-padding packed high-intervention streams, SDPA windowed attention, and iso-token accounting for high-token Kaggle 2xT4 training.

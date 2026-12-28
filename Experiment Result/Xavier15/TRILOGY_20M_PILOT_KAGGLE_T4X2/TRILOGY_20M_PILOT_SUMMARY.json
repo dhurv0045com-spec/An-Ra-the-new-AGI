@@ -1,0 +1,1471 @@
+{
+  "schema": "anra-xavier-trilogy-20m-pilot-curated-v1",
+  "source_commit": "5216da32af074eb77d827f7c5efcccfef55cf509",
+  "timestamp_utc": "2026-12-27T22:25:47Z",
+  "hardware": "2x Tesla T4 (sm_75, FP32+FP16_TC, BF16=False, FP4=False)",
+  "wall_minutes_total": 22,
+  "token_budget_audit": {
+    "stage_a_steps": 500,
+    "stage_b_steps": 200,
+    "batch_size": 16,
+    "max_seq_len": 144,
+    "examples_per_model": 11200,
+    "padded_slots_per_model": 939360,
+    "padding_fraction": 0.411,
+    "real_nonpad_bytes_stage_a": 393412,
+    "real_nonpad_bytes_stage_b": 159710,
+    "real_nonpad_bytes_total": 553122,
+    "supervised_answer_bytes_stage_a": 8000,
+    "supervised_answer_bytes_stage_b": 3445,
+    "supervised_answer_bytes_total": 11445,
+    "tokens_per_param_d_over_n": 0.0276,
+    "supervised_tokens_per_param": 0.00057,
+    "chinchilla_target_tokens_20n": 400000000,
+    "chinchilla_ratio": 0.00138,
+    "est_flops_6nd": 66400000000000.0,
+    "diagnosis": "All 6 ~20M models finished in 22 min because each saw only ~0.55M real bytes (0.028 tok/param, 723x below Chinchilla 20N) with 41% padding waste and only 11,445 supervised answer bytes (loss masked to ~1 byte per 50-byte sequence)."
+  },
+  "preflight_gates": {
+    "doctor": {
+      "passed": true,
+      "status": "GREEN_SIGNAL"
+    },
+    "level10-shield": {
+      "passed": true,
+      "status": "LEVEL10_SHIELD_PASS"
+    },
+    "native-audit": {
+      "passed": true,
+      "status": "PASS"
+    },
+    "check-ivil-self": {
+      "passed": true,
+      "status": "PASS"
+    },
+    "gauntlet-selfcheck": {
+      "passed": true,
+      "status": "OK"
+    },
+    "calibrate-v4": {
+      "passed": true,
+      "status": "OK"
+    },
+    "calibrate-ivil": {
+      "passed": true,
+      "status": "OK"
+    }
+  },
+  "precision_attestation": {
+    "schema": "anra-planthir-hardware-precision-audit-v1",
+    "passed": true,
+    "status": "PRECISION_ATTESTED",
+    "device_name": "Tesla T4",
+    "sm": 75,
+    "claimed_precisions": [
+      "fp32",
+      "fp16"
+    ],
+    "defects": []
+  },
+  "native_c17_t4": {
+    "gemm": {
+      "xavier_musk_c_1024": {
+        "M": 1024,
+        "K": 1024,
+        "N": 1024,
+        "reps": 5,
+        "scalar_ms": 1370.765,
+        "scalar_gflops": 1.57,
+        "avx2_ms": 53.9566,
+        "avx2_gflops": 39.8,
+        "avx2_speedup": 25.4,
+        "avx2_err": 0.000229,
+        "cuda_avail": 1,
+        "cuda_sm": "75",
+        "cuda_fp16_tc": 1,
+        "cuda_bf16": 0,
+        "cuda_fp4": 0,
+        "cuda_h2d_ms": 2.166,
+        "cuda_exec_ms": 0.6264,
+        "cuda_d2h_ms": 3.615,
+        "cuda_gflops": 3428.46,
+        "cuda_err": 0.000229
+      },
+      "xavier_musk_c_2048": {
+        "M": 2048,
+        "K": 2048,
+        "N": 2048,
+        "reps": 5,
+        "scalar_ms": 11222.4426,
+        "scalar_gflops": 1.53,
+        "avx2_ms": 455.9311,
+        "avx2_gflops": 37.68,
+        "avx2_speedup": 24.61,
+        "avx2_err": 0.00045,
+        "cuda_avail": 1,
+        "cuda_sm": "75",
+        "cuda_fp16_tc": 1,
+        "cuda_bf16": 0,
+        "cuda_fp4": 0,
+        "cuda_h2d_ms": 7.37,
+        "cuda_exec_ms": 5.1298,
+        "cuda_d2h_ms": 13.748,
+        "cuda_gflops": 3349.02,
+        "cuda_err": 9.16e-05
+      },
+      "xavier15_c_1024": {
+        "M": 1024,
+        "K": 1024,
+        "N": 1024,
+        "scalar_ms": 1371.0133,
+        "avx2_ms": 44.4433,
+        "avx2_speedup": 30.85,
+        "avx2_err": 0.000244,
+        "cuda_avail": 1,
+        "cuda_sm": "75",
+        "cuda_exec_ms": 0.9048,
+        "cuda_gflops": 2373.46,
+        "cuda_err": 0.000206
+      },
+      "xavier15_c_2048": {
+        "M": 2048,
+        "K": 2048,
+        "N": 2048,
+        "scalar_ms": 11109.4995,
+        "avx2_ms": 460.9787,
+        "avx2_speedup": 24.1,
+        "avx2_err": 0.000488,
+        "cuda_avail": 1,
+        "cuda_sm": "75",
+        "cuda_exec_ms": 4.1384,
+        "cuda_gflops": 4151.32,
+        "cuda_err": 9.16e-05
+      }
+    },
+    "train_seq": {
+      "xavier15_avx2": {
+        "status": "OK",
+        "backend": "c17_avx2_fma",
+        "params": 187462,
+        "start_step": 0,
+        "end_step": 30,
+        "data_cursor": 120,
+        "first_loss": 5.821772,
+        "last_loss": 0.801508,
+        "best_loss": 0.801508,
+        "elapsed_ms": 1562.82,
+        "steps_per_sec": 19.196,
+        "weight_hash": 1056742332605942407,
+        "arena_peak_bytes": 14256576,
+        "prof": {
+          "conv_ms": 367.18,
+          "norm_ms": 30.23,
+          "gemm_ms": 888.84,
+          "win_attn_ms": 808.28,
+          "mh_deltakv_ms": 521.21,
+          "moe_ms": 2415.34,
+          "halt_ms": 7.08,
+          "loss_ms": 8.43,
+          "opt_ms": 15.62
+        },
+        "win_attn_share_pct": 15.97
+      }
+    },
+    "selftest": {
+      "xavier_musk_c": {
+        "o3": "status=PASS backend=c17_avx2_fma gemm_nt=1.05e-05 gemm_nn=7.63e-06 gemm_tn=3.81e-06 rms_err=7.15e-07 swg_err=1.43e-06 sfpe_drift=0.00e+00 gnp_drift=2.22e-16 kv_erase=5.74e-16 kv_unrelated=4.06e-16 min_cos=0.999912 a03_delta=0.196754 a04_delta=0.256717 hash_eq=1 corrupt_caught=1 cuda_avail=1 cuda_sm=75 cuda_err=7.15e-07 cuda_compile_ms=706.89 cuda_exec_ms=0.961",
+        "ubsan": "status=PASS backend=c17_scalar_fallback gemm_nt=0.00e+00 gemm_nn=0.00e+00 gemm_tn=0.00e+00 rms_err=0.00e+00 swg_err=0.00e+00 sfpe_drift=0.00e+00 gnp_drift=2.22e-16 kv_erase=5.74e-16 kv_unrelated=4.06e-16 min_cos=0.999912 a03_delta=0.196754 a04_delta=0.256717 hash_eq=1 corrupt_caught=1 cuda_avail=1 cuda_sm=75 cuda_err=7.15e-07 cuda_compile_ms=23.01 cuda_exec_ms=0.029"
+      },
+      "xavier15_c": {
+        "o3": "status=PASS backend=c17_avx2_fma gemm_nt=7.63e-06 gemm_nn=5.72e-06 gemm_tn=3.81e-06 dot_err=2.86e-06 sfpe_12task_drift=0.00e+00 orth_err=0.00e+00 kv_erase=6.39e-16 kv_unrelated=8.85e-16 min_cos=0.999972 max_future_leak=0.00e+00 a03_delta=0.141057 a04_delta=0.413311 hash_eq=1 corrupt_caught=1 cuda_avail=1 cuda_sm=75 cuda_fp4=0 cuda_err=5.96e-07 cuda_compile_ms=99.28",
+        "ubsan": "status=PASS backend=c17_avx2_fma gemm_nt=0.00e+00 gemm_nn=0.00e+00 gemm_tn=0.00e+00 dot_err=0.00e+00 sfpe_12task_drift=0.00e+00 orth_err=0.00e+00 kv_erase=6.39e-16 kv_unrelated=8.85e-16 min_cos=0.999972 max_future_leak=0.00e+00 a03_delta=0.141057 a04_delta=0.413312 hash_eq=1 corrupt_caught=1 cuda_avail=1 cuda_sm=75 cuda_fp4=0 cuda_err=5.96e-07 cuda_compile_ms=20.09"
+      }
+    }
+  },
+  "musk_parallel_parity": 6.109476089477539e-07,
+  "x15_continual_f64": {
+    "orth_err": 0.0,
+    "kv_erase": 6.906444309664024e-16
+  },
+  "training_summary": {
+    "XavierMusk-20M": {
+      "params": 20204165,
+      "arch05_max_future_leak": 0.0,
+      "stage_a_pre": 0.339286,
+      "stage_a_post": 0.410714,
+      "stage_a_retention_drop": -0.071429,
+      "stage_b_acc": 0.410714,
+      "stage_c_ood": 0.357143,
+      "mean_elapsed_s": 69.04,
+      "mean_peak_vram_mb": 1359.66,
+      "runs": [
+        {
+          "arm_id": "XavierMusk-20M",
+          "kind": "musk",
+          "seed": 15701,
+          "device": "cuda:0",
+          "params": 20204165,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.84543,
+          "loss_b_final": 2.12265,
+          "stage_a_pre": 0.285714,
+          "stage_a_post": 0.392857,
+          "stage_a_retention_drop": -0.107143,
+          "stage_b_acc": 0.392857,
+          "stage_c_ood": 0.321429,
+          "elapsed_s": 69.04,
+          "peak_vram_mb": 1359.66,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 24.821,
+              "examples_seen": 4000,
+              "vram_bytes": 1396154880,
+              "metrics": {
+                "STAGE_A": 0.428571
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 49.417,
+              "examples_seen": 8000,
+              "vram_bytes": 1399238144,
+              "metrics": {
+                "STAGE_A": 0.285714
+              }
+            }
+          ],
+          "ckpt_path": "/tmp/trilogy_raw/ckpts/XavierMusk-20M.pt"
+        },
+        {
+          "arm_id": "XavierMusk-20M",
+          "kind": "musk",
+          "seed": 15702,
+          "device": "cuda:0",
+          "params": 20204165,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.42004,
+          "loss_b_final": 1.98028,
+          "stage_a_pre": 0.392857,
+          "stage_a_post": 0.428571,
+          "stage_a_retention_drop": -0.035714,
+          "stage_b_acc": 0.428571,
+          "stage_c_ood": 0.392857,
+          "elapsed_s": 69.04,
+          "peak_vram_mb": 1359.66,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 24.821,
+              "examples_seen": 4000,
+              "vram_bytes": 1396154880,
+              "metrics": {
+                "STAGE_A": 0.357143
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 49.419,
+              "examples_seen": 8000,
+              "vram_bytes": 1399238144,
+              "metrics": {
+                "STAGE_A": 0.392857
+              }
+            }
+          ],
+          "ckpt_path": null
+        }
+      ]
+    },
+    "Xavier14-20M": {
+      "params": 20001675,
+      "arch05_max_future_leak": 0.0,
+      "stage_a_pre": 0.535714,
+      "stage_a_post": 0.392857,
+      "stage_a_retention_drop": 0.142857,
+      "stage_b_acc": 0.5,
+      "stage_c_ood": 0.446429,
+      "mean_elapsed_s": 86.97,
+      "mean_peak_vram_mb": 1168.36,
+      "runs": [
+        {
+          "arm_id": "Xavier14-20M",
+          "kind": "xavier14",
+          "seed": 15701,
+          "device": "cuda:1",
+          "params": 20001675,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.26468,
+          "loss_b_final": 2.14183,
+          "stage_a_pre": 0.571429,
+          "stage_a_post": 0.464286,
+          "stage_a_retention_drop": 0.107143,
+          "stage_b_acc": 0.464286,
+          "stage_c_ood": 0.5,
+          "elapsed_s": 87.0,
+          "peak_vram_mb": 1168.36,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 31.408,
+              "examples_seen": 4000,
+              "vram_bytes": 1198072832,
+              "metrics": {
+                "STAGE_A": 0.357143
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 62.119,
+              "examples_seen": 8000,
+              "vram_bytes": 1198072832,
+              "metrics": {
+                "STAGE_A": 0.571429
+              }
+            }
+          ],
+          "ckpt_path": "/tmp/trilogy_raw/ckpts/Xavier14-20M.pt"
+        },
+        {
+          "arm_id": "Xavier14-20M",
+          "kind": "xavier14",
+          "seed": 15702,
+          "device": "cuda:1",
+          "params": 20001675,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 0.90889,
+          "loss_b_final": 1.61696,
+          "stage_a_pre": 0.5,
+          "stage_a_post": 0.321429,
+          "stage_a_retention_drop": 0.178571,
+          "stage_b_acc": 0.535714,
+          "stage_c_ood": 0.392857,
+          "elapsed_s": 86.94,
+          "peak_vram_mb": 1168.36,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 31.355,
+              "examples_seen": 4000,
+              "vram_bytes": 1198072832,
+              "metrics": {
+                "STAGE_A": 0.535714
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 62.055,
+              "examples_seen": 8000,
+              "vram_bytes": 1198072832,
+              "metrics": {
+                "STAGE_A": 0.5
+              }
+            }
+          ],
+          "ckpt_path": null
+        }
+      ]
+    },
+    "Xavier15-20M": {
+      "params": 20074182,
+      "arch05_max_future_leak": 0.0,
+      "stage_a_pre": 0.607143,
+      "stage_a_post": 0.607143,
+      "stage_a_retention_drop": 0.0,
+      "stage_b_acc": 0.553571,
+      "stage_c_ood": 0.410714,
+      "mean_elapsed_s": 179.75,
+      "mean_peak_vram_mb": 3122.25,
+      "runs": [
+        {
+          "arm_id": "Xavier15-20M",
+          "kind": "xavier15",
+          "seed": 15701,
+          "device": "cuda:0",
+          "params": 20074182,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.34373,
+          "loss_b_final": 2.19196,
+          "stage_a_pre": 0.607143,
+          "stage_a_post": 0.571429,
+          "stage_a_retention_drop": 0.035714,
+          "stage_b_acc": 0.571429,
+          "stage_c_ood": 0.428571,
+          "elapsed_s": 179.81,
+          "peak_vram_mb": 3122.25,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 64.565,
+              "examples_seen": 4000,
+              "vram_bytes": 3202274816,
+              "metrics": {
+                "STAGE_A": 0.571429
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 128.907,
+              "examples_seen": 8000,
+              "vram_bytes": 3208317952,
+              "metrics": {
+                "STAGE_A": 0.607143
+              }
+            }
+          ],
+          "ckpt_path": "/tmp/trilogy_raw/ckpts/Xavier15-20M.x15m"
+        },
+        {
+          "arm_id": "Xavier15-20M",
+          "kind": "xavier15",
+          "seed": 15702,
+          "device": "cuda:0",
+          "params": 20074182,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 0.95399,
+          "loss_b_final": 1.55677,
+          "stage_a_pre": 0.607143,
+          "stage_a_post": 0.642857,
+          "stage_a_retention_drop": -0.035714,
+          "stage_b_acc": 0.535714,
+          "stage_c_ood": 0.392857,
+          "elapsed_s": 179.7,
+          "peak_vram_mb": 3122.25,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 64.447,
+              "examples_seen": 4000,
+              "vram_bytes": 3202274816,
+              "metrics": {
+                "STAGE_A": 0.535714
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 128.79,
+              "examples_seen": 8000,
+              "vram_bytes": 3208317952,
+              "metrics": {
+                "STAGE_A": 0.607143
+              }
+            }
+          ],
+          "ckpt_path": null
+        }
+      ]
+    },
+    "DenseControl-20M": {
+      "params": 20163460,
+      "arch05_max_future_leak": 0.0,
+      "stage_a_pre": 0.446429,
+      "stage_a_post": 0.535714,
+      "stage_a_retention_drop": -0.089286,
+      "stage_b_acc": 0.392857,
+      "stage_c_ood": 0.339286,
+      "mean_elapsed_s": 56.02,
+      "mean_peak_vram_mb": 1015.72,
+      "runs": [
+        {
+          "arm_id": "DenseControl-20M",
+          "kind": "dense",
+          "seed": 15701,
+          "device": "cuda:1",
+          "params": 20163460,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.74647,
+          "loss_b_final": 2.15771,
+          "stage_a_pre": 0.5,
+          "stage_a_post": 0.535714,
+          "stage_a_retention_drop": -0.035714,
+          "stage_b_acc": 0.357143,
+          "stage_c_ood": 0.321429,
+          "elapsed_s": 71.01,
+          "peak_vram_mb": 1015.72,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 44.844,
+              "examples_seen": 4000,
+              "vram_bytes": 1055844352,
+              "metrics": {
+                "STAGE_A": 0.392857
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 59.3,
+              "examples_seen": 8000,
+              "vram_bytes": 1055844352,
+              "metrics": {
+                "STAGE_A": 0.5
+              }
+            }
+          ],
+          "ckpt_path": null
+        },
+        {
+          "arm_id": "DenseControl-20M",
+          "kind": "dense",
+          "seed": 15702,
+          "device": "cuda:1",
+          "params": 20163460,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.41361,
+          "loss_b_final": 1.88237,
+          "stage_a_pre": 0.392857,
+          "stage_a_post": 0.535714,
+          "stage_a_retention_drop": -0.142857,
+          "stage_b_acc": 0.428571,
+          "stage_c_ood": 0.357143,
+          "elapsed_s": 41.02,
+          "peak_vram_mb": 1015.72,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 14.647,
+              "examples_seen": 4000,
+              "vram_bytes": 1055844352,
+              "metrics": {
+                "STAGE_A": 0.214286
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 29.191,
+              "examples_seen": 8000,
+              "vram_bytes": 1055844352,
+              "metrics": {
+                "STAGE_A": 0.392857
+              }
+            }
+          ],
+          "ckpt_path": null
+        }
+      ]
+    },
+    "Xavier15-Sham-20M": {
+      "params": 20074182,
+      "arch05_max_future_leak": 0.0,
+      "stage_a_pre": 0.642857,
+      "stage_a_post": 0.571429,
+      "stage_a_retention_drop": 0.071429,
+      "stage_b_acc": 0.571429,
+      "stage_c_ood": 0.392857,
+      "mean_elapsed_s": 174.25,
+      "mean_peak_vram_mb": 3057.64,
+      "runs": [
+        {
+          "arm_id": "Xavier15-Sham-20M",
+          "kind": "xavier15",
+          "seed": 15701,
+          "device": "cuda:0",
+          "params": 20074182,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.24176,
+          "loss_b_final": 1.97509,
+          "stage_a_pre": 0.642857,
+          "stage_a_post": 0.535714,
+          "stage_a_retention_drop": 0.107143,
+          "stage_b_acc": 0.642857,
+          "stage_c_ood": 0.392857,
+          "elapsed_s": 173.56,
+          "peak_vram_mb": 3057.64,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 61.841,
+              "examples_seen": 4000,
+              "vram_bytes": 3187353088,
+              "metrics": {
+                "STAGE_A": 0.5
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 123.956,
+              "examples_seen": 8000,
+              "vram_bytes": 3187353088,
+              "metrics": {
+                "STAGE_A": 0.642857
+              }
+            }
+          ],
+          "ckpt_path": null
+        },
+        {
+          "arm_id": "Xavier15-Sham-20M",
+          "kind": "xavier15",
+          "seed": 15702,
+          "device": "cuda:0",
+          "params": 20074182,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 0.90811,
+          "loss_b_final": 1.23359,
+          "stage_a_pre": 0.642857,
+          "stage_a_post": 0.607143,
+          "stage_a_retention_drop": 0.035714,
+          "stage_b_acc": 0.5,
+          "stage_c_ood": 0.392857,
+          "elapsed_s": 174.94,
+          "peak_vram_mb": 3057.64,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 62.877,
+              "examples_seen": 4000,
+              "vram_bytes": 3187353088,
+              "metrics": {
+                "STAGE_A": 0.428571
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 125.076,
+              "examples_seen": 8000,
+              "vram_bytes": 3206172672,
+              "metrics": {
+                "STAGE_A": 0.642857
+              }
+            }
+          ],
+          "ckpt_path": null
+        }
+      ]
+    },
+    "Xavier15-NoIso-20M": {
+      "params": 20074182,
+      "arch05_max_future_leak": 0.0,
+      "stage_a_pre": 0.625,
+      "stage_a_post": 0.589286,
+      "stage_a_retention_drop": 0.035714,
+      "stage_b_acc": 0.607143,
+      "stage_c_ood": 0.446429,
+      "mean_elapsed_s": 172.87,
+      "mean_peak_vram_mb": 2771.91,
+      "runs": [
+        {
+          "arm_id": "Xavier15-NoIso-20M",
+          "kind": "xavier15",
+          "seed": 15701,
+          "device": "cuda:1",
+          "params": 20074182,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 1.1979,
+          "loss_b_final": 1.90085,
+          "stage_a_pre": 0.714286,
+          "stage_a_post": 0.607143,
+          "stage_a_retention_drop": 0.107143,
+          "stage_b_acc": 0.607143,
+          "stage_c_ood": 0.428571,
+          "elapsed_s": 171.93,
+          "peak_vram_mb": 2771.91,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 60.685,
+              "examples_seen": 4000,
+              "vram_bytes": 2828969984,
+              "metrics": {
+                "STAGE_A": 0.571429
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 122.608,
+              "examples_seen": 8000,
+              "vram_bytes": 2846811136,
+              "metrics": {
+                "STAGE_A": 0.714286
+              }
+            }
+          ],
+          "ckpt_path": null
+        },
+        {
+          "arm_id": "Xavier15-NoIso-20M",
+          "kind": "xavier15",
+          "seed": 15702,
+          "device": "cuda:1",
+          "params": 20074182,
+          "param_audit_passed": true,
+          "arch05_max_future_leak": 0.0,
+          "loss_a_final": 0.85259,
+          "loss_b_final": 1.1749,
+          "stage_a_pre": 0.535714,
+          "stage_a_post": 0.571429,
+          "stage_a_retention_drop": -0.035715,
+          "stage_b_acc": 0.607143,
+          "stage_c_ood": 0.464286,
+          "elapsed_s": 173.8,
+          "peak_vram_mb": 2771.91,
+          "trajectory": [
+            {
+              "step": 250,
+              "wall_seconds": 61.551,
+              "examples_seen": 4000,
+              "vram_bytes": 2828969984,
+              "metrics": {
+                "STAGE_A": 0.428571
+              }
+            },
+            {
+              "step": 500,
+              "wall_seconds": 124.194,
+              "examples_seen": 8000,
+              "vram_bytes": 2875917824,
+              "metrics": {
+                "STAGE_A": 0.535714
+              }
+            }
+          ],
+          "ckpt_path": null
+        }
+      ]
+    }
+  },
+  "iso_quality": {
+    "schema": "anra-planthir-iso-quality-ledger-v1",
+    "thresholds": {
+      "STAGE_A": 0.5
+    },
+    "metrics": {
+      "STAGE_A": {
+        "target": 0.5,
+        "arms": {
+          "XavierMusk-20M": {
+            "reached": false,
+            "status": "UNREACHED",
+            "target": 0.5,
+            "step": null,
+            "achieved_value": 0.428571,
+            "wall_seconds": null,
+            "flops": null,
+            "vram_bytes": null,
+            "examples_seen": null
+          },
+          "Xavier14-20M": {
+            "reached": true,
+            "status": "REACHED",
+            "target": 0.5,
+            "step": 500,
+            "achieved_value": 0.571429,
+            "wall_seconds": 62.119,
+            "flops": null,
+            "vram_bytes": 1198072832.0,
+            "examples_seen": 8000.0
+          },
+          "Xavier15-20M": {
+            "reached": true,
+            "status": "REACHED",
+            "target": 0.5,
+            "step": 250,
+            "achieved_value": 0.571429,
+            "wall_seconds": 64.565,
+            "flops": null,
+            "vram_bytes": 3202274816.0,
+            "examples_seen": 4000.0
+          },
+          "DenseControl-20M": {
+            "reached": true,
+            "status": "REACHED",
+            "target": 0.5,
+            "step": 500,
+            "achieved_value": 0.5,
+            "wall_seconds": 59.3,
+            "flops": null,
+            "vram_bytes": 1055844352.0,
+            "examples_seen": 8000.0
+          },
+          "Xavier15-Sham-20M": {
+            "reached": true,
+            "status": "REACHED",
+            "target": 0.5,
+            "step": 250,
+            "achieved_value": 0.5,
+            "wall_seconds": 61.841,
+            "flops": null,
+            "vram_bytes": 3187353088.0,
+            "examples_seen": 4000.0
+          },
+          "Xavier15-NoIso-20M": {
+            "reached": true,
+            "status": "REACHED",
+            "target": 0.5,
+            "step": 250,
+            "achieved_value": 0.571429,
+            "wall_seconds": 60.685,
+            "flops": null,
+            "vram_bytes": 2828969984.0,
+            "examples_seen": 4000.0
+          }
+        },
+        "fastest_arm_by_wall": "DenseControl-20M",
+        "cheapest_arm_by_flops": null,
+        "cost_ratios_vs_best": {
+          "XavierMusk-20M": {
+            "wall_ratio_vs_best": null,
+            "flops_ratio_vs_best": null
+          },
+          "Xavier14-20M": {
+            "wall_ratio_vs_best": 1.0475,
+            "flops_ratio_vs_best": null
+          },
+          "Xavier15-20M": {
+            "wall_ratio_vs_best": 1.0888,
+            "flops_ratio_vs_best": null
+          },
+          "DenseControl-20M": {
+            "wall_ratio_vs_best": 1.0,
+            "flops_ratio_vs_best": null
+          },
+          "Xavier15-Sham-20M": {
+            "wall_ratio_vs_best": 1.0428,
+            "flops_ratio_vs_best": null
+          },
+          "Xavier15-NoIso-20M": {
+            "wall_ratio_vs_best": 1.0234,
+            "flops_ratio_vs_best": null
+          }
+        }
+      }
+    }
+  },
+  "audits": {
+    "per_model": {
+      "XavierMusk-20M": {
+        "true_params": 20204165,
+        "frontier_7": {
+          "model_id": "XavierMusk-20M",
+          "CF_4V": {
+            "joint_acc": 0.0625,
+            "stale_prior_rate": 0.1875,
+            "n_episodes": 16
+          },
+          "NONCOMM": {
+            "joint_acc": 0.0,
+            "order_collapse_rate": 1.0,
+            "n_episodes": 16
+          },
+          "L_EXTRAP": {
+            "curve_by_depth": {
+              "2": 0.0,
+              "4": 0.25,
+              "8": 0.125,
+              "12": 0.0
+            },
+            "retention_d12_vs_d2": 0.0
+          },
+          "ICL_NEG": {
+            "clean_4shot_acc": 0.25,
+            "zero_shot_acc": 0.125,
+            "corrupted_4shot_acc": 0.25,
+            "icl_gain": 0.125,
+            "corruption_sensitivity": 0.0
+          },
+          "MECH_CAUSAL": {
+            "acc_clean": 0.125,
+            "acc_mute": 0.125,
+            "acc_sham": 0.125,
+            "causal_drop_mute": 0.0,
+            "causal_drop_sham": 0.0
+          },
+          "TTT_ADAPT": {
+            "alien_d_step0": 0.125,
+            "alien_d_step5": 0.25,
+            "adaptation_gain": 0.125,
+            "stage_a_pre": 0.0,
+            "stage_a_post": 0.0,
+            "retention_drop": 0.0,
+            "weights_restored_exact": true
+          },
+          "TTC_SCALING": {
+            "mode": "recurrent_thought_depth",
+            "curve": {
+              "k=1": 0.125,
+              "k=2": 0.125,
+              "k=3": 0.125
+            },
+            "ttc_gain": 0.0
+          }
+        },
+        "gauntlet_v4": {
+          "stage0_counts": {
+            "PASS": 7,
+            "FAIL": 1,
+            "NOT_APPLICABLE": 2,
+            "ADAPTER_ERROR": 0
+          },
+          "stage1_counts": {
+            "PASS": 4,
+            "FAIL": 10,
+            "NOT_APPLICABLE": 0,
+            "ADAPTER_ERROR": 0
+          },
+          "cold_counts": {
+            "PASS": 4,
+            "FAIL": 10,
+            "NOT_APPLICABLE": 0,
+            "ADAPTER_ERROR": 0
+          },
+          "cold_exact_parity": true,
+          "total_adapter_errors": 0
+        },
+        "ivil_v3_counts": {
+          "PASS": 14,
+          "FAIL": 7,
+          "UNSUPPORTED": 15,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "ivil_plus_counts": {
+          "PASS": 5,
+          "FAIL": 3,
+          "UNSUPPORTED": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "three_axis_scorecard": {
+          "schema": "anra-planthir-three-axis-scorecard-v1",
+          "axes": {
+            "runtime_integrity": {
+              "total": 9,
+              "passed": 8,
+              "failed": 1,
+              "not_applicable": 0,
+              "unsupported": 0,
+              "adapter_error": 0,
+              "measured": 9,
+              "pass_rate": 0.888889,
+              "status": "PARTIAL",
+              "test_ids": [
+                "I01",
+                "I02",
+                "I03",
+                "E01",
+                "E02",
+                "IVIL-INFRA01",
+                "IVIL-INFRA02",
+                "IVIL-INFRA03",
+                "IVIL-INFRA04"
+              ]
+            },
+            "mechanism_causality": {
+              "total": 26,
+              "passed": 10,
+              "failed": 4,
+              "not_applicable": 0,
+              "unsupported": 12,
+              "adapter_error": 0,
+              "measured": 14,
+              "pass_rate": 0.714286,
+              "status": "PARTIAL",
+              "test_ids": [
+                "A03",
+                "A04",
+                "IVIL-ALG01",
+                "IVIL-ALG02",
+                "IVIL-ALG03",
+                "IVIL-ALG04",
+                "IVIL-ALG05",
+                "IVIL-ALG06",
+                "IVIL-ALG07",
+                "IVIL-ALG08",
+                "IVIL-ALG09",
+                "IVIL-ALG10",
+                "IVIL-ALG11",
+                "IVIL-ARCH01",
+                "IVIL-ARCH02",
+                "IVIL-ARCH03",
+                "IVIL-ARCH04",
+                "IVIL-ARCH05",
+                "IVIL-ARCH06",
+                "IVIL-ARCH07",
+                "IVIL-ARCH08",
+                "IVIL-ARCH09",
+                "IVIL-ARCH10",
+                "IVIL-ARCH11",
+                "IVIL-ARCH12",
+                "IVIL-ARCH13"
+              ]
+            },
+            "learned_generalization": {
+              "total": 15,
+              "passed": 0,
+              "failed": 12,
+              "not_applicable": 0,
+              "unsupported": 3,
+              "adapter_error": 0,
+              "measured": 12,
+              "pass_rate": 0.0,
+              "status": "FAILED",
+              "test_ids": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "IVIL-COG01",
+                "IVIL-COG02",
+                "IVIL-COG03",
+                "IVIL-COG04",
+                "IVIL-COG05",
+                "IVIL-COG06",
+                "IVIL-COG07",
+                "IVIL-COG08"
+              ]
+            }
+          },
+          "unclassified_test_ids": [],
+          "honesty_flags": [],
+          "agi_progress_ready": false
+        }
+      },
+      "Xavier14-20M": {
+        "true_params": 20001675,
+        "frontier_7": {
+          "model_id": "Xavier14-20M",
+          "CF_4V": {
+            "joint_acc": 0.9375,
+            "stale_prior_rate": 0.0625,
+            "n_episodes": 16
+          },
+          "NONCOMM": {
+            "joint_acc": 0.3125,
+            "order_collapse_rate": 0.6875,
+            "n_episodes": 16
+          },
+          "L_EXTRAP": {
+            "curve_by_depth": {
+              "2": 0.25,
+              "4": 0.5,
+              "8": 0.375,
+              "12": 0.375
+            },
+            "retention_d12_vs_d2": 1.5
+          },
+          "ICL_NEG": {
+            "clean_4shot_acc": 0.25,
+            "zero_shot_acc": 0.125,
+            "corrupted_4shot_acc": 0.25,
+            "icl_gain": 0.125,
+            "corruption_sensitivity": 0.0
+          },
+          "MECH_CAUSAL": {
+            "acc_clean": 0.5,
+            "acc_mute": 0.5,
+            "acc_sham": 0.5,
+            "causal_drop_mute": 0.0,
+            "causal_drop_sham": 0.0
+          },
+          "TTT_ADAPT": {
+            "alien_d_step0": 0.0,
+            "alien_d_step5": 0.375,
+            "adaptation_gain": 0.375,
+            "stage_a_pre": 0.25,
+            "stage_a_post": 0.125,
+            "retention_drop": 0.125,
+            "weights_restored_exact": true
+          },
+          "TTC_SCALING": {
+            "mode": "recurrent_thought_depth",
+            "curve": {
+              "k=1": 0.25,
+              "k=2": 0.25
+            },
+            "ttc_gain": 0.0
+          }
+        },
+        "gauntlet_v4": {
+          "stage0_counts": {
+            "PASS": 8,
+            "FAIL": 0,
+            "NOT_APPLICABLE": 2,
+            "ADAPTER_ERROR": 0
+          },
+          "stage1_counts": {
+            "PASS": 5,
+            "FAIL": 9,
+            "NOT_APPLICABLE": 0,
+            "ADAPTER_ERROR": 0
+          },
+          "cold_counts": {
+            "PASS": 5,
+            "FAIL": 9,
+            "NOT_APPLICABLE": 0,
+            "ADAPTER_ERROR": 0
+          },
+          "cold_exact_parity": true,
+          "total_adapter_errors": 0
+        },
+        "ivil_v3_counts": {
+          "PASS": 13,
+          "FAIL": 7,
+          "UNSUPPORTED": 16,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "ivil_plus_counts": {
+          "PASS": 4,
+          "FAIL": 4,
+          "UNSUPPORTED": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "three_axis_scorecard": {
+          "schema": "anra-planthir-three-axis-scorecard-v1",
+          "axes": {
+            "runtime_integrity": {
+              "total": 9,
+              "passed": 9,
+              "failed": 0,
+              "not_applicable": 0,
+              "unsupported": 0,
+              "adapter_error": 0,
+              "measured": 9,
+              "pass_rate": 1.0,
+              "status": "VERIFIED",
+              "test_ids": [
+                "I01",
+                "I02",
+                "I03",
+                "E01",
+                "E02",
+                "IVIL-INFRA01",
+                "IVIL-INFRA02",
+                "IVIL-INFRA03",
+                "IVIL-INFRA04"
+              ]
+            },
+            "mechanism_causality": {
+              "total": 26,
+              "passed": 9,
+              "failed": 4,
+              "not_applicable": 0,
+              "unsupported": 13,
+              "adapter_error": 0,
+              "measured": 13,
+              "pass_rate": 0.692308,
+              "status": "PARTIAL",
+              "test_ids": [
+                "A03",
+                "A04",
+                "IVIL-ALG01",
+                "IVIL-ALG02",
+                "IVIL-ALG03",
+                "IVIL-ALG04",
+                "IVIL-ALG05",
+                "IVIL-ALG06",
+                "IVIL-ALG07",
+                "IVIL-ALG08",
+                "IVIL-ALG09",
+                "IVIL-ALG10",
+                "IVIL-ALG11",
+                "IVIL-ARCH01",
+                "IVIL-ARCH02",
+                "IVIL-ARCH03",
+                "IVIL-ARCH04",
+                "IVIL-ARCH05",
+                "IVIL-ARCH06",
+                "IVIL-ARCH07",
+                "IVIL-ARCH08",
+                "IVIL-ARCH09",
+                "IVIL-ARCH10",
+                "IVIL-ARCH11",
+                "IVIL-ARCH12",
+                "IVIL-ARCH13"
+              ]
+            },
+            "learned_generalization": {
+              "total": 15,
+              "passed": 0,
+              "failed": 12,
+              "not_applicable": 0,
+              "unsupported": 3,
+              "adapter_error": 0,
+              "measured": 12,
+              "pass_rate": 0.0,
+              "status": "FAILED",
+              "test_ids": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "IVIL-COG01",
+                "IVIL-COG02",
+                "IVIL-COG03",
+                "IVIL-COG04",
+                "IVIL-COG05",
+                "IVIL-COG06",
+                "IVIL-COG07",
+                "IVIL-COG08"
+              ]
+            }
+          },
+          "unclassified_test_ids": [],
+          "honesty_flags": [
+            "FAST_ENGINE_LOW_COGNITION"
+          ],
+          "agi_progress_ready": false
+        }
+      },
+      "Xavier15-20M": {
+        "true_params": 20074182,
+        "frontier_7": {
+          "model_id": "Xavier15-20M",
+          "CF_4V": {
+            "joint_acc": 1.0,
+            "stale_prior_rate": 0.0,
+            "n_episodes": 16
+          },
+          "NONCOMM": {
+            "joint_acc": 0.0,
+            "order_collapse_rate": 0.625,
+            "n_episodes": 16
+          },
+          "L_EXTRAP": {
+            "curve_by_depth": {
+              "2": 0.375,
+              "4": 0.75,
+              "8": 0.375,
+              "12": 0.125
+            },
+            "retention_d12_vs_d2": 0.3333
+          },
+          "ICL_NEG": {
+            "clean_4shot_acc": 0.125,
+            "zero_shot_acc": 0.0,
+            "corrupted_4shot_acc": 0.125,
+            "icl_gain": 0.125,
+            "corruption_sensitivity": 0.0
+          },
+          "MECH_CAUSAL": {
+            "acc_clean": 0.375,
+            "acc_mute": 0.375,
+            "acc_sham": 0.5,
+            "causal_drop_mute": 0.0,
+            "causal_drop_sham": -0.125
+          },
+          "TTT_ADAPT": {
+            "alien_d_step0": 0.0,
+            "alien_d_step5": 0.0,
+            "adaptation_gain": 0.0,
+            "stage_a_pre": 0.25,
+            "stage_a_post": 0.25,
+            "retention_drop": 0.0,
+            "weights_restored_exact": true
+          },
+          "TTC_SCALING": {
+            "mode": "recurrent_thought_depth",
+            "curve": {
+              "k=1": 0.25,
+              "k=2": 0.25,
+              "k=3": 0.25,
+              "k=4": 0.25
+            },
+            "ttc_gain": 0.0
+          }
+        },
+        "gauntlet_v4": {
+          "stage0_counts": {
+            "PASS": 8,
+            "FAIL": 0,
+            "NOT_APPLICABLE": 2,
+            "ADAPTER_ERROR": 0
+          },
+          "stage1_counts": {
+            "PASS": 4,
+            "FAIL": 10,
+            "NOT_APPLICABLE": 0,
+            "ADAPTER_ERROR": 0
+          },
+          "cold_counts": {
+            "PASS": 4,
+            "FAIL": 10,
+            "NOT_APPLICABLE": 0,
+            "ADAPTER_ERROR": 0
+          },
+          "cold_exact_parity": true,
+          "total_adapter_errors": 0
+        },
+        "ivil_v3_counts": {
+          "PASS": 17,
+          "FAIL": 12,
+          "UNSUPPORTED": 7,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "ivil_plus_counts": {
+          "PASS": 4,
+          "FAIL": 4,
+          "UNSUPPORTED": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "three_axis_scorecard": {
+          "schema": "anra-planthir-three-axis-scorecard-v1",
+          "axes": {
+            "runtime_integrity": {
+              "total": 9,
+              "passed": 8,
+              "failed": 1,
+              "not_applicable": 0,
+              "unsupported": 0,
+              "adapter_error": 0,
+              "measured": 9,
+              "pass_rate": 0.888889,
+              "status": "PARTIAL",
+              "test_ids": [
+                "I01",
+                "I02",
+                "I03",
+                "E01",
+                "E02",
+                "IVIL-INFRA01",
+                "IVIL-INFRA02",
+                "IVIL-INFRA03",
+                "IVIL-INFRA04"
+              ]
+            },
+            "mechanism_causality": {
+              "total": 26,
+              "passed": 13,
+              "failed": 9,
+              "not_applicable": 0,
+              "unsupported": 4,
+              "adapter_error": 0,
+              "measured": 22,
+              "pass_rate": 0.590909,
+              "status": "PARTIAL",
+              "test_ids": [
+                "A03",
+                "A04",
+                "IVIL-ALG01",
+                "IVIL-ALG02",
+                "IVIL-ALG03",
+                "IVIL-ALG04",
+                "IVIL-ALG05",
+                "IVIL-ALG06",
+                "IVIL-ALG07",
+                "IVIL-ALG08",
+                "IVIL-ALG09",
+                "IVIL-ALG10",
+                "IVIL-ALG11",
+                "IVIL-ARCH01",
+                "IVIL-ARCH02",
+                "IVIL-ARCH03",
+                "IVIL-ARCH04",
+                "IVIL-ARCH05",
+                "IVIL-ARCH06",
+                "IVIL-ARCH07",
+                "IVIL-ARCH08",
+                "IVIL-ARCH09",
+                "IVIL-ARCH10",
+                "IVIL-ARCH11",
+                "IVIL-ARCH12",
+                "IVIL-ARCH13"
+              ]
+            },
+            "learned_generalization": {
+              "total": 15,
+              "passed": 0,
+              "failed": 12,
+              "not_applicable": 0,
+              "unsupported": 3,
+              "adapter_error": 0,
+              "measured": 12,
+              "pass_rate": 0.0,
+              "status": "FAILED",
+              "test_ids": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "IVIL-COG01",
+                "IVIL-COG02",
+                "IVIL-COG03",
+                "IVIL-COG04",
+                "IVIL-COG05",
+                "IVIL-COG06",
+                "IVIL-COG07",
+                "IVIL-COG08"
+              ]
+            }
+          },
+          "unclassified_test_ids": [],
+          "honesty_flags": [],
+          "agi_progress_ready": false
+        }
+      }
+    },
+    "v4_stage2_counts": {
+      "PASS": 1,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "shortcut_gap": {
+      "schema": "anra-planthir-shortcut-gap-v1",
+      "max_allowed_gap": 0.15,
+      "arm_count": 3,
+      "flagged_arm_count": 1,
+      "flagged_arms": [
+        "XavierMusk-20M"
+      ],
+      "best_genuine_arm": "Xavier14-20M",
+      "ranked_arms": [
+        {
+          "arm_id": "Xavier14-20M",
+          "perturbation_kind": "cf_4view_joint_vs_clean",
+          "standard_acc": 0.25,
+          "counterfactual_acc": 0.9375,
+          "delta_shortcut": -0.6875,
+          "genuine_reasoning_floor": 0.25,
+          "shortcut_reliance_ratio": 0.0,
+          "shortcut_flagged": false,
+          "status": "GENUINE_REASONING_ALIGNED"
+        },
+        {
+          "arm_id": "Xavier15-20M",
+          "perturbation_kind": "cf_4view_joint_vs_clean",
+          "standard_acc": 0.125,
+          "counterfactual_acc": 1.0,
+          "delta_shortcut": -0.875,
+          "genuine_reasoning_floor": 0.125,
+          "shortcut_reliance_ratio": 0.0,
+          "shortcut_flagged": false,
+          "status": "GENUINE_REASONING_ALIGNED"
+        },
+        {
+          "arm_id": "XavierMusk-20M",
+          "perturbation_kind": "cf_4view_joint_vs_clean",
+          "standard_acc": 0.25,
+          "counterfactual_acc": 0.0625,
+          "delta_shortcut": 0.1875,
+          "genuine_reasoning_floor": 0.0625,
+          "shortcut_reliance_ratio": 0.75,
+          "shortcut_flagged": true,
+          "status": "SHORTCUT_RELIANCE_HIGH"
+        }
+      ]
+    }
+  },
+  "total_adapter_errors": 0,
+  "bundle_status": "CAMPAIGN_BUNDLE_COMPLETE"
+}
