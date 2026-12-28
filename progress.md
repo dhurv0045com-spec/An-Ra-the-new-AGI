@@ -1393,3 +1393,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-36 | Freeze a noise-tolerant last question
 - Smoke and replay matched. All 12 noisy smoke cases used the fallback. Registered a secondary rule before inspecting full outcomes.
 - Added independent scalar scoring and counterfactual input checks. Main study running.
+
+### 2026-12-29 | Codex | DIA-36 | Implement the secondary question selector
+- The initial studies missed the noisy five-input guard. Added a public-only comparison that enforces reliable purchases and minimizes initial errors before voting.
+- Eight targeted tests passed, including a false candidate violating a purchase, and failure detection in the independent scalar audit. Fresh verification replays in progress.

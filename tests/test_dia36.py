@@ -83,3 +83,30 @@ def test_resume_and_allowance():
     assert dia36.timing(costs, 1)["passed"]
     costs["flex"] = 0.51
     assert not dia36.timing(costs, 1)["passed"]
+
+
+def test_tolerant_question(monkeypatch):
+    from tools.tolerant_dia36 import tolerant_choice
+
+    mask = dia34.bits([0, 1])
+    pool = list(range(2, 24))
+    prefix = [dict(x=x, y=0) for x in pool[:11]]
+    # Two tied voters miss one initial label. A third violates a purchase.
+    monkeypatch.setattr(
+        dia36, "search", lambda *args: (None, 3, {1, 2 | (1 << 19), 1 << 5})
+    )
+    decision = tolerant_choice(mask, 0, pool, prefix, 13)
+    assert (decision["voters"], decision["errors"], decision["x"]) == (2, 1, 19)
+    assert tolerant_choice(mask, 1, pool, prefix, 13)["x"] == 13
+    with pytest.raises(ValueError):
+        tolerant_choice(mask, 1, pool, prefix, 2)
+
+
+def test_independent_audit():
+    from tools.audit_dia36 import rescore
+
+    row = dia36.trial("six", 722000)
+    rescore(row)
+    row["noise"]["last"]["count_match"] ^= 1
+    with pytest.raises(ValueError):
+        rescore(row)
