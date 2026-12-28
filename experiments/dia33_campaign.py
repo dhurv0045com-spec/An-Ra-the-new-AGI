@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36
+from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36, dia37
 from experiments.dia33 import (
     FULL,
     probe,
@@ -211,15 +211,19 @@ def run(
     refresh=False,
     pruning=False,
     unknown_size=False,
+    reliability=False,
 ):
-    if sum((active, reverse, refresh, pruning, unknown_size)) > 1 and (
-        pruning or unknown_size
+    extended = pruning or unknown_size or reliability
+    if (
+        extended
+        and sum((active, reverse, refresh, pruning, unknown_size, reliability)) > 1
     ):
         raise ValueError("choose one study")
-    extended = pruning or unknown_size
     active = active or extended or refresh
     study = (
-        dia36
+        dia37
+        if reliability
+        else dia36
         if unknown_size
         else dia35
         if pruning
@@ -252,6 +256,7 @@ def run(
         "docs/BALAH/DIA34B_PLAN.md",
         "docs/BALAH/DIA35_PLAN.md",
         "docs/BALAH/DIA36_PLAN.md",
+        "docs/BALAH/DIA37_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
@@ -324,7 +329,7 @@ def run(
         stage2=gate["counts"],
         scientifically_complete=False,
     )
-    if unknown_size:
+    if unknown_size or reliability:
         costs = study.timing(times, len(rows))
         write_json_safe(stage / "budget.json", costs)
         require(costs["passed"], "CPU allowance exceeded")
@@ -348,4 +353,5 @@ if __name__ == "__main__":
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--pruning", action="store_true")
     parser.add_argument("--unknown-size", action="store_true")
+    parser.add_argument("--reliability", action="store_true")
     run(**vars(parser.parse_args()))

@@ -27,11 +27,16 @@ def seeds(panel, cohort):
 @lru_cache(maxsize=1)
 def targets():
     seen = {nodes[-1][2] for nodes in dia35.targets().values()}
+    return generate_targets(seeds, seen)
+
+
+def generate_targets(seed_list, excluded):
+    seen = set(excluded)
     result = {}
     for cohort in dia35.OFFSETS:
         for panel, n in zip(PANELS, SIZES):
             patterns = [p for p in product(OPS, repeat=n - 1) if len(set(p)) == 3]
-            for seed in seeds(panel, cohort):
+            for seed in seed_list(panel, cohort):
                 rng = random.Random(seed)
                 for _ in range(1000):
                     leaves = rng.sample(LEAVES, n)
@@ -113,6 +118,26 @@ def search(mask, labels, arm="flex"):
     policy = ARMS[:3].index(arm)
     score = pair_scorer(mask, labels)
 
+    nodes = proposals(
+        mask, labels, lambda candidates: [s[policy] for s in score(candidates)]
+    )
+    return select(nodes, mask, labels), len(nodes), {t for _, _, t in nodes}
+
+
+def select(nodes, mask, labels, preferred=0):
+    def rank(node):
+        expr, _, table = node
+        errors = (table & mask) ^ labels
+        weighted = errors.bit_count() + 2 * (errors & preferred).bit_count()
+        gates = len(expr) // 2
+        return 2 * weighted + gates, gates, expr
+
+    return min(nodes, key=rank)
+
+
+def proposals(mask, labels, score):
+    """Generate a width-16 beam, using the supplied partial-rule scores."""
+
     def rank(node):
         expr, _, table = node
         gates = len(expr) // 2
@@ -126,7 +151,7 @@ def search(mask, labels, arm="flex"):
             unique.setdefault(node[2], node)
         candidates = list(unique.values())
         scores = score(candidates)
-        beam = sorted(range(len(candidates)), key=lambda i: scores[i][policy])[:16]
+        beam = sorted(range(len(candidates)), key=lambda i: scores[i])[:16]
         if len(beam) != 16:
             raise ValueError("short beam")
         for step, atoms in ((1, LEAVES), (2, PAIRS)):
@@ -138,8 +163,7 @@ def search(mask, labels, arm="flex"):
                         if not left[1] & right[1]:
                             for op in OPS:
                                 out.append(join(left, right, op))
-    all_nodes = LEAVES + [node for p in pools.values() for node in p]
-    return min(all_nodes, key=rank), len(all_nodes), {t for _, _, t in all_nodes}
+    return LEAVES + [node for p in pools.values() for node in p]
 
 
 def choose(mask, labels, pool, fallback):

@@ -1406,3 +1406,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-37 | Register reliability and repair controls
 - Registered fixed label-independent interviews, three noise conditions, matched Flex, Repair and Trust search, and a final-only reranking control.
 - Palantiri brief and design completed. Required platform checks running. No experiment results yet.
+
+### 2026-12-29 | Codex | DIA-37 | Implement observation repair and trusted-source ablations
+- Shared DIA-36 grammar and selection logic, added grouped contradiction and label repair scoring, fixed public inputs, reversed reliability controls and an isolated final rerank.
+- All required platform checks exited zero, direct ARCH05, Stage 0, scalar and resume checks passed. Ruff clean and 52 tests passed including legacy Flex parity. Full results pending.
