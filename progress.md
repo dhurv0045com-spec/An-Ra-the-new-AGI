@@ -1381,3 +1381,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Context recovered 241/256 twice versus Wide 155 and 167 at equal proposals and roughly twice the CPU time. Both Wide and Distinct comparisons cleared the gates.
 - Independent audit of 141,120 teacher functions found 22 ambiguous misses out of 30. Exploratory last question recovered 250 and 253 with no exact regressions. All replays matched.
 - Added --refit context to discovery and saved interviews. All 37 targeted tests passed. Raw evidence in ../M4-b56454bc. Symbolic CPU only, no sealed or neural confirmation.
+
+### 2026-12-28 | Codex | DIA-36 | Register unknown input counts and noisy acquisition
+- Froze four selectors, mixed-size targets, matched proposal and CPU allowances and decision criteria. Independent last-question comparison includes noise during acquisition.
+- Platform checks started. No study outcomes yet.
