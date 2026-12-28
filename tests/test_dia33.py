@@ -1,0 +1,45 @@
+import pytest
+
+from experiments.dia33 import FULL, PANELS, execute, world, trial, search, summarize
+from experiments.dia33_campaign import design
+
+
+@pytest.mark.parametrize("panel", PANELS)
+def test_sparse(panel):
+    program, table, mask, labels = world(panel, 93)
+    assert mask.bit_count() == 48
+    assert (labels ^ (table & mask)).bit_count() == (2 if panel == "noise" else 0)
+    assert table == sum(execute(program, i) << i for i in range(256))
+    with pytest.raises(ValueError):
+        search(mask, labels | (~mask & FULL))
+    result = trial(panel, 93)
+    assert result == trial(panel, 93)
+    assert result["proposals"] == 92 + 16 * (18 + 135 + 15 + 90 + 12)
+    for arm in result["arms"].values():
+        wrong = int(arm["table"], 16) ^ table
+        assert arm["exact"] == int(wrong == 0)
+        assert arm["correct"] == 208 - (wrong & ~mask).bit_count()
+
+
+def test_recovery():
+    mask = sum(1 << i for i in range(48))
+    labels = sum(execute("01&2|", i) << i for i in range(48))
+    winner, fixed, _ = search(mask, labels)
+    assert ((winner[2] & mask) ^ labels) == 0
+    assert ((fixed[2] & mask) ^ labels) != 0
+
+
+def test_design():
+    groups = []
+    for name in ("smoke", "study", "repeat"):
+        plan = design("a" * 40, name)
+        assert len(plan["jobs"]) == (80 if name == "smoke" else 1280)
+        group = set(plan["spec"]["seeds"])
+        assert all(group.isdisjoint(g) for g in groups)
+        groups.append(group)
+
+
+def test_aggregation():
+    report = summarize([trial(p, 120 + i) for i, p in enumerate(PANELS)])
+    assert report["primary"]["n"] == 2
+    assert report["primary"]["counts"]["fixed"]["exact"] == 0
