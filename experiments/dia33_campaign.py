@@ -10,7 +10,16 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments.dia33 import PANELS, ARMS, world, execute, trial, summarize
+from experiments.dia33 import (
+    FULL,
+    probe,
+    PANELS,
+    ARMS,
+    world,
+    execute,
+    trial,
+    summarize,
+)
 
 PLAN = "docs/BALAH/DIA33_PLAN.md"
 
@@ -64,7 +73,7 @@ def preflight(blocks, stage):
             serial.append(a)
             batch.append(z)
             for side, mark in (("train", 1), ("eval", 0)):
-                x = next(i for i in range(256) if mask >> i & 1 == mark)
+                x = probe(mask if mark else FULL ^ mask, seed)
                 data[side].append(
                     dict(
                         parent_id=f"{seed}/{x}",

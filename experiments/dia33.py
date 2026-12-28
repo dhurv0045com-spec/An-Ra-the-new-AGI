@@ -127,6 +127,12 @@ def tree_apply(model, x):
     return model
 
 
+def probe(mask, seed):
+    return random.Random(seed + 3000000).choice(
+        [x for x in range(256) if mask >> x & 1]
+    )
+
+
 def trial(panel, seed):
     target, gold, mask, labels = world(panel, seed)
     guided, fixed, n = search(mask, labels)
@@ -140,7 +146,7 @@ def trial(panel, seed):
     control, _, _ = search(mask, shuffled)
     model = tree(mask, labels)
     outcomes = {}
-    first = ((FULL ^ mask) & -(FULL ^ mask)).bit_length() - 1
+    first = probe(FULL ^ mask, seed)
     for arm, c in zip(ARMS, (guided, blind, fixed, None, control), strict=True):
         if c is None:
             program = model

@@ -43,3 +43,11 @@ def test_aggregation():
     report = summarize([trial(p, 120 + i) for i, p in enumerate(PANELS)])
     assert report["primary"]["n"] == 2
     assert report["primary"]["counts"]["fixed"]["exact"] == 0
+
+
+def test_probe():
+    from experiments.dia33 import probe
+
+    mask = FULL ^ ((1 << 48) - 1)
+    indices = [probe(mask, i) for i in range(128)]
+    assert min(indices) >= 48 and max(indices) > 240 and len(set(indices)) > 70

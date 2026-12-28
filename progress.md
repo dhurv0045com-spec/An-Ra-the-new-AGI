@@ -1299,3 +1299,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-33 implementation
 - Added bounded Boolean synthesis, five arms and a Palantiri campaign. Eight platform gates, Ruff and seven tests passed. Study and independent replication pending.
+
+### 2026-12-28 | Codex | DIA-33 diagnostic correction
+- Stage 0 stopped the main run on a 90.62% majority label in the lowest-index probe. Uniformly sample a diagnostic query independently of labels. All 208 evaluation inputs and the learner are unchanged.
