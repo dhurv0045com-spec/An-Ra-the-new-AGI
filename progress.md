@@ -1444,3 +1444,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Guard recovered 94/144 late rules versus Active 86/144, below the replication criterion. It localized 53 of 144 bad replies with one false flag.
 - On 90 ambiguous late interviews an extra reliable targeted answer raised recovery to 103/144 versus 94 random. Both exploratory checks passed. Raw histories in ../M4-52d31332.
 - Added opt-in Guard, Review and extra verification to resumable interviews. All 61 tests passed. Independent audits and replays matched. Symbolic evidence only.
+
+### 2026-12-29 | Codex | DIA-39 | Register conditional verification within 36 labels
+- Registered a common 35-label interview, stopping and verification policies, a full Guard control, and exact marginalization over reliable, independent and echoed replies.
+- Fixed hypotheses, exposure, query costs and paired gates before outcomes. Platform preflight in progress.
