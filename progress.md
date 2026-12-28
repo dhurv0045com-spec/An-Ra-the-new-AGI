@@ -1353,3 +1353,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-28 | Codex | DIA-34B | Matched post hoc search diagnostic
 - Study replay matched the protocol, all histories and summary. Added the registered 630 versus 630 fixed-transcript refit with complete scalar library parity and decision replay.
 - Ruff clean and 28 tests passed across DIA-33 to DIA-34B. Full diagnostic execution pending.
+
+### 2026-12-28 | Codex | DIA-34B | Complete two cohorts, exact replays and the exploratory refit
+- Smoke, study and fresh repeat replayed identically. The independent scalar audit covered 2,560 study/repeat sessions including matched copies. All 28 tests passed and Ruff was clean.
+- Refresh recovered 228/256 and 241/256 versus frozen 219 and 237. Neither refresh nor exploration met the registered rule. Preserve frozen as default.
+- The uniform library recovered all 20 missed refresh parity rules without other exact changes. Mixed recovered none. All refits replayed. The targeted library includes every parity target.
+- Symbolic CPU only. No neural qualification or sealed confirmation. Raw histories remain outside Git in ../M4-a9e491e5.
