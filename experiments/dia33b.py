@@ -6,7 +6,7 @@ from experiments.dia33 import FULL, LEAVES, OPS, PANELS, world, search, execute,
 ARMS = ("hybrid", "guided", "wide", "blind")
 
 
-def reverse(mask, labels, forward):
+def reverse(mask, labels, forward, collect=None):
     if labels & ~mask:
         raise ValueError("nonpublic labels")
 
@@ -50,6 +50,8 @@ def reverse(mask, labels, forward):
                     continue
                 attempts += 1
                 pred = a ^ ((a ^ b) & table)
+                if collect is not None:
+                    collect.append((name + suffix, used | bit, pred))
                 key = score(name + suffix, pred)
                 if key < best:
                     best = key

@@ -63,7 +63,7 @@ def world(panel, seed):
     return target[0], target[2], mask, labels
 
 
-def search(mask, labels, blind=False, width=16):
+def search(mask, labels, blind=False, width=16, collect=None):
     if labels & ~mask:
         raise ValueError("nonpublic labels")
 
@@ -93,6 +93,10 @@ def search(mask, labels, blind=False, width=16):
                     if not left[1] & right[1]:
                         for op in OPS:
                             out.append(join(left, right, op))
+    if collect is not None:
+        collect.extend(LEAVES)
+        for candidates in pool.values():
+            collect.extend(candidates)
     winner = min([fixed] + [min(pool[k], key=key) for k in (3, 4, 5)], key=key)
     return winner, fixed, len(LEAVES) + sum(map(len, pool.values()))
 

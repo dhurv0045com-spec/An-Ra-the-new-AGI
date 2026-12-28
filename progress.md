@@ -1315,3 +1315,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-34 registration
 - Registered matched 12-query adaptive, fixed ranking and uniform controls with a common 96-query evaluation set.
+
+### 2026-12-28 | Codex | DIA-34 implementation
+- Eight platform gates passed. Added adaptive disagreement sampling, static and random controls, and observation traces. Evaluation pending.

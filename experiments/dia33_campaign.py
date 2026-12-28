@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b
+from experiments import dia33, dia33b, dia34
 from experiments.dia33 import (
     FULL,
     probe,
@@ -22,12 +22,15 @@ from experiments.dia33 import (
 PLAN = "docs/BALAH/DIA33_PLAN.md"
 
 
-def design(source, cohort, reverse=False):
-    arms = dia33b.ARMS if reverse else dia33.ARMS
+def design(source, cohort, reverse=False, active=False):
+    if active and reverse:
+        raise ValueError("choose one study")
+    arms = dia34.ARMS if active else dia33b.ARMS if reverse else dia33.ARMS
     blocks = []
     for j, panel in enumerate(PANELS):
         start = (
             330000
+            + 100000 * active
             + 40000 * reverse
             + 1000 * j
             + {"smoke": 10000, "study": 0, "repeat": 20000}[cohort]
@@ -36,16 +39,23 @@ def design(source, cohort, reverse=False):
             dict(
                 block_id=panel,
                 arms=arms,
-                updates=48,
+                updates=36 if active else 48,
                 scale="symbolic",
                 seeds=list(range(start, start + (4 if cohort == "smoke" else 64))),
             )
         )
     spec = CampaignDesignSpec(
-        campaign_id=("BALAH-DIA33B-" if reverse else "BALAH-DIA33-") + cohort,
+        campaign_id=(
+            "BALAH-DIA34-" if active else "BALAH-DIA33B-" if reverse else "BALAH-DIA33-"
+        )
+        + cohort,
         source_commit=source,
-        question="Can observation-guided search synthesize an unseen executable rule?",
-        rival="Blind proposals or fixed selection suffice.",
+        question="Can adaptive queries discriminate rival rules?"
+        if active
+        else "Can observation-guided search synthesize an unseen executable rule?",
+        rival="A fixed question order suffices."
+        if active
+        else "Blind proposals or fixed selection suffice.",
         falsifier="No paired gain in either fresh cohort.",
         focus=("core", "measurement", "transfer", "decisions"),
         arms=tuple(
@@ -61,29 +71,43 @@ def design(source, cohort, reverse=False):
             {
                 "registration": digest(
                     (
-                        ROOT / ("docs/BALAH/DIA33B_PLAN.md" if reverse else PLAN)
+                        ROOT
+                        / (
+                            "docs/BALAH/DIA34_PLAN.md"
+                            if active
+                            else "docs/BALAH/DIA33B_PLAN.md"
+                            if reverse
+                            else PLAN
+                        )
                     ).read_text()
                 )
             },
         ),
-        exposure={"observations": 48, "unseen": 208},
+        exposure={"initial": 24, "purchases": 12, "unseen": 96}
+        if active
+        else {"observations": 48, "unseen": 208},
     )
     return json.loads(json.dumps(compile_campaign_plan(spec)))
 
 
-def preflight(blocks, stage):
+def preflight(blocks, stage, active=False):
     data = {"train": [], "eval": []}
     serial = []
     batch = []
     for b in blocks:
         for seed in b["seeds"]:
-            target, table, mask, _ = world(b["block_id"], seed)
+            if active:
+                target, table, mask, _, _, test = dia34.world(b["block_id"], seed)
+                evaluation = dia34.bits(test)
+            else:
+                target, table, mask, _ = world(b["block_id"], seed)
+                evaluation = FULL ^ mask
             a = [execute(target, x) for x in range(256)]
             z = [table >> x & 1 for x in range(256)]
             serial.append(a)
             batch.append(z)
             for side, mark in (("train", 1), ("eval", 0)):
-                x = probe(mask if mark else FULL ^ mask, seed)
+                x = probe(mask if mark else evaluation, seed)
                 data[side].append(
                     dict(
                         parent_id=f"{seed}/{x}",
@@ -107,8 +131,8 @@ def preflight(blocks, stage):
     return gate["counts"]
 
 
-def run(folder, cohort, replay, reverse=False):
-    study = dia33b if reverse else dia33
+def run(folder, cohort, replay, reverse=False, active=False):
+    study = dia34 if active else dia33b if reverse else dia33
     arms = study.ARMS
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()),
@@ -120,20 +144,27 @@ def run(folder, cohort, replay, reverse=False):
         if replay
         else git("rev-parse", "HEAD")
     )
-    scope = ("experiments", "gauntlet", "anra_v5", PLAN, "docs/BALAH/DIA33B_PLAN.md")
+    scope = (
+        "experiments",
+        "gauntlet",
+        "anra_v5",
+        PLAN,
+        "docs/BALAH/DIA33B_PLAN.md",
+        "docs/BALAH/DIA34_PLAN.md",
+    )
     require(
         not git("status", "--porcelain", "--", *scope)
         and not git("diff", "--name-only", source, "HEAD", "--", *scope),
         "source drift",
     )
-    plan = design(source, cohort, reverse)
+    plan = design(source, cohort, reverse, active)
     if not replay:
         write_json_safe(folder / "plan.json", plan)
     require(plan == read(folder / "plan.json"), "plan drift")
     stage = folder / ("replay" if replay else "execution")
     stage.mkdir(exist_ok=True)
     blocks = plan["spec"]["blocks"]
-    pre = preflight(blocks, stage)
+    pre = preflight(blocks, stage, active)
     rows = []
     jobs = []
     for b in blocks:
@@ -154,8 +185,8 @@ def run(folder, cohort, replay, reverse=False):
             case_outcomes={str(r["seed"]): r["arms"][m]["first"] for r in rows},
             training_metadata=dict(
                 n_seeds=len(rows),
-                attempted_updates=48 * len(rows),
-                successful_updates=48 * len(rows),
+                attempted_updates=(36 if active else 48) * len(rows),
+                successful_updates=(36 if active else 48) * len(rows),
                 effective_batch_size=1,
             ),
         )
@@ -194,4 +225,5 @@ if __name__ == "__main__":
     parser.add_argument("--cohort", choices=("study", "smoke", "repeat"), required=True)
     parser.add_argument("--replay", action="store_true")
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--active", action="store_true")
     run(**vars(parser.parse_args()))
