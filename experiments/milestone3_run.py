@@ -1,6 +1,7 @@
 """Replayable milestone 3 transfer pilot."""
 
 import argparse
+import time
 import json
 from pathlib import Path
 
@@ -100,7 +101,10 @@ def run(
     trust=False,
     compact=False,
     renewal=False,
+    sweep_id=None,
+    deadline=None,
 ):
+    renewal = renewal or sweep_id is not None
     compact = compact or renewal
     trust = trust or compact
     if trust and (reset or drift):
@@ -116,11 +120,15 @@ def run(
             from functools import partial
 
             arms, contrasts = dia26.COMPACT_ARMS, dia26.COMPACT_PAIRS
-            study = partial(study, compact=True, renewal=renewal)
+            study = partial(study, compact=True, renewal=renewal, sweep_id=sweep_id)
             aggregate = partial(aggregate, compact=True, renewal=renewal)
             protocol = "docs/BALAH/DIA29_PLAN.md"
             if renewal:
-                protocol = "docs/BALAH/DIA30_PLAN.md"
+                protocol = (
+                    "docs/BALAH/DIA30_PLAN.md"
+                    if sweep_id is None
+                    else "docs/BALAH/DIA31_32_PLAN.md"
+                )
                 arms = (*arms, "renew")
                 contrasts = (*contrasts, ("renew", "compact"), ("renew", "cold"))
     elif drift:
@@ -172,7 +180,9 @@ def run(
     plan = compile_campaign_plan(
         CampaignDesignSpec(
             campaign_id=(
-                "BALAH-DIA30"
+                f"BALAH-DIA31-{sweep_id}"
+                if sweep_id is not None
+                else "BALAH-DIA30"
                 if renewal
                 else "BALAH-DIA29"
                 if compact
@@ -238,6 +248,11 @@ def run(
     pre = qualify(model, adapter, stage / "stage0")
     rows = []
     for i in seeds:
+        if deadline is not None and time.monotonic() >= deadline:
+            atomic(
+                folder / "interrupted.json", dict(lifetimes=len(rows), replay=replay)
+            )
+            return False
         row = study(model, i, smoke)
         path = folder / f"life-{i}.json"
         if not replay:
@@ -293,6 +308,8 @@ def run(
         history_digest=digest(rows),
         scientifically_complete=False,
     )
+    if sweep_id is not None:
+        report["missing_rate"] = (0.1, 0.3, 0.5, 0.7)[sweep_id % 4]
     if not replay:
         atomic(folder / "report.json", report)
     if read(folder / "report.json") != report:

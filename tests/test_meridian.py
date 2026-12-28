@@ -161,3 +161,57 @@ def test_numeric_parity():
     ):
         live = mind.live_adapter(model.eval(), "parity")
         assert live.predict_batch(cases) == [live.predict_batch([c])[0] for c in cases]
+
+
+def test_extension_design_and_deadline():
+    from experiments.meridian import extension, launch
+
+    assert len(extension.design("a" * 40)["jobs"]) == 12
+    assert launch.limits(17, False) == (17 + 602 * 60, 17 + 602 * 60)
+    assert launch.limits(17, True) == (17 + 390 * 60, 17 + 602 * 60)
+    assert len({c["name"] for c in train.campaign_jobs() + extension.jobs()}) == 54
+    assert extension.compare({})["512"]["pass"] is None
+
+
+def test_paired_training():
+    from experiments.meridian import extension
+
+    a, b = extension.jobs()[2:4]
+    h, q, t = train.batch(a, 3, "cpu")
+    g, r, y = train.batch(b, 3, "cpu")
+    assert torch.equal(t, y) and torch.equal(q, r)
+    assert torch.equal(h[:, :10], g[:, :10])
+    assert torch.equal(h.abs(), g.abs()) and not torch.equal(h, g)
+    model = mind.make(a).eval()
+    report = extension.robustness(model, a["seed"], 4)
+    assert len(report) == 6 and report["rare"]["30"]["n"] == 32
+
+
+def test_sweep_reproducibility():
+    from experiments.dia26 import lifetime
+    from experiments.janus_unified.mind import Conditioned
+
+    model = Conditioned().eval()
+    first = lifetime(model, 0, True, True, True, 0)
+    last = lifetime(model, 0, True, True, True, 3)
+    assert sum(first["panels"]["missing"]["missing"]) < sum(
+        last["panels"]["missing"]["missing"]
+    )
+    assert (
+        first["panels"]["periodic"]["choices"] != last["panels"]["periodic"]["choices"]
+    )
+
+
+def test_dynamic_claims(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setenv("MERIDIAN_CLAIMS", str(tmp_path))
+
+    def fit(root, cfg, deadline, version):
+        calls.append(cfg["name"])
+        return len(calls) != 3
+
+    monkeypatch.setattr(train, "fit", fit)
+    train.worker(tmp_path, 0, float("inf"), "test")
+    assert len(calls) == 3
+    train.worker(tmp_path, 1, float("inf"), "test")
+    assert len(set(calls)) == len(calls) == 54

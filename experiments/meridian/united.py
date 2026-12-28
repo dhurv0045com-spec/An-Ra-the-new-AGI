@@ -60,7 +60,12 @@ def tasks():
 
 
 def data(cfg, i, device, n):
-    return tuple(t.to(device) for t in sample(cfg["seed"], i, n))
+    h, q, y = sample(cfg["seed"], i, n)
+    if cfg["course"] == "corrupt":
+        from .extension import flip
+
+        h = flip(h, 710000000 + cfg["seed"] * 10000 + i, 0.15)
+    return tuple(t.to(device) for t in (h, q, y))
 
 
 def objective(model, h, q, y):

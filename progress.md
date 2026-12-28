@@ -1286,3 +1286,10 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | Extended Meridian registration
 - Registered DIA-31 missingness sweep and DIA-32 paired training controls, including stopping and decision rules.
+
+### 2026-12-28 | Codex | Palantiri 602-minute campaign
+- Added 12 matched clean/noisy fits, dynamic GPU claims and independent missing-evidence replications with replay and restart receipts. Both simulated Echo paths reached minute 602 and verified archives.
+- Eight platform gates and 150 embedded startup tests passed. DIA-31 smoke replay matched. A tiny DIA-32 CPU pair completed training, handoff, evaluation and both exports. Full T4 execution remains unverified.
+
+### 2026-12-28 | Codex | Local Windows resource diagnostic
+- The Windows fallback emitted invalid-handle diagnostics under pytest. Typed the native process handle and verified positive current and peak working-set values. Linux notebook path unchanged.

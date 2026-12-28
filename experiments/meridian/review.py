@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from experiments.dia13_study import compare
 from experiments.echo.train import atomic
 
-from .train import Bridge, LEGACY
+from .train import Bridge, LEGACY, DIA30_VERSION, extension
 from .train import campaign_jobs as schedule
 
 
@@ -24,19 +24,53 @@ def review(root, echo, version, stage=True):
         c = r["tag"]["config"]
         old[(c["width"], c["seed"], c["curriculum"], c["arm"])] = r
     results = {}
-    for c in schedule():
+    for c in schedule() + extension.jobs():
         path = root / c["name"] / "result.json"
         if path.exists():
             r = read(path)
             if (
                 r["tag"]["cfg"] != c
-                or r["tag"]["version"] not in (version, LEGACY)
+                or r["tag"]["version"] not in (version, LEGACY, DIA30_VERSION)
                 or not r["cold_replay"]
             ):
                 raise ValueError("receipt mismatch")
             results[c["name"]] = r
     stats = {}
     if stage:
+        for w in extension.WIDTHS:
+            paired = []
+            for seed in extension.SEEDS:
+                names = [f"robust-{w}-{seed}-{c}" for c in extension.COURSES]
+                if not all(k in results for k in names):
+                    continue
+                for name in names:
+                    m = results[name]["metrics"]["robustness"]
+                    paired.append(
+                        dict(
+                            model_id=name,
+                            device=results[name]["stage1"].get("device", "cuda:0"),
+                            case_outcomes={
+                                f"{p}/{j}": v
+                                for p in ("rare", "third", "alternating")
+                                for j, v in enumerate(m[p]["30"]["first"])
+                            },
+                            training_metadata=dict(
+                                seed=seed,
+                                n_seeds=1,
+                                effective_batch_size=64,
+                                attempted_updates=4096,
+                                successful_updates=4096,
+                            ),
+                        )
+                    )
+            if paired:
+                dest = root / "stage2" / f"robust-{w}"
+                dest.mkdir(parents=True, exist_ok=True)
+                score = Bridge.run_v4_stage2_campaign(paired, out_dir=dest)
+                atomic(dest / "campaign.json", score)
+                stats[f"robust-{w}"] = dict(
+                    counts=score["counts"], adapter_error=score["has_adapter_error"]
+                )
         for family in ("janus2", "meridian", "united"):
             arms = [
                 r["stage1"]
@@ -170,7 +204,9 @@ def review(root, echo, version, stage=True):
                 comparisons={k: compare(rows, k) for k in ("baseline", "positive")},
             )
     errors = [str(p.relative_to(root)) for p in root.rglob("*.error.json")]
-    missing = [c["name"] for c in schedule() if c["name"] not in results]
+    missing = [
+        c["name"] for c in schedule() + extension.jobs() if c["name"] not in results
+    ]
     groups = {}
     for pair in pairs:
         arm, width, _, course = pair["fit"].split("-")
@@ -215,7 +251,9 @@ def review(root, echo, version, stage=True):
             for name, r in results.items()
             if name.startswith("united-")
         },
-        "planned": len(schedule()),
+        "planned": len(schedule()) + len(extension.jobs()),
+        "DIA31": extension.summary(root / "late"),
+        "DIA32": extension.compare(results),
         "pending": missing,
         "errors": errors,
         "symbolic_files": len(list(sy.glob("DIA*.json")))
@@ -236,7 +274,7 @@ def review(root, echo, version, stage=True):
         "New fits",
         len(results),
         "/",
-        len(schedule()),
+        doc["planned"],
         "Echo",
         len(old),
         "/ 72",

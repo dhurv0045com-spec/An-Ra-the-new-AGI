@@ -45,6 +45,7 @@ FILES.extend(
         "DIA26",
         "DIA29",
         "DIA30",
+        "DIA31_32",
     )
 )
 FILES.append(ROOT / "tools/janus_session.py")
@@ -99,20 +100,22 @@ def code(s):
 
 md("""
 # BALAH  /  Janus United + Meridian | Palantiri Level 9
-### Janus Unified B + Janus 2 · DIA-03 through DIA-30 · original Echo recovery
+### Janus Unified B + Janus 2 · DIA-03 through DIA-32 · original Echo recovery
 
-**One session, two T4s, ten hours of wall time.** Attach your own **MERIDIAN_RESUME.zip** to restore the interrupted training queue. Add **ECHO_RESUME.zip** for the earlier Echo queue. Both are optional for a fresh Meridian run. A summary cannot restore optimizer state. An expanded copy is fine. Keep Internet on for two public Git checkouts. Choose **GPU T4 x2** and **Run All**. No API key, source edits or other dataset required.
+**One session, two T4s, 602 minutes of scheduled wall time plus export.** Attach your own **MERIDIAN_RESUME.zip** to restore the interrupted training queue. Add **ECHO_RESUME.zip** for the earlier Echo queue. Both are optional for a fresh Meridian run. A summary cannot restore optimizer state. An expanded copy is fine. Keep Internet on for two public Git checkouts. Choose **GPU T4 x2** and **Run All**. No API key, source edits or other dataset required.
 
-The intake expects at least 60 completed fits and the two width-192 checkpoints. It requires the original runtime, Tesla T4 and PyTorch 2.11.0+cu130. A mismatch skips Echo recovery and lets the new queue run until minute 585. Duplicate copies are matched by checkpoint and handoff hashes. Conflicting copies are never merged. Do not attach the summary in place of the resume archive.
+The intake expects at least 60 completed fits and the two width-192 checkpoints. It requires the original runtime, Tesla T4 and PyTorch 2.11.0+cu130. A mismatch skips Echo recovery and lets the new queue run until minute 602. Duplicate copies are matched by checkpoint and handoff hashes. Conflicting copies are never merged. Do not attach the summary in place of the resume archive.
 
 | When | Work |
 |---|---|
 | Startup | Verify both pinned revisions, source checksums, hardware, recovery data, platform checks and tests |
-| Through minute 390 | Two GPU workers train from a priority queue. Separate CPU workers run symbolic studies and the Palantiri transfer queue. |
-| Around minute 390–400 | Save results and restart archives for the new studies. Early completion releases the GPUs immediately. |
+| Through minute 390 with Echo or 602 without | Two GPU workers train from a priority queue. Separate CPU workers run symbolic studies and the Palantiri transfer queue. |
+| With Echo, around minute 390–400 | Save results and restart archives for the new studies. Early completion releases the GPUs immediately. |
 | Remaining time | Return to the untouched original Echo source. Skip completed fits, restore both interrupted fits and train pending jobs. Reserve 20 minutes within Echo for export, then refresh the combined comparison. |
 
 This is a soft deadline. Measured throughput determines how much fits. Check the final counts before calling a screen complete. A two-GPU session may consume up to 20 accelerator-hours.
+
+An independent CPU queue runs fresh reliability experiments until minute 602 even if training finishes early. Time starts in the first code cell. Final export follows. The target is wall time. GPU utilization depends on job duration. A host cutoff, failed checks or insufficient storage can interrupt the run. The final cell reports actual elapsed time and pending work.
 
 **Return** MERIDIAN_SUMMARY.zip and Echo/ECHO_SUMMARY.zip. **Keep** MERIDIAN_RESUME.zip and Echo/ECHO_RESUME.zip. To continue a partial new screen, attach both resume archives to a clean session with this same notebook. Use only your own checkpoints.
 """)
@@ -129,8 +132,10 @@ The new CPU queue starts with DIA-30 and a fresh replication of DIA-29. Each reg
 | DIA-26 to 28 | Cautious trust, recovery after inversion and unknown repeating templates |
 | DIA-29 | Flexible vs rigid clocks, offset starts and long cycles |
 | DIA-30 | Changed cycle lengths with full or missing evidence, compared with DIA-29 and reset |
+| DIA-31 | Repeat cycle changes with 10%, 30%, 50% and 70% of demonstrations missing. Each round uses new seeds, smoke tests and exact replay. |
+| DIA-32 | Train matched clean and corrupted models across three seeds and two sizes. Grade fixed demonstrations with 0%, 15% and 30% label noise and retain active-query controls. |
 
-The GPU queue retains the original 42 jobs. A fixed shape for numeric inference is tested before training and at handoff. The old restart is accepted only with a matching job plan and recognized source version. Migrated runs retain their provenance. Use only your own archives.
+The GPU queue has 54 jobs including the original 42. The new 12 jobs test robustness on the 1,731 and 20,061,979 parameter models. A fixed shape for numeric inference is tested before training and at handoff. The old restart is accepted only with a matching job plan and recognized source version. Migrated runs retain their provenance. Use only your own archives.
 
 
 | Line | Test and control |
@@ -150,7 +155,7 @@ The GPU queue retains the original 42 jobs. A fixed shape for numeric inference 
 
 Score exact words on rare, alternating and third-rule returns (3,072 per seed). Check active vs random questions, memory removal, positive-only replies, one pass, always refine, fixed correlation and an exact recent solver. Inspect stable, reset and independent cases separately. Require gains over the small model across all three seeds before considering scale-up. Compare compute separately. Missing partners remain pending.
 
-**42 fits in total.** The six above are interleaved with the original 36 fits. · 12 Janus 2 fits, 6 smaller Meridian controls and 18 large Meridian fits. The first 18 original jobs interleave both model lines across three seeds. The final six extend training from 12,288 to 24,576 updates on new seeds. The schedule may end mid-pair. Use only completed pairs. Compare the two architectures on their own tasks. No combined intelligence score.
+**Original 42 fits.** The six above are interleaved with the original 36 fits. · 12 Janus 2 fits, 6 smaller Meridian controls and 18 large Meridian fits. The first 18 original jobs interleave both model lines across three seeds. The final six extend training from 12,288 to 24,576 updates on new seeds. The schedule may end mid-pair. Use only completed pairs. Compare the two architectures on their own tasks. No combined intelligence score.
 
 **Decision guide** · Treat a Janus gain as promising only if it beats both Echo and continuous recurrence across all three seeds on both switch directions without a material stationary loss. Inspect each direction and width separately. For Meridian, compare against masked feedback on rare histories and inspect the random-rule control for shortcuts. The new neural tests are adaptations. The symbolic programs remain separate. All outcomes are exploratory pending independent confirmation.
 """)
@@ -161,7 +166,7 @@ from pathlib import Path
 START = time.monotonic()
 os.environ.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                   PYTHONHASHSEED="0", CUBLAS_WORKSPACE_CONFIG=":4096:8",
-                  PLANTHIR_CAMPAIGN_MODE="FULL", PLANTHIR_SESSION_MINUTES="600",
+                  PLANTHIR_CAMPAIGN_MODE="FULL", PLANTHIR_SESSION_MINUTES="602",
                   PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
 REPO = "https://github.com/dhurv0045com-spec/An-Ra-the-new-AGI.git"
 def checkout(sha, tree):
@@ -171,7 +176,13 @@ def checkout(sha, tree):
         return subprocess.check_output(["git", *args], cwd=path, text=True, timeout=240).strip()
     if not (path / ".git").exists():
         git("init", "-q")
-    git("fetch", "--no-tags", "--depth=1", REPO, sha)
+    for attempt in range(3):
+        try:
+            git("fetch", "--no-tags", "--depth=1", REPO, sha)
+            break
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+            if attempt==2: raise
+            time.sleep(5*(attempt+1))
     git("checkout", "-q", "--detach", sha)
     if git("rev-parse","HEAD") != sha or git("rev-parse","HEAD^{tree}") != tree or git("diff", "HEAD", "--name-only"):
         raise RuntimeError("Unverified checkout. Use a clean session.")
@@ -218,9 +229,12 @@ status = json.loads((root/"Meridian/STATUS.json").read_text())
 echo_file=root/"Echo/FINAL_STATUS.json"
 old=json.loads(echo_file.read_text()) if echo_file.exists() else dict(status="NOT RESUMED - check intake",completed="?",planned=72)
 print("DIA-19 through 30",status.get("late_studies","missing"))
+print("DIA-31 rounds",len(status.get("DIA31",{}).get("rounds",[])), "primary",status.get("DIA31",{}).get("primary_pass"))
+print("DIA-32",status.get("DIA32"))
+print("Wall time and worker status",json.loads((root/"Meridian/workers.json").read_text()))
 print("Elapsed minutes",round((time.monotonic()-START)/60,1))
 print("Echo",old["status"],old["completed"],"/",old["planned"])
-print("Meridian",status.get("new_complete"),"/ 42 | Symbolic",status.get("symbolic_files"),"/ 362")
+print("Meridian",status.get("new_complete"),"/ 54 | Symbolic",status.get("symbolic_files"),"/ 362")
 for name,row in status.get("united",{}).items():
     print(name,row["parameters"],"parameters. Exact words out of 3072",row["correct"])
 for seed in (307,311,313):
@@ -245,7 +259,7 @@ for file in sorted([*root.glob("MERIDIAN*.zip"),*(root/"Echo").glob("ECHO*.zip")
 for i, cell in enumerate(book.cells):
     cell.id = f"meridian-{i:02d}"
 nb.validate(book)
-target = ROOT / "notebooks/BALAH_PALANTIRI_DIA30_T4X2.ipynb"
+target = ROOT / "notebooks/BALAH_PALANTIRI_DIA32_T4X2.ipynb"
 nb.write(book, target)
 check = nb.read(target, as_version=4)
 nb.validate(check)

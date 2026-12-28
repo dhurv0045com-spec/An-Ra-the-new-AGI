@@ -23,9 +23,8 @@ QUEUE = (
 )
 
 
-def run(root, cutoff):
+def reference(root):
     root.mkdir(parents=True, exist_ok=True)
-    state = {}
     fixture = json.loads(Path("conditioned.json").read_text())
     weights = root / "frozen.pt"
     torch.save(
@@ -38,6 +37,12 @@ def run(root, cutoff):
         ),
         weights,
     )
+    return weights
+
+
+def run(root, cutoff):
+    weights = reference(root)
+    state = {}
     for name, flag in QUEUE:
         state[name] = "pending"
     atomic(root / "status.json", state)

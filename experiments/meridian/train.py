@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import time
 import traceback
 from pathlib import Path
@@ -14,8 +15,9 @@ from experiments.echo import judge, world
 from experiments.echo.train import atomic
 from gauntlet.v4.bundle import load_handoff_bundle
 
-from . import lessons, mind, united
+from . import extension, lessons, mind, united
 
+DIA30_VERSION = "ab429c02d1af74673c557353304bbb062a9139d8d71cd1880bed7d23ea88686d"
 LEGACY = "ca8a6435ab7c43d1eaad21d70d635ed6dc99b71df04af3379951e68bce5cc1f0"
 SEEDS = (701, 727, 751)
 BASE = "f254dd707d45d18c50b64d139f124408a526fcc8"
@@ -162,7 +164,10 @@ def qualify(model, cfg, path):
 
 def assess(model, cfg):
     if cfg["arm"] == "united":
-        return united.assess(model, cfg)
+        results = united.assess(model, cfg)
+        if cfg["course"] in extension.COURSES:
+            results["robustness"] = extension.robustness(model, cfg["seed"])
+        return results
     if cfg["arm"] == "janus2":
         return judge.measure(model, 500000000 + cfg["seed"] * 10, 1024, 32)
     seed = 2000000000 + cfg["seed"] * 10000
@@ -188,7 +193,8 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
     if final.exists():
         doc = json.loads(final.read_text())
         if (
-            doc["tag"] not in (tag, dict(tag, version=LEGACY))
+            doc["tag"]
+            not in (tag, dict(tag, version=LEGACY), dict(tag, version=DIA30_VERSION))
             or not (path / "handoff.zip").exists()
         ):
             raise ValueError("stale result")
@@ -218,7 +224,11 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
     elapsed = 0.0
     if ck.exists():
         state = torch.load(ck, map_location="cpu", weights_only=True)
-        if state["tag"] not in (tag, dict(tag, version=LEGACY)):
+        if state["tag"] not in (
+            tag,
+            dict(tag, version=LEGACY),
+            dict(tag, version=DIA30_VERSION),
+        ):
             raise ValueError("checkpoint identity changed")
         if state["tag"]["version"] != version:
             atomic(
@@ -254,7 +264,13 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
             if gpu:
                 torch.cuda.synchronize()
             seconds = elapsed + time.monotonic() - then
-            curve.append({"step": step, "seconds": seconds, "loss": float(objective_value.detach())})
+            curve.append(
+                {
+                    "step": step,
+                    "seconds": seconds,
+                    "loss": float(objective_value.detach()),
+                }
+            )
             atomic(
                 ck,
                 {
@@ -333,8 +349,21 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
 
 
 def worker(root, lane, deadline, version):
-    for index, cfg in enumerate(campaign_jobs()):
-        if (index // 2 + index) % 2 != lane or time.monotonic() + 90 >= deadline:
+    old = campaign_jobs()
+    extra = extension.jobs()
+    ordered = old[:2] + extra[:2] + old[2:6] + extra[2:] + old[6:]
+    # A fresh claims directory per launch keeps two workers from writing
+    # the same checkpoint. Claims persist even if one process crashes.
+    claims = os.environ.get("MERIDIAN_CLAIMS")
+    for index, cfg in enumerate(ordered):
+        if time.monotonic() + 90 >= deadline:
+            break
+        if claims:
+            try:
+                (Path(claims) / cfg["name"]).mkdir()
+            except FileExistsError:
+                continue
+        elif (index // 2 + index) % 2 != lane:
             continue
         try:
             if not fit(root, cfg, deadline, version):

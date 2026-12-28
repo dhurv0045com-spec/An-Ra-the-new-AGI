@@ -7,12 +7,13 @@ import subprocess
 import sys
 import time
 import traceback
+import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
 from experiments.echo.train import atomic
 from experiments.meridian.intake import ECHO
-from experiments.meridian.train import BASE, LEGACY
+from experiments.meridian.train import BASE, LEGACY, DIA30_VERSION, extension
 from experiments.meridian.train import campaign_jobs as schedule
 
 OUT = Path("/kaggle/working")
@@ -81,6 +82,8 @@ def prepare(version):
         "jobs": schedule(),
     }
     legacy = dict(plan, version=LEGACY)
+    prior = dict(plan, version=DIA30_VERSION)
+    plan = dict(plan, jobs=schedule() + extension.jobs(), protocol="MERIDIAN-02")
     saved = ROOT / "meridian-plan.json"
     if not saved.exists():
         zips = list(INPUT.rglob("MERIDIAN_RESUME.zip"))
@@ -99,7 +102,7 @@ def prepare(version):
         if zips:
             with ZipFile(zips[0]) as z:
                 if (
-                    json.loads(z.read(saved.name)) not in (plan, legacy)
+                    json.loads(z.read(saved.name)) not in (plan, legacy, prior)
                     or z.testzip()
                     or len(z.namelist()) != len(set(z.namelist()))
                 ):
@@ -109,8 +112,9 @@ def prepare(version):
                         z.extract(name, ROOT)
         if dirs:
             src = dirs[0]
-            if json.loads(src.read_text()) not in (plan, legacy) or not any(
-                src.parent.glob("*/handoff.zip")
+            if json.loads(src.read_text()) not in (plan, legacy, prior) or not (
+                any(src.parent.glob("*/handoff.zip"))
+                or any(src.parent.glob("*/resume.pt"))
             ):
                 raise ValueError("wrong restart")
             for file in src.parent.rglob("*"):
@@ -118,8 +122,8 @@ def prepare(version):
                 if allowed(rel) and file.is_file():
                     (ROOT / rel).parent.mkdir(exist_ok=True, parents=True)
                     shutil.copyfile(file, ROOT / rel)
-    if saved.exists() and json.loads(saved.read_text()) == legacy:
-        atomic(ROOT / "original-plan.json", legacy)
+    if saved.exists() and json.loads(saved.read_text()) in (legacy, prior):
+        atomic(ROOT / "original-plan.json", json.loads(saved.read_text()))
         for path in list(ROOT.rglob("*.error.json")):
             dest = ROOT / "previous_errors" / path.relative_to(ROOT).with_suffix(".log")
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -137,10 +141,31 @@ def prepare(version):
     )
 
 
+def monitor(group, limit, start):
+    while any(p.poll() is None for p in group) and time.monotonic() < limit:
+        elapsed = (time.monotonic() - start) / 60
+        print(
+            f"{elapsed:.1f} min | fits {len(list(ROOT.glob('*/result.json')))}/54 | replayed sweeps {len(list(ROOT.glob('late/sweep/*/verified.json')))} | workers {[p.poll() for p in group]}",
+            flush=True,
+        )
+        time.sleep(min(60, max(0, limit - time.monotonic())))
+    for p in group:
+        if p.poll() is None:
+            p.terminate()
+            try:
+                p.wait(15)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                p.wait()
+
+
+def limits(start, echo):
+    end = start + 602 * 60
+    return (start + 390 * 60 if echo else end), end
+
+
 def launch(start, old_repo, version):
     # Time checkpoints relative to the first cell. Start Echo by minute 400.
-    end = start + 600 * 60
-    cutoff = start + 390 * 60
     prepare(version)
     for repo, expected in [
         (CODE, os.environ.get("MERIDIAN_SNAPSHOT", BASE)),
@@ -153,9 +178,14 @@ def launch(start, old_repo, version):
             != expected
         ):
             raise ValueError("wrong revision")
-    echo_ready = True
+    echo_ready = (
+        (OLD / "plan.json").exists()
+        or any(INPUT.rglob("ECHO_RESUME.zip"))
+        or any(INPUT.rglob("plan.json"))
+    )
     try:
-        call(CODE, "experiments.meridian.intake", INPUT, OLD)
+        if echo_ready:
+            call(CODE, "experiments.meridian.intake", INPUT, OLD)
     except subprocess.CalledProcessError:
         echo_ready = False
         print(
@@ -168,22 +198,30 @@ def launch(start, old_repo, version):
         )
     if echo_ready:
         (ROOT / "echo-intake.error.json").unlink(missing_ok=True)
-    else:
-        cutoff = end - 15 * 60
+    cutoff, end = limits(start, echo_ready)
     gates(CODE)
+    plan = extension.design(os.environ.get("MERIDIAN_SNAPSHOT", BASE))
+    if len(plan["jobs"]) != len(extension.jobs()):
+        raise ValueError("DIA32 scope drift")
+    atomic(ROOT / "DIA32-plan.json", plan)
     print(
-        "Verified both source pins. Launching two GPU lanes and two CPU queues.",
+        "Verified both source pins. Launching two GPU lanes and three CPU queues.",
         flush=True,
     )
     ids = os.environ.get("CUDA_VISIBLE_DEVICES", "0,1").split(",")
-    if len(ids) != 2:
+    if (
+        len(ids) != 2
+        or len(set(x.strip() for x in ids)) != 2
+        or not all(x.strip() for x in ids)
+    ):
         raise ValueError("expected two visible CUDA IDs")
+    os.environ["MERIDIAN_CLAIMS"] = tempfile.mkdtemp(prefix="meridian-claims-")
     workers = []
     for i, gpu in enumerate(ids + ["-1"]):
         module = (
             "experiments.meridian.train" if i < 2 else "experiments.meridian.symbolic"
         )
-        args = [ROOT, i, cutoff, version] if i < 2 else [ROOT / "symbolic", cutoff]
+        args = [ROOT, i, cutoff, version] if i < 2 else [ROOT / "symbolic", end]
         workers.append(
             subprocess.Popen(
                 [sys.executable, "-u", "-m", module, *map(str, args)],
@@ -198,23 +236,25 @@ def launch(start, old_repo, version):
                 "-m",
                 "experiments.meridian.late",
                 str(ROOT / "late"),
-                str(cutoff),
+                str(end),
             ],
             env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1"),
         )
     )
-    while any(p.poll() is None for p in workers) and time.monotonic() < cutoff + 180:
-        time.sleep(3)
-    for p in workers:
-        if p.poll() is None:
-            p.terminate()
-            try:
-                p.wait(15)
-            except subprocess.TimeoutExpired:
-                p.kill()
-                p.wait()
-    codes = [p.returncode for p in workers]
-    atomic(ROOT / "workers.json", {"exit_codes": codes})
+    workers.append(
+        subprocess.Popen(
+            [
+                sys.executable,
+                "-u",
+                "-m",
+                "experiments.meridian.extension",
+                str(ROOT / "late"),
+                str(end),
+            ],
+            env=dict(os.environ, CUDA_VISIBLE_DEVICES="-1"),
+        )
+    )
+    monitor(workers[:2], cutoff + 180, start)
 
     def review(phase):
         try:
@@ -231,50 +271,46 @@ def launch(start, old_repo, version):
             atomic(ROOT / (phase + ".error.json"), {"error": traceback.format_exc()})
             traceback.print_exc()
 
-    review("first")
-    if not echo_ready:
-        review("last")
-        print("Echo not resumed. New checkpoints exported separately.")
-        return
-    remaining = int((end - time.monotonic()) // 60) - 6
-    if remaining < 25:
-        raise RuntimeError("Insufficient export reserve. Retain input.")
-    print(
-        "Echo resumes now. Available minutes including export:", remaining, flush=True
+    if echo_ready:
+        review("first")
+        remaining = int((end - time.monotonic()) // 60) - 6
+        if remaining >= 25:
+            try:
+                call(
+                    old_repo,
+                    "experiments.echo.campaign",
+                    "--source",
+                    ECHO,
+                    "--out",
+                    OLD,
+                    "--minutes",
+                    remaining,
+                    timeout=remaining * 60,
+                )
+                (ROOT / "echo-run.error.json").unlink(missing_ok=True)
+            except (subprocess.SubprocessError, OSError):
+                atomic(ROOT / "echo-run.error.json", {"error": traceback.format_exc()})
+                traceback.print_exc()
+    monitor(workers[2:], end + 180, start)
+    codes = [p.returncode for p in workers]
+    elapsed = (time.monotonic() - start) / 60
+    receipt = dict(
+        exit_codes=codes,
+        elapsed_minutes=elapsed,
+        ten_hour_target_met=elapsed >= 600,
+        echo_available=echo_ready,
     )
-    try:
-        call(
-            old_repo,
-            "experiments.echo.campaign",
-            "--source",
-            ECHO,
-            "--out",
-            OLD,
-            "--minutes",
-            remaining,
-            timeout=remaining * 60,
+    atomic(ROOT / "workers.json", receipt)
+    review("first")
+    for name in ("MERIDIAN_SUMMARY.zip", "MERIDIAN_RESUME.zip"):
+        with ZipFile(OUT / name) as z:
+            if z.testzip() or json.loads(z.read("workers.json")) != receipt:
+                raise RuntimeError("Invalid or stale archive: " + name)
+    print("Worker exits", codes, "minutes before export", round(elapsed, 2), flush=True)
+    if any(codes) or elapsed < 600:
+        print(
+            "Partial evidence. Inspect workers.json, errors and pending jobs before resuming."
         )
-    finally:
-        review("last")
-    for zip_path in (
-        OLD / "ECHO_SUMMARY.zip",
-        OLD / "ECHO_RESUME.zip",
-        OUT / "MERIDIAN_SUMMARY.zip",
-        OUT / "MERIDIAN_RESUME.zip",
-    ):
-        with ZipFile(zip_path) as z:
-            if z.testzip():
-                raise RuntimeError(f"check failed: {zip_path}")
-    doc = json.loads((ROOT / "STATUS.json").read_text())
-    print("GPU 0 / GPU 1 / symbolic / late study exit codes", codes)
-    if (
-        any(codes)
-        or doc.get("errors")
-        or doc.get("status") == "REVIEW_ERROR"
-        or any(v["adapter_error"] for v in doc.get("coverage", {}).values())
-    ):
-        print("CHECK ERRORS — partial evidence only. Preserve both resume archives.")
-    print("Output archives verified. Independent confirmation is pending.")
 
 
 if __name__ == "__main__":

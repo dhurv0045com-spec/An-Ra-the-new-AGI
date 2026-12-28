@@ -173,7 +173,7 @@ def filters(z, start, compact=False, renewal=False):
 
 
 @torch.no_grad()
-def lifetime(model, i, smoke, compact=False, renewal=False):
+def lifetime(model, i, smoke, compact=False, renewal=False, sweep_id=None):
     arms = COMPACT_ARMS if compact else ARMS
     names = (*PANELS, "offset") if compact else PANELS
     offset = i + (100000 if smoke else 0) + (400000 if compact else 0)
@@ -181,6 +181,10 @@ def lifetime(model, i, smoke, compact=False, renewal=False):
         offset += 800000
         arms = (*arms, "renew")
         names = (*names, "change", "missing")
+    rate = 0.30
+    if sweep_id is not None:
+        rate = (0.1, 0.3, 0.5, 0.7)[sweep_id % 4]
+        offset += (1 + sweep_id) * 10000000
     initial = i % 2 == 0
     h, x, y, q, *_ = sequence(1010000 + offset, 100, initial, "practice")
     acquire(model, h, x, y, q)
@@ -198,7 +202,7 @@ def lifetime(model, i, smoke, compact=False, renewal=False):
         if panel == "missing":
             hidden = (
                 torch.rand(64, generator=torch.Generator().manual_seed(seed + 4000000))
-                < 0.3
+                < rate
             )
             h[hidden, 10:] = 0
         scores = {m: [] for m in arms}
