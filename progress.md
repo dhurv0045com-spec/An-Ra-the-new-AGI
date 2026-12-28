@@ -1469,3 +1469,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Corrected smoke, study and repeat replayed. All 225 independent audits matched, including unchanged clean and late branches. Raw runs outside Git in ../M4-53cd3006.
 - Isolate minus Split was +3.01 points then -3.24. G01 failed for variable exposure and passed on matched arms. Keep Active as default.
 - Added five CLI policies and interruption tests. All five new CLI tests passed.
+
+### 2026-12-29 | Codex | DIA-40 | register learned ranking on old corrections
+- Fixed eight public features, a conditional logit, shuffled supervision, a fixed penalty and Guard. Use both corrected DIA-39 cohorts for calibration only.
+- Registered fresh cohorts, matched exposure, clustered decision criteria and separate old-data cost before fitting.
