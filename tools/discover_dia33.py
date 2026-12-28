@@ -4,9 +4,12 @@ import argparse
 import json
 from pathlib import Path
 
-from experiments import dia35
+from experiments import dia35, dia36
 from experiments.dia33 import search, execute
 from experiments.dia33b import reverse
+
+
+REFITS = dia35.ARMS + dia36.ARMS[:3]
 
 
 def explain(program):
@@ -36,14 +39,19 @@ def discover(examples, *, refit="current"):
         labels |= y << x
     if not mask:
         raise ValueError("no observations")
+    extra_fields = {}
     if refit == "current":
         forward, _, n = search(mask, labels)
         (program, _, table), extra = reverse(mask, labels, forward)
         proposals = n + extra
+    elif refit in dia36.ARMS[:3]:
+        (program, used, table), proposals, _ = dia36.search(mask, labels, refit)
+        extra_fields = dict(refit=refit, inputs=[i for i in range(8) if used >> i & 1])
     else:
         _, (program, _, table), counts, _, _ = dia35.search(mask, labels, refit)
         proposals = counts[-1]
     return dict(
+        **extra_fields,
         expression=explain(program),
         postfix=program,
         observations=mask.bit_count(),
@@ -62,7 +70,7 @@ if __name__ == "__main__":
         type=Path,
         help="JSON list of [x,y] pairs. x0 is the least significant bit.",
     )
-    p.add_argument("--refit", choices=dia35.ARMS, default="current")
+    p.add_argument("--refit", choices=REFITS, default="current")
     args = p.parse_args()
     print(
         json.dumps(

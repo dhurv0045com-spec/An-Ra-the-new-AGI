@@ -110,3 +110,26 @@ def test_independent_audit():
     row["noise"]["last"]["count_match"] ^= 1
     with pytest.raises(ValueError):
         rescore(row)
+
+
+def test_saved_interview_flex(tmp_path):
+    from tools.discover_dia33 import discover
+    from tools.query_dia34b import interview
+
+    _, gold, mask, labels, pool, _ = dia36.world("six", 722001)
+    examples = [(x, labels >> x & 1) for x in range(256) if mask >> x & 1]
+    path = tmp_path / "saved.json"
+    old = interview(examples, lambda x: gold >> x & 1, checkpoint=path, pool=pool)
+    new = interview(
+        examples,
+        lambda x: pytest.fail("unexpected question"),
+        checkpoint=path,
+        pool=pool,
+        refit="flex",
+    )
+    full = examples + [(q["x"], q["y"]) for q in old["queries"]]
+    direct = discover(full, refit="flex")
+    assert old["queries"] == new["queries"]
+    assert new["final"] == direct["expression"]
+    assert new["inputs"] == sorted(int(ch) for ch in direct["postfix"] if ch.isdigit())
+    assert direct["postfix"] == dia36.trial("six", 722001)["arms"]["flex"]["program"]

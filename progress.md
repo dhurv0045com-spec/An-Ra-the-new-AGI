@@ -1397,3 +1397,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-36 | Implement the secondary question selector
 - The initial studies missed the noisy five-input guard. Added a public-only comparison that enforces reliable purchases and minimizes initial errors before voting.
 - Eight targeted tests passed, including a false candidate violating a purchase, and failure detection in the independent scalar audit. Fresh verification replays in progress.
+
+### 2026-12-29 | Codex | DIA-36 | Variable size, noise and the final question
+- Both full cohorts replayed identically. Flex recovered 168/192 clean vs Five 137 and Six 164. Noisy five-input reserved losses exceeded the two-point guard in both cohorts.
+- Last reached 180/192 clean but fell back on 191 noisy interviews. Tolerant gained 8 net exact noisy recoveries with intervals crossing zero. Secondary replays matched.
+- Enabled optional Flex refits on examples and saved interviews. All 46 tests passed. Raw results in ../M4-1f5e439a. No neural or sealed confirmation.

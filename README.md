@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-36](docs/BALAH/DIA36.md)** | Flex recovered 168/192 clean rules but missed the noise criterion. Early pruning is the next test.
+
 **[Milestone IV | DIA-35](docs/BALAH/DIA35.md)** | Context recovered 482/512 mixed Boolean rules. An exploratory final question raised that to 503/512.
 
 **[Milestone IV | DIA-34B](docs/BALAH/DIA34B.md)** | Refresh missed the replication criteria. A targeted refit recovered 20 missed parity rules from the same answers.

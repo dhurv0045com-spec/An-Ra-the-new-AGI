@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-36](docs/BALAH/DIA36.md) | Flex improved clean six-input search. Noisy five-input cases regressed. Test observation reliability during pruning on frozen transcripts. |
 | [DIA-35](docs/BALAH/DIA35.md) | Context beat Wide in both cohorts. Test unknown input counts and equal CPU budgets. The final question needs independent confirmation. |
 | [DIA-34B](docs/BALAH/DIA34B.md) | Refresh failed the registered gates. A targeted library fixed 20 parity misses. Test search diversity on unseen mixed compositions. |
 | [DIA-34](docs/BALAH/DIA34.md) | Reordering questions helped noisy cases. Repeat missed the fixed-plan and parity gates. Test regenerating rival programs. |

@@ -7,8 +7,8 @@ from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from experiments import dia34, dia34b, dia35
-from tools.discover_dia33 import discover
+from experiments import dia34, dia34b
+from tools.discover_dia33 import REFITS, discover
 
 
 def save(path, state):
@@ -30,7 +30,7 @@ def interview(
     refit="current",
 ):
     """Use a deterministic shuffled pool by default. Explicit pools keep their supplied order."""
-    if refit not in dia35.ARMS:
+    if refit not in REFITS:
         raise ValueError("unknown refit")
     examples = [list(pair) for pair in examples]
     initial = discover(examples)
@@ -65,6 +65,7 @@ def interview(
     )
     final = discover(examples + [(h["x"], h["y"]) for h in history], refit=refit)
     return dict(
+        **(dict(inputs=final["inputs"], refit=refit) if "inputs" in final else {}),
         policy=policy,
         initial=initial["expression"],
         queries=history,
@@ -81,7 +82,7 @@ if __name__ == "__main__":
     parser.add_argument("--budget", type=int, default=12)
     parser.add_argument("--seed", type=int, default=34)
     parser.add_argument("--checkpoint", type=Path)
-    parser.add_argument("--refit", choices=dia35.ARMS, default="current")
+    parser.add_argument("--refit", choices=REFITS, default="current")
     args = parser.parse_args()
 
     def ask(x):
