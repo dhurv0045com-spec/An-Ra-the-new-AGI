@@ -1339,3 +1339,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 
 ### 2026-12-28 | Codex | DIA-34B registration
 - Registered matched committee regeneration, frozen ranking updates and exploration on fresh inputs with noisy and clean twins. No outcomes inspected.
+
+### 2026-12-28 | Codex | DIA-34B | Implement candidate refresh and the exploration control
+- Added four arms, isolated teacher callbacks, paired noise copies, recovery trajectories and replay via Palantiri.
+- All platform preflight commands exited zero. The generic IVIL subject check rejected zero parameters at INFRA02. Retained zero and validated the applicable ARCH05 hook directly. No neural qualification claimed.
+- Corrected NumPy boolean serialization. Policy causal, bit-exact resume, Stage 0 and parity checks passed. Ruff clean and 26 tests passed. Full studies pending.

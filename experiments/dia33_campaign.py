@@ -10,7 +10,7 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34
+from experiments import dia33, dia33b, dia34, dia34b
 from experiments.dia33 import (
     FULL,
     probe,
@@ -22,15 +22,25 @@ from experiments.dia33 import (
 PLAN = "docs/BALAH/DIA33_PLAN.md"
 
 
-def design(source, cohort, reverse=False, active=False):
+def design(source, cohort, reverse=False, active=False, refresh=False):
+    active = active or refresh
     if active and reverse:
         raise ValueError("choose one study")
-    arms = dia34.ARMS if active else dia33b.ARMS if reverse else dia33.ARMS
+    arms = (
+        dia34b.ARMS
+        if refresh
+        else dia34.ARMS
+        if active
+        else dia33b.ARMS
+        if reverse
+        else dia33.ARMS
+    )
     blocks = []
     for j, panel in enumerate(PANELS):
         start = (
             330000
             + 100000 * active
+            + 80000 * refresh
             + 40000 * reverse
             + 1000 * j
             + {"smoke": 10000, "study": 0, "repeat": 20000}[cohort]
@@ -46,14 +56,24 @@ def design(source, cohort, reverse=False, active=False):
         )
     spec = CampaignDesignSpec(
         campaign_id=(
-            "BALAH-DIA34-" if active else "BALAH-DIA33B-" if reverse else "BALAH-DIA33-"
+            "BALAH-DIA34B-"
+            if refresh
+            else "BALAH-DIA34-"
+            if active
+            else "BALAH-DIA33B-"
+            if reverse
+            else "BALAH-DIA33-"
         )
         + cohort,
         source_commit=source,
-        question="Can adaptive queries discriminate rival rules?"
+        question="Does regenerating candidates improve adaptive questions?"
+        if refresh
+        else "Can adaptive queries discriminate rival rules?"
         if active
         else "Can observation-guided search synthesize an unseen executable rule?",
-        rival="A fixed question order suffices."
+        rival="Reweighting the original candidates suffices."
+        if refresh
+        else "A fixed question order suffices."
         if active
         else "Blind proposals or fixed selection suffice.",
         falsifier="No paired gain in either fresh cohort.",
@@ -64,7 +84,11 @@ def design(source, cohort, reverse=False, active=False):
         ),
         blocks=tuple(blocks),
         seeds=tuple(s for b in blocks for s in b["seeds"]),
-        contrasts=tuple(dict(control_arm=m, treatment_arm=arms[0]) for m in arms[1:]),
+        contrasts=tuple(
+            dict(control_arm="frozen", treatment_arm=m) for m in ("refresh", "explore")
+        )
+        if refresh
+        else tuple(dict(control_arm=m, treatment_arm=arms[0]) for m in arms[1:]),
         required_observables=("program", "exact", "correct"),
         interventions=("feedback", "noise", "composition"),
         decision_gates=(
@@ -73,7 +97,9 @@ def design(source, cohort, reverse=False, active=False):
                     (
                         ROOT
                         / (
-                            "docs/BALAH/DIA34_PLAN.md"
+                            "docs/BALAH/DIA34B_PLAN.md"
+                            if refresh
+                            else "docs/BALAH/DIA34_PLAN.md"
                             if active
                             else "docs/BALAH/DIA33B_PLAN.md"
                             if reverse
@@ -90,7 +116,46 @@ def design(source, cohort, reverse=False, active=False):
     return json.loads(json.dumps(compile_campaign_plan(spec)))
 
 
-def preflight(blocks, stage, active=False):
+def qualify_policy(source, stage):
+    from functools import lru_cache
+    from gauntlet.ivil import IvilSubject, IVIL_PROBE_SPECS, execute_ivil_probe
+    from anra_v5.planthir.native_runtime import verify_interrupt_resume_bit_exactness
+    from anra_v5.planthir.discovery_scorecard import build_three_axis_scorecard
+
+    subject = IvilSubject(
+        subject_id="dia34b",
+        display_name="DIA-34B",
+        model_family="symbolic",
+        backend_kind="python",
+        source_branch="BALAH",
+        source_commit=source,
+        device="cpu",
+        actual_param_count=0,
+        causal_mask_fn=lru_cache(maxsize=1)(dia34b.causal_probe),
+    )
+    # Only one hook applies to this parameter-free policy. IVIL-INFRA02
+    # requires a positive neural parameter count and cannot qualify it.
+    spec, fn = next(
+        pair for pair in IVIL_PROBE_SPECS if pair[0].probe_id == "IVIL-ARCH05"
+    )
+    hooks = execute_ivil_probe(spec, fn, subject).to_dict()
+    write_json_safe(stage / "hooks.json", hooks)
+    require(hooks["status"] == "PASS", "IVIL adapter")
+    gate = Bridge.run_ivil_stage0_kill_gate(subject)
+    write_json_safe(stage / "ivil.json", gate)
+    require(gate["passed"] and gate["causal_mask_status"] == "PASS", "causal leak")
+    resume = verify_interrupt_resume_bit_exactness(
+        dia34b.resume_runner, total_steps=12, resume_at_step=6, loss_atol=0
+    )
+    write_json_safe(stage / "resume.json", resume)
+    require(resume["passed"], "resume drift")
+    score = build_three_axis_scorecard(ivil_report={"subjects": [gate]})
+    return subject, dict(
+        scorecard=score, causal=subject.causal_mask_fn(), resume=resume["status"]
+    )
+
+
+def preflight(blocks, stage, active=False, subject=None):
     data = {"train": [], "eval": []}
     serial = []
     batch = []
@@ -117,7 +182,13 @@ def preflight(blocks, stage, active=False):
                     )
                 )
     data["rows"] = data["train"] + data["eval"]
-    gate = Bridge.run_v4_stage0_preflight(None, dataset=data, fail_fast=True)
+    gate = Bridge.run_v4_stage0_preflight(
+        None,
+        dataset=data,
+        fail_fast=True,
+        causal_subject=subject,
+        require_causal_mask=subject is not None,
+    )
     write_json_safe(stage / "stage0.json", gate)
     require(
         gate["preflight_passed"]
@@ -131,8 +202,9 @@ def preflight(blocks, stage, active=False):
     return gate["counts"]
 
 
-def run(folder, cohort, replay, reverse=False, active=False):
-    study = dia34 if active else dia33b if reverse else dia33
+def run(folder, cohort, replay, reverse=False, active=False, refresh=False):
+    active = active or refresh
+    study = dia34b if refresh else dia34 if active else dia33b if reverse else dia33
     arms = study.ARMS
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()),
@@ -151,20 +223,22 @@ def run(folder, cohort, replay, reverse=False, active=False):
         PLAN,
         "docs/BALAH/DIA33B_PLAN.md",
         "docs/BALAH/DIA34_PLAN.md",
+        "docs/BALAH/DIA34B_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
         and not git("diff", "--name-only", source, "HEAD", "--", *scope),
         "source drift",
     )
-    plan = design(source, cohort, reverse, active)
+    plan = design(source, cohort, reverse, active, refresh)
     if not replay:
         write_json_safe(folder / "plan.json", plan)
     require(plan == read(folder / "plan.json"), "plan drift")
     stage = folder / ("replay" if replay else "execution")
     stage.mkdir(exist_ok=True)
     blocks = plan["spec"]["blocks"]
-    pre = preflight(blocks, stage, active)
+    subject, checks = qualify_policy(source, stage) if refresh else (None, {})
+    pre = preflight(blocks, stage, active, subject)
     rows = []
     jobs = []
     for b in blocks:
@@ -213,6 +287,8 @@ def run(folder, cohort, replay, reverse=False, active=False):
         stage2=gate["counts"],
         scientifically_complete=False,
     )
+    if refresh:
+        report.update(checks, **dia34b.diagnostics(rows, report["primary"]))
     if not replay:
         write_json_safe(folder / "report.json", report)
     require(read(folder / "report.json") == report, "aggregate mismatch")
@@ -226,4 +302,5 @@ if __name__ == "__main__":
     parser.add_argument("--replay", action="store_true")
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--active", action="store_true")
+    parser.add_argument("--refresh", action="store_true")
     run(**vars(parser.parse_args()))
