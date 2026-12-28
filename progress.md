@@ -1368,3 +1368,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Added mixed-rule worlds, common adaptive transcripts, matched wider beams, corruption pairs and counts for proposed and surviving subtrees. Integrated with the Palantiri campaign runner.
 - Required platform gates and calibrations exited zero, 528 distinct targets, direct ARCH05 and Stage 0 passed, exact transcript resume and scalar parity passed. Symbolic policy still outside neural INFRA02.
 - Ruff clean and 34 tests passed including comparison with scalar pair enumeration and legacy search. Full study pending.
+
+### 2026-12-28 | Codex | DIA-35 | Study observations and follow-up registration
+- Smoke replay matched. Context recovered 241/256 study targets versus 155 Wide and considered the truth in all 256. Independent post-run catalog audit found ten ambiguous Context misses.
+- Registered an exploratory last-question intervention before examining repeat. Raw observations remain outside Git.
