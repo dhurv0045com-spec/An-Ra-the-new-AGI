@@ -1,0 +1,470 @@
+{
+  "study": {
+    "balanced": {
+      "counts": {
+        "blind": {
+          "correct": 12446,
+          "exact": 38
+        },
+        "guided": {
+          "correct": 12591,
+          "exact": 52
+        },
+        "hybrid": {
+          "correct": 12820,
+          "exact": 54
+        },
+        "wide": {
+          "correct": 12638,
+          "exact": 52
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          25.0,
+          9.375,
+          39.0625
+        ],
+        "guided": [
+          3.125,
+          0.0,
+          7.8125
+        ],
+        "wide": [
+          3.125,
+          0.0,
+          7.8125
+        ]
+      }
+    },
+    "chain": {
+      "counts": {
+        "blind": {
+          "correct": 12125,
+          "exact": 16
+        },
+        "guided": {
+          "correct": 12013,
+          "exact": 22
+        },
+        "hybrid": {
+          "correct": 13138,
+          "exact": 54
+        },
+        "wide": {
+          "correct": 12115,
+          "exact": 22
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          59.375,
+          46.875,
+          71.875
+        ],
+        "guided": [
+          50.0,
+          37.5,
+          62.5
+        ],
+        "wide": [
+          50.0,
+          37.5,
+          62.5
+        ]
+      }
+    },
+    "cohort": "study",
+    "history_digest": "820edd4bc3fcb15c8382c40e8fd0aa4ea107f6a5369446f47c957492342eed52",
+    "jobs": 1024,
+    "max_proposals": 6548,
+    "noise": {
+      "counts": {
+        "blind": {
+          "correct": 11183,
+          "exact": 1
+        },
+        "guided": {
+          "correct": 11339,
+          "exact": 3
+        },
+        "hybrid": {
+          "correct": 12864,
+          "exact": 41
+        },
+        "wide": {
+          "correct": 11527,
+          "exact": 4
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          62.5,
+          50.0,
+          75.0
+        ],
+        "guided": [
+          59.375,
+          46.875,
+          71.875
+        ],
+        "wide": [
+          57.8125,
+          45.3125,
+          70.3125
+        ]
+      }
+    },
+    "parity": {
+      "counts": {
+        "blind": {
+          "correct": 11004,
+          "exact": 33
+        },
+        "guided": {
+          "correct": 8603,
+          "exact": 14
+        },
+        "hybrid": {
+          "correct": 12841,
+          "exact": 58
+        },
+        "wide": {
+          "correct": 9452,
+          "exact": 24
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          39.0625,
+          23.4375,
+          53.125
+        ],
+        "guided": [
+          68.75,
+          57.8125,
+          79.6875
+        ],
+        "wide": [
+          53.125,
+          39.0625,
+          67.1875
+        ]
+      }
+    },
+    "passes": true,
+    "primary": {
+      "counts": {
+        "blind": {
+          "correct": 23308,
+          "exact": 17
+        },
+        "guided": {
+          "correct": 23352,
+          "exact": 25
+        },
+        "hybrid": {
+          "correct": 26002,
+          "exact": 95
+        },
+        "wide": {
+          "correct": 23642,
+          "exact": 26
+        }
+      },
+      "n": 128,
+      "paired_pp": {
+        "blind": [
+          60.9375,
+          52.34375,
+          69.53125
+        ],
+        "guided": [
+          54.6875,
+          45.3125,
+          63.28125
+        ],
+        "wide": [
+          53.90625,
+          44.53125,
+          62.5
+        ]
+      }
+    },
+    "protocol": "aa852a8363bff945bc4fa99878b3e0c03c74d91e47b474ae98c789ab6d5e1101",
+    "scientifically_complete": false,
+    "source": "d9bd867646d3c0a88ca5a8eb334d9277dff26d76",
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 2,
+      "PASS": 1
+    },
+    "stage2_details": [
+      {
+        "test_id": "G01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G02",
+        "status": "FAIL",
+        "reason": "Candidate guided dropped -0.102 vs hybrid (Holm p=0.0000; 3/3 comparison(s) regressed)."
+      },
+      {
+        "test_id": "G03",
+        "status": "NOT_APPLICABLE",
+        "reason": "No shared Stage 1 cognition metrics to build regression matrix."
+      },
+      {
+        "test_id": "G04",
+        "status": "NOT_APPLICABLE",
+        "reason": "No sealed confirmation cases provided."
+      }
+    ]
+  },
+  "repeat": {
+    "balanced": {
+      "counts": {
+        "blind": {
+          "correct": 12033,
+          "exact": 26
+        },
+        "guided": {
+          "correct": 12803,
+          "exact": 52
+        },
+        "hybrid": {
+          "correct": 13200,
+          "exact": 58
+        },
+        "wide": {
+          "correct": 12886,
+          "exact": 53
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          50.0,
+          37.5,
+          62.5
+        ],
+        "guided": [
+          9.375,
+          1.5625,
+          18.75
+        ],
+        "wide": [
+          7.8125,
+          0.0,
+          15.625
+        ]
+      }
+    },
+    "chain": {
+      "counts": {
+        "blind": {
+          "correct": 11579,
+          "exact": 13
+        },
+        "guided": {
+          "correct": 11530,
+          "exact": 15
+        },
+        "hybrid": {
+          "correct": 13083,
+          "exact": 55
+        },
+        "wide": {
+          "correct": 11642,
+          "exact": 16
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          65.625,
+          51.5625,
+          78.125
+        ],
+        "guided": [
+          62.5,
+          50.0,
+          73.4375
+        ],
+        "wide": [
+          60.9375,
+          48.4375,
+          73.4375
+        ]
+      }
+    },
+    "cohort": "repeat",
+    "history_digest": "7f4ca14b5120e4feb1379d4f48e9b44b0f8969a987ff8191343b7ea00fbb1c86",
+    "jobs": 1024,
+    "max_proposals": 6548,
+    "noise": {
+      "counts": {
+        "blind": {
+          "correct": 11320,
+          "exact": 0
+        },
+        "guided": {
+          "correct": 11375,
+          "exact": 3
+        },
+        "hybrid": {
+          "correct": 12854,
+          "exact": 38
+        },
+        "wide": {
+          "correct": 11582,
+          "exact": 3
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          59.375,
+          46.875,
+          71.875
+        ],
+        "guided": [
+          54.6875,
+          42.1875,
+          67.1875
+        ],
+        "wide": [
+          54.6875,
+          42.1875,
+          67.1875
+        ]
+      }
+    },
+    "parity": {
+      "counts": {
+        "blind": {
+          "correct": 10257,
+          "exact": 22
+        },
+        "guided": {
+          "correct": 8574,
+          "exact": 15
+        },
+        "hybrid": {
+          "correct": 12445,
+          "exact": 56
+        },
+        "wide": {
+          "correct": 9319,
+          "exact": 21
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          53.125,
+          35.9375,
+          68.75
+        ],
+        "guided": [
+          64.0625,
+          51.5625,
+          75.0
+        ],
+        "wide": [
+          54.6875,
+          42.1875,
+          67.1875
+        ]
+      }
+    },
+    "passes": true,
+    "primary": {
+      "counts": {
+        "blind": {
+          "correct": 22899,
+          "exact": 13
+        },
+        "guided": {
+          "correct": 22905,
+          "exact": 18
+        },
+        "hybrid": {
+          "correct": 25937,
+          "exact": 93
+        },
+        "wide": {
+          "correct": 23224,
+          "exact": 19
+        }
+      },
+      "n": 128,
+      "paired_pp": {
+        "blind": [
+          62.5,
+          53.90625,
+          71.09375
+        ],
+        "guided": [
+          58.59375,
+          50.0,
+          67.1875
+        ],
+        "wide": [
+          57.8125,
+          49.21875,
+          66.40625
+        ]
+      }
+    },
+    "protocol": "e59b682339e9d88c5a6de3ffca4b217e5d1d127b02b161412fd37a54ecf604bb",
+    "scientifically_complete": false,
+    "source": "d9bd867646d3c0a88ca5a8eb334d9277dff26d76",
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 2,
+      "PASS": 1
+    },
+    "stage2_details": [
+      {
+        "test_id": "G01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G02",
+        "status": "FAIL",
+        "reason": "Candidate blind dropped -0.133 vs hybrid (Holm p=0.0000; 3/3 comparison(s) regressed)."
+      },
+      {
+        "test_id": "G03",
+        "status": "NOT_APPLICABLE",
+        "reason": "No shared Stage 1 cognition metrics to build regression matrix."
+      },
+      {
+        "test_id": "G04",
+        "status": "NOT_APPLICABLE",
+        "reason": "No sealed confirmation cases provided."
+      }
+    ]
+  }
+}

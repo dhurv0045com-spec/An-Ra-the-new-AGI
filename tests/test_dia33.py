@@ -62,3 +62,18 @@ def test_reverse(panel):
     assert design("b" * 40, "study", True)["spec"]["seeds"][0] == 370000
     with pytest.raises(ValueError):
         dia33b.reverse(0, 1, None)
+
+
+def test_public_interface():
+    from tools.discover_dia33 import discover
+
+    examples = [[i, (i & 1) ^ ((i >> 1) & 1)] for i in range(48)]
+    a = discover(examples)
+    assert a == discover(reversed(examples))
+    assert len(a["unseen_predictions"]) == 208
+    assert all(
+        v == ((x & 1) ^ ((x >> 1) & 1)) for x, v in a["unseen_predictions"].items()
+    )
+    for invalid in ([], [[256, 0]], [[0, 0], [0, 1]], [[0, 2]]):
+        with pytest.raises(ValueError):
+            discover(invalid)

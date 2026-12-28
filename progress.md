@@ -1308,3 +1308,7 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-33B implementation
 - Added reverse context propagation, semantic deduplication and matched wider controls. Pending verification.
+
+### 2026-12-28 | Codex | DIA-33B replay and public interface
+- All six runs replayed. Both registered screens passed. G02 flagged weaker controls against leading learners. G03 and G04 unavailable.
+- Hybrid recovered 414/512. Reproduced every hybrid program and unseen score through public inputs alone. Ruff and 13 tests passed.

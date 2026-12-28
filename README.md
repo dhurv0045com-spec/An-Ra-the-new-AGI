@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-33](docs/BALAH/DIA33.md)** | Forward and backward rule synthesis recovered 414 of 512 hidden functions exactly.
+
 **[Palantiri DIA-32 dual T4 notebook](notebooks/BALAH_PALANTIRI_DIA32_T4X2.ipynb)** | [Run guide and verification](docs/BALAH/DIA32.md). 54 training jobs and a 602-minute schedule.
 
 **[DIA-30 results](docs/BALAH/DIA30.md)** | [Palantiri dual-T4 recovery notebook](notebooks/BALAH_PALANTIRI_DIA30_T4X2.ipynb) covers DIA-03 through DIA-30.
