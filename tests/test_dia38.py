@@ -119,3 +119,77 @@ def test_verification_and_audit():
     r["cases"]["late"]["outcomes"]["guard"]["history"][0]["y"] ^= 1
     with pytest.raises(ValueError):
         rescore(r)
+
+
+def test_public_guard(tmp_path):
+    from tools.interview_dia37 import interview as ask
+
+    seed = 922000
+    xs = dia35.order(seed)
+    _, gold, _, _, pool, _ = dia38.world("six", seed)
+    turn, _ = dia38.corruption(seed)
+    examples = [[x, gold >> x & 1] for x in xs[:24]]
+    checkpoint = tmp_path / "guard.json"
+    seen = []
+
+    def teacher(x):
+        assert x not in seen
+        seen.append(x)
+        return (gold >> x & 1) ^ int(len(seen) == 8 + turn)
+
+    def pause(x):
+        if len(seen) == 10:
+            raise EOFError
+        return teacher(x)
+
+    with pytest.raises(EOFError):
+        ask(examples, pause, pool=pool, checkpoint=checkpoint, policy="guard")
+    result = ask(examples, teacher, pool=pool, checkpoint=checkpoint, policy="guard")
+    expected = dia38.trial("six", seed)["arms"]["guard"]
+    assert len(seen) == 12 and result["questions"][-4:] == expected["history"]
+    assert result["postfix"] == expected["program"]
+    assert bool(result["possible_error"]) == bool(expected["flag"])
+    if expected["flag"]:
+        alert = result["possible_error"]
+        assert alert["observed"] != alert["predicted"]
+        assert result["questions"][alert["purchase"] - 1] == dict(
+            x=alert["x"], y=alert["observed"]
+        )
+    with pytest.raises(ValueError):
+        ask(examples, teacher, pool=pool, checkpoint=checkpoint, policy="review")
+
+
+def test_optional_verification_resume(tmp_path):
+    from tools.interview_dia37 import interview as ask
+
+    seed = 920000
+    xs = dia35.order(seed)
+    _, gold, _, _, _, _ = dia38.world("four", seed)
+    examples = [[x, gold >> x & 1] for x in xs[:32]]
+    seen = []
+
+    def answer(x):
+        assert x not in seen
+        seen.append(x)
+        return (gold >> x & 1) ^ int(len(seen) == dia38.corruption(seed)[0])
+
+    def call(verify):
+        return ask(
+            examples,
+            answer,
+            pool=xs[32:160],
+            checkpoint=tmp_path / "extra.json",
+            policy="guard",
+            verify_extra=verify,
+        )
+
+    first = call(False)
+    extended = call(True)
+    assert first["questions"] == extended["questions"][:4]
+    assert (
+        extended["observations"] == 37
+        and extended["verification"] == extended["questions"][-1]
+    )
+    assert extended == call(True)
+    with pytest.raises(ValueError):
+        ask(examples, answer, policy="active", verify_extra=True)

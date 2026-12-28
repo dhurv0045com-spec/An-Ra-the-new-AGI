@@ -1439,3 +1439,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-38 | Implement the extra verification comparison
 - Repeat Guard reached 47/72 versus Active 44/72 on late errors. Neither cohort established a positive lower bound.
 - Added a targeted and shuffled verification comparison with equal extra purchases. Five tests passed, including changing the extra answer and detecting corrupt histories.
+
+### 2026-12-29 | Codex | DIA-38 | Audit matched runs and deliver optional verification
+- Guard recovered 94/144 late rules versus Active 86/144, below the replication criterion. It localized 53 of 144 bad replies with one false flag.
+- On 90 ambiguous late interviews an extra reliable targeted answer raised recovery to 103/144 versus 94 random. Both exploratory checks passed. Raw histories in ../M4-52d31332.
+- Added opt-in Guard, Review and extra verification to resumable interviews. All 61 tests passed. Independent audits and replays matched. Symbolic evidence only.

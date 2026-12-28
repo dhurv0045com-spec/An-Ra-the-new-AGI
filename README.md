@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-38](docs/BALAH/DIA38.md)** | Guard localized 53 of 144 late errors. A separate reliable verification recovered nine additional rules.
+
 **[Milestone IV | DIA-37](docs/BALAH/DIA37.md)** | Four adaptive questions raised recovery from 70 to 116 of 192 rules with noisy initial labels. Late errors remain untested.
 
 **[Milestone IV | DIA-36](docs/BALAH/DIA36.md)** | Flex recovered 168/192 clean rules but missed the noise criterion. Early pruning is the next test.

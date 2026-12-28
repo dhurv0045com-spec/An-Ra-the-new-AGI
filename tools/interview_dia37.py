@@ -1,17 +1,31 @@
-"""DIA-37 interview from 24 initial examples or a saved 32-example prefix."""
+"""DIA-37/38 interview from 24 initial examples or a saved 32-example prefix."""
 
 import argparse
 import json
 from pathlib import Path
 import random
 
-from experiments import dia34
+from experiments import dia34, dia38
 from tools.discover_dia33 import explain
 from tools.query_dia34b import save
 from tools.query_dia37 import interview as complete
+from tools.verify_dia38 import candidates, verify
 
 
-def interview(examples, answer, *, pool=None, seed=37, checkpoint=None):
+def interview(
+    examples,
+    answer,
+    *,
+    pool=None,
+    seed=37,
+    checkpoint=None,
+    policy="active",
+    verify_extra=False,
+):
+    if policy not in ("active", "review", "guard"):
+        raise ValueError("unknown interview policy")
+    if verify_extra and policy != "guard":
+        raise ValueError("additional verification requires guard")
     examples = [list(pair) for pair in examples]
     if len(examples) not in (24, 32) or any(
         type(x) is not int or not 0 <= x < 256 or type(y) is not int or y not in (0, 1)
@@ -32,14 +46,18 @@ def interview(examples, answer, *, pool=None, seed=37, checkpoint=None):
         or any(type(x) is not int or x in seen or not 0 <= x < 256 for x in pool)
     ):
         raise ValueError("expected distinct unseen inputs")
-    identity = dict(version="DIA37-1", examples=examples, pool=pool)
+    identity = dict(
+        version="DIA38-guard-1" if policy == "guard" else "DIA37-1",
+        examples=examples,
+        pool=pool,
+    )
     old = []
     if checkpoint is not None and checkpoint.exists():
         data = json.loads(checkpoint.read_bytes())
         if data.get("identity") != identity:
             raise ValueError("different interview")
         old = data["answers"]
-        if not isinstance(old, list) or len(old) > needed:
+        if not isinstance(old, list) or len(old) > needed + int(verify_extra):
             raise ValueError("invalid transcript")
     replies = []
 
@@ -62,13 +80,55 @@ def interview(examples, answer, *, pool=None, seed=37, checkpoint=None):
     mask = dia34.bits(x for x, _ in prefix)
     labels = dia34.bits(x for x, y in prefix if y)
     purchased = dia34.bits(x for x, _ in prefix[24:])
-    _, result, _ = complete(mask, labels, purchased, pool[needed - 4 :], ask)
-    (expr, used, table), n, _ = result
+    extra = {}
+    if policy == "active":
+        _, result, _ = complete(mask, labels, purchased, pool[needed - 4 :], ask)
+        (expr, used, table), n, _ = result
+    else:
+        history, points, initial_rules = dia38.session(
+            mask, labels, pool[needed - 4 :], policy, ask
+        )
+        decision = points[-1]
+        expr = decision["reviewed"]
+        detail = {}
+        if verify_extra:
+            viable = candidates(initial_rules, history)
+            remaining = [x for x in pool if x not in {q["x"] for q in replies}]
+            before = expr
+            expr, question = verify(viable, remaining, expr, "targeted", ask)
+            if len(replies) < len(old):
+                raise ValueError("unused verification answer")
+            detail = dict(verification=question, before_verification=explain(before))
+            if question:
+                detail["candidates_after_check"] = sum(
+                    t >> question["x"] & 1 == question["y"] for _, _, t in viable
+                )
+        used = sum(1 << int(ch) for ch in set(expr) if ch.isdigit())
+        table = dia38.scalar(expr)
+        n = 5 * dia38.PROPOSALS
+        flag = decision["flag"]
+        suspect = None
+        if flag:
+            q = history[flag - 1]
+            suspect = dict(
+                purchase=8 + flag,
+                x=q["x"],
+                observed=q["y"],
+                predicted=table >> q["x"] & 1,
+            )
+        extra = dict(
+            policy=policy,
+            possible_error=suspect,
+            **detail,
+            remaining_candidates=decision["remaining"],
+            ordinary_rule=explain(decision["ordinary"]),
+        )
     return dict(
+        **extra,
         expression=explain(expr),
         postfix=expr,
         inputs=[i for i in range(8) if used >> i & 1],
-        observations=36,
+        observations=len(examples) + len(replies),
         mistakes=sum((table >> x & 1) != y for x, y in examples)
         + sum((table >> q["x"] & 1) != q["y"] for q in replies),
         questions=replies,
@@ -84,6 +144,14 @@ if __name__ == "__main__":
     )
     parser.add_argument("--seed", type=int, default=37)
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument(
+        "--policy", choices=("active", "review", "guard"), default="active"
+    )
+    parser.add_argument(
+        "--verify-extra",
+        action="store_true",
+        help="Guard only. Allow one additional answer from a reliable source if ambiguity remains.",
+    )
     args = parser.parse_args()
 
     def ask_user(x):
@@ -97,6 +165,8 @@ if __name__ == "__main__":
         ask_user,
         pool=json.loads(args.pool.read_bytes()) if args.pool else None,
         seed=args.seed,
+        policy=args.policy,
+        verify_extra=args.verify_extra,
         checkpoint=args.checkpoint,
     )
     print(json.dumps(result, indent=2))
