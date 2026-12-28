@@ -10,37 +10,39 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
+from experiments import dia33, dia33b
 from experiments.dia33 import (
     FULL,
     probe,
     PANELS,
-    ARMS,
     world,
     execute,
-    trial,
-    summarize,
 )
 
 PLAN = "docs/BALAH/DIA33_PLAN.md"
 
 
-def design(source, cohort):
+def design(source, cohort, reverse=False):
+    arms = dia33b.ARMS if reverse else dia33.ARMS
     blocks = []
     for j, panel in enumerate(PANELS):
         start = (
-            330000 + 1000 * j + {"smoke": 10000, "study": 0, "repeat": 20000}[cohort]
+            330000
+            + 40000 * reverse
+            + 1000 * j
+            + {"smoke": 10000, "study": 0, "repeat": 20000}[cohort]
         )
         blocks.append(
             dict(
                 block_id=panel,
-                arms=ARMS,
+                arms=arms,
                 updates=48,
                 scale="symbolic",
                 seeds=list(range(start, start + (4 if cohort == "smoke" else 64))),
             )
         )
     spec = CampaignDesignSpec(
-        campaign_id="BALAH-DIA33-" + cohort,
+        campaign_id=("BALAH-DIA33B-" if reverse else "BALAH-DIA33-") + cohort,
         source_commit=source,
         question="Can observation-guided search synthesize an unseen executable rule?",
         rival="Blind proposals or fixed selection suffice.",
@@ -48,14 +50,22 @@ def design(source, cohort):
         focus=("core", "measurement", "transfer", "decisions"),
         arms=tuple(
             dict(arm_id=m, architecture="symbolic", optimizer="none", recipe=m)
-            for m in ARMS
+            for m in arms
         ),
         blocks=tuple(blocks),
         seeds=tuple(s for b in blocks for s in b["seeds"]),
-        contrasts=tuple(dict(control_arm=m, treatment_arm="guided") for m in ARMS[1:]),
+        contrasts=tuple(dict(control_arm=m, treatment_arm=arms[0]) for m in arms[1:]),
         required_observables=("program", "exact", "correct"),
         interventions=("feedback", "noise", "composition"),
-        decision_gates=({"registration": digest((ROOT / PLAN).read_text())},),
+        decision_gates=(
+            {
+                "registration": digest(
+                    (
+                        ROOT / ("docs/BALAH/DIA33B_PLAN.md" if reverse else PLAN)
+                    ).read_text()
+                )
+            },
+        ),
         exposure={"observations": 48, "unseen": 208},
     )
     return json.loads(json.dumps(compile_campaign_plan(spec)))
@@ -97,7 +107,9 @@ def preflight(blocks, stage):
     return gate["counts"]
 
 
-def run(folder, cohort, replay):
+def run(folder, cohort, replay, reverse=False):
+    study = dia33b if reverse else dia33
+    arms = study.ARMS
     require(
         not folder.resolve().is_relative_to(ROOT.resolve()),
         "keep raw histories outside Git",
@@ -108,13 +120,13 @@ def run(folder, cohort, replay):
         if replay
         else git("rev-parse", "HEAD")
     )
-    scope = ("experiments", "gauntlet", "anra_v5", PLAN)
+    scope = ("experiments", "gauntlet", "anra_v5", PLAN, "docs/BALAH/DIA33B_PLAN.md")
     require(
         not git("status", "--porcelain", "--", *scope)
         and not git("diff", "--name-only", source, "HEAD", "--", *scope),
         "source drift",
     )
-    plan = design(source, cohort)
+    plan = design(source, cohort, reverse)
     if not replay:
         write_json_safe(folder / "plan.json", plan)
     require(plan == read(folder / "plan.json"), "plan drift")
@@ -127,13 +139,13 @@ def run(folder, cohort, replay):
     for b in blocks:
         p = b["block_id"]
         for seed in b["seeds"]:
-            r = trial(p, seed)
+            r = study.trial(p, seed)
             path = folder / f"history-{seed}.json"
             if not replay:
                 write_json_safe(path, r)
             require(read(path) == r, "history mismatch")
             rows.append(r)
-            jobs.extend(f"{p}-{m}-{seed}" for m in ARMS)
+            jobs.extend(f"{p}-{m}-{seed}" for m in arms)
     require(sorted(jobs) == sorted(j["job_id"] for j in plan["jobs"]), "scope mismatch")
     reports = [
         dict(
@@ -147,7 +159,7 @@ def run(folder, cohort, replay):
                 effective_batch_size=1,
             ),
         )
-        for m in ARMS
+        for m in arms
     ]
     gate = Bridge.run_v4_stage2_campaign(reports)
     write_json_safe(stage / "stage2.json", gate)
@@ -160,7 +172,7 @@ def run(folder, cohort, replay):
         "stage2",
     )
     report = dict(
-        summarize(rows),
+        study.summarize(rows),
         source=source,
         cohort=cohort,
         protocol=plan["protocol_sha256"],
@@ -181,4 +193,5 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--cohort", choices=("study", "smoke", "repeat"), required=True)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--reverse", action="store_true")
     run(**vars(parser.parse_args()))

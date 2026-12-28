@@ -51,3 +51,14 @@ def test_probe():
     mask = FULL ^ ((1 << 48) - 1)
     indices = [probe(mask, i) for i in range(128)]
     assert min(indices) >= 48 and max(indices) > 240 and len(set(indices)) > 70
+
+
+@pytest.mark.parametrize("panel", PANELS)
+def test_reverse(panel):
+    from experiments import dia33b
+
+    record = dia33b.trial(panel, 82)
+    assert record["proposals"] <= 6548
+    assert design("b" * 40, "study", True)["spec"]["seeds"][0] == 370000
+    with pytest.raises(ValueError):
+        dia33b.reverse(0, 1, None)

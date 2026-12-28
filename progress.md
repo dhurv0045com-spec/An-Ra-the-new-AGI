@@ -1305,3 +1305,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-33 first result and reverse-search registration
 - Main and repeat cohorts replayed exactly. Guided recovery 74 and 75 of 128 clean worlds. Registered chain repair after parity and noise weaknesses.
+
+### 2026-12-28 | Codex | DIA-33B implementation
+- Added reverse context propagation, semantic deduplication and matched wider controls. Pending verification.

@@ -63,7 +63,7 @@ def world(panel, seed):
     return target[0], target[2], mask, labels
 
 
-def search(mask, labels, blind=False):
+def search(mask, labels, blind=False, width=16):
     if labels & ~mask:
         raise ValueError("nonpublic labels")
 
@@ -79,7 +79,11 @@ def search(mask, labels, blind=False):
     fixed = min(LEAVES + PAIRS, key=key)
     for size in (2, 3, 4):
         candidates = pool[size]
-        beam = rng.sample(candidates, 16) if blind else sorted(candidates, key=key)[:16]
+        beam = (
+            rng.sample(candidates, width)
+            if blind
+            else sorted(candidates, key=key)[:width]
+        )
         for step, atoms in ((1, LEAVES), (2, PAIRS)):
             if size + step > 5:
                 continue
