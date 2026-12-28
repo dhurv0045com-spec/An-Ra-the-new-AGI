@@ -7,10 +7,11 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
-GAUNTLET_IVIL_VERSION = "2.0.0"
-IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v2"
+GAUNTLET_IVIL_VERSION = "3.0.0"
+IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v3"
 IVIL_CALIBRATION_SCHEMA = "gauntlet-ivil-calibration-v1"
 IVIL_CROSS_RUNTIME_SCHEMA = "gauntlet-ivil-cross-runtime-v1"
+IVIL_MULTISEED_SCHEMA = "gauntlet-ivil-multiseed-v1"
 
 
 class IvilStatus(str, Enum):
@@ -160,6 +161,28 @@ class HybridProposal:
         return d
 
 
+@dataclass(frozen=True, slots=True)
+class Stage0KillGateReport:
+    """Mandatory Stage-0 pre-training kill gate preventing wasted GPU runs on defective models."""
+
+    subject_id: str
+    passed: bool
+    blocked_training: bool
+    causal_mask_status: str
+    kill_reasons: tuple[str, ...]
+    probes: tuple[dict[str, Any], ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "subject_id": self.subject_id,
+            "passed": self.passed,
+            "blocked_training": self.blocked_training,
+            "causal_mask_status": self.causal_mask_status,
+            "kill_reasons": list(self.kill_reasons),
+            "probes": list(self.probes),
+        }
+
+
 @dataclass
 class IvilSubject:
     """Model/backend-agnostic subject wrapper for first-principles IVIL testing.
@@ -205,6 +228,15 @@ class IvilSubject:
     noncomm_sep_fn: Callable[[], Mapping[str, Any]] | None = None
     memory_horizon_fn: Callable[[], Mapping[str, Any]] | None = None
     interchange_fn: Callable[[], Mapping[str, Any]] | None = None
+    # IVIL v3.0 hooks (IVIL-ALG11, IVIL-ARCH10..13, IVIL-COG06..08)
+    plasticity_decay_fn: Callable[[], Mapping[str, Any]] | None = None
+    context_scaling_fn: Callable[[], Mapping[str, Any]] | None = None
+    isotropy_probe_fn: Callable[[], Mapping[str, Any]] | None = None
+    head_specialization_fn: Callable[[], Mapping[str, Any]] | None = None
+    ood_calibration_fn: Callable[[], Mapping[str, Any]] | None = None
+    interactive_info_fn: Callable[[], Mapping[str, Any]] | None = None
+    self_verify_fn: Callable[[], Mapping[str, Any]] | None = None
+    subroutine_reuse_fn: Callable[[], Mapping[str, Any]] | None = None
 
     @property
     def runtime_language(self) -> str:

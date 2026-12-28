@@ -1322,3 +1322,17 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 ### 2026-12-28 | Codex | DIA-34 replication and public interface
 - Three exact replays and 20 tests passed. Audited all 512 histories. Adaptive recovered 228 and 215 versus 178 and 178 random. Repeat missed the planned comparison and parity guard.
 - Added query CLI and documented candidate coverage on parity. Independent sealed confirmation remains pending.
+### 2026-12-27 | Antigravity | Sync GAUNTLET IVIL v3.0.0 (acfbc265) & Palantiri Wrappers (0d5486ec)
+- Synced gauntlet/ivil/ (36 probes, incl. multiseed.py), gauntlet/docs/GAUNTLET_IVIL.md, 	ests/test_gauntlet_ivil.py, gauntlet_bridge.py (un_ivil_stage0_kill_gate, ssess_ivil_horizon, ggregate_ivil_multiseed), studio.py, gent_tools.py (ivil_probes >= 36), manuals, and 	ests/test_planthir_gauntlet_ivil_integration.py from palantiri ( d5486ec).
+- Preserved branch gent.md, DIA-13 (254dd70), and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL ivil_probes: 36 3.0.0, pytest 	est_planthir_gauntlet_ivil_integration.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
+
+
+### 2026-12-27 | Antigravity | Sync Palantiri Level 10 (59f8221d) from palantiri
+- Synced nra_v5/planthir (incl. discovery_scorecard.py, 
+ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bundle_completeness, gauntlet_bridge.py Stage-0 ARCH05 gate + check-ivil-subject + native 	rue_param_count, 20/20 shields, consolidated single-pass doctor), manuals, AGENTS.md, esearch/planthir, and Level 6-10 / IVIL / manual tests from palantiri (59f8221d).
+- Preserved branch gent.md, gauntlet/, and prior progress.md history unchanged.
+- Verified on CPU (doctor GREEN_SIGNAL platform_level: 10 20/20, pytest 	est_planthir_level10.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
+
+### 2026-12-28 | Codex | BALAH integration
+- Combined DIA-34 and earlier work with remote Palantiri Level 10 and IVIL updates. Retained both activity histories.

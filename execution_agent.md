@@ -1,4 +1,4 @@
-# Execution Agent Runbook (`execution_agent.md` — `PLANTHIR_LEVEL = 9`)
+# Execution Agent Runbook (`execution_agent.md` — `PLANTHIR_LEVEL = 10`)
 
 > **Role:** Experiment Builder & Execution Agent. Routed from [`PALANTIRI_AGENT.md`](PALANTIRI_AGENT.md) carrying a design from [`orchestrator_agent.md`](orchestrator_agent.md). Build, test, execute, judge, and archive verified experiments on the active branch (`git branch --show-current`) using **Palantiri (`anra_v5.palantiri`)** and **GAUNTLET ([`GAUNTLET_AGENT.md`](GAUNTLET_AGENT.md))**. Mirrors are kept byte-identical at `execution_agent.md`, `anra_v5/planthir/execution_agent.md`, and `research/planthir/execution_agent.md`.
 
@@ -16,6 +16,8 @@
    python -m anra_v5.palantiri shield
    python -m anra_v5.palantiri scientific-shield
    python -m anra_v5.palantiri level9-shield
+   python -m anra_v5.palantiri level10-shield
+   python -m anra_v5.palantiri check-ivil-subject --self-check
    python -m gauntlet selfcheck
    python -m gauntlet calibrate-v4
    python -m gauntlet calibrate-ivil
@@ -80,6 +82,7 @@
 | Archives & source zips | Read `archive_sha256` (not `"hashes"`), verify with `verify_session_archive`, and verify `git archive --format=zip` bundles via Python `zipfile`. |
 | Notebooks & cold verification | Set `owner_authorized=True` only with owner authorization; prefer **thin ~15–30 KB pinned launchers** when Kaggle Internet is ON, and use **offline LZMA+base85 bundles `< 1 MB`** only when Internet must stay OFF. Verify cold replay (`verify.py` / `replay-archive`) before closing; reference sole branch `gauntlet` (not `gauntlet-v3`). |
 | Kaggle TPU v5e-8 (`SWEEP_8WAY` / `SPMD_8CHIP`) | Follow [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md): pass `run_tpu_u0000_preflight_gate` + `tpu-preflight --source ... --strict-hygiene`; use `/tmp/xla_cache`, `nprocs=None` on PJRT (never `nprocs=8`), `StaticShapeBucketer` + `XlaCompileGuard`, `TpuStepEngine` (native BF16, zero `GradScaler`/`.to("cuda")`/`pin_memory=True`/per-step `.item()`), `reconcile_stale_claims` + `PENDING_QUEUE.json`, `save_portable_tpu_checkpoint`, `build_tpu_gauntlet_adapter`, and `build_pinned_kaggle_tpu_notebook`. |
-| Native Rust / C++20 runtimes | Wrap via `NativeRuntimeSpec`; verify true params (`audit_true_parameter_count` — never proxy counts), binary SHA-256 (`verify_native_binary_custody`), and git hygiene (`audit_no_tracked_native_binaries` / `native-audit`). Keep `.exe`/`.dll`/`.so`/`.xirs`/`.x12s` outside Git. |
+| Native C17 / Rust / C++20 / CUDA-NVRTC runtimes | Wrap via `NativeRuntimeSpec`; pass `true_param_count`/`param_count_fn` and `is_native_runtime=True` to `GauntletBridge.build_live_adapter`; verify binary SHA-256 (`verify_native_binary_custody`), hardware precision (`audit_hardware_precision_honesty`), `NativeProfileReceipt`, and git hygiene (`audit_no_tracked_native_binaries` / `native-audit`). Keep `.exe`/`.dll`/`.so`/`.xirs`/`.x12s`/`.xmsk` outside Git. |
+| Level-10 causal gate, 3-axis scorecard, L10-RESUME & bundle gate | Pass `causal_subject`/`causal_mask_fn` (`require_causal_mask=True`) into `run_v4_stage0_preflight(..., fail_fast=True)` and dry-run hooks via `check-ivil-subject` before step 1. Report `build_three_axis_scorecard` + `compute_iso_quality_cost_to_threshold` + `compute_shortcut_gap` separately. Verify `verify_interrupt_resume_bit_exactness` (`L10-RESUME`) and pass `verify-campaign-bundle --bundle <zip>` before reporting `scientifically_complete=True`. |
 | Post-V10/Y11 ablations, parity & retries | Confirm pre/post ablation weight hash restoration (`compute_module_weight_digest` + `verify_ablation_weight_restoration`), run `audit_serial_vs_batched_parity` before cognitive scoring, and check `audit_attempted_vs_successful_retries` for FP16 overflow skew. |
-| IVIL v2.0.0 discovery & V9.5 dual-GPU recovery | Route IVIL results through `GauntletBridge.run_ivil_discovery` and `GauntletBridge.compile_ivil_hybrid_plan` (evidence-gated, fail-closed on `ADAPTER_ERROR`). On multi-session dual-T4 campaigns use `run_dual_gpu_campaign`, `load_resume_state`, `SelectionReceipt`, and `export_session_archives(..., summary_first=True, fallback_on_enospc=True)` (`STORAGE.json`). |
+| IVIL v3.0.0 (`36/36`) & V9.5 dual-GPU recovery | Gate causal LM / 20M+ runs with `GauntletBridge.run_ivil_stage0_kill_gate(..., require_causal_mask=True, fail_fast=True)`. Route IVIL results through `GauntletBridge.run_ivil_discovery`, `GauntletBridge.aggregate_ivil_multiseed` (`IVIL_MULTISEED.{json,md}`), and `GauntletBridge.compile_ivil_hybrid_plan` (evidence-gated, fail-closed on `ADAPTER_ERROR`). On multi-session dual-T4 campaigns use `run_dual_gpu_campaign`, `load_resume_state`, `SelectionReceipt`, and `export_session_archives(..., summary_first=True, fallback_on_enospc=True)` (`STORAGE.json`). |
