@@ -1302,3 +1302,6 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 
 ### 2026-12-28 | Codex | DIA-33 diagnostic correction
 - Stage 0 stopped the main run on a 90.62% majority label in the lowest-index probe. Uniformly sample a diagnostic query independently of labels. All 208 evaluation inputs and the learner are unchanged.
+
+### 2026-12-28 | Codex | DIA-33 first result and reverse-search registration
+- Main and repeat cohorts replayed exactly. Guided recovery 74 and 75 of 128 clean worlds. Registered chain repair after parity and noise weaknesses.
