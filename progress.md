@@ -1344,3 +1344,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Added four arms, isolated teacher callbacks, paired noise copies, recovery trajectories and replay via Palantiri.
 - All platform preflight commands exited zero. The generic IVIL subject check rejected zero parameters at INFRA02. Retained zero and validated the applicable ARCH05 hook directly. No neural qualification claimed.
 - Corrected NumPy boolean serialization. Policy causal, bit-exact resume, Stage 0 and parity checks passed. Ruff clean and 26 tests passed. Full studies pending.
+
+### 2026-12-28 | Codex | DIA-34B | First cohort and secondary refit plan
+- Smoke replay matched. Study recovered 228/256 with refresh versus 219 frozen, missing both the positive lower bound and parity guard.
+- Independent scalar audit found a strictly lower-cost true rule in all 14 failed refresh parity worlds. Registered a post hoc matched library diagnostic before reviewing repeat.
+- Implemented a resumable teacher tool and scalar audit. Seven targeted tests passed. Full repeat and replay pending.

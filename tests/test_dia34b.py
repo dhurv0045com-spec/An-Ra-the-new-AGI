@@ -51,3 +51,37 @@ def test_design():
     assert len(study["jobs"]) == 1024
     assert study["spec"]["seeds"][0] == 510000
     assert design("a" * 40, "repeat", refresh=True)["spec"]["seeds"][0] == 530000
+
+
+def test_interrupted_interview(tmp_path):
+    from tools.query_dia34b import interview
+
+    _, gold, mask, labels, pool, _ = dia34.world("noise", 906)
+    examples = [(x, labels >> x & 1) for x in range(256) if mask >> x & 1]
+    path = tmp_path / "session.json"
+    seen = []
+
+    def answer(x):
+        assert x not in seen
+        seen.append(x)
+        return gold >> x & 1
+
+    def interrupt(x):
+        if len(seen) == 6:
+            raise EOFError
+        return answer(x)
+
+    with pytest.raises(EOFError):
+        interview(examples, interrupt, policy="refresh", checkpoint=path, pool=pool)
+    with pytest.raises(ValueError):
+        interview(examples, answer, policy="explore", checkpoint=path, pool=pool)
+    result = interview(examples, answer, policy="refresh", checkpoint=path, pool=pool)
+    assert result["queries"] == dia34b.trial("noise", 906)["arms"]["refresh"]["history"]
+    assert result["observations"] == 36
+    assert seen == [h["x"] for h in result["queries"]]
+    assert (
+        interview(examples, answer, policy="refresh", checkpoint=path, pool=pool)
+        == result
+    )
+    with pytest.raises(ValueError):
+        interview(examples, answer, budget=13)
