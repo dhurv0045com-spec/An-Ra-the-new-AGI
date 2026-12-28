@@ -111,3 +111,24 @@ def test_costs_and_scores():
                 assert v["labels"] <= 108
                 if a != "repeat":
                     assert stats["independent"][a] == stats["echo"][a]
+
+
+def test_corruption_is_separate_from_order():
+    import random
+
+    pairs = [(dia35.order(s)[0] // 8, d.corruption(s)[1]) for p, s in d.targets()]
+    assert all(
+        d.corruption(s)[1] == random.Random(f"DIA39/early/{s}").randrange(32)
+        for p, s in d.targets()
+    )
+    assert sum(a == b for a, b in pairs) < 25
+
+
+def test_scalar_rescore_detects_drift():
+    from tools.audit_dia39 import rescore
+
+    r = d.trial("six", d.seeds("six", "smoke")[0])
+    rescore(r)
+    r["cases"]["mixed"]["outcomes"]["guard"]["bad"]["correct"] += 1
+    with pytest.raises(ValueError, match="score drift"):
+        rescore(r)

@@ -42,7 +42,7 @@ def world(panel, seed):
 def corruption(seed):
     offset = seed % 1000 % 3
     turn = random.Random(4900000 + seed - offset).sample(range(1, 4), 3)[offset]
-    early = random.Random(5000000 + seed).randrange(32)
+    early = random.Random(f"DIA39/early/{seed}").randrange(32)
     return turn, early
 
 
@@ -507,6 +507,11 @@ def design(source, cohort):
         interventions=("late", "mixed", "verification"),
         decision_gates=(
             {"registration": digest((ROOT / "docs/BALAH/DIA39_PLAN.md").read_text())},
+            {
+                "correction": digest(
+                    (ROOT / "docs/BALAH/DIA39_CORRECTION.md").read_text()
+                )
+            },
         ),
         exposure={
             "initial": 24,

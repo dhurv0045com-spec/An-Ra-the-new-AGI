@@ -1460,3 +1460,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-39 | separate public shuffle and mixed corruption
 - The initial study lift over Split was 3.01 points with a paired interval including zero. Observed that the mixed early position equaled the first shuffled value divided by eight, rounded down, on 225/225 cases.
 - Registered a separate random stream, paired reruns and unchanged clean and late cases before inspecting repeat.
+
+### 2026-12-29 | Codex | DIA-39 | implement the correction and independent audit
+- Uncorrected study and repeat replays matched. Primary effects reversed in repeat. No promotion.
+- Named corruption stream reduced alignment from 225 to 9 cases. Included its registration in the plan. Added an independent choice and scalar branch audit. Eight tests passed. Full reruns pending.

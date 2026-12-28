@@ -277,6 +277,7 @@ def run(
         "docs/BALAH/DIA37_PLAN.md",
         "docs/BALAH/DIA38_PLAN.md",
         "docs/BALAH/DIA39_PLAN.md",
+        "docs/BALAH/DIA39_CORRECTION.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
