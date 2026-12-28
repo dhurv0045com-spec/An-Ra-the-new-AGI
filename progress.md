@@ -1115,6 +1115,213 @@ ative-audit), PALANTIRI_AGENT.md, orchestrator_agent.md, execution_agent.md, AGE
 - Rare returns scored 318/1024 versus 235 hit-only and 166 DIA-12. Independent rules showed no improvement. Replicate before promotion. See docs/BALAH/DIA13.md.
 - Passed 46 targeted tests and Ruff after formatting the DIA-02 field list. No GPU training or sealed confirmation.
 
+### 2026-12-27 | Codex | Meridian dual-T4 campaign and Echo restart
+- Built BALAH_MERIDIAN_T4X2.ipynb with Janus 2, 1.83M and 19.22M lesson models, original DIA-03–13 studies, DIA-14–18 proposals and a bounded 36-fit queue before Echo.
+- Restored the owner ZIP and expanded directory on CPU with 60 completed fits and cursors 8040/7899. Checked new restart packaging and partial comparison accounting.
+- 97 targeted CPU tests passed with psutil. Validated notebook structure, source identity and both GitHub base revisions. Kaggle training, GPU preflight and confirmation pending.
+
+### 2026-12-27 | Codex | DIA-14 and DIA-15 registration
+- Registered nine fresh 64-history blocks and matched decision criteria before execution. The Meridian queue and original Echo files remain unchanged.
+
+### 2026-12-27 | Codex | Shared inference and hidden-switch controls
+- Added DIA-14/15 shared order enumeration, positive and full evidence, last-only, consistent suffix and fixed 20% prior mixing. Six arms, three purchases, eight held-out queries.
+- Doctor, shields through Level 9, native audit, Gauntlet selfcheck and both calibrations passed. 17 tests passed including original DIA-13 parity in all nine conditions. Study pending.
+
+### 2026-12-27 | Codex | DIA-14 replication and DIA-15 hold
+- Replayed 3,456 registered jobs and rescored 576 histories independently of the switch builder. 108 smoke jobs replayed, 18 tests passed, 6,912 candidate forecasts matched.
+- DIA-14 rare returns scored 297 vs 194 hits-only. DIA-15 late switches scored 245 vs 296 last-only. Jointly consistent histories accounted for 49 of 51 lost answers.
+- See docs/BALAH/DIA14_15.md. Exploratory symbolic CPU evidence only. No Meridian notebook change or Kaggle result claim.
+
+### 2026-12-27 | Codex | DIA-15B and DIA-16 design
+- Registered three memory variants and four final-purchase variants with fresh histories, matched teacher budgets and fixed decision criteria. Pending execution.
+
+### 2026-12-27 | Codex | Alternative-group posterior and targeted purchases
+- Implemented higher renewal, size and equal-group switch inference, prediction-based guesses, entropy, switch information and expected first-answer utility.
+- Ten fixtures passed including nine frozen policy comparisons. Platform doctor, shields, native audit and Gauntlet checks and calibrations passed. Screen pending.
+
+### 2026-12-27 | Codex | DIA-15B and DIA-16 first screen
+- 5,184 jobs replayed and rescored. Equal-group scored 294, active value 329, last-only 333 on late switches. Both proposals held. G02 found pooled regression for last-only.
+- Registered the second screen on 336 new histories. No new Kaggle results.
+
+### 2026-12-27 | Codex | DIA-15C and DIA-16B implementation
+- Added higher switch odds, synthetic probe utility and their combination. Added tests for probe isolation and matched purchase budgets. Fresh screen pending.
+
+### 2026-12-27 | Codex | DIA-16B results and verification
+- Replayed and rescored 7,872 jobs across 912 histories in two rounds. G02 rejected last-only across the pooled first queries in both studies. No adapter failures.
+- Combined revision scored 255/768 vs 206 filter and 247 last-only after late switches. Rare returns lost 29/384 vs original value. All four registered proposals held.
+- 32 tests and Ruff passed. See docs/BALAH/DIA16.md for reproduction and limits. CPU symbolic evidence only. No notebook edits or remote launch.
+
+### 2026-12-27 | Codex | DIA-17 protocol
+- Registered public evidence training, two fixed-weight controls, active choice and fresh evaluation before fitting.
+
+### 2026-12-27 | Codex | DIA-17 learned and uniform priors
+- Trained ten mixture weights on 336 historical exchanges and froze the result before fresh scoring. Added fixed and active controls. Ten fixtures and platform checks passed.
+
+### 2026-12-27 | Codex | DIA-17 results
+- Replayed 3,024 jobs and independently rescored 432 histories. Both policies held. Last-only failed G02.
+- Learned active gained 80 answers against uniform active and 39 against DIA-16. Recurring rules lost 19. Crossover suggests question selection matters.
+- 43 tests passed. See docs/BALAH/DIA17.md for calibration, limits and reproduction.
+
+### 2026-12-27 | Codex | DIA-18 protocol
+- Registered three paired purchase strategies with fixed reading, fresh seeds and a separate recurring-rule guard.
+
+### 2026-12-27 | Codex | DIA-18 implementation
+- Added floor, regret and mean selectors. Verified control parity on nine panels and passed platform preflight and 11 tests.
+
+### 2026-12-27 | Codex | DIA-18 results
+- Replayed and rescored 3,024 jobs. All three proposals held. DIA-17 led with 1,419/3,456.
+- Tested opposite endings for 144 histories. Mean gained 46 on stays and lost 35 on switches. See docs/BALAH/DIA18.md.
+
+### 2026-12-27 | Codex | JANUS 2 Unified registration
+- Preserved Meridian Janus2. Registered three-seed neural comparisons and ablations after eight platform gates passed.
+
+### 2026-12-27 | Codex | JANUS Unified learner and harness
+- Added neural edge scoring, episodic trust, paid acquisition, confidence routing, matched teaching and cold handoffs.
+- Corrected the numeric adapter after A01 blocked it. Both models passed nine Stage 0 checks. Nine new tests passed.
+
+### 2026-12-27 | Codex | JANUS A pilot and revision B registration
+- All six trainings replayed. Full scored 5,445/6,912 on new structured schedules. Rejections and routing failed the gates.
+- Added paired GAUNTLET review and registered fresh tests of exact rejection conditioning before running revision B.
+
+### 2026-12-27 | Codex | JANUS B implementation
+- Added rejection counts and a stricter early-exit rule. Compared count matrices against all 40,320 permutations on eight histories at four prefix lengths. Eleven tests passed.
+
+### 2026-12-27 | Codex | JANUS B screen and transfer plan
+- B passed its development screen at 5,644/6,912. Both paired GAUNTLET checks passed. 82 tests passed.
+- Added interactive lesson API. Registered independent generator, shifted rule positions and a second decoder before exposure.
+
+### 2026-12-27 | Codex | Phase I frozen transfer and handoff
+- Three frozen B models passed both local decoder screens. Cold replay reproduced 8,099/9,216 threshold and 8,148/9,216 weight-preserving words.
+- Live lesson got 3/8. No sealed or equal-FLOP claim. Report and Phase II proposal in docs/BALAH/JANUS_UNIFIED.md.
+
+### 2026-12-27 | Codex | Janus United dual T4 notebook
+- Resolve duplicate Echo candidates by progress and checkpoint identity, isolate recovery errors. Keep original 36 jobs plus three paired large and small Unified B fits.
+- CPU two-update training, evaluation and cold reload succeeded at 20,061,979 and 1,731 parameters. 20 tests, Ruff and notebook validation passed.
+- Full Kaggle run and original owner archive recovery remain unverified.
+
+### 2026-12-27 | Codex | Phase II registration
+- Registered twin passive states, two intervention budget, noise, hidden rewiring and predictive comparisons. Eight health and calibration gates passed.
+
+### 2026-12-27 | Codex | DIA-19 causal learner
+- Added structural simulator, posterior intervention planners, leaf repair and independent effect checks. Six tests passed.
+
+### 2026-12-27 | Codex | DIA-19 evidence and registered follow-up
+- Replayed 3,584 jobs. Repair scored 2,023/2,560. Predictive value alone missed the comparison against entropy.
+- Registered a matched first-action control and crossed readers before fresh scoring.
+
+### 2026-12-27 | Codex | DIA-19D matched controls
+- Added identical-first intervention comparisons, same-transcript reader swaps and prediction reversal counts.
+
+### 2026-12-27 | Codex | DIA-19D results
+- Replayed and rescored both screens across 1,024 worlds. Matched adaptive choice gained 24/2,560. Noisy sensor panel lost 27/640 versus fixed wiring.
+- Ten tests and Ruff passed. Symbolic only. No neural integration or sealed claim.
+
+### 2026-12-28 | Codex | Janus 3 registration
+- Registered two neural readers, matched controls, repeat measurements and shifted sensor noise after eight platform gates passed.
+
+### 2026-12-28 | Codex | Janus 3 models
+- Added direct and residual four-expert reliability readers, separate sensor streams, registered CPU runner and replay checks. Training pending.
+
+### 2026-12-28 | Codex | Milestone 3 registration
+- Paused the separate Janus 3 pilot after seed 43 failed GAUNTLET serial parity. No promotion.
+- Registered DIA-20 through DIA-23 lifetime transfer and two-action testing using frozen Unified B.
+
+### 2026-12-28 | Codex | Milestone 3 implementation
+- Added lifetime strategy selection, graph-free parent estimation, two-step control and frozen Janus acquisition. Evaluation pending.
+
+### 2026-12-28 | Codex | First milestone 3 results and revision
+- Replayed 64 lifetimes. Fan-out improved to 4638/8192 but reversed environments fell to 918. Registered current-evidence override. Corrected a test fixture passing no history.
+
+### 2026-12-28 | Codex | Milestone 3B implementation
+- Added equal and experience-weighted evidence checks with no access to future readings. 29 tests passed.
+
+### 2026-12-28 | Codex | DIA-20 to DIA-23 handoff
+- Two 64-lifetime studies replayed exactly. Registered evidence override and planning checks passed. Neutral odds remained better under reversal.
+- Archived fixtures from the paused Janus 3 attempt separately from milestone results. No notebook edits.
+
+### 2026-12-28 | Codex | DIA-24 registration
+- Registered independent corruption and wiring changes, unknown-rate inference and transfer controls. Eight platform health gates passed.
+
+### 2026-12-28 | Codex | DIA-24 implementation
+- Marginalized unknown bit error rates, tracked switching likelihood and added chronological leakage checks. 24 tests passed.
+
+### 2026-12-28 | Codex | DIA-24 preflight correction
+- Original study replay blocked on A02 shared scalar edge bias. Retained checkpoint bytes as a buffer for frozen inference. Added exact output and digest regression checks.
+
+### 2026-12-28 | Codex | DIA-24 replay and DIA-25 registration
+- All 25 tests passed. Cold replay matched original history digest. Carrying practice lost 431/65536 vs fresh filtering. Registered selective resets and independent dwell tests.
+
+### 2026-12-28 | Codex | DIA-25 selective resets
+- Implemented practice reset and periodic alternatives with unknown run length. Temporal invariance and symmetry checks passed, 27 tests total.
+
+### 2026-12-28 | Codex | DIA-25 results
+- Smoke and full replay matched. The schedule mixture gained 244 periodic answers and lost 104 elsewhere vs reset. Retain reset as default, document the specialist and paired analysis.
+
+### 2026-12-28 | Codex | DIA-26 to DIA-28 registration
+- Registered delayed trust, a fallback after unexpected changes, and learning repeated templates with fresh streams. Evaluation pending.
+
+### 2026-12-28 | Codex | DIA-26 to DIA-28 implementation
+- Added evidence-weighted clocks, fallback and unknown template inference with exact paired disruption. Eight health gates, Ruff and 32 tests passed. Full run pending.
+
+### 2026-12-28 | Codex | DIA-26 to DIA-28 replay and DIA-29 registration
+- Smoke and 64-lifetime replay matched. Caution and fallback passed. Templates gained 601 motif answers vs reset but only two on long runs.
+- Registered compact clocks, polarity changes, offset stress test and fresh replication.
+
+### 2026-12-28 | Codex | DIA-29 implementation
+- Added paired flexible and rigid clocks, offset sequences and independent-seed replication. Corrected a test-collection indentation error. Ruff and 34 tests passed.
+
+### 2026-12-28 | Codex | DIA-29 results and replication
+- Both smoke and full histories matched on replay. Checked per-lifetime scores, purchase uniqueness and matched prefixes in both studies.
+- DIA-26 and DIA-27 passed twice. DIA-28 missed long runs twice. DIA-29 passed once, gaining 326 after flips and losing 15 on four nonperiodic panels vs reset. Independent DIA-29 testing remains pending.
+
+### 2026-12-28 | Codex | DIA-30 registration
+- Read Palantiri guidance and passed eight gates. Registered missing evidence and changing dwell tests before implementation.
+
+### 2026-12-28 | Codex | Palantiri Meridian recovery
+- Added fixed-size numeric adapter batches, early integrity checks, recognized legacy migration and DIA-11 serialization. Six repaired symbolic jobs completed in a local summary copy, 362 of 362.
+- Built DIA-03 through DIA-30 dual T4 notebook with separate transfer runs and replay. All 146 startup tests passed in the offline reconstruction. Windows emitted memory probe diagnostics. T4 and actual resume archive verification pending.
+
+### 2026-12-28 | Codex | DIA-30 changing schedules
+- 64 lifetimes and exact replay passed on CPU. Gained 307 queries after a change, 215 with gaps and lost 84 on intact cycles. DIA-29 replicated. DIA-26 and DIA-28 missed their criteria.
+
+### 2026-12-28 | Codex | Extended Meridian registration
+- Registered DIA-31 missingness sweep and DIA-32 paired training controls, including stopping and decision rules.
+
+### 2026-12-28 | Codex | Palantiri 602-minute campaign
+- Added 12 matched clean/noisy fits, dynamic GPU claims and independent missing-evidence replications with replay and restart receipts. Both simulated Echo paths reached minute 602 and verified archives.
+- Eight platform gates and 150 embedded startup tests passed. DIA-31 smoke replay matched. A tiny DIA-32 CPU pair completed training, handoff, evaluation and both exports. Full T4 execution remains unverified.
+
+### 2026-12-28 | Codex | Local Windows resource diagnostic
+- The Windows fallback emitted invalid-handle diagnostics under pytest. Typed the native process handle and verified positive current and peak working-set values. Linux notebook path unchanged.
+
+### 2026-12-28 | Codex | DIA-33 registration
+- Registered symbolic hypothesis generation with a matched blind-search budget, fixed selection, ID3, shuffled labels and a fresh replication.
+
+### 2026-12-28 | Codex | DIA-33 implementation
+- Added bounded Boolean synthesis, five arms and a Palantiri campaign. Eight platform gates, Ruff and seven tests passed. Study and independent replication pending.
+
+### 2026-12-28 | Codex | DIA-33 diagnostic correction
+- Stage 0 stopped the main run on a 90.62% majority label in the lowest-index probe. Uniformly sample a diagnostic query independently of labels. All 208 evaluation inputs and the learner are unchanged.
+
+### 2026-12-28 | Codex | DIA-33 first result and reverse-search registration
+- Main and repeat cohorts replayed exactly. Guided recovery 74 and 75 of 128 clean worlds. Registered chain repair after parity and noise weaknesses.
+
+### 2026-12-28 | Codex | DIA-33B implementation
+- Added reverse context propagation, semantic deduplication and matched wider controls. Pending verification.
+
+### 2026-12-28 | Codex | DIA-33B replay and public interface
+- All six runs replayed. Both registered screens passed. G02 flagged weaker controls against leading learners. G03 and G04 unavailable.
+- Hybrid recovered 414/512. Reproduced every hybrid program and unseen score through public inputs alone. Ruff and 13 tests passed.
+
+### 2026-12-28 | Codex | DIA-34 registration
+- Registered matched 12-query adaptive, fixed ranking and uniform controls with a common 96-query evaluation set.
+
+### 2026-12-28 | Codex | DIA-34 implementation
+- Eight platform gates passed. Added adaptive disagreement sampling, static and random controls, and observation traces. Evaluation pending.
+
+### 2026-12-28 | Codex | DIA-34 replication and public interface
+- Three exact replays and 20 tests passed. Audited all 512 histories. Adaptive recovered 228 and 215 versus 178 and 178 random. Repeat missed the planned comparison and parity guard.
+- Added query CLI and documented candidate coverage on parity. Independent sealed confirmation remains pending.
 ### 2026-12-27 | Antigravity | Sync GAUNTLET IVIL v3.0.0 (acfbc265) & Palantiri Wrappers (0d5486ec)
 - Synced gauntlet/ivil/ (36 probes, incl. multiseed.py), gauntlet/docs/GAUNTLET_IVIL.md, 	ests/test_gauntlet_ivil.py, gauntlet_bridge.py (un_ivil_stage0_kill_gate, ssess_ivil_horizon, ggregate_ivil_multiseed), studio.py, gent_tools.py (ivil_probes >= 36), manuals, and 	ests/test_planthir_gauntlet_ivil_integration.py from palantiri ( d5486ec).
 - Preserved branch gent.md, DIA-13 (254dd70), and prior progress.md history unchanged.
@@ -1127,3 +1334,5 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Preserved branch gent.md, gauntlet/, and prior progress.md history unchanged.
 - Verified on CPU (doctor GREEN_SIGNAL platform_level: 10 20/20, pytest 	est_planthir_level10.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
 
+### 2026-12-28 | Codex | BALAH integration
+- Combined DIA-34 and earlier work with remote Palantiri Level 10 and IVIL updates. Retained both activity histories.

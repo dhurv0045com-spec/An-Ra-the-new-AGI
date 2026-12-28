@@ -4,13 +4,25 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-34](docs/BALAH/DIA34.md) | Reordering questions helped noisy cases. Repeat missed the fixed-plan and parity gates. Test regenerating rival programs. |
+| [DIA-33 and DIA-33B](docs/BALAH/DIA33.md) | Reverse search improved exact chain recovery. G02 flags weaker comparison arms. Test selecting discriminating observations next. |
+| [DIA-30](docs/BALAH/DIA30.md) | Changing cycle length gained 307 exact answers, or 215 with gaps. Intact cycles lost 84. GPU verification pending. |
+| [DIA-26 to DIA-29](docs/BALAH/DIA26_29.md) | Caution and fallback replicated. Templates missed long runs. Test flexible clocks on changing run lengths next. |
+| [DIA-24 and DIA-25](docs/BALAH/DIA24_25.md) | Keep a fresh filter at transfer. Timing gained 244 on periodic tasks and lost 104 elsewhere. |
+| [DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md) | Learned preferences added 48 fan-out answers against neutral odds but lost 134 on reversal. Test unknown noise rates next. |
+| [DIA-19](docs/BALAH/DIA19.md) | Matched second-action adaptation gained 24/2,560. Hold wiring repair. Separate transient noise from persistent changes next. |
 | [DIA-09](docs/BALAH/DIA09.md) | Separating conflicts helped with two hidden mappings. The two-group limit failed to generalize to three. |
 | [DIA-10](docs/BALAH/DIA10.md) | A beam over group counts solved 76/96 three-rule lessons versus 56/96 with a fixed pair. |
 | [DIA-11](docs/BALAH/DIA11.md) | Keep singleton votes. Suppression lost two rare solves out of 18 and showed no common-task advantage. |
 | [DIA-12](docs/BALAH/DIA12.md) | Choosing examples improved first guesses on recurring rules, 720/1,024 versus 616/1,024. Hold the change. The first interval included zero. Rare returns scored 69/512 versus 71/512. |
 | [DIA-13](docs/BALAH/DIA13.md) | All replies scored 318/1,024 on rare returns versus 235 with hit-only conditioning and 166 for DIA-12. Both rare blocks passed. Independent rules showed no benefit. |
+| [DIA-14](docs/BALAH/DIA14_15.md) | Under shared search, negative replies raised rare solves from 194 to 297/1,024. Both fresh blocks passed. |
+| [DIA-15](docs/BALAH/DIA14_15.md) | Hold the 20% filter. Late switches scored 245/1,024 versus 296 for last only. On early switches the filter led 257 to 207/512. |
+| [DIA-18](docs/BALAH/DIA18.md) | Hold all three. Averaging gained 5 recurring answers but lost 34 after late changes against DIA-17. See the 144 paired endings. |
+| [DIA-17](docs/BALAH/DIA17.md) | Hold. Learned active scored 1,448/3,456 versus 1,409 for DIA-16. Recurring rules lost 19/384. |
+| [DIA-15B/C and DIA-16/B](docs/BALAH/DIA16.md) | Hold. The new combination scored 255/768 versus 206 for the filter and 247 for last-only on late switches, losing 29/384 versus the original selector on rare returns. |
 
-**Next experiment** Replicate DIA-13 with fresh histories and a compute-matched rival. Then test changes of rule during the three purchases. Keep privileged labels outside the learner.
+**Phase I** [Janus 2 Unified B](docs/BALAH/JANUS_UNIFIED.md) scored 8,099/9,216 exact words on shifted permutation histories. Keep the symbolic, Meridian and hybrid results separate. See DIA-19 for the first causal intervention screens. Sealed confirmation remains open.
 
 For a worked example, run the [offline viewer](notebooks/BALAH_ACTIVE.ipynb) on panel `rare` with seed `4340`. See the [registered design](docs/BALAH/DIA12_PLAN.md), [results](Experiment%20Result/BALAH/DIA12.json), [archive verifier](tools/verify_dia12.py) and [Palantiri feedback](research/BALAH/PALANTIRI_FEEDBACK.md).
 

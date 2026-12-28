@@ -1,0 +1,396 @@
+{
+  "history_digest": "687cc03431d923867c069955f5e923c89b46b2c955f30ffbc99005f7dfdcb246",
+  "changes": {
+    "overall": {
+      "floor_vs_trained_active": {
+        "new_input": 115,
+        "same": 219,
+        "new_guesses": 98,
+        "broke": 123,
+        "both_wrong": 394,
+        "fixed": 87
+      },
+      "floor_vs_legacy": {
+        "new_input": 175,
+        "both_wrong": 622,
+        "broke": 106,
+        "new_guesses": 58,
+        "fixed": 119,
+        "same": 199
+      },
+      "floor_vs_value": {
+        "new_input": 175,
+        "both_wrong": 852,
+        "broke": 145,
+        "new_guesses": 58,
+        "fixed": 178,
+        "same": 199
+      },
+      "regret_vs_trained_active": {
+        "new_input": 141,
+        "same": 195,
+        "new_guesses": 96,
+        "both_wrong": 474,
+        "fixed": 100,
+        "broke": 122
+      },
+      "regret_vs_legacy": {
+        "new_input": 174,
+        "both_wrong": 576,
+        "broke": 106,
+        "same": 197,
+        "fixed": 133,
+        "new_guesses": 61
+      },
+      "regret_vs_value": {
+        "new_input": 174,
+        "both_wrong": 807,
+        "broke": 146,
+        "same": 197,
+        "fixed": 193,
+        "new_guesses": 61
+      },
+      "mean_vs_trained_active": {
+        "new_input": 127,
+        "same": 213,
+        "new_guesses": 92,
+        "both_wrong": 430,
+        "fixed": 94,
+        "broke": 106
+      },
+      "mean_vs_legacy": {
+        "new_input": 169,
+        "both_wrong": 553,
+        "broke": 95,
+        "same": 206,
+        "fixed": 132,
+        "new_guesses": 57
+      },
+      "mean_vs_value": {
+        "new_input": 169,
+        "both_wrong": 793,
+        "broke": 141,
+        "same": 206,
+        "fixed": 198,
+        "new_guesses": 57
+      },
+      "floor_vs_regret": {
+        "same": 290,
+        "new_guesses": 34,
+        "new_input": 108,
+        "both_wrong": 361,
+        "broke": 97,
+        "fixed": 83
+      },
+      "floor_vs_mean": {
+        "same": 297,
+        "new_guesses": 27,
+        "new_input": 108,
+        "both_wrong": 330,
+        "broke": 99,
+        "fixed": 75
+      },
+      "regret_vs_mean": {
+        "same": 388,
+        "new_input": 30,
+        "both_wrong": 88,
+        "fixed": 17,
+        "new_guesses": 14,
+        "broke": 27
+      }
+    },
+    "recurring": {
+      "floor_vs_trained_active": {
+        "new_input": 17,
+        "same": 17,
+        "broke": 12,
+        "both_wrong": 28,
+        "new_guesses": 14,
+        "fixed": 23
+      },
+      "floor_vs_legacy": {
+        "same": 24,
+        "new_input": 18,
+        "new_guesses": 6,
+        "broke": 8,
+        "both_wrong": 9,
+        "fixed": 15
+      },
+      "floor_vs_value": {
+        "same": 24,
+        "new_input": 18,
+        "new_guesses": 6,
+        "fixed": 22,
+        "both_wrong": 12,
+        "broke": 12
+      },
+      "regret_vs_trained_active": {
+        "new_input": 19,
+        "broke": 11,
+        "fixed": 14,
+        "both_wrong": 14,
+        "new_guesses": 12,
+        "same": 17
+      },
+      "regret_vs_legacy": {
+        "new_input": 19,
+        "broke": 20,
+        "fixed": 19,
+        "same": 18,
+        "new_guesses": 11,
+        "both_wrong": 30
+      },
+      "regret_vs_value": {
+        "new_input": 19,
+        "broke": 20,
+        "fixed": 22,
+        "same": 18,
+        "new_guesses": 11,
+        "both_wrong": 33
+      },
+      "mean_vs_trained_active": {
+        "new_input": 15,
+        "broke": 7,
+        "fixed": 12,
+        "same": 22,
+        "both_wrong": 9,
+        "new_guesses": 11
+      },
+      "mean_vs_legacy": {
+        "new_input": 20,
+        "broke": 19,
+        "fixed": 20,
+        "same": 20,
+        "both_wrong": 30,
+        "new_guesses": 8
+      },
+      "mean_vs_value": {
+        "new_input": 20,
+        "broke": 20,
+        "fixed": 24,
+        "same": 20,
+        "both_wrong": 31,
+        "new_guesses": 8
+      },
+      "floor_vs_regret": {
+        "new_input": 17,
+        "fixed": 22,
+        "broke": 14,
+        "same": 26,
+        "both_wrong": 23,
+        "new_guesses": 5
+      },
+      "floor_vs_mean": {
+        "new_input": 20,
+        "fixed": 20,
+        "broke": 14,
+        "new_guesses": 3,
+        "same": 25,
+        "both_wrong": 21
+      },
+      "regret_vs_mean": {
+        "same": 38,
+        "new_input": 9,
+        "new_guesses": 1,
+        "both_wrong": 6,
+        "fixed": 5,
+        "broke": 7
+      }
+    },
+    "switch": {
+      "floor_vs_trained_active": {
+        "same": 28,
+        "new_guesses": 7,
+        "broke": 30,
+        "both_wrong": 31,
+        "fixed": 10,
+        "new_input": 13
+      },
+      "floor_vs_legacy": {
+        "new_input": 20,
+        "both_wrong": 57,
+        "same": 18,
+        "new_guesses": 10,
+        "broke": 22,
+        "fixed": 25
+      },
+      "floor_vs_value": {
+        "new_input": 20,
+        "both_wrong": 86,
+        "same": 18,
+        "fixed": 37,
+        "new_guesses": 10,
+        "broke": 22
+      },
+      "regret_vs_trained_active": {
+        "new_input": 15,
+        "both_wrong": 53,
+        "same": 25,
+        "new_guesses": 8,
+        "broke": 33,
+        "fixed": 14
+      },
+      "regret_vs_legacy": {
+        "same": 20,
+        "new_guesses": 8,
+        "broke": 17,
+        "both_wrong": 44,
+        "new_input": 20,
+        "fixed": 21
+      },
+      "regret_vs_value": {
+        "same": 20,
+        "both_wrong": 74,
+        "fixed": 35,
+        "new_guesses": 8,
+        "broke": 19,
+        "new_input": 20
+      },
+      "mean_vs_trained_active": {
+        "new_input": 13,
+        "both_wrong": 44,
+        "same": 26,
+        "new_guesses": 9,
+        "broke": 30,
+        "fixed": 13
+      },
+      "mean_vs_legacy": {
+        "same": 22,
+        "new_guesses": 9,
+        "broke": 13,
+        "both_wrong": 37,
+        "new_input": 17,
+        "fixed": 19
+      },
+      "mean_vs_value": {
+        "same": 22,
+        "both_wrong": 70,
+        "fixed": 35,
+        "new_guesses": 9,
+        "broke": 17,
+        "new_input": 17
+      },
+      "floor_vs_regret": {
+        "new_input": 16,
+        "both_wrong": 48,
+        "same": 29,
+        "fixed": 18,
+        "broke": 19,
+        "new_guesses": 3
+      },
+      "floor_vs_mean": {
+        "new_input": 16,
+        "both_wrong": 48,
+        "same": 28,
+        "new_guesses": 4,
+        "broke": 18,
+        "fixed": 15
+      },
+      "regret_vs_mean": {
+        "same": 42,
+        "new_input": 5,
+        "broke": 4,
+        "both_wrong": 16,
+        "fixed": 2,
+        "new_guesses": 1
+      }
+    },
+    "switch_repeat": {
+      "floor_vs_trained_active": {
+        "same": 20,
+        "new_guesses": 15,
+        "both_wrong": 48,
+        "broke": 29,
+        "new_input": 13,
+        "fixed": 10
+      },
+      "floor_vs_legacy": {
+        "same": 26,
+        "new_input": 18,
+        "broke": 9,
+        "both_wrong": 73,
+        "fixed": 24,
+        "new_guesses": 4
+      },
+      "floor_vs_value": {
+        "same": 26,
+        "fixed": 32,
+        "new_input": 18,
+        "broke": 23,
+        "both_wrong": 105,
+        "new_guesses": 4
+      },
+      "regret_vs_trained_active": {
+        "same": 16,
+        "new_input": 21,
+        "fixed": 11,
+        "both_wrong": 56,
+        "broke": 30,
+        "new_guesses": 11
+      },
+      "regret_vs_legacy": {
+        "same": 29,
+        "new_guesses": 8,
+        "new_input": 11,
+        "both_wrong": 59,
+        "broke": 6,
+        "fixed": 21
+      },
+      "regret_vs_value": {
+        "same": 29,
+        "fixed": 33,
+        "new_guesses": 8,
+        "both_wrong": 87,
+        "new_input": 11,
+        "broke": 24
+      },
+      "mean_vs_trained_active": {
+        "same": 18,
+        "new_input": 19,
+        "fixed": 11,
+        "both_wrong": 48,
+        "broke": 28,
+        "new_guesses": 11
+      },
+      "mean_vs_legacy": {
+        "same": 30,
+        "new_input": 12,
+        "both_wrong": 61,
+        "broke": 6,
+        "fixed": 23,
+        "new_guesses": 6
+      },
+      "mean_vs_value": {
+        "same": 30,
+        "fixed": 35,
+        "both_wrong": 89,
+        "new_input": 12,
+        "broke": 24,
+        "new_guesses": 6
+      },
+      "floor_vs_regret": {
+        "same": 30,
+        "new_input": 15,
+        "broke": 14,
+        "both_wrong": 50,
+        "fixed": 14,
+        "new_guesses": 3
+      },
+      "floor_vs_mean": {
+        "same": 29,
+        "new_input": 15,
+        "broke": 15,
+        "both_wrong": 46,
+        "fixed": 13,
+        "new_guesses": 4
+      },
+      "regret_vs_mean": {
+        "same": 44,
+        "new_guesses": 2,
+        "new_input": 2,
+        "broke": 2,
+        "both_wrong": 8
+      }
+    }
+  }
+}

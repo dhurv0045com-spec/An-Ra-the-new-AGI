@@ -1,0 +1,610 @@
+{
+  "study": {
+    "balanced": {
+      "counts": {
+        "blind": {
+          "correct": 11800,
+          "exact": 25,
+          "mean_gates": 2.765625
+        },
+        "fixed": {
+          "correct": 10114,
+          "exact": 0,
+          "mean_gates": 0.984375
+        },
+        "guided": {
+          "correct": 13002,
+          "exact": 57,
+          "mean_gates": 3.015625
+        },
+        "shuffled": {
+          "correct": 8515,
+          "exact": 0,
+          "mean_gates": 3.28125
+        },
+        "tree": {
+          "correct": 10742,
+          "exact": 16,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          50.0,
+          35.9375,
+          64.0625
+        ],
+        "fixed": [
+          89.0625,
+          81.25,
+          95.3125
+        ],
+        "shuffled": [
+          33.70643028846153,
+          29.86008864182692,
+          37.38731971153846
+        ],
+        "tree": [
+          64.0625,
+          50.0,
+          76.5625
+        ]
+      }
+    },
+    "chain": {
+      "counts": {
+        "blind": {
+          "correct": 11699,
+          "exact": 14,
+          "mean_gates": 2.109375
+        },
+        "fixed": {
+          "correct": 10632,
+          "exact": 0,
+          "mean_gates": 0.84375
+        },
+        "guided": {
+          "correct": 11634,
+          "exact": 17,
+          "mean_gates": 2.171875
+        },
+        "shuffled": {
+          "correct": 8701,
+          "exact": 1,
+          "mean_gates": 3.453125
+        },
+        "tree": {
+          "correct": 11850,
+          "exact": 19,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          4.6875,
+          -3.125,
+          12.5
+        ],
+        "fixed": [
+          26.5625,
+          15.625,
+          37.5
+        ],
+        "shuffled": [
+          22.032752403846153,
+          18.907564603365383,
+          25.157752403846153
+        ],
+        "tree": [
+          -3.125,
+          -18.75,
+          12.5
+        ]
+      }
+    },
+    "cohort": "study",
+    "history_digest": "c7604325f4884dec4d6f03549551f7d29cde25f4a0b093eb57bdcf2da88dda95",
+    "jobs": 1280,
+    "noise": {
+      "counts": {
+        "blind": {
+          "correct": 11140,
+          "exact": 0,
+          "mean_gates": 2.1875
+        },
+        "fixed": {
+          "correct": 10251,
+          "exact": 0,
+          "mean_gates": 0.78125
+        },
+        "guided": {
+          "correct": 10978,
+          "exact": 2,
+          "mean_gates": 2.421875
+        },
+        "shuffled": {
+          "correct": 8299,
+          "exact": 0,
+          "mean_gates": 3.359375
+        },
+        "tree": {
+          "correct": 10433,
+          "exact": 0,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          3.125,
+          0.0,
+          7.8125
+        ],
+        "fixed": [
+          3.125,
+          0.0,
+          7.8125
+        ],
+        "shuffled": [
+          20.12469951923077,
+          16.481370192307693,
+          23.79826472355769
+        ],
+        "tree": [
+          3.125,
+          0.0,
+          7.8125
+        ]
+      }
+    },
+    "parity": {
+      "counts": {
+        "blind": {
+          "correct": 9738,
+          "exact": 23,
+          "mean_gates": 3.75
+        },
+        "fixed": {
+          "correct": 6201,
+          "exact": 0,
+          "mean_gates": 0.875
+        },
+        "guided": {
+          "correct": 9031,
+          "exact": 19,
+          "mean_gates": 3.640625
+        },
+        "shuffled": {
+          "correct": 6623,
+          "exact": 0,
+          "mean_gates": 3.3125
+        },
+        "tree": {
+          "correct": 5827,
+          "exact": 0,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          -6.25,
+          -23.4375,
+          10.9375
+        ],
+        "fixed": [
+          29.6875,
+          18.75,
+          40.625
+        ],
+        "shuffled": [
+          18.088942307692307,
+          12.432204026442308,
+          23.730656550480766
+        ],
+        "tree": [
+          29.6875,
+          18.75,
+          40.625
+        ]
+      }
+    },
+    "passes": true,
+    "primary": {
+      "counts": {
+        "blind": {
+          "correct": 23499,
+          "exact": 39,
+          "mean_gates": 2.4375
+        },
+        "fixed": {
+          "correct": 20746,
+          "exact": 0,
+          "mean_gates": 0.9140625
+        },
+        "guided": {
+          "correct": 24636,
+          "exact": 74,
+          "mean_gates": 2.59375
+        },
+        "shuffled": {
+          "correct": 17216,
+          "exact": 1,
+          "mean_gates": 3.3671875
+        },
+        "tree": {
+          "correct": 22592,
+          "exact": 35,
+          "mean_gates": null
+        }
+      },
+      "n": 128,
+      "paired_pp": {
+        "blind": [
+          27.34375,
+          18.75,
+          36.71875
+        ],
+        "fixed": [
+          57.8125,
+          49.21875,
+          66.40625
+        ],
+        "shuffled": [
+          27.869591346153847,
+          25.18028846153846,
+          30.517672025240383
+        ],
+        "tree": [
+          30.46875,
+          18.75,
+          42.1875
+        ]
+      }
+    },
+    "proposals": 4412,
+    "protocol": "2c981881361a3cfd0b411554d9a5f3a61f036b0d4253f6899322dc0f93922c7f",
+    "scientifically_complete": false,
+    "source": "e2fb598b13c1ef5adde3109596bccb8b71ea9473",
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 2,
+      "PASS": 1
+    },
+    "stage2_details": [
+      {
+        "test_id": "G01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G02",
+        "status": "FAIL",
+        "reason": "Candidate shuffled dropped -0.227 vs guided (Holm p=0.0000; 2/4 comparison(s) regressed)."
+      },
+      {
+        "test_id": "G03",
+        "status": "NOT_APPLICABLE",
+        "reason": "No shared Stage 1 cognition metrics to build regression matrix."
+      },
+      {
+        "test_id": "G04",
+        "status": "NOT_APPLICABLE",
+        "reason": "No sealed confirmation cases provided."
+      }
+    ]
+  },
+  "repeat": {
+    "balanced": {
+      "counts": {
+        "blind": {
+          "correct": 11462,
+          "exact": 23,
+          "mean_gates": 2.796875
+        },
+        "fixed": {
+          "correct": 10014,
+          "exact": 0,
+          "mean_gates": 0.953125
+        },
+        "guided": {
+          "correct": 12882,
+          "exact": 58,
+          "mean_gates": 3.015625
+        },
+        "shuffled": {
+          "correct": 8402,
+          "exact": 0,
+          "mean_gates": 3.125
+        },
+        "tree": {
+          "correct": 11138,
+          "exact": 19,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          54.6875,
+          40.625,
+          68.75
+        ],
+        "fixed": [
+          90.625,
+          82.8125,
+          96.875
+        ],
+        "shuffled": [
+          33.65384615384615,
+          30.145733173076923,
+          37.01190655048077
+        ],
+        "tree": [
+          60.9375,
+          48.4375,
+          73.4375
+        ]
+      }
+    },
+    "chain": {
+      "counts": {
+        "blind": {
+          "correct": 11831,
+          "exact": 14,
+          "mean_gates": 2.1875
+        },
+        "fixed": {
+          "correct": 10675,
+          "exact": 0,
+          "mean_gates": 0.8125
+        },
+        "guided": {
+          "correct": 11718,
+          "exact": 17,
+          "mean_gates": 2.109375
+        },
+        "shuffled": {
+          "correct": 8272,
+          "exact": 0,
+          "mean_gates": 3.21875
+        },
+        "tree": {
+          "correct": 11322,
+          "exact": 15,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          4.6875,
+          -4.6875,
+          15.625
+        ],
+        "fixed": [
+          26.5625,
+          15.625,
+          37.5
+        ],
+        "shuffled": [
+          25.886418269230774,
+          22.746394230769234,
+          29.18419471153846
+        ],
+        "tree": [
+          3.125,
+          -10.9375,
+          17.1875
+        ]
+      }
+    },
+    "cohort": "repeat",
+    "history_digest": "8ef5100341a137ab9e61918f5a67f5ae2f8ac7554049387491b8ea53be4cc6b6",
+    "jobs": 1280,
+    "noise": {
+      "counts": {
+        "blind": {
+          "correct": 11306,
+          "exact": 0,
+          "mean_gates": 1.890625
+        },
+        "fixed": {
+          "correct": 10530,
+          "exact": 0,
+          "mean_gates": 0.71875
+        },
+        "guided": {
+          "correct": 11022,
+          "exact": 1,
+          "mean_gates": 2.046875
+        },
+        "shuffled": {
+          "correct": 8232,
+          "exact": 0,
+          "mean_gates": 3.25
+        },
+        "tree": {
+          "correct": 10583,
+          "exact": 0,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          1.5625,
+          0.0,
+          4.6875
+        ],
+        "fixed": [
+          1.5625,
+          0.0,
+          4.6875
+        ],
+        "shuffled": [
+          20.958533653846153,
+          17.224872295673077,
+          24.759803185096153
+        ],
+        "tree": [
+          1.5625,
+          0.0,
+          4.6875
+        ]
+      }
+    },
+    "parity": {
+      "counts": {
+        "blind": {
+          "correct": 9454,
+          "exact": 23,
+          "mean_gates": 3.578125
+        },
+        "fixed": {
+          "correct": 6185,
+          "exact": 0,
+          "mean_gates": 0.953125
+        },
+        "guided": {
+          "correct": 8727,
+          "exact": 18,
+          "mean_gates": 3.703125
+        },
+        "shuffled": {
+          "correct": 6563,
+          "exact": 0,
+          "mean_gates": 3.21875
+        },
+        "tree": {
+          "correct": 5664,
+          "exact": 0,
+          "mean_gates": null
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "blind": [
+          -7.8125,
+          -21.875,
+          6.25
+        ],
+        "fixed": [
+          28.125,
+          17.1875,
+          39.0625
+        ],
+        "shuffled": [
+          16.256009615384613,
+          10.629319411057693,
+          22.175480769230766
+        ],
+        "tree": [
+          28.125,
+          17.1875,
+          39.0625
+        ]
+      }
+    },
+    "passes": true,
+    "primary": {
+      "counts": {
+        "blind": {
+          "correct": 23293,
+          "exact": 37,
+          "mean_gates": 2.4921875
+        },
+        "fixed": {
+          "correct": 20689,
+          "exact": 0,
+          "mean_gates": 0.8828125
+        },
+        "guided": {
+          "correct": 24600,
+          "exact": 75,
+          "mean_gates": 2.5625
+        },
+        "shuffled": {
+          "correct": 16674,
+          "exact": 0,
+          "mean_gates": 3.171875
+        },
+        "tree": {
+          "correct": 22460,
+          "exact": 34,
+          "mean_gates": null
+        }
+      },
+      "n": 128,
+      "paired_pp": {
+        "blind": [
+          29.6875,
+          20.3125,
+          39.0625
+        ],
+        "fixed": [
+          58.59375,
+          50.0,
+          67.1875
+        ],
+        "shuffled": [
+          29.770132211538463,
+          27.30994591346154,
+          32.20036433293269
+        ],
+        "tree": [
+          32.03125,
+          21.09375,
+          42.1875
+        ]
+      }
+    },
+    "proposals": 4412,
+    "protocol": "c9c5e716d071f1590aff4809d5ae3ea30efbef48d732c85079a0ef34a4695594",
+    "scientifically_complete": false,
+    "source": "e2fb598b13c1ef5adde3109596bccb8b71ea9473",
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 2,
+      "PASS": 1
+    },
+    "stage2_details": [
+      {
+        "test_id": "G01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G02",
+        "status": "FAIL",
+        "reason": "Candidate shuffled dropped -0.234 vs guided (Holm p=0.0000; 3/4 comparison(s) regressed)."
+      },
+      {
+        "test_id": "G03",
+        "status": "NOT_APPLICABLE",
+        "reason": "No shared Stage 1 cognition metrics to build regression matrix."
+      },
+      {
+        "test_id": "G04",
+        "status": "NOT_APPLICABLE",
+        "reason": "No sealed confirmation cases provided."
+      }
+    ]
+  }
+}

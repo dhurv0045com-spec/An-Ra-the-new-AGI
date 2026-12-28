@@ -1,5 +1,31 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-34](docs/BALAH/DIA34.md)** | Adaptive questions beat random selection twice. The comparison with fixed planning remains open.
+
+**[Milestone IV | DIA-33](docs/BALAH/DIA33.md)** | Forward and backward rule synthesis recovered 414 of 512 hidden functions exactly.
+
+**[Palantiri DIA-32 dual T4 notebook](notebooks/BALAH_PALANTIRI_DIA32_T4X2.ipynb)** | [Run guide and verification](docs/BALAH/DIA32.md). 54 training jobs and a 602-minute schedule.
+
+**[DIA-30 results](docs/BALAH/DIA30.md)** | [Palantiri dual-T4 recovery notebook](notebooks/BALAH_PALANTIRI_DIA30_T4X2.ipynb) covers DIA-03 through DIA-30.
+
+**[Milestone 3 | DIA-26 to DIA-29](docs/BALAH/DIA26_29.md)** | A flexible clock gained 326 correct answers after a pattern flipped. Independent replication pending.
+
+**[Milestone 3 | DIA-24 and DIA-25](docs/BALAH/DIA24_25.md)** | Resetting history helped transfer. Repeating schedules accounted for the entire gain from a timing model.
+
+**[Milestone 3 | DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md)** | When prior experience misleads, fresh evidence recovered 3,544/8,192 predictions.
+
+**[Phase II | DIA-19](docs/BALAH/DIA19.md)** | Adaptive probes gained 24/2,560 over matched preplanning. Wiring repair lost accuracy under sensor noise.
+
+**[Phase I | Janus 2 Unified](docs/BALAH/JANUS_UNIFIED.md)** | Revision B passed the local neural development and shifted transfer screens. Exact solver included. Sealed confirmation pending.
+
+**[DIA-18](docs/BALAH/DIA18.md)** | Three question strategies recovered recurring answers but lost more after late changes. DIA-17 kept the overall lead.
+
+**[DIA-17](docs/BALAH/DIA17.md)** | Learned question choice improved over uniform weights. Both policies held against the full criteria.
+
+**[DIA-15 iterations and DIA-16](docs/BALAH/DIA16.md)** | Two fresh symbolic screens. Higher switch odds helped late changes but cost rare returns. All four proposals held.
+
+**[DIA-14 and DIA-15](docs/BALAH/DIA14_15.md)** | Rejected guesses helped on fresh rare returns. After late switches, the most recent purchase alone beat the filter.
+
 **[DIA-13 results](docs/BALAH/DIA13.md)** | Paid misses raised rare-return first guesses from 235 to 318 out of 1,024 against hit-only conditioning. Independent replication pending.
 
 **[DIA-12 results](docs/BALAH/DIA12.md)** | [Inspect the three choices offline](notebooks/BALAH_ACTIVE.ipynb) | [Branch handoff](context.md)

@@ -1,0 +1,411 @@
+{
+  "blocks": {
+    "both": {
+      "n": 128,
+      "scores": {
+        "degree": {
+          "curve": [
+            376,
+            394,
+            399
+          ],
+          "root": 68,
+          "second_changed": 86
+        },
+        "entropy": {
+          "curve": [
+            376,
+            392,
+            406
+          ],
+          "root": 79,
+          "second_changed": 100
+        },
+        "extended_random": {
+          "curve": [
+            376,
+            387,
+            405
+          ],
+          "root": 51,
+          "second_changed": 103
+        },
+        "pair": {
+          "curve": [
+            376,
+            411,
+            431
+          ],
+          "root": 62,
+          "second_changed": 0
+        },
+        "random": {
+          "curve": [
+            376,
+            387,
+            394
+          ],
+          "root": 47,
+          "second_changed": 103
+        },
+        "repair": {
+          "curve": [
+            376,
+            417,
+            436
+          ],
+          "root": 69,
+          "second_changed": 87
+        },
+        "value": {
+          "curve": [
+            376,
+            393,
+            407
+          ],
+          "root": 72,
+          "second_changed": 87
+        }
+      }
+    },
+    "clean": {
+      "n": 128,
+      "scores": {
+        "degree": {
+          "curve": [
+            485,
+            532,
+            552
+          ],
+          "root": 74,
+          "second_changed": 79
+        },
+        "entropy": {
+          "curve": [
+            485,
+            533,
+            561
+          ],
+          "root": 83,
+          "second_changed": 90
+        },
+        "extended_random": {
+          "curve": [
+            488,
+            503,
+            521
+          ],
+          "root": 44,
+          "second_changed": 108
+        },
+        "pair": {
+          "curve": [
+            488,
+            516,
+            549
+          ],
+          "root": 70,
+          "second_changed": 0
+        },
+        "random": {
+          "curve": [
+            485,
+            502,
+            522
+          ],
+          "root": 42,
+          "second_changed": 108
+        },
+        "repair": {
+          "curve": [
+            488,
+            522,
+            562
+          ],
+          "root": 86,
+          "second_changed": 83
+        },
+        "value": {
+          "curve": [
+            485,
+            533,
+            562
+          ],
+          "root": 80,
+          "second_changed": 77
+        }
+      }
+    },
+    "noisy": {
+      "n": 128,
+      "scores": {
+        "degree": {
+          "curve": [
+            504,
+            541,
+            557
+          ],
+          "root": 70,
+          "second_changed": 79
+        },
+        "entropy": {
+          "curve": [
+            504,
+            541,
+            576
+          ],
+          "root": 83,
+          "second_changed": 91
+        },
+        "extended_random": {
+          "curve": [
+            505,
+            526,
+            534
+          ],
+          "root": 58,
+          "second_changed": 101
+        },
+        "pair": {
+          "curve": [
+            505,
+            521,
+            544
+          ],
+          "root": 68,
+          "second_changed": 0
+        },
+        "random": {
+          "curve": [
+            504,
+            533,
+            551
+          ],
+          "root": 58,
+          "second_changed": 101
+        },
+        "repair": {
+          "curve": [
+            505,
+            528,
+            562
+          ],
+          "root": 72,
+          "second_changed": 84
+        },
+        "value": {
+          "curve": [
+            504,
+            547,
+            573
+          ],
+          "root": 78,
+          "second_changed": 79
+        }
+      }
+    },
+    "overall": {
+      "n": 512,
+      "scores": {
+        "degree": {
+          "curve": [
+            1733,
+            1861,
+            1919
+          ],
+          "root": 271,
+          "second_changed": 322
+        },
+        "entropy": {
+          "curve": [
+            1733,
+            1861,
+            1959
+          ],
+          "root": 315,
+          "second_changed": 369
+        },
+        "extended_random": {
+          "curve": [
+            1739,
+            1815,
+            1874
+          ],
+          "root": 195,
+          "second_changed": 414
+        },
+        "pair": {
+          "curve": [
+            1739,
+            1866,
+            1984
+          ],
+          "root": 268,
+          "second_changed": 0
+        },
+        "random": {
+          "curve": [
+            1733,
+            1803,
+            1859
+          ],
+          "root": 189,
+          "second_changed": 414
+        },
+        "repair": {
+          "curve": [
+            1739,
+            1895,
+            2023
+          ],
+          "root": 301,
+          "second_changed": 344
+        },
+        "value": {
+          "curve": [
+            1733,
+            1870,
+            1957
+          ],
+          "root": 294,
+          "second_changed": 321
+        }
+      }
+    },
+    "rewired": {
+      "n": 128,
+      "scores": {
+        "degree": {
+          "curve": [
+            368,
+            394,
+            411
+          ],
+          "root": 59,
+          "second_changed": 78
+        },
+        "entropy": {
+          "curve": [
+            368,
+            395,
+            416
+          ],
+          "root": 70,
+          "second_changed": 88
+        },
+        "extended_random": {
+          "curve": [
+            370,
+            399,
+            414
+          ],
+          "root": 42,
+          "second_changed": 102
+        },
+        "pair": {
+          "curve": [
+            370,
+            418,
+            460
+          ],
+          "root": 68,
+          "second_changed": 0
+        },
+        "random": {
+          "curve": [
+            368,
+            381,
+            392
+          ],
+          "root": 42,
+          "second_changed": 102
+        },
+        "repair": {
+          "curve": [
+            370,
+            428,
+            463
+          ],
+          "root": 74,
+          "second_changed": 90
+        },
+        "value": {
+          "curve": [
+            368,
+            397,
+            415
+          ],
+          "root": 64,
+          "second_changed": 78
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "entropy_vs_degree": {
+      "delta_pp": 1.5625,
+      "interval_pp": [
+        1.0546875,
+        2.0703125
+      ],
+      "passed": true,
+      "worst_pp": 0.78125
+    },
+    "entropy_vs_random": {
+      "delta_pp": 3.90625,
+      "interval_pp": [
+        3.0859375,
+        4.765625
+      ],
+      "passed": true,
+      "worst_pp": 1.875
+    },
+    "repair_vs_extended_random": {
+      "delta_pp": 5.8203125,
+      "interval_pp": [
+        4.5703125,
+        7.0703125
+      ],
+      "passed": true,
+      "worst_pp": 4.375
+    },
+    "repair_vs_pair": {
+      "delta_pp": 1.5234375,
+      "interval_pp": [
+        0.8203125,
+        2.2265625
+      ],
+      "passed": true,
+      "worst_pp": 0.46875
+    },
+    "repair_vs_value": {
+      "delta_pp": 2.578125,
+      "interval_pp": [
+        1.3671875,
+        3.7890625
+      ],
+      "passed": true,
+      "worst_pp": -1.71875
+    },
+    "value_vs_entropy": {
+      "delta_pp": -0.078125,
+      "interval_pp": [
+        -0.4296875,
+        0.2734375
+      ],
+      "passed": false,
+      "worst_pp": -0.46875
+    }
+  },
+  "history_digest": "7822a66326fde66639632842dea45981f42254586fe355732786ae6c0c35549a",
+  "jobs": 3584,
+  "protocol": "a1496e1af1a9f2a45751f77d6f789387765307831c4ed6bf046584a11ac52b50",
+  "scientifically_complete": false,
+  "source": "6be586f7120f4cb3b49a706e80ee2d7cef309634",
+  "stage2": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+  }
+}

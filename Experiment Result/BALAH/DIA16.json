@@ -1,0 +1,571 @@
+{
+  "DIA15B": "HOLD",
+  "DIA16": "HOLD",
+  "blocks": {
+    "early": {
+      "changes": {
+        "detect": 62,
+        "entropy": 49,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 56
+      },
+      "correct": {
+        "detect": 229,
+        "entropy": 292,
+        "equal": 269,
+        "fast": 269,
+        "filter": 250,
+        "last": 188,
+        "rerank": 287,
+        "size": 271,
+        "value": 290
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": 3.7109375,
+          "interval_pp": [
+            1.3671875,
+            6.640625
+          ],
+          "losses": 3,
+          "wins": 13
+        },
+        "value_vs_equal": {
+          "delta_pp": 4.1015625,
+          "interval_pp": [
+            -1.3671875,
+            9.5703125
+          ],
+          "losses": 15,
+          "wins": 23
+        }
+      }
+    },
+    "independent": {
+      "changes": {
+        "detect": 56,
+        "entropy": 45,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 49
+      },
+      "correct": {
+        "detect": 11,
+        "entropy": 14,
+        "equal": 16,
+        "fast": 18,
+        "filter": 22,
+        "last": 20,
+        "rerank": 13,
+        "size": 19,
+        "value": 17
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 1,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 1,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": -1.171875,
+          "interval_pp": [
+            -2.34375,
+            -0.1953125
+          ],
+          "losses": 5,
+          "wins": 0
+        },
+        "value_vs_equal": {
+          "delta_pp": 0.1953125,
+          "interval_pp": [
+            -1.171875,
+            1.5625
+          ],
+          "losses": 6,
+          "wins": 7
+        }
+      }
+    },
+    "rare": {
+      "changes": {
+        "detect": 62,
+        "entropy": 49,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 46
+      },
+      "correct": {
+        "detect": 145,
+        "entropy": 164,
+        "equal": 141,
+        "fast": 127,
+        "filter": 145,
+        "last": 57,
+        "rerank": 139,
+        "size": 139,
+        "value": 142
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": -0.78125,
+          "interval_pp": [
+            -2.5390625,
+            0.78125
+          ],
+          "losses": 5,
+          "wins": 4
+        },
+        "value_vs_equal": {
+          "delta_pp": 0.1953125,
+          "interval_pp": [
+            -4.1015625,
+            4.4921875
+          ],
+          "losses": 17,
+          "wins": 17
+        }
+      }
+    },
+    "recurring": {
+      "changes": {
+        "detect": 62,
+        "entropy": 50,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 41
+      },
+      "correct": {
+        "detect": 335,
+        "entropy": 390,
+        "equal": 372,
+        "fast": 367,
+        "filter": 380,
+        "last": 189,
+        "rerank": 382,
+        "size": 375,
+        "value": 411
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": -1.5625,
+          "interval_pp": [
+            -3.3203125,
+            -0.1953125
+          ],
+          "losses": 4,
+          "wins": 0
+        },
+        "value_vs_equal": {
+          "delta_pp": 7.6171875,
+          "interval_pp": [
+            3.3203125,
+            12.3046875
+          ],
+          "losses": 5,
+          "wins": 19
+        }
+      }
+    },
+    "repeat": {
+      "changes": {
+        "detect": 61,
+        "entropy": 54,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 59
+      },
+      "correct": {
+        "detect": 117,
+        "entropy": 129,
+        "equal": 129,
+        "fast": 116,
+        "filter": 134,
+        "last": 66,
+        "rerank": 129,
+        "size": 127,
+        "value": 132
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": -0.9765625,
+          "interval_pp": [
+            -3.515625,
+            1.3671875
+          ],
+          "losses": 10,
+          "wins": 5
+        },
+        "value_vs_equal": {
+          "delta_pp": 0.5859375,
+          "interval_pp": [
+            -5.2734375,
+            6.4453125
+          ],
+          "losses": 17,
+          "wins": 21
+        }
+      }
+    },
+    "stable": {
+      "changes": {
+        "detect": 62,
+        "entropy": 51,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 33
+      },
+      "correct": {
+        "detect": 512,
+        "entropy": 512,
+        "equal": 512,
+        "fast": 512,
+        "filter": 512,
+        "last": 422,
+        "rerank": 512,
+        "size": 512,
+        "value": 512
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "value_vs_equal": {
+          "delta_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        }
+      }
+    },
+    "switch": {
+      "changes": {
+        "detect": 62,
+        "entropy": 47,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 46
+      },
+      "correct": {
+        "detect": 162,
+        "entropy": 156,
+        "equal": 146,
+        "fast": 136,
+        "filter": 105,
+        "last": 169,
+        "rerank": 141,
+        "size": 143,
+        "value": 172
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": 8.0078125,
+          "interval_pp": [
+            4.6875,
+            11.5234375
+          ],
+          "losses": 3,
+          "wins": 23
+        },
+        "equal_vs_last": {
+          "delta_pp": -4.4921875,
+          "interval_pp": [
+            -10.3515625,
+            1.3671875
+          ],
+          "losses": 25,
+          "wins": 15
+        },
+        "value_vs_entropy": {
+          "delta_pp": 3.125,
+          "interval_pp": [
+            -1.3671875,
+            7.6171875
+          ],
+          "losses": 11,
+          "wins": 18
+        },
+        "value_vs_equal": {
+          "delta_pp": 5.078125,
+          "interval_pp": [
+            0.0,
+            10.15625
+          ],
+          "losses": 14,
+          "wins": 25
+        },
+        "value_vs_rerank": {
+          "delta_pp": 6.0546875,
+          "interval_pp": [
+            0.5859375,
+            11.71875
+          ],
+          "losses": 9,
+          "wins": 21
+        }
+      }
+    },
+    "switch_repeat": {
+      "changes": {
+        "detect": 60,
+        "entropy": 43,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 46
+      },
+      "correct": {
+        "detect": 144,
+        "entropy": 131,
+        "equal": 148,
+        "fast": 138,
+        "filter": 120,
+        "last": 164,
+        "rerank": 139,
+        "size": 150,
+        "value": 157
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": 5.46875,
+          "interval_pp": [
+            2.1484375,
+            9.1796875
+          ],
+          "losses": 5,
+          "wins": 19
+        },
+        "equal_vs_last": {
+          "delta_pp": -3.125,
+          "interval_pp": [
+            -7.6171875,
+            1.3671875
+          ],
+          "losses": 20,
+          "wins": 13
+        },
+        "value_vs_entropy": {
+          "delta_pp": 5.078125,
+          "interval_pp": [
+            1.5625,
+            8.984375
+          ],
+          "losses": 11,
+          "wins": 19
+        },
+        "value_vs_equal": {
+          "delta_pp": 1.7578125,
+          "interval_pp": [
+            -4.4921875,
+            8.203125
+          ],
+          "losses": 20,
+          "wins": 19
+        },
+        "value_vs_rerank": {
+          "delta_pp": 3.515625,
+          "interval_pp": [
+            -1.7578125,
+            8.984375
+          ],
+          "losses": 17,
+          "wins": 16
+        }
+      }
+    },
+    "to_rare": {
+      "changes": {
+        "detect": 57,
+        "entropy": 31,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 38
+      },
+      "correct": {
+        "detect": 58,
+        "entropy": 59,
+        "equal": 61,
+        "fast": 53,
+        "filter": 53,
+        "last": 58,
+        "rerank": 65,
+        "size": 62,
+        "value": 58
+      },
+      "fallbacks": {
+        "detect": 0,
+        "entropy": 0,
+        "equal": 0,
+        "fast": 0,
+        "filter": 0,
+        "last": 0,
+        "rerank": 0,
+        "size": 0,
+        "value": 0
+      },
+      "paired": {
+        "equal_vs_filter": {
+          "delta_pp": 1.5625,
+          "interval_pp": [
+            0.1953125,
+            3.125
+          ],
+          "losses": 2,
+          "wins": 8
+        },
+        "value_vs_equal": {
+          "delta_pp": -0.5859375,
+          "interval_pp": [
+            -4.4921875,
+            3.7109375
+          ],
+          "losses": 13,
+          "wins": 10
+        }
+      }
+    }
+  },
+  "history_digest": "6686c584f11664532d4ab1b059b1bfb5ae622a96d7dc1b3b1989c2c5d6dcc07d",
+  "jobs": 5184,
+  "protocol": "bf14d16dbe19ad55e1a8cea513b48ba441fef16886ace3c56e66f0b8e8e90e37",
+  "scientifically_complete": false,
+  "source": "f1ad673056395753c4b586b8633d1dbe04dc007a",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "timings": {
+    "acquisition_ns": 17703125000,
+    "ranking_ns": 5593750000,
+    "shared_ns": 12734375000
+  }
+}

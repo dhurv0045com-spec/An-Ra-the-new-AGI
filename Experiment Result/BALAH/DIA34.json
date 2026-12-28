@@ -1,0 +1,428 @@
+{
+  "study": {
+    "balanced": {
+      "accuracy_delta_pp": 2.5390625,
+      "counts": {
+        "adaptive": {
+          "correct": 6077,
+          "exact": 61
+        },
+        "initial": {
+          "correct": 5718,
+          "exact": 40
+        },
+        "planned": {
+          "correct": 6019,
+          "exact": 57
+        },
+        "random": {
+          "correct": 5921,
+          "exact": 49
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          6.25,
+          1.5625,
+          12.5
+        ],
+        "random": [
+          18.75,
+          9.375,
+          28.125
+        ]
+      }
+    },
+    "chain": {
+      "accuracy_delta_pp": 2.0345052083333335,
+      "counts": {
+        "adaptive": {
+          "correct": 6138,
+          "exact": 63
+        },
+        "initial": {
+          "correct": 5752,
+          "exact": 35
+        },
+        "planned": {
+          "correct": 6113,
+          "exact": 60
+        },
+        "random": {
+          "correct": 6013,
+          "exact": 51
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          4.6875,
+          0.0,
+          10.9375
+        ],
+        "random": [
+          18.75,
+          9.375,
+          28.125
+        ]
+      }
+    },
+    "cohort": "study",
+    "history_digest": "2d2d9b35c182776afdac6ca54fe41b8620afd747178972a4879828a3038fe4fd",
+    "jobs": 768,
+    "noise": {
+      "accuracy_delta_pp": 3.4830729166666665,
+      "counts": {
+        "adaptive": {
+          "correct": 5985,
+          "exact": 46
+        },
+        "initial": {
+          "correct": 5011,
+          "exact": 5
+        },
+        "planned": {
+          "correct": 5754,
+          "exact": 28
+        },
+        "random": {
+          "correct": 5771,
+          "exact": 21
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          28.125,
+          17.1875,
+          39.0625
+        ],
+        "random": [
+          39.0625,
+          25.0,
+          53.125
+        ]
+      }
+    },
+    "parity": {
+      "accuracy_delta_pp": 0.2766927083333333,
+      "counts": {
+        "adaptive": {
+          "correct": 5856,
+          "exact": 58
+        },
+        "initial": {
+          "correct": 4824,
+          "exact": 34
+        },
+        "planned": {
+          "correct": 5900,
+          "exact": 58
+        },
+        "random": {
+          "correct": 5839,
+          "exact": 57
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          0.0,
+          -7.8125,
+          9.375
+        ],
+        "random": [
+          1.5625,
+          -4.6875,
+          7.8125
+        ]
+      }
+    },
+    "passes": true,
+    "primary": {
+      "accuracy_delta_pp": 2.0833333333333335,
+      "counts": {
+        "adaptive": {
+          "correct": 24056,
+          "exact": 228
+        },
+        "initial": {
+          "correct": 21305,
+          "exact": 114
+        },
+        "planned": {
+          "correct": 23786,
+          "exact": 203
+        },
+        "random": {
+          "correct": 23544,
+          "exact": 178
+        }
+      },
+      "n": 256,
+      "paired_pp": {
+        "planned": [
+          9.765625,
+          5.46875,
+          14.0625
+        ],
+        "random": [
+          19.53125,
+          14.0625,
+          25.0
+        ]
+      }
+    },
+    "protocol": "3dfd011793adb463299883fdcbb1b46de57a9ead6e9e6d3224153c5205f3fb29",
+    "scientifically_complete": false,
+    "source": "24837ad85effe3edf3c35c303872df60986f0399",
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "PASS": 2
+    },
+    "stage2_details": [
+      {
+        "test_id": "G01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G02",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G03",
+        "status": "NOT_APPLICABLE",
+        "reason": "No shared Stage 1 cognition metrics to build regression matrix."
+      },
+      {
+        "test_id": "G04",
+        "status": "NOT_APPLICABLE",
+        "reason": "No sealed confirmation cases provided."
+      }
+    ]
+  },
+  "repeat": {
+    "balanced": {
+      "accuracy_delta_pp": 1.8229166666666667,
+      "counts": {
+        "adaptive": {
+          "correct": 6007,
+          "exact": 60
+        },
+        "initial": {
+          "correct": 5748,
+          "exact": 40
+        },
+        "planned": {
+          "correct": 6002,
+          "exact": 59
+        },
+        "random": {
+          "correct": 5895,
+          "exact": 48
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          1.5625,
+          0.0,
+          4.6875
+        ],
+        "random": [
+          18.75,
+          9.375,
+          28.125
+        ]
+      }
+    },
+    "chain": {
+      "accuracy_delta_pp": 0.7486979166666666,
+      "counts": {
+        "adaptive": {
+          "correct": 6119,
+          "exact": 63
+        },
+        "initial": {
+          "correct": 5824,
+          "exact": 37
+        },
+        "planned": {
+          "correct": 6130,
+          "exact": 62
+        },
+        "random": {
+          "correct": 6073,
+          "exact": 55
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          1.5625,
+          -3.125,
+          7.8125
+        ],
+        "random": [
+          12.5,
+          3.125,
+          21.875
+        ]
+      }
+    },
+    "cohort": "repeat",
+    "history_digest": "2395fca8c25740b2586031c1a85b02be0f48d0b6ff2d5452284149f33441673d",
+    "jobs": 768,
+    "noise": {
+      "accuracy_delta_pp": 5.517578125,
+      "counts": {
+        "adaptive": {
+          "correct": 5910,
+          "exact": 40
+        },
+        "initial": {
+          "correct": 4830,
+          "exact": 2
+        },
+        "planned": {
+          "correct": 5775,
+          "exact": 31
+        },
+        "random": {
+          "correct": 5571,
+          "exact": 20
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          14.0625,
+          0.0,
+          28.125
+        ],
+        "random": [
+          31.25,
+          18.75,
+          43.75
+        ]
+      }
+    },
+    "parity": {
+      "accuracy_delta_pp": -2.8971354166666665,
+      "counts": {
+        "adaptive": {
+          "correct": 5587,
+          "exact": 52
+        },
+        "initial": {
+          "correct": 4934,
+          "exact": 35
+        },
+        "planned": {
+          "correct": 5681,
+          "exact": 55
+        },
+        "random": {
+          "correct": 5765,
+          "exact": 55
+        }
+      },
+      "n": 64,
+      "paired_pp": {
+        "planned": [
+          -4.6875,
+          -10.9375,
+          1.5625
+        ],
+        "random": [
+          -4.6875,
+          -12.5,
+          3.125
+        ]
+      }
+    },
+    "passes": false,
+    "primary": {
+      "accuracy_delta_pp": 1.2980143229166667,
+      "counts": {
+        "adaptive": {
+          "correct": 23623,
+          "exact": 215
+        },
+        "initial": {
+          "correct": 21336,
+          "exact": 114
+        },
+        "planned": {
+          "correct": 23588,
+          "exact": 207
+        },
+        "random": {
+          "correct": 23304,
+          "exact": 178
+        }
+      },
+      "n": 256,
+      "paired_pp": {
+        "planned": [
+          3.125,
+          -1.171875,
+          7.421875
+        ],
+        "random": [
+          14.453125,
+          9.375,
+          19.921875
+        ]
+      }
+    },
+    "protocol": "e709f49dd7501526fc0040a37f7b9a5eeeae76faa277a566ae7af6c89832b3b7",
+    "scientifically_complete": false,
+    "source": "24837ad85effe3edf3c35c303872df60986f0399",
+    "stage0": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 6,
+      "PASS": 4
+    },
+    "stage2": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "PASS": 2
+    },
+    "stage2_details": [
+      {
+        "test_id": "G01",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G02",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "test_id": "G03",
+        "status": "NOT_APPLICABLE",
+        "reason": "No shared Stage 1 cognition metrics to build regression matrix."
+      },
+      {
+        "test_id": "G04",
+        "status": "NOT_APPLICABLE",
+        "reason": "No sealed confirmation cases provided."
+      }
+    ]
+  }
+}

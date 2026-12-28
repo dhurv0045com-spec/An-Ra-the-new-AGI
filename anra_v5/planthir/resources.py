@@ -97,8 +97,14 @@ def measure_process_memory_bytes() -> tuple[int, int, str]:
 
             counters = _PROCESS_MEMORY_COUNTERS()
             counters.cb = ctypes.sizeof(counters)
-            handle = ctypes.windll.kernel32.GetCurrentProcess()
-            if ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
+            # The current-process pseudo-handle is pointer-sized, including on Win64.
+            current_process = ctypes.WinDLL("kernel32").GetCurrentProcess
+            current_process.argtypes = []
+            current_process.restype = wintypes.HANDLE
+            memory_info = ctypes.WinDLL("psapi").GetProcessMemoryInfo
+            memory_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(_PROCESS_MEMORY_COUNTERS), wintypes.DWORD]
+            memory_info.restype = wintypes.BOOL
+            if memory_info(current_process(), ctypes.byref(counters), counters.cb):
                 cur = int(counters.WorkingSetSize)
                 peak = int(counters.PeakWorkingSetSize)
                 return cur, max(cur, peak), "win32_get_process_memory_info"

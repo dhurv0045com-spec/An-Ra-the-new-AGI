@@ -1,0 +1,501 @@
+{
+  "source": "7e7b7b6941249a77babae4effac4d55a79f62a36",
+  "protocol": "26d8cef2d2a6d4fe04e526707a5082689f75da74ebfc3b945796f9d2c5e83c7e",
+  "post_hoc": true,
+  "diagnostics": {
+    "rare": {
+      "joint_conflict": {
+        "histories": 0,
+        "correct": {
+          "baseline": 0,
+          "positive": 0,
+          "all": 0,
+          "last": 0,
+          "suffix": 0,
+          "filter": 0
+        }
+      },
+      "joint_support": {
+        "histories": 64,
+        "correct": {
+          "baseline": 62,
+          "positive": 98,
+          "all": 152,
+          "last": 62,
+          "suffix": 152,
+          "filter": 149
+        }
+      },
+      "final_hit": {
+        "histories": 29,
+        "correct": {
+          "baseline": 44,
+          "positive": 81,
+          "all": 101,
+          "last": 38,
+          "suffix": 101,
+          "filter": 95
+        }
+      },
+      "final_miss": {
+        "histories": 35,
+        "correct": {
+          "baseline": 18,
+          "positive": 17,
+          "all": 51,
+          "last": 24,
+          "suffix": 51,
+          "filter": 54
+        }
+      }
+    },
+    "repeat": {
+      "joint_conflict": {
+        "histories": 0,
+        "correct": {
+          "baseline": 0,
+          "positive": 0,
+          "all": 0,
+          "last": 0,
+          "suffix": 0,
+          "filter": 0
+        }
+      },
+      "joint_support": {
+        "histories": 64,
+        "correct": {
+          "baseline": 59,
+          "positive": 96,
+          "all": 145,
+          "last": 61,
+          "suffix": 142,
+          "filter": 138
+        }
+      },
+      "final_hit": {
+        "histories": 30,
+        "correct": {
+          "baseline": 43,
+          "positive": 77,
+          "all": 92,
+          "last": 34,
+          "suffix": 89,
+          "filter": 88
+        }
+      },
+      "final_miss": {
+        "histories": 34,
+        "correct": {
+          "baseline": 16,
+          "positive": 19,
+          "all": 53,
+          "last": 27,
+          "suffix": 53,
+          "filter": 50
+        }
+      }
+    },
+    "recurring": {
+      "joint_conflict": {
+        "histories": 0,
+        "correct": {
+          "baseline": 0,
+          "positive": 0,
+          "all": 0,
+          "last": 0,
+          "suffix": 0,
+          "filter": 0
+        }
+      },
+      "joint_support": {
+        "histories": 64,
+        "correct": {
+          "baseline": 357,
+          "positive": 369,
+          "all": 415,
+          "last": 184,
+          "suffix": 418,
+          "filter": 417
+        }
+      },
+      "final_hit": {
+        "histories": 53,
+        "correct": {
+          "baseline": 344,
+          "positive": 356,
+          "all": 367,
+          "last": 170,
+          "suffix": 370,
+          "filter": 369
+        }
+      },
+      "final_miss": {
+        "histories": 11,
+        "correct": {
+          "baseline": 13,
+          "positive": 13,
+          "all": 48,
+          "last": 14,
+          "suffix": 48,
+          "filter": 48
+        }
+      }
+    },
+    "stable": {
+      "joint_conflict": {
+        "histories": 0,
+        "correct": {
+          "baseline": 0,
+          "positive": 0,
+          "all": 0,
+          "last": 0,
+          "suffix": 0,
+          "filter": 0
+        }
+      },
+      "joint_support": {
+        "histories": 64,
+        "correct": {
+          "baseline": 512,
+          "positive": 512,
+          "all": 512,
+          "last": 415,
+          "suffix": 512,
+          "filter": 512
+        }
+      },
+      "final_hit": {
+        "histories": 64,
+        "correct": {
+          "baseline": 512,
+          "positive": 512,
+          "all": 512,
+          "last": 415,
+          "suffix": 512,
+          "filter": 512
+        }
+      },
+      "final_miss": {
+        "histories": 0,
+        "correct": {
+          "baseline": 0,
+          "positive": 0,
+          "all": 0,
+          "last": 0,
+          "suffix": 0,
+          "filter": 0
+        }
+      }
+    },
+    "independent": {
+      "joint_conflict": {
+        "histories": 4,
+        "correct": {
+          "baseline": 0,
+          "positive": 0,
+          "all": 0,
+          "last": 0,
+          "suffix": 0,
+          "filter": 0
+        }
+      },
+      "joint_support": {
+        "histories": 60,
+        "correct": {
+          "baseline": 14,
+          "positive": 14,
+          "all": 7,
+          "last": 17,
+          "suffix": 7,
+          "filter": 11
+        }
+      },
+      "final_hit": {
+        "histories": 14,
+        "correct": {
+          "baseline": 3,
+          "positive": 3,
+          "all": 1,
+          "last": 3,
+          "suffix": 1,
+          "filter": 1
+        }
+      },
+      "final_miss": {
+        "histories": 50,
+        "correct": {
+          "baseline": 11,
+          "positive": 11,
+          "all": 6,
+          "last": 14,
+          "suffix": 6,
+          "filter": 10
+        }
+      }
+    },
+    "switch": {
+      "joint_conflict": {
+        "histories": 20,
+        "correct": {
+          "baseline": 42,
+          "positive": 39,
+          "all": 42,
+          "last": 50,
+          "suffix": 45,
+          "filter": 52
+        }
+      },
+      "joint_support": {
+        "histories": 44,
+        "correct": {
+          "baseline": 40,
+          "positive": 39,
+          "all": 23,
+          "last": 65,
+          "suffix": 24,
+          "filter": 50
+        }
+      },
+      "final_hit": {
+        "histories": 38,
+        "correct": {
+          "baseline": 68,
+          "positive": 65,
+          "all": 58,
+          "last": 90,
+          "suffix": 62,
+          "filter": 80
+        }
+      },
+      "final_miss": {
+        "histories": 26,
+        "correct": {
+          "baseline": 14,
+          "positive": 13,
+          "all": 7,
+          "last": 25,
+          "suffix": 7,
+          "filter": 22
+        }
+      }
+    },
+    "switch_repeat": {
+      "joint_conflict": {
+        "histories": 20,
+        "correct": {
+          "baseline": 24,
+          "positive": 24,
+          "all": 24,
+          "last": 56,
+          "suffix": 49,
+          "filter": 52
+        }
+      },
+      "joint_support": {
+        "histories": 44,
+        "correct": {
+          "baseline": 84,
+          "positive": 74,
+          "all": 43,
+          "last": 125,
+          "suffix": 42,
+          "filter": 91
+        }
+      },
+      "final_hit": {
+        "histories": 40,
+        "correct": {
+          "baseline": 98,
+          "positive": 91,
+          "all": 56,
+          "last": 146,
+          "suffix": 80,
+          "filter": 118
+        }
+      },
+      "final_miss": {
+        "histories": 24,
+        "correct": {
+          "baseline": 10,
+          "positive": 7,
+          "all": 11,
+          "last": 35,
+          "suffix": 11,
+          "filter": 25
+        }
+      }
+    },
+    "to_rare": {
+      "joint_conflict": {
+        "histories": 27,
+        "correct": {
+          "baseline": 5,
+          "positive": 5,
+          "all": 5,
+          "last": 28,
+          "suffix": 23,
+          "filter": 25
+        }
+      },
+      "joint_support": {
+        "histories": 37,
+        "correct": {
+          "baseline": 11,
+          "positive": 10,
+          "all": 11,
+          "last": 33,
+          "suffix": 11,
+          "filter": 19
+        }
+      },
+      "final_hit": {
+        "histories": 38,
+        "correct": {
+          "baseline": 11,
+          "positive": 10,
+          "all": 10,
+          "last": 47,
+          "suffix": 28,
+          "filter": 34
+        }
+      },
+      "final_miss": {
+        "histories": 26,
+        "correct": {
+          "baseline": 5,
+          "positive": 5,
+          "all": 6,
+          "last": 14,
+          "suffix": 6,
+          "filter": 10
+        }
+      }
+    },
+    "early": {
+      "joint_conflict": {
+        "histories": 19,
+        "correct": {
+          "baseline": 82,
+          "positive": 82,
+          "all": 82,
+          "last": 78,
+          "suffix": 98,
+          "filter": 99
+        }
+      },
+      "joint_support": {
+        "histories": 45,
+        "correct": {
+          "baseline": 129,
+          "positive": 118,
+          "all": 110,
+          "last": 129,
+          "suffix": 110,
+          "filter": 158
+        }
+      },
+      "final_hit": {
+        "histories": 50,
+        "correct": {
+          "baseline": 197,
+          "positive": 187,
+          "all": 181,
+          "last": 185,
+          "suffix": 197,
+          "filter": 232
+        }
+      },
+      "final_miss": {
+        "histories": 14,
+        "correct": {
+          "baseline": 14,
+          "positive": 13,
+          "all": 11,
+          "last": 22,
+          "suffix": 11,
+          "filter": 25
+        }
+      }
+    }
+  },
+  "visibility": {
+    "switch": {
+      "different_reply": {
+        "histories": 56,
+        "changed_answers": 440,
+        "correct": {
+          "all": 59,
+          "filter": 96,
+          "last": 103
+        }
+      },
+      "same_output": {
+        "histories": 6,
+        "changed_answers": 44,
+        "correct": {
+          "all": 6,
+          "filter": 6,
+          "last": 12
+        }
+      },
+      "both_miss": {
+        "histories": 2,
+        "changed_answers": 16,
+        "correct": {
+          "all": 0,
+          "filter": 0,
+          "last": 0
+        }
+      }
+    },
+    "switch_repeat": {
+      "both_miss": {
+        "histories": 3,
+        "changed_answers": 23,
+        "correct": {
+          "all": 2,
+          "filter": 1,
+          "last": 6
+        }
+      },
+      "different_reply": {
+        "histories": 59,
+        "changed_answers": 462,
+        "correct": {
+          "all": 60,
+          "filter": 135,
+          "last": 168
+        }
+      },
+      "same_output": {
+        "histories": 2,
+        "changed_answers": 11,
+        "correct": {
+          "all": 5,
+          "filter": 7,
+          "last": 7
+        }
+      }
+    },
+    "to_rare": {
+      "different_reply": {
+        "histories": 60,
+        "changed_answers": 469,
+        "correct": {
+          "all": 14,
+          "filter": 42,
+          "last": 58
+        }
+      },
+      "same_output": {
+        "histories": 4,
+        "changed_answers": 30,
+        "correct": {
+          "all": 2,
+          "filter": 2,
+          "last": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "blocks": {
+    "both": {
+      "n": 128,
+      "scores": {
+        "extended_random": {
+          "broke": 2,
+          "curve": [
+            372,
+            388,
+            416
+          ],
+          "fixed": 30,
+          "root": 48,
+          "second_changed": 107
+        },
+        "pair": {
+          "broke": 14,
+          "curve": [
+            372,
+            409,
+            438
+          ],
+          "fixed": 43,
+          "root": 63,
+          "second_changed": 0
+        },
+        "repair": {
+          "broke": 12,
+          "curve": [
+            372,
+            409,
+            438
+          ],
+          "fixed": 41,
+          "root": 67,
+          "second_changed": 39
+        },
+        "repair_reader": {
+          "broke": 10,
+          "curve": [
+            372,
+            406,
+            435
+          ],
+          "fixed": 39,
+          "root": 65,
+          "second_changed": 53
+        },
+        "value": {
+          "broke": 2,
+          "curve": [
+            372,
+            391,
+            416
+          ],
+          "fixed": 27,
+          "root": 71,
+          "second_changed": 53
+        },
+        "value_reader": {
+          "broke": 2,
+          "curve": [
+            372,
+            393,
+            416
+          ],
+          "fixed": 25,
+          "root": 72,
+          "second_changed": 39
+        }
+      }
+    },
+    "clean": {
+      "n": 128,
+      "scores": {
+        "extended_random": {
+          "broke": 4,
+          "curve": [
+            508,
+            533,
+            553
+          ],
+          "fixed": 24,
+          "root": 62,
+          "second_changed": 103
+        },
+        "pair": {
+          "broke": 1,
+          "curve": [
+            508,
+            567,
+            586
+          ],
+          "fixed": 20,
+          "root": 81,
+          "second_changed": 0
+        },
+        "repair": {
+          "broke": 2,
+          "curve": [
+            508,
+            567,
+            594
+          ],
+          "fixed": 29,
+          "root": 92,
+          "second_changed": 28
+        },
+        "repair_reader": {
+          "broke": 2,
+          "curve": [
+            508,
+            566,
+            597
+          ],
+          "fixed": 33,
+          "root": 94,
+          "second_changed": 58
+        },
+        "value": {
+          "broke": 0,
+          "curve": [
+            507,
+            562,
+            598
+          ],
+          "fixed": 36,
+          "root": 95,
+          "second_changed": 58
+        },
+        "value_reader": {
+          "broke": 0,
+          "curve": [
+            507,
+            563,
+            595
+          ],
+          "fixed": 32,
+          "root": 95,
+          "second_changed": 28
+        }
+      }
+    },
+    "noisy": {
+      "n": 128,
+      "scores": {
+        "extended_random": {
+          "broke": 13,
+          "curve": [
+            489,
+            503,
+            517
+          ],
+          "fixed": 27,
+          "root": 45,
+          "second_changed": 106
+        },
+        "pair": {
+          "broke": 14,
+          "curve": [
+            489,
+            513,
+            535
+          ],
+          "fixed": 36,
+          "root": 72,
+          "second_changed": 0
+        },
+        "repair": {
+          "broke": 16,
+          "curve": [
+            489,
+            513,
+            542
+          ],
+          "fixed": 45,
+          "root": 76,
+          "second_changed": 38
+        },
+        "repair_reader": {
+          "broke": 14,
+          "curve": [
+            489,
+            518,
+            549
+          ],
+          "fixed": 45,
+          "root": 81,
+          "second_changed": 63
+        },
+        "value": {
+          "broke": 0,
+          "curve": [
+            491,
+            535,
+            569
+          ],
+          "fixed": 34,
+          "root": 72,
+          "second_changed": 63
+        },
+        "value_reader": {
+          "broke": 1,
+          "curve": [
+            491,
+            531,
+            562
+          ],
+          "fixed": 32,
+          "root": 67,
+          "second_changed": 38
+        }
+      }
+    },
+    "overall": {
+      "n": 512,
+      "scores": {
+        "extended_random": {
+          "broke": 21,
+          "curve": [
+            1720,
+            1803,
+            1905
+          ],
+          "fixed": 123,
+          "root": 214,
+          "second_changed": 421
+        },
+        "pair": {
+          "broke": 35,
+          "curve": [
+            1720,
+            1911,
+            2016
+          ],
+          "fixed": 140,
+          "root": 294,
+          "second_changed": 0
+        },
+        "repair": {
+          "broke": 41,
+          "curve": [
+            1720,
+            1911,
+            2040
+          ],
+          "fixed": 170,
+          "root": 318,
+          "second_changed": 139
+        },
+        "repair_reader": {
+          "broke": 36,
+          "curve": [
+            1720,
+            1903,
+            2028
+          ],
+          "fixed": 161,
+          "root": 322,
+          "second_changed": 246
+        },
+        "value": {
+          "broke": 4,
+          "curve": [
+            1721,
+            1877,
+            1989
+          ],
+          "fixed": 116,
+          "root": 318,
+          "second_changed": 246
+        },
+        "value_reader": {
+          "broke": 4,
+          "curve": [
+            1721,
+            1877,
+            1979
+          ],
+          "fixed": 106,
+          "root": 313,
+          "second_changed": 139
+        }
+      }
+    },
+    "rewired": {
+      "n": 128,
+      "scores": {
+        "extended_random": {
+          "broke": 2,
+          "curve": [
+            351,
+            379,
+            419
+          ],
+          "fixed": 42,
+          "root": 59,
+          "second_changed": 105
+        },
+        "pair": {
+          "broke": 6,
+          "curve": [
+            351,
+            422,
+            457
+          ],
+          "fixed": 41,
+          "root": 78,
+          "second_changed": 0
+        },
+        "repair": {
+          "broke": 11,
+          "curve": [
+            351,
+            422,
+            466
+          ],
+          "fixed": 55,
+          "root": 83,
+          "second_changed": 34
+        },
+        "repair_reader": {
+          "broke": 10,
+          "curve": [
+            351,
+            413,
+            447
+          ],
+          "fixed": 44,
+          "root": 82,
+          "second_changed": 72
+        },
+        "value": {
+          "broke": 2,
+          "curve": [
+            351,
+            389,
+            406
+          ],
+          "fixed": 19,
+          "root": 80,
+          "second_changed": 72
+        },
+        "value_reader": {
+          "broke": 1,
+          "curve": [
+            351,
+            390,
+            406
+          ],
+          "fixed": 17,
+          "root": 79,
+          "second_changed": 34
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "repair_vs_extended_random": {
+      "delta_pp": 5.2734375,
+      "interval_pp": [
+        3.8671875,
+        6.6796875
+      ],
+      "passed": true,
+      "worst_pp": 3.4375
+    },
+    "repair_vs_pair": {
+      "delta_pp": 0.9375,
+      "interval_pp": [
+        0.2734375,
+        1.6015625
+      ],
+      "passed": true,
+      "worst_pp": 0.0
+    },
+    "repair_vs_repair_reader": {
+      "delta_pp": 0.46875,
+      "interval_pp": [
+        -0.3125,
+        1.25
+      ],
+      "passed": false,
+      "worst_pp": -1.09375
+    },
+    "repair_vs_value": {
+      "delta_pp": 1.9921875,
+      "interval_pp": [
+        0.703125,
+        3.28125
+      ],
+      "passed": false,
+      "worst_pp": -4.21875
+    },
+    "repair_vs_value_reader": {
+      "delta_pp": 2.3828125,
+      "interval_pp": [
+        1.1328125,
+        3.671875
+      ],
+      "passed": false,
+      "worst_pp": -3.125
+    }
+  },
+  "history_digest": "435af927437ee64a1401a75222999f7fa6102a2d46827c18bf20dd080a822838",
+  "jobs": 3072,
+  "protocol": "a21a513ebdb975de7ac952aeebff0f174122dc98d9294f159695ddb0fbdd9d13",
+  "scientifically_complete": false,
+  "source": "7dbb91741f52ea02969d54040521463b03a6b55c",
+  "stage2": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+  }
+}

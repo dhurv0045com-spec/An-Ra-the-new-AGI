@@ -1,0 +1,759 @@
+{
+  "DIA17A": "HOLD",
+  "DIA17B": "HOLD",
+  "blocks": {
+    "early": {
+      "confidence": {
+        "filter": 168.04189542467975,
+        "last": 115.4419306202546,
+        "trained": 175.41068077944666,
+        "trained_active": 218.02916049134342,
+        "uniform": 176.77485807287536,
+        "uniform_active": 232.73600492299198,
+        "value": 196.48100994287987
+      },
+      "correct": {
+        "filter": 186,
+        "last": 127,
+        "trained": 196,
+        "trained_active": 227,
+        "uniform": 206,
+        "uniform_active": 236,
+        "value": 220
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "high_shift": {
+      "confidence": {
+        "filter": 515.5717666693448,
+        "last": 400.5418204373911,
+        "trained": 488.2097873895578,
+        "trained_active": 543.3955966918357,
+        "uniform": 509.84619920140625,
+        "uniform_active": 570.9133503621416,
+        "value": 487.266496179635
+      },
+      "correct": {
+        "filter": 391,
+        "last": 378,
+        "trained": 462,
+        "trained_active": 522,
+        "uniform": 464,
+        "uniform_active": 486,
+        "value": 460
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 192,
+      "scored": {
+        "filter": 1536,
+        "last": 1536,
+        "trained": 1536,
+        "trained_active": 1536,
+        "uniform": 1536,
+        "uniform_active": 1536,
+        "value": 1536
+      }
+    },
+    "independent": {
+      "confidence": {
+        "filter": 60.13435332592739,
+        "last": 50.564317296594965,
+        "trained": 72.81381375960608,
+        "trained_active": 94.57623667184987,
+        "uniform": 72.07544852430564,
+        "uniform_active": 94.03901232250283,
+        "value": 61.51838160443409
+      },
+      "correct": {
+        "filter": 10,
+        "last": 8,
+        "trained": 10,
+        "trained_active": 13,
+        "uniform": 10,
+        "uniform_active": 12,
+        "value": 14
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 31,
+        "trained_active": 31,
+        "uniform": 31,
+        "uniform_active": 30,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "late": {
+      "confidence": {
+        "filter": 230.74856779037376,
+        "last": 190.80620583334039,
+        "trained": 247.55643771222987,
+        "trained_active": 265.78434940674146,
+        "uniform": 261.20787891707715,
+        "uniform_active": 264.40712327654165,
+        "value": 214.57022410788142
+      },
+      "correct": {
+        "filter": 164,
+        "last": 208,
+        "trained": 213,
+        "trained_active": 249,
+        "uniform": 207,
+        "uniform_active": 215,
+        "value": 194
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 96,
+      "paired": {
+        "trained_active_vs_uniform_active": {
+          "delta_pp": 4.427083333333333,
+          "interval_pp": [
+            1.953125,
+            7.03125
+          ],
+          "losses": 7,
+          "wins": 24
+        },
+        "trained_active_vs_value": {
+          "delta_pp": 7.161458333333333,
+          "interval_pp": [
+            3.3854166666666665,
+            11.197916666666666
+          ],
+          "losses": 17,
+          "wins": 38
+        },
+        "trained_vs_filter": {
+          "delta_pp": 6.380208333333333,
+          "interval_pp": [
+            3.7760416666666665,
+            9.114583333333334
+          ],
+          "losses": 7,
+          "wins": 35
+        },
+        "trained_vs_uniform": {
+          "delta_pp": 0.78125,
+          "interval_pp": [
+            -0.390625,
+            1.953125
+          ],
+          "losses": 3,
+          "wins": 8
+        }
+      },
+      "scored": {
+        "filter": 768,
+        "last": 768,
+        "trained": 768,
+        "trained_active": 768,
+        "uniform": 768,
+        "uniform_active": 768,
+        "value": 768
+      }
+    },
+    "low_shift": {
+      "confidence": {
+        "filter": 867.1547814604156,
+        "last": 641.554357269521,
+        "trained": 867.7464137607293,
+        "trained_active": 893.8368770218033,
+        "uniform": 890.0296383082173,
+        "uniform_active": 888.5696467205173,
+        "value": 890.59521345278
+      },
+      "correct": {
+        "filter": 905,
+        "last": 519,
+        "trained": 872,
+        "trained_active": 913,
+        "uniform": 874,
+        "uniform_active": 870,
+        "value": 935
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 192,
+      "scored": {
+        "filter": 1536,
+        "last": 1536,
+        "trained": 1536,
+        "trained_active": 1536,
+        "uniform": 1536,
+        "uniform_active": 1536,
+        "value": 1536
+      }
+    },
+    "overall": {
+      "confidence": {
+        "filter": 1442.8609014556896,
+        "last": 1092.660495003507,
+        "trained": 1428.7700149098932,
+        "trained_active": 1531.808710385488,
+        "uniform": 1471.9512860339282,
+        "uniform_active": 1553.5220094051617,
+        "value": 1439.3800912368492
+      },
+      "correct": {
+        "filter": 1306,
+        "last": 905,
+        "trained": 1344,
+        "trained_active": 1448,
+        "uniform": 1348,
+        "uniform_active": 1368,
+        "value": 1409
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 31,
+        "trained_active": 31,
+        "uniform": 31,
+        "uniform_active": 30,
+        "value": 0
+      },
+      "n": 432,
+      "paired": {
+        "trained_active_vs_uniform_active": {
+          "delta_pp": 2.314814814814815,
+          "interval_pp": [
+            1.1863425925925926,
+            3.4143518518518516
+          ],
+          "losses": 29,
+          "wins": 78
+        },
+        "trained_active_vs_value": {
+          "delta_pp": 1.1284722222222223,
+          "interval_pp": [
+            -0.4340277777777778,
+            2.7777777777777777
+          ],
+          "losses": 76,
+          "wins": 95
+        },
+        "trained_vs_filter": {
+          "delta_pp": 1.099537037037037,
+          "interval_pp": [
+            -0.08680555555555555,
+            2.2569444444444446
+          ],
+          "losses": 45,
+          "wins": 73
+        },
+        "trained_vs_uniform": {
+          "delta_pp": -0.11574074074074074,
+          "interval_pp": [
+            -0.7233796296296297,
+            0.49189814814814814
+          ],
+          "losses": 21,
+          "wins": 23
+        }
+      },
+      "scored": {
+        "filter": 3456,
+        "last": 3456,
+        "trained": 3456,
+        "trained_active": 3456,
+        "uniform": 3456,
+        "uniform_active": 3456,
+        "value": 3456
+      }
+    },
+    "rare": {
+      "confidence": {
+        "filter": 115.70928554017736,
+        "last": 100.85687010339373,
+        "trained": 123.17054875658019,
+        "trained_active": 134.7760006043573,
+        "uniform": 123.94447007804004,
+        "uniform_active": 119.05745104280797,
+        "value": 120.83946691347455
+      },
+      "correct": {
+        "filter": 116,
+        "last": 50,
+        "trained": 99,
+        "trained_active": 122,
+        "uniform": 98,
+        "uniform_active": 92,
+        "value": 116
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "rare_pair": {
+      "confidence": {
+        "filter": 233.3495161733814,
+        "last": 202.88473069219762,
+        "trained": 235.57994655766498,
+        "trained_active": 254.7758177152034,
+        "uniform": 238.00501106938574,
+        "uniform_active": 234.99307329883834,
+        "value": 242.12034220990725
+      },
+      "correct": {
+        "filter": 222,
+        "last": 91,
+        "trained": 200,
+        "trained_active": 226,
+        "uniform": 197,
+        "uniform_active": 179,
+        "value": 229
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 96,
+      "paired": {
+        "trained_active_vs_uniform_active": {
+          "delta_pp": 6.119791666666667,
+          "interval_pp": [
+            3.125,
+            9.244791666666666
+          ],
+          "losses": 9,
+          "wins": 38
+        },
+        "trained_active_vs_value": {
+          "delta_pp": -0.390625,
+          "interval_pp": [
+            -4.166666666666667,
+            3.3854166666666665
+          ],
+          "losses": 25,
+          "wins": 24
+        },
+        "trained_vs_filter": {
+          "delta_pp": -2.8645833333333335,
+          "interval_pp": [
+            -5.729166666666667,
+            -0.2604166666666667
+          ],
+          "losses": 21,
+          "wins": 12
+        },
+        "trained_vs_uniform": {
+          "delta_pp": 0.390625,
+          "interval_pp": [
+            -1.3020833333333333,
+            1.953125
+          ],
+          "losses": 8,
+          "wins": 11
+        }
+      },
+      "scored": {
+        "filter": 768,
+        "last": 768,
+        "trained": 768,
+        "trained_active": 768,
+        "uniform": 768,
+        "uniform_active": 768,
+        "value": 768
+      }
+    },
+    "recurring": {
+      "confidence": {
+        "filter": 263.0908788048618,
+        "last": 145.45971397244304,
+        "trained": 249.9008396013925,
+        "trained_active": 258.2116119945567,
+        "uniform": 270.03428162959625,
+        "uniform_active": 271.854205296682,
+        "value": 264.8734821347619
+      },
+      "correct": {
+        "filter": 299,
+        "last": 141,
+        "trained": 288,
+        "trained_active": 303,
+        "uniform": 293,
+        "uniform_active": 307,
+        "value": 322
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "repeat": {
+      "confidence": {
+        "filter": 117.64023063320401,
+        "last": 102.02786058880382,
+        "trained": 112.4093978010848,
+        "trained_active": 119.99981711084607,
+        "uniform": 114.06054099134569,
+        "uniform_active": 115.93562225603041,
+        "value": 121.28087529643267
+      },
+      "correct": {
+        "filter": 106,
+        "last": 41,
+        "trained": 101,
+        "trained_active": 104,
+        "uniform": 99,
+        "uniform_active": 87,
+        "value": 113
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "stable": {
+      "confidence": {
+        "filter": 370.71438648217236,
+        "last": 293.2099126048803,
+        "trained": 382.26562760167224,
+        "trained_active": 380.84944731204365,
+        "uniform": 381.9903456092355,
+        "uniform_active": 381.72236812499705,
+        "value": 383.60138910811116
+      },
+      "correct": {
+        "filter": 384,
+        "last": 287,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "stationary": {
+      "confidence": {
+        "filter": 633.8052652870342,
+        "last": 438.66962657732313,
+        "trained": 632.1664672030647,
+        "trained_active": 639.0610593066003,
+        "uniform": 652.0246272388317,
+        "uniform_active": 653.5765734216789,
+        "value": 648.474871242873
+      },
+      "correct": {
+        "filter": 683,
+        "last": 428,
+        "trained": 672,
+        "trained_active": 687,
+        "uniform": 677,
+        "uniform_active": 691,
+        "value": 706
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 96,
+      "paired": {
+        "trained_active_vs_uniform_active": {
+          "delta_pp": -0.5208333333333334,
+          "interval_pp": [
+            -1.5625,
+            0.2604166666666667
+          ],
+          "losses": 2,
+          "wins": 1
+        },
+        "trained_active_vs_value": {
+          "delta_pp": -2.4739583333333335,
+          "interval_pp": [
+            -5.208333333333333,
+            -0.13020833333333334
+          ],
+          "losses": 8,
+          "wins": 4
+        },
+        "trained_vs_filter": {
+          "delta_pp": -1.4322916666666667,
+          "interval_pp": [
+            -3.3854166666666665,
+            0.13020833333333334
+          ],
+          "losses": 6,
+          "wins": 3
+        },
+        "trained_vs_uniform": {
+          "delta_pp": -0.6510416666666666,
+          "interval_pp": [
+            -1.8229166666666667,
+            0.13020833333333334
+          ],
+          "losses": 3,
+          "wins": 1
+        }
+      },
+      "scored": {
+        "filter": 768,
+        "last": 768,
+        "trained": 768,
+        "trained_active": 768,
+        "uniform": 768,
+        "uniform_active": 768,
+        "value": 768
+      }
+    },
+    "switch": {
+      "confidence": {
+        "filter": 109.69747078031585,
+        "last": 85.85613978452899,
+        "trained": 117.12906089667933,
+        "trained_active": 140.00075007798438,
+        "uniform": 124.71194484140256,
+        "uniform_active": 133.00723665909652,
+        "value": 110.74971691976384
+      },
+      "correct": {
+        "filter": 68,
+        "last": 98,
+        "trained": 92,
+        "trained_active": 132,
+        "uniform": 92,
+        "uniform_active": 114,
+        "value": 92
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "switch_repeat": {
+      "confidence": {
+        "filter": 121.05109701005787,
+        "last": 104.95006604881134,
+        "trained": 130.42737681555053,
+        "trained_active": 125.7835993287571,
+        "uniform": 136.4959340756746,
+        "uniform_active": 131.39988661744508,
+        "value": 103.82050718811766
+      },
+      "correct": {
+        "filter": 96,
+        "last": 110,
+        "trained": 121,
+        "trained_active": 117,
+        "uniform": 115,
+        "uniform_active": 101,
+        "value": 102
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    },
+    "to_rare": {
+      "confidence": {
+        "filter": 116.78130345429165,
+        "last": 94.29368398379614,
+        "trained": 65.24266889788117,
+        "trained_active": 59.58208679375084,
+        "uniform": 71.86346221145374,
+        "uniform_active": 73.77022216260809,
+        "value": 76.2152621288742
+      },
+      "correct": {
+        "filter": 41,
+        "last": 43,
+        "trained": 53,
+        "trained_active": 46,
+        "uniform": 51,
+        "uniform_active": 35,
+        "value": 46
+      },
+      "fallbacks": {
+        "filter": 0,
+        "last": 0,
+        "trained": 0,
+        "trained_active": 0,
+        "uniform": 0,
+        "uniform_active": 0,
+        "value": 0
+      },
+      "n": 48,
+      "scored": {
+        "filter": 384,
+        "last": 384,
+        "trained": 384,
+        "trained_active": 384,
+        "uniform": 384,
+        "uniform_active": 384,
+        "value": 384
+      }
+    }
+  },
+  "history_digest": "bbdfe005d80e844238ef68b4e0b550e50422712704e78c1971f612c09eae4458",
+  "jobs": 3024,
+  "protocol": "42fd825e7b9c712b3d303f05f1704673d39c62aa994716baf6b253ec72a78682",
+  "scientifically_complete": false,
+  "source": "1ed917553c86b951806f636caed57ed89c611a29",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "timings": {
+    "acquisition_ns": 31734375000,
+    "ranking_ns": 9515625000,
+    "shared_ns": 32296875000
+  }
+}

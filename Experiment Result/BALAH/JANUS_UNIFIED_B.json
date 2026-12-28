@@ -1,0 +1,434 @@
+{
+  "totals": {
+    "full": {
+      "by_panel": {
+        "stay": 2304,
+        "switch": 1660,
+        "rare": 1746,
+        "alternating": 2133,
+        "third": 1765,
+        "independent": 26
+      },
+      "unseen": [
+        1893,
+        1856,
+        1895
+      ],
+      "unseen_total": 5644,
+      "brier": 0.06840328042421283,
+      "confidence": 0.892415314912796,
+      "fast_accuracy": 0.8931477765242258,
+      "refined": 5868,
+      "calls": 6912
+    },
+    "random": {
+      "by_panel": {
+        "stay": 2121,
+        "switch": 986,
+        "rare": 1095,
+        "alternating": 1547,
+        "third": 983,
+        "independent": 18
+      },
+      "unseen": [
+        1211,
+        1214,
+        1200
+      ],
+      "unseen_total": 3625,
+      "brier": 0.09964316084774004,
+      "confidence": 0.864130006896125,
+      "fast_accuracy": 0.840630422035853,
+      "refined": 6563,
+      "calls": 6912
+    },
+    "recent": {
+      "by_panel": {
+        "stay": 1443,
+        "switch": 1470,
+        "rare": 1471,
+        "alternating": 1541,
+        "third": 1487,
+        "independent": 4
+      },
+      "unseen": [
+        1533,
+        1463,
+        1503
+      ],
+      "unseen_total": 4499,
+      "brier": 0.06702246848079893,
+      "confidence": 0.8604491319921281,
+      "fast_accuracy": 0.8828215433491601,
+      "refined": 6445,
+      "calls": 6912
+    },
+    "positive": {
+      "by_panel": {
+        "stay": 2304,
+        "switch": 1607,
+        "rare": 1688,
+        "alternating": 2132,
+        "third": 1704,
+        "independent": 22
+      },
+      "unseen": [
+        1858,
+        1794,
+        1872
+      ],
+      "unseen_total": 5524,
+      "brier": 0.0697582196913168,
+      "confidence": 0.8910695215066274,
+      "fast_accuracy": 0.8911675380335914,
+      "refined": 5881,
+      "calls": 6912
+    },
+    "single": {
+      "by_panel": {
+        "stay": 2304,
+        "switch": 1432,
+        "rare": 1408,
+        "alternating": 1919,
+        "third": 1498,
+        "independent": 15
+      },
+      "unseen": [
+        1590,
+        1590,
+        1645
+      ],
+      "unseen_total": 4825,
+      "brier": 0.07474297210218436,
+      "confidence": 0.8914901084370084,
+      "fast_accuracy": 0.8908148871527778,
+      "refined": 0,
+      "calls": 6912
+    },
+    "always": {
+      "by_panel": {
+        "stay": 2304,
+        "switch": 1660,
+        "rare": 1746,
+        "alternating": 2133,
+        "third": 1765,
+        "independent": 26
+      },
+      "unseen": [
+        1893,
+        1856,
+        1895
+      ],
+      "unseen_total": 5644,
+      "brier": 0.06840602975797891,
+      "confidence": 0.892415314912796,
+      "fast_accuracy": 0.8931477765242258,
+      "refined": 6912,
+      "calls": 6912
+    },
+    "fixed": {
+      "by_panel": {
+        "stay": 2304,
+        "switch": 207,
+        "rare": 487,
+        "alternating": 1187,
+        "third": 576,
+        "independent": 30
+      },
+      "unseen": [
+        731,
+        737,
+        782
+      ],
+      "unseen_total": 2250,
+      "brier": 0.172423301497955,
+      "confidence": 0.9468741350703769,
+      "fast_accuracy": 0.8070656094286177,
+      "refined": 0,
+      "calls": 6912
+    },
+    "exact": {
+      "by_panel": {
+        "stay": 1224,
+        "switch": 1240,
+        "rare": 1185,
+        "alternating": 1327,
+        "third": 1266,
+        "independent": 1
+      },
+      "unseen": [
+        1309,
+        1206,
+        1263
+      ],
+      "unseen_total": 3778,
+      "brier": 0.06680394326233202,
+      "confidence": 0.8871319426430596,
+      "fast_accuracy": 0.8832465277777778,
+      "refined": 0,
+      "calls": 6912
+    },
+    "meridian": {
+      "by_panel": {
+        "stay": 4,
+        "switch": 3,
+        "rare": 1,
+        "alternating": 2,
+        "third": 1,
+        "independent": 2
+      },
+      "unseen": [
+        2,
+        1,
+        1
+      ],
+      "unseen_total": 4,
+      "brier": 0.22099971936808693,
+      "confidence": 0.6426124937004514,
+      "fast_accuracy": 0.6346571213669248,
+      "refined": 0,
+      "calls": 6912
+    }
+  },
+  "checks": {
+    "random": {
+      "delta": [
+        682,
+        642,
+        695
+      ],
+      "worst_panel": 183,
+      "passed": true
+    },
+    "recent": {
+      "delta": [
+        360,
+        393,
+        392
+      ],
+      "worst_panel": 190,
+      "passed": true
+    },
+    "positive": {
+      "delta": [
+        35,
+        62,
+        23
+      ],
+      "worst_panel": 0,
+      "passed": true
+    },
+    "single": {
+      "delta": [
+        303,
+        266,
+        250
+      ],
+      "worst_panel": 0,
+      "passed": true
+    },
+    "always": {
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "worst_panel": 0,
+      "passed": true
+    },
+    "fixed": {
+      "delta": [
+        1162,
+        1119,
+        1113
+      ],
+      "worst_panel": 0,
+      "passed": true
+    },
+    "exact": {
+      "delta": [
+        584,
+        650,
+        632
+      ],
+      "worst_panel": 420,
+      "passed": true
+    },
+    "meridian": {
+      "delta": [
+        1891,
+        1855,
+        1894
+      ],
+      "worst_panel": 1657,
+      "passed": true
+    }
+  },
+  "seeds": [
+    307,
+    311,
+    313
+  ],
+  "per_panel": 2304,
+  "decision": "REPLICATE",
+  "scientifically_complete": false,
+  "records": [
+    {
+      "name": "meridian-307",
+      "arm": "meridian",
+      "seed": 307,
+      "weights": "2fb8d9df226fd6c8319394d2046c55289102fb6f7a44937e460b1a6fe3109a6a",
+      "steps": 256,
+      "parameters": 60040,
+      "seconds": 2.975357500021346,
+      "first_loss": 0.7010735273361206,
+      "last_loss": 0.6245278120040894,
+      "stage0": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "conditioned-307",
+      "arm": "conditioned",
+      "seed": 307,
+      "weights": "04269e2faf2f1f095eb817f82beb9f5c5638a8478528246fc348de6a3c2ab5bc",
+      "steps": 256,
+      "parameters": 1731,
+      "seconds": 3.348207100003492,
+      "first_loss": 0.5473869442939758,
+      "last_loss": 0.2071869671344757,
+      "stage0": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "meridian-311",
+      "arm": "meridian",
+      "seed": 311,
+      "weights": "6f4ceb5916710aef1a5230b1e01fe34dd57e9b42849c27231bdaf77a5a17aa64",
+      "steps": 256,
+      "parameters": 60040,
+      "seconds": 2.899240300001111,
+      "first_loss": 0.6975257396697998,
+      "last_loss": 0.6259900331497192,
+      "stage0": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "conditioned-311",
+      "arm": "conditioned",
+      "seed": 311,
+      "weights": "3c779f49fb0dc8153ce61b1fa433acfe43ba1641616aa25652ee179d9495727d",
+      "steps": 256,
+      "parameters": 1731,
+      "seconds": 3.647834899951704,
+      "first_loss": 0.5828363299369812,
+      "last_loss": 0.22302408516407013,
+      "stage0": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "meridian-313",
+      "arm": "meridian",
+      "seed": 313,
+      "weights": "6dd1e44f587562031b97011f302f48bbe8b6baf2b120d08d3f6011748fa588a2",
+      "steps": 256,
+      "parameters": 60040,
+      "seconds": 3.8531437000492588,
+      "first_loss": 0.6941056251525879,
+      "last_loss": 0.6356069445610046,
+      "stage0": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    },
+    {
+      "name": "conditioned-313",
+      "arm": "conditioned",
+      "seed": 313,
+      "weights": "a7569c9081a94eec723bd36fbcbc513bd7d6e840767bb2eb572a506c42edc394",
+      "steps": 256,
+      "parameters": 1731,
+      "seconds": 4.554827900021337,
+      "first_loss": 0.6752505302429199,
+      "last_loss": 0.22593598067760468,
+      "stage0": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 1,
+        "ADAPTER_ERROR": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      }
+    }
+  ],
+  "stage2": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 4,
+    "ADAPTER_ERROR": 0
+  },
+  "source": "5a3cc6b2c152490e2c960e06ea6ed5d6e12bfa24",
+  "metrics_digest": "d621ad426be7d76dc3da4724a33f52eb85904357f3af18d7ebcd4a6ce70c9b78",
+  "torch": "2.11.0+cu128",
+  "paired_stage2": {
+    "G01": "PASS",
+    "G02": "PASS",
+    "G03": "NOT_APPLICABLE",
+    "G04": "NOT_APPLICABLE"
+  },
+  "first_probe": {
+    "meridian": 0,
+    "full": 708
+  }
+}
