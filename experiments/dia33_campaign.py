@@ -10,7 +10,18 @@ from anra_v5.planthir.native_runtime import audit_serial_vs_batched_parity
 from experiments.dia03.active_campaign import ROOT, git, read
 from experiments.dia03.active_study import require
 from experiments.dia03.loom import digest
-from experiments import dia33, dia33b, dia34, dia34b, dia35, dia36, dia37, dia38, dia39
+from experiments import (
+    dia33,
+    dia33b,
+    dia34,
+    dia34b,
+    dia35,
+    dia36,
+    dia37,
+    dia38,
+    dia39,
+    dia40,
+)
 from experiments.dia33 import (
     FULL,
     probe,
@@ -130,11 +141,11 @@ def qualify_policy(source, stage, study=dia34b):
         source_branch="BALAH",
         source_commit=source,
         device="cpu",
-        actual_param_count=0,
+        actual_param_count=getattr(study, "PARAMETERS", 0),
         causal_mask_fn=lru_cache(maxsize=1)(study.causal_probe),
     )
-    # Only one hook applies to this parameter-free policy. IVIL-INFRA02
-    # requires a positive neural parameter count and cannot qualify it.
+    # ARCH05 applies to the symbolic interview. A small frozen reranker
+    # does not expose neural training hooks.
     spec, fn = next(
         pair for pair in IVIL_PROBE_SPECS if pair[0].probe_id == "IVIL-ARCH05"
     )
@@ -214,8 +225,11 @@ def run(
     reliability=False,
     recovery=False,
     verification=False,
+    transfer=False,
 ):
-    extended = pruning or unknown_size or reliability or recovery or verification
+    extended = (
+        pruning or unknown_size or reliability or recovery or verification or transfer
+    )
     if (
         extended
         and sum(
@@ -228,6 +242,7 @@ def run(
                 reliability,
                 recovery,
                 verification,
+                transfer,
             )
         )
         > 1
@@ -235,7 +250,9 @@ def run(
         raise ValueError("choose one study")
     active = active or extended or refresh
     study = (
-        dia39
+        dia40
+        if transfer
+        else dia39
         if verification
         else dia38
         if recovery
@@ -278,6 +295,7 @@ def run(
         "docs/BALAH/DIA38_PLAN.md",
         "docs/BALAH/DIA39_PLAN.md",
         "docs/BALAH/DIA39_CORRECTION.md",
+        "docs/BALAH/DIA40_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
@@ -301,7 +319,7 @@ def run(
     pre = preflight(
         blocks, stage, active, subject, study.world if extended else dia34.world
     )
-    times = {} if recovery or verification else dict.fromkeys(arms, 0.0)
+    times = {} if recovery or verification or transfer else dict.fromkeys(arms, 0.0)
     rows = []
     jobs = []
     for b in blocks:
@@ -376,7 +394,7 @@ def run(
         costs = study.timing(times, len(rows))
         write_json_safe(stage / "budget.json", costs)
         require(costs["passed"], "CPU allowance exceeded")
-    elif pruning or recovery or verification:
+    elif pruning or recovery or verification or transfer:
         write_json_safe(stage / "cpu_seconds.json", times)
     if refresh or extended:
         report.update(checks, **study.diagnostics(rows, report["primary"]))
@@ -399,4 +417,5 @@ if __name__ == "__main__":
     parser.add_argument("--reliability", action="store_true")
     parser.add_argument("--recovery", action="store_true")
     parser.add_argument("--verification", action="store_true")
+    parser.add_argument("--transfer", action="store_true")
     run(**vars(parser.parse_args()))

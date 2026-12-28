@@ -1477,3 +1477,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-40 | freeze calibration before new worlds
 - Platform, GAUNTLET and IVIL commands exited zero. Verified both registered DIA-39 archive digests. Fitted two eight-coefficient models using 700 informative reply branches. Excluded 288 trivial and 308 missing-target branches.
 - Two independent calibration runs produced byte-identical weights. First trial loop took 7.45 process seconds. No new DIA-40 outcomes inspected.
+
+### 2026-12-29 | Codex | DIA-40 | implement matched transfer campaign
+- Added the common Guard interview, decision alternatives, eight learned parameters per ranker, clustered bootstrap and new transfer mode. Five tests passed including optimizer checks, exact fallback parity, causal chronology and interrupted replay.
+- Fresh campaigns and independent audits pending.
