@@ -1389,3 +1389,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-36 | Implement size-flexible search and acquisition
 - Added three common-grammar refits plus a separate last question, both clean and noisy interviews, workload and CPU checks, scorecards, causal and exact recovery probes.
 - Palantiri checks and GAUNTLET calibrations exited zero. Stage 0, scalar parity and direct ARCH05 passed. Ruff clean and 43 tests passed. Full runs pending.
+
+### 2026-12-29 | Codex | DIA-36 | Freeze a noise-tolerant last question
+- Smoke and replay matched. All 12 noisy smoke cases used the fallback. Registered a secondary rule before inspecting full outcomes.
+- Added independent scalar scoring and counterfactual input checks. Main study running.
