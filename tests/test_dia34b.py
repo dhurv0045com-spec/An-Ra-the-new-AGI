@@ -85,3 +85,18 @@ def test_interrupted_interview(tmp_path):
     )
     with pytest.raises(ValueError):
         interview(examples, answer, budget=13)
+
+
+def test_refit_diagnostic():
+    from tools.refit_dia34b import library, select, scalar
+    from experiments.dia33 import FULL
+
+    for kind in ("uniform", "mixed"):
+        assert len(library(kind)) == 630
+        assert len(set(expr for expr, _ in library(kind))) == 630
+        assert select(FULL, scalar("10^"), "10^", library(kind))[0] == "10^"
+        with pytest.raises(ValueError):
+            select(0, 1, "0", library(kind))
+    target = scalar("01^2^3^4^")
+    assert select(FULL, target, "0", library("uniform"))[1] == target
+    assert select(FULL, target, "0", library("mixed"))[1] != target

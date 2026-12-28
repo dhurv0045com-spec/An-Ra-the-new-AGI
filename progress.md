@@ -1349,3 +1349,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Smoke replay matched. Study recovered 228/256 with refresh versus 219 frozen, missing both the positive lower bound and parity guard.
 - Independent scalar audit found a strictly lower-cost true rule in all 14 failed refresh parity worlds. Registered a post hoc matched library diagnostic before reviewing repeat.
 - Implemented a resumable teacher tool and scalar audit. Seven targeted tests passed. Full repeat and replay pending.
+
+### 2026-12-28 | Codex | DIA-34B | Matched post hoc search diagnostic
+- Study replay matched the protocol, all histories and summary. Added the registered 630 versus 630 fixed-transcript refit with complete scalar library parity and decision replay.
+- Ruff clean and 28 tests passed across DIA-33 to DIA-34B. Full diagnostic execution pending.
