@@ -20,6 +20,8 @@
 
 **[Milestone IV | DIA-33](docs/BALAH/DIA33.md)** | Forward and backward rule synthesis recovered 414 of 512 hidden functions exactly.
 
+**[Meridian GPU results | DIA-31 and DIA-32](docs/BALAH/MERIDIAN_DIA32.md)** | All 54 jobs finished. Training with noisy demonstrations raised Janus United's exact recovery at 30% noise from 1.39% to 8.16%.
+
 **[Palantiri DIA-32 dual T4 notebook](notebooks/BALAH_PALANTIRI_DIA32_T4X2.ipynb)** | [Run guide and verification](docs/BALAH/DIA32.md). 54 training jobs and a 602-minute schedule.
 
 **[DIA-30 results](docs/BALAH/DIA30.md)** | [Palantiri dual-T4 recovery notebook](notebooks/BALAH_PALANTIRI_DIA30_T4X2.ipynb) covers DIA-03 through DIA-30.

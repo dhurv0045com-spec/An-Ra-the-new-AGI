@@ -2,6 +2,8 @@
 
 [Notebook](../../notebooks/BALAH_PALANTIRI_DIA32_T4X2.ipynb) | [Registered design](DIA31_32_PLAN.md)
 
+[Completed GPU run and results](MERIDIAN_DIA32.md) | All 54 planned jobs finished. The 20M model improved at 30% test noise, with low absolute accuracy. GPU serial and batch parity passed.
+
 Choose two T4s, enable internet and run all cells in a clean session. Attach one personal MERIDIAN_RESUME.zip for continuation. Add ECHO_RESUME.zip if resuming Echo as well. Without a resume input the Meridian queue starts fresh. The earlier summary ZIP cannot replace either checkpoint archive.
 
 The target is 602 minutes from the first code cell, plus stopping and export. With a verified Echo input, the Meridian GPUs stop accepting jobs near minute 390 so Echo can take over. Otherwise the GPU queue can use the full period. Two workers claim jobs from one list. A claim stays locked for that launch if its worker crashes. A new session creates new claims, preserving prior checkpoints. Training and replay can end early on failed gates, unavailable resources or host interruption.
@@ -17,4 +19,4 @@ A separate CPU worker repeats the missing-evidence study with fresh seeds until 
 
 ## Local verification
 
-The scheduler was tested with simulated time and stub workers on both Echo branches. Both reached minute 602 before final export. The DIA-31 smoke test and replay produced identical histories. A two-update paired CPU check on the small model exercised training, cold reload, assessment, Stage 2 and both exports. These checks do not measure dual-T4 performance. The original GPU parity issue still needs a real hardware check. The revised notebook performs that check before large training jobs.
+The scheduler was tested with simulated time and stub workers on both Echo branches. Both reached minute 602 before final export. The DIA-31 smoke test and replay produced identical histories. A two-update paired CPU check on the small model exercised training, cold reload, assessment, Stage 2 and both exports. These checks do not measure dual-T4 performance. The later Tesla T4 run passed the I02 parity check on all 54 jobs. See the [result audit](MERIDIAN_DIA32.md) for hardware evidence.

@@ -1518,3 +1518,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - All 936 histories replayed, including 72 smoke worlds. Independent scalar audits matched 4,320 full-cohort decisions. Recent recovered 606/864 versus 616 Learned. No promotion.
 - Targeted recovered 620 and zero-check Any 621 with 90 false flags. Both fell behind Learned under final-answer noise. Added explicit unverified warnings and check-cost controls.
 - All 99 DIA-33 through DIA-41 regression tests and Ruff passed. Raw runs outside Git in ../M4-2de209a2. No neural or sealed result.
+
+### 2026-12-29 | Codex | Meridian | verify owner GPU results for DIA-31 and DIA-32
+- The later MERIDIAN_RESUME.zip contains 54/54 completed jobs in 602.26 minutes. Verified ZIP integrity, all 54 checkpoint hashes and 14,484 lifetime records without loading model objects. Both registered primary checks passed.
+- Excluded the interrupted round 213. Separate Echo archive supplied 50/60 historical comparisons. No new training launched. GPU parity is recorded by the source run.
+- Added a read-only audit, curated report and metrics. Two focused tests and Ruff passed. Kept private archives outside Git.

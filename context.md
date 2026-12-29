@@ -14,7 +14,8 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 | [DIA-34B](docs/BALAH/DIA34B.md) | Refresh failed the registered gates. A targeted library fixed 20 parity misses. Test search diversity on unseen mixed compositions. |
 | [DIA-34](docs/BALAH/DIA34.md) | Reordering questions helped noisy cases. Repeat missed the fixed-plan and parity gates. Test regenerating rival programs. |
 | [DIA-33 and DIA-33B](docs/BALAH/DIA33.md) | Reverse search improved exact chain recovery. G02 flags weaker comparison arms. Test selecting discriminating observations next. |
-| [DIA-30](docs/BALAH/DIA30.md) | Changing cycle length gained 307 exact answers, or 215 with gaps. Intact cycles lost 84. GPU verification pending. |
+| [DIA-31 and DIA-32](docs/BALAH/MERIDIAN_DIA32.md) | Verified 213 sweep rounds and 54 GPU jobs. Both model sizes passed the noise-training test. Echo width 192 seed 751 is still missing. |
+| [DIA-30](docs/BALAH/DIA30.md) | Changing cycle length gained 307 exact answers, or 215 with gaps. Intact cycles lost 84. See the DIA-32 report for the later GPU parity check. |
 | [DIA-26 to DIA-29](docs/BALAH/DIA26_29.md) | Caution and fallback replicated. Templates missed long runs. Test flexible clocks on changing run lengths next. |
 | [DIA-24 and DIA-25](docs/BALAH/DIA24_25.md) | Keep a fresh filter at transfer. Timing gained 244 on periodic tasks and lost 104 elsewhere. |
 | [DIA-20 to DIA-23](docs/BALAH/MILESTONE3.md) | Learned preferences added 48 fan-out answers against neutral odds but lost 134 on reversal. Test unknown noise rates next. |
