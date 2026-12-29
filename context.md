@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [DIA-41](docs/BALAH/DIA41.md) | Recent failed the main criterion. Targeted audits improved error detection. Any and Triage merit fresh tests under intermittent errors and changing final verifier reliability. |
 | [DIA-40](docs/BALAH/DIA40.md) | Learned ranking passed on new functions with gains of 8.95 and 8.33 points over Guard. Keep it optional due to clean losses. Test changing source reliability. |
 | [DIA-39](docs/BALAH/DIA39.md) | Isolate missed replication. A recheck helped with independent errors but hurt with echo. Test a ranking policy learned from older decisions. |
 | [DIA-38](docs/BALAH/DIA38.md) | Keep Active as default. Guard flagged 53 late errors correctly and one falsely. Test verification within the same budget and with unreliable replies. |

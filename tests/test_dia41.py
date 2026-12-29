@@ -232,3 +232,50 @@ def test_audit_catches_altered_public_decision():
     r["branches"]["bad"]["guard"]["correct"] += 1
     with pytest.raises(ValueError, match="score drift"):
         rescore(r, model)
+
+
+@pytest.mark.parametrize(
+    "mode,conflicts,decision",
+    [
+        ("triage", 0, "quiet"),
+        ("triage", 1, "audit"),
+        ("triage", 2, "warn"),
+        ("selective", 2, "audit"),
+        ("targeted", 0, "audit"),
+        ("any", 1, "warn"),
+        ("both", 1, "quiet"),
+    ],
+)
+def test_cost_modes(mode, conflicts, decision):
+    from tools.cost_dia41 import action
+
+    assert action(mode, "0", "1", [0, 1, 3][conflicts], 0) == decision
+
+
+def test_unverified_signals_survive_restart(tmp_path, monkeypatch):
+    import tools.trust_dia41 as cli
+
+    def mock_interview(*args, **kwargs):
+        return dict(
+            questions=[dict(x=i, y=0) for i in (1, 2, 3, 4)],
+            guard_postfix="0",
+            postfix="1",
+            observations=36,
+        )
+
+    monkeypatch.setattr(cli, "interview", mock_interview)
+
+    def run(i, mode="any"):
+        return cli.predict(tmp_path, i, "A", [], None, mode=mode)
+
+    v = run("first")
+    assert (
+        v["unverified_warning"] and not v["requires_audit"] and "audit_input" not in v
+    )
+    assert "miss" not in cli.read_state(tmp_path)["completed"]["first"]
+    assert run("second")["selector"] == "learned"
+    assert run("first") == v
+    with pytest.raises(ValueError, match="did not request"):
+        cli.audit(tmp_path, "first", 0)
+    with pytest.raises(ValueError, match="separate memory"):
+        run("third", "targeted")

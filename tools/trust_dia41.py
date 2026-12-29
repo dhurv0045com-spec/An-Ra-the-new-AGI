@@ -11,6 +11,9 @@ from tools.discover_dia33 import explain
 from tools.interview_dia37 import interview
 from tools.query_dia34b import save
 from tools.target_dia41 import pick
+from tools.cost_dia41 import MODES, action
+
+AUDIT_MODES = ("random", *MODES)
 
 
 def read_state(root):
@@ -34,7 +37,7 @@ def predict(
         or not source
     ):
         raise ValueError("case ID and source are required")
-    if mode not in ("random", "targeted"):
+    if mode not in AUDIT_MODES:
         raise ValueError("unknown audit mode")
     state = read_state(root)
     key = digest([case_id, source, examples, pool, seed, mode])
@@ -52,7 +55,10 @@ def predict(
         if "decision" in pending:
             return pending["decision"]
     else:
-        tracker = Tracker((v["source"], v["miss"]) for v in state["completed"].values())
+        tracker = Tracker(
+            (v["source"], v["miss"] if "miss" in v else v["warning"])
+            for v in state["completed"].values()
+        )
         pending = dict(
             key=key,
             case_id=case_id,
@@ -79,8 +85,9 @@ def predict(
     guard, learned = result["guard_postfix"], result["postfix"]
     program = guard if pending["route"] == "guard" else learned
     start = secrets.randbelow(3)
-    index = pick(guard, learned, late, start) if mode == "targeted" else start
+    index = pick(guard, learned, late, start) if mode != "random" else start
     x, y = late[index]
+    feedback = "audit" if mode == "random" else action(mode, guard, learned, x, y)
     pending["observed"] = y
     pending["decision"] = dict(
         case_id=case_id,
@@ -89,9 +96,15 @@ def predict(
         postfix=program,
         expression=explain(program),
         observations=result["observations"],
-        audit_input=x,
-        audit_observation=33 + index,
+        requires_audit=feedback == "audit",
     )
+    if feedback == "audit":
+        pending["decision"].update(audit_input=x, audit_observation=33 + index)
+    else:
+        pending["warning"] = int(feedback == "warn")
+        pending["decision"].update(unverified_warning=bool(pending["warning"]))
+        state["completed"][case_id] = pending
+        state["pending"] = None
     save(root / "trust.json", state)
     return pending["decision"]
 
@@ -103,6 +116,8 @@ def audit(root, case_id, label):
     state = read_state(root)
     if case_id in state["completed"]:
         old = state["completed"][case_id]
+        if "warning" in old:
+            raise ValueError("this decision did not request an audit")
         if int(label != old["observed"]) != old["miss"]:
             raise ValueError("conflicting audit")
         return old["miss"]
@@ -125,9 +140,7 @@ if __name__ == "__main__":
     predict_args.add_argument("source")
     predict_args.add_argument("examples", type=Path)
     predict_args.add_argument("--pool", type=Path)
-    predict_args.add_argument(
-        "--mode", choices=("random", "targeted"), default="random"
-    )
+    predict_args.add_argument("--mode", choices=AUDIT_MODES, default="random")
     commands.add_parser("audit").add_argument("label", type=int, choices=(0, 1))
     args = parser.parse_args()
     if args.command == "predict":

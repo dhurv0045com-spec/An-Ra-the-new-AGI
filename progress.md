@@ -1513,3 +1513,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-41 | compare targeted audits and register a cost diagnostic
 - Both full cohorts executed. Recent failed the main criterion. Targeted hit 360 of 432 misleading replies versus 146 at random but recovered 620 versus 616 rules with Learned. No promotion.
 - Added offline reconstruction, sensitivity, temporal error propagation and a resumable two-step interview. Nine focused tests passed. Registered a separate post hoc cost study. Full replays and final audit in progress.
+
+### 2026-12-29 | Codex | DIA-41 | audit both cohorts and ship optional source tracking
+- All 936 histories replayed, including 72 smoke worlds. Independent scalar audits matched 4,320 full-cohort decisions. Recent recovered 606/864 versus 616 Learned. No promotion.
+- Targeted recovered 620 and zero-check Any 621 with 90 false flags. Both fell behind Learned under final-answer noise. Added explicit unverified warnings and check-cost controls.
+- All 99 DIA-33 through DIA-41 regression tests and Ruff passed. Raw runs outside Git in ../M4-2de209a2. No neural or sealed result.
