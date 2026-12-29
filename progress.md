@@ -1494,3 +1494,11 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-41 | register adaptive source tracking
 - Froze fresh streams with an unannounced source swap, one paid delayed audit, two fixed selectors, source-specific and pooled memory, and higher-cost diagnostics.
 - Registered paired whole-stream comparisons and per-size guardrails. Palantiri and GAUNTLET preflight in progress.
+
+### 2026-12-29 | Codex | DIA-41 | implement chronological tracking and evaluation
+- Added paid post-decision checks, hidden swaps, frozen Guard and Learned controls, source and pooled memory, a three-check diagnostic and a privileged comparator.
+- Generated 936 unique worlds including smoke. A short engineering probe found no causal leak. Full evaluation pending.
+
+### 2026-12-29 | Codex | DIA-41 | qualify the stream implementation
+- Palantiri platform checks, GAUNTLET selfcheck and both calibrations exited zero. Ruff and five tests passed including balanced switches, fresh targets, whole-stream bootstrap, interruption and Guard parity.
+- Full campaigns and replays pending.

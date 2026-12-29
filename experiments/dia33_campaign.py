@@ -21,6 +21,7 @@ from experiments import (
     dia38,
     dia39,
     dia40,
+    dia41,
 )
 from experiments.dia33 import (
     FULL,
@@ -226,9 +227,16 @@ def run(
     recovery=False,
     verification=False,
     transfer=False,
+    trust=False,
 ):
     extended = (
-        pruning or unknown_size or reliability or recovery or verification or transfer
+        pruning
+        or unknown_size
+        or reliability
+        or recovery
+        or verification
+        or transfer
+        or trust
     )
     if (
         extended
@@ -243,6 +251,7 @@ def run(
                 recovery,
                 verification,
                 transfer,
+                trust,
             )
         )
         > 1
@@ -250,7 +259,9 @@ def run(
         raise ValueError("choose one study")
     active = active or extended or refresh
     study = (
-        dia40
+        dia41
+        if trust
+        else dia40
         if transfer
         else dia39
         if verification
@@ -296,6 +307,7 @@ def run(
         "docs/BALAH/DIA39_PLAN.md",
         "docs/BALAH/DIA39_CORRECTION.md",
         "docs/BALAH/DIA40_PLAN.md",
+        "docs/BALAH/DIA41_PLAN.md",
     )
     require(
         not git("status", "--porcelain", "--", *scope)
@@ -319,13 +331,18 @@ def run(
     pre = preflight(
         blocks, stage, active, subject, study.world if extended else dia34.world
     )
-    times = {} if recovery or verification or transfer else dict.fromkeys(arms, 0.0)
+    times = (
+        {}
+        if recovery or verification or transfer or trust
+        else dict.fromkeys(arms, 0.0)
+    )
+    trial = study.Campaign().trial if trust else study.trial
     rows = []
     jobs = []
     for b in blocks:
         p = b["block_id"]
         for seed in b["seeds"]:
-            r = study.trial(p, seed, times) if extended else study.trial(p, seed)
+            r = trial(p, seed, times) if extended else trial(p, seed)
             path = folder / f"history-{seed}.json"
             if not replay:
                 write_json_safe(path, r)
@@ -336,7 +353,7 @@ def run(
     exposure = {
         m: sum(r["cases"]["late"]["outcomes"][m]["labels"] for r in rows)
         if verification
-        else (36 if active else 48) * len(rows)
+        else (37 if trust else 36 if active else 48) * len(rows)
         for m in arms
     }
     reports = [
@@ -394,7 +411,7 @@ def run(
         costs = study.timing(times, len(rows))
         write_json_safe(stage / "budget.json", costs)
         require(costs["passed"], "CPU allowance exceeded")
-    elif pruning or recovery or verification or transfer:
+    elif pruning or recovery or verification or transfer or trust:
         write_json_safe(stage / "cpu_seconds.json", times)
     if refresh or extended:
         report.update(checks, **study.diagnostics(rows, report["primary"]))
@@ -418,4 +435,5 @@ if __name__ == "__main__":
     parser.add_argument("--recovery", action="store_true")
     parser.add_argument("--verification", action="store_true")
     parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--trust", action="store_true")
     run(**vars(parser.parse_args()))
