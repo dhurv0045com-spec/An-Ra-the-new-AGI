@@ -1490,3 +1490,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - On new functions, learned minus Guard gained 8.95 and 8.33 points under independent final error. All registered comparisons passed. Both full cohorts and smoke replayed. Repeat replay restarted after disconnection.
 - Independent checks reconstructed 5,184 full-cohort rankings. The agreement veto lost 5.5 and 4.5 expected recoveries overall. Keep Active as default and offer learned ranking via CLI.
 - All 82 DIA-33 through DIA-40 tests passed. Ruff passed for all 12 changed Python files. Raw runs are outside Git in ../M4-3c35d5e9. Symbolic evidence only.
+
+### 2026-12-29 | Codex | DIA-41 | register adaptive source tracking
+- Froze fresh streams with an unannounced source swap, one paid delayed audit, two fixed selectors, source-specific and pooled memory, and higher-cost diagnostics.
+- Registered paired whole-stream comparisons and per-size guardrails. Palantiri and GAUNTLET preflight in progress.
