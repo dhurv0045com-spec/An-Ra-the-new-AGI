@@ -1505,3 +1505,7 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 
 ### 2026-12-29 | Codex | DIA-41 | freeze sensitivity to random audit selection
 - Registered exact averaging over random audit choices and a cost curve for zero to three checks before inspecting full outcomes. The primary decision still uses realized audits.
+
+### 2026-12-29 | Codex | DIA-41 | register targeted post-decision audits
+- Study recovered 308/432 with Recent versus 310 Learned, 305 Guard and 315 with three checks. The primary criterion failed.
+- Registered a same-cost targeted audit before inspecting repeat. The stress test must propagate uncertainty to future source memory.
