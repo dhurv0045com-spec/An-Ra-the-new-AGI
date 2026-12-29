@@ -1,0 +1,783 @@
+{
+  "protocol_id": "ANRQ-OPTIMUS-3-PROMETHEUS-v1",
+  "model_name": "Optimus-3",
+  "arch_name": "PrometheusMind",
+  "branch": "PROMETHEUS",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "seeds": [
+    701,
+    727,
+    751
+  ],
+  "elapsed_s": 646.02,
+  "timings_by_faculty_s": {
+    "F1_wake_sleep": 303.73,
+    "F2_epistemic": 286.0,
+    "F3_code_mind": 32.0,
+    "F4_unified": 23.5
+  },
+  "peak_vram_mb": 66.1,
+  "peak_vram_by_faculty_mb": {
+    "F1_wake_sleep": 38.2,
+    "F2_epistemic": 66.1,
+    "F3_code_mind": 20.8,
+    "F4_unified": 33.8
+  },
+  "gauntlet_op3": {
+    "schema": "anra-optimus3-gauntlet-op3-v1",
+    "protocol_id": "ANRQ-OPTIMUS-3-PROMETHEUS-v1",
+    "branch": "PROMETHEUS",
+    "model_name": "Optimus-3",
+    "arch_name": "PrometheusMind",
+    "passed_gates": 6,
+    "total_gates": 7,
+    "all_gates_passed": false,
+    "overall_verdict": "HOLD_OR_REJECT",
+    "gates": {
+      "OP3_G1_wake_sleep_invention": {
+        "verdict": "PROMOTE",
+        "passed": true,
+        "faculty_section": "F1_wake_sleep",
+        "checks": {
+          "gen2_unseen_solve_rate_ge_0_75": true,
+          "sleep_advantage_over_no_sleep_ge_0_40": true,
+          "neural_guide_beats_blind_with_sleep_by_0_10": true,
+          "max_expand_preservation_diff_lt_1e_4": true,
+          "zero_discrete_tables_verified": true
+        },
+        "failed_checks": [],
+        "missing_or_invalid_keys": []
+      },
+      "OP3_G2_multilevel_causal_dag": {
+        "verdict": "PROMOTE",
+        "passed": true,
+        "faculty_section": "F1_wake_sleep",
+        "checks": {
+          "multilevel_causal_prop_acc_ge_0_95": true,
+          "multilevel_unrelated_collateral_le_0_01": true,
+          "local_override_acc_ge_0_95": true,
+          "local_override_parent_keep_ge_0_99": true
+        },
+        "failed_checks": [],
+        "missing_or_invalid_keys": []
+      },
+      "OP3_G3_noisy_unknown_active": {
+        "verdict": "PROMOTE",
+        "passed": true,
+        "faculty_section": "F2_epistemic",
+        "checks": {
+          "eig_minus_random_k3_ge_0_15": true,
+          "eig_minus_passive_k3_ge_0_25": true,
+          "unknown_noise_eig_beats_fixed_eps_by_0_02": true,
+          "requery_rate_noisy_gt_requery_rate_clean": true
+        },
+        "failed_checks": [],
+        "missing_or_invalid_keys": []
+      },
+      "OP3_G4_dia34b_regen_and_drift": {
+        "verdict": "PROMOTE",
+        "passed": true,
+        "faculty_section": "F2_epistemic",
+        "checks": {
+          "adaptive_regen_beats_random_regen_by_0_12": true,
+          "adaptive_regen_beats_noregen_by_0_05": true,
+          "parity_reserved_guard_within_0_02": true,
+          "regime_separation_gap_ge_0_35": true,
+          "utility_regret_lt_always_revise_regret": true
+        },
+        "failed_checks": [],
+        "missing_or_invalid_keys": []
+      },
+      "OP3_G5_python_code_synthesis_and_debug": {
+        "verdict": "PROMOTE",
+        "passed": true,
+        "faculty_section": "F3_code_mind",
+        "checks": {
+          "c1_hidden_pass_rate_ge_0_90": true,
+          "c2_hidden_pass_rate_ge_0_85": true,
+          "c3_debug_hidden_pass_rate_ge_0_80": true,
+          "c3_debug_beats_blind_debug_by_0_10": true,
+          "sandbox_security_blocks_verified": true
+        },
+        "failed_checks": [],
+        "missing_or_invalid_keys": []
+      },
+      "OP3_G6_python_continual_transfer": {
+        "verdict": "HOLD_OR_REJECT",
+        "passed": false,
+        "faculty_section": "F3_code_mind",
+        "checks": {
+          "c4_transfer_with_library_pass_rate_ge_0_75": false,
+          "c4_library_advantage_over_control_ge_0_25": true,
+          "retention_c1_c2_after_c4_ge_0_98": true
+        },
+        "failed_checks": [
+          "c4_transfer_with_library_pass_rate_ge_0_75"
+        ],
+        "missing_or_invalid_keys": []
+      },
+      "OP3_G7_unified_persistence_and_platform": {
+        "verdict": "PROMOTE",
+        "passed": true,
+        "faculty_section": "F4_unified",
+        "checks": {
+          "cold_restart_exact_match": true,
+          "palantiri_level10_green": true,
+          "gauntlet_ivil_v3_calibrated": true
+        },
+        "failed_checks": [],
+        "missing_or_invalid_keys": []
+      }
+    },
+    "gauntlet_op3_sha256": "0d4d17e0335b7bab444a2888a7a6c222df27aaa79f8fb4d41f43502f4c0bcb8a"
+  },
+  "gauntlet_input": {
+    "F1_wake_sleep": {
+      "gen2_unseen_solve_rate": 0.9583,
+      "no_sleep_gen2_unseen_solve_rate": 0.0625,
+      "blind_with_sleep_gen2_unseen_solve_rate": 0.375,
+      "max_expand_preservation_diff": 0.0,
+      "zero_discrete_tables_verified": true,
+      "multilevel_causal_prop_acc": 1.0,
+      "multilevel_unrelated_collateral": 0.0,
+      "local_override_acc": 1.0,
+      "local_override_parent_keep": 1.0
+    },
+    "F2_epistemic": {
+      "eig_k3_clean_mean": 0.8676,
+      "random_k3_clean_mean": 0.7115,
+      "passive_k3_clean_mean": 0.3005,
+      "unknown_noise_eig_mean": 0.919,
+      "unknown_noise_fixed_eps_mean": 0.824,
+      "requery_rate_noisy": 0.0404,
+      "requery_rate_clean": 0.0,
+      "adaptive_regen_exact_rate": 0.9479,
+      "random_regen_exact_rate": 0.7083,
+      "adaptive_noregen_exact_rate": 0.8542,
+      "parity_reserved_acc_adaptive": 1.0,
+      "parity_reserved_acc_random": 1.0,
+      "regime_separation_gap": 0.6399,
+      "utility_regret": 0.2072,
+      "always_revise_regret": 0.8792
+    },
+    "F3_code_mind": {
+      "c1_hidden_pass_rate": 1.0,
+      "c2_hidden_pass_rate": 0.8611,
+      "c3_debug_hidden_pass_rate": 1.0,
+      "c3_blind_debug_hidden_pass_rate": 0.4583,
+      "sandbox_security_blocks_verified": true,
+      "c4_transfer_with_library_pass_rate": 0.7222,
+      "c4_no_library_control_pass_rate": 0.3611,
+      "retention_c1_c2_after_c4": 1.0
+    },
+    "F4_unified": {
+      "cold_restart_exact_match": true,
+      "palantiri_level10_green": true,
+      "gauntlet_ivil_v3_calibrated": true
+    }
+  },
+  "faculties": {
+    "F1_wake_sleep": {
+      "protocol_id": "ANRQ-OPTIMUS-3-PROMETHEUS-v1",
+      "faculty_id": "F1_wake_sleep_program_invention",
+      "seeds": [
+        701,
+        727,
+        751
+      ],
+      "budget": 384,
+      "arms": {
+        "prometheus_wake_sleep": {
+          "gen1_unseen_solve_rate": 1.0,
+          "gen2_unseen_solve_rate": 0.9583,
+          "gen1_evals_used_mean": 18.7222,
+          "gen2_evals_used_mean": 66.5,
+          "macros_invented_mean": 6.0,
+          "compression_ratio_mean": 1.7167
+        },
+        "ablation_no_sleep_fixed_prims": {
+          "gen1_unseen_solve_rate": 1.0,
+          "gen2_unseen_solve_rate": 0.0625,
+          "gen1_evals_used_mean": 18.7222,
+          "gen2_evals_used_mean": 373.5833
+        },
+        "ablation_blind_with_sleep": {
+          "gen1_unseen_solve_rate": 1.0,
+          "gen2_unseen_solve_rate": 0.375,
+          "gen1_evals_used_mean": 81.6667,
+          "gen2_evals_used_mean": 291.125,
+          "macros_invented_mean": 6.0,
+          "compression_ratio_mean": 1.75
+        }
+      },
+      "gen1_unseen_solve_rate": {
+        "prometheus_wake_sleep": 1.0,
+        "ablation_no_sleep_fixed_prims": 1.0,
+        "ablation_blind_with_sleep": 1.0
+      },
+      "gen2_unseen_solve_rate": {
+        "prometheus_wake_sleep": 0.9583,
+        "ablation_no_sleep_fixed_prims": 0.0625,
+        "ablation_blind_with_sleep": 0.375
+      },
+      "gen2_evals_used_mean": {
+        "prometheus_wake_sleep": 66.5,
+        "ablation_no_sleep_fixed_prims": 373.5833,
+        "ablation_blind_with_sleep": 291.125
+      },
+      "macros_invented_mean": 6.0,
+      "compression_ratio_mean": 1.7167,
+      "multilevel_causal_prop_acc": 1.0,
+      "multilevel_unrelated_collateral": 0.0,
+      "local_override_acc": 1.0,
+      "local_override_parent_keep": 1.0,
+      "max_expand_preservation_diff": 0.0,
+      "zero_discrete_tables_verified": true,
+      "per_seed": [
+        {
+          "seed": 701,
+          "birth_prim_acc": 1.0,
+          "prometheus_wake_sleep": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.9375,
+            "gen1_evals_used_mean": 17.46,
+            "gen2_evals_used_mean": 61.06,
+            "macros_invented": 6,
+            "compression_ratio": 1.75,
+            "invented_macros": [
+              [
+                8,
+                [
+                  0,
+                  6
+                ],
+                8
+              ],
+              [
+                9,
+                [
+                  1,
+                  7
+                ],
+                8
+              ],
+              [
+                10,
+                [
+                  2,
+                  4
+                ],
+                6
+              ],
+              [
+                11,
+                [
+                  3,
+                  5
+                ],
+                6
+              ],
+              [
+                12,
+                [
+                  8,
+                  2
+                ],
+                4
+              ],
+              [
+                13,
+                [
+                  9,
+                  3
+                ],
+                4
+              ]
+            ]
+          },
+          "ablation_no_sleep_fixed_prims": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.0625,
+            "gen1_evals_used_mean": 17.46,
+            "gen2_evals_used_mean": 366.25
+          },
+          "ablation_blind_with_sleep": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.375,
+            "gen1_evals_used_mean": 81.67,
+            "gen2_evals_used_mean": 291.12,
+            "macros_invented": 6,
+            "compression_ratio": 1.75
+          },
+          "multilevel_causal_prop_acc": 1.0,
+          "multilevel_unrelated_collateral": 0.0,
+          "local_override_acc": 1.0,
+          "local_override_parent_keep": 1.0,
+          "max_expand_preservation_diff": 0.0,
+          "target_dag_depths": {
+            "G2_00": 3,
+            "G2_01": 3
+          }
+        },
+        {
+          "seed": 727,
+          "birth_prim_acc": 1.0,
+          "prometheus_wake_sleep": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.9375,
+            "gen1_evals_used_mean": 22.54,
+            "gen2_evals_used_mean": 83.25,
+            "macros_invented": 6,
+            "compression_ratio": 1.7,
+            "invented_macros": [
+              [
+                8,
+                [
+                  0,
+                  6
+                ],
+                8
+              ],
+              [
+                9,
+                [
+                  1,
+                  7
+                ],
+                8
+              ],
+              [
+                10,
+                [
+                  3,
+                  5
+                ],
+                6
+              ],
+              [
+                11,
+                [
+                  2,
+                  4
+                ],
+                5
+              ],
+              [
+                12,
+                [
+                  8,
+                  2
+                ],
+                4
+              ],
+              [
+                13,
+                [
+                  9,
+                  3
+                ],
+                4
+              ]
+            ]
+          },
+          "ablation_no_sleep_fixed_prims": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.0625,
+            "gen1_evals_used_mean": 22.54,
+            "gen2_evals_used_mean": 381.69
+          },
+          "ablation_blind_with_sleep": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.375,
+            "gen1_evals_used_mean": 81.67,
+            "gen2_evals_used_mean": 291.12,
+            "macros_invented": 6,
+            "compression_ratio": 1.75
+          },
+          "multilevel_causal_prop_acc": 1.0,
+          "multilevel_unrelated_collateral": 0.0,
+          "local_override_acc": 1.0,
+          "local_override_parent_keep": 1.0,
+          "max_expand_preservation_diff": 0.0,
+          "target_dag_depths": {
+            "G2_00": 3,
+            "G2_01": 3
+          }
+        },
+        {
+          "seed": 751,
+          "birth_prim_acc": 1.0,
+          "prometheus_wake_sleep": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 1.0,
+            "gen1_evals_used_mean": 16.17,
+            "gen2_evals_used_mean": 55.19,
+            "macros_invented": 6,
+            "compression_ratio": 1.7,
+            "invented_macros": [
+              [
+                8,
+                [
+                  0,
+                  6
+                ],
+                8
+              ],
+              [
+                9,
+                [
+                  1,
+                  7
+                ],
+                8
+              ],
+              [
+                10,
+                [
+                  3,
+                  5
+                ],
+                6
+              ],
+              [
+                11,
+                [
+                  2,
+                  4
+                ],
+                5
+              ],
+              [
+                12,
+                [
+                  8,
+                  2
+                ],
+                4
+              ],
+              [
+                13,
+                [
+                  9,
+                  3
+                ],
+                4
+              ]
+            ]
+          },
+          "ablation_no_sleep_fixed_prims": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.0625,
+            "gen1_evals_used_mean": 16.17,
+            "gen2_evals_used_mean": 372.81
+          },
+          "ablation_blind_with_sleep": {
+            "gen1_unseen_solve_rate": 1.0,
+            "gen2_unseen_solve_rate": 0.375,
+            "gen1_evals_used_mean": 81.67,
+            "gen2_evals_used_mean": 291.12,
+            "macros_invented": 6,
+            "compression_ratio": 1.75
+          },
+          "multilevel_causal_prop_acc": 1.0,
+          "multilevel_unrelated_collateral": 0.0,
+          "local_override_acc": 1.0,
+          "local_override_parent_keep": 1.0,
+          "max_expand_preservation_diff": 0.0,
+          "target_dag_depths": {
+            "G2_00": 3,
+            "G2_01": 3
+          }
+        }
+      ]
+    },
+    "F2_epistemic": {
+      "faculty_id": "F2_epistemic_active_learning",
+      "protocol_id": "ANRQ-OPTIMUS-3-PROMETHEUS-v1",
+      "seeds": [
+        701,
+        727,
+        751
+      ],
+      "device": "cuda:0",
+      "elapsed_s": 286.0,
+      "E1_noisy_active": {
+        "eig_k3_clean_mean": 0.8676,
+        "random_k3_clean_mean": 0.7115,
+        "passive_k3_clean_mean": 0.3005,
+        "eig_k3_margin_vs_random": 0.1561,
+        "unknown_noise_eig_mean": 0.919,
+        "unknown_noise_fixed_eps_mean": 0.824,
+        "unknown_noise_margin_vs_fixed_eps": 0.095,
+        "requery_rate_noisy_vs_clean": {
+          "clean_0pct": 0.0,
+          "noisy_15pct": 0.0161,
+          "noisy_25pct": 0.0404,
+          "delta_25pct_vs_0pct": 0.0404
+        },
+        "em_distinct_slots_mean": 64.0
+      },
+      "E2_dia34b_regen": {
+        "adaptive_regen_exact_rate": 0.9479,
+        "random_regen_exact_rate": 0.7083,
+        "planned_regen_exact_rate": 0.7969,
+        "adaptive_noregen_exact_rate": 0.8542,
+        "parity_reserved_acc_adaptive_vs_random": {
+          "adaptive": 1.0,
+          "random": 1.0,
+          "delta_pp": 0.0,
+          "passes_parity_guard_ge_neg2pp": true
+        },
+        "per_panel_exact_rate": {
+          "chain": {
+            "adaptive_regen": 1.0,
+            "random_regen": 0.8125,
+            "planned_regen": 0.875,
+            "adaptive_noregen": 1.0
+          },
+          "balanced": {
+            "adaptive_regen": 0.9792,
+            "random_regen": 0.7292,
+            "planned_regen": 0.8542,
+            "adaptive_noregen": 0.9583
+          },
+          "noisy_initial": {
+            "adaptive_regen": 0.8125,
+            "random_regen": 0.2917,
+            "planned_regen": 0.4583,
+            "adaptive_noregen": 0.6458
+          },
+          "parity_5way": {
+            "adaptive_regen": 1.0,
+            "random_regen": 1.0,
+            "planned_regen": 1.0,
+            "adaptive_noregen": 0.8125
+          }
+        }
+      },
+      "E3_regime_disambiguation": {
+        "counterfactual_p_revise_stable_noisy": 0.2432,
+        "counterfactual_p_revise_volatile_clean": 0.8831,
+        "regime_separation_gap": 0.6399,
+        "counterfactual_next_p1_stable_noisy": 0.2621,
+        "counterfactual_next_p1_volatile_clean": 0.717,
+        "switch_brier_adaptive_vs_static": {
+          "adaptive": 0.1592,
+          "static": 0.1705,
+          "oracle_ref": 0.1504,
+          "improvement": 0.0113
+        },
+        "utility_regret_vs_always_revise": {
+          "policy_regret": 0.2072,
+          "always_revise_regret": 0.8792,
+          "always_hold_regret": 1.1257,
+          "improvement": 0.672
+        }
+      },
+      "eig_k3_clean_mean": 0.8676,
+      "random_k3_clean_mean": 0.7115,
+      "passive_k3_clean_mean": 0.3005,
+      "eig_k3_margin_vs_random": 0.1561,
+      "unknown_noise_eig_mean": 0.919,
+      "unknown_noise_fixed_eps_mean": 0.824,
+      "requery_rate_noisy_vs_clean": {
+        "clean_0pct": 0.0,
+        "noisy_15pct": 0.0161,
+        "noisy_25pct": 0.0404,
+        "delta_25pct_vs_0pct": 0.0404
+      },
+      "adaptive_regen_exact_rate": 0.9479,
+      "random_regen_exact_rate": 0.7083,
+      "planned_regen_exact_rate": 0.7969,
+      "adaptive_noregen_exact_rate": 0.8542,
+      "parity_reserved_acc_adaptive_vs_random": {
+        "adaptive": 1.0,
+        "random": 1.0,
+        "delta_pp": 0.0,
+        "passes_parity_guard_ge_neg2pp": true
+      },
+      "counterfactual_p_revise_stable_noisy": 0.2432,
+      "counterfactual_p_revise_volatile_clean": 0.8831,
+      "regime_separation_gap": 0.6399,
+      "switch_brier_adaptive_vs_static": {
+        "adaptive": 0.1592,
+        "static": 0.1705,
+        "oracle_ref": 0.1504,
+        "improvement": 0.0113
+      },
+      "utility_regret_vs_always_revise": {
+        "policy_regret": 0.2072,
+        "always_revise_regret": 0.8792,
+        "always_hold_regret": 1.1257,
+        "improvement": 0.672
+      }
+    },
+    "F3_code_mind": {
+      "protocol_id": "ANRQ-OPTIMUS-3-PROMETHEUS-v1",
+      "faculty_id": "python_code_mind",
+      "device": "cuda:0",
+      "seeds": [
+        701,
+        727,
+        751
+      ],
+      "budgets": {
+        "c1_budget": 96,
+        "c2_budget": 140,
+        "debug_budget": 5,
+        "c4_budget": 48
+      },
+      "c1_hidden_pass_rate": 1.0,
+      "c2_hidden_pass_rate": 0.8611,
+      "c3_debug_hidden_pass_rate": 1.0,
+      "c3_blind_debug_hidden_pass_rate": 0.4583,
+      "c3_avg_sandbox_calls": 2.0833,
+      "c3_blind_avg_sandbox_calls": 4.3125,
+      "c4_transfer_with_library_pass_rate": 0.7222,
+      "c4_no_library_control_pass_rate": 0.3611,
+      "library_helpers_promoted_mean": 10.3333,
+      "retention_c1_c2_after_c4": 1.0,
+      "max_logit_drift_c1_c2": 0.0,
+      "sandbox_security_blocks_verified": true,
+      "sandbox_security_probes": {
+        "blocks_import_os": true,
+        "blocks_dunder_import": true,
+        "blocks_open": true,
+        "blocks_dunder_class_base": true,
+        "blocks_infinite_while": true,
+        "blocks_huge_range_loop": true
+      },
+      "per_seed": [
+        {
+          "seed": 701,
+          "c1_hidden_pass_rate": 1.0,
+          "c2_hidden_pass_rate": 0.9167,
+          "c3_debug_hidden_pass_rate": 1.0,
+          "c3_blind_debug_hidden_pass_rate": 0.4375,
+          "c3_avg_sandbox_calls": 2.125,
+          "c3_blind_avg_sandbox_calls": 4.25,
+          "c4_transfer_with_library_pass_rate": 0.8333,
+          "c4_no_library_control_pass_rate": 0.4167,
+          "c4_library_helper_usage_among_solved": 1.0,
+          "library_helpers_promoted": 11,
+          "c1_c2_pre_pass_rate": 0.9583,
+          "c1_c2_post_pass_rate": 0.9583,
+          "retention_c1_c2_after_c4": 1.0,
+          "max_logit_drift_c1_c2": 0.0
+        },
+        {
+          "seed": 727,
+          "c1_hidden_pass_rate": 1.0,
+          "c2_hidden_pass_rate": 0.9167,
+          "c3_debug_hidden_pass_rate": 1.0,
+          "c3_blind_debug_hidden_pass_rate": 0.4375,
+          "c3_avg_sandbox_calls": 2.0625,
+          "c3_blind_avg_sandbox_calls": 4.25,
+          "c4_transfer_with_library_pass_rate": 0.75,
+          "c4_no_library_control_pass_rate": 0.4167,
+          "c4_library_helper_usage_among_solved": 1.0,
+          "library_helpers_promoted": 11,
+          "c1_c2_pre_pass_rate": 1.0,
+          "c1_c2_post_pass_rate": 1.0,
+          "retention_c1_c2_after_c4": 1.0,
+          "max_logit_drift_c1_c2": 0.0
+        },
+        {
+          "seed": 751,
+          "c1_hidden_pass_rate": 1.0,
+          "c2_hidden_pass_rate": 0.75,
+          "c3_debug_hidden_pass_rate": 1.0,
+          "c3_blind_debug_hidden_pass_rate": 0.5,
+          "c3_avg_sandbox_calls": 2.0625,
+          "c3_blind_avg_sandbox_calls": 4.4375,
+          "c4_transfer_with_library_pass_rate": 0.5833,
+          "c4_no_library_control_pass_rate": 0.25,
+          "c4_library_helper_usage_among_solved": 0.8571,
+          "library_helpers_promoted": 9,
+          "c1_c2_pre_pass_rate": 0.875,
+          "c1_c2_post_pass_rate": 0.875,
+          "retention_c1_c2_after_c4": 1.0,
+          "max_logit_drift_c1_c2": 0.0
+        }
+      ]
+    },
+    "F4_unified": {
+      "cold_restart": {
+        "cold_restart_exact_match": true,
+        "dag_max_diff": 0.0,
+        "epistemic_q_max_diff": 0.0,
+        "epistemic_pred_max_diff": 0.0,
+        "code_policy_max_diff": 0.0,
+        "python_helper_outputs_match": true,
+        "python_helper_outputs": [
+          [
+            4,
+            25
+          ],
+          [],
+          [
+            16
+          ]
+        ],
+        "skill_registry_match": true,
+        "persisted_skills_count": 4,
+        "weights_sha256": "b1b0c97379600a28002a8a8663e3087dfa8a1168074b781d88664a9849aa49f0",
+        "manifest_sha256": "288589835271feda3d01bc63f84bd1ddcd74d5508230a1768736cd07f23f0dc1"
+      },
+      "platform_qualification": {
+        "schema": "anra-optimus3-platform-qualification-v1",
+        "protocol_id": "ANRQ-OPTIMUS-3-PROMETHEUS-v1",
+        "branch": "PROMETHEUS",
+        "model_name": "Optimus-3",
+        "arch_name": "PrometheusMind",
+        "mutates_files": false,
+        "palantiri_level10_green": true,
+        "platform_level": 10,
+        "palantiri_doctor_status": "GREEN_SIGNAL",
+        "level10_shields_passed": 20,
+        "level10_shields_total": 20,
+        "palantiri_checks_passed": {
+          "backends_and_contracts": true,
+          "declarative_templates": true,
+          "gauntlet_integration": true,
+          "git_provenance": true,
+          "level10_scientific_shield": true,
+          "level7_runtime_shield": true,
+          "level8_scientific_shield": true,
+          "level9_scientific_shield": true,
+          "paired_comparison_preflight": true,
+          "replication_accounting_guard": true,
+          "runtime_and_resources": true,
+          "tpu_v5e8_readiness": true,
+          "v8_tool_consumption_firewall": true,
+          "v95_recovery_and_native_custody": true
+        },
+        "palantiri_failed_checks": [],
+        "gauntlet_ivil_version": "3.0.0",
+        "ivil_probes_count": 36,
+        "ivil_calibrated_count": 36,
+        "ivil_calibration_passed": true,
+        "ivil_calibration_failures": [],
+        "gauntlet_scorer_version": "gauntlet-scorer-v2.1",
+        "gauntlet_selfcheck_passed": true,
+        "gauntlet_selfcheck_failures": [],
+        "gauntlet_selfcheck_panels": {
+          "public_anchor_v1": {
+            "task_sha256": "ddb97301dd3e41b2a6b91924e85e0fe6054a712055603b385401beb4cc437668",
+            "controls_count": 5,
+            "all_replays_verified": true
+          },
+          "transfer_v1": {
+            "task_sha256": "80e5d004d1b9bdce485d405a00613032a8e4b95254544380372a8f24934c62f6",
+            "controls_count": 6,
+            "all_replays_verified": true
+          }
+        },
+        "gauntlet_ivil_v3_calibrated": true,
+        "overall_qualified": true,
+        "qualification_sha256": "c2218294521634e10590e961f24884e4a83313a80ad854e5ed8ea1b409456bfe"
+      }
+    }
+  }
+}
