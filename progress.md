@@ -1485,3 +1485,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-40 | register a clean-data safeguard
 - The first full cohort passed the primary threshold at +8.95 points against Guard. Clean prefixes lost 5.5 expected recoveries.
 - Registered a separate exploratory veto for decisions matching all public answers before inspecting repeat. No change to primary scoring.
+
+### 2026-12-29 | Codex | DIA-40 | verify transfer and test agreement safeguard
+- On new functions, learned minus Guard gained 8.95 and 8.33 points under independent final error. All registered comparisons passed. Both full cohorts and smoke replayed. Repeat replay restarted after disconnection.
+- Independent checks reconstructed 5,184 full-cohort rankings. The agreement veto lost 5.5 and 4.5 expected recoveries overall. Keep Active as default and offer learned ranking via CLI.
+- All 82 DIA-33 through DIA-40 tests passed. Ruff passed for all 12 changed Python files. Raw runs are outside Git in ../M4-3c35d5e9. Symbolic evidence only.

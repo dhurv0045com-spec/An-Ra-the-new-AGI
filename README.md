@@ -1,5 +1,7 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-40](docs/BALAH/DIA40.md)** | A frozen ranker trained on DIA-39 raised expected exact recovery from 53.97% to 62.62% across the registered noise mixture. It lost ground on clean interviews.
+
 **[Milestone IV | DIA-39](docs/BALAH/DIA39.md)** | Under a 36-answer ceiling, the gain from isolating one rival reversed in repeat. Echoed replies made rechecking worse than stopping.
 
 **[Milestone IV | DIA-38](docs/BALAH/DIA38.md)** | Guard localized 53 of 144 late errors. A separate reliable verification recovered nine additional rules.

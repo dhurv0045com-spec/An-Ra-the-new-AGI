@@ -89,3 +89,73 @@ def test_matched_guard_and_scores():
                 assert (
                     m["exact"] - group["guard"]["exact"] == m["repaired"] - m["damaged"]
                 )
+
+
+def test_independent_scoring_and_veto():
+    from tools.audit_dia40 import rescore
+    from tools.veto_dia40 import choose, evaluate
+    import pytest
+
+    row = d.trial("four", d.seeds("four", "smoke")[0])
+    model = json.loads(ranker.WEIGHTS.read_bytes())
+    rescore(row, model)
+    evaluate(row)
+    row["cases"]["late"]["good"]["programs"]["learned"] = "bogus"
+    with pytest.raises(ValueError, match="ranking drift"):
+        rescore(row, model)
+    h = [(i, i & 1) for i in range(36)]
+    assert choose("0", "1", h) == "0"
+    h[0] = (0, 1)
+    assert choose("0", "1", h) == "1"
+
+
+def test_interview_learned_resume(tmp_path):
+    from tools.interview_dia37 import interview
+    import pytest
+
+    xs, gold = d.fixture()
+    path = tmp_path / "ranker.json"
+    examples = [[x, gold >> x & 1] for x in xs[:24]]
+    calls = []
+
+    def ask(x):
+        assert x not in calls
+        calls.append(x)
+        return gold >> x & 1
+
+    def run(method):
+        return interview(examples, ask, pool=xs[24:160], checkpoint=path, policy=method)
+
+    result = run("learned")
+    assert run("learned") == result
+    assert len(calls) == 12 and result["observations"] == 36
+    expected = d.trial("six", d.seeds("six", "smoke")[0])["cases"]["clean"]["good"]
+    assert result["postfix"] == expected["programs"]["learned"]
+    assert result["proposals"] == 27100
+    with pytest.raises(ValueError, match="different interview"):
+        run("guard")
+
+
+def test_reweight_mixes_whole_worlds(monkeypatch):
+    from tools import compare_dia40 as cmp
+
+    def mock_load(folder):
+        def case(guard, learner):
+            scores = {"guard": {"exact": guard}, "learned": {"exact": learner}}
+            return {k: {"scores": scores} for k in ("good", "bad")}
+
+        row = {
+            "target": folder.name,
+            "cases": {"clean": case(1, 0), "late": case(0, 1), "mixed": case(0, 1)},
+        }
+        return [row], {
+            "calibration": "fixed",
+            "paired": {"guard": {"delta_pp": 100 / 3}},
+        }
+
+    monkeypatch.setattr(cmp, "load", mock_load)
+    result = cmp.reweight(cmp.Path("sample"))
+    assert cmp.break_even(1, 1) is None
+    for r in result.values():
+        assert r["crossing"] == 0.5
+        assert r["mixtures"][4]["ci95_pp"] == [0, 0]
