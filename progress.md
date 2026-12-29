@@ -1502,3 +1502,6 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-29 | Codex | DIA-41 | qualify the stream implementation
 - Palantiri platform checks, GAUNTLET selfcheck and both calibrations exited zero. Ruff and five tests passed including balanced switches, fresh targets, whole-stream bootstrap, interruption and Guard parity.
 - Full campaigns and replays pending.
+
+### 2026-12-29 | Codex | DIA-41 | freeze sensitivity to random audit selection
+- Registered exact averaging over random audit choices and a cost curve for zero to three checks before inspecting full outcomes. The primary decision still uses realized audits.
