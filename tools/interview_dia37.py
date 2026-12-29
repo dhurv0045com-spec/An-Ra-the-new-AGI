@@ -105,6 +105,7 @@ def interview(
         extra = dict(
             policy=policy,
             guard_rule=explain(guard),
+            guard_postfix=guard,
             changed=table != dia38.scalar(guard),
             candidates=len(decision["options"]),
             coefficients=dia40.PARAMETERS,

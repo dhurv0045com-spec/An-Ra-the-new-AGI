@@ -103,3 +103,132 @@ def test_bootstrap_units():
     assert result["paired"]["learned"]["ci95_pp"] == [0.0, 0.0]
     with pytest.raises(ValueError, match="partial"):
         d.summarize(rows[:-1])
+
+
+def test_sensitivity_matches_enumeration():
+    from itertools import product
+    from math import comb
+    from tools.sensitivity_dia41 import selection_probability
+
+    for k in range(4):
+        for b in range(4):
+            p = comb(2, b) / comb(3, b)
+            assert selection_probability(k, b) == pytest.approx(1 - p**k)
+            # When checking one reply out of three, enumerate every possible position.
+            if b == 1:
+                assert selection_probability(k, 1) == pytest.approx(
+                    sum(0 in orders for orders in product(range(3), repeat=k)) / 3**k
+                )
+    with pytest.raises(ValueError):
+        selection_probability(1, 4)
+
+
+def test_targeted_feedback_propagates():
+    from itertools import product
+    from tools.target_dia41 import pick, evaluate
+    from experiments.dia33 import execute
+
+    history = [[1, 0], [2, 0], [4, 0], [6, 0]]
+    # Input 1 is the only incorrect reply for target 0. The bad
+    # branch redirects the check to input 2 on every interview.
+    assert pick("1", "0", history[:3], 2) == 0
+    assert pick("0", "1", history[:3], 2) == 1
+
+    def policy(program):
+        return dict(
+            program=program,
+            exact=int(program == "0"),
+            correct=96 if program == "0" else 48,
+        )
+
+    rows = [
+        dict(
+            stream=1,
+            source=s,
+            history=history,
+            audit=2,
+            target="0",
+            routes=dict(
+                guard="guard", learned="learned", recent="guard", three_checks="learned"
+            ),
+            branches=dict(
+                good=dict(guard=policy("1"), learned=policy("0")),
+                bad=dict(guard=policy("0"), learned=policy("1")),
+            ),
+        )
+        for s in "ABAAA"
+    ]
+    p = 0.25
+    totals = [0.0] * len(rows)
+    for flags in product((0, 1), repeat=len(rows)):
+        prob = p ** sum(flags) * (1 - p) ** (len(rows) - sum(flags))
+        tracker = d.Tracker()
+        for i, (row, flag) in enumerate(zip(rows, flags)):
+            source = row["source"]
+            scores = row["branches"]["bad" if flag else "good"]
+            totals[i] += prob * scores[tracker.choices(source)["recent"]]["exact"]
+            j = pick(
+                scores["guard"]["program"], scores["learned"]["program"], history[:3], 2
+            )
+            x, y = history[j]
+            tracker.observe(source, int(execute("0", x) != y))
+    result = evaluate(rows, p)
+    assert totals == pytest.approx([r["exact"] for r in result])
+    assert result[-1]["probability"] == 0.9375
+
+
+def test_public_memory_restarts_and_rejects_conflicts(tmp_path):
+    from tools.trust_dia41 import predict, audit, read_state
+
+    seed = d.seeds("five", "smoke")[0]
+    xs = dia35.order(seed)
+    gold = d.targets()["five", seed][2]
+    examples = [[x, gold >> x & 1] for x in xs[:32]]
+    seen = []
+
+    def answer(x):
+        seen.append(x)
+        return gold >> x & 1
+
+    def interrupt(x):
+        if len(seen) == 2:
+            raise KeyboardInterrupt
+        return answer(x)
+
+    def run(key, teacher=answer, src="A"):
+        return predict(
+            tmp_path, key, src, examples, teacher, pool=xs[32:160], mode="targeted"
+        )
+
+    with pytest.raises(KeyboardInterrupt):
+        run("one", interrupt)
+    with pytest.raises(ValueError, match="commit"):
+        audit(tmp_path, "one", 1)
+    with pytest.raises(ValueError, match="pending"):
+        run("two")
+    first = run("one")
+    assert first["selector"] == "guard" and first["observations"] == 36
+    assert first == run("one") and len(seen) == len(set(seen)) == 4
+    trusted = (gold >> first["audit_input"] & 1) ^ 1
+    assert audit(tmp_path, "one", trusted) == audit(tmp_path, "one", trusted) == 1
+    assert len(read_state(tmp_path)["completed"]) == 1 and first == run("one")
+    with pytest.raises(ValueError, match="conflicting"):
+        audit(tmp_path, "one", 1 - trusted)
+    with pytest.raises(ValueError, match="already used"):
+        run("one", src="B")
+    other = run("two", src="B")
+    assert other["selector"] == "guard"
+    audit(tmp_path, "two", gold >> other["audit_input"] & 1)
+    assert run("three")["selector"] == "learned"
+
+
+def test_audit_catches_altered_public_decision():
+    import json
+    from tools.audit_dia41 import rescore
+
+    r = d.Campaign().trial("four", d.seeds("four", "smoke")[0], {})
+    model = json.loads(d.dia40.scorer.WEIGHTS.read_bytes())
+    rescore(r, model)
+    r["branches"]["bad"]["guard"]["correct"] += 1
+    with pytest.raises(ValueError, match="score drift"):
+        rescore(r, model)
