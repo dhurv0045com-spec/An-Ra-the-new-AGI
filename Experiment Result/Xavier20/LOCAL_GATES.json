@@ -1,0 +1,91 @@
+{
+  "doctor": {
+    "status": "GREEN_SIGNAL",
+    "schema": "anra-planthir-doctor-v1",
+    "receipt_sha256": "946e8cb1b0ce5d360b00a342a159c1f968b730f1ae2abe1deb7d70840a94c531"
+  },
+  "shield": {
+    "status": "LEVEL7_SHIELD_PASS",
+    "passed": true,
+    "total_shields": 5,
+    "schema": "anra-planthir-level7-runtime-shield-v1",
+    "receipt_sha256": "fde33b4dd96f59141a9b908d30e38506e915d49285eb75fa49a565270cc6b954"
+  },
+  "scientific-shield": {
+    "status": "LEVEL8_SHIELD_PASS",
+    "passed": true,
+    "total_shields": 10,
+    "schema": "anra-planthir-level8-scientific-shield-v1",
+    "receipt_sha256": "8387d345070cd46ae2274c04898df7916583cfdc18e315466a799fcf0f4eb329"
+  },
+  "level9-shield": {
+    "status": "LEVEL9_SHIELD_PASS",
+    "passed": true,
+    "total_shields": 15,
+    "schema": "anra-planthir-level9-shield-v1",
+    "receipt_sha256": "8818c0f6b7203fe24042842dad199973ce895b1dc2631f4c806fd139f1d942ed"
+  },
+  "level10-shield": {
+    "status": "LEVEL10_SHIELD_PASS",
+    "passed": true,
+    "total_shields": 20,
+    "schema": "anra-planthir-level10-shield-v1",
+    "receipt_sha256": "c974cd6485e4f259a2aa86c20ff4da2fd94d602e46333a26032c9c13eb917bb4"
+  },
+  "check-ivil-subject": {
+    "status": "PASS",
+    "passed": true,
+    "schema": "anra-planthir-ivil-hook-selfcheck-v1",
+    "receipt_sha256": "5dfd355214bd6b57b407631c65b75b673d55b97c88a7085a6128452f1364ee44"
+  },
+  "selfcheck": {
+    "passed": true,
+    "schema": "gauntlet-selfcheck-v1",
+    "receipt_sha256": "78469c404ac7482d5b6bcf83e9f204c86b4230473b9626f29c02f16655e28a14"
+  },
+  "calibrate-v4": {
+    "passed": true,
+    "calibrated_count": 28,
+    "schema": "gauntlet-v4-self-calibration",
+    "receipt_sha256": "eb7739faee57ae9a945ca4dbab4660ab10c8836287367f6df19f6942f692414b"
+  },
+  "calibrate-ivil": {
+    "passed": true,
+    "calibrated_count": 36,
+    "total_probes": 36,
+    "schema": "gauntlet-ivil-calibration-v1",
+    "receipt_sha256": "094cc08dde4f787c13f45ec3a749779a92e0792276ce48bd9be3051d0a92a81f"
+  },
+  "native-audit": {
+    "status": "PASS",
+    "passed": true,
+    "schema": "anra-planthir-native-audit-cli-v1",
+    "receipt_sha256": "e2c091679bb729bbfef5ffad9b3ca65ffd07368f949f8cfb4977773f567224f5"
+  },
+  "unit_tests": [
+    "Offline sources verified d6b50f88b2a4d69dcbfd06d63c05ee34caee4f79832fd14bf7c58914190cbd4a",
+    "test_csv (__main__.Checks.test_csv) ... ok",
+    "test_depth_and_balance (__main__.Checks.test_depth_and_balance) ... ok",
+    "test_hyperion_and_serial (__main__.Checks.test_hyperion_and_serial) ... ok",
+    "test_lanes (__main__.Checks.test_lanes) ... ok",
+    "test_payload (__main__.Checks.test_payload) ... ok",
+    "test_scout (__main__.Checks.test_scout) ... ok",
+    "test_skills (__main__.Checks.test_skills) ... ok",
+    "test_subsets (__main__.Checks.test_subsets) ... ok",
+    "test_tool_loss (__main__.Checks.test_tool_loss) ... ok",
+    "test_unreachable (__main__.Checks.test_unreachable) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 10 tests in 3.038s",
+    "",
+    "OK"
+  ],
+  "notebook_sha256": "1b78a62d49c9a279e7b04244749e0e2a4b5f5809daf64b8fc977b3c9c07103de",
+  "restart": {
+    "stop_update": 24,
+    "compare_update": 40,
+    "ignored": "elapsed time",
+    "continuous": "f348015e78238f2a67b5a1a6214fba21206316b0785ececba27b2f47976c76a8",
+    "resumed": "f348015e78238f2a67b5a1a6214fba21206316b0785ececba27b2f47976c76a8"
+  }
+}

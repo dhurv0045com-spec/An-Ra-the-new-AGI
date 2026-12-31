@@ -1,0 +1,211 @@
+{
+  "mode": "pilot",
+  "archive_sha256": "02e980255b25dd0c06242e9569d7eb8709e152ba0554f35cd8f8fc9e9a14433e",
+  "lane_seconds": [
+    232.84053300044616
+  ],
+  "branches": 8,
+  "verified_weights": 11,
+  "stage2": {
+    "x20-20-2003/": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "x20-50-2003/": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    }
+  },
+  "case_bootstrap_pp": {
+    "20/uniform": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        6.25,
+        0,
+        15.625
+      ]
+    },
+    "20/uniform_bank": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        6.25,
+        0,
+        15.625
+      ]
+    },
+    "20/adaptive": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        -3.125,
+        -15.625,
+        9.375
+      ]
+    },
+    "20/adaptive_bank": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        3.125,
+        -6.25,
+        12.5
+      ]
+    },
+    "50/uniform": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        0,
+        0,
+        0
+      ]
+    },
+    "50/uniform_bank": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        0,
+        0,
+        0
+      ]
+    },
+    "50/adaptive": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        0,
+        0,
+        0
+      ]
+    },
+    "50/adaptive_bank": {
+      "planning_minus_random_distinct": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "repair_minus_frozen": [
+        100,
+        100,
+        100
+      ],
+      "composed_minus_direct": [
+        6.25,
+        0,
+        15.625
+      ]
+    }
+  },
+  "janus": {
+    "32/null": {
+      "original_accept": 0.5,
+      "accept": 0.0,
+      "second": 0.16666666666666666,
+      "second_brier": 0.2668048778171816,
+      "labels": 160.0,
+      "accuracy": 0.4609375,
+      "frozen_accuracy": 0.4609375,
+      "brier": 0.2891234641173265,
+      "verified_brier": 0.25,
+      "command_if_executed": 0.057291666666666664
+    },
+    "32/structured": {
+      "original_accept": 0.6666666666666666,
+      "accept": 0.16666666666666666,
+      "second": 0.6666666666666666,
+      "second_brier": 0.149785599800325,
+      "labels": 149.33333333333334,
+      "accuracy": 0.8098958333333334,
+      "frozen_accuracy": 0.6015625,
+      "brier": 0.12994692244574255,
+      "verified_brier": 0.23666582374691922,
+      "command_if_executed": 0.06770833333333333
+    },
+    "64/null": {
+      "original_accept": 1.0,
+      "accept": 0.0,
+      "second": 0.0,
+      "second_brier": 0.25,
+      "labels": 160.0,
+      "accuracy": 0.4869791666666667,
+      "frozen_accuracy": 0.4765625,
+      "brier": 0.289165601890706,
+      "verified_brier": 0.25,
+      "command_if_executed": 0.041666666666666664
+    },
+    "64/structured": {
+      "original_accept": 1.0,
+      "accept": 0.3333333333333333,
+      "second": 0.6666666666666666,
+      "second_brier": 0.1666919922748423,
+      "labels": 138.66666666666666,
+      "accuracy": 0.7213541666666666,
+      "frozen_accuracy": 0.5442708333333334,
+      "brier": 0.16568302221466213,
+      "verified_brier": 0.1995953420363442,
+      "command_if_executed": 0.08072916666666667
+    }
+  }
+}

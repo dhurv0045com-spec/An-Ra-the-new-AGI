@@ -1,0 +1,1 @@
+{"mode": "pilot", "source": "a57aa98eb20900b50b2b864c0d6d5bea1b5cd56419da697bf4dd320e69dc276d", "seeds": [2003], "gpus": 1, "waves": 2, "seconds": 110.0, "n": 32, "tasks": [[20, 2003], [50, 2003]], "arms": ["uniform", "uniform_bank", "adaptive", "adaptive_bank"], "hours": 6.0}

@@ -1,4 +1,4 @@
-# Xavier 17â€“19 and Xavier Desk
+# Xavier 17–20 and Xavier Desk
 
 To reproduce the study upload [Xavier 19](../../../notebooks/XAVIER19_FULL_20M_50M_OFFLINE.ipynb) to Kaggle and select GPU T4 x2. Run all cells with the default full configuration. Internet and attached inputs are optional. The training budget is 5 hours 24 minutes, plus setup, evaluation and saving. The full study completed. Read the [Neon handoff](../../../Experiment%20Result/Xavier19/NEON_HANDOFF.md) and [full analysis](../../../Experiment%20Result/Xavier19/analysis19/REPORT.md) before rerunning.
 
@@ -7,6 +7,7 @@ To reproduce the study upload [Xavier 19](../../../notebooks/XAVIER19_FULL_20M_5
 | Xavier 17 | [Offline notebook](../../../notebooks/XAVIER17_BALAH_20M_KAGGLE.ipynb) | [Nine T4 runs and nine local runs](../../../Experiment%20Result/Xavier17/REPORT.md) |
 | Xavier 18 | [Offline notebook](../../../notebooks/XAVIER18_BALAH_20M_KAGGLE.ipynb) | [Six local fits](../../../Experiment%20Result/Xavier18/REPORT.md) and [interactive results](../../../Experiment%20Result/Xavier18/RESULTS.html) |
 | Xavier 19 | [Offline notebook](../../../notebooks/XAVIER19_FULL_20M_50M_OFFLINE.ipynb) | [Validation](../../../Experiment%20Result/Xavier19/VALIDATION.md) and [run guide](Xavier19/README.md) |
+| Xavier 20 | [Six-hour offline notebook](../../../notebooks/XAVIER20_FULL_20M_50M_OFFLINE.ipynb) | [Implementation and recovery](Xavier20/README.md) and [pilot evidence](../../../Experiment%20Result/Xavier20/README.md) |
 | Xavier Desk | [Desktop research code](XavierDesk/README.md) | [Tool discovery](XavierDesk/Discovery-study.md) and [joint learner](XavierDesk/Joint-study.md) |
 
 The Xavier 17 comparison is the updated cross-version result. It supersedes preliminary status notes in the original pilot and Xavier 18 reports. The Xavier 19 smoke scores only check that the paths run. All studies are exploratory.

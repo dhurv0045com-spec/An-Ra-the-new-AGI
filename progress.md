@@ -1083,3 +1083,9 @@ Published 18 model records, original archive, matched analysis, replay diagnosis
 - Ported self-contained Janus Nova DIA-72..78 code, tests, tools, curated DIA72..78.json metrics, reports, SVGs, and JANUS_NOVA_SINGULARITY_SYNTHESIS.md from origin/BALAH (405a3edc) plus non-colliding transitive helpers (zero existing anra-hexcore files modified or deleted).
 - Key carried-forward results: DIA-74 hbma_v2 adopted default (+8.09 pp active vs passive, 100% clean parity6); DIA-76/77 decoupled abstention, online drift recovery, and SkillBankV2 (+19.01 pp returning, 0.0% immediate novel FP); DIA-78 NovaScoutV2+WideSkillBank (83.25% D=32, 77.47% zero-shot D=64, 100% parity3 at D=32/64, 0.00% novel interference).
 - Verified natively on anra-hexcore (310dcee5): 9-suite pytest passed (109 passed in 36.79s) and native-audit PASS; raw receipts and .pt checkpoints remain outside Git.
+
+### 2027-01-01 | Codex | Xavier 20 integration, offline notebook and RTX 4050 pilot
+- Integrated X18/19, Hyperion belief bank, Janus discovery, Magneto-inspired verification and four replay policies. Corrected DIA-78 non-regression interpretation.
+- Ten tests passed. Eight GPU pilot branches reloaded, 11 weight hashes verified, and the 24-to-40 step restart matched uninterrupted state excluding time.
+- Published paired Janus confirmation and pilot evidence. Explicit planning solved 32/32 synthetic goals per arm. Direct reasoning and transfer remain weak.
+- Six-hour offline Kaggle campaign and independent confirmation remain pending.

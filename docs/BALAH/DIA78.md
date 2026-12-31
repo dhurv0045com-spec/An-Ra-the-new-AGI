@@ -14,7 +14,7 @@ Without using a **single oracle wire label** anywhere during training or recursi
 | Criterion | Result | Observed vs Bar |
 |---|---|---|
 | `c1_d32_breakthrough` | **FAIL** | `g0 − mi16` **`+19.05 pp [14.30, 23.76]`** (PASS `> +10`) and wire recall **`85.62%`** (PASS `>= 85%`); missed `g0 − random16` lower CI by `2.42 pp` (`+17.58` vs `> +20.0`). |
-| `c2_d64_zeroshot_scale` | **FAIL** | `g1 − mi16` (`+11.15 pp` vs `> +15.0` CI), `g1 − g1_passive` (`−0.67 pp` vs `> +2.0`), `g1` mean acc (`76.76%` vs `>= 80%`); **self-distillation non-regression PASSED** (`g1 − g0m = −0.72 pp [−2.91, 1.39]` vs `−1.5`). |
+| `c2_d64_zeroshot_scale` | **FAIL** | G1 accuracy was 76.76% (target ≥80%). Lower paired bounds were +11.15 points vs MI16 (required >15) and −4.34 vs passive (required >2). **Self-distillation non-regression failed.** G1 minus matched G0 averaged −0.72 points with a 95% interval of [−2.91, +1.39]. Its lower bound fell below −1.5. |
 | `c3_d64_continual_skillbank` | **FAIL** | **Novel `0.00%` false recall & `0.00 pp [0.00, 0.00]` PASSED!** Returning gains large (`+11.91 pp [4.82, 19.99]` at 32, `+6.58 pp [0.91, 13.22]` at 64); missed lower CIs vs strict `+10` / `+8` bars. |
 | `c4_integrity_and_gauntlet` | **FAIL** | Acc (`49.65%`, `50.89%`), 9-world `.pt` replay (`4.34e−06`), Stage 2 (`0 ADAPTER_ERROR`), and byte-identical audit SHA-256 PASSED; missed **`abstain_at_50`** (`51.39%`, `12.50%` vs `>= 80%`) and Brier (`0.281`, `0.291`) due to **double-dipping post-selection bias**! |
 
