@@ -1,0 +1,68 @@
+{
+  "ablation_deltas": {
+    "abs_lib_gain_p3_pp": 14.59,
+    "gf2_gain_p1_pp": -1.13,
+    "unified_basis_gain_p45_pts": 40.3,
+    "width_prior_gain_p2_pp": 68.75,
+    "world_model_gain_p6_pp": 91.67
+  },
+  "criteria": {
+    "c1_overall_vs_mlp": false,
+    "c2_null_safety": false,
+    "c3_ablation_justification": false,
+    "c4_integrity_and_gauntlet": true
+  },
+  "decision": "HOLD",
+  "paired_static_full_minus_mlp_pp": [
+    14.64341,
+    9.00168,
+    20.48522
+  ],
+  "panels": {
+    "P1_wide_compositional_bin": {
+      "full": 58.42,
+      "mlp": 55.82,
+      "no_gf2": 59.55
+    },
+    "P2_null_abstention": {
+      "full_abstain_pct": 87.5,
+      "mlp_abstain_pct": 0.0,
+      "no_wp_abstain_pct": 18.75
+    },
+    "P3_reusable_subexpr_stream": {
+      "full": 97.92,
+      "no_abs": 83.33
+    },
+    "P4_nonbinary_continuous": {
+      "full": 94.33,
+      "mlp": 85.66,
+      "no_basis": 57.87
+    },
+    "P5_nonbinary_modular": {
+      "full": 100.0,
+      "mlp": 61.33,
+      "no_basis": 55.86
+    },
+    "P6_temporal_key_door": {
+      "full": 91.67,
+      "no_wm": 0.0
+    },
+    "P7_switching_dynamics": {
+      "full_mse": 0.06486,
+      "no_wm_mse": 0.42267
+    }
+  },
+  "replay_check": {
+    "max_score_diff": 0.0,
+    "panels_replayed": 4,
+    "passed": true
+  },
+  "schema": "balah-dia90-curated-v1",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+  },
+  "stage2_has_adapter_error": false
+}

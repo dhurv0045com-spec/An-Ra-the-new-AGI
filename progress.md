@@ -1643,3 +1643,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - daptive_compute_router 86.5% (+21.9 pp vs MLP, 28.9 ms mean vs 128 ms MLP, 75% null abstain); sequential 90.1% (0% null abstain).
 - Scaling: N=16->64->128 router 61%->99%->93% (ens 100%); D=16->24 collapsed 97%->56% due to MI16 truncation.
 - Decision: use adaptive router + full-D RANSAC-GF(2) + width-gated depth2_comp in JANUS NOVA ONE.
+
+### 2027-01-01 | Neon | DIA-90 integrated challenge & LOO ablations (7 panels, 108w)
+- Verdict HOLD (c4=True, SHA-256 4D667D42...8BA2, Stage 2 PASS:2 FAIL:0 ADAPTER_ERROR:0).
+- LOO proof: P6 plan **+91.7 pp**, P2 null **+68.8 pp** (87.5%), P4/P5 basis **+40.3 pts**, P3 AbsLib **+14.6 pp**, P7 RLS **-84.7% MSE**.
+- P1 (D=24) stayed 58.4% because MI16 ran before RANSAC-GF(2); full-D GF(2) mandated for JANUS NOVA ONE.
+- Entering Phase 5 (DIA-91..98): build, train on RTX 4050, audit, iterate, demo & package JANUS NOVA ONE.
