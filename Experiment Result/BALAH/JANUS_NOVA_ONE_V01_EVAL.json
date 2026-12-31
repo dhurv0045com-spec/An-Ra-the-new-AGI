@@ -1,0 +1,47 @@
+{
+  "checkpoint": "janus_nova_one_v0_1.pt",
+  "cold_replay_max_diff": 0.0,
+  "elapsed_s": 4.72,
+  "metrics": {
+    "binary_d32_acc_pct": 72.66,
+    "binary_wide_d24_d32_acc_pct": 78.91,
+    "continual_recall_after_6_distractors_pct": 100.0,
+    "continual_skill_admitted": true,
+    "key_door_planning_pct": 91.67,
+    "neural_router_unseen_regime_acc_pct": 100.0,
+    "nonbinary": {
+      "continuous_poly": 87.61,
+      "mod_arithmetic": 100.0,
+      "physics_1d": 97.01,
+      "seq_extrapolation": 14.93
+    },
+    "null_abstention_d24_d32_pct": 100.0,
+    "null_memory_poison_rate_pct": 0.0,
+    "switching_dynamics_mse_1step": 0.05758
+  },
+  "param_count": 16198,
+  "schema": "janus-nova-one-eval-v1",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "stage2_has_adapter_error": false,
+  "training_meta": {
+    "device": "cuda",
+    "elapsed_s": 148.27,
+    "epochs": 18,
+    "final_loss": 0.50623,
+    "gpu_temp_end_c": 52.0,
+    "n_episodes": 1200,
+    "param_count": 16198,
+    "peak_vram_mb": 20.74,
+    "seed": 9301,
+    "total_steps": 21600,
+    "train_null_acc_pct": 91.42,
+    "train_regime_acc_pct": 99.75,
+    "version": "v0.1"
+  },
+  "version": "v0.1"
+}

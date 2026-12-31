@@ -1655,3 +1655,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Noise gate: erified accepted **0.00/18** distractors (90.3% null abstain) vs unverified **18.00/18** (0.0% null abstain).
 - Hard D=24: rl - g0m = +0.40 pp [-0.40, +1.41] (3/6 monotonic), anchor +2.34 pp; honest negative on k=16 truncation.
 - Triple confirmation (DIA-87/89/90) that JANUS NOVA ONE must run RANSAC-GF(2) on full ambient width D.
+
+### 2027-01-01 | Neon | JANUS NOVA ONE v0.1->v1.0 trained, evaluated & packaged (DIA-91..98)
+- Trained 0.1 (16,198p, 20.7MB, 52C) & 1.0 (35,046p, 23.2MB, 51C, SHA d4d18be...) on RTX 4050; cold replay  .0, Stage 2   ADAPTER_ERROR.
+- 1.0 cold eval: **80.90%** bin D=24/32 (**78.65%** D=32, +6.0 vs v0.1), **100%** null/poison-free/recall/router/mod_arith, **97.2** physics, **87.8** poly, **26.9** seq (+11.9), **91.7%** VI plan, **0.0576** MSE.
+- Built standalone Kaggle notebook, fixed HTTP demo JSON serialization, & verified isolated JANUS_NOVA_ONE_RELEASE.zip (304 KB) outside Git.
+- Next: JANUS NOVA TWO multi-step neural/SSM predictor for chaotic sequences & >60-dim scaling.
