@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2631">DIA-86: Temporal World Models &amp; Multi-Step Planning</text>
+<text x="380" y="43" text-anchor="middle" font-size="11" fill="#566573">24 independent worlds/env; identical exploration buffers (zero peeking)</text>
+<line x1="65" y1="320.0" x2="730" y2="320.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="324.0" text-anchor="end" font-size="11" fill="#566573">0%</text>
+<line x1="65" y1="254.0" x2="730" y2="254.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="258.0" text-anchor="end" font-size="11" fill="#566573">25%</text>
+<line x1="65" y1="188.0" x2="730" y2="188.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="192.0" text-anchor="end" font-size="11" fill="#566573">50%</text>
+<line x1="65" y1="122.0" x2="730" y2="122.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="126.0" text-anchor="end" font-size="11" fill="#566573">75%</text>
+<line x1="65" y1="56.0" x2="730" y2="56.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="60.0" text-anchor="end" font-size="11" fill="#566573">100%</text>
+<rect x="79.0" y="285.9" width="35.7" height="34.1" fill="#95a5a6" rx="2"/>
+<text x="96.9" y="281.9" text-anchor="middle" font-size="9" fill="#2c3e50">13</text>
+<rect x="117.7" y="273.8" width="35.7" height="46.2" fill="#d68910" rx="2"/>
+<text x="135.6" y="269.8" text-anchor="middle" font-size="9" fill="#2c3e50">18</text>
+<rect x="156.5" y="277.7" width="35.7" height="42.3" fill="#8e44ad" rx="2"/>
+<text x="174.3" y="273.7" text-anchor="middle" font-size="9" fill="#2c3e50">16</text>
+<rect x="195.2" y="259.0" width="35.7" height="61.0" fill="#2980b9" rx="2"/>
+<text x="213.1" y="255.0" text-anchor="middle" font-size="9" fill="#2c3e50">23</text>
+<rect x="233.9" y="222.1" width="35.7" height="97.9" fill="#1e8449" rx="2"/>
+<text x="251.8" y="218.1" text-anchor="middle" font-size="9" fill="#2c3e50">37</text>
+<text x="175.8" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Aliased POMDP %</text>
+<rect x="300.7" y="188.9" width="35.7" height="131.1" fill="#95a5a6" rx="2"/>
+<text x="318.5" y="184.9" text-anchor="middle" font-size="9" fill="#2c3e50">50</text>
+<rect x="339.4" y="191.6" width="35.7" height="128.4" fill="#d68910" rx="2"/>
+<text x="357.3" y="187.6" text-anchor="middle" font-size="9" fill="#2c3e50">49</text>
+<rect x="378.1" y="190.4" width="35.7" height="129.6" fill="#8e44ad" rx="2"/>
+<text x="396.0" y="186.4" text-anchor="middle" font-size="9" fill="#2c3e50">49</text>
+<rect x="416.9" y="186.2" width="35.7" height="133.8" fill="#2980b9" rx="2"/>
+<text x="434.7" y="182.2" text-anchor="middle" font-size="9" fill="#2c3e50">51</text>
+<rect x="455.6" y="83.6" width="35.7" height="236.4" fill="#1e8449" rx="2"/>
+<text x="473.5" y="79.6" text-anchor="middle" font-size="9" fill="#2c3e50">90</text>
+<text x="397.5" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Delayed-3 Return %</text>
+<rect x="522.3" y="320.0" width="35.7" height="0.0" fill="#95a5a6" rx="2"/>
+<text x="540.2" y="316.0" text-anchor="middle" font-size="9" fill="#2c3e50">0</text>
+<rect x="561.1" y="320.0" width="35.7" height="0.0" fill="#d68910" rx="2"/>
+<text x="578.9" y="316.0" text-anchor="middle" font-size="9" fill="#2c3e50">0</text>
+<rect x="599.8" y="320.0" width="35.7" height="0.0" fill="#8e44ad" rx="2"/>
+<text x="617.7" y="316.0" text-anchor="middle" font-size="9" fill="#2c3e50">0</text>
+<rect x="638.5" y="320.0" width="35.7" height="0.0" fill="#2980b9" rx="2"/>
+<text x="656.4" y="316.0" text-anchor="middle" font-size="9" fill="#2c3e50">0</text>
+<rect x="677.3" y="89.0" width="35.7" height="231.0" fill="#1e8449" rx="2"/>
+<text x="695.1" y="85.0" text-anchor="middle" font-size="9" fill="#2c3e50">88</text>
+<text x="619.2" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Key-Door Plan %</text>
+<rect x="95" y="362" width="12" height="12" fill="#95a5a6" rx="2"/>
+<text x="111" y="372" font-size="10.5" fill="#2c3e50">Random</text>
+<rect x="230" y="362" width="12" height="12" fill="#d68910" rx="2"/>
+<text x="246" y="372" font-size="10.5" fill="#2c3e50">Reactive MLP</text>
+<rect x="365" y="362" width="12" height="12" fill="#8e44ad" rx="2"/>
+<text x="381" y="372" font-size="10.5" fill="#2c3e50">GRU</text>
+<rect x="500" y="362" width="12" height="12" fill="#2980b9" rx="2"/>
+<text x="516" y="372" font-size="10.5" fill="#2c3e50">Transformer</text>
+<rect x="635" y="362" width="12" height="12" fill="#1e8449" rx="2"/>
+<text x="651" y="372" font-size="10.5" fill="#2c3e50">World Model</text>
+</svg>

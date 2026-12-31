@@ -1,0 +1,139 @@
+{
+  "criteria": {
+    "c1_pomdp_and_planning_dominance": true,
+    "c2_delayed_consequence_return": true,
+    "c3_switching_dynamics_recovery": true,
+    "c4_integrity_and_gauntlet": true
+  },
+  "decision": "ADOPT_TEMPORAL_WORLD_MODEL",
+  "envs": {
+    "delayed_consequence_control": {
+      "causal_transformer": {
+        "return_pct": 50.68
+      },
+      "gru_recurrent": {
+        "return_pct": 49.1
+      },
+      "latent_world_model_planner": {
+        "return_pct": 89.53
+      },
+      "random_agent": {
+        "return_pct": 49.66
+      },
+      "reactive_mlp": {
+        "return_pct": 48.65
+      }
+    },
+    "hidden_state_pomdp": {
+      "causal_transformer": {
+        "success_pct": 23.12
+      },
+      "gru_recurrent": {
+        "success_pct": 16.04
+      },
+      "latent_world_model_planner": {
+        "success_pct": 37.08
+      },
+      "random_agent": {
+        "success_pct": 12.92
+      },
+      "reactive_mlp": {
+        "success_pct": 17.5
+      }
+    },
+    "key_door_planning_world": {
+      "causal_transformer": {
+        "success_pct": 0.0
+      },
+      "gru_recurrent": {
+        "success_pct": 0.0
+      },
+      "latent_world_model_planner": {
+        "success_pct": 87.5
+      },
+      "random_agent": {
+        "success_pct": 0.0
+      },
+      "reactive_mlp": {
+        "success_pct": 0.0
+      }
+    },
+    "switching_dynamics_world": {
+      "causal_transformer": {
+        "mse_1step": 0.48447,
+        "mse_4step": 0.51693
+      },
+      "gru_recurrent": {
+        "mse_1step": 0.49494,
+        "mse_4step": 0.50772
+      },
+      "latent_world_model_planner": {
+        "mse_1step": 0.05883,
+        "mse_4step": 0.06971
+      },
+      "random_agent": {
+        "mse_1step": 0.5,
+        "mse_4step": 0.8
+      },
+      "reactive_mlp": {
+        "mse_1step": 0.48268,
+        "mse_4step": 0.50656
+      }
+    }
+  },
+  "paired": {
+    "del_wm_minus_reactive_pp": [
+      40.87838,
+      37.61261,
+      44.48198
+    ],
+    "del_wm_minus_tr_pp": [
+      38.85135,
+      34.45946,
+      43.35586
+    ],
+    "pk_wm_minus_gru_pp": [
+      54.27083,
+      42.1875,
+      66.45833
+    ],
+    "pk_wm_minus_reactive_pp": [
+      53.54167,
+      40.9375,
+      66.25
+    ],
+    "sw_mse1_red_vs_gru_pct": [
+      86.20037,
+      81.64151,
+      89.82846
+    ],
+    "sw_mse1_red_vs_tr_pct": [
+      85.74669,
+      80.93848,
+      89.52098
+    ],
+    "sw_mse4_red_vs_gru_pct": [
+      84.65184,
+      81.14951,
+      87.71629
+    ],
+    "sw_mse4_red_vs_tr_pct": [
+      84.10584,
+      80.27487,
+      87.59795
+    ]
+  },
+  "replay_check": {
+    "max_score_diff": 0.0,
+    "passed": true,
+    "worlds_replayed": 10
+  },
+  "schema": "balah-dia86-curated-v1",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "stage2_has_adapter_error": false
+}
