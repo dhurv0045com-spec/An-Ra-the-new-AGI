@@ -88,7 +88,8 @@ def main() -> None:
     raw = serialize_pinned_notebook(nb)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes(raw)
-    verify = verify_pinned_notebook_bytes(raw, expected_source_commit=sha)
+    verify = verify_pinned_notebook_bytes(args.out, nb)
+    assert verify["match"] is True, f"Notebook byte verification failed: {verify}"
     print(json.dumps({"notebook": str(args.out), "bytes": len(raw), "source_commit": sha, "verified": verify}, indent=2))
 
 

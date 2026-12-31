@@ -1661,3 +1661,10 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - 1.0 cold eval: **80.90%** bin D=24/32 (**78.65%** D=32, +6.0 vs v0.1), **100%** null/poison-free/recall/router/mod_arith, **97.2** physics, **87.8** poly, **26.9** seq (+11.9), **91.7%** VI plan, **0.0576** MSE.
 - Built standalone Kaggle notebook, fixed HTTP demo JSON serialization, & verified isolated JANUS_NOVA_ONE_RELEASE.zip (304 KB) outside Git.
 - Next: JANUS NOVA TWO multi-step neural/SSM predictor for chaotic sequences & >60-dim scaling.
+
+### 2027-01-01 | Neon | JANUS NOVA 1 & 2 S20/S50/S100 Kaggle 2xT4 notebook pinned
+- Built janus_nova_two/ (S20 20.1M +0.3%, S50 50.7/50.4M -0.7%, S100 100.7/100.1M -0.6%); commit c403c3e1.
+- IVIL-ALG01 caught real SSM vanishing init (1.1e-4 -> 1.8e-3, cos  .346 -> 0.9993); A02 caught disconnected heads -> fixed with ACT depth pooling & pointwise causal epistemic temp (max_future_leak=0.0).
+- RTX 4050 pilot PASS (56s, 104 MB, 50-51C): Stage 0 **10/10 PASS**, Stage 1 **14/14 LIVE (  ADAPTER_ERROR)**, Stage 2 **PASS:2 FAIL:0**, IVIL v3 + T1..T8 + SUMMARY/ANALYSIS/RESUME zips.
+- Generated & byte-verified 
+otebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb (owner must push BALAH before Kaggle Run All).
