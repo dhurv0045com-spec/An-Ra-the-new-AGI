@@ -1,0 +1,476 @@
+{
+  "archive": "MERIDIAN_RESUME.zip",
+  "base": "f254dd707d45d18c50b64d139f124408a526fcc8",
+  "version": "08b51fa0b835523e5ab4283e9828291fda2cb80920076ef4a441bad7852485d6",
+  "workers": {
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "elapsed_minutes": 602.2572378105833,
+    "ten_hour_target_met": true,
+    "echo_available": false
+  },
+  "jobs": 54,
+  "updates": 589824,
+  "stages": {
+    "stage0": 54,
+    "before_training": 42,
+    "stage1": 54
+  },
+  "coverage": {
+    "robust-512": {
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "robust-0": {
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "janus2": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 4,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "meridian": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 4,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "united": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 4,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "united-307": {
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "united-311": {
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    },
+    "united-313": {
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "adapter_error": false
+    }
+  },
+  "devices": {
+    "Tesla T4": 54
+  },
+  "model_sizes": {
+    "20061979": 9,
+    "1731": 9,
+    "66275": 6,
+    "19216392": 18,
+    "1832456": 6,
+    "261251": 6
+  },
+  "optimizer_resume_files": 0,
+  "symbolic_files": 362,
+  "symbolic_panels": {
+    "rare": {
+      "baseline": 53,
+      "positive": 88,
+      "all": 110,
+      "random": 72,
+      "hit": 89
+    },
+    "repeat": {
+      "baseline": 52,
+      "positive": 88,
+      "all": 133,
+      "random": 57,
+      "hit": 79
+    },
+    "recurring": {
+      "baseline": 400,
+      "positive": 411,
+      "all": 430,
+      "random": 355,
+      "hit": 311
+    },
+    "stable": {
+      "baseline": 512,
+      "positive": 512,
+      "all": 512,
+      "random": 500,
+      "hit": 450
+    },
+    "independent": {
+      "baseline": 21,
+      "positive": 22,
+      "all": 19,
+      "random": 18,
+      "hit": 19
+    }
+  },
+  "late_studies": {
+    "DIA30": "replayed",
+    "DIA19": "replayed",
+    "DIA19D": "replayed",
+    "DIA20-23": "replayed",
+    "DIA24": "replayed",
+    "DIA25": "replayed",
+    "DIA26-28": "replayed",
+    "DIA29": "replayed"
+  },
+  "DIA31": {
+    "primary": {
+      "round": 1,
+      "rate": 0.3,
+      "run": "1798455372140062352",
+      "digest": "2872f010be610dfb7912a9fe26e9a8f9a3d33c4dcaab9eb81dbc3bc5391596b8",
+      "compact": [
+        1.3671875,
+        0.9336853027343751,
+        1.837158203125
+      ],
+      "reset": [
+        0.897216796875,
+        0.5615234375,
+        1.25732421875
+      ]
+    },
+    "passed": true,
+    "verified": 213,
+    "rates": {
+      "0.1": {
+        "n": 54,
+        "compact": {
+          "mean_pp": 1.8449571397569444,
+          "positive_lower": 54
+        },
+        "reset": {
+          "mean_pp": 0.8622911241319444,
+          "positive_lower": 54
+        }
+      },
+      "0.3": {
+        "n": 53,
+        "compact": {
+          "mean_pp": 1.3709878021816038,
+          "positive_lower": 53
+        },
+        "reset": {
+          "mean_pp": 0.46340654481132076,
+          "positive_lower": 31
+        }
+      },
+      "0.5": {
+        "n": 53,
+        "compact": {
+          "mean_pp": 0.7309247862617925,
+          "positive_lower": 53
+        },
+        "reset": {
+          "mean_pp": 0.02602631191037736,
+          "positive_lower": 3
+        }
+      },
+      "0.7": {
+        "n": 53,
+        "compact": {
+          "mean_pp": 0.14890274911556603,
+          "positive_lower": 20
+        },
+        "reset": {
+          "mean_pp": 0.02015311762971698,
+          "positive_lower": 5
+        }
+      }
+    },
+    "interrupted": {
+      "late/sweep/round-00213/1798490936672598885/study/interrupted.json": {
+        "lifetimes": 24,
+        "replay": true
+      }
+    }
+  },
+  "DIA32": {
+    "512": {
+      "totals": {
+        "clean": {
+          "0": 4901,
+          "15": 306,
+          "30": 128
+        },
+        "corrupt": {
+          "0": 5066,
+          "15": 1677,
+          "30": 752
+        }
+      },
+      "n_per_rate": 9216,
+      "paired": [
+        {
+          "seed": 401,
+          "0": 60,
+          "15": 378,
+          "30": 167
+        },
+        {
+          "seed": 409,
+          "0": 48,
+          "15": 431,
+          "30": 190
+        },
+        {
+          "seed": 419,
+          "0": 57,
+          "15": 562,
+          "30": 267
+        }
+      ],
+      "passed": true
+    },
+    "0": {
+      "totals": {
+        "clean": {
+          "0": 4631,
+          "15": 443,
+          "30": 206
+        },
+        "corrupt": {
+          "0": 4771,
+          "15": 1618,
+          "30": 698
+        }
+      },
+      "n_per_rate": 9216,
+      "paired": [
+        {
+          "seed": 401,
+          "0": 50,
+          "15": 348,
+          "30": 153
+        },
+        {
+          "seed": 409,
+          "0": 45,
+          "15": 385,
+          "30": 147
+        },
+        {
+          "seed": 419,
+          "0": 45,
+          "15": 442,
+          "30": 192
+        }
+      ],
+      "passed": true
+    }
+  },
+  "active": {
+    "512": {
+      "full": 7438,
+      "random": 4908,
+      "recent": 6977,
+      "positive": 7446,
+      "single": 6267,
+      "always": 7438,
+      "fixed": 2907,
+      "exact": 5190
+    },
+    "0": {
+      "full": 7252,
+      "random": 4574,
+      "recent": 6041,
+      "positive": 7105,
+      "single": 5876,
+      "always": 7252,
+      "fixed": 2907,
+      "exact": 5190
+    }
+  },
+  "interleaved_minus_blocked": {
+    "drift": [
+      0.6171875,
+      0.623046875,
+      0.642578125
+    ],
+    "long": [
+      0.015625,
+      0.2578125,
+      0.220703125
+    ],
+    "stable": [
+      0.091796875,
+      0.14453125,
+      0.140625
+    ],
+    "elastic": [
+      -0.140625,
+      -0.130859375,
+      -0.08984375
+    ],
+    "new_length": [
+      -0.17578125,
+      -0.111328125,
+      -0.134765625
+    ]
+  },
+  "scientifically_complete": false,
+  "integrity": {
+    "archive_sha256": "55da4e4fbbda37273670cec4dcecb2dbc69c3be4ee662ba525b8a705e328f516",
+    "crc_checked": 25068,
+    "matched_checkpoints": 54,
+    "unique_checkpoints": 54,
+    "lifetime_records": 14484
+  },
+  "echo_posthoc": {
+    "archive_sha256": "4070dc3cbed139e73c1a6fbb4fcc0a29bd81493741d0116b09acf37f40e0f821",
+    "missing": [
+      "stationary-192-751-echo/result.json",
+      "stationary-192-751-recurrent/result.json",
+      "stationary-192-751-local/result.json",
+      "stationary-192-751-recent/result.json",
+      "stationary-192-751-rates/result.json",
+      "changing-192-751-echo/result.json",
+      "changing-192-751-recurrent/result.json",
+      "changing-192-751-local/result.json",
+      "changing-192-751-recent/result.json",
+      "changing-192-751-rates/result.json"
+    ],
+    "paired_brier_gains": {
+      "96-stationary": {
+        "echo": {
+          "701": 0.0023160179456075034,
+          "727": 0.001298278570175171,
+          "751": 0.002099792162577311
+        },
+        "recurrent": {
+          "701": 0.00046686579783757526,
+          "727": -0.00045551608006159466,
+          "751": 0.00016875813404719034
+        },
+        "local": {
+          "701": 0.006716494758923848,
+          "727": 0.005871718128522237,
+          "751": 0.0073089599609375
+        },
+        "recent": {
+          "701": 0.003134747346242269,
+          "727": 0.0017306879162788391,
+          "751": 0.003036367396513621
+        },
+        "rates": {
+          "701": 0.002292446792125702,
+          "727": 0.0014453878005345662,
+          "751": 0.0023758908112843833
+        }
+      },
+      "96-changing": {
+        "echo": {
+          "701": 0.0038367236653963723,
+          "727": 0.003644173343976339,
+          "751": 0.003749882181485494
+        },
+        "recurrent": {
+          "701": -5.181382099787394e-05,
+          "727": 0.0001354565223058065,
+          "751": 0.0001355533798535665
+        },
+        "local": {
+          "701": 0.007485446830590566,
+          "727": 0.0074331338206926984,
+          "751": 0.008278779685497284
+        },
+        "recent": {
+          "701": 0.00379196306069692,
+          "727": 0.0036182825764020285,
+          "751": 0.0038280139366785684
+        },
+        "rates": {
+          "701": 0.003690419097741445,
+          "727": 0.0038034518559773764,
+          "751": 0.004017432530721028
+        }
+      },
+      "192-stationary": {
+        "echo": {
+          "701": 0.002229404946168264,
+          "727": 0.001709004243214925
+        },
+        "recurrent": {
+          "701": 0.0007203916708628336,
+          "727": 0.0006770888964335123
+        },
+        "local": {
+          "701": 0.0070765043298403425,
+          "727": 0.006228052079677582
+        },
+        "recent": {
+          "701": 0.0033974399169286094,
+          "727": 0.002189683417479197
+        },
+        "rates": {
+          "701": 0.002546625832716624,
+          "727": 0.0019579405585924783
+        }
+      },
+      "192-changing": {
+        "echo": {
+          "701": 0.0042230188846588135,
+          "727": 0.003796912729740143
+        },
+        "recurrent": {
+          "701": 0.00032392144203186035,
+          "727": 6.761650244394939e-05
+        },
+        "local": {
+          "701": 0.007789894938468933,
+          "727": 0.007579239706198375
+        },
+        "recent": {
+          "701": 0.004024078448613484,
+          "727": 0.003786486883958181
+        },
+        "rates": {
+          "701": 0.00400901585817337,
+          "727": 0.0038207496205965676
+        }
+      }
+    }
+  }
+}

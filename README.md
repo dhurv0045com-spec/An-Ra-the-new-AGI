@@ -1,8 +1,26 @@
 # BALAH | AnRq developmental intelligence
 
+**[Milestone IV | DIA-41](docs/BALAH/DIA41.md)** | Targeting one audit caught 360 of 432 late errors versus 146 at random. The gain over the fixed ranker remained uncertain.
+
+**[Milestone IV | DIA-40](docs/BALAH/DIA40.md)** | A frozen ranker trained on DIA-39 raised expected exact recovery from 53.97% to 62.62% across the registered noise mixture. It lost ground on clean interviews.
+
+**[Milestone IV | DIA-39](docs/BALAH/DIA39.md)** | Under a 36-answer ceiling, the gain from isolating one rival reversed in repeat. Echoed replies made rechecking worse than stopping.
+
+**[Milestone IV | DIA-38](docs/BALAH/DIA38.md)** | Guard localized 53 of 144 late errors. A separate reliable verification recovered nine additional rules.
+
+**[Milestone IV | DIA-37](docs/BALAH/DIA37.md)** | Four adaptive questions raised recovery from 70 to 116 of 192 rules with noisy initial labels. Late errors remain untested.
+
+**[Milestone IV | DIA-36](docs/BALAH/DIA36.md)** | Flex recovered 168/192 clean rules but missed the noise criterion. Early pruning is the next test.
+
+**[Milestone IV | DIA-35](docs/BALAH/DIA35.md)** | Context recovered 482/512 mixed Boolean rules. An exploratory final question raised that to 503/512.
+
+**[Milestone IV | DIA-34B](docs/BALAH/DIA34B.md)** | Refresh missed the replication criteria. A targeted refit recovered 20 missed parity rules from the same answers.
+
 **[Milestone IV | DIA-34](docs/BALAH/DIA34.md)** | Adaptive questions beat random selection twice. The comparison with fixed planning remains open.
 
 **[Milestone IV | DIA-33](docs/BALAH/DIA33.md)** | Forward and backward rule synthesis recovered 414 of 512 hidden functions exactly.
+
+**[Meridian GPU results | DIA-31 and DIA-32](docs/BALAH/MERIDIAN_DIA32.md)** | All 54 jobs finished. Training with noisy demonstrations raised Janus United's exact recovery at 30% noise from 1.39% to 8.16%.
 
 **[Palantiri DIA-32 dual T4 notebook](notebooks/BALAH_PALANTIRI_DIA32_T4X2.ipynb)** | [Run guide and verification](docs/BALAH/DIA32.md). 54 training jobs and a 602-minute schedule.
 

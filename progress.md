@@ -1336,3 +1336,229 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 
 ### 2026-12-28 | Codex | BALAH integration
 - Combined DIA-34 and earlier work with remote Palantiri Level 10 and IVIL updates. Retained both activity histories.
+
+### 2026-12-28 | Codex | DIA-34B registration
+- Registered matched committee regeneration, frozen ranking updates and exploration on fresh inputs with noisy and clean twins. No outcomes inspected.
+
+### 2026-12-28 | Codex | DIA-34B | Implement candidate refresh and the exploration control
+- Added four arms, isolated teacher callbacks, paired noise copies, recovery trajectories and replay via Palantiri.
+- All platform preflight commands exited zero. The generic IVIL subject check rejected zero parameters at INFRA02. Retained zero and validated the applicable ARCH05 hook directly. No neural qualification claimed.
+- Corrected NumPy boolean serialization. Policy causal, bit-exact resume, Stage 0 and parity checks passed. Ruff clean and 26 tests passed. Full studies pending.
+
+### 2026-12-28 | Codex | DIA-34B | First cohort and secondary refit plan
+- Smoke replay matched. Study recovered 228/256 with refresh versus 219 frozen, missing both the positive lower bound and parity guard.
+- Independent scalar audit found a strictly lower-cost true rule in all 14 failed refresh parity worlds. Registered a post hoc matched library diagnostic before reviewing repeat.
+- Implemented a resumable teacher tool and scalar audit. Seven targeted tests passed. Full repeat and replay pending.
+
+### 2026-12-28 | Codex | DIA-34B | Matched post hoc search diagnostic
+- Study replay matched the protocol, all histories and summary. Added the registered 630 versus 630 fixed-transcript refit with complete scalar library parity and decision replay.
+- Ruff clean and 28 tests passed across DIA-33 to DIA-34B. Full diagnostic execution pending.
+
+### 2026-12-28 | Codex | DIA-34B | Complete two cohorts, exact replays and the exploratory refit
+- Smoke, study and fresh repeat replayed identically. The independent scalar audit covered 2,560 study/repeat sessions including matched copies. All 28 tests passed and Ruff was clean.
+- Refresh recovered 228/256 and 241/256 versus frozen 219 and 237. Neither refresh nor exploration met the registered rule. Preserve frozen as default.
+- The uniform library recovered all 20 missed refresh parity rules without other exact changes. Mixed recovered none. All refits replayed. The targeted library includes every parity target.
+- Symbolic CPU only. No neural qualification or sealed confirmation. Raw histories remain outside Git in ../M4-a9e491e5.
+
+### 2026-12-28 | Codex | DIA-35 | Register the mixed-rule search comparison
+- Froze four arms and four panels, duplicate-function rejection, common fixed transcripts, matched proposal counts, failure attribution and gates before execution.
+- Palantiri brief and design completed. Platform preflight running. No results yet.
+
+### 2026-12-28 | Codex | DIA-35 | Implement public contradiction counts and held-out refits
+- Added mixed-rule worlds, common adaptive transcripts, matched wider beams, corruption pairs and counts for proposed and surviving subtrees. Integrated with the Palantiri campaign runner.
+- Required platform gates and calibrations exited zero, 528 distinct targets, direct ARCH05 and Stage 0 passed, exact transcript resume and scalar parity passed. Symbolic policy still outside neural INFRA02.
+- Ruff clean and 34 tests passed including comparison with scalar pair enumeration and legacy search. Full study pending.
+
+### 2026-12-28 | Codex | DIA-35 | Study observations and follow-up registration
+- Smoke replay matched. Context recovered 241/256 study targets versus 155 Wide and considered the truth in all 256. Independent post-run catalog audit found ten ambiguous Context misses.
+- Registered an exploratory last-question intervention before examining repeat. Raw observations remain outside Git.
+
+### 2026-12-28 | Codex | DIA-35 | Implement the last-question comparison
+- First full study replay matched. Added a public-only selector and required one final purchase, with refit parity on unchanged inputs and no teacher catalog exposure.
+- Eight DIA-35 tests passed, including flipping the last answer and checking the external catalog against enumeration. Exploratory comparison pending.
+
+### 2026-12-28 | Codex | DIA-35 | Two cohorts, exact replays and optional Context refit
+- Context recovered 241/256 twice versus Wide 155 and 167 at equal proposals and roughly twice the CPU time. Both Wide and Distinct comparisons cleared the gates.
+- Independent audit of 141,120 teacher functions found 22 ambiguous misses out of 30. Exploratory last question recovered 250 and 253 with no exact regressions. All replays matched.
+- Added --refit context to discovery and saved interviews. All 37 targeted tests passed. Raw evidence in ../M4-b56454bc. Symbolic CPU only, no sealed or neural confirmation.
+
+### 2026-12-28 | Codex | DIA-36 | Register unknown input counts and noisy acquisition
+- Froze four selectors, mixed-size targets, matched proposal and CPU allowances and decision criteria. Independent last-question comparison includes noise during acquisition.
+- Platform checks started. No study outcomes yet.
+
+### 2026-12-29 | Codex | DIA-36 | Implement size-flexible search and acquisition
+- Added three common-grammar refits plus a separate last question, both clean and noisy interviews, workload and CPU checks, scorecards, causal and exact recovery probes.
+- Palantiri checks and GAUNTLET calibrations exited zero. Stage 0, scalar parity and direct ARCH05 passed. Ruff clean and 43 tests passed. Full runs pending.
+
+### 2026-12-29 | Codex | DIA-36 | Freeze a noise-tolerant last question
+- Smoke and replay matched. All 12 noisy smoke cases used the fallback. Registered a secondary rule before inspecting full outcomes.
+- Added independent scalar scoring and counterfactual input checks. Main study running.
+
+### 2026-12-29 | Codex | DIA-36 | Implement the secondary question selector
+- The initial studies missed the noisy five-input guard. Added a public-only comparison that enforces reliable purchases and minimizes initial errors before voting.
+- Eight targeted tests passed, including a false candidate violating a purchase, and failure detection in the independent scalar audit. Fresh verification replays in progress.
+
+### 2026-12-29 | Codex | DIA-36 | Variable size, noise and the final question
+- Both full cohorts replayed identically. Flex recovered 168/192 clean vs Five 137 and Six 164. Noisy five-input reserved losses exceeded the two-point guard in both cohorts.
+- Last reached 180/192 clean but fell back on 191 noisy interviews. Tolerant gained 8 net exact noisy recoveries with intervals crossing zero. Secondary replays matched.
+- Enabled optional Flex refits on examples and saved interviews. All 46 tests passed. Raw results in ../M4-1f5e439a. No neural or sealed confirmation.
+
+### 2026-12-29 | Codex | DIA-37 | Register reliability and repair controls
+- Registered fixed label-independent interviews, three noise conditions, matched Flex, Repair and Trust search, and a final-only reranking control.
+- Palantiri brief and design completed. Required platform checks running. No experiment results yet.
+
+### 2026-12-29 | Codex | DIA-37 | Implement observation repair and trusted-source ablations
+- Shared DIA-36 grammar and selection logic, added grouped contradiction and label repair scoring, fixed public inputs, reversed reliability controls and an isolated final rerank.
+- All required platform checks exited zero, direct ARCH05, Stage 0, scalar and resume checks passed. Ruff clean and 52 tests passed including legacy Flex parity. Full results pending.
+
+### 2026-12-29 | Codex | DIA-37 | Register a question selection diagnostic
+- Initial study under initial noise retained 65/96 correct functions with Repair versus 47 with Flex but selected only 36 versus 34.
+- Registered the last four purchases and a cumulative candidate comparison before inspecting repeat. Keep the fixed study unchanged.
+
+### 2026-12-29 | Codex | DIA-37 | Implement a four-question intervention
+- Main study and both fresh replays matched. Repair cleared its criterion only on repeat. Reranking with triple trust recovered 10/192 rules under purchase corruption.
+- Added a weighted disagreement policy and an ablation retaining all five searches. Seven DIA-37 tests passed including future-answer perturbations. Follow-up execution pending.
+
+### 2026-12-29 | Codex | DIA-37 | Verify both cohorts and deliver the resumable interview
+- With two incorrect initial labels, adaptive Repair recovered 116/192 versus 70 fixed. Both exploratory checks passed. Union of earlier candidates did not improve recovery.
+- Five searches instead of one, with clean final answers. All primary and exploratory histories replayed. Independently rescored all worlds and checked input relevance and query separation.
+- Added the 24/32-example interview with saved replies. All 54 tests passed. Raw histories are outside Git in ../M4-a67805db. No neural training or sealed confirmation.
+
+### 2026-12-29 | Codex | DIA-38 | Register late contradictions and recovery
+- Froze five matched policies, four balanced flip positions, clean, late and mixed controls, localization metrics and decision criteria.
+- Palantiri brief and design completed. Platform preflight running. No DIA-38 outcomes yet.
+
+### 2026-12-29 | Codex | DIA-38 | Implement matched policies and late error tracing
+- Added fixed, last, active, review and guard with shared public fits, candidate tracking, balanced late and mixed cases, clean false alarms and per-turn curves.
+- Platform commands exited zero. Direct ARCH05 and Stage 0 checks passed. Fixed a lint finding on sharing the Active transcript with Review. Ruff and four focused tests passed including DIA-37 parity, resume and temporal checks. Full runs pending.
+
+### 2026-12-29 | Codex | DIA-38 | Register conditional verification
+- Late Guard reached 47/72 versus Active 42/72 in the study. The paired interval included zero. Registered a separate extra-label check on ambiguous cases before inspecting repeat.
+- Added an independent audit for timing, flag consistency, scalar predictions and recovery. Verification running.
+
+### 2026-12-29 | Codex | DIA-38 | Implement the extra verification comparison
+- Repeat Guard reached 47/72 versus Active 44/72 on late errors. Neither cohort established a positive lower bound.
+- Added a targeted and shuffled verification comparison with equal extra purchases. Five tests passed, including changing the extra answer and detecting corrupt histories.
+
+### 2026-12-29 | Codex | DIA-38 | Audit matched runs and deliver optional verification
+- Guard recovered 94/144 late rules versus Active 86/144, below the replication criterion. It localized 53 of 144 bad replies with one false flag.
+- On 90 ambiguous late interviews an extra reliable targeted answer raised recovery to 103/144 versus 94 random. Both exploratory checks passed. Raw histories in ../M4-52d31332.
+- Added opt-in Guard, Review and extra verification to resumable interviews. All 61 tests passed. Independent audits and replays matched. Symbolic evidence only.
+
+### 2026-12-29 | Codex | DIA-39 | Register conditional verification within 36 labels
+- Registered a common 35-label interview, stopping and verification policies, a full Guard control, and exact marginalization over reliable, independent and echoed replies.
+- Fixed hypotheses, exposure, query costs and paired gates before outcomes. Platform preflight in progress.
+
+### 2026-12-29 | Codex | DIA-39 | implement conditional verification
+- Commit a choice from 35 public observations and evaluate both possible replies with exact weights.
+- Preserve GAUNTLET's full exposure verdict and require G01 on the matched controls.
+
+### 2026-12-29 | Codex | DIA-39 | preflight and policy tests
+- Platform and GAUNTLET command checks exited zero. All six tests and Ruff passed including Guard parity, balanced corruption, final-answer chronology, resume and echo behavior.
+- Full campaigns and replay pending.
+
+### 2026-12-29 | Codex | DIA-39 | separate public shuffle and mixed corruption
+- The initial study lift over Split was 3.01 points with a paired interval including zero. Observed that the mixed early position equaled the first shuffled value divided by eight, rounded down, on 225/225 cases.
+- Registered a separate random stream, paired reruns and unchanged clean and late cases before inspecting repeat.
+
+### 2026-12-29 | Codex | DIA-39 | implement the correction and independent audit
+- Uncorrected study and repeat replays matched. Primary effects reversed in repeat. No promotion.
+- Named corruption stream reduced alignment from 225 to 9 cases. Included its registration in the plan. Added an independent choice and scalar branch audit. Eight tests passed. Full reruns pending.
+
+### 2026-12-29 | Codex | DIA-39 | verify both cohorts and resumable interviews
+- Corrected smoke, study and repeat replayed. All 225 independent audits matched, including unchanged clean and late branches. Raw runs outside Git in ../M4-53cd3006.
+- Isolate minus Split was +3.01 points then -3.24. G01 failed for variable exposure and passed on matched arms. Keep Active as default.
+- Added five CLI policies and interruption tests. All five new CLI tests passed.
+
+### 2026-12-29 | Codex | DIA-40 | register learned ranking on old corrections
+- Fixed eight public features, a conditional logit, shuffled supervision, a fixed penalty and Guard. Use both corrected DIA-39 cohorts for calibration only.
+- Registered fresh cohorts, matched exposure, clustered decision criteria and separate old-data cost before fitting.
+
+### 2026-12-29 | Codex | DIA-40 | freeze calibration before new worlds
+- Platform, GAUNTLET and IVIL commands exited zero. Verified both registered DIA-39 archive digests. Fitted two eight-coefficient models using 700 informative reply branches. Excluded 288 trivial and 308 missing-target branches.
+- Two independent calibration runs produced byte-identical weights. First trial loop took 7.45 process seconds. No new DIA-40 outcomes inspected.
+
+### 2026-12-29 | Codex | DIA-40 | implement matched transfer campaign
+- Added the common Guard interview, decision alternatives, eight learned parameters per ranker, clustered bootstrap and new transfer mode. Five tests passed including optimizer checks, exact fallback parity, causal chronology and interrupted replay.
+- Fresh campaigns and independent audits pending.
+
+### 2026-12-29 | Codex | DIA-40 | register a clean-data safeguard
+- The first full cohort passed the primary threshold at +8.95 points against Guard. Clean prefixes lost 5.5 expected recoveries.
+- Registered a separate exploratory veto for decisions matching all public answers before inspecting repeat. No change to primary scoring.
+
+### 2026-12-29 | Codex | DIA-40 | verify transfer and test agreement safeguard
+- On new functions, learned minus Guard gained 8.95 and 8.33 points under independent final error. All registered comparisons passed. Both full cohorts and smoke replayed. Repeat replay restarted after disconnection.
+- Independent checks reconstructed 5,184 full-cohort rankings. The agreement veto lost 5.5 and 4.5 expected recoveries overall. Keep Active as default and offer learned ranking via CLI.
+- All 82 DIA-33 through DIA-40 tests passed. Ruff passed for all 12 changed Python files. Raw runs are outside Git in ../M4-3c35d5e9. Symbolic evidence only.
+
+### 2026-12-29 | Codex | DIA-41 | register adaptive source tracking
+- Froze fresh streams with an unannounced source swap, one paid delayed audit, two fixed selectors, source-specific and pooled memory, and higher-cost diagnostics.
+- Registered paired whole-stream comparisons and per-size guardrails. Palantiri and GAUNTLET preflight in progress.
+
+### 2026-12-29 | Codex | DIA-41 | implement chronological tracking and evaluation
+- Added paid post-decision checks, hidden swaps, frozen Guard and Learned controls, source and pooled memory, a three-check diagnostic and a privileged comparator.
+- Generated 936 unique worlds including smoke. A short engineering probe found no causal leak. Full evaluation pending.
+
+### 2026-12-29 | Codex | DIA-41 | qualify the stream implementation
+- Palantiri platform checks, GAUNTLET selfcheck and both calibrations exited zero. Ruff and five tests passed including balanced switches, fresh targets, whole-stream bootstrap, interruption and Guard parity.
+- Full campaigns and replays pending.
+
+### 2026-12-29 | Codex | DIA-41 | freeze sensitivity to random audit selection
+- Registered exact averaging over random audit choices and a cost curve for zero to three checks before inspecting full outcomes. The primary decision still uses realized audits.
+
+### 2026-12-29 | Codex | DIA-41 | register targeted post-decision audits
+- Study recovered 308/432 with Recent versus 310 Learned, 305 Guard and 315 with three checks. The primary criterion failed.
+- Registered a same-cost targeted audit before inspecting repeat. The stress test must propagate uncertainty to future source memory.
+
+### 2026-12-29 | Codex | DIA-41 | compare targeted audits and register a cost diagnostic
+- Both full cohorts executed. Recent failed the main criterion. Targeted hit 360 of 432 misleading replies versus 146 at random but recovered 620 versus 616 rules with Learned. No promotion.
+- Added offline reconstruction, sensitivity, temporal error propagation and a resumable two-step interview. Nine focused tests passed. Registered a separate post hoc cost study. Full replays and final audit in progress.
+
+### 2026-12-29 | Codex | DIA-41 | audit both cohorts and ship optional source tracking
+- All 936 histories replayed, including 72 smoke worlds. Independent scalar audits matched 4,320 full-cohort decisions. Recent recovered 606/864 versus 616 Learned. No promotion.
+- Targeted recovered 620 and zero-check Any 621 with 90 false flags. Both fell behind Learned under final-answer noise. Added explicit unverified warnings and check-cost controls.
+- All 99 DIA-33 through DIA-41 regression tests and Ruff passed. Raw runs outside Git in ../M4-2de209a2. No neural or sealed result.
+
+### 2026-12-29 | Codex | Meridian | verify owner GPU results for DIA-31 and DIA-32
+- The later MERIDIAN_RESUME.zip contains 54/54 completed jobs in 602.26 minutes. Verified ZIP integrity, all 54 checkpoint hashes and 14,484 lifetime records without loading model objects. Both registered primary checks passed.
+- Excluded the interrupted round 213. Separate Echo archive supplied 50/60 historical comparisons. No new training launched. GPU parity is recorded by the source run.
+- Added a read-only audit, curated report and metrics. Two focused tests and Ruff passed. Kept private archives outside Git.
+
+### 2026-12-29 | Codex | Meridian | recover earlier DIA results
+- Mapped DIA-03 through DIA-32 in the owner archive. Verified per-history totals and purchase counts across 24 Meridian runs and matched eight later study digests.
+- On three mixed full-feedback 19.2M runs, uncertainty gained 251/3,072 answers. At 80% confidence the model covered 49.30% of 21,504 panel queries with 95.03% accepted accuracy.
+- Checked report links and table structure. This is a read-only archive analysis, with no new training or standalone selector reruns.
+
+### 2026-12-29 | Codex | Janus United | DIA-01 to DIA-42 transfer and corrections
+- Ran six frozen 20,061,979-parameter models on three 42-part blocks and follow-ups. Adapted symbolic tasks are distinct from the original campaigns. No training. Raw evidence in ../United42-20261229-143114.
+- Guarded acquisition beat equal-cost controls on both switch tests in 12/12 checkpoint-block pairs. DIA-36 Flex lifted coverage to 313/480. Committee recovered 298 and Janus 244-245.
+- Cold replay matched six permutation runs. Rescored Boolean programs. Retained Stage 0 bias diagnosis and block 2 G02 regression. No sealed result. All 24 focused tests passed.
+
+### 2026-12-29 | Codex | DIA-43 | Expanded search and paired Janus inputs
+- Evaluated six frozen 20M checkpoints on four blocks with 960 distinct input orders. Kept receipts in ../United43-20261229-1548. Stopped an initial batch mismatch and passed serial and grouped checks after fixed-size padding.
+- Coverage rose from 304 to 456 of 480. Revised committee recovered 315 versus 277. Paired Janus inputs reached 321–328 on another 480, below voting at 331.
+- Independent rescore matched, report links and panel totals checked, Ruff clean and 38 focused tests passed. No new training or sealed confirmation.
+
+### 2026-12-29 | Codex | DIA-44 | Three-question planning with noisy replies
+- Evaluated six 20M Janus checkpoints and matched symbolic controls across 480 worlds. Scored all eight reply paths per policy. Raw evidence in ../United44-20261229-2057.
+- At 25% simulated error, noise-aware Janus rose from 30.11% to 41.24% mean exact recovery. Greedy committee reached 42.53%. Planning and both warning thresholds missed criteria.
+- Independent rescore matched, 30 tests and Ruff passed. No training or sealed confirmation.
+
+### 2026-12-30 | Codex | Janus Prime | DIA-45 through DIA-55
+- Fine-tuned three 20M United seeds for 4,096 updates each. Kept handoffs, controls and receipts in ../Prime55-20261230-0156.
+- Recovered 335-338/480 standard tasks. HOLD after 0/48 repeated-input cases. Separate search repair reached 40-41/48 fresh cases with the original questions.
+- Cold rescore, restart parity, applicable numeric gates, Ruff and 57 focused tests passed. No sealed confirmation.
+
+### 2026-12-30 | Codex | Janus Nova | DIA-56 through DIA-63
+- Built executable binary program induction, counterexample questions, bounded context recall, composition, audit-gated revision and function-preserving growth. Preserved failed controls under ../Nova56-20261230.
+- Completed four initial CPU fits and eight continuations. Active demo recovered 10,111/11,264 bits on 176 fresh tasks. Symbolic solved more full tasks. Extra depth remains unproven.
+- Verified independent program replay, clean portable demo, 69 tests, numeric checks and untrained 20M/50M CPU forward passes. No Kaggle submission, large training or sealed confirmation.
+
+### 2026-12-31 | Codex | Janus Nova | DIA-64 through DIA-68 Kaggle notebook
+- Built notebooks/BALAH_JANUS_NOVA_T4X2.ipynb for a 315-minute offline schedule, two seeds, seven fits each and separate result and recovery exports.
+- Verified the 35-cell CPU rehearsal, 12 tests, 12 platform checks, all 14 tiny fits, both ZIP inventories, exact restart and the 88-task panel with miniature models.
+- RTX 4050 checked small training, full forward passes and eight applicable 49.35M preflight gates. No large training, Kaggle submission or promotion.
+
+### 2026-12-31 | Codex | Janus Nova Lite offline notebook
+- Packed 968,239 bytes with the same schedule, slim replay inputs and a post-training compact demo. Recovery is version-specific.
+- Offline CPU run passed 12 tests and 12 platform checks, all 14 miniature weight digests matched, both ZIPs verified. Full Kaggle study pending.

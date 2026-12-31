@@ -1,0 +1,2268 @@
+{
+ "blocks": {
+  "938000000": {
+   "arms": {
+    "committee": {
+     "exact": 165,
+     "heldout": 37258,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      21,
+      11,
+      9,
+      11,
+      17,
+      13
+     ],
+     "vs_original": {
+      "delta_pp": 8.333,
+      "interval_pp": [
+       4.167,
+       12.5
+      ],
+      "losses": 4,
+      "wins": 24
+     }
+    },
+    "fixed": {
+     "exact": 134,
+     "heldout": 36415,
+     "per_panel": [
+      19,
+      24,
+      23,
+      8,
+      16,
+      7,
+      6,
+      8,
+      12,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -12.917,
+      "interval_pp": [
+       -17.5,
+       -8.75
+      ],
+      "losses": 32,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-401-clean": {
+     "exact": 122,
+     "heldout": 35894,
+     "per_panel": [
+      18,
+      24,
+      22,
+      6,
+      13,
+      6,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -17.917,
+      "interval_pp": [
+       -22.917,
+       -13.333
+      ],
+      "losses": 44,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-401-corrupt": {
+     "exact": 122,
+     "heldout": 35919,
+     "per_panel": [
+      18,
+      24,
+      22,
+      6,
+      13,
+      6,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -17.917,
+      "interval_pp": [
+       -22.917,
+       -13.333
+      ],
+      "losses": 44,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-409-clean": {
+     "exact": 122,
+     "heldout": 35894,
+     "per_panel": [
+      18,
+      24,
+      22,
+      6,
+      13,
+      6,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -17.917,
+      "interval_pp": [
+       -22.917,
+       -13.333
+      ],
+      "losses": 44,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-409-corrupt": {
+     "exact": 123,
+     "heldout": 35936,
+     "per_panel": [
+      18,
+      24,
+      22,
+      6,
+      14,
+      6,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -17.5,
+      "interval_pp": [
+       -22.5,
+       -12.917
+      ],
+      "losses": 43,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-419-clean": {
+     "exact": 122,
+     "heldout": 35894,
+     "per_panel": [
+      18,
+      24,
+      22,
+      6,
+      13,
+      6,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -17.917,
+      "interval_pp": [
+       -22.917,
+       -13.333
+      ],
+      "losses": 44,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-419-corrupt": {
+     "exact": 122,
+     "heldout": 35894,
+     "per_panel": [
+      18,
+      24,
+      22,
+      6,
+      13,
+      6,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -17.917,
+      "interval_pp": [
+       -22.917,
+       -13.333
+      ],
+      "losses": 44,
+      "wins": 1
+     }
+    },
+    "mix/robust-512-401-clean": {
+     "exact": 162,
+     "heldout": 37162,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      20,
+      11,
+      8,
+      11,
+      16,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.333,
+       0.417
+      ],
+      "losses": 4,
+      "wins": 1
+     }
+    },
+    "mix/robust-512-401-corrupt": {
+     "exact": 162,
+     "heldout": 37154,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      20,
+      11,
+      8,
+      11,
+      16,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.333,
+       0.417
+      ],
+      "losses": 4,
+      "wins": 1
+     }
+    },
+    "mix/robust-512-409-clean": {
+     "exact": 161,
+     "heldout": 37159,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      20,
+      11,
+      8,
+      11,
+      15,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -1.667,
+      "interval_pp": [
+       -3.75,
+       0.0
+      ],
+      "losses": 5,
+      "wins": 1
+     }
+    },
+    "mix/robust-512-409-corrupt": {
+     "exact": 163,
+     "heldout": 37182,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      20,
+      11,
+      8,
+      12,
+      16,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -2.917,
+       1.25
+      ],
+      "losses": 4,
+      "wins": 2
+     }
+    },
+    "mix/robust-512-419-clean": {
+     "exact": 164,
+     "heldout": 37192,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      21,
+      11,
+      8,
+      11,
+      17,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -0.417,
+      "interval_pp": [
+       -2.083,
+       0.833
+      ],
+      "losses": 2,
+      "wins": 1
+     }
+    },
+    "mix/robust-512-419-corrupt": {
+     "exact": 163,
+     "heldout": 37159,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      20,
+      11,
+      8,
+      12,
+      16,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -2.917,
+       1.25
+      ],
+      "losses": 4,
+      "wins": 2
+     }
+    },
+    "narrow": {
+     "exact": 153,
+     "heldout": 37009,
+     "per_panel": [
+      23,
+      24,
+      24,
+      12,
+      21,
+      9,
+      5,
+      8,
+      13,
+      14
+     ],
+     "vs_committee": {
+      "delta_pp": -5.0,
+      "interval_pp": [
+       -9.167,
+       -0.417
+      ],
+      "losses": 21,
+      "wins": 9
+     }
+    },
+    "old_janus/robust-512-401-clean": {
+     "exact": 120,
+     "heldout": 35788,
+     "per_panel": [
+      18,
+      24,
+      22,
+      5,
+      13,
+      5,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-401-corrupt": {
+     "exact": 120,
+     "heldout": 35788,
+     "per_panel": [
+      18,
+      24,
+      22,
+      5,
+      13,
+      5,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-409-clean": {
+     "exact": 120,
+     "heldout": 35788,
+     "per_panel": [
+      18,
+      24,
+      22,
+      5,
+      13,
+      5,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-409-corrupt": {
+     "exact": 121,
+     "heldout": 35830,
+     "per_panel": [
+      18,
+      24,
+      22,
+      5,
+      14,
+      5,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -18.333,
+      "interval_pp": [
+       -23.333,
+       -13.75
+      ],
+      "losses": 44,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-419-clean": {
+     "exact": 120,
+     "heldout": 35788,
+     "per_panel": [
+      18,
+      24,
+      22,
+      5,
+      13,
+      5,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-419-corrupt": {
+     "exact": 120,
+     "heldout": 35788,
+     "per_panel": [
+      18,
+      24,
+      22,
+      5,
+      13,
+      5,
+      5,
+      7,
+      10,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "original": {
+     "exact": 145,
+     "heldout": 36774,
+     "per_panel": [
+      22,
+      24,
+      24,
+      10,
+      19,
+      8,
+      5,
+      8,
+      12,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -8.333,
+      "interval_pp": [
+       -12.5,
+       -4.167
+      ],
+      "losses": 24,
+      "wins": 4
+     }
+    },
+    "soft": {
+     "exact": 158,
+     "heldout": 36968,
+     "per_panel": [
+      22,
+      24,
+      24,
+      13,
+      22,
+      11,
+      8,
+      8,
+      14,
+      12
+     ],
+     "vs_committee": {
+      "delta_pp": -2.917,
+      "interval_pp": [
+       -5.833,
+       0.0
+      ],
+      "losses": 10,
+      "wins": 3
+     }
+    }
+   },
+   "coverage": [
+    155,
+    229
+   ],
+   "repeated_functions": 4,
+   "stage2": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "timing": {
+    "build_seconds": 1.0929999999934807,
+    "bytes": 38888640,
+    "chains": 1215270,
+    "expand_seconds": 10.94199999968987,
+    "flex_seconds": 8.465000000433065
+   }
+  },
+  "939000000": {
+   "arms": {
+    "committee": {
+     "exact": 150,
+     "heldout": 37169,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      14,
+      6,
+      12,
+      9,
+      11
+     ],
+     "vs_original": {
+      "delta_pp": 7.5,
+      "interval_pp": [
+       2.917,
+       12.083
+      ],
+      "losses": 8,
+      "wins": 26
+     }
+    },
+    "fixed": {
+     "exact": 119,
+     "heldout": 36154,
+     "per_panel": [
+      19,
+      24,
+      23,
+      7,
+      13,
+      10,
+      3,
+      7,
+      5,
+      8
+     ],
+     "vs_committee": {
+      "delta_pp": -12.917,
+      "interval_pp": [
+       -17.917,
+       -8.333
+      ],
+      "losses": 34,
+      "wins": 3
+     }
+    },
+    "janus/robust-512-401-clean": {
+     "exact": 104,
+     "heldout": 35522,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      9,
+      1,
+      5,
+      5,
+      6
+     ],
+     "vs_committee": {
+      "delta_pp": -19.167,
+      "interval_pp": [
+       -24.583,
+       -14.167
+      ],
+      "losses": 47,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-401-corrupt": {
+     "exact": 104,
+     "heldout": 35522,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      9,
+      1,
+      5,
+      5,
+      6
+     ],
+     "vs_committee": {
+      "delta_pp": -19.167,
+      "interval_pp": [
+       -24.583,
+       -14.167
+      ],
+      "losses": 47,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-409-clean": {
+     "exact": 104,
+     "heldout": 35522,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      9,
+      1,
+      5,
+      5,
+      6
+     ],
+     "vs_committee": {
+      "delta_pp": -19.167,
+      "interval_pp": [
+       -24.583,
+       -14.167
+      ],
+      "losses": 47,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-409-corrupt": {
+     "exact": 104,
+     "heldout": 35519,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      9,
+      1,
+      5,
+      5,
+      6
+     ],
+     "vs_committee": {
+      "delta_pp": -19.167,
+      "interval_pp": [
+       -24.583,
+       -14.167
+      ],
+      "losses": 47,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-419-clean": {
+     "exact": 104,
+     "heldout": 35522,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      9,
+      1,
+      5,
+      5,
+      6
+     ],
+     "vs_committee": {
+      "delta_pp": -19.167,
+      "interval_pp": [
+       -24.583,
+       -14.167
+      ],
+      "losses": 47,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-419-corrupt": {
+     "exact": 104,
+     "heldout": 35522,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      9,
+      1,
+      5,
+      5,
+      6
+     ],
+     "vs_committee": {
+      "delta_pp": -19.167,
+      "interval_pp": [
+       -24.583,
+       -14.167
+      ],
+      "losses": 47,
+      "wins": 1
+     }
+    },
+    "mix/robust-512-401-clean": {
+     "exact": 150,
+     "heldout": 37150,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      17,
+      14,
+      6,
+      12,
+      8,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": 0.0,
+      "interval_pp": [
+       -2.5,
+       2.083
+      ],
+      "losses": 4,
+      "wins": 4
+     }
+    },
+    "mix/robust-512-401-corrupt": {
+     "exact": 148,
+     "heldout": 37075,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      14,
+      6,
+      12,
+      8,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -2.917,
+       1.25
+      ],
+      "losses": 4,
+      "wins": 2
+     }
+    },
+    "mix/robust-512-409-clean": {
+     "exact": 148,
+     "heldout": 37056,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      14,
+      6,
+      11,
+      8,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -2.917,
+       1.25
+      ],
+      "losses": 4,
+      "wins": 2
+     }
+    },
+    "mix/robust-512-409-corrupt": {
+     "exact": 147,
+     "heldout": 37055,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      14,
+      6,
+      10,
+      9,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -2.917,
+       0.0
+      ],
+      "losses": 3,
+      "wins": 0
+     }
+    },
+    "mix/robust-512-419-clean": {
+     "exact": 148,
+     "heldout": 37043,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      14,
+      6,
+      11,
+      8,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -2.917,
+       1.25
+      ],
+      "losses": 4,
+      "wins": 2
+     }
+    },
+    "mix/robust-512-419-corrupt": {
+     "exact": 149,
+     "heldout": 37118,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      14,
+      6,
+      12,
+      8,
+      11
+     ],
+     "vs_committee": {
+      "delta_pp": -0.417,
+      "interval_pp": [
+       -2.5,
+       1.667
+      ],
+      "losses": 4,
+      "wins": 3
+     }
+    },
+    "narrow": {
+     "exact": 144,
+     "heldout": 36772,
+     "per_panel": [
+      24,
+      24,
+      24,
+      10,
+      18,
+      11,
+      3,
+      7,
+      10,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -2.5,
+      "interval_pp": [
+       -7.083,
+       1.667
+      ],
+      "losses": 19,
+      "wins": 13
+     }
+    },
+    "old_janus/robust-512-401-clean": {
+     "exact": 98,
+     "heldout": 35206,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      8,
+      1,
+      4,
+      2,
+      5
+     ],
+     "vs_committee": {
+      "delta_pp": -21.667,
+      "interval_pp": [
+       -27.083,
+       -16.667
+      ],
+      "losses": 52,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-401-corrupt": {
+     "exact": 98,
+     "heldout": 35206,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      8,
+      1,
+      4,
+      2,
+      5
+     ],
+     "vs_committee": {
+      "delta_pp": -21.667,
+      "interval_pp": [
+       -27.083,
+       -16.667
+      ],
+      "losses": 52,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-409-clean": {
+     "exact": 98,
+     "heldout": 35206,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      8,
+      1,
+      4,
+      2,
+      5
+     ],
+     "vs_committee": {
+      "delta_pp": -21.667,
+      "interval_pp": [
+       -27.083,
+       -16.667
+      ],
+      "losses": 52,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-409-corrupt": {
+     "exact": 98,
+     "heldout": 35203,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      8,
+      1,
+      4,
+      2,
+      5
+     ],
+     "vs_committee": {
+      "delta_pp": -21.667,
+      "interval_pp": [
+       -27.083,
+       -16.667
+      ],
+      "losses": 52,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-419-clean": {
+     "exact": 98,
+     "heldout": 35206,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      8,
+      1,
+      4,
+      2,
+      5
+     ],
+     "vs_committee": {
+      "delta_pp": -21.667,
+      "interval_pp": [
+       -27.083,
+       -16.667
+      ],
+      "losses": 52,
+      "wins": 0
+     }
+    },
+    "old_janus/robust-512-419-corrupt": {
+     "exact": 98,
+     "heldout": 35206,
+     "per_panel": [
+      17,
+      24,
+      23,
+      3,
+      11,
+      8,
+      1,
+      4,
+      2,
+      5
+     ],
+     "vs_committee": {
+      "delta_pp": -21.667,
+      "interval_pp": [
+       -27.083,
+       -16.667
+      ],
+      "losses": 52,
+      "wins": 0
+     }
+    },
+    "original": {
+     "exact": 132,
+     "heldout": 36415,
+     "per_panel": [
+      23,
+      24,
+      24,
+      10,
+      16,
+      10,
+      2,
+      7,
+      6,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -7.5,
+      "interval_pp": [
+       -12.083,
+       -2.917
+      ],
+      "losses": 26,
+      "wins": 8
+     }
+    },
+    "soft": {
+     "exact": 139,
+     "heldout": 36772,
+     "per_panel": [
+      23,
+      24,
+      24,
+      11,
+      16,
+      15,
+      2,
+      9,
+      6,
+      9
+     ],
+     "vs_committee": {
+      "delta_pp": -4.583,
+      "interval_pp": [
+       -8.333,
+       -1.25
+      ],
+      "losses": 15,
+      "wins": 4
+     }
+    }
+   },
+   "coverage": [
+    149,
+    227
+   ],
+   "repeated_functions": 10,
+   "stage2": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "timing": {
+    "build_seconds": 0.0,
+    "bytes": 38888640,
+    "chains": 1215270,
+    "expand_seconds": 11.716999999596737,
+    "flex_seconds": 8.6890000004787
+   }
+  },
+  "940000000": {
+   "arms": {
+    "committee": {
+     "exact": 167,
+     "heldout": 37326,
+     "per_panel": [
+      22,
+      24,
+      24,
+      12,
+      21,
+      13,
+      10,
+      10,
+      14,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": 0.0,
+      "interval_pp": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-401-clean": {
+     "exact": 119,
+     "heldout": 35880,
+     "per_panel": [
+      19,
+      24,
+      24,
+      4,
+      11,
+      4,
+      5,
+      7,
+      8,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -20.0,
+      "interval_pp": [
+       -25.0,
+       -15.417
+      ],
+      "losses": 49,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-401-corrupt": {
+     "exact": 119,
+     "heldout": 35877,
+     "per_panel": [
+      19,
+      24,
+      24,
+      4,
+      11,
+      4,
+      5,
+      7,
+      8,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -20.0,
+      "interval_pp": [
+       -25.0,
+       -15.417
+      ],
+      "losses": 49,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-409-clean": {
+     "exact": 119,
+     "heldout": 35882,
+     "per_panel": [
+      19,
+      24,
+      24,
+      4,
+      11,
+      4,
+      5,
+      7,
+      8,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -20.0,
+      "interval_pp": [
+       -25.0,
+       -15.417
+      ],
+      "losses": 49,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-409-corrupt": {
+     "exact": 119,
+     "heldout": 35880,
+     "per_panel": [
+      19,
+      24,
+      24,
+      4,
+      11,
+      4,
+      5,
+      7,
+      8,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -20.0,
+      "interval_pp": [
+       -25.0,
+       -15.417
+      ],
+      "losses": 49,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-419-clean": {
+     "exact": 119,
+     "heldout": 35880,
+     "per_panel": [
+      19,
+      24,
+      24,
+      4,
+      11,
+      4,
+      5,
+      7,
+      8,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -20.0,
+      "interval_pp": [
+       -25.0,
+       -15.417
+      ],
+      "losses": 49,
+      "wins": 1
+     }
+    },
+    "janus/robust-512-419-corrupt": {
+     "exact": 119,
+     "heldout": 35880,
+     "per_panel": [
+      19,
+      24,
+      24,
+      4,
+      11,
+      4,
+      5,
+      7,
+      8,
+      13
+     ],
+     "vs_committee": {
+      "delta_pp": -20.0,
+      "interval_pp": [
+       -25.0,
+       -15.417
+      ],
+      "losses": 49,
+      "wins": 1
+     }
+    },
+    "late": {
+     "exact": 168,
+     "heldout": 37399,
+     "per_panel": [
+      22,
+      24,
+      24,
+      11,
+      19,
+      12,
+      12,
+      12,
+      15,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": 0.417,
+      "interval_pp": [
+       -2.083,
+       2.917
+      ],
+      "losses": 4,
+      "wins": 5
+     }
+    },
+    "paired/robust-512-401-clean": {
+     "exact": 155,
+     "heldout": 37030,
+     "per_panel": [
+      20,
+      24,
+      24,
+      11,
+      19,
+      10,
+      9,
+      10,
+      11,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -5.0,
+      "interval_pp": [
+       -8.333,
+       -2.083
+      ],
+      "losses": 14,
+      "wins": 2
+     },
+     "vs_janus": {
+      "delta_pp": 15.0,
+      "interval_pp": [
+       10.833,
+       19.583
+      ],
+      "losses": 2,
+      "wins": 38
+     },
+     "vs_vote": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.75,
+       0.833
+      ],
+      "losses": 6,
+      "wins": 3
+     }
+    },
+    "paired/robust-512-401-corrupt": {
+     "exact": 154,
+     "heldout": 37087,
+     "per_panel": [
+      21,
+      24,
+      24,
+      8,
+      19,
+      11,
+      9,
+      9,
+      12,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -5.417,
+      "interval_pp": [
+       -8.75,
+       -2.083
+      ],
+      "losses": 16,
+      "wins": 3
+     },
+     "vs_janus": {
+      "delta_pp": 14.583,
+      "interval_pp": [
+       10.417,
+       19.167
+      ],
+      "losses": 2,
+      "wins": 37
+     },
+     "vs_vote": {
+      "delta_pp": -1.667,
+      "interval_pp": [
+       -4.167,
+       0.833
+      ],
+      "losses": 7,
+      "wins": 3
+     }
+    },
+    "paired/robust-512-409-clean": {
+     "exact": 154,
+     "heldout": 37091,
+     "per_panel": [
+      21,
+      24,
+      24,
+      9,
+      19,
+      11,
+      9,
+      9,
+      11,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -5.417,
+      "interval_pp": [
+       -8.75,
+       -2.5
+      ],
+      "losses": 15,
+      "wins": 2
+     },
+     "vs_janus": {
+      "delta_pp": 14.583,
+      "interval_pp": [
+       10.417,
+       19.167
+      ],
+      "losses": 2,
+      "wins": 37
+     },
+     "vs_vote": {
+      "delta_pp": -1.667,
+      "interval_pp": [
+       -4.167,
+       0.833
+      ],
+      "losses": 7,
+      "wins": 3
+     }
+    },
+    "paired/robust-512-409-corrupt": {
+     "exact": 155,
+     "heldout": 37079,
+     "per_panel": [
+      21,
+      24,
+      24,
+      10,
+      19,
+      9,
+      9,
+      9,
+      13,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -5.0,
+      "interval_pp": [
+       -8.333,
+       -2.083
+      ],
+      "losses": 14,
+      "wins": 2
+     },
+     "vs_janus": {
+      "delta_pp": 15.0,
+      "interval_pp": [
+       10.833,
+       20.0
+      ],
+      "losses": 2,
+      "wins": 38
+     },
+     "vs_vote": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.75,
+       1.25
+      ],
+      "losses": 6,
+      "wins": 3
+     }
+    },
+    "paired/robust-512-419-clean": {
+     "exact": 154,
+     "heldout": 37096,
+     "per_panel": [
+      21,
+      24,
+      24,
+      9,
+      19,
+      10,
+      9,
+      9,
+      12,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -5.417,
+      "interval_pp": [
+       -8.75,
+       -2.083
+      ],
+      "losses": 15,
+      "wins": 2
+     },
+     "vs_janus": {
+      "delta_pp": 14.583,
+      "interval_pp": [
+       10.417,
+       19.167
+      ],
+      "losses": 2,
+      "wins": 37
+     },
+     "vs_vote": {
+      "delta_pp": -1.667,
+      "interval_pp": [
+       -4.167,
+       0.417
+      ],
+      "losses": 6,
+      "wins": 2
+     }
+    },
+    "paired/robust-512-419-corrupt": {
+     "exact": 155,
+     "heldout": 37061,
+     "per_panel": [
+      21,
+      24,
+      24,
+      10,
+      19,
+      9,
+      8,
+      10,
+      13,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -5.0,
+      "interval_pp": [
+       -8.333,
+       -2.083
+      ],
+      "losses": 14,
+      "wins": 2
+     },
+     "vs_janus": {
+      "delta_pp": 15.0,
+      "interval_pp": [
+       10.417,
+       20.0
+      ],
+      "losses": 2,
+      "wins": 38
+     },
+     "vs_vote": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.333,
+       0.833
+      ],
+      "losses": 5,
+      "wins": 2
+     }
+    },
+    "shuffled": {
+     "exact": 159,
+     "heldout": 37092,
+     "per_panel": [
+      22,
+      24,
+      24,
+      12,
+      19,
+      9,
+      9,
+      10,
+      15,
+      15
+     ],
+     "vs_committee": {
+      "delta_pp": -3.333,
+      "interval_pp": [
+       -6.25,
+       -0.417
+      ],
+      "losses": 11,
+      "wins": 3
+     }
+    },
+    "vote4": {
+     "exact": 158,
+     "heldout": 37083,
+     "per_panel": [
+      21,
+      24,
+      24,
+      10,
+      19,
+      12,
+      8,
+      11,
+      12,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -3.75,
+      "interval_pp": [
+       -6.667,
+       -0.833
+      ],
+      "losses": 11,
+      "wins": 2
+     }
+    }
+   },
+   "coverage": [
+    147,
+    227
+   ],
+   "repeated_functions": 17,
+   "stage2": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "timing": {
+    "build_seconds": 0.984000000054948,
+    "bytes": 38888640,
+    "chains": 1215270,
+    "expand_seconds": 9.192999999853782,
+    "flex_seconds": 8.260000000009313
+   }
+  },
+  "941000000": {
+   "arms": {
+    "committee": {
+     "exact": 176,
+     "heldout": 37342,
+     "per_panel": [
+      23,
+      24,
+      24,
+      16,
+      19,
+      15,
+      11,
+      9,
+      19,
+      16
+     ],
+     "vs_committee": {
+      "delta_pp": 0.0,
+      "interval_pp": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-401-clean": {
+     "exact": 131,
+     "heldout": 36021,
+     "per_panel": [
+      21,
+      24,
+      21,
+      8,
+      15,
+      10,
+      6,
+      3,
+      13,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-401-corrupt": {
+     "exact": 131,
+     "heldout": 36021,
+     "per_panel": [
+      21,
+      24,
+      21,
+      8,
+      15,
+      10,
+      6,
+      3,
+      13,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-409-clean": {
+     "exact": 131,
+     "heldout": 36021,
+     "per_panel": [
+      21,
+      24,
+      21,
+      8,
+      15,
+      10,
+      6,
+      3,
+      13,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-409-corrupt": {
+     "exact": 131,
+     "heldout": 36021,
+     "per_panel": [
+      21,
+      24,
+      21,
+      8,
+      15,
+      10,
+      6,
+      3,
+      13,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-419-clean": {
+     "exact": 132,
+     "heldout": 36052,
+     "per_panel": [
+      21,
+      24,
+      21,
+      8,
+      15,
+      10,
+      6,
+      3,
+      14,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -18.333,
+      "interval_pp": [
+       -23.333,
+       -13.75
+      ],
+      "losses": 44,
+      "wins": 0
+     }
+    },
+    "janus/robust-512-419-corrupt": {
+     "exact": 131,
+     "heldout": 36021,
+     "per_panel": [
+      21,
+      24,
+      21,
+      8,
+      15,
+      10,
+      6,
+      3,
+      13,
+      10
+     ],
+     "vs_committee": {
+      "delta_pp": -18.75,
+      "interval_pp": [
+       -23.75,
+       -14.167
+      ],
+      "losses": 45,
+      "wins": 0
+     }
+    },
+    "late": {
+     "exact": 184,
+     "heldout": 37551,
+     "per_panel": [
+      23,
+      24,
+      24,
+      16,
+      19,
+      17,
+      15,
+      11,
+      19,
+      16
+     ],
+     "vs_committee": {
+      "delta_pp": 3.333,
+      "interval_pp": [
+       0.833,
+       6.25
+      ],
+      "losses": 2,
+      "wins": 10
+     }
+    },
+    "paired/robust-512-401-clean": {
+     "exact": 166,
+     "heldout": 37113,
+     "per_panel": [
+      23,
+      24,
+      24,
+      14,
+      20,
+      13,
+      8,
+      8,
+      17,
+      15
+     ],
+     "vs_committee": {
+      "delta_pp": -4.167,
+      "interval_pp": [
+       -7.917,
+       -0.417
+      ],
+      "losses": 16,
+      "wins": 6
+     },
+     "vs_janus": {
+      "delta_pp": 14.583,
+      "interval_pp": [
+       10.417,
+       19.167
+      ],
+      "losses": 0,
+      "wins": 35
+     },
+     "vs_vote": {
+      "delta_pp": -2.917,
+      "interval_pp": [
+       -5.417,
+       -0.417
+      ],
+      "losses": 9,
+      "wins": 2
+     }
+    },
+    "paired/robust-512-401-corrupt": {
+     "exact": 167,
+     "heldout": 37059,
+     "per_panel": [
+      23,
+      24,
+      24,
+      14,
+      20,
+      14,
+      9,
+      8,
+      16,
+      15
+     ],
+     "vs_committee": {
+      "delta_pp": -3.75,
+      "interval_pp": [
+       -7.5,
+       0.0
+      ],
+      "losses": 16,
+      "wins": 7
+     },
+     "vs_janus": {
+      "delta_pp": 15.0,
+      "interval_pp": [
+       10.833,
+       19.583
+      ],
+      "losses": 0,
+      "wins": 36
+     },
+     "vs_vote": {
+      "delta_pp": -2.5,
+      "interval_pp": [
+       -5.0,
+       0.0
+      ],
+      "losses": 8,
+      "wins": 2
+     }
+    },
+    "paired/robust-512-409-clean": {
+     "exact": 171,
+     "heldout": 37177,
+     "per_panel": [
+      23,
+      24,
+      24,
+      13,
+      20,
+      15,
+      10,
+      8,
+      18,
+      16
+     ],
+     "vs_committee": {
+      "delta_pp": -2.083,
+      "interval_pp": [
+       -5.833,
+       1.667
+      ],
+      "losses": 13,
+      "wins": 8
+     },
+     "vs_janus": {
+      "delta_pp": 16.667,
+      "interval_pp": [
+       12.083,
+       21.25
+      ],
+      "losses": 0,
+      "wins": 40
+     },
+     "vs_vote": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -3.333,
+       1.667
+      ],
+      "losses": 6,
+      "wins": 4
+     }
+    },
+    "paired/robust-512-409-corrupt": {
+     "exact": 170,
+     "heldout": 37212,
+     "per_panel": [
+      23,
+      24,
+      24,
+      14,
+      20,
+      15,
+      9,
+      8,
+      16,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -2.5,
+      "interval_pp": [
+       -6.25,
+       1.25
+      ],
+      "losses": 14,
+      "wins": 8
+     },
+     "vs_janus": {
+      "delta_pp": 16.25,
+      "interval_pp": [
+       11.667,
+       20.833
+      ],
+      "losses": 0,
+      "wins": 39
+     },
+     "vs_vote": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.333,
+       0.833
+      ],
+      "losses": 5,
+      "wins": 2
+     }
+    },
+    "paired/robust-512-419-clean": {
+     "exact": 174,
+     "heldout": 37262,
+     "per_panel": [
+      23,
+      24,
+      24,
+      15,
+      20,
+      14,
+      11,
+      9,
+      17,
+      17
+     ],
+     "vs_committee": {
+      "delta_pp": -0.833,
+      "interval_pp": [
+       -4.167,
+       2.5
+      ],
+      "losses": 9,
+      "wins": 7
+     },
+     "vs_janus": {
+      "delta_pp": 17.5,
+      "interval_pp": [
+       12.917,
+       22.5
+      ],
+      "losses": 0,
+      "wins": 42
+     },
+     "vs_vote": {
+      "delta_pp": 0.417,
+      "interval_pp": [
+       -2.083,
+       2.917
+      ],
+      "losses": 4,
+      "wins": 5
+     }
+    },
+    "paired/robust-512-419-corrupt": {
+     "exact": 170,
+     "heldout": 37193,
+     "per_panel": [
+      23,
+      24,
+      24,
+      15,
+      20,
+      14,
+      10,
+      8,
+      17,
+      15
+     ],
+     "vs_committee": {
+      "delta_pp": -2.5,
+      "interval_pp": [
+       -5.833,
+       0.833
+      ],
+      "losses": 12,
+      "wins": 6
+     },
+     "vs_janus": {
+      "delta_pp": 16.25,
+      "interval_pp": [
+       11.667,
+       21.25
+      ],
+      "losses": 0,
+      "wins": 39
+     },
+     "vs_vote": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -3.75,
+       1.25
+      ],
+      "losses": 7,
+      "wins": 4
+     }
+    },
+    "shuffled": {
+     "exact": 171,
+     "heldout": 37186,
+     "per_panel": [
+      23,
+      24,
+      24,
+      16,
+      19,
+      14,
+      9,
+      8,
+      18,
+      16
+     ],
+     "vs_committee": {
+      "delta_pp": -2.083,
+      "interval_pp": [
+       -4.167,
+       0.0
+      ],
+      "losses": 6,
+      "wins": 1
+     }
+    },
+    "vote4": {
+     "exact": 173,
+     "heldout": 37264,
+     "per_panel": [
+      23,
+      24,
+      24,
+      13,
+      20,
+      14,
+      10,
+      10,
+      17,
+      18
+     ],
+     "vs_committee": {
+      "delta_pp": -1.25,
+      "interval_pp": [
+       -5.0,
+       2.5
+      ],
+      "losses": 13,
+      "wins": 10
+     }
+    }
+   },
+   "coverage": [
+    160,
+    231
+   ],
+   "repeated_functions": 25,
+   "stage2": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "timing": {
+    "build_seconds": 0.0,
+    "bytes": 38888640,
+    "chains": 1215270,
+    "expand_seconds": 8.931999999680556,
+    "flex_seconds": 8.193000000203028
+   }
+  }
+ },
+ "functions": 904,
+ "orders": 960,
+ "weights": {
+  "robust-512-401-clean": "5eb577a2e0ff46969485447d8698719988d9ac49e85c691b1b20ac9a3d6a81f8",
+  "robust-512-401-corrupt": "59fa2c16b47ba07939bb966fca63acd5330685a56bf2e29a93bb2833e516d80f",
+  "robust-512-409-clean": "f2be6115c47cbe20c777f9d351bd0714dbb64b90d72a034d69ecd578d2ae3a6d",
+  "robust-512-409-corrupt": "126dc0c52d9288913e6ea9fd780674d15fd25cae469e9bfcb299f09c68c46e98",
+  "robust-512-419-clean": "138f7891987d3748b994e1b4fb3532b7f7ef0bb07f919576c7ecf802156cc7e3",
+  "robust-512-419-corrupt": "4c9498903f377b900c31177e63d5f3ce5d78108fb637de207cda3a84b8f541e6"
+ }
+}

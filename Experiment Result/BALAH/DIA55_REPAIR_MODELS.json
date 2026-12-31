@@ -1,0 +1,222 @@
+{
+ "exploratory": true,
+ "models": {
+  "401": {
+   "95501": {
+    "conditional": {
+     "after": 22,
+     "before": 22,
+     "losses": 0,
+     "n": 24,
+     "wins": 0
+    },
+    "repeated": {
+     "after": 20,
+     "before": 0,
+     "losses": 0,
+     "n": 24,
+     "wins": 20
+    },
+    "standard": {
+     "after": 173,
+     "before": 173,
+     "losses": 0,
+     "n": 240,
+     "wins": 0
+    }
+   },
+   "95502": {
+    "conditional": {
+     "after": 19,
+     "before": 19,
+     "losses": 0,
+     "n": 24,
+     "wins": 0
+    },
+    "repeated": {
+     "after": 19,
+     "before": 0,
+     "losses": 0,
+     "n": 24,
+     "wins": 19
+    },
+    "standard": {
+     "after": 163,
+     "before": 163,
+     "losses": 0,
+     "n": 240,
+     "wins": 0
+    }
+   },
+   "95503": {
+    "repeated": {
+     "after": 40,
+     "before": 0,
+     "losses": 0,
+     "n": 48,
+     "wins": 40
+    },
+    "standard": {
+     "after": 33,
+     "before": 33,
+     "losses": 0,
+     "n": 48,
+     "wins": 0
+    },
+    "varied": {
+     "after": 30,
+     "before": 16,
+     "losses": 0,
+     "n": 48,
+     "wins": 14
+    }
+   }
+  },
+  "409": {
+   "95501": {
+    "conditional": {
+     "after": 21,
+     "before": 21,
+     "losses": 0,
+     "n": 24,
+     "wins": 0
+    },
+    "repeated": {
+     "after": 22,
+     "before": 0,
+     "losses": 0,
+     "n": 24,
+     "wins": 22
+    },
+    "standard": {
+     "after": 174,
+     "before": 174,
+     "losses": 0,
+     "n": 240,
+     "wins": 0
+    }
+   },
+   "95502": {
+    "conditional": {
+     "after": 20,
+     "before": 20,
+     "losses": 0,
+     "n": 24,
+     "wins": 0
+    },
+    "repeated": {
+     "after": 20,
+     "before": 0,
+     "losses": 0,
+     "n": 24,
+     "wins": 20
+    },
+    "standard": {
+     "after": 161,
+     "before": 161,
+     "losses": 0,
+     "n": 240,
+     "wins": 0
+    }
+   },
+   "95503": {
+    "repeated": {
+     "after": 41,
+     "before": 0,
+     "losses": 0,
+     "n": 48,
+     "wins": 41
+    },
+    "standard": {
+     "after": 33,
+     "before": 33,
+     "losses": 0,
+     "n": 48,
+     "wins": 0
+    },
+    "varied": {
+     "after": 30,
+     "before": 16,
+     "losses": 0,
+     "n": 48,
+     "wins": 14
+    }
+   }
+  },
+  "419": {
+   "95501": {
+    "conditional": {
+     "after": 21,
+     "before": 21,
+     "losses": 0,
+     "n": 24,
+     "wins": 0
+    },
+    "repeated": {
+     "after": 21,
+     "before": 0,
+     "losses": 0,
+     "n": 24,
+     "wins": 21
+    },
+    "standard": {
+     "after": 177,
+     "before": 176,
+     "losses": 0,
+     "n": 240,
+     "wins": 1
+    }
+   },
+   "95502": {
+    "conditional": {
+     "after": 19,
+     "before": 19,
+     "losses": 0,
+     "n": 24,
+     "wins": 0
+    },
+    "repeated": {
+     "after": 20,
+     "before": 0,
+     "losses": 0,
+     "n": 24,
+     "wins": 20
+    },
+    "standard": {
+     "after": 162,
+     "before": 162,
+     "losses": 0,
+     "n": 240,
+     "wins": 0
+    }
+   },
+   "95503": {
+    "repeated": {
+     "after": 40,
+     "before": 0,
+     "losses": 0,
+     "n": 48,
+     "wins": 40
+    },
+    "standard": {
+     "after": 33,
+     "before": 33,
+     "losses": 0,
+     "n": 48,
+     "wins": 0
+    },
+    "varied": {
+     "after": 29,
+     "before": 15,
+     "losses": 0,
+     "n": 48,
+     "wins": 14
+    }
+   }
+  }
+ },
+ "resources": {
+  "max_c": 58,
+  "min_free": 5670
+ }
+}
