@@ -1590,3 +1590,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - c1 PASS: 4.005x median speedup (398.0->90.7 ms), max_eig_diff=0.0, max_pred_diff=3.16e-15, 100% identical rows. c2 PASS: hier_bma gained +13.22 pp [8.85, 17.71] clean and +8.66 pp [4.95, 12.76] at 15% on higher-order (worst guard -1.30 pp).
 - c3 MISS (HOLD): active96_hier_eig beat active96_flat_eig (+2.08 pp [0.33, 3.81]) and doubled 15% perfect worlds (23.8%->57.1%), but CIs vs passive96_hier spanned zero (+2.34 pp [-2.05, 6.21] at 15%, +1.21 pp [-1.10, 3.27] overall); echo +7.16 pp [-0.002, 13.80].
 - 12 platform gates, 56 tests, Ruff, native-audit, Stage-2 (0 ADAPTER_ERROR), and byte-identical audit replay passed. Raw evidence in ../Nova73-20261231; no default change.
+### 2026-12-31 | Antigravity | Janus Nova | DIA-74
+- Added fast exact Tier-2 gating (need_clean=False), exact 1-feature MI ranking, and Meet-in-the-Middle XOR retrieval (experiments/nova/hbma_v2.py); ran DIA-74A/B/C on bounded CPU (505.96 s).
+- c1 PASS: max_t2_diff=3.33e-16, 1.776x speedup with retrieval (1.989x without); zero-corr parity6+xor_gates6 lifted 56.8%->100.0% clean and 47.6%->79.5% at 15% flips (active 63.1%).
+- c2 & c3 PASS: 144 noisy worlds active96_hier_v2 beat passive by +8.09 pp [5.87, 10.26] (54.2% vs 17.4% perf) and flat active by +5.57 pp [3.58, 7.56]; 48 echo worlds +9.70 pp [5.08, 14.32].
+- ADOPT_HIERARCHICAL_V2_RESEARCH_DEFAULT (4/4). 12 platform gates, 70 tests, Ruff, native-audit, Stage-2 (0 ADAPTER_ERROR), and byte-identical audit replay passed. Raw evidence in ../Nova74-20261231.
