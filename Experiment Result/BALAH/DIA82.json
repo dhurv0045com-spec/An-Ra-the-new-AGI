@@ -1,0 +1,396 @@
+{
+  "by_env": {
+    "invertible_gf2_mixed": {
+      "bilinear_coord_learner": {
+        "acc": 52.7018,
+        "brier": 0.45462,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "engineered_walsh_bma": {
+        "acc": 54.4596,
+        "brier": 0.24629,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "gbdt_raw": {
+        "acc": 56.4128,
+        "brier": 0.25972,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "linear_ridge_raw": {
+        "acc": 54.4271,
+        "brier": 0.26103,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "raw_mlp_baseline": {
+        "acc": 53.0924,
+        "brier": 0.45548,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "residual_basis_discoverer": {
+        "acc": 54.5573,
+        "brier": 0.2621,
+        "latent_probe_acc": 54.6224,
+        "mean_n_latent": 0.04,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "set_interaction_incontext": {
+        "acc": 48.763,
+        "brier": 0.25023,
+        "n_worlds": 48,
+        "perfect": 0.0
+      }
+    },
+    "mixed_cont_discrete": {
+      "bilinear_coord_learner": {
+        "acc": 50.293,
+        "brier": 0.48007,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "engineered_walsh_bma": {
+        "acc": 52.2786,
+        "brier": 0.2412,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "gbdt_raw": {
+        "acc": 49.1536,
+        "brier": 0.28429,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "linear_ridge_raw": {
+        "acc": 49.5117,
+        "brier": 0.27985,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "raw_mlp_baseline": {
+        "acc": 49.1536,
+        "brier": 0.48483,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "residual_basis_discoverer": {
+        "acc": 49.5117,
+        "brier": 0.27985,
+        "latent_probe_acc": 49.5117,
+        "mean_n_latent": 0.0,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "set_interaction_incontext": {
+        "acc": 48.8281,
+        "brier": 0.25024,
+        "n_worlds": 48,
+        "perfect": 0.0
+      }
+    },
+    "nonlinear_warped_cont": {
+      "bilinear_coord_learner": {
+        "acc": 54.8503,
+        "brier": 0.437,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "engineered_walsh_bma": {
+        "acc": 52.1159,
+        "brier": 0.25002,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "gbdt_raw": {
+        "acc": 51.9531,
+        "brier": 0.27624,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "linear_ridge_raw": {
+        "acc": 50.7812,
+        "brier": 0.2651,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "raw_mlp_baseline": {
+        "acc": 53.8086,
+        "brier": 0.4482,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "residual_basis_discoverer": {
+        "acc": 50.8789,
+        "brier": 0.26631,
+        "latent_probe_acc": 50.7812,
+        "mean_n_latent": 0.02,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "set_interaction_incontext": {
+        "acc": 48.2096,
+        "brier": 0.25048,
+        "n_worlds": 48,
+        "perfect": 0.0
+      }
+    },
+    "parity4_raw_binary": {
+      "bilinear_coord_learner": {
+        "acc": 52.4089,
+        "brier": 0.45185,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "engineered_walsh_bma": {
+        "acc": 53.8737,
+        "brier": 0.23027,
+        "n_worlds": 48,
+        "perfect": 8.3333
+      },
+      "gbdt_raw": {
+        "acc": 50.1302,
+        "brier": 0.28096,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "linear_ridge_raw": {
+        "acc": 49.2513,
+        "brier": 0.27148,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "raw_mlp_baseline": {
+        "acc": 50.0651,
+        "brier": 0.48249,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "residual_basis_discoverer": {
+        "acc": 53.9714,
+        "brier": 0.25716,
+        "latent_probe_acc": 54.3945,
+        "mean_n_latent": 0.21,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "set_interaction_incontext": {
+        "acc": 51.5299,
+        "brier": 0.24987,
+        "n_worlds": 48,
+        "perfect": 0.0
+      }
+    },
+    "rotated_linear_quad_cont": {
+      "bilinear_coord_learner": {
+        "acc": 67.9688,
+        "brier": 0.30371,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "engineered_walsh_bma": {
+        "acc": 50.7487,
+        "brier": 0.25409,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "gbdt_raw": {
+        "acc": 53.418,
+        "brier": 0.26319,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "linear_ridge_raw": {
+        "acc": 49.0885,
+        "brier": 0.27475,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "raw_mlp_baseline": {
+        "acc": 67.4479,
+        "brier": 0.3106,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "residual_basis_discoverer": {
+        "acc": 58.3333,
+        "brier": 0.24397,
+        "latent_probe_acc": 58.7565,
+        "mean_n_latent": 0.56,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "set_interaction_incontext": {
+        "acc": 50.293,
+        "brier": 0.24998,
+        "n_worlds": 48,
+        "perfect": 0.0
+      }
+    }
+  },
+  "cont_hidden_combined": {
+    "bilinear_coord_learner": {
+      "acc": 61.4095,
+      "brier": 0.37035,
+      "n_worlds": 96,
+      "perfect": 0.0
+    },
+    "engineered_walsh_bma": {
+      "acc": 51.4323,
+      "brier": 0.25206,
+      "n_worlds": 96,
+      "perfect": 0.0
+    },
+    "gbdt_raw": {
+      "acc": 52.6855,
+      "brier": 0.26972,
+      "n_worlds": 96,
+      "perfect": 0.0
+    },
+    "linear_ridge_raw": {
+      "acc": 49.9349,
+      "brier": 0.26992,
+      "n_worlds": 96,
+      "perfect": 0.0
+    },
+    "raw_mlp_baseline": {
+      "acc": 60.6283,
+      "brier": 0.3794,
+      "n_worlds": 96,
+      "perfect": 0.0
+    },
+    "residual_basis_discoverer": {
+      "acc": 54.6061,
+      "brier": 0.25514,
+      "latent_probe_acc": 54.7689,
+      "mean_n_latent": 0.29,
+      "n_worlds": 96,
+      "perfect": 0.0
+    },
+    "set_interaction_incontext": {
+      "acc": 49.2513,
+      "brier": 0.25023,
+      "n_worlds": 96,
+      "perfect": 0.0
+    }
+  },
+  "criteria": {
+    "c1_beats_walsh_and_classical_on_hidden": false,
+    "c2_breaks_dia80_blind_spots": false,
+    "c3_representation_compression_verified": false,
+    "c4_integrity_and_gauntlet": true
+  },
+  "decision": "HOLD",
+  "meta_train_summary": {
+    "batch_size": 12,
+    "final_loss": 0.6931,
+    "params": 102337,
+    "steps": 320,
+    "wall_s": 5.92
+  },
+  "overall": {
+    "bilinear_coord_learner": {
+      "acc": 55.6445,
+      "brier": 0.42545,
+      "n_worlds": 240,
+      "perfect": 0.0
+    },
+    "engineered_walsh_bma": {
+      "acc": 52.6953,
+      "brier": 0.24437,
+      "n_worlds": 240,
+      "perfect": 1.6667
+    },
+    "gbdt_raw": {
+      "acc": 52.2135,
+      "brier": 0.27288,
+      "n_worlds": 240,
+      "perfect": 0.0
+    },
+    "linear_ridge_raw": {
+      "acc": 50.612,
+      "brier": 0.27044,
+      "n_worlds": 240,
+      "perfect": 0.0
+    },
+    "raw_mlp_baseline": {
+      "acc": 54.7135,
+      "brier": 0.43632,
+      "n_worlds": 240,
+      "perfect": 0.0
+    },
+    "residual_basis_discoverer": {
+      "acc": 53.4505,
+      "brier": 0.26188,
+      "latent_probe_acc": 53.6133,
+      "mean_n_latent": 0.17,
+      "n_worlds": 240,
+      "perfect": 0.0
+    },
+    "set_interaction_incontext": {
+      "acc": 49.5247,
+      "brier": 0.25016,
+      "n_worlds": 240,
+      "perfect": 0.0
+    }
+  },
+  "paired": {
+    "all_bi_minus_mlp_pp": [
+      0.93099,
+      0.02588,
+      1.90104
+    ],
+    "all_bi_minus_walsh_pp": [
+      2.94922,
+      1.04167,
+      4.75911
+    ],
+    "all_rb_minus_mlp_pp": [
+      -1.26302,
+      -2.72152,
+      0.21484
+    ],
+    "all_rb_minus_walsh_pp": [
+      0.75521,
+      -1.00911,
+      2.55208
+    ],
+    "cont_rb_minus_gbdt_pp": [
+      1.92057,
+      -0.30924,
+      4.23177
+    ],
+    "cont_rb_minus_linear_pp": [
+      4.67122,
+      2.55534,
+      6.95028
+    ],
+    "cont_rb_minus_mlp_pp": [
+      -6.02214,
+      -8.49609,
+      -3.69466
+    ],
+    "cont_rb_minus_walsh_pp": [
+      3.17383,
+      0.50456,
+      5.90861
+    ]
+  },
+  "primary_candidate": "residual_basis_discoverer",
+  "replay_check": {
+    "max_score_diff": 5.27e-06,
+    "passed": true,
+    "worlds_replayed": 9
+  },
+  "schema": "balah-dia82-curated-v1",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+  },
+  "stage2_has_adapter_error": false
+}
