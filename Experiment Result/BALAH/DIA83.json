@@ -1,0 +1,221 @@
+{
+  "criteria": {
+    "c1_cracks_parity4_and_gf2": false,
+    "c2_compositional_depth_and_width": true,
+    "c3_shared_subexpr_reuse_gain": false,
+    "c4_integrity_and_gauntlet": true
+  },
+  "decision": "HOLD",
+  "envs": {
+    "noisy_parity4_gf2": {
+      "compositional_abstraction_engine": {
+        "acc": 100.0,
+        "brier": 0.01059,
+        "n_worlds": 48,
+        "perfect": 100.0
+      },
+      "episodic_retrieval_only": {
+        "acc": 78.3854,
+        "brier": 0.11008,
+        "n_worlds": 48,
+        "perfect": 47.9167
+      },
+      "nearest_neighbor_knn": {
+        "acc": 50.4883,
+        "brier": 0.30134,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "param_matched_mlp": {
+        "acc": 49.6745,
+        "brier": 0.4885,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "scratch_bma": {
+        "acc": 78.3854,
+        "brier": 0.11008,
+        "n_worlds": 48,
+        "perfect": 47.9167
+      }
+    },
+    "shared_subexpr_stream": {
+      "compositional_abstraction_engine": {
+        "acc": 99.6311,
+        "brier": 0.01501,
+        "n_worlds": 144,
+        "perfect": 98.6111
+      },
+      "episodic_retrieval_only": {
+        "acc": 78.4505,
+        "brier": 0.15266,
+        "n_worlds": 144,
+        "perfect": 6.25
+      },
+      "nearest_neighbor_knn": {
+        "acc": 63.661,
+        "brier": 0.23307,
+        "n_worlds": 144,
+        "perfect": 0.0
+      },
+      "param_matched_mlp": {
+        "acc": 61.1003,
+        "brier": 0.36969,
+        "n_worlds": 144,
+        "perfect": 0.0
+      },
+      "scratch_bma": {
+        "acc": 79.5681,
+        "brier": 0.13831,
+        "n_worlds": 144,
+        "perfect": 6.25
+      }
+    },
+    "unrelated_control": {
+      "compositional_abstraction_engine": {
+        "acc": 90.5599,
+        "brier": 0.07891,
+        "n_worlds": 24,
+        "perfect": 29.1667
+      },
+      "episodic_retrieval_only": {
+        "acc": 92.3828,
+        "brier": 0.0658,
+        "n_worlds": 24,
+        "perfect": 33.3333
+      },
+      "nearest_neighbor_knn": {
+        "acc": 66.276,
+        "brier": 0.21961,
+        "n_worlds": 24,
+        "perfect": 0.0
+      },
+      "param_matched_mlp": {
+        "acc": 65.5599,
+        "brier": 0.32413,
+        "n_worlds": 24,
+        "perfect": 0.0
+      },
+      "scratch_bma": {
+        "acc": 92.3828,
+        "brier": 0.0658,
+        "n_worlds": 24,
+        "perfect": 33.3333
+      }
+    },
+    "unseen_depth2_comp": {
+      "compositional_abstraction_engine": {
+        "acc": 81.1849,
+        "brier": 0.11822,
+        "n_worlds": 48,
+        "perfect": 43.75
+      },
+      "episodic_retrieval_only": {
+        "acc": 61.0026,
+        "brier": 0.22384,
+        "n_worlds": 48,
+        "perfect": 2.0833
+      },
+      "nearest_neighbor_knn": {
+        "acc": 56.6081,
+        "brier": 0.26475,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "param_matched_mlp": {
+        "acc": 54.9154,
+        "brier": 0.42895,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "scratch_bma": {
+        "acc": 61.0026,
+        "brier": 0.22384,
+        "n_worlds": 48,
+        "perfect": 2.0833
+      }
+    },
+    "width_rename_transfer": {
+      "compositional_abstraction_engine": {
+        "acc": 81.1849,
+        "brier": 0.10607,
+        "n_worlds": 48,
+        "perfect": 62.5
+      },
+      "episodic_retrieval_only": {
+        "acc": 50.0977,
+        "brier": 0.26957,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "nearest_neighbor_knn": {
+        "acc": 49.4466,
+        "brier": 0.30267,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "param_matched_mlp": {
+        "acc": 50.1302,
+        "brier": 0.48054,
+        "n_worlds": 48,
+        "perfect": 0.0
+      },
+      "scratch_bma": {
+        "acc": 50.0977,
+        "brier": 0.26957,
+        "n_worlds": 48,
+        "perfect": 0.0
+      }
+    }
+  },
+  "paired": {
+    "dw_comp_minus_episodic_pp": [
+      25.63477,
+      20.65389,
+      30.50171
+    ],
+    "dw_comp_minus_mlp_pp": [
+      28.66211,
+      24.00675,
+      33.28532
+    ],
+    "dw_comp_minus_scratch_pp": [
+      25.63477,
+      20.65389,
+      30.50171
+    ],
+    "p4_comp_minus_scratch_pp": [
+      21.61458,
+      15.0057,
+      28.35286
+    ],
+    "sh_comp_minus_episodic_pp": [
+      21.18056,
+      18.98872,
+      23.49175
+    ],
+    "sh_comp_minus_scratch_pp": [
+      20.06293,
+      17.82742,
+      22.47179
+    ],
+    "un_comp_minus_scratch_pp": [
+      -1.82292,
+      -5.46875,
+      0.0
+    ]
+  },
+  "replay_check": {
+    "max_score_diff": 4.7e-07,
+    "passed": true,
+    "worlds_replayed": 9
+  },
+  "schema": "balah-dia83-curated-v1",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "stage2_has_adapter_error": false
+}
