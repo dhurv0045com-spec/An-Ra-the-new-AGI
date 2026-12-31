@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2631">DIA-79B (D=64): Abstention Across Adversarial Null Controls</text>
+<text x="380" y="44" text-anchor="middle" font-size="11" fill="#566573">Dashed line = 80% target abstention threshold (w_null &gt; 0.50)</text>
+<line x1="65" y1="328.0" x2="730" y2="328.0" stroke="#ebedef" stroke-width="1.2"/>
+<text x="57" y="332.0" text-anchor="end" font-size="11" fill="#566573">0%</text>
+<line x1="65" y1="274.8" x2="730" y2="274.8" stroke="#ebedef" stroke-width="1.2"/>
+<text x="57" y="278.8" text-anchor="end" font-size="11" fill="#566573">20%</text>
+<line x1="65" y1="221.6" x2="730" y2="221.6" stroke="#ebedef" stroke-width="1.2"/>
+<text x="57" y="225.6" text-anchor="end" font-size="11" fill="#566573">40%</text>
+<line x1="65" y1="168.4" x2="730" y2="168.4" stroke="#ebedef" stroke-width="1.2"/>
+<text x="57" y="172.4" text-anchor="end" font-size="11" fill="#566573">60%</text>
+<line x1="65" y1="115.2" x2="730" y2="115.2" stroke="#27ae60" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="57" y="119.2" text-anchor="end" font-size="11" fill="#566573">80%</text>
+<line x1="65" y1="62.0" x2="730" y2="62.0" stroke="#ebedef" stroke-width="1.2"/>
+<text x="57" y="66.0" text-anchor="end" font-size="11" fill="#566573">100%</text>
+<rect x="76.0" y="313.2" width="24.8" height="14.8" fill="#c0392b" rx="2"/>
+<text x="88.4" y="309.2" text-anchor="middle" font-size="9" fill="#2c3e50">6</text>
+<rect x="103.8" y="62.0" width="24.8" height="266.0" fill="#1e8449" rx="2"/>
+<text x="116.1" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="131.5" y="95.2" width="24.8" height="232.8" fill="#2980b9" rx="2"/>
+<text x="143.9" y="91.2" text-anchor="middle" font-size="9" fill="#2c3e50">88</text>
+<rect x="159.2" y="62.0" width="24.8" height="266.0" fill="#117864" rx="2"/>
+<text x="171.6" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<text x="131.5" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Fair Bern</text>
+<rect x="209.0" y="283.7" width="24.8" height="44.3" fill="#c0392b" rx="2"/>
+<text x="221.4" y="279.7" text-anchor="middle" font-size="9" fill="#2c3e50">17</text>
+<rect x="236.8" y="69.4" width="24.8" height="258.6" fill="#1e8449" rx="2"/>
+<text x="249.1" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">97</text>
+<rect x="264.5" y="91.6" width="24.8" height="236.4" fill="#2980b9" rx="2"/>
+<text x="276.9" y="87.6" text-anchor="middle" font-size="9" fill="#2c3e50">89</text>
+<rect x="292.2" y="69.4" width="24.8" height="258.6" fill="#117864" rx="2"/>
+<text x="304.6" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">97</text>
+<text x="264.5" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Shuffled</text>
+<rect x="342.0" y="84.2" width="24.8" height="243.8" fill="#c0392b" rx="2"/>
+<text x="354.4" y="80.2" text-anchor="middle" font-size="9" fill="#2c3e50">92</text>
+<rect x="369.8" y="62.0" width="24.8" height="266.0" fill="#1e8449" rx="2"/>
+<text x="382.1" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="397.5" y="121.1" width="24.8" height="206.9" fill="#2980b9" rx="2"/>
+<text x="409.9" y="117.1" text-anchor="middle" font-size="9" fill="#2c3e50">78</text>
+<rect x="425.2" y="62.0" width="24.8" height="266.0" fill="#117864" rx="2"/>
+<text x="437.6" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<text x="397.5" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Biased 0.8</text>
+<rect x="475.0" y="261.5" width="24.8" height="66.5" fill="#c0392b" rx="2"/>
+<text x="487.4" y="257.5" text-anchor="middle" font-size="9" fill="#2c3e50">25</text>
+<rect x="502.8" y="62.0" width="24.8" height="266.0" fill="#1e8449" rx="2"/>
+<text x="515.1" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="530.5" y="84.2" width="24.8" height="243.8" fill="#2980b9" rx="2"/>
+<text x="542.9" y="80.2" text-anchor="middle" font-size="9" fill="#2c3e50">92</text>
+<rect x="558.2" y="62.0" width="24.8" height="266.0" fill="#117864" rx="2"/>
+<text x="570.6" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<text x="530.5" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Corr-Dist</text>
+<rect x="608.0" y="305.8" width="24.8" height="22.2" fill="#c0392b" rx="2"/>
+<text x="620.4" y="301.8" text-anchor="middle" font-size="9" fill="#2c3e50">8</text>
+<rect x="635.8" y="62.0" width="24.8" height="266.0" fill="#1e8449" rx="2"/>
+<text x="648.1" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="663.5" y="69.4" width="24.8" height="258.6" fill="#2980b9" rx="2"/>
+<text x="675.9" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">97</text>
+<rect x="691.2" y="62.0" width="24.8" height="266.0" fill="#117864" rx="2"/>
+<text x="703.6" y="72.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<text x="663.5" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Unident.</text>
+<rect x="125" y="372" width="12" height="12" fill="#c0392b" rx="2"/>
+<text x="143" y="382" font-size="11" fill="#2c3e50">DIA-78 Raw</text>
+<rect x="280" y="372" width="12" height="12" fill="#1e8449" rx="2"/>
+<text x="298" y="382" font-size="11" fill="#2c3e50">Width-Prior</text>
+<rect x="435" y="372" width="12" height="12" fill="#2980b9" rx="2"/>
+<text x="453" y="382" font-size="11" fill="#2c3e50">4-Fold OOF</text>
+<rect x="590" y="372" width="12" height="12" fill="#117864" rx="2"/>
+<text x="608" y="382" font-size="11" fill="#2c3e50">Hybrid WP+CF</text>
+</svg>

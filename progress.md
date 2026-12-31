@@ -1614,3 +1614,14 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Zero-shot wide-world breakthrough: D=32 neuro_g1_active hit 83.25% (86.78% wire recall; G0 +19.05 pp vs MI16, +22.18 pp vs random16); D=64 zero-shot neuro_g0_matched_active hit 77.47% (G1 +16.17 pp vs MI16), 100.00% exact parity3 at both D=32 and D=64 (1.84e19 states).
 - D=64 WideSkillBank (matched 16+16 schedules) achieved 0.00% novel A->B->C false recalls (0.00 pp [0.00, 0.00]; naive ablation -1.63 pp) and +11.91 pp / +6.58 pp returning A->B->A gains; exposed post-selection double-dipping w_null bias on bernoulli64 (12.5% abstain vs 88.9% random16).
 - HOLD (0/4 strict bar). Wrote DIA78.md and JANUS_NOVA_SINGULARITY_SYNTHESIS.md; 13 gates, 9-suite pytest, Ruff, native-audit, 9-world .pt replay (4.34e-06), Stage-2 (0 ADAPTER_ERROR), and byte-identical DIA78.json passed. Raw receipts/checkpoints in ../Nova78-20261231.
+
+### 2027-01-01 | Neon | Janus Nova | DIA-78 reporting erratum
+- Independently verified DIA78_PLAN.md vs audit_neuro_bma.py and DIA78.json for D=64 self-distillation non-regression.
+- Corrected docs/BALAH/DIA78.md line 18: g1 - g0m = -0.72 pp with lower 95% CI -2.91 pp < -1.5 pp bar (FAILED, not PASSED).
+- Confirmed audit_neuro_bma.py already checked lower CI bound [1] >= -1.5, so DIA78.json (c2=false) and HOLD verdict were unaffected.
+
+### 2027-01-01 | Neon | Janus Nova | DIA-79 post-selection uncertainty calibration
+- Added experiments/nova/calibrated_wide.py with 7 competing calibration/verification methods (exact ambient-width prior, split-verify, 4-fold cross-fit, hybrid, perm-null, seq e-value, learned null) plus 7 adversarial controls; ran DIA-79A/B/C (801.63 s).
+- c1 & c4 PASS: width_prior_bma lifted D=32/64 fair Bern abstain 40.3%->97.2% and 5.6%->100.0% (ECE 0.184->0.051), corr-dist 25%->100%, unident 8.3%->100%, D=64 parity3 100.0%, and self-distill null retention 12/60->52/60 (86.7%).
+- HOLD (c2 & c3 missed): width_prior over-abstained slightly on hard rules (-1.48 pp D=32, -0.89 pp D=64) and gating EIG exploration starved active64 (-4.69 pp); misleading_corr shift fooled all static methods (0-1.7% acc).
+- 9/9 platform gates, 5/5 tests, Ruff, 9-world replay (3.4e-06), Stage-2 (0 ADAPTER_ERROR), and byte-identical DIA79.json (FB1C8E6A...) passed; raw receipts in ../Nova79-20270101.
