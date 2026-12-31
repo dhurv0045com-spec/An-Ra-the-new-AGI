@@ -1,0 +1,126 @@
+{
+  "no_replay": {
+    "final_old": 0.21675,
+    "drop": 0.78325
+  },
+  "replay": {
+    "final_old": 0.9655355555555556,
+    "drop": 0.016355555555555554
+  },
+  "trained_maps": {
+    "explore": {
+      "trials": 168,
+      "unreachable": 24,
+      "solved": 136,
+      "within_five": 73,
+      "actions": 1319
+    },
+    "neural": {
+      "trials": 168,
+      "unreachable": 24,
+      "solved": 168,
+      "within_five": 160,
+      "actions": 503
+    }
+  },
+  "new_speed": {
+    "explore": {
+      "trials": 96,
+      "unreachable": 0,
+      "solved": 78,
+      "within_five": 44,
+      "actions": 745
+    },
+    "neural": {
+      "trials": 96,
+      "unreachable": 0,
+      "solved": 80,
+      "within_five": 45,
+      "actions": 738
+    }
+  },
+  "novel": {
+    "explore": {
+      "trials": 120,
+      "unreachable": 0,
+      "solved": 120,
+      "within_five": 62,
+      "actions": 630
+    },
+    "neural": {
+      "trials": 120,
+      "unreachable": 0,
+      "solved": 118,
+      "within_five": 60,
+      "actions": 727
+    }
+  },
+  "fresh_trained": {
+    "explore": {
+      "trials": 168,
+      "unreachable": 24,
+      "solved": 132,
+      "within_five": 71,
+      "actions": 1331
+    },
+    "neural": {
+      "trials": 168,
+      "unreachable": 24,
+      "solved": 168,
+      "within_five": 162,
+      "actions": 505
+    }
+  },
+  "fresh_speed": {
+    "explore": {
+      "trials": 96,
+      "unreachable": 0,
+      "solved": 70,
+      "within_five": 32,
+      "actions": 834
+    },
+    "neural": {
+      "trials": 96,
+      "unreachable": 0,
+      "solved": 72,
+      "within_five": 35,
+      "actions": 822
+    }
+  },
+  "fresh_novel": {
+    "explore": {
+      "trials": 120,
+      "unreachable": 0,
+      "solved": 120,
+      "within_five": 57,
+      "actions": 669
+    },
+    "neural": {
+      "trials": 120,
+      "unreachable": 0,
+      "solved": 118,
+      "within_five": 52,
+      "actions": 749
+    }
+  },
+  "retention": {
+    "original": 16,
+    "after": 26,
+    "preserved": 16,
+    "partial": 4
+  },
+  "novel_after_learning": {
+    "trials": 120,
+    "unreachable": 0,
+    "solved": 120,
+    "within_five": 112,
+    "actions": 450
+  },
+  "trained_after_learning": {
+    "trials": 168,
+    "unreachable": 24,
+    "solved": 168,
+    "within_five": 160,
+    "actions": 503
+  }
+}

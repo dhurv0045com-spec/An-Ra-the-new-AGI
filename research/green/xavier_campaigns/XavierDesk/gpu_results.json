@@ -1,0 +1,24 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "parameters": 102820,
+  "scores": {
+    "seen": {
+      "hidden": 77824,
+      "hits": 75803,
+      "blind": 18613,
+      "desktop_matches": 12
+    },
+    "new_speed": {
+      "hidden": 77824,
+      "hits": 18117,
+      "blind": 3466,
+      "desktop_matches": 12
+    },
+    "random": {
+      "hidden": 77824,
+      "hits": 6982,
+      "blind": 7466,
+      "desktop_matches": 12
+    }
+  }
+}

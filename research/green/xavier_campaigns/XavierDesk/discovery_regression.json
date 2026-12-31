@@ -1,0 +1,119 @@
+{
+  "old": {
+    "joint_final": {
+      "clauses": [
+        28,
+        28
+      ],
+      "counts": {
+        "verified": 60
+      },
+      "recovery": [
+        28,
+        28
+      ],
+      "complex_effects": [
+        990,
+        990
+      ]
+    },
+    "joint_tasks_results": {
+      "clauses": [
+        28,
+        28
+      ],
+      "counts": {
+        "verified": 60
+      },
+      "recovery": [
+        28,
+        28
+      ],
+      "complex_effects": [
+        990,
+        990
+      ]
+    },
+    "joint_holdout": {
+      "clauses": [
+        28,
+        28
+      ],
+      "counts": {
+        "verified": 60
+      },
+      "recovery": [
+        28,
+        28
+      ],
+      "complex_effects": [
+        990,
+        990
+      ]
+    },
+    "joint_stress": {
+      "total": 60,
+      "verified": 60,
+      "recoveries": 20
+    }
+  },
+  "demo": {
+    "actions": [
+      {
+        "action": "arrow.utf8_trim_whitespace",
+        "result": "verified"
+      },
+      {
+        "action": "arrow.utf8_lower",
+        "result": "verified"
+      },
+      {
+        "action": "wasm.spaces_to_hyphens",
+        "result": "verified"
+      },
+      {
+        "action": "scan",
+        "prediction": 0,
+        "state": 0,
+        "result": "verified",
+        "observed": 0
+      },
+      {
+        "action": "inventory",
+        "prediction": 2,
+        "state": 1,
+        "result": "verified",
+        "observed": 2
+      },
+      {
+        "action": "hash",
+        "prediction": 1,
+        "state": 5,
+        "result": "verified",
+        "observed": 1
+      },
+      {
+        "action": "archive",
+        "prediction": 6,
+        "state": 7,
+        "result": "verified",
+        "observed": 6
+      }
+    ],
+    "versions": [
+      "47a48972c397e7503617c458751bce9604cc89a7cf6174c29429d44a15353137",
+      "b88b9769063be3b539877dccea0b9c576857b51b4c371258541a94203983a013",
+      "5ccf35b9412eba93317cf0466a478e26f54bc6484aed02aaa7a3ea587afc8cae"
+    ],
+    "changes": 5,
+    "source_sha256": "76827d2d34957f5de953bc7425ef8736576bcd62ba5a03dfba145da7e5c505c0",
+    "probes": 352,
+    "reused": false,
+    "input": "Sample/products.csv",
+    "outputs": [
+      "transformed.csv",
+      "inventory.csv",
+      "source.zip"
+    ]
+  }
+}

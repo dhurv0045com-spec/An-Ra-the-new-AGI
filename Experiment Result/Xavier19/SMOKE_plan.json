@@ -1,0 +1,1 @@
+{"mode": "smoke", "source": "4697967b1920b975c3fbe4773571f10627e954c52d3a8e3bda123ef0769319b6", "seeds": [1901], "gpus": 1, "waves": 2, "seconds": 0.5, "n": 8, "tasks": [[20, 1901], [50, 1901]], "arms": ["focus", "uniform", "adaptive"], "hours": 5.4}

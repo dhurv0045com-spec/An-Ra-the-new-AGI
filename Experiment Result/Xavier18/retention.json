@@ -1,0 +1,43 @@
+{
+ "unchanged_weights": [
+  "shared-1801",
+  "features-1801",
+  "shared-1811",
+  "features-1811",
+  "shared-1823",
+  "features-1823"
+ ],
+ "exact_replay": "shared-1801",
+ "logic": {
+  "n": 320,
+  "committee": 228,
+  "neural": 239,
+  "no_syntax": 233,
+  "random": 207,
+  "no_history": 232,
+  "bounded": 240,
+  "top32": 311,
+  "top8": 300,
+  "narrow": 190,
+  "accepted": 192,
+  "verified": 186,
+  "wins": 18,
+  "losses": 7
+ },
+ "text": {
+  "n": 128,
+  "committee": 116,
+  "neural": 119,
+  "no_syntax": 119,
+  "random": 99,
+  "no_history": 119,
+  "bounded": 117,
+  "top32": 122,
+  "top8": 122,
+  "narrow": 62,
+  "accepted": 88,
+  "verified": 86,
+  "wins": 3,
+  "losses": 0
+ }
+}

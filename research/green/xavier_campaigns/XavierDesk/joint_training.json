@@ -1,0 +1,86 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "parameters": 473243,
+  "runs": [
+    {
+      "seed": 31,
+      "replay": true,
+      "stages": [
+        {
+          "old_phrases": 1.0,
+          "old_motion": 0.9763569235801697,
+          "old_effects": 1.0,
+          "complex_effects": 0.5945882201194763,
+          "all_phrases": 0.5181818008422852
+        },
+        {
+          "old_phrases": 1.0,
+          "old_motion": 0.9587274193763733,
+          "old_effects": 1.0,
+          "complex_effects": 0.8988235592842102,
+          "all_phrases": 0.9999999403953552
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "replay": false,
+      "stages": [
+        {
+          "old_phrases": 1.0,
+          "old_motion": 0.9763569235801697,
+          "old_effects": 1.0,
+          "complex_effects": 0.5945882201194763,
+          "all_phrases": 0.5181818008422852
+        },
+        {
+          "old_phrases": 0.3684210479259491,
+          "old_motion": 0.7847450971603394,
+          "old_effects": 0.7911877036094666,
+          "complex_effects": 0.812000036239624,
+          "all_phrases": 0.6727272272109985
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "replay": true,
+      "stages": [
+        {
+          "old_phrases": 1.0,
+          "old_motion": 0.9771279096603394,
+          "old_effects": 1.0,
+          "complex_effects": 0.5945882201194763,
+          "all_phrases": 0.5295454263687134
+        },
+        {
+          "old_phrases": 1.0,
+          "old_motion": 0.9677734375,
+          "old_effects": 1.0,
+          "complex_effects": 0.8988235592842102,
+          "all_phrases": 0.9999999403953552
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "replay": false,
+      "stages": [
+        {
+          "old_phrases": 1.0,
+          "old_motion": 0.9771279096603394,
+          "old_effects": 1.0,
+          "complex_effects": 0.5945882201194763,
+          "all_phrases": 0.5295454263687134
+        },
+        {
+          "old_phrases": 0.3684210479259491,
+          "old_motion": 0.7759560346603394,
+          "old_effects": 0.7126436829566956,
+          "complex_effects": 0.8256470561027527,
+          "all_phrases": 0.6727272272109985
+        }
+      ]
+    }
+  ]
+}

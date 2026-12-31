@@ -1,0 +1,18 @@
+{
+ "mode": "full",
+ "steps": 512,
+ "seeds": [
+  1801,
+  1811,
+  1823
+ ],
+ "reference": "671b63aae21d159e4dd58956732ea315a586513f285193031d2bc24009a78945",
+ "source": "7afdc72bdaeed048c181d715d2f8aca450aa5165d657ee9483c9db9b11b3b028",
+ "eval_histories_per_panel": 256,
+ "arms": [
+  "shared",
+  "features"
+ ],
+ "torch": "2.11.0+cu128",
+ "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

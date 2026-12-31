@@ -1,0 +1,218 @@
+[
+  {
+    "seed": 31,
+    "strict": false,
+    "fit_count": 6144,
+    "reflection": false,
+    "train_keys": 720,
+    "parameters": 22283,
+    "train": [
+      6144,
+      6144
+    ],
+    "familiar": [
+      512,
+      512
+    ],
+    "held_offsets": [
+      768,
+      768
+    ],
+    "held_slopes": [
+      0,
+      704
+    ]
+  },
+  {
+    "seed": 31,
+    "strict": true,
+    "fit_count": 4608,
+    "reflection": true,
+    "train_keys": 270,
+    "parameters": 22283,
+    "train": [
+      4608,
+      6144
+    ],
+    "familiar": [
+      384,
+      512
+    ],
+    "held_offsets": [
+      576,
+      768
+    ],
+    "held_slopes": [
+      0,
+      704
+    ]
+  },
+  {
+    "seed": 31,
+    "strict": false,
+    "fit_count": 6144,
+    "reflection": true,
+    "train_keys": 450,
+    "parameters": 22283,
+    "train": [
+      6144,
+      6144
+    ],
+    "familiar": [
+      512,
+      512
+    ],
+    "held_offsets": [
+      768,
+      768
+    ],
+    "held_slopes": [
+      704,
+      704
+    ]
+  },
+  {
+    "seed": 47,
+    "strict": false,
+    "fit_count": 6144,
+    "reflection": false,
+    "train_keys": 720,
+    "parameters": 22283,
+    "train": [
+      6144,
+      6144
+    ],
+    "familiar": [
+      512,
+      512
+    ],
+    "held_offsets": [
+      768,
+      768
+    ],
+    "held_slopes": [
+      0,
+      704
+    ]
+  },
+  {
+    "seed": 47,
+    "strict": true,
+    "fit_count": 4608,
+    "reflection": true,
+    "train_keys": 270,
+    "parameters": 22283,
+    "train": [
+      4608,
+      6144
+    ],
+    "familiar": [
+      384,
+      512
+    ],
+    "held_offsets": [
+      576,
+      768
+    ],
+    "held_slopes": [
+      0,
+      704
+    ]
+  },
+  {
+    "seed": 47,
+    "strict": false,
+    "fit_count": 6144,
+    "reflection": true,
+    "train_keys": 450,
+    "parameters": 22283,
+    "train": [
+      6144,
+      6144
+    ],
+    "familiar": [
+      512,
+      512
+    ],
+    "held_offsets": [
+      768,
+      768
+    ],
+    "held_slopes": [
+      704,
+      704
+    ]
+  },
+  {
+    "seed": 83,
+    "strict": false,
+    "fit_count": 6144,
+    "reflection": false,
+    "train_keys": 720,
+    "parameters": 22283,
+    "train": [
+      6144,
+      6144
+    ],
+    "familiar": [
+      512,
+      512
+    ],
+    "held_offsets": [
+      768,
+      768
+    ],
+    "held_slopes": [
+      0,
+      704
+    ]
+  },
+  {
+    "seed": 83,
+    "strict": true,
+    "fit_count": 4608,
+    "reflection": true,
+    "train_keys": 270,
+    "parameters": 22283,
+    "train": [
+      4608,
+      6144
+    ],
+    "familiar": [
+      384,
+      512
+    ],
+    "held_offsets": [
+      576,
+      768
+    ],
+    "held_slopes": [
+      0,
+      704
+    ]
+  },
+  {
+    "seed": 83,
+    "strict": false,
+    "fit_count": 6144,
+    "reflection": true,
+    "train_keys": 450,
+    "parameters": 22283,
+    "train": [
+      6144,
+      6144
+    ],
+    "familiar": [
+      512,
+      512
+    ],
+    "held_offsets": [
+      768,
+      768
+    ],
+    "held_slopes": [
+      704,
+      704
+    ]
+  }
+]

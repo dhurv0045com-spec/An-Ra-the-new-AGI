@@ -1,0 +1,2 @@
+# Xavier 18 compact
+Install NumPy and PyTorch, then run `python -B compact.py` to try the CPU example. Edit the four old pairs, up to three new replies and the query integer in the example. This is a bit permutation task. The model predicts from the registered set of possible reorderings and can suggest the next input if fewer than three new pairs are supplied. The 0.8 cutoff is illustrative. It has 41,766 learned parameters and uses the same enumerated solver as the full model. The 17 backbone skills are outside this small package. This package uses seed 1801.

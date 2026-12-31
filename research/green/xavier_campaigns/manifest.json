@@ -1,0 +1,17 @@
+{
+  "Xavier17": {
+    "notebook": "XAVIER17_BALAH_20M_KAGGLE.ipynb",
+    "sha256": "0b9b77cf85f9820088ca20f8a8096a4aa7d10c4f408547235b01cbc1ed8567ea",
+    "bytes": 818903
+  },
+  "Xavier18": {
+    "notebook": "XAVIER18_BALAH_20M_KAGGLE.ipynb",
+    "sha256": "5926f9aaacc9275ba819a2490bd8510085e3bb1d3ca151f346fca9e0bc37a863",
+    "bytes": 827808
+  },
+  "Xavier19": {
+    "notebook": "XAVIER19_FULL_20M_50M_OFFLINE.ipynb",
+    "sha256": "6b8a8e0d4870c3eedd6eb4dc9aaf7bc72dce74d0f5f815e0624ed2e733ffc3bb",
+    "bytes": 556222
+  }
+}

@@ -1,0 +1,1009 @@
+{
+  "metrics": {
+    "clauses": [
+      28,
+      28
+    ],
+    "counts": {
+      "verified": 60
+    },
+    "recovery": [
+      28,
+      28
+    ],
+    "complex_effects": [
+      990,
+      990
+    ]
+  },
+  "trials": [
+    {
+      "q": "give me a csv list of my files and locate any duplicates",
+      "goals": [
+        0,
+        1
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "group all copies by file type and put the filenames in a spreadsheet",
+      "goals": [
+        0,
+        2
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        2
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "create a folder of unique copies and catalog every file",
+      "goals": [
+        0,
+        3
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        3
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "put the filenames in a spreadsheet and pack the originals into a zip",
+      "goals": [
+        0,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        4
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "catalog every file and calculate the folder size",
+      "goals": [
+        0,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        5
+      ],
+      "blocked": [],
+      "steps": 3
+    },
+    {
+      "q": "get the robot to position 8 and catalog every file",
+      "goals": [
+        0,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        6
+      ],
+      "blocked": [],
+      "steps": 3
+    },
+    {
+      "q": "tell me which files match and organize the copies by format",
+      "goals": [
+        1,
+        2
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        2
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "make a single copy of each distinct file and find repeated copies",
+      "goals": [
+        1,
+        3
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        3
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "create a zip of the folder and find repeated copies",
+      "goals": [
+        1,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        4
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "calculate the folder size and locate any duplicates",
+      "goals": [
+        1,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        5
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "locate any duplicates and get the robot to position 8",
+      "goals": [
+        1,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "make a single copy of each distinct file and group all copies by file type",
+      "goals": [
+        2,
+        3
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        3
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "group all copies by file type and create a zip of the folder",
+      "goals": [
+        2,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        4
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "sort everything into type folders and calculate the folder size",
+      "goals": [
+        2,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        5
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "drive the robot to 7 and group all copies by file type",
+      "goals": [
+        2,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "create a zip of the folder and create a folder of unique copies",
+      "goals": [
+        3,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        3,
+        4
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "keep one example of each identical file and give me a breakdown of sizes",
+      "goals": [
+        3,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        3,
+        5
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "save unique files and take me to 2",
+      "goals": [
+        3,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        3,
+        6
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "save a zip archive and summarize storage by category",
+      "goals": [
+        4,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        4,
+        5
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 5
+    },
+    {
+      "q": "pack the originals into a zip and take me to 2",
+      "goals": [
+        4,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        4,
+        6
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "go to position 4 and total space by file type",
+      "goals": [
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        5,
+        6
+      ],
+      "blocked": [],
+      "steps": 3
+    },
+    {
+      "q": "group all copies by file type and tell me which files match and export a file listing",
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        2
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "put the filenames in a spreadsheet and check for identical content and create a folder of unique copies",
+      "goals": [
+        0,
+        1,
+        3
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        3
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "find repeated copies and export a file listing and pack the originals into a zip",
+      "goals": [
+        0,
+        1,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        4
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "give me a breakdown of sizes and give me a csv list of my files and locate any duplicates",
+      "goals": [
+        0,
+        1,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        5
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "put the filenames in a spreadsheet and drive the robot to 7 and find repeated copies",
+      "goals": [
+        0,
+        1,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "create a folder of unique copies and arrange copies into categories and catalog every file",
+      "goals": [
+        0,
+        2,
+        3
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        2,
+        3
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "catalog every file and compress all my files and organize the copies by format",
+      "goals": [
+        0,
+        2,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        2,
+        4
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "arrange copies into categories and put the filenames in a spreadsheet and calculate the folder size",
+      "goals": [
+        0,
+        2,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        2,
+        5
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "go to position 4 and organize the copies by format and put the filenames in a spreadsheet",
+      "goals": [
+        0,
+        2,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        2,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "give me a csv list of my files and make a single copy of each distinct file and compress all my files",
+      "goals": [
+        0,
+        3,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        3,
+        4
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "calculate the folder size and save unique files and catalog every file",
+      "goals": [
+        0,
+        3,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        3,
+        5
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "go to position 4 and export a file listing and keep one example of each identical file",
+      "goals": [
+        0,
+        3,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        3,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "summarize storage by category and compress all my files and catalog every file",
+      "goals": [
+        0,
+        4,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        4,
+        5
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "create a zip of the folder and put the filenames in a spreadsheet and get the robot to position 8",
+      "goals": [
+        0,
+        4,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        4,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "put the filenames in a spreadsheet and get the robot to position 8 and summarize storage by category",
+      "goals": [
+        0,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        5,
+        6
+      ],
+      "blocked": [],
+      "steps": 4
+    },
+    {
+      "q": "organize the copies by format and save unique files and tell me which files match",
+      "goals": [
+        1,
+        2,
+        3
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        2,
+        3
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "save a zip archive and locate any duplicates and group all copies by file type",
+      "goals": [
+        1,
+        2,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        2,
+        4
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "tell me which files match and summarize storage by category and sort everything into type folders",
+      "goals": [
+        1,
+        2,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        2,
+        5
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "sort everything into type folders and go to position 4 and tell me which files match",
+      "goals": [
+        1,
+        2,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        2,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "keep one example of each identical file and check for identical content and pack the originals into a zip",
+      "goals": [
+        1,
+        3,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        3,
+        4
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "find repeated copies and give me a breakdown of sizes and keep one example of each identical file",
+      "goals": [
+        1,
+        3,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        3,
+        5
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "create a folder of unique copies and go to position 4 and locate any duplicates",
+      "goals": [
+        1,
+        3,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        3,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "save a zip archive and tell me which files match and calculate the folder size",
+      "goals": [
+        1,
+        4,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        4,
+        5
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "check for identical content and compress all my files and go to position 4",
+      "goals": [
+        1,
+        4,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        4,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "check for identical content and calculate the folder size and go to position 4",
+      "goals": [
+        1,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        5,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "save a zip archive and keep one example of each identical file and organize the copies by format",
+      "goals": [
+        2,
+        3,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        3,
+        4
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "total space by file type and sort everything into type folders and make a single copy of each distinct file",
+      "goals": [
+        2,
+        3,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        3,
+        5
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "get the robot to position 8 and save unique files and arrange copies into categories",
+      "goals": [
+        2,
+        3,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        3,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "calculate the folder size and create a zip of the folder and organize the copies by format",
+      "goals": [
+        2,
+        4,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        4,
+        5
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "drive the robot to 7 and organize the copies by format and pack the originals into a zip",
+      "goals": [
+        2,
+        4,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        4,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "give me a breakdown of sizes and arrange copies into categories and drive the robot to 7",
+      "goals": [
+        2,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        5,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "total space by file type and keep one example of each identical file and create a zip of the folder",
+      "goals": [
+        3,
+        4,
+        5
+      ],
+      "result": "verified",
+      "predicted": [
+        3,
+        4,
+        5
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "create a zip of the folder and keep one example of each identical file and go to position 4",
+      "goals": [
+        3,
+        4,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        3,
+        4,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "get the robot to position 8 and keep one example of each identical file and total space by file type",
+      "goals": [
+        3,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        3,
+        5,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 6
+    },
+    {
+      "q": "calculate the folder size and drive the robot to 7 and compress all my files",
+      "goals": [
+        4,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        4,
+        5,
+        6
+      ],
+      "blocked": [],
+      "steps": 5
+    },
+    {
+      "q": "take me to 2 and make a single copy of each distinct file and compress all my files and organize the copies by format and find repeated copies and total space by file type and catalog every file",
+      "goals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 10
+    },
+    {
+      "q": "catalog every file and arrange copies into categories and check for identical content and save a zip archive",
+      "goals": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "result": "verified",
+      "predicted": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "blocked": [],
+      "steps": 6
+    },
+    {
+      "q": "drive the robot to 7 and organize the copies by format and total space by file type and create a folder of unique copies",
+      "goals": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "blocked": [
+        1
+      ],
+      "steps": 7
+    },
+    {
+      "q": "tell me which files match and take me to 2 and give me a breakdown of sizes and create a zip of the folder",
+      "goals": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "result": "verified",
+      "predicted": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "blocked": [],
+      "steps": 6
+    }
+  ]
+}

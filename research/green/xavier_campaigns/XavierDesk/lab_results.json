@@ -1,0 +1,80 @@
+{
+  "panels": {
+    "31": {
+      "familiar": {
+        "neural": 512,
+        "exact": 512,
+        "abstain": 0,
+        "total": 512
+      },
+      "held_offsets": {
+        "neural": 768,
+        "exact": 768,
+        "abstain": 0,
+        "total": 768
+      },
+      "held_slopes": {
+        "neural": 704,
+        "exact": 704,
+        "abstain": 0,
+        "total": 704
+      }
+    },
+    "47": {
+      "familiar": {
+        "neural": 512,
+        "exact": 512,
+        "abstain": 0,
+        "total": 512
+      },
+      "held_offsets": {
+        "neural": 768,
+        "exact": 768,
+        "abstain": 0,
+        "total": 768
+      },
+      "held_slopes": {
+        "neural": 704,
+        "exact": 704,
+        "abstain": 0,
+        "total": 704
+      }
+    },
+    "83": {
+      "familiar": {
+        "neural": 512,
+        "exact": 512,
+        "abstain": 0,
+        "total": 512
+      },
+      "held_offsets": {
+        "neural": 768,
+        "exact": 768,
+        "abstain": 0,
+        "total": 768
+      },
+      "held_slopes": {
+        "neural": 704,
+        "exact": 704,
+        "abstain": 0,
+        "total": 704
+      }
+    }
+  },
+  "tasks": {
+    "cases": 176,
+    "neural": 176,
+    "first_untried": 22,
+    "shuffled": 23,
+    "exact": 176,
+    "drift_detected": 176,
+    "recovered": 176,
+    "false_success": 0
+  },
+  "outside": {
+    "random_permutations": 1000,
+    "forecasts": 106,
+    "correct": 18,
+    "abstained": 894
+  }
+}

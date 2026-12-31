@@ -1,0 +1,32 @@
+{
+  "training_tools": [
+    "arrow.ascii_capitalize",
+    "arrow.ascii_lower",
+    "arrow.ascii_ltrim_whitespace",
+    "arrow.ascii_rtrim_whitespace",
+    "arrow.ascii_swapcase",
+    "arrow.ascii_title",
+    "arrow.ascii_trim_whitespace",
+    "arrow.ascii_upper"
+  ],
+  "training_pairs": 17512,
+  "validation_pairs": 2738,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "runs": [
+    {
+      "seed": 31,
+      "before": 0.49671295285224915,
+      "after": 0.8897005319595337
+    },
+    {
+      "seed": 47,
+      "before": 0.14901389181613922,
+      "after": 0.8929876089096069
+    },
+    {
+      "seed": 83,
+      "before": 0.7439737319946289,
+      "after": 0.8915266990661621
+    }
+  ]
+}

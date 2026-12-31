@@ -1,0 +1,54 @@
+{
+  "T4": {
+    "sha256": "e1fe1b3b6c9c75e036e13df1eddf0ca6e7cda176ad043923386f8a9cf0d5b138",
+    "plan": {
+      "mode": "full",
+      "source": "b3087675369c352c856a472607a7b0af0dae700afc9b4f652330d1fbf1f4359a",
+      "seeds": [
+        1701,
+        1709,
+        1721
+      ],
+      "steps": 16384,
+      "per": 32,
+      "arms": [
+        "rehearsal",
+        "focus",
+        "isolated"
+      ]
+    },
+    "stage2": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "members": 109
+  },
+  "4050": {
+    "sha256": "984b144ba56519bdec1610b657a7ce2e226d0dc5875d8df699f308c6f2ad56a7",
+    "plan": {
+      "mode": "full",
+      "source": "b3087675369c352c856a472607a7b0af0dae700afc9b4f652330d1fbf1f4359a",
+      "seeds": [
+        1701,
+        1709,
+        1721
+      ],
+      "steps": 16384,
+      "per": 32,
+      "arms": [
+        "rehearsal",
+        "focus",
+        "isolated"
+      ]
+    },
+    "stage2": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "members": 109
+  }
+}

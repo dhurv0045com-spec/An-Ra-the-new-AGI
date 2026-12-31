@@ -1071,3 +1071,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Updated `research/green/xavier16_cornerstone/astra_v3/model_v3.py` (lock-guarded `_safe_delta_read` eager CUDA init, skip `delta_read` when memory disabled, exact batched-`bmm` `dispatched_top2` MoE replacing 16 `.nonzero()` syncs/step) and `campaign_v3.py` (isolated `CUDA_VISIBLE_DEVICES` OS worker subprocesses, `shared_shards.pt`, live `flush=True` progress, live throughput calibration saving immutable `RUN_MANIFEST_INIT.json`, per-cell skip-on-resume & failure isolation), plus streaming `Popen` in `build_astra_cornerstone_v3_notebook.py`.
 - Verified locally on RTX 4050: `scale_22m` `16x192` microbatch sped up `3.92x` (`906.0ms` -> `231.1ms`, 5 cells/GPU `226.5m` -> `57.8m`, fwd parity `7.82e-08`), `tests/test_astra_cornerstone_v3.py` 7/7 OK (`test_07` caught and fixed `_save_shards` field names), `campaign_v3.py --mode smoke` + `cold_importer.py` passed (`completed_cells=2, failed_cells=0, ivil_adapter_errors=0, cold_checkpoint_replay_ok=true`).
 - Pending: re-run re-pinned `notebooks/XAVIER16_ASTRA_CORNERSTONE_V3_KAGGLE_T4X2.ipynb` (copied to Downloads) on Kaggle 2xT4 (`sm_75`).
+
+### 2026-12-31 | Codex | Publish Xavier 17–19 and Xavier Desk research
+- Added offline notebooks, source preparation, desktop research code, tests and curated results. Kept private workspace data, weights and raw archives local.
+- Audited nine Xavier 17 T4 runs and nine local runs. Completed six local Xavier 18 fits and paired rescoring. The explicit solver accounted for most of the transfer gain.
+- Xavier 19 passed the local packaged smoke run for both sizes and the 20M interrupted replay check. The 5.4-hour Kaggle campaign and dual-T4 execution are pending.
