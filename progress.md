@@ -1579,3 +1579,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - On 160 further rules, adaptive extension improved visits by 14.06 points over Mixed. Learned and fixed adaptive scores were indistinguishable. HOLD, no sealed or cognitive results.
 - Retained the first I02 failure and verified unchanged overlapping weights. All 12 platform checks, 44 focused tests and Ruff passed. Repeat audit matched byte for byte.
 - Added CLI, batch inference, plots, report, measurements and replay tools. Raw evidence in ../Nova71-20261231. No default change.
+
+### 2026-12-31 | Antigravity | Janus Nova | DIA-72
+- Added Shared-Noise Complete-Table BMA and exact noisy EIG active experimentation (experiments/nova/bma.py) and ran DIA-72A/B/C on bounded single-thread CPU (661.74 s).
+- DIA-72A gained +1.49 pp [0.86, 2.14] on 160 novel rules; DIA-72B dense_eig_full beat passive72_bma by +2.95 pp [0.22, 5.69] at 15% and +7.47 pp [2.04, 13.41] at 30% flips (+29.34 pp vs legacy active).
+- Distinct-row queries neutralized echo (+8.59 pp vs repeat); tau=0.05 stopped at 3.35 clean queries (100% acc); BMA changepoint gained +9.40 pp switched (-2.41 pp stable).
+- HOLD (clean 0% CI [0.00, 2.39] at ceiling). 12 platform gates, 38 tests, Ruff, native-audit, and byte-identical audit replay passed. Raw evidence in ../Nova72-20261231; no default change.
