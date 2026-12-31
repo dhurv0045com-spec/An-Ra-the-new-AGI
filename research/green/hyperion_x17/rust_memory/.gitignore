@@ -1,0 +1,14 @@
+target/
+Cargo.lock
+*.dll
+*.so
+*.dylib
+*.exe
+*.lib
+*.rlib
+*.rmeta
+*.pdb
+*.exp
+*.o
+__pycache__/
+*.pyc
