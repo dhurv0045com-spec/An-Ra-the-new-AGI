@@ -1567,3 +1567,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Verified 5,731 inventory hashes, 14 starting and final states, 465 panels and 82,896 program receipts. Replayed G01 unchanged with separate lifetime cohorts. Preserved original failure. HOLD on all registered growth contrasts.
 - Tested frozen relevance on 80 fresh worlds. Equal evidence hid different four-way supports. Refitting selected tables on 240 further worlds gained 1.25 and 0.81 points for Compact. No default change or sealed confirmation.
 - Added report, metrics, figures and replay tools. Platform checks, 20 focused tests and Ruff passed. Raw evidence in ../Nova69-20261231. No new training.
+
+### 2026-12-31 | Codex | Janus Nova | DIA-70 through DIA-70C
+- Trained 27 small CPU models. Keeping both extremes rescued Cells 7027. Mirror4 scored 81.15% on 288 fresh worlds vs 81.14% fixed scoring. Active lost to passive.
+- Tested transfer and interference. Bayesian change detection gained 9.44 points for frozen Mirror4 after switches on 72 paired worlds. Bayes remained stronger overall.
+- Added report, plots, CLI, replay and metrics. 12 platform checks, 36 focused tests and Ruff passed. Repeat audit matched byte for byte. Raw evidence in ../Nova70-20261231.
+- HOLD. Retained G02 regression, no cognitive coverage or sealed confirmation. No default change.

@@ -1,0 +1,6137 @@
+{
+ "active": {
+  "all": {
+   "lattice": {
+    "active": 80.6641,
+    "passive": 84.0205,
+    "raw": 74.2839,
+    "refit": 81.8721,
+    "repair": 83.2393,
+    "repair_refit": 83.9989
+   },
+   "m3": {
+    "active": 79.3765,
+    "passive": 78.1756,
+    "raw": 71.6001,
+    "refit": 80.353,
+    "repair": 82.7112,
+    "repair_refit": 83.3767
+   },
+   "moments20": {
+    "active": 78.6783,
+    "passive": 77.3872,
+    "raw": 69.9436,
+    "refit": 79.2426,
+    "repair": 82.5412,
+    "repair_refit": 82.5954
+   },
+   "prism": {
+    "active": 79.6513,
+    "passive": 83.8108,
+    "raw": 73.7992,
+    "refit": 80.787,
+    "repair": 82.3929,
+    "repair_refit": 83.2393
+   },
+   "symbolic": {
+    "active": 71.8533,
+    "passive": 67.3828,
+    "raw": 58.8325,
+    "refit": 72.7648,
+    "repair": 76.8446,
+    "repair_refit": 77.6476
+   },
+   "w4": {
+    "active": 79.6875,
+    "passive": 83.6371,
+    "raw": 73.9149,
+    "refit": 81.1198,
+    "repair": 82.581,
+    "repair_refit": 83.5793
+   }
+  },
+  "blocks": {
+   "731000000": {
+    "lattice": {
+     "active": 79.9913,
+     "passive": 84.838,
+     "raw": 76.1574,
+     "refit": 80.7291,
+     "repair": 81.2645,
+     "repair_refit": 81.7419
+    },
+    "m3": {
+     "active": 77.8212,
+     "passive": 76.5191,
+     "raw": 70.6887,
+     "refit": 79.0509,
+     "repair": 82.2338,
+     "repair_refit": 82.9427
+    },
+    "moments20": {
+     "active": 76.9315,
+     "passive": 75.3906,
+     "raw": 69.2492,
+     "refit": 78.2552,
+     "repair": 81.3585,
+     "repair_refit": 81.3152
+    },
+    "prism": {
+     "active": 78.7905,
+     "passive": 83.6806,
+     "raw": 74.9566,
+     "refit": 79.6441,
+     "repair": 81.0908,
+     "repair_refit": 81.3657
+    },
+    "symbolic": {
+     "active": 68.7934,
+     "passive": 63.9757,
+     "raw": 57.9861,
+     "refit": 70.4861,
+     "repair": 75.1736,
+     "repair_refit": 76.3455
+    },
+    "w4": {
+     "active": 78.3565,
+     "passive": 83.5503,
+     "raw": 75.6221,
+     "refit": 79.702,
+     "repair": 80.1216,
+     "repair_refit": 80.9172
+    }
+   },
+   "733000000": {
+    "lattice": {
+     "active": 81.3368,
+     "passive": 83.2031,
+     "raw": 72.4103,
+     "refit": 83.0151,
+     "repair": 85.2141,
+     "repair_refit": 86.2558
+    },
+    "m3": {
+     "active": 80.9317,
+     "passive": 79.8322,
+     "raw": 72.5116,
+     "refit": 81.6551,
+     "repair": 83.1887,
+     "repair_refit": 83.8107
+    },
+    "moments20": {
+     "active": 80.4254,
+     "passive": 79.3837,
+     "raw": 70.638,
+     "refit": 80.23,
+     "repair": 83.724,
+     "repair_refit": 83.8758
+    },
+    "prism": {
+     "active": 80.5122,
+     "passive": 83.941,
+     "raw": 72.6418,
+     "refit": 81.93,
+     "repair": 83.695,
+     "repair_refit": 85.1128
+    },
+    "symbolic": {
+     "active": 74.9132,
+     "passive": 70.7899,
+     "raw": 59.6788,
+     "refit": 75.0434,
+     "repair": 78.5156,
+     "repair_refit": 78.9497
+    },
+    "w4": {
+     "active": 81.0185,
+     "passive": 83.7239,
+     "raw": 72.2078,
+     "refit": 82.5376,
+     "repair": 85.0405,
+     "repair_refit": 86.2413
+    }
+   }
+  },
+  "family": {
+   "cascade": {
+    "lattice": {
+     "active": 69.4445,
+     "passive": 70.0521,
+     "raw": 62.5868,
+     "refit": 70.1389,
+     "repair": 75.217,
+     "repair_refit": 75.9983
+    },
+    "m3": {
+     "active": 69.0104,
+     "passive": 70.7465,
+     "raw": 63.4549,
+     "refit": 68.6632,
+     "repair": 73.6545,
+     "repair_refit": 73.4809
+    },
+    "moments20": {
+     "active": 70.9635,
+     "passive": 70.7682,
+     "raw": 65.3646,
+     "refit": 69.5312,
+     "repair": 75.1302,
+     "repair_refit": 73.8932
+    },
+    "prism": {
+     "active": 72.3959,
+     "passive": 71.9184,
+     "raw": 63.8455,
+     "refit": 71.658,
+     "repair": 73.5243,
+     "repair_refit": 74.6528
+    },
+    "symbolic": {
+     "active": 63.6719,
+     "passive": 68.75,
+     "raw": 58.724,
+     "refit": 63.0208,
+     "repair": 70.7031,
+     "repair_refit": 71.4844
+    },
+    "w4": {
+     "active": 68.7934,
+     "passive": 70.8767,
+     "raw": 61.7187,
+     "refit": 69.8351,
+     "repair": 74.2622,
+     "repair_refit": 74.6962
+    }
+   },
+   "fork": {
+    "lattice": {
+     "active": 78.3854,
+     "passive": 84.0712,
+     "raw": 74.9566,
+     "refit": 79.6875,
+     "repair": 84.1146,
+     "repair_refit": 83.3767
+    },
+    "m3": {
+     "active": 78.2118,
+     "passive": 85.026,
+     "raw": 74.7396,
+     "refit": 78.8195,
+     "repair": 86.9792,
+     "repair_refit": 86.7187
+    },
+    "moments20": {
+     "active": 77.9297,
+     "passive": 85.3516,
+     "raw": 70.638,
+     "refit": 77.7344,
+     "repair": 85.7422,
+     "repair_refit": 83.724
+    },
+    "prism": {
+     "active": 77.7778,
+     "passive": 87.5434,
+     "raw": 74.8698,
+     "refit": 78.4288,
+     "repair": 84.7222,
+     "repair_refit": 83.8542
+    },
+    "symbolic": {
+     "active": 77.9948,
+     "passive": 83.724,
+     "raw": 70.1823,
+     "refit": 80.2083,
+     "repair": 82.6823,
+     "repair_refit": 81.5104
+    },
+    "w4": {
+     "active": 78.2986,
+     "passive": 83.8108,
+     "raw": 74.5226,
+     "refit": 78.6893,
+     "repair": 83.7674,
+     "repair_refit": 83.2899
+    }
+   },
+   "major_pairs": {
+    "lattice": {
+     "active": 73.1337,
+     "passive": 69.5313,
+     "raw": 68.1858,
+     "refit": 73.6111,
+     "repair": 67.7952,
+     "repair_refit": 68.7934
+    },
+    "m3": {
+     "active": 73.2639,
+     "passive": 73.2205,
+     "raw": 70.2691,
+     "refit": 73.9149,
+     "repair": 70.7465,
+     "repair_refit": 72.4392
+    },
+    "moments20": {
+     "active": 74.8047,
+     "passive": 73.8932,
+     "raw": 69.4661,
+     "refit": 74.5443,
+     "repair": 73.9583,
+     "repair_refit": 75.5859
+    },
+    "prism": {
+     "active": 71.4844,
+     "passive": 71.0069,
+     "raw": 69.4444,
+     "refit": 72.5261,
+     "repair": 70.5295,
+     "repair_refit": 71.658
+    },
+    "symbolic": {
+     "active": 65.625,
+     "passive": 58.0729,
+     "raw": 51.8229,
+     "refit": 66.276,
+     "repair": 68.2292,
+     "repair_refit": 68.2292
+    },
+    "w4": {
+     "active": 72.3958,
+     "passive": 70.5729,
+     "raw": 68.1858,
+     "refit": 72.6129,
+     "repair": 69.184,
+     "repair_refit": 70.0955
+    }
+   },
+   "parity": {
+    "lattice": {
+     "active": 93.9236,
+     "passive": 96.9618,
+     "raw": 89.3229,
+     "refit": 95.4427,
+     "repair": 94.7917,
+     "repair_refit": 96.4844
+    },
+    "m3": {
+     "active": 94.0972,
+     "passive": 95.0087,
+     "raw": 92.2743,
+     "refit": 99.1319,
+     "repair": 96.7448,
+     "repair_refit": 98.8715
+    },
+    "moments20": {
+     "active": 84.8307,
+     "passive": 91.1458,
+     "raw": 82.2917,
+     "refit": 89.388,
+     "repair": 88.4766,
+     "repair_refit": 91.3411
+    },
+    "prism": {
+     "active": 91.7101,
+     "passive": 93.2292,
+     "raw": 89.5399,
+     "refit": 95.3125,
+     "repair": 94.4878,
+     "repair_refit": 96.7882
+    },
+    "symbolic": {
+     "active": 69.7917,
+     "passive": 54.1667,
+     "raw": 51.4323,
+     "refit": 71.6146,
+     "repair": 80.7292,
+     "repair_refit": 83.8542
+    },
+    "w4": {
+     "active": 91.9271,
+     "passive": 93.967,
+     "raw": 87.7604,
+     "refit": 94.5747,
+     "repair": 94.4445,
+     "repair_refit": 96.3108
+    }
+   },
+   "parity4": {
+    "lattice": {
+     "active": 78.4722,
+     "passive": 90.5816,
+     "raw": 67.2309,
+     "refit": 82.1615,
+     "repair": 82.0746,
+     "repair_refit": 83.724
+    },
+    "m3": {
+     "active": 74.4792,
+     "passive": 50.5642,
+     "raw": 46.875,
+     "refit": 74.0885,
+     "repair": 76.6493,
+     "repair_refit": 76.9531
+    },
+    "moments20": {
+     "active": 73.763,
+     "passive": 51.5625,
+     "raw": 48.0469,
+     "refit": 75.0,
+     "repair": 76.6927,
+     "repair_refit": 76.3021
+    },
+    "prism": {
+     "active": 73.5243,
+     "passive": 86.9357,
+     "raw": 60.4601,
+     "refit": 75.9549,
+     "repair": 75.9114,
+     "repair_refit": 77.4739
+    },
+    "symbolic": {
+     "active": 73.8281,
+     "passive": 51.4323,
+     "raw": 47.1354,
+     "refit": 73.8281,
+     "repair": 72.3958,
+     "repair_refit": 73.9583
+    },
+    "w4": {
+     "active": 77.6476,
+     "passive": 89.3229,
+     "raw": 69.0104,
+     "refit": 80.9028,
+     "repair": 80.6424,
+     "repair_refit": 82.9427
+    }
+   },
+   "reuse": {
+    "lattice": {
+     "active": 90.625,
+     "passive": 92.9253,
+     "raw": 83.4201,
+     "refit": 90.191,
+     "repair": 95.4427,
+     "repair_refit": 95.6163
+    },
+    "m3": {
+     "active": 87.1962,
+     "passive": 94.4878,
+     "raw": 81.9878,
+     "refit": 87.5,
+     "repair": 91.4931,
+     "repair_refit": 91.7968
+    },
+    "moments20": {
+     "active": 89.7786,
+     "passive": 91.6016,
+     "raw": 83.8542,
+     "refit": 89.2578,
+     "repair": 95.2473,
+     "repair_refit": 94.7266
+    },
+    "prism": {
+     "active": 91.0156,
+     "passive": 92.2309,
+     "raw": 84.6354,
+     "refit": 90.842,
+     "repair": 95.1823,
+     "repair_refit": 95.0087
+    },
+    "symbolic": {
+     "active": 80.2083,
+     "passive": 88.151,
+     "raw": 73.6979,
+     "refit": 81.6406,
+     "repair": 86.3281,
+     "repair_refit": 86.849
+    },
+    "w4": {
+     "active": 89.0625,
+     "passive": 93.2726,
+     "raw": 82.2917,
+     "refit": 90.1042,
+     "repair": 93.1858,
+     "repair_refit": 94.1406
+    }
+   }
+  },
+  "ms_per_case": {
+   "lattice": 58.7189,
+   "m3": 27.8949,
+   "moments20": 185.9465,
+   "prism": 38.3729,
+   "symbolic": 15.5838,
+   "w4": 34.2036
+  },
+  "n": 72,
+  "noise": {
+   "0.0": {
+    "lattice": {
+     "active": 89.6991,
+     "passive": 89.511,
+     "raw": 83.941,
+     "refit": 90.6105,
+     "repair": 93.9525,
+     "repair_refit": 94.7049
+    },
+    "m3": {
+     "active": 88.4404,
+     "passive": 82.4653,
+     "raw": 76.6638,
+     "refit": 89.2361,
+     "repair": 93.4606,
+     "repair_refit": 94.0683
+    },
+    "moments20": {
+     "active": 88.9974,
+     "passive": 82.0964,
+     "raw": 77.0833,
+     "refit": 89.388,
+     "repair": 93.8585,
+     "repair_refit": 94.2057
+    },
+    "prism": {
+     "active": 88.4693,
+     "passive": 89.4965,
+     "raw": 82.2338,
+     "refit": 89.294,
+     "repair": 93.2726,
+     "repair_refit": 93.8513
+    },
+    "symbolic": {
+     "active": 87.6736,
+     "passive": 72.092,
+     "raw": 64.974,
+     "refit": 88.9323,
+     "repair": 92.5781,
+     "repair_refit": 93.1424
+    },
+    "w4": {
+     "active": 88.4115,
+     "passive": 89.945,
+     "raw": 83.5359,
+     "refit": 89.5978,
+     "repair": 93.1279,
+     "repair_refit": 94.0393
+    }
+   },
+   "0.15": {
+    "lattice": {
+     "active": 71.6291,
+     "passive": 78.5301,
+     "raw": 64.6267,
+     "refit": 73.1337,
+     "repair": 72.526,
+     "repair_refit": 73.2928
+    },
+    "m3": {
+     "active": 70.3125,
+     "passive": 73.886,
+     "raw": 66.5364,
+     "refit": 71.4699,
+     "repair": 71.9618,
+     "repair_refit": 72.6852
+    },
+    "moments20": {
+     "active": 68.3594,
+     "passive": 72.6779,
+     "raw": 62.8038,
+     "refit": 69.0973,
+     "repair": 71.224,
+     "repair_refit": 70.9853
+    },
+    "prism": {
+     "active": 70.8333,
+     "passive": 78.125,
+     "raw": 65.3646,
+     "refit": 72.2801,
+     "repair": 71.5133,
+     "repair_refit": 72.6273
+    },
+    "symbolic": {
+     "active": 56.033,
+     "passive": 62.6736,
+     "raw": 52.691,
+     "refit": 56.5972,
+     "repair": 61.1111,
+     "repair_refit": 62.1528
+    },
+    "w4": {
+     "active": 70.9635,
+     "passive": 77.3293,
+     "raw": 64.294,
+     "refit": 72.6418,
+     "repair": 72.0341,
+     "repair_refit": 73.1192
+    }
+   }
+  },
+  "paired": {
+   "lattice": {
+    "outside_parity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pp": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "m3": {
+    "outside_parity": [
+     0.9766,
+     -0.6839,
+     2.8649
+    ],
+    "pp": [
+     1.2876,
+     -0.6438,
+     3.3275
+    ]
+   },
+   "moments20": {
+    "outside_parity": [
+     -0.472,
+     -2.6965,
+     1.5842
+    ],
+    "pp": [
+     1.9857,
+     -0.3942,
+     4.3441
+    ]
+   },
+   "prism": {
+    "outside_parity": [
+     -0.2713,
+     -1.8123,
+     1.02
+    ],
+    "pp": [
+     1.0127,
+     -0.6221,
+     2.7054
+    ]
+   },
+   "symbolic": {
+    "outside_parity": [
+     6.0221,
+     2.6581,
+     9.7548
+    ],
+    "pp": [
+     8.8108,
+     5.2662,
+     12.7027
+    ]
+   },
+   "w4": {
+    "outside_parity": [
+     0.7595,
+     -0.4774,
+     2.0182
+    ],
+    "pp": [
+     0.9766,
+     -0.2752,
+     2.2933
+    ]
+   }
+  },
+  "questions": {
+   "m3": {
+    "changed": 138,
+    "pairs": 216,
+    "tables": 118
+   },
+   "prism": {
+    "changed": 137,
+    "pairs": 216,
+    "tables": 118
+   },
+   "symbolic": {
+    "changed": 188,
+    "pairs": 216,
+    "tables": 165
+   },
+   "w4": {
+    "changed": 108,
+    "pairs": 216,
+    "tables": 99
+   }
+  },
+  "seeds": {
+   "lattice-7001": {
+    "active": {
+     "brier": 0.125668,
+     "exact": 20,
+     "pct": 81.7057
+    },
+    "passive": {
+     "brier": 0.107224,
+     "exact": 27,
+     "pct": 84.8958
+    },
+    "raw": {
+     "brier": 0.165943,
+     "exact": 11,
+     "pct": 72.9167
+    },
+    "refit": {
+     "brier": 0.114309,
+     "exact": 25,
+     "pct": 83.138
+    },
+    "repair": {
+     "brier": 0.109724,
+     "exact": 33,
+     "pct": 84.8741
+    },
+    "repair_refit": {
+     "brier": 0.10294,
+     "exact": 34,
+     "pct": 85.1997
+    }
+   },
+   "lattice-7013": {
+    "active": {
+     "brier": 0.135005,
+     "exact": 18,
+     "pct": 79.4488
+    },
+    "passive": {
+     "brier": 0.102392,
+     "exact": 26,
+     "pct": 85.5903
+    },
+    "raw": {
+     "brier": 0.160071,
+     "exact": 13,
+     "pct": 75.1736
+    },
+    "refit": {
+     "brier": 0.122629,
+     "exact": 22,
+     "pct": 80.5556
+    },
+    "repair": {
+     "brier": 0.113207,
+     "exact": 30,
+     "pct": 82.3568
+    },
+    "repair_refit": {
+     "brier": 0.106362,
+     "exact": 30,
+     "pct": 83.1597
+    }
+   },
+   "lattice-7027": {
+    "active": {
+     "brier": 0.130664,
+     "exact": 20,
+     "pct": 80.8377
+    },
+    "passive": {
+     "brier": 0.119309,
+     "exact": 22,
+     "pct": 81.5755
+    },
+    "raw": {
+     "brier": 0.15989,
+     "exact": 10,
+     "pct": 74.7613
+    },
+    "refit": {
+     "brier": 0.119902,
+     "exact": 25,
+     "pct": 81.9227
+    },
+    "repair": {
+     "brier": 0.11554,
+     "exact": 31,
+     "pct": 82.487
+    },
+    "repair_refit": {
+     "brier": 0.108542,
+     "exact": 33,
+     "pct": 83.6372
+    }
+   },
+   "m3-7001": {
+    "active": {
+     "brier": 0.145179,
+     "exact": 19,
+     "pct": 77.9514
+    },
+    "passive": {
+     "brier": 0.138559,
+     "exact": 21,
+     "pct": 78.4071
+    },
+    "raw": {
+     "brier": 0.181216,
+     "exact": 8,
+     "pct": 71.2457
+    },
+    "refit": {
+     "brier": 0.133806,
+     "exact": 22,
+     "pct": 78.9931
+    },
+    "repair": {
+     "brier": 0.120743,
+     "exact": 30,
+     "pct": 82.1398
+    },
+    "repair_refit": {
+     "brier": 0.112934,
+     "exact": 31,
+     "pct": 82.8993
+    }
+   },
+   "m3-7013": {
+    "active": {
+     "brier": 0.136703,
+     "exact": 20,
+     "pct": 79.7092
+    },
+    "passive": {
+     "brier": 0.13886,
+     "exact": 20,
+     "pct": 78.4939
+    },
+    "raw": {
+     "brier": 0.181787,
+     "exact": 10,
+     "pct": 71.8967
+    },
+    "refit": {
+     "brier": 0.125496,
+     "exact": 22,
+     "pct": 80.7075
+    },
+    "repair": {
+     "brier": 0.117807,
+     "exact": 30,
+     "pct": 82.4436
+    },
+    "repair_refit": {
+     "brier": 0.111002,
+     "exact": 31,
+     "pct": 83.355
+    }
+   },
+   "m3-7027": {
+    "active": {
+     "brier": 0.132493,
+     "exact": 18,
+     "pct": 80.4688
+    },
+    "passive": {
+     "brier": 0.143679,
+     "exact": 21,
+     "pct": 77.6259
+    },
+    "raw": {
+     "brier": 0.180639,
+     "exact": 8,
+     "pct": 71.658
+    },
+    "refit": {
+     "brier": 0.122538,
+     "exact": 21,
+     "pct": 81.3585
+    },
+    "repair": {
+     "brier": 0.113308,
+     "exact": 29,
+     "pct": 83.5503
+    },
+    "repair_refit": {
+     "brier": 0.108071,
+     "exact": 30,
+     "pct": 83.8759
+    }
+   },
+   "moments20-6401": {
+    "active": {
+     "brier": 0.147744,
+     "exact": 19,
+     "pct": 78.776
+    },
+    "passive": {
+     "brier": 0.147485,
+     "exact": 18,
+     "pct": 77.4306
+    },
+    "raw": {
+     "brier": 0.189547,
+     "exact": 6,
+     "pct": 70.3776
+    },
+    "refit": {
+     "brier": 0.136495,
+     "exact": 21,
+     "pct": 79.4054
+    },
+    "repair": {
+     "brier": 0.12559,
+     "exact": 28,
+     "pct": 81.8359
+    },
+    "repair_refit": {
+     "brier": 0.118377,
+     "exact": 29,
+     "pct": 81.9227
+    }
+   },
+   "moments20-6413": {
+    "active": {
+     "brier": 0.146726,
+     "exact": 19,
+     "pct": 78.5807
+    },
+    "passive": {
+     "brier": 0.147143,
+     "exact": 18,
+     "pct": 77.3438
+    },
+    "raw": {
+     "brier": 0.191046,
+     "exact": 7,
+     "pct": 69.5095
+    },
+    "refit": {
+     "brier": 0.134727,
+     "exact": 21,
+     "pct": 79.0799
+    },
+    "repair": {
+     "brier": 0.116848,
+     "exact": 30,
+     "pct": 83.2465
+    },
+    "repair_refit": {
+     "brier": 0.111088,
+     "exact": 31,
+     "pct": 83.2682
+    }
+   },
+   "prism-7001": {
+    "active": {
+     "brier": 0.142517,
+     "exact": 17,
+     "pct": 78.8845
+    },
+    "passive": {
+     "brier": 0.106116,
+     "exact": 28,
+     "pct": 85.0043
+    },
+    "raw": {
+     "brier": 0.171075,
+     "exact": 10,
+     "pct": 73.4158
+    },
+    "refit": {
+     "brier": 0.131118,
+     "exact": 21,
+     "pct": 80.447
+    },
+    "repair": {
+     "brier": 0.122046,
+     "exact": 30,
+     "pct": 81.7057
+    },
+    "repair_refit": {
+     "brier": 0.114144,
+     "exact": 32,
+     "pct": 82.9427
+    }
+   },
+   "prism-7013": {
+    "active": {
+     "brier": 0.147235,
+     "exact": 19,
+     "pct": 78.559
+    },
+    "passive": {
+     "brier": 0.118442,
+     "exact": 23,
+     "pct": 82.27
+    },
+    "raw": {
+     "brier": 0.173743,
+     "exact": 11,
+     "pct": 72.678
+    },
+    "refit": {
+     "brier": 0.134697,
+     "exact": 22,
+     "pct": 79.362
+    },
+    "repair": {
+     "brier": 0.124297,
+     "exact": 29,
+     "pct": 81.4453
+    },
+    "repair_refit": {
+     "brier": 0.117214,
+     "exact": 30,
+     "pct": 82.4219
+    }
+   },
+   "prism-7027": {
+    "active": {
+     "brier": 0.131279,
+     "exact": 18,
+     "pct": 81.5104
+    },
+    "passive": {
+     "brier": 0.110021,
+     "exact": 24,
+     "pct": 84.158
+    },
+    "raw": {
+     "brier": 0.157567,
+     "exact": 10,
+     "pct": 75.3038
+    },
+    "refit": {
+     "brier": 0.120616,
+     "exact": 23,
+     "pct": 82.5521
+    },
+    "repair": {
+     "brier": 0.114072,
+     "exact": 30,
+     "pct": 84.0278
+    },
+    "repair_refit": {
+     "brier": 0.107818,
+     "exact": 31,
+     "pct": 84.3533
+    }
+   },
+   "symbolic": {
+    "active": {
+     "brier": 0.168797,
+     "exact": 16,
+     "pct": 71.8533
+    },
+    "passive": {
+     "brier": 0.192934,
+     "exact": 11,
+     "pct": 67.3828
+    },
+    "raw": {
+     "brier": 0.231429,
+     "exact": 2,
+     "pct": 58.8325
+    },
+    "refit": {
+     "brier": 0.157565,
+     "exact": 19,
+     "pct": 72.7648
+    },
+    "repair": {
+     "brier": 0.144918,
+     "exact": 24,
+     "pct": 76.8446
+    },
+    "repair_refit": {
+     "brier": 0.136881,
+     "exact": 23,
+     "pct": 77.6476
+    }
+   },
+   "w4-7001": {
+    "active": {
+     "brier": 0.136267,
+     "exact": 18,
+     "pct": 79.362
+    },
+    "passive": {
+     "brier": 0.103878,
+     "exact": 25,
+     "pct": 85.0477
+    },
+    "raw": {
+     "brier": 0.164645,
+     "exact": 11,
+     "pct": 74.1536
+    },
+    "refit": {
+     "brier": 0.126059,
+     "exact": 22,
+     "pct": 80.4905
+    },
+    "repair": {
+     "brier": 0.113957,
+     "exact": 29,
+     "pct": 83.0729
+    },
+    "repair_refit": {
+     "brier": 0.106557,
+     "exact": 30,
+     "pct": 83.8976
+    }
+   },
+   "w4-7013": {
+    "active": {
+     "brier": 0.135012,
+     "exact": 16,
+     "pct": 79.7309
+    },
+    "passive": {
+     "brier": 0.10852,
+     "exact": 26,
+     "pct": 84.3316
+    },
+    "raw": {
+     "brier": 0.162803,
+     "exact": 11,
+     "pct": 74.7396
+    },
+    "refit": {
+     "brier": 0.12281,
+     "exact": 21,
+     "pct": 81.4236
+    },
+    "repair": {
+     "brier": 0.116291,
+     "exact": 26,
+     "pct": 83.0946
+    },
+    "repair_refit": {
+     "brier": 0.108218,
+     "exact": 28,
+     "pct": 83.9193
+    }
+   },
+   "w4-7027": {
+    "active": {
+     "brier": 0.134311,
+     "exact": 20,
+     "pct": 79.9696
+    },
+    "passive": {
+     "brier": 0.11833,
+     "exact": 23,
+     "pct": 81.5321
+    },
+    "raw": {
+     "brier": 0.166468,
+     "exact": 10,
+     "pct": 72.8516
+    },
+    "refit": {
+     "brier": 0.122542,
+     "exact": 25,
+     "pct": 81.4453
+    },
+    "repair": {
+     "brier": 0.118618,
+     "exact": 31,
+     "pct": 81.5755
+    },
+    "repair_refit": {
+     "brier": 0.111221,
+     "exact": 32,
+     "pct": 82.921
+    }
+   }
+  },
+  "vs_passive": [
+   -3.3565,
+   -6.7274,
+   -0.195
+  ]
+ },
+ "boundary": {
+  "changed": {
+   "all": {
+    "auto": {
+     "direct": 76.9097,
+     "support": 21.2963
+    },
+    "autoBayes": {
+     "direct": 77.8212,
+     "support": 29.1667
+    },
+    "full": {
+     "direct": 67.4696,
+     "support": 8.7963
+    },
+    "fullBayes": {
+     "direct": 68.5113,
+     "support": 13.8889
+    },
+    "known": {
+     "direct": 79.0148,
+     "support": 25.9259
+    },
+    "knownBayes": {
+     "direct": 80.7509,
+     "support": 36.1111
+    },
+    "last48": {
+     "direct": 73.1409,
+     "support": 10.1852
+    },
+    "last48Bayes": {
+     "direct": 72.8733,
+     "support": 19.4444
+    }
+   },
+   "contrasts": {
+    "auto": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "autoBayes": [
+     -0.9115,
+     -2.0906,
+     0.2751
+    ],
+    "full": [
+     9.4401,
+     6.7705,
+     12.03
+    ],
+    "fullBayes": [
+     8.3984,
+     5.483,
+     11.2996
+    ],
+    "known": [
+     -2.105,
+     -3.5952,
+     -0.7306
+    ],
+    "knownBayes": [
+     -3.8411,
+     -5.7292,
+     -2.0687
+    ],
+    "last48": [
+     3.7688,
+     1.4321,
+     5.9827
+    ],
+    "last48Bayes": [
+     4.0365,
+     1.8302,
+     6.2211
+    ]
+   },
+   "detected": 64,
+   "exact": 28,
+   "mean_ms": 43.94279166929967
+  },
+  "paired": {
+   "auto": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "autoBayes": [
+    -2.2606,
+    -3.1757,
+    -1.3527
+   ],
+   "full": [
+    4.4994,
+    2.9658,
+    5.9823
+   ],
+   "fullBayes": [
+    2.1882,
+    0.4159,
+    3.9605
+   ],
+   "known": [
+    -1.2731,
+    -2.1341,
+    -0.4738
+   ],
+   "knownBayes": [
+    -3.9316,
+    -5.2482,
+    -2.6042
+   ],
+   "last48": [
+    8.1525,
+    6.0509,
+    10.1707
+   ],
+   "last48Bayes": [
+    8.2863,
+    6.3477,
+    10.2214
+   ]
+  },
+  "stable": {
+   "all": {
+    "auto": {
+     "direct": 88.2957,
+     "support": 57.8704
+    },
+    "autoBayes": {
+     "direct": 91.9054,
+     "support": 70.8333
+    },
+    "full": {
+     "direct": 88.737,
+     "support": 57.4074
+    },
+    "fullBayes": {
+     "direct": 92.3177,
+     "support": 70.8333
+    },
+    "known": {
+     "direct": 88.737,
+     "support": 57.4074
+    },
+    "knownBayes": {
+     "direct": 92.3177,
+     "support": 70.8333
+    },
+    "last48": {
+     "direct": 75.7595,
+     "support": 13.8889
+    },
+    "last48Bayes": {
+     "direct": 75.7595,
+     "support": 26.3889
+    }
+   },
+   "contrasts": {
+    "auto": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "autoBayes": [
+     -3.6097,
+     -4.8611,
+     -2.387
+    ],
+    "full": [
+     -0.4413,
+     -1.4686,
+     0.2098
+    ],
+    "fullBayes": [
+     -4.022,
+     -5.7221,
+     -2.4812
+    ],
+    "known": [
+     -0.4413,
+     -1.4686,
+     0.2098
+    ],
+    "knownBayes": [
+     -4.022,
+     -5.7221,
+     -2.4812
+    ],
+    "last48": [
+     12.5362,
+     9.9101,
+     15.1333
+    ],
+    "last48Bayes": [
+     12.5362,
+     10.0548,
+     15.0246
+    ]
+   },
+   "detected": 5,
+   "exact": 67,
+   "mean_ms": 44.15736111129971
+  }
+ },
+ "dev": {
+  "all": {
+   "frozen": {
+    "direct": 74.1283,
+    "support": 27.3148
+   },
+   "m3": {
+    "direct": 72.0703,
+    "support": 22.9167
+   },
+   "moments20": {
+    "direct": 70.5675,
+    "support": 18.75
+   },
+   "prism": {
+    "direct": 75.7053,
+    "support": 30.5556
+   },
+   "w4": {
+    "direct": 76.7542,
+    "support": 34.0278
+   }
+  },
+  "blocks": {
+   "710000000": {
+    "frozen": {
+     "direct": 74.1283,
+     "support": 27.3148
+    },
+    "m3": {
+     "direct": 72.0703,
+     "support": 22.9167
+    },
+    "moments20": {
+     "direct": 70.5675,
+     "support": 18.75
+    },
+    "prism": {
+     "direct": 75.7053,
+     "support": 30.5556
+    },
+    "w4": {
+     "direct": 76.7542,
+     "support": 34.0278
+    }
+   }
+  },
+  "family": {
+   "cascade": {
+    "frozen": {
+     "direct": 63.7804,
+     "support": 0.0
+    },
+    "m3": {
+     "direct": 64.7353,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 66.0481,
+     "support": 4.1667
+    },
+    "prism": {
+     "direct": 63.6719,
+     "support": 0.0
+    },
+    "w4": {
+     "direct": 63.5634,
+     "support": 0.0
+    }
+   },
+   "fork": {
+    "frozen": {
+     "direct": 78.6675,
+     "support": 31.9444
+    },
+    "m3": {
+     "direct": 78.559,
+     "support": 15.2778
+    },
+    "moments20": {
+     "direct": 76.5299,
+     "support": 22.9167
+    },
+    "prism": {
+     "direct": 78.7543,
+     "support": 29.1667
+    },
+    "w4": {
+     "direct": 77.8429,
+     "support": 15.2778
+    }
+   },
+   "major_pairs": {
+    "frozen": {
+     "direct": 65.1693,
+     "support": 4.1667
+    },
+    "m3": {
+     "direct": 63.9106,
+     "support": 4.1667
+    },
+    "moments20": {
+     "direct": 63.8021,
+     "support": 0.0
+    },
+    "prism": {
+     "direct": 65.6033,
+     "support": 1.3889
+    },
+    "w4": {
+     "direct": 63.5417,
+     "support": 0.0
+    }
+   },
+   "parity": {
+    "frozen": {
+     "direct": 82.5955,
+     "support": 59.7222
+    },
+    "m3": {
+     "direct": 88.151,
+     "support": 81.9444
+    },
+    "moments20": {
+     "direct": 78.9062,
+     "support": 52.0833
+    },
+    "prism": {
+     "direct": 85.612,
+     "support": 69.4444
+    },
+    "w4": {
+     "direct": 88.303,
+     "support": 79.1667
+    }
+   },
+   "parity4": {
+    "frozen": {
+     "direct": 66.862,
+     "support": 36.1111
+    },
+    "m3": {
+     "direct": 49.4141,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 49.8047,
+     "support": 0.0
+    },
+    "prism": {
+     "direct": 72.2439,
+     "support": 47.2222
+    },
+    "w4": {
+     "direct": 80.1866,
+     "support": 75.0
+    }
+   },
+   "reuse": {
+    "frozen": {
+     "direct": 87.6953,
+     "support": 31.9444
+    },
+    "m3": {
+     "direct": 87.6519,
+     "support": 36.1111
+    },
+    "moments20": {
+     "direct": 88.3138,
+     "support": 33.3333
+    },
+    "prism": {
+     "direct": 88.3463,
+     "support": 36.1111
+    },
+    "w4": {
+     "direct": 87.0877,
+     "support": 34.7222
+    }
+   }
+  },
+  "ms_per_case": {
+   "frozen": 1.9259,
+   "m3": 1.2043,
+   "moments20": 16.0655,
+   "prism": 1.9133,
+   "w4": 1.5898
+  },
+  "n": 144,
+  "noise": {
+   "0.0": {
+    "frozen": {
+     "direct": 83.7529,
+     "support": 47.6852
+    },
+    "m3": {
+     "direct": 78.8484,
+     "support": 32.8704
+    },
+    "moments20": {
+     "direct": 77.8537,
+     "support": 32.6389
+    },
+    "prism": {
+     "direct": 85.8362,
+     "support": 50.9259
+    },
+    "w4": {
+     "direct": 85.2865,
+     "support": 49.0741
+    }
+   },
+   "0.15": {
+    "frozen": {
+     "direct": 64.5038,
+     "support": 6.9444
+    },
+    "m3": {
+     "direct": 65.2922,
+     "support": 12.963
+    },
+    "moments20": {
+     "direct": 63.2812,
+     "support": 4.8611
+    },
+    "prism": {
+     "direct": 65.5743,
+     "support": 10.1852
+    },
+    "w4": {
+     "direct": 68.2219,
+     "support": 18.9815
+    }
+   }
+  },
+  "seeds": {
+   "frozen-7001": {
+    "direct": {
+     "brier": 0.166391,
+     "exact": 20,
+     "pct": 75.0977
+    },
+    "support": 45
+   },
+   "frozen-7013": {
+    "direct": {
+     "brier": 0.189489,
+     "exact": 13,
+     "pct": 71.7882
+    },
+    "support": 30
+   },
+   "frozen-7027": {
+    "direct": {
+     "brier": 0.162495,
+     "exact": 24,
+     "pct": 75.4991
+    },
+    "support": 43
+   },
+   "m3-7001": {
+    "direct": {
+     "brier": 0.190809,
+     "exact": 19,
+     "pct": 72.1897
+    },
+    "support": 32
+   },
+   "m3-7013": {
+    "direct": {
+     "brier": 0.19801,
+     "exact": 16,
+     "pct": 71.8424
+    },
+    "support": 34
+   },
+   "m3-7027": {
+    "direct": {
+     "brier": 0.187301,
+     "exact": 21,
+     "pct": 72.1788
+    },
+    "support": 33
+   },
+   "moments20-6401": {
+    "direct": {
+     "brier": 0.198211,
+     "exact": 17,
+     "pct": 70.9852
+    },
+    "support": 27
+   },
+   "moments20-6413": {
+    "direct": {
+     "brier": 0.206879,
+     "exact": 17,
+     "pct": 70.1497
+    },
+    "support": 27
+   },
+   "prism-7001": {
+    "direct": {
+     "brier": 0.16357,
+     "exact": 20,
+     "pct": 76.0525
+    },
+    "support": 45
+   },
+   "prism-7013": {
+    "direct": {
+     "brier": 0.180139,
+     "exact": 18,
+     "pct": 74.7396
+    },
+    "support": 39
+   },
+   "prism-7027": {
+    "direct": {
+     "brier": 0.157539,
+     "exact": 25,
+     "pct": 76.3238
+    },
+    "support": 48
+   },
+   "w4-7001": {
+    "direct": {
+     "brier": 0.154967,
+     "exact": 22,
+     "pct": 77.3329
+    },
+    "support": 50
+   },
+   "w4-7013": {
+    "direct": {
+     "brier": 0.165923,
+     "exact": 20,
+     "pct": 76.7904
+    },
+    "support": 49
+   },
+   "w4-7027": {
+    "direct": {
+     "brier": 0.156998,
+     "exact": 25,
+     "pct": 76.1393
+    },
+    "support": 48
+   }
+  },
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "dev2": {
+  "all": {
+   "cells": {
+    "direct": 73.2784,
+    "support": 32.8704
+   },
+   "lattice": {
+    "direct": 77.0182,
+    "support": 37.963
+   }
+  },
+  "blocks": {
+   "710000000": {
+    "cells": {
+     "direct": 73.2784,
+     "support": 32.8704
+    },
+    "lattice": {
+     "direct": 77.0182,
+     "support": 37.963
+    }
+   }
+  },
+  "family": {
+   "cascade": {
+    "cells": {
+     "direct": 65.7986,
+     "support": 4.1667
+    },
+    "lattice": {
+     "direct": 65.2127,
+     "support": 1.3889
+    }
+   },
+   "fork": {
+    "cells": {
+     "direct": 79.9479,
+     "support": 38.8889
+    },
+    "lattice": {
+     "direct": 79.7526,
+     "support": 30.5556
+    }
+   },
+   "major_pairs": {
+    "cells": {
+     "direct": 62.7821,
+     "support": 2.7778
+    },
+    "lattice": {
+     "direct": 61.9141,
+     "support": 2.7778
+    }
+   },
+   "parity": {
+    "cells": {
+     "direct": 76.1719,
+     "support": 51.3889
+    },
+    "lattice": {
+     "direct": 88.6284,
+     "support": 77.7778
+    }
+   },
+   "parity4": {
+    "cells": {
+     "direct": 66.3846,
+     "support": 38.8889
+    },
+    "lattice": {
+     "direct": 78.6675,
+     "support": 68.0556
+    }
+   },
+   "reuse": {
+    "cells": {
+     "direct": 88.5851,
+     "support": 61.1111
+    },
+    "lattice": {
+     "direct": 87.934,
+     "support": 47.2222
+    }
+   }
+  },
+  "ms_per_case": {
+   "cells": 2.4613,
+   "lattice": 3.3812
+  },
+  "n": 144,
+  "noise": {
+   "0.0": {
+    "cells": {
+     "direct": 81.4598,
+     "support": 50.463
+    },
+    "lattice": {
+     "direct": 86.2124,
+     "support": 55.5556
+    }
+   },
+   "0.15": {
+    "cells": {
+     "direct": 65.0969,
+     "support": 15.2778
+    },
+    "lattice": {
+     "direct": 67.8241,
+     "support": 20.3704
+    }
+   }
+  },
+  "seeds": {
+   "cells-7001": {
+    "direct": {
+     "brier": 0.166224,
+     "exact": 29,
+     "pct": 77.0291
+    },
+    "support": 63
+   },
+   "cells-7013": {
+    "direct": {
+     "brier": 0.158426,
+     "exact": 27,
+     "pct": 77.3872
+    },
+    "support": 66
+   },
+   "cells-7027": {
+    "direct": {
+     "brier": 0.220353,
+     "exact": 8,
+     "pct": 65.4188
+    },
+    "support": 13
+   },
+   "lattice-7001": {
+    "direct": {
+     "brier": 0.160425,
+     "exact": 22,
+     "pct": 76.5082
+    },
+    "support": 48
+   },
+   "lattice-7013": {
+    "direct": {
+     "brier": 0.151058,
+     "exact": 30,
+     "pct": 78.0924
+    },
+    "support": 68
+   },
+   "lattice-7027": {
+    "direct": {
+     "brier": 0.157811,
+     "exact": 24,
+     "pct": 76.454
+    },
+    "support": 48
+   }
+  },
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 1,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 1
+   },
+   "warnings": []
+  }
+ },
+ "fits": {
+  "cells-7001": {
+   "arm": "cells",
+   "clipped": 453,
+   "collision": 6.150251865386963,
+   "digest": "09b6e6dbe27175fb415318bab498f272ad34ff52b3d138698e3e40764e920e7c",
+   "loss_tail": 0.4293979915231466,
+   "max_grad": 34.748779296875,
+   "params": 10203,
+   "restart": "f08b08b00899ed963df72ba045ae58c8731d13b59f21cc4ad20b2aa27fea0871",
+   "seconds": 6.392683999991277,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "cells",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "3b7fe4f0518f1fd7468c308baf5ec211c72f2966d2683c8a3102f62ecd01de1e",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "61c52de91fe0e00f7fa64070dd18c4be146f24a51e9fa52b309726de5a220cdd",
+     "tools/train_prism.py": "4898485c7bce893cb552ee601166fb0e5c3d007b786cb41304141ee10d162a75"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    0.44929563999176025,
+    -0.21306954324245453
+   ]
+  },
+  "cells-7013": {
+   "arm": "cells",
+   "clipped": 461,
+   "collision": 9.020989418029785,
+   "digest": "4786679beb6b361cb47111c3c06b94a61265785b0662bed1687cd9ae3049c95a",
+   "loss_tail": 0.42772021032869817,
+   "max_grad": 28.93895149230957,
+   "params": 10203,
+   "restart": "315b96843220574001fd558dde509df8e1aeefc99c6183626f5889f44509e640",
+   "seconds": 5.852661500015529,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "cells",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "b4be54be192984bf539e533323c737c5cd8d6046637da4e32068f47125a63ae2",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "61c52de91fe0e00f7fa64070dd18c4be146f24a51e9fa52b309726de5a220cdd",
+     "tools/train_prism.py": "4898485c7bce893cb552ee601166fb0e5c3d007b786cb41304141ee10d162a75"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    0.4392159581184387,
+    0.26894673705101013
+   ]
+  },
+  "cells-7027": {
+   "arm": "cells",
+   "clipped": 473,
+   "collision": 4.340819835662842,
+   "digest": "beb1959ee9f0889887f5b13d67d271c57ac4a3fb49d98f82120d041428b4f936",
+   "loss_tail": 0.5261505988240242,
+   "max_grad": 16.94966697692871,
+   "params": 10203,
+   "restart": "ec905f5b9e4aafd799d7a4570fbb971e81d5ad8cf0b4dce8d1108dc7cd185c44",
+   "seconds": 5.693060900026467,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "cells",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "3c2d9fa4c2ec47f9ee216be274a835b0a71b1eb53dc9a70e0bb05fbb3005f7b1",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "61c52de91fe0e00f7fa64070dd18c4be146f24a51e9fa52b309726de5a220cdd",
+     "tools/train_prism.py": "4898485c7bce893cb552ee601166fb0e5c3d007b786cb41304141ee10d162a75"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    -0.3192859888076782,
+    -0.3916080594062805
+   ]
+  },
+  "frozen-7001": {
+   "arm": "frozen",
+   "clipped": 520,
+   "collision": 8.367288589477539,
+   "digest": "e8beb986ec0a04aebcbbb9fc1b73ad0295af5e4296bcf4dc8ecfada8fafb5c15",
+   "loss_tail": 0.4705567740648985,
+   "max_grad": 13.248551368713379,
+   "params": 10297,
+   "restart": "c27540bbbe68a8ec4d291a686bcc0938778503c6af05d42c1aec68dc397f1afe",
+   "seconds": 3.77331889999914,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "frozen",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "878214a2fc1a8388a420ab7e3eb0182b59efe2a44fe83b1147759a7c11efda07",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "523aab0d77759040541bbf3d539ae8d279998c14103a78d3aa2518a57d741ed9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "frozen-7013": {
+   "arm": "frozen",
+   "clipped": 485,
+   "collision": 8.20075798034668,
+   "digest": "ba304ee15bb1d0a1c0b41cb8c162505783f3d4a865e1fdce91d13b7afdf5d5eb",
+   "loss_tail": 0.4999050559848547,
+   "max_grad": 8.30836296081543,
+   "params": 10297,
+   "restart": "f09eeb87583b722b575c3bcc68fd2f8c90be716315c1c3035251e441835dd630",
+   "seconds": 3.8099420000216924,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "frozen",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "f0e4c60b66b6c6b55c6c8c6f25c20a07c87721327e456c76942f3e4eadda0a38",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "frozen-7027": {
+   "arm": "frozen",
+   "clipped": 532,
+   "collision": 7.9023213386535645,
+   "digest": "c0afda9866809f823282007b5828614ed1032bb447ca327c6cf693ef5a75e051",
+   "loss_tail": 0.47847777262330055,
+   "max_grad": 10.141718864440918,
+   "params": 10297,
+   "restart": "e7fa250251ebe49debdd0dfbd36ec16de476c07c58694d18c524e40bc83b0545",
+   "seconds": 3.8220317999948747,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "frozen",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "564d14c6179673f8dcf8cc16d6ee81b63ca3332fd57d8abd36bdd5ef7e3afd21",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "lattice-7001": {
+   "arm": "lattice",
+   "clipped": 472,
+   "collision": 6.240577697753906,
+   "digest": "feb8393dd3d5857fd7e1f35d5732269e2069321e0e161b6b60f45e72b91ab11a",
+   "loss_tail": 0.4893619567155838,
+   "max_grad": 10.673020362854004,
+   "params": 10299,
+   "restart": "8c030954f2d53dc11c21bf1d9a64b7165857af269c92703d7814bf4c8256ca7b",
+   "seconds": 6.635324700007914,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "lattice",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "e44f0d1950b8a9d7bd6878c8106c722532e28b21b5a6357ec5e876942ad590f1",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "61c52de91fe0e00f7fa64070dd18c4be146f24a51e9fa52b309726de5a220cdd",
+     "tools/train_prism.py": "4898485c7bce893cb552ee601166fb0e5c3d007b786cb41304141ee10d162a75"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    -0.2365988790988922,
+    -0.556998610496521
+   ]
+  },
+  "lattice-7013": {
+   "arm": "lattice",
+   "clipped": 465,
+   "collision": 9.305092811584473,
+   "digest": "1b03cdcf8eaa5da7583a42b9570627eedc911cb4641317bf10b981a6b70d7588",
+   "loss_tail": 0.41627824269235136,
+   "max_grad": 17.696426391601562,
+   "params": 10299,
+   "restart": "4d68e9b9a60d1e546a3feaff8e2695a8152ef46e42b8a24e4fcda499b40140d6",
+   "seconds": 6.592382500006352,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "lattice",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "70269355f62e2a02bf39c73f99553260a5fe32cbb1b0d740cf0d1a43b4c7cced",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "61c52de91fe0e00f7fa64070dd18c4be146f24a51e9fa52b309726de5a220cdd",
+     "tools/train_prism.py": "4898485c7bce893cb552ee601166fb0e5c3d007b786cb41304141ee10d162a75"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    0.5916900634765625,
+    0.19515714049339294
+   ]
+  },
+  "lattice-7027": {
+   "arm": "lattice",
+   "clipped": 508,
+   "collision": 6.244854927062988,
+   "digest": "92c91a1a5c18c2b647e0ee0bffd79bbf0b95e40a270c91931184dca7be763399",
+   "loss_tail": 0.4916554690897465,
+   "max_grad": 21.52739143371582,
+   "params": 10299,
+   "restart": "012b479c30f4057475d0c79b5b2fd03170e9bb4d7872b96dc053deb9adb91cb3",
+   "seconds": 6.433905699988827,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "lattice",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "35d5eaa0599afca0f57068470d2578ec964352f3c993ae6493ff16c554cb04a5",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "61c52de91fe0e00f7fa64070dd18c4be146f24a51e9fa52b309726de5a220cdd",
+     "tools/train_prism.py": "4898485c7bce893cb552ee601166fb0e5c3d007b786cb41304141ee10d162a75"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    -0.15798798203468323,
+    -0.42833077907562256
+   ]
+  },
+  "m3-7001": {
+   "arm": "m3",
+   "clipped": 405,
+   "collision": 0.0,
+   "digest": "804ce587d4d499b2e68c6f4ffbd7ffb9dd67da6c8664c2c5dc0a3eeb412aa7cc",
+   "loss_tail": 0.5282881326973439,
+   "max_grad": 7.1191020011901855,
+   "params": 10081,
+   "restart": "d2cdea0035b697b74f5722ae9cf37afec50acc80fd0573668d38837f5840fbdf",
+   "seconds": 2.9889545000041835,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "m3",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "d54da010c33e03fd039000117fa9e71f8044f9c28e8b04041a0339bef9bc532a",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "523aab0d77759040541bbf3d539ae8d279998c14103a78d3aa2518a57d741ed9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "m3-7013": {
+   "arm": "m3",
+   "clipped": 439,
+   "collision": 0.0,
+   "digest": "94f3ebe1468213893d4a9f1ca03d4b2801755c5ab139c5b10d85c3d6a9c8bdc1",
+   "loss_tail": 0.5327344958484173,
+   "max_grad": 13.886677742004395,
+   "params": 10081,
+   "restart": "9afce14a28a9fe598665cbcd8b5a80068d3d8730e1366f8d923e58e520b49820",
+   "seconds": 2.9928445999976248,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "m3",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "0f0d45192268d1342abd500b367ea0964db29d6cb376ace385c76380bcb42132",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "m3-7027": {
+   "arm": "m3",
+   "clipped": 433,
+   "collision": 0.0,
+   "digest": "817f3e879c838ee6b49606960658f6bab3943df01b33a71dcfc52621297884e5",
+   "loss_tail": 0.5132101551443339,
+   "max_grad": 8.416236877441406,
+   "params": 10081,
+   "restart": "6d7486e72a55ad8064a7ba95dec9905da09de6c67d109fe45809469dfea52594",
+   "seconds": 2.9682412999973167,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "m3",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "605fb7443851951e0260d007e57a2b1afb0c7a8de0368e0bddf1b72effd34a0b",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "mirror-7001": {
+   "arm": "mirror",
+   "clipped": 454,
+   "collision": 5.824080944061279,
+   "digest": "6301ce70381e7788990f95dd30d51ee72ce9b5ea249917628b57b9d52ab35d7f",
+   "loss_tail": 0.42040983781218527,
+   "max_grad": 28.270708084106445,
+   "params": 10203,
+   "restart": "39524c6b6f4e64d8dcad74c3b37ec9814d642152f3df4fa8ec6e7ea4622a7bd3",
+   "seconds": 6.9441346999956295,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "mirror",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "3b7fe4f0518f1fd7468c308baf5ec211c72f2966d2683c8a3102f62ecd01de1e",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    0.2593296766281128,
+    -0.3352915942668915
+   ]
+  },
+  "mirror-7013": {
+   "arm": "mirror",
+   "clipped": 473,
+   "collision": 7.86763858795166,
+   "digest": "c92ad38f2c364f5cf9ce7212570d730b86ef28016b1a77278a72947d512455e5",
+   "loss_tail": 0.4314631824195385,
+   "max_grad": 24.341276168823242,
+   "params": 10203,
+   "restart": "bb601dbab25e2392fd4028e214c0c58264f014004c5009ba6ecf4edc17d6f39e",
+   "seconds": 6.850051600020379,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "mirror",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "b4be54be192984bf539e533323c737c5cd8d6046637da4e32068f47125a63ae2",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    0.40662479400634766,
+    0.24890850484371185
+   ]
+  },
+  "mirror-7027": {
+   "arm": "mirror",
+   "clipped": 432,
+   "collision": 6.978508949279785,
+   "digest": "734975a75d27782c908bc2d412b1c31d12a37897ccb7f3660c2f416f9ef101e8",
+   "loss_tail": 0.4305827560275793,
+   "max_grad": 22.43012237548828,
+   "params": 10203,
+   "restart": "11ef0c68453e30a325e08cfe1d8e5e7d05ba89d04091b1e482591eceb22f173d",
+   "seconds": 6.7220023999980185,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "mirror",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "3c2d9fa4c2ec47f9ee216be274a835b0a71b1eb53dc9a70e0bb05fbb3005f7b1",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    -0.39032119512557983,
+    -0.32823288440704346
+   ]
+  },
+  "mirror4-7001": {
+   "arm": "mirror4",
+   "clipped": 392,
+   "collision": 7.203596115112305,
+   "digest": "f4e68f26a23f1c03e92d189eb3586e96780139be98e13288543e510e118a8f71",
+   "loss_tail": 0.4176615520566702,
+   "max_grad": 19.68160629272461,
+   "params": 10299,
+   "restart": "c59d37c64434b70d31df7db382452ee3658d894e3d2ae3dafb11f2699c6556a6",
+   "seconds": 7.91023559999303,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "mirror4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "e44f0d1950b8a9d7bd6878c8106c722532e28b21b5a6357ec5e876942ad590f1",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    -0.37229835987091064,
+    -0.5458519458770752
+   ]
+  },
+  "mirror4-7013": {
+   "arm": "mirror4",
+   "clipped": 456,
+   "collision": 8.462191581726074,
+   "digest": "6111501d7ed9ee708b21677ae43ac70b3ac1a79ccce1a35f779a427e3ef2032f",
+   "loss_tail": 0.42644297316670415,
+   "max_grad": 18.314607620239258,
+   "params": 10299,
+   "restart": "93f97b9049b87002fcfbf384b8a5b7779844404540315ee6c38a882889663edd",
+   "seconds": 8.082524400000693,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "mirror4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "70269355f62e2a02bf39c73f99553260a5fe32cbb1b0d740cf0d1a43b4c7cced",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    0.567441463470459,
+    0.22683364152908325
+   ]
+  },
+  "mirror4-7027": {
+   "arm": "mirror4",
+   "clipped": 477,
+   "collision": 6.6513495445251465,
+   "digest": "7dab94af6bf28b60231f494565f218937110ff3d975bdabfad4a89e1079752d1",
+   "loss_tail": 0.4246858064085245,
+   "max_grad": 15.648324012756348,
+   "params": 10299,
+   "restart": "5cb89ceed15b5bb6d0ae6a805039b2ff86531e0f4e86e61287ab36bb187e56e9",
+   "seconds": 7.793242799991276,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "mirror4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "35d5eaa0599afca0f57068470d2578ec964352f3c993ae6493ff16c554cb04a5",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   },
+   "unanimity": [
+    -0.287121444940567,
+    -0.5614438056945801
+   ]
+  },
+  "prism-7001": {
+   "arm": "prism",
+   "clipped": 520,
+   "collision": 6.550464153289795,
+   "digest": "6a7b391e96d25d8fe93eb842b722612fa27ad5f636735b621c3a978ea586a749",
+   "loss_tail": 0.46789766058325766,
+   "max_grad": 12.512353897094727,
+   "params": 10327,
+   "restart": "a1447efc6570aa900ebf60635848d434facf8c97c76b9de122e6e5f1943bb3b7",
+   "seconds": 5.187122499977704,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "prism",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "878214a2fc1a8388a420ab7e3eb0182b59efe2a44fe83b1147759a7c11efda07",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "prism-7013": {
+   "arm": "prism",
+   "clipped": 473,
+   "collision": 8.503703117370605,
+   "digest": "341ccc7f22a47d05e3e172725befcf856f7688076cfce974bd329c0022af0912",
+   "loss_tail": 0.47204175107181073,
+   "max_grad": 7.742255210876465,
+   "params": 10327,
+   "restart": "83df7f6dbe1dccb29a8547a28c17555ff2c7e576c9f29a6f4730cde749706098",
+   "seconds": 5.090875599998981,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "prism",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "f0e4c60b66b6c6b55c6c8c6f25c20a07c87721327e456c76942f3e4eadda0a38",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "prism-7027": {
+   "arm": "prism",
+   "clipped": 540,
+   "collision": 7.750068664550781,
+   "digest": "89009a6caa2753ca342bdd0b3880251f50dc24fa37010a218a319e37b654d354",
+   "loss_tail": 0.46120168894529345,
+   "max_grad": 10.710410118103027,
+   "params": 10327,
+   "restart": "a7c75f706ab0fc6b87d7590d07b728bd7669ee382a6e0f6f4d9436979c22277e",
+   "seconds": 5.274233700009063,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "prism",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "564d14c6179673f8dcf8cc16d6ee81b63ca3332fd57d8abd36bdd5ef7e3afd21",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "static4-7001": {
+   "arm": "static4",
+   "clipped": 422,
+   "collision": 9.427961349487305,
+   "digest": "632b1bca6047f8a3366bd31fc03063ae98a5a60ecc8c2b9915244ac9c695f6aa",
+   "loss_tail": 0.42113845266401767,
+   "max_grad": 11.621485710144043,
+   "params": 10201,
+   "restart": "ac0a9faa29260f8bfcfbb5d38e8b7127f1c04b8f4adf216740e5780fc5839c0d",
+   "seconds": 6.4009069000021555,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "static4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "1d34b6cf3014da6517a752a3c40ea674d813ec9346d5efa21292d9401e66627b",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "static4-7013": {
+   "arm": "static4",
+   "clipped": 456,
+   "collision": 8.007869720458984,
+   "digest": "401c96815908ee6b439a9c310753682769a053f4f1ec6a103f9a61cdfc8eb45f",
+   "loss_tail": 0.4244875633716583,
+   "max_grad": 31.950708389282227,
+   "params": 10201,
+   "restart": "bec1919c81b4df30d035396c3216818b099d74549be9c6e287e969d283b210aa",
+   "seconds": 5.52857049999875,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "static4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "7e018a0bc8b2a9314196e75d876468353410887a481da5e7887d877b984f22e0",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "static4-7027": {
+   "arm": "static4",
+   "clipped": 451,
+   "collision": 9.106117248535156,
+   "digest": "4c19c103a091ed0f2ba06ebef671b7495573c0c8e4cc2a4c233af514fd7b7405",
+   "loss_tail": 0.41947347566485405,
+   "max_grad": 14.267075538635254,
+   "params": 10201,
+   "restart": "db2f406c58bcf107cccef2236a09320481b5f585507f019f965a8c34953a5e34",
+   "seconds": 6.03347070000018,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "static4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "fa9c665ea1350c5ed636e5bc3801f002407bbc01be907984d1f3a5270613f69c",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "258d9a9257e66871fb50c15d5c7faca3096efcfff2aaabd257a1d5d785c7383a",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "w4-7001": {
+   "arm": "w4",
+   "clipped": 492,
+   "collision": 6.181815147399902,
+   "digest": "7d420b3959cc1eaa3d400bfac996470fc6d9b2def3fc3801596a67785dfc85e2",
+   "loss_tail": 0.5092260198295117,
+   "max_grad": 15.49786376953125,
+   "params": 9817,
+   "restart": "dd617f2bc3282ac28dbb3a154698606d28d3074eb4e46842fe0705cb696d2aa7",
+   "seconds": 3.5061545000062324,
+   "seed": 7001,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "w4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "b0171fcb0f7417a3ced36e36d5e312d7f7b3467555e321cd0548f128f1b7336d",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "523aab0d77759040541bbf3d539ae8d279998c14103a78d3aa2518a57d741ed9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "w4-7013": {
+   "arm": "w4",
+   "clipped": 408,
+   "collision": 5.79567813873291,
+   "digest": "9cb8add157727e50f3cfd2dafbee021d20b4227d1d501333df82f626353f75f5",
+   "loss_tail": 0.5274188336730004,
+   "max_grad": 9.842413902282715,
+   "params": 9817,
+   "restart": "3a2928e0e0b0e23f487dc2ca8c790b8117cd3e78ce085b01a3d99f233919636a",
+   "seconds": 3.2080214000015985,
+   "seed": 7013,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "w4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "71ad3ac16fd3a483752545d6ccd9ce1bed589903896d003da6777e4bfdb56507",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "w4-7027": {
+   "arm": "w4",
+   "clipped": 476,
+   "collision": 5.146487712860107,
+   "digest": "6c82d1cb75e047ce13b6cf85475ca776f0d01187b5fbbd73dec15c42751fc882",
+   "loss_tail": 0.5048097053170204,
+   "max_grad": 19.10894775390625,
+   "params": 9817,
+   "restart": "918a251494c5cc9c84b9b022ae45cd99d1f2e99a89b458b6ebe5941c9e643ee6",
+   "seconds": 3.1727490999910515,
+   "seed": 7027,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "tag": {
+    "arm": "w4",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "b68f83319d25766536a0d80fb24adf7d948d7dc66a7b75f8debf7d900eb46f49",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/prism.py": "4ef562b77a17f11dc52d2376a9ec92cebea781a9616838aa50749f09fec868f9",
+     "tools/train_prism.py": "46ce0c66684dfbe47ba57a3da265582ee2ce393097c0afb5266c62e98752d010"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  }
+ },
+ "history": {
+  "24": {
+   "recent": {
+    "bayes": {
+     "direct": 62.9883,
+     "support": 0.0
+    },
+    "mirror4": {
+     "direct": 61.8706,
+     "support": 0.0
+    }
+   },
+   "recent_minus_stale": [
+    3.9931,
+    0.5965,
+    7.3245
+   ],
+   "stable": {
+    "bayes": {
+     "direct": 73.1771,
+     "support": 22.9167
+    },
+    "mirror4": {
+     "direct": 72.4393,
+     "support": 17.3611
+    }
+   },
+   "stale": {
+    "bayes": {
+     "direct": 57.2591,
+     "support": 0.0
+    },
+    "mirror4": {
+     "direct": 57.8776,
+     "support": 0.0
+    }
+   }
+  },
+  "48": {
+   "recent": {
+    "bayes": {
+     "direct": 73.4375,
+     "support": 14.5833
+    },
+    "mirror4": {
+     "direct": 73.1011,
+     "support": 9.0278
+    }
+   },
+   "recent_minus_stale": [
+    9.1146,
+    5.4362,
+    12.9017
+   ],
+   "stable": {
+    "bayes": {
+     "direct": 84.3099,
+     "support": 52.0833
+    },
+    "mirror4": {
+     "direct": 81.0438,
+     "support": 29.1667
+    }
+   },
+   "stale": {
+    "bayes": {
+     "direct": 63.151,
+     "support": 4.1667
+    },
+    "mirror4": {
+     "direct": 63.9866,
+     "support": 2.0833
+    }
+   }
+  },
+  "96": {
+   "recent": {
+    "bayes": {
+     "direct": 90.5599,
+     "support": 66.6667
+    },
+    "mirror4": {
+     "direct": 87.5543,
+     "support": 66.6667
+    }
+   },
+   "recent_minus_stale": [
+    7.9536,
+    5.6746,
+    10.4926
+   ],
+   "stable": {
+    "bayes": {
+     "direct": 95.8333,
+     "support": 89.5833
+    },
+    "mirror4": {
+     "direct": 91.4822,
+     "support": 84.0278
+    }
+   },
+   "stale": {
+    "bayes": {
+     "direct": 81.901,
+     "support": 45.8333
+    },
+    "mirror4": {
+     "direct": 79.6007,
+     "support": 40.9722
+    }
+   }
+  },
+  "retrospective": {
+   "bayes": {
+    "direct": 81.6895,
+    "support": 51.0417
+   },
+   "paired": [
+    -0.5389,
+    -1.1647,
+    0.0706
+   ]
+  }
+ },
+ "mirror": {
+  "all": {
+   "cells": {
+    "direct": 75.4684,
+    "support": 34.0278
+   },
+   "grown50": {
+    "direct": 71.4247,
+    "support": 15.9722
+   },
+   "lattice": {
+    "direct": 79.333,
+    "support": 39.0046
+   },
+   "m3": {
+    "direct": 74.3001,
+    "support": 25.3472
+   },
+   "mirror": {
+    "direct": 80.5103,
+    "support": 46.7593
+   },
+   "mirror4": {
+    "direct": 81.1505,
+    "support": 48.4954
+   },
+   "moments20": {
+    "direct": 71.4898,
+    "support": 16.6667
+   },
+   "static4": {
+    "direct": 81.1397,
+    "support": 48.2639
+   },
+   "w4": {
+    "direct": 79.1124,
+    "support": 36.9213
+   }
+  },
+  "blocks": {
+   "741000000": {
+    "cells": {
+     "direct": 75.5787,
+     "support": 32.8704
+    },
+    "grown50": {
+     "direct": 71.5821,
+     "support": 12.8472
+    },
+    "lattice": {
+     "direct": 79.0473,
+     "support": 37.2685
+    },
+    "m3": {
+     "direct": 73.6943,
+     "support": 21.0648
+    },
+    "mirror": {
+     "direct": 80.4543,
+     "support": 45.8333
+    },
+    "mirror4": {
+     "direct": 80.863,
+     "support": 48.1481
+    },
+    "moments20": {
+     "direct": 71.62,
+     "support": 12.8472
+    },
+    "static4": {
+     "direct": 80.9353,
+     "support": 47.9167
+    },
+    "w4": {
+     "direct": 78.9316,
+     "support": 32.8704
+    }
+   },
+   "743000000": {
+    "cells": {
+     "direct": 75.3581,
+     "support": 35.1852
+    },
+    "grown50": {
+     "direct": 71.2673,
+     "support": 19.0972
+    },
+    "lattice": {
+     "direct": 79.6188,
+     "support": 40.7407
+    },
+    "m3": {
+     "direct": 74.9059,
+     "support": 29.6296
+    },
+    "mirror": {
+     "direct": 80.5664,
+     "support": 47.6852
+    },
+    "mirror4": {
+     "direct": 81.4381,
+     "support": 48.8426
+    },
+    "moments20": {
+     "direct": 71.3596,
+     "support": 20.4861
+    },
+    "static4": {
+     "direct": 81.344,
+     "support": 48.6111
+    },
+    "w4": {
+     "direct": 79.2932,
+     "support": 40.9722
+    }
+   }
+  },
+  "family": {
+   "cascade": {
+    "cells": {
+     "direct": 69.9653,
+     "support": 9.0278
+    },
+    "grown50": {
+     "direct": 67.5618,
+     "support": 5.2083
+    },
+    "lattice": {
+     "direct": 67.4588,
+     "support": 2.7778
+    },
+    "m3": {
+     "direct": 66.1784,
+     "support": 1.3889
+    },
+    "mirror": {
+     "direct": 71.3976,
+     "support": 10.4167
+    },
+    "mirror4": {
+     "direct": 70.497,
+     "support": 9.7222
+    },
+    "moments20": {
+     "direct": 67.513,
+     "support": 5.2083
+    },
+    "static4": {
+     "direct": 70.28,
+     "support": 7.6389
+    },
+    "w4": {
+     "direct": 65.9505,
+     "support": 1.3889
+    }
+   },
+   "fork": {
+    "cells": {
+     "direct": 82.9752,
+     "support": 39.5833
+    },
+    "grown50": {
+     "direct": 77.9622,
+     "support": 8.3333
+    },
+    "lattice": {
+     "direct": 82.4436,
+     "support": 29.1667
+    },
+    "m3": {
+     "direct": 80.8485,
+     "support": 22.9167
+    },
+    "mirror": {
+     "direct": 86.7296,
+     "support": 53.4722
+    },
+    "mirror4": {
+     "direct": 85.9484,
+     "support": 53.4722
+    },
+    "moments20": {
+     "direct": 77.8158,
+     "support": 9.375
+    },
+    "static4": {
+     "direct": 86.0243,
+     "support": 52.0833
+    },
+    "w4": {
+     "direct": 80.2409,
+     "support": 15.9722
+    }
+   },
+   "major_pairs": {
+    "cells": {
+     "direct": 65.7878,
+     "support": 4.1667
+    },
+    "grown50": {
+     "direct": 68.5385,
+     "support": 2.0833
+    },
+    "lattice": {
+     "direct": 66.1675,
+     "support": 1.3889
+    },
+    "m3": {
+     "direct": 67.9145,
+     "support": 5.5556
+    },
+    "mirror": {
+     "direct": 67.3394,
+     "support": 6.25
+    },
+    "mirror4": {
+     "direct": 67.2201,
+     "support": 4.1667
+    },
+    "moments20": {
+     "direct": 68.6849,
+     "support": 2.0833
+    },
+    "static4": {
+     "direct": 67.5456,
+     "support": 4.8611
+    },
+    "w4": {
+     "direct": 66.645,
+     "support": 2.0833
+    }
+   },
+   "parity": {
+    "cells": {
+     "direct": 77.5716,
+     "support": 56.25
+    },
+    "grown50": {
+     "direct": 76.7252,
+     "support": 45.8333
+    },
+    "lattice": {
+     "direct": 92.3828,
+     "support": 88.8889
+    },
+    "m3": {
+     "direct": 92.3286,
+     "support": 93.0556
+    },
+    "mirror": {
+     "direct": 90.3212,
+     "support": 85.4167
+    },
+    "mirror4": {
+     "direct": 92.882,
+     "support": 89.5833
+    },
+    "moments20": {
+     "direct": 77.0833,
+     "support": 47.9167
+    },
+    "static4": {
+     "direct": 92.947,
+     "support": 91.6667
+    },
+    "w4": {
+     "direct": 92.5022,
+     "support": 93.0556
+    }
+   },
+   "parity4": {
+    "cells": {
+     "direct": 66.2652,
+     "support": 34.7222
+    },
+    "grown50": {
+     "direct": 50.2116,
+     "support": 0.0
+    },
+    "lattice": {
+     "direct": 78.928,
+     "support": 66.6667
+    },
+    "m3": {
+     "direct": 50.7379,
+     "support": 0.0
+    },
+    "mirror": {
+     "direct": 74.6853,
+     "support": 54.1667
+    },
+    "mirror4": {
+     "direct": 78.2661,
+     "support": 64.5833
+    },
+    "moments20": {
+     "direct": 50.3906,
+     "support": 0.0
+    },
+    "static4": {
+     "direct": 78.1033,
+     "support": 61.1111
+    },
+    "w4": {
+     "direct": 82.2266,
+     "support": 75.6944
+    }
+   },
+   "reuse": {
+    "cells": {
+     "direct": 90.2452,
+     "support": 60.4167
+    },
+    "grown50": {
+     "direct": 87.5488,
+     "support": 34.375
+    },
+    "lattice": {
+     "direct": 88.6176,
+     "support": 45.1389
+    },
+    "m3": {
+     "direct": 87.793,
+     "support": 29.1667
+    },
+    "mirror": {
+     "direct": 92.589,
+     "support": 70.8333
+    },
+    "mirror4": {
+     "direct": 92.0898,
+     "support": 69.4444
+    },
+    "moments20": {
+     "direct": 87.4511,
+     "support": 35.4167
+    },
+    "static4": {
+     "direct": 91.9379,
+     "support": 72.2222
+    },
+    "w4": {
+     "direct": 87.1094,
+     "support": 33.3333
+    }
+   }
+  },
+  "ms_per_case": {
+   "cells": 2.7002,
+   "grown50": 42.5618,
+   "lattice": 3.7934,
+   "m3": 1.263,
+   "mirror": 2.7778,
+   "mirror4": 3.8548,
+   "moments20": 17.2254,
+   "static4": 3.7241,
+   "w4": 1.7128
+  },
+  "n": 288,
+  "noise": {
+   "0.0": {
+    "cells": {
+     "direct": 83.0729,
+     "support": 51.1574
+    },
+    "grown50": {
+     "direct": 77.5391,
+     "support": 24.6528
+    },
+    "lattice": {
+     "direct": 87.8472,
+     "support": 54.6296
+    },
+    "m3": {
+     "direct": 79.4235,
+     "support": 33.5648
+    },
+    "mirror": {
+     "direct": 90.2091,
+     "support": 69.213
+    },
+    "mirror4": {
+     "direct": 90.2091,
+     "support": 69.4444
+    },
+    "moments20": {
+     "direct": 77.5824,
+     "support": 25.0
+    },
+    "static4": {
+     "direct": 90.2705,
+     "support": 68.5185
+    },
+    "w4": {
+     "direct": 87.0768,
+     "support": 48.1481
+    }
+   },
+   "0.15": {
+    "cells": {
+     "direct": 67.8639,
+     "support": 16.8981
+    },
+    "grown50": {
+     "direct": 65.3103,
+     "support": 7.2917
+    },
+    "lattice": {
+     "direct": 70.8189,
+     "support": 23.3796
+    },
+    "m3": {
+     "direct": 69.1768,
+     "support": 17.1296
+    },
+    "mirror": {
+     "direct": 70.8116,
+     "support": 24.3056
+    },
+    "mirror4": {
+     "direct": 72.092,
+     "support": 27.5463
+    },
+    "moments20": {
+     "direct": 65.3971,
+     "support": 8.3333
+    },
+    "static4": {
+     "direct": 72.0088,
+     "support": 28.0093
+    },
+    "w4": {
+     "direct": 71.148,
+     "support": 25.6944
+    }
+   }
+  },
+  "paired": {
+   "cells": {
+    "outside_parity": [
+     1.6954,
+     1.1637,
+     2.1946
+    ],
+    "pp": [
+     5.6821,
+     4.7851,
+     6.599
+    ]
+   },
+   "grown50": {
+    "outside_parity": [
+     3.536,
+     2.4237,
+     4.6536
+    ],
+    "pp": [
+     9.7258,
+     7.9092,
+     11.6383
+    ]
+   },
+   "lattice": {
+    "outside_parity": [
+     2.7669,
+     2.1077,
+     3.4154
+    ],
+    "pp": [
+     1.8175,
+     1.293,
+     2.3692
+    ]
+   },
+   "m3": {
+    "outside_parity": [
+     3.2552,
+     2.2325,
+     4.3077
+    ],
+    "pp": [
+     6.8504,
+     5.2228,
+     8.554
+    ]
+   },
+   "mirror": {
+    "outside_parity": [
+     -0.5751,
+     -0.9224,
+     -0.2523
+    ],
+    "pp": [
+     0.6402,
+     0.161,
+     1.1845
+    ]
+   },
+   "mirror4": {
+    "outside_parity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pp": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "moments20": {
+    "outside_parity": [
+     3.5726,
+     2.4278,
+     4.7188
+    ],
+    "pp": [
+     9.6607,
+     7.8233,
+     11.5849
+    ]
+   },
+   "static4": {
+    "outside_parity": [
+     -0.0081,
+     -0.4178,
+     0.3879
+    ],
+    "pp": [
+     0.0109,
+     -0.3273,
+     0.3473
+    ]
+   },
+   "w4": {
+    "outside_parity": [
+     3.9524,
+     2.9758,
+     4.9236
+    ],
+    "pp": [
+     2.0381,
+     1.2135,
+     2.87
+    ]
+   }
+  },
+  "seeds": {
+   "cells-7001": {
+    "direct": {
+     "brier": 0.145047,
+     "exact": 68,
+     "pct": 80.1324
+    },
+    "support": 130
+   },
+   "cells-7013": {
+    "direct": {
+     "brier": 0.141119,
+     "exact": 68,
+     "pct": 80.1107
+    },
+    "support": 134
+   },
+   "cells-7027": {
+    "direct": {
+     "brier": 0.213392,
+     "exact": 13,
+     "pct": 66.1621
+    },
+    "support": 30
+   },
+   "grown50-6401": {
+    "direct": {
+     "brier": 0.192139,
+     "exact": 30,
+     "pct": 71.8859
+    },
+    "support": 50
+   },
+   "grown50-6413": {
+    "direct": {
+     "brier": 0.202153,
+     "exact": 20,
+     "pct": 70.9635
+    },
+    "support": 42
+   },
+   "lattice-7001": {
+    "direct": {
+     "brier": 0.148136,
+     "exact": 54,
+     "pct": 78.4831
+    },
+    "support": 100
+   },
+   "lattice-7013": {
+    "direct": {
+     "brier": 0.131082,
+     "exact": 74,
+     "pct": 81.3205
+    },
+    "support": 139
+   },
+   "lattice-7027": {
+    "direct": {
+     "brier": 0.147229,
+     "exact": 52,
+     "pct": 78.1955
+    },
+    "support": 98
+   },
+   "m3-7001": {
+    "direct": {
+     "brier": 0.17614,
+     "exact": 44,
+     "pct": 74.3218
+    },
+    "support": 75
+   },
+   "m3-7013": {
+    "direct": {
+     "brier": 0.180269,
+     "exact": 40,
+     "pct": 74.6474
+    },
+    "support": 72
+   },
+   "m3-7027": {
+    "direct": {
+     "brier": 0.177548,
+     "exact": 40,
+     "pct": 73.9312
+    },
+    "support": 72
+   },
+   "mirror-7001": {
+    "direct": {
+     "brier": 0.135709,
+     "exact": 74,
+     "pct": 80.6749
+    },
+    "support": 136
+   },
+   "mirror-7013": {
+    "direct": {
+     "brier": 0.140543,
+     "exact": 74,
+     "pct": 80.4416
+    },
+    "support": 133
+   },
+   "mirror-7027": {
+    "direct": {
+     "brier": 0.13967,
+     "exact": 72,
+     "pct": 80.4145
+    },
+    "support": 135
+   },
+   "mirror4-7001": {
+    "direct": {
+     "brier": 0.134412,
+     "exact": 78,
+     "pct": 81.1957
+    },
+    "support": 141
+   },
+   "mirror4-7013": {
+    "direct": {
+     "brier": 0.132244,
+     "exact": 74,
+     "pct": 81.1252
+    },
+    "support": 141
+   },
+   "mirror4-7027": {
+    "direct": {
+     "brier": 0.134585,
+     "exact": 75,
+     "pct": 81.1306
+    },
+    "support": 137
+   },
+   "moments20-6401": {
+    "direct": {
+     "brier": 0.192573,
+     "exact": 29,
+     "pct": 71.9293
+    },
+    "support": 53
+   },
+   "moments20-6413": {
+    "direct": {
+     "brier": 0.201328,
+     "exact": 21,
+     "pct": 71.0503
+    },
+    "support": 43
+   },
+   "static4-7001": {
+    "direct": {
+     "brier": 0.138297,
+     "exact": 73,
+     "pct": 80.9787
+    },
+    "support": 138
+   },
+   "static4-7013": {
+    "direct": {
+     "brier": 0.131549,
+     "exact": 72,
+     "pct": 81.429
+    },
+    "support": 145
+   },
+   "static4-7027": {
+    "direct": {
+     "brier": 0.138096,
+     "exact": 76,
+     "pct": 81.0113
+    },
+    "support": 134
+   },
+   "w4-7001": {
+    "direct": {
+     "brier": 0.139378,
+     "exact": 52,
+     "pct": 79.834
+    },
+    "support": 110
+   },
+   "w4-7013": {
+    "direct": {
+     "brier": 0.148374,
+     "exact": 52,
+     "pct": 79.7092
+    },
+    "support": 105
+   },
+   "w4-7027": {
+    "direct": {
+     "brier": 0.148029,
+     "exact": 55,
+     "pct": 77.7941
+    },
+    "support": 104
+   }
+  },
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 1,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 1
+   },
+   "warnings": []
+  }
+ },
+ "paid": {
+  "all": {
+   "lattice": {
+    "active": 81.6045,
+    "passive": 82.5449,
+    "raw": 76.4829,
+    "refit": 82.3785,
+    "repair": 83.8325,
+    "repair_refit": 84.621
+   },
+   "mirror4": {
+    "active": 80.9028,
+    "passive": 83.6082,
+    "raw": 77.228,
+    "refit": 81.8214,
+    "repair": 83.0006,
+    "repair_refit": 83.912
+   },
+   "moments20": {
+    "active": 79.2426,
+    "passive": 75.6402,
+    "raw": 70.6597,
+    "refit": 79.0582,
+    "repair": 81.2283,
+    "repair_refit": 81.3911
+   },
+   "static4": {
+    "active": 80.9462,
+    "passive": 84.1652,
+    "raw": 77.6982,
+    "refit": 81.8938,
+    "repair": 83.695,
+    "repair_refit": 84.8597
+   },
+   "symbolic": {
+    "active": 75.6944,
+    "passive": 69.5747,
+    "raw": 62.1745,
+    "refit": 77.0182,
+    "repair": 78.6024,
+    "repair_refit": 80.0347
+   },
+   "w4": {
+    "active": 80.447,
+    "passive": 82.4002,
+    "raw": 76.2153,
+    "refit": 81.3513,
+    "repair": 82.8921,
+    "repair_refit": 83.7746
+   }
+  },
+  "blocks": {
+   "751000000": {
+    "lattice": {
+     "active": 82.6244,
+     "passive": 83.4346,
+     "raw": 76.9821,
+     "refit": 83.3478,
+     "repair": 84.8813,
+     "repair_refit": 85.4745
+    },
+    "mirror4": {
+     "active": 82.9138,
+     "passive": 84.2593,
+     "raw": 77.8212,
+     "refit": 84.0422,
+     "repair": 84.1869,
+     "repair_refit": 84.9392
+    },
+    "moments20": {
+     "active": 80.5121,
+     "passive": 75.6945,
+     "raw": 70.3125,
+     "refit": 80.5121,
+     "repair": 83.7456,
+     "repair_refit": 83.5721
+    },
+    "static4": {
+     "active": 82.7113,
+     "passive": 84.3027,
+     "raw": 78.6169,
+     "refit": 83.8686,
+     "repair": 84.2592,
+     "repair_refit": 85.1129
+    },
+    "symbolic": {
+     "active": 76.9097,
+     "passive": 68.5764,
+     "raw": 62.1528,
+     "refit": 78.125,
+     "repair": 79.4705,
+     "repair_refit": 81.3802
+    },
+    "w4": {
+     "active": 80.7726,
+     "passive": 83.6082,
+     "raw": 76.4757,
+     "refit": 81.5538,
+     "repair": 84.0567,
+     "repair_refit": 84.5776
+    }
+   },
+   "753000000": {
+    "lattice": {
+     "active": 80.5845,
+     "passive": 81.6551,
+     "raw": 75.9838,
+     "refit": 81.4091,
+     "repair": 82.7836,
+     "repair_refit": 83.7674
+    },
+    "mirror4": {
+     "active": 78.8918,
+     "passive": 82.9572,
+     "raw": 76.6348,
+     "refit": 79.6007,
+     "repair": 81.8142,
+     "repair_refit": 82.8848
+    },
+    "moments20": {
+     "active": 77.9731,
+     "passive": 75.5859,
+     "raw": 71.0069,
+     "refit": 77.6042,
+     "repair": 78.7109,
+     "repair_refit": 79.21
+    },
+    "static4": {
+     "active": 79.1811,
+     "passive": 84.0278,
+     "raw": 76.7795,
+     "refit": 79.919,
+     "repair": 83.1308,
+     "repair_refit": 84.6065
+    },
+    "symbolic": {
+     "active": 74.4792,
+     "passive": 70.5729,
+     "raw": 62.1962,
+     "refit": 75.9115,
+     "repair": 77.7344,
+     "repair_refit": 78.6892
+    },
+    "w4": {
+     "active": 80.1215,
+     "passive": 81.1921,
+     "raw": 75.9549,
+     "refit": 81.1487,
+     "repair": 81.7274,
+     "repair_refit": 82.9716
+    }
+   }
+  },
+  "family": {
+   "cascade": {
+    "lattice": {
+     "active": 71.9184,
+     "passive": 67.6649,
+     "raw": 62.7604,
+     "refit": 71.9618,
+     "repair": 78.9931,
+     "repair_refit": 78.559
+    },
+    "mirror4": {
+     "active": 69.2274,
+     "passive": 70.4427,
+     "raw": 64.3663,
+     "refit": 69.3576,
+     "repair": 77.5174,
+     "repair_refit": 77.257
+    },
+    "moments20": {
+     "active": 74.1536,
+     "passive": 69.1406,
+     "raw": 61.9141,
+     "refit": 74.5443,
+     "repair": 78.2552,
+     "repair_refit": 78.125
+    },
+    "static4": {
+     "active": 69.0972,
+     "passive": 71.3542,
+     "raw": 66.1458,
+     "refit": 69.7483,
+     "repair": 76.9965,
+     "repair_refit": 77.0833
+    },
+    "symbolic": {
+     "active": 67.5781,
+     "passive": 68.2292,
+     "raw": 61.0677,
+     "refit": 68.8802,
+     "repair": 78.6458,
+     "repair_refit": 79.8177
+    },
+    "w4": {
+     "active": 71.3542,
+     "passive": 68.0555,
+     "raw": 62.7604,
+     "refit": 71.9618,
+     "repair": 77.1267,
+     "repair_refit": 77.0834
+    }
+   },
+   "fork": {
+    "lattice": {
+     "active": 82.0312,
+     "passive": 84.2014,
+     "raw": 79.4271,
+     "refit": 82.5521,
+     "repair": 85.8941,
+     "repair_refit": 85.8941
+    },
+    "mirror4": {
+     "active": 83.5938,
+     "passive": 87.8906,
+     "raw": 78.342,
+     "refit": 83.4635,
+     "repair": 87.1962,
+     "repair_refit": 86.8924
+    },
+    "moments20": {
+     "active": 79.4922,
+     "passive": 82.1615,
+     "raw": 77.7995,
+     "refit": 78.776,
+     "repair": 81.25,
+     "repair_refit": 80.6641
+    },
+    "static4": {
+     "active": 83.1163,
+     "passive": 89.1493,
+     "raw": 78.9931,
+     "refit": 83.6371,
+     "repair": 87.1528,
+     "repair_refit": 87.5868
+    },
+    "symbolic": {
+     "active": 80.4688,
+     "passive": 83.9844,
+     "raw": 76.0417,
+     "refit": 79.8177,
+     "repair": 83.4635,
+     "repair_refit": 83.3333
+    },
+    "w4": {
+     "active": 80.7726,
+     "passive": 83.0295,
+     "raw": 78.342,
+     "refit": 80.9028,
+     "repair": 85.2431,
+     "repair_refit": 85.1562
+    }
+   },
+   "major_pairs": {
+    "lattice": {
+     "active": 69.6181,
+     "passive": 69.618,
+     "raw": 69.4011,
+     "refit": 70.1389,
+     "repair": 67.6649,
+     "repair_refit": 69.8351
+    },
+    "mirror4": {
+     "active": 68.8802,
+     "passive": 69.3576,
+     "raw": 68.6198,
+     "refit": 69.5746,
+     "repair": 67.1441,
+     "repair_refit": 69.401
+    },
+    "moments20": {
+     "active": 71.4844,
+     "passive": 70.8984,
+     "raw": 71.4844,
+     "refit": 71.224,
+     "repair": 69.2708,
+     "repair_refit": 70.1172
+    },
+    "static4": {
+     "active": 69.4444,
+     "passive": 69.7916,
+     "raw": 70.0955,
+     "refit": 69.4444,
+     "repair": 66.7969,
+     "repair_refit": 68.7934
+    },
+    "symbolic": {
+     "active": 65.2344,
+     "passive": 60.6771,
+     "raw": 56.6406,
+     "refit": 68.6198,
+     "repair": 67.0573,
+     "repair_refit": 71.6146
+    },
+    "w4": {
+     "active": 70.4861,
+     "passive": 69.8785,
+     "raw": 70.5729,
+     "refit": 70.5729,
+     "repair": 67.7084,
+     "repair_refit": 69.7917
+    }
+   },
+   "parity": {
+    "lattice": {
+     "active": 94.8351,
+     "passive": 97.1788,
+     "raw": 87.7604,
+     "refit": 95.9636,
+     "repair": 91.7535,
+     "repair_refit": 92.5781
+    },
+    "mirror4": {
+     "active": 92.3611,
+     "passive": 96.3542,
+     "raw": 88.8889,
+     "refit": 93.9236,
+     "repair": 89.1493,
+     "repair_refit": 90.625
+    },
+    "moments20": {
+     "active": 86.0677,
+     "passive": 93.8151,
+     "raw": 76.6927,
+     "refit": 86.0677,
+     "repair": 87.8255,
+     "repair_refit": 88.5417
+    },
+    "static4": {
+     "active": 93.1424,
+     "passive": 96.0504,
+     "raw": 89.9739,
+     "refit": 94.4878,
+     "repair": 89.8871,
+     "repair_refit": 91.4063
+    },
+    "symbolic": {
+     "active": 79.0365,
+     "passive": 61.849,
+     "raw": 51.5625,
+     "refit": 79.0365,
+     "repair": 78.776,
+     "repair_refit": 79.2969
+    },
+    "w4": {
+     "active": 94.401,
+     "passive": 96.9618,
+     "raw": 87.6736,
+     "refit": 95.0087,
+     "repair": 91.9705,
+     "repair_refit": 92.2743
+    }
+   },
+   "parity4": {
+    "lattice": {
+     "active": 81.9011,
+     "passive": 87.717,
+     "raw": 71.7014,
+     "refit": 85.3733,
+     "repair": 87.3698,
+     "repair_refit": 89.5399
+    },
+    "mirror4": {
+     "active": 82.2049,
+     "passive": 87.3698,
+     "raw": 74.0017,
+     "refit": 85.4601,
+     "repair": 84.2882,
+     "repair_refit": 86.2413
+    },
+    "moments20": {
+     "active": 78.4505,
+     "passive": 48.6979,
+     "raw": 50.8464,
+     "refit": 77.9297,
+     "repair": 78.3854,
+     "repair_refit": 78.0599
+    },
+    "static4": {
+     "active": 82.1615,
+     "passive": 87.717,
+     "raw": 72.2656,
+     "refit": 85.1129,
+     "repair": 87.5868,
+     "repair_refit": 90.0174
+    },
+    "symbolic": {
+     "active": 73.5677,
+     "passive": 48.9583,
+     "raw": 50.0,
+     "refit": 75.2604,
+     "repair": 75.1302,
+     "repair_refit": 75.651
+    },
+    "w4": {
+     "active": 78.6892,
+     "passive": 87.934,
+     "raw": 72.6129,
+     "refit": 82.6823,
+     "repair": 83.6371,
+     "repair_refit": 86.6754
+    }
+   },
+   "reuse": {
+    "lattice": {
+     "active": 89.3229,
+     "passive": 88.8889,
+     "raw": 87.8472,
+     "refit": 88.2812,
+     "repair": 91.3194,
+     "repair_refit": 91.3194
+    },
+    "mirror4": {
+     "active": 89.1493,
+     "passive": 90.2344,
+     "raw": 89.1493,
+     "refit": 89.1493,
+     "repair": 92.7083,
+     "repair_refit": 93.0555
+    },
+    "moments20": {
+     "active": 85.8073,
+     "passive": 89.1277,
+     "raw": 85.2214,
+     "refit": 85.8073,
+     "repair": 92.3828,
+     "repair_refit": 92.8385
+    },
+    "static4": {
+     "active": 88.7152,
+     "passive": 90.9288,
+     "raw": 88.7152,
+     "refit": 88.9323,
+     "repair": 93.75,
+     "repair_refit": 94.2708
+    },
+    "symbolic": {
+     "active": 88.2812,
+     "passive": 93.75,
+     "raw": 77.7344,
+     "refit": 90.4948,
+     "repair": 88.5417,
+     "repair_refit": 90.4948
+    },
+    "w4": {
+     "active": 86.9792,
+     "passive": 88.5417,
+     "raw": 85.3299,
+     "refit": 86.9792,
+     "repair": 91.6666,
+     "repair_refit": 91.6666
+    }
+   }
+  },
+  "ms_per_case": {
+   "lattice": 61.9295,
+   "mirror4": 65.5859,
+   "moments20": 200.7102,
+   "static4": 61.1829,
+   "symbolic": 15.6015,
+   "w4": 37.2728
+  },
+  "n": 72,
+  "noise": {
+   "0.0": {
+    "lattice": {
+     "active": 89.9161,
+     "passive": 90.1041,
+     "raw": 84.8524,
+     "refit": 90.7986,
+     "repair": 93.2292,
+     "repair_refit": 94.0393
+    },
+    "mirror4": {
+     "active": 90.0897,
+     "passive": 90.7407,
+     "raw": 86.3715,
+     "refit": 90.7986,
+     "repair": 92.9832,
+     "repair_refit": 93.8657
+    },
+    "moments20": {
+     "active": 90.8854,
+     "passive": 81.4236,
+     "raw": 76.5625,
+     "refit": 91.2978,
+     "repair": 93.8368,
+     "repair_refit": 94.4661
+    },
+    "static4": {
+     "active": 90.379,
+     "passive": 91.1024,
+     "raw": 86.1545,
+     "refit": 90.9288,
+     "repair": 93.316,
+     "repair_refit": 94.1117
+    },
+    "symbolic": {
+     "active": 89.4965,
+     "passive": 73.6979,
+     "raw": 64.2795,
+     "refit": 91.0156,
+     "repair": 92.4913,
+     "repair_refit": 93.4462
+    },
+    "w4": {
+     "active": 89.2795,
+     "passive": 89.6123,
+     "raw": 84.129,
+     "refit": 90.2633,
+     "repair": 91.5075,
+     "repair_refit": 92.4479
+    }
+   },
+   "0.15": {
+    "lattice": {
+     "active": 73.2928,
+     "passive": 74.9855,
+     "raw": 68.1134,
+     "refit": 73.9583,
+     "repair": 74.4358,
+     "repair_refit": 75.2025
+    },
+    "mirror4": {
+     "active": 71.7159,
+     "passive": 76.4757,
+     "raw": 68.0845,
+     "refit": 72.8444,
+     "repair": 73.0179,
+     "repair_refit": 73.9583
+    },
+    "moments20": {
+     "active": 67.5999,
+     "passive": 69.8568,
+     "raw": 64.757,
+     "refit": 66.8186,
+     "repair": 68.6198,
+     "repair_refit": 68.316
+    },
+    "static4": {
+     "active": 71.5133,
+     "passive": 77.228,
+     "raw": 69.2419,
+     "refit": 72.8588,
+     "repair": 74.0741,
+     "repair_refit": 75.6076
+    },
+    "symbolic": {
+     "active": 61.8924,
+     "passive": 65.4514,
+     "raw": 60.0694,
+     "refit": 63.0208,
+     "repair": 64.7135,
+     "repair_refit": 66.6233
+    },
+    "w4": {
+     "active": 71.6146,
+     "passive": 75.1881,
+     "raw": 68.3015,
+     "refit": 72.4392,
+     "repair": 74.2766,
+     "repair_refit": 75.1013
+    }
+   }
+  },
+  "paired": {
+   "lattice": {
+    "outside_parity": [
+     -0.51,
+     -2.1053,
+     1.0091
+    ],
+    "pp": [
+     -0.7017,
+     -2.2425,
+     0.5861
+    ]
+   },
+   "mirror4": {
+    "outside_parity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pp": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "moments20": {
+    "outside_parity": [
+     -0.0217,
+     -2.5282,
+     2.1973
+    ],
+    "pp": [
+     1.6602,
+     -0.8863,
+     4.3981
+    ]
+   },
+   "static4": {
+    "outside_parity": [
+     0.1194,
+     -1.2912,
+     1.454
+    ],
+    "pp": [
+     -0.0434,
+     -0.9693,
+     0.8825
+    ]
+   },
+   "symbolic": {
+    "outside_parity": [
+     2.322,
+     -0.3798,
+     5.0239
+    ],
+    "pp": [
+     5.2083,
+     2.2642,
+     8.4999
+    ]
+   },
+   "w4": {
+    "outside_parity": [
+     0.3147,
+     -1.5842,
+     2.1596
+    ],
+    "pp": [
+     0.4557,
+     -1.2731,
+     2.0544
+    ]
+   }
+  },
+  "questions": {
+   "lattice": {
+    "changed": 102,
+    "pairs": 216,
+    "tables": 98
+   },
+   "static4": {
+    "changed": 86,
+    "pairs": 216,
+    "tables": 66
+   },
+   "symbolic": {
+    "changed": 198,
+    "pairs": 216,
+    "tables": 166
+   },
+   "w4": {
+    "changed": 126,
+    "pairs": 216,
+    "tables": 117
+   }
+  },
+  "seeds": {
+   "lattice-7001": {
+    "active": {
+     "brier": 0.118189,
+     "exact": 20,
+     "pct": 82.2917
+    },
+    "passive": {
+     "brier": 0.1151,
+     "exact": 25,
+     "pct": 82.1398
+    },
+    "raw": {
+     "brier": 0.150721,
+     "exact": 13,
+     "pct": 76.2587
+    },
+    "refit": {
+     "brier": 0.109707,
+     "exact": 23,
+     "pct": 83.1163
+    },
+    "repair": {
+     "brier": 0.107968,
+     "exact": 28,
+     "pct": 83.941
+    },
+    "repair_refit": {
+     "brier": 0.100996,
+     "exact": 30,
+     "pct": 85.178
+    }
+   },
+   "lattice-7013": {
+    "active": {
+     "brier": 0.131075,
+     "exact": 19,
+     "pct": 80.5556
+    },
+    "passive": {
+     "brier": 0.106558,
+     "exact": 28,
+     "pct": 83.9627
+    },
+    "raw": {
+     "brier": 0.147224,
+     "exact": 14,
+     "pct": 77.0833
+    },
+    "refit": {
+     "brier": 0.120777,
+     "exact": 23,
+     "pct": 81.7708
+    },
+    "repair": {
+     "brier": 0.111326,
+     "exact": 26,
+     "pct": 84.0061
+    },
+    "repair_refit": {
+     "brier": 0.103853,
+     "exact": 29,
+     "pct": 84.8958
+    }
+   },
+   "lattice-7027": {
+    "active": {
+     "brier": 0.126122,
+     "exact": 20,
+     "pct": 81.9661
+    },
+    "passive": {
+     "brier": 0.117689,
+     "exact": 25,
+     "pct": 81.5321
+    },
+    "raw": {
+     "brier": 0.153938,
+     "exact": 14,
+     "pct": 76.1068
+    },
+    "refit": {
+     "brier": 0.118245,
+     "exact": 24,
+     "pct": 82.2483
+    },
+    "repair": {
+     "brier": 0.114261,
+     "exact": 29,
+     "pct": 83.5503
+    },
+    "repair_refit": {
+     "brier": 0.108422,
+     "exact": 30,
+     "pct": 83.7891
+    }
+   },
+   "mirror4-7001": {
+    "active": {
+     "brier": 0.130308,
+     "exact": 22,
+     "pct": 81.0113
+    },
+    "passive": {
+     "brier": 0.107715,
+     "exact": 28,
+     "pct": 83.8542
+    },
+    "raw": {
+     "brier": 0.147527,
+     "exact": 17,
+     "pct": 77.7995
+    },
+    "refit": {
+     "brier": 0.121049,
+     "exact": 27,
+     "pct": 81.7708
+    },
+    "repair": {
+     "brier": 0.110203,
+     "exact": 28,
+     "pct": 83.7674
+    },
+    "repair_refit": {
+     "brier": 0.10353,
+     "exact": 31,
+     "pct": 84.9826
+    }
+   },
+   "mirror4-7013": {
+    "active": {
+     "brier": 0.129601,
+     "exact": 17,
+     "pct": 80.3385
+    },
+    "passive": {
+     "brier": 0.108035,
+     "exact": 27,
+     "pct": 83.7023
+    },
+    "raw": {
+     "brier": 0.151508,
+     "exact": 13,
+     "pct": 76.3238
+    },
+    "refit": {
+     "brier": 0.119086,
+     "exact": 21,
+     "pct": 81.684
+    },
+    "repair": {
+     "brier": 0.119162,
+     "exact": 25,
+     "pct": 82.0747
+    },
+    "repair_refit": {
+     "brier": 0.113838,
+     "exact": 25,
+     "pct": 82.7691
+    }
+   },
+   "mirror4-7027": {
+    "active": {
+     "brier": 0.13065,
+     "exact": 22,
+     "pct": 81.3585
+    },
+    "passive": {
+     "brier": 0.110135,
+     "exact": 28,
+     "pct": 83.2682
+    },
+    "raw": {
+     "brier": 0.149158,
+     "exact": 17,
+     "pct": 77.5608
+    },
+    "refit": {
+     "brier": 0.121109,
+     "exact": 27,
+     "pct": 82.0095
+    },
+    "repair": {
+     "brier": 0.115399,
+     "exact": 28,
+     "pct": 83.1597
+    },
+    "repair_refit": {
+     "brier": 0.108892,
+     "exact": 29,
+     "pct": 83.9844
+    }
+   },
+   "moments20-6401": {
+    "active": {
+     "brier": 0.14169,
+     "exact": 15,
+     "pct": 79.3403
+    },
+    "passive": {
+     "brier": 0.151356,
+     "exact": 19,
+     "pct": 75.8464
+    },
+    "raw": {
+     "brier": 0.185307,
+     "exact": 6,
+     "pct": 70.8333
+    },
+    "refit": {
+     "brier": 0.13455,
+     "exact": 17,
+     "pct": 79.1884
+    },
+    "repair": {
+     "brier": 0.12882,
+     "exact": 25,
+     "pct": 80.9462
+    },
+    "repair_refit": {
+     "brier": 0.122143,
+     "exact": 25,
+     "pct": 81.0547
+    }
+   },
+   "moments20-6413": {
+    "active": {
+     "brier": 0.140938,
+     "exact": 18,
+     "pct": 79.145
+    },
+    "passive": {
+     "brier": 0.152517,
+     "exact": 18,
+     "pct": 75.434
+    },
+    "raw": {
+     "brier": 0.18652,
+     "exact": 7,
+     "pct": 70.4861
+    },
+    "refit": {
+     "brier": 0.1347,
+     "exact": 20,
+     "pct": 78.928
+    },
+    "repair": {
+     "brier": 0.125411,
+     "exact": 27,
+     "pct": 81.5104
+    },
+    "repair_refit": {
+     "brier": 0.119702,
+     "exact": 27,
+     "pct": 81.7274
+    }
+   },
+   "static4-7001": {
+    "active": {
+     "brier": 0.130622,
+     "exact": 22,
+     "pct": 81.3151
+    },
+    "passive": {
+     "brier": 0.106416,
+     "exact": 31,
+     "pct": 84.4401
+    },
+    "raw": {
+     "brier": 0.149142,
+     "exact": 16,
+     "pct": 77.5174
+    },
+    "refit": {
+     "brier": 0.119301,
+     "exact": 27,
+     "pct": 82.487
+    },
+    "repair": {
+     "brier": 0.108246,
+     "exact": 29,
+     "pct": 84.5486
+    },
+    "repair_refit": {
+     "brier": 0.100691,
+     "exact": 32,
+     "pct": 85.8941
+    }
+   },
+   "static4-7013": {
+    "active": {
+     "brier": 0.133223,
+     "exact": 18,
+     "pct": 80.3819
+    },
+    "passive": {
+     "brier": 0.110788,
+     "exact": 28,
+     "pct": 83.9627
+    },
+    "raw": {
+     "brier": 0.148394,
+     "exact": 15,
+     "pct": 77.5825
+    },
+    "refit": {
+     "brier": 0.124524,
+     "exact": 22,
+     "pct": 81.3585
+    },
+    "repair": {
+     "brier": 0.117647,
+     "exact": 25,
+     "pct": 82.8559
+    },
+    "repair_refit": {
+     "brier": 0.110455,
+     "exact": 27,
+     "pct": 83.8542
+    }
+   },
+   "static4-7027": {
+    "active": {
+     "brier": 0.134551,
+     "exact": 21,
+     "pct": 81.1415
+    },
+    "passive": {
+     "brier": 0.108815,
+     "exact": 28,
+     "pct": 84.0929
+    },
+    "raw": {
+     "brier": 0.150522,
+     "exact": 15,
+     "pct": 77.9948
+    },
+    "refit": {
+     "brier": 0.123299,
+     "exact": 26,
+     "pct": 81.8359
+    },
+    "repair": {
+     "brier": 0.109718,
+     "exact": 29,
+     "pct": 83.6806
+    },
+    "repair_refit": {
+     "brier": 0.103179,
+     "exact": 31,
+     "pct": 84.8307
+    }
+   },
+   "symbolic": {
+    "active": {
+     "brier": 0.148509,
+     "exact": 18,
+     "pct": 75.6944
+    },
+    "passive": {
+     "brier": 0.18344,
+     "exact": 12,
+     "pct": 69.5747
+    },
+    "raw": {
+     "brier": 0.224106,
+     "exact": 0,
+     "pct": 62.1745
+    },
+    "refit": {
+     "brier": 0.14043,
+     "exact": 20,
+     "pct": 77.0182
+    },
+    "repair": {
+     "brier": 0.140218,
+     "exact": 24,
+     "pct": 78.6024
+    },
+    "repair_refit": {
+     "brier": 0.132548,
+     "exact": 24,
+     "pct": 80.0347
+    }
+   },
+   "w4-7001": {
+    "active": {
+     "brier": 0.131197,
+     "exact": 17,
+     "pct": 80.2083
+    },
+    "passive": {
+     "brier": 0.113642,
+     "exact": 25,
+     "pct": 83.5069
+    },
+    "raw": {
+     "brier": 0.147532,
+     "exact": 11,
+     "pct": 77.0616
+    },
+    "refit": {
+     "brier": 0.122387,
+     "exact": 20,
+     "pct": 81.033
+    },
+    "repair": {
+     "brier": 0.115722,
+     "exact": 26,
+     "pct": 82.8342
+    },
+    "repair_refit": {
+     "brier": 0.108507,
+     "exact": 28,
+     "pct": 83.5069
+    }
+   },
+   "w4-7013": {
+    "active": {
+     "brier": 0.131833,
+     "exact": 16,
+     "pct": 79.9262
+    },
+    "passive": {
+     "brier": 0.117394,
+     "exact": 25,
+     "pct": 82.8342
+    },
+    "raw": {
+     "brier": 0.153303,
+     "exact": 12,
+     "pct": 76.1719
+    },
+    "refit": {
+     "brier": 0.121363,
+     "exact": 20,
+     "pct": 81.3151
+    },
+    "repair": {
+     "brier": 0.116853,
+     "exact": 25,
+     "pct": 82.0964
+    },
+    "repair_refit": {
+     "brier": 0.108891,
+     "exact": 27,
+     "pct": 83.355
+    }
+   },
+   "w4-7027": {
+    "active": {
+     "brier": 0.126284,
+     "exact": 19,
+     "pct": 81.2066
+    },
+    "passive": {
+     "brier": 0.121351,
+     "exact": 24,
+     "pct": 80.8594
+    },
+    "raw": {
+     "brier": 0.153624,
+     "exact": 11,
+     "pct": 75.4123
+    },
+    "refit": {
+     "brier": 0.119962,
+     "exact": 23,
+     "pct": 81.7057
+    },
+    "repair": {
+     "brier": 0.111857,
+     "exact": 28,
+     "pct": 83.7457
+    },
+    "repair_refit": {
+     "brier": 0.105992,
+     "exact": 30,
+     "pct": 84.4618
+    }
+   }
+  },
+  "vs_passive": [
+   -2.7054,
+   -5.57,
+   -0.2601
+  ]
+ },
+ "scientifically_complete": false,
+ "test": {
+  "all": {
+   "cells": {
+    "direct": 75.2694,
+    "support": 34.6065
+   },
+   "frozen": {
+    "direct": 76.2171,
+    "support": 33.3333
+   },
+   "grown50": {
+    "direct": 71.8588,
+    "support": 19.4444
+   },
+   "initial": {
+    "direct": 59.2285,
+    "support": 8.1019
+   },
+   "lattice": {
+    "direct": 79.3132,
+    "support": 42.2454
+   },
+   "m3": {
+    "direct": 74.2206,
+    "support": 26.1574
+   },
+   "marginal": {
+    "direct": 61.1871,
+    "support": 1.3889
+   },
+   "moments20": {
+    "direct": 71.9835,
+    "support": 19.6181
+   },
+   "prism": {
+    "direct": 78.0997,
+    "support": 35.9954
+   },
+   "w4": {
+    "direct": 79.2824,
+    "support": 39.8148
+   }
+  },
+  "blocks": {
+   "721000000": {
+    "cells": {
+     "direct": 75.0036,
+     "support": 34.0278
+    },
+    "frozen": {
+     "direct": 75.7704,
+     "support": 32.6389
+    },
+    "grown50": {
+     "direct": 71.0558,
+     "support": 18.75
+    },
+    "initial": {
+     "direct": 58.8903,
+     "support": 8.3333
+    },
+    "lattice": {
+     "direct": 79.2679,
+     "support": 43.0556
+    },
+    "m3": {
+     "direct": 73.9439,
+     "support": 26.6204
+    },
+    "marginal": {
+     "direct": 61.1003,
+     "support": 1.3889
+    },
+    "moments20": {
+     "direct": 71.1534,
+     "support": 18.75
+    },
+    "prism": {
+     "direct": 78.0599,
+     "support": 34.9537
+    },
+    "w4": {
+     "direct": 79.1413,
+     "support": 40.5093
+    }
+   },
+   "723000000": {
+    "cells": {
+     "direct": 75.5353,
+     "support": 35.1852
+    },
+    "frozen": {
+     "direct": 76.6638,
+     "support": 34.0278
+    },
+    "grown50": {
+     "direct": 72.6617,
+     "support": 20.1389
+    },
+    "initial": {
+     "direct": 59.5667,
+     "support": 7.8704
+    },
+    "lattice": {
+     "direct": 79.3584,
+     "support": 41.4352
+    },
+    "m3": {
+     "direct": 74.4973,
+     "support": 25.6944
+    },
+    "marginal": {
+     "direct": 61.2739,
+     "support": 1.3889
+    },
+    "moments20": {
+     "direct": 72.8136,
+     "support": 20.4861
+    },
+    "prism": {
+     "direct": 78.1395,
+     "support": 37.037
+    },
+    "w4": {
+     "direct": 79.4235,
+     "support": 39.1204
+    }
+   }
+  },
+  "family": {
+   "cascade": {
+    "cells": {
+     "direct": 70.3016,
+     "support": 5.5556
+    },
+    "frozen": {
+     "direct": 67.9471,
+     "support": 4.1667
+    },
+    "grown50": {
+     "direct": 68.4245,
+     "support": 6.25
+    },
+    "initial": {
+     "direct": 63.2704,
+     "support": 0.0
+    },
+    "lattice": {
+     "direct": 68.7066,
+     "support": 4.1667
+    },
+    "m3": {
+     "direct": 68.2943,
+     "support": 4.1667
+    },
+    "marginal": {
+     "direct": 64.5833,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 68.4733,
+     "support": 6.25
+    },
+    "prism": {
+     "direct": 68.9887,
+     "support": 2.7778
+    },
+    "w4": {
+     "direct": 66.8403,
+     "support": 2.0833
+    }
+   },
+   "fork": {
+    "cells": {
+     "direct": 79.2209,
+     "support": 43.0556
+    },
+    "frozen": {
+     "direct": 79.5681,
+     "support": 37.5
+    },
+    "grown50": {
+     "direct": 77.295,
+     "support": 20.8333
+    },
+    "initial": {
+     "direct": 61.6645,
+     "support": 0.0
+    },
+    "lattice": {
+     "direct": 79.1775,
+     "support": 38.1944
+    },
+    "m3": {
+     "direct": 79.3186,
+     "support": 25.6944
+    },
+    "marginal": {
+     "direct": 66.8945,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 77.3926,
+     "support": 20.8333
+    },
+    "prism": {
+     "direct": 80.1432,
+     "support": 35.4167
+    },
+    "w4": {
+     "direct": 77.908,
+     "support": 19.4444
+    }
+   },
+   "major_pairs": {
+    "cells": {
+     "direct": 64.974,
+     "support": 3.4722
+    },
+    "frozen": {
+     "direct": 67.3286,
+     "support": 9.0278
+    },
+    "grown50": {
+     "direct": 66.5528,
+     "support": 2.0833
+    },
+    "initial": {
+     "direct": 60.3407,
+     "support": 0.0
+    },
+    "lattice": {
+     "direct": 65.4622,
+     "support": 3.4722
+    },
+    "m3": {
+     "direct": 66.5256,
+     "support": 4.1667
+    },
+    "marginal": {
+     "direct": 58.1055,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 66.6504,
+     "support": 2.0833
+    },
+    "prism": {
+     "direct": 67.9687,
+     "support": 9.7222
+    },
+    "w4": {
+     "direct": 66.1892,
+     "support": 4.8611
+    }
+   },
+   "parity": {
+    "cells": {
+     "direct": 78.776,
+     "support": 55.5556
+    },
+    "frozen": {
+     "direct": 86.7947,
+     "support": 72.2222
+    },
+    "grown50": {
+     "direct": 81.0873,
+     "support": 54.1667
+    },
+    "initial": {
+     "direct": 53.2986,
+     "support": 1.3889
+    },
+    "lattice": {
+     "direct": 92.1116,
+     "support": 86.8056
+    },
+    "m3": {
+     "direct": 92.6541,
+     "support": 87.5
+    },
+    "marginal": {
+     "direct": 53.3529,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 81.3802,
+     "support": 55.2083
+    },
+    "prism": {
+     "direct": 90.0608,
+     "support": 81.9444
+    },
+    "w4": {
+     "direct": 92.2852,
+     "support": 93.75
+    }
+   },
+   "parity4": {
+    "cells": {
+     "direct": 67.296,
+     "support": 38.1944
+    },
+    "frozen": {
+     "direct": 67.6758,
+     "support": 35.4167
+    },
+    "grown50": {
+     "direct": 50.4557,
+     "support": 0.0
+    },
+    "initial": {
+     "direct": 51.2261,
+     "support": 46.5278
+    },
+    "lattice": {
+     "direct": 80.2192,
+     "support": 70.8333
+    },
+    "m3": {
+     "direct": 50.2387,
+     "support": 0.0
+    },
+    "marginal": {
+     "direct": 50.293,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 50.5371,
+     "support": 0.0
+    },
+    "prism": {
+     "direct": 73.3073,
+     "support": 46.5278
+    },
+    "w4": {
+     "direct": 84.4075,
+     "support": 81.9444
+    }
+   },
+   "reuse": {
+    "cells": {
+     "direct": 91.0482,
+     "support": 61.8056
+    },
+    "frozen": {
+     "direct": 87.9883,
+     "support": 41.6667
+    },
+    "grown50": {
+     "direct": 87.3372,
+     "support": 33.3333
+    },
+    "initial": {
+     "direct": 65.5707,
+     "support": 0.6944
+    },
+    "lattice": {
+     "direct": 90.2018,
+     "support": 50.0
+    },
+    "m3": {
+     "direct": 88.2921,
+     "support": 35.4167
+    },
+    "marginal": {
+     "direct": 73.8932,
+     "support": 8.3333
+    },
+    "moments20": {
+     "direct": 87.4674,
+     "support": 33.3333
+    },
+    "prism": {
+     "direct": 88.1293,
+     "support": 39.5833
+    },
+    "w4": {
+     "direct": 88.0642,
+     "support": 36.8056
+    }
+   }
+  },
+  "ms_per_case": {
+   "cells": 2.5423,
+   "frozen": 1.9254,
+   "grown50": 40.0397,
+   "initial": 3.8517,
+   "lattice": 3.5485,
+   "m3": 1.1784,
+   "marginal": 0.5444,
+   "moments20": 15.9697,
+   "prism": 1.9122,
+   "w4": 1.5647
+  },
+  "n": 288,
+  "noise": {
+   "0.0": {
+    "cells": {
+     "direct": 83.5178,
+     "support": 50.2315
+    },
+    "frozen": {
+     "direct": 85.1345,
+     "support": 49.0741
+    },
+    "grown50": {
+     "direct": 78.8086,
+     "support": 28.125
+    },
+    "initial": {
+     "direct": 60.1128,
+     "support": 10.6481
+    },
+    "lattice": {
+     "direct": 88.2414,
+     "support": 57.8704
+    },
+    "m3": {
+     "direct": 80.6424,
+     "support": 34.7222
+    },
+    "marginal": {
+     "direct": 63.661,
+     "support": 2.7778
+    },
+    "moments20": {
+     "direct": 79.0473,
+     "support": 28.4722
+    },
+    "prism": {
+     "direct": 87.2034,
+     "support": 51.8519
+    },
+    "w4": {
+     "direct": 87.8255,
+     "support": 50.463
+    }
+   },
+   "0.15": {
+    "cells": {
+     "direct": 67.0211,
+     "support": 18.9815
+    },
+    "frozen": {
+     "direct": 67.2996,
+     "support": 17.5926
+    },
+    "grown50": {
+     "direct": 64.9089,
+     "support": 10.7639
+    },
+    "initial": {
+     "direct": 58.3442,
+     "support": 5.5556
+    },
+    "lattice": {
+     "direct": 70.3848,
+     "support": 26.6204
+    },
+    "m3": {
+     "direct": 67.7987,
+     "support": 17.5926
+    },
+    "marginal": {
+     "direct": 58.7131,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 64.9197,
+     "support": 10.7639
+    },
+    "prism": {
+     "direct": 68.996,
+     "support": 20.1389
+    },
+    "w4": {
+     "direct": 70.7393,
+     "support": 29.1667
+    }
+   }
+  },
+  "paired": {
+   "cells": {
+    "outside_parity": [
+     -0.4991,
+     -1.0471,
+     0.0353
+    ],
+    "pp": [
+     4.0437,
+     3.0726,
+     5.0148
+    ]
+   },
+   "frozen": {
+    "outside_parity": [
+     0.179,
+     -0.5181,
+     0.8871
+    ],
+    "pp": [
+     3.0961,
+     2.0905,
+     4.1178
+    ]
+   },
+   "grown50": {
+    "outside_parity": [
+     0.9847,
+     0.1207,
+     1.8528
+    ],
+    "pp": [
+     7.4544,
+     5.6757,
+     9.2376
+    ]
+   },
+   "initial": {
+    "outside_parity": [
+     13.1755,
+     11.2386,
+     15.1829
+    ],
+    "pp": [
+     20.0846,
+     17.9234,
+     22.1481
+    ]
+   },
+   "lattice": {
+    "outside_parity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pp": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "m3": {
+    "outside_parity": [
+     0.2794,
+     -0.5018,
+     1.0471
+    ],
+    "pp": [
+     5.0926,
+     3.4125,
+     6.8325
+    ]
+   },
+   "marginal": {
+    "outside_parity": [
+     10.0179,
+     8.4228,
+     11.6537
+    ],
+    "pp": [
+     18.1261,
+     16.0174,
+     20.1534
+    ]
+   },
+   "moments20": {
+    "outside_parity": [
+     0.8911,
+     0.0353,
+     1.7497
+    ],
+    "pp": [
+     7.3296,
+     5.5564,
+     9.1093
+    ]
+   },
+   "prism": {
+    "outside_parity": [
+     -0.4205,
+     -1.1394,
+     0.2957
+    ],
+    "pp": [
+     1.2135,
+     0.3906,
+     2.0309
+    ]
+   },
+   "w4": {
+    "outside_parity": [
+     1.1366,
+     0.5804,
+     1.6981
+    ],
+    "pp": [
+     0.0307,
+     -0.519,
+     0.5697
+    ]
+   }
+  },
+  "seeds": {
+   "cells-7001": {
+    "direct": {
+     "brier": 0.149035,
+     "exact": 71,
+     "pct": 79.7309
+    },
+    "support": 129
+   },
+   "cells-7013": {
+    "direct": {
+     "brier": 0.142705,
+     "exact": 68,
+     "pct": 79.5681
+    },
+    "support": 136
+   },
+   "cells-7027": {
+    "direct": {
+     "brier": 0.213574,
+     "exact": 17,
+     "pct": 66.5093
+    },
+    "support": 34
+   },
+   "frozen-7001": {
+    "direct": {
+     "brier": 0.155196,
+     "exact": 46,
+     "pct": 77.2352
+    },
+    "support": 108
+   },
+   "frozen-7013": {
+    "direct": {
+     "brier": 0.182172,
+     "exact": 39,
+     "pct": 73.4484
+    },
+    "support": 76
+   },
+   "frozen-7027": {
+    "direct": {
+     "brier": 0.15142,
+     "exact": 56,
+     "pct": 77.9677
+    },
+    "support": 104
+   },
+   "grown50-6401": {
+    "direct": {
+     "brier": 0.187753,
+     "exact": 35,
+     "pct": 72.6183
+    },
+    "support": 63
+   },
+   "grown50-6413": {
+    "direct": {
+     "brier": 0.20024,
+     "exact": 26,
+     "pct": 71.0992
+    },
+    "support": 49
+   },
+   "initial-7001": {
+    "direct": {
+     "brier": 0.298582,
+     "exact": 0,
+     "pct": 59.7548
+    },
+    "support": 34
+   },
+   "initial-7013": {
+    "direct": {
+     "brier": 0.32908,
+     "exact": 0,
+     "pct": 58.8162
+    },
+    "support": 36
+   },
+   "initial-7027": {
+    "direct": {
+     "brier": 0.315683,
+     "exact": 0,
+     "pct": 59.1146
+    },
+    "support": 0
+   },
+   "lattice-7001": {
+    "direct": {
+     "brier": 0.148346,
+     "exact": 53,
+     "pct": 78.4831
+    },
+    "support": 110
+   },
+   "lattice-7013": {
+    "direct": {
+     "brier": 0.133257,
+     "exact": 72,
+     "pct": 80.8594
+    },
+    "support": 144
+   },
+   "lattice-7027": {
+    "direct": {
+     "brier": 0.1458,
+     "exact": 59,
+     "pct": 78.597
+    },
+    "support": 111
+   },
+   "m3-7001": {
+    "direct": {
+     "brier": 0.177026,
+     "exact": 44,
+     "pct": 74.1808
+    },
+    "support": 76
+   },
+   "m3-7013": {
+    "direct": {
+     "brier": 0.18207,
+     "exact": 41,
+     "pct": 74.5768
+    },
+    "support": 76
+   },
+   "m3-7027": {
+    "direct": {
+     "brier": 0.176525,
+     "exact": 37,
+     "pct": 73.9041
+    },
+    "support": 74
+   },
+   "marginal-0": {
+    "direct": {
+     "brier": 0.258671,
+     "exact": 0,
+     "pct": 61.1871
+    },
+    "support": 4
+   },
+   "moments20-6401": {
+    "direct": {
+     "brier": 0.188147,
+     "exact": 35,
+     "pct": 72.6562
+    },
+    "support": 63
+   },
+   "moments20-6413": {
+    "direct": {
+     "brier": 0.198872,
+     "exact": 29,
+     "pct": 71.3108
+    },
+    "support": 50
+   },
+   "prism-7001": {
+    "direct": {
+     "brier": 0.151682,
+     "exact": 51,
+     "pct": 78.1847
+    },
+    "support": 107
+   },
+   "prism-7013": {
+    "direct": {
+     "brier": 0.166396,
+     "exact": 48,
+     "pct": 76.8826
+    },
+    "support": 94
+   },
+   "prism-7027": {
+    "direct": {
+     "brier": 0.14615,
+     "exact": 60,
+     "pct": 79.2318
+    },
+    "support": 110
+   },
+   "w4-7001": {
+    "direct": {
+     "brier": 0.139763,
+     "exact": 53,
+     "pct": 79.8611
+    },
+    "support": 113
+   },
+   "w4-7013": {
+    "direct": {
+     "brier": 0.147327,
+     "exact": 51,
+     "pct": 79.7472
+    },
+    "support": 120
+   },
+   "w4-7027": {
+    "direct": {
+     "brier": 0.146323,
+     "exact": 57,
+     "pct": 78.2389
+    },
+    "support": 111
+   }
+  },
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 1,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 1
+   },
+   "warnings": []
+  }
+ },
+ "transfer": {
+  "clean": {
+   "all": {
+    "bayes": {
+     "direct": 94.987,
+     "support": 95.8333
+    },
+    "m3": {
+     "direct": 84.8416,
+     "support": 25.6944
+    },
+    "mirror": {
+     "direct": 93.3594,
+     "support": 84.0278
+    },
+    "mirror4": {
+     "direct": 92.1441,
+     "support": 79.1667
+    },
+    "moments20": {
+     "direct": 81.8685,
+     "support": 14.5833
+    },
+    "static4": {
+     "direct": 93.4462,
+     "support": 84.7222
+    },
+    "w4": {
+     "direct": 84.885,
+     "support": 22.2222
+    }
+   },
+   "vs": {
+    "bayes": [
+     -2.8429,
+     -4.3837,
+     -1.3889
+    ],
+    "m3": [
+     7.3025,
+     4.7635,
+     10.1888
+    ],
+    "mirror": [
+     -1.2153,
+     -1.7904,
+     -0.6727
+    ],
+    "mirror4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "moments20": [
+     10.2756,
+     7.4382,
+     13.4007
+    ],
+    "static4": [
+     -1.3021,
+     -2.0399,
+     -0.5317
+    ],
+    "w4": [
+     7.2591,
+     4.9045,
+     9.9501
+    ]
+   }
+  },
+  "noisy": {
+   "all": {
+    "bayes": {
+     "direct": 74.0234,
+     "support": 16.6667
+    },
+    "m3": {
+     "direct": 71.0286,
+     "support": 6.9444
+    },
+    "mirror": {
+     "direct": 75.3906,
+     "support": 17.3611
+    },
+    "mirror4": {
+     "direct": 75.2713,
+     "support": 13.1944
+    },
+    "moments20": {
+     "direct": 70.9798,
+     "support": 4.1667
+    },
+    "static4": {
+     "direct": 75.2279,
+     "support": 16.6667
+    },
+    "w4": {
+     "direct": 70.1931,
+     "support": 5.5556
+    }
+   },
+   "vs": {
+    "bayes": [
+     1.2478,
+     -0.2387,
+     2.7018
+    ],
+    "m3": [
+     4.2426,
+     1.9206,
+     6.543
+    ],
+    "mirror": [
+     -0.1194,
+     -0.9766,
+     0.7378
+    ],
+    "mirror4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "moments20": [
+     4.2914,
+     2.1157,
+     6.5538
+    ],
+    "static4": [
+     0.0434,
+     -0.803,
+     0.9006
+    ],
+    "w4": [
+     5.0781,
+     3.0165,
+     7.2485
+    ]
+   }
+  },
+  "recent": {
+   "all": {
+    "bayes": {
+     "direct": 62.6628,
+     "support": 2.0833
+    },
+    "m3": {
+     "direct": 61.4041,
+     "support": 0.0
+    },
+    "mirror": {
+     "direct": 60.9809,
+     "support": 0.0
+    },
+    "mirror4": {
+     "direct": 61.2956,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 62.3047,
+     "support": 0.0
+    },
+    "static4": {
+     "direct": 61.8598,
+     "support": 0.0
+    },
+    "w4": {
+     "direct": 62.066,
+     "support": 0.0
+    }
+   },
+   "vs": {
+    "bayes": [
+     -1.3672,
+     -2.5391,
+     -0.2279
+    ],
+    "m3": [
+     -0.1085,
+     -1.4977,
+     1.2153
+    ],
+    "mirror": [
+     0.3147,
+     -0.2496,
+     0.9006
+    ],
+    "mirror4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "moments20": [
+     -1.0091,
+     -2.5662,
+     0.445
+    ],
+    "static4": [
+     -0.5642,
+     -1.237,
+     0.076
+    ],
+    "w4": [
+     -0.7704,
+     -2.3112,
+     0.7161
+    ]
+   }
+  },
+  "switch": {
+   "all": {
+    "bayes": {
+     "direct": 61.3281,
+     "support": 0.0
+    },
+    "m3": {
+     "direct": 61.0568,
+     "support": 0.0
+    },
+    "mirror": {
+     "direct": 60.7964,
+     "support": 0.0
+    },
+    "mirror4": {
+     "direct": 60.7422,
+     "support": 0.0
+    },
+    "moments20": {
+     "direct": 59.4727,
+     "support": 0.0
+    },
+    "static4": {
+     "direct": 60.5143,
+     "support": 0.0
+    },
+    "w4": {
+     "direct": 60.3733,
+     "support": 0.0
+    }
+   },
+   "vs": {
+    "bayes": [
+     -0.5859,
+     -1.9965,
+     0.8355
+    ],
+    "m3": [
+     -0.3147,
+     -2.1701,
+     1.6062
+    ],
+    "mirror": [
+     -0.0543,
+     -0.8355,
+     0.6402
+    ],
+    "mirror4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "moments20": [
+     1.2695,
+     -0.6349,
+     3.2608
+    ],
+    "static4": [
+     0.2279,
+     -0.6402,
+     1.0742
+    ],
+    "w4": [
+     0.3689,
+     -1.0311,
+     1.7687
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 415" font-family="Segoe UI,Arial,sans-serif" role="img"><title>Prism ablation by matched seed</title>
+<rect width="100%" height="100%" fill="#f7fbfa" rx="12"/>
+<text x="34" y="39" font-size="26" fill="#132f43" font-weight="700" text-anchor="start">Keeping both extremes rescued a failed seed</text>
+<text x="34" y="70" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Direct bit accuracy  /  288 new worlds  /  identical starting weights within each pair</text>
+<path d="M220 94 L220 313" stroke="#d2dfe1" stroke-width="1"/>
+<text x="220" y="338" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">65%</text>
+<path d="M420 94 L420 313" stroke="#d2dfe1" stroke-width="1"/>
+<text x="420" y="338" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">70%</text>
+<path d="M620 94 L620 313" stroke="#d2dfe1" stroke-width="1"/>
+<text x="620" y="338" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">75%</text>
+<path d="M820 94 L820 313" stroke="#d2dfe1" stroke-width="1"/>
+<text x="820" y="338" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">80%</text>
+<path d="M900 94 L900 313" stroke="#d2dfe1" stroke-width="1"/>
+<text x="900" y="338" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">82%</text>
+<text x="36" y="138" font-size="19" fill="#132f43" font-weight="600" text-anchor="start">Seed 7001</text>
+<path d="M825.3 132 L847.0 132" stroke="#132f43" stroke-width="3"/>
+<circle cx="825.3" cy="132" r="7" fill="#b94424"/>
+<circle cx="847.0" cy="132" r="7" fill="#00766b"/>
+<text x="811.3" y="138" font-size="17" fill="#b94424" font-weight="600" text-anchor="end">80.13</text>
+<text x="861.0" y="138" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">80.67</text>
+<text x="36" y="210" font-size="19" fill="#132f43" font-weight="600" text-anchor="start">Seed 7013</text>
+<path d="M824.43 204 L837.66 204" stroke="#132f43" stroke-width="3"/>
+<circle cx="824.43" cy="204" r="7" fill="#b94424"/>
+<circle cx="837.66" cy="204" r="7" fill="#00766b"/>
+<text x="810.43" y="210" font-size="17" fill="#b94424" font-weight="600" text-anchor="end">80.11</text>
+<text x="851.66" y="210" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">80.44</text>
+<text x="36" y="282" font-size="19" fill="#132f43" font-weight="600" text-anchor="start">Seed 7027</text>
+<path d="M266.48 276 L836.58 276" stroke="#132f43" stroke-width="3"/>
+<circle cx="266.48" cy="276" r="7" fill="#b94424"/>
+<circle cx="836.58" cy="276" r="7" fill="#00766b"/>
+<text x="252.48000000000002" y="282" font-size="17" fill="#b94424" font-weight="600" text-anchor="end">66.16</text>
+<text x="850.58" y="282" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">80.41</text>
+<text x="200" y="385" font-size="18" fill="#b94424" font-weight="600" text-anchor="start">●  Cells   /   maximum and mean</text>
+<text x="545" y="385" font-size="18" fill="#00766b" font-weight="600" text-anchor="start">●  Mirror   /   maximum and minimum</text>
+</svg>

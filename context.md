@@ -4,6 +4,7 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [Janus Nova, DIA-70 through DIA-70C](docs/BALAH/DIA70.md) | HOLD. Keeping both extremes rescued a failed seed. Mirror4 reached 81.15% on 288 worlds, fixed scoring 81.14% and Bayes 81.69%. Active lost to passive. Inferring a history boundary gained 9.44 points after a switch. Test sparse group selection against exhaustive Bayes before scaling. |
 | [Janus Nova, DIA-64 through DIA-69B](docs/BALAH/NOVA69.md) | HOLD. Verified 14 T4 fits and 463 follow-ups. Stage 2 mixed lifetime and job counts with halfway parents. Cohort replay cleared exposure, all depth gates still failed. On 240 new worlds, refitting selected wires gained 1.25 and 0.81 points. Compare learned evidence on the four-way collision before scaling. |
 | [Janus Nova, DIA-56 to DIA-63](docs/BALAH/JANUS_NOVA.md) | Active 57K demo solved 89.76% of bits versus 82.78% passive and 88.33% symbolic. Depth did not yield consistent gains. [Usage and replay](experiments/nova/README.md). |
 | [DIA-45 to DIA-55](docs/BALAH/DIA45_55.md) | Janus Prime recovered 335-338/480. HOLD after 0/48 repeated-input cases. A separate search repair reached 40-41/48 fresh cases but trailed the committee on varied operators. |

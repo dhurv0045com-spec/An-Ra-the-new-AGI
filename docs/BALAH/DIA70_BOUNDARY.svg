@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 415" font-family="Segoe UI,Arial,sans-serif" role="img"><title>Accuracy with and without a change in relevant inputs</title>
+<rect width="100%" height="100%" fill="#f7fbfa" rx="12"/>
+<text x="32" y="40" font-size="26" fill="#132f43" font-weight="700" text-anchor="start">When should Janus forget?</text>
+<text x="32" y="70" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Mirror4  /  72 paired worlds  /  96 observations with 15% independent label noise</text>
+<text x="240" y="113" font-size="20" fill="#132f43" font-weight="700" text-anchor="start">No change</text>
+<text x="32" y="154" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Full history</text>
+<rect x="240" y="138" width="252.9" height="20" rx="3" fill="#132f43"/>
+<text x="501.90045" y="154" font-size="17" fill="#132f43" font-weight="600" text-anchor="start">88.74%</text>
+<text x="32" y="209" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Latest 48</text>
+<rect x="240" y="193" width="215.9" height="20" rx="3" fill="#355eab"/>
+<text x="464.914575" y="209" font-size="17" fill="#355eab" font-weight="600" text-anchor="start">75.76%</text>
+<text x="32" y="264" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Inferred boundary</text>
+<rect x="240" y="248" width="251.6" height="20" rx="3" fill="#00766b"/>
+<text x="500.642745" y="264" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">88.30%</text>
+<text x="32" y="319" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Known boundary</text>
+<rect x="240" y="303" width="252.9" height="20" rx="3" fill="#b94424"/>
+<text x="501.90045" y="319" font-size="17" fill="#b94424" font-weight="600" text-anchor="start">88.74%</text>
+<text x="625" y="113" font-size="20" fill="#132f43" font-weight="700" text-anchor="start">Unmarked change</text>
+<rect x="625" y="138" width="192.3" height="20" rx="3" fill="#132f43"/>
+<text x="826.28836" y="154" font-size="17" fill="#132f43" font-weight="600" text-anchor="start">67.47%</text>
+<rect x="625" y="193" width="208.5" height="20" rx="3" fill="#355eab"/>
+<text x="842.4515650000001" y="209" font-size="17" fill="#355eab" font-weight="600" text-anchor="start">73.14%</text>
+<rect x="625" y="248" width="219.2" height="20" rx="3" fill="#00766b"/>
+<text x="853.192645" y="264" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">76.91%</text>
+<rect x="625" y="303" width="225.2" height="20" rx="3" fill="#b94424"/>
+<text x="859.19218" y="319" font-size="17" fill="#b94424" font-weight="600" text-anchor="start">79.01%</text>
+<text x="32" y="385" font-size="16" fill="#132f43" font-weight="400" text-anchor="start">All bars start at zero. The known boundary is available only to the diagnostic control.</text>
+</svg>
