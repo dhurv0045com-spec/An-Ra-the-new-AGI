@@ -1595,3 +1595,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - c1 PASS: max_t2_diff=3.33e-16, 1.776x speedup with retrieval (1.989x without); zero-corr parity6+xor_gates6 lifted 56.8%->100.0% clean and 47.6%->79.5% at 15% flips (active 63.1%).
 - c2 & c3 PASS: 144 noisy worlds active96_hier_v2 beat passive by +8.09 pp [5.87, 10.26] (54.2% vs 17.4% perf) and flat active by +5.57 pp [3.58, 7.56]; 48 echo worlds +9.70 pp [5.08, 14.32].
 - ADOPT_HIERARCHICAL_V2_RESEARCH_DEFAULT (4/4). 12 platform gates, 70 tests, Ruff, native-audit, Stage-2 (0 ADAPTER_ERROR), and byte-identical audit replay passed. Raw evidence in ../Nova74-20261231.
+### 2026-12-31 | Antigravity | Janus Nova | DIA-75
+- Added 4-tier MetaHierarchicalBMA (Beta(1/2,1/2) null tier, metacognitive exploration gating, higher-order changepoint) in experiments/nova/meta_hbma.py; ran DIA-75A/B/C on bounded CPU (471.40 s).
+- Null calibration: 144 shuffled worlds hit 53.43% acc, 0.2520 Brier, and 93.06% abstention; stable higher-order drift streams logged 0.0% false alarms (95.38% active vs 92.90% passive).
+- c2 PASS: 96 core noisy worlds active96_meta beat ungated hbma_v2 (+1.32 pp [0.36, 2.36]) and passive (+6.95 pp [4.49, 9.28]); DIA-74 zero-corr drop did not replicate at N=48.
+- HOLD (c1/c3/c4 missed; real-rule abstain 19.79% vs 15% cap, drift checked at N=96 only). 12 gates, 84 tests, Ruff, native-audit, Stage-2 (0 ADAPTER_ERROR), and byte-identical audit passed. Raw evidence in ../Nova75-20261231.
