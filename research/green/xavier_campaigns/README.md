@@ -1,6 +1,6 @@
-# Xavier 17–19 and Xavier Desk
+# Xavier 17â€“19 and Xavier Desk
 
-For the next study upload [Xavier 19](../../../notebooks/XAVIER19_FULL_20M_50M_OFFLINE.ipynb) to Kaggle and select GPU T4 x2. Run all cells with the default full configuration. Internet and attached inputs are optional. The training budget is 5 hours 24 minutes, plus setup, evaluation and saving. The full study is pending. Only the short execution path has been validated locally.
+To reproduce the study upload [Xavier 19](../../../notebooks/XAVIER19_FULL_20M_50M_OFFLINE.ipynb) to Kaggle and select GPU T4 x2. Run all cells with the default full configuration. Internet and attached inputs are optional. The training budget is 5 hours 24 minutes, plus setup, evaluation and saving. The full study completed. Read the [Neon handoff](../../../Experiment%20Result/Xavier19/NEON_HANDOFF.md) and [full analysis](../../../Experiment%20Result/Xavier19/analysis19/REPORT.md) before rerunning.
 
 | Study | Entry point | Evidence |
 |---|---|---|

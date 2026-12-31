@@ -1,0 +1,13 @@
+size,seed,arm,graph_batches,fresh_per_batch,fresh_depth2_batches,proposed_depth2_batches
+20,1901,uniform,1749,48,437,437
+20,1901,adaptive,875,24,0,218
+50,1901,uniform,640,48,160,160
+50,1901,adaptive,320,24,0,80
+20,1913,uniform,1750,48,438,437
+20,1913,adaptive,875,24,0,218
+50,1913,uniform,639,48,160,159
+50,1913,adaptive,320,24,0,80
+20,1931,uniform,1750,48,438,437
+20,1931,adaptive,875,24,0,218
+50,1931,uniform,638,48,160,159
+50,1931,adaptive,319,24,0,79

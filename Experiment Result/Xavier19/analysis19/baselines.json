@@ -1,0 +1,82 @@
+{
+  "native": {
+    "depth": null,
+    "valid_bits": 8,
+    "evidence": 1.0
+  },
+  "logic": {
+    "depth": null,
+    "valid_bits": 12,
+    "evidence": 16.0
+  },
+  "binding": {
+    "depth": 1,
+    "valid_bits": 16,
+    "evidence": 17.0
+  },
+  "graph": {
+    "depth": 2,
+    "valid_bits": 16,
+    "evidence": 16.0
+  },
+  "causal": {
+    "depth": null,
+    "valid_bits": 1,
+    "evidence": 2.0
+  },
+  "tools": {
+    "depth": 2,
+    "valid_bits": 16,
+    "evidence": 4.0
+  },
+  "language": {
+    "depth": 1,
+    "valid_bits": 16,
+    "evidence": 2.0
+  },
+  "shift": {
+    "depth": null,
+    "valid_bits": 12,
+    "evidence": 16.0
+  },
+  "strings": {
+    "depth": null,
+    "valid_bits": 16,
+    "evidence": 16.0
+  },
+  "trust": {
+    "depth": null,
+    "valid_bits": 1,
+    "evidence": 16.0
+  },
+  "tools_regular": {
+    "label_counts": [
+      56,
+      47,
+      24,
+      1,
+      0
+    ],
+    "always_zero": 0.4375,
+    "random_distinct": 0.177734375,
+    "random_three": 0.136474609375,
+    "solvable": 128
+  },
+  "tools_stress": {
+    "label_counts": [
+      95,
+      33,
+      0,
+      0,
+      0
+    ],
+    "always_zero": 0.7421875,
+    "random_distinct": 0.2545572817325592,
+    "random_three": 0.098876953125,
+    "solvable": 128
+  },
+  "trust_last1": 0.8359375,
+  "trust_last4": 0.96875,
+  "trust_last16": 0.25,
+  "single_intervention_lookup": 1.0
+}

@@ -1076,3 +1076,6 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Added offline notebooks, source preparation, desktop research code, tests and curated results. Kept private workspace data, weights and raw archives local.
 - Audited nine Xavier 17 T4 runs and nine local runs. Completed six local Xavier 18 fits and paired rescoring. The explicit solver accounted for most of the transfer gain.
 - Xavier 19 passed the local packaged smoke run for both sizes and the 20M interrupted replay check. The 5.4-hour Kaggle campaign and dual-T4 execution are pending.
+
+## 2026-12-31 | Codex | Xavier 19 full results and Neon handoff
+Published 18 model records, original archive, matched analysis, replay diagnosis and Xavier 20 research brief. Recomputed metrics and reproduced generator baselines from the pinned notebook. Trained weights were absent. Corrected training remains pending.
