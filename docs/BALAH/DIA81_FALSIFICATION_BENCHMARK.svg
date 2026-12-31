@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2631">DIA-81: Active Falsification Across 5 Experimental Stress Regimes</text>
+<text x="380" y="43" text-anchor="middle" font-size="11" fill="#566573">Test accuracy (%) at identical cost / query budgets (D=16)</text>
+<line x1="65" y1="320.0" x2="730" y2="320.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="324.0" text-anchor="end" font-size="11" fill="#566573">40%</text>
+<line x1="65" y1="254.0" x2="730" y2="254.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="258.0" text-anchor="end" font-size="11" fill="#566573">55%</text>
+<line x1="65" y1="188.0" x2="730" y2="188.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="192.0" text-anchor="end" font-size="11" fill="#566573">70%</text>
+<line x1="65" y1="122.0" x2="730" y2="122.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="126.0" text-anchor="end" font-size="11" fill="#566573">85%</text>
+<line x1="65" y1="56.0" x2="730" y2="56.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="60.0" text-anchor="end" font-size="11" fill="#566573">100%</text>
+<rect x="76.0" y="183.8" width="24.8" height="136.2" fill="#95a5a6" rx="2"/>
+<text x="88.4" y="179.8" text-anchor="middle" font-size="9" fill="#2c3e50">71</text>
+<rect x="103.8" y="157.1" width="24.8" height="162.9" fill="#2980b9" rx="2"/>
+<text x="116.1" y="153.1" text-anchor="middle" font-size="9" fill="#2c3e50">77</text>
+<rect x="131.5" y="140.1" width="24.8" height="179.9" fill="#d68910" rx="2"/>
+<text x="143.9" y="136.1" text-anchor="middle" font-size="9" fill="#2c3e50">81</text>
+<rect x="159.2" y="144.2" width="24.8" height="175.8" fill="#1e8449" rx="2"/>
+<text x="171.6" y="140.2" text-anchor="middle" font-size="9" fill="#2c3e50">80</text>
+<text x="131.5" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Unequal Cost</text>
+<rect x="209.0" y="207.2" width="24.8" height="112.8" fill="#95a5a6" rx="2"/>
+<text x="221.4" y="203.2" text-anchor="middle" font-size="9" fill="#2c3e50">66</text>
+<rect x="236.8" y="188.9" width="24.8" height="131.1" fill="#2980b9" rx="2"/>
+<text x="249.1" y="184.9" text-anchor="middle" font-size="9" fill="#2c3e50">70</text>
+<rect x="264.5" y="188.9" width="24.8" height="131.1" fill="#d68910" rx="2"/>
+<text x="276.9" y="184.9" text-anchor="middle" font-size="9" fill="#2c3e50">70</text>
+<rect x="292.2" y="197.2" width="24.8" height="122.8" fill="#1e8449" rx="2"/>
+<text x="304.6" y="193.2" text-anchor="middle" font-size="9" fill="#2c3e50">68</text>
+<text x="264.5" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Delayed-8</text>
+<rect x="342.0" y="228.3" width="24.8" height="91.7" fill="#95a5a6" rx="2"/>
+<text x="354.4" y="224.3" text-anchor="middle" font-size="9" fill="#2c3e50">61</text>
+<rect x="369.8" y="208.4" width="24.8" height="111.6" fill="#2980b9" rx="2"/>
+<text x="382.1" y="204.4" text-anchor="middle" font-size="9" fill="#2c3e50">65</text>
+<rect x="397.5" y="208.4" width="24.8" height="111.6" fill="#d68910" rx="2"/>
+<text x="409.9" y="204.4" text-anchor="middle" font-size="9" fill="#2c3e50">65</text>
+<rect x="425.2" y="192.5" width="24.8" height="127.5" fill="#1e8449" rx="2"/>
+<text x="437.6" y="188.5" text-anchor="middle" font-size="9" fill="#2c3e50">69</text>
+<text x="397.5" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Echo Trap</text>
+<rect x="475.0" y="56.9" width="24.8" height="263.1" fill="#95a5a6" rx="2"/>
+<text x="487.4" y="66.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="502.8" y="56.0" width="24.8" height="264.0" fill="#2980b9" rx="2"/>
+<text x="515.1" y="66.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="530.5" y="56.0" width="24.8" height="264.0" fill="#d68910" rx="2"/>
+<text x="542.9" y="66.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<rect x="558.2" y="56.0" width="24.8" height="264.0" fill="#1e8449" rx="2"/>
+<text x="570.6" y="66.0" text-anchor="middle" font-size="9" fill="#2c3e50">100</text>
+<text x="530.5" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Decoy Rival</text>
+<rect x="608.0" y="247.5" width="24.8" height="72.5" fill="#95a5a6" rx="2"/>
+<text x="620.4" y="243.5" text-anchor="middle" font-size="9" fill="#2c3e50">56</text>
+<rect x="635.8" y="250.8" width="24.8" height="69.2" fill="#2980b9" rx="2"/>
+<text x="648.1" y="246.8" text-anchor="middle" font-size="9" fill="#2c3e50">56</text>
+<rect x="663.5" y="250.8" width="24.8" height="69.2" fill="#d68910" rx="2"/>
+<text x="675.9" y="246.8" text-anchor="middle" font-size="9" fill="#2c3e50">56</text>
+<rect x="691.2" y="237.2" width="24.8" height="82.8" fill="#1e8449" rx="2"/>
+<text x="703.6" y="233.2" text-anchor="middle" font-size="9" fill="#2c3e50">59</text>
+<text x="663.5" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Mid-Switch</text>
+<rect x="130" y="362" width="12" height="12" fill="#95a5a6" rx="2"/>
+<text x="148" y="372" font-size="11" fill="#2c3e50">Random</text>
+<rect x="275" y="362" width="12" height="12" fill="#2980b9" rx="2"/>
+<text x="293" y="372" font-size="11" fill="#2c3e50">Std EIG</text>
+<rect x="420" y="362" width="12" height="12" fill="#d68910" rx="2"/>
+<text x="438" y="372" font-size="11" fill="#2c3e50">Cost-EIG</text>
+<rect x="565" y="362" width="12" height="12" fill="#1e8449" rx="2"/>
+<text x="583" y="372" font-size="11" fill="#2c3e50">Active Falsifier</text>
+</svg>
