@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="390" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2631">DIA-80A (D=64): Matched Competitor Accuracy (72 Worlds, 15% Noise)</text>
+<text x="390" y="43" text-anchor="middle" font-size="11" fill="#566573">All selectors share identical top-16 budget and calibrated width-adjusted System-2 BMA</text>
+<line x1="155.0" y1="56" x2="155.0" y2="392" stroke="#ebedef" stroke-width="1"/>
+<text x="155.0" y="410" text-anchor="middle" font-size="11" fill="#566573">50%</text>
+<line x1="297.5" y1="56" x2="297.5" y2="392" stroke="#ebedef" stroke-width="1"/>
+<text x="297.5" y="410" text-anchor="middle" font-size="11" fill="#566573">60%</text>
+<line x1="440.0" y1="56" x2="440.0" y2="392" stroke="#ebedef" stroke-width="1"/>
+<text x="440.0" y="410" text-anchor="middle" font-size="11" fill="#566573">70%</text>
+<line x1="582.5" y1="56" x2="582.5" y2="392" stroke="#ebedef" stroke-width="1"/>
+<text x="582.5" y="410" text-anchor="middle" font-size="11" fill="#566573">80%</text>
+<line x1="725.0" y1="56" x2="725.0" y2="392" stroke="#ebedef" stroke-width="1"/>
+<text x="725.0" y="410" text-anchor="middle" font-size="11" fill="#566573">90%</text>
+<text x="147" y="74.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Random-16</text>
+<rect x="155" y="60.0" width="132.4" height="20.0" fill="#95a5a6" rx="2"/>
+<text x="293.4" y="74.0" font-size="10" fill="#1b2631">59.3% (WR 26%)</text>
+<text x="147" y="102.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">MI-16 (1st)</text>
+<rect x="155" y="88.0" width="155.2" height="20.0" fill="#7f8c8d" rx="2"/>
+<text x="316.2" y="102.0" font-size="10" fill="#1b2631">60.9% (WR 32%)</text>
+<text x="147" y="130.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Bayes-Ord2 (0p)</text>
+<rect x="155" y="116.0" width="185.5" height="20.0" fill="#16a085" rx="2"/>
+<text x="346.5" y="130.0" font-size="10" fill="#1b2631">63.0% (WR 47%)</text>
+<text x="147" y="158.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Energy (0p)</text>
+<rect x="155" y="144.0" width="333.4" height="20.0" fill="#d68910" rx="2"/>
+<text x="494.4" y="158.0" font-size="10" fill="#1b2631">73.4% (WR 68%)</text>
+<text x="147" y="186.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Walsh-Z (0p)</text>
+<rect x="155" y="172.0" width="320.1" height="20.0" fill="#e67e22" rx="2"/>
+<text x="481.1" y="186.0" font-size="10" fill="#1b2631">72.5% (WR 66%)</text>
+<text x="147" y="214.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Walsh-EV (0p)</text>
+<rect x="155" y="200.0" width="314.5" height="20.0" fill="#d35400" rx="2"/>
+<text x="475.5" y="214.0" font-size="10" fill="#1b2631">72.1% (WR 67%)</text>
+<text x="147" y="242.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Linear (19p)</text>
+<rect x="155" y="228.0" width="342.6" height="20.0" fill="#2980b9" rx="2"/>
+<text x="503.6" y="242.0" font-size="10" fill="#1b2631">74.0% (WR 70%)</text>
+<text x="147" y="270.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">GBDT (32t)</text>
+<rect x="155" y="256.0" width="332.4" height="20.0" fill="#1f618d" rx="2"/>
+<text x="493.4" y="270.0" font-size="10" fill="#1b2631">73.3% (WR 69%)</text>
+<text x="147" y="298.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Frozen-97p</text>
+<rect x="155" y="284.0" width="343.3" height="20.0" fill="#af7ac5" rx="2"/>
+<text x="504.3" y="298.0" font-size="10" fill="#1b2631">74.1% (WR 71%)</text>
+<text x="147" y="326.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Local-MLP</text>
+<rect x="155" y="312.0" width="333.4" height="20.0" fill="#8e44ad" rx="2"/>
+<text x="494.4" y="326.0" font-size="10" fill="#1b2631">73.4% (WR 71%)</text>
+<text x="147" y="354.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Scout-G0</text>
+<rect x="155" y="340.0" width="338.6" height="20.0" fill="#27ae60" rx="2"/>
+<text x="499.6" y="354.0" font-size="10" fill="#1b2631">73.8% (WR 71%)</text>
+<text x="147" y="382.0" text-anchor="end" font-size="11" font-weight="600" fill="#2c3e50">Scout-G1</text>
+<rect x="155" y="368.0" width="344.2" height="20.0" fill="#1e8449" rx="2"/>
+<text x="505.2" y="382.0" font-size="10" fill="#1b2631">74.2% (WR 70%)</text>
+<rect x="155" y="56" width="570" height="336" fill="none" stroke="#aab7b8" stroke-width="1.2"/>
+<text x="440.0" y="428" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c3e50">D=64 Test Accuracy (%) | WR = Top-16 True Wire Recall</text>
+</svg>

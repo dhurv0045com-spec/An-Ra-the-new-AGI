@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2631">DIA-80C: Out-of-Distribution Stress Tests (Accuracy %)</text>
+<text x="380" y="43" text-anchor="middle" font-size="11" fill="#566573">Parity-4 has zero 1st/2nd/3rd-order Walsh marginals, exposing the mathematical blind spot</text>
+<line x1="65" y1="320.0" x2="730" y2="320.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="324.0" text-anchor="end" font-size="11" fill="#566573">50%</text>
+<line x1="65" y1="254.5" x2="730" y2="254.5" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="258.5" text-anchor="end" font-size="11" fill="#566573">60%</text>
+<line x1="65" y1="189.0" x2="730" y2="189.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="193.0" text-anchor="end" font-size="11" fill="#566573">70%</text>
+<line x1="65" y1="123.5" x2="730" y2="123.5" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="127.5" text-anchor="end" font-size="11" fill="#566573">80%</text>
+<line x1="65" y1="58.0" x2="730" y2="58.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="62.0" text-anchor="end" font-size="11" fill="#566573">90%</text>
+<rect x="78.0" y="157.4" width="32.1" height="162.6" fill="#d35400" rx="2"/>
+<text x="94.0" y="153.4" text-anchor="middle" font-size="9" fill="#2c3e50">74.8</text>
+<rect x="113.1" y="161.7" width="32.1" height="158.3" fill="#2980b9" rx="2"/>
+<text x="129.1" y="157.7" text-anchor="middle" font-size="9" fill="#2c3e50">74.2</text>
+<rect x="148.1" y="152.6" width="32.1" height="167.4" fill="#8e44ad" rx="2"/>
+<text x="164.2" y="148.6" text-anchor="middle" font-size="9" fill="#2c3e50">75.6</text>
+<rect x="183.2" y="147.4" width="32.1" height="172.6" fill="#1e8449" rx="2"/>
+<text x="199.2" y="143.4" text-anchor="middle" font-size="9" fill="#2c3e50">76.3</text>
+<text x="148.1" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">D=96 Zero-Shot</text>
+<rect x="244.2" y="300.0" width="32.1" height="20.0" fill="#d35400" rx="2"/>
+<text x="260.3" y="296.0" text-anchor="middle" font-size="9" fill="#2c3e50">53.1</text>
+<rect x="279.3" y="307.2" width="32.1" height="12.8" fill="#2980b9" rx="2"/>
+<text x="295.3" y="303.2" text-anchor="middle" font-size="9" fill="#2c3e50">52.0</text>
+<rect x="314.4" y="309.8" width="32.1" height="10.2" fill="#8e44ad" rx="2"/>
+<text x="330.4" y="305.8" text-anchor="middle" font-size="9" fill="#2c3e50">51.6</text>
+<rect x="349.4" y="310.6" width="32.1" height="9.4" fill="#1e8449" rx="2"/>
+<text x="365.5" y="306.6" text-anchor="middle" font-size="9" fill="#2c3e50">51.4</text>
+<text x="314.4" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Parity-4 (Blind)</text>
+<rect x="410.5" y="264.6" width="32.1" height="55.4" fill="#d35400" rx="2"/>
+<text x="426.5" y="260.6" text-anchor="middle" font-size="9" fill="#2c3e50">58.5</text>
+<rect x="445.6" y="265.7" width="32.1" height="54.3" fill="#2980b9" rx="2"/>
+<text x="461.6" y="261.7" text-anchor="middle" font-size="9" fill="#2c3e50">58.3</text>
+<rect x="480.6" y="267.4" width="32.1" height="52.6" fill="#8e44ad" rx="2"/>
+<text x="496.7" y="263.4" text-anchor="middle" font-size="9" fill="#2c3e50">58.0</text>
+<rect x="515.7" y="266.3" width="32.1" height="53.7" fill="#1e8449" rx="2"/>
+<text x="531.7" y="262.3" text-anchor="middle" font-size="9" fill="#2c3e50">58.2</text>
+<text x="480.6" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">30% Noise D=64</text>
+<rect x="576.8" y="121.0" width="32.1" height="199.0" fill="#d35400" rx="2"/>
+<text x="592.8" y="117.0" text-anchor="middle" font-size="9" fill="#2c3e50">80.4</text>
+<rect x="611.8" y="127.5" width="32.1" height="192.5" fill="#2980b9" rx="2"/>
+<text x="627.8" y="123.5" text-anchor="middle" font-size="9" fill="#2c3e50">79.4</text>
+<rect x="646.9" y="122.1" width="32.1" height="197.9" fill="#8e44ad" rx="2"/>
+<text x="662.9" y="118.1" text-anchor="middle" font-size="9" fill="#2c3e50">80.2</text>
+<rect x="681.9" y="121.3" width="32.1" height="198.7" fill="#1e8449" rx="2"/>
+<text x="698.0" y="117.3" text-anchor="middle" font-size="9" fill="#2c3e50">80.3</text>
+<text x="646.9" y="338" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">Corr-X D=64</text>
+<rect x="135" y="362" width="12" height="12" fill="#d35400" rx="2"/>
+<text x="153" y="372" font-size="11" fill="#2c3e50">Walsh-EV (0p)</text>
+<rect x="280" y="362" width="12" height="12" fill="#2980b9" rx="2"/>
+<text x="298" y="372" font-size="11" fill="#2c3e50">Linear (19p)</text>
+<rect x="425" y="362" width="12" height="12" fill="#8e44ad" rx="2"/>
+<text x="443" y="372" font-size="11" fill="#2c3e50">Local-MLP</text>
+<rect x="570" y="362" width="12" height="12" fill="#1e8449" rx="2"/>
+<text x="588" y="372" font-size="11" fill="#2c3e50">Scout-G1</text>
+</svg>
