@@ -1637,3 +1637,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Held-out: mod_arithmetic **100.0%** (+41.9 vs MLP), physics_1d **97.1%** (ho +21.2 pts vs MLP). Source: continuous_poly 91.1%, graph_reach 89.8%, esource_alloc 83.6%.
 - Fair ablation (identical modular check on both): shared - no_transfer = +0.011 pts -> basis drove gains, not group-scale prior transfer.
 - seq_extrapolation 24.0 vs kNN 33.9 (quadratic outlier blowup); pair with surprise-RLS in JANUS NOVA ONE.
+
+### 2027-01-01 | Neon | DIA-89 architecture discovery & N/D scaling curves
+- Verdict HOLD (c3=True, SHA-256 12AB7CE9...17B, replay  .0, Stage 2   ADAPTER_ERROR).
+- daptive_compute_router 86.5% (+21.9 pp vs MLP, 28.9 ms mean vs 128 ms MLP, 75% null abstain); sequential 90.1% (0% null abstain).
+- Scaling: N=16->64->128 router 61%->99%->93% (ens 100%); D=16->24 collapsed 97%->56% due to MI16 truncation.
+- Decision: use adaptive router + full-D RANSAC-GF(2) + width-gated depth2_comp in JANUS NOVA ONE.
