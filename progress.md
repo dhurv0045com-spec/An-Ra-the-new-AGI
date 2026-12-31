@@ -1585,3 +1585,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - DIA-72A gained +1.49 pp [0.86, 2.14] on 160 novel rules; DIA-72B dense_eig_full beat passive72_bma by +2.95 pp [0.22, 5.69] at 15% and +7.47 pp [2.04, 13.41] at 30% flips (+29.34 pp vs legacy active).
 - Distinct-row queries neutralized echo (+8.59 pp vs repeat); tau=0.05 stopped at 3.35 clean queries (100% acc); BMA changepoint gained +9.40 pp switched (-2.41 pp stable).
 - HOLD (clean 0% CI [0.00, 2.39] at ceiling). 12 platform gates, 38 tests, Ruff, native-audit, and byte-identical audit replay passed. Raw evidence in ../Nova72-20261231; no default change.
+### 2026-12-31 | Antigravity | Janus Nova | DIA-73
+- Added IncrementalBMA (per-order einsum fold, int32 addresses) and normalized 3-tier Hierarchical Compositional BMA (experiments/nova/hbma.py); ran DIA-73A/B/C on bounded CPU (336.79 s).
+- c1 PASS: 4.005x median speedup (398.0->90.7 ms), max_eig_diff=0.0, max_pred_diff=3.16e-15, 100% identical rows. c2 PASS: hier_bma gained +13.22 pp [8.85, 17.71] clean and +8.66 pp [4.95, 12.76] at 15% on higher-order (worst guard -1.30 pp).
+- c3 MISS (HOLD): active96_hier_eig beat active96_flat_eig (+2.08 pp [0.33, 3.81]) and doubled 15% perfect worlds (23.8%->57.1%), but CIs vs passive96_hier spanned zero (+2.34 pp [-2.05, 6.21] at 15%, +1.21 pp [-1.10, 3.27] overall); echo +7.16 pp [-0.002, 13.80].
+- 12 platform gates, 56 tests, Ruff, native-audit, Stage-2 (0 ADAPTER_ERROR), and byte-identical audit replay passed. Raw evidence in ../Nova73-20261231; no default change.
