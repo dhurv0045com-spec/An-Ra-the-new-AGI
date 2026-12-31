@@ -1631,3 +1631,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Core ep>=30 (226 ep): consolidated **79.39%** (36.3% perf) vs lru 75.12% (+4.27 pp), ifo 73.89% (+5.50 pp), resh 73.00% (+6.39 pp), ewc_mlp 54.76% (+24.63 pp).
 - Noise admission slashed **98.61% -> 12.50%** (2/72 above 10% gate); novel -0.64 pp [-1.13, -0.22]; drift post +0.04 pp vs FIFO.
 - Tighten w_null<0.15 & recall f>=5 when integrating into JANUS NOVA ONE; next: DIA-87 verified recursive learning.
+
+### 2027-01-01 | Neon | DIA-88 cross-domain non-binary transfer (6x16=96 worlds)
+- Verdict HOLD (c2,c4=True, SHA-256 8CBDAB93...0A5A, replay <1e-4, Stage 2   ADAPTER_ERROR).
+- Held-out: mod_arithmetic **100.0%** (+41.9 vs MLP), physics_1d **97.1%** (ho +21.2 pts vs MLP). Source: continuous_poly 91.1%, graph_reach 89.8%, esource_alloc 83.6%.
+- Fair ablation (identical modular check on both): shared - no_transfer = +0.011 pts -> basis drove gains, not group-scale prior transfer.
+- seq_extrapolation 24.0 vs kNN 33.9 (quadratic outlier blowup); pair with surprise-RLS in JANUS NOVA ONE.

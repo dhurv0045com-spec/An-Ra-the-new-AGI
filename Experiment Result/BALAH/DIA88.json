@@ -1,0 +1,101 @@
+{
+  "by_domain": {
+    "continuous_poly": {
+      "janus_no_transfer_ablation": 91.14,
+      "janus_shared_core": 91.093,
+      "knn_memory": 30.641,
+      "mean_baseline": 0.0,
+      "mlp_scratch": 74.029
+    },
+    "graph_reachability": {
+      "janus_no_transfer_ablation": 89.844,
+      "janus_shared_core": 89.844,
+      "knn_memory": 78.906,
+      "mean_baseline": 66.797,
+      "mlp_scratch": 85.938
+    },
+    "mod_arithmetic": {
+      "janus_no_transfer_ablation": 100.0,
+      "janus_shared_core": 100.0,
+      "knn_memory": 57.812,
+      "mean_baseline": 58.464,
+      "mlp_scratch": 58.073
+    },
+    "physics_1d": {
+      "janus_no_transfer_ablation": 97.06,
+      "janus_shared_core": 97.082,
+      "knn_memory": 73.877,
+      "mean_baseline": 0.0,
+      "mlp_scratch": 96.612
+    },
+    "resource_alloc": {
+      "janus_no_transfer_ablation": 83.615,
+      "janus_shared_core": 83.576,
+      "knn_memory": 55.678,
+      "mean_baseline": 0.0,
+      "mlp_scratch": 78.714
+    },
+    "seq_extrapolation": {
+      "janus_no_transfer_ablation": 22.748,
+      "janus_shared_core": 24.011,
+      "knn_memory": 33.86,
+      "mean_baseline": 0.0,
+      "mlp_scratch": 24.912
+    }
+  },
+  "criteria": {
+    "c1_source_domain_dominance": false,
+    "c2_heldout_generalization": true,
+    "c3_positive_transfer_ablation": false,
+    "c4_integrity_and_gauntlet": true
+  },
+  "decision": "HOLD",
+  "max_heldout_regression_vs_notransfer": 0.0,
+  "paired": {
+    "ho_shared_minus_mean": [
+      69.30938,
+      59.39187,
+      79.32542
+    ],
+    "ho_shared_minus_mlp": [
+      21.19873,
+      13.50489,
+      28.59242
+    ],
+    "ho_shared_minus_notransfer": [
+      0.01117,
+      0.00377,
+      0.02021
+    ],
+    "src_shared_minus_knn": [
+      22.35955,
+      15.61765,
+      29.08078
+    ],
+    "src_shared_minus_mlp": [
+      6.23273,
+      2.81249,
+      9.69296
+    ]
+  },
+  "replay_check": {
+    "max_score_diff": 0.0,
+    "passed": true,
+    "worlds_replayed": 6
+  },
+  "schema": "balah-dia88-curated-v1",
+  "shared_prior": [
+    10.0,
+    2.0,
+    0.25,
+    0.4,
+    0.5
+  ],
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "stage2_has_adapter_error": false
+}
