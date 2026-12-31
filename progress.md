@@ -1649,3 +1649,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - LOO proof: P6 plan **+91.7 pp**, P2 null **+68.8 pp** (87.5%), P4/P5 basis **+40.3 pts**, P3 AbsLib **+14.6 pp**, P7 RLS **-84.7% MSE**.
 - P1 (D=24) stayed 58.4% because MI16 ran before RANSAC-GF(2); full-D GF(2) mandated for JANUS NOVA ONE.
 - Entering Phase 5 (DIA-91..98): build, train on RTX 4050, audit, iterate, demo & package JANUS NOVA ONE.
+
+### 2027-01-01 | Neon | DIA-87 verified recursive learning (6 lineages, D=24, k=16)
+- Verdict HOLD (c2,c4=True, SHA-256  21E6498...B7D0, replay  .0, Stage 2 PASS:2 FAIL:0 ADAPTER_ERROR:0).
+- Noise gate: erified accepted **0.00/18** distractors (90.3% null abstain) vs unverified **18.00/18** (0.0% null abstain).
+- Hard D=24: rl - g0m = +0.40 pp [-0.40, +1.41] (3/6 monotonic), anchor +2.34 pp; honest negative on k=16 truncation.
+- Triple confirmation (DIA-87/89/90) that JANUS NOVA ONE must run RANSAC-GF(2) on full ambient width D.

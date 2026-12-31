@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390">
+<rect width="880" height="390" fill="#0f172a" rx="12"/>
+<text x="28" y="34" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="18" font-weight="bold">DIA-87 Verified Recursive Learning (6 Lineages, G0 -> G3)</text>
+<text x="28" y="54" fill="#94a3b8" font-family="Segoe UI,Arial" font-size="12">Hard Confirmation Acc (%)  |  Null Abstention (%)  |  Anchor Retention (%)</text>
+<text x="240" y="78" fill="#cbd5e1" font-family="Segoe UI,Arial" font-size="11">Hard Conf Acc</text>
+<text x="480" y="78" fill="#cbd5e1" font-family="Segoe UI,Arial" font-size="11">Null Abstain</text>
+<text x="700" y="78" fill="#cbd5e1" font-family="Segoe UI,Arial" font-size="11">Noise Admitted/gen</text>
+<text x="28" y="117" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">Verified Recursive + Lib</text>
+<rect x="240" y="104" width="111.4" height="18" rx="4" fill="#0f766e"/>
+<text x="357.4" y="117" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">58.6%</text>
+<rect x="480" y="104" width="153.5" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="104" width="153.5" height="18" rx="4" fill="#0f766e" opacity="0.72"/>
+<text x="639.5" y="117" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">90.3%</text>
+<text x="710" y="117" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">0.00</text>
+<text x="28" y="154" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">Verified (no abs lib)</text>
+<rect x="240" y="141" width="111.1" height="18" rx="4" fill="#0284c7"/>
+<text x="357.1" y="154" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">58.5%</text>
+<rect x="480" y="141" width="153.5" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="141" width="153.5" height="18" rx="4" fill="#0284c7" opacity="0.72"/>
+<text x="639.5" y="154" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">90.3%</text>
+<text x="710" y="154" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">0.00</text>
+<text x="28" y="191" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">G0 Compute-Matched</text>
+<rect x="240" y="178" width="110.6" height="18" rx="4" fill="#475569"/>
+<text x="356.6" y="191" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">58.2%</text>
+<rect x="480" y="178" width="153.5" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="178" width="153.5" height="18" rx="4" fill="#475569" opacity="0.72"/>
+<text x="639.5" y="191" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">90.3%</text>
+<text x="710" y="191" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">0.00</text>
+<text x="28" y="228" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">G0 Ancestor</text>
+<rect x="240" y="215" width="111.2" height="18" rx="4" fill="#64748b"/>
+<text x="357.2" y="228" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">58.5%</text>
+<rect x="480" y="215" width="155.8" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="215" width="155.8" height="18" rx="4" fill="#64748b" opacity="0.72"/>
+<text x="641.8" y="228" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">91.7%</text>
+<text x="710" y="228" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">0.00</text>
+<text x="28" y="265" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">Random Curriculum</text>
+<rect x="240" y="252" width="110.5" height="18" rx="4" fill="#d97706"/>
+<text x="356.5" y="265" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">58.1%</text>
+<rect x="480" y="252" width="153.5" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="252" width="153.5" height="18" rx="4" fill="#d97706" opacity="0.72"/>
+<text x="639.5" y="265" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">90.3%</text>
+<text x="710" y="265" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">10.33</text>
+<text x="28" y="302" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">Hard-Only (no replay)</text>
+<rect x="240" y="289" width="110.5" height="18" rx="4" fill="#b45309"/>
+<text x="356.5" y="302" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">58.1%</text>
+<rect x="480" y="289" width="153.5" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="289" width="153.5" height="18" rx="4" fill="#b45309" opacity="0.72"/>
+<text x="639.5" y="302" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">90.3%</text>
+<text x="710" y="302" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">10.83</text>
+<text x="28" y="339" fill="#e2e8f0" font-family="Segoe UI,Arial" font-size="12">Unverified Self-Distill</text>
+<rect x="240" y="326" width="117.1" height="18" rx="4" fill="#dc2626"/>
+<text x="363.1" y="339" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">61.6%</text>
+<rect x="480" y="326" width="2.0" height="18" rx="4" fill="#334155"/>
+<rect x="480" y="326" width="2.0" height="18" rx="4" fill="#dc2626" opacity="0.72"/>
+<text x="488.0" y="339" fill="#f8fafc" font-family="Segoe UI,Arial" font-size="11">0.0%</text>
+<text x="710" y="339" fill="#fde68a" font-family="Segoe UI,Arial" font-size="12">18.00</text>
+<text x="28" y="370" fill="#94a3b8" font-family="Segoe UI,Arial" font-size="11">Verdict: HOLD  |  Monotonic lineages: 3/6  |  Cold replay diff: 0.0</text>
+</svg>
