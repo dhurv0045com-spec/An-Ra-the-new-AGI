@@ -1,0 +1,7 @@
+# DIA-69B | After the vote
+
+31 December 2026. Locked after DIA-69 and before this follow-up. A rejected revision discards the 12 audit labels and the answers to all 12 questions for inference. Even an accepted one discards the audit labels. Can the evidence improve the existing program without another search?
+
+Freeze the exact ordered wires selected by the original gate. Re-estimate their truth table with Jeffreys smoothing on all 72 public observations. Compare with the unchanged verdict, a refit on the 60 pre-audit rows only, the repaired proposal without a veto, refitting that proposal on all rows, and 72 random labels. Keep query and probability metrics separate. No test or hidden support usage. The reused audit can no longer validate the refit. Only the external 64 test rows measure it.
+
+First replay every archived selected program retrospectively. Independently test two fresh blocks 695000000 and 696000000, eight cases per cell, width 16, the same five DIA-69 families, independent flips at 0%, 15% and 30%. Use both compact seeds and pure symbolic, shared cases, identical charged budgets within each paired comparison. Record all decisions. Require gains over unchanged selection in both blocks and positive overall lower paired 95% bounds for both compact seeds with no noise stratum falling by more than two points. Reject a general replacement if either seed loses to random labels overall. This is an exploratory development decision. No sealed confirmation.

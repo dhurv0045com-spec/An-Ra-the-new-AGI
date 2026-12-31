@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 415" font-family="Segoe UI,Arial,sans-serif" role="img"><title>Follow-up paired effects</title>
+<rect width="100%" height="100%" fill="#f7fbfa" rx="12"/>
+<text x="32" y="38" font-size="25" fill="#132f43" font-weight="700" text-anchor="start">Where extra capacity helped</text>
+<text x="32" y="66" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Mean change in bit accuracy, percentage points  /  231 paired blocks, 95% bootstrap intervals</text>
+<path d="M399.5 88 L399.5 347" stroke="#d2dfe1" stroke-width="1"/>
+<text x="399.5" y="369" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">-0.5</text>
+<path d="M487 88 L487 347" stroke="#132f43" stroke-width="1"/>
+<text x="487" y="369" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">0</text>
+<path d="M574.5 88 L574.5 347" stroke="#d2dfe1" stroke-width="1"/>
+<text x="574.5" y="369" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M662 88 L662 347" stroke="#d2dfe1" stroke-width="1"/>
+<text x="662" y="369" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">1</text>
+<path d="M749.5 88 L749.5 347" stroke="#d2dfe1" stroke-width="1"/>
+<text x="749.5" y="369" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">1.5</text>
+<path d="M837 88 L837 347" stroke="#d2dfe1" stroke-width="1"/>
+<text x="837" y="369" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">2</text>
+<text x="32" y="112" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Grown − symbolic</text>
+<path d="M697.84 106 L846.05 106" stroke="#00766b" stroke-width="3"/>
+<circle cx="771.34" cy="106" r="6" fill="#00766b"/>
+<text x="955" y="112" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+1.625</text>
+<text x="32" y="149" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Grown − continued, direct</text>
+<path d="M686.46 143 L763.2 143" stroke="#355eab" stroke-width="3"/>
+<circle cx="724.19" cy="143" r="6" fill="#355eab"/>
+<text x="955" y="149" font-size="18" fill="#355eab" font-weight="600" text-anchor="end">+1.355</text>
+<text x="32" y="186" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Grown − compact</text>
+<path d="M591.06 180 L671.76 180" stroke="#00766b" stroke-width="3"/>
+<circle cx="631.57" cy="180" r="6" fill="#00766b"/>
+<text x="955" y="186" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+0.826</text>
+<text x="32" y="223" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Moments − continued</text>
+<path d="M545.62 217 L615.87 217" stroke="#00766b" stroke-width="3"/>
+<circle cx="581.34" cy="217" r="6" fill="#00766b"/>
+<text x="955" y="223" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+0.539</text>
+<text x="32" y="260" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Grown − continued</text>
+<path d="M527.83 254 L595.8 254" stroke="#00766b" stroke-width="3"/>
+<circle cx="562.32" cy="254" r="6" fill="#00766b"/>
+<text x="955" y="260" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+0.430</text>
+<text x="32" y="297" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Twins − continued</text>
+<path d="M471.18 291 L498.51 291" stroke="#132f43" stroke-width="3"/>
+<circle cx="484.53" cy="291" r="6" fill="#132f43"/>
+<text x="955" y="297" font-size="18" fill="#132f43" font-weight="600" text-anchor="end">-0.014</text>
+<text x="32" y="334" font-size="18" fill="#132f43" font-weight="400" text-anchor="start">Grown − moments</text>
+<path d="M449.81 328 L485.95 328" stroke="#b94424" stroke-width="3"/>
+<circle cx="467.98" cy="328" r="6" fill="#b94424"/>
+<text x="955" y="334" font-size="18" fill="#b94424" font-weight="600" text-anchor="end">-0.109</text>
+<text x="32" y="399" font-size="15" fill="#132f43" font-weight="400" text-anchor="start">All comparisons use the final active program except the direct readout shown in blue. Exploratory contrasts.</text>
+</svg>

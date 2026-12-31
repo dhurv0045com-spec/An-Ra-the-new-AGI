@@ -1562,3 +1562,8 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 ### 2026-12-31 | Codex | Janus Nova Lite offline notebook
 - Packed 968,239 bytes with the same schedule, slim replay inputs and a post-training compact demo. Recovery is version-specific.
 - Offline CPU run passed 12 tests and 12 platform checks, all 14 miniature weight digests matched, both ZIPs verified. Full Kaggle study pending.
+
+### 2026-12-31 | Codex | Janus Nova | DIA-64–68 owner campaign and DIA-69 interventions
+- Verified 5,731 inventory hashes, 14 starting and final states, 465 panels and 82,896 program receipts. Replayed G01 unchanged with separate lifetime cohorts. Preserved original failure. HOLD on all registered growth contrasts.
+- Tested frozen relevance on 80 fresh worlds. Equal evidence hid different four-way supports. Refitting selected tables on 240 further worlds gained 1.25 and 0.81 points for Compact. No default change or sealed confirmation.
+- Added report, metrics, figures and replay tools. Platform checks, 20 focused tests and Ruff passed. Raw evidence in ../Nova69-20261231. No new training.

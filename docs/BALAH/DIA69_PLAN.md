@@ -1,0 +1,11 @@
+# DIA-69 | What did the weights change?
+
+31 December 2026. Development protocol before generating these cases. The Kaggle primary outcomes are known. Keep that decision fixed.
+
+**H1** Learned relevance changes final programs and questions relative to frozen initialization and zero logits. For benefit require positive lower paired 95% bounds in both training seeds against both controls on all fresh cases, plus positive mean gains in both evaluation blocks. Report bit differences, exact hits, changed question sequences, programs, answers and confidence flags. A change alone demonstrates dependence. It can hurt.
+
+**H2** A richer observation can separate supports that identical compressed inputs cannot. Construct two disjoint three-way parities and two distinct four-way parities on the full six-bit cube. Test feature equality and whether trained models distinguish the supports. The whole cube is a representation fixture only.
+
+**H3** Wrong witnesses and a restrictive readout can erase useful signals. Compare hard forcing with repair, audit selection, learning from all 72 observations and a passive control that also reserves 12 for verification. Give the true support to a diagnostic table only, never to the main learner. Compare with an oracle address table with access to the entire truth function as a representability check. No improvement claim from privileged labels.
+
+Use two new blocks starting 691000000 and 693000000, each with four cases per family and error rate, width 16, clean and 15% independent flips. Families are repeated input, cascade, three- and four-input parity and majority of differences. Share 48 examples, 12 paid replies coupled by position, 12 audit labels, 24 passive rows and 64 clean test inputs across policies. Exclude the union of all purchases. No model changes or training. Include both compact checkpoints, both grown checkpoints, compact initialization frozen at birth, shuffled variable logits, zero logits, pure symbolic search, marginal statistics and direct prediction. Use common cases across seeds. Bootstrap cases within the fixed mix. Report each training seed separately. All other contrasts exploratory. Record failures outside Git and stop on leakage, mutation or invalid controls. No sealed access or promotion.
