@@ -1,0 +1,663 @@
+{
+  "criteria": {
+    "c1_speed_parity_zero_corr": true,
+    "c2_high_power_active_15pct": true,
+    "c3_echo_confirmation": true,
+    "c4_controls_and_integrity": true
+  },
+  "decision": "ADOPT_HIERARCHICAL_V2_RESEARCH_DEFAULT",
+  "dia74a": {
+    "speed": {
+      "max_t2_diff": 3.3306690738754696e-16,
+      "median_ms_v1": 2191.392,
+      "median_ms_v2_noret": 1100.615,
+      "median_ms_v2_ret": 1237.202,
+      "median_speedup_noret": 1.989,
+      "median_speedup_ret": 1.776,
+      "n_worlds": 20
+    },
+    "zero_corr": {
+      "0%": {
+        "by_family": {
+          "parity6": {
+            "active96_hier_v2": {
+              "acc": 100.0,
+              "brier": 0.0,
+              "perfect": 100.0
+            },
+            "flat_bma": {
+              "acc": 51.8229,
+              "brier": 0.28027,
+              "perfect": 0.0
+            },
+            "hier_v1_corr": {
+              "acc": 51.5625,
+              "brier": 0.27668,
+              "perfect": 0.0
+            },
+            "hier_v2_retrieved": {
+              "acc": 100.0,
+              "brier": 0.0,
+              "perfect": 100.0
+            },
+            "shuffled_v2": {
+              "acc": 46.224,
+              "brier": 0.3124,
+              "perfect": 0.0
+            }
+          },
+          "xor_gates6": {
+            "active96_hier_v2": {
+              "acc": 100.0,
+              "brier": 0.0,
+              "perfect": 100.0
+            },
+            "flat_bma": {
+              "acc": 63.2812,
+              "brier": 0.2538,
+              "perfect": 0.0
+            },
+            "hier_v1_corr": {
+              "acc": 61.9792,
+              "brier": 0.251,
+              "perfect": 0.0
+            },
+            "hier_v2_retrieved": {
+              "acc": 100.0,
+              "brier": 0.0,
+              "perfect": 100.0
+            },
+            "shuffled_v2": {
+              "acc": 47.0052,
+              "brier": 0.31756,
+              "perfect": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "active96_hier_v2": {
+            "acc": 100.0,
+            "brier": 0.0,
+            "perfect": 100.0
+          },
+          "flat_bma": {
+            "acc": 57.5521,
+            "brier": 0.26704,
+            "perfect": 0.0
+          },
+          "hier_v1_corr": {
+            "acc": 56.7708,
+            "brier": 0.26384,
+            "perfect": 0.0
+          },
+          "hier_v2_retrieved": {
+            "acc": 100.0,
+            "brier": 0.0,
+            "perfect": 100.0
+          },
+          "shuffled_v2": {
+            "acc": 46.6146,
+            "brier": 0.31498,
+            "perfect": 0.0
+          }
+        }
+      },
+      "15%": {
+        "by_family": {
+          "parity6": {
+            "active96_hier_v2": {
+              "acc": 57.5521,
+              "brier": 0.27959,
+              "perfect": 16.6667
+            },
+            "flat_bma": {
+              "acc": 49.6094,
+              "brier": 0.28224,
+              "perfect": 0.0
+            },
+            "hier_v1_corr": {
+              "acc": 48.8281,
+              "brier": 0.28302,
+              "perfect": 0.0
+            },
+            "hier_v2_retrieved": {
+              "acc": 74.349,
+              "brier": 0.15035,
+              "perfect": 41.6667
+            },
+            "shuffled_v2": {
+              "acc": 51.5625,
+              "brier": 0.29427,
+              "perfect": 0.0
+            }
+          },
+          "xor_gates6": {
+            "active96_hier_v2": {
+              "acc": 68.6198,
+              "brier": 0.23808,
+              "perfect": 41.6667
+            },
+            "flat_bma": {
+              "acc": 45.9635,
+              "brier": 0.3027,
+              "perfect": 0.0
+            },
+            "hier_v1_corr": {
+              "acc": 46.3542,
+              "brier": 0.30134,
+              "perfect": 0.0
+            },
+            "hier_v2_retrieved": {
+              "acc": 84.6354,
+              "brier": 0.09639,
+              "perfect": 66.6667
+            },
+            "shuffled_v2": {
+              "acc": 52.474,
+              "brier": 0.29476,
+              "perfect": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "active96_hier_v2": {
+            "acc": 63.0859,
+            "brier": 0.25883,
+            "perfect": 29.1667
+          },
+          "flat_bma": {
+            "acc": 47.7865,
+            "brier": 0.29247,
+            "perfect": 0.0
+          },
+          "hier_v1_corr": {
+            "acc": 47.5911,
+            "brier": 0.29218,
+            "perfect": 0.0
+          },
+          "hier_v2_retrieved": {
+            "acc": 79.4922,
+            "brier": 0.12337,
+            "perfect": 54.1667
+          },
+          "shuffled_v2": {
+            "acc": 52.0182,
+            "brier": 0.29452,
+            "perfect": 0.0
+          }
+        }
+      }
+    },
+    "zero_corr_paired": {
+      "0%": {
+        "active_v2_minus_hier_v1_pp": [
+          43.22917,
+          38.93066,
+          47.46094
+        ],
+        "hier_v2_minus_hier_v1_pp": [
+          43.22917,
+          38.93066,
+          47.46094
+        ]
+      },
+      "15%": {
+        "active_v2_minus_hier_v1_pp": [
+          15.49479,
+          4.55729,
+          27.34375
+        ],
+        "hier_v2_minus_hier_v1_pp": [
+          31.90104,
+          21.22396,
+          42.70996
+        ]
+      }
+    }
+  },
+  "dia74b": {
+    "by_family": {
+      "cascade": {
+        "active96_flat_eig": {
+          "acc": 79.2318,
+          "brier": 0.1536,
+          "median_ms": 318.22,
+          "perfect": 0.0
+        },
+        "active96_hier_v2": {
+          "acc": 90.2344,
+          "brier": 0.07555,
+          "eps_hat": 0.17046,
+          "mean_tier_weights": {
+            "comp": 0.0063,
+            "flat": 0.1936,
+            "gated": 0.8001
+          },
+          "median_ms": 1356.23,
+          "perfect": 41.6667
+        },
+        "passive96_flat": {
+          "acc": 74.349,
+          "brier": 0.18522,
+          "perfect": 0.0
+        },
+        "passive96_hier_v2": {
+          "acc": 81.5104,
+          "brier": 0.13056,
+          "eps_hat": 0.17862,
+          "mean_tier_weights": {
+            "comp": 0.0081,
+            "flat": 0.3195,
+            "gated": 0.6724
+          },
+          "perfect": 16.6667
+        }
+      },
+      "fork": {
+        "active96_flat_eig": {
+          "acc": 96.5495,
+          "brier": 0.02683,
+          "median_ms": 369.185,
+          "perfect": 83.3333
+        },
+        "active96_hier_v2": {
+          "acc": 96.4193,
+          "brier": 0.02655,
+          "eps_hat": 0.16039,
+          "mean_tier_weights": {
+            "comp": 0.0049,
+            "flat": 0.5864,
+            "gated": 0.4087
+          },
+          "median_ms": 1556.825,
+          "perfect": 83.3333
+        },
+        "passive96_flat": {
+          "acc": 88.2812,
+          "brier": 0.08466,
+          "perfect": 20.8333
+        },
+        "passive96_hier_v2": {
+          "acc": 86.849,
+          "brier": 0.08583,
+          "eps_hat": 0.158,
+          "mean_tier_weights": {
+            "comp": 0.012,
+            "flat": 0.5871,
+            "gated": 0.4009
+          },
+          "perfect": 16.6667
+        }
+      },
+      "major_pairs": {
+        "active96_flat_eig": {
+          "acc": 74.8047,
+          "brier": 0.18669,
+          "median_ms": 218.64,
+          "perfect": 4.1667
+        },
+        "active96_hier_v2": {
+          "acc": 88.5417,
+          "brier": 0.07965,
+          "eps_hat": 0.16749,
+          "mean_tier_weights": {
+            "comp": 0.6292,
+            "flat": 0.2188,
+            "gated": 0.152
+          },
+          "median_ms": 835.915,
+          "perfect": 62.5
+        },
+        "passive96_flat": {
+          "acc": 70.1823,
+          "brier": 0.20762,
+          "perfect": 0.0
+        },
+        "passive96_hier_v2": {
+          "acc": 77.6042,
+          "brier": 0.1528,
+          "eps_hat": 0.20093,
+          "mean_tier_weights": {
+            "comp": 0.3049,
+            "flat": 0.4711,
+            "gated": 0.2239
+          },
+          "perfect": 20.8333
+        }
+      },
+      "novel": {
+        "active96_flat_eig": {
+          "acc": 99.0885,
+          "brier": 0.01087,
+          "median_ms": 286.98,
+          "perfect": 83.3333
+        },
+        "active96_hier_v2": {
+          "acc": 98.112,
+          "brier": 0.01197,
+          "eps_hat": 0.15305,
+          "mean_tier_weights": {
+            "comp": 0.007,
+            "flat": 0.9298,
+            "gated": 0.0632
+          },
+          "median_ms": 1222.95,
+          "perfect": 75.0
+        },
+        "passive96_flat": {
+          "acc": 92.2526,
+          "brier": 0.05533,
+          "perfect": 37.5
+        },
+        "passive96_hier_v2": {
+          "acc": 91.9271,
+          "brier": 0.05609,
+          "eps_hat": 0.14658,
+          "mean_tier_weights": {
+            "comp": 0.0283,
+            "flat": 0.8005,
+            "gated": 0.1712
+          },
+          "perfect": 29.1667
+        }
+      },
+      "unseen_comp6": {
+        "active96_flat_eig": {
+          "acc": 81.3802,
+          "brier": 0.14465,
+          "median_ms": 318.165,
+          "perfect": 12.5
+        },
+        "active96_hier_v2": {
+          "acc": 84.8958,
+          "brier": 0.12209,
+          "eps_hat": 0.20875,
+          "mean_tier_weights": {
+            "comp": 0.1661,
+            "flat": 0.4676,
+            "gated": 0.3663
+          },
+          "median_ms": 1262.14,
+          "perfect": 25.0
+        },
+        "passive96_flat": {
+          "acc": 80.1432,
+          "brier": 0.14354,
+          "perfect": 4.1667
+        },
+        "passive96_hier_v2": {
+          "acc": 81.1849,
+          "brier": 0.13216,
+          "eps_hat": 0.20274,
+          "mean_tier_weights": {
+            "comp": 0.1242,
+            "flat": 0.5608,
+            "gated": 0.3151
+          },
+          "perfect": 8.3333
+        }
+      },
+      "unseen_gated6": {
+        "active96_flat_eig": {
+          "acc": 82.7474,
+          "brier": 0.14392,
+          "median_ms": 222.64,
+          "perfect": 4.1667
+        },
+        "active96_hier_v2": {
+          "acc": 88.9974,
+          "brier": 0.08185,
+          "eps_hat": 0.17924,
+          "mean_tier_weights": {
+            "comp": 0.01,
+            "flat": 0.2302,
+            "gated": 0.7597
+          },
+          "median_ms": 837.47,
+          "perfect": 37.5
+        },
+        "passive96_flat": {
+          "acc": 72.7214,
+          "brier": 0.18859,
+          "perfect": 0.0
+        },
+        "passive96_hier_v2": {
+          "acc": 79.5573,
+          "brier": 0.14066,
+          "eps_hat": 0.19695,
+          "mean_tier_weights": {
+            "comp": 0.0255,
+            "flat": 0.3956,
+            "gated": 0.5789
+          },
+          "perfect": 12.5
+        }
+      }
+    },
+    "paired": {
+      "all_active_flat_minus_passive_flat_pp": [
+        5.97873,
+        4.03646,
+        7.88845
+      ],
+      "all_active_v2_minus_active_flat_pp": [
+        5.56641,
+        3.58073,
+        7.56293
+      ],
+      "all_active_v2_minus_passive_v2_pp": [
+        8.09462,
+        5.87023,
+        10.26476
+      ],
+      "guards_active_v2_minus_passive_v2_pp": [
+        7.8776,
+        4.78516,
+        11.03516
+      ],
+      "higher_active_v2_minus_active_flat_pp": [
+        8.6263,
+        5.87565,
+        11.50757
+      ],
+      "higher_active_v2_minus_passive_v2_pp": [
+        8.20312,
+        5.25675,
+        11.06812
+      ]
+    },
+    "summary": {
+      "all": {
+        "active96_flat_eig": {
+          "acc": 85.6337,
+          "brier": 0.11109,
+          "median_ms": 305.07,
+          "perfect": 31.25
+        },
+        "active96_hier_v2": {
+          "acc": 91.2001,
+          "brier": 0.06628,
+          "eps_hat": 0.17323,
+          "mean_tier_weights": {
+            "comp": 0.1373,
+            "flat": 0.4377,
+            "gated": 0.425
+          },
+          "median_ms": 1235.73,
+          "perfect": 54.1667
+        },
+        "passive96_flat": {
+          "acc": 79.6549,
+          "brier": 0.14416,
+          "perfect": 10.4167
+        },
+        "passive96_hier_v2": {
+          "acc": 83.1055,
+          "brier": 0.11635,
+          "eps_hat": 0.18064,
+          "mean_tier_weights": {
+            "comp": 0.0838,
+            "flat": 0.5224,
+            "gated": 0.3937
+          },
+          "perfect": 17.3611
+        },
+        "shuffled_hier_v2": {
+          "acc": 54.1124,
+          "brier": 0.28722,
+          "perfect": 0.0
+        }
+      },
+      "guards": {
+        "active96_flat_eig": {
+          "acc": 97.819,
+          "brier": 0.01885,
+          "median_ms": 326.685,
+          "perfect": 83.3333
+        },
+        "active96_hier_v2": {
+          "acc": 97.2656,
+          "brier": 0.01926,
+          "eps_hat": 0.15672,
+          "mean_tier_weights": {
+            "comp": 0.0059,
+            "flat": 0.7581,
+            "gated": 0.236
+          },
+          "median_ms": 1264.78,
+          "perfect": 79.1667
+        },
+        "passive96_flat": {
+          "acc": 90.2669,
+          "brier": 0.06999,
+          "perfect": 29.1667
+        },
+        "passive96_hier_v2": {
+          "acc": 89.388,
+          "brier": 0.07096,
+          "eps_hat": 0.15229,
+          "mean_tier_weights": {
+            "comp": 0.0201,
+            "flat": 0.6938,
+            "gated": 0.286
+          },
+          "perfect": 22.9167
+        },
+        "shuffled_hier_v2": {
+          "acc": 54.7526,
+          "brier": 0.28972,
+          "perfect": 0.0
+        }
+      },
+      "higher_order": {
+        "active96_flat_eig": {
+          "acc": 79.541,
+          "brier": 0.15722,
+          "median_ms": 291.07,
+          "perfect": 5.2083
+        },
+        "active96_hier_v2": {
+          "acc": 88.1673,
+          "brier": 0.08978,
+          "eps_hat": 0.18149,
+          "mean_tier_weights": {
+            "comp": 0.2029,
+            "flat": 0.2775,
+            "gated": 0.5195
+          },
+          "median_ms": 1206.73,
+          "perfect": 41.6667
+        },
+        "passive96_flat": {
+          "acc": 74.349,
+          "brier": 0.18124,
+          "perfect": 1.0417
+        },
+        "passive96_hier_v2": {
+          "acc": 79.9642,
+          "brier": 0.13904,
+          "eps_hat": 0.19481,
+          "mean_tier_weights": {
+            "comp": 0.1157,
+            "flat": 0.4367,
+            "gated": 0.4476
+          },
+          "perfect": 14.5833
+        },
+        "shuffled_hier_v2": {
+          "acc": 53.7923,
+          "brier": 0.28596,
+          "perfect": 0.0
+        }
+      }
+    }
+  },
+  "dia74c": {
+    "all": {
+      "active96_hier_v2": {
+        "acc": 90.8203,
+        "brier": 0.07222,
+        "eps_hat": 0.17007,
+        "perfect": 56.25
+      },
+      "passive96_hier_v2": {
+        "acc": 81.1198,
+        "brier": 0.13738,
+        "eps_hat": 0.18912,
+        "perfect": 20.8333
+      }
+    },
+    "by_family": {
+      "cascade": {
+        "active96_hier_v2": {
+          "acc": 87.0443,
+          "brier": 0.10186,
+          "eps_hat": 0.18433,
+          "perfect": 33.3333
+        },
+        "passive96_hier_v2": {
+          "acc": 79.1016,
+          "brier": 0.14858,
+          "eps_hat": 0.18126,
+          "perfect": 8.3333
+        }
+      },
+      "major_pairs": {
+        "active96_hier_v2": {
+          "acc": 94.5964,
+          "brier": 0.04258,
+          "eps_hat": 0.15582,
+          "perfect": 79.1667
+        },
+        "passive96_hier_v2": {
+          "acc": 83.138,
+          "brier": 0.12618,
+          "eps_hat": 0.19698,
+          "perfect": 33.3333
+        }
+      }
+    },
+    "paired_active_minus_passive_pp": [
+      9.70052,
+      5.07731,
+      14.32292
+    ]
+  },
+  "negative_controls": {
+    "dia74a_shuffled_v2_acc": 49.3164,
+    "dia74b_shuffled_hier_v2_acc": 54.1124
+  },
+  "replay_check": {
+    "max_score_diff": 3e-09,
+    "passed": true,
+    "worlds_replayed": 6
+  },
+  "schema": "balah-dia74-curated-v1",
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "stage2_has_adapter_error": false
+}
