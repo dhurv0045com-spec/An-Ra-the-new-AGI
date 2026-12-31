@@ -1,0 +1,355 @@
+{
+  "criteria": {
+    "c1_recurring_and_late_retention": false,
+    "c2_zero_novel_interference_and_noise_gate": false,
+    "c3_obsolete_correction_and_efficiency": false,
+    "c4_integrity_and_gauntlet": true
+  },
+  "decision": "HOLD",
+  "max_slots_seen": {
+    "consolidated_lifelong_memory": 12,
+    "lru_skillbank_v2": 12,
+    "naive_fifo_bank": 12
+  },
+  "noise_admitted_pct": {
+    "consolidated_lifelong_memory": 12.5,
+    "lru_skillbank_v2": 98.61,
+    "naive_fifo_bank": 45.83
+  },
+  "paired": {
+    "core30_con_minus_ewc_pp": [
+      24.63357,
+      21.72981,
+      27.46128
+    ],
+    "core30_con_minus_fifo_pp": [
+      5.4964,
+      3.02112,
+      8.013
+    ],
+    "core30_con_minus_fresh_pp": [
+      6.38827,
+      4.21045,
+      8.55935
+    ],
+    "core30_con_minus_lru_pp": [
+      4.26576,
+      2.1016,
+      6.51963
+    ],
+    "drift_post_con_minus_fifo_pp": [
+      0.0434,
+      -4.29688,
+      5.25174
+    ],
+    "novel_con_minus_fresh_pp": [
+      -0.64019,
+      -1.1339,
+      -0.21701
+    ]
+  },
+  "recurring_trajectory_bins": {
+    "0-19": {
+      "consolidated_lifelong_memory": 70.39,
+      "ewc_mlp_continual": 59.93,
+      "fresh_no_memory": 70.46,
+      "lru_skillbank_v2": 71.8,
+      "naive_fifo_bank": 70.8
+    },
+    "100-119": {
+      "consolidated_lifelong_memory": 75.68,
+      "ewc_mlp_continual": 54.89,
+      "fresh_no_memory": 69.72,
+      "lru_skillbank_v2": 72.44,
+      "naive_fifo_bank": 69.78
+    },
+    "20-39": {
+      "consolidated_lifelong_memory": 82.25,
+      "ewc_mlp_continual": 56.25,
+      "fresh_no_memory": 75.4,
+      "lru_skillbank_v2": 78.22,
+      "naive_fifo_bank": 77.23
+    },
+    "40-59": {
+      "consolidated_lifelong_memory": 78.55,
+      "ewc_mlp_continual": 56.22,
+      "fresh_no_memory": 73.04,
+      "lru_skillbank_v2": 75.8,
+      "naive_fifo_bank": 75.11
+    },
+    "60-79": {
+      "consolidated_lifelong_memory": 83.59,
+      "ewc_mlp_continual": 54.19,
+      "fresh_no_memory": 76.7,
+      "lru_skillbank_v2": 76.7,
+      "naive_fifo_bank": 75.6
+    },
+    "80-99": {
+      "consolidated_lifelong_memory": 79.32,
+      "ewc_mlp_continual": 51.3,
+      "fresh_no_memory": 73.3,
+      "lru_skillbank_v2": 75.4,
+      "naive_fifo_bank": 75.43
+    }
+  },
+  "replay_check": {
+    "episodes_replayed": 9,
+    "max_score_diff": 4e-07,
+    "passed": true
+  },
+  "schema": "balah-dia85-curated-v1",
+  "slices": {
+    "core_all": {
+      "consolidated_lifelong_memory": {
+        "acc": 78.3312,
+        "brier": 0.14948,
+        "n_ep": 288,
+        "perfect": 32.2917,
+        "recall_pct": 33.68
+      },
+      "ewc_mlp_continual": {
+        "acc": 55.4091,
+        "brier": 0.39008,
+        "n_ep": 288,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 73.0414,
+        "brier": 0.1799,
+        "n_ep": 288,
+        "perfect": 14.2361
+      },
+      "lru_skillbank_v2": {
+        "acc": 75.0651,
+        "brier": 0.16799,
+        "n_ep": 288,
+        "perfect": 18.4028,
+        "recall_pct": 17.71
+      },
+      "naive_fifo_bank": {
+        "acc": 73.9746,
+        "brier": 0.17408,
+        "n_ep": 288,
+        "perfect": 20.4861,
+        "recall_pct": 43.75
+      }
+    },
+    "core_early_lt40": {
+      "consolidated_lifelong_memory": {
+        "acc": 76.6503,
+        "brier": 0.15783,
+        "n_ep": 89,
+        "perfect": 20.2247,
+        "recall_pct": 13.48
+      },
+      "ewc_mlp_continual": {
+        "acc": 57.9881,
+        "brier": 0.36479,
+        "n_ep": 89,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 73.0688,
+        "brier": 0.18029,
+        "n_ep": 89,
+        "perfect": 12.3596
+      },
+      "lru_skillbank_v2": {
+        "acc": 75.1931,
+        "brier": 0.16331,
+        "n_ep": 89,
+        "perfect": 15.7303,
+        "recall_pct": 15.73
+      },
+      "naive_fifo_bank": {
+        "acc": 74.1924,
+        "brier": 0.17666,
+        "n_ep": 89,
+        "perfect": 16.8539,
+        "recall_pct": 46.07
+      }
+    },
+    "core_ge30": {
+      "consolidated_lifelong_memory": {
+        "acc": 79.3902,
+        "brier": 0.14328,
+        "n_ep": 226,
+        "perfect": 36.2832,
+        "recall_pct": 41.15
+      },
+      "ewc_mlp_continual": {
+        "acc": 54.7566,
+        "brier": 0.39737,
+        "n_ep": 226,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 73.0019,
+        "brier": 0.17972,
+        "n_ep": 226,
+        "perfect": 14.1593
+      },
+      "lru_skillbank_v2": {
+        "acc": 75.1244,
+        "brier": 0.16838,
+        "n_ep": 226,
+        "perfect": 18.5841,
+        "recall_pct": 19.03
+      },
+      "naive_fifo_bank": {
+        "acc": 73.8938,
+        "brier": 0.17424,
+        "n_ep": 226,
+        "perfect": 20.7965,
+        "recall_pct": 45.13
+      }
+    },
+    "core_late_ge80": {
+      "consolidated_lifelong_memory": {
+        "acc": 77.3906,
+        "brier": 0.15643,
+        "n_ep": 100,
+        "perfect": 36.0,
+        "recall_pct": 47.0
+      },
+      "ewc_mlp_continual": {
+        "acc": 53.2031,
+        "brier": 0.41464,
+        "n_ep": 100,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 71.4062,
+        "brier": 0.18572,
+        "n_ep": 100,
+        "perfect": 15.0
+      },
+      "lru_skillbank_v2": {
+        "acc": 73.8281,
+        "brier": 0.17632,
+        "n_ep": 100,
+        "perfect": 18.0,
+        "recall_pct": 21.0
+      },
+      "naive_fifo_bank": {
+        "acc": 72.4375,
+        "brier": 0.18028,
+        "n_ep": 100,
+        "perfect": 21.0,
+        "recall_pct": 43.0
+      }
+    },
+    "drift_post": {
+      "consolidated_lifelong_memory": {
+        "acc": 77.5608,
+        "brier": 0.15127,
+        "n_ep": 36,
+        "perfect": 30.5556,
+        "recall_pct": 22.22
+      },
+      "ewc_mlp_continual": {
+        "acc": 55.0781,
+        "brier": 0.39786,
+        "n_ep": 36,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 76.8229,
+        "brier": 0.16603,
+        "n_ep": 36,
+        "perfect": 19.4444
+      },
+      "lru_skillbank_v2": {
+        "acc": 79.2535,
+        "brier": 0.14686,
+        "n_ep": 36,
+        "perfect": 25.0,
+        "recall_pct": 19.44
+      },
+      "naive_fifo_bank": {
+        "acc": 77.5174,
+        "brier": 0.15343,
+        "n_ep": 36,
+        "perfect": 19.4444,
+        "recall_pct": 47.22
+      }
+    },
+    "noise": {
+      "consolidated_lifelong_memory": {
+        "acc": 48.5026,
+        "brier": 0.28542,
+        "n_ep": 72,
+        "perfect": 0.0,
+        "recall_pct": 9.72
+      },
+      "ewc_mlp_continual": {
+        "acc": 50.0,
+        "brier": 0.44209,
+        "n_ep": 72,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 49.1536,
+        "brier": 0.27266,
+        "n_ep": 72,
+        "perfect": 0.0
+      },
+      "lru_skillbank_v2": {
+        "acc": 49.3056,
+        "brier": 0.27266,
+        "n_ep": 72,
+        "perfect": 0.0,
+        "recall_pct": 1.39
+      },
+      "naive_fifo_bank": {
+        "acc": 49.4358,
+        "brier": 0.27892,
+        "n_ep": 72,
+        "perfect": 0.0,
+        "recall_pct": 54.17
+      }
+    },
+    "novel": {
+      "consolidated_lifelong_memory": {
+        "acc": 66.2543,
+        "brier": 0.21583,
+        "n_ep": 288,
+        "perfect": 5.9028,
+        "recall_pct": 7.99
+      },
+      "ewc_mlp_continual": {
+        "acc": 55.013,
+        "brier": 0.39325,
+        "n_ep": 288,
+        "perfect": 0.0
+      },
+      "fresh_no_memory": {
+        "acc": 66.8945,
+        "brier": 0.20825,
+        "n_ep": 288,
+        "perfect": 5.9028
+      },
+      "lru_skillbank_v2": {
+        "acc": 66.7697,
+        "brier": 0.21007,
+        "n_ep": 288,
+        "perfect": 5.9028,
+        "recall_pct": 4.17
+      },
+      "naive_fifo_bank": {
+        "acc": 65.7335,
+        "brier": 0.21941,
+        "n_ep": 288,
+        "perfect": 6.25,
+        "recall_pct": 36.11
+      }
+    }
+  },
+  "stage2_counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 1,
+    "NOT_APPLICABLE": 2,
+    "PASS": 1
+  },
+  "stage2_has_adapter_error": false
+}

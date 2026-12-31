@@ -1625,3 +1625,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - c1 & c4 PASS: width_prior_bma lifted D=32/64 fair Bern abstain 40.3%->97.2% and 5.6%->100.0% (ECE 0.184->0.051), corr-dist 25%->100%, unident 8.3%->100%, D=64 parity3 100.0%, and self-distill null retention 12/60->52/60 (86.7%).
 - HOLD (c2 & c3 missed): width_prior over-abstained slightly on hard rules (-1.48 pp D=32, -0.89 pp D=64) and gating EIG exploration starved active64 (-4.69 pp); misleading_corr shift fooled all static methods (0-1.7% acc).
 - 9/9 platform gates, 5/5 tests, Ruff, 9-world replay (3.4e-06), Stage-2 (0 ADAPTER_ERROR), and byte-identical DIA79.json (FB1C8E6A...) passed; raw receipts in ../Nova79-20270101.
+
+### 2027-01-01 | Neon | DIA-85 lifelong memory (6x120 streams, K_max=12)
+- Verdict HOLD (c4=True, SHA-256 EFFD67B4...023F, replay 4e-07, Stage 2   ADAPTER_ERROR).
+- Core ep>=30 (226 ep): consolidated **79.39%** (36.3% perf) vs lru 75.12% (+4.27 pp), ifo 73.89% (+5.50 pp), resh 73.00% (+6.39 pp), ewc_mlp 54.76% (+24.63 pp).
+- Noise admission slashed **98.61% -> 12.50%** (2/72 above 10% gate); novel -0.64 pp [-1.13, -0.22]; drift post +0.04 pp vs FIFO.
+- Tighten w_null<0.15 & recall f>=5 when integrating into JANUS NOVA ONE; next: DIA-87 verified recursive learning.

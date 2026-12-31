@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2631">DIA-85: Recurring Skill Accuracy Across 120 Interleaved Episodes</text>
+<text x="380" y="43" text-anchor="middle" font-size="11" fill="#566573">6 streams × 120 episodes, strict K_max = 12 slots, 12% label noise, drift at ep 60</text>
+<line x1="65" y1="320.0" x2="730" y2="320.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="324.0" text-anchor="end" font-size="11" fill="#566573">40%</text>
+<line x1="65" y1="254.0" x2="730" y2="254.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="258.0" text-anchor="end" font-size="11" fill="#566573">55%</text>
+<line x1="65" y1="188.0" x2="730" y2="188.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="192.0" text-anchor="end" font-size="11" fill="#566573">70%</text>
+<line x1="65" y1="122.0" x2="730" y2="122.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="126.0" text-anchor="end" font-size="11" fill="#566573">85%</text>
+<line x1="65" y1="56.0" x2="730" y2="56.0" stroke="#ebedef" stroke-width="1"/>
+<text x="57" y="60.0" text-anchor="end" font-size="11" fill="#566573">100%</text>
+<text x="65.0" y="338" text-anchor="middle" font-size="10.5" fill="#2c3e50">ep 0-19</text>
+<text x="198.0" y="338" text-anchor="middle" font-size="10.5" fill="#2c3e50">ep 100-119</text>
+<text x="331.0" y="338" text-anchor="middle" font-size="10.5" fill="#2c3e50">ep 20-39</text>
+<text x="464.0" y="338" text-anchor="middle" font-size="10.5" fill="#2c3e50">ep 40-59</text>
+<text x="597.0" y="338" text-anchor="middle" font-size="10.5" fill="#2c3e50">ep 60-79</text>
+<text x="730.0" y="338" text-anchor="middle" font-size="10.5" fill="#2c3e50">ep 80-99</text>
+<polyline fill="none" stroke="#8e44ad" stroke-width="2.6" points="65.0,232.3 198.0,254.5 331.0,248.5 464.0,248.6 597.0,257.6 730.0,270.3"/>
+<circle cx="65.0" cy="232.3" r="3.8" fill="#8e44ad" stroke="#fff" stroke-width="1"/>
+<circle cx="198.0" cy="254.5" r="3.8" fill="#8e44ad" stroke="#fff" stroke-width="1"/>
+<circle cx="331.0" cy="248.5" r="3.8" fill="#8e44ad" stroke="#fff" stroke-width="1"/>
+<circle cx="464.0" cy="248.6" r="3.8" fill="#8e44ad" stroke="#fff" stroke-width="1"/>
+<circle cx="597.0" cy="257.6" r="3.8" fill="#8e44ad" stroke="#fff" stroke-width="1"/>
+<circle cx="730.0" cy="270.3" r="3.8" fill="#8e44ad" stroke="#fff" stroke-width="1"/>
+<polyline fill="none" stroke="#7f8c8d" stroke-width="2.6" points="65.0,186.0 198.0,189.2 331.0,164.2 464.0,174.6 597.0,158.5 730.0,173.5"/>
+<circle cx="65.0" cy="186.0" r="3.8" fill="#7f8c8d" stroke="#fff" stroke-width="1"/>
+<circle cx="198.0" cy="189.2" r="3.8" fill="#7f8c8d" stroke="#fff" stroke-width="1"/>
+<circle cx="331.0" cy="164.2" r="3.8" fill="#7f8c8d" stroke="#fff" stroke-width="1"/>
+<circle cx="464.0" cy="174.6" r="3.8" fill="#7f8c8d" stroke="#fff" stroke-width="1"/>
+<circle cx="597.0" cy="158.5" r="3.8" fill="#7f8c8d" stroke="#fff" stroke-width="1"/>
+<circle cx="730.0" cy="173.5" r="3.8" fill="#7f8c8d" stroke="#fff" stroke-width="1"/>
+<polyline fill="none" stroke="#d68910" stroke-width="2.6" points="65.0,184.5 198.0,189.0 331.0,156.2 464.0,165.5 597.0,163.4 730.0,164.1"/>
+<circle cx="65.0" cy="184.5" r="3.8" fill="#d68910" stroke="#fff" stroke-width="1"/>
+<circle cx="198.0" cy="189.0" r="3.8" fill="#d68910" stroke="#fff" stroke-width="1"/>
+<circle cx="331.0" cy="156.2" r="3.8" fill="#d68910" stroke="#fff" stroke-width="1"/>
+<circle cx="464.0" cy="165.5" r="3.8" fill="#d68910" stroke="#fff" stroke-width="1"/>
+<circle cx="597.0" cy="163.4" r="3.8" fill="#d68910" stroke="#fff" stroke-width="1"/>
+<circle cx="730.0" cy="164.1" r="3.8" fill="#d68910" stroke="#fff" stroke-width="1"/>
+<polyline fill="none" stroke="#2980b9" stroke-width="2.6" points="65.0,180.1 198.0,177.3 331.0,151.8 464.0,162.5 597.0,158.5 730.0,164.2"/>
+<circle cx="65.0" cy="180.1" r="3.8" fill="#2980b9" stroke="#fff" stroke-width="1"/>
+<circle cx="198.0" cy="177.3" r="3.8" fill="#2980b9" stroke="#fff" stroke-width="1"/>
+<circle cx="331.0" cy="151.8" r="3.8" fill="#2980b9" stroke="#fff" stroke-width="1"/>
+<circle cx="464.0" cy="162.5" r="3.8" fill="#2980b9" stroke="#fff" stroke-width="1"/>
+<circle cx="597.0" cy="158.5" r="3.8" fill="#2980b9" stroke="#fff" stroke-width="1"/>
+<circle cx="730.0" cy="164.2" r="3.8" fill="#2980b9" stroke="#fff" stroke-width="1"/>
+<polyline fill="none" stroke="#1e8449" stroke-width="2.6" points="65.0,186.3 198.0,163.0 331.0,134.1 464.0,150.4 597.0,128.2 730.0,147.0"/>
+<circle cx="65.0" cy="186.3" r="3.8" fill="#1e8449" stroke="#fff" stroke-width="1"/>
+<circle cx="198.0" cy="163.0" r="3.8" fill="#1e8449" stroke="#fff" stroke-width="1"/>
+<circle cx="331.0" cy="134.1" r="3.8" fill="#1e8449" stroke="#fff" stroke-width="1"/>
+<circle cx="464.0" cy="150.4" r="3.8" fill="#1e8449" stroke="#fff" stroke-width="1"/>
+<circle cx="597.0" cy="128.2" r="3.8" fill="#1e8449" stroke="#fff" stroke-width="1"/>
+<circle cx="730.0" cy="147.0" r="3.8" fill="#1e8449" stroke="#fff" stroke-width="1"/>
+<line x1="80" y1="368" x2="96" y2="368" stroke="#8e44ad" stroke-width="3"/>
+<text x="101" y="372" font-size="10.5" fill="#2c3e50">EWC-MLP</text>
+<line x1="218" y1="368" x2="234" y2="368" stroke="#7f8c8d" stroke-width="3"/>
+<text x="239" y="372" font-size="10.5" fill="#2c3e50">Fresh (No Mem)</text>
+<line x1="356" y1="368" x2="372" y2="368" stroke="#d68910" stroke-width="3"/>
+<text x="377" y="372" font-size="10.5" fill="#2c3e50">Naive FIFO</text>
+<line x1="494" y1="368" x2="510" y2="368" stroke="#2980b9" stroke-width="3"/>
+<text x="515" y="372" font-size="10.5" fill="#2c3e50">LRU Bank v2</text>
+<line x1="632" y1="368" x2="648" y2="368" stroke="#1e8449" stroke-width="3"/>
+<text x="653" y="372" font-size="10.5" fill="#2c3e50">Consolidated Mem</text>
+</svg>
