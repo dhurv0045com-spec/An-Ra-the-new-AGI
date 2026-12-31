@@ -1,0 +1,1860 @@
+{
+ "blocks": {
+  "95501": {
+   "controls": {
+    "cold": {
+     "conditional": 18,
+     "early_reverse": 12,
+     "exact": 130,
+     "first": 64,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 66
+    },
+    "cold-stable": {
+     "conditional": 18,
+     "early_reverse": 14,
+     "exact": 131,
+     "first": 64,
+     "on_return": 19,
+     "repeated": 0,
+     "second": 67
+    },
+    "cumulative": {
+     "conditional": 19,
+     "early_reverse": 12,
+     "exact": 137,
+     "first": 68,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 69
+    },
+    "cumulative-stable": {
+     "conditional": 19,
+     "early_reverse": 14,
+     "exact": 139,
+     "first": 68,
+     "on_return": 19,
+     "repeated": 0,
+     "second": 71
+    },
+    "decay": {
+     "conditional": 20,
+     "early_reverse": 15,
+     "exact": 141,
+     "first": 69,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 72
+    },
+    "decay-stable": {
+     "conditional": 20,
+     "early_reverse": 15,
+     "exact": 143,
+     "first": 69,
+     "on_return": 20,
+     "repeated": 0,
+     "second": 74
+    },
+    "fresh-0": {
+     "conditional": 18,
+     "early_reverse": 12,
+     "exact": 130,
+     "first": 64,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 66
+    },
+    "fresh-0.9": {
+     "conditional": 18,
+     "early_reverse": 12,
+     "exact": 130,
+     "first": 64,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 66
+    },
+    "original": {
+     "conditional": 0,
+     "early_reverse": 15,
+     "exact": 142,
+     "first": 68,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 74
+    },
+    "random-0": {
+     "conditional": 17,
+     "corrected": 27,
+     "early_reverse": 12,
+     "exact": 131,
+     "false": 23,
+     "first": 65,
+     "on_return": 21,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 66
+    },
+    "random-0.9": {
+     "conditional": 16,
+     "corrected": 6,
+     "early_reverse": 12,
+     "exact": 127,
+     "false": 1,
+     "first": 64,
+     "on_return": 19,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 63
+    },
+    "selective-0": {
+     "conditional": 18,
+     "corrected": 13,
+     "early_reverse": 12,
+     "exact": 132,
+     "false": 3,
+     "first": 66,
+     "on_return": 20,
+     "rechecks": 30,
+     "repeated": 0,
+     "second": 66
+    },
+    "selective-0.9": {
+     "conditional": 17,
+     "corrected": 4,
+     "early_reverse": 12,
+     "exact": 130,
+     "false": 0,
+     "first": 65,
+     "on_return": 20,
+     "rechecks": 30,
+     "repeated": 0,
+     "second": 65
+    },
+    "small": {
+     "conditional": 0,
+     "early_reverse": 14,
+     "exact": 128,
+     "first": 61,
+     "on_return": 21,
+     "repeated": 0,
+     "second": 67
+    },
+    "target-0": {
+     "conditional": 18,
+     "corrected": 35,
+     "early_reverse": 13,
+     "exact": 138,
+     "false": 21,
+     "first": 69,
+     "on_return": 20,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 69
+    },
+    "target-0.9": {
+     "conditional": 17,
+     "corrected": 7,
+     "early_reverse": 12,
+     "exact": 128,
+     "false": 1,
+     "first": 64,
+     "on_return": 19,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 64
+    }
+   },
+   "coverage": {
+    "8": [
+     153,
+     0,
+     0
+    ],
+    "128": [
+     230,
+     0,
+     0
+    ],
+    "160": [
+     230,
+     24,
+     0
+    ]
+   },
+   "models": {
+    "401": {
+     "paired": {
+      "cold": {
+       "interval": [
+        2.083,
+        8.333
+       ],
+       "losses": 1,
+       "pp": 5.0,
+       "wins": 13
+      },
+      "committee": {
+       "interval": [
+        8.333,
+        18.333
+       ],
+       "losses": 6,
+       "pp": 13.333,
+       "wins": 38
+      },
+      "frozen": {
+       "interval": [
+        18.333,
+        27.5
+       ],
+       "losses": 2,
+       "pp": 22.917,
+       "wins": 57
+      },
+      "no_prior": {
+       "interval": [
+        -1.25,
+        2.917
+       ],
+       "losses": 3,
+       "pp": 0.833,
+       "wins": 5
+      },
+      "no_syntax": {
+       "interval": [
+        15.823,
+        27.5
+       ],
+       "losses": 4,
+       "pp": 21.667,
+       "wins": 56
+      },
+      "original": {
+       "interval": [
+        -2.5,
+        1.667
+       ],
+       "losses": 4,
+       "pp": -0.417,
+       "wins": 3
+      },
+      "syntax": {
+       "interval": [
+        5.833,
+        15.833
+       ],
+       "losses": 7,
+       "pp": 10.833,
+       "wins": 33
+      }
+     },
+     "passed": false,
+     "scores": {
+      "cold": {
+       "conditional": 20,
+       "exact": 161,
+       "heldout": 36940,
+       "panels": [
+        19,
+        24,
+        23,
+        10,
+        16,
+        15,
+        12,
+        15,
+        14,
+        13
+       ],
+       "repeated": 0
+      },
+      "committee": {
+       "conditional": 20,
+       "exact": 141,
+       "heldout": 36580,
+       "panels": [
+        16,
+        22,
+        23,
+        13,
+        15,
+        11,
+        5,
+        11,
+        13,
+        12
+       ],
+       "repeated": 0
+      },
+      "decay-stable": {
+       "conditional": 22,
+       "exact": 168,
+       "heldout": 37189,
+       "panels": [
+        20,
+        24,
+        24,
+        12,
+        16,
+        14,
+        14,
+        14,
+        16,
+        14
+       ],
+       "repeated": 0
+      },
+      "frozen": {
+       "conditional": 21,
+       "exact": 118,
+       "heldout": 36244,
+       "panels": [
+        15,
+        21,
+        21,
+        11,
+        8,
+        8,
+        3,
+        10,
+        12,
+        9
+       ],
+       "repeated": 0
+      },
+      "full": {
+       "conditional": 22,
+       "exact": 173,
+       "heldout": 37178,
+       "panels": [
+        22,
+        24,
+        24,
+        9,
+        17,
+        17,
+        14,
+        16,
+        14,
+        16
+       ],
+       "repeated": 0
+      },
+      "no_prior": {
+       "conditional": 21,
+       "exact": 171,
+       "heldout": 37166,
+       "panels": [
+        22,
+        24,
+        24,
+        9,
+        14,
+        16,
+        14,
+        16,
+        15,
+        17
+       ],
+       "repeated": 0
+      },
+      "no_syntax": {
+       "conditional": 21,
+       "exact": 121,
+       "heldout": 36390,
+       "panels": [
+        8,
+        21,
+        21,
+        11,
+        8,
+        10,
+        7,
+        12,
+        11,
+        12
+       ],
+       "repeated": 0
+      },
+      "original": {
+       "conditional": 0,
+       "exact": 174,
+       "heldout": 37206,
+       "panels": [
+        23,
+        24,
+        24,
+        11,
+        18,
+        17,
+        12,
+        15,
+        14,
+        16
+       ],
+       "repeated": 0
+      },
+      "syntax": {
+       "conditional": 20,
+       "exact": 147,
+       "heldout": 36741,
+       "panels": [
+        9,
+        22,
+        23,
+        13,
+        17,
+        15,
+        8,
+        13,
+        14,
+        13
+       ],
+       "repeated": 0
+      }
+     }
+    },
+    "409": {
+     "paired": {
+      "cold": {
+       "interval": [
+        2.083,
+        7.927
+       ],
+       "losses": 1,
+       "pp": 5.0,
+       "wins": 13
+      },
+      "committee": {
+       "interval": [
+        8.333,
+        19.167
+       ],
+       "losses": 6,
+       "pp": 13.75,
+       "wins": 39
+      },
+      "frozen": {
+       "interval": [
+        10.0,
+        19.583
+       ],
+       "losses": 6,
+       "pp": 15.0,
+       "wins": 42
+      },
+      "no_prior": {
+       "interval": [
+        0.417,
+        5.427
+       ],
+       "losses": 1,
+       "pp": 2.917,
+       "wins": 8
+      },
+      "no_syntax": {
+       "interval": [
+        15.417,
+        26.667
+       ],
+       "losses": 3,
+       "pp": 20.833,
+       "wins": 53
+      },
+      "original": {
+       "interval": [
+        -0.833,
+        3.333
+       ],
+       "losses": 2,
+       "pp": 1.25,
+       "wins": 5
+      },
+      "syntax": {
+       "interval": [
+        5.833,
+        16.25
+       ],
+       "losses": 7,
+       "pp": 11.25,
+       "wins": 34
+      }
+     },
+     "passed": false,
+     "scores": {
+      "cold": {
+       "conditional": 20,
+       "exact": 162,
+       "heldout": 36966,
+       "panels": [
+        19,
+        24,
+        23,
+        10,
+        15,
+        15,
+        14,
+        14,
+        14,
+        14
+       ],
+       "repeated": 0
+      },
+      "committee": {
+       "conditional": 20,
+       "exact": 141,
+       "heldout": 36580,
+       "panels": [
+        16,
+        22,
+        23,
+        13,
+        15,
+        11,
+        5,
+        11,
+        13,
+        12
+       ],
+       "repeated": 0
+      },
+      "decay-stable": {
+       "conditional": 21,
+       "exact": 168,
+       "heldout": 37204,
+       "panels": [
+        20,
+        24,
+        24,
+        11,
+        16,
+        14,
+        15,
+        14,
+        16,
+        14
+       ],
+       "repeated": 0
+      },
+      "frozen": {
+       "conditional": 21,
+       "exact": 138,
+       "heldout": 36484,
+       "panels": [
+        10,
+        21,
+        21,
+        12,
+        14,
+        13,
+        6,
+        14,
+        13,
+        14
+       ],
+       "repeated": 0
+      },
+      "full": {
+       "conditional": 21,
+       "exact": 174,
+       "heldout": 37196,
+       "panels": [
+        22,
+        24,
+        24,
+        10,
+        17,
+        17,
+        15,
+        15,
+        14,
+        16
+       ],
+       "repeated": 0
+      },
+      "no_prior": {
+       "conditional": 20,
+       "exact": 167,
+       "heldout": 37077,
+       "panels": [
+        22,
+        24,
+        23,
+        10,
+        13,
+        15,
+        15,
+        14,
+        15,
+        16
+       ],
+       "repeated": 0
+      },
+      "no_syntax": {
+       "conditional": 21,
+       "exact": 124,
+       "heldout": 36410,
+       "panels": [
+        10,
+        23,
+        22,
+        11,
+        8,
+        11,
+        5,
+        9,
+        12,
+        13
+       ],
+       "repeated": 0
+      },
+      "original": {
+       "conditional": 0,
+       "exact": 171,
+       "heldout": 37111,
+       "panels": [
+        23,
+        24,
+        24,
+        11,
+        17,
+        16,
+        13,
+        14,
+        13,
+        16
+       ],
+       "repeated": 0
+      },
+      "syntax": {
+       "conditional": 20,
+       "exact": 147,
+       "heldout": 36741,
+       "panels": [
+        9,
+        22,
+        23,
+        13,
+        17,
+        15,
+        8,
+        13,
+        14,
+        13
+       ],
+       "repeated": 0
+      }
+     }
+    },
+    "419": {
+     "paired": {
+      "cold": {
+       "interval": [
+        1.25,
+        7.917
+       ],
+       "losses": 3,
+       "pp": 4.583,
+       "wins": 14
+      },
+      "committee": {
+       "interval": [
+        9.583,
+        19.583
+       ],
+       "losses": 5,
+       "pp": 14.583,
+       "wins": 40
+      },
+      "frozen": {
+       "interval": [
+        12.917,
+        23.333
+       ],
+       "losses": 4,
+       "pp": 17.917,
+       "wins": 47
+      },
+      "no_prior": {
+       "interval": [
+        -0.417,
+        2.917
+       ],
+       "losses": 2,
+       "pp": 1.25,
+       "wins": 5
+      },
+      "no_syntax": {
+       "interval": [
+        15.0,
+        25.417
+       ],
+       "losses": 1,
+       "pp": 20.0,
+       "wins": 49
+      },
+      "original": {
+       "interval": [
+        -2.083,
+        2.083
+       ],
+       "losses": 3,
+       "pp": 0.0,
+       "wins": 3
+      },
+      "syntax": {
+       "interval": [
+        7.083,
+        17.083
+       ],
+       "losses": 5,
+       "pp": 12.083,
+       "wins": 34
+      }
+     },
+     "passed": false,
+     "scores": {
+      "cold": {
+       "conditional": 20,
+       "exact": 165,
+       "heldout": 36964,
+       "panels": [
+        19,
+        24,
+        23,
+        10,
+        17,
+        16,
+        14,
+        14,
+        14,
+        14
+       ],
+       "repeated": 0
+      },
+      "committee": {
+       "conditional": 20,
+       "exact": 141,
+       "heldout": 36580,
+       "panels": [
+        16,
+        22,
+        23,
+        13,
+        15,
+        11,
+        5,
+        11,
+        13,
+        12
+       ],
+       "repeated": 0
+      },
+      "decay-stable": {
+       "conditional": 21,
+       "exact": 169,
+       "heldout": 37195,
+       "panels": [
+        19,
+        24,
+        24,
+        12,
+        16,
+        14,
+        15,
+        14,
+        18,
+        13
+       ],
+       "repeated": 0
+      },
+      "frozen": {
+       "conditional": 21,
+       "exact": 133,
+       "heldout": 36399,
+       "panels": [
+        9,
+        21,
+        21,
+        10,
+        13,
+        13,
+        6,
+        12,
+        14,
+        14
+       ],
+       "repeated": 0
+      },
+      "full": {
+       "conditional": 21,
+       "exact": 176,
+       "heldout": 37202,
+       "panels": [
+        21,
+        24,
+        24,
+        11,
+        19,
+        17,
+        15,
+        15,
+        15,
+        15
+       ],
+       "repeated": 0
+      },
+      "no_prior": {
+       "conditional": 18,
+       "exact": 173,
+       "heldout": 37158,
+       "panels": [
+        21,
+        24,
+        24,
+        10,
+        16,
+        16,
+        15,
+        15,
+        16,
+        16
+       ],
+       "repeated": 0
+      },
+      "no_syntax": {
+       "conditional": 21,
+       "exact": 128,
+       "heldout": 36556,
+       "panels": [
+        12,
+        22,
+        22,
+        11,
+        9,
+        11,
+        5,
+        11,
+        11,
+        14
+       ],
+       "repeated": 0
+      },
+      "original": {
+       "conditional": 0,
+       "exact": 176,
+       "heldout": 37219,
+       "panels": [
+        22,
+        24,
+        24,
+        11,
+        19,
+        17,
+        13,
+        15,
+        15,
+        16
+       ],
+       "repeated": 0
+      },
+      "syntax": {
+       "conditional": 20,
+       "exact": 147,
+       "heldout": 36741,
+       "panels": [
+        9,
+        22,
+        23,
+        13,
+        17,
+        15,
+        8,
+        13,
+        14,
+        13
+       ],
+       "repeated": 0
+      }
+     }
+    }
+   }
+  },
+  "95502": {
+   "controls": {
+    "cold": {
+     "conditional": 18,
+     "early_reverse": 10,
+     "exact": 121,
+     "first": 63,
+     "on_return": 19,
+     "repeated": 0,
+     "second": 58
+    },
+    "cold-stable": {
+     "conditional": 18,
+     "early_reverse": 13,
+     "exact": 130,
+     "first": 63,
+     "on_return": 22,
+     "repeated": 0,
+     "second": 67
+    },
+    "cumulative": {
+     "conditional": 18,
+     "early_reverse": 9,
+     "exact": 129,
+     "first": 72,
+     "on_return": 20,
+     "repeated": 0,
+     "second": 57
+    },
+    "cumulative-stable": {
+     "conditional": 18,
+     "early_reverse": 13,
+     "exact": 142,
+     "first": 72,
+     "on_return": 24,
+     "repeated": 0,
+     "second": 70
+    },
+    "decay": {
+     "conditional": 18,
+     "early_reverse": 12,
+     "exact": 131,
+     "first": 70,
+     "on_return": 20,
+     "repeated": 0,
+     "second": 61
+    },
+    "decay-stable": {
+     "conditional": 18,
+     "early_reverse": 13,
+     "exact": 140,
+     "first": 70,
+     "on_return": 23,
+     "repeated": 0,
+     "second": 70
+    },
+    "fresh-0": {
+     "conditional": 18,
+     "early_reverse": 10,
+     "exact": 121,
+     "first": 63,
+     "on_return": 19,
+     "repeated": 0,
+     "second": 58
+    },
+    "fresh-0.9": {
+     "conditional": 18,
+     "early_reverse": 10,
+     "exact": 121,
+     "first": 63,
+     "on_return": 19,
+     "repeated": 0,
+     "second": 58
+    },
+    "original": {
+     "conditional": 0,
+     "early_reverse": 12,
+     "exact": 132,
+     "first": 71,
+     "on_return": 20,
+     "repeated": 0,
+     "second": 61
+    },
+    "random-0": {
+     "conditional": 17,
+     "corrected": 23,
+     "early_reverse": 9,
+     "exact": 125,
+     "false": 33,
+     "first": 64,
+     "on_return": 16,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 61
+    },
+    "random-0.9": {
+     "conditional": 17,
+     "corrected": 3,
+     "early_reverse": 8,
+     "exact": 117,
+     "false": 4,
+     "first": 61,
+     "on_return": 16,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 56
+    },
+    "selective-0": {
+     "conditional": 18,
+     "corrected": 9,
+     "early_reverse": 10,
+     "exact": 121,
+     "false": 1,
+     "first": 63,
+     "on_return": 19,
+     "rechecks": 23,
+     "repeated": 0,
+     "second": 58
+    },
+    "selective-0.9": {
+     "conditional": 18,
+     "corrected": 1,
+     "early_reverse": 10,
+     "exact": 117,
+     "false": 0,
+     "first": 60,
+     "on_return": 17,
+     "rechecks": 23,
+     "repeated": 0,
+     "second": 57
+    },
+    "small": {
+     "conditional": 0,
+     "early_reverse": 13,
+     "exact": 124,
+     "first": 63,
+     "on_return": 20,
+     "repeated": 0,
+     "second": 61
+    },
+    "target-0": {
+     "conditional": 17,
+     "corrected": 25,
+     "early_reverse": 9,
+     "exact": 126,
+     "false": 31,
+     "first": 66,
+     "on_return": 19,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 60
+    },
+    "target-0.9": {
+     "conditional": 17,
+     "corrected": 3,
+     "early_reverse": 8,
+     "exact": 116,
+     "false": 2,
+     "first": 61,
+     "on_return": 16,
+     "rechecks": 240,
+     "repeated": 0,
+     "second": 55
+    }
+   },
+   "coverage": {
+    "8": [
+     158,
+     0,
+     0
+    ],
+    "128": [
+     226,
+     0,
+     0
+    ],
+    "160": [
+     227,
+     24,
+     0
+    ]
+   },
+   "models": {
+    "401": {
+     "paired": {
+      "cold": {
+       "interval": [
+        0.0,
+        5.417
+       ],
+       "losses": 3,
+       "pp": 2.5,
+       "wins": 9
+      },
+      "committee": {
+       "interval": [
+        8.333,
+        18.333
+       ],
+       "losses": 3,
+       "pp": 13.333,
+       "wins": 35
+      },
+      "frozen": {
+       "interval": [
+        21.25,
+        30.833
+       ],
+       "losses": 1,
+       "pp": 25.833,
+       "wins": 63
+      },
+      "no_prior": {
+       "interval": [
+        1.667,
+        5.833
+       ],
+       "losses": 0,
+       "pp": 3.75,
+       "wins": 9
+      },
+      "no_syntax": {
+       "interval": [
+        19.583,
+        29.583
+       ],
+       "losses": 2,
+       "pp": 24.583,
+       "wins": 61
+      },
+      "original": {
+       "interval": [
+        -0.833,
+        1.667
+       ],
+       "losses": 1,
+       "pp": 0.417,
+       "wins": 2
+      },
+      "syntax": {
+       "interval": [
+        4.167,
+        12.5
+       ],
+       "losses": 4,
+       "pp": 8.333,
+       "wins": 24
+      }
+     },
+     "passed": false,
+     "scores": {
+      "cold": {
+       "conditional": 19,
+       "exact": 157,
+       "heldout": 36670,
+       "panels": [
+        19,
+        23,
+        23,
+        7,
+        17,
+        15,
+        10,
+        14,
+        15,
+        14
+       ],
+       "repeated": 0
+      },
+      "committee": {
+       "conditional": 18,
+       "exact": 131,
+       "heldout": 36219,
+       "panels": [
+        18,
+        21,
+        23,
+        8,
+        17,
+        8,
+        7,
+        7,
+        8,
+        14
+       ],
+       "repeated": 0
+      },
+      "decay-stable": {
+       "conditional": 19,
+       "exact": 164,
+       "heldout": 36945,
+       "panels": [
+        20,
+        24,
+        24,
+        7,
+        16,
+        16,
+        12,
+        12,
+        18,
+        15
+       ],
+       "repeated": 0
+      },
+      "frozen": {
+       "conditional": 19,
+       "exact": 101,
+       "heldout": 35734,
+       "panels": [
+        18,
+        19,
+        21,
+        8,
+        7,
+        4,
+        4,
+        5,
+        5,
+        10
+       ],
+       "repeated": 0
+      },
+      "full": {
+       "conditional": 19,
+       "exact": 163,
+       "heldout": 36879,
+       "panels": [
+        20,
+        24,
+        23,
+        9,
+        18,
+        15,
+        12,
+        13,
+        15,
+        14
+       ],
+       "repeated": 0
+      },
+      "no_prior": {
+       "conditional": 16,
+       "exact": 154,
+       "heldout": 36600,
+       "panels": [
+        19,
+        24,
+        23,
+        8,
+        16,
+        14,
+        12,
+        12,
+        13,
+        13
+       ],
+       "repeated": 0
+      },
+      "no_syntax": {
+       "conditional": 20,
+       "exact": 104,
+       "heldout": 35973,
+       "panels": [
+        12,
+        19,
+        21,
+        8,
+        6,
+        7,
+        8,
+        5,
+        8,
+        10
+       ],
+       "repeated": 0
+      },
+      "original": {
+       "conditional": 0,
+       "exact": 162,
+       "heldout": 36825,
+       "panels": [
+        20,
+        24,
+        24,
+        9,
+        18,
+        15,
+        12,
+        12,
+        15,
+        13
+       ],
+       "repeated": 0
+      },
+      "syntax": {
+       "conditional": 18,
+       "exact": 143,
+       "heldout": 36439,
+       "panels": [
+        15,
+        21,
+        23,
+        8,
+        19,
+        12,
+        9,
+        11,
+        11,
+        14
+       ],
+       "repeated": 0
+      }
+     }
+    },
+    "409": {
+     "paired": {
+      "cold": {
+       "interval": [
+        0.0,
+        5.0
+       ],
+       "losses": 2,
+       "pp": 2.5,
+       "wins": 8
+      },
+      "committee": {
+       "interval": [
+        7.917,
+        17.094
+       ],
+       "losses": 2,
+       "pp": 12.5,
+       "wins": 32
+      },
+      "frozen": {
+       "interval": [
+        10.417,
+        20.833
+       ],
+       "losses": 3,
+       "pp": 15.417,
+       "wins": 40
+      },
+      "no_prior": {
+       "interval": [
+        1.667,
+        7.083
+       ],
+       "losses": 0,
+       "pp": 4.167,
+       "wins": 10
+      },
+      "no_syntax": {
+       "interval": [
+        16.25,
+        26.25
+       ],
+       "losses": 2,
+       "pp": 21.25,
+       "wins": 53
+      },
+      "original": {
+       "interval": [
+        0.0,
+        2.083
+       ],
+       "losses": 0,
+       "pp": 0.833,
+       "wins": 2
+      },
+      "syntax": {
+       "interval": [
+        3.75,
+        11.25
+       ],
+       "losses": 4,
+       "pp": 7.5,
+       "wins": 22
+      }
+     },
+     "passed": false,
+     "scores": {
+      "cold": {
+       "conditional": 20,
+       "exact": 155,
+       "heldout": 36716,
+       "panels": [
+        19,
+        23,
+        24,
+        7,
+        18,
+        13,
+        10,
+        13,
+        14,
+        14
+       ],
+       "repeated": 0
+      },
+      "committee": {
+       "conditional": 18,
+       "exact": 131,
+       "heldout": 36219,
+       "panels": [
+        18,
+        21,
+        23,
+        8,
+        17,
+        8,
+        7,
+        7,
+        8,
+        14
+       ],
+       "repeated": 0
+      },
+      "decay-stable": {
+       "conditional": 20,
+       "exact": 160,
+       "heldout": 36785,
+       "panels": [
+        20,
+        24,
+        24,
+        7,
+        15,
+        15,
+        12,
+        13,
+        16,
+        14
+       ],
+       "repeated": 0
+      },
+      "frozen": {
+       "conditional": 20,
+       "exact": 124,
+       "heldout": 35980,
+       "panels": [
+        16,
+        19,
+        22,
+        9,
+        17,
+        7,
+        7,
+        6,
+        9,
+        12
+       ],
+       "repeated": 0
+      },
+      "full": {
+       "conditional": 20,
+       "exact": 161,
+       "heldout": 36865,
+       "panels": [
+        20,
+        24,
+        24,
+        9,
+        18,
+        14,
+        12,
+        12,
+        14,
+        14
+       ],
+       "repeated": 0
+      },
+      "no_prior": {
+       "conditional": 17,
+       "exact": 151,
+       "heldout": 36605,
+       "panels": [
+        19,
+        24,
+        24,
+        9,
+        15,
+        13,
+        11,
+        11,
+        12,
+        13
+       ],
+       "repeated": 0
+      },
+      "no_syntax": {
+       "conditional": 20,
+       "exact": 110,
+       "heldout": 36068,
+       "panels": [
+        12,
+        18,
+        23,
+        8,
+        10,
+        5,
+        8,
+        5,
+        11,
+        10
+       ],
+       "repeated": 0
+      },
+      "original": {
+       "conditional": 0,
+       "exact": 159,
+       "heldout": 36825,
+       "panels": [
+        20,
+        24,
+        24,
+        9,
+        18,
+        14,
+        12,
+        11,
+        14,
+        13
+       ],
+       "repeated": 0
+      },
+      "syntax": {
+       "conditional": 18,
+       "exact": 143,
+       "heldout": 36439,
+       "panels": [
+        15,
+        21,
+        23,
+        8,
+        19,
+        12,
+        9,
+        11,
+        11,
+        14
+       ],
+       "repeated": 0
+      }
+     }
+    },
+    "419": {
+     "paired": {
+      "cold": {
+       "interval": [
+        0.0,
+        5.0
+       ],
+       "losses": 2,
+       "pp": 2.5,
+       "wins": 8
+      },
+      "committee": {
+       "interval": [
+        7.917,
+        17.917
+       ],
+       "losses": 2,
+       "pp": 12.917,
+       "wins": 33
+      },
+      "frozen": {
+       "interval": [
+        12.083,
+        21.667
+       ],
+       "losses": 1,
+       "pp": 16.667,
+       "wins": 41
+      },
+      "no_prior": {
+       "interval": [
+        0.833,
+        6.25
+       ],
+       "losses": 1,
+       "pp": 3.333,
+       "wins": 9
+      },
+      "no_syntax": {
+       "interval": [
+        15.0,
+        25.833
+       ],
+       "losses": 3,
+       "pp": 20.417,
+       "wins": 52
+      },
+      "original": {
+       "interval": [
+        0.0,
+        1.25
+       ],
+       "losses": 0,
+       "pp": 0.417,
+       "wins": 1
+      },
+      "syntax": {
+       "interval": [
+        4.167,
+        11.667
+       ],
+       "losses": 3,
+       "pp": 7.917,
+       "wins": 22
+      }
+     },
+     "passed": false,
+     "scores": {
+      "cold": {
+       "conditional": 19,
+       "exact": 156,
+       "heldout": 36722,
+       "panels": [
+        19,
+        23,
+        24,
+        7,
+        19,
+        14,
+        10,
+        13,
+        13,
+        14
+       ],
+       "repeated": 0
+      },
+      "committee": {
+       "conditional": 18,
+       "exact": 131,
+       "heldout": 36219,
+       "panels": [
+        18,
+        21,
+        23,
+        8,
+        17,
+        8,
+        7,
+        7,
+        8,
+        14
+       ],
+       "repeated": 0
+      },
+      "decay-stable": {
+       "conditional": 19,
+       "exact": 158,
+       "heldout": 36822,
+       "panels": [
+        20,
+        24,
+        24,
+        7,
+        15,
+        15,
+        12,
+        11,
+        15,
+        15
+       ],
+       "repeated": 0
+      },
+      "frozen": {
+       "conditional": 19,
+       "exact": 122,
+       "heldout": 35983,
+       "panels": [
+        15,
+        19,
+        22,
+        7,
+        17,
+        7,
+        5,
+        8,
+        9,
+        13
+       ],
+       "repeated": 0
+      },
+      "full": {
+       "conditional": 19,
+       "exact": 162,
+       "heldout": 36828,
+       "panels": [
+        19,
+        24,
+        24,
+        9,
+        19,
+        15,
+        12,
+        13,
+        13,
+        14
+       ],
+       "repeated": 0
+      },
+      "no_prior": {
+       "conditional": 15,
+       "exact": 154,
+       "heldout": 36647,
+       "panels": [
+        19,
+        24,
+        24,
+        9,
+        16,
+        15,
+        10,
+        12,
+        11,
+        14
+       ],
+       "repeated": 0
+      },
+      "no_syntax": {
+       "conditional": 19,
+       "exact": 113,
+       "heldout": 35994,
+       "panels": [
+        14,
+        18,
+        22,
+        9,
+        11,
+        7,
+        7,
+        5,
+        8,
+        12
+       ],
+       "repeated": 0
+      },
+      "original": {
+       "conditional": 0,
+       "exact": 161,
+       "heldout": 36778,
+       "panels": [
+        19,
+        24,
+        24,
+        9,
+        19,
+        15,
+        12,
+        12,
+        13,
+        14
+       ],
+       "repeated": 0
+      },
+      "syntax": {
+       "conditional": 18,
+       "exact": 143,
+       "heldout": 36439,
+       "panels": [
+        15,
+        21,
+        23,
+        8,
+        19,
+        12,
+        9,
+        11,
+        11,
+        14
+       ],
+       "repeated": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "decision": "HOLD",
+ "models": {
+  "401": {
+   "after": {
+    "alternating": 699,
+    "rare": 504,
+    "stay": 989,
+    "third": 457
+   },
+   "before": {
+    "alternating": 714,
+    "rare": 502,
+    "stay": 975,
+    "third": 466
+   },
+   "digest": "dd9f5fffee6a40c8e75bbcd2004588d3982d603f41309d723cfc255d3cc1bc9b",
+   "min_free_mib": 4928,
+   "params": 20061979,
+   "retention_pp": -0.195,
+   "seconds": 199.3,
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "temperature": 67,
+   "updates": 4096
+  },
+  "409": {
+   "after": {
+    "alternating": 722,
+    "rare": 537,
+    "stay": 984,
+    "third": 480
+   },
+   "before": {
+    "alternating": 695,
+    "rare": 548,
+    "stay": 989,
+    "third": 488
+   },
+   "digest": "fe1f2e91996d4c24a00f43f08f2a0c3136480a9a1476476c7bc871ba66346319",
+   "min_free_mib": 4900,
+   "params": 20061979,
+   "retention_pp": 0.073,
+   "seconds": 187.66,
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "temperature": 66,
+   "updates": 4096
+  },
+  "419": {
+   "after": {
+    "alternating": 728,
+    "rare": 532,
+    "stay": 988,
+    "third": 483
+   },
+   "before": {
+    "alternating": 724,
+    "rare": 521,
+    "stay": 978,
+    "third": 489
+   },
+   "digest": "2972df6c5e4405c69ef562b99150863916f40cbf7eab674e11028325fc1fbaf8",
+   "min_free_mib": 4900,
+   "params": 20061979,
+   "retention_pp": 0.464,
+   "seconds": 211.41,
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "temperature": 67,
+   "updates": 4096
+  }
+ },
+ "passed": 0,
+ "scientifically_complete": false,
+ "stage2": {
+  "ADAPTER_ERROR": 0,
+  "FAIL": 0,
+  "NOT_APPLICABLE": 2,
+  "PASS": 2
+ },
+ "tested": 6,
+ "training_functions": 1327
+}

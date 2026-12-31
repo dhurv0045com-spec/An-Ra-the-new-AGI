@@ -1,0 +1,80 @@
+{
+ "95501": {
+  "conditional": {
+   "coverage": 24,
+   "losses": 0,
+   "n": 24,
+   "original": 20,
+   "revised": 20,
+   "wins": 0
+  },
+  "repeated": {
+   "coverage": 24,
+   "losses": 0,
+   "n": 24,
+   "original": 0,
+   "revised": 15,
+   "wins": 15
+  },
+  "standard": {
+   "coverage": 230,
+   "losses": 0,
+   "n": 240,
+   "original": 141,
+   "revised": 142,
+   "wins": 1
+  }
+ },
+ "95502": {
+  "conditional": {
+   "coverage": 24,
+   "losses": 0,
+   "n": 24,
+   "original": 18,
+   "revised": 18,
+   "wins": 0
+  },
+  "repeated": {
+   "coverage": 24,
+   "losses": 0,
+   "n": 24,
+   "original": 0,
+   "revised": 13,
+   "wins": 13
+  },
+  "standard": {
+   "coverage": 226,
+   "losses": 0,
+   "n": 240,
+   "original": 131,
+   "revised": 131,
+   "wins": 0
+  }
+ },
+ "95503": {
+  "repeated": {
+   "coverage": 48,
+   "losses": 0,
+   "n": 48,
+   "original": 0,
+   "revised": 26,
+   "wins": 26
+  },
+  "standard": {
+   "coverage": 48,
+   "losses": 0,
+   "n": 48,
+   "original": 29,
+   "revised": 29,
+   "wins": 0
+  },
+  "varied": {
+   "coverage": 48,
+   "losses": 0,
+   "n": 48,
+   "original": 22,
+   "revised": 31,
+   "wins": 9
+  }
+ }
+}

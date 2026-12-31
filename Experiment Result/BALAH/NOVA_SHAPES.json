@@ -1,0 +1,30 @@
+{
+ "20m": {
+  "bytes": 78899716,
+  "params": 19724929,
+  "shape": [
+   2,
+   10
+  ],
+  "trained": false
+ },
+ "50m": {
+  "bytes": 199684996,
+  "params": 49921249,
+  "shape": [
+   2,
+   10
+  ],
+  "trained": false
+ },
+ "grown_50m": {
+  "bytes": 197411972,
+  "max_delta": 0.0,
+  "params": 49352993,
+  "shape": [
+   2,
+   10
+  ],
+  "trained": false
+ }
+}

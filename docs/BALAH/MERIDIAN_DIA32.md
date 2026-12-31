@@ -6,7 +6,7 @@ contains the extended DIA-32 run. It supersedes the earlier
 different 42-job plan and records only two completed fits. Do not
 combine their counts.
 
-[Plan](DIA31_32_PLAN.md) | [Run guide](DIA32.md) | [Verified metrics](../../Experiment%20Result/BALAH/MERIDIAN_DIA32.json) | [Archive audit](../../tools/audit_meridian.py)
+[DIA-03 to DIA-32 coverage](MERIDIAN_COVERAGE.md) | [Plan](DIA31_32_PLAN.md) | [Run guide](DIA32.md) | [Verified metrics](../../Experiment%20Result/BALAH/MERIDIAN_DIA32.json) | [Archive audit](../../tools/audit_meridian.py)
 
 ## Janus United | DIA-32
 

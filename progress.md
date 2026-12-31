@@ -1523,3 +1523,42 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - The later MERIDIAN_RESUME.zip contains 54/54 completed jobs in 602.26 minutes. Verified ZIP integrity, all 54 checkpoint hashes and 14,484 lifetime records without loading model objects. Both registered primary checks passed.
 - Excluded the interrupted round 213. Separate Echo archive supplied 50/60 historical comparisons. No new training launched. GPU parity is recorded by the source run.
 - Added a read-only audit, curated report and metrics. Two focused tests and Ruff passed. Kept private archives outside Git.
+
+### 2026-12-29 | Codex | Meridian | recover earlier DIA results
+- Mapped DIA-03 through DIA-32 in the owner archive. Verified per-history totals and purchase counts across 24 Meridian runs and matched eight later study digests.
+- On three mixed full-feedback 19.2M runs, uncertainty gained 251/3,072 answers. At 80% confidence the model covered 49.30% of 21,504 panel queries with 95.03% accepted accuracy.
+- Checked report links and table structure. This is a read-only archive analysis, with no new training or standalone selector reruns.
+
+### 2026-12-29 | Codex | Janus United | DIA-01 to DIA-42 transfer and corrections
+- Ran six frozen 20,061,979-parameter models on three 42-part blocks and follow-ups. Adapted symbolic tasks are distinct from the original campaigns. No training. Raw evidence in ../United42-20261229-143114.
+- Guarded acquisition beat equal-cost controls on both switch tests in 12/12 checkpoint-block pairs. DIA-36 Flex lifted coverage to 313/480. Committee recovered 298 and Janus 244-245.
+- Cold replay matched six permutation runs. Rescored Boolean programs. Retained Stage 0 bias diagnosis and block 2 G02 regression. No sealed result. All 24 focused tests passed.
+
+### 2026-12-29 | Codex | DIA-43 | Expanded search and paired Janus inputs
+- Evaluated six frozen 20M checkpoints on four blocks with 960 distinct input orders. Kept receipts in ../United43-20261229-1548. Stopped an initial batch mismatch and passed serial and grouped checks after fixed-size padding.
+- Coverage rose from 304 to 456 of 480. Revised committee recovered 315 versus 277. Paired Janus inputs reached 321–328 on another 480, below voting at 331.
+- Independent rescore matched, report links and panel totals checked, Ruff clean and 38 focused tests passed. No new training or sealed confirmation.
+
+### 2026-12-29 | Codex | DIA-44 | Three-question planning with noisy replies
+- Evaluated six 20M Janus checkpoints and matched symbolic controls across 480 worlds. Scored all eight reply paths per policy. Raw evidence in ../United44-20261229-2057.
+- At 25% simulated error, noise-aware Janus rose from 30.11% to 41.24% mean exact recovery. Greedy committee reached 42.53%. Planning and both warning thresholds missed criteria.
+- Independent rescore matched, 30 tests and Ruff passed. No training or sealed confirmation.
+
+### 2026-12-30 | Codex | Janus Prime | DIA-45 through DIA-55
+- Fine-tuned three 20M United seeds for 4,096 updates each. Kept handoffs, controls and receipts in ../Prime55-20261230-0156.
+- Recovered 335-338/480 standard tasks. HOLD after 0/48 repeated-input cases. Separate search repair reached 40-41/48 fresh cases with the original questions.
+- Cold rescore, restart parity, applicable numeric gates, Ruff and 57 focused tests passed. No sealed confirmation.
+
+### 2026-12-30 | Codex | Janus Nova | DIA-56 through DIA-63
+- Built executable binary program induction, counterexample questions, bounded context recall, composition, audit-gated revision and function-preserving growth. Preserved failed controls under ../Nova56-20261230.
+- Completed four initial CPU fits and eight continuations. Active demo recovered 10,111/11,264 bits on 176 fresh tasks. Symbolic solved more full tasks. Extra depth remains unproven.
+- Verified independent program replay, clean portable demo, 69 tests, numeric checks and untrained 20M/50M CPU forward passes. No Kaggle submission, large training or sealed confirmation.
+
+### 2026-12-31 | Codex | Janus Nova | DIA-64 through DIA-68 Kaggle notebook
+- Built notebooks/BALAH_JANUS_NOVA_T4X2.ipynb for a 315-minute offline schedule, two seeds, seven fits each and separate result and recovery exports.
+- Verified the 35-cell CPU rehearsal, 12 tests, 12 platform checks, all 14 tiny fits, both ZIP inventories, exact restart and the 88-task panel with miniature models.
+- RTX 4050 checked small training, full forward passes and eight applicable 49.35M preflight gates. No large training, Kaggle submission or promotion.
+
+### 2026-12-31 | Codex | Janus Nova Lite offline notebook
+- Packed 968,239 bytes with the same schedule, slim replay inputs and a post-training compact demo. Recovery is version-specific.
+- Offline CPU run passed 12 tests and 12 platform checks, all 14 miniature weight digests matched, both ZIPs verified. Full Kaggle study pending.

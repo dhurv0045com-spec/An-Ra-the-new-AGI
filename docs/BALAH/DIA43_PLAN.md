@@ -1,0 +1,20 @@
+# DIA-43 | Which part of Boolean recovery limits Janus?
+
+29 December 2026. Development includes DIA-42 blocks 6 and 7. Freeze all rules before examining new results. The two study blocks use offsets 938000000 and 939000000, each with 24 worlds per DIA-33 to 42 panel. Reuse the published simulator and input noise schedule. Seeds and transcripts are new. Some underlying functions can recur. No fitting or sealed access.
+
+## Questions and decisions
+
+- Can wider proposals repair missing candidates? Retain all eight DIA-42 Flex entries, then add distinct read-once AND/OR/XOR chains with four to six leaves until the shortlist contains 128. Rank new functions by observed mistakes and then prefer shorter chains. The language is supplied. Measure inclusion, recovery on all 256 inputs, and accuracy on 160 withheld inputs. Require five more percentage points of coverage in both blocks.
+- Does treating purchased labels as reliable help? Compare the original Flex committee with the same eight proposals and a priority for matching all three purchased answers. Compare both with the same decision rule on the larger shortlist. Compare against taking the first available questions. The new committee weights each candidate by exp(-2 times its initial mismatch count), keeping only candidates with the fewest paid mismatches. Rank final ties by initial mistakes and list order. Only use hard preference in the known clean purchase channel. Retain a control using original soft selection in the wider pool.
+- Can the 20,061,979-parameter model choose better questions? Compare the original Janus selector to Janus on a rolling top eight from the wider set. Also test a mixture of 75% committee and 25% neural uncertainty. All use identical candidate sets within each width and have the same 64 possible purchases, 32 initial observations and three paid queries. Record question choices and prediction programs before judging. Do not pass truth tables or the identity of a world into the selection policy.
+- Advance the expanded committee only if it beats the original by at least two percentage points in each block. Report every panel regression. Prefer neural selection only with a gain over the expanded committee for all six checkpoints in both blocks. Extra computation is permitted and must be disclosed. Quantify paired differences over worlds separately for both blocks. Treat identical outcomes across checkpoints as repeated measures.
+
+## Integrity
+
+Use the same owner-supplied MERIDIAN_RESUME.zip and six frozen clean and corrupt 20M checkpoints. Use the existing Palantiri and GAUNTLET gates. Keep raw records outside Git. Independently rescore the returned postfix expressions, check purchase bounds and uniqueness, reconstruct candidate and answer histories, and test that unseen answers cannot influence an earlier query. Keep all failures. A lack of support in the numeric adapter remains an unavailable measurement. No training, promotion to production or sealed scientific confirmation.
+
+## Second iteration after the first two blocks
+
+The committee beat all neural policies. The binary readout uses four copies of a label and four copies of its complement, while Janus received eight unrelated program outputs. Test a matched representation on two fresh blocks (940000000 and 941000000). Use the four most plausible programs plus their complements as Janus inputs. Compare with the eight-program encoding, equal voting over exactly those four, and the full committee. Keep final ranking, questions and costs fixed. Require a gain over the unpaired neural method on every seed and block, and over four-way voting before crediting the neural mechanism.
+
+As a separate sensitivity check, downweight errors on the last eight examples by two thirds (likelihood penalties 3 and 1). Test both the actual order and a random joint permutation of observed pairs. This changes neither the candidate set nor the evidence. Treat a gain that disappears after shuffling as specific to the simulator's timing. No general reliability claim.

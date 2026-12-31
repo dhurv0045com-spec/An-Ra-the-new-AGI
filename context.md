@@ -4,6 +4,11 @@ Read [the branch guide](agent.md) and [vision](docs/BALAH/VISION_AND_FIRST_PRINC
 
 | Study | What survived testing |
 |---|---|
+| [Janus Nova, DIA-56 to DIA-63](docs/BALAH/JANUS_NOVA.md) | Active 57K demo solved 89.76% of bits versus 82.78% passive and 88.33% symbolic. Depth did not yield consistent gains. [Usage and replay](experiments/nova/README.md). |
+| [DIA-45 to DIA-55](docs/BALAH/DIA45_55.md) | Janus Prime recovered 335-338/480. HOLD after 0/48 repeated-input cases. A separate search repair reached 40-41/48 fresh cases but trailed the committee on varied operators. |
+| [DIA-44](docs/BALAH/DIA44.md) | Six frozen Janus checkpoints improved with finite trust at 10% and 25% reply error. Planning fell short. Test independent versus correlated rechecks within the same three-question budget. |
+| [DIA-43](docs/BALAH/DIA43.md) | Wider committee recovered 315/480 versus 277. Paired Janus inputs improved every checkpoint but trailed four-way voting overall. Test planning under unreliable purchases. |
+| [DIA-01 to DIA-42 on Janus United](docs/BALAH/DIA42.md) | Frozen 20M transfer screen. Guarded extra questions improved both switches against equal-cost controls. Flex with committee questions recovered 298/480 functions against 244–245 for Janus. No sealed confirmation. |
 | [DIA-41](docs/BALAH/DIA41.md) | Recent failed the main criterion. Targeted audits improved error detection. Any and Triage merit fresh tests under intermittent errors and changing final verifier reliability. |
 | [DIA-40](docs/BALAH/DIA40.md) | Learned ranking passed on new functions with gains of 8.95 and 8.33 points over Guard. Keep it optional due to clean losses. Test changing source reliability. |
 | [DIA-39](docs/BALAH/DIA39.md) | Isolate missed replication. A recheck helped with independent errors but hurt with echo. Test a ranking policy learned from older decisions. |

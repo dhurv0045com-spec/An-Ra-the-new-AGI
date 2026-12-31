@@ -112,7 +112,9 @@ def qualify(model, cfg, path):
         n = 2 if mode == "micro" else 1
         for part in zip(*(v.chunk(n) for v in data), strict=True):
             (loss(model, part) / n).backward()
-        return torch.cat([p.grad.detach().reshape(-1) for p in model.parameters()])
+        return torch.cat(
+            [p.grad.detach().reshape(-1) for p in model.parameters() if p.requires_grad]
+        )
 
     def objective(w):
         return F.binary_cross_entropy_with_logits(w, w.new_tensor([0.0, 1.0, 0.0, 1.0]))
@@ -233,7 +235,7 @@ def fit(root, cfg, deadline, version, device="cuda:0"):
         if state["tag"]["version"] != version:
             atomic(
                 path / "migration.json",
-                dict(original=state["tag"], step=state["next"], current=tag),
+                {"original": state["tag"], "step": state["next"], "current": tag},
             )
         model.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])

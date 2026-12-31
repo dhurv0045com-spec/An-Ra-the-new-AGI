@@ -1,0 +1,5 @@
+# DIA-62 | Safe expansion | 2026-12-30
+
+Before opening seeds 62911 and 62913, fix the deployable rule. Train nothing further. Compare continued two-layer parent (base) against added depth alone, higher moments alone and both. The parent and three challengers each see the same initial 48 examples. Pay for 16 fresh audit examples to compare proposals. Admit a proposed program if it makes at least two fewer audit mistakes than its rival. Otherwise keep the incumbent. No family identity, test labels or noise setting enters the choice. Preserve raw rejections.
+
+Score 64 fresh predictions per task and 16 tasks per seed per family. Include 8/16/32-bit earlier families plus noisy three-way parity, four-way parity and a new majority of pair differences. Add a parent using all 64 for training as an evidence-matched control. Compare the protected depth+moments model to the protected moments-only model to isolate the value of depth. Keep depth experimental unless it wins on both training seeds with paired lower 95% bounds above zero and no family loss above two points. A successful fallback proves selective transfer only. It cannot establish universal monotonic scaling.
