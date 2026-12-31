@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 415" font-family="Segoe UI,Arial,sans-serif" role="img"><title>Shortlist, visit and exact recovery for new truth tables</title>
+<rect width="100%" height="100%" fill="#f7fbfa" rx="12"/>
+<text x="32" y="40" font-size="26" fill="#132f43" font-weight="700" text-anchor="start">Finding the right group is only the first step</text>
+<text x="32" y="70" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Adaptive search  /  160 unfamiliar rules × 3 fits per condition  /  all four inputs required</text>
+<text x="260" y="118" font-size="20" fill="#00766b" font-weight="600" text-anchor="start">Clean labels</text>
+<text x="32" y="168" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">All cases</text>
+<rect x="260" y="147" width="254.4" height="30" rx="3" fill="#00766b"/>
+<text x="524.4" y="168" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">480</text>
+<text x="32" y="236" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">True group visited</text>
+<rect x="260" y="215" width="232.14000000000001" height="30" rx="3" fill="#00766b"/>
+<text x="502.14" y="236" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">438</text>
+<text x="32" y="304" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Visited and ranked first</text>
+<rect x="260" y="283" width="203.52" height="30" rx="3" fill="#00766b"/>
+<text x="473.52" y="304" font-size="17" fill="#00766b" font-weight="600" text-anchor="start">384</text>
+<text x="625" y="118" font-size="20" fill="#b94424" font-weight="600" text-anchor="start">15% label flips</text>
+<rect x="625" y="147" width="254.4" height="30" rx="3" fill="#b94424"/>
+<text x="889.4" y="168" font-size="17" fill="#b94424" font-weight="600" text-anchor="start">480</text>
+<rect x="625" y="215" width="177.02" height="30" rx="3" fill="#b94424"/>
+<text x="812.02" y="236" font-size="17" fill="#b94424" font-weight="600" text-anchor="start">334</text>
+<rect x="625" y="283" width="55.650000000000006" height="30" rx="3" fill="#b94424"/>
+<text x="690.65" y="304" font-size="17" fill="#b94424" font-weight="600" text-anchor="start">105</text>
+<text x="32" y="375" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Final row requires the four highest inclusion scores to identify the four true inputs.</text>
+</svg>

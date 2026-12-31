@@ -1,0 +1,9261 @@
+{
+ "benchmark": {
+  "batch": 16,
+  "max_error": 5.364418029785156e-07,
+  "median_dense_ms": 3.00695625,
+  "median_pair_ms": 0.9883552083333333,
+  "n": 288,
+  "paired_saving_ms": [
+   2.0666,
+   1.9145,
+   2.2233
+  ],
+  "times_ms": {
+   "dense": [
+    2.9729875,
+    3.3743625,
+    3.040925,
+    2.743925,
+    2.863125,
+    2.8392375,
+    3.54460625,
+    3.62275625,
+    3.16544375,
+    3.42615625,
+    3.381775,
+    3.57720625,
+    2.87541875,
+    2.4944,
+    2.87494375,
+    2.4962375,
+    2.73035,
+    3.23009375
+   ],
+   "pair-7001": [
+    1.093975,
+    0.87525625,
+    0.9258,
+    0.87075,
+    1.12656875,
+    0.9653375,
+    1.08666875,
+    1.09065625,
+    0.89428125,
+    0.90399375,
+    0.91534375,
+    1.09339375,
+    0.6890625,
+    0.9809125,
+    1.01205,
+    0.8660125,
+    0.99996875,
+    1.36886875
+   ],
+   "pair-7013": [
+    1.0344125,
+    1.00304375,
+    0.92145,
+    1.19000625,
+    1.00846875,
+    0.99419375,
+    0.9186125,
+    1.32235625,
+    1.1724625,
+    0.88799375,
+    0.90119375,
+    0.9451375,
+    1.07421875,
+    0.910975,
+    0.91465625,
+    1.07200625,
+    1.119825,
+    1.36725
+   ],
+   "pair-7027": [
+    1.1943375,
+    0.78745625,
+    0.8828,
+    0.80968125,
+    1.29104375,
+    1.14773125,
+    1.20865,
+    1.1554625,
+    0.9993125,
+    0.820125,
+    1.14623125,
+    1.1308875,
+    0.8366875,
+    0.86845625,
+    0.7233375,
+    1.02934375,
+    0.77103125,
+    0.84828125
+   ]
+  }
+ },
+ "dev": {
+  "all": {
+   "birth": {
+    "acc": 68.98329,
+    "brier": 0.19819,
+    "count": 262.0,
+    "covered": 22.91667,
+    "hit": 26.38889,
+    "ms": 2.45755,
+    "perfect": 6.94444,
+    "support": 15.625
+   },
+   "cover": {
+    "acc": 70.46984,
+    "brier": 0.19075,
+    "count": 262.0,
+    "covered": 28.125,
+    "hit": 29.62963,
+    "ms": 2.3805,
+    "perfect": 9.72222,
+    "support": 19.44444
+   },
+   "dense": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.5335,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "marginal": {
+    "acc": 68.55469,
+    "brier": 0.20421,
+    "count": 262.0,
+    "covered": 13.54167,
+    "hit": 18.05556,
+    "ms": 1.1889,
+    "perfect": 7.29167,
+    "support": 13.54167
+   },
+   "max": {
+    "acc": 70.05208,
+    "brier": 0.18927,
+    "count": 262.0,
+    "covered": 31.25,
+    "hit": 34.72222,
+    "ms": 1.36935,
+    "perfect": 10.41667,
+    "support": 21.875
+   },
+   "original": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "ms": 5.0748,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "pair": {
+    "acc": 70.68142,
+    "brier": 0.18979,
+    "count": 262.0,
+    "covered": 29.86111,
+    "hit": 31.48148,
+    "ms": 2.5799,
+    "perfect": 9.72222,
+    "support": 19.44444
+   },
+   "random": {
+    "acc": 67.2526,
+    "brier": 0.20457,
+    "count": 262.0,
+    "covered": 4.51389,
+    "hit": 5.09259,
+    "ms": 1.04715,
+    "perfect": 1.73611,
+    "support": 14.93056
+   }
+  },
+  "family": {
+   "cascade": {
+    "birth": {
+     "acc": 68.35938,
+     "brier": 0.21362,
+     "count": 262.0,
+     "covered": 5.55556,
+     "ms": 2.269,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "cover": {
+     "acc": 73.13368,
+     "brier": 0.1928,
+     "count": 262.0,
+     "covered": 13.88889,
+     "ms": 2.39855,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "count": 2516.0,
+     "ms": 2.4447,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 67.31771,
+     "brier": 0.2241,
+     "count": 262.0,
+     "covered": 0.0,
+     "ms": 1.23415,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 72.65625,
+     "brier": 0.19616,
+     "count": 262.0,
+     "covered": 0.0,
+     "ms": 1.33175,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "ms": 5.07015,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 73.4809,
+     "brier": 0.19104,
+     "count": 262.0,
+     "covered": 16.66667,
+     "ms": 2.5041,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 67.10069,
+     "brier": 0.22123,
+     "count": 262.0,
+     "covered": 5.55556,
+     "ms": 0.9811,
+     "perfect": 0.0,
+     "support": 2.77778
+    }
+   },
+   "fork": {
+    "birth": {
+     "acc": 75.73785,
+     "brier": 0.15449,
+     "count": 262.0,
+     "covered": 38.88889,
+     "hit": 38.88889,
+     "ms": 2.32705,
+     "perfect": 8.33333,
+     "support": 25.0
+    },
+    "cover": {
+     "acc": 82.07465,
+     "brier": 0.12043,
+     "count": 262.0,
+     "covered": 50.0,
+     "hit": 50.0,
+     "ms": 2.3783,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "dense": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.6813,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 68.48958,
+     "brier": 0.21043,
+     "count": 262.0,
+     "covered": 8.33333,
+     "hit": 8.33333,
+     "ms": 1.3595,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "max": {
+     "acc": 82.16146,
+     "brier": 0.11483,
+     "count": 262.0,
+     "covered": 50.0,
+     "hit": 50.0,
+     "ms": 1.54705,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "original": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "ms": 6.229,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 82.46528,
+     "brier": 0.1179,
+     "count": 262.0,
+     "covered": 52.77778,
+     "hit": 52.77778,
+     "ms": 3.17775,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "random": {
+     "acc": 69.70486,
+     "brier": 0.19256,
+     "count": 262.0,
+     "covered": 2.77778,
+     "hit": 2.77778,
+     "ms": 1.2828,
+     "perfect": 0.0,
+     "support": 19.44444
+    }
+   },
+   "major_pairs": {
+    "birth": {
+     "acc": 63.45486,
+     "brier": 0.24108,
+     "count": 262.0,
+     "covered": 19.44444,
+     "ms": 2.3736,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "cover": {
+     "acc": 64.67014,
+     "brier": 0.23436,
+     "count": 262.0,
+     "covered": 33.33333,
+     "ms": 2.2065,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "dense": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "count": 2516.0,
+     "ms": 2.4724,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 63.93229,
+     "brier": 0.23795,
+     "count": 262.0,
+     "covered": 0.0,
+     "ms": 1.0705,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 63.28125,
+     "brier": 0.24272,
+     "count": 262.0,
+     "covered": 41.66667,
+     "ms": 1.393,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "original": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "ms": 3.7431,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 64.32292,
+     "brier": 0.2359,
+     "count": 262.0,
+     "covered": 33.33333,
+     "ms": 2.2663,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "random": {
+     "acc": 64.40972,
+     "brier": 0.23223,
+     "count": 262.0,
+     "covered": 0.0,
+     "ms": 1.03565,
+     "perfect": 0.0,
+     "support": 0.0
+    }
+   },
+   "novel": {
+    "birth": {
+     "acc": 75.0434,
+     "brier": 0.16504,
+     "count": 262.0,
+     "covered": 20.83333,
+     "hit": 20.83333,
+     "ms": 2.57495,
+     "perfect": 2.77778,
+     "support": 13.88889
+    },
+    "cover": {
+     "acc": 77.23524,
+     "brier": 0.14891,
+     "count": 262.0,
+     "covered": 27.77778,
+     "hit": 27.77778,
+     "ms": 2.2372,
+     "perfect": 5.55556,
+     "support": 22.22222
+    },
+    "dense": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 3.34355,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 76.69271,
+     "brier": 0.15667,
+     "count": 262.0,
+     "covered": 20.83333,
+     "hit": 20.83333,
+     "ms": 1.15225,
+     "perfect": 4.16667,
+     "support": 20.83333
+    },
+    "max": {
+     "acc": 73.56771,
+     "brier": 0.16726,
+     "count": 262.0,
+     "covered": 33.33333,
+     "hit": 33.33333,
+     "ms": 1.3265,
+     "perfect": 4.16667,
+     "support": 20.83333
+    },
+    "original": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "ms": 5.46425,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 77.56076,
+     "brier": 0.14808,
+     "count": 262.0,
+     "covered": 31.94444,
+     "hit": 31.94444,
+     "ms": 2.6163,
+     "perfect": 5.55556,
+     "support": 22.22222
+    },
+    "random": {
+     "acc": 71.96181,
+     "brier": 0.18246,
+     "count": 262.0,
+     "covered": 1.38889,
+     "hit": 1.38889,
+     "ms": 1.0496,
+     "perfect": 0.0,
+     "support": 18.05556
+    }
+   },
+   "parity": {
+    "birth": {
+     "acc": 52.69097,
+     "brier": 0.28121,
+     "count": 262.0,
+     "covered": 2.77778,
+     "hit": 2.77778,
+     "ms": 2.5341,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "cover": {
+     "acc": 51.86632,
+     "brier": 0.29282,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 2.59705,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.042,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "marginal": {
+     "acc": 56.25,
+     "brier": 0.27004,
+     "count": 262.0,
+     "covered": 8.33333,
+     "hit": 8.33333,
+     "ms": 1.14875,
+     "perfect": 8.33333,
+     "support": 8.33333
+    },
+    "max": {
+     "acc": 57.55208,
+     "brier": 0.24622,
+     "count": 262.0,
+     "covered": 16.66667,
+     "hit": 16.66667,
+     "ms": 1.1626,
+     "perfect": 8.33333,
+     "support": 16.66667
+    },
+    "original": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "ms": 4.9045,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "pair": {
+     "acc": 52.25694,
+     "brier": 0.29212,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 2.71305,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 55.12153,
+     "brier": 0.25948,
+     "count": 262.0,
+     "covered": 8.33333,
+     "hit": 8.33333,
+     "ms": 0.9645,
+     "perfect": 2.77778,
+     "support": 8.33333
+    }
+   },
+   "parity4": {
+    "birth": {
+     "acc": 52.95139,
+     "brier": 0.28976,
+     "count": 262.0,
+     "covered": 2.77778,
+     "hit": 2.77778,
+     "ms": 2.3,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "cover": {
+     "acc": 50.0434,
+     "brier": 0.30461,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 2.1886,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.1048,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 51.5625,
+     "brier": 0.29527,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 1.1908,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 49.34896,
+     "brier": 0.30437,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 1.533,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "ms": 4.2327,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 49.9566,
+     "brier": 0.30464,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 2.58595,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 54.29688,
+     "brier": 0.26404,
+     "count": 262.0,
+     "covered": 5.55556,
+     "hit": 5.55556,
+     "ms": 0.87665,
+     "perfect": 5.55556,
+     "support": 5.55556
+    }
+   },
+   "reuse": {
+    "birth": {
+     "acc": 88.58507,
+     "brier": 0.0753,
+     "count": 262.0,
+     "covered": 72.22222,
+     "hit": 72.22222,
+     "ms": 2.5371,
+     "perfect": 41.66667,
+     "support": 61.11111
+    },
+    "cover": {
+     "acc": 87.5,
+     "brier": 0.08317,
+     "count": 262.0,
+     "covered": 72.22222,
+     "hit": 72.22222,
+     "ms": 2.7585,
+     "perfect": 50.0,
+     "support": 61.11111
+    },
+    "dense": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.1283,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 87.5,
+     "brier": 0.08254,
+     "count": 262.0,
+     "covered": 50.0,
+     "hit": 50.0,
+     "ms": 1.318,
+     "perfect": 41.66667,
+     "support": 50.0
+    },
+    "max": {
+     "acc": 88.28125,
+     "brier": 0.07536,
+     "count": 262.0,
+     "covered": 75.0,
+     "hit": 75.0,
+     "ms": 1.3251,
+     "perfect": 50.0,
+     "support": 66.66667
+    },
+    "original": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "ms": 5.2691,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 87.84722,
+     "brier": 0.08059,
+     "count": 262.0,
+     "covered": 72.22222,
+     "hit": 72.22222,
+     "ms": 2.48195,
+     "perfect": 50.0,
+     "support": 61.11111
+    },
+    "random": {
+     "acc": 83.46354,
+     "brier": 0.10208,
+     "count": 262.0,
+     "covered": 11.11111,
+     "hit": 11.11111,
+     "ms": 1.1121,
+     "perfect": 5.55556,
+     "support": 47.22222
+    }
+   }
+  },
+  "hashes": {
+   "birth-7001": "cfa9fc2efef918ed754443383d468bee418e3548c88ce06507422f426091d120",
+   "birth-7013": "3615d7f8040e2347985821841c344db0e0480262d878aa716e5f10e3dad93242",
+   "birth-7027": "3f4a38b7d01bdf1e23394a724db0e4be03efbbcfe7fd4a69766c52b3b66c89be",
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583"
+  },
+  "max_probability_delta_dense": 1.2516975402832031e-06,
+  "n": 96,
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "first_stage1": {
+  "ADAPTER_ERROR": 0,
+  "FAIL": 1,
+  "NOT_APPLICABLE": 10,
+  "PASS": 3
+ },
+ "fits": {
+  "cover-7001": {
+   "clipped": 408,
+   "digest": "1c5136fcf13022fdc5eed44cca8e3edb36d725c6c293b35e2a5ea6aaac993a9c",
+   "inference_digest": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "loss_blocks": [
+    0.8307967387139797,
+    0.7409561185538769,
+    0.7053139252960682,
+    0.7152052738517523,
+    0.6940459994226694,
+    0.699273739233613
+   ],
+   "max_grad": 8.908096313476562,
+   "params": 5383,
+   "restart": "3f6cdd91c5a6f662c169d5669ba6390b9385d7a5bbd8ae364a325faa64fa96f0",
+   "seconds": 5.22800990001997,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "stream": "58e333958f98103e1c0b80fde8ada744638629f5f5844de95ec6ae55192d7981",
+   "tag": {
+    "arm": "cover",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "ece2a3c0aa56aa36c4ddd61b35c8e6e582f4ac806255eb88652fea53d11ba14e",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/scout.py": "33da0d8decb9959fe61ec978e5b0f023c70b9b16e41fdff8926a71915f912a6f",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7",
+     "tools/train_scout.py": "c7361e532264ff584c57532e106fa67760eeba68f31c39d0fa8de6e2689123be"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "cover-7013": {
+   "clipped": 394,
+   "digest": "5d326b48631feff7bd40b1cf5e9a8ee04c6291cd824e02545a0e9c40e2fb1d17",
+   "inference_digest": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "loss_blocks": [
+    0.8371762466430664,
+    0.6969075818359852,
+    0.7014059177041054,
+    0.7118730849027634,
+    0.6906701782345772,
+    0.7200377322733402
+   ],
+   "max_grad": 6.529811382293701,
+   "params": 5383,
+   "restart": "42ba6fa811a9ed4c121af9b6f3046e537de9c28a4ad537f9004c52d39cced323",
+   "seconds": 7.723337700008415,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "stream": "6df1e67f52acbd84874e2b57c2e5bce8dc7eae6e51300dfc68ad5f688118c62f",
+   "tag": {
+    "arm": "cover",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "59ca24ca772b91d5ee02a7ebff607c4868409c4429eb5c26b7428ca09c2681d9",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/scout.py": "33da0d8decb9959fe61ec978e5b0f023c70b9b16e41fdff8926a71915f912a6f",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7",
+     "tools/train_scout.py": "c7361e532264ff584c57532e106fa67760eeba68f31c39d0fa8de6e2689123be"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "cover-7027": {
+   "clipped": 440,
+   "digest": "30e54199ef731bf16e3b79085079c2ccaaa25fab165ef25861b4ef5a663d66bc",
+   "inference_digest": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "loss_blocks": [
+    0.8002749432623386,
+    0.7315377424657344,
+    0.7075124254822731,
+    0.738562471345067,
+    0.7115932766348123,
+    0.6935605099797248
+   ],
+   "max_grad": 6.313549995422363,
+   "params": 5383,
+   "restart": "386d83254f5c19cb629fe91e7bfcbd77c4ce743ed99047bb0afc581204cfd76c",
+   "seconds": 6.278101700008847,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "stream": "afa91e7eb6c40a4ebb2e82cf94407cbd4edc00270cab969e7476fda111043f1c",
+   "tag": {
+    "arm": "cover",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "ad92ea473511fe94b2d64aa5c5e2fdf843e069147b36decfde151790619867b7",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/scout.py": "33da0d8decb9959fe61ec978e5b0f023c70b9b16e41fdff8926a71915f912a6f",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7",
+     "tools/train_scout.py": "c7361e532264ff584c57532e106fa67760eeba68f31c39d0fa8de6e2689123be"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "pair-7001": {
+   "clipped": 355,
+   "digest": "7cc4994a4f992feabda2cee5128ada1e084f23c8c966d5f19bd393f4d65ee992",
+   "inference_digest": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "loss_blocks": [
+    0.6977438245713711,
+    0.5978708642721177,
+    0.5758200205862523,
+    0.5783122677356005,
+    0.5589457471668721,
+    0.5626292823255062
+   ],
+   "max_grad": 6.480116844177246,
+   "params": 5383,
+   "restart": "3656d386c7af9710362eb19a6f646d77fc8a1cdfc5ab2457e6e369fec24180af",
+   "seconds": 4.849533899978269,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "stream": "58e333958f98103e1c0b80fde8ada744638629f5f5844de95ec6ae55192d7981",
+   "tag": {
+    "arm": "pair",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "ece2a3c0aa56aa36c4ddd61b35c8e6e582f4ac806255eb88652fea53d11ba14e",
+    "seed": 7001,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/scout.py": "33da0d8decb9959fe61ec978e5b0f023c70b9b16e41fdff8926a71915f912a6f",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7",
+     "tools/train_scout.py": "c7361e532264ff584c57532e106fa67760eeba68f31c39d0fa8de6e2689123be"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "pair-7013": {
+   "clipped": 369,
+   "digest": "407812907c3900018883754fb19059e9f033a6f8d920b06611b906f174f2a361",
+   "inference_digest": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "loss_blocks": [
+    0.7013985605537891,
+    0.5649813561141491,
+    0.5659441263228655,
+    0.5790354011952877,
+    0.5631871174275875,
+    0.5820667253434658
+   ],
+   "max_grad": 5.860958576202393,
+   "params": 5383,
+   "restart": "fec399760c7e67bf27a496db754d689eb84bc90a5499c1396aefefc47f11288a",
+   "seconds": 4.994708299986087,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "stream": "6df1e67f52acbd84874e2b57c2e5bce8dc7eae6e51300dfc68ad5f688118c62f",
+   "tag": {
+    "arm": "pair",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "59ca24ca772b91d5ee02a7ebff607c4868409c4429eb5c26b7428ca09c2681d9",
+    "seed": 7013,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/scout.py": "33da0d8decb9959fe61ec978e5b0f023c70b9b16e41fdff8926a71915f912a6f",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7",
+     "tools/train_scout.py": "c7361e532264ff584c57532e106fa67760eeba68f31c39d0fa8de6e2689123be"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  },
+  "pair-7027": {
+   "clipped": 367,
+   "digest": "32a7456f601035705da64cc9484c0aa5040a95cb921c943a33de33c964dc499c",
+   "inference_digest": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "loss_blocks": [
+    0.6812882153689861,
+    0.5876980720460415,
+    0.5754077512025834,
+    0.5869746845960617,
+    0.5736643426865339,
+    0.5619152071326972
+   ],
+   "max_grad": 6.436559677124023,
+   "params": 5383,
+   "restart": "770ecf405812b235c737b5170af64cfaec5d473a4a81ae7c24502df49354c66f",
+   "seconds": 6.379265099996701,
+   "stage0": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 8
+   },
+   "stage1": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 10,
+    "PASS": 4
+   },
+   "stream": "afa91e7eb6c40a4ebb2e82cf94407cbd4edc00270cab969e7476fda111043f1c",
+   "tag": {
+    "arm": "pair",
+    "batch": 16,
+    "device": "cpu",
+    "initial": "ad92ea473511fe94b2d64aa5c5e2fdf843e069147b36decfde151790619867b7",
+    "seed": 7027,
+    "sources": {
+     "experiments/nova/model.py": "93dd39b73c32db40e56eebecaa93c0e3424d362cafdc58118fca3e2ca8d99e6f",
+     "experiments/nova/scout.py": "33da0d8decb9959fe61ec978e5b0f023c70b9b16e41fdff8926a71915f912a6f",
+     "tools/train_prism.py": "9af02bac34b0758682cc2ac17690c7eed386e79124a3f8802cd2f367ecda17e7",
+     "tools/train_scout.py": "c7361e532264ff584c57532e106fa67760eeba68f31c39d0fa8de6e2689123be"
+    },
+    "steps": 600,
+    "torch": "2.11.0+cu128"
+   }
+  }
+ },
+ "index": {
+  "all": {
+   "birth": {
+    "acc": 77.79405,
+    "brier": 0.14782,
+    "count": 305.99653,
+    "covered": 22.91667,
+    "hit": 58.7963,
+    "matches": 254.41667,
+    "ms": 3.7801,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 35.41667
+   },
+   "cover": {
+    "acc": 78.97135,
+    "brier": 0.1415,
+    "count": 305.94444,
+    "covered": 28.125,
+    "hit": 62.96296,
+    "matches": 254.41667,
+    "ms": 3.77055,
+    "partial": 46.60417,
+    "perfect": 21.18056,
+    "support": 38.88889
+   },
+   "dense": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.64895,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "marginal": {
+    "acc": 77.27865,
+    "brier": 0.15158,
+    "count": 306.11458,
+    "covered": 13.54167,
+    "hit": 51.38889,
+    "matches": 254.41667,
+    "ms": 2.608,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 33.33333
+   },
+   "max": {
+    "acc": 78.41797,
+    "brier": 0.14194,
+    "count": 306.20833,
+    "covered": 31.25,
+    "hit": 65.27778,
+    "matches": 254.41667,
+    "ms": 2.61745,
+    "partial": 46.60417,
+    "perfect": 19.79167,
+    "support": 38.54167
+   },
+   "original": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "ms": 5.41105,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "pair": {
+    "acc": 79.14497,
+    "brier": 0.14067,
+    "count": 305.95486,
+    "covered": 29.86111,
+    "hit": 64.81481,
+    "matches": 254.41667,
+    "ms": 3.77475,
+    "partial": 46.60417,
+    "perfect": 21.18056,
+    "support": 38.88889
+   },
+   "random": {
+    "acc": 76.17188,
+    "brier": 0.15479,
+    "count": 306.17708,
+    "covered": 4.51389,
+    "hit": 38.88889,
+    "matches": 254.41667,
+    "ms": 2.16275,
+    "partial": 46.60417,
+    "perfect": 13.54167,
+    "support": 32.63889
+   }
+  },
+  "family": {
+   "cascade": {
+    "birth": {
+     "acc": 69.66146,
+     "brier": 0.20931,
+     "count": 305.33333,
+     "covered": 5.55556,
+     "matches": 246.83333,
+     "ms": 3.96905,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "cover": {
+     "acc": 73.13368,
+     "brier": 0.19056,
+     "count": 305.38889,
+     "covered": 13.88889,
+     "matches": 246.83333,
+     "ms": 4.08635,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "count": 2516.0,
+     "ms": 2.60855,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 67.44792,
+     "brier": 0.22008,
+     "count": 305.08333,
+     "covered": 0.0,
+     "matches": 246.83333,
+     "ms": 2.8666,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 74.08854,
+     "brier": 0.18904,
+     "count": 305.16667,
+     "covered": 0.0,
+     "matches": 246.83333,
+     "ms": 2.8098,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "ms": 5.69875,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 73.26389,
+     "brier": 0.18931,
+     "count": 305.16667,
+     "covered": 16.66667,
+     "matches": 246.83333,
+     "ms": 3.7467,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 69.09722,
+     "brier": 0.215,
+     "count": 305.5,
+     "covered": 5.55556,
+     "matches": 246.83333,
+     "ms": 2.10655,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    }
+   },
+   "fork": {
+    "birth": {
+     "acc": 78.1684,
+     "brier": 0.13976,
+     "count": 306.58333,
+     "covered": 38.88889,
+     "hit": 38.88889,
+     "matches": 252.33333,
+     "ms": 3.8842,
+     "partial": 46.91667,
+     "perfect": 8.33333,
+     "support": 27.77778
+    },
+    "cover": {
+     "acc": 81.59722,
+     "brier": 0.12183,
+     "count": 306.11111,
+     "covered": 50.0,
+     "hit": 50.0,
+     "matches": 252.33333,
+     "ms": 3.59815,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "dense": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.4079,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 73.82812,
+     "brier": 0.17167,
+     "count": 306.33333,
+     "covered": 8.33333,
+     "hit": 8.33333,
+     "matches": 252.33333,
+     "ms": 2.27485,
+     "partial": 46.91667,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "max": {
+     "acc": 81.90104,
+     "brier": 0.11608,
+     "count": 306.5,
+     "covered": 50.0,
+     "hit": 50.0,
+     "matches": 252.33333,
+     "ms": 2.35465,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "original": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "ms": 5.23055,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 82.20486,
+     "brier": 0.11933,
+     "count": 306.33333,
+     "covered": 52.77778,
+     "hit": 52.77778,
+     "matches": 252.33333,
+     "ms": 3.56135,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "random": {
+     "acc": 72.17882,
+     "brier": 0.17425,
+     "count": 305.80556,
+     "covered": 2.77778,
+     "hit": 2.77778,
+     "matches": 252.33333,
+     "ms": 2.062,
+     "partial": 46.91667,
+     "perfect": 0.0,
+     "support": 8.33333
+    }
+   },
+   "major_pairs": {
+    "birth": {
+     "acc": 63.41146,
+     "brier": 0.24132,
+     "count": 302.88889,
+     "covered": 19.44444,
+     "matches": 227.41667,
+     "ms": 3.9657,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "cover": {
+     "acc": 64.88715,
+     "brier": 0.23437,
+     "count": 302.72222,
+     "covered": 33.33333,
+     "matches": 227.41667,
+     "ms": 3.6346,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "dense": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "count": 2516.0,
+     "ms": 2.15205,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 63.15104,
+     "brier": 0.24278,
+     "count": 303.33333,
+     "covered": 0.0,
+     "matches": 227.41667,
+     "ms": 2.6907,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 62.76042,
+     "brier": 0.24268,
+     "count": 302.58333,
+     "covered": 41.66667,
+     "matches": 227.41667,
+     "ms": 2.2585,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "ms": 5.64005,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 64.49653,
+     "brier": 0.23591,
+     "count": 302.77778,
+     "covered": 33.33333,
+     "matches": 227.41667,
+     "ms": 3.8314,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "random": {
+     "acc": 64.0191,
+     "brier": 0.23509,
+     "count": 302.72222,
+     "covered": 0.0,
+     "matches": 227.41667,
+     "ms": 1.67355,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    }
+   },
+   "novel": {
+    "birth": {
+     "acc": 77.45226,
+     "brier": 0.14789,
+     "count": 307.73611,
+     "covered": 20.83333,
+     "hit": 29.16667,
+     "matches": 259.875,
+     "ms": 3.69695,
+     "partial": 48.54167,
+     "perfect": 6.94444,
+     "support": 18.05556
+    },
+    "cover": {
+     "acc": 78.55903,
+     "brier": 0.13977,
+     "count": 307.79167,
+     "covered": 27.77778,
+     "hit": 36.11111,
+     "matches": 259.875,
+     "ms": 3.6601,
+     "partial": 48.54167,
+     "perfect": 9.72222,
+     "support": 26.38889
+    },
+    "dense": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.748,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 79.49219,
+     "brier": 0.13769,
+     "count": 308.125,
+     "covered": 20.83333,
+     "hit": 29.16667,
+     "matches": 259.875,
+     "ms": 2.64215,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 20.83333
+    },
+    "max": {
+     "acc": 76.6276,
+     "brier": 0.14535,
+     "count": 307.95833,
+     "covered": 33.33333,
+     "hit": 41.66667,
+     "matches": 259.875,
+     "ms": 2.5965,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 25.0
+    },
+    "original": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "ms": 5.51155,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 78.71094,
+     "brier": 0.139,
+     "count": 307.76389,
+     "covered": 31.94444,
+     "hit": 40.27778,
+     "matches": 259.875,
+     "ms": 3.7212,
+     "partial": 48.54167,
+     "perfect": 9.72222,
+     "support": 26.38889
+    },
+    "random": {
+     "acc": 75.67274,
+     "brier": 0.15384,
+     "count": 307.93056,
+     "covered": 1.38889,
+     "hit": 9.72222,
+     "matches": 259.875,
+     "ms": 2.1793,
+     "partial": 48.54167,
+     "perfect": 4.16667,
+     "support": 22.22222
+    }
+   },
+   "parity": {
+    "birth": {
+     "acc": 88.45486,
+     "brier": 0.07748,
+     "count": 303.47222,
+     "covered": 2.77778,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 3.7646,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 83.33333
+    },
+    "cover": {
+     "acc": 87.58681,
+     "brier": 0.07987,
+     "count": 303.38889,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 4.183,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 83.33333
+    },
+    "dense": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.94975,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "marginal": {
+     "acc": 88.15104,
+     "brier": 0.0821,
+     "count": 303.33333,
+     "covered": 8.33333,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.73775,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 83.33333
+    },
+    "max": {
+     "acc": 88.15104,
+     "brier": 0.07526,
+     "count": 303.33333,
+     "covered": 16.66667,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 3.1629,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 83.33333
+    },
+    "original": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "ms": 5.30985,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "pair": {
+     "acc": 88.15104,
+     "brier": 0.07885,
+     "count": 303.36111,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 3.81885,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 83.33333
+    },
+    "random": {
+     "acc": 88.93229,
+     "brier": 0.07188,
+     "count": 304.08333,
+     "covered": 8.33333,
+     "hit": 86.11111,
+     "matches": 257.83333,
+     "ms": 2.45225,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 86.11111
+    }
+   },
+   "parity4": {
+    "birth": {
+     "acc": 79.42708,
+     "brier": 0.14114,
+     "count": 306.61111,
+     "covered": 2.77778,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 3.42625,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 69.44444
+    },
+    "cover": {
+     "acc": 79.60069,
+     "brier": 0.14202,
+     "count": 307.11111,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 3.70795,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "dense": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 3.12845,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 79.03646,
+     "brier": 0.1401,
+     "count": 306.75,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.60445,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "max": {
+     "acc": 79.16667,
+     "brier": 0.1447,
+     "count": 307.66667,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.6427,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "original": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "ms": 5.443,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 79.42708,
+     "brier": 0.14236,
+     "count": 307.08333,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 3.6593,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "random": {
+     "acc": 79.7309,
+     "brier": 0.138,
+     "count": 307.16667,
+     "covered": 5.55556,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.1748,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 72.22222
+    }
+   },
+   "reuse": {
+    "birth": {
+     "acc": 88.32465,
+     "brier": 0.0778,
+     "count": 307.61111,
+     "covered": 72.22222,
+     "hit": 80.55556,
+     "matches": 253.16667,
+     "ms": 3.82645,
+     "partial": 48.5,
+     "perfect": 44.44444,
+     "support": 63.88889
+    },
+    "cover": {
+     "acc": 87.84722,
+     "brier": 0.08384,
+     "count": 307.25,
+     "covered": 72.22222,
+     "hit": 80.55556,
+     "matches": 253.16667,
+     "ms": 3.7828,
+     "partial": 48.5,
+     "perfect": 50.0,
+     "support": 61.11111
+    },
+    "dense": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.5044,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 87.63021,
+     "brier": 0.08054,
+     "count": 307.83333,
+     "covered": 50.0,
+     "hit": 66.66667,
+     "matches": 253.16667,
+     "ms": 2.1953,
+     "partial": 48.5,
+     "perfect": 50.0,
+     "support": 66.66667
+    },
+    "max": {
+     "acc": 88.02083,
+     "brier": 0.07707,
+     "count": 308.5,
+     "covered": 75.0,
+     "hit": 83.33333,
+     "matches": 253.16667,
+     "ms": 2.62565,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "original": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "ms": 5.29,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 88.19444,
+     "brier": 0.08156,
+     "count": 307.38889,
+     "covered": 72.22222,
+     "hit": 80.55556,
+     "matches": 253.16667,
+     "ms": 4.13485,
+     "partial": 48.5,
+     "perfect": 50.0,
+     "support": 61.11111
+    },
+    "random": {
+     "acc": 84.07118,
+     "brier": 0.09642,
+     "count": 308.27778,
+     "covered": 11.11111,
+     "hit": 33.33333,
+     "matches": 253.16667,
+     "ms": 2.56645,
+     "partial": 48.5,
+     "perfect": 16.66667,
+     "support": 44.44444
+    }
+   }
+  },
+  "hashes": {
+   "birth-7001": "cfa9fc2efef918ed754443383d468bee418e3548c88ce06507422f426091d120",
+   "birth-7013": "3615d7f8040e2347985821841c344db0e0480262d878aa716e5f10e3dad93242",
+   "birth-7027": "3f4a38b7d01bdf1e23394a724db0e4be03efbbcfe7fd4a69766c52b3b66c89be",
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583"
+  },
+  "max_probability_delta_dense": 1.2516975402832031e-06,
+  "n": 96,
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "mixed": {
+  "all": {
+   "birth": {
+    "acc": 78.26606,
+    "brier": 0.14506,
+    "count": 360.83681,
+    "covered": 22.91667,
+    "hit": 65.27778,
+    "matches": 254.41667,
+    "ms": 2.76895,
+    "partial": 46.60417,
+    "perfect": 18.40278,
+    "support": 38.19444
+   },
+   "cover": {
+    "acc": 78.78147,
+    "brier": 0.14329,
+    "count": 360.64236,
+    "covered": 28.125,
+    "hit": 73.14815,
+    "matches": 254.41667,
+    "ms": 2.76975,
+    "partial": 46.60417,
+    "perfect": 19.09722,
+    "support": 41.31944
+   },
+   "dense": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.57955,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "marginal": {
+    "acc": 77.34375,
+    "brier": 0.14996,
+    "count": 361.0,
+    "covered": 13.54167,
+    "hit": 58.33333,
+    "matches": 254.41667,
+    "ms": 2.29665,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 35.41667
+   },
+   "max": {
+    "acc": 78.28776,
+    "brier": 0.1438,
+    "count": 360.97917,
+    "covered": 31.25,
+    "hit": 69.44444,
+    "matches": 254.41667,
+    "ms": 2.4969,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 42.70833
+   },
+   "original": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "ms": 5.3744,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "pair": {
+    "acc": 78.8954,
+    "brier": 0.14269,
+    "count": 360.71875,
+    "covered": 29.86111,
+    "hit": 74.07407,
+    "matches": 254.41667,
+    "ms": 2.65585,
+    "partial": 46.60417,
+    "perfect": 19.09722,
+    "support": 41.66667
+   },
+   "random": {
+    "acc": 76.40516,
+    "brier": 0.15425,
+    "count": 361.03819,
+    "covered": 4.51389,
+    "hit": 40.27778,
+    "matches": 254.41667,
+    "ms": 2.0985,
+    "partial": 46.60417,
+    "perfect": 13.54167,
+    "support": 33.33333
+   }
+  },
+  "family": {
+   "cascade": {
+    "birth": {
+     "acc": 72.65625,
+     "brier": 0.19497,
+     "count": 360.0,
+     "covered": 5.55556,
+     "matches": 246.83333,
+     "ms": 2.6481,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "cover": {
+     "acc": 74.39236,
+     "brier": 0.18504,
+     "count": 360.05556,
+     "covered": 13.88889,
+     "matches": 246.83333,
+     "ms": 2.5481,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "count": 2516.0,
+     "ms": 2.3639,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 70.18229,
+     "brier": 0.2064,
+     "count": 359.91667,
+     "covered": 0.0,
+     "matches": 246.83333,
+     "ms": 2.25745,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 73.30729,
+     "brier": 0.19404,
+     "count": 360.25,
+     "covered": 0.0,
+     "matches": 246.83333,
+     "ms": 2.77435,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "original": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "ms": 5.5092,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 74.39236,
+     "brier": 0.18435,
+     "count": 359.77778,
+     "covered": 16.66667,
+     "matches": 246.83333,
+     "ms": 2.9187,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 69.35764,
+     "brier": 0.21231,
+     "count": 360.5,
+     "covered": 5.55556,
+     "matches": 246.83333,
+     "ms": 1.9109,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 8.33333
+    }
+   },
+   "fork": {
+    "birth": {
+     "acc": 79.60069,
+     "brier": 0.12667,
+     "count": 361.61111,
+     "covered": 38.88889,
+     "hit": 50.0,
+     "matches": 252.33333,
+     "ms": 2.64515,
+     "partial": 46.91667,
+     "perfect": 13.88889,
+     "support": 36.11111
+    },
+    "cover": {
+     "acc": 81.25,
+     "brier": 0.12215,
+     "count": 361.16667,
+     "covered": 50.0,
+     "hit": 63.88889,
+     "matches": 252.33333,
+     "ms": 2.5996,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "dense": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.04315,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 75.91146,
+     "brier": 0.15557,
+     "count": 361.41667,
+     "covered": 8.33333,
+     "hit": 25.0,
+     "matches": 252.33333,
+     "ms": 2.06015,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 16.66667
+    },
+    "max": {
+     "acc": 82.42188,
+     "brier": 0.11348,
+     "count": 361.58333,
+     "covered": 50.0,
+     "hit": 66.66667,
+     "matches": 252.33333,
+     "ms": 2.27865,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "original": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "ms": 4.73275,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 81.2066,
+     "brier": 0.12149,
+     "count": 361.58333,
+     "covered": 52.77778,
+     "hit": 66.66667,
+     "matches": 252.33333,
+     "ms": 2.23385,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "random": {
+     "acc": 72.61285,
+     "brier": 0.17128,
+     "count": 360.97222,
+     "covered": 2.77778,
+     "hit": 5.55556,
+     "matches": 252.33333,
+     "ms": 2.01935,
+     "partial": 46.91667,
+     "perfect": 0.0,
+     "support": 11.11111
+    }
+   },
+   "major_pairs": {
+    "birth": {
+     "acc": 63.45486,
+     "brier": 0.24427,
+     "count": 357.94444,
+     "covered": 19.44444,
+     "matches": 227.41667,
+     "ms": 3.0359,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "cover": {
+     "acc": 64.71354,
+     "brier": 0.24218,
+     "count": 357.86111,
+     "covered": 33.33333,
+     "matches": 227.41667,
+     "ms": 2.9047,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "dense": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "count": 2516.0,
+     "ms": 2.34675,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 62.89062,
+     "brier": 0.24672,
+     "count": 358.08333,
+     "covered": 0.0,
+     "matches": 227.41667,
+     "ms": 2.57825,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 63.67188,
+     "brier": 0.24336,
+     "count": 357.5,
+     "covered": 41.66667,
+     "matches": 227.41667,
+     "ms": 2.2603,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "original": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "ms": 5.8212,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 64.32292,
+     "brier": 0.24293,
+     "count": 357.86111,
+     "covered": 33.33333,
+     "matches": 227.41667,
+     "ms": 2.85525,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "random": {
+     "acc": 64.62674,
+     "brier": 0.23732,
+     "count": 357.58333,
+     "covered": 0.0,
+     "matches": 227.41667,
+     "ms": 2.0273,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    }
+   },
+   "novel": {
+    "birth": {
+     "acc": 77.49566,
+     "brier": 0.14688,
+     "count": 362.34722,
+     "covered": 20.83333,
+     "hit": 36.11111,
+     "matches": 259.875,
+     "ms": 2.5599,
+     "partial": 48.54167,
+     "perfect": 6.94444,
+     "support": 23.61111
+    },
+    "cover": {
+     "acc": 78.73264,
+     "brier": 0.13768,
+     "count": 362.18056,
+     "covered": 27.77778,
+     "hit": 54.16667,
+     "matches": 259.875,
+     "ms": 2.6531,
+     "partial": 48.54167,
+     "perfect": 9.72222,
+     "support": 34.72222
+    },
+    "dense": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.8338,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 79.03646,
+     "brier": 0.13825,
+     "count": 362.83333,
+     "covered": 20.83333,
+     "hit": 33.33333,
+     "matches": 259.875,
+     "ms": 2.3166,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 25.0
+    },
+    "max": {
+     "acc": 76.6276,
+     "brier": 0.14456,
+     "count": 362.375,
+     "covered": 33.33333,
+     "hit": 45.83333,
+     "matches": 259.875,
+     "ms": 2.6404,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 29.16667
+    },
+    "original": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "ms": 4.7808,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 79.03646,
+     "brier": 0.13682,
+     "count": 362.22222,
+     "covered": 31.94444,
+     "hit": 56.94444,
+     "matches": 259.875,
+     "ms": 2.48055,
+     "partial": 48.54167,
+     "perfect": 9.72222,
+     "support": 34.72222
+    },
+    "random": {
+     "acc": 75.95486,
+     "brier": 0.15352,
+     "count": 362.77778,
+     "covered": 1.38889,
+     "hit": 12.5,
+     "matches": 259.875,
+     "ms": 2.1084,
+     "partial": 48.54167,
+     "perfect": 4.16667,
+     "support": 19.44444
+    }
+   },
+   "parity": {
+    "birth": {
+     "acc": 87.84722,
+     "brier": 0.08099,
+     "count": 358.44444,
+     "covered": 2.77778,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.77545,
+     "partial": 44.0,
+     "perfect": 61.11111,
+     "support": 83.33333
+    },
+    "cover": {
+     "acc": 87.02257,
+     "brier": 0.08492,
+     "count": 358.41667,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.97895,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "dense": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.5815,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "marginal": {
+     "acc": 87.23958,
+     "brier": 0.0863,
+     "count": 358.33333,
+     "covered": 8.33333,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.45555,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "max": {
+     "acc": 87.63021,
+     "brier": 0.07869,
+     "count": 358.16667,
+     "covered": 16.66667,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.3576,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "original": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "ms": 6.38285,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "pair": {
+     "acc": 87.36979,
+     "brier": 0.0843,
+     "count": 358.55556,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.72775,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "random": {
+     "acc": 88.97569,
+     "brier": 0.07146,
+     "count": 358.66667,
+     "covered": 8.33333,
+     "hit": 86.11111,
+     "matches": 257.83333,
+     "ms": 2.19765,
+     "partial": 44.0,
+     "perfect": 66.66667,
+     "support": 86.11111
+    }
+   },
+   "parity4": {
+    "birth": {
+     "acc": 80.07812,
+     "brier": 0.1404,
+     "count": 361.58333,
+     "covered": 2.77778,
+     "hit": 94.44444,
+     "matches": 278.0,
+     "ms": 2.82065,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 69.44444
+    },
+    "cover": {
+     "acc": 79.16667,
+     "brier": 0.14581,
+     "count": 361.69444,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.5242,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "dense": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.5137,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 79.03646,
+     "brier": 0.14077,
+     "count": 361.66667,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.2447,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "max": {
+     "acc": 78.90625,
+     "brier": 0.1464,
+     "count": 362.33333,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.6135,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "original": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "ms": 5.5474,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 79.03646,
+     "brier": 0.14616,
+     "count": 361.83333,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.8785,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "random": {
+     "acc": 79.6441,
+     "brier": 0.1383,
+     "count": 362.05556,
+     "covered": 5.55556,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.1363,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 72.22222
+    }
+   },
+   "reuse": {
+    "birth": {
+     "acc": 87.5,
+     "brier": 0.0794,
+     "count": 362.41667,
+     "covered": 72.22222,
+     "hit": 91.66667,
+     "matches": 253.16667,
+     "ms": 3.03235,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "cover": {
+     "acc": 86.24132,
+     "brier": 0.09088,
+     "count": 361.58333,
+     "covered": 72.22222,
+     "hit": 91.66667,
+     "matches": 253.16667,
+     "ms": 2.80825,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 63.88889
+    },
+    "dense": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.8242,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 85.41667,
+     "brier": 0.08743,
+     "count": 362.91667,
+     "covered": 50.0,
+     "hit": 83.33333,
+     "matches": 253.16667,
+     "ms": 2.2588,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "max": {
+     "acc": 87.10938,
+     "brier": 0.08536,
+     "count": 363.25,
+     "covered": 75.0,
+     "hit": 83.33333,
+     "matches": 253.16667,
+     "ms": 2.5262,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "original": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "ms": 5.24395,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 86.76215,
+     "brier": 0.08868,
+     "count": 361.69444,
+     "covered": 72.22222,
+     "hit": 88.88889,
+     "matches": 253.16667,
+     "ms": 2.8733,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "random": {
+     "acc": 84.11458,
+     "brier": 0.09629,
+     "count": 362.97222,
+     "covered": 11.11111,
+     "hit": 33.33333,
+     "matches": 253.16667,
+     "ms": 2.33895,
+     "partial": 48.5,
+     "perfect": 16.66667,
+     "support": 44.44444
+    }
+   }
+  },
+  "hashes": {
+   "birth-7001": "cfa9fc2efef918ed754443383d468bee418e3548c88ce06507422f426091d120",
+   "birth-7013": "3615d7f8040e2347985821841c344db0e0480262d878aa716e5f10e3dad93242",
+   "birth-7027": "3f4a38b7d01bdf1e23394a724db0e4be03efbbcfe7fd4a69766c52b3b66c89be",
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583"
+  },
+  "max_probability_delta_dense": 1.2516975402832031e-06,
+  "n": 96,
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "open": {
+  "all": {
+   "birth": {
+    "acc": 78.36914,
+    "brier": 0.145,
+    "count": 369.75694,
+    "covered": 22.91667,
+    "hit": 65.27778,
+    "matches": 254.41667,
+    "ms": 3.6319,
+    "partial": 46.60417,
+    "perfect": 19.44444,
+    "support": 37.5
+   },
+   "cover": {
+    "acc": 78.76519,
+    "brier": 0.1436,
+    "count": 369.57292,
+    "covered": 28.125,
+    "hit": 74.53704,
+    "matches": 254.41667,
+    "ms": 3.5312,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 39.93056
+   },
+   "dense": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.4727,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "marginal": {
+    "acc": 77.57161,
+    "brier": 0.14719,
+    "count": 369.51042,
+    "covered": 13.54167,
+    "hit": 56.94444,
+    "matches": 254.41667,
+    "ms": 2.2362,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 37.5
+   },
+   "max": {
+    "acc": 79.02018,
+    "brier": 0.14183,
+    "count": 369.53125,
+    "covered": 31.25,
+    "hit": 69.44444,
+    "matches": 254.41667,
+    "ms": 2.3865,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 43.75
+   },
+   "original": {
+    "acc": 80.15951,
+    "brier": 0.13593,
+    "ms": 5.17285,
+    "perfect": 20.83333,
+    "support": 48.95833
+   },
+   "pair": {
+    "acc": 78.56988,
+    "brier": 0.14439,
+    "count": 369.56944,
+    "covered": 29.86111,
+    "hit": 74.07407,
+    "matches": 254.41667,
+    "ms": 3.58985,
+    "partial": 46.60417,
+    "perfect": 18.75,
+    "support": 40.625
+   },
+   "random": {
+    "acc": 76.57335,
+    "brier": 0.15286,
+    "count": 369.71875,
+    "covered": 4.51389,
+    "hit": 39.81481,
+    "matches": 254.41667,
+    "ms": 2.03925,
+    "partial": 46.60417,
+    "perfect": 13.88889,
+    "support": 32.29167
+   }
+  },
+  "family": {
+   "cascade": {
+    "birth": {
+     "acc": 72.52604,
+     "brier": 0.19623,
+     "count": 368.91667,
+     "covered": 5.55556,
+     "matches": 246.83333,
+     "ms": 3.7464,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "cover": {
+     "acc": 74.21875,
+     "brier": 0.19016,
+     "count": 369.08333,
+     "covered": 13.88889,
+     "matches": 246.83333,
+     "ms": 3.522,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "count": 2516.0,
+     "ms": 2.2296,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 72.52604,
+     "brier": 0.19617,
+     "count": 369.0,
+     "covered": 0.0,
+     "matches": 246.83333,
+     "ms": 1.9514,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 72.65625,
+     "brier": 0.19936,
+     "count": 368.91667,
+     "covered": 0.0,
+     "matches": 246.83333,
+     "ms": 2.00905,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 75.65104,
+     "brier": 0.17698,
+     "ms": 5.8507,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 74.52257,
+     "brier": 0.1879,
+     "count": 369.0,
+     "covered": 16.66667,
+     "matches": 246.83333,
+     "ms": 3.58175,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 69.31424,
+     "brier": 0.21081,
+     "count": 369.13889,
+     "covered": 5.55556,
+     "matches": 246.83333,
+     "ms": 2.2023,
+     "partial": 45.91667,
+     "perfect": 0.0,
+     "support": 11.11111
+    }
+   },
+   "fork": {
+    "birth": {
+     "acc": 79.77431,
+     "brier": 0.12819,
+     "count": 370.41667,
+     "covered": 38.88889,
+     "hit": 44.44444,
+     "matches": 252.33333,
+     "ms": 3.294,
+     "partial": 46.91667,
+     "perfect": 19.44444,
+     "support": 33.33333
+    },
+    "cover": {
+     "acc": 80.85938,
+     "brier": 0.12362,
+     "count": 370.55556,
+     "covered": 50.0,
+     "hit": 69.44444,
+     "matches": 252.33333,
+     "ms": 3.33805,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "dense": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 1.9571,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 78.25521,
+     "brier": 0.13459,
+     "count": 369.83333,
+     "covered": 8.33333,
+     "hit": 25.0,
+     "matches": 252.33333,
+     "ms": 1.909,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 25.0
+    },
+    "max": {
+     "acc": 82.42188,
+     "brier": 0.11637,
+     "count": 370.25,
+     "covered": 50.0,
+     "hit": 75.0,
+     "matches": 252.33333,
+     "ms": 2.2469,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "original": {
+     "acc": 82.68229,
+     "brier": 0.11573,
+     "ms": 4.7302,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 79.7309,
+     "brier": 0.12648,
+     "count": 370.80556,
+     "covered": 52.77778,
+     "hit": 66.66667,
+     "matches": 252.33333,
+     "ms": 3.4837,
+     "partial": 46.91667,
+     "perfect": 16.66667,
+     "support": 41.66667
+    },
+    "random": {
+     "acc": 73.69792,
+     "brier": 0.16704,
+     "count": 370.08333,
+     "covered": 2.77778,
+     "hit": 2.77778,
+     "matches": 252.33333,
+     "ms": 2.1354,
+     "partial": 46.91667,
+     "perfect": 0.0,
+     "support": 5.55556
+    }
+   },
+   "major_pairs": {
+    "birth": {
+     "acc": 63.84549,
+     "brier": 0.24365,
+     "count": 366.61111,
+     "covered": 19.44444,
+     "matches": 227.41667,
+     "ms": 3.9599,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "cover": {
+     "acc": 64.93056,
+     "brier": 0.24305,
+     "count": 366.52778,
+     "covered": 33.33333,
+     "matches": 227.41667,
+     "ms": 3.3709,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "count": 2516.0,
+     "ms": 2.2966,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 63.93229,
+     "brier": 0.24392,
+     "count": 366.08333,
+     "covered": 0.0,
+     "matches": 227.41667,
+     "ms": 2.50905,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 65.88542,
+     "brier": 0.23293,
+     "count": 366.33333,
+     "covered": 41.66667,
+     "matches": 227.41667,
+     "ms": 2.61385,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "original": {
+     "acc": 63.41146,
+     "brier": 0.24586,
+     "ms": 5.1567,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 64.75694,
+     "brier": 0.24264,
+     "count": 366.55556,
+     "covered": 33.33333,
+     "matches": 227.41667,
+     "ms": 3.8343,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 63.88889,
+     "brier": 0.23719,
+     "count": 366.55556,
+     "covered": 0.0,
+     "matches": 227.41667,
+     "ms": 2.00335,
+     "partial": 42.91667,
+     "perfect": 0.0,
+     "support": 2.77778
+    }
+   },
+   "novel": {
+    "birth": {
+     "acc": 78.0599,
+     "brier": 0.14423,
+     "count": 371.43056,
+     "covered": 20.83333,
+     "hit": 38.88889,
+     "matches": 259.875,
+     "ms": 3.57835,
+     "partial": 48.54167,
+     "perfect": 6.94444,
+     "support": 23.61111
+    },
+    "cover": {
+     "acc": 78.81944,
+     "brier": 0.13759,
+     "count": 370.69444,
+     "covered": 27.77778,
+     "hit": 55.55556,
+     "matches": 259.875,
+     "ms": 3.37955,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 30.55556
+    },
+    "dense": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.4867,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 77.40885,
+     "brier": 0.14473,
+     "count": 371.20833,
+     "covered": 20.83333,
+     "hit": 29.16667,
+     "matches": 259.875,
+     "ms": 2.1002,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 25.0
+    },
+    "max": {
+     "acc": 76.88802,
+     "brier": 0.1457,
+     "count": 371.20833,
+     "covered": 33.33333,
+     "hit": 37.5,
+     "matches": 259.875,
+     "ms": 2.0063,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 29.16667
+    },
+    "original": {
+     "acc": 81.83594,
+     "brier": 0.12116,
+     "ms": 4.30395,
+     "perfect": 20.83333,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 78.45052,
+     "brier": 0.14038,
+     "count": 370.63889,
+     "covered": 31.94444,
+     "hit": 55.55556,
+     "matches": 259.875,
+     "ms": 3.34305,
+     "partial": 48.54167,
+     "perfect": 8.33333,
+     "support": 31.94444
+    },
+    "random": {
+     "acc": 76.41059,
+     "brier": 0.15011,
+     "count": 371.43056,
+     "covered": 1.38889,
+     "hit": 13.88889,
+     "matches": 259.875,
+     "ms": 1.82685,
+     "partial": 48.54167,
+     "perfect": 5.55556,
+     "support": 19.44444
+    }
+   },
+   "parity": {
+    "birth": {
+     "acc": 87.5434,
+     "brier": 0.08068,
+     "count": 367.0,
+     "covered": 2.77778,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 3.71305,
+     "partial": 44.0,
+     "perfect": 61.11111,
+     "support": 83.33333
+    },
+    "cover": {
+     "acc": 87.10938,
+     "brier": 0.084,
+     "count": 367.30556,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 3.70655,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "dense": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.55605,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "marginal": {
+     "acc": 86.84896,
+     "brier": 0.08393,
+     "count": 367.66667,
+     "covered": 8.33333,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.26185,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "max": {
+     "acc": 89.71354,
+     "brier": 0.06978,
+     "count": 365.91667,
+     "covered": 16.66667,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 2.9654,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 91.66667
+    },
+    "original": {
+     "acc": 89.45312,
+     "brier": 0.07181,
+     "ms": 5.78295,
+     "perfect": 50.0,
+     "support": 91.66667
+    },
+    "pair": {
+     "acc": 87.15278,
+     "brier": 0.08409,
+     "count": 367.16667,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 257.83333,
+     "ms": 4.3073,
+     "partial": 44.0,
+     "perfect": 58.33333,
+     "support": 83.33333
+    },
+    "random": {
+     "acc": 88.62847,
+     "brier": 0.0732,
+     "count": 367.25,
+     "covered": 8.33333,
+     "hit": 86.11111,
+     "matches": 257.83333,
+     "ms": 2.16835,
+     "partial": 44.0,
+     "perfect": 63.88889,
+     "support": 83.33333
+    }
+   },
+   "parity4": {
+    "birth": {
+     "acc": 79.42708,
+     "brier": 0.14181,
+     "count": 370.75,
+     "covered": 2.77778,
+     "hit": 94.44444,
+     "matches": 278.0,
+     "ms": 3.7661,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 69.44444
+    },
+    "cover": {
+     "acc": 78.21181,
+     "brier": 0.14757,
+     "count": 370.72222,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 3.73415,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "dense": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.83975,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 78.77604,
+     "brier": 0.14049,
+     "count": 369.91667,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.43785,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "max": {
+     "acc": 80.46875,
+     "brier": 0.1397,
+     "count": 371.0,
+     "covered": 0.0,
+     "hit": 100.0,
+     "matches": 278.0,
+     "ms": 2.6954,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "original": {
+     "acc": 79.42708,
+     "brier": 0.14606,
+     "ms": 5.5478,
+     "perfect": 16.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 78.1684,
+     "brier": 0.14819,
+     "count": 370.5,
+     "covered": 0.0,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 3.7524,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "random": {
+     "acc": 79.60069,
+     "brier": 0.13829,
+     "count": 370.58333,
+     "covered": 5.55556,
+     "hit": 91.66667,
+     "matches": 278.0,
+     "ms": 2.1969,
+     "partial": 47.5,
+     "perfect": 16.66667,
+     "support": 72.22222
+    }
+   },
+   "reuse": {
+    "birth": {
+     "acc": 87.71701,
+     "brier": 0.08098,
+     "count": 371.5,
+     "covered": 72.22222,
+     "hit": 91.66667,
+     "matches": 253.16667,
+     "ms": 3.44085,
+     "partial": 48.5,
+     "perfect": 44.44444,
+     "support": 66.66667
+    },
+    "cover": {
+     "acc": 87.15278,
+     "brier": 0.08524,
+     "count": 371.0,
+     "covered": 72.22222,
+     "hit": 91.66667,
+     "matches": 253.16667,
+     "ms": 3.5206,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "dense": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.71435,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "marginal": {
+     "acc": 85.41667,
+     "brier": 0.08899,
+     "count": 371.16667,
+     "covered": 50.0,
+     "hit": 83.33333,
+     "matches": 253.16667,
+     "ms": 2.04235,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "max": {
+     "acc": 87.23958,
+     "brier": 0.08513,
+     "count": 371.41667,
+     "covered": 75.0,
+     "hit": 83.33333,
+     "matches": 253.16667,
+     "ms": 1.77575,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "original": {
+     "acc": 86.97917,
+     "brier": 0.08867,
+     "ms": 5.11825,
+     "perfect": 41.66667,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 87.32639,
+     "brier": 0.08509,
+     "count": 371.25,
+     "covered": 72.22222,
+     "hit": 91.66667,
+     "matches": 253.16667,
+     "ms": 3.24615,
+     "partial": 48.5,
+     "perfect": 41.66667,
+     "support": 69.44444
+    },
+    "random": {
+     "acc": 84.63542,
+     "brier": 0.0961,
+     "count": 371.27778,
+     "covered": 11.11111,
+     "hit": 30.55556,
+     "matches": 253.16667,
+     "ms": 1.8503,
+     "partial": 48.5,
+     "perfect": 19.44444,
+     "support": 44.44444
+    }
+   }
+  },
+  "hashes": {
+   "birth-7001": "cfa9fc2efef918ed754443383d468bee418e3548c88ce06507422f426091d120",
+   "birth-7013": "3615d7f8040e2347985821841c344db0e0480262d878aa716e5f10e3dad93242",
+   "birth-7027": "3f4a38b7d01bdf1e23394a724db0e4be03efbbcfe7fd4a69766c52b3b66c89be",
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583"
+  },
+  "max_probability_delta_dense": 1.2516975402832031e-06,
+  "n": 96,
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "scientifically_complete": false,
+ "test": {
+  "all": {
+   "alone": {
+    "acc": 77.42513,
+    "brier": 0.14942,
+    "count": 181.86458,
+    "hit": 34.72222,
+    "matches": 251.46181,
+    "ms": 1.49065,
+    "partial": 45.86806,
+    "perfect": 14.58333,
+    "support": 30.20833
+   },
+   "birth": {
+    "acc": 79.31134,
+    "brier": 0.14185,
+    "count": 305.39352,
+    "covered": 23.72685,
+    "hit": 59.25926,
+    "matches": 251.46181,
+    "ms": 2.3245,
+    "partial": 45.86806,
+    "perfect": 22.4537,
+    "support": 39.69907
+   },
+   "cover": {
+    "acc": 80.73821,
+    "brier": 0.13466,
+    "count": 305.34838,
+    "covered": 36.9213,
+    "hit": 70.67901,
+    "matches": 251.46181,
+    "ms": 2.289,
+    "partial": 45.86806,
+    "perfect": 26.04167,
+    "support": 45.02315
+   },
+   "dense": {
+    "acc": 81.58637,
+    "brier": 0.12879,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.25445,
+    "perfect": 26.38889,
+    "support": 51.73611
+   },
+   "energy": {
+    "acc": 80.32227,
+    "brier": 0.13651,
+    "count": 305.22569,
+    "covered": 37.84722,
+    "hit": 69.44444,
+    "matches": 251.46181,
+    "ms": 2.1588,
+    "partial": 45.86806,
+    "perfect": 25.0,
+    "support": 44.44444
+   },
+   "grown50": {
+    "acc": 71.88585,
+    "brier": 0.1931,
+    "ms": 75.1085,
+    "perfect": 7.11806,
+    "support": 12.32639
+   },
+   "marginal": {
+    "acc": 78.71636,
+    "brier": 0.14731,
+    "count": 305.39583,
+    "covered": 13.88889,
+    "hit": 49.53704,
+    "matches": 251.46181,
+    "ms": 2.0829,
+    "partial": 45.86806,
+    "perfect": 18.40278,
+    "support": 34.72222
+   },
+   "max": {
+    "acc": 80.05642,
+    "brier": 0.13637,
+    "count": 305.28819,
+    "covered": 36.80556,
+    "hit": 67.12963,
+    "matches": 251.46181,
+    "ms": 2.0993,
+    "partial": 45.86806,
+    "perfect": 23.95833,
+    "support": 43.40278
+   },
+   "mirror4": {
+    "acc": 80.9715,
+    "brier": 0.13448,
+    "ms": 8.563,
+    "perfect": 21.64352,
+    "support": 44.3287
+   },
+   "mixed": {
+    "acc": 81.07277,
+    "brier": 0.13257,
+    "count": 360.23032,
+    "covered": 37.73148,
+    "hit": 79.93827,
+    "matches": 251.46181,
+    "ms": 2.40305,
+    "partial": 45.86806,
+    "perfect": 26.27315,
+    "support": 48.95833
+   },
+   "moments20": {
+    "acc": 71.84516,
+    "brier": 0.19288,
+    "ms": 30.3813,
+    "perfect": 6.94444,
+    "support": 12.32639
+   },
+   "original": {
+    "acc": 81.58637,
+    "brier": 0.12879,
+    "ms": 4.7808,
+    "perfect": 26.38889,
+    "support": 51.73611
+   },
+   "pair": {
+    "acc": 80.74002,
+    "brier": 0.13443,
+    "count": 305.35648,
+    "covered": 37.73148,
+    "hit": 71.14198,
+    "matches": 251.46181,
+    "ms": 2.35745,
+    "partial": 45.86806,
+    "perfect": 26.15741,
+    "support": 45.25463
+   },
+   "plain": {
+    "acc": 71.78639,
+    "brier": 0.18655,
+    "count": 262.0,
+    "covered": 37.73148,
+    "hit": 40.4321,
+    "ms": 1.4266,
+    "perfect": 13.54167,
+    "support": 26.04167
+   },
+   "random": {
+    "acc": 77.59512,
+    "brier": 0.14957,
+    "count": 305.50347,
+    "covered": 4.05093,
+    "hit": 38.11728,
+    "matches": 251.46181,
+    "ms": 1.90755,
+    "partial": 45.86806,
+    "perfect": 15.27778,
+    "support": 30.20833
+   },
+   "static4": {
+    "acc": 81.25,
+    "brier": 0.13529,
+    "ms": 8.37575,
+    "perfect": 21.41204,
+    "support": 46.52778
+   },
+   "w4": {
+    "acc": 78.68562,
+    "brier": 0.14704,
+    "ms": 3.7257,
+    "perfect": 13.54167,
+    "support": 29.28241
+   }
+  },
+  "family": {
+   "cascade": {
+    "alone": {
+     "acc": 68.53299,
+     "brier": 0.2101,
+     "count": 183.22222,
+     "matches": 254.61111,
+     "ms": 1.52905,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "birth": {
+     "acc": 69.84954,
+     "brier": 0.20932,
+     "count": 306.46296,
+     "covered": 8.33333,
+     "matches": 254.61111,
+     "ms": 2.2986,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "cover": {
+     "acc": 72.52604,
+     "brier": 0.19551,
+     "count": 306.5,
+     "covered": 24.07407,
+     "matches": 254.61111,
+     "ms": 2.3089,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 3.7037
+    },
+    "dense": {
+     "acc": 74.08854,
+     "brier": 0.18544,
+     "count": 2516.0,
+     "ms": 2.25625,
+     "perfect": 0.0,
+     "support": 22.22222
+    },
+    "energy": {
+     "acc": 72.69965,
+     "brier": 0.19518,
+     "count": 306.30556,
+     "covered": 16.66667,
+     "matches": 254.61111,
+     "ms": 2.26785,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "grown50": {
+     "acc": 69.76997,
+     "brier": 0.21381,
+     "ms": 76.00235,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "marginal": {
+     "acc": 69.09722,
+     "brier": 0.21742,
+     "count": 306.83333,
+     "covered": 2.77778,
+     "matches": 254.61111,
+     "ms": 2.1417,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "max": {
+     "acc": 71.18056,
+     "brier": 0.20291,
+     "count": 306.47222,
+     "covered": 16.66667,
+     "matches": 254.61111,
+     "ms": 1.824,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "mirror4": {
+     "acc": 71.71586,
+     "brier": 0.2005,
+     "ms": 9.26365,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "mixed": {
+     "acc": 72.03414,
+     "brier": 0.19919,
+     "count": 361.26852,
+     "covered": 24.07407,
+     "matches": 254.61111,
+     "ms": 2.28905,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "moments20": {
+     "acc": 69.70486,
+     "brier": 0.21408,
+     "ms": 30.96465,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "original": {
+     "acc": 74.08854,
+     "brier": 0.18544,
+     "ms": 4.9306,
+     "perfect": 0.0,
+     "support": 22.22222
+    },
+    "pair": {
+     "acc": 72.39583,
+     "brier": 0.19556,
+     "count": 306.48148,
+     "covered": 24.07407,
+     "matches": 254.61111,
+     "ms": 2.52495,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 3.7037
+    },
+    "plain": {
+     "acc": 72.62731,
+     "brier": 0.19487,
+     "count": 262.0,
+     "covered": 24.07407,
+     "ms": 1.40845,
+     "perfect": 0.0,
+     "support": 3.7037
+    },
+    "random": {
+     "acc": 68.40278,
+     "brier": 0.21119,
+     "count": 306.83333,
+     "covered": 0.0,
+     "matches": 254.61111,
+     "ms": 1.8946,
+     "partial": 47.22222,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "static4": {
+     "acc": 72.19329,
+     "brier": 0.20084,
+     "ms": 8.86055,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "w4": {
+     "acc": 70.54398,
+     "brier": 0.20499,
+     "ms": 3.7029,
+     "perfect": 0.0,
+     "support": 0.92593
+    }
+   },
+   "fork": {
+    "alone": {
+     "acc": 75.30382,
+     "brier": 0.1627,
+     "count": 182.94444,
+     "hit": 5.55556,
+     "matches": 250.27778,
+     "ms": 1.2683,
+     "partial": 46.94444,
+     "perfect": 0.0,
+     "support": 22.22222
+    },
+    "birth": {
+     "acc": 79.96238,
+     "brier": 0.13289,
+     "count": 306.59259,
+     "covered": 41.66667,
+     "hit": 47.22222,
+     "matches": 250.27778,
+     "ms": 1.98435,
+     "partial": 46.94444,
+     "perfect": 14.81481,
+     "support": 40.74074
+    },
+    "cover": {
+     "acc": 82.2772,
+     "brier": 0.11773,
+     "count": 306.47222,
+     "covered": 70.37037,
+     "hit": 73.14815,
+     "matches": 250.27778,
+     "ms": 1.96105,
+     "partial": 46.94444,
+     "perfect": 20.37037,
+     "support": 58.33333
+    },
+    "dense": {
+     "acc": 83.15972,
+     "brier": 0.11545,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 1.91265,
+     "perfect": 22.22222,
+     "support": 61.11111
+    },
+    "energy": {
+     "acc": 81.55382,
+     "brier": 0.12194,
+     "count": 306.19444,
+     "covered": 66.66667,
+     "hit": 69.44444,
+     "matches": 250.27778,
+     "ms": 2.0056,
+     "partial": 46.94444,
+     "perfect": 19.44444,
+     "support": 55.55556
+    },
+    "grown50": {
+     "acc": 73.26389,
+     "brier": 0.18401,
+     "ms": 67.9104,
+     "perfect": 1.38889,
+     "support": 6.94444
+    },
+    "marginal": {
+     "acc": 77.95139,
+     "brier": 0.15224,
+     "count": 306.58333,
+     "covered": 22.22222,
+     "hit": 27.77778,
+     "matches": 250.27778,
+     "ms": 1.89465,
+     "partial": 46.94444,
+     "perfect": 5.55556,
+     "support": 30.55556
+    },
+    "max": {
+     "acc": 81.68403,
+     "brier": 0.12376,
+     "count": 306.16667,
+     "covered": 61.11111,
+     "hit": 63.88889,
+     "matches": 250.27778,
+     "ms": 1.86215,
+     "partial": 46.94444,
+     "perfect": 16.66667,
+     "support": 50.0
+    },
+    "mirror4": {
+     "acc": 83.13079,
+     "brier": 0.11619,
+     "ms": 7.01145,
+     "perfect": 23.14815,
+     "support": 49.07407
+    },
+    "mixed": {
+     "acc": 82.06019,
+     "brier": 0.1164,
+     "count": 361.15741,
+     "covered": 69.44444,
+     "hit": 78.7037,
+     "matches": 250.27778,
+     "ms": 2.09825,
+     "partial": 46.94444,
+     "perfect": 21.2963,
+     "support": 61.11111
+    },
+    "moments20": {
+     "acc": 73.19878,
+     "brier": 0.18393,
+     "ms": 26.8572,
+     "perfect": 1.38889,
+     "support": 5.55556
+    },
+    "original": {
+     "acc": 83.15972,
+     "brier": 0.11545,
+     "ms": 4.4116,
+     "perfect": 22.22222,
+     "support": 61.11111
+    },
+    "pair": {
+     "acc": 82.33507,
+     "brier": 0.11607,
+     "count": 306.4537,
+     "covered": 69.44444,
+     "hit": 72.22222,
+     "matches": 250.27778,
+     "ms": 2.09245,
+     "partial": 46.94444,
+     "perfect": 20.37037,
+     "support": 57.40741
+    },
+    "plain": {
+     "acc": 80.87384,
+     "brier": 0.1258,
+     "count": 262.0,
+     "covered": 69.44444,
+     "hit": 69.44444,
+     "ms": 1.2829,
+     "perfect": 20.37037,
+     "support": 54.62963
+    },
+    "random": {
+     "acc": 75.65104,
+     "brier": 0.16206,
+     "count": 306.38889,
+     "covered": 4.62963,
+     "hit": 10.18519,
+     "matches": 250.27778,
+     "ms": 1.64685,
+     "partial": 46.94444,
+     "perfect": 1.85185,
+     "support": 20.37037
+    },
+    "static4": {
+     "acc": 84.17245,
+     "brier": 0.11257,
+     "ms": 7.0734,
+     "perfect": 25.92593,
+     "support": 50.0
+    },
+    "w4": {
+     "acc": 77.08333,
+     "brier": 0.15605,
+     "ms": 3.01375,
+     "perfect": 3.7037,
+     "support": 9.25926
+    }
+   },
+   "major_pairs": {
+    "alone": {
+     "acc": 67.27431,
+     "brier": 0.21929,
+     "count": 180.94444,
+     "matches": 240.52778,
+     "ms": 1.5554,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "birth": {
+     "acc": 67.6794,
+     "brier": 0.22718,
+     "count": 304.87037,
+     "covered": 12.03704,
+     "matches": 240.52778,
+     "ms": 2.3402,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 10.18519
+    },
+    "cover": {
+     "acc": 67.89641,
+     "brier": 0.22766,
+     "count": 305.02778,
+     "covered": 34.25926,
+     "matches": 240.52778,
+     "ms": 2.2723,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "dense": {
+     "acc": 66.05903,
+     "brier": 0.2315,
+     "count": 2516.0,
+     "ms": 2.31045,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "energy": {
+     "acc": 67.96875,
+     "brier": 0.22701,
+     "count": 304.66667,
+     "covered": 36.11111,
+     "matches": 240.52778,
+     "ms": 1.90285,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "grown50": {
+     "acc": 68.14236,
+     "brier": 0.22808,
+     "ms": 74.7973,
+     "perfect": 0.0,
+     "support": 4.16667
+    },
+    "marginal": {
+     "acc": 67.44792,
+     "brier": 0.22632,
+     "count": 304.38889,
+     "covered": 0.0,
+     "matches": 240.52778,
+     "ms": 1.9711,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "max": {
+     "acc": 67.70833,
+     "brier": 0.21953,
+     "count": 304.33333,
+     "covered": 47.22222,
+     "matches": 240.52778,
+     "ms": 2.0808,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 16.66667
+    },
+    "mirror4": {
+     "acc": 68.24363,
+     "brier": 0.22475,
+     "ms": 9.00745,
+     "perfect": 0.0,
+     "support": 6.48148
+    },
+    "mixed": {
+     "acc": 68.47512,
+     "brier": 0.22668,
+     "count": 359.66667,
+     "covered": 35.18519,
+     "matches": 240.52778,
+     "ms": 2.6329,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "moments20": {
+     "acc": 68.14236,
+     "brier": 0.22817,
+     "ms": 30.1461,
+     "perfect": 0.0,
+     "support": 4.16667
+    },
+    "original": {
+     "acc": 66.05903,
+     "brier": 0.2315,
+     "ms": 4.6969,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "pair": {
+     "acc": 67.92535,
+     "brier": 0.22799,
+     "count": 304.85185,
+     "covered": 35.18519,
+     "matches": 240.52778,
+     "ms": 2.30925,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "plain": {
+     "acc": 67.69387,
+     "brier": 0.22827,
+     "count": 262.0,
+     "covered": 35.18519,
+     "ms": 1.4308,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "random": {
+     "acc": 67.01389,
+     "brier": 0.22439,
+     "count": 304.66667,
+     "covered": 0.0,
+     "matches": 240.52778,
+     "ms": 1.9114,
+     "partial": 44.94444,
+     "perfect": 0.0,
+     "support": 4.62963
+    },
+    "static4": {
+     "acc": 68.18576,
+     "brier": 0.22837,
+     "ms": 8.3485,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "w4": {
+     "acc": 65.48032,
+     "brier": 0.22947,
+     "ms": 3.5715,
+     "perfect": 0.0,
+     "support": 4.62963
+    }
+   },
+   "novel": {
+    "alone": {
+     "acc": 75.56424,
+     "brier": 0.16329,
+     "count": 181.48611,
+     "hit": 4.16667,
+     "matches": 242.29167,
+     "ms": 1.33705,
+     "partial": 45.48611,
+     "perfect": 2.77778,
+     "support": 12.5
+    },
+    "birth": {
+     "acc": 77.92969,
+     "brier": 0.14969,
+     "count": 305.04167,
+     "covered": 26.85185,
+     "hit": 29.16667,
+     "matches": 242.29167,
+     "ms": 2.103,
+     "partial": 45.48611,
+     "perfect": 11.11111,
+     "support": 25.0
+    },
+    "cover": {
+     "acc": 80.82321,
+     "brier": 0.13446,
+     "count": 304.93981,
+     "covered": 43.51852,
+     "hit": 44.44444,
+     "matches": 242.29167,
+     "ms": 2.0964,
+     "partial": 45.48611,
+     "perfect": 18.98148,
+     "support": 34.72222
+    },
+    "dense": {
+     "acc": 82.42188,
+     "brier": 0.12216,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.07355,
+     "perfect": 22.22222,
+     "support": 45.83333
+    },
+    "energy": {
+     "acc": 79.6875,
+     "brier": 0.13943,
+     "count": 304.93056,
+     "covered": 41.66667,
+     "hit": 44.44444,
+     "matches": 242.29167,
+     "ms": 1.90315,
+     "partial": 45.48611,
+     "perfect": 18.05556,
+     "support": 33.33333
+    },
+    "grown50": {
+     "acc": 75.36892,
+     "brier": 0.17471,
+     "ms": 69.46385,
+     "perfect": 1.38889,
+     "support": 4.86111
+    },
+    "marginal": {
+     "acc": 77.51736,
+     "brier": 0.15594,
+     "count": 305.15278,
+     "covered": 16.66667,
+     "hit": 16.66667,
+     "matches": 242.29167,
+     "ms": 1.85665,
+     "partial": 45.48611,
+     "perfect": 5.55556,
+     "support": 18.05556
+    },
+    "max": {
+     "acc": 79.92622,
+     "brier": 0.13699,
+     "count": 305.0,
+     "covered": 37.5,
+     "hit": 41.66667,
+     "matches": 242.29167,
+     "ms": 1.9533,
+     "partial": 45.48611,
+     "perfect": 16.66667,
+     "support": 30.55556
+    },
+    "mirror4": {
+     "acc": 80.62789,
+     "brier": 0.13646,
+     "ms": 7.61465,
+     "perfect": 13.42593,
+     "support": 32.87037
+    },
+    "mixed": {
+     "acc": 81.51765,
+     "brier": 0.12904,
+     "count": 359.90741,
+     "covered": 44.44444,
+     "hit": 61.57407,
+     "matches": 242.29167,
+     "ms": 2.11405,
+     "partial": 45.48611,
+     "perfect": 19.44444,
+     "support": 43.51852
+    },
+    "moments20": {
+     "acc": 75.35807,
+     "brier": 0.17446,
+     "ms": 28.076,
+     "perfect": 0.69444,
+     "support": 4.86111
+    },
+    "original": {
+     "acc": 82.42188,
+     "brier": 0.12216,
+     "ms": 4.4037,
+     "perfect": 22.22222,
+     "support": 45.83333
+    },
+    "pair": {
+     "acc": 80.8015,
+     "brier": 0.13432,
+     "count": 305.03704,
+     "covered": 44.44444,
+     "hit": 46.2963,
+     "matches": 242.29167,
+     "ms": 2.11155,
+     "partial": 45.48611,
+     "perfect": 19.44444,
+     "support": 36.11111
+    },
+    "plain": {
+     "acc": 79.70197,
+     "brier": 0.13964,
+     "count": 262.0,
+     "covered": 44.44444,
+     "hit": 44.44444,
+     "ms": 1.30195,
+     "perfect": 18.05556,
+     "support": 34.72222
+    },
+    "random": {
+     "acc": 75.91146,
+     "brier": 0.16112,
+     "count": 305.09722,
+     "covered": 3.7037,
+     "hit": 7.87037,
+     "matches": 242.29167,
+     "ms": 1.78655,
+     "partial": 45.48611,
+     "perfect": 2.31481,
+     "support": 13.42593
+    },
+    "static4": {
+     "acc": 80.96788,
+     "brier": 0.13802,
+     "ms": 7.4211,
+     "perfect": 13.88889,
+     "support": 37.96296
+    },
+    "w4": {
+     "acc": 76.73611,
+     "brier": 0.16119,
+     "ms": 3.273,
+     "perfect": 1.38889,
+     "support": 9.25926
+    }
+   },
+   "parity": {
+    "alone": {
+     "acc": 87.5434,
+     "brier": 0.07925,
+     "count": 180.52778,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 1.63275,
+     "partial": 44.52778,
+     "perfect": 66.66667,
+     "support": 80.55556
+    },
+    "birth": {
+     "acc": 86.27025,
+     "brier": 0.0909,
+     "count": 304.06481,
+     "covered": 3.7037,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.50675,
+     "partial": 44.52778,
+     "perfect": 66.66667,
+     "support": 75.0
+    },
+    "cover": {
+     "acc": 86.19792,
+     "brier": 0.09326,
+     "count": 303.91667,
+     "covered": 0.0,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.61165,
+     "partial": 44.52778,
+     "perfect": 66.66667,
+     "support": 75.0
+    },
+    "dense": {
+     "acc": 89.14931,
+     "brier": 0.0767,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.67735,
+     "perfect": 58.33333,
+     "support": 86.11111
+    },
+    "energy": {
+     "acc": 86.41493,
+     "brier": 0.09052,
+     "count": 303.94444,
+     "covered": 16.66667,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.32165,
+     "partial": 44.52778,
+     "perfect": 63.88889,
+     "support": 75.0
+    },
+    "grown50": {
+     "acc": 77.77778,
+     "brier": 0.15031,
+     "ms": 77.88005,
+     "perfect": 41.66667,
+     "support": 48.61111
+    },
+    "marginal": {
+     "acc": 86.80556,
+     "brier": 0.08924,
+     "count": 304.30556,
+     "covered": 2.77778,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.35915,
+     "partial": 44.52778,
+     "perfect": 63.88889,
+     "support": 80.55556
+    },
+    "max": {
+     "acc": 86.54514,
+     "brier": 0.08983,
+     "count": 304.11111,
+     "covered": 11.11111,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.0161,
+     "partial": 44.52778,
+     "perfect": 63.88889,
+     "support": 75.0
+    },
+    "mirror4": {
+     "acc": 90.42245,
+     "brier": 0.06589,
+     "ms": 9.7971,
+     "perfect": 57.40741,
+     "support": 87.96296
+    },
+    "mixed": {
+     "acc": 87.0515,
+     "brier": 0.0902,
+     "count": 359.17593,
+     "covered": 1.85185,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.5702,
+     "partial": 44.52778,
+     "perfect": 63.88889,
+     "support": 77.77778
+    },
+    "moments20": {
+     "acc": 77.88628,
+     "brier": 0.14846,
+     "ms": 30.8166,
+     "perfect": 41.66667,
+     "support": 50.0
+    },
+    "original": {
+     "acc": 89.14931,
+     "brier": 0.0767,
+     "ms": 5.1208,
+     "perfect": 58.33333,
+     "support": 86.11111
+    },
+    "pair": {
+     "acc": 86.386,
+     "brier": 0.09311,
+     "count": 304.00926,
+     "covered": 1.85185,
+     "hit": 83.33333,
+     "matches": 263.86111,
+     "ms": 2.63685,
+     "partial": 44.52778,
+     "perfect": 66.66667,
+     "support": 75.0
+    },
+    "plain": {
+     "acc": 51.0706,
+     "brier": 0.30721,
+     "count": 262.0,
+     "covered": 1.85185,
+     "hit": 1.85185,
+     "ms": 1.5104,
+     "perfect": 1.85185,
+     "support": 1.85185
+    },
+    "random": {
+     "acc": 87.4566,
+     "brier": 0.08223,
+     "count": 304.25926,
+     "covered": 8.33333,
+     "hit": 84.25926,
+     "matches": 263.86111,
+     "ms": 1.94625,
+     "partial": 44.52778,
+     "perfect": 66.66667,
+     "support": 79.62963
+    },
+    "static4": {
+     "acc": 90.87095,
+     "brier": 0.06562,
+     "ms": 8.75295,
+     "perfect": 55.55556,
+     "support": 88.88889
+    },
+    "w4": {
+     "acc": 90.40799,
+     "brier": 0.06592,
+     "ms": 4.2825,
+     "perfect": 53.7037,
+     "support": 86.11111
+    }
+   },
+   "parity4": {
+    "alone": {
+     "acc": 84.59201,
+     "brier": 0.10335,
+     "count": 182.94444,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 1.6467,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "birth": {
+     "acc": 84.57755,
+     "brier": 0.10623,
+     "count": 306.18519,
+     "covered": 7.40741,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.7204,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "cover": {
+     "acc": 84.53414,
+     "brier": 0.10764,
+     "count": 306.27778,
+     "covered": 3.7037,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.86355,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "dense": {
+     "acc": 83.68056,
+     "brier": 0.11647,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.53515,
+     "perfect": 30.55556,
+     "support": 75.0
+    },
+    "energy": {
+     "acc": 84.11458,
+     "brier": 0.11217,
+     "count": 306.30556,
+     "covered": 8.33333,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.6175,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "grown50": {
+     "acc": 50.0651,
+     "brier": 0.32216,
+     "ms": 81.0566,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 84.63542,
+     "brier": 0.10625,
+     "count": 305.97222,
+     "covered": 0.0,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.40565,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "max": {
+     "acc": 83.89757,
+     "brier": 0.11135,
+     "count": 306.41667,
+     "covered": 11.11111,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.52,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "mirror4": {
+     "acc": 82.11806,
+     "brier": 0.12845,
+     "ms": 9.8733,
+     "perfect": 25.0,
+     "support": 71.2963
+    },
+    "mixed": {
+     "acc": 84.05671,
+     "brier": 0.10973,
+     "count": 361.05556,
+     "covered": 4.62963,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.77915,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "moments20": {
+     "acc": 50.0651,
+     "brier": 0.32237,
+     "ms": 34.27865,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 83.68056,
+     "brier": 0.11647,
+     "ms": 5.39125,
+     "perfect": 30.55556,
+     "support": 75.0
+    },
+    "pair": {
+     "acc": 84.54861,
+     "brier": 0.10752,
+     "count": 306.31481,
+     "covered": 4.62963,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.7363,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "plain": {
+     "acc": 52.12674,
+     "brier": 0.29107,
+     "count": 262.0,
+     "covered": 4.62963,
+     "hit": 4.62963,
+     "ms": 1.79755,
+     "perfect": 0.0,
+     "support": 4.62963
+    },
+    "random": {
+     "acc": 84.64988,
+     "brier": 0.10418,
+     "count": 306.78704,
+     "covered": 3.7037,
+     "hit": 97.22222,
+     "matches": 277.44444,
+     "ms": 2.05525,
+     "partial": 46.97222,
+     "perfect": 30.55556,
+     "support": 77.77778
+    },
+    "static4": {
+     "acc": 81.97338,
+     "brier": 0.13167,
+     "ms": 9.76875,
+     "perfect": 20.37037,
+     "support": 74.07407
+    },
+    "w4": {
+     "acc": 85.30093,
+     "brier": 0.10993,
+     "ms": 4.27185,
+     "perfect": 25.0,
+     "support": 82.40741
+    }
+   },
+   "reuse": {
+    "alone": {
+     "acc": 85.02604,
+     "brier": 0.09406,
+     "count": 181.36111,
+     "hit": 13.88889,
+     "matches": 240.38889,
+     "ms": 1.5199,
+     "partial": 45.36111,
+     "perfect": 13.88889,
+     "support": 25.0
+    },
+    "birth": {
+     "acc": 90.29225,
+     "brier": 0.06889,
+     "count": 304.88889,
+     "covered": 62.96296,
+     "hit": 69.44444,
+     "matches": 240.38889,
+     "ms": 2.46465,
+     "partial": 45.36111,
+     "perfect": 45.37037,
+     "support": 58.33333
+    },
+    "cover": {
+     "acc": 90.82755,
+     "brier": 0.06656,
+     "count": 304.71296,
+     "covered": 75.92593,
+     "hit": 81.48148,
+     "matches": 240.38889,
+     "ms": 2.3654,
+     "partial": 45.36111,
+     "perfect": 52.77778,
+     "support": 67.59259
+    },
+    "dense": {
+     "acc": 91.71007,
+     "brier": 0.06047,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.36405,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "energy": {
+     "acc": 90.45139,
+     "brier": 0.06638,
+     "count": 304.52778,
+     "covered": 75.0,
+     "hit": 77.77778,
+     "matches": 240.38889,
+     "ms": 2.6621,
+     "partial": 45.36111,
+     "perfect": 50.0,
+     "support": 66.66667
+    },
+    "grown50": {
+     "acc": 85.32986,
+     "brier": 0.09702,
+     "ms": 78.25725,
+     "perfect": 11.11111,
+     "support": 26.38889
+    },
+    "marginal": {
+     "acc": 88.75868,
+     "brier": 0.07514,
+     "count": 304.77778,
+     "covered": 50.0,
+     "hit": 55.55556,
+     "matches": 240.38889,
+     "ms": 2.338,
+     "partial": 45.36111,
+     "perfect": 36.11111,
+     "support": 44.44444
+    },
+    "max": {
+     "acc": 89.58333,
+     "brier": 0.06962,
+     "count": 304.80556,
+     "covered": 72.22222,
+     "hit": 75.0,
+     "matches": 240.38889,
+     "ms": 2.45485,
+     "partial": 45.36111,
+     "perfect": 47.22222,
+     "support": 61.11111
+    },
+    "mirror4": {
+     "acc": 90.88542,
+     "brier": 0.06712,
+     "ms": 8.70935,
+     "perfect": 40.74074,
+     "support": 68.51852
+    },
+    "mixed": {
+     "acc": 91.86921,
+     "brier": 0.06029,
+     "count": 359.7037,
+     "covered": 77.77778,
+     "hit": 97.22222,
+     "matches": 240.38889,
+     "ms": 2.55415,
+     "partial": 45.36111,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "moments20": {
+     "acc": 85.04774,
+     "brier": 0.09715,
+     "ms": 30.75375,
+     "perfect": 11.11111,
+     "support": 26.38889
+    },
+    "original": {
+     "acc": 91.71007,
+     "brier": 0.06047,
+     "ms": 4.90695,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "pair": {
+     "acc": 90.72627,
+     "brier": 0.06659,
+     "count": 304.66667,
+     "covered": 77.77778,
+     "hit": 81.48148,
+     "matches": 240.38889,
+     "ms": 2.37575,
+     "partial": 45.36111,
+     "perfect": 52.77778,
+     "support": 67.59259
+    },
+    "plain": {
+     "acc": 90.49479,
+     "brier": 0.06588,
+     "count": 262.0,
+     "covered": 77.77778,
+     "hit": 77.77778,
+     "ms": 1.4402,
+     "perfect": 50.0,
+     "support": 65.74074
+    },
+    "random": {
+     "acc": 85.76389,
+     "brier": 0.09024,
+     "count": 304.89815,
+     "covered": 8.33333,
+     "hit": 21.2963,
+     "matches": 240.38889,
+     "ms": 1.98905,
+     "partial": 45.36111,
+     "perfect": 18.51852,
+     "support": 26.85185
+    },
+    "static4": {
+     "acc": 90.6684,
+     "brier": 0.06718,
+     "ms": 8.4437,
+     "perfect": 41.66667,
+     "support": 66.66667
+    },
+    "w4": {
+     "acc": 87.19618,
+     "brier": 0.08763,
+     "ms": 3.8627,
+     "perfect": 23.14815,
+     "support": 32.40741
+    }
+   }
+  },
+  "limits": {
+   "count": [
+    290,
+    325
+   ],
+   "matches": [
+    167,
+    355
+   ],
+   "partial": [
+    29,
+    65
+   ]
+  },
+  "n": 288,
+  "noise": {
+   "0": {
+    "alone": {
+     "acc": 84.48351,
+     "brier": 0.10941,
+     "count": 181.50694,
+     "hit": 38.88889,
+     "matches": 253.61111,
+     "ms": 1.5588,
+     "partial": 45.50694,
+     "perfect": 23.61111,
+     "support": 41.66667
+    },
+    "birth": {
+     "acc": 87.95935,
+     "brier": 0.08901,
+     "count": 305.05093,
+     "covered": 30.55556,
+     "hit": 70.98765,
+     "matches": 253.61111,
+     "ms": 2.43645,
+     "partial": 45.50694,
+     "perfect": 37.03704,
+     "support": 57.63889
+    },
+    "cover": {
+     "acc": 90.26693,
+     "brier": 0.07477,
+     "count": 305.09722,
+     "covered": 47.91667,
+     "hit": 87.34568,
+     "matches": 253.61111,
+     "ms": 2.4255,
+     "partial": 45.50694,
+     "perfect": 44.44444,
+     "support": 66.89815
+    },
+    "dense": {
+     "acc": 91.15668,
+     "brier": 0.06677,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.3398,
+     "perfect": 46.52778,
+     "support": 77.77778
+    },
+    "energy": {
+     "acc": 89.84375,
+     "brier": 0.07686,
+     "count": 304.95139,
+     "covered": 48.61111,
+     "hit": 86.11111,
+     "matches": 253.61111,
+     "ms": 2.3083,
+     "partial": 45.50694,
+     "perfect": 43.05556,
+     "support": 65.97222
+    },
+    "grown50": {
+     "acc": 78.45595,
+     "brier": 0.15183,
+     "ms": 76.2983,
+     "perfect": 14.23611,
+     "support": 21.18056
+    },
+    "marginal": {
+     "acc": 86.52344,
+     "brier": 0.10116,
+     "count": 305.13194,
+     "covered": 14.58333,
+     "hit": 53.7037,
+     "matches": 253.61111,
+     "ms": 2.17475,
+     "partial": 45.50694,
+     "perfect": 31.25,
+     "support": 48.61111
+    },
+    "max": {
+     "acc": 89.1276,
+     "brier": 0.07815,
+     "count": 304.94444,
+     "covered": 45.13889,
+     "hit": 81.48148,
+     "matches": 253.61111,
+     "ms": 2.0687,
+     "partial": 45.50694,
+     "perfect": 40.27778,
+     "support": 64.58333
+    },
+    "mirror4": {
+     "acc": 89.54716,
+     "brier": 0.07996,
+     "ms": 8.89215,
+     "perfect": 37.96296,
+     "support": 64.81481
+    },
+    "mixed": {
+     "acc": 90.59968,
+     "brier": 0.07213,
+     "count": 359.87037,
+     "covered": 50.0,
+     "hit": 95.37037,
+     "matches": 253.61111,
+     "ms": 2.563,
+     "partial": 45.50694,
+     "perfect": 44.90741,
+     "support": 72.91667
+    },
+    "moments20": {
+     "acc": 78.49935,
+     "brier": 0.15136,
+     "ms": 30.83905,
+     "perfect": 13.88889,
+     "support": 20.83333
+    },
+    "original": {
+     "acc": 91.15668,
+     "brier": 0.06677,
+     "ms": 5.1014,
+     "perfect": 46.52778,
+     "support": 77.77778
+    },
+    "pair": {
+     "acc": 90.38267,
+     "brier": 0.07435,
+     "count": 305.08565,
+     "covered": 50.0,
+     "hit": 88.58025,
+     "matches": 253.61111,
+     "ms": 2.49035,
+     "partial": 45.50694,
+     "perfect": 44.67593,
+     "support": 67.82407
+    },
+    "plain": {
+     "acc": 78.71455,
+     "brier": 0.14632,
+     "count": 262.0,
+     "covered": 50.0,
+     "hit": 54.93827,
+     "ms": 1.4932,
+     "perfect": 24.53704,
+     "support": 42.59259
+    },
+    "random": {
+     "acc": 84.63903,
+     "brier": 0.1076,
+     "count": 305.25,
+     "covered": 4.86111,
+     "hit": 42.59259,
+     "matches": 253.61111,
+     "ms": 1.9268,
+     "partial": 45.50694,
+     "perfect": 24.76852,
+     "support": 42.12963
+    },
+    "static4": {
+     "acc": 89.8329,
+     "brier": 0.07722,
+     "ms": 8.7083,
+     "perfect": 38.65741,
+     "support": 66.43519
+    },
+    "w4": {
+     "acc": 86.4511,
+     "brier": 0.09884,
+     "ms": 3.86505,
+     "perfect": 24.30556,
+     "support": 38.65741
+    }
+   },
+   "0.15": {
+    "alone": {
+     "acc": 70.36675,
+     "brier": 0.18942,
+     "count": 182.22222,
+     "hit": 30.55556,
+     "matches": 249.3125,
+     "ms": 1.41615,
+     "partial": 46.22917,
+     "perfect": 5.55556,
+     "support": 18.75
+    },
+    "birth": {
+     "acc": 70.66334,
+     "brier": 0.19468,
+     "count": 305.73611,
+     "covered": 16.89815,
+     "hit": 47.53086,
+     "matches": 249.3125,
+     "ms": 2.20485,
+     "partial": 46.22917,
+     "perfect": 7.87037,
+     "support": 21.75926
+    },
+    "cover": {
+     "acc": 71.20949,
+     "brier": 0.19455,
+     "count": 305.59954,
+     "covered": 25.92593,
+     "hit": 54.01235,
+     "matches": 249.3125,
+     "ms": 2.20895,
+     "partial": 46.22917,
+     "perfect": 7.63889,
+     "support": 23.14815
+    },
+    "dense": {
+     "acc": 72.01606,
+     "brier": 0.19081,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.0969,
+     "perfect": 6.25,
+     "support": 25.69444
+    },
+    "energy": {
+     "acc": 70.80078,
+     "brier": 0.19615,
+     "count": 305.5,
+     "covered": 27.08333,
+     "hit": 52.77778,
+     "matches": 249.3125,
+     "ms": 1.9943,
+     "partial": 46.22917,
+     "perfect": 6.94444,
+     "support": 22.91667
+    },
+    "grown50": {
+     "acc": 65.31576,
+     "brier": 0.23438,
+     "ms": 73.5338,
+     "perfect": 0.0,
+     "support": 3.47222
+    },
+    "marginal": {
+     "acc": 70.90929,
+     "brier": 0.19346,
+     "count": 305.65972,
+     "covered": 13.19444,
+     "hit": 45.37037,
+     "matches": 249.3125,
+     "ms": 1.96565,
+     "partial": 46.22917,
+     "perfect": 5.55556,
+     "support": 20.83333
+    },
+    "max": {
+     "acc": 70.98524,
+     "brier": 0.19459,
+     "count": 305.63194,
+     "covered": 28.47222,
+     "hit": 52.77778,
+     "matches": 249.3125,
+     "ms": 2.14005,
+     "partial": 46.22917,
+     "perfect": 7.63889,
+     "support": 22.22222
+    },
+    "mirror4": {
+     "acc": 72.39583,
+     "brier": 0.189,
+     "ms": 8.118,
+     "perfect": 5.32407,
+     "support": 23.84259
+    },
+    "mixed": {
+     "acc": 71.54586,
+     "brier": 0.19301,
+     "count": 360.59028,
+     "covered": 25.46296,
+     "hit": 64.50617,
+     "matches": 249.3125,
+     "ms": 2.23695,
+     "partial": 46.22917,
+     "perfect": 7.63889,
+     "support": 25.0
+    },
+    "moments20": {
+     "acc": 65.19097,
+     "brier": 0.23441,
+     "ms": 29.37395,
+     "perfect": 0.0,
+     "support": 3.81944
+    },
+    "original": {
+     "acc": 72.01606,
+     "brier": 0.19081,
+     "ms": 4.413,
+     "perfect": 6.25,
+     "support": 25.69444
+    },
+    "pair": {
+     "acc": 71.09737,
+     "brier": 0.19452,
+     "count": 305.62731,
+     "covered": 25.46296,
+     "hit": 53.7037,
+     "matches": 249.3125,
+     "ms": 2.2769,
+     "partial": 46.22917,
+     "perfect": 7.63889,
+     "support": 22.68519
+    },
+    "plain": {
+     "acc": 64.85822,
+     "brier": 0.22677,
+     "count": 262.0,
+     "covered": 25.46296,
+     "hit": 25.92593,
+     "ms": 1.38965,
+     "perfect": 2.5463,
+     "support": 9.49074
+    },
+    "random": {
+     "acc": 70.55122,
+     "brier": 0.19153,
+     "count": 305.75694,
+     "covered": 3.24074,
+     "hit": 33.64198,
+     "matches": 249.3125,
+     "ms": 1.857,
+     "partial": 46.22917,
+     "perfect": 5.78704,
+     "support": 18.28704
+    },
+    "static4": {
+     "acc": 72.6671,
+     "brier": 0.19335,
+     "ms": 8.05915,
+     "perfect": 4.16667,
+     "support": 26.62037
+    },
+    "w4": {
+     "acc": 70.92014,
+     "brier": 0.19525,
+     "ms": 3.53365,
+     "perfect": 2.77778,
+     "support": 19.90741
+    }
+   }
+  },
+  "nonparity": {
+   "alone": {
+    "acc": [
+     4.62,
+     3.2287,
+     6.0716
+    ],
+    "hit": [
+     54.6296,
+     46.7593,
+     62.5
+    ],
+    "support": [
+     20.9877,
+     14.9691,
+     26.8519
+    ]
+   },
+   "birth": {
+    "acc": [
+     1.8904,
+     1.1429,
+     2.6403
+    ],
+    "hit": [
+     17.8241,
+     12.963,
+     22.9167
+    ],
+    "support": [
+     7.4074,
+     4.321,
+     10.4938
+    ]
+   },
+   "cover": {
+    "acc": [
+     -0.0313,
+     -0.2098,
+     0.1302
+    ],
+    "hit": [
+     0.6944,
+     -1.1574,
+     2.7778
+    ],
+    "support": [
+     0.3086,
+     -0.7716,
+     1.5432
+    ]
+   },
+   "dense": {
+    "acc": [
+     -0.8126,
+     -1.6518,
+     -0.0241
+    ],
+    "hit": [
+     -38.4259,
+     -46.0648,
+     -30.787
+    ],
+    "support": [
+     -7.2531,
+     -11.5741,
+     -3.2407
+    ]
+   },
+   "energy": {
+    "acc": [
+     0.4895,
+     -0.0723,
+     1.09
+    ],
+    "hit": [
+     2.5463,
+     -2.0833,
+     7.1759
+    ],
+    "support": [
+     1.0802,
+     -1.0802,
+     3.5494
+    ]
+   },
+   "grown50": {
+    "acc": [
+     4.6236,
+     3.2334,
+     5.9968
+    ],
+    "support": [
+     26.5432,
+     20.679,
+     32.4846
+    ]
+   },
+   "marginal": {
+    "acc": [
+     2.7826,
+     1.5914,
+     3.9594
+    ],
+    "hit": [
+     32.4074,
+     23.6111,
+     41.4352
+    ],
+    "support": [
+     14.9691,
+     9.5679,
+     20.3704
+    ]
+   },
+   "max": {
+    "acc": [
+     0.8295,
+     -0.053,
+     1.7217
+    ],
+    "hit": [
+     6.0185,
+     -1.1632,
+     13.4259
+    ],
+    "support": [
+     2.4691,
+     -1.8557,
+     6.7901
+    ]
+   },
+   "mirror4": {
+    "acc": [
+     -0.041,
+     -0.9524,
+     0.8608
+    ],
+    "support": [
+     2.3148,
+     -1.8519,
+     6.4815
+    ]
+   },
+   "mixed": {
+    "acc": [
+     -0.4147,
+     -0.8415,
+     0.0145
+    ],
+    "hit": [
+     -13.1944,
+     -18.5185,
+     -8.1019
+    ],
+    "support": [
+     -4.4753,
+     -7.0988,
+     -2.1605
+    ]
+   },
+   "moments20": {
+    "acc": [
+     4.6959,
+     3.3118,
+     6.0619
+    ],
+    "support": [
+     26.7747,
+     20.8333,
+     32.716
+    ]
+   },
+   "original": {
+    "acc": [
+     -0.8126,
+     -1.6518,
+     -0.0241
+    ],
+    "support": [
+     -7.2531,
+     -11.5741,
+     -3.2407
+    ]
+   },
+   "pair": {
+    "acc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hit": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "plain": {
+    "acc": [
+     0.6486,
+     0.1446,
+     1.2587
+    ],
+    "hit": [
+     2.5463,
+     0.463,
+     5.3241
+    ],
+    "support": [
+     1.2346,
+     -0.3086,
+     3.0864
+    ]
+   },
+   "random": {
+    "acc": [
+     4.3885,
+     3.0695,
+     5.7365
+    ],
+    "hit": [
+     49.7685,
+     41.8981,
+     57.8704
+    ],
+    "support": [
+     20.8333,
+     15.1235,
+     26.3889
+    ]
+   },
+   "static4": {
+    "acc": [
+     -0.3617,
+     -1.2997,
+     0.5329
+    ],
+    "support": [
+     0.0,
+     -4.4753,
+     4.1667
+    ]
+   },
+   "w4": {
+    "acc": [
+     3.5349,
+     2.4426,
+     4.632
+    ],
+    "support": [
+     23.9198,
+     18.2099,
+     29.6296
+    ]
+   }
+  },
+  "novel": {
+   "alone": {
+    "acc": [
+     5.2373,
+     2.4448,
+     8.1818
+    ],
+    "hit": [
+     42.1296,
+     31.0185,
+     53.2407
+    ],
+    "support": [
+     23.6111,
+     13.8889,
+     33.3333
+    ]
+   },
+   "birth": {
+    "acc": [
+     2.8718,
+     1.3961,
+     4.4777
+    ],
+    "hit": [
+     17.1296,
+     10.1852,
+     24.0741
+    ],
+    "support": [
+     11.1111,
+     5.0926,
+     17.1296
+    ]
+   },
+   "cover": {
+    "acc": [
+     -0.0217,
+     -0.3038,
+     0.2604
+    ],
+    "hit": [
+     1.8519,
+     -1.8519,
+     5.5556
+    ],
+    "support": [
+     1.3889,
+     -1.8519,
+     4.6296
+    ]
+   },
+   "dense": {
+    "acc": [
+     -1.6204,
+     -3.1541,
+     -0.1302
+    ],
+    "hit": [
+     -53.7037,
+     -64.8148,
+     -43.0556
+    ],
+    "support": [
+     -9.7222,
+     -18.0556,
+     -2.7778
+    ]
+   },
+   "energy": {
+    "acc": [
+     1.114,
+     -0.0796,
+     2.6478
+    ],
+    "hit": [
+     1.8519,
+     -4.6296,
+     8.7963
+    ],
+    "support": [
+     2.7778,
+     -2.7778,
+     8.3333
+    ]
+   },
+   "grown50": {
+    "acc": [
+     5.4326,
+     2.9767,
+     8.0947
+    ],
+    "support": [
+     31.25,
+     20.8333,
+     41.6667
+    ]
+   },
+   "marginal": {
+    "acc": [
+     3.2841,
+     0.9549,
+     5.8232
+    ],
+    "hit": [
+     29.6296,
+     17.5926,
+     41.6782
+    ],
+    "support": [
+     18.0556,
+     8.3333,
+     27.7778
+    ]
+   },
+   "max": {
+    "acc": [
+     0.8753,
+     -0.9333,
+     2.9008
+    ],
+    "hit": [
+     4.6296,
+     -5.5556,
+     14.8148
+    ],
+    "support": [
+     5.5556,
+     -1.3889,
+     12.5
+    ]
+   },
+   "mirror4": {
+    "acc": [
+     0.1736,
+     -1.5771,
+     1.9678
+    ],
+    "support": [
+     3.2407,
+     -5.5556,
+     12.037
+    ]
+   },
+   "mixed": {
+    "acc": [
+     -0.7161,
+     -1.5046,
+     0.0289
+    ],
+    "hit": [
+     -15.2778,
+     -23.6111,
+     -7.8704
+    ],
+    "support": [
+     -7.4074,
+     -13.8889,
+     -1.8519
+    ]
+   },
+   "moments20": {
+    "acc": [
+     5.4434,
+     3.0164,
+     8.0802
+    ],
+    "support": [
+     31.25,
+     20.8333,
+     41.6667
+    ]
+   },
+   "original": {
+    "acc": [
+     -1.6204,
+     -3.1541,
+     -0.1302
+    ],
+    "support": [
+     -9.7222,
+     -18.0556,
+     -2.7778
+    ]
+   },
+   "pair": {
+    "acc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hit": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "plain": {
+    "acc": [
+     1.0995,
+     0.0796,
+     2.4886
+    ],
+    "hit": [
+     1.8519,
+     0.0,
+     5.0926
+    ],
+    "support": [
+     1.3889,
+     0.0,
+     4.1667
+    ]
+   },
+   "random": {
+    "acc": [
+     4.89,
+     2.3145,
+     7.6391
+    ],
+    "hit": [
+     38.4259,
+     27.3148,
+     50.0
+    ],
+    "support": [
+     22.6852,
+     13.4259,
+     32.4074
+    ]
+   },
+   "static4": {
+    "acc": [
+     -0.1664,
+     -1.9244,
+     1.577
+    ],
+    "support": [
+     -1.8519,
+     -10.6481,
+     6.9444
+    ]
+   },
+   "w4": {
+    "acc": [
+     4.0654,
+     1.9529,
+     6.2283
+    ],
+    "support": [
+     26.8519,
+     16.6667,
+     37.037
+    ]
+   }
+  },
+  "paired": {
+   "alone": {
+    "acc": [
+     3.3149,
+     2.2063,
+     4.456
+    ],
+    "hit": [
+     36.4198,
+     30.0926,
+     42.5926
+    ],
+    "support": [
+     15.0463,
+     10.4138,
+     20.0231
+    ]
+   },
+   "birth": {
+    "acc": [
+     1.4287,
+     0.8752,
+     2.0146
+    ],
+    "hit": [
+     11.8827,
+     8.3333,
+     15.4321
+    ],
+    "support": [
+     5.5556,
+     3.3565,
+     7.9861
+    ]
+   },
+   "cover": {
+    "acc": [
+     0.0018,
+     -0.1302,
+     0.1248
+    ],
+    "hit": [
+     0.463,
+     -0.7716,
+     1.8519
+    ],
+    "support": [
+     0.2315,
+     -0.5787,
+     1.0417
+    ]
+   },
+   "dense": {
+    "acc": [
+     -0.8464,
+     -1.6638,
+     -0.0506
+    ],
+    "hit": [
+     -28.858,
+     -35.0347,
+     -23.3025
+    ],
+    "support": [
+     -6.4815,
+     -9.9537,
+     -3.0093
+    ]
+   },
+   "energy": {
+    "acc": [
+     0.4178,
+     -0.0145,
+     0.8898
+    ],
+    "hit": [
+     1.6975,
+     -1.3889,
+     4.784
+    ],
+    "support": [
+     0.8102,
+     -0.9259,
+     2.662
+    ]
+   },
+   "grown50": {
+    "acc": [
+     8.8542,
+     6.9624,
+     10.7522
+    ],
+    "support": [
+     32.9282,
+     27.662,
+     38.4838
+    ]
+   },
+   "marginal": {
+    "acc": [
+     2.0237,
+     1.114,
+     2.9659
+    ],
+    "hit": [
+     21.6049,
+     15.4321,
+     27.7778
+    ],
+    "support": [
+     10.5324,
+     6.3657,
+     14.9306
+    ]
+   },
+   "max": {
+    "acc": [
+     0.6836,
+     -0.0273,
+     1.3762
+    ],
+    "hit": [
+     4.0123,
+     -0.9259,
+     8.6458
+    ],
+    "support": [
+     1.8519,
+     -1.3889,
+     5.0926
+    ]
+   },
+   "mirror4": {
+    "acc": [
+     -0.2315,
+     -1.1484,
+     0.6836
+    ],
+    "support": [
+     0.9259,
+     -2.662,
+     4.5139
+    ]
+   },
+   "mixed": {
+    "acc": [
+     -0.3328,
+     -0.8247,
+     0.1175
+    ],
+    "hit": [
+     -8.7963,
+     -12.6543,
+     -5.4012
+    ],
+    "support": [
+     -3.7037,
+     -5.787,
+     -1.7361
+    ]
+   },
+   "moments20": {
+    "acc": [
+     8.8949,
+     7.0149,
+     10.8002
+    ],
+    "support": [
+     32.9282,
+     27.6606,
+     38.5417
+    ]
+   },
+   "original": {
+    "acc": [
+     -0.8464,
+     -1.6638,
+     -0.0506
+    ],
+    "support": [
+     -6.4815,
+     -9.9537,
+     -3.0093
+    ]
+   },
+   "pair": {
+    "acc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hit": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "plain": {
+    "acc": [
+     8.9536,
+     6.9372,
+     11.0914
+    ],
+    "hit": [
+     30.7099,
+     24.8457,
+     36.8827
+    ],
+    "support": [
+     19.213,
+     14.8148,
+     23.8426
+    ]
+   },
+   "random": {
+    "acc": [
+     3.1449,
+     2.1285,
+     4.2173
+    ],
+    "hit": [
+     33.0247,
+     26.6975,
+     39.2014
+    ],
+    "support": [
+     15.0463,
+     10.6481,
+     19.6759
+    ]
+   },
+   "static4": {
+    "acc": [
+     -0.51,
+     -1.4395,
+     0.4361
+    ],
+    "support": [
+     -1.2731,
+     -4.8611,
+     2.4306
+    ]
+   },
+   "w4": {
+    "acc": [
+     2.0544,
+     0.9711,
+     3.1594
+    ],
+    "support": [
+     15.9722,
+     11.2269,
+     21.1806
+    ]
+   }
+  },
+  "seeds": {
+   "7001": {
+    "birth": {
+     "acc": 79.85569,
+     "brier": 0.14026,
+     "count": 305.37153,
+     "covered": 27.08333,
+     "hit": 62.96296,
+     "matches": 251.46181,
+     "ms": 2.3075,
+     "partial": 45.86806,
+     "perfect": 25.0,
+     "support": 43.05556
+    },
+    "cover": {
+     "acc": 80.70204,
+     "brier": 0.13515,
+     "count": 305.32292,
+     "covered": 36.45833,
+     "hit": 71.2963,
+     "matches": 251.46181,
+     "ms": 2.24135,
+     "partial": 45.86806,
+     "perfect": 26.38889,
+     "support": 45.13889
+    },
+    "mirror4": {
+     "acc": 81.14149,
+     "brier": 0.13409,
+     "ms": 8.3411,
+     "perfect": 22.91667,
+     "support": 45.13889
+    },
+    "mixed": {
+     "acc": 80.89735,
+     "brier": 0.13334,
+     "count": 360.22569,
+     "covered": 36.80556,
+     "hit": 79.62963,
+     "matches": 251.46181,
+     "ms": 2.3312,
+     "partial": 45.86806,
+     "perfect": 26.38889,
+     "support": 48.61111
+    },
+    "pair": {
+     "acc": 80.66949,
+     "brier": 0.13468,
+     "count": 305.35417,
+     "covered": 36.80556,
+     "hit": 71.2963,
+     "matches": 251.46181,
+     "ms": 2.3688,
+     "partial": 45.86806,
+     "perfect": 26.38889,
+     "support": 45.48611
+    },
+    "plain": {
+     "acc": 71.57118,
+     "brier": 0.18778,
+     "count": 262.0,
+     "covered": 36.80556,
+     "hit": 40.27778,
+     "ms": 1.38405,
+     "perfect": 13.54167,
+     "support": 26.04167
+    },
+    "random": {
+     "acc": 77.82661,
+     "brier": 0.14922,
+     "count": 305.40972,
+     "covered": 2.08333,
+     "hit": 36.57407,
+     "matches": 251.46181,
+     "ms": 1.93555,
+     "partial": 45.86806,
+     "perfect": 15.625,
+     "support": 30.55556
+    },
+    "static4": {
+     "acc": 81.05469,
+     "brier": 0.13768,
+     "ms": 8.1331,
+     "perfect": 21.875,
+     "support": 46.18056
+    },
+    "w4": {
+     "acc": 79.82313,
+     "brier": 0.14061,
+     "ms": 3.71365,
+     "perfect": 13.88889,
+     "support": 30.20833
+    }
+   },
+   "7013": {
+    "birth": {
+     "acc": 80.02387,
+     "brier": 0.13846,
+     "count": 305.34722,
+     "covered": 29.86111,
+     "hit": 64.81481,
+     "matches": 251.46181,
+     "ms": 2.36605,
+     "partial": 45.86806,
+     "perfect": 23.95833,
+     "support": 42.01389
+    },
+    "cover": {
+     "acc": 80.70747,
+     "brier": 0.13511,
+     "count": 305.35417,
+     "covered": 36.45833,
+     "hit": 69.44444,
+     "matches": 251.46181,
+     "ms": 2.36765,
+     "partial": 45.86806,
+     "perfect": 25.69444,
+     "support": 44.44444
+    },
+    "mirror4": {
+     "acc": 80.68034,
+     "brier": 0.13375,
+     "ms": 8.5952,
+     "perfect": 18.05556,
+     "support": 44.09722
+    },
+    "mixed": {
+     "acc": 81.14149,
+     "brier": 0.13248,
+     "count": 360.22222,
+     "covered": 37.84722,
+     "hit": 80.55556,
+     "matches": 251.46181,
+     "ms": 2.41865,
+     "partial": 45.86806,
+     "perfect": 26.38889,
+     "support": 49.30556
+    },
+    "pair": {
+     "acc": 80.78885,
+     "brier": 0.1345,
+     "count": 305.36806,
+     "covered": 37.84722,
+     "hit": 71.2963,
+     "matches": 251.46181,
+     "ms": 2.3382,
+     "partial": 45.86806,
+     "perfect": 26.38889,
+     "support": 45.13889
+    },
+    "plain": {
+     "acc": 71.72852,
+     "brier": 0.18697,
+     "count": 262.0,
+     "covered": 37.84722,
+     "hit": 40.27778,
+     "ms": 1.47445,
+     "perfect": 13.19444,
+     "support": 25.69444
+    },
+    "random": {
+     "acc": 77.398,
+     "brier": 0.15004,
+     "count": 305.47917,
+     "covered": 4.86111,
+     "hit": 38.88889,
+     "matches": 251.46181,
+     "ms": 1.86165,
+     "partial": 45.86806,
+     "perfect": 14.93056,
+     "support": 30.55556
+    },
+    "static4": {
+     "acc": 81.34223,
+     "brier": 0.13187,
+     "ms": 8.51665,
+     "perfect": 20.83333,
+     "support": 46.52778
+    },
+    "w4": {
+     "acc": 79.31858,
+     "brier": 0.14982,
+     "ms": 3.57585,
+     "perfect": 11.11111,
+     "support": 29.51389
+    }
+   },
+   "7027": {
+    "birth": {
+     "acc": 78.05447,
+     "brier": 0.14682,
+     "count": 305.46181,
+     "covered": 14.23611,
+     "hit": 50.0,
+     "matches": 251.46181,
+     "ms": 2.3061,
+     "partial": 45.86806,
+     "perfect": 18.40278,
+     "support": 34.02778
+    },
+    "cover": {
+     "acc": 80.80512,
+     "brier": 0.13372,
+     "count": 305.36806,
+     "covered": 37.84722,
+     "hit": 71.2963,
+     "matches": 251.46181,
+     "ms": 2.36205,
+     "partial": 45.86806,
+     "perfect": 26.04167,
+     "support": 45.48611
+    },
+    "mirror4": {
+     "acc": 81.09266,
+     "brier": 0.13559,
+     "ms": 8.68715,
+     "perfect": 23.95833,
+     "support": 43.75
+    },
+    "mixed": {
+     "acc": 81.17947,
+     "brier": 0.1319,
+     "count": 360.24306,
+     "covered": 38.54167,
+     "hit": 79.62963,
+     "matches": 251.46181,
+     "ms": 2.46995,
+     "partial": 45.86806,
+     "perfect": 26.04167,
+     "support": 48.95833
+    },
+    "pair": {
+     "acc": 80.76172,
+     "brier": 0.13412,
+     "count": 305.34722,
+     "covered": 38.54167,
+     "hit": 70.83333,
+     "matches": 251.46181,
+     "ms": 2.37575,
+     "partial": 45.86806,
+     "perfect": 25.69444,
+     "support": 45.13889
+    },
+    "plain": {
+     "acc": 72.05946,
+     "brier": 0.18489,
+     "count": 262.0,
+     "covered": 38.54167,
+     "hit": 40.74074,
+     "ms": 1.42085,
+     "perfect": 13.88889,
+     "support": 26.38889
+    },
+    "random": {
+     "acc": 77.56076,
+     "brier": 0.14946,
+     "count": 305.62153,
+     "covered": 5.20833,
+     "hit": 38.88889,
+     "matches": 251.46181,
+     "ms": 1.90805,
+     "partial": 45.86806,
+     "perfect": 15.27778,
+     "support": 29.51389
+    },
+    "static4": {
+     "acc": 81.35308,
+     "brier": 0.13631,
+     "ms": 8.44265,
+     "perfect": 21.52778,
+     "support": 46.875
+    },
+    "w4": {
+     "acc": 76.91515,
+     "brier": 0.15071,
+     "ms": 3.80005,
+     "perfect": 15.625,
+     "support": 28.125
+    }
+   }
+  }
+ },
+ "test1": {
+  "all": {
+   "alone": {
+    "acc": 76.38889,
+    "brier": 0.15377,
+    "count": 181.04167,
+    "hit": 33.33333,
+    "matches": 246.47917,
+    "ms": 1.64255,
+    "partial": 45.04861,
+    "perfect": 12.5,
+    "support": 25.69444
+   },
+   "birth": {
+    "acc": 78.05628,
+    "brier": 0.14727,
+    "count": 304.58565,
+    "covered": 22.68519,
+    "hit": 58.33333,
+    "matches": 246.47917,
+    "ms": 2.6277,
+    "partial": 45.04861,
+    "perfect": 21.2963,
+    "support": 36.34259
+   },
+   "cover": {
+    "acc": 79.6658,
+    "brier": 0.13846,
+    "count": 304.59491,
+    "covered": 40.0463,
+    "hit": 73.14815,
+    "matches": 246.47917,
+    "ms": 2.6514,
+    "partial": 45.04861,
+    "perfect": 26.15741,
+    "support": 43.05556
+   },
+   "dense": {
+    "acc": 80.98958,
+    "brier": 0.132,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.43805,
+    "perfect": 27.77778,
+    "support": 51.38889
+   },
+   "energy": {
+    "acc": 79.42708,
+    "brier": 0.1394,
+    "count": 304.57639,
+    "covered": 37.5,
+    "hit": 68.51852,
+    "matches": 246.47917,
+    "ms": 2.49415,
+    "partial": 45.04861,
+    "perfect": 25.0,
+    "support": 41.66667
+   },
+   "grown50": {
+    "acc": 71.54948,
+    "brier": 0.19375,
+    "ms": 77.7274,
+    "perfect": 7.29167,
+    "support": 12.5
+   },
+   "marginal": {
+    "acc": 77.91884,
+    "brier": 0.15042,
+    "count": 304.47222,
+    "covered": 13.88889,
+    "hit": 50.0,
+    "matches": 246.47917,
+    "ms": 2.32765,
+    "partial": 45.04861,
+    "perfect": 18.05556,
+    "support": 34.02778
+   },
+   "max": {
+    "acc": 79.10156,
+    "brier": 0.13974,
+    "count": 304.54861,
+    "covered": 36.80556,
+    "hit": 66.66667,
+    "matches": 246.47917,
+    "ms": 2.3203,
+    "partial": 45.04861,
+    "perfect": 22.91667,
+    "support": 40.97222
+   },
+   "mirror4": {
+    "acc": 80.75087,
+    "brier": 0.13427,
+    "ms": 9.53935,
+    "perfect": 23.84259,
+    "support": 45.83333
+   },
+   "mixed": {
+    "acc": 80.29152,
+    "brier": 0.13629,
+    "count": 359.65741,
+    "covered": 39.81481,
+    "hit": 81.48148,
+    "matches": 246.47917,
+    "ms": 2.6685,
+    "partial": 45.04861,
+    "perfect": 26.85185,
+    "support": 46.06481
+   },
+   "moments20": {
+    "acc": 71.43555,
+    "brier": 0.19374,
+    "ms": 31.5781,
+    "perfect": 7.29167,
+    "support": 12.5
+   },
+   "original": {
+    "acc": 80.98958,
+    "brier": 0.132,
+    "ms": 5.26125,
+    "perfect": 27.77778,
+    "support": 51.38889
+   },
+   "pair": {
+    "acc": 79.72729,
+    "brier": 0.13783,
+    "count": 304.67593,
+    "covered": 39.81481,
+    "hit": 73.14815,
+    "matches": 246.47917,
+    "ms": 2.64425,
+    "partial": 45.04861,
+    "perfect": 26.15741,
+    "support": 42.59259
+   },
+   "plain": {
+    "acc": 71.32885,
+    "brier": 0.18633,
+    "count": 262.0,
+    "covered": 39.81481,
+    "hit": 42.28395,
+    "ms": 1.5917,
+    "perfect": 14.35185,
+    "support": 25.23148
+   },
+   "random": {
+    "acc": 76.64207,
+    "brier": 0.15381,
+    "count": 304.71296,
+    "covered": 4.16667,
+    "hit": 37.34568,
+    "matches": 246.47917,
+    "ms": 2.1171,
+    "partial": 45.04861,
+    "perfect": 13.65741,
+    "support": 26.38889
+   },
+   "static4": {
+    "acc": 80.99682,
+    "brier": 0.13582,
+    "ms": 9.11575,
+    "perfect": 23.37963,
+    "support": 47.68519
+   },
+   "w4": {
+    "acc": 78.28414,
+    "brier": 0.14825,
+    "ms": 4.08575,
+    "perfect": 14.12037,
+    "support": 27.5463
+   }
+  },
+  "family": {
+   "cascade": {
+    "alone": {
+     "acc": 69.79167,
+     "brier": 0.2026,
+     "count": 181.77778,
+     "matches": 247.11111,
+     "ms": 1.8187,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "birth": {
+     "acc": 69.53125,
+     "brier": 0.20766,
+     "count": 305.24074,
+     "covered": 9.25926,
+     "matches": 247.11111,
+     "ms": 2.5743,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 3.7037
+    },
+    "cover": {
+     "acc": 71.2963,
+     "brier": 0.20141,
+     "count": 305.11111,
+     "covered": 24.07407,
+     "matches": 247.11111,
+     "ms": 2.74705,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "dense": {
+     "acc": 74.04514,
+     "brier": 0.18199,
+     "count": 2516.0,
+     "ms": 2.4544,
+     "perfect": 0.0,
+     "support": 33.33333
+    },
+    "energy": {
+     "acc": 72.22222,
+     "brier": 0.19815,
+     "count": 304.88889,
+     "covered": 16.66667,
+     "matches": 247.11111,
+     "ms": 2.3083,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "grown50": {
+     "acc": 69.05382,
+     "brier": 0.21047,
+     "ms": 78.2645,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "marginal": {
+     "acc": 68.57639,
+     "brier": 0.21281,
+     "count": 305.55556,
+     "covered": 0.0,
+     "matches": 247.11111,
+     "ms": 2.35285,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "max": {
+     "acc": 71.26736,
+     "brier": 0.20432,
+     "count": 305.0,
+     "covered": 16.66667,
+     "matches": 247.11111,
+     "ms": 1.9911,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "mirror4": {
+     "acc": 70.68866,
+     "brier": 0.19809,
+     "ms": 9.87035,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "mixed": {
+     "acc": 71.75926,
+     "brier": 0.20079,
+     "count": 360.18519,
+     "covered": 25.92593,
+     "matches": 247.11111,
+     "ms": 2.709,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "moments20": {
+     "acc": 69.05382,
+     "brier": 0.21089,
+     "ms": 31.75345,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "original": {
+     "acc": 74.04514,
+     "brier": 0.18199,
+     "ms": 5.4109,
+     "perfect": 0.0,
+     "support": 33.33333
+    },
+    "pair": {
+     "acc": 71.41204,
+     "brier": 0.19944,
+     "count": 305.11111,
+     "covered": 25.92593,
+     "matches": 247.11111,
+     "ms": 3.0298,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "plain": {
+     "acc": 71.55671,
+     "brier": 0.19942,
+     "count": 262.0,
+     "covered": 25.92593,
+     "ms": 1.67105,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "random": {
+     "acc": 69.70486,
+     "brier": 0.20231,
+     "count": 305.68519,
+     "covered": 0.0,
+     "matches": 247.11111,
+     "ms": 2.083,
+     "partial": 45.77778,
+     "perfect": 0.0,
+     "support": 1.85185
+    },
+    "static4": {
+     "acc": 70.74653,
+     "brier": 0.20041,
+     "ms": 9.21075,
+     "perfect": 0.0,
+     "support": 14.81481
+    },
+    "w4": {
+     "acc": 70.8044,
+     "brier": 0.20133,
+     "ms": 4.0434,
+     "perfect": 0.0,
+     "support": 0.0
+    }
+   },
+   "fork": {
+    "alone": {
+     "acc": 76.5625,
+     "brier": 0.15828,
+     "count": 182.55556,
+     "hit": 11.11111,
+     "matches": 246.44444,
+     "ms": 1.7077,
+     "partial": 46.55556,
+     "perfect": 0.0,
+     "support": 16.66667
+    },
+    "birth": {
+     "acc": 80.7581,
+     "brier": 0.13278,
+     "count": 306.2037,
+     "covered": 40.74074,
+     "hit": 51.85185,
+     "matches": 246.44444,
+     "ms": 2.7551,
+     "partial": 46.55556,
+     "perfect": 18.51852,
+     "support": 42.59259
+    },
+    "cover": {
+     "acc": 83.01505,
+     "brier": 0.11744,
+     "count": 306.14815,
+     "covered": 72.22222,
+     "hit": 77.77778,
+     "matches": 246.44444,
+     "ms": 2.79185,
+     "partial": 46.55556,
+     "perfect": 25.92593,
+     "support": 53.7037
+    },
+    "dense": {
+     "acc": 82.03125,
+     "brier": 0.12325,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.28785,
+     "perfect": 27.77778,
+     "support": 61.11111
+    },
+    "energy": {
+     "acc": 82.03125,
+     "brier": 0.12556,
+     "count": 306.22222,
+     "covered": 66.66667,
+     "hit": 72.22222,
+     "matches": 246.44444,
+     "ms": 2.9562,
+     "partial": 46.55556,
+     "perfect": 22.22222,
+     "support": 50.0
+    },
+    "grown50": {
+     "acc": 72.96007,
+     "brier": 0.18757,
+     "ms": 76.06685,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "marginal": {
+     "acc": 78.90625,
+     "brier": 0.15137,
+     "count": 306.16667,
+     "covered": 27.77778,
+     "hit": 38.88889,
+     "matches": 246.44444,
+     "ms": 2.3633,
+     "partial": 46.55556,
+     "perfect": 11.11111,
+     "support": 38.88889
+    },
+    "max": {
+     "acc": 81.42361,
+     "brier": 0.13126,
+     "count": 306.11111,
+     "covered": 55.55556,
+     "hit": 61.11111,
+     "matches": 246.44444,
+     "ms": 2.31385,
+     "partial": 46.55556,
+     "perfect": 16.66667,
+     "support": 44.44444
+    },
+    "mirror4": {
+     "acc": 83.56481,
+     "brier": 0.12038,
+     "ms": 8.75095,
+     "perfect": 38.88889,
+     "support": 51.85185
+    },
+    "mixed": {
+     "acc": 83.18866,
+     "brier": 0.11755,
+     "count": 361.27778,
+     "covered": 74.07407,
+     "hit": 81.48148,
+     "matches": 246.44444,
+     "ms": 2.7805,
+     "partial": 46.55556,
+     "perfect": 25.92593,
+     "support": 55.55556
+    },
+    "moments20": {
+     "acc": 72.87326,
+     "brier": 0.18761,
+     "ms": 31.3857,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "original": {
+     "acc": 82.03125,
+     "brier": 0.12325,
+     "ms": 5.66705,
+     "perfect": 27.77778,
+     "support": 61.11111
+    },
+    "pair": {
+     "acc": 83.18866,
+     "brier": 0.1152,
+     "count": 306.24074,
+     "covered": 74.07407,
+     "hit": 79.62963,
+     "matches": 246.44444,
+     "ms": 2.71305,
+     "partial": 46.55556,
+     "perfect": 25.92593,
+     "support": 53.7037
+    },
+    "plain": {
+     "acc": 81.56829,
+     "brier": 0.12528,
+     "count": 262.0,
+     "covered": 74.07407,
+     "hit": 74.07407,
+     "ms": 1.5917,
+     "perfect": 25.92593,
+     "support": 53.7037
+    },
+    "random": {
+     "acc": 76.27315,
+     "brier": 0.16057,
+     "count": 305.88889,
+     "covered": 3.7037,
+     "hit": 14.81481,
+     "matches": 246.44444,
+     "ms": 2.18145,
+     "partial": 46.55556,
+     "perfect": 1.85185,
+     "support": 16.66667
+    },
+    "static4": {
+     "acc": 83.96991,
+     "brier": 0.11875,
+     "ms": 9.6917,
+     "perfect": 44.44444,
+     "support": 51.85185
+    },
+    "w4": {
+     "acc": 77.19907,
+     "brier": 0.15379,
+     "ms": 4.13035,
+     "perfect": 7.40741,
+     "support": 9.25926
+    }
+   },
+   "major_pairs": {
+    "alone": {
+     "acc": 65.01736,
+     "brier": 0.23069,
+     "count": 181.5,
+     "matches": 244.88889,
+     "ms": 1.80095,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "birth": {
+     "acc": 65.56713,
+     "brier": 0.24055,
+     "count": 305.48148,
+     "covered": 11.11111,
+     "matches": 244.88889,
+     "ms": 2.88455,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 9.25926
+    },
+    "cover": {
+     "acc": 66.17477,
+     "brier": 0.23768,
+     "count": 305.7037,
+     "covered": 38.88889,
+     "matches": 244.88889,
+     "ms": 2.5433,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "dense": {
+     "acc": 65.27778,
+     "brier": 0.2413,
+     "count": 2516.0,
+     "ms": 2.60105,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "energy": {
+     "acc": 66.84028,
+     "brier": 0.23618,
+     "count": 305.72222,
+     "covered": 38.88889,
+     "matches": 244.88889,
+     "ms": 1.99225,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "grown50": {
+     "acc": 66.71007,
+     "brier": 0.24119,
+     "ms": 80.84455,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "marginal": {
+     "acc": 66.23264,
+     "brier": 0.23477,
+     "count": 304.05556,
+     "covered": 0.0,
+     "matches": 244.88889,
+     "ms": 2.81105,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "max": {
+     "acc": 65.36458,
+     "brier": 0.23145,
+     "count": 305.0,
+     "covered": 50.0,
+     "matches": 244.88889,
+     "ms": 2.378,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 22.22222
+    },
+    "mirror4": {
+     "acc": 67.10069,
+     "brier": 0.23279,
+     "ms": 10.31995,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "mixed": {
+     "acc": 66.66667,
+     "brier": 0.23742,
+     "count": 360.40741,
+     "covered": 38.88889,
+     "matches": 244.88889,
+     "ms": 3.1386,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "moments20": {
+     "acc": 66.71007,
+     "brier": 0.2415,
+     "ms": 32.66685,
+     "perfect": 0.0,
+     "support": 2.77778
+    },
+    "original": {
+     "acc": 65.27778,
+     "brier": 0.2413,
+     "ms": 5.6087,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "pair": {
+     "acc": 66.34838,
+     "brier": 0.23755,
+     "count": 305.61111,
+     "covered": 38.88889,
+     "matches": 244.88889,
+     "ms": 2.5668,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "plain": {
+     "acc": 65.97222,
+     "brier": 0.23762,
+     "count": 262.0,
+     "covered": 38.88889,
+     "ms": 1.61965,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "random": {
+     "acc": 65.21991,
+     "brier": 0.23483,
+     "count": 305.61111,
+     "covered": 0.0,
+     "matches": 244.88889,
+     "ms": 2.31785,
+     "partial": 45.5,
+     "perfect": 0.0,
+     "support": 3.7037
+    },
+    "static4": {
+     "acc": 67.12963,
+     "brier": 0.23794,
+     "ms": 9.43015,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "w4": {
+     "acc": 64.17824,
+     "brier": 0.24136,
+     "ms": 3.9093,
+     "perfect": 0.0,
+     "support": 3.7037
+    }
+   },
+   "novel": {
+    "alone": {
+     "acc": 75.95486,
+     "brier": 0.15706,
+     "count": 180.80556,
+     "hit": 5.55556,
+     "matches": 238.19444,
+     "ms": 1.575,
+     "partial": 44.80556,
+     "perfect": 2.77778,
+     "support": 11.11111
+    },
+    "birth": {
+     "acc": 78.67477,
+     "brier": 0.13918,
+     "count": 304.21296,
+     "covered": 29.62963,
+     "hit": 32.40741,
+     "matches": 238.19444,
+     "ms": 2.4222,
+     "partial": 44.80556,
+     "perfect": 12.03704,
+     "support": 26.85185
+    },
+    "cover": {
+     "acc": 82.14699,
+     "brier": 0.11793,
+     "count": 304.12037,
+     "covered": 52.77778,
+     "hit": 54.62963,
+     "matches": 238.19444,
+     "ms": 2.43795,
+     "partial": 44.80556,
+     "perfect": 22.22222,
+     "support": 40.74074
+    },
+    "dense": {
+     "acc": 83.50694,
+     "brier": 0.11039,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.114,
+     "perfect": 25.0,
+     "support": 50.0
+    },
+    "energy": {
+     "acc": 81.25,
+     "brier": 0.11869,
+     "count": 304.05556,
+     "covered": 41.66667,
+     "hit": 47.22222,
+     "matches": 238.19444,
+     "ms": 2.1684,
+     "partial": 44.80556,
+     "perfect": 22.22222,
+     "support": 36.11111
+    },
+    "grown50": {
+     "acc": 76.77951,
+     "brier": 0.16231,
+     "ms": 72.9423,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "marginal": {
+     "acc": 78.60243,
+     "brier": 0.14493,
+     "count": 304.47222,
+     "covered": 19.44444,
+     "hit": 19.44444,
+     "matches": 238.19444,
+     "ms": 1.9263,
+     "partial": 44.80556,
+     "perfect": 8.33333,
+     "support": 25.0
+    },
+    "max": {
+     "acc": 81.68403,
+     "brier": 0.11491,
+     "count": 304.13889,
+     "covered": 44.44444,
+     "hit": 50.0,
+     "matches": 238.19444,
+     "ms": 2.17345,
+     "partial": 44.80556,
+     "perfect": 19.44444,
+     "support": 33.33333
+    },
+    "mirror4": {
+     "acc": 82.79803,
+     "brier": 0.11858,
+     "ms": 8.3579,
+     "perfect": 14.81481,
+     "support": 37.03704
+    },
+    "mixed": {
+     "acc": 82.29167,
+     "brier": 0.11621,
+     "count": 359.21296,
+     "covered": 50.0,
+     "hit": 70.37037,
+     "matches": 238.19444,
+     "ms": 2.41925,
+     "partial": 44.80556,
+     "perfect": 22.22222,
+     "support": 47.22222
+    },
+    "moments20": {
+     "acc": 76.67101,
+     "brier": 0.16193,
+     "ms": 30.4108,
+     "perfect": 0.0,
+     "support": 8.33333
+    },
+    "original": {
+     "acc": 83.50694,
+     "brier": 0.11039,
+     "ms": 4.77965,
+     "perfect": 25.0,
+     "support": 50.0
+    },
+    "pair": {
+     "acc": 82.11806,
+     "brier": 0.11772,
+     "count": 304.22222,
+     "covered": 50.0,
+     "hit": 53.7037,
+     "matches": 238.19444,
+     "ms": 2.4614,
+     "partial": 44.80556,
+     "perfect": 22.22222,
+     "support": 38.88889
+    },
+    "plain": {
+     "acc": 81.40914,
+     "brier": 0.12178,
+     "count": 262.0,
+     "covered": 50.0,
+     "hit": 50.0,
+     "ms": 1.3867,
+     "perfect": 19.44444,
+     "support": 36.11111
+    },
+    "random": {
+     "acc": 76.62037,
+     "brier": 0.15426,
+     "count": 304.23148,
+     "covered": 3.7037,
+     "hit": 9.25926,
+     "matches": 238.19444,
+     "ms": 2.114,
+     "partial": 44.80556,
+     "perfect": 3.7037,
+     "support": 12.96296
+    },
+    "static4": {
+     "acc": 83.05845,
+     "brier": 0.1202,
+     "ms": 8.44105,
+     "perfect": 14.81481,
+     "support": 42.59259
+    },
+    "w4": {
+     "acc": 77.45949,
+     "brier": 0.15202,
+     "ms": 3.95455,
+     "perfect": 0.0,
+     "support": 7.40741
+    }
+   },
+   "parity": {
+    "alone": {
+     "acc": 82.29167,
+     "brier": 0.10529,
+     "count": 178.94444,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 1.7617,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "birth": {
+     "acc": 79.97685,
+     "brier": 0.12485,
+     "count": 302.46296,
+     "covered": 0.0,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 2.5215,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 61.11111
+    },
+    "cover": {
+     "acc": 79.57176,
+     "brier": 0.12871,
+     "count": 302.16667,
+     "covered": 0.0,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 3.02695,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 61.11111
+    },
+    "dense": {
+     "acc": 86.37153,
+     "brier": 0.09734,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.9657,
+     "perfect": 55.55556,
+     "support": 77.77778
+    },
+    "energy": {
+     "acc": 80.20833,
+     "brier": 0.12456,
+     "count": 302.33333,
+     "covered": 11.11111,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 2.6017,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 61.11111
+    },
+    "grown50": {
+     "acc": 77.51736,
+     "brier": 0.1486,
+     "ms": 80.27925,
+     "perfect": 47.22222,
+     "support": 50.0
+    },
+    "marginal": {
+     "acc": 82.11806,
+     "brier": 0.11448,
+     "count": 302.5,
+     "covered": 0.0,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 2.5949,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "max": {
+     "acc": 81.25,
+     "brier": 0.11916,
+     "count": 302.55556,
+     "covered": 5.55556,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 2.5239,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 61.11111
+    },
+    "mirror4": {
+     "acc": 87.18171,
+     "brier": 0.08493,
+     "ms": 10.4522,
+     "perfect": 53.7037,
+     "support": 83.33333
+    },
+    "mixed": {
+     "acc": 82.3206,
+     "brier": 0.11972,
+     "count": 357.62963,
+     "covered": 0.0,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 3.0183,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 66.66667
+    },
+    "moments20": {
+     "acc": 77.43056,
+     "brier": 0.14779,
+     "ms": 32.2084,
+     "perfect": 47.22222,
+     "support": 50.0
+    },
+    "original": {
+     "acc": 86.37153,
+     "brier": 0.09734,
+     "ms": 5.8059,
+     "perfect": 55.55556,
+     "support": 77.77778
+    },
+    "pair": {
+     "acc": 79.77431,
+     "brier": 0.12869,
+     "count": 302.5,
+     "covered": 0.0,
+     "hit": 77.77778,
+     "matches": 255.5,
+     "ms": 2.7793,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 61.11111
+    },
+    "plain": {
+     "acc": 49.82639,
+     "brier": 0.30713,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 1.7884,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 82.14699,
+     "brier": 0.10917,
+     "count": 302.57407,
+     "covered": 7.40741,
+     "hit": 79.62963,
+     "matches": 255.5,
+     "ms": 1.98555,
+     "partial": 42.94444,
+     "perfect": 55.55556,
+     "support": 70.37037
+    },
+    "static4": {
+     "acc": 88.0787,
+     "brier": 0.08369,
+     "ms": 9.466,
+     "perfect": 53.7037,
+     "support": 83.33333
+    },
+    "w4": {
+     "acc": 87.64468,
+     "brier": 0.08048,
+     "ms": 4.5739,
+     "perfect": 53.7037,
+     "support": 79.62963
+    }
+   },
+   "parity4": {
+    "alone": {
+     "acc": 83.33333,
+     "brier": 0.10772,
+     "count": 181.05556,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 1.35545,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "birth": {
+     "acc": 83.44907,
+     "brier": 0.11026,
+     "count": 304.51852,
+     "covered": 1.85185,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.61635,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "cover": {
+     "acc": 83.36227,
+     "brier": 0.11103,
+     "count": 304.88889,
+     "covered": 0.0,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.7409,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "dense": {
+     "acc": 83.24653,
+     "brier": 0.12034,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.4839,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "energy": {
+     "acc": 82.55208,
+     "brier": 0.11863,
+     "count": 304.83333,
+     "covered": 11.11111,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.6175,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "grown50": {
+     "acc": 49.91319,
+     "brier": 0.32205,
+     "ms": 78.1865,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 83.50694,
+     "brier": 0.11112,
+     "count": 304.5,
+     "covered": 0.0,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.17045,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "max": {
+     "acc": 82.89931,
+     "brier": 0.11773,
+     "count": 305.0,
+     "covered": 11.11111,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.2565,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "mirror4": {
+     "acc": 82.2338,
+     "brier": 0.12672,
+     "ms": 9.59755,
+     "perfect": 27.77778,
+     "support": 72.22222
+    },
+    "mixed": {
+     "acc": 83.3912,
+     "brier": 0.11235,
+     "count": 360.03704,
+     "covered": 0.0,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.56785,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "moments20": {
+     "acc": 49.82639,
+     "brier": 0.32249,
+     "ms": 32.6576,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 83.24653,
+     "brier": 0.12034,
+     "ms": 5.24965,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "pair": {
+     "acc": 83.36227,
+     "brier": 0.11086,
+     "count": 304.96296,
+     "covered": 0.0,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.60415,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "plain": {
+     "acc": 49.27662,
+     "brier": 0.30299,
+     "count": 262.0,
+     "covered": 0.0,
+     "hit": 0.0,
+     "ms": 1.8847,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 83.3912,
+     "brier": 0.10897,
+     "count": 305.03704,
+     "covered": 3.7037,
+     "hit": 94.44444,
+     "matches": 264.05556,
+     "ms": 2.0775,
+     "partial": 45.11111,
+     "perfect": 33.33333,
+     "support": 72.22222
+    },
+    "static4": {
+     "acc": 82.3206,
+     "brier": 0.13034,
+     "ms": 9.06035,
+     "perfect": 18.51852,
+     "support": 74.07407
+    },
+    "w4": {
+     "acc": 85.50347,
+     "brier": 0.10967,
+     "ms": 3.9268,
+     "perfect": 24.07407,
+     "support": 85.18519
+    }
+   },
+   "reuse": {
+    "alone": {
+     "acc": 82.20486,
+     "brier": 0.11143,
+     "count": 180.88889,
+     "hit": 5.55556,
+     "matches": 237.44444,
+     "ms": 1.68025,
+     "partial": 44.88889,
+     "perfect": 5.55556,
+     "support": 16.66667
+    },
+    "birth": {
+     "acc": 87.81829,
+     "brier": 0.08368,
+     "count": 304.35185,
+     "covered": 59.25926,
+     "hit": 61.11111,
+     "matches": 237.44444,
+     "ms": 2.80155,
+     "partial": 44.88889,
+     "perfect": 38.88889,
+     "support": 48.14815
+    },
+    "cover": {
+     "acc": 89.61227,
+     "brier": 0.07555,
+     "count": 304.5,
+     "covered": 79.62963,
+     "hit": 79.62963,
+     "matches": 237.44444,
+     "ms": 2.4886,
+     "partial": 44.88889,
+     "perfect": 50.0,
+     "support": 62.96296
+    },
+    "dense": {
+     "acc": 89.93056,
+     "brier": 0.07103,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.521,
+     "perfect": 55.55556,
+     "support": 66.66667
+    },
+    "energy": {
+     "acc": 89.0625,
+     "brier": 0.07477,
+     "count": 304.5,
+     "covered": 72.22222,
+     "hit": 72.22222,
+     "matches": 237.44444,
+     "ms": 2.7877,
+     "partial": 44.88889,
+     "perfect": 44.44444,
+     "support": 61.11111
+    },
+    "grown50": {
+     "acc": 82.68229,
+     "brier": 0.11547,
+     "ms": 79.31575,
+     "perfect": 11.11111,
+     "support": 19.44444
+    },
+    "marginal": {
+     "acc": 86.80556,
+     "brier": 0.08893,
+     "count": 304.05556,
+     "covered": 44.44444,
+     "hit": 50.0,
+     "matches": 237.44444,
+     "ms": 2.4682,
+     "partial": 44.88889,
+     "perfect": 27.77778,
+     "support": 33.33333
+    },
+    "max": {
+     "acc": 87.23958,
+     "brier": 0.08418,
+     "count": 304.44444,
+     "covered": 66.66667,
+     "hit": 66.66667,
+     "matches": 237.44444,
+     "ms": 2.46005,
+     "partial": 44.88889,
+     "perfect": 38.88889,
+     "support": 50.0
+    },
+    "mirror4": {
+     "acc": 89.6412,
+     "brier": 0.07411,
+     "ms": 9.0791,
+     "perfect": 40.74074,
+     "support": 68.51852
+    },
+    "mixed": {
+     "acc": 90.42245,
+     "brier": 0.07011,
+     "count": 359.2963,
+     "covered": 79.62963,
+     "hit": 94.44444,
+     "matches": 237.44444,
+     "ms": 2.4997,
+     "partial": 44.88889,
+     "perfect": 55.55556,
+     "support": 66.66667
+    },
+    "moments20": {
+     "acc": 82.24826,
+     "brier": 0.11578,
+     "ms": 30.83265,
+     "perfect": 11.11111,
+     "support": 19.44444
+    },
+    "original": {
+     "acc": 89.93056,
+     "brier": 0.07103,
+     "ms": 5.36875,
+     "perfect": 55.55556,
+     "support": 66.66667
+    },
+    "pair": {
+     "acc": 89.49653,
+     "brier": 0.07549,
+     "count": 304.53704,
+     "covered": 79.62963,
+     "hit": 79.62963,
+     "matches": 237.44444,
+     "ms": 2.36905,
+     "partial": 44.88889,
+     "perfect": 50.0,
+     "support": 62.96296
+    },
+    "plain": {
+     "acc": 89.61227,
+     "brier": 0.07462,
+     "count": 262.0,
+     "covered": 79.62963,
+     "hit": 79.62963,
+     "ms": 1.48365,
+     "perfect": 50.0,
+     "support": 62.96296
+    },
+    "random": {
+     "acc": 83.15972,
+     "brier": 0.10613,
+     "count": 304.44444,
+     "covered": 11.11111,
+     "hit": 16.66667,
+     "matches": 237.44444,
+     "ms": 2.08805,
+     "partial": 44.88889,
+     "perfect": 11.11111,
+     "support": 20.37037
+    },
+    "static4": {
+     "acc": 89.61227,
+     "brier": 0.07501,
+     "ms": 8.70675,
+     "perfect": 40.74074,
+     "support": 66.66667
+    },
+    "w4": {
+     "acc": 86.02431,
+     "brier": 0.0953,
+     "ms": 4.14315,
+     "perfect": 27.77778,
+     "support": 27.77778
+    }
+   }
+  },
+  "hashes": {
+   "birth-7001": "cfa9fc2efef918ed754443383d468bee418e3548c88ce06507422f426091d120",
+   "birth-7013": "3615d7f8040e2347985821841c344db0e0480262d878aa716e5f10e3dad93242",
+   "birth-7027": "3f4a38b7d01bdf1e23394a724db0e4be03efbbcfe7fd4a69766c52b3b66c89be",
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "grown50-6401": "a42cd3b8bcb197d098b3010cc3ee7494a56e2db89e45d25fe42470985c7fa750",
+   "grown50-6413": "7d5ad1cdc41ebff7a2e5cffa45f0f74180e9f4868c0b03dc82582e35763b5d30",
+   "mirror4-7001": "f4e68f26a23f1c03e92d189eb3586e96780139be98e13288543e510e118a8f71",
+   "mirror4-7013": "6111501d7ed9ee708b21677ae43ac70b3ac1a79ccce1a35f779a427e3ef2032f",
+   "mirror4-7027": "7dab94af6bf28b60231f494565f218937110ff3d975bdabfad4a89e1079752d1",
+   "mixed-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "mixed-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "mixed-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "moments20-6401": "2f9a7eede86224589772e33fb377f0db5cae016aefeec8d6da5621027155ed91",
+   "moments20-6413": "993a044f28cdec82132bc712a25ca2d45b40f784ebea9d60999300e4658c5bd6",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "plain-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "plain-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "plain-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "static4-7001": "632b1bca6047f8a3366bd31fc03063ae98a5a60ecc8c2b9915244ac9c695f6aa",
+   "static4-7013": "401c96815908ee6b439a9c310753682769a053f4f1ec6a103f9a61cdfc8eb45f",
+   "static4-7027": "4c19c103a091ed0f2ba06ebef671b7495573c0c8e4cc2a4c233af514fd7b7405",
+   "w4-7001": "7d420b3959cc1eaa3d400bfac996470fc6d9b2def3fc3801596a67785dfc85e2",
+   "w4-7013": "9cb8add157727e50f3cfd2dafbee021d20b4227d1d501333df82f626353f75f5",
+   "w4-7027": "6c82d1cb75e047ce13b6cf85475ca776f0d01187b5fbbd73dec15c42751fc882"
+  },
+  "max_probability_delta_dense": 1.6689300537109375e-06,
+  "n": 144,
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "test2": {
+  "all": {
+   "alone": {
+    "acc": 78.46137,
+    "brier": 0.14507,
+    "count": 182.6875,
+    "hit": 36.11111,
+    "matches": 256.44444,
+    "ms": 1.36275,
+    "partial": 46.6875,
+    "perfect": 16.66667,
+    "support": 34.72222
+   },
+   "birth": {
+    "acc": 80.56641,
+    "brier": 0.13643,
+    "count": 306.20139,
+    "covered": 24.76852,
+    "hit": 60.18519,
+    "matches": 256.44444,
+    "ms": 2.1061,
+    "partial": 46.6875,
+    "perfect": 23.61111,
+    "support": 43.05556
+   },
+   "cover": {
+    "acc": 81.81062,
+    "brier": 0.13086,
+    "count": 306.10185,
+    "covered": 33.7963,
+    "hit": 68.20988,
+    "matches": 256.44444,
+    "ms": 1.995,
+    "partial": 46.6875,
+    "perfect": 25.92593,
+    "support": 46.99074
+   },
+   "dense": {
+    "acc": 82.18316,
+    "brier": 0.12558,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 1.956,
+    "perfect": 25.0,
+    "support": 52.08333
+   },
+   "energy": {
+    "acc": 81.21745,
+    "brier": 0.13361,
+    "count": 305.875,
+    "covered": 38.19444,
+    "hit": 70.37037,
+    "matches": 256.44444,
+    "ms": 1.90365,
+    "partial": 46.6875,
+    "perfect": 25.0,
+    "support": 47.22222
+   },
+   "grown50": {
+    "acc": 72.22222,
+    "brier": 0.19246,
+    "ms": 69.46645,
+    "perfect": 6.94444,
+    "support": 12.15278
+   },
+   "marginal": {
+    "acc": 79.51389,
+    "brier": 0.1442,
+    "count": 306.31944,
+    "covered": 13.88889,
+    "hit": 49.07407,
+    "matches": 256.44444,
+    "ms": 1.8407,
+    "partial": 46.6875,
+    "perfect": 18.75,
+    "support": 35.41667
+   },
+   "max": {
+    "acc": 81.01128,
+    "brier": 0.13301,
+    "count": 306.02778,
+    "covered": 36.80556,
+    "hit": 67.59259,
+    "matches": 256.44444,
+    "ms": 1.8409,
+    "partial": 46.6875,
+    "perfect": 25.0,
+    "support": 45.83333
+   },
+   "mirror4": {
+    "acc": 81.19213,
+    "brier": 0.13469,
+    "ms": 7.74715,
+    "perfect": 19.44444,
+    "support": 42.82407
+   },
+   "mixed": {
+    "acc": 81.85402,
+    "brier": 0.12885,
+    "count": 360.80324,
+    "covered": 35.64815,
+    "hit": 78.39506,
+    "matches": 256.44444,
+    "ms": 2.136,
+    "partial": 46.6875,
+    "perfect": 25.69444,
+    "support": 51.85185
+   },
+   "moments20": {
+    "acc": 72.25477,
+    "brier": 0.19203,
+    "ms": 27.21365,
+    "perfect": 6.59722,
+    "support": 12.15278
+   },
+   "original": {
+    "acc": 82.18316,
+    "brier": 0.12558,
+    "ms": 4.44505,
+    "perfect": 25.0,
+    "support": 52.08333
+   },
+   "pair": {
+    "acc": 81.75275,
+    "brier": 0.13103,
+    "count": 306.03704,
+    "covered": 35.64815,
+    "hit": 69.1358,
+    "matches": 256.44444,
+    "ms": 2.13465,
+    "partial": 46.6875,
+    "perfect": 26.15741,
+    "support": 47.91667
+   },
+   "plain": {
+    "acc": 72.24392,
+    "brier": 0.18677,
+    "count": 262.0,
+    "covered": 35.64815,
+    "hit": 38.58025,
+    "ms": 1.29165,
+    "perfect": 12.73148,
+    "support": 26.85185
+   },
+   "random": {
+    "acc": 78.54818,
+    "brier": 0.14533,
+    "count": 306.29398,
+    "covered": 3.93519,
+    "hit": 38.88889,
+    "matches": 256.44444,
+    "ms": 1.70115,
+    "partial": 46.6875,
+    "perfect": 16.89815,
+    "support": 34.02778
+   },
+   "static4": {
+    "acc": 81.50318,
+    "brier": 0.13475,
+    "ms": 7.2106,
+    "perfect": 19.44444,
+    "support": 45.37037
+   },
+   "w4": {
+    "acc": 79.08709,
+    "brier": 0.14584,
+    "ms": 3.3299,
+    "perfect": 12.96296,
+    "support": 31.01852
+   }
+  },
+  "family": {
+   "cascade": {
+    "alone": {
+     "acc": 67.27431,
+     "brier": 0.2176,
+     "count": 184.66667,
+     "matches": 262.11111,
+     "ms": 1.379,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "birth": {
+     "acc": 70.16782,
+     "brier": 0.21098,
+     "count": 307.68519,
+     "covered": 7.40741,
+     "matches": 262.11111,
+     "ms": 2.1343,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "cover": {
+     "acc": 73.75579,
+     "brier": 0.18962,
+     "count": 307.88889,
+     "covered": 24.07407,
+     "matches": 262.11111,
+     "ms": 2.0311,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "dense": {
+     "acc": 74.13194,
+     "brier": 0.18888,
+     "count": 2516.0,
+     "ms": 2.01885,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "energy": {
+     "acc": 73.17708,
+     "brier": 0.19221,
+     "count": 307.72222,
+     "covered": 16.66667,
+     "matches": 262.11111,
+     "ms": 2.1976,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "grown50": {
+     "acc": 70.48611,
+     "brier": 0.21714,
+     "ms": 69.7192,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 69.61806,
+     "brier": 0.22203,
+     "count": 308.11111,
+     "covered": 5.55556,
+     "matches": 262.11111,
+     "ms": 1.82365,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "max": {
+     "acc": 71.09375,
+     "brier": 0.20149,
+     "count": 307.94444,
+     "covered": 16.66667,
+     "matches": 262.11111,
+     "ms": 1.7276,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "mirror4": {
+     "acc": 72.74306,
+     "brier": 0.20292,
+     "ms": 8.76865,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "mixed": {
+     "acc": 72.30903,
+     "brier": 0.19758,
+     "count": 362.35185,
+     "covered": 22.22222,
+     "matches": 262.11111,
+     "ms": 2.1239,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "moments20": {
+     "acc": 70.3559,
+     "brier": 0.21727,
+     "ms": 28.09465,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 74.13194,
+     "brier": 0.18888,
+     "ms": 4.4297,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "pair": {
+     "acc": 73.37963,
+     "brier": 0.19169,
+     "count": 307.85185,
+     "covered": 22.22222,
+     "matches": 262.11111,
+     "ms": 2.25645,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "plain": {
+     "acc": 73.69792,
+     "brier": 0.19032,
+     "count": 262.0,
+     "covered": 22.22222,
+     "ms": 1.2592,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "random": {
+     "acc": 67.10069,
+     "brier": 0.22008,
+     "count": 307.98148,
+     "covered": 0.0,
+     "matches": 262.11111,
+     "ms": 1.7633,
+     "partial": 48.66667,
+     "perfect": 0.0,
+     "support": 9.25926
+    },
+    "static4": {
+     "acc": 73.64005,
+     "brier": 0.20127,
+     "ms": 7.4331,
+     "perfect": 0.0,
+     "support": 1.85185
+    },
+    "w4": {
+     "acc": 70.28356,
+     "brier": 0.20864,
+     "ms": 3.427,
+     "perfect": 0.0,
+     "support": 1.85185
+    }
+   },
+   "fork": {
+    "alone": {
+     "acc": 74.04514,
+     "brier": 0.16712,
+     "count": 183.33333,
+     "hit": 0.0,
+     "matches": 254.11111,
+     "ms": 1.1456,
+     "partial": 47.33333,
+     "perfect": 0.0,
+     "support": 27.77778
+    },
+    "birth": {
+     "acc": 79.16667,
+     "brier": 0.133,
+     "count": 306.98148,
+     "covered": 42.59259,
+     "hit": 42.59259,
+     "matches": 254.11111,
+     "ms": 1.8046,
+     "partial": 47.33333,
+     "perfect": 11.11111,
+     "support": 38.88889
+    },
+    "cover": {
+     "acc": 81.53935,
+     "brier": 0.11801,
+     "count": 306.7963,
+     "covered": 68.51852,
+     "hit": 68.51852,
+     "matches": 254.11111,
+     "ms": 1.7462,
+     "partial": 47.33333,
+     "perfect": 14.81481,
+     "support": 62.96296
+    },
+    "dense": {
+     "acc": 84.28819,
+     "brier": 0.10764,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 1.7881,
+     "perfect": 16.66667,
+     "support": 61.11111
+    },
+    "energy": {
+     "acc": 81.07639,
+     "brier": 0.11831,
+     "count": 306.16667,
+     "covered": 66.66667,
+     "hit": 66.66667,
+     "matches": 254.11111,
+     "ms": 1.63115,
+     "partial": 47.33333,
+     "perfect": 16.66667,
+     "support": 61.11111
+    },
+    "grown50": {
+     "acc": 73.56771,
+     "brier": 0.18045,
+     "ms": 57.8588,
+     "perfect": 2.77778,
+     "support": 8.33333
+    },
+    "marginal": {
+     "acc": 76.99653,
+     "brier": 0.1531,
+     "count": 307.0,
+     "covered": 16.66667,
+     "hit": 16.66667,
+     "matches": 254.11111,
+     "ms": 1.60415,
+     "partial": 47.33333,
+     "perfect": 0.0,
+     "support": 22.22222
+    },
+    "max": {
+     "acc": 81.94444,
+     "brier": 0.11627,
+     "count": 306.22222,
+     "covered": 66.66667,
+     "hit": 66.66667,
+     "matches": 254.11111,
+     "ms": 1.60925,
+     "partial": 47.33333,
+     "perfect": 16.66667,
+     "support": 55.55556
+    },
+    "mirror4": {
+     "acc": 82.69676,
+     "brier": 0.11201,
+     "ms": 6.5486,
+     "perfect": 7.40741,
+     "support": 46.2963
+    },
+    "mixed": {
+     "acc": 80.93171,
+     "brier": 0.11525,
+     "count": 361.03704,
+     "covered": 64.81481,
+     "hit": 75.92593,
+     "matches": 254.11111,
+     "ms": 1.85625,
+     "partial": 47.33333,
+     "perfect": 16.66667,
+     "support": 66.66667
+    },
+    "moments20": {
+     "acc": 73.52431,
+     "brier": 0.18024,
+     "ms": 23.0697,
+     "perfect": 2.77778,
+     "support": 5.55556
+    },
+    "original": {
+     "acc": 84.28819,
+     "brier": 0.10764,
+     "ms": 3.76905,
+     "perfect": 16.66667,
+     "support": 61.11111
+    },
+    "pair": {
+     "acc": 81.48148,
+     "brier": 0.11693,
+     "count": 306.66667,
+     "covered": 64.81481,
+     "hit": 64.81481,
+     "matches": 254.11111,
+     "ms": 1.8781,
+     "partial": 47.33333,
+     "perfect": 14.81481,
+     "support": 61.11111
+    },
+    "plain": {
+     "acc": 80.1794,
+     "brier": 0.12632,
+     "count": 262.0,
+     "covered": 64.81481,
+     "hit": 64.81481,
+     "ms": 1.18985,
+     "perfect": 14.81481,
+     "support": 55.55556
+    },
+    "random": {
+     "acc": 75.02894,
+     "brier": 0.16355,
+     "count": 306.88889,
+     "covered": 5.55556,
+     "hit": 5.55556,
+     "matches": 254.11111,
+     "ms": 1.47915,
+     "partial": 47.33333,
+     "perfect": 1.85185,
+     "support": 24.07407
+    },
+    "static4": {
+     "acc": 84.375,
+     "brier": 0.10639,
+     "ms": 6.29105,
+     "perfect": 7.40741,
+     "support": 48.14815
+    },
+    "w4": {
+     "acc": 76.96759,
+     "brier": 0.15831,
+     "ms": 2.89475,
+     "perfect": 0.0,
+     "support": 9.25926
+    }
+   },
+   "major_pairs": {
+    "alone": {
+     "acc": 69.53125,
+     "brier": 0.20788,
+     "count": 180.38889,
+     "matches": 236.16667,
+     "ms": 1.4011,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "birth": {
+     "acc": 69.79167,
+     "brier": 0.21381,
+     "count": 304.25926,
+     "covered": 12.96296,
+     "matches": 236.16667,
+     "ms": 2.16825,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "cover": {
+     "acc": 69.61806,
+     "brier": 0.21765,
+     "count": 304.35185,
+     "covered": 29.62963,
+     "matches": 236.16667,
+     "ms": 1.9546,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "dense": {
+     "acc": 66.84028,
+     "brier": 0.2217,
+     "count": 2516.0,
+     "ms": 1.95305,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "energy": {
+     "acc": 69.09722,
+     "brier": 0.21784,
+     "count": 303.61111,
+     "covered": 33.33333,
+     "matches": 236.16667,
+     "ms": 1.8272,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "grown50": {
+     "acc": 69.57465,
+     "brier": 0.21498,
+     "ms": 65.25455,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "marginal": {
+     "acc": 68.66319,
+     "brier": 0.21788,
+     "count": 304.72222,
+     "covered": 0.0,
+     "matches": 236.16667,
+     "ms": 1.6378,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "max": {
+     "acc": 70.05208,
+     "brier": 0.20761,
+     "count": 303.66667,
+     "covered": 44.44444,
+     "matches": 236.16667,
+     "ms": 1.7948,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "mirror4": {
+     "acc": 69.38657,
+     "brier": 0.2167,
+     "ms": 7.86735,
+     "perfect": 0.0,
+     "support": 7.40741
+    },
+    "mixed": {
+     "acc": 70.28356,
+     "brier": 0.21593,
+     "count": 358.92593,
+     "covered": 31.48148,
+     "matches": 236.16667,
+     "ms": 2.39195,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "moments20": {
+     "acc": 69.57465,
+     "brier": 0.21484,
+     "ms": 27.33785,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "original": {
+     "acc": 66.84028,
+     "brier": 0.2217,
+     "ms": 4.3632,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "pair": {
+     "acc": 69.50231,
+     "brier": 0.21842,
+     "count": 304.09259,
+     "covered": 31.48148,
+     "matches": 236.16667,
+     "ms": 2.0698,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "plain": {
+     "acc": 69.41551,
+     "brier": 0.21892,
+     "count": 262.0,
+     "covered": 31.48148,
+     "ms": 1.258,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "random": {
+     "acc": 68.80787,
+     "brier": 0.21395,
+     "count": 303.72222,
+     "covered": 0.0,
+     "matches": 236.16667,
+     "ms": 1.7415,
+     "partial": 44.38889,
+     "perfect": 0.0,
+     "support": 5.55556
+    },
+    "static4": {
+     "acc": 69.2419,
+     "brier": 0.2188,
+     "ms": 7.00545,
+     "perfect": 0.0,
+     "support": 11.11111
+    },
+    "w4": {
+     "acc": 66.78241,
+     "brier": 0.21758,
+     "ms": 3.2546,
+     "perfect": 0.0,
+     "support": 5.55556
+    }
+   },
+   "novel": {
+    "alone": {
+     "acc": 75.17361,
+     "brier": 0.16952,
+     "count": 182.16667,
+     "hit": 2.77778,
+     "matches": 246.38889,
+     "ms": 1.22825,
+     "partial": 46.16667,
+     "perfect": 2.77778,
+     "support": 13.88889
+    },
+    "birth": {
+     "acc": 77.18461,
+     "brier": 0.1602,
+     "count": 305.87037,
+     "covered": 24.07407,
+     "hit": 25.92593,
+     "matches": 246.38889,
+     "ms": 2.0113,
+     "partial": 46.16667,
+     "perfect": 10.18519,
+     "support": 23.14815
+    },
+    "cover": {
+     "acc": 79.49942,
+     "brier": 0.151,
+     "count": 305.75926,
+     "covered": 34.25926,
+     "hit": 34.25926,
+     "matches": 246.38889,
+     "ms": 1.94005,
+     "partial": 46.16667,
+     "perfect": 15.74074,
+     "support": 28.7037
+    },
+    "dense": {
+     "acc": 81.33681,
+     "brier": 0.13393,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 1.95635,
+     "perfect": 19.44444,
+     "support": 41.66667
+    },
+    "energy": {
+     "acc": 78.125,
+     "brier": 0.16018,
+     "count": 305.80556,
+     "covered": 41.66667,
+     "hit": 41.66667,
+     "matches": 246.38889,
+     "ms": 1.8821,
+     "partial": 46.16667,
+     "perfect": 13.88889,
+     "support": 30.55556
+    },
+    "grown50": {
+     "acc": 73.95833,
+     "brier": 0.18711,
+     "ms": 64.3582,
+     "perfect": 2.77778,
+     "support": 1.38889
+    },
+    "marginal": {
+     "acc": 76.43229,
+     "brier": 0.16695,
+     "count": 305.83333,
+     "covered": 13.88889,
+     "hit": 13.88889,
+     "matches": 246.38889,
+     "ms": 1.7291,
+     "partial": 46.16667,
+     "perfect": 2.77778,
+     "support": 11.11111
+    },
+    "max": {
+     "acc": 78.1684,
+     "brier": 0.15907,
+     "count": 305.86111,
+     "covered": 30.55556,
+     "hit": 33.33333,
+     "matches": 246.38889,
+     "ms": 1.7883,
+     "partial": 46.16667,
+     "perfect": 13.88889,
+     "support": 27.77778
+    },
+    "mirror4": {
+     "acc": 78.45775,
+     "brier": 0.15434,
+     "ms": 6.9169,
+     "perfect": 12.03704,
+     "support": 28.7037
+    },
+    "mixed": {
+     "acc": 80.74363,
+     "brier": 0.14188,
+     "count": 360.60185,
+     "covered": 38.88889,
+     "hit": 52.77778,
+     "matches": 246.38889,
+     "ms": 1.9599,
+     "partial": 46.16667,
+     "perfect": 16.66667,
+     "support": 39.81481
+    },
+    "moments20": {
+     "acc": 74.04514,
+     "brier": 0.18698,
+     "ms": 24.3818,
+     "perfect": 1.38889,
+     "support": 1.38889
+    },
+    "original": {
+     "acc": 81.33681,
+     "brier": 0.13393,
+     "ms": 4.11735,
+     "perfect": 19.44444,
+     "support": 41.66667
+    },
+    "pair": {
+     "acc": 79.48495,
+     "brier": 0.15092,
+     "count": 305.85185,
+     "covered": 38.88889,
+     "hit": 38.88889,
+     "matches": 246.38889,
+     "ms": 1.92275,
+     "partial": 46.16667,
+     "perfect": 16.66667,
+     "support": 33.33333
+    },
+    "plain": {
+     "acc": 77.99479,
+     "brier": 0.1575,
+     "count": 262.0,
+     "covered": 38.88889,
+     "hit": 38.88889,
+     "ms": 1.2454,
+     "perfect": 16.66667,
+     "support": 33.33333
+    },
+    "random": {
+     "acc": 75.20255,
+     "brier": 0.16798,
+     "count": 305.96296,
+     "covered": 3.7037,
+     "hit": 6.48148,
+     "matches": 246.38889,
+     "ms": 1.53445,
+     "partial": 46.16667,
+     "perfect": 0.92593,
+     "support": 13.88889
+    },
+    "static4": {
+     "acc": 78.87731,
+     "brier": 0.15584,
+     "ms": 6.73655,
+     "perfect": 12.96296,
+     "support": 33.33333
+    },
+    "w4": {
+     "acc": 76.01273,
+     "brier": 0.17035,
+     "ms": 2.9755,
+     "perfect": 2.77778,
+     "support": 11.11111
+    }
+   },
+   "parity": {
+    "alone": {
+     "acc": 92.79514,
+     "brier": 0.05321,
+     "count": 182.11111,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 1.54565,
+     "partial": 46.11111,
+     "perfect": 77.77778,
+     "support": 88.88889
+    },
+    "birth": {
+     "acc": 92.56366,
+     "brier": 0.05694,
+     "count": 305.66667,
+     "covered": 7.40741,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 2.4768,
+     "partial": 46.11111,
+     "perfect": 77.77778,
+     "support": 88.88889
+    },
+    "cover": {
+     "acc": 92.82407,
+     "brier": 0.05781,
+     "count": 305.66667,
+     "covered": 0.0,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 2.1368,
+     "partial": 46.11111,
+     "perfect": 77.77778,
+     "support": 88.88889
+    },
+    "dense": {
+     "acc": 91.92708,
+     "brier": 0.05605,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.0957,
+     "perfect": 61.11111,
+     "support": 94.44444
+    },
+    "energy": {
+     "acc": 92.62153,
+     "brier": 0.05648,
+     "count": 305.55556,
+     "covered": 22.22222,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 2.0208,
+     "partial": 46.11111,
+     "perfect": 72.22222,
+     "support": 88.88889
+    },
+    "grown50": {
+     "acc": 78.03819,
+     "brier": 0.15202,
+     "ms": 73.1636,
+     "perfect": 36.11111,
+     "support": 47.22222
+    },
+    "marginal": {
+     "acc": 91.49306,
+     "brier": 0.06401,
+     "count": 306.11111,
+     "covered": 5.55556,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 2.03715,
+     "partial": 46.11111,
+     "perfect": 72.22222,
+     "support": 88.88889
+    },
+    "max": {
+     "acc": 91.84028,
+     "brier": 0.0605,
+     "count": 305.66667,
+     "covered": 16.66667,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 1.81695,
+     "partial": 46.11111,
+     "perfect": 72.22222,
+     "support": 88.88889
+    },
+    "mirror4": {
+     "acc": 93.66319,
+     "brier": 0.04685,
+     "ms": 8.3445,
+     "perfect": 61.11111,
+     "support": 92.59259
+    },
+    "mixed": {
+     "acc": 91.78241,
+     "brier": 0.06069,
+     "count": 360.72222,
+     "covered": 3.7037,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 2.16215,
+     "partial": 46.11111,
+     "perfect": 72.22222,
+     "support": 88.88889
+    },
+    "moments20": {
+     "acc": 78.34201,
+     "brier": 0.14914,
+     "ms": 28.6615,
+     "perfect": 36.11111,
+     "support": 50.0
+    },
+    "original": {
+     "acc": 91.92708,
+     "brier": 0.05605,
+     "ms": 5.0486,
+     "perfect": 61.11111,
+     "support": 94.44444
+    },
+    "pair": {
+     "acc": 92.99769,
+     "brier": 0.05753,
+     "count": 305.51852,
+     "covered": 3.7037,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 2.4807,
+     "partial": 46.11111,
+     "perfect": 77.77778,
+     "support": 88.88889
+    },
+    "plain": {
+     "acc": 52.31481,
+     "brier": 0.30728,
+     "count": 262.0,
+     "covered": 3.7037,
+     "hit": 3.7037,
+     "ms": 1.42385,
+     "perfect": 3.7037,
+     "support": 3.7037
+    },
+    "random": {
+     "acc": 92.7662,
+     "brier": 0.0553,
+     "count": 305.94444,
+     "covered": 9.25926,
+     "hit": 88.88889,
+     "matches": 272.22222,
+     "ms": 1.9313,
+     "partial": 46.11111,
+     "perfect": 77.77778,
+     "support": 88.88889
+    },
+    "static4": {
+     "acc": 93.66319,
+     "brier": 0.04755,
+     "ms": 8.0243,
+     "perfect": 57.40741,
+     "support": 94.44444
+    },
+    "w4": {
+     "acc": 93.1713,
+     "brier": 0.05136,
+     "ms": 4.0639,
+     "perfect": 53.7037,
+     "support": 92.59259
+    }
+   },
+   "parity4": {
+    "alone": {
+     "acc": 85.85069,
+     "brier": 0.09898,
+     "count": 184.83333,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 1.9956,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "birth": {
+     "acc": 85.70602,
+     "brier": 0.1022,
+     "count": 307.85185,
+     "covered": 12.96296,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 3.01245,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "cover": {
+     "acc": 85.70602,
+     "brier": 0.10425,
+     "count": 307.66667,
+     "covered": 7.40741,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 3.1128,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "dense": {
+     "acc": 84.11458,
+     "brier": 0.11259,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 3.05615,
+     "perfect": 27.77778,
+     "support": 77.77778
+    },
+    "energy": {
+     "acc": 85.67708,
+     "brier": 0.10572,
+     "count": 307.77778,
+     "covered": 5.55556,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 2.57395,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "grown50": {
+     "acc": 50.21701,
+     "brier": 0.32227,
+     "ms": 91.9822,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "marginal": {
+     "acc": 85.76389,
+     "brier": 0.10138,
+     "count": 307.44444,
+     "covered": 0.0,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 2.9893,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "max": {
+     "acc": 84.89583,
+     "brier": 0.10497,
+     "count": 307.83333,
+     "covered": 11.11111,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 2.79395,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "mirror4": {
+     "acc": 82.00231,
+     "brier": 0.13018,
+     "ms": 10.36755,
+     "perfect": 22.22222,
+     "support": 70.37037
+    },
+    "mixed": {
+     "acc": 84.72222,
+     "brier": 0.10712,
+     "count": 362.07407,
+     "covered": 9.25926,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 2.9418,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "moments20": {
+     "acc": 50.30382,
+     "brier": 0.32226,
+     "ms": 39.02165,
+     "perfect": 0.0,
+     "support": 0.0
+    },
+    "original": {
+     "acc": 84.11458,
+     "brier": 0.11259,
+     "ms": 5.98175,
+     "perfect": 27.77778,
+     "support": 77.77778
+    },
+    "pair": {
+     "acc": 85.73495,
+     "brier": 0.10418,
+     "count": 307.66667,
+     "covered": 9.25926,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 2.8138,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "plain": {
+     "acc": 54.97685,
+     "brier": 0.27915,
+     "count": 262.0,
+     "covered": 9.25926,
+     "hit": 9.25926,
+     "ms": 1.6757,
+     "perfect": 0.0,
+     "support": 9.25926
+    },
+    "random": {
+     "acc": 85.90856,
+     "brier": 0.0994,
+     "count": 308.53704,
+     "covered": 3.7037,
+     "hit": 100.0,
+     "matches": 290.83333,
+     "ms": 2.04765,
+     "partial": 48.83333,
+     "perfect": 27.77778,
+     "support": 83.33333
+    },
+    "static4": {
+     "acc": 81.62616,
+     "brier": 0.13299,
+     "ms": 10.00465,
+     "perfect": 22.22222,
+     "support": 74.07407
+    },
+    "w4": {
+     "acc": 85.09838,
+     "brier": 0.11019,
+     "ms": 4.74025,
+     "perfect": 25.92593,
+     "support": 79.62963
+    }
+   },
+   "reuse": {
+    "alone": {
+     "acc": 87.84722,
+     "brier": 0.07669,
+     "count": 181.83333,
+     "hit": 22.22222,
+     "matches": 243.33333,
+     "ms": 1.38645,
+     "partial": 45.83333,
+     "perfect": 22.22222,
+     "support": 33.33333
+    },
+    "birth": {
+     "acc": 92.7662,
+     "brier": 0.05409,
+     "count": 305.42593,
+     "covered": 66.66667,
+     "hit": 77.77778,
+     "matches": 243.33333,
+     "ms": 2.1976,
+     "partial": 45.83333,
+     "perfect": 51.85185,
+     "support": 68.51852
+    },
+    "cover": {
+     "acc": 92.04282,
+     "brier": 0.05758,
+     "count": 304.92593,
+     "covered": 72.22222,
+     "hit": 83.33333,
+     "matches": 243.33333,
+     "ms": 2.21295,
+     "partial": 45.83333,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "dense": {
+     "acc": 93.48958,
+     "brier": 0.04991,
+     "count": 2516.0,
+     "hit": 100.0,
+     "ms": 2.0347,
+     "perfect": 55.55556,
+     "support": 77.77778
+    },
+    "energy": {
+     "acc": 91.84028,
+     "brier": 0.05798,
+     "count": 304.55556,
+     "covered": 77.77778,
+     "hit": 83.33333,
+     "matches": 243.33333,
+     "ms": 2.40595,
+     "partial": 45.83333,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "grown50": {
+     "acc": 87.97743,
+     "brier": 0.07857,
+     "ms": 76.4028,
+     "perfect": 11.11111,
+     "support": 33.33333
+    },
+    "marginal": {
+     "acc": 90.71181,
+     "brier": 0.06135,
+     "count": 305.5,
+     "covered": 55.55556,
+     "hit": 61.11111,
+     "matches": 243.33333,
+     "ms": 2.0964,
+     "partial": 45.83333,
+     "perfect": 44.44444,
+     "support": 55.55556
+    },
+    "max": {
+     "acc": 91.92708,
+     "brier": 0.05507,
+     "count": 305.16667,
+     "covered": 77.77778,
+     "hit": 83.33333,
+     "matches": 243.33333,
+     "ms": 2.30825,
+     "partial": 45.83333,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "mirror4": {
+     "acc": 92.12963,
+     "brier": 0.06014,
+     "ms": 8.292,
+     "perfect": 40.74074,
+     "support": 68.51852
+    },
+    "mixed": {
+     "acc": 93.31597,
+     "brier": 0.05047,
+     "count": 360.11111,
+     "covered": 75.92593,
+     "hit": 100.0,
+     "matches": 243.33333,
+     "ms": 2.56495,
+     "partial": 45.83333,
+     "perfect": 55.55556,
+     "support": 77.77778
+    },
+    "moments20": {
+     "acc": 87.84722,
+     "brier": 0.07852,
+     "ms": 29.6907,
+     "perfect": 11.11111,
+     "support": 33.33333
+    },
+    "original": {
+     "acc": 93.48958,
+     "brier": 0.04991,
+     "ms": 4.64135,
+     "perfect": 55.55556,
+     "support": 77.77778
+    },
+    "pair": {
+     "acc": 91.95602,
+     "brier": 0.05769,
+     "count": 304.7963,
+     "covered": 75.92593,
+     "hit": 83.33333,
+     "matches": 243.33333,
+     "ms": 2.37625,
+     "partial": 45.83333,
+     "perfect": 55.55556,
+     "support": 72.22222
+    },
+    "plain": {
+     "acc": 91.37731,
+     "brier": 0.05715,
+     "count": 262.0,
+     "covered": 75.92593,
+     "hit": 75.92593,
+     "ms": 1.29395,
+     "perfect": 50.0,
+     "support": 68.51852
+    },
+    "random": {
+     "acc": 88.36806,
+     "brier": 0.07435,
+     "count": 305.35185,
+     "covered": 5.55556,
+     "hit": 25.92593,
+     "matches": 243.33333,
+     "ms": 1.85975,
+     "partial": 45.83333,
+     "perfect": 25.92593,
+     "support": 33.33333
+    },
+    "static4": {
+     "acc": 91.72454,
+     "brier": 0.05935,
+     "ms": 8.25925,
+     "perfect": 42.59259,
+     "support": 66.66667
+    },
+    "w4": {
+     "acc": 88.36806,
+     "brier": 0.07996,
+     "ms": 3.48925,
+     "perfect": 18.51852,
+     "support": 37.03704
+    }
+   }
+  },
+  "hashes": {
+   "birth-7001": "cfa9fc2efef918ed754443383d468bee418e3548c88ce06507422f426091d120",
+   "birth-7013": "3615d7f8040e2347985821841c344db0e0480262d878aa716e5f10e3dad93242",
+   "birth-7027": "3f4a38b7d01bdf1e23394a724db0e4be03efbbcfe7fd4a69766c52b3b66c89be",
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "grown50-6401": "a42cd3b8bcb197d098b3010cc3ee7494a56e2db89e45d25fe42470985c7fa750",
+   "grown50-6413": "7d5ad1cdc41ebff7a2e5cffa45f0f74180e9f4868c0b03dc82582e35763b5d30",
+   "mirror4-7001": "f4e68f26a23f1c03e92d189eb3586e96780139be98e13288543e510e118a8f71",
+   "mirror4-7013": "6111501d7ed9ee708b21677ae43ac70b3ac1a79ccce1a35f779a427e3ef2032f",
+   "mirror4-7027": "7dab94af6bf28b60231f494565f218937110ff3d975bdabfad4a89e1079752d1",
+   "mixed-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "mixed-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "mixed-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "moments20-6401": "2f9a7eede86224589772e33fb377f0db5cae016aefeec8d6da5621027155ed91",
+   "moments20-6413": "993a044f28cdec82132bc712a25ca2d45b40f784ebea9d60999300e4658c5bd6",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "plain-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "plain-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "plain-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583",
+   "static4-7001": "632b1bca6047f8a3366bd31fc03063ae98a5a60ecc8c2b9915244ac9c695f6aa",
+   "static4-7013": "401c96815908ee6b439a9c310753682769a053f4f1ec6a103f9a61cdfc8eb45f",
+   "static4-7027": "4c19c103a091ed0f2ba06ebef671b7495573c0c8e4cc2a4c233af514fd7b7405",
+   "w4-7001": "7d420b3959cc1eaa3d400bfac996470fc6d9b2def3fc3801596a67785dfc85e2",
+   "w4-7013": "9cb8add157727e50f3cfd2dafbee021d20b4227d1d501333df82f626353f75f5",
+   "w4-7027": "6c82d1cb75e047ce13b6cf85475ca776f0d01187b5fbbd73dec15c42751fc882"
+  },
+  "max_probability_delta_dense": 1.6689300537109375e-06,
+  "n": 144,
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ },
+ "transfer": {
+  "all": {
+   "adaptive": {
+    "acc": 83.84766,
+    "brier": 0.11475,
+    "count": 360.02396,
+    "covered": 44.58333,
+    "hit": 80.41667,
+    "ms": 2.5954,
+    "perfect": 22.8125,
+    "support": 51.66667
+   },
+   "cover": {
+    "acc": 81.61947,
+    "brier": 0.12826,
+    "count": 305.21667,
+    "covered": 43.4375,
+    "hit": 47.39583,
+    "ms": 2.3794,
+    "perfect": 15.3125,
+    "support": 38.75
+   },
+   "dense": {
+    "acc": 84.87793,
+    "brier": 0.10645,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.2849,
+    "perfect": 24.6875,
+    "support": 55.625
+   },
+   "energy": {
+    "acc": 81.79688,
+    "brier": 0.12604,
+    "count": 305.2,
+    "covered": 42.5,
+    "hit": 47.1875,
+    "ms": 2.1986,
+    "perfect": 15.9375,
+    "support": 37.8125
+   },
+   "fixedadaptive": {
+    "acc": 83.90625,
+    "brier": 0.11293,
+    "count": 360.0625,
+    "covered": 42.5,
+    "hit": 80.0,
+    "ms": 2.39085,
+    "perfect": 23.4375,
+    "support": 51.5625
+   },
+   "fixedmixed": {
+    "acc": 83.14941,
+    "brier": 0.11827,
+    "count": 360.03125,
+    "covered": 42.5,
+    "hit": 63.75,
+    "ms": 2.3162,
+    "perfect": 19.6875,
+    "support": 48.4375
+   },
+   "mixed": {
+    "acc": 83.21452,
+    "brier": 0.1187,
+    "count": 359.98646,
+    "covered": 44.58333,
+    "hit": 66.35417,
+    "ms": 2.3536,
+    "perfect": 20.72917,
+    "support": 48.85417
+   },
+   "pair": {
+    "acc": 81.67155,
+    "brier": 0.1277,
+    "count": 305.17292,
+    "covered": 44.58333,
+    "hit": 48.54167,
+    "ms": 2.37765,
+    "perfect": 15.41667,
+    "support": 38.64583
+   },
+   "random": {
+    "acc": 77.88086,
+    "brier": 0.15092,
+    "count": 360.29167,
+    "covered": 4.16667,
+    "hit": 13.4375,
+    "ms": 1.85995,
+    "perfect": 5.9375,
+    "support": 23.22917
+   }
+  },
+  "clean": {
+   "adaptive": {
+    "acc": 94.14062,
+    "brier": 0.04585,
+    "count": 360.22083,
+    "covered": 56.66667,
+    "hit": 91.25,
+    "ms": 2.72155,
+    "perfect": 45.0,
+    "support": 81.45833
+   },
+   "cover": {
+    "acc": 90.47852,
+    "brier": 0.06794,
+    "count": 305.32917,
+    "covered": 55.83333,
+    "hit": 58.95833,
+    "ms": 2.38235,
+    "perfect": 30.0,
+    "support": 61.45833
+   },
+   "dense": {
+    "acc": 95.23438,
+    "brier": 0.0375,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.42015,
+    "perfect": 49.375,
+    "support": 86.875
+   },
+   "energy": {
+    "acc": 90.48828,
+    "brier": 0.06782,
+    "count": 305.38125,
+    "covered": 54.375,
+    "hit": 58.125,
+    "ms": 2.2276,
+    "perfect": 31.25,
+    "support": 60.0
+   },
+   "fixedadaptive": {
+    "acc": 94.16992,
+    "brier": 0.04397,
+    "count": 360.26875,
+    "covered": 54.375,
+    "hit": 93.125,
+    "ms": 2.3912,
+    "perfect": 46.25,
+    "support": 81.25
+   },
+   "fixedmixed": {
+    "acc": 92.99805,
+    "brier": 0.053,
+    "count": 360.2375,
+    "covered": 54.375,
+    "hit": 76.875,
+    "ms": 2.32435,
+    "perfect": 38.75,
+    "support": 77.5
+   },
+   "mixed": {
+    "acc": 93.25195,
+    "brier": 0.05213,
+    "count": 360.1375,
+    "covered": 56.66667,
+    "hit": 81.875,
+    "ms": 2.31655,
+    "perfect": 40.83333,
+    "support": 77.29167
+   },
+   "pair": {
+    "acc": 90.68359,
+    "brier": 0.06686,
+    "count": 305.31458,
+    "covered": 56.66667,
+    "hit": 59.58333,
+    "ms": 2.37845,
+    "perfect": 30.20833,
+    "support": 61.45833
+   },
+   "random": {
+    "acc": 84.58333,
+    "brier": 0.1096,
+    "count": 360.32917,
+    "covered": 4.16667,
+    "hit": 14.16667,
+    "ms": 1.88865,
+    "perfect": 11.04167,
+    "support": 36.25
+   }
+  },
+  "failure": {
+   "clean": {
+    "missed_extension": 0,
+    "missed_readout": 54,
+    "recovered": 384,
+    "too_few": 42
+   },
+   "noisy": {
+    "missed_extension": 41,
+    "missed_readout": 229,
+    "recovered": 105,
+    "too_few": 105
+   }
+  },
+  "hashes": {
+   "cover-7001": "71668ea208913eda6bebeda27f62045d8b29f724f3fb871310874080a3d55db9",
+   "cover-7013": "2e97b0fd077bc14222434564025eae8a20d0d9c7f9412f796f3740595ee0daee",
+   "cover-7027": "a112b14c3f60bde8cc72f55b7ad94e82170877a955d8fd21a1a0a6c56c18400c",
+   "pair-7001": "d17259016f9232a74c2a0a7f4e5447e7c5d3816720b1769c9b4dd652153f6635",
+   "pair-7013": "82d33c2471e995985400d90b3ae4ab7fd500f4d871e1ca778908b1abb02044ed",
+   "pair-7027": "a1d41c4df8a8ed235034c22d3bac4066d268263162c1a7d7003322dcb1276583"
+  },
+  "n": 160,
+  "noisy": {
+   "adaptive": {
+    "acc": 73.55469,
+    "brier": 0.18366,
+    "count": 359.82708,
+    "covered": 32.5,
+    "hit": 69.58333,
+    "ms": 2.48295,
+    "perfect": 0.625,
+    "support": 21.875
+   },
+   "cover": {
+    "acc": 72.76042,
+    "brier": 0.18858,
+    "count": 305.10417,
+    "covered": 31.04167,
+    "hit": 35.83333,
+    "ms": 2.36115,
+    "perfect": 0.625,
+    "support": 16.04167
+   },
+   "dense": {
+    "acc": 74.52148,
+    "brier": 0.17539,
+    "count": 2516.0,
+    "hit": 100.0,
+    "ms": 2.2124,
+    "perfect": 0.0,
+    "support": 24.375
+   },
+   "energy": {
+    "acc": 73.10547,
+    "brier": 0.18427,
+    "count": 305.01875,
+    "covered": 30.625,
+    "hit": 36.25,
+    "ms": 2.10035,
+    "perfect": 0.625,
+    "support": 15.625
+   },
+   "fixedadaptive": {
+    "acc": 73.64258,
+    "brier": 0.18189,
+    "count": 359.85625,
+    "covered": 30.625,
+    "hit": 66.875,
+    "ms": 2.39085,
+    "perfect": 0.625,
+    "support": 21.875
+   },
+   "fixedmixed": {
+    "acc": 73.30078,
+    "brier": 0.18355,
+    "count": 359.825,
+    "covered": 30.625,
+    "hit": 50.625,
+    "ms": 2.29065,
+    "perfect": 0.625,
+    "support": 19.375
+   },
+   "mixed": {
+    "acc": 73.17708,
+    "brier": 0.18528,
+    "count": 359.83542,
+    "covered": 32.5,
+    "hit": 50.83333,
+    "ms": 2.37635,
+    "perfect": 0.625,
+    "support": 20.41667
+   },
+   "pair": {
+    "acc": 72.65951,
+    "brier": 0.18854,
+    "count": 305.03125,
+    "covered": 32.5,
+    "hit": 37.5,
+    "ms": 2.37375,
+    "perfect": 0.625,
+    "support": 15.83333
+   },
+   "random": {
+    "acc": 71.17839,
+    "brier": 0.19224,
+    "count": 360.25417,
+    "covered": 4.16667,
+    "hit": 12.70833,
+    "ms": 1.83545,
+    "perfect": 0.83333,
+    "support": 10.20833
+   }
+  },
+  "paired": {
+   "adaptive": {
+    "acc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hit": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "support": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "cover": {
+    "acc": [
+     2.2282,
+     1.4891,
+     3.0079
+    ],
+    "hit": [
+     33.0208,
+     27.6042,
+     38.5417
+    ],
+    "support": [
+     12.9167,
+     8.8542,
+     17.1875
+    ]
+   },
+   "dense": {
+    "acc": [
+     -1.0303,
+     -1.6585,
+     -0.4736
+    ],
+    "hit": [
+     -19.5833,
+     -24.1667,
+     -15.1042
+    ],
+    "support": [
+     -3.9583,
+     -6.9792,
+     -1.1458
+    ]
+   },
+   "energy": {
+    "acc": [
+     2.0508,
+     1.2793,
+     2.8451
+    ],
+    "hit": [
+     33.2292,
+     27.9167,
+     38.75
+    ],
+    "support": [
+     13.8542,
+     9.6875,
+     18.2292
+    ]
+   },
+   "fixedadaptive": {
+    "acc": [
+     -0.0586,
+     -0.4932,
+     0.363
+    ],
+    "hit": [
+     0.4167,
+     -1.9792,
+     2.8125
+    ],
+    "support": [
+     0.1042,
+     -2.1875,
+     2.5
+    ]
+   },
+   "fixedmixed": {
+    "acc": [
+     0.6982,
+     0.1578,
+     1.2566
+    ],
+    "hit": [
+     16.6667,
+     12.5,
+     21.1458
+    ],
+    "support": [
+     3.2292,
+     0.3125,
+     6.1458
+    ]
+   },
+   "mixed": {
+    "acc": [
+     0.6331,
+     0.1302,
+     1.1833
+    ],
+    "hit": [
+     14.0625,
+     10.625,
+     17.7083
+    ],
+    "support": [
+     2.8125,
+     0.2083,
+     5.4167
+    ]
+   },
+   "pair": {
+    "acc": [
+     2.1761,
+     1.4844,
+     2.9329
+    ],
+    "hit": [
+     31.875,
+     26.6641,
+     37.1875
+    ],
+    "support": [
+     13.0208,
+     9.1641,
+     17.0833
+    ]
+   },
+   "random": {
+    "acc": [
+     5.9668,
+     4.9007,
+     7.1224
+    ],
+    "hit": [
+     66.9792,
+     61.4583,
+     72.3958
+    ],
+    "support": [
+     28.4375,
+     23.6458,
+     33.4375
+    ]
+   }
+  },
+  "stage2": {
+   "counts": {
+    "ADAPTER_ERROR": 0,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 2,
+    "PASS": 2
+   },
+   "coverage_summary": {
+    "adapter_error": 0,
+    "cognitive_measured": 0,
+    "cognitive_not_applicable": 0,
+    "fail": 0,
+    "measured": 2,
+    "not_applicable": 2,
+    "pass": 2
+   },
+   "warnings": []
+  }
+ }
+}

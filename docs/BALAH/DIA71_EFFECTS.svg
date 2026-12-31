@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 415" font-family="Segoe UI,Arial,sans-serif" role="img"><title>Contribution of the two routes to direct accuracy</title>
+<rect width="100%" height="100%" fill="#f7fbfa" rx="12"/>
+<text x="32" y="40" font-size="26" fill="#132f43" font-weight="700" text-anchor="start">Where the improvement came from</text>
+<text x="32" y="70" font-size="17" fill="#132f43" font-weight="400" text-anchor="start">Indexed Pair minus each control  /  accuracy points across 288 new worlds  /  95% paired intervals</text>
+<path d="M304 94 L304 355" stroke="#ceddde" stroke-width="1"/>
+<text x="304" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">-2</text>
+<path d="M390 94 L390 355" stroke="#132f43" stroke-width="1"/>
+<text x="390" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">0</text>
+<path d="M476 94 L476 355" stroke="#ceddde" stroke-width="1"/>
+<text x="476" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">2</text>
+<path d="M562 94 L562 355" stroke="#ceddde" stroke-width="1"/>
+<text x="562" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">4</text>
+<path d="M648 94 L648 355" stroke="#ceddde" stroke-width="1"/>
+<text x="648" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">6</text>
+<path d="M734 94 L734 355" stroke="#ceddde" stroke-width="1"/>
+<text x="734" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">8</text>
+<path d="M820 94 L820 355" stroke="#ceddde" stroke-width="1"/>
+<text x="820" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">10</text>
+<path d="M906 94 L906 355" stroke="#ceddde" stroke-width="1"/>
+<text x="906" y="382" font-size="15" fill="#132f43" font-weight="400" text-anchor="middle">12</text>
+<text x="32" y="119" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Without the index</text>
+<path d="M688.3 113 L866.93 113" stroke="#00766b" stroke-width="4"/>
+<circle cx="775.0" cy="113" r="6" fill="#00766b"/>
+<text x="961" y="119" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+8.95</text>
+<text x="32" y="163" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Random shortlist</text>
+<path d="M481.53 157 L571.34 157" stroke="#00766b" stroke-width="4"/>
+<circle cx="525.23" cy="157" r="6" fill="#00766b"/>
+<text x="961" y="163" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+3.14</text>
+<text x="32" y="207" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Untrained network</text>
+<path d="M427.63 201 L476.63 201" stroke="#00766b" stroke-width="4"/>
+<circle cx="451.43" cy="201" r="6" fill="#00766b"/>
+<text x="961" y="207" font-size="18" fill="#00766b" font-weight="600" text-anchor="end">+1.43</text>
+<text x="32" y="251" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Fixed energy</text>
+<path d="M389.38 245 L428.26 245" stroke="#355eab" stroke-width="4"/>
+<circle cx="407.97" cy="245" r="6" fill="#355eab"/>
+<text x="961" y="251" font-size="18" fill="#355eab" font-weight="600" text-anchor="end">+0.42</text>
+<text x="32" y="295" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Mirror4</text>
+<path d="M340.62 289 L419.39 289" stroke="#355eab" stroke-width="4"/>
+<circle cx="380.05" cy="289" r="6" fill="#355eab"/>
+<text x="961" y="295" font-size="18" fill="#355eab" font-weight="600" text-anchor="end">-0.23</text>
+<text x="32" y="339" font-size="18" fill="#132f43" font-weight="600" text-anchor="start">Exhaustive Bayes</text>
+<path d="M318.46 333 L387.82 333" stroke="#b94424" stroke-width="4"/>
+<circle cx="353.6" cy="333" r="6" fill="#b94424"/>
+<text x="961" y="339" font-size="18" fill="#b94424" font-weight="600" text-anchor="end">-0.85</text>
+</svg>

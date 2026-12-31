@@ -1573,3 +1573,9 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Tested transfer and interference. Bayesian change detection gained 9.44 points for frozen Mirror4 after switches on 72 paired worlds. Bayes remained stronger overall.
 - Added report, plots, CLI, replay and metrics. 12 platform checks, 36 focused tests and Ruff passed. Repeat audit matched byte for byte. Raw evidence in ../Nova70-20261231.
 - HOLD. Retained G02 regression, no cognitive coverage or sealed confirmation. No default change.
+
+### 2026-12-31 | Codex | Janus Nova | DIA-71 through DIA-71E
+- Trained six corrected Scout fits and tested sparse selection on 288 worlds. Indexed Pair checked 305 groups on average at 80.74% vs exhaustive 81.59%. Faster in batches only.
+- On 160 further rules, adaptive extension improved visits by 14.06 points over Mixed. Learned and fixed adaptive scores were indistinguishable. HOLD, no sealed or cognitive results.
+- Retained the first I02 failure and verified unchanged overlapping weights. All 12 platform checks, 44 focused tests and Ruff passed. Repeat audit matched byte for byte.
+- Added CLI, batch inference, plots, report, measurements and replay tools. Raw evidence in ../Nova71-20261231. No default change.
