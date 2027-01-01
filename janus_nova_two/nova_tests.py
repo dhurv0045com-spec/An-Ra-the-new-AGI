@@ -93,9 +93,10 @@ def run_gauntlet_nova_suite(
 
     # T7: Phase-2 continual novel families accuracy
     p2_exs = (
-        [make_example("continual_parity_shift", seed_base + 7000 + i) for i in range(8)]
-        + [make_example("continual_mod_new_prime", seed_base + 7100 + i) for i in range(8)]
-        + [make_example("continual_key_door_hard", seed_base + 7200 + i) for i in range(8)]
+        [make_example("continual_parity_shift", seed_base + 7000 + i) for i in range(6)]
+        + [make_example("continual_mod_new_prime", seed_base + 7100 + i) for i in range(6)]
+        + [make_example("continual_key_door_hard", seed_base + 7200 + i) for i in range(6)]
+        + [make_example("continual_icl_new_ops", seed_base + 7300 + i) for i in range(6)]
     )
     p2_sc = model.score_choices([e["prompt"] for e in p2_exs], [e["candidates"] for e in p2_exs])
     t7_p2 = 100.0 * float(np.mean([_acc_from_scores(s, e["gold"]) for s, e in zip(p2_sc, p2_exs)]))
@@ -105,8 +106,22 @@ def run_gauntlet_nova_suite(
     c_sc = model.score_choices([e["prompt"] for e in c_exs], [e["candidates"] for e in c_exs])
     t8_causal = 100.0 * float(np.mean([_acc_from_scores(s, e["gold"]) for s, e in zip(c_sc, c_exs)]))
 
+    # T9: In-context rule induction (held-out demonstrations + unseen query)
+    icl_exs = [make_example("icl_rule_induction", seed_base + 9000 + i) for i in range(n_per_pillar)]
+    icl_sc = model.score_choices([e["prompt"] for e in icl_exs], [e["candidates"] for e in icl_exs])
+    t9_icl = 100.0 * float(np.mean([_acc_from_scores(s, e["gold"]) for s, e in zip(icl_sc, icl_exs)]))
+
+    # T10: Belief revision / self-correction + long-range overwrite associative recall
+    half = max(2, n_per_pillar // 2)
+    t10_exs = (
+        [make_example("belief_revision_self_correct", seed_base + 10000 + i) for i in range(half)]
+        + [make_example("long_range_assoc_recall", seed_base + 10500 + i) for i in range(half)]
+    )
+    t10_sc = model.score_choices([e["prompt"] for e in t10_exs], [e["candidates"] for e in t10_exs])
+    t10_rev_rec = 100.0 * float(np.mean([_acc_from_scores(s, e["gold"]) for s, e in zip(t10_sc, t10_exs)]))
+
     return {
-        "schema": "gauntlet-nova-8pillar-v1",
+        "schema": "gauntlet-nova-10pillar-v2",
         "arch": str(model.arch_name),
         "T1_surface_base_pct": round(float(t1_base), 2),
         "T1_surface_prose_pct": round(float(t1_prose), 2),
@@ -119,4 +134,6 @@ def run_gauntlet_nova_suite(
         "T6_weights_restored_exact": bool(d_before == d_after),
         "T7_continual_phase2_pct": round(float(t7_p2), 2),
         "T8_causal_do_abstain_pct": round(float(t8_causal), 2),
+        "T9_icl_rule_induction_pct": round(float(t9_icl), 2),
+        "T10_belief_rev_and_recall_pct": round(float(t10_rev_rec), 2),
     }

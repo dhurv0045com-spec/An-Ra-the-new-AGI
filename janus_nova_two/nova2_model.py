@@ -138,6 +138,7 @@ class CausalFastDeltaKVBlock(nn.Module):
         self.k_proj = nn.Linear(d_model, self.rank, bias=False)
         self.v_proj = nn.Linear(d_model, self.rank, bias=False)
         self.w_gate = nn.Linear(d_model, 1, bias=True)
+        self.log_decay = nn.Parameter(torch.full((1,), -2.0))
         self.out_proj = nn.Linear(self.rank, d_model, bias=False)
         self.ablate_zero = False
 
@@ -150,15 +151,21 @@ class CausalFastDeltaKVBlock(nn.Module):
         beta = torch.sigmoid(self.w_gate(x).float())  # write gate [B, T, 1]
 
         if self.sham_mode:
-            # Strictly memoryless sham control (diagonal self-match q_t . k_t only; zero cross-token lookup)
-            diag_w = torch.sigmoid((q * k).sum(dim=-1, keepdim=True) * (1.0 / math.sqrt(float(self.rank))))
+            # Strictly memoryless sham control (diagonal self-match q_t . k_t only; zero cross-token lookup; log_decay live)
+            diag_w = torch.sigmoid(
+                (q * k).sum(dim=-1, keepdim=True) * (1.0 / math.sqrt(float(self.rank)))
+                - 0.05 * F.softplus(self.log_decay.float())
+            )
             return self.out_proj((v * beta * diag_w).to(x.dtype))
 
         t = x.shape[1]
-        # Strictly causal linear-attention associative matrix (normalized safely in FP32)
+        # Strictly causal exponential recency-decay associative matrix (safe in FP32)
         qk = torch.matmul(q, k.transpose(-2, -1)) * (1.0 / math.sqrt(float(self.rank)))
+        pos = torch.arange(t, device=x.device, dtype=torch.float32)
+        dist = (pos.unsqueeze(1) - pos.unsqueeze(0)).clamp(min=0.0)
         mask = torch.tril(torch.ones(t, t, device=x.device, dtype=torch.bool))
-        qk = qk.masked_fill(~mask.unsqueeze(0), 0.0) * beta.transpose(-2, -1)
+        decay = torch.exp(-F.softplus(self.log_decay.float()) * dist)
+        qk = qk.masked_fill(~mask.unsqueeze(0), 0.0) * decay.unsqueeze(0) * beta.transpose(-2, -1)
         denom = qk.sum(dim=-1, keepdim=True).clamp(min=1.0)
         retrieved = torch.matmul(qk / denom, v)
         return self.out_proj(retrieved.to(x.dtype))

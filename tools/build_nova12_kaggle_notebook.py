@@ -29,7 +29,7 @@ def main() -> None:
     sha = str(args.source_commit).strip()
     nb = build_pinned_kaggle_notebook(
         source_commit=sha,
-        title="BALAH · JANUS NOVA ONE & TWO — S20 (20M) / S50 (50M) / S100 (100M) Full Palantiri + GAUNTLET v4 + IVIL v3 Suite",
+        title="BALAH · JANUS NOVA ONE & TWO — Deep 10-Pillar DIA v2 (6.5h 2xT4 · S20 / S50 / S100)",
         launch_command=[
             "python", "-B", "-m", "janus_nova_two.campaign",
             "--profile", "full",
@@ -37,7 +37,7 @@ def main() -> None:
             "--source", sha,
             "--out", "/kaggle/working/JANUS_NOVA12",
             "--device", "auto",
-            "--session-minutes", "480",
+            "--session-minutes", "660",
             "--export-reserve-minutes", "30",
             "--kaggle-input-root", "/kaggle/input",
         ],
@@ -46,7 +46,7 @@ def main() -> None:
         repo_dir=f"/tmp/anra-nova12-src-{sha[:12]}",
         branch_name="BALAH",
         campaign_mode="FULL",
-        session_minutes=480,
+        session_minutes=660,
         output_root="/kaggle/working/JANUS_NOVA12",
         mirror_outputs_to_working=True,
         require_dual_gpu=True,
@@ -81,7 +81,7 @@ def main() -> None:
             "        print('Stage 2:', data.get('stage2_counts'), '| ADAPTER_ERROR:', data.get('stage2_has_adapter_error'))\n",
             "        for j in data.get('jobs', []):\n",
             "            gn = j.get('gauntlet_nova', {})\n",
-            "            print(f\"{j['job_id']:22s} | params={j['param_count']:>11,d} | S1={j.get('stage1_counts')} | T1_gap={gn.get('T1_delta_shortcut_pp')} | T2_cf={gn.get('T2_counterfactual_both_pct')}% | T3_null={gn.get('T3_null_abstention_pct')}% | T4_wide={gn.get('T4_wide_d64_d96_pct')}% | T5_seq={gn.get('T5_chaotic_seq_pct')}% | T7_p2={gn.get('T7_continual_phase2_pct')}% | T8_causal={gn.get('T8_causal_do_abstain_pct')}%\")\n",
+            "            print(f\"{j['job_id']:22s} | params={j['param_count']:>11,d} | S1={j.get('stage1_counts')} | T1_gap={gn.get('T1_delta_shortcut_pp')} | T2_cf={gn.get('T2_counterfactual_both_pct')}% | T3_null={gn.get('T3_null_abstention_pct')}% | T4_wide={gn.get('T4_wide_d64_d96_pct')}% | T5_seq={gn.get('T5_chaotic_seq_pct')}% | T7_p2={gn.get('T7_continual_phase2_pct')}% | T8_causal={gn.get('T8_causal_do_abstain_pct')}% | T9_icl={gn.get('T9_icl_rule_induction_pct')}% | T10_rev_rec={gn.get('T10_belief_rev_and_recall_pct')}%\")\n",
         ],
     })
 
