@@ -1,0 +1,1047 @@
+{
+  "temporal": {
+    "n": 4096,
+    "steps": 600,
+    "parameters": 121,
+    "permutation_check": true,
+    "hidden_reward_check": true,
+    "correct": 4096,
+    "baseline": 2070,
+    "corridors": 128,
+    "solved": {
+      "planner": 122,
+      "recurrent": 122,
+      "frozen": 103,
+      "feedforward": 1
+    }
+  },
+  "seed": 2003,
+  "updates": 1600,
+  "presentations": 76800,
+  "size_interval": [
+    -0.00546875,
+    0.0025390625
+  ],
+  "models": {
+    "20": {
+      "params": 20381684,
+      "source": "fc3556ea209498078e2b6c910ec8ed465ef5da92a93c2f8e4cddf54b7fd92874",
+      "milestone_hashes": [
+        "3b63efd79f11b5c21323ae55f6a6e08ff5f5675a49ff1d012e8928c40b67a829",
+        "9f57c07819d203aa2a110d68d5cd8f1dbe3d8f41774a3958bdf3cd26fa116aab",
+        "6f180cbce430762ac007b1812f9ca2434c27f0c62a4cd2c33b5b636a71905571",
+        "dce5eb2178e04d497293667919ade560f3b52463067f326de97f06162a4ff26a",
+        "edfc6b9e3f96b8d4343bfb80f1285d6f1f23308630c3cd9b2ad5809f51c8b161"
+      ],
+      "weights": "ba526ab668930ac3e1b74fb15727ef531a05270482718711827c60887fef543a",
+      "curve": [
+        {
+          "old": 0.7875,
+          "new": 0.5,
+          "balanced": 0.64375,
+          "worst": 0.0
+        },
+        {
+          "old": 0.8,
+          "new": 0.91875,
+          "balanced": 0.859375,
+          "worst": 0.21875
+        },
+        {
+          "old": 0.7875,
+          "new": 0.90625,
+          "balanced": 0.846875,
+          "worst": 0.1875
+        },
+        {
+          "old": 0.7875,
+          "new": 0.9375,
+          "balanced": 0.8625,
+          "worst": 0.15625
+        },
+        {
+          "old": 0.80625,
+          "new": 0.95,
+          "balanced": 0.878125,
+          "worst": 0.1875
+        }
+      ],
+      "selected": 1600,
+      "losses": {
+        "native": 3,
+        "logic": 0,
+        "binding": 0,
+        "graph": 0,
+        "strings": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      },
+      "stage2": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "paired": {
+        "earlier": 0.6544921875,
+        "later": 0.8642578125,
+        "case_interval": [
+          0.201171875,
+          0.218359375
+        ],
+        "domains": {
+          "native": {
+            "old": 36,
+            "new": 87,
+            "gains": 59,
+            "losses": 8,
+            "n": 512
+          },
+          "logic": {
+            "old": 96,
+            "new": 427,
+            "gains": 334,
+            "losses": 3,
+            "n": 512
+          },
+          "binding": {
+            "old": 511,
+            "new": 512,
+            "gains": 1,
+            "losses": 0,
+            "n": 512
+          },
+          "graph": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "causal": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "tools": {
+            "old": 421,
+            "new": 371,
+            "gains": 20,
+            "losses": 70,
+            "n": 512
+          },
+          "language": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "shift": {
+            "old": 158,
+            "new": 512,
+            "gains": 354,
+            "losses": 0,
+            "n": 512
+          },
+          "strings": {
+            "old": 134,
+            "new": 502,
+            "gains": 371,
+            "losses": 3,
+            "n": 512
+          },
+          "trust": {
+            "old": 459,
+            "new": 478,
+            "gains": 21,
+            "losses": 2,
+            "n": 512
+          }
+        }
+      },
+      "paired_repaired": {
+        "earlier": 0.6544921875,
+        "later": 0.8908203125,
+        "case_interval": [
+          0.227734375,
+          0.2447265625
+        ],
+        "domains": {
+          "native": {
+            "old": 36,
+            "new": 87,
+            "gains": 59,
+            "losses": 8,
+            "n": 512
+          },
+          "logic": {
+            "old": 96,
+            "new": 427,
+            "gains": 334,
+            "losses": 3,
+            "n": 512
+          },
+          "binding": {
+            "old": 511,
+            "new": 512,
+            "gains": 1,
+            "losses": 0,
+            "n": 512
+          },
+          "graph": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "causal": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "tools": {
+            "old": 421,
+            "new": 507,
+            "gains": 87,
+            "losses": 1,
+            "n": 512
+          },
+          "language": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "shift": {
+            "old": 158,
+            "new": 512,
+            "gains": 354,
+            "losses": 0,
+            "n": 512
+          },
+          "strings": {
+            "old": 134,
+            "new": 502,
+            "gains": 371,
+            "losses": 3,
+            "n": 512
+          },
+          "trust": {
+            "old": 459,
+            "new": 478,
+            "gains": 21,
+            "losses": 2,
+            "n": 512
+          }
+        }
+      },
+      "plain": {
+        "earlier": 0.429296875,
+        "later": 0.392578125,
+        "case_interval": [
+          -0.04453125,
+          -0.0287109375
+        ],
+        "domains": {
+          "native": {
+            "old": 36,
+            "new": 15,
+            "gains": 10,
+            "losses": 31,
+            "n": 512
+          },
+          "logic": {
+            "old": 96,
+            "new": 67,
+            "gains": 16,
+            "losses": 45,
+            "n": 512
+          },
+          "binding": {
+            "old": 511,
+            "new": 512,
+            "gains": 1,
+            "losses": 0,
+            "n": 512
+          },
+          "graph": {
+            "old": 0,
+            "new": 3,
+            "gains": 3,
+            "losses": 0,
+            "n": 512
+          },
+          "causal": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "tools": {
+            "old": 265,
+            "new": 237,
+            "gains": 1,
+            "losses": 29,
+            "n": 512
+          },
+          "language": {
+            "old": 27,
+            "new": 47,
+            "gains": 44,
+            "losses": 24,
+            "n": 512
+          },
+          "shift": {
+            "old": 158,
+            "new": 97,
+            "gains": 36,
+            "losses": 97,
+            "n": 512
+          },
+          "strings": {
+            "old": 134,
+            "new": 42,
+            "gains": 2,
+            "losses": 94,
+            "n": 512
+          },
+          "trust": {
+            "old": 459,
+            "new": 478,
+            "gains": 21,
+            "losses": 2,
+            "n": 512
+          }
+        }
+      },
+      "fallback": 0.4275390625,
+      "network": {
+        "old": 0.796875,
+        "new": 0.928125,
+        "balanced": 0.8625,
+        "worst": 0.169921875,
+        "challenge": 0.85498046875,
+        "brier": 0.054596775062435654,
+        "utility": 0.7890084424968782
+      },
+      "native_before": {
+        "fixed/0": 113,
+        "random/0": 99,
+        "active/0": 143,
+        "fixed/15": 60,
+        "random/15": 61,
+        "active/15": 65,
+        "fixed/30": 20,
+        "random/30": 24,
+        "active/30": 26
+      },
+      "native_after": {
+        "fixed/0": 402,
+        "random/0": 361,
+        "active/0": 561,
+        "fixed/15": 139,
+        "random/15": 143,
+        "active/15": 191,
+        "fixed/30": 45,
+        "random/30": 47,
+        "active/30": 74
+      },
+      "calibration": {
+        "fresh": {
+          "fixed": {
+            "accepted": 4360,
+            "wrong": 169
+          },
+          "calibrated": {
+            "accepted": 3664,
+            "wrong": 48
+          }
+        },
+        "stress": {
+          "fixed": {
+            "accepted": 4322,
+            "wrong": 1209
+          },
+          "calibrated": {
+            "accepted": 3661,
+            "wrong": 735
+          }
+        }
+      },
+      "tools": {
+        "parent": "ba526ab668930ac3e1b74fb15727ef531a05270482718711827c60887fef543a",
+        "selected": "b5a3ca418c8a7b4fd421e6864714d1f6bd08e61f729c25bc9d010dc2c0c68795",
+        "adopted": true,
+        "batches": 120,
+        "derived_examples": 92160,
+        "optimizer_steps": 1200,
+        "batch_size": 256,
+        "validation_before": {
+          "1": {
+            "correct": 476,
+            "first": 470,
+            "n": 512
+          },
+          "2": {
+            "correct": 362,
+            "first": 365,
+            "n": 512
+          },
+          "3": {
+            "correct": 284,
+            "first": 343,
+            "n": 512
+          },
+          "4": {
+            "correct": 260,
+            "first": 377,
+            "n": 512
+          }
+        },
+        "validation_after": {
+          "1": {
+            "correct": 504,
+            "first": 502,
+            "n": 512
+          },
+          "2": {
+            "correct": 500,
+            "first": 498,
+            "n": 512
+          },
+          "3": {
+            "correct": 494,
+            "first": 503,
+            "n": 512
+          },
+          "4": {
+            "correct": 491,
+            "first": 506,
+            "n": 512
+          }
+        },
+        "holdout_before": {
+          "1": {
+            "correct": 476,
+            "first": 469,
+            "n": 512
+          },
+          "2": {
+            "correct": 359,
+            "first": 352,
+            "n": 512
+          },
+          "3": {
+            "correct": 292,
+            "first": 356,
+            "n": 512
+          },
+          "4": {
+            "correct": 247,
+            "first": 365,
+            "n": 512
+          }
+        },
+        "holdout_candidate": {
+          "1": {
+            "correct": 509,
+            "first": 505,
+            "n": 512
+          },
+          "2": {
+            "correct": 502,
+            "first": 504,
+            "n": 512
+          },
+          "3": {
+            "correct": 498,
+            "first": 501,
+            "n": 512
+          },
+          "4": {
+            "correct": 499,
+            "first": 507,
+            "n": 512
+          }
+        },
+        "holdout_selected": {
+          "1": {
+            "correct": 509,
+            "first": 505,
+            "n": 512
+          },
+          "2": {
+            "correct": 502,
+            "first": 504,
+            "n": 512
+          },
+          "3": {
+            "correct": 498,
+            "first": 501,
+            "n": 512
+          },
+          "4": {
+            "correct": 499,
+            "first": 507,
+            "n": 512
+          }
+        },
+        "model_replay": 498
+      },
+      "performance": {
+        "last": {
+          "balanced": 0.8642578125,
+          "goal": 297,
+          "commands": 512
+        },
+        "replication": {
+          "balanced": 0.876171875,
+          "goal": 285,
+          "commands": 512
+        },
+        "backbone": {
+          "balanced": 0.8625,
+          "goal": 238,
+          "commands": 512
+        },
+        "plain": {
+          "balanced": 0.392578125,
+          "goal": 2,
+          "commands": 41
+        },
+        "repaired": {
+          "balanced": 0.8908203125,
+          "goal": 493,
+          "commands": 512
+        },
+        "repaired_replication": {
+          "balanced": 0.9078125,
+          "goal": 493,
+          "commands": 512
+        }
+      }
+    },
+    "50": {
+      "params": 50426740,
+      "source": "fc3556ea209498078e2b6c910ec8ed465ef5da92a93c2f8e4cddf54b7fd92874",
+      "milestone_hashes": [
+        "3b63efd79f11b5c21323ae55f6a6e08ff5f5675a49ff1d012e8928c40b67a829",
+        "9f57c07819d203aa2a110d68d5cd8f1dbe3d8f41774a3958bdf3cd26fa116aab",
+        "6f180cbce430762ac007b1812f9ca2434c27f0c62a4cd2c33b5b636a71905571",
+        "dce5eb2178e04d497293667919ade560f3b52463067f326de97f06162a4ff26a",
+        "edfc6b9e3f96b8d4343bfb80f1285d6f1f23308630c3cd9b2ad5809f51c8b161"
+      ],
+      "weights": "fe35210f82a179125d4bf4c45fd430a4795907c52b4920aca908bc1d16ac46c6",
+      "curve": [
+        {
+          "old": 0.775,
+          "new": 0.49375,
+          "balanced": 0.634375,
+          "worst": 0.0
+        },
+        {
+          "old": 0.78125,
+          "new": 0.91875,
+          "balanced": 0.85,
+          "worst": 0.125
+        },
+        {
+          "old": 0.79375,
+          "new": 0.9,
+          "balanced": 0.846875,
+          "worst": 0.1875
+        },
+        {
+          "old": 0.79375,
+          "new": 0.93125,
+          "balanced": 0.8625,
+          "worst": 0.1875
+        },
+        {
+          "old": 0.775,
+          "new": 0.91875,
+          "balanced": 0.846875,
+          "worst": 0.125
+        }
+      ],
+      "selected": 1600,
+      "losses": {
+        "native": 2,
+        "logic": 0,
+        "binding": 0,
+        "graph": 0,
+        "strings": 0
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      },
+      "stage2": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "paired": {
+        "earlier": 0.6556640625,
+        "later": 0.862890625,
+        "case_interval": [
+          0.1982421875,
+          0.2160205078125
+        ],
+        "domains": {
+          "native": {
+            "old": 35,
+            "new": 74,
+            "gains": 49,
+            "losses": 10,
+            "n": 512
+          },
+          "logic": {
+            "old": 99,
+            "new": 438,
+            "gains": 343,
+            "losses": 4,
+            "n": 512
+          },
+          "binding": {
+            "old": 512,
+            "new": 511,
+            "gains": 0,
+            "losses": 1,
+            "n": 512
+          },
+          "graph": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "causal": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "tools": {
+            "old": 414,
+            "new": 371,
+            "gains": 49,
+            "losses": 92,
+            "n": 512
+          },
+          "language": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "shift": {
+            "old": 117,
+            "new": 512,
+            "gains": 395,
+            "losses": 0,
+            "n": 512
+          },
+          "strings": {
+            "old": 181,
+            "new": 501,
+            "gains": 321,
+            "losses": 1,
+            "n": 512
+          },
+          "trust": {
+            "old": 463,
+            "new": 475,
+            "gains": 14,
+            "losses": 2,
+            "n": 512
+          }
+        }
+      },
+      "paired_repaired": {
+        "earlier": 0.6556640625,
+        "later": 0.8890625,
+        "case_interval": [
+          0.225,
+          0.24160644531250003
+        ],
+        "domains": {
+          "native": {
+            "old": 35,
+            "new": 74,
+            "gains": 49,
+            "losses": 10,
+            "n": 512
+          },
+          "logic": {
+            "old": 99,
+            "new": 438,
+            "gains": 343,
+            "losses": 4,
+            "n": 512
+          },
+          "binding": {
+            "old": 512,
+            "new": 511,
+            "gains": 0,
+            "losses": 1,
+            "n": 512
+          },
+          "graph": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "causal": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "tools": {
+            "old": 414,
+            "new": 505,
+            "gains": 93,
+            "losses": 2,
+            "n": 512
+          },
+          "language": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "shift": {
+            "old": 117,
+            "new": 512,
+            "gains": 395,
+            "losses": 0,
+            "n": 512
+          },
+          "strings": {
+            "old": 181,
+            "new": 501,
+            "gains": 321,
+            "losses": 1,
+            "n": 512
+          },
+          "trust": {
+            "old": 463,
+            "new": 475,
+            "gains": 14,
+            "losses": 2,
+            "n": 512
+          }
+        }
+      },
+      "plain": {
+        "earlier": 0.431640625,
+        "later": 0.36328125,
+        "case_interval": [
+          -0.07695800781249999,
+          -0.0595703125
+        ],
+        "domains": {
+          "native": {
+            "old": 35,
+            "new": 27,
+            "gains": 17,
+            "losses": 25,
+            "n": 512
+          },
+          "logic": {
+            "old": 99,
+            "new": 69,
+            "gains": 16,
+            "losses": 46,
+            "n": 512
+          },
+          "binding": {
+            "old": 512,
+            "new": 511,
+            "gains": 0,
+            "losses": 1,
+            "n": 512
+          },
+          "graph": {
+            "old": 0,
+            "new": 5,
+            "gains": 5,
+            "losses": 0,
+            "n": 512
+          },
+          "causal": {
+            "old": 512,
+            "new": 512,
+            "gains": 0,
+            "losses": 0,
+            "n": 512
+          },
+          "tools": {
+            "old": 264,
+            "new": 69,
+            "gains": 1,
+            "losses": 196,
+            "n": 512
+          },
+          "language": {
+            "old": 27,
+            "new": 46,
+            "gains": 46,
+            "losses": 27,
+            "n": 512
+          },
+          "shift": {
+            "old": 117,
+            "new": 103,
+            "gains": 50,
+            "losses": 64,
+            "n": 512
+          },
+          "strings": {
+            "old": 181,
+            "new": 43,
+            "gains": 9,
+            "losses": 147,
+            "n": 512
+          },
+          "trust": {
+            "old": 463,
+            "new": 475,
+            "gains": 14,
+            "losses": 2,
+            "n": 512
+          }
+        }
+      },
+      "fallback": 0.43671875,
+      "network": {
+        "old": 0.7953125,
+        "new": 0.924609375,
+        "balanced": 0.8599609375,
+        "worst": 0.14453125,
+        "challenge": 0.8583984375,
+        "brier": 0.052788000441069016,
+        "utility": 0.7854660687279466
+      },
+      "native_before": {
+        "fixed/0": 82,
+        "random/0": 96,
+        "active/0": 110,
+        "fixed/15": 39,
+        "random/15": 58,
+        "active/15": 40,
+        "fixed/30": 16,
+        "random/30": 27,
+        "active/30": 15
+      },
+      "native_after": {
+        "fixed/0": 380,
+        "random/0": 363,
+        "active/0": 524,
+        "fixed/15": 127,
+        "random/15": 140,
+        "active/15": 162,
+        "fixed/30": 38,
+        "random/30": 41,
+        "active/30": 53
+      },
+      "calibration": {
+        "fresh": {
+          "fixed": {
+            "accepted": 4314,
+            "wrong": 178
+          },
+          "calibrated": {
+            "accepted": 3422,
+            "wrong": 42
+          }
+        },
+        "stress": {
+          "fixed": {
+            "accepted": 4277,
+            "wrong": 1263
+          },
+          "calibrated": {
+            "accepted": 3429,
+            "wrong": 752
+          }
+        }
+      },
+      "tools": {
+        "parent": "fe35210f82a179125d4bf4c45fd430a4795907c52b4920aca908bc1d16ac46c6",
+        "selected": "effd2983cf93b55af808194b1cbfea65e77b0113e392858eb8ac9e1700303b26",
+        "adopted": true,
+        "batches": 120,
+        "derived_examples": 92160,
+        "optimizer_steps": 1200,
+        "batch_size": 256,
+        "validation_before": {
+          "1": {
+            "correct": 492,
+            "first": 485,
+            "n": 512
+          },
+          "2": {
+            "correct": 358,
+            "first": 353,
+            "n": 512
+          },
+          "3": {
+            "correct": 260,
+            "first": 336,
+            "n": 512
+          },
+          "4": {
+            "correct": 252,
+            "first": 385,
+            "n": 512
+          }
+        },
+        "validation_after": {
+          "1": {
+            "correct": 509,
+            "first": 505,
+            "n": 512
+          },
+          "2": {
+            "correct": 499,
+            "first": 493,
+            "n": 512
+          },
+          "3": {
+            "correct": 494,
+            "first": 503,
+            "n": 512
+          },
+          "4": {
+            "correct": 490,
+            "first": 502,
+            "n": 512
+          }
+        },
+        "holdout_before": {
+          "1": {
+            "correct": 493,
+            "first": 486,
+            "n": 512
+          },
+          "2": {
+            "correct": 347,
+            "first": 331,
+            "n": 512
+          },
+          "3": {
+            "correct": 276,
+            "first": 364,
+            "n": 512
+          },
+          "4": {
+            "correct": 226,
+            "first": 383,
+            "n": 512
+          }
+        },
+        "holdout_candidate": {
+          "1": {
+            "correct": 508,
+            "first": 503,
+            "n": 512
+          },
+          "2": {
+            "correct": 502,
+            "first": 505,
+            "n": 512
+          },
+          "3": {
+            "correct": 498,
+            "first": 500,
+            "n": 512
+          },
+          "4": {
+            "correct": 501,
+            "first": 503,
+            "n": 512
+          }
+        },
+        "holdout_selected": {
+          "1": {
+            "correct": 508,
+            "first": 503,
+            "n": 512
+          },
+          "2": {
+            "correct": 502,
+            "first": 505,
+            "n": 512
+          },
+          "3": {
+            "correct": 498,
+            "first": 500,
+            "n": 512
+          },
+          "4": {
+            "correct": 501,
+            "first": 503,
+            "n": 512
+          }
+        },
+        "model_replay": 498
+      },
+      "performance": {
+        "last": {
+          "balanced": 0.862890625,
+          "goal": 289,
+          "commands": 512
+        },
+        "replication": {
+          "balanced": 0.87265625,
+          "goal": 254,
+          "commands": 512
+        },
+        "backbone": {
+          "balanced": 0.8599609375,
+          "goal": 236,
+          "commands": 512
+        },
+        "plain": {
+          "balanced": 0.36328125,
+          "goal": 5,
+          "commands": 47
+        },
+        "repaired": {
+          "balanced": 0.8890625,
+          "goal": 496,
+          "commands": 512
+        },
+        "repaired_replication": {
+          "balanced": 0.9068359375,
+          "goal": 488,
+          "commands": 512
+        }
+      }
+    }
+  }
+}

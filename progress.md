@@ -1094,3 +1094,8 @@ Published 18 model records, original archive, matched analysis, replay diagnosis
 - Built a fixed 80,000-update offline notebook with 20M and 50M models, three seeds, two historical controls, validation fallback and Neon comparisons.
 - RTX 4050 pilot matched 76,800 presentations per size. Fresh final averages were 65.45% and 65.57%. The difference is inconclusive.
 - Eight tests, interruption parity, live gates, cold reloads, dual-size smoke, supplemental studies and model archive audit passed engineering checks. Full training and scientific confirmation remain pending.
+
+### 2027-01-01 | Codex | Xavier 22 evidence and policy repair
+- Built the offline matched campaign with three-path ablation, three-panel selection, tool consolidation, frozen fallback and transfer diagnostics.
+- RTX 4050 matched pilot at 1,600 updates per size. Repaired 20M and 50M scored 89.08% and 88.91%. Plain execution and noisy transfer remain weak.
+- Passed 12 tests, interruption parity, checkpoint replay, CPU demos, smoke run, archive audit and 12 weight hashes. Full Kaggle training and sealed confirmation remain pending.

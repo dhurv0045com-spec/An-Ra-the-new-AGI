@@ -1,0 +1,163 @@
+{
+  "doctor": {
+    "status": "GREEN_SIGNAL",
+    "receipt_sha256": "48031089de67527874616d7c862b2cc6e5926479ef42ac678a89aa35aaf744e4"
+  },
+  "shield": {
+    "passed": true,
+    "status": "LEVEL7_SHIELD_PASS",
+    "total_shields": 5,
+    "receipt_sha256": "fde33b4dd96f59141a9b908d30e38506e915d49285eb75fa49a565270cc6b954"
+  },
+  "scientific-shield": {
+    "passed": true,
+    "status": "LEVEL8_SHIELD_PASS",
+    "total_shields": 10,
+    "receipt_sha256": "8387d345070cd46ae2274c04898df7916583cfdc18e315466a799fcf0f4eb329"
+  },
+  "level9-shield": {
+    "passed": true,
+    "status": "LEVEL9_SHIELD_PASS",
+    "total_shields": 15,
+    "receipt_sha256": "8818c0f6b7203fe24042842dad199973ce895b1dc2631f4c806fd139f1d942ed"
+  },
+  "level10-shield": {
+    "passed": true,
+    "status": "LEVEL10_SHIELD_PASS",
+    "total_shields": 20,
+    "receipt_sha256": "c974cd6485e4f259a2aa86c20ff4da2fd94d602e46333a26032c9c13eb917bb4"
+  },
+  "check-ivil-subject": {
+    "passed": true,
+    "status": "PASS",
+    "receipt_sha256": "5dfd355214bd6b57b407631c65b75b673d55b97c88a7085a6128452f1364ee44"
+  },
+  "native-audit": {
+    "passed": true,
+    "status": "PASS",
+    "receipt_sha256": "e2c091679bb729bbfef5ffad9b3ca65ffd07368f949f8cfb4977773f567224f5"
+  },
+  "selfcheck": {
+    "passed": true,
+    "receipt_sha256": "78469c404ac7482d5b6bcf83e9f204c86b4230473b9626f29c02f16655e28a14"
+  },
+  "calibrate-v4": {
+    "calibrated_count": 28,
+    "passed": true,
+    "total_testers": 28,
+    "receipt_sha256": "eb7739faee57ae9a945ca4dbab4660ab10c8836287367f6df19f6942f692414b"
+  },
+  "calibrate-ivil": {
+    "calibrated_count": 36,
+    "passed": true,
+    "total_probes": 36,
+    "receipt_sha256": "094cc08dde4f787c13f45ec3a749779a92e0792276ce48bd9be3051d0a92a81f"
+  },
+  "resume_hashes": [
+    "196671181419f6b82b70e095f601b0433a771520046625b6d593f8d1889fd287",
+    "196671181419f6b82b70e095f601b0433a771520046625b6d593f8d1889fd287"
+  ],
+  "notebook": {
+    "bytes": 649654,
+    "sha256": "0b8cee28bae4c87c2c3156213d632f28d411181dee61c46ec6cd1133d616db3b"
+  },
+  "smoke": {
+    "mode": "smoke",
+    "paired": 1,
+    "examples_per_path": 4800,
+    "weights_verified": 12,
+    "means": [
+      {
+        "size": 20,
+        "standard": [
+          0.45,
+          0.4625,
+          0.45
+        ],
+        "backbone": [
+          0.3375,
+          0.4125,
+          0.375
+        ],
+        "plain": [
+          0.1875,
+          0.2,
+          0.1125
+        ],
+        "fresh": 0.65,
+        "protected": 0.65,
+        "double_positive_all": true
+      },
+      {
+        "size": 50,
+        "standard": [
+          0.45,
+          0.375,
+          0.55
+        ],
+        "backbone": [
+          0.3625,
+          0.325,
+          0.475
+        ],
+        "plain": [
+          0.225,
+          0.1125,
+          0.2
+        ],
+        "fresh": 0.475,
+        "protected": 0.475,
+        "double_positive_all": false
+      }
+    ]
+  },
+  "demo": [
+    {
+      "program": "start 7 then add then double then subtract then reflect",
+      "modulus": 16,
+      "answers": {
+        "routed": 0,
+        "internal": 0,
+        "plain": 8
+      }
+    },
+    {
+      "program": "start 3 add double reflect",
+      "modulus": 16,
+      "answers": {
+        "routed": 7,
+        "internal": 7,
+        "plain": 8
+      }
+    }
+  ],
+  "protocol_tests": [
+    "test_abstention (__main__.Protocol.test_abstention) ... ok",
+    "test_corridor (__main__.Protocol.test_corridor) ... ok",
+    "test_evidence_invariance (__main__.Protocol.test_evidence_invariance) ... ok",
+    "test_gates (__main__.Protocol.test_gates) ... ok",
+    "test_hash_changes (__main__.Protocol.test_hash_changes) ... ok",
+    "test_labels (__main__.Protocol.test_labels) ... ok",
+    "test_matching (__main__.Protocol.test_matching) ... ok",
+    "test_model (__main__.Protocol.test_model) ... ok",
+    "test_no_future_leak (__main__.Protocol.test_no_future_leak) ... ok",
+    "test_reject_unequal (__main__.Protocol.test_reject_unequal) ... ok",
+    "test_schedule (__main__.Protocol.test_schedule) ... ok",
+    "test_zeroed_commands (__main__.Protocol.test_zeroed_commands) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 12 tests in 5.456s",
+    "",
+    "OK"
+  ],
+  "pilot_source_match": {
+    "train22.py": true,
+    "select22.py": true,
+    "model22.py": true,
+    "model21.py": true,
+    "tasks19.py": true,
+    "eval21.py": true,
+    "eval19.py": true,
+    "check20.py": true
+  }
+}
