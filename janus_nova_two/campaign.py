@@ -251,6 +251,11 @@ def run_single_job(
                 loss_log.append(round(lv, 5))
                 print(f"[NOVA12] {job_id} P{phase} step {done_steps}/{total_steps} loss={lv:.4f} lr={cur_lr:.2e}", flush=True)
 
+    # Free optimizer & scaler states before Stage 1 / IVIL hot-VRAM evaluation
+    del opt, scaler
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
     # Refresh adapter metadata with actual completed updates
     v4_adapter.training_metadata["successful_updates"] = int(done_steps)
 
@@ -259,7 +264,7 @@ def run_single_job(
         v4_adapter,
         batch_size=32,
         out_dir=jdir / "stage1",
-        leaderboard_path=out_root / "GAUNTLET_LEADERBOARD.jsonl",
+        leaderboard_path=jdir / "stage1" / "GAUNTLET_LEADERBOARD.jsonl",
     )
     if s1.get("has_adapter_error", False):
         raise RuntimeError(f"Stage 1 ADAPTER_ERROR for {job_id}: {s1.get('adapter_errors')}")
