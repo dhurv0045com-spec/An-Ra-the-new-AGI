@@ -1668,3 +1668,10 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - RTX 4050 pilot PASS (56s, 104 MB, 50-51C): Stage 0 **10/10 PASS**, Stage 1 **14/14 LIVE (  ADAPTER_ERROR)**, Stage 2 **PASS:2 FAIL:0**, IVIL v3 + T1..T8 + SUMMARY/ANALYSIS/RESUME zips.
 - Generated & byte-verified 
 otebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb (owner must push BALAH before Kaggle Run All).
+
+### 2027-01-01 | Neon | JANUS NOVA 1 & 2 Kaggle T4x2 fixes & repin (`88bc5244`)
+- Fixed S50/S100 `CheckpointError` in IVIL probes via runtime `use_grad_checkpointing` toggle (`_without_grad_checkpointing` in `gauntlet_wiring.py`).
+- Fixed S20 `IVIL-ALG01` FP32 cancellation via pure autograd-SNR ordering of `fd_params` (all weights kept for `IVIL-ALG02`).
+- Replaced sequential `for step in range(t)` SSM loop with 2-level Hillis-Steele parallel scan (`316.19 ms -> 16.35 ms`, **19.3x** faster, `val_diff=1.79e-7`).
+- Added crash-safe partial `BALAH_JANUS_NOVA12_RESUME.zip` export + child deadline propagation in `campaign.py`; RTX 4050 PASS on `nova2_s20_s19/s7`, `nova1_s50_s7` (`1260.9 MB`), `nova2_s50_s7` (`1386.3 MB`), and pilot (`54s`, Stage 2 `PASS:2 FAIL:0 ADAPTER_ERROR:0`).
+- Repinned `notebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb` to `88bc5244cf484b3f38b2c1ebfb83df4c34803694` (`sha256=854956adc7cef6...`).
