@@ -1,0 +1,171 @@
+{
+  "kind": "targets_only",
+  "purpose": "Not proof of execution",
+  "effective_batch": 128,
+  "ratio_numerator": 5,
+  "ratio_denominator": 2,
+  "real_updates_per_skill_update": 4,
+  "real_targets_per_window": 128,
+  "jobs": [
+    {
+      "id": "x23-50-2003-reference",
+      "size_m": 50,
+      "seed": 2003,
+      "recipe": "reference",
+      "successful_updates": 93750,
+      "real_windows": 9600000,
+      "real_target_tokens": 1228800000,
+      "skill_episodes": 2400000,
+      "total_presentations": 12000000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        9375,
+        18750,
+        37500,
+        56250,
+        75000,
+        93750
+      ]
+    },
+    {
+      "id": "x23-50-2003-integrated",
+      "size_m": 50,
+      "seed": 2003,
+      "recipe": "integrated",
+      "successful_updates": 93750,
+      "real_windows": 9600000,
+      "real_target_tokens": 1228800000,
+      "skill_episodes": 2400000,
+      "total_presentations": 12000000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        9375,
+        18750,
+        37500,
+        56250,
+        75000,
+        93750
+      ]
+    },
+    {
+      "id": "x23-50-2011-reference",
+      "size_m": 50,
+      "seed": 2011,
+      "recipe": "reference",
+      "successful_updates": 93750,
+      "real_windows": 9600000,
+      "real_target_tokens": 1228800000,
+      "skill_episodes": 2400000,
+      "total_presentations": 12000000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        9375,
+        18750,
+        37500,
+        56250,
+        75000,
+        93750
+      ]
+    },
+    {
+      "id": "x23-50-2011-integrated",
+      "size_m": 50,
+      "seed": 2011,
+      "recipe": "integrated",
+      "successful_updates": 93750,
+      "real_windows": 9600000,
+      "real_target_tokens": 1228800000,
+      "skill_episodes": 2400000,
+      "total_presentations": 12000000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        9375,
+        18750,
+        37500,
+        56250,
+        75000,
+        93750
+      ]
+    },
+    {
+      "id": "x23-20-2003-reference",
+      "size_m": 20,
+      "seed": 2003,
+      "recipe": "reference",
+      "successful_updates": 37500,
+      "real_windows": 3840000,
+      "real_target_tokens": 491520000,
+      "skill_episodes": 960000,
+      "total_presentations": 4800000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        3750,
+        7500,
+        15000,
+        22500,
+        30000,
+        37500
+      ]
+    },
+    {
+      "id": "x23-20-2003-integrated",
+      "size_m": 20,
+      "seed": 2003,
+      "recipe": "integrated",
+      "successful_updates": 37500,
+      "real_windows": 3840000,
+      "real_target_tokens": 491520000,
+      "skill_episodes": 960000,
+      "total_presentations": 4800000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        3750,
+        7500,
+        15000,
+        22500,
+        30000,
+        37500
+      ]
+    },
+    {
+      "id": "x23-20-2011-reference",
+      "size_m": 20,
+      "seed": 2011,
+      "recipe": "reference",
+      "successful_updates": 37500,
+      "real_windows": 3840000,
+      "real_target_tokens": 491520000,
+      "skill_episodes": 960000,
+      "total_presentations": 4800000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        3750,
+        7500,
+        15000,
+        22500,
+        30000,
+        37500
+      ]
+    },
+    {
+      "id": "x23-20-2011-integrated",
+      "size_m": 20,
+      "seed": 2011,
+      "recipe": "integrated",
+      "successful_updates": 37500,
+      "real_windows": 3840000,
+      "real_target_tokens": 491520000,
+      "skill_episodes": 960000,
+      "total_presentations": 4800000,
+      "shared_prefix_updates": 37500,
+      "checkpoints": [
+        3750,
+        7500,
+        15000,
+        22500,
+        30000,
+        37500
+      ]
+    }
+  ]
+}
