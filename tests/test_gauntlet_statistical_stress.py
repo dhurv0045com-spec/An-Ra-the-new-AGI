@@ -153,6 +153,7 @@ def test_g02_4096_discordant_and_error_receipt_classification(tmp_path: Path) ->
     ids = [f"ep_{i}" for i in range(4096)]
     base = {
         "model_id": "magneto_base",
+        "role": "baseline",
         "seed": 42,
         "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
         "case_outcomes": {k: (i < 2500) for i, k in enumerate(ids)},
@@ -160,6 +161,7 @@ def test_g02_4096_discordant_and_error_receipt_classification(tmp_path: Path) ->
     }
     cand_ok = {
         "model_id": "magneto_cand_ok",
+        "role": "candidate",
         "seed": 42,
         "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
         "case_outcomes": {k: (i >= 2500 or i < 800) for i, k in enumerate(ids)},
@@ -167,6 +169,7 @@ def test_g02_4096_discordant_and_error_receipt_classification(tmp_path: Path) ->
     }
     cand_bad = {
         "model_id": "magneto_cand_regress",
+        "role": "candidate",
         "seed": 99,
         "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
         "case_outcomes": {k: False for k in ids},

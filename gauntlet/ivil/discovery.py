@@ -20,15 +20,15 @@ from gauntlet.ivil.contracts import (
 AGI_PRIMITIVES: dict[str, dict[str, Any]] = {
     "state_persistence_and_overwrite": {
         "name": "State Persistence, Overwrite & Tombstone Erasure",
-        "probes": ("IVIL-ALG05", "IVIL-ARCH08", "IVIL-ARCH10", "IVIL-COG03"),
+        "probes": ("IVIL-ALG05", "IVIL-ARCH08", "IVIL-ARCH10", "IVIL-COG03", "IVIL-COG10"),
         "mechanistic_evidence_probes": ("IVIL-ALG05",),
-        "description": "Exact algebraic write/overwrite/delete without ghost interference across horizon load and O(T) scaling.",
+        "description": "Exact algebraic write/overwrite/delete without ghost interference across horizon load, O(T) scaling, and returning-vs-novel interference.",
     },
     "noncommutative_operator_composition": {
         "name": "Non-Commutative Operator Composition & Subroutine Reuse",
-        "probes": ("IVIL-ARCH07", "IVIL-COG01", "IVIL-COG08"),
+        "probes": ("IVIL-ARCH07", "IVIL-ARCH14", "IVIL-COG01", "IVIL-COG08"),
         "mechanistic_evidence_probes": ("IVIL-ARCH07",),
-        "description": "Order-sensitive internal operator state f(g(x)) != g(f(x)), depth scaling, and nested subroutine reuse.",
+        "description": "Order-sensitive internal operator state, zero-marginal high-order expressivity, depth scaling, and nested subroutine reuse.",
     },
     "variable_binding_and_mediation": {
         "name": "Variable Binding, Circuit Specialization & Causal Mediation",
@@ -38,15 +38,15 @@ AGI_PRIMITIVES: dict[str, dict[str, Any]] = {
     },
     "counterfactual_evidence_sensitivity": {
         "name": "Counterfactual Evidence Sensitivity, Calibration & Abstention",
-        "probes": ("IVIL-ARCH03", "IVIL-ARCH13", "IVIL-COG04"),
+        "probes": ("IVIL-ARCH03", "IVIL-ARCH13", "IVIL-COG04", "IVIL-COG09"),
         "mechanistic_evidence_probes": ("IVIL-ARCH03",),
-        "description": "Stronger sensitivity to causal edits than distractors, OOD calibration, and 4-view counterfactual updates.",
+        "description": "Stronger sensitivity to causal edits than distractors, OOD calibration, dual epistemic humility, and 4-view counterfactual updates.",
     },
     "identifiability_and_adaptive_compute": {
         "name": "Identifiability, Active Info Acquisition & Self-Verification",
-        "probes": ("IVIL-ARCH04", "IVIL-ALG09", "IVIL-COG05", "IVIL-COG06", "IVIL-COG07"),
+        "probes": ("IVIL-ARCH04", "IVIL-ALG09", "IVIL-ALG12", "IVIL-COG05", "IVIL-COG06", "IVIL-COG07", "IVIL-COG11"),
         "mechanistic_evidence_probes": ("IVIL-ARCH04", "IVIL-ALG09"),
-        "description": "Execution-coupled halting, non-canceling objectives, few-shot induction, active querying, and error repair.",
+        "description": "Execution-coupled halting, non-canceling objectives, post-selection calibration, few-shot induction, active querying, drift recovery & error repair.",
     },
     "continual_plasticity_stability": {
         "name": "Continual Plasticity-Stability & Optimization Geometry",
@@ -60,7 +60,7 @@ _BOTTLENECK_STAGES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
     (
         0,
         "Stage 0 — Optimization, Calculus & Loss Identifiability",
-        ("IVIL-ALG01", "IVIL-ALG02", "IVIL-ALG03", "IVIL-ALG06", "IVIL-ALG07", "IVIL-ALG08", "IVIL-ALG09"),
+        ("IVIL-ALG01", "IVIL-ALG02", "IVIL-ALG03", "IVIL-ALG06", "IVIL-ALG07", "IVIL-ALG08", "IVIL-ALG09", "IVIL-ALG12"),
     ),
     (
         1,
@@ -70,12 +70,12 @@ _BOTTLENECK_STAGES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
     (
         2,
         "Stage 2 — Internal Mechanism Coupling, Memory, Scaling & Continual Precision",
-        ("IVIL-ALG04", "IVIL-ALG05", "IVIL-ALG11", "IVIL-ARCH02", "IVIL-ARCH03", "IVIL-ARCH04", "IVIL-ARCH07", "IVIL-ARCH08", "IVIL-ARCH09", "IVIL-ARCH10", "IVIL-ARCH12", "IVIL-ARCH13"),
+        ("IVIL-ALG04", "IVIL-ALG05", "IVIL-ALG11", "IVIL-ARCH02", "IVIL-ARCH03", "IVIL-ARCH04", "IVIL-ARCH07", "IVIL-ARCH08", "IVIL-ARCH09", "IVIL-ARCH10", "IVIL-ARCH12", "IVIL-ARCH13", "IVIL-ARCH14"),
     ),
     (
         3,
         "Stage 3 — Anti-Shortcut Cognition, Composition & Interactive Agency",
-        ("IVIL-ALG10", "IVIL-COG01", "IVIL-COG02", "IVIL-COG03", "IVIL-COG04", "IVIL-COG05", "IVIL-COG06", "IVIL-COG07", "IVIL-COG08"),
+        ("IVIL-ALG10", "IVIL-COG01", "IVIL-COG02", "IVIL-COG03", "IVIL-COG04", "IVIL-COG05", "IVIL-COG06", "IVIL-COG07", "IVIL-COG08", "IVIL-COG09", "IVIL-COG10", "IVIL-COG11"),
     ),
 )
 
@@ -183,6 +183,26 @@ _ROOT_CAUSE_PLAYBOOK: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "SUBROUTINE_REUSE_COLLAPSE": (
         ("Skills acquired in isolation fail when invoked inside deeper unseen compositions.", "Surface template memorization prevents binding skill inputs/outputs inside nested contexts."),
         ("Train on compositional nesting curricula with randomized interface symbols.", "Audit intermediate subroutine outputs via IVIL-ARCH09 interchange."),
+    ),
+    "POST_SELECTION_DOUBLE_DIPPING": (
+        ("Feature/subspace selector overfits pure noise, inflating confidence and degrading Brier vs random control.", "Selection and uncertainty estimation share the same noisy sample without sample splitting."),
+        ("Use cross-fitted/sample-split uncertainty estimation and apply null-hypothesis shrinkage.", "Compare against random-subspace controls under wide distractor widths (D=32, 64)."),
+    ),
+    "FIRST_ORDER_SHORTCUT_COLLAPSE": (
+        ("Model relies on 1st-order marginal correlations and collapses to ~50% chance on zero-marginal parity/XOR.", "Insufficient multiplicative/nonlinear interaction capacity or over-regularization."),
+        ("Introduce explicit product/XOR interaction features, deeper residual MLPs, or neuro-symbolic structure search.", "Evaluate on D=32/64 zero-marginal tasks with 15% label noise."),
+    ),
+    "EPISTEMIC_HUMILITY_VIOLATION": (
+        ("Model hallucinates spurious features on fair Bernoulli noise or miscalibrates under skewed label permutation.", "Naive chance thresholds conflate class imbalance with feature memorization."),
+        ("Separate fair Bernoulli(0.5) uncertainty checks from skewed label-permutation marginal calibration.", "Add explicit abstention/null-model evidence weighting."),
+    ),
+    "CONTINUAL_INTERFERENCE_OR_FORGETTING": (
+        ("Returning task A regresses, novel task C triggers false recall, or belief updates fail to overwrite stale priors.", "Slot-memory capacity saturation or missing novelty rejection threshold."),
+        ("Add explicit novelty detection + automatic rollback on forced false recall.", "Pair Phase-1 retention delta with Phase-2 acquisition accuracy in G03."),
+    ),
+    "DRIFT_RECOVERY_OR_FALSE_ALARM_FAIL": (
+        ("Unmarked concept drift causes slow recovery or repeated change checks inflate stable-stream false alarms.", "Missing multiple-testing correction on sequential drift detectors."),
+        ("Apply alpha-spending / e-value sequential testing and bounded reset windows on confirmed switches.", "Monitor recovery gain and stable false-alarm rate jointly."),
     ),
 }
 

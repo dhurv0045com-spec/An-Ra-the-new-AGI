@@ -7,8 +7,8 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
-GAUNTLET_IVIL_VERSION = "3.0.0"
-IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v3"
+GAUNTLET_IVIL_VERSION = "3.1.0"
+IVIL_SCHEMA_VERSION = "gauntlet-ivil-report-v3.1"
 IVIL_CALIBRATION_SCHEMA = "gauntlet-ivil-calibration-v1"
 IVIL_CROSS_RUNTIME_SCHEMA = "gauntlet-ivil-cross-runtime-v1"
 IVIL_MULTISEED_SCHEMA = "gauntlet-ivil-multiseed-v1"
@@ -171,6 +171,7 @@ class Stage0KillGateReport:
     causal_mask_status: str
     kill_reasons: tuple[str, ...]
     probes: tuple[dict[str, Any], ...]
+    max_future_leak: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -178,6 +179,7 @@ class Stage0KillGateReport:
             "passed": self.passed,
             "blocked_training": self.blocked_training,
             "causal_mask_status": self.causal_mask_status,
+            "max_future_leak": self.max_future_leak,
             "kill_reasons": list(self.kill_reasons),
             "probes": list(self.probes),
         }
@@ -237,6 +239,12 @@ class IvilSubject:
     interactive_info_fn: Callable[[], Mapping[str, Any]] | None = None
     self_verify_fn: Callable[[], Mapping[str, Any]] | None = None
     subroutine_reuse_fn: Callable[[], Mapping[str, Any]] | None = None
+    # IVIL v3.1 hooks (IVIL-ALG12, IVIL-ARCH14, IVIL-COG09..11)
+    post_selection_fn: Callable[[], Mapping[str, Any]] | None = None
+    high_order_shortcut_fn: Callable[[], Mapping[str, Any]] | None = None
+    epistemic_humility_fn: Callable[[], Mapping[str, Any]] | None = None
+    continual_interference_fn: Callable[[], Mapping[str, Any]] | None = None
+    concept_drift_fn: Callable[[], Mapping[str, Any]] | None = None
 
     @property
     def runtime_language(self) -> str:
