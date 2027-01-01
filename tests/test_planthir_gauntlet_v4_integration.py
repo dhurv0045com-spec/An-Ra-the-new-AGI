@@ -15,7 +15,11 @@ from anra_v5.palantiri import (
     planthir_doctor,
 )
 from anra_v5.planthir.__main__ import main as planthir_cli_main
-from gauntlet.v4.calibration import _CleanCausalLM, _make_clean_adapter, _oracle_choice_fn
+from gauntlet.v4.calibration import (
+    _CleanCausalLM,
+    _make_clean_adapter,
+    _oracle_choice_fn,
+)
 from gauntlet.v4.tasks import build_compositional_tasks
 
 
@@ -23,12 +27,12 @@ def test_discover_v4_testers_and_doctor_status() -> None:
     disc = GauntletBridge.discover_v4_testers()
     assert disc["schema"] == "anra-planthir-gauntlet-v4-discovery-v1"
     assert disc["mutates_files"] is False
-    assert disc["gauntlet_v4_version"] == "4.0.0"
-    assert disc["total_tests"] == 28
-    assert disc["by_stage"] == {"0": 10, "1": 14, "2": 4}
+    assert disc["gauntlet_v4_version"] == "4.1.0"
+    assert disc["total_tests"] == 32
+    assert disc["by_stage"] == {"0": 10, "1": 18, "2": 4}
 
     stage1 = GauntletBridge.discover_v4_testers(stage=1, category="cognition")
-    assert stage1["matched_count"] == 7
+    assert stage1["matched_count"] == 11
 
     doc = planthir_doctor()
     assert doc["status"] == "GREEN_SIGNAL"
@@ -36,8 +40,8 @@ def test_discover_v4_testers_and_doctor_status() -> None:
     gi = doc["checks"]["gauntlet_integration"]
     assert gi["passed"] is True
     assert gi["v4_available"] is True
-    assert gi["gauntlet_v4_version"] == "4.0.0"
-    assert gi["v4_testers"] == 28
+    assert gi["gauntlet_v4_version"] == "4.1.0"
+    assert gi["v4_testers"] == 32
 
 
 def test_bridge_v4_3stage_live_workflow(tmp_path: Path) -> None:
@@ -69,12 +73,14 @@ def test_bridge_v4_3stage_live_workflow(tmp_path: Path) -> None:
     lb_path = tmp_path / "GAUNTLET_LEADERBOARD.jsonl"
     s1_base = GauntletBridge.run_v4_stage1_checkpoint(
         base_adp,
+        role="baseline",
         batch_size=32,
         out_dir=tmp_path / "s1_base",
         leaderboard_path=lb_path,
     )
     s1_cand = GauntletBridge.run_v4_stage1_checkpoint(
         cand_adp,
+        role="candidate",
         batch_size=32,
         out_dir=tmp_path / "s1_cand",
         leaderboard_path=lb_path,
@@ -238,7 +244,7 @@ def load_custom(checkpoint_path, device="cpu", io_contract=None, width=8):
     rc_disc = planthir_cli_main(["gauntlet-v4-discover", "--stage", "1"])
     assert rc_disc == 0
     disc_out = json.loads(capsys.readouterr().out)
-    assert disc_out["matched_count"] == 14
+    assert disc_out["matched_count"] == 18
 
     rc_eval = planthir_cli_main(
         [
@@ -262,7 +268,11 @@ def load_custom(checkpoint_path, device="cpu", io_contract=None, width=8):
     sound_file = sound_src / "sound_choice_mod.py"
     sound_file.write_text(
         """
-from gauntlet.v4.calibration import _CleanCausalLM, _make_clean_adapter, _oracle_choice_fn
+from gauntlet.v4.calibration import (
+    _CleanCausalLM,
+    _make_clean_adapter,
+    _oracle_choice_fn,
+)
 
 def load_sound(checkpoint_path, device="cpu", io_contract=None):
     base = _make_clean_adapter()

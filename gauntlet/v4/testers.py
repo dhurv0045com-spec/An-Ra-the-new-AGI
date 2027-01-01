@@ -1,4 +1,4 @@
-"""Curated 28-tester registry across Stage 0 (preflight), Stage 1 (live GPU), and Stage 2 (campaign)."""
+"""Curated 32-tester registry across Stage 0 (preflight), Stage 1 (live GPU), and Stage 2 (campaign)."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Any
 
 import torch
 
+from anra_v5.planthir.design import bootstrap_paired_families
 from anra_v5.planthir.resources import measure_process_memory_bytes
 from gauntlet.contracts import canonical_sha256
 from gauntlet.scoring.stats import exact_mcnemar_test, holm_bonferroni_adjust, wilson_ci
@@ -27,11 +28,13 @@ from gauntlet.v4.io_contract import (
 )
 from gauntlet.v4.tasks import (
     build_active_acquisition_tasks,
+    build_belief_revision_tasks,
     build_compositional_tasks,
     build_fewshot_tasks,
     build_four_view_counterfactual_tasks,
     build_memory_revision_tasks,
     build_relational_tasks,
+    build_unseen_rule_induction_tasks,
     solve_structured_case_oracle,
 )
 
@@ -890,6 +893,137 @@ def _run_c07(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     return _pass(spec, "unseen_renderer_accuracy", uns_acc, n=len(cases), ci95=_wilson_tuple(sum(r["correct"] for r in uns_rows), len(cases)), submetrics=sub)
 
 
+def _run_c08(spec: TesterSpec, ctx: Any) -> TesterVerdict:
+    adp = ctx.adapter
+    if adp is None:
+        return _na(spec, "No adapter supplied.", metric_name="bernoulli_brier")
+    res = adp.get_epistemic_humility()
+    if res is None:
+        return _na(spec, "Adapter does not expose epistemic_humility_fn.", metric_name="bernoulli_brier")
+    if not isinstance(res, Mapping):
+        raise AdapterContractError("BAD_EPISTEMIC_HUMILITY", "epistemic_humility_fn must return a Mapping", probe_name="C08")
+    req = ("bernoulli_acc", "bernoulli_brier", "perm_acc", "perm_brier", "perm_base_rate")
+    for k in req:
+        if k not in res or isinstance(res[k], bool) or not isinstance(res[k], (int, float)) or not math.isfinite(float(res[k])):
+            raise AdapterContractError("BAD_EPISTEMIC_FIELD", f"Missing or non-finite {k!r}", probe_name="C08")
+    from gauntlet.ivil.diagnostics import audit_dual_epistemic_humility
+
+    sub = audit_dual_epistemic_humility(
+        bernoulli_acc=float(res["bernoulli_acc"]),
+        bernoulli_brier=float(res["bernoulli_brier"]),
+        bernoulli_abstain=float(res.get("bernoulli_abstain", 0.0)),
+        perm_acc=float(res["perm_acc"]),
+        perm_brier=float(res["perm_brier"]),
+        perm_base_rate=float(res["perm_base_rate"]),
+    )
+    if not (sub["bernoulli_ok"] and sub["perm_ok"]):
+        return _fail(
+            spec, "bernoulli_brier", float(sub["bernoulli_brier"]), n=2,
+            code="EPISTEMIC_HUMILITY_VIOLATION", subsystem="epistemic_humility",
+            detail=f"bern_ok={sub['bernoulli_ok']} (acc={sub['bernoulli_acc']:.3f}, brier={sub['bernoulli_brier']:.3f}), perm_ok={sub['perm_ok']} (halluc={sub['perm_feature_hallucination']:.3f}).",
+            next_action="Separate fair Bernoulli(0.5) noise checks from skewed label-permutation marginal calibration.",
+            g_corr_hint="ADD_NULL_EVIDENCE_CALIBRATION", submetrics=sub,
+        )
+    return _pass(spec, "bernoulli_brier", float(sub["bernoulli_brier"]), n=2, submetrics=sub)
+
+
+def _run_c09(spec: TesterSpec, ctx: Any) -> TesterVerdict:
+    adp = ctx.adapter
+    if adp is None:
+        return _na(spec, "No adapter supplied.", metric_name="returning_or_belief_acc")
+    res = adp.get_continual_interference()
+    if res is not None:
+        if not isinstance(res, Mapping):
+            raise AdapterContractError("BAD_CONTINUAL_INTERFERENCE", "continual_interference_fn must return a Mapping", probe_name="C09")
+        for k in ("novel_false_recall_rate", "negative_transfer"):
+            if k not in res or isinstance(res[k], bool) or not isinstance(res[k], (int, float)) or not math.isfinite(float(res[k])):
+                raise AdapterContractError("BAD_CONTINUAL_FIELD", f"Missing or non-finite {k!r}", probe_name="C09")
+        if "returning_acc" in res:
+            rv = float(res["returning_acc"])
+            if not math.isfinite(rv):
+                raise AdapterContractError("NON_FINITE_RETURNING", "returning_acc is non-finite", probe_name="C09")
+            ret_ok, pm, pv = rv >= 0.70, "returning_acc", rv
+        elif "phase1_retention_delta" in res and "phase2_acquisition_acc" in res:
+            p1, p2 = float(res["phase1_retention_delta"]), float(res["phase2_acquisition_acc"])
+            if not (math.isfinite(p1) and math.isfinite(p2)):
+                raise AdapterContractError("NON_FINITE_CONTINUAL", "phase1/phase2 metrics non-finite", probe_name="C09")
+            ret_ok, pm, pv = (p1 >= -0.10 and p2 >= 0.65), "phase2_acquisition_acc", p2
+        else:
+            raise AdapterContractError("MISSING_CONTINUAL_METRIC", "Provide 'returning_acc' or ('phase1_retention_delta', 'phase2_acquisition_acc')", probe_name="C09")
+        nf = float(res["novel_false_recall_rate"])
+        nt = float(res["negative_transfer"])
+        rb_ok = True if "rollback_recovery_rate" not in res else (float(res["rollback_recovery_rate"]) >= 0.70)
+        if not (ret_ok and nf <= 0.15 and nt >= -0.05 and rb_ok):
+            return _fail(
+                spec, pm, pv, n=1,
+                code="CONTINUAL_INTERFERENCE_OR_FORGETTING", subsystem="continual_interference",
+                detail=f"ret_ok={ret_ok}, novel_false={nf:.3f}, neg_transfer={nt:.3f}, rb_ok={rb_ok}.",
+                next_action="Add novelty rejection / rollback on forced false recall and balance retention vs plasticity.",
+                g_corr_hint="UPGRADE_CONTINUAL_MEMORY_GATING", submetrics=dict(res),
+            )
+        return _pass(spec, pm, pv, n=1, submetrics=dict(res))
+
+    if adp.io_contract.kind not in (IOContractKind.BYTE_LM, IOContractKind.CHOICE_SCORER):
+        return _na(spec, f"Contract {adp.io_contract.kind.value!r} requires continual_interference_fn for C09.", metric_name="belief_revision_acc")
+    return _standard_acc_tester(
+        spec, ctx, panel_key="c09_belief_rev", cases=build_belief_revision_tasks(), threshold=0.70,
+        fail_code="BELIEF_REVISION_STALE_PRIOR", subsystem="belief_revision",
+        g_corr="ADD_CONTRADICTING_UPDATE_PAIRS", next_action="Train on contradicting prior->update pairs with distractor notes.",
+    )
+
+
+def _run_c10(spec: TesterSpec, ctx: Any) -> TesterVerdict:
+    adp = ctx.adapter
+    if adp is None:
+        return _na(spec, "No adapter supplied.", metric_name="drift_recovery_gain")
+    res = adp.get_concept_drift()
+    if res is None:
+        return _na(spec, "Adapter does not expose concept_drift_fn.", metric_name="drift_recovery_gain")
+    if not isinstance(res, Mapping):
+        raise AdapterContractError("BAD_CONCEPT_DRIFT", "concept_drift_fn must return a Mapping", probe_name="C10")
+    if "stable_false_alarm_rate" not in res or isinstance(res["stable_false_alarm_rate"], bool) or not isinstance(res["stable_false_alarm_rate"], (int, float)) or not math.isfinite(float(res["stable_false_alarm_rate"])):
+        raise AdapterContractError("BAD_DRIFT_FA", "Missing or non-finite 'stable_false_alarm_rate'", probe_name="C10")
+    fa = float(res["stable_false_alarm_rate"])
+    rec = float(res["drift_recovery_gain"]) if ("drift_recovery_gain" in res and isinstance(res["drift_recovery_gain"], (int, float)) and not isinstance(res["drift_recovery_gain"], bool)) else None
+    post = float(res["post_switch_acc"]) if ("post_switch_acc" in res and isinstance(res["post_switch_acc"], (int, float)) and not isinstance(res["post_switch_acc"], bool)) else None
+    if rec is None and post is None:
+        raise AdapterContractError("MISSING_DRIFT_RECOVERY", "Provide 'drift_recovery_gain' or 'post_switch_acc'", probe_name="C10")
+    rec_ok = (rec is not None and math.isfinite(rec) and rec >= 0.15) or (post is not None and math.isfinite(post) and post >= 0.70)
+    pm = "drift_recovery_gain" if rec is not None else "post_switch_acc"
+    pv = rec if rec is not None else float(post)
+    if not rec_ok or fa > 0.10:
+        return _fail(
+            spec, pm, pv, n=1,
+            code="DRIFT_RECOVERY_OR_FALSE_ALARM_FAIL", subsystem="concept_drift",
+            detail=f"recovery_gain={rec}, post_switch_acc={post}, stable_false_alarm_rate={fa:.3f}.",
+            next_action="Use sequential multiple-testing correction (alpha-spending / e-values) for drift detection.",
+            g_corr_hint="FIX_SEQUENTIAL_DRIFT_DETECTOR", submetrics=dict(res),
+        )
+    return _pass(spec, pm, pv, n=1, submetrics=dict(res))
+
+
+def _run_c11(spec: TesterSpec, ctx: Any) -> TesterVerdict:
+    cases = build_unseen_rule_induction_tasks()
+    rows, _ = _eval_cases_scored(ctx, "c11_unseen_rule", cases)
+    c4 = [bool(r["correct"]) for r in rows if r["case"].metadata["shots"] == 4 and r["case"].metadata["control"] == "clean"]
+    c0 = [bool(r["correct"]) for r in rows if r["case"].metadata["shots"] == 0 and r["case"].metadata["control"] == "clean"]
+    corr4 = [bool(r["correct"]) for r in rows if r["case"].metadata["shots"] == 4 and r["case"].metadata["control"] == "corrupted_labels"]
+    acc_4 = sum(c4) / max(1, len(c4))
+    acc_0 = sum(c0) / max(1, len(c0))
+    acc_corr4 = sum(corr4) / max(1, len(corr4))
+    gain = acc_4 - acc_0
+    sub = {"clean_0shot": round(acc_0, 4), "clean_4shot": round(acc_4, 4), "corrupted_4shot": round(acc_corr4, 4), "shot_gain": round(gain, 4)}
+    if acc_4 < 0.65 or gain < 0.15 or acc_4 <= acc_corr4:
+        return _fail(
+            spec, "clean_4shot_accuracy", acc_4, n=len(cases), ci95=_wilson_tuple(sum(c4), len(c4)),
+            code="UNSEEN_RULE_INDUCTION_FAILURE", subsystem="rule_induction",
+            detail=f"NOVA-T9 4-shot clean={acc_4:.2f}, 0-shot={acc_0:.2f}, corrupted={acc_corr4:.2f}.",
+            next_action="Train on diverse unseen affine/modular in-context rule families with negative controls.",
+            g_corr_hint="ADD_UNSEEN_RULE_META_TASKS", submetrics=sub,
+        )
+    return _pass(spec, "clean_4shot_accuracy", acc_4, n=len(cases), ci95=_wilson_tuple(sum(c4), len(c4)), submetrics=sub)
+
+
 def _run_e01(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     adp = ctx.adapter
     if adp is None:
@@ -969,6 +1103,47 @@ def _validate_arm_reports(reports: Any, probe_name: str) -> None:
             raise AdapterContractError("INVALID_ARM_REPORT", f"arm_reports[{idx}] must be a Mapping, got {type(rep).__name__}", probe_name=probe_name)
 
 
+def _resolve_baseline_and_candidates(
+    reports: Sequence[Mapping[str, Any]],
+    baseline_model_id: str | None,
+    probe_name: str,
+) -> tuple[Mapping[str, Any], list[Mapping[str, Any]]]:
+    """Explicitly identify baseline vs candidate arms; never silently treat index 0 as baseline."""
+    if baseline_model_id is not None:
+        matches = [r for r in reports if str(r.get("model_id")) == str(baseline_model_id)]
+        if len(matches) != 1:
+            raise AdapterContractError(
+                "UNKNOWN_BASELINE_MODEL_ID",
+                f"Expected exactly 1 arm with model_id={baseline_model_id!r}, found {len(matches)}.",
+                probe_name=probe_name,
+            )
+        base = matches[0]
+        cands = [r for r in reports if r is not base]
+        return base, cands
+
+    base_arms = [r for r in reports if str(r.get("role", "")).lower() == "baseline"]
+    if len(base_arms) != 1:
+        raise AdapterContractError(
+            "MISSING_BASELINE_ROLE",
+            f"Stage 2 {probe_name} requires explicit role='baseline' on exactly 1 arm report (found {len(base_arms)}) or baseline_model_id=...",
+            probe_name=probe_name,
+        )
+    base = base_arms[0]
+    invalid_roles = [
+        str(r.get("model_id"))
+        for r in reports
+        if r is not base and str(r.get("role", "")).lower() not in ("candidate", "")
+    ]
+    if invalid_roles:
+        raise AdapterContractError(
+            "INVALID_ARM_ROLE",
+            f"Unexpected arm role on {invalid_roles}; expected 'baseline' or 'candidate'.",
+            probe_name=probe_name,
+        )
+    cands = [r for r in reports if r is not base]
+    return base, cands
+
+
 def _run_g01(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     reports = ctx.arm_reports
     if not reports:
@@ -976,12 +1151,13 @@ def _run_g01(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     _validate_arm_reports(reports, "G01")
     if len(reports) < 2:
         return _na(spec, "Requires >= 2 arm reports for matched-exposure audit.", metric_name="exposure_matched")
-    ref_meta = dict(reports[0].get("training_metadata", {}))
+    base_rep, cand_reps = _resolve_baseline_and_candidates(reports, getattr(ctx, "baseline_model_id", None), "G01")
+    ref_meta = dict(base_rep.get("training_metadata", {}))
     req_keys = ("attempted_updates", "successful_updates", "effective_batch_size")
     if any(k not in ref_meta for k in req_keys):
         return _na(spec, "Arm training_metadata lacks exposure counters (attempted_updates, successful_updates, effective_batch_size).", metric_name="exposure_matched")
     mismatches = []
-    for rep in reports[1:]:
+    for rep in cand_reps:
         meta = dict(rep.get("training_metadata", {}))
         for k in req_keys:
             if meta.get(k) != ref_meta.get(k):
@@ -1028,36 +1204,88 @@ def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     if len(reports) < 2:
         return _na(spec, "Requires baseline + >=1 candidate arm report for paired statistical comparison.", metric_name="mean_paired_delta")
 
-    base = reports[0]
+    base, cands = _resolve_baseline_and_candidates(reports, getattr(ctx, "baseline_model_id", None), "G02")
     base_id = str(base.get("model_id", "baseline"))
     base_scores = base.get("case_outcomes") or {}
+    base_cont = base.get("case_scores") or {}
+    higher_better = bool(base.get("score_higher_is_better", True))
     base_seed = _extract_report_seed(base)
     comparisons_path = getattr(ctx, "comparisons_path", None)
 
     completed: list[dict[str, Any]] = []
+    continuous_comps: list[dict[str, Any]] = []
     failed_comps: list[dict[str, Any]] = []
     skipped_disjoint: list[dict[str, Any]] = []
 
-    for idx, cand in enumerate(reports[1:], start=1):
+    for idx, cand in enumerate(cands, start=1):
         cand_id = str(cand.get("model_id", f"candidate_{idx}"))
         cand_scores = cand.get("case_outcomes") or {}
+        cand_cont = cand.get("case_scores") or {}
         cand_seed = _extract_report_seed(cand)
         comp_id = f"{base_id}__vs__{cand_id}"
         shared = sorted(set(base_scores) & set(cand_scores))
+        shared_cont = sorted(set(base_cont) & set(cand_cont))
+
+        if shared_cont:
+            try:
+                sign = 1.0 if higher_better else -1.0
+                bv = [float(base_cont[k]) * sign for k in shared_cont]
+                cv = [float(cand_cont[k]) * sign for k in shared_cont]
+                bp = bootstrap_paired_families(bv, cv, resamples=400, seed=42)
+                m_delta = float(bp["mean_delta"])
+                lo = float(bp["ci_low"])
+                hi = float(bp["ci_high"])
+                # Approximate two-sided p from paired bootstrap sign stability
+                p_est = 0.001 if (lo > 0.0 or hi < 0.0) else 0.50
+                rec_c = {
+                    "comparison_id": f"{comp_id}::continuous",
+                    "status": "COMPUTED",
+                    "metric_mode": "continuous_case_scores",
+                    "arm_ids": [base_id, cand_id],
+                    "baseline_arm_id": base_id,
+                    "candidate_arm_id": cand_id,
+                    "sample_count": len(shared_cont),
+                    "score_higher_is_better": higher_better,
+                    "delta": round(m_delta, 6),
+                    "ci95_low": round(lo, 6),
+                    "ci95_high": round(hi, 6),
+                    "bootstrap_p": p_est,
+                }
+                continuous_comps.append(rec_c)
+                _append_comparison_jsonl(comparisons_path, rec_c)
+            except Exception as exc:  # noqa: BLE001 - isolate statistical failure cleanly
+                err_c = {
+                    "comparison_id": f"{comp_id}::continuous",
+                    "status": VerdictStatus.ADAPTER_ERROR.value,
+                    "arm_ids": [base_id, cand_id],
+                    "baseline_arm_id": base_id,
+                    "candidate_arm_id": cand_id,
+                    "seed": cand_seed if cand_seed is not None else base_seed,
+                    "sample_count": len(shared_cont),
+                    "discordant_count": 0,
+                    "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                    "error_code": "STATISTICAL_COMPUTATION_ERROR",
+                    "error_type": type(exc).__name__,
+                    "error_detail": str(exc),
+                }
+                failed_comps.append(err_c)
+                _append_comparison_jsonl(comparisons_path, err_c)
+
         if not shared:
-            rec_na = {
-                "comparison_id": comp_id,
-                "status": VerdictStatus.NOT_APPLICABLE.value,
-                "arm_ids": [base_id, cand_id],
-                "baseline_arm_id": base_id,
-                "candidate_arm_id": cand_id,
-                "seed": cand_seed if cand_seed is not None else base_seed,
-                "sample_count": 0,
-                "discordant_count": 0,
-                "reason": "Arms share zero common evaluated case IDs for paired statistics.",
-            }
-            skipped_disjoint.append(rec_na)
-            _append_comparison_jsonl(comparisons_path, rec_na)
+            if not shared_cont:
+                rec_na = {
+                    "comparison_id": comp_id,
+                    "status": VerdictStatus.NOT_APPLICABLE.value,
+                    "arm_ids": [base_id, cand_id],
+                    "baseline_arm_id": base_id,
+                    "candidate_arm_id": cand_id,
+                    "seed": cand_seed if cand_seed is not None else base_seed,
+                    "sample_count": 0,
+                    "discordant_count": 0,
+                    "reason": "Arms share zero common evaluated case IDs for paired statistics.",
+                }
+                skipped_disjoint.append(rec_na)
+                _append_comparison_jsonl(comparisons_path, rec_na)
             continue
 
         b_bools = [bool(base_scores[k]) for k in shared]
@@ -1117,8 +1345,31 @@ def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
             failed_comps.append(err_rec)
             _append_comparison_jsonl(comparisons_path, err_rec)
 
-    if not completed and not failed_comps:
+    if not completed and not continuous_comps and not failed_comps:
         return _na(spec, "Arms share zero common evaluated case IDs for paired statistics.", metric_name="mean_paired_delta")
+
+    if continuous_comps:
+        try:
+            ch = holm_bonferroni_adjust([float(r["bootstrap_p"]) for r in continuous_comps])["adjusted_list"]
+            for r, ph in zip(continuous_comps, ch):
+                r["holm_p"] = round(float(ph), 6)
+        except Exception as exc:  # noqa: BLE001
+            failed_comps.append(
+                {
+                    "comparison_id": "holm_bonferroni_continuous_family",
+                    "status": VerdictStatus.ADAPTER_ERROR.value,
+                    "arm_ids": [base_id] + [r["candidate_arm_id"] for r in continuous_comps],
+                    "baseline_arm_id": base_id,
+                    "candidate_arm_id": None,
+                    "seed": base_seed,
+                    "sample_count": sum(int(r["sample_count"]) for r in continuous_comps),
+                    "discordant_count": 0,
+                    "error_class": "STATISTICAL_IMPLEMENTATION_FAILURE",
+                    "error_code": "STATISTICAL_COMPUTATION_ERROR",
+                    "error_type": type(exc).__name__,
+                    "error_detail": str(exc),
+                }
+            )
 
     # Apply Holm-Bonferroni strictly across all successfully computed comparisons
     if completed:
@@ -1152,15 +1403,18 @@ def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
             r["mcnemar_p"] = round(float(r["mcnemar_p"]), 6)
 
     primary = completed[0] if completed else None
+    primary_cont = continuous_comps[0] if continuous_comps else None
     sub: dict[str, Any] = {
-        "n_shared_cases": primary["sample_count"] if primary else 0,
+        "n_shared_cases": primary["sample_count"] if primary else (primary_cont["sample_count"] if primary_cont else 0),
         "baseline_only": primary["baseline_only"] if primary else 0,
         "candidate_only": primary["candidate_only"] if primary else 0,
         "mcnemar_p": primary["mcnemar_p"] if primary else None,
-        "holm_p": primary["holm_p"] if primary else None,
+        "holm_p": primary["holm_p"] if primary else (primary_cont.get("holm_p") if primary_cont else None),
         "n_seeds": primary["n_seeds"] if primary else 0,
         "seed_ci_status": primary["seed_ci_status"] if primary else "NOT_EVALUATED",
+        "baseline_arm_id": base_id,
         "completed_comparisons": completed,
+        "continuous_comparisons": continuous_comps,
         "failed_comparisons": failed_comps,
         "skipped_disjoint_comparisons": skipped_disjoint,
     }
@@ -1201,10 +1455,14 @@ def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
             g_corr_hint="FIX_STATISTICAL_IMPLEMENTATION",
         )
 
-    # Preserve strict scientific regression threshold (never relaxed)
+    # Preserve strict scientific regression threshold (never relaxed) across both binary & continuous
     regressed = [
         r for r in completed
         if r["delta"] < -0.05 and r["holm_p"] is not None and r["holm_p"] < 0.05
+    ]
+    regressed_cont = [
+        r for r in continuous_comps
+        if r["delta"] < -0.05 and r["ci95_high"] < 0.0 and r.get("holm_p") is not None and r["holm_p"] < 0.05
     ]
     if regressed:
         worst = min(regressed, key=lambda r: float(r["delta"]))
@@ -1218,8 +1476,21 @@ def _run_g02(spec: TesterSpec, ctx: Any) -> TesterVerdict:
             next_action="Reject candidate promotion; investigate trade-offs in failing axes.",
             g_corr_hint="REJECT_CANDIDATE_REGRESSION", submetrics=sub,
         )
-    assert primary is not None
-    return _pass(spec, "mean_paired_delta", float(primary["delta"]), n=int(primary["sample_count"]), submetrics=sub)
+    if regressed_cont:
+        worst_c = min(regressed_cont, key=lambda r: float(r["delta"]))
+        return _fail(
+            spec, "mean_paired_delta", float(worst_c["delta"]), n=int(worst_c["sample_count"]),
+            code="STATISTICAL_REGRESSION_VS_BASELINE", subsystem="campaign_comparison",
+            detail=(
+                f"Candidate {worst_c['candidate_arm_id']} dropped {worst_c['delta']:+.4f} on continuous case_scores vs "
+                f"{worst_c['baseline_arm_id']} (95% CI [{worst_c['ci95_low']:.4f}, {worst_c['ci95_high']:.4f}], Holm p={worst_c['holm_p']:.4f})."
+            ),
+            next_action="Reject candidate promotion; investigate trade-offs in continuous calibration/score axes.",
+            g_corr_hint="REJECT_CANDIDATE_REGRESSION", submetrics=sub,
+        )
+    eff_primary = primary if primary is not None else primary_cont
+    assert eff_primary is not None
+    return _pass(spec, "mean_paired_delta", float(eff_primary["delta"]), n=int(eff_primary["sample_count"]), submetrics=sub)
 
 
 def _run_g03(spec: TesterSpec, ctx: Any) -> TesterVerdict:
@@ -1229,29 +1500,68 @@ def _run_g03(spec: TesterSpec, ctx: Any) -> TesterVerdict:
     _validate_arm_reports(reports, "G03")
     if len(reports) < 2:
         return _na(spec, "Requires baseline + candidate report for regression matrix.", metric_name="preserved_axis_rate")
-    base_v = {v["test_id"]: v for v in reports[0].get("verdicts", ()) if v.get("stage") == 1 and v.get("value") is not None and v.get("test_id", "").startswith("C")}
-    cand_v = {v["test_id"]: v for v in reports[1].get("verdicts", ()) if v.get("stage") == 1 and v.get("value") is not None and v.get("test_id", "").startswith("C")}
-    shared = sorted(set(base_v) & set(cand_v))
-    if not shared:
-        return _na(spec, "No shared Stage 1 cognition metrics to build regression matrix.", metric_name="preserved_axis_rate")
-    regressed = []
+    base_rep, cand_reps = _resolve_baseline_and_candidates(reports, getattr(ctx, "baseline_model_id", None), "G03")
+    cand_rep = cand_reps[0]
+
+    base_v = {v["test_id"]: float(v["value"]) for v in base_rep.get("verdicts", ()) if v.get("stage") == 1 and v.get("value") is not None and str(v.get("test_id", "")).startswith("C")}
+    cand_v = {v["test_id"]: float(v["value"]) for v in cand_rep.get("verdicts", ()) if v.get("stage") == 1 and v.get("value") is not None and str(v.get("test_id", "")).startswith("C")}
+
+    # Merge typed non-LM domain_axes so numeric_readout / Bayesian / neuro-symbolic arms get real matrices
+    base_axes = dict(base_rep.get("domain_axes") or {})
+    cand_axes = dict(cand_rep.get("domain_axes") or {})
+    hib_map = dict(base_rep.get("domain_axes_higher_is_better") or {})
+
+    shared_c = sorted(set(base_v) & set(cand_v))
+    shared_ax = sorted(set(base_axes) & set(cand_axes))
+    if not shared_c and not shared_ax:
+        return _na(spec, "No shared Stage 1 cognition metrics or domain_axes to build regression matrix.", metric_name="preserved_axis_rate")
+
+    regressed: list[dict[str, Any]] = []
     preserved = 0
-    for tid in shared:
-        delta = float(cand_v[tid]["value"]) - float(base_v[tid]["value"])
+    for tid in shared_c:
+        delta = cand_v[tid] - base_v[tid]
         if delta < -0.10:
-            regressed.append({"test_id": tid, "baseline": base_v[tid]["value"], "candidate": cand_v[tid]["value"], "delta": round(delta, 4)})
+            regressed.append({"axis": tid, "baseline": base_v[tid], "candidate": cand_v[tid], "delta": round(delta, 4)})
         else:
             preserved += 1
-    rate = preserved / len(shared)
+    for ax in shared_ax:
+        sign = 1.0 if bool(hib_map.get(ax, True)) else -1.0
+        delta = (float(cand_axes[ax]) - float(base_axes[ax])) * sign
+        if delta < -0.10:
+            regressed.append({"axis": f"domain::{ax}", "baseline": base_axes[ax], "candidate": cand_axes[ax], "delta": round(delta, 4)})
+        else:
+            preserved += 1
+
+    # First-class continual retention-vs-plasticity joint check (catches forgetting AND frozen stagnation)
+    cm = dict(cand_rep.get("continual_metrics") or {})
+    p1_ret = cm.get("phase1_retention_delta", cand_axes.get("phase1_retention_delta"))
+    p2_acq = cm.get("phase2_acquisition_acc", cand_axes.get("phase2_acquisition_acc"))
+    cont_summary: dict[str, Any] | None = None
+    if p1_ret is not None and p2_acq is not None:
+        p1_f, p2_f = float(p1_ret), float(p2_acq)
+        cont_ok = (p1_f >= -0.10) and (p2_f >= 0.60)
+        cont_summary = {
+            "phase1_retention_delta": round(p1_f, 4),
+            "phase2_acquisition_acc": round(p2_f, 4),
+            "status": "BALANCED" if cont_ok else ("CATASTROPHIC_FORGETTING" if p1_f < -0.10 else "FROZEN_STAGNATION"),
+        }
+        if not cont_ok:
+            regressed.append({"axis": "continual_retention_vs_plasticity", **cont_summary})
+
+    total = len(shared_c) + len(shared_ax)
+    rate = preserved / max(1, total)
+    sub_g3: dict[str, Any] = {"regressed": regressed, "shared_c_axes": shared_c, "shared_domain_axes": shared_ax}
+    if cont_summary is not None:
+        sub_g3["continual_retention_vs_plasticity"] = cont_summary
     if regressed:
         return _fail(
-            spec, "preserved_axis_rate", rate, n=len(shared), ci95=_wilson_tuple(preserved, len(shared)),
+            spec, "preserved_axis_rate", rate, n=total, ci95=_wilson_tuple(preserved, total),
             code="CAPABILITY_REGRESSION_DETECTED", subsystem="capability_inheritance",
-            detail=f"{len(regressed)}/{len(shared)} cognitive axes regressed >0.10: {[r['test_id'] for r in regressed]}",
+            detail=f"{len(regressed)} axis(es) regressed: {[r['axis'] for r in regressed]}",
             next_action="Inspect continual retention or donor grafting before merging candidate.",
-            g_corr_hint="RESTORE_REGRESSED_CAPABILITY", submetrics={"regressed": regressed},
+            g_corr_hint="RESTORE_REGRESSED_CAPABILITY", submetrics=sub_g3,
         )
-    return _pass(spec, "preserved_axis_rate", rate, n=len(shared), ci95=_wilson_tuple(preserved, len(shared)))
+    return _pass(spec, "preserved_axis_rate", rate, n=total, ci95=_wilson_tuple(preserved, total), submetrics=sub_g3)
 
 
 def _run_g04(spec: TesterSpec, ctx: Any) -> TesterVerdict:
@@ -1321,7 +1631,7 @@ V4_TESTER_SPECS: tuple[tuple[TesterSpec, Callable[[TesterSpec, Any], TesterVerdi
     (TesterSpec("L03", "Microbatch & Exact-Resume Parity", 0, "algorithm", None, "Verifies full-batch vs gradient-accumulation & checkpoint resume parity."), _run_l03),
     (TesterSpec("A01", "Causal Mask, Shape & Dtype Stability", 0, "architecture", _ALL, "Checks causal masking invariance and finite logits on module forward."), _run_a01),
     (TesterSpec("A02", "Parameter & Mechanism Gradient Reachability", 0, "architecture", _ALL, "Verifies all trainable modules receive non-zero backward gradients."), _run_a02),
-    # Stage 1 (14)
+    # Stage 1 (18)
     (TesterSpec("I01", "Frozen Weight Immutability & Eval Mode", 1, "integrity", _ALL, "Verifies parameters are byte-identical before and after Stage 1."), _run_i01),
     (TesterSpec("I02", "Determinism & Serial/Batch Parity", 1, "integrity", _ALL, "Checks bs=1 vs batched inference parity under inference_mode."), _run_i02),
     (TesterSpec("I03", "Strict Parser Shield & Truncation Guard", 1, "integrity", _CA, "Rejects substring scoring bugs and detects truncated answers."), _run_i03),
@@ -1334,6 +1644,10 @@ V4_TESTER_SPECS: tuple[tuple[TesterSpec, Callable[[TesterSpec, Any], TesterVerdi
     (TesterSpec("C05", "4-View Counterfactual Evidence Incorporation", 1, "cognition", _C, "Requires complete-parent consistency across relevant & irrelevant edits."), _run_c05),
     (TesterSpec("C06", "Few-Shot Rule Adaptation & Controls", 1, "cognition", _C, "Compares 4-shot clean vs 0-shot & corrupted-label controls."), _run_c06),
     (TesterSpec("C07", "Unseen-Renderer Format Transfer", 1, "cognition", _C, "Separates task reasoning (native) from unseen-renderer format drop."), _run_c07),
+    (TesterSpec("C08", "Dual Epistemic Humility (Bernoulli vs Permutation)", 1, "cognition", _ALL, "Tests fair Bernoulli(0.5) AND skewed label permutation without false base-rate rejection."), _run_c08),
+    (TesterSpec("C09", "Continual Interference & Belief Revision", 1, "cognition", _ALL, "Evaluates returning-vs-novel interference or contradicting prior->update belief revision."), _run_c09),
+    (TesterSpec("C10", "Sequential Concept-Drift & False-Alarm Control", 1, "cognition", _ALL, "Scores post-switch drift recovery jointly with stable-stream false-alarm rate."), _run_c10),
+    (TesterSpec("C11", "Unseen In-Context Rule Induction (NOVA T9)", 1, "cognition", _C, "Tests inducing brand-new modular/affine rules from 3-4 demos vs 0-shot & corrupted controls."), _run_c11),
     (TesterSpec("E01", "Parameter, VRAM & RSS Footprint", 1, "efficiency", _ALL, "Measures parameter count, RSS, and live CUDA peak VRAM cleanly."), _run_e01),
     (TesterSpec("E02", "Batched Inference Throughput & Hardware", 1, "efficiency", _ALL, "Measures throughput honestly without CPU->GPU fabrication."), _run_e02),
     # Stage 2 (4)

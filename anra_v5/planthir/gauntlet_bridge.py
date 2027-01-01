@@ -1569,8 +1569,14 @@ class GauntletBridge:
         out_dir: Path | str | None = None,
         leaderboard_path: Path | str | None = None,
         tester_overrides: Mapping[str, Callable[..., Any]] | None = None,
+        role: str | None = None,
+        domain_axes: Mapping[str, float] | None = None,
+        domain_axes_higher_is_better: Mapping[str, bool] | None = None,
+        case_scores: Mapping[str, float] | None = None,
+        score_higher_is_better: bool = True,
+        continual_metrics: Mapping[str, float] | None = None,
     ) -> dict[str, Any]:
-        """Execute GAUNTLET v4 Stage 1 live-GPU checkpoint evaluation without reloading weights."""
+        """Execute GAUNTLET v4.1 Stage 1 live-GPU checkpoint evaluation without reloading weights."""
 
         from gauntlet.v4 import run_stage1_checkpoint
 
@@ -1581,6 +1587,12 @@ class GauntletBridge:
             out_dir=out_dir,
             leaderboard_path=leaderboard_path,
             tester_overrides=tester_overrides,
+            role=role,
+            domain_axes=domain_axes,
+            domain_axes_higher_is_better=domain_axes_higher_is_better,
+            case_scores=case_scores,
+            score_higher_is_better=score_higher_is_better,
+            continual_metrics=continual_metrics,
         )
         return _enrich_v4_report(raw)
 
@@ -1588,16 +1600,18 @@ class GauntletBridge:
     def run_v4_stage2_campaign(
         arm_reports: Sequence[Mapping[str, Any]],
         *,
+        baseline_model_id: str | None = None,
         sealed_cases: Mapping[str, Any] | None = None,
         out_dir: Path | str | None = None,
         leaderboard_path: Path | str | None = None,
     ) -> dict[str, Any]:
-        """Execute GAUNTLET v4 Stage 2 cross-arm integration, stats, and sealed confirmation."""
+        """Execute GAUNTLET v4.1 Stage 2 cross-arm integration, stats, and sealed confirmation."""
 
         from gauntlet.v4 import run_stage2_campaign
 
         raw = run_stage2_campaign(
             arm_reports,
+            baseline_model_id=baseline_model_id,
             sealed_cases=sealed_cases,
             out_dir=out_dir,
             leaderboard_path=leaderboard_path,
