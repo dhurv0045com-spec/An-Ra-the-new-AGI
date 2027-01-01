@@ -110,12 +110,13 @@ class CausalSelectiveSSMBlock(nn.Module):
         g_raw, u_raw, z_raw = self.proj_in(x).chunk(3, dim=-1)
         u = torch.tanh(u_raw)
         z = torch.sigmoid(z_raw + 0.5)  # bounded non-vanishing output gate (~0.62 at init)
-        if self.sham_mode:
-            # Norm-matched memoryless sham control (zero temporal state recurrence!)
-            return self.proj_out(u * z)
-
         g = torch.sigmoid(g_raw.float() + self.gate_bias.float())
         uf = u.float()
+        if self.sham_mode:
+            # Strictly memoryless sham control (h_{t-1} == 0, zero temporal carry; gate_bias & proj_in remain live)
+            h_sham = ((1.0 - g) * uf).to(x.dtype)
+            return self.proj_out(h_sham * z)
+
         # 2-level parallel Hillis-Steele prefix scan in FP32 (zero future leakage, ~19x faster)
         h_seq = _parallel_causal_ssm_scan(g, uf, chunk_size=32).to(x.dtype)
         return self.proj_out(h_seq * z)
@@ -149,8 +150,9 @@ class CausalFastDeltaKVBlock(nn.Module):
         beta = torch.sigmoid(self.w_gate(x).float())  # write gate [B, T, 1]
 
         if self.sham_mode:
-            # Memoryless sham control (no cross-token associative lookup!)
-            return self.out_proj((v * beta).to(x.dtype))
+            # Strictly memoryless sham control (diagonal self-match q_t . k_t only; zero cross-token lookup)
+            diag_w = torch.sigmoid((q * k).sum(dim=-1, keepdim=True) * (1.0 / math.sqrt(float(self.rank))))
+            return self.out_proj((v * beta * diag_w).to(x.dtype))
 
         t = x.shape[1]
         # Strictly causal linear-attention associative matrix (normalized safely in FP32)

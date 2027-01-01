@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import dataclasses
+import json
+import zipfile
 from pathlib import Path
 
 import torch
@@ -171,3 +173,74 @@ def test_grad_checkpointing_ivil_hooks_and_stage0_pass(tmp_path: Path) -> None:
         assert s0.get("preflight_passed", False) is True, f"{arch} stage0 failed: {s0.get('counts')}"
         assert s0.get("has_adapter_error", False) is False, f"{arch} stage0 adapter errors: {s0.get('adapter_errors')}"
         assert model.use_grad_checkpointing is True
+
+
+def test_sham_mode_passes_ivil_hooks_and_stage0_with_grad_checkpointing(tmp_path: Path) -> None:
+    s0_ds = build_gauntlet_stage0_dataset(seed=999007)
+    spec = dataclasses.replace(get_tier_spec("pilot", "nova2"), grad_checkpointing=True)
+    model = JanusNovaTwoModel(spec, sham_mode=True)
+    assert model.use_grad_checkpointing is True
+
+    subj = build_ivil_subject(model, subject_id="nova2_sham_gc_test", display_name="nova2_sham_gc_test", source_commit="test", seed=9917)
+    hook_check = GauntletBridge.validate_ivil_subject_hooks(subj)
+    assert hook_check.get("passed", False) is True, f"sham hook check failed: {hook_check}"
+    assert model.use_grad_checkpointing is True
+
+    loss_fn, w_loss_fn, step_fn = build_stage0_loss_fns(model, seed=9907)
+    v4_adapter = build_v4_adapter(
+        model,
+        model_id="nova2_sham_gc_test",
+        device="cpu",
+        training_metadata={"seed": 7, "n_seeds": 1, "effective_batch_size": 8, "attempted_updates": 1, "successful_updates": 0},
+    )
+    s0 = GauntletBridge.run_v4_stage0_preflight(
+        v4_adapter,
+        dataset=s0_ds,
+        loss_fn=loss_fn,
+        weighted_loss_fn=w_loss_fn,
+        train_step_fn=step_fn,
+        out_dir=tmp_path / "nova2_sham_stage0",
+        fail_fast=True,
+        causal_subject=subj,
+        require_causal_mask=True,
+    )
+    assert s0.get("preflight_passed", False) is True, f"sham stage0 failed: {s0.get('counts')}"
+    assert s0.get("counts", {}).get("PASS") == 10, f"unexpected sham counts: {s0.get('counts')}"
+    assert s0.get("counts", {}).get("FAIL") == 0
+    assert s0.get("has_adapter_error", False) is False
+    assert s0.get("causal_leakage_gate", {}).get("causal_mask_status") == "PASS"
+    assert s0.get("causal_leakage_gate", {}).get("passed") is True
+    cm_res = audit_causal_future_mask(model.eval(), seq_len=40, vocab_size=120, device="cpu", seed=31)
+    assert float(cm_res.get("max_future_leak", 1.0)) <= 1e-6
+    assert model.use_grad_checkpointing is True
+
+
+def test_restore_prior_resume_jobs_zip_and_unzipped_dir(tmp_path: Path) -> None:
+    from janus_nova_two.campaign import _restore_prior_resume_jobs
+
+    input_root = tmp_path / "kaggle_input"
+    out_root = tmp_path / "out"
+    input_root.mkdir()
+    out_root.mkdir()
+
+    # Case 1: Zipped resume archive (attached notebook output)
+    zip_path = input_root / "BALAH_JANUS_NOVA12_RESUME.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("jobs/nova1_s20_s7/DONE.json", json.dumps({"job_id": "nova1_s20_s7"}))
+        zf.writestr("jobs/nova1_s20_s7/nova1_s20_s7_fp16.pt", b"pt1")
+
+    # Case 2: Auto-unzipped Kaggle Dataset directory
+    unzipped_job = input_root / "my-resume-dataset" / "jobs" / "nova2_s100_s7"
+    unzipped_job.mkdir(parents=True)
+    (unzipped_job / "DONE.json").write_text(json.dumps({"job_id": "nova2_s100_s7"}), encoding="utf-8")
+    (unzipped_job / "nova2_s100_s7_fp16.pt").write_bytes(b"pt2")
+
+    restored = _restore_prior_resume_jobs(input_root, out_root)
+    assert restored == 2
+    assert (out_root / "jobs" / "nova1_s20_s7" / "DONE.json").is_file()
+    assert (out_root / "jobs" / "nova1_s20_s7" / "nova1_s20_s7_fp16.pt").read_bytes() == b"pt1"
+    assert (out_root / "jobs" / "nova2_s100_s7" / "DONE.json").is_file()
+    assert (out_root / "jobs" / "nova2_s100_s7" / "nova2_s100_s7_fp16.pt").read_bytes() == b"pt2"
+
+    # Re-running restore is idempotent
+    assert _restore_prior_resume_jobs(input_root, out_root) == 0

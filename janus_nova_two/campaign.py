@@ -362,7 +362,7 @@ def _run_lane(
 
 
 def _restore_prior_resume_jobs(kaggle_input_root: Path, out_root: Path) -> int:
-    """Restore any completed `DONE.json` + FP16 checkpoints from attached Kaggle resume archives."""
+    """Restore any completed `DONE.json` + FP16 checkpoints from attached Kaggle resume archives or auto-unzipped directories."""
     if not kaggle_input_root.is_dir():
         return 0
     restored = 0
@@ -380,6 +380,26 @@ def _restore_prior_resume_jobs(kaggle_input_root: Path, out_root: Path) -> int:
                                 restored += 1
         except (OSError, zipfile.BadZipFile):
             continue
+
+    # Second pass: Kaggle auto-unzips uploaded `.zip` datasets into `<dataset>/jobs/<job_id>/DONE.json`
+    known_job_ids = {
+        str(j["job_id"])
+        for profile in ("pilot", "full")
+        for j in _build_job_plan(profile, "s20_s50_s100")
+    }
+    for done_p in sorted(kaggle_input_root.rglob("DONE.json")):
+        job_dir = done_p.parent
+        if job_dir.parent.name != "jobs" and job_dir.name not in known_job_ids:
+            continue
+        dest_dir = out_root / "jobs" / job_dir.name
+        for src in sorted(job_dir.iterdir()):
+            if src.is_file() and (src.name == "DONE.json" or src.name.endswith("_fp16.pt")):
+                dest = dest_dir / src.name
+                if not dest.exists():
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dest)
+                    if src.name == "DONE.json":
+                        restored += 1
     return restored
 
 
@@ -442,7 +462,21 @@ def main() -> None:
 
     restored_n = _restore_prior_resume_jobs(args.kaggle_input_root, out_root)
     if restored_n > 0:
-        print(f"[NOVA12] Restored {restored_n} completed jobs from prior resume archive.", flush=True)
+        print(f"[NOVA12] Restored {restored_n} completed jobs from prior resume archive/dataset.", flush=True)
+
+    completed_by_id: dict[str, dict[str, Any]] = {}
+    pending_jobs: list[dict[str, Any]] = []
+    for j in jobs:
+        jid = str(j["job_id"])
+        rec_p = out_root / "jobs" / jid / "DONE.json"
+        if rec_p.is_file():
+            completed_by_id[jid] = json.loads(rec_p.read_text(encoding="utf-8"))
+        else:
+            pending_jobs.append(j)
+
+    if completed_by_id:
+        print(f"[NOVA12] Skipping {len(completed_by_id)} completed jobs: {sorted(completed_by_id)}", flush=True)
+    print(f"[NOVA12] Pending {len(pending_jobs)} jobs: {[j['job_id'] for j in pending_jobs]}", flush=True)
 
     if args.device == "auto":
         n_gpu = torch.cuda.device_count() if torch.cuda.is_available() else 0
@@ -450,22 +484,26 @@ def main() -> None:
     else:
         lanes = [args.device]
 
-    print(f"[NOVA12] profile={args.profile} scales={args.scales} jobs={len(jobs)} lanes={lanes}", flush=True)
+    print(f"[NOVA12] profile={args.profile} scales={args.scales} jobs={len(jobs)} pending={len(pending_jobs)} lanes={lanes}", flush=True)
     kwargs = {"out_root": out_root, "source_commit": args.source, "profile": args.profile, "deadline_ts": deadline_ts}
 
-    results: list[dict[str, Any]] = []
+    new_results: list[dict[str, Any]] = []
     try:
-        if len(lanes) >= 2 and len(jobs) >= 2:
-            lane_jobs = [jobs[i :: len(lanes)] for i in range(len(lanes))]
-            with concurrent.futures.ThreadPoolExecutor(max_workers=len(lanes)) as ex:
+        if len(lanes) >= 2 and len(pending_jobs) >= 2:
+            active_lanes = [
+                (lanes[i], pending_jobs[i :: len(lanes)])
+                for i in range(len(lanes))
+                if pending_jobs[i :: len(lanes)]
+            ]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=len(active_lanes)) as ex:
                 futs = [
-                    ex.submit(_run_lane, lane_jobs[i], lanes[i], kwargs, use_subprocess=True, profile=args.profile, scales=args.scales)
-                    for i in range(len(lanes))
+                    ex.submit(_run_lane, l_jobs, l_dev, kwargs, use_subprocess=True, profile=args.profile, scales=args.scales)
+                    for l_dev, l_jobs in active_lanes
                 ]
                 for f in futs:
-                    results.extend(f.result())
-        else:
-            results = _run_lane(jobs, lanes[0], kwargs, use_subprocess=False, profile=args.profile, scales=args.scales)
+                    new_results.extend(f.result())
+        elif pending_jobs:
+            new_results = _run_lane(pending_jobs, lanes[0], kwargs, use_subprocess=False, profile=args.profile, scales=args.scales)
     except BaseException as exc:
         done_files = sorted((out_root / "jobs").rglob("DONE.json")) if (out_root / "jobs").is_dir() else []
         completed_ids = [p.parent.name for p in done_files]
@@ -488,6 +526,10 @@ def main() -> None:
             flush=True,
         )
         raise
+
+    for r in new_results:
+        completed_by_id[str(r["job_id"])] = r
+    results = [completed_by_id[str(j["job_id"])] for j in jobs if str(j["job_id"]) in completed_by_id]
 
     # Campaign-end GAUNTLET v4 Stage 2 integration
     arm_reports = [
