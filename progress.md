@@ -1675,3 +1675,8 @@ otebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb (owner must push
 - Replaced sequential `for step in range(t)` SSM loop with 2-level Hillis-Steele parallel scan (`316.19 ms -> 16.35 ms`, **19.3x** faster, `val_diff=1.79e-7`).
 - Added crash-safe partial `BALAH_JANUS_NOVA12_RESUME.zip` export + child deadline propagation in `campaign.py`; RTX 4050 PASS on `nova2_s20_s19/s7`, `nova1_s50_s7` (`1260.9 MB`), `nova2_s50_s7` (`1386.3 MB`), and pilot (`54s`, Stage 2 `PASS:2 FAIL:0 ADAPTER_ERROR:0`).
 - Repinned `notebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb` to `88bc5244cf484b3f38b2c1ebfb83df4c34803694` (`sha256=854956adc7cef6...`).
+
+### 2027-01-01 | Neon | Fix `nova2_s50_sham_s7` A02 & parallel resume (`34e4a229`)
+- Kaggle run saved **8/10** completed models (incl. 100M `nova2_s100_s7`) in `BALAH_JANUS_NOVA12_RESUME.zip` (`666.5 MB`); only `nova2_s50_sham_s7` failed Stage 0 (`A02` disconnected `gate_bias`/`q_proj`/`k_proj` in `sham_mode=True`).
+- Kept `gate_bias`, `q_proj`, `k_proj` live in memoryless `sham_mode=True` (`nova2_model.py`), added auto-unzipped Kaggle dataset resume scan + parallel pending-job lane scheduling (`campaign.py`), and verified both `nova2_s50_sham_s7` (`1190 MB`, `PASS:10`) and `nova1_s100_s7` (`2275 MB`, `PASS:10`) on RTX 4050 (`pytest`: `8/8 PASS`).
+- Repinned `notebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb` to `34e4a2297e18f76b23eef2e920b1dd23a9ecd8a5` (`sha256=4b3d434f31a2...`).
