@@ -1680,3 +1680,9 @@ otebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb (owner must push
 - Kaggle run saved **8/10** completed models (incl. 100M `nova2_s100_s7`) in `BALAH_JANUS_NOVA12_RESUME.zip` (`666.5 MB`); only `nova2_s50_sham_s7` failed Stage 0 (`A02` disconnected `gate_bias`/`q_proj`/`k_proj` in `sham_mode=True`).
 - Kept `gate_bias`, `q_proj`, `k_proj` live in memoryless `sham_mode=True` (`nova2_model.py`), added auto-unzipped Kaggle dataset resume scan + parallel pending-job lane scheduling (`campaign.py`), and verified both `nova2_s50_sham_s7` (`1190 MB`, `PASS:10`) and `nova1_s100_s7` (`2275 MB`, `PASS:10`) on RTX 4050 (`pytest`: `8/8 PASS`).
 - Repinned `notebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb` to `34e4a2297e18f76b23eef2e920b1dd23a9ecd8a5` (`sha256=4b3d434f31a2...`).
+
+### 2027-01-01 | Neon | JANUS NOVA 1 & 2 Deep 10-Pillar DIA v2 (`95cca694`, ~6.5h `2xT4`)
+- Upgraded from shallow v1 to fresh-trained `nova12-v2-deep10p`: `grad_accum=2`, `max_len=256`, `8k/10k/12k` optimizer steps (`S20/S50/S100`), 10 Phase-1 + 4 Phase-2 pillars (incl. ICL rule induction, multi-step arith/logic, belief revision, overwrite recall), 4 anti-shortcut surface styles, answer-focused LM weighting (`0.10/1.0`), and learned causal recency-decay in `CausalFastDeltaKVBlock`.
+- Expanded `GAUNTLET-NOVA` to `T1..T10`, added LPT dual-GPU load balancing, `CURRICULUM_VERSION` resume guard (rejects legacy v1 archives), and `--session-minutes 660`.
+- Verified `ruff`, `pytest` (**9/9 PASS**), RTX 4050 CUDA checks on `S20` (`774 MB`), `S50-sham` (`1020 MB`), `S100 Nova 1` (`1975 MB`), `S100 Nova 2` (`2478 MB`), and end-to-end pilot (`66s`, `T9=58.33`, `0 ADAPTER_ERROR`).
+- Repinned `notebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb` to `95cca694f6ea53576ce6a59a1049e0006d30f2c5` (`sha256=27e4ae352135...`).
