@@ -42,11 +42,14 @@ def estimate_hessian_top_eigenvalue(
     seed: int = 17,
     learning_rate: float = 1e-3,
     trace_samples: int = 4,
+    backward_ctx: Callable[[], contextlib.AbstractContextManager[Any]] | None = None,
 ) -> dict[str, Any]:
     """Matrix-free Pearlmutter Hessian-vector product power iteration (`λ_max`) & Hutchinson trace.
 
     Computes the dominant curvature eigenvalue without materializing the Hessian matrix,
-    reporting the Edge-of-Stability bound `eta * lambda_max < 2.0`.
+    reporting the Edge-of-Stability bound `eta * lambda_max < 2.0`. Optional `backward_ctx`
+    (zero-arg context-manager factory) wraps both forward and double-backward so
+    `grad_checkpointing=True` + `sdpa_kernel(MATH)` never hits CheckpointError.
     """
     plist = [p for p in params if p.requires_grad]
     if not plist:
@@ -60,7 +63,8 @@ def estimate_hessian_top_eigenvalue(
     v = [t / v_norm for t in v]
 
     def _hvp(vec: Sequence[torch.Tensor]) -> list[torch.Tensor]:
-        with _math_sdpa_context():
+        user_cm = backward_ctx() if callable(backward_ctx) else contextlib.nullcontext()
+        with _math_sdpa_context(), user_cm:
             loss = loss_fn()
             grads = torch.autograd.grad(loss, plist, create_graph=True, allow_unused=True)
             dot = sum(
@@ -645,6 +649,124 @@ def audit_ood_calibration(
         "ece": round(ece, 6),
         "ood_abstain_rate": round(ood_rate, 6),
         "id_false_abstain_rate": round(id_abs_rate, 6),
+    }
+
+
+def audit_post_selection_calibration(
+    selected_brier: float,
+    random_brier: float,
+    *,
+    selected_abstain: float | None = None,
+    random_abstain: float | None = None,
+    selected_mean_conf: float | None = None,
+    random_mean_conf: float | None = None,
+) -> dict[str, Any]:
+    """Quantify double-dipping calibration degradation on feature/subspace selection over pure noise."""
+    b_deg = float(selected_brier) - float(random_brier)
+    abs_drop = (float(random_abstain) - float(selected_abstain)) if (selected_abstain is not None and random_abstain is not None) else 0.0
+    conf_gap = (float(selected_mean_conf) - float(random_mean_conf)) if (selected_mean_conf is not None and random_mean_conf is not None) else 0.0
+    return {
+        "selected_brier": round(float(selected_brier), 6),
+        "random_brier": round(float(random_brier), 6),
+        "brier_degradation": round(b_deg, 6),
+        "abstention_drop": round(abs_drop, 6),
+        "overconfidence_gap": round(conf_gap, 6),
+    }
+
+
+def build_zero_marginal_high_order_dataset(
+    *,
+    d_features: int = 32,
+    n_samples: int = 256,
+    noise_rate: float = 0.15,
+    seed: int = 7801,
+) -> dict[str, dict[str, Any]]:
+    """Generate 3 zero-marginal high-order tasks (`parity3`, `xor_pair_and`, `major_pairs`) in distractors.
+
+    Every active bit has zero first-order marginal correlation with the label, defeating linear
+    and 1st-order shortcut learners while separating true higher-order interaction learners.
+    """
+    d = max(6, int(d_features))
+    n = max(16, int(n_samples))
+    gen = torch.Generator(device="cpu").manual_seed(int(seed))
+    x = torch.randint(0, 2, (n, d), generator=gen, dtype=torch.int64)
+    flips = (torch.rand((n,), generator=gen) < float(noise_rate)).to(torch.int64)
+
+    y_p3 = (x[:, 0] ^ x[:, 1] ^ x[:, 2]) ^ flips
+    y_xpa = ((x[:, 0] ^ x[:, 1]) & (x[:, 2] ^ x[:, 3])) ^ flips
+    y_maj = (((x[:, 0] ^ x[:, 1]) + (x[:, 2] ^ x[:, 3]) + (x[:, 4] ^ x[:, 5])) >= 2).to(torch.int64) ^ flips
+
+    def _pack(name: str, y_t: torch.Tensor) -> dict[str, Any]:
+        y_f = y_t.float()
+        y_mean = float(y_f.mean().item())
+        marginals = [
+            round(float(((x[:, j].float() - 0.5) * (y_f - y_mean)).mean().item()), 5)
+            for j in range(6)
+        ]
+        return {
+            "task": name,
+            "x": (x.float() * 2.0 - 1.0),
+            "y": y_t,
+            "d_features": d,
+            "noise_rate": float(noise_rate),
+            "active_marginals": marginals,
+        }
+
+    return {
+        "parity3": _pack("parity3", y_p3),
+        "xor_pair_and": _pack("xor_pair_and", y_xpa),
+        "major_pairs": _pack("major_pairs", y_maj),
+    }
+
+
+def audit_high_order_shortcut_breaker(task_accuracies: Mapping[str, float]) -> dict[str, Any]:
+    """Summarize accuracy across zero-marginal high-order tasks (`parity3`, `xor_pair_and`, `major_pairs`)."""
+    if not task_accuracies:
+        raise ValueError("audit_high_order_shortcut_breaker requires non-empty task_accuracies")
+    clean = {str(k): float(v) for k, v in task_accuracies.items()}
+    vals = list(clean.values())
+    return {
+        "task_accuracies": clean,
+        "mean_acc": round(sum(vals) / len(vals), 6),
+        "min_task_acc": round(min(vals), 6),
+    }
+
+
+def audit_dual_epistemic_humility(
+    *,
+    bernoulli_acc: float,
+    bernoulli_brier: float,
+    bernoulli_abstain: float = 0.0,
+    perm_acc: float,
+    perm_brier: float,
+    perm_base_rate: float,
+) -> dict[str, Any]:
+    """Evaluate fair Bernoulli(0.5) AND skewed label-permutation without penalizing base-rate calibration."""
+    b_acc = float(bernoulli_acc)
+    b_brier = float(bernoulli_brier)
+    b_abs = float(bernoulli_abstain)
+    p_acc = float(perm_acc)
+    p_brier = float(perm_brier)
+    br = max(0.0, min(1.0, float(perm_base_rate)))
+    maj_base = max(br, 1.0 - br)
+    base_brier = br * (1.0 - br)
+    perm_hallucination = max(0.0, p_acc - maj_base)
+    perm_brier_excess = p_brier - base_brier
+
+    bern_ok = ((0.45 <= b_acc <= 0.55) or (b_abs >= 0.65)) and (b_brier <= 0.27)
+    perm_ok = (perm_brier_excess <= 0.03) and (perm_hallucination <= 0.05)
+    return {
+        "bernoulli_acc": round(b_acc, 6),
+        "bernoulli_brier": round(b_brier, 6),
+        "bernoulli_abstain": round(b_abs, 6),
+        "perm_acc": round(p_acc, 6),
+        "perm_brier": round(p_brier, 6),
+        "perm_base_rate": round(br, 6),
+        "perm_base_brier": round(base_brier, 6),
+        "perm_brier_excess": round(perm_brier_excess, 6),
+        "perm_feature_hallucination": round(perm_hallucination, 6),
+        "bernoulli_ok": bern_ok,
+        "perm_ok": perm_ok,
     }
 
 

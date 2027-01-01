@@ -1411,6 +1411,162 @@ def reassemble_chunked_member(
 
 
 CAMPAIGN_BUNDLE_COMPLETENESS_SCHEMA = "anra-planthir-campaign-bundle-completeness-v1"
+PORTABLE_ARCHIVE_HYGIENE_SCHEMA = "anra-planthir-portable-archive-hygiene-v1"
+
+
+def _raw_zip_central_dir_filenames(lp: Path) -> list[str]:
+    """Read raw ZIP central-directory member filenames without CPython backslash normalization."""
+
+    import struct as _struct
+
+    names: list[str] = []
+    with lp.open("rb") as fh:
+        fh.seek(0, 2)
+        file_size = fh.tell()
+        tail_len = min(file_size, 65557)
+        fh.seek(file_size - tail_len)
+        tail = fh.read(tail_len)
+        eocd_pos = tail.rfind(b"PK\x05\x06")
+        if eocd_pos < 0 or eocd_pos + 22 > len(tail):
+            return names
+        _sig, _disk, _cd_disk, _entries_disk, _entries_total, cd_size, cd_offset, _cmt_len = (
+            _struct.unpack_from("<4sHHHHIIH", tail, eocd_pos)
+        )
+        if cd_offset == 0xFFFFFFFF or cd_size == 0xFFFFFFFF:
+            loc_pos = eocd_pos - 20
+            if loc_pos >= 0 and tail[loc_pos : loc_pos + 4] == b"PK\x06\x07":
+                _lsig, _ldisk, z64_offset, _total_disks = _struct.unpack_from("<4sIQI", tail, loc_pos)
+                fh.seek(z64_offset)
+                z64_rec = fh.read(56)
+                if len(z64_rec) == 56 and z64_rec[:4] == b"PK\x06\x06":
+                    cd_size, cd_offset = _struct.unpack_from("<QQ", z64_rec, 40)
+        if cd_offset < 0 or cd_size <= 0 or cd_offset + cd_size > file_size:
+            return names
+        fh.seek(cd_offset)
+        cd = fh.read(cd_size)
+        pos = 0
+        while pos + 46 <= len(cd) and cd[pos : pos + 4] == b"PK\x01\x02":
+            flags = _struct.unpack_from("<H", cd, pos + 8)[0]
+            fname_len, extra_len, comment_len = _struct.unpack_from("<HHH", cd, pos + 28)
+            start = pos + 46
+            end = start + fname_len
+            if end > len(cd):
+                break
+            raw_name = cd[start:end]
+            encoding = "utf-8" if (flags & 0x800) else "cp437"
+            names.append(raw_name.decode(encoding, errors="replace"))
+            pos = end + extra_len + comment_len
+    return names
+
+
+def audit_portable_archive_hygiene(
+    archive_path: Path | str,
+    *,
+    inspect_json_manifests: bool = True,
+) -> dict[str, Any]:
+    """Audit a ZIP archive for Windows backslash member names, backslash JSON manifest keys, and unsafe paths."""
+
+    import re as _re
+
+    target = Path(archive_path)
+    lp = win_long_path(target)
+    if not lp.is_file():
+        return {
+            "schema": PORTABLE_ARCHIVE_HYGIENE_SCHEMA,
+            "passed": False,
+            "status": "NON_PORTABLE_ARCHIVE_DEFECT",
+            "checked_members": 0,
+            "checked_manifests": 0,
+            "violation_count": 1,
+            "violations": [{"code": "ARCHIVE_NOT_FOUND", "member": str(target)}],
+        }
+
+    violations: list[dict[str, str]] = []
+    checked_members = 0
+    checked_manifests = 0
+    drive_re = _re.compile(r"^[A-Za-z]:")
+
+    def _scan_json_obj(obj: Any, member_name: str, key_path: str) -> None:
+        if isinstance(obj, Mapping):
+            for k, v in obj.items():
+                ks = str(k)
+                if "\\" in ks and any(
+                    hint in key_path.lower() or hint in ks.lower()
+                    for hint in ("file_hashes", "checksums", "members", "files", "inventory", "/", "\\")
+                ):
+                    violations.append(
+                        {
+                            "code": "NON_PORTABLE_BACKSLASH_MANIFEST_KEY",
+                            "member": member_name,
+                            "key": ks[:120],
+                        }
+                    )
+                _scan_json_obj(v, member_name, f"{key_path}.{ks}" if key_path else ks)
+        elif isinstance(obj, list):
+            for item in obj:
+                _scan_json_obj(item, member_name, key_path)
+
+    raw_names = _raw_zip_central_dir_filenames(lp)
+    seen_backslash: set[str] = set()
+    for rname in raw_names:
+        if "\\" in rname and rname not in seen_backslash:
+            seen_backslash.add(rname)
+            violations.append(
+                {
+                    "code": "NON_PORTABLE_BACKSLASH_ZIP_MEMBER",
+                    "member": rname,
+                }
+            )
+
+    with zipfile.ZipFile(lp, "r") as zf:
+        for info in zf.infolist():
+            name = info.filename
+            checked_members += 1
+            if "\\" in name and name not in seen_backslash:
+                seen_backslash.add(name)
+                violations.append(
+                    {
+                        "code": "NON_PORTABLE_BACKSLASH_ZIP_MEMBER",
+                        "member": name,
+                    }
+                )
+            norm = name.replace("\\", "/")
+            parts = norm.split("/")
+            if norm.startswith("/") or drive_re.match(norm) or ".." in parts:
+                violations.append(
+                    {
+                        "code": "UNSAFE_ARCHIVE_MEMBER_PATH",
+                        "member": name,
+                    }
+                )
+            if (
+                inspect_json_manifests
+                and not info.is_dir()
+                and name.lower().endswith(".json")
+                and info.file_size <= 4 * 1024 * 1024
+            ):
+                base = norm.rsplit("/", 1)[-1].lower()
+                if any(
+                    tok in base
+                    for tok in ("manifest", "inventory", "hashes", "checksum", "bundle", "index")
+                ):
+                    checked_manifests += 1
+                    try:
+                        parsed = json.loads(zf.read(name).decode("utf-8"))
+                        _scan_json_obj(parsed, name, "")
+                    except Exception:  # noqa: BLE001
+                        pass
+
+    passed = len(violations) == 0
+    return {
+        "schema": PORTABLE_ARCHIVE_HYGIENE_SCHEMA,
+        "passed": passed,
+        "status": "PORTABLE_ARCHIVE_CLEAN" if passed else "NON_PORTABLE_ARCHIVE_DEFECT",
+        "checked_members": checked_members,
+        "checked_manifests": checked_manifests,
+        "violation_count": len(violations),
+        "violations": violations[:50],
+    }
 
 
 def verify_campaign_bundle_completeness(
@@ -1579,6 +1735,19 @@ def verify_campaign_bundle_completeness(
         if zf_ref is not None:
             zf_ref.close()
 
+    portable_hygiene: dict[str, Any] | None = None
+    if is_zip:
+        portable_hygiene = audit_portable_archive_hygiene(target)
+        if not portable_hygiene["passed"]:
+            defects.extend(
+                {
+                    "code": v["code"],
+                    "member": v.get("member", ""),
+                    "detail": f"non-portable archive entry: {v}",
+                }
+                for v in portable_hygiene["violations"][:10]
+            )
+
     passed = len(defects) == 0
     return {
         "schema": CAMPAIGN_BUNDLE_COMPLETENESS_SCHEMA,
@@ -1589,6 +1758,7 @@ def verify_campaign_bundle_completeness(
         "matched_synthesis": matched_synthesis,
         "missing_members": missing_members,
         "missing_globs": missing_globs,
+        "portable_hygiene": portable_hygiene,
         "defects": defects,
     }
 
@@ -1600,7 +1770,9 @@ __all__ = [
     "CHECKPOINT_TYPE_MANIFEST_NAME",
     "CHECKPOINT_TYPE_MANIFEST_SCHEMA",
     "DEFAULT_CHECKPOINT_CHUNK_BYTES",
+    "PORTABLE_ARCHIVE_HYGIENE_SCHEMA",
     "assert_exact_resume_capable",
+    "audit_portable_archive_hygiene",
     "audit_zip_binary_members",
     "collect_minimal_checkpoint_files",
     "estimate_export_disk_bytes",
