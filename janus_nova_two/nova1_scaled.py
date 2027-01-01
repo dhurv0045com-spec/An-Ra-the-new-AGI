@@ -104,6 +104,7 @@ class JanusNovaOneScaledLM(nn.Module):
     def __init__(self, spec: ModelTierSpec) -> None:
         super().__init__()
         self.spec = spec
+        self.use_grad_checkpointing: bool = bool(spec.grad_checkpointing)
         self.arch_name = "janus_nova_one_scaled"
         self.embed = nn.Embedding(BYTE_VOCAB, spec.d_model, padding_idx=BYTE_PAD)
         self.blocks = nn.ModuleList([TransformerBlock(spec) for _ in range(spec.n_layers)])
@@ -137,7 +138,7 @@ class JanusNovaOneScaledLM(nn.Module):
         halt_probs: list[torch.Tensor] = []
         layer_outs: list[torch.Tensor] = []
         for idx, blk in enumerate(self.blocks):
-            if self.spec.grad_checkpointing and self.training and x.requires_grad:
+            if self.use_grad_checkpointing and self.training and x.requires_grad:
                 x = checkpoint(blk, x, cos, sin, use_reentrant=False)
             else:
                 x = blk(x, cos, sin)

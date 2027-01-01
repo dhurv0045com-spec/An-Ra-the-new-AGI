@@ -350,6 +350,9 @@ def _run_lane(
                 "--device", "cuda:0",
                 "--only-job", str(j["job_id"]),
             ]
+            if kwargs.get("deadline_ts") is not None:
+                rem_min = max(5, int((kwargs["deadline_ts"] - time.time()) // 60))
+                cmd.extend(["--session-minutes", str(rem_min), "--export-reserve-minutes", "0"])
             subprocess.check_call(cmd, env=env)
             rec_p = out_root / "jobs" / str(j["job_id"]) / "DONE.json"
             out.append(json.loads(rec_p.read_text(encoding="utf-8")))
@@ -451,17 +454,40 @@ def main() -> None:
     kwargs = {"out_root": out_root, "source_commit": args.source, "profile": args.profile, "deadline_ts": deadline_ts}
 
     results: list[dict[str, Any]] = []
-    if len(lanes) >= 2 and len(jobs) >= 2:
-        lane_jobs = [jobs[i :: len(lanes)] for i in range(len(lanes))]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=len(lanes)) as ex:
-            futs = [
-                ex.submit(_run_lane, lane_jobs[i], lanes[i], kwargs, use_subprocess=True, profile=args.profile, scales=args.scales)
-                for i in range(len(lanes))
-            ]
-            for f in futs:
-                results.extend(f.result())
-    else:
-        results = _run_lane(jobs, lanes[0], kwargs, use_subprocess=False, profile=args.profile, scales=args.scales)
+    try:
+        if len(lanes) >= 2 and len(jobs) >= 2:
+            lane_jobs = [jobs[i :: len(lanes)] for i in range(len(lanes))]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=len(lanes)) as ex:
+                futs = [
+                    ex.submit(_run_lane, lane_jobs[i], lanes[i], kwargs, use_subprocess=True, profile=args.profile, scales=args.scales)
+                    for i in range(len(lanes))
+                ]
+                for f in futs:
+                    results.extend(f.result())
+        else:
+            results = _run_lane(jobs, lanes[0], kwargs, use_subprocess=False, profile=args.profile, scales=args.scales)
+    except BaseException as exc:
+        done_files = sorted((out_root / "jobs").rglob("DONE.json")) if (out_root / "jobs").is_dir() else []
+        completed_ids = [p.parent.name for p in done_files]
+        partial_path = out_root / "NOVA12_PARTIAL_STATUS.json"
+        partial_status = {
+            "schema": "balah-nova12-partial-status-v1",
+            "status": "PARTIAL_CRASH",
+            "profile": args.profile,
+            "scales": args.scales,
+            "source_commit": args.source,
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "completed_job_ids": completed_ids,
+            "jobs_completed": len(completed_ids),
+        }
+        partial_path.write_text(json.dumps(partial_status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        rz = _write_resume_zip(out_root, partial_path)
+        print(
+            f"[NOVA12] PARTIAL RESUME saved after {type(exc).__name__}: {rz} ({rz.stat().st_size} bytes, completed={completed_ids})",
+            flush=True,
+        )
+        raise
 
     # Campaign-end GAUNTLET v4 Stage 2 integration
     arm_reports = [
