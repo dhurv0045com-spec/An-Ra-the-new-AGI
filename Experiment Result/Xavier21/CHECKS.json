@@ -1,0 +1,86 @@
+{
+  "doctor": {
+    "status": "GREEN_SIGNAL",
+    "sha256": "a2ace516b0da24cf9e7e97b92494a84e413ed9ce427c9cd9e92140427e33f130"
+  },
+  "shield": {
+    "passed": true,
+    "status": "LEVEL7_SHIELD_PASS",
+    "total_shields": 5,
+    "sha256": "fde33b4dd96f59141a9b908d30e38506e915d49285eb75fa49a565270cc6b954"
+  },
+  "scientific-shield": {
+    "passed": true,
+    "status": "LEVEL8_SHIELD_PASS",
+    "total_shields": 10,
+    "sha256": "8387d345070cd46ae2274c04898df7916583cfdc18e315466a799fcf0f4eb329"
+  },
+  "level9-shield": {
+    "passed": true,
+    "status": "LEVEL9_SHIELD_PASS",
+    "total_shields": 15,
+    "sha256": "8818c0f6b7203fe24042842dad199973ce895b1dc2631f4c806fd139f1d942ed"
+  },
+  "level10-shield": {
+    "passed": true,
+    "status": "LEVEL10_SHIELD_PASS",
+    "total_shields": 20,
+    "sha256": "c974cd6485e4f259a2aa86c20ff4da2fd94d602e46333a26032c9c13eb917bb4"
+  },
+  "check-ivil-subject": {
+    "passed": true,
+    "status": "PASS",
+    "sha256": "5dfd355214bd6b57b407631c65b75b673d55b97c88a7085a6128452f1364ee44"
+  },
+  "native-audit": {
+    "passed": true,
+    "status": "PASS",
+    "sha256": "e2c091679bb729bbfef5ffad9b3ca65ffd07368f949f8cfb4977773f567224f5"
+  },
+  "selfcheck": {
+    "passed": true,
+    "sha256": "78469c404ac7482d5b6bcf83e9f204c86b4230473b9626f29c02f16655e28a14"
+  },
+  "calibrate-v4": {
+    "calibrated_count": 28,
+    "passed": true,
+    "total_testers": 28,
+    "sha256": "eb7739faee57ae9a945ca4dbab4660ab10c8836287367f6df19f6942f692414b"
+  },
+  "calibrate-ivil": {
+    "calibrated_count": 36,
+    "passed": true,
+    "total_probes": 36,
+    "sha256": "094cc08dde4f787c13f45ec3a749779a92e0792276ce48bd9be3051d0a92a81f"
+  },
+  "restart": [
+    "a28b24c572b91d4975c752fd4d305c28f25536991739ab20c303344c20307ce3",
+    "a28b24c572b91d4975c752fd4d305c28f25536991739ab20c303344c20307ce3"
+  ],
+  "temporal": {
+    "parameters": 3,
+    "steps": 600,
+    "random_state_actions": 4096,
+    "optimal": 4095,
+    "direct_optimal": 1980,
+    "weights": [
+      [
+        0.9975873609692429,
+        0.8987121607633715
+      ]
+    ],
+    "bias": [
+      0.008178536166264879
+    ],
+    "n": 128,
+    "solved": {
+      "student": 122,
+      "planner": 122,
+      "frozen": 99,
+      "direct": 3
+    }
+  },
+  "notebook_sha256": "1817e4cc79489e16b5ceabb4f260b8834d641d61d46123968c1edf16200d0b3e",
+  "notebook_smoke_source": "08b708687594826e664704aecbb99e5b9d0284797b4d15fed92e87863f996d65",
+  "x20_models_sha256": "e0231f1cdfe991c9e7ee8d0786ce5033d347da2c9e189a14ca893503ed8ea2a5"
+}

@@ -1,0 +1,730 @@
+{
+  "comparisons": [
+    {
+      "seed": 2003,
+      "recipe": "x21",
+      "stage2": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "delta50minus20": [
+        -0.01874999999999999,
+        0.0,
+        0.009374999999999911,
+        0.015625,
+        0.021874999999999978
+      ],
+      "raw_delta50minus20": [
+        -0.02812500000000001,
+        -0.018750000000000044,
+        0.006250000000000033,
+        0.006249999999999978,
+        0.015625
+      ],
+      "chosen_size": 50,
+      "chosen_step": 1600,
+      "fresh_selected": {
+        "old": 0.50625,
+        "new": 0.79375,
+        "balanced": 0.65,
+        "worst": 0.0625,
+        "challenge": 0.8984375,
+        "brier": 0.07446650700294413,
+        "utility": 0.6372141746498527
+      },
+      "fresh_large": {
+        "old": 0.50625,
+        "new": 0.79375,
+        "balanced": 0.65,
+        "worst": 0.0625,
+        "challenge": 0.8984375,
+        "brier": 0.07446650700294413,
+        "utility": 0.6372141746498527
+      },
+      "fresh_small": {
+        "old": 0.49375,
+        "new": 0.8,
+        "balanced": 0.646875,
+        "worst": 0.0625,
+        "challenge": 0.9453125,
+        "brier": 0.07639868822261633,
+        "utility": 0.6443050655888691
+      }
+    }
+  ],
+  "paired_fresh": {
+    "last": {
+      "size20": 0.6544921875,
+      "size50": 0.6556640625,
+      "delta": 0.001171875,
+      "case_interval_95": [
+        -0.0068359375,
+        0.009375
+      ],
+      "domains": {
+        "native": {
+          "small": 36,
+          "large": 35,
+          "n": 512,
+          "only20": 18,
+          "only50": 17
+        },
+        "logic": {
+          "small": 96,
+          "large": 99,
+          "n": 512,
+          "only20": 34,
+          "only50": 37
+        },
+        "binding": {
+          "small": 511,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 1
+        },
+        "graph": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "causal": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "tools": {
+          "small": 421,
+          "large": 414,
+          "n": 512,
+          "only20": 35,
+          "only50": 28
+        },
+        "language": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "shift": {
+          "small": 158,
+          "large": 117,
+          "n": 512,
+          "only20": 82,
+          "only50": 41
+        },
+        "strings": {
+          "small": 134,
+          "large": 181,
+          "n": 512,
+          "only20": 42,
+          "only50": 89
+        },
+        "trust": {
+          "small": 459,
+          "large": 463,
+          "n": 512,
+          "only20": 1,
+          "only50": 5
+        }
+      }
+    },
+    "protected": {
+      "size20": 0.6416015625,
+      "size50": 0.6556640625,
+      "delta": 0.0140625,
+      "case_interval_95": [
+        0.0052734375,
+        0.023046875
+      ],
+      "domains": {
+        "native": {
+          "small": 45,
+          "large": 35,
+          "n": 512,
+          "only20": 27,
+          "only50": 17
+        },
+        "logic": {
+          "small": 111,
+          "large": 99,
+          "n": 512,
+          "only20": 43,
+          "only50": 31
+        },
+        "binding": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "graph": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "causal": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "tools": {
+          "small": 360,
+          "large": 414,
+          "n": 512,
+          "only20": 43,
+          "only50": 97
+        },
+        "language": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "shift": {
+          "small": 149,
+          "large": 117,
+          "n": 512,
+          "only20": 79,
+          "only50": 47
+        },
+        "strings": {
+          "small": 115,
+          "large": 181,
+          "n": 512,
+          "only20": 34,
+          "only50": 100
+        },
+        "trust": {
+          "small": 457,
+          "large": 463,
+          "n": 512,
+          "only20": 6,
+          "only50": 12
+        }
+      }
+    },
+    "backbone": {
+      "size20": 0.429296875,
+      "size50": 0.431640625,
+      "delta": 0.00234375,
+      "case_interval_95": [
+        -0.005078125,
+        0.009765625
+      ],
+      "domains": {
+        "native": {
+          "small": 36,
+          "large": 35,
+          "n": 512,
+          "only20": 18,
+          "only50": 17
+        },
+        "logic": {
+          "small": 96,
+          "large": 99,
+          "n": 512,
+          "only20": 34,
+          "only50": 37
+        },
+        "binding": {
+          "small": 511,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 1
+        },
+        "graph": {
+          "small": 0,
+          "large": 0,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "causal": {
+          "small": 512,
+          "large": 512,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "tools": {
+          "small": 265,
+          "large": 264,
+          "n": 512,
+          "only20": 3,
+          "only50": 2
+        },
+        "language": {
+          "small": 27,
+          "large": 27,
+          "n": 512,
+          "only20": 0,
+          "only50": 0
+        },
+        "shift": {
+          "small": 158,
+          "large": 117,
+          "n": 512,
+          "only20": 82,
+          "only50": 41
+        },
+        "strings": {
+          "small": 134,
+          "large": 181,
+          "n": 512,
+          "only20": 42,
+          "only50": 89
+        },
+        "trust": {
+          "small": 459,
+          "large": 463,
+          "n": 512,
+          "only20": 1,
+          "only50": 5
+        }
+      }
+    }
+  },
+  "models": {
+    "20": {
+      "cfg": {
+        "size": 20,
+        "seed": 2003,
+        "recipe": "x21",
+        "batch": 48,
+        "mode": "pilot",
+        "n": 32,
+        "source": "b9a5f73231fc020e70d4c6ba34e7ea1a9465439ce4712ba8b76458527624e111",
+        "milestones": [
+          400,
+          720,
+          1120,
+          1440,
+          1600
+        ],
+        "torch": "2.11.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+      },
+      "parameters": 20373492,
+      "seconds": 166.51546590000953,
+      "selected": 1440,
+      "hashes": [
+        "3b63efd79f11b5c21323ae55f6a6e08ff5f5675a49ff1d012e8928c40b67a829",
+        "9f57c07819d203aa2a110d68d5cd8f1dbe3d8f41774a3958bdf3cd26fa116aab",
+        "6f180cbce430762ac007b1812f9ca2434c27f0c62a4cd2c33b5b636a71905571",
+        "dce5eb2178e04d497293667919ade560f3b52463067f326de97f06162a4ff26a",
+        "edfc6b9e3f96b8d4343bfb80f1285d6f1f23308630c3cd9b2ad5809f51c8b161"
+      ],
+      "fingerprint": "1126a66ca5e425412c2f0d881cf8ee0d461616cc1466ccb452e5f139da099b4e",
+      "counts": {
+        "1/native": 160,
+        "1/logic": 160,
+        "1/binding": 160,
+        "1/graph": 160,
+        "1/strings": 160,
+        "0/causal": 120,
+        "0/tools": 120,
+        "0/language": 120,
+        "0/native": 40,
+        "0/shift": 120,
+        "0/trust": 120,
+        "0/logic": 40,
+        "0/binding": 40,
+        "0/graph": 40,
+        "0/strings": 40
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      },
+      "standard": [
+        {
+          "old": 0.4625,
+          "new": 0.33125,
+          "balanced": 0.396875,
+          "worst": 0.0
+        },
+        {
+          "old": 0.46875,
+          "new": 0.69375,
+          "balanced": 0.58125,
+          "worst": 0.0625
+        },
+        {
+          "old": 0.5,
+          "new": 0.725,
+          "balanced": 0.6125,
+          "worst": 0.03125
+        },
+        {
+          "old": 0.49375,
+          "new": 0.7375,
+          "balanced": 0.615625,
+          "worst": 0.09375
+        },
+        {
+          "old": 0.46875,
+          "new": 0.75625,
+          "balanced": 0.6125,
+          "worst": 0.0625
+        }
+      ],
+      "backbone": [
+        {
+          "old": 0.2625,
+          "new": 0.36875,
+          "balanced": 0.315625,
+          "worst": 0.0
+        },
+        {
+          "old": 0.26875,
+          "new": 0.46875,
+          "balanced": 0.36875,
+          "worst": 0.0
+        },
+        {
+          "old": 0.3,
+          "new": 0.45625,
+          "balanced": 0.378125,
+          "worst": 0.0
+        },
+        {
+          "old": 0.29375,
+          "new": 0.475,
+          "balanced": 0.384375,
+          "worst": 0.0
+        },
+        {
+          "old": 0.26875,
+          "new": 0.49375,
+          "balanced": 0.38125,
+          "worst": 0.0
+        }
+      ],
+      "lost": {
+        "native": 0,
+        "logic": 2,
+        "binding": 0,
+        "graph": 0,
+        "strings": 3
+      },
+      "tools": [
+        0.0,
+        0.15625,
+        0.0625,
+        0.65625,
+        0.625
+      ],
+      "goals": {
+        "direct": 20,
+        "repair": 32,
+        "drift_repair": 32
+      },
+      "command4": {
+        "n": 32,
+        "correct": 32,
+        "exact": 1.0,
+        "accepted": 32,
+        "accepted_correct": 32,
+        "brier": 0.0030371397733688354,
+        "prefix_match": 0,
+        "delete_invariant": 0,
+        "changed_target": 31,
+        "changed_invariant": 0,
+        "both_correct": 31
+      },
+      "held_out_command4": 32,
+      "large_panel": {
+        "last": {
+          "summary": {
+            "old": 0.503515625,
+            "new": 0.80546875,
+            "balanced": 0.6544921875,
+            "worst": 0.0703125,
+            "challenge": 0.9130859375,
+            "brier": 0.0792324654354161,
+            "utility": 0.6438313454782292
+          },
+          "goals": 358,
+          "cmd4": {
+            "n": 512,
+            "correct": 512,
+            "exact": 1.0,
+            "accepted": 512,
+            "accepted_correct": 512,
+            "brier": 0.0030172064434736967
+          }
+        },
+        "backbone": {
+          "summary": {
+            "old": 0.303515625,
+            "new": 0.555078125,
+            "balanced": 0.429296875,
+            "worst": 0.0,
+            "challenge": 0.0595703125,
+            "brier": 0.184623043524698,
+            "utility": 0.3031907228237651
+          },
+          "goals": 2,
+          "cmd4": {
+            "n": 512,
+            "correct": 37,
+            "exact": 0.072265625,
+            "accepted": 0,
+            "accepted_correct": 0,
+            "brier": 0.06732024997472763
+          }
+        },
+        "protected": {
+          "summary": {
+            "old": 0.505859375,
+            "new": 0.77734375,
+            "balanced": 0.6416015625,
+            "worst": 0.087890625,
+            "challenge": 0.87158203125,
+            "brier": 0.08968724691658281,
+            "utility": 0.6277422001541708
+          },
+          "goals": 263,
+          "cmd4": {
+            "n": 512,
+            "correct": 512,
+            "exact": 1.0,
+            "accepted": 512,
+            "accepted_correct": 512,
+            "brier": 0.0031120157800614834
+          }
+        }
+      }
+    },
+    "50": {
+      "cfg": {
+        "size": 50,
+        "seed": 2003,
+        "recipe": "x21",
+        "batch": 48,
+        "mode": "pilot",
+        "n": 32,
+        "source": "b9a5f73231fc020e70d4c6ba34e7ea1a9465439ce4712ba8b76458527624e111",
+        "milestones": [
+          400,
+          720,
+          1120,
+          1440,
+          1600
+        ],
+        "torch": "2.11.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+      },
+      "parameters": 50414452,
+      "seconds": 178.02039930000637,
+      "selected": 1600,
+      "hashes": [
+        "3b63efd79f11b5c21323ae55f6a6e08ff5f5675a49ff1d012e8928c40b67a829",
+        "9f57c07819d203aa2a110d68d5cd8f1dbe3d8f41774a3958bdf3cd26fa116aab",
+        "6f180cbce430762ac007b1812f9ca2434c27f0c62a4cd2c33b5b636a71905571",
+        "dce5eb2178e04d497293667919ade560f3b52463067f326de97f06162a4ff26a",
+        "edfc6b9e3f96b8d4343bfb80f1285d6f1f23308630c3cd9b2ad5809f51c8b161"
+      ],
+      "fingerprint": "c7b6f5813bbf6acef0d9770f71fb31f9b1837c58bbd0aab097a230511c302194",
+      "counts": {
+        "1/native": 160,
+        "1/logic": 160,
+        "1/binding": 160,
+        "1/graph": 160,
+        "1/strings": 160,
+        "0/causal": 120,
+        "0/tools": 120,
+        "0/language": 120,
+        "0/native": 40,
+        "0/shift": 120,
+        "0/trust": 120,
+        "0/logic": 40,
+        "0/binding": 40,
+        "0/graph": 40,
+        "0/strings": 40
+      },
+      "stage1": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 10,
+        "ADAPTER_ERROR": 0
+      },
+      "standard": [
+        {
+          "old": 0.4375,
+          "new": 0.31875,
+          "balanced": 0.378125,
+          "worst": 0.0
+        },
+        {
+          "old": 0.43125,
+          "new": 0.73125,
+          "balanced": 0.58125,
+          "worst": 0.0
+        },
+        {
+          "old": 0.55625,
+          "new": 0.6875,
+          "balanced": 0.621875,
+          "worst": 0.03125
+        },
+        {
+          "old": 0.51875,
+          "new": 0.74375,
+          "balanced": 0.63125,
+          "worst": 0.0625
+        },
+        {
+          "old": 0.525,
+          "new": 0.74375,
+          "balanced": 0.634375,
+          "worst": 0.03125
+        }
+      ],
+      "backbone": [
+        {
+          "old": 0.2375,
+          "new": 0.3375,
+          "balanced": 0.2875,
+          "worst": 0.0
+        },
+        {
+          "old": 0.23125,
+          "new": 0.46875,
+          "balanced": 0.35,
+          "worst": 0.0
+        },
+        {
+          "old": 0.35625,
+          "new": 0.4125,
+          "balanced": 0.384375,
+          "worst": 0.0
+        },
+        {
+          "old": 0.31875,
+          "new": 0.4625,
+          "balanced": 0.390625,
+          "worst": 0.0
+        },
+        {
+          "old": 0.325,
+          "new": 0.46875,
+          "balanced": 0.396875,
+          "worst": 0.0
+        }
+      ],
+      "lost": {
+        "native": 0,
+        "logic": 1,
+        "binding": 0,
+        "graph": 0,
+        "strings": 0
+      },
+      "tools": [
+        0.0,
+        0.6875,
+        0.28125,
+        0.59375,
+        0.75
+      ],
+      "goals": {
+        "direct": 24,
+        "repair": 32,
+        "drift_repair": 32
+      },
+      "command4": {
+        "n": 32,
+        "correct": 32,
+        "exact": 1.0,
+        "accepted": 32,
+        "accepted_correct": 32,
+        "brier": 0.0030924140010029078,
+        "prefix_match": 0,
+        "delete_invariant": 0,
+        "changed_target": 31,
+        "changed_invariant": 0,
+        "both_correct": 31
+      },
+      "held_out_command4": 32,
+      "large_panel": {
+        "last": {
+          "summary": {
+            "old": 0.523046875,
+            "new": 0.78828125,
+            "balanced": 0.6556640625,
+            "worst": 0.068359375,
+            "challenge": 0.93017578125,
+            "brier": 0.08497234458918683,
+            "utility": 0.6475873202705407
+          },
+          "goals": 382,
+          "cmd4": {
+            "n": 512,
+            "correct": 512,
+            "exact": 1.0,
+            "accepted": 512,
+            "accepted_correct": 512,
+            "brier": 0.003051597625017166
+          }
+        },
+        "backbone": {
+          "summary": {
+            "old": 0.323046875,
+            "new": 0.540234375,
+            "balanced": 0.431640625,
+            "worst": 0.0,
+            "challenge": 0.060546875,
+            "brier": 0.18574817650369368,
+            "utility": 0.30497040367481526
+          },
+          "goals": 2,
+          "cmd4": {
+            "n": 512,
+            "correct": 37,
+            "exact": 0.072265625,
+            "accepted": 0,
+            "accepted_correct": 0,
+            "brier": 0.06807495653629303
+          }
+        },
+        "protected": {
+          "summary": {
+            "old": 0.523046875,
+            "new": 0.78828125,
+            "balanced": 0.6556640625,
+            "worst": 0.068359375,
+            "challenge": 0.93017578125,
+            "brier": 0.08497234458918683,
+            "utility": 0.6475873202705407
+          },
+          "goals": 382,
+          "cmd4": {
+            "n": 512,
+            "correct": 512,
+            "exact": 1.0,
+            "accepted": 512,
+            "accepted_correct": 512,
+            "brier": 0.003051597625017166
+          }
+        }
+      }
+    }
+  }
+}

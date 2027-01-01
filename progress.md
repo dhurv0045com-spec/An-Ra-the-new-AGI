@@ -1089,3 +1089,8 @@ Published 18 model records, original archive, matched analysis, replay diagnosis
 - Ten tests passed. Eight GPU pilot branches reloaded, 11 weight hashes verified, and the 24-to-40 step restart matched uninterrupted state excluding time.
 - Published paired Janus confirmation and pilot evidence. Explicit planning solved 32/32 synthetic goals per arm. Direct reasoning and transfer remain weak.
 - Six-hour offline Kaggle campaign and independent confirmation remain pending.
+
+### 2027-01-01 | Codex | Xavier 21 paired scaling and learned execution
+- Built a fixed 80,000-update offline notebook with 20M and 50M models, three seeds, two historical controls, validation fallback and Neon comparisons.
+- RTX 4050 pilot matched 76,800 presentations per size. Fresh final averages were 65.45% and 65.57%. The difference is inconclusive.
+- Eight tests, interruption parity, live gates, cold reloads, dual-size smoke, supplemental studies and model archive audit passed engineering checks. Full training and scientific confirmation remain pending.
