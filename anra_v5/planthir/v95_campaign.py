@@ -1957,25 +1957,122 @@ def reconstruct_campaign_from_exports(
 
 
 def load_resume_state(
-    resume_zip: Path | str,
+    resume_source: Path | str,
     extract_dir: Path | str,
     *,
     expected_resume_sha256: str | None = None,
+    expected_curriculum_version: str | None = None,
+    expected_protocol_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Extract, authenticate, and return parsed manifest, job_states, and resolved checkpoint paths (PF-2)."""
+    """Extract/load a `.zip` archive OR auto-unzipped Kaggle dataset directory (`jobs/*/DONE.json`), enforcing version checks."""
 
+    src = Path(resume_source)
+    lp_src = win_long_path(src)
     dest = Path(extract_dir)
+
+    if lp_src.is_dir():
+        manifest_p = lp_src / "manifest.json"
+        if not manifest_p.is_file() and (lp_src / "resume" / "manifest.json").is_file():
+            resume_dir = src / "resume"
+        else:
+            resume_dir = src
+        lp_rdir = win_long_path(resume_dir)
+        manifest = (
+            json.loads(win_long_path(resume_dir / "manifest.json").read_text(encoding="utf-8"))
+            if win_long_path(resume_dir / "manifest.json").is_file()
+            else {}
+        )
+        job_states: dict[str, dict[str, Any]] = {}
+        if win_long_path(resume_dir / "job_states.json").is_file():
+            job_states = json.loads(
+                win_long_path(resume_dir / "job_states.json").read_text(encoding="utf-8")
+            )
+        # Also ingest Kaggle auto-unzipped `jobs/*/DONE.json` markers
+        jobs_root = lp_rdir / "jobs"
+        if jobs_root.is_dir():
+            for done_f in sorted(jobs_root.glob("*/DONE.json")):
+                jid = done_f.parent.name
+                try:
+                    done_doc = json.loads(done_f.read_text(encoding="utf-8"))
+                except Exception:  # noqa: BLE001
+                    done_doc = {}
+                if expected_curriculum_version is not None:
+                    d_cv = done_doc.get("curriculum_version") or manifest.get("curriculum_version")
+                    if d_cv is None or str(d_cv) != str(expected_curriculum_version):
+                        raise ValueError(
+                            f"RESUME_VERSION_MISMATCH: job {jid!r} curriculum_version={d_cv!r} != {expected_curriculum_version!r}"
+                        )
+                if expected_protocol_sha256 is not None:
+                    d_ps = done_doc.get("protocol_sha256") or manifest.get("protocol_sha256")
+                    if d_ps is None or str(d_ps) != str(expected_protocol_sha256):
+                        raise ValueError(
+                            f"RESUME_VERSION_MISMATCH: job {jid!r} protocol_sha256={d_ps!r} != {expected_protocol_sha256!r}"
+                        )
+                job_states.setdefault(
+                    jid,
+                    {
+                        **dict(done_doc),
+                        "state": str(done_doc.get("state") or LifecycleState.EVALUATED.value),
+                    },
+                )
+        summary = (
+            json.loads(win_long_path(resume_dir / "summary.json").read_text(encoding="utf-8"))
+            if win_long_path(resume_dir / "summary.json").is_file()
+            else {}
+        )
+        checkpoint_paths = {
+            str(p.relative_to(lp_rdir)).replace("\\", "/"): p
+            for p in sorted(lp_rdir.rglob("*"))
+            if p.is_file() and p.suffix.lower() in (".pt", ".bin", ".xirs", ".x12s", ".xmsk")
+        }
+        if expected_curriculum_version is not None:
+            m_cv = manifest.get("curriculum_version")
+            if m_cv is None or str(m_cv) != str(expected_curriculum_version):
+                raise ValueError(
+                    f"RESUME_VERSION_MISMATCH: manifest curriculum_version={m_cv!r} != {expected_curriculum_version!r}"
+                )
+        if expected_protocol_sha256 is not None:
+            m_ps = manifest.get("protocol_sha256")
+            if m_ps is None or str(m_ps) != str(expected_protocol_sha256):
+                raise ValueError(
+                    f"RESUME_VERSION_MISMATCH: manifest protocol_sha256={m_ps!r} != {expected_protocol_sha256!r}"
+                )
+        return {
+            "verified": True,
+            "source_kind": "unzipped_dir",
+            "resume_sha256": None,
+            "resume_dir": str(resume_dir),
+            "manifest": manifest,
+            "job_states": job_states,
+            "summary": summary,
+            "checkpoint_paths": checkpoint_paths,
+            "reassembled_paths": {},
+            "next_command": None,
+        }
+
     info = reconstruct_campaign_from_exports(
-        resume_zip,
+        src,
         extract_dir=dest,
         expected_resume_sha256=expected_resume_sha256,
     )
     resume_dir = dest / "resume"
     manifest = json.loads(win_long_path(resume_dir / "manifest.json").read_text(encoding="utf-8"))
+    if expected_curriculum_version is not None:
+        m_cv = manifest.get("curriculum_version")
+        if m_cv is None or str(m_cv) != str(expected_curriculum_version):
+            raise ValueError(
+                f"RESUME_VERSION_MISMATCH: manifest curriculum_version={m_cv!r} != {expected_curriculum_version!r}"
+            )
+    if expected_protocol_sha256 is not None:
+        m_ps = manifest.get("protocol_sha256")
+        if m_ps is None or str(m_ps) != str(expected_protocol_sha256):
+            raise ValueError(
+                f"RESUME_VERSION_MISMATCH: manifest protocol_sha256={m_ps!r} != {expected_protocol_sha256!r}"
+            )
     job_states = json.loads(win_long_path(resume_dir / "job_states.json").read_text(encoding="utf-8"))
     summary = json.loads(win_long_path(resume_dir / "summary.json").read_text(encoding="utf-8"))
 
-    checkpoint_paths: dict[str, Path] = {}
+    checkpoint_paths = {}
     inv_doc = json.loads(win_long_path(resume_dir / "RESUME_INVENTORY.json").read_text(encoding="utf-8"))
     reserved = {"manifest.json", "job_states.json", "summary.json", "logs.txt", "RESUME_INVENTORY.json"}
     chunk_meta_set = set(inv_doc.get("chunk_manifests") or ())
@@ -1992,6 +2089,7 @@ def load_resume_state(
     }
     return {
         "verified": True,
+        "source_kind": "zip",
         "resume_sha256": info["resume_sha256"],
         "resume_dir": str(resume_dir),
         "manifest": manifest,
@@ -2008,8 +2106,9 @@ def discover_resume_archive(
     *,
     prefix: str,
     filename_suffix: str = "_RESUME.zip",
+    allow_unzipped_dir: bool = True,
 ) -> Path | None:
-    """Deterministically discover the latest matching resume archive across mounted input roots (PF-3)."""
+    """Deterministically discover the latest matching resume archive OR auto-unzipped Kaggle dataset directory."""
 
     target_name = f"{prefix}{filename_suffix}"
     matches: list[Path] = []
@@ -2023,10 +2122,30 @@ def discover_resume_archive(
         for found in sorted(rp.rglob(target_name)):
             if found.is_file() and found not in matches:
                 matches.append(found)
-    if not matches:
+    if matches:
+        matches.sort(key=lambda p: (p.stat().st_mtime, str(p)))
+        return matches[-1]
+
+    if not allow_unzipped_dir:
         return None
-    matches.sort(key=lambda p: (p.stat().st_mtime, str(p)))
-    return matches[-1]
+
+    # Fallback: Kaggle auto-unzips uploaded *_RESUME.zip datasets into directories with jobs/*/DONE.json
+    dir_matches: list[Path] = []
+    for root in search_roots:
+        rp = win_long_path(root)
+        if not rp.is_dir():
+            continue
+        candidates = [rp, *[p for p in sorted(rp.rglob("*")) if p.is_dir()]]
+        for cand in candidates:
+            has_done = any((cand / "jobs").glob("*/DONE.json")) if (cand / "jobs").is_dir() else False
+            has_inv = (cand / "RESUME_INVENTORY.json").is_file() or (cand / "manifest.json").is_file()
+            if has_done or (has_inv and (cand / "job_states.json").is_file()):
+                if cand not in dir_matches:
+                    dir_matches.append(cand)
+    if not dir_matches:
+        return None
+    dir_matches.sort(key=lambda p: (p.stat().st_mtime, str(p)))
+    return dir_matches[-1]
 
 
 def run_dual_gpu_campaign(
@@ -2044,8 +2163,10 @@ def run_dual_gpu_campaign(
     max_session_minutes: float = V95_DEFAULT_MAX_SESSION_MINUTES,
     completed_job_ids: Sequence[str] = (),
     device_ids: Sequence[str] | None = None,
+    partial_export_dir: Path | str | None = None,
+    mirror_working_dir: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Reusable dual-GPU LPT campaign executor with env-knob semantics and isolated failures (PF-3)."""
+    """Reusable dual-GPU LPT campaign executor with crash-safe finally partial persistence & mirroring."""
 
     budget_check = validate_preflight_inputs(
         required_inputs=[],
@@ -2151,21 +2272,49 @@ def run_dual_gpu_campaign(
             lane_exec.append(jid)
         return lane_exec, lane_states, lane_fails
 
-    with ThreadPoolExecutor(max_workers=n_w) as pool:
-        futs = [pool.submit(_run_lane, i, q) for i, q in enumerate(schedule["worker_queues"]) if q]
-        for fut in as_completed(futs):
-            lx, ls, lf = fut.result()
-            executed.extend(lx)
-            job_states.update(ls)
-            failures.extend(lf)
+    partial_saved_path: str | None = None
+    try:
+        with ThreadPoolExecutor(max_workers=n_w) as pool:
+            futs = [pool.submit(_run_lane, i, q) for i, q in enumerate(schedule["worker_queues"]) if q]
+            for fut in as_completed(futs):
+                lx, ls, lf = fut.result()
+                executed.extend(lx)
+                job_states.update(ls)
+                failures.extend(lf)
+    finally:
+        if partial_export_dir is not None:
+            pe_dir = Path(partial_export_dir)
+            win_long_path(pe_dir).mkdir(parents=True, exist_ok=True)
+            partial_p = pe_dir / "PARTIAL_JOB_STATES.json"
+            win_long_path(partial_p).write_text(
+                json.dumps(
+                    {
+                        "executed_job_ids": sorted(executed),
+                        "failures": failures,
+                        "job_states": job_states,
+                        "strategy": strategy,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            partial_saved_path = str(partial_p)
+            if mirror_working_dir is not None:
+                from .archives import mirror_to_working_dir
+
+                mirror_to_working_dir([partial_p], mirror_working_dir)
 
     return {
         "mode": "pilot_only" if pilot_only else "full",
+        "strategy": strategy,
         "executed_job_ids": sorted(executed),
         "deferred_job_ids": list(schedule["deferred_for_reserve"]),
         "failures": failures,
         "schedule": schedule,
         "job_states": job_states,
+        "partial_state_path": partial_saved_path,
     }
 
 

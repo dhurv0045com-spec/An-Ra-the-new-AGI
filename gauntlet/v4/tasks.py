@@ -291,6 +291,94 @@ def build_fewshot_tasks(seed: int = 106) -> list[StructuredTaskCase]:
     return cases
 
 
+def build_belief_revision_tasks(seed: int = 108) -> list[StructuredTaskCase]:
+    """16 belief-revision & overwrite-recall tasks defeating stale-prior anchoring (NOVA T10)."""
+    rng = random.Random(int(seed))
+    cases: list[StructuredTaskCase] = []
+    keys = ("ALPHA", "BETA", "GAMMA", "DELTA")
+    vals = ("V1", "V2", "V3", "V4", "V5", "V6", "V7")
+    for i in range(16):
+        k = keys[i % len(keys)]
+        v0 = vals[rng.randrange(len(vals))]
+        v1 = rng.choice([v for v in vals if v != v0])
+        note_k = rng.choice([x for x in keys if x != k])
+        note_v = rng.choice(vals)
+        gold = f"ANSWER:{v1}"
+        stale = f"ANSWER:{v0}"
+        dist = f"ANSWER:{note_v}"
+        extra = next(f"ANSWER:{v}" for v in vals if f"ANSWER:{v}" not in (gold, stale, dist))
+        cands_raw = [gold, stale, dist, extra]
+        # Guarantee unique 4 candidates
+        seen: list[str] = []
+        for c in cands_raw:
+            if c not in seen:
+                seen.append(c)
+        for v in vals:
+            cv = f"ANSWER:{v}"
+            if len(seen) < 4 and cv not in seen:
+                seen.append(cv)
+        cases.append(
+            StructuredTaskCase(
+                case_id=f"brev_{i+1:03d}",
+                parent_id=f"brev_p_{i+1:03d}",
+                family="V4_BELIEF_REVISION",
+                view="contradicting_update",
+                facts={
+                    "prior": f"{k}={v0}",
+                    "distractor": f"{note_k}={note_v}",
+                    "update": f"{k}={v1}",
+                    "target_key": k,
+                },
+                query=f"After the contradicting update, what is the revised value of {k}?",
+                candidates=_rotate_cands(seen, i + 1),
+                gold=gold,
+                value_kind="exact",
+                metadata={"stale_value": stale, "target_key": k},
+            )
+        )
+    return cases
+
+
+def build_unseen_rule_induction_tasks(seed: int = 109) -> list[StructuredTaskCase]:
+    """24 unseen modular/affine rule-induction tasks with 0-shot & corrupted negative controls (NOVA T9)."""
+    rng = random.Random(int(seed))
+    cases: list[StructuredTaskCase] = []
+    # Two brand-new rules distinct from C06: (3*x + 2) mod 11 and (2*x + 5) mod 11
+    rules = ((3, 2, 11), (2, 5, 11))
+    for i in range(8):
+        r_idx = i % 2
+        a, b, mod = rules[r_idx]
+        xs = list(range(1, mod))
+        rng.shuffle(xs)
+        demo_xs = xs[:4]
+        test_x = xs[4]
+        gold_v = (a * test_x + b) % mod
+        gold = f"RULE{gold_v}"
+        cands = tuple(f"RULE{(gold_v + off) % mod}" for off in (0, 1, 2, 3))
+        clean_demos = " | ".join(f"IN:{x}->OUT:{(a * x + b) % mod}" for x in demo_xs)
+        corr_demos = " | ".join(f"IN:{x}->OUT:{((a * x + b) + 1 + (j % 3)) % mod}" for j, x in enumerate(demo_xs))
+        for ctrl, shots, dstr in (
+            ("clean", 4, clean_demos),
+            ("clean", 0, "NONE"),
+            ("corrupted_labels", 4, corr_demos),
+        ):
+            cases.append(
+                StructuredTaskCase(
+                    case_id=f"uri_{i+1:02d}_{ctrl}_{shots}",
+                    parent_id=f"uri_p_{i+1:02d}",
+                    family="V4_UNSEEN_RULE_INDUCTION",
+                    view=f"{ctrl}_{shots}shot",
+                    facts={"demos": dstr, "shots": shots, "control": ctrl, "test_x": test_x, "rule_id": r_idx},
+                    query=f"Infer the hidden rule from demos and evaluate test_x={test_x}.",
+                    candidates=_rotate_cands(cands, i + shots + (1 if ctrl != "clean" else 0)),
+                    gold=gold,
+                    value_kind="exact",
+                    metadata={"shots": shots, "control": ctrl, "rule_id": r_idx, "mod": mod},
+                )
+            )
+    return cases
+
+
 def solve_structured_case_oracle(case: StructuredTaskCase) -> str:
     """Exact independent domain oracle computing gold outputs from StructuredTaskCase.facts only."""
     fam = case.family
@@ -347,13 +435,21 @@ def solve_structured_case_oracle(case: StructuredTaskCase) -> str:
         u = int(facts["test_x"])
         out = (u * 2 + 1) % 7 if w == 0 else (u + 3) % 7
         return f"SYM{out}"
+    if fam == "V4_BELIEF_REVISION":
+        _, new_val = str(facts["update"]).split("=", 1)
+        return f"ANSWER:{new_val.strip()}"
+    if fam == "V4_UNSEEN_RULE_INDUCTION":
+        r_idx = int(facts["rule_id"])
+        u = int(facts["test_x"])
+        out = (3 * u + 2) % 11 if r_idx == 0 else (2 * u + 5) % 11
+        return f"RULE{out}"
     if fam == "HANDSHAKE":
         return str(case.gold)
     raise ValueError(f"Oracle has no solver for family {fam!r}")
 
 
 def build_all_v4_benchmark_tasks() -> dict[str, list[StructuredTaskCase]]:
-    """Return all 6 clean structured benchmark panels totaling 144 non-duplicate cases."""
+    """Return all 8 clean structured benchmark panels totaling 184 non-duplicate cases."""
     return {
         "compositional": build_compositional_tasks(),
         "relational": build_relational_tasks(),
@@ -361,4 +457,6 @@ def build_all_v4_benchmark_tasks() -> dict[str, list[StructuredTaskCase]]:
         "active_acquisition": build_active_acquisition_tasks(),
         "counterfactual_4view": build_four_view_counterfactual_tasks(),
         "fewshot_adapt": build_fewshot_tasks(),
+        "belief_revision": build_belief_revision_tasks(),
+        "unseen_rule_induction": build_unseen_rule_induction_tasks(),
     }

@@ -363,6 +363,7 @@ def run_ivil_stage0_kill_gate(
     probe_dicts: list[dict[str, Any]] = []
     kill_reasons: list[str] = []
     causal_status = "UNSUPPORTED"
+    max_future_leak: float | None = None
 
     for pid in gate_ids:
         spec, fn = IVIL_PROBES_BY_ID[pid]
@@ -370,6 +371,9 @@ def run_ivil_stage0_kill_gate(
         probe_dicts.append(res.to_dict())
         if pid == "IVIL-ARCH05":
             causal_status = res.status.value
+            raw_leak = res.submetrics.get("max_future_leak", res.value)
+            if isinstance(raw_leak, (int, float)) and not isinstance(raw_leak, bool):
+                max_future_leak = float(raw_leak)
             if res.status == IvilStatus.FAIL:
                 kill_reasons.append(f"CAUSAL_LEAKAGE_KILL:{res.reason}")
             elif res.status == IvilStatus.ADAPTER_ERROR:
@@ -388,6 +392,7 @@ def run_ivil_stage0_kill_gate(
         causal_mask_status=causal_status,
         kill_reasons=tuple(kill_reasons),
         probes=tuple(probe_dicts),
+        max_future_leak=max_future_leak,
     )
     if fail_fast and blocked:
         raise RuntimeError(f"GAUNTLET IVIL Stage-0 Kill Gate blocked '{subject.subject_id}': {'; '.join(kill_reasons)}")

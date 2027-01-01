@@ -1674,21 +1674,40 @@ class GauntletBridge:
         batch_size: int = 64,
         out_dir: Path | str | None = None,
         leaderboard_path: Path | str | None = None,
+        per_job_leaderboard_dir: Path | str | None = None,
         tester_overrides: Mapping[str, Callable[..., Any]] | None = None,
+        role: str | None = None,
+        domain_axes: Mapping[str, float] | None = None,
+        domain_axes_higher_is_better: Mapping[str, bool] | None = None,
+        case_scores: Mapping[str, float] | None = None,
+        score_higher_is_better: bool = True,
+        continual_metrics: Mapping[str, float] | None = None,
     ) -> dict[str, Any]:
-        """Execute GAUNTLET v4 Stage 1 live-GPU checkpoint evaluation without reloading weights."""
+        """Execute GAUNTLET v4.1 Stage 1 live-GPU checkpoint evaluation without reloading weights."""
 
         from gauntlet.v4 import run_stage1_checkpoint
 
         from .discovery_scorecard import build_three_axis_scorecard
+
+        resolved_lb = leaderboard_path
+        if per_job_leaderboard_dir is not None:
+            pj_dir = Path(per_job_leaderboard_dir)
+            win_long_path(pj_dir).mkdir(parents=True, exist_ok=True)
+            resolved_lb = pj_dir / "GAUNTLET_LEADERBOARD.jsonl"
 
         raw = run_stage1_checkpoint(
             adapter,
             limits=limits,
             batch_size=int(batch_size),
             out_dir=out_dir,
-            leaderboard_path=leaderboard_path,
+            leaderboard_path=resolved_lb,
             tester_overrides=tester_overrides,
+            role=role,
+            domain_axes=domain_axes,
+            domain_axes_higher_is_better=domain_axes_higher_is_better,
+            case_scores=case_scores,
+            score_higher_is_better=score_higher_is_better,
+            continual_metrics=continual_metrics,
         )
         enriched = _enrich_v4_report(raw)
         enriched["three_axis_scorecard"] = build_three_axis_scorecard(enriched)
@@ -1720,16 +1739,18 @@ class GauntletBridge:
     def run_v4_stage2_campaign(
         arm_reports: Sequence[Mapping[str, Any]],
         *,
+        baseline_model_id: str | None = None,
         sealed_cases: Mapping[str, Any] | None = None,
         out_dir: Path | str | None = None,
         leaderboard_path: Path | str | None = None,
     ) -> dict[str, Any]:
-        """Execute GAUNTLET v4 Stage 2 cross-arm integration, stats, and sealed confirmation."""
+        """Execute GAUNTLET v4.1 Stage 2 cross-arm integration, stats, and sealed confirmation."""
 
         from gauntlet.v4 import run_stage2_campaign
 
         raw = run_stage2_campaign(
             arm_reports,
+            baseline_model_id=baseline_model_id,
             sealed_cases=sealed_cases,
             out_dir=out_dir,
             leaderboard_path=leaderboard_path,
@@ -2198,6 +2219,147 @@ class GauntletBridge:
                 }
             )
         )
+
+    @staticmethod
+    def diagnostic_probe_context(
+        model: Any,
+        *,
+        optimizer: Any = None,
+        scaler: Any = None,
+        free_vram: bool = False,
+    ) -> Any:
+        """Temporarily disable gradient checkpointing during tiny diagnostic probes and optionally free VRAM."""
+
+        import gc
+        from contextlib import contextmanager
+
+        @contextmanager
+        def _ctx():
+            saved_attrs: list[tuple[str, Any]] = []
+            for attr in ("grad_checkpointing", "gradient_checkpointing", "use_checkpoint"):
+                if hasattr(model, attr):
+                    val = getattr(model, attr)
+                    if isinstance(val, bool):
+                        saved_attrs.append((attr, val))
+                        setattr(model, attr, False)
+            used_disable_fn = False
+            if callable(getattr(model, "gradient_checkpointing_disable", None)):
+                try:
+                    model.gradient_checkpointing_disable()
+                    used_disable_fn = True
+                except Exception:  # noqa: BLE001
+                    pass
+            if free_vram:
+                del_opt = optimizer is not None or scaler is not None
+                if del_opt:
+                    gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+            try:
+                yield model
+            finally:
+                for attr, orig_val in saved_attrs:
+                    setattr(model, attr, orig_val)
+                if used_disable_fn and callable(getattr(model, "gradient_checkpointing_enable", None)):
+                    try:
+                        model.gradient_checkpointing_enable()
+                    except Exception:  # noqa: BLE001
+                        pass
+
+        return _ctx()
+
+    @staticmethod
+    def preflight_all_variants(
+        variants: Sequence[Mapping[str, Any]],
+        *,
+        fail_fast: bool = True,
+    ) -> dict[str, Any]:
+        """Deduplicate and smoke-test every unique (arch, grad_checkpointing, sham_mode, max_tier) variant."""
+
+        seen: set[tuple[Any, ...]] = set()
+        results: list[dict[str, Any]] = []
+        failed_variants: list[str] = []
+
+        for idx, spec in enumerate(variants):
+            key = (
+                str(spec.get("arch", f"var_{idx}")),
+                bool(spec.get("grad_checkpointing", False)),
+                bool(spec.get("sham_mode", False)),
+                spec.get("max_tier"),
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            vid = f"{key[0]}|gc={int(key[1])}|sham={int(key[2])}|tier={key[3]}"
+            smoke_fn = spec.get("smoke_fn")
+            ivil_subj = spec.get("ivil_subject")
+            entry: dict[str, Any] = {
+                "variant_id": vid,
+                "arch": key[0],
+                "grad_checkpointing": key[1],
+                "sham_mode": key[2],
+                "max_tier": key[3],
+                "passed": True,
+                "errors": [],
+            }
+            if callable(smoke_fn):
+                try:
+                    smoke_res = smoke_fn()
+                    if isinstance(smoke_res, Mapping) and smoke_res.get("passed") is False:
+                        entry["passed"] = False
+                        entry["errors"].append(f"smoke_failed:{smoke_res}")
+                except Exception as exc:  # noqa: BLE001
+                    entry["passed"] = False
+                    entry["errors"].append(f"{type(exc).__name__}:{exc}")
+            if ivil_subj is not None:
+                hv = GauntletBridge.validate_ivil_subject_hooks(ivil_subj)
+                entry["ivil_hook_check"] = hv
+                if not hv["passed"]:
+                    entry["passed"] = False
+                    entry["errors"].append(f"ivil_hook_errors:{hv['adapter_error_count']}")
+            results.append(entry)
+            if not entry["passed"]:
+                failed_variants.append(vid)
+                if fail_fast:
+                    raise RuntimeError(f"VARIANT_PREFLIGHT_FAILED: {vid} -> {entry['errors']}")
+
+        passed = len(failed_variants) == 0
+        return {
+            "schema": "anra-planthir-variant-preflight-v1",
+            "passed": passed,
+            "status": "ALL_VARIANTS_VERIFIED" if passed else "VARIANT_PREFLIGHT_FAILED",
+            "unique_variant_count": len(results),
+            "failed_variants": failed_variants,
+            "variants": results,
+        }
+
+    @staticmethod
+    def merge_stage1_leaderboards(
+        leaderboard_paths: Sequence[Path | str],
+        out_path: Path | str,
+    ) -> dict[str, Any]:
+        """Race-free Stage-2 merge of per-job Stage-1 `GAUNTLET_LEADERBOARD.jsonl` files."""
+
+        lines: list[str] = []
+        source_files: list[str] = []
+        for raw_p in leaderboard_paths:
+            lp = win_long_path(Path(raw_p))
+            if not lp.is_file():
+                continue
+            source_files.append(str(raw_p))
+            for line in lp.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    lines.append(line.strip())
+        dest = Path(out_path)
+        win_long_path(dest).parent.mkdir(parents=True, exist_ok=True)
+        win_long_path(dest).write_text(("\n".join(lines) + "\n") if lines else "", encoding="utf-8")
+        return {
+            "schema": "anra-planthir-leaderboard-merge-v1",
+            "passed": True,
+            "merged_count": len(lines),
+            "source_file_count": len(source_files),
+            "out_path": str(dest),
+        }
 
 
 __all__ = [

@@ -6,9 +6,62 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shlex
+import subprocess
 from typing import Any, Mapping, Sequence
 
 from .archives import win_long_path
+
+
+def verify_commit_pushed_to_remote(
+    source_commit: str,
+    *,
+    repo_root: Path | str | None = None,
+) -> dict[str, Any]:
+    """Check whether `source_commit` is reachable from any `origin/*` remote tracking branch."""
+
+    cwd = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[2]
+    try:
+        probe = subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"],
+            cwd=str(cwd),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+        )
+        if probe.returncode != 0 or probe.stdout.strip().lower() != "true":
+            return {
+                "checked": False,
+                "pushed": None,
+                "source_commit": str(source_commit),
+                "remote_branches": [],
+                "reason": "NOT_A_GIT_REPO",
+            }
+        res = subprocess.run(
+            ["git", "branch", "-r", "--contains", str(source_commit)],
+            cwd=str(cwd),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+        )
+        branches = [line.strip() for line in res.stdout.splitlines() if line.strip()]
+        pushed = res.returncode == 0 and len(branches) > 0
+        return {
+            "checked": True,
+            "pushed": pushed,
+            "source_commit": str(source_commit),
+            "remote_branches": branches,
+            "reason": None if pushed else "UNPUSHED_SOURCE_COMMIT",
+        }
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {
+            "checked": False,
+            "pushed": None,
+            "source_commit": str(source_commit),
+            "remote_branches": [],
+            "reason": str(exc),
+        }
 
 
 def _launch_and_mirror_lines(
@@ -69,7 +122,7 @@ def _launch_and_mirror_lines(
             f"{pad}finally:\n",
             f"{pad}    if mirror_work and Path('/kaggle/working').is_dir():\n",
             f"{pad}        _search_roots = [Path('.')] + ([Path(out_root_cfg)] if out_root_cfg else [])\n",
-            f"{pad}        _mirror_pats = list(dict.fromkeys([*exp_globs, 'CRASH_RECEIPT.json', 'REGISTERED_PLAN_STATUS.json', 'CAMPAIGN_STATUS.json', 'JOB_RECEIPTS.json', 'PENDING_QUEUE.json', 'TIMING_BREAKDOWN.json', 'SCIENTIFIC_OBLIGATIONS.json', 'CONFIRMATION_REPORT.json', 'RECOVERY_LOG.jsonl', 'TPU_U0000_GATE_RECEIPT.json', 'TPU_SWEEP_RECEIPT.json', 'GAUNTLET_GPU_SCORECARD.md', 'GAUNTLET_GPU_SCORECARD.json', 'GAUNTLET_LEADERBOARD.jsonl', 'FULL_ZIP_BINARY_AUDIT.json', 'REPLICATION_ACCOUNTING.json']))\n",
+            f"{pad}        _mirror_pats = list(dict.fromkeys([*exp_globs, '*.log', 'CRASH_RECEIPT.json', 'REGISTERED_PLAN_STATUS.json', 'CAMPAIGN_STATUS.json', 'JOB_RECEIPTS.json', 'PENDING_QUEUE.json', 'PARTIAL_JOB_STATES.json', 'CALIBRATED_BUDGET_LOCK.json', 'SESSION_MANIFEST.json', 'AGI_DISCOVERY_SYNTHESIS.md', 'IVIL_MULTISEED.json', 'IVIL_MULTISEED.md', 'TIMING_BREAKDOWN.json', 'SCIENTIFIC_OBLIGATIONS.json', 'CONFIRMATION_REPORT.json', 'RECOVERY_LOG.jsonl', 'TPU_U0000_GATE_RECEIPT.json', 'TPU_SWEEP_RECEIPT.json', 'GAUNTLET_GPU_SCORECARD.md', 'GAUNTLET_GPU_SCORECARD.json', 'GAUNTLET_LEADERBOARD.jsonl', 'FULL_ZIP_BINARY_AUDIT.json', 'REPLICATION_ACCOUNTING.json']))\n",
             f"{pad}        for _sroot in _search_roots:\n",
             f"{pad}            if not _sroot.exists():\n",
             f"{pad}                continue\n",
@@ -117,8 +170,22 @@ def build_pinned_kaggle_notebook(
     export_only: bool | None = None,
     prior_selection: str | None = None,
     resume_input_root: str | None = None,
+    verify_remote: bool = False,
+    kaggle_accelerator: str = "gpu",
+    kaggle_internet: bool = True,
+    notebook_stamp: str | None = None,
 ) -> dict[str, Any]:
     """Generate a deterministic, pinned Kaggle 2xT4 `.ipynb` executing preflight gates BEFORE launch."""
+
+    remote_check: dict[str, Any] | None = None
+    if verify_remote:
+        remote_check = verify_commit_pushed_to_remote(source_commit)
+        if remote_check["checked"] and not remote_check["pushed"]:
+            raise ValueError(
+                f"UNPUSHED_SOURCE_COMMIT: commit {source_commit} is not reachable from any remote branch; "
+                "push before handing over Kaggle notebook."
+            )
+    stamp = str(notebook_stamp or f"palantiri-{source_commit[:8]}")
 
     cmd_args = list(shlex.split(launch_command)) if isinstance(launch_command, str) else [str(x) for x in launch_command]
     inv_args = (
@@ -165,6 +232,8 @@ def build_pinned_kaggle_notebook(
 
     code_lines = [
         f"SOURCE_SHA = {source_commit!r}\n",
+        f"NOTEBOOK_STAMP = {stamp!r}\n",
+        "print('NOTEBOOK_STAMP:', NOTEBOOK_STAMP, 'SOURCE_SHA:', SOURCE_SHA)\n",
         f"OWNER_AUTHORIZED = {auth_val}\n",
         f"REPO_URL = {repo_url!r}\n",
         f"REPO_DIR = {str(repo_dir)!r}\n",
@@ -231,7 +300,15 @@ def build_pinned_kaggle_notebook(
         )
 
     cells: list[dict[str, Any]] = [
-        {"cell_type": "markdown", "metadata": {}, "source": [f"# {title}\n", f"Pinned commit: `{source_commit}`\n"]},
+        {
+            "cell_type": "markdown",
+            "metadata": {},
+            "source": [
+                f"# {title}\n",
+                f"Pinned commit: `{source_commit}` | Stamp: `{stamp}`\n",
+                "Kaggle Save Version: confirm Accelerator & Internet in the Save dialog before committing.\n",
+            ],
+        },
         {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": code_lines},
     ]
     if extra_pinned_repos:
@@ -316,14 +393,24 @@ def build_pinned_kaggle_notebook(
         ]
         cells.append({"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": link_lines})
 
+    is_gpu = str(kaggle_accelerator).strip().lower() in ("gpu", "gpu_t4x2", "t4x2", "gpu t4 x2")
+    meta_out: dict[str, Any] = {
+        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+        "language_info": {"name": "python", "version": "3.11"},
+        "kaggle": {
+            "accelerator": str(kaggle_accelerator),
+            "isInternetEnabled": bool(kaggle_internet),
+            "isGpuEnabled": is_gpu,
+        },
+        "planthir_source_commit": source_commit,
+        "planthir_notebook_stamp": stamp,
+    }
+    if remote_check is not None:
+        meta_out["planthir_remote_push_verified"] = remote_check["pushed"]
     return {
         "nbformat": 4,
         "nbformat_minor": 5,
-        "metadata": {
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-            "language_info": {"name": "python", "version": "3.11"},
-            "planthir_source_commit": source_commit,
-        },
+        "metadata": meta_out,
         "cells": cells,
     }
 
@@ -399,8 +486,11 @@ def build_pinned_kaggle_tpu_notebook(
     emit_file_links: bool = True,
     backend_modules: Sequence[str] = (),
     output_root: str | None = None,
+    notebook_stamp: str | None = None,
 ) -> dict[str, Any]:
     """Generate a deterministic, pinned Kaggle TPU v5e-8 `.ipynb` executing XLA hygiene, GAUNTLET, and preflight gates before launch."""
+
+    stamp = str(notebook_stamp or f"palantiri-tpu-{source_commit[:8]}")
 
     cmd_args = list(shlex.split(launch_command)) if isinstance(launch_command, str) else [str(x) for x in launch_command]
     preflight_cmds = [
@@ -418,6 +508,8 @@ def build_pinned_kaggle_tpu_notebook(
 
     code_lines = [
         f"SOURCE_SHA = {source_commit!r}\n",
+        f"NOTEBOOK_STAMP = {stamp!r}\n",
+        "print('NOTEBOOK_STAMP:', NOTEBOOK_STAMP, 'SOURCE_SHA:', SOURCE_SHA)\n",
         f"OWNER_AUTHORIZED = {auth_val}\n",
         f"REPO_URL = {repo_url!r}\n",
         f"REPO_DIR = {str(repo_dir)!r}\n",
@@ -540,7 +632,13 @@ def build_pinned_kaggle_tpu_notebook(
         "metadata": {
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
             "language_info": {"name": "python", "version": "3.11"},
+            "kaggle": {
+                "accelerator": "tpu",
+                "isInternetEnabled": True,
+                "isGpuEnabled": False,
+            },
             "planthir_source_commit": source_commit,
+            "planthir_notebook_stamp": stamp,
             "planthir_accelerator": "tpu_v5e_8",
             "planthir_tpu_mode": tpu_mode_norm,
         },
@@ -552,5 +650,6 @@ __all__ = [
     "build_pinned_kaggle_notebook",
     "build_pinned_kaggle_tpu_notebook",
     "serialize_pinned_notebook",
+    "verify_commit_pushed_to_remote",
     "verify_pinned_notebook_bytes",
 ]

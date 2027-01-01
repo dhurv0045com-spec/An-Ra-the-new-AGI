@@ -31,7 +31,13 @@ from .tpu import (
     plan_tpu_v5e8_sessions,
 )
 from .studio import inspect_campaign_status, level_info, scaffold_experiment_module
-from .archives import verify_campaign_bundle_completeness, verify_session_archive
+from .active_science import verify_deterministic_audit
+from .archives import (
+    audit_portable_archive_hygiene,
+    verify_campaign_bundle_completeness,
+    verify_session_archive,
+)
+from .compute_ledger import audit_token_starvation_and_compute_ledger
 
 from .agent_tools import (
     LEGACY_GPU_ERROR,
@@ -44,6 +50,7 @@ from .agent_tools import (
     inspect_run,
     planthir_doctor,
     planthir_spec_schema,
+    run_boot_all,
     validate_spec_document,
 )
 from .cartridge import CartridgeRunner
@@ -54,6 +61,7 @@ from .instrument import (
     run_level8_scientific_shield_suite,
     run_level9_scientific_shield_suite,
     run_level10_scientific_shield_suite,
+    run_production_hardening_shield_suite,
 )
 from .native_runtime import (
     NativeRuntimeSpec,
@@ -263,6 +271,29 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("scientific-shield", help="Run all 10 Level-8 scientific & runtime integrity shields on CPU.")
     sub.add_parser("level9-shield", help="Run all 15 Level-9 scientific, native runtime, parity, retry, and IVIL shields on CPU.")
     sub.add_parser("level10-shield", help="Run all 20 Level-10 scientific, causal-kill, hook-preflight, precision, resume, and bundle shields on CPU.")
+    sub.add_parser("production-shield", help="Run all 5 production-hardening shields (token starvation, budget lock, stale opt/SDPA, portable ZIP, dual-GPU safety).")
+
+    p_ba = sub.add_parser("boot-all", help="Single-process preflight running doctor, brief, design, IVIL self-check, native hygiene & GAUNTLET calibrations.")
+    p_ba.add_argument("--out", default=None, help="Optional directory to write BOOT_RECEIPT.json, doctor.json, and brief.md.")
+    p_ba.add_argument("--focus", nargs="*", default=["core", "measurement", "delivery"])
+    p_ba.add_argument("--repo-root", default=".")
+
+    p_at = sub.add_parser("audit-tokens", help="Audit real non-pad tokens, padding waste, supervision density, 6ND FLOPs, and MFU.")
+    p_at.add_argument("--params", type=int, required=True)
+    p_at.add_argument("--real-tokens", type=int, required=True)
+    p_at.add_argument("--padding-tokens", type=int, default=0)
+    p_at.add_argument("--supervised-tokens", type=int, default=None)
+    p_at.add_argument("--wall-seconds", type=float, default=None)
+    p_at.add_argument("--hardware", default="t4_fp16")
+    p_at.add_argument("--min-tok-per-param", type=float, default=0.5)
+    p_at.add_argument("--max-padding-waste", type=float, default=0.25)
+
+    p_azp = sub.add_parser("audit-zip-portability", help="Check a ZIP archive for Windows backslash member names, backslash manifest keys, and unsafe paths.")
+    p_azp.add_argument("--archive", required=True)
+
+    p_vda = sub.add_parser("verify-deterministic-audit", help="Run a command twice and assert byte-identical SHA-256 output.")
+    p_vda.add_argument("--cmd", nargs="+", required=True)
+    p_vda.add_argument("--output-file", default=None)
 
     p_gd = sub.add_parser("gauntlet-discover", help="Discover registered GAUNTLET testers read-only.")
     p_gd.add_argument("--category", default=None)
@@ -374,6 +405,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cp.add_argument("--out", default=None)
 
     guide = sub.add_parser("design", help="Show core research checks and optional diagnostic sections.")
+    guide.add_argument("--capabilities", nargs="*", default=[], help="Alias for --focus (matches capabilities_resolution output key).")
     for command in (guide, p_pre, p_scaf):
         command.add_argument("--focus", nargs="*", default=[], help="Design sections listed by the design command")
     return parser
@@ -390,13 +422,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         os.environ["PLANTHIR_BACKEND_MODULES"] = ",".join(dict.fromkeys([*existing, *loaded]))
 
     if args.command in ("design", "preflight", "scaffold"):
+        merged_focus = list(dict.fromkeys([*(args.focus or []), *(getattr(args, "capabilities", None) or [])]))
         try:
-            guide = design_guide(args.focus)
+            guide = design_guide(merged_focus)
         except ValueError as exc:
             _emit({"error": str(exc)})
             return 2
         if args.command == "design":
-            caps = resolve_capabilities(args.focus)
+            caps = resolve_capabilities(merged_focus)
             _emit({**guide, "capabilities_resolution": caps})
             return 0
 
@@ -764,6 +797,40 @@ def main(argv: Sequence[str] | None = None) -> int:
         _emit(report)
         return 0 if report["passed"] else 1
 
+    if args.command == "production-shield":
+        report = run_production_hardening_shield_suite()
+        _emit(report)
+        return 0 if report["passed"] else 1
+
+    if args.command == "boot-all":
+        rep = run_boot_all(out_dir=args.out, focus=args.focus, repo_root=args.repo_root)
+        _emit(rep)
+        return 0 if rep["passed"] else 1
+
+    if args.command == "audit-tokens":
+        rep = audit_token_starvation_and_compute_ledger(
+            param_count=int(args.params),
+            real_nonpad_tokens=int(args.real_tokens),
+            padding_tokens=int(args.padding_tokens),
+            supervised_tokens=args.supervised_tokens,
+            wall_seconds=args.wall_seconds,
+            hardware_profile=str(args.hardware),
+            min_tokens_per_param=float(args.min_tok_per_param),
+            max_padding_waste=float(args.max_padding_waste),
+        )
+        _emit(rep)
+        return 0 if rep["passed"] else 1
+
+    if args.command == "audit-zip-portability":
+        rep = audit_portable_archive_hygiene(args.archive)
+        _emit(rep)
+        return 0 if rep["passed"] else 1
+
+    if args.command == "verify-deterministic-audit":
+        rep = verify_deterministic_audit(args.cmd, output_path=args.output_file)
+        _emit(rep)
+        return 0 if rep["passed"] else 1
+
     if args.command == "check-ivil-subject":
         if args.subject_factory:
             import importlib
@@ -809,9 +876,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 {
                     "schema": "anra-planthir-ivil-hook-selfcheck-v1",
                     "passed": ok,
+                    "self_check_passed": ok,
+                    "expected_broken_subject_caught": bool(not b_rep["passed"]),
+                    "summary": "SELF_CHECK_PASSED_BROKEN_HOOK_CAUGHT" if ok else "SELF_CHECK_FAILED",
                     "status": "PASS" if ok else "FAIL",
                     "valid_subject": g_rep,
-                    "broken_subject": b_rep,
+                    "broken_subject_expected_failure": b_rep,
                 }
             )
             return 0 if ok else 1
@@ -871,8 +941,38 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "native-audit":
         checks_out: dict[str, Any] = {}
         passed_all = True
-        if args.paths:
-            hyg = audit_no_tracked_native_binaries(args.paths)
+        scan_paths = list(args.paths or [])
+        if not scan_paths and args.declared_params is None and args.binary is None:
+            # Default: never return a vacuous PASS — scan current Git tracked files (or directory walk)
+            import subprocess as _sp
+
+            cwd = Path.cwd()
+            probe = _sp.run(
+                ["git", "rev-parse", "--is-inside-work-tree"],
+                cwd=cwd,
+                stdout=_sp.PIPE,
+                stderr=_sp.DEVNULL,
+                text=True,
+                check=False,
+            )
+            if probe.returncode == 0 and probe.stdout.strip().lower() == "true":
+                ls_p = _sp.run(
+                    ["git", "ls-files"],
+                    cwd=cwd,
+                    stdout=_sp.PIPE,
+                    stderr=_sp.DEVNULL,
+                    text=True,
+                    check=False,
+                )
+                scan_paths = [line.strip() for line in ls_p.stdout.splitlines() if line.strip()]
+            else:
+                scan_paths = [
+                    str(p.relative_to(cwd))
+                    for p in cwd.rglob("*")
+                    if p.is_file() and ".git" not in p.parts
+                ][:5000]
+        if scan_paths:
+            hyg = audit_no_tracked_native_binaries(scan_paths)
             checks_out["binary_hygiene"] = hyg
             if not hyg["passed"]:
                 passed_all = False
@@ -896,6 +996,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             checks_out["binary_custody"] = c_res
             if not c_res["passed"]:
                 passed_all = False
+        if not checks_out:
+            _emit(
+                {
+                    "schema": "anra-planthir-native-audit-cli-v1",
+                    "passed": False,
+                    "status": "NO_CHECKS_EXECUTED",
+                    "checks": {},
+                }
+            )
+            return 2
         _emit(
             {
                 "schema": "anra-planthir-native-audit-cli-v1",

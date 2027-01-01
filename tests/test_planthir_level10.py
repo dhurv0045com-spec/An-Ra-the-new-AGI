@@ -338,7 +338,13 @@ def test_level10_cli_and_manual_mirrors(tmp_path: Path) -> None:
     assert sh_flag["status"] == "LEVEL10_SHIELD_PASS" and sh_flag["passed_shields"] == 20
 
     cis = json.loads(_run_cli(["check-ivil-subject", "--self-check"]).stdout)
-    assert cis["passed"] is True and cis["valid_subject"]["passed"] is True and cis["broken_subject"]["passed"] is False
+    assert (
+        cis["passed"] is True
+        and cis["self_check_passed"] is True
+        and cis["expected_broken_subject_caught"] is True
+        and cis["valid_subject"]["passed"] is True
+        and cis["broken_subject_expected_failure"]["passed"] is False
+    )
 
     na_c17 = json.loads(
         _run_cli(

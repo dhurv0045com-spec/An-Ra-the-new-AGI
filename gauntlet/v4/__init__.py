@@ -37,11 +37,13 @@ from gauntlet.v4.scorecard import write_gpu_scorecard
 from gauntlet.v4.tasks import (
     build_active_acquisition_tasks,
     build_all_v4_benchmark_tasks,
+    build_belief_revision_tasks,
     build_compositional_tasks,
     build_fewshot_tasks,
     build_four_view_counterfactual_tasks,
     build_memory_revision_tasks,
     build_relational_tasks,
+    build_unseen_rule_induction_tasks,
     solve_structured_case_oracle,
 )
 from gauntlet.v4.testers import (
@@ -73,11 +75,13 @@ __all__ = [
     "VerdictStatus",
     "build_active_acquisition_tasks",
     "build_all_v4_benchmark_tasks",
+    "build_belief_revision_tasks",
     "build_compositional_tasks",
     "build_fewshot_tasks",
     "build_four_view_counterfactual_tasks",
     "build_memory_revision_tasks",
     "build_relational_tasks",
+    "build_unseen_rule_induction_tasks",
     "list_v4_testers",
     "load_handoff_bundle",
     "replay_stage2_from_saved",

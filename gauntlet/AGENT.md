@@ -1,4 +1,68 @@
-# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`, `GAUNTLET_V4_VERSION = 4.0.0`)
+# GAUNTLET Agent Manual (`gauntlet/AGENT.md`, `GAUNTLET_VERSION = 2.0.0`, `GAUNTLET_V4_VERSION = 4.1.0`, `GAUNTLET_IVIL_VERSION = 3.1.0`)
+
+## Start here for GAUNTLET v4.1 (`32` calibrated testers) & IVIL v3.1 (`41` calibrated probes)
+
+Run these checks from the repository root before training. Follow the [Level 8 manual](../agent.md) for the remaining platform gates.
+
+```bash
+python -m gauntlet selfcheck
+python -m gauntlet calibrate-v4
+python -m gauntlet calibrate-ivil
+python -m anra_v5.palantiri gauntlet-v4-discover
+```
+
+### 1-Page Hook Contract Reference (`IvilSubject` & `LiveModelAdapter`)
+
+#### `IvilSubject` Optional Hooks (Exact Dict Keys & Types)
+| Hook | Probe(s) | Required Return Keys & Types |
+|---|---|---|
+| `native_selftest_fn()` | `IVIL-ALG01` | `{"min_cos": float}` |
+| `loss_step_fn()` | `ALG01/02/03/06` | `{"loss": Tensor, "params": list[Parameter], "eval_loss_fn"?: ()->Tensor, "components"?: dict, "probe_lr"?: float, "backward_ctx"?: ()->ContextManager}` |
+| `continual_probe_fn()` | `IVIL-ALG04` | `{"u_orth_err": float, "sfpe_max_drift": float, "post_adamw_drift": float, "precision_dtype"?: str}` |
+| `kv_memory_probe_fn()` | `IVIL-ALG05` | `{"retrieval_err": float, "erasure_residual": float, "unrelated_interference": float}` |
+| `hessian_probe_fn()` | `IVIL-ALG06` | `{"lambda_max": float, "eta_lambda_max": float, "edge_of_stability_lr_bound"?: float}` |
+| `grad_conflict_fn()` | `IVIL-ALG07` | `{"min_cosine": float, "conflict_fraction": float, "magnitude_ratio": float}` |
+| `optimizer_audit_fn()` | `IVIL-ALG08` | `{"accum_max_diff": float, "zero_grad_wd_drift": float, "scale_step_cosine": float}` |
+| `objective_audit_fn()` | `IVIL-ALG09` | `{"weight_grad_cosine": float, "target_entropy": float, "cancels_after_norm": bool}` |
+| `trajectory_probe_fn()` | `IVIL-ALG10` | `{"trajectory_points": [{step, examples, flops, train_loss, eval_acc, train_acc?}]}` OR `{"train_loss_drop", "eval_gain", "mem_gen_gap"}` |
+| `plasticity_decay_fn()` | `IVIL-ALG11` | `{"task_accs": list[float], "retention_curve": list[float]}` OR `{"n_tasks", "last_3_mean_acc", "plasticity_decay", "final_retention"}` |
+| `post_selection_fn()` | `IVIL-ALG12` | `{"selected_brier": float, "random_brier": float, "selected_abstain"?: float, "random_abstain"?: float, "selected_mean_conf"?: float, "random_mean_conf"?: float}` |
+| `hidden_states_fn()` | `ARCH01/11` | `list[Tensor]` (finite `[B, ..., D]` tensors) |
+| `ablation_fn()` | `IVIL-ARCH02` | `{"mute_delta": float, "sham_delta": float, "clean_acc"?: float, "mute_acc"?: float, "sham_acc"?: float, "pathway_attribution"?: dict}` |
+| `attribution_fn()` | `IVIL-ARCH03` | `{"causal_grad_norm": float, "distractor_grad_norm": float, "causal_flip_rate"?: float}` |
+| `halting_fn()` | `IVIL-ARCH04` | `{"coupling_delta": float, "k1_vs_kmax_delta": float, "steps_vary": bool}` |
+| `causal_mask_fn()` | `IVIL-ARCH05` | `{"max_future_leak": float, "future_sensitivity"?: float}` (accepts `nn.Module` or `lambda x: ...`) |
+| `signal_prop_fn()` | `IVIL-ARCH06` | `{"min_fwd_ratio": float, "max_fwd_ratio": float, "min_bwd_ratio": float, "max_bwd_ratio": float}` |
+| `noncomm_sep_fn()` | `IVIL-ARCH07` | `{"mean_rel_sep": float}` |
+| `memory_horizon_fn()` | `IVIL-ARCH08` | `{"max_horizon_err": float, "retention_at_max_horizon": float}` |
+| `interchange_fn()` | `IVIL-ARCH09` | `{"mediation_score": float, "flip_toward_target_rate": float}` |
+| `context_scaling_fn()` | `IVIL-ARCH10` | `{"latencies_by_len": dict[int, float], "acc_by_len"?: dict[int, float], "expect_linear"?: bool}` |
+| `isotropy_probe_fn()` | `IVIL-ARCH11` | `{"mean_abs_cosine": float, "min_erank_ratio": float}` (auto-falls back to `hidden_states_fn`) |
+| `head_specialization_fn()` | `IVIL-ARCH12` | `{"head_task_matrix": list[list[float]]}` OR `{"specialization_score", "redundant_head_frac"}` |
+| `ood_calibration_fn()` | `IVIL-ARCH13` | `{"ece": float, "ood_abstain_rate": float, "id_false_abstain_rate": float}` (or raw `id_confidences/id_correct/ood_abstained/id_abstained`) |
+| `high_order_shortcut_fn()` | `IVIL-ARCH14` | `{"task_accuracies": dict[str, float]}` OR `{"mean_acc", "min_task_acc"}` |
+| `interactive_info_fn()` | `IVIL-COG06` | `{"query_precision": float, "post_query_acc": float, "expected_utility_gain": float}` |
+| `self_verify_fn()` | `IVIL-COG07` | `{"error_detect_rate": float, "repair_acc": float, "false_revision_rate": float}` |
+| `subroutine_reuse_fn()` | `IVIL-COG08` | `{"isolated_acc": float, "nested_acc": float, "reuse_retention": float}` |
+| `epistemic_humility_fn()` | `IVIL-COG09` | `{"bernoulli_acc": float, "bernoulli_brier": float, "bernoulli_abstain"?: float, "perm_acc": float, "perm_brier": float, "perm_base_rate": float}` |
+| `continual_interference_fn()` | `IVIL-COG10` | `{"returning_acc" | ("phase1_retention_delta"+"phase2_acquisition_acc"), "novel_false_recall_rate": float, "negative_transfer": float, "rollback_recovery_rate"?: float, "belief_revision_acc"?: float}` |
+| `concept_drift_fn()` | `IVIL-COG11` | `{"drift_recovery_gain" | "post_switch_acc", "stable_false_alarm_rate": float}` |
+| `batch_bench_fn(bs)` | `IVIL-INFRA01` | `{"latency_ms": float, "samples_per_sec": float}` |
+| `memory_profile_fn()` | `IVIL-INFRA02` | `{"leak_mb_after_loop": float, "max_leak_mb"?: float}` |
+| `determinism_parity_fn()` | `IVIL-INFRA03` | `{"repeat_max_diff": float, "batch_serial_max_diff": float, "cross_backend_max_diff"?: float}` |
+| `checkpoint_roundtrip_fn()` | `IVIL-INFRA04` | `{"hash_exact": bool, "output_max_diff": float, "format"?: str, "bytes"?: int}` |
+
+#### `LiveModelAdapter` Callbacks (GAUNTLET v4.1)
+- `stopping_diag_fn(cases, renderer)` → `{"coupling_delta": float, "steps_vary": bool, "mean_steps"?: float}`
+- `ablate_fn(mode, cases, renderer)` → `list[raw_prediction]` (`mode` in `"mute" | "sham"`)
+- `domain_axes_fn()` → `dict[str, float]` (enables `G03` regression matrices on `numeric_readout` / non-LM models)
+- `epistemic_humility_fn()`, `continual_interference_fn()`, `concept_drift_fn()` → same schemas as IVIL `COG09..11`
+- **Stage 2 Baseline Role Requirement:** Every `run_stage2_campaign` call MUST pass either `baseline_model_id=...` OR explicit `"role": "baseline" | "candidate"` on arm reports (omitting both raises `ADAPTER_ERROR: MISSING_BASELINE_ROLE`).
+
+#### Critical Engineering Warnings
+- **`grad_checkpointing=True` + SDPA (`S50/S100`):** Always pass `"backward_ctx": lambda: sdpa_kernel(SDPBackend.MATH)` inside `loss_step_fn` bundles so checkpoint recomputation never switches to Flash/MemEfficient SDPA and throws `CheckpointError`.
+- **FP32 Finite-Difference Noise Floor:** `IVIL-ALG01` uses 4-direction Rademacher directional FD with adaptive step sizing and ULP SNR gating (`g_norm * delta >= 50 * ulp * |L|`). Never revert to fixed 4-coordinate `eps=1e-3` FD on deep 20M–100M FP32 models.
+- **Sham-Control Design Note for `A02`:** Parameter-matched memoryless shams must preserve gradient reachability into the tested gate/projection parameters (e.g., feed `h_{t-1}=0` into a pointwise gate or diagonal self-match `q_t · k_t`) so `A02` verifies parameter liveness without breaking the sham control.
 
 ## Start here for GAUNTLET v4.0 trained-model evaluation
 
@@ -10,7 +74,7 @@ python -m gauntlet calibrate-v4
 python -m anra_v5.palantiri gauntlet-v4-discover
 ```
 
-Require **28/28 calibrated testers** in `gauntlet/v4/`. Use the three `GauntletBridge` hooks in order.
+Require **32/32 calibrated testers** in `gauntlet/v4/` (`41/41` in `gauntlet/ivil/`). Use the three `GauntletBridge` hooks in order.
 
 1. **Before training**, call `run_v4_stage0_preflight(..., fail_fast=True)`. Stop if `preflight_passed` is false. H01 checks the adapter and its typed `IOContract`.
 2. **At the checkpoint**, call `run_v4_stage1_checkpoint` while the model is still in GPU memory. Preserve each verdict and route failures using `root_cause.code` and `g_corr_hint`.

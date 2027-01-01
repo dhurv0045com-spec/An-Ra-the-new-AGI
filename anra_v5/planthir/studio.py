@@ -9,8 +9,17 @@ from typing import Any, Mapping, Sequence
 
 from anra_v5.elendril.representation import UTF8
 
+from .active_science import (
+    ContinualEpisodeLedger,
+    LaptopGuard,
+    audit_active_chunk_schedule_parity,
+    audit_disjoint_active_splits,
+    audit_post_selection_double_dipping,
+    verify_deterministic_audit,
+)
 from .archives import (
     assert_exact_resume_capable,
+    audit_portable_archive_hygiene,
     audit_zip_binary_members,
     export_session_archives,
     inspect_checkpoint_type,
@@ -23,6 +32,10 @@ from .archives import (
 )
 from .backend import get_backend, list_backends, load_backend_modules
 from .checkpoint_intelligence import CheckpointCatalog
+from .compute_ledger import (
+    audit_token_starvation_and_compute_ledger,
+    calibrate_and_lock_budget,
+)
 from .discovery_scorecard import (
     build_three_axis_scorecard,
     compute_iso_quality_cost_to_threshold,
@@ -46,6 +59,7 @@ from .instrument import (
     run_level8_scientific_shield_suite,
     run_level9_scientific_shield_suite,
     run_level10_scientific_shield_suite,
+    run_production_hardening_shield_suite,
     validate_byte_decoder_resilience,
     validate_end_to_end_lifecycle,
     validate_fp16_autocast_forward_backward,
@@ -53,17 +67,25 @@ from .instrument import (
 from .native_runtime import (
     NativeRuntimeSpec,
     audit_attempted_vs_successful_retries,
+    audit_dual_gpu_worker_safety,
     audit_hardware_precision_honesty,
     audit_no_tracked_native_binaries,
+    audit_optimizer_param_binding,
     audit_serial_vs_batched_parity,
     audit_true_parameter_count,
     compile_ivil_hybrid_plan,
     compute_module_weight_digest,
+    deterministic_kernel_context,
     verify_ablation_weight_restoration,
     verify_interrupt_resume_bit_exactness,
     verify_native_binary_custody,
 )
-from .notebooks import build_pinned_kaggle_notebook, verify_pinned_notebook_bytes
+from .notebooks import (
+    build_pinned_kaggle_notebook,
+    verify_commit_pushed_to_remote,
+    verify_pinned_notebook_bytes,
+)
+from .session import PalantiriExperimentSession
 from .obligations import ScientificObligationLedger
 from .reporting import render_campaign_dashboard, rescore_compact_analysis_archive
 from .resources import (
@@ -186,6 +208,15 @@ def level_info() -> dict[str, Any]:
             "l10_interrupt_resume_bit_exactness_shield",
             "campaign_bundle_completeness_gate",
             "level10_twenty_shield_suite",
+            "token_starvation_and_iso_token_compute_ledger",
+            "immutable_calibrated_budget_lock",
+            "deterministic_sdpa_and_optimizer_binding_guards",
+            "portable_zip_backslash_hygiene_audit",
+            "dual_gpu_cuda_threadpool_safety_ast_guard",
+            "unified_palantiri_experiment_session",
+            "single_process_boot_all_preflight",
+            "active_chunk_parity_post_selection_and_laptop_guard",
+            "production_hardening_five_shield_suite",
         ],
         "quickstart_cli": [
             "python -m anra_v5.palantiri level",
@@ -924,6 +955,80 @@ class Palantiri:
         **kwargs: Any,
     ) -> dict[str, Any]:
         return verify_campaign_bundle_completeness(bundle_path, **kwargs)
+
+    @staticmethod
+    def production_shield() -> dict[str, Any]:
+        return run_production_hardening_shield_suite()
+
+    @staticmethod
+    def boot_all(**kwargs: Any) -> dict[str, Any]:
+        from .agent_tools import run_boot_all
+
+        return run_boot_all(**kwargs)
+
+    @staticmethod
+    def session(campaign_id: str, work_dir: Path | str, **kwargs: Any) -> PalantiriExperimentSession:
+        return PalantiriExperimentSession(campaign_id, work_dir, **kwargs)
+
+    @staticmethod
+    def audit_tokens(**kwargs: Any) -> dict[str, Any]:
+        return audit_token_starvation_and_compute_ledger(**kwargs)
+
+    @staticmethod
+    def calibrate_and_lock_budget(lock_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        return calibrate_and_lock_budget(lock_path, **kwargs)
+
+    @staticmethod
+    def audit_optimizer_param_binding(model: Any, optimizer: Any, **kwargs: Any) -> dict[str, Any]:
+        return audit_optimizer_param_binding(model, optimizer, **kwargs)
+
+    @staticmethod
+    def audit_dual_gpu_worker_safety(source_or_path: str | Path) -> dict[str, Any]:
+        return audit_dual_gpu_worker_safety(source_or_path)
+
+    @staticmethod
+    def audit_portable_archive_hygiene(archive_path: Path | str, **kwargs: Any) -> dict[str, Any]:
+        return audit_portable_archive_hygiene(archive_path, **kwargs)
+
+    @staticmethod
+    def deterministic_kernel_context(**kwargs: Any) -> Any:
+        return deterministic_kernel_context(**kwargs)
+
+    @staticmethod
+    def verify_commit_pushed_to_remote(source_commit: str, **kwargs: Any) -> dict[str, Any]:
+        return verify_commit_pushed_to_remote(source_commit, **kwargs)
+
+    @staticmethod
+    def continual_episode_ledger(campaign_id: str) -> ContinualEpisodeLedger:
+        return ContinualEpisodeLedger(campaign_id)
+
+    @staticmethod
+    def audit_active_chunk_schedule_parity(arm_schedules: Mapping[str, Sequence[int]]) -> dict[str, Any]:
+        return audit_active_chunk_schedule_parity(arm_schedules)
+
+    @staticmethod
+    def audit_disjoint_active_splits(
+        train_ids: Sequence[Any],
+        active_query_ids: Sequence[Any],
+        eval_ids: Sequence[Any],
+    ) -> dict[str, Any]:
+        return audit_disjoint_active_splits(train_ids, active_query_ids, eval_ids)
+
+    @staticmethod
+    def audit_post_selection_double_dipping(
+        selection_ids: Sequence[Any],
+        inference_ids: Sequence[Any],
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        return audit_post_selection_double_dipping(selection_ids, inference_ids, **kwargs)
+
+    @staticmethod
+    def laptop_guard(**kwargs: Any) -> LaptopGuard:
+        return LaptopGuard(**kwargs)
+
+    @staticmethod
+    def verify_deterministic_audit(audit_fn_or_cmd: Any, **kwargs: Any) -> dict[str, Any]:
+        return verify_deterministic_audit(audit_fn_or_cmd, **kwargs)
 
     @staticmethod
     def audit_matched_exposure(arm_receipts: Sequence[Mapping[str, Any]], **kwargs: Any) -> dict[str, Any]:
