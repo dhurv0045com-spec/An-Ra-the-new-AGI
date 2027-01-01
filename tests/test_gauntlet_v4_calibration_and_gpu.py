@@ -4,20 +4,17 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Sequence
 
 import pytest
 import torch
-import torch.nn as nn
 
 from gauntlet.__main__ import main as cli_main
 from gauntlet.v4 import (
+    SCORECARD_V4_SCHEMA,
     AdapterContractError,
-    HANDOFF_MANIFEST_SCHEMA,
     IOContract,
     IOContractKind,
     LiveModelAdapter,
-    SCORECARD_V4_SCHEMA,
     VerdictStatus,
     load_handoff_bundle,
     run_full_self_calibration,
@@ -29,21 +26,26 @@ from gauntlet.v4 import (
     strict_parse_and_score,
     write_handoff_bundle,
 )
-from gauntlet.v4.calibration import _CleanCausalLM, _make_clean_adapter, _oracle_choice_fn
+from gauntlet.v4.calibration import (
+    _CleanCausalLM,
+    _make_clean_adapter,
+    _oracle_choice_fn,
+)
 from gauntlet.v4.tasks import build_compositional_tasks, solve_structured_case_oracle
 from gauntlet.v4.testers import list_v4_testers
 
 
-def test_v4_full_28_tester_self_calibration_passes() -> None:
+def test_v4_full_32_tester_self_calibration_passes() -> None:
     """Prove every single surviving tester separates PASS (oracle), FAIL (defect+root_cause), and ADAPTER_ERROR."""
     cal = run_full_self_calibration()
-    assert cal["total_testers"] == 28
-    assert cal["calibrated_count"] == 28
+    assert cal["total_testers"] == 32
+    assert cal["calibrated_count"] == 32
     assert cal["passed"] is True, f"Uncalibrated testers: {cal['failures']}"
     assert cal["failures"] == []
     assert len(list_v4_testers(stage=0)) == 10
-    assert len(list_v4_testers(stage=1)) == 14
+    assert len(list_v4_testers(stage=1)) == 18
     assert len(list_v4_testers(stage=2)) == 4
+    assert cal["details"]["G02"]["missing_baseline_role_guard"] == "PASS"
 
 
 def test_v4_crash_and_oom_isolation_continues_remaining_testers(tmp_path: Path) -> None:
@@ -59,7 +61,7 @@ def test_v4_crash_and_oom_isolation_continues_remaining_testers(tmp_path: Path) 
         tester_overrides={"C02": _boom_tester},
     )
     by_id = {v["test_id"]: v for v in rep["verdicts"]}
-    assert len(by_id) == 14
+    assert len(by_id) == 18
     assert by_id["C02"]["status"] == VerdictStatus.ADAPTER_ERROR.value
     assert by_id["C02"]["root_cause"]["code"] == "CUDA_OOM"
     assert by_id["C01"]["status"] == VerdictStatus.PASS.value
@@ -152,8 +154,8 @@ def test_v4_3stage_live_workflow_scorecard_and_leaderboard(tmp_path: Path) -> No
     assert s0["counts"]["ADAPTER_ERROR"] == 0
 
     lb_path = tmp_path / "GAUNTLET_LEADERBOARD.jsonl"
-    s1_base = run_stage1_checkpoint(adp_base, out_dir=tmp_path / "s1_base", leaderboard_path=lb_path)
-    s1_cand = run_stage1_checkpoint(adp_cand, out_dir=tmp_path / "s1_cand", leaderboard_path=lb_path)
+    s1_base = run_stage1_checkpoint(adp_base, role="baseline", out_dir=tmp_path / "s1_base", leaderboard_path=lb_path)
+    s1_cand = run_stage1_checkpoint(adp_cand, role="candidate", out_dir=tmp_path / "s1_cand", leaderboard_path=lb_path)
     assert s1_base["preflight_passed"] is True
     assert s1_cand["preflight_passed"] is True
 
@@ -236,6 +238,35 @@ def load_custom(checkpoint_path, device="cpu", io_contract=None, width=8):
     cal_out = tmp_path / "cal.json"
     assert cli_main(["calibrate-v4", "--out", str(cal_out)]) == 0
     assert json.loads(cal_out.read_text(encoding="utf-8"))["passed"] is True
+
+    # Verify Stage 0 failure_summary includes exact tester ID + code + detail
+    s0_fail = run_stage0_preflight(_make_clean_adapter(), weighted_loss_fn=lambda ws: torch.tensor(ws).sum() / max(1e-12, float(sum(ws))))
+    assert s0_fail["preflight_passed"] is False
+    assert any(line.startswith("L02:OBJECTIVE_CANCELLATION_OR_DEGENERATE:") for line in s0_fail["failure_summary"])
+
+    # Verify G02 role ordering never inverts candidate victory, and missing role -> ADAPTER_ERROR
+    win_cand = {"model_id": "mi16_active", "role": "candidate", "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3}, "case_outcomes": {f"k{i}": (i < 90) for i in range(100)}, "verdicts": []}
+    lose_base = {"model_id": "neuro_g1_active", "role": "baseline", "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3}, "case_outcomes": {f"k{i}": (i < 65) for i in range(100)}, "verdicts": []}
+    g02_win = run_single_tester("G02", arm_reports=[win_cand, lose_base])  # candidate passed FIRST!
+    assert g02_win.status == VerdictStatus.PASS
+    assert g02_win.value > 0.20
+    assert g02_win.submetrics["baseline_arm_id"] == "neuro_g1_active"
+    g02_norole = run_single_tester("G02", arm_reports=[{**win_cand, "role": ""}, {**lose_base, "role": ""}])
+    assert g02_norole.status == VerdictStatus.ADAPTER_ERROR
+    assert g02_norole.root_cause["code"] == "MISSING_BASELINE_ROLE"
+
+    # Verify G02 continuous case_scores (Brier lower-is-better) & G03 non-LM domain_axes + continual metric
+    b_cont = {"model_id": "b", "role": "baseline", "score_higher_is_better": False, "case_scores": {f"w{i}": 0.25 for i in range(40)}, "domain_axes": {"higher_order_acc": 0.60, "noise_brier": 0.25}, "domain_axes_higher_is_better": {"noise_brier": False}, "verdicts": []}
+    c_cont_good = {"model_id": "c_good", "role": "candidate", "score_higher_is_better": False, "case_scores": {f"w{i}": 0.12 for i in range(40)}, "domain_axes": {"higher_order_acc": 0.88, "noise_brier": 0.18, "phase1_retention_delta": -0.02, "phase2_acquisition_acc": 0.85}, "verdicts": []}
+    c_cont_bad = {"model_id": "c_bad", "role": "candidate", "score_higher_is_better": False, "case_scores": {f"w{i}": 0.42 for i in range(40)}, "domain_axes": {"higher_order_acc": 0.40, "noise_brier": 0.45, "phase1_retention_delta": -0.35, "phase2_acquisition_acc": 0.80}, "verdicts": []}
+    assert run_single_tester("G02", arm_reports=[b_cont, c_cont_good]).status == VerdictStatus.PASS
+    assert run_single_tester("G02", arm_reports=[b_cont, c_cont_bad]).status == VerdictStatus.FAIL
+    g03_ok = run_single_tester("G03", arm_reports=[b_cont, c_cont_good])
+    assert g03_ok.status == VerdictStatus.PASS
+    assert g03_ok.submetrics["continual_retention_vs_plasticity"]["status"] == "BALANCED"
+    g03_bad = run_single_tester("G03", arm_reports=[b_cont, c_cont_bad])
+    assert g03_bad.status == VerdictStatus.FAIL
+    assert g03_bad.submetrics["continual_retention_vs_plasticity"]["status"] == "CATASTROPHIC_FORGETTING"
 
     # Verify SHA-256 tamper rejection
     dir_bundle = tmp_path / "dir_bundle"

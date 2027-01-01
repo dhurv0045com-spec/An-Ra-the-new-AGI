@@ -713,3 +713,10 @@ ative_runtime.py c17/cuda_nvrtc/.xmsk/L10-RESUME, rchives.py erify_campaign_bu
 - Preserved branch gent.md, frozen gauntlet/v3/, and prior progress.md history unchanged.
 - Verified on CPU (doctor GREEN_SIGNAL platform_level: 10 20/20, pytest 	est_planthir_level10.py + 	est_planthir_two_agent_manuals.py pass); live CUDA/TPU/native runs remain unexecuted locally.
 
+
+### 2027-01-01 | Antigravity | Sync Palantiri Level-10 Production Hardening & GAUNTLET v4.1/IVIL v3.1.0
+- Synced nra_v5/{planthir,palantiri,planter}, gauntlet/, 3-way mirrored manuals, GAUNTLET_AGENT.md, and Level-10/production/GAUNTLET test suites from palantiri (ebb48348) and upstream origin/gauntlet (498e7d3).
+- Preserved branch-specific experiments/, 
+otebooks/, gent.md, AGENTS.md, and prior progress.md history.
+- Verified on CPU via python -m anra_v5.palantiri boot-all: BOOT_GREEN (20/20 L10, 5/5 prod, 32/32 v4.1, 41/41 IVIL v3.1; 973/0 native hygiene, 7.924s; retained local gauntlet/docs/V9_SEMANTIC_CUSTODY.md). Live CUDA/TPU/native hardware sweeps remain pending.
+

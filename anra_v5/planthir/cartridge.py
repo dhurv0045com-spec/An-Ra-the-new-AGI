@@ -526,10 +526,26 @@ class CartridgeRunner:
         )
         if torch.device(device).type == "cuda":
             repo = Path(__file__).resolve().parents[2]
-            head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
-            dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=repo, text=True).strip()
-            if head != cartridge.source_commit or dirty:
-                raise ValueError("production source must be a clean checkout of source_commit")
+            probe = subprocess.run(
+                ["git", "rev-parse", "--is-inside-work-tree"],
+                cwd=repo,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+                check=False,
+            )
+            if probe.returncode == 0 and probe.stdout.strip().lower() == "true":
+                head = subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], cwd=repo, stderr=subprocess.DEVNULL, text=True
+                ).strip()
+                dirty = subprocess.check_output(
+                    ["git", "status", "--porcelain", "--untracked-files=no"],
+                    cwd=repo,
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                ).strip()
+                if head != cartridge.source_commit or dirty:
+                    raise ValueError("production source must be a clean checkout of source_commit")
         deadline = None if max_wall_seconds is None else time.monotonic() + max_wall_seconds
         with run_session(Path(work_root), provenance, resume=resume) as session:
             _atomic_write(

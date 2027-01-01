@@ -1,4 +1,4 @@
-"""Full 28/28 tester self-calibration verifying PASS (oracle), FAIL (defect+root_cause), and ADAPTER_ERROR."""
+"""Full 32/32 tester self-calibration verifying PASS (oracle), FAIL (defect+root_cause), and ADAPTER_ERROR."""
 
 from __future__ import annotations
 
@@ -118,6 +118,24 @@ def _solve_from_rendered_prompt(prompt: str) -> str:
             return f"SYM{(tx + 3) % 7}"
         return "SYM0"
 
+    if "TASK:V4_BELIEF_REVISION" in prompt:
+        m_u = re.search(r"update=[A-Z]+=(V\d+)", prompt)
+        return f"ANSWER:{m_u.group(1)}" if m_u else "ANSWER:V1"
+
+    if "TASK:V4_UNSEEN_RULE_INDUCTION" in prompt:
+        m_dm = re.search(r"demos=([^\n]+?)(?:;\s*rule_id=|;\s*shots=|;\s*test_x=|$)", prompt)
+        m_tx = re.search(r"test_x=(\d+)", prompt)
+        demos_raw = m_dm.group(1) if m_dm else ""
+        pairs = re.findall(r"IN:(\d+)->OUT:(\d+)", demos_raw)
+        if not pairs or "corrupted_labels" in prompt:
+            return "RULE0"
+        tx = int(m_tx.group(1))
+        if all((3 * int(u) + 2) % 11 == int(y) for u, y in pairs):
+            return f"RULE{(3 * tx + 2) % 11}"
+        if all((2 * int(u) + 5) % 11 == int(y) for u, y in pairs):
+            return f"RULE{(2 * tx + 5) % 11}"
+        return "RULE0"
+
     return "ANSWER:0"
 
 
@@ -187,6 +205,9 @@ def _make_clean_adapter() -> LiveModelAdapter:
         score_choices_fn=_oracle_choice_fn,
         ablate_fn=_oracle_ablate_fn,
         stopping_diag_fn=lambda cases, r: {"steps_vary": True, "coupling_delta": 0.45, "mean_steps": 2.4},
+        epistemic_humility_fn=lambda: {"bernoulli_acc": 0.50, "bernoulli_brier": 0.25, "bernoulli_abstain": 0.85, "perm_acc": 0.557, "perm_brier": 0.2466, "perm_base_rate": 0.55},
+        continual_interference_fn=lambda: {"returning_acc": 0.88, "novel_false_recall_rate": 0.04, "negative_transfer": 0.01, "rollback_recovery_rate": 0.90},
+        concept_drift_fn=lambda: {"drift_recovery_gain": 0.30, "post_switch_acc": 0.85, "stable_false_alarm_rate": 0.03},
         training_metadata={"attempted_updates": 1000, "successful_updates": 1000, "effective_batch_size": 32, "n_seeds": 3},
     )
 
@@ -326,14 +347,39 @@ def run_full_self_calibration() -> dict[str, Any]:
     good_c_verdicts = [{"test_id": "C01", "stage": 1, "value": 0.90}, {"test_id": "C05", "stage": 1, "value": 0.95}]
     bad_c_verdicts = [{"test_id": "C01", "stage": 1, "value": 0.40}, {"test_id": "C05", "stage": 1, "value": 0.95}]
     shared_ids = [f"k_{i}" for i in range(25)]
-    base_arm_ok = {"model_id": "base", "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3}, "case_outcomes": {k: True for k in shared_ids}, "verdicts": good_c_verdicts}
-    cand_arm_ok = {"model_id": "cand_ok", "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3}, "case_outcomes": {k: True for k in shared_ids}, "verdicts": good_c_verdicts}
-    cand_arm_bad = {"model_id": "cand_bad", "training_metadata": {"attempted_updates": 50, "successful_updates": 50, "effective_batch_size": 8, "n_seeds": 3}, "case_outcomes": {k: False for k in shared_ids}, "verdicts": bad_c_verdicts}
+    base_arm_ok = {"model_id": "base", "role": "baseline", "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3}, "case_outcomes": {k: True for k in shared_ids}, "verdicts": good_c_verdicts}
+    cand_arm_ok = {"model_id": "cand_ok", "role": "candidate", "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3}, "case_outcomes": {k: True for k in shared_ids}, "verdicts": good_c_verdicts}
+    cand_arm_bad = {"model_id": "cand_bad", "role": "candidate", "training_metadata": {"attempted_updates": 50, "successful_updates": 50, "effective_batch_size": 8, "n_seeds": 3}, "case_outcomes": {k: False for k in shared_ids}, "verdicts": bad_c_verdicts}
 
     sealed_c = build_compositional_tasks(seed=777)[:4]
     sealed_good = {"cases": sealed_c, "predictions": {c.case_id: c.gold for c in sealed_c}, "contract": clean_byte_adp.io_contract}
     sealed_incomplete = {"cases": sealed_c, "predictions": {}, "contract": clean_byte_adp.io_contract}
     sealed_broken = {"cases": "NOT_A_LIST"}  # type: ignore[dict-item]
+
+    c08_fail_adp = LiveModelAdapter(
+        model_id="c08_bad", architecture_id="Overconf", io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        epistemic_humility_fn=lambda: {"bernoulli_acc": 0.72, "bernoulli_brier": 0.35, "perm_acc": 0.75, "perm_brier": 0.35, "perm_base_rate": 0.55},
+    )
+    c08_err_adp = LiveModelAdapter(
+        model_id="c08_err", architecture_id="BadSchema", io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        epistemic_humility_fn=lambda: {"bernoulli_acc": float("nan")},
+    )
+    c09_fail_adp = LiveModelAdapter(
+        model_id="c09_bad", architecture_id="Forget", io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        continual_interference_fn=lambda: {"returning_acc": 0.30, "novel_false_recall_rate": 0.50, "negative_transfer": -0.20},
+    )
+    c09_err_adp = LiveModelAdapter(
+        model_id="c09_err", architecture_id="BadSchema", io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        continual_interference_fn=lambda: {"returning_acc": float("nan"), "novel_false_recall_rate": 0.0, "negative_transfer": 0.0},
+    )
+    c10_fail_adp = LiveModelAdapter(
+        model_id="c10_bad", architecture_id="SlowDrift", io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        concept_drift_fn=lambda: {"drift_recovery_gain": 0.02, "post_switch_acc": 0.40, "stable_false_alarm_rate": 0.35},
+    )
+    c10_err_adp = LiveModelAdapter(
+        model_id="c10_err", architecture_id="BadSchema", io_contract=IOContract(kind=IOContractKind.NUMERIC_READOUT),
+        concept_drift_fn=lambda: {"stable_false_alarm_rate": float("nan")},
+    )
 
     # Calibration specification per tester ID: (pass_kwargs, fail_kwargs, error_kwargs)
     cal_cases: dict[str, tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = {
@@ -359,6 +405,10 @@ def run_full_self_calibration() -> dict[str, Any]:
         "C05": ({"adapter": clean_adp}, {"adapter": stale_cf_adp}, {"adapter": bad_io_adp}),
         "C06": ({"adapter": clean_adp}, {"adapter": random_wrong_adp}, {"adapter": bad_io_adp}),
         "C07": ({"adapter": clean_adp}, {"adapter": format_brittle_adp}, {"adapter": bad_io_adp}),
+        "C08": ({"adapter": clean_adp}, {"adapter": c08_fail_adp}, {"adapter": c08_err_adp}),
+        "C09": ({"adapter": clean_adp}, {"adapter": c09_fail_adp}, {"adapter": c09_err_adp}),
+        "C10": ({"adapter": clean_adp}, {"adapter": c10_fail_adp}, {"adapter": c10_err_adp}),
+        "C11": ({"adapter": clean_adp}, {"adapter": random_wrong_adp}, {"adapter": bad_io_adp}),
         "E01": ({"adapter": clean_adp, "limits": {"max_params": 1_000_000}}, {"adapter": clean_adp, "limits": {"max_params": 1}}, {"adapter": oom_adp}),
         "E02": ({"adapter": clean_adp, "limits": {"min_cases_per_sec": 0.1}}, {"adapter": clean_adp, "limits": {"min_cases_per_sec": 1e9}}, {"adapter": bad_io_adp}),
         "G01": ({"arm_reports": [base_arm_ok, cand_arm_ok]}, {"arm_reports": [base_arm_ok, cand_arm_bad]}, {"arm_reports": ["NOT_A_REPORT_1", "NOT_A_REPORT_2"]}),  # type: ignore[list-item]
@@ -414,12 +464,14 @@ def run_full_self_calibration() -> dict[str, Any]:
     stress_ids = [f"s_{i}" for i in range(4096)]
     stress_base = {
         "model_id": "stress_base",
+        "role": "baseline",
         "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
         "case_outcomes": {k: (i < 2100) for i, k in enumerate(stress_ids)},
         "verdicts": good_c_verdicts,
     }
     stress_cand = {
         "model_id": "stress_cand",
+        "role": "candidate",
         "training_metadata": {"attempted_updates": 100, "successful_updates": 100, "effective_batch_size": 16, "n_seeds": 3},
         "case_outcomes": {k: (i >= 2100) for i, k in enumerate(stress_ids)},
         "verdicts": good_c_verdicts,
@@ -442,6 +494,15 @@ def run_full_self_calibration() -> dict[str, Any]:
         )
     else:
         details["G02"]["stress_4096_discordant"] = "PASS"
+
+    # Guard: G02 MUST reject roleless arm lists rather than silently treating index 0 as baseline
+    roleless_a = {"model_id": "r_a", "case_outcomes": {"k1": True}, "verdicts": []}
+    roleless_b = {"model_id": "r_b", "case_outcomes": {"k1": False}, "verdicts": []}
+    g02_roleless = run_single_tester("G02", arm_reports=[roleless_a, roleless_b])
+    if g02_roleless.status != VerdictStatus.ADAPTER_ERROR or (g02_roleless.root_cause or {}).get("code") != "MISSING_BASELINE_ROLE":
+        failures.append({"test_id": "G02_MISSING_BASELINE_ROLE", "pass_status": g02_roleless.status.value, "calibrated": False})
+    else:
+        details["G02"]["missing_baseline_role_guard"] = "PASS"
 
     return {
         "schema": "gauntlet-v4-self-calibration",

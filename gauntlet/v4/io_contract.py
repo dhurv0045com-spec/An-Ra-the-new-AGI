@@ -14,7 +14,7 @@ import torch
 
 from gauntlet.contracts import canonical_sha256
 
-GAUNTLET_V4_VERSION = "4.0.0"
+GAUNTLET_V4_VERSION = "4.1.0"
 HANDOFF_MANIFEST_SCHEMA = "gauntlet-handoff-manifest-v1"
 SCORECARD_V4_SCHEMA = "gauntlet-gpu-scorecard-v4"
 
@@ -364,6 +364,10 @@ class LiveModelAdapter:
         forward_logits_fn: Callable[[torch.Tensor], torch.Tensor] | None = None,
         ablate_fn: Callable[[str, Sequence[StructuredTaskCase], PromptRenderer], Sequence[Any]] | None = None,
         stopping_diag_fn: Callable[[Sequence[StructuredTaskCase], PromptRenderer], Mapping[str, Any]] | None = None,
+        domain_axes_fn: Callable[[], Mapping[str, float]] | None = None,
+        epistemic_humility_fn: Callable[[], Mapping[str, Any]] | None = None,
+        continual_interference_fn: Callable[[], Mapping[str, Any]] | None = None,
+        concept_drift_fn: Callable[[], Mapping[str, Any]] | None = None,
         training_metadata: Mapping[str, Any] | None = None,
     ) -> None:
         self.model_id = str(model_id)
@@ -379,6 +383,10 @@ class LiveModelAdapter:
         self._forward_logits_fn = forward_logits_fn
         self._ablate_fn = ablate_fn
         self._stopping_diag_fn = stopping_diag_fn
+        self._domain_axes_fn = domain_axes_fn
+        self._epistemic_humility_fn = epistemic_humility_fn
+        self._continual_interference_fn = continual_interference_fn
+        self._concept_drift_fn = concept_drift_fn
         self.training_metadata = dict(training_metadata or {})
         self._check_module_device()
 
@@ -545,6 +553,26 @@ class LiveModelAdapter:
             return None
         rend = renderer or get_renderer(self.io_contract.native_renderer_id)
         return self._run_guarded(lambda: dict(self._stopping_diag_fn(cases, rend)))
+
+    def get_domain_axes(self) -> dict[str, float] | None:
+        if self._domain_axes_fn is None:
+            return None
+        return self._run_guarded(lambda: {str(k): float(v) for k, v in dict(self._domain_axes_fn()).items()})
+
+    def get_epistemic_humility(self) -> Mapping[str, Any] | None:
+        if self._epistemic_humility_fn is None:
+            return None
+        return self._run_guarded(lambda: dict(self._epistemic_humility_fn()))
+
+    def get_continual_interference(self) -> Mapping[str, Any] | None:
+        if self._continual_interference_fn is None:
+            return None
+        return self._run_guarded(lambda: dict(self._continual_interference_fn()))
+
+    def get_concept_drift(self) -> Mapping[str, Any] | None:
+        if self._concept_drift_fn is None:
+            return None
+        return self._run_guarded(lambda: dict(self._concept_drift_fn()))
 
 
 def run_io_handshake(adapter: LiveModelAdapter) -> dict[str, Any]:

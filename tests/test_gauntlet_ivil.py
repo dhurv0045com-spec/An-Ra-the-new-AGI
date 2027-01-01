@@ -24,12 +24,15 @@ from gauntlet.ivil import (
     analyze_learning_trajectory,
     audit_activation_interchange,
     audit_causal_future_mask,
+    audit_dual_epistemic_humility,
     audit_noncommutative_separation,
     audit_objective_cancellation,
     audit_optimizer_invariants,
+    audit_post_selection_calibration,
     audit_signal_propagation,
     build_ivil_notebook,
     build_ivil_subject_from_torch_module,
+    build_zero_marginal_high_order_dataset,
     compare_agi_architectures,
     compute_gradient_conflict_matrix,
     compute_pareto_frontier,
@@ -46,13 +49,14 @@ from gauntlet.ivil import (
 )
 
 
-def test_ivil_full_36_probe_self_calibration() -> None:
+def test_ivil_full_41_probe_self_calibration() -> None:
     cal = run_ivil_self_calibration()
     assert cal["passed"] is True, f"Calibration failures: {cal['failures']}"
-    assert cal["total_probes"] == 36
-    assert cal["calibrated_count"] == 36
-    assert len(IVIL_PROBE_SPECS) == 36
+    assert cal["total_probes"] == 41
+    assert cal["calibrated_count"] == 41
+    assert len(IVIL_PROBE_SPECS) == 41
     assert all(d["calibrated"] is True for d in cal["details"].values())
+    assert cal["details"]["IVIL-ALG01"].get("grad_checkpoint_sdpa") == "PASS"
 
 
 def test_ivil_zero_top_level_experiment_or_research_imports() -> None:
@@ -219,7 +223,7 @@ def test_build_subject_suite_report_cli_and_notebook(tmp_path: Path) -> None:
     c1 = subprocess.run([sys.executable, "-m", "gauntlet", "calibrate-ivil"], capture_output=True, text=True, check=True)
     assert json.loads(c1.stdout)["passed"] is True
     c2 = subprocess.run([sys.executable, "-m", "gauntlet", "ivil", "--list-probes"], capture_output=True, text=True, check=True)
-    assert len(json.loads(c2.stdout)) == 36
+    assert len(json.loads(c2.stdout)) == 41
 
     # Notebook builder check
     nb_path = tmp_path / "nb.ipynb"
@@ -258,16 +262,17 @@ def _mk_report(sid: str, family: str, status_map: dict[str, str], root_codes: di
 
 def test_agi_primitive_decomposition_honest_missingness() -> None:
     assert len(AGI_PRIMITIVES) == 6
-    assert GAUNTLET_IVIL_VERSION == "3.0.0"
+    assert GAUNTLET_IVIL_VERSION == "3.1.0"
     rep = _mk_report(
         "s_mixed",
         "MixedArch",
         {
-            # VERIFIED: all 4 probes PASS (incl. IVIL-ARCH10 O(T) scaling)
+            # VERIFIED: all 5 probes PASS (incl. IVIL-ARCH10 O(T) scaling & IVIL-COG10 interference)
             "IVIL-ALG05": "PASS",
             "IVIL-ARCH08": "PASS",
             "IVIL-ARCH10": "PASS",
             "IVIL-COG03": "PASS",
+            "IVIL-COG10": "PASS",
             # PARTIAL: 1 PASS, 1 UNSUPPORTED (must NOT become FAILED!)
             "IVIL-ARCH07": "PASS",
             # FAILED: 1 PASS, 1 FAIL
@@ -456,7 +461,7 @@ def test_cross_runtime_speedup_jitter_crossover_and_pareto(tmp_path: Path) -> No
 
     # Full suite emits all 4 artifacts and discovery/cross_runtime sections
     rep = run_ivil_suite([s_rust, s_cpp, s_cuda], out_dir=tmp_path / "full", batch_sizes=(1, 8, 64, 512), bench_repeats=3)
-    assert rep["gauntlet_ivil_version"] == "3.0.0"
+    assert rep["gauntlet_ivil_version"] == "3.1.0"
     assert "agi_discovery" in rep
     assert "cross_runtime" in rep
     for fname in ("IVIL_RESULTS.json", "IVIL_REPORT.md", "IVIL_CROSS_RUNTIME.json", "IVIL_CROSS_RUNTIME.md"):
@@ -720,3 +725,104 @@ def test_multiseed_statistical_power_and_undertrained_horizon_guard(tmp_path: Pa
     assert (tmp_path / "ms" / "IVIL_MULTISEED.json").is_file()
     assert (tmp_path / "ms" / "IVIL_MULTISEED.md").is_file()
     assert "confirmed_20m_vs_undertrained_20m" in summary["pairwise_comparisons"]
+
+
+def test_alg01_directional_rademacher_fd_deep_fp32_and_bad_grad() -> None:
+    torch.manual_seed(77)
+    net = nn.Sequential(
+        nn.Linear(16, 32), nn.Tanh(),
+        nn.Linear(32, 32), nn.Tanh(),
+        nn.Linear(32, 32), nn.Tanh(),
+        nn.Linear(32, 4),
+    )
+    x = torch.randn(8, 16)
+    y = torch.randint(0, 4, (8,))
+
+    def _eval() -> torch.Tensor:
+        return F.cross_entropy(net(x), y)
+
+    s_ok = IvilSubject(
+        subject_id="deep_fp32", display_name="DeepFP32", model_family="MLP", backend_kind="pytorch_cpu",
+        source_branch="gauntlet", source_commit="0" * 40, device="cpu",
+        actual_param_count=sum(p.numel() for p in net.parameters()),
+        loss_step_fn=lambda: {"loss": _eval(), "params": list(net.parameters()), "eval_loss_fn": _eval},
+    )
+    sp, fn = IVIL_PROBES_BY_ID["IVIL-ALG01"]
+    r_ok = execute_ivil_probe(sp, fn, s_ok)
+    assert r_ok.status == IvilStatus.PASS
+    assert r_ok.submetrics["mode"] == "directional_rademacher_fd"
+
+    # Deliberately inverted custom autograd gradient must FAIL cleanly
+    class _InvGrad(torch.autograd.Function):
+        @staticmethod
+        def forward(ctx, w):
+            ctx.save_for_backward(w)
+            return (w ** 2).sum()
+
+        @staticmethod
+        def backward(ctx, go):
+            (w,) = ctx.saved_tensors
+            return -2.0 * go * w
+
+    w_bad = nn.Parameter(torch.randn(16, 8, dtype=torch.float32))
+    s_bad = IvilSubject(
+        subject_id="bad_fd", display_name="BadFD", model_family="MLP", backend_kind="pytorch_cpu",
+        source_branch="gauntlet", source_commit="0" * 40, device="cpu", actual_param_count=128,
+        loss_step_fn=lambda: {"loss": _InvGrad.apply(w_bad), "params": [w_bad], "eval_loss_fn": lambda: (w_bad ** 2).sum()},
+    )
+    r_bad = execute_ivil_probe(sp, fn, s_bad)
+    assert r_bad.status == IvilStatus.FAIL
+
+
+def test_stage0_kill_gate_max_future_leak_parity() -> None:
+    s_ok = IvilSubject(
+        subject_id="ok_causal", display_name="OK", model_family="F", backend_kind="fixture",
+        source_branch="gauntlet", source_commit="0" * 40, device="cpu", actual_param_count=100,
+        causal_mask_fn=lambda: {"max_future_leak": 0.0, "future_sensitivity": 1.2},
+    )
+    g = run_ivil_stage0_kill_gate(s_ok).to_dict()
+    assert "max_future_leak" in g
+    assert g["max_future_leak"] == 0.0
+    assert g["causal_mask_status"] == "PASS"
+
+
+def test_v31_new_probes_alg12_arch14_cog09_to_cog11() -> None:
+    # Verify zero-marginal high-order generator yields balanced marginals
+    ds = build_zero_marginal_high_order_dataset(d_features=32, n_samples=512, noise_rate=0.15, seed=7801)
+    assert set(ds.keys()) == {"parity3", "xor_pair_and", "major_pairs"}
+    for info in ds.values():
+        assert all(abs(m) < 0.05 for m in info["active_marginals"])
+
+    # Dual epistemic humility: calibrated base-rate at 55.7% perm_acc PASSES
+    hum_ok = audit_dual_epistemic_humility(
+        bernoulli_acc=0.50, bernoulli_brier=0.25, bernoulli_abstain=0.80,
+        perm_acc=0.557, perm_brier=0.2466, perm_base_rate=0.55,
+    )
+    assert hum_ok["bernoulli_ok"] is True and hum_ok["perm_ok"] is True
+
+    # Double-dipping detector
+    ps_bad = audit_post_selection_calibration(0.35, 0.25, selected_abstain=0.40, random_abstain=0.90)
+    assert ps_bad["brier_degradation"] > 0.03 and ps_bad["abstention_drop"] > 0.10
+
+    s_good = IvilSubject(
+        subject_id="v31_good", display_name="G", model_family="F", backend_kind="fixture",
+        source_branch="gauntlet", source_commit="0" * 40, device="cpu", actual_param_count=100,
+        post_selection_fn=lambda: {"selected_brier": 0.251, "random_brier": 0.250},
+        high_order_shortcut_fn=lambda: {"task_accuracies": {"parity3": 0.85, "xor_pair_and": 0.82, "major_pairs": 0.80}},
+        epistemic_humility_fn=lambda: {"bernoulli_acc": 0.50, "bernoulli_brier": 0.25, "bernoulli_abstain": 0.85, "perm_acc": 0.557, "perm_brier": 0.2466, "perm_base_rate": 0.55},
+        continual_interference_fn=lambda: {"returning_acc": 0.88, "novel_false_recall_rate": 0.03, "negative_transfer": 0.0, "belief_revision_acc": 0.90},
+        concept_drift_fn=lambda: {"drift_recovery_gain": 0.28, "post_switch_acc": 0.84, "stable_false_alarm_rate": 0.02},
+    )
+    s_bad = IvilSubject(
+        subject_id="v31_bad", display_name="B", model_family="F", backend_kind="fixture",
+        source_branch="gauntlet", source_commit="0" * 40, device="cpu", actual_param_count=100,
+        post_selection_fn=lambda: {"selected_brier": 0.35, "random_brier": 0.25, "selected_abstain": 0.4, "random_abstain": 0.9},
+        high_order_shortcut_fn=lambda: {"task_accuracies": {"parity3": 0.50, "xor_pair_and": 0.49, "major_pairs": 0.51}},
+        epistemic_humility_fn=lambda: {"bernoulli_acc": 0.68, "bernoulli_brier": 0.34, "perm_acc": 0.72, "perm_brier": 0.36, "perm_base_rate": 0.55},
+        continual_interference_fn=lambda: {"returning_acc": 0.30, "novel_false_recall_rate": 0.50, "negative_transfer": -0.25},
+        concept_drift_fn=lambda: {"drift_recovery_gain": 0.02, "post_switch_acc": 0.40, "stable_false_alarm_rate": 0.40},
+    )
+    for pid in ("IVIL-ALG12", "IVIL-ARCH14", "IVIL-COG09", "IVIL-COG10", "IVIL-COG11"):
+        sp, fn = IVIL_PROBES_BY_ID[pid]
+        assert execute_ivil_probe(sp, fn, s_good).status == IvilStatus.PASS
+        assert execute_ivil_probe(sp, fn, s_bad).status == IvilStatus.FAIL

@@ -3113,6 +3113,208 @@ def run_level10_scientific_shield_suite() -> dict[str, Any]:
     }
 
 
+def run_production_hardening_shield_suite() -> dict[str, Any]:
+    """Run the 5 production-hardening shields distilled from Xavier 15/16, Astra-v3, Arkenstone & BRAMASTRA."""
+
+    import zipfile
+
+    from .archives import audit_portable_archive_hygiene, verify_campaign_bundle_completeness
+    from .compute_ledger import audit_token_starvation_and_compute_ledger, calibrate_and_lock_budget
+    from .native_runtime import (
+        audit_dual_gpu_worker_safety,
+        audit_optimizer_param_binding,
+        deterministic_kernel_context,
+    )
+
+    cases: list[dict[str, Any]] = []
+
+    # 1. Token starvation & padding waste guard (Xavier 15 pilot 0.028 tok/param, 41.1% pad)
+    starved = audit_token_starvation_and_compute_ledger(
+        param_count=20_000_000,
+        real_nonpad_tokens=553_122,
+        padding_tokens=386_000,
+        supervised_tokens=11_445,
+        wall_seconds=1320.0,
+        hardware_profile="t4_fp16",
+    )
+    packed_ok = audit_token_starvation_and_compute_ledger(
+        param_count=20_000_000,
+        real_nonpad_tokens=50_000_000,
+        padding_tokens=0,
+        supervised_tokens=49_000_000,
+        wall_seconds=2200.0,
+        hardware_profile="t4_fp16",
+    )
+    s_codes = {d["code"] for d in starved["defects"]}
+    cases.append(
+        {
+            "shield_id": "token_starvation_and_padding_waste_guard",
+            "passed": bool(
+                (not starved["passed"])
+                and {"TOKEN_STARVATION_SEVERE", "EXCESSIVE_PADDING_WASTE", "LOW_SUPERVISION_DENSITY"}.issubset(s_codes)
+                and packed_ok["passed"]
+            ),
+            "starvation_codes": sorted(s_codes),
+        }
+    )
+
+    # 2. Immutable calibrated budget lock guard (Astra-v3 resume recalibration & tamper trap)
+    with tempfile.TemporaryDirectory(prefix="phsh_lock_", ignore_cleanup_errors=True) as tmp_dir:
+        lock_p = Path(tmp_dir) / "CALIBRATED_BUDGET_LOCK.json"
+        calls = {"n": 0}
+
+        def _measure(mb: int) -> float:
+            calls["n"] += 1
+            return 0.25 if mb <= 8 else (_ for _ in ()).throw(RuntimeError("CUDA out of memory"))
+
+        lk1 = calibrate_and_lock_budget(
+            lock_p,
+            measure_step_fn=_measure,
+            n_jobs=8,
+            n_workers=2,
+            target_minutes=120.0,
+            stage_weights={"stage0": 1.0, "stage1": 2.0},
+            initial_microbatch=16,
+        )
+        n_after_first = calls["n"]
+        lk2 = calibrate_and_lock_budget(
+            lock_p,
+            measure_step_fn=_measure,
+            n_jobs=8,
+            n_workers=2,
+            target_minutes=120.0,
+            stage_weights={"stage0": 1.0, "stage1": 2.0},
+        )
+        tamper_raised = False
+        tampered_txt = lock_p.read_text(encoding="utf-8").replace(
+            f'"calibrated_microbatch": {lk1["calibrated_microbatch"]}',
+            '"calibrated_microbatch": 99',
+        )
+        lock_p.write_text(tampered_txt, encoding="utf-8")
+        try:
+            calibrate_and_lock_budget(
+                lock_p,
+                n_jobs=8,
+                n_workers=2,
+                stage_weights={"stage0": 1.0, "stage1": 2.0},
+            )
+        except ValueError as exc:
+            tamper_raised = "BUDGET_LOCK_TAMPERED" in str(exc)
+
+    cases.append(
+        {
+            "shield_id": "immutable_calibrated_budget_lock_guard",
+            "passed": bool(
+                lk1["oom_halvings"] == 1
+                and lk1["calibrated_microbatch"] == 8
+                and lk2["locked_reused"] is True
+                and calls["n"] == n_after_first
+                and tamper_raised
+            ),
+            "oom_halvings": lk1["oom_halvings"],
+            "tamper_rejected": tamper_raised,
+        }
+    )
+
+    # 3. Stale optimizer binding & deterministic SDPA guard (Astra-v3 + Arkenstone f4244e2f)
+    m_old = torch.nn.Linear(4, 2)
+    opt_old = torch.optim.AdamW(m_old.parameters(), lr=1e-3)
+    m_new = torch.nn.Linear(4, 2)
+    bad_bind = audit_optimizer_param_binding(m_new, opt_old)
+    ok_bind = audit_optimizer_param_binding(m_old, opt_old)
+    det_ok = False
+    with deterministic_kernel_context(warn_only=True):
+        det_ok = bool(torch.are_deterministic_algorithms_enabled())
+    b_codes = {d["code"] for d in bad_bind["defects"]}
+    cases.append(
+        {
+            "shield_id": "stale_optimizer_binding_and_deterministic_sdpa_guard",
+            "passed": bool(
+                (not bad_bind["passed"])
+                and {"UNBOUND_MODEL_PARAMETERS", "ORPHANED_OPTIMIZER_PARAMETERS"}.issubset(b_codes)
+                and ok_bind["passed"]
+                and det_ok
+            ),
+            "binding_defects": sorted(b_codes),
+            "deterministic_active": det_ok,
+        }
+    )
+
+    # 4. Portable ZIP backslash hygiene guard (BRAMASTRA 198d4524)
+    with tempfile.TemporaryDirectory(prefix="phsh_zip_", ignore_cleanup_errors=True) as tmp_dir:
+        tmp = Path(tmp_dir)
+        bad_zip = tmp / "win_bad.zip"
+        with zipfile.ZipFile(bad_zip, "w") as zf:
+            zi_bad = zipfile.ZipInfo("episodes/a.json")
+            zi_bad.filename = "episodes\\a.json"
+            zf.writestr(zi_bad, '{"ok": true}')
+            zf.writestr("AGI_DISCOVERY_SYNTHESIS.md", "# S\n")
+            zf.writestr("GAUNTLET_GPU_SCORECARD.json", "{}")
+            zf.writestr("SCIENTIFIC_OBLIGATIONS.json", '{"unresolved_obligation_ids": []}')
+        good_zip = tmp / "posix_ok.zip"
+        with zipfile.ZipFile(good_zip, "w") as zf:
+            zf.writestr("episodes/a.json", '{"ok": true}')
+            zf.writestr("AGI_DISCOVERY_SYNTHESIS.md", "# S\n")
+            zf.writestr("GAUNTLET_GPU_SCORECARD.json", "{}")
+            zf.writestr("SCIENTIFIC_OBLIGATIONS.json", '{"unresolved_obligation_ids": []}')
+        bh_bad = audit_portable_archive_hygiene(bad_zip)
+        cb_bad = verify_campaign_bundle_completeness(bad_zip)
+        bh_ok = audit_portable_archive_hygiene(good_zip)
+        cb_ok = verify_campaign_bundle_completeness(good_zip)
+    cases.append(
+        {
+            "shield_id": "portable_zip_backslash_hygiene_guard",
+            "passed": bool(
+                (not bh_bad["passed"])
+                and (not cb_bad["passed"])
+                and bh_ok["passed"]
+                and cb_ok["passed"]
+            ),
+            "bad_zip_violations": bh_bad["violation_count"],
+        }
+    )
+
+    # 5. Dual-GPU CUDA ThreadPoolExecutor + global RNG race guard (Astra-v3 840aa280)
+    unsafe_src = (
+        "from concurrent.futures import ThreadPoolExecutor\n"
+        "import random, torch\n"
+        "def run():\n"
+        "    random.seed(7)\n"
+        "    with ThreadPoolExecutor(max_workers=2) as pool:\n"
+        "        return pool.submit(lambda: torch.zeros(1).to('cuda')).result()\n"
+    )
+    safe_src = (
+        "import subprocess, os\n"
+        "def run(gpu_idx):\n"
+        "    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu_idx))\n"
+        "    return subprocess.check_call(['python', 'worker.py'], env=env)\n"
+    )
+    w_bad = audit_dual_gpu_worker_safety(unsafe_src)
+    w_ok = audit_dual_gpu_worker_safety(safe_src)
+    w_codes = {d["code"] for d in w_bad["defects"]}
+    cases.append(
+        {
+            "shield_id": "dual_gpu_cuda_threadpool_race_guard",
+            "passed": bool(
+                (not w_bad["passed"])
+                and {"UNSAFE_CUDA_THREADPOOL_RACE", "GLOBAL_RNG_RACE_IN_THREADPOOL"}.issubset(w_codes)
+                and w_ok["passed"]
+            ),
+            "race_codes": sorted(w_codes),
+        }
+    )
+
+    passed = all(c["passed"] for c in cases)
+    return {
+        "schema": "anra-planthir-production-hardening-shield-v1",
+        "passed": passed,
+        "status": "PRODUCTION_HARDENING_PASS" if passed else "PRODUCTION_HARDENING_FAILED",
+        "total_shields": len(cases),
+        "passed_shields": sum(1 for c in cases if c["passed"]),
+        "shields": cases,
+    }
+
+
 __all__ = [
     "ADVERSARIAL_BYTE_SEQUENCES",
     "amp_autocast_context",
@@ -3123,6 +3325,7 @@ __all__ = [
     "run_level7_runtime_shield_suite",
     "run_level8_scientific_shield_suite",
     "run_level9_scientific_shield_suite",
+    "run_production_hardening_shield_suite",
     "run_scientific_shortcut_calibration",
     "score_crossover_panel",
     "validate_byte_decoder_resilience",

@@ -253,6 +253,44 @@ def compile_campaign_plan(spec: CampaignDesignSpec | Mapping[str, Any]) -> dict[
         "exposure_boundary": "public",
     }
 
+    horizon_warnings: list[dict[str, Any]] = []
+    exp_cfg = ds.exposure or {}
+    param_count = exp_cfg.get("param_count")
+    tokens_per_update = exp_cfg.get("tokens_per_update")
+    if param_count is not None and int(param_count) >= 10_000_000 and tokens_per_update is not None:
+        max_updates = max((int(j["updates"]) for j in all_jobs), default=0)
+        tok_per_param = (float(max_updates) * float(tokens_per_update)) / float(param_count)
+        if tok_per_param < 2.0:
+            horizon_warnings.append(
+                {
+                    "code": "LOW_TOKENS_PER_PARAM",
+                    "param_count": int(param_count),
+                    "tokens_per_param": round(tok_per_param, 6),
+                    "recommended_min": 2.0,
+                    "detail": (
+                        f"planned {tok_per_param:.4f} tokens/param (< 2.0) for {int(param_count):,} param model; "
+                        "risk of undertrained toy run"
+                    ),
+                }
+            )
+    req_gpu_min = exp_cfg.get("requested_gpu_minutes")
+    proj_gpu_min = exp_cfg.get("projected_gpu_minutes")
+    if req_gpu_min is not None and proj_gpu_min is not None and float(req_gpu_min) > 0.0:
+        util = float(proj_gpu_min) / float(req_gpu_min)
+        if util < 0.40:
+            horizon_warnings.append(
+                {
+                    "code": "UNDERUTILIZED_GPU_BUDGET",
+                    "requested_gpu_minutes": float(req_gpu_min),
+                    "projected_gpu_minutes": float(proj_gpu_min),
+                    "utilization_fraction": round(util, 4),
+                    "detail": (
+                        f"projected runtime {float(proj_gpu_min):.1f}m is only {util * 100:.1f}% "
+                        f"of requested {float(req_gpu_min):.1f}m GPU budget"
+                    ),
+                }
+            )
+
     return {
         **core_body,
         "compiled_sha256": compiled_sha,
@@ -260,6 +298,7 @@ def compile_campaign_plan(spec: CampaignDesignSpec | Mapping[str, Any]) -> dict[
         "required_jobs": required_jobs,
         "optional_jobs": optional_jobs,
         "scope_audit": scope_audit,
+        "horizon_warnings": horizon_warnings,
         "factor_manifest": factor_manifest,
     }
 
