@@ -233,10 +233,29 @@ def _fields(cls: type) -> list[dict[str, Any]]:
     return rows
 
 
+def _is_inside_git_work_tree(cwd: Path) -> bool:
+    try:
+        probe = subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"],
+            cwd=cwd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+        )
+        return probe.returncode == 0 and probe.stdout.strip().lower() == "true"
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def _repo_head_commit() -> str:
     try:
         repo = Path(__file__).resolve().parents[2]
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+        if not _is_inside_git_work_tree(repo):
+            return "0" * 40
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=repo, stderr=subprocess.DEVNULL, text=True
+        ).strip()
     except Exception:
         return "0" * 40
 
@@ -1641,22 +1660,39 @@ def planthir_doctor() -> dict[str, Any]:
     if not tpl_ok:
         all_ok = False
 
-    # 4. Git provenance & CUDA tracked-tree readiness
+    # 4. Git provenance & CUDA tracked-tree readiness (silent outside git repos)
     repo = Path(__file__).resolve().parents[2]
     try:
-        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
-        branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=repo, text=True).strip()
-        dirty = subprocess.check_output(
-            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=repo, text=True
-        ).strip()
-        tracked_clean = len(dirty) == 0
-        git_info = {
-            "passed": bool(re.fullmatch(r"[0-9a-f]{40}", head)),
-            "head_commit": head,
-            "branch": branch or "(detached)",
-            "tracked_clean": tracked_clean,
-            "cuda_production_ready": bool(tracked_clean and torch.cuda.is_available()),
-        }
+        if not _is_inside_git_work_tree(repo):
+            git_info = {
+                "passed": True,
+                "git_available": False,
+                "detail": "not inside a git work tree",
+                "tracked_clean": None,
+                "cuda_production_ready": False,
+            }
+        else:
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=repo, stderr=subprocess.DEVNULL, text=True
+            ).strip()
+            branch = subprocess.check_output(
+                ["git", "branch", "--show-current"], cwd=repo, stderr=subprocess.DEVNULL, text=True
+            ).strip()
+            dirty = subprocess.check_output(
+                ["git", "status", "--porcelain", "--untracked-files=no"],
+                cwd=repo,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            ).strip()
+            tracked_clean = len(dirty) == 0
+            git_info = {
+                "passed": bool(re.fullmatch(r"[0-9a-f]{40}", head)),
+                "git_available": True,
+                "head_commit": head,
+                "branch": branch or "(detached)",
+                "tracked_clean": tracked_clean,
+                "cuda_production_ready": bool(tracked_clean and torch.cuda.is_available()),
+            }
     except Exception as exc:
         git_info = {
             "passed": True,
@@ -1766,7 +1802,7 @@ def planthir_doctor() -> dict[str, Any]:
             v4_version = v4_disc.get("gauntlet_v4_version")
             v4_testers = int(v4_disc.get("total_tests", 0))
             v4_available = True
-            if v4_testers < 28:
+            if v4_testers < 32:
                 g_ok = False
         except ImportError:
             v4_available = False
@@ -1778,7 +1814,7 @@ def planthir_doctor() -> dict[str, Any]:
             ivil_version = ivil_disc.get("gauntlet_ivil_version")
             ivil_probes = int(ivil_disc.get("total_probes", 0))
             ivil_available = True
-            if ivil_probes < 36:
+            if ivil_probes < 41:
                 g_ok = False
         except ImportError:
             ivil_available = False
@@ -1904,6 +1940,27 @@ def planthir_doctor() -> dict[str, Any]:
         all_ok = False
         checks["v95_recovery_and_native_custody"] = {"passed": False, "error": str(exc)}
 
+    # 14. Production hardening shield (5/5: token starvation, budget lock, stale opt/SDPA, portable ZIP, dual-GPU safety)
+    try:
+        from .instrument import run_production_hardening_shield_suite
+
+        ph = run_production_hardening_shield_suite()
+        ph_ok = bool(ph.get("passed", False) and int(ph.get("passed_shields", 0)) == 5)
+        checks["production_hardening_shield"] = {
+            "passed": ph_ok,
+            "passed_shields": int(ph.get("passed_shields", 0)),
+            "total_shields": int(ph.get("total_shields", 0)),
+            "shields": [
+                {"shield_id": s["shield_id"], "passed": bool(s["passed"])}
+                for s in ph.get("shields", [])
+            ],
+        }
+        if not ph_ok:
+            all_ok = False
+    except Exception as exc:
+        all_ok = False
+        checks["production_hardening_shield"] = {"passed": False, "error": str(exc)}
+
     return {
         "schema": "anra-planthir-doctor-v1",
         "platform_level": 10,
@@ -1946,6 +2003,11 @@ def agent_info() -> dict[str, Any]:
             "scientific-shield": {"mutates_files": False, "trains": False},
             "level9-shield": {"mutates_files": False, "trains": False},
             "level10-shield": {"mutates_files": False, "trains": False},
+            "production-shield": {"mutates_files": False, "trains": False},
+            "boot-all": {"mutates_files": "only with --out", "trains": False},
+            "audit-tokens": {"mutates_files": False, "trains": False},
+            "audit-zip-portability": {"mutates_files": False, "trains": False},
+            "verify-deterministic-audit": {"mutates_files": False, "trains": False},
             "check-ivil-subject": {"mutates_files": False, "trains": False},
             "verify-campaign-bundle": {"mutates_files": False, "trains": False},
             "gauntlet-discover": {"mutates_files": False, "trains": False},
@@ -2017,6 +2079,130 @@ def inspect_run(work_root: str | Path) -> dict[str, Any]:
     }
 
 
+def run_boot_all(
+    out_dir: Path | str | None = None,
+    *,
+    focus: Sequence[str] = ("core", "measurement", "delivery"),
+    repo_root: Path | str = ".",
+) -> dict[str, Any]:
+    """Single-process unified preflight executing doctor (all shields), brief, design, IVIL self-check, native hygiene & GAUNTLET calibrations."""
+
+    import hashlib as _hashlib
+    import time as _time
+
+    from .briefing import generate_agent_brief, resolve_capabilities
+    from .gauntlet_bridge import GauntletBridge
+    from .native_runtime import audit_no_tracked_native_binaries
+
+    t0 = _time.perf_counter()
+    root = Path(repo_root).resolve()
+
+    doctor_rep = planthir_doctor()
+    brief_rep = generate_agent_brief(root, focus=focus)
+    design_rep = resolve_capabilities(focus)
+
+    # Native tracked binary hygiene
+    if _is_inside_git_work_tree(root):
+        ls_proc = subprocess.run(
+            ["git", "ls-files"],
+            cwd=root,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+        )
+        cand_paths = [line.strip() for line in ls_proc.stdout.splitlines() if line.strip()]
+    else:
+        cand_paths = [
+            str(p.relative_to(root))
+            for p in root.rglob("*")
+            if p.is_file() and ".git" not in p.parts
+        ][:5000]
+    native_hyg = audit_no_tracked_native_binaries(cand_paths)
+
+    # IVIL hook self-check
+    from gauntlet.ivil import IvilSubject, run_ivil_self_calibration
+    from gauntlet.v4 import run_full_self_calibration
+
+    good_s = IvilSubject(
+        subject_id="boot_valid",
+        display_name="Boot Valid",
+        model_family="Boot",
+        backend_kind="fixture",
+        source_branch="palantiri",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=16,
+        causal_mask_fn=lambda: {"max_future_leak": 0.0, "future_sensitivity": 1.0},
+    )
+    bad_s = IvilSubject(
+        subject_id="boot_broken",
+        display_name="Boot Broken",
+        model_family="Boot",
+        backend_kind="fixture",
+        source_branch="palantiri",
+        source_commit="0" * 40,
+        device="cpu",
+        actual_param_count=16,
+        causal_mask_fn=dict,
+    )
+    g_hv = GauntletBridge.validate_ivil_subject_hooks(good_s)
+    b_hv = GauntletBridge.validate_ivil_subject_hooks(bad_s)
+    hook_selfcheck_ok = bool(g_hv["passed"] and (not b_hv["passed"]))
+
+    # GAUNTLET v4 + IVIL v3 self-calibrations in-process
+    cal_v4 = dict(run_full_self_calibration())
+    cal_ivil = dict(run_ivil_self_calibration())
+
+    gates = {
+        "doctor": bool(doctor_rep.get("green_signal", False)),
+        "native_binary_hygiene": bool(native_hyg.get("passed", False)),
+        "ivil_hook_selfcheck": hook_selfcheck_ok,
+        "gauntlet_v4_calibration": bool(cal_v4.get("passed", False)),
+        "gauntlet_ivil_calibration": bool(cal_ivil.get("passed", False)),
+    }
+    passed = all(gates.values())
+    body = {
+        "schema": "anra-planthir-boot-receipt-v1",
+        "passed": passed,
+        "status": "BOOT_GREEN" if passed else "BOOT_FAILED",
+        "platform_level": 10,
+        "elapsed_seconds": round(_time.perf_counter() - t0, 3),
+        "gates": gates,
+        "focus": list(focus),
+        "doctor_summary": {
+            "status": doctor_rep.get("status"),
+            "level10_shields": (doctor_rep.get("checks", {}).get("level10_scientific_shield") or {}).get("passed_shields"),
+            "production_shields": (doctor_rep.get("checks", {}).get("production_hardening_shield") or {}).get("passed_shields"),
+        },
+        "native_binary_hygiene": {
+            "passed": native_hyg["passed"],
+            "checked_count": native_hyg["checked_count"],
+            "violation_count": native_hyg["violation_count"],
+        },
+        "gauntlet_calibrations": {
+            "v4_passed": bool(cal_v4.get("passed", False)),
+            "v4_count": int(cal_v4.get("calibrated_count", 0)),
+            "ivil_passed": bool(cal_ivil.get("passed", False)),
+            "ivil_count": int(cal_ivil.get("total_probes", 0)),
+        },
+        "brief_catalog_digest": brief_rep.get("catalog_digest"),
+        "resolved_capabilities": design_rep.get("resolved_order"),
+    }
+    body["receipt_sha256"] = _hashlib.sha256(
+        json.dumps(body, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+    ).hexdigest()
+
+    if out_dir is not None:
+        od = Path(out_dir)
+        od.mkdir(parents=True, exist_ok=True)
+        (od / "BOOT_RECEIPT.json").write_text(json.dumps(body, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        (od / "doctor.json").write_text(json.dumps(doctor_rep, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+        (od / "brief.md").write_text(str(brief_rep.get("brief_markdown", "")), encoding="utf-8")
+        body["boot_receipt_path"] = str(od / "BOOT_RECEIPT.json")
+    return body
+
+
 __all__ = [
     "InspectionError",
     "LEGACY_GPU_ERROR",
@@ -2029,5 +2215,6 @@ __all__ = [
     "inspect_run",
     "planthir_doctor",
     "planthir_spec_schema",
+    "run_boot_all",
     "validate_spec_document",
 ]

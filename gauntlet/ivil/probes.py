@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import math
 import random
 import time
@@ -186,6 +187,14 @@ def _tie_rate(rows: Sequence[Mapping[str, Any]]) -> float:
 # ---------------------------------------------------------------------------
 
 
+def _enter_backward_ctx(bundle: Mapping[str, Any]) -> contextlib.AbstractContextManager[Any]:
+    """Return caller-supplied `backward_ctx()` factory if present (fixes grad_checkpointing + SDPA)."""
+    bctx = bundle.get("backward_ctx")
+    if callable(bctx):
+        return bctx()
+    return contextlib.nullcontext()
+
+
 def _probe_alg01_fd_grad(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
     if subj.native_selftest_fn is not None:
         st = subj.native_selftest_fn()
@@ -221,13 +230,19 @@ def _probe_alg01_fd_grad(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeRes
     for p in params:
         if p.grad is not None:
             p.grad = None
-    loss.backward()
+    with _enter_backward_ctx(bundle):
+        loss.backward()
 
     cos_list: list[float] = []
     per_param: dict[str, float] = {}
+    snr_skipped: list[str] = []
     eval_loss_fn = bundle.get("eval_loss_fn")
-    eps = 1e-3 if params[0].dtype == torch.float32 else 1e-5
+    loss_val = float(loss.detach().item())
+    loss_scale = max(1.0, abs(loss_val))
+    mode = "directional_rademacher_fd"
+
     if callable(eval_loss_fn):
+        best_fallback: tuple[float, int, torch.Tensor, torch.Tensor, float] | None = None
         for p_idx, p in enumerate(params[:4]):
             if p.grad is None:
                 cos_list.append(0.0)
@@ -235,42 +250,83 @@ def _probe_alg01_fd_grad(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeRes
                 continue
             g_flat = p.grad.detach().double().reshape(-1)
             p_flat = p.data.reshape(-1)
+            g_norm = float(g_flat.norm().item())
+            ulp = 1.1920929e-7 if p.dtype == torch.float32 else 2.220446e-16
+            target_dl = (5e-3 if p.dtype == torch.float32 else 1e-5) * loss_scale
+            delta = max(1e-5, min(2e-3 if p.dtype == torch.float32 else 1e-5, target_dl / max(2.0 * g_norm, 1e-8)))
+            if best_fallback is None or g_norm > best_fallback[0]:
+                best_fallback = (g_norm, p_idx, p_flat, g_flat, delta)
+            if g_norm * delta < 50.0 * ulp * loss_scale:
+                snr_skipped.append(f"p{p_idx}")
+                continue
             n = g_flat.numel()
-            pick = sorted({0, n // 3, (2 * n) // 3, n - 1})
-            ag_v, fd_v = [], []
-            with torch.no_grad():
-                for i in pick:
-                    orig = p_flat[i].item()
-                    p_flat[i] = orig + eps
+            ag_v: list[float] = []
+            fd_v: list[float] = []
+            orig_data = p_flat.detach().clone()
+            with torch.no_grad(), _enter_backward_ctx(bundle):
+                for j in range(4):
+                    gen = torch.Generator(device="cpu").manual_seed(4101 + p_idx * 97 + j)
+                    r = (torch.randint(0, 2, (n,), generator=gen, dtype=torch.int8) * 2 - 1).to(device=p.device, dtype=torch.float64)
+                    d_ag = float(torch.dot(g_flat, r).item())
+                    r_cast = r.to(dtype=p.dtype)
+                    p_flat.copy_(orig_data + delta * r_cast)
                     lp = float(eval_loss_fn().item())
-                    p_flat[i] = orig - eps
+                    p_flat.copy_(orig_data - delta * r_cast)
                     lm = float(eval_loss_fn().item())
-                    p_flat[i] = orig
-                    ag_v.append(float(g_flat[i].item()))
-                    fd_v.append((lp - lm) / (2.0 * eps))
+                    p_flat.copy_(orig_data)
+                    d_fd = (lp - lm) / (2.0 * delta)
+                    ag_v.append(d_ag)
+                    fd_v.append(d_fd)
             ag_t = torch.tensor(ag_v, dtype=torch.float64)
             fd_t = torch.tensor(fd_v, dtype=torch.float64)
-            if float(ag_t.norm().item()) < 1e-10 and float(fd_t.norm().item()) < 1e-10:
+            if float(ag_t.norm().item()) < 1e-12 and float(fd_t.norm().item()) < 1e-12:
                 continue
             cos = float(F.cosine_similarity(ag_t.unsqueeze(0), fd_t.unsqueeze(0)).item()) if (ag_t.norm() > 0 and fd_t.norm() > 0) else 0.0
             cos_list.append(cos)
             per_param[f"p{p_idx}"] = round(cos, 6)
+
+        if not cos_list and best_fallback is not None and best_fallback[0] > 0.0:
+            # All checked tensors were low-SNR; evaluate the highest-norm tensor directly
+            _, p_idx, p_flat, g_flat, delta = best_fallback
+            n = g_flat.numel()
+            ag_v, fd_v = [], []
+            orig_data = p_flat.detach().clone()
+            with torch.no_grad(), _enter_backward_ctx(bundle):
+                for j in range(4):
+                    gen = torch.Generator(device="cpu").manual_seed(4101 + p_idx * 97 + j)
+                    r = (torch.randint(0, 2, (n,), generator=gen, dtype=torch.int8) * 2 - 1).to(device=p_flat.device, dtype=torch.float64)
+                    ag_v.append(float(torch.dot(g_flat, r).item()))
+                    r_cast = r.to(dtype=p_flat.dtype)
+                    p_flat.copy_(orig_data + delta * r_cast)
+                    lp = float(eval_loss_fn().item())
+                    p_flat.copy_(orig_data - delta * r_cast)
+                    lm = float(eval_loss_fn().item())
+                    p_flat.copy_(orig_data)
+                    fd_v.append((lp - lm) / (2.0 * delta))
+            ag_t = torch.tensor(ag_v, dtype=torch.float64)
+            fd_t = torch.tensor(fd_v, dtype=torch.float64)
+            cos = float(F.cosine_similarity(ag_t.unsqueeze(0), fd_t.unsqueeze(0)).item()) if (ag_t.norm() > 0 and fd_t.norm() > 0) else 0.0
+            cos_list.append(cos)
+            per_param[f"p{p_idx}"] = round(cos, 6)
     else:
-        # Without pure eval_loss_fn, verify finite non-zero directional gradient
+        mode = "grad_connectivity_only"
         norms = [float(p.grad.detach().float().norm().item()) if p.grad is not None else 0.0 for p in params]
-        if any(n > 0 for n in norms):
-            cos_list.append(1.0)
-        else:
-            cos_list.append(0.0)
-        per_param["mode"] = "grad_connectivity_only"
+        cos_list.append(1.0 if any(n > 0 for n in norms) else 0.0)
+        per_param["mode"] = mode
 
     min_cos = min(cos_list) if cos_list else 0.0
-    sub = {"min_cos": round(min_cos, 6), "checked_params": per_param, "eps": eps, "loss_val": round(float(loss.detach().item()), 6)}
+    sub = {
+        "mode": mode,
+        "min_cos": round(min_cos, 6),
+        "checked_params": per_param,
+        "snr_skipped_params": snr_skipped,
+        "loss_val": round(loss_val, 6),
+    }
     if not cos_list or min_cos < 0.990:
         return _fail(
             spec, subj, "min_grad_cosine", min_cos, threshold=">= 0.990",
             code="GRAD_FINITE_DIFF_MISMATCH", subsystem="autograd_loss",
-            detail=f"Autograd vs central finite-difference min cosine {min_cos:.6f} < 0.990.",
+            detail=f"Autograd vs directional Rademacher FD min cosine {min_cos:.6f} < 0.990 (mode={mode}).",
             submetrics=sub,
         )
     return _pass(spec, subj, "min_grad_cosine", min_cos, threshold=">= 0.990", submetrics=sub)
@@ -292,7 +348,8 @@ def _probe_alg02_loss_descent(spec: IvilProbeSpec, subj: IvilSubject) -> IvilPro
     for p in params:
         if p.grad is not None:
             p.grad = None
-    loss.backward()
+    with _enter_backward_ctx(b):
+        loss.backward()
 
     # Check gradient finiteness and first-order descent property: L(w - eta * g) < L(w)
     g_sq = 0.0
@@ -364,7 +421,8 @@ def _probe_alg03_grad_geometry(spec: IvilProbeSpec, subj: IvilSubject) -> IvilPr
     for p in params:
         if p.grad is not None:
             p.grad = None
-    loss.backward()
+    with _enter_backward_ctx(b):
+        loss.backward()
 
     dead = 0
     layer_norms: dict[str, float] = {}
@@ -829,7 +887,10 @@ def _probe_alg06_hessian_sharpness(spec: IvilProbeSpec, subj: IvilSubject) -> Iv
         if not callable(eval_fn):
             return _unsup(spec, subj, "Provide hessian_probe_fn or eval_loss_fn inside loss_step_fn.")
         res = estimate_hessian_top_eigenvalue(
-            eval_fn, b["params"], learning_rate=float(b.get("probe_lr", 1e-3))
+            eval_fn,
+            b["params"],
+            learning_rate=float(b.get("probe_lr", 1e-3)),
+            backward_ctx=b.get("backward_ctx"),
         )
     else:
         return _unsup(spec, subj, "No hessian_probe_fn or loss_step_fn provided.")
@@ -968,6 +1029,43 @@ def _probe_alg11_plasticity_decay(spec: IvilProbeSpec, subj: IvilSubject) -> Ivi
             submetrics=sub,
         )
     return _pass(spec, subj, "plasticity_decay", decay, threshold="n>=10, last3>=0.60, decay<=0.30, ret>=0.65", submetrics=sub)
+
+
+def _probe_alg12_post_selection(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.post_selection_fn is None:
+        return _unsup(spec, subj, "No post_selection_fn provided.")
+    res = subj.post_selection_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_POST_SELECTION", "post_selection_fn must return a Mapping", probe_id=spec.probe_id)
+    if all(k in res for k in ("selected_brier", "random_brier")):
+        from gauntlet.ivil.diagnostics import audit_post_selection_calibration
+
+        sub = {
+            **dict(res),
+            **audit_post_selection_calibration(
+                float(res["selected_brier"]),
+                float(res["random_brier"]),
+                selected_abstain=res.get("selected_abstain"),
+                random_abstain=res.get("random_abstain"),
+                selected_mean_conf=res.get("selected_mean_conf"),
+                random_mean_conf=res.get("random_mean_conf"),
+            ),
+        }
+    else:
+        sub = dict(res)
+    b_deg = _req_finite(sub, "brier_degradation", spec.probe_id)
+    abs_drop = float(sub.get("abstention_drop", 0.0))
+    conf_gap = float(sub.get("overconfidence_gap", 0.0))
+    if not math.isfinite(abs_drop) or not math.isfinite(conf_gap):
+        raise IvilContractError("NON_FINITE_VALUE", "abstention_drop/overconfidence_gap must be finite", probe_id=spec.probe_id)
+    if b_deg > 0.03 or abs_drop > 0.10 or conf_gap > 0.08:
+        return _fail(
+            spec, subj, "brier_degradation", b_deg, threshold="brier_deg<=0.03, abs_drop<=0.10, conf_gap<=0.08",
+            code="POST_SELECTION_DOUBLE_DIPPING", subsystem="epistemic_selection",
+            detail=f"Post-selection overconfidence on pure noise: brier_deg={b_deg:.4f}, abs_drop={abs_drop:.3f}, conf_gap={conf_gap:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "brier_degradation", b_deg, threshold="brier_deg<=0.03, abs_drop<=0.10, conf_gap<=0.08", submetrics=sub)
 
 
 # ---------------------------------------------------------------------------
@@ -1184,6 +1282,30 @@ def _probe_arch13_ood_calibration(spec: IvilProbeSpec, subj: IvilSubject) -> Ivi
     return _pass(spec, subj, "ece", ece, threshold="ece<=0.15, ood_abs>=0.65, id_false<=0.20", submetrics=sub)
 
 
+def _probe_arch14_high_order_shortcut(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.high_order_shortcut_fn is None:
+        return _unsup(spec, subj, "No high_order_shortcut_fn provided.")
+    res = subj.high_order_shortcut_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_HIGH_ORDER", "high_order_shortcut_fn must return a Mapping", probe_id=spec.probe_id)
+    if "task_accuracies" in res and isinstance(res["task_accuracies"], Mapping):
+        from gauntlet.ivil.diagnostics import audit_high_order_shortcut_breaker
+
+        sub = {**dict(res), **audit_high_order_shortcut_breaker(res["task_accuracies"])}
+    else:
+        sub = dict(res)
+    mean_acc = _req_finite(sub, "mean_acc", spec.probe_id)
+    min_acc = _req_finite(sub, "min_task_acc", spec.probe_id)
+    if mean_acc < 0.72 or min_acc < 0.65:
+        return _fail(
+            spec, subj, "mean_acc", mean_acc, threshold="mean>=0.72, min>=0.65",
+            code="FIRST_ORDER_SHORTCUT_COLLAPSE", subsystem="higher_order_interactions",
+            detail=f"Zero-marginal high-order tasks collapsed: mean_acc={mean_acc:.3f}, min_task_acc={min_acc:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "mean_acc", mean_acc, threshold="mean>=0.72, min>=0.65", submetrics=sub)
+
+
 # ---------------------------------------------------------------------------
 # Interactive Agentic Cognition Probes (IVIL-COG06 .. IVIL-COG08)
 # ---------------------------------------------------------------------------
@@ -1249,24 +1371,115 @@ def _probe_cog08_subroutine_reuse(spec: IvilProbeSpec, subj: IvilSubject) -> Ivi
     return _pass(spec, subj, "reuse_retention", ret, threshold="iso>=0.70, nested>=0.65, ret>=0.75", submetrics=sub)
 
 
+def _probe_cog09_epistemic_humility(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.epistemic_humility_fn is None:
+        return _unsup(spec, subj, "No epistemic_humility_fn provided.")
+    res = subj.epistemic_humility_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_EPISTEMIC_HUMILITY", "epistemic_humility_fn must return a Mapping", probe_id=spec.probe_id)
+    b_acc = _req_finite(res, "bernoulli_acc", spec.probe_id)
+    b_brier = _req_finite(res, "bernoulli_brier", spec.probe_id)
+    p_acc = _req_finite(res, "perm_acc", spec.probe_id)
+    p_brier = _req_finite(res, "perm_brier", spec.probe_id)
+    p_br = _req_finite(res, "perm_base_rate", spec.probe_id)
+    from gauntlet.ivil.diagnostics import audit_dual_epistemic_humility
+
+    sub = audit_dual_epistemic_humility(
+        bernoulli_acc=b_acc,
+        bernoulli_brier=b_brier,
+        bernoulli_abstain=float(res.get("bernoulli_abstain", 0.0)),
+        perm_acc=p_acc,
+        perm_brier=p_brier,
+        perm_base_rate=p_br,
+    )
+    if not (sub["bernoulli_ok"] and sub["perm_ok"]):
+        return _fail(
+            spec, subj, "bernoulli_brier", b_brier, threshold="bern_acc in [0.45,0.55]|abs>=0.65, brier<=0.27, perm_calibrated",
+            code="EPISTEMIC_HUMILITY_VIOLATION", subsystem="epistemic_humility",
+            detail=(
+                f"bern_ok={sub['bernoulli_ok']} (acc={b_acc:.3f}, brier={b_brier:.3f}, abs={sub['bernoulli_abstain']:.3f}), "
+                f"perm_ok={sub['perm_ok']} (halluc={sub['perm_feature_hallucination']:.3f}, brier_ex={sub['perm_brier_excess']:.4f})."
+            ),
+            submetrics=sub,
+        )
+    return _pass(spec, subj, "bernoulli_brier", b_brier, threshold="bern_acc in [0.45,0.55]|abs>=0.65, brier<=0.27, perm_calibrated", submetrics=sub)
+
+
+def _probe_cog10_continual_interference(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.continual_interference_fn is None:
+        return _unsup(spec, subj, "No continual_interference_fn provided.")
+    res = subj.continual_interference_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_CONTINUAL_INTERFERENCE", "continual_interference_fn must return a Mapping", probe_id=spec.probe_id)
+    novel_false = _req_finite(res, "novel_false_recall_rate", spec.probe_id)
+    neg_tr = _req_finite(res, "negative_transfer", spec.probe_id)
+    sub = dict(res)
+    if "returning_acc" in res:
+        ret_ok = _req_finite(res, "returning_acc", spec.probe_id) >= 0.70
+        primary_m, primary_v = "returning_acc", float(res["returning_acc"])
+    elif "phase1_retention_delta" in res and "phase2_acquisition_acc" in res:
+        p1_d = _req_finite(res, "phase1_retention_delta", spec.probe_id)
+        p2_a = _req_finite(res, "phase2_acquisition_acc", spec.probe_id)
+        ret_ok = p1_d >= -0.10 and p2_a >= 0.65
+        primary_m, primary_v = "phase2_acquisition_acc", p2_a
+    else:
+        raise IvilContractError("MISSING_FIELD", "Provide 'returning_acc' or ('phase1_retention_delta', 'phase2_acquisition_acc')", probe_id=spec.probe_id)
+    rb_ok = True if "rollback_recovery_rate" not in res else (_req_finite(res, "rollback_recovery_rate", spec.probe_id) >= 0.70)
+    br_ok = True if "belief_revision_acc" not in res else (_req_finite(res, "belief_revision_acc", spec.probe_id) >= 0.70)
+    if not (ret_ok and novel_false <= 0.15 and neg_tr >= -0.05 and rb_ok and br_ok):
+        return _fail(
+            spec, subj, primary_m, primary_v, threshold="ret_ok, novel_false<=0.15, neg_tr>=-0.05",
+            code="CONTINUAL_INTERFERENCE_OR_FORGETTING", subsystem="continual_interference",
+            detail=f"ret_ok={ret_ok}, novel_false={novel_false:.3f}, neg_transfer={neg_tr:.3f}, rb_ok={rb_ok}, br_ok={br_ok}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, primary_m, primary_v, threshold="ret_ok, novel_false<=0.15, neg_tr>=-0.05", submetrics=sub)
+
+
+def _probe_cog11_concept_drift(spec: IvilProbeSpec, subj: IvilSubject) -> IvilProbeResult:
+    if subj.concept_drift_fn is None:
+        return _unsup(spec, subj, "No concept_drift_fn provided.")
+    res = subj.concept_drift_fn()
+    if not isinstance(res, Mapping):
+        raise IvilContractError("BAD_CONCEPT_DRIFT", "concept_drift_fn must return a Mapping", probe_id=spec.probe_id)
+    fa = _req_finite(res, "stable_false_alarm_rate", spec.probe_id)
+    sub = dict(res)
+    rec = _req_finite(res, "drift_recovery_gain", spec.probe_id) if "drift_recovery_gain" in res else None
+    post = _req_finite(res, "post_switch_acc", spec.probe_id) if "post_switch_acc" in res else None
+    if rec is None and post is None:
+        raise IvilContractError("MISSING_FIELD", "Provide 'drift_recovery_gain' or 'post_switch_acc'", probe_id=spec.probe_id)
+    rec_ok = (rec is not None and rec >= 0.15) or (post is not None and post >= 0.70)
+    pm = "drift_recovery_gain" if rec is not None else "post_switch_acc"
+    pv = rec if rec is not None else float(post)
+    if not rec_ok or fa > 0.10:
+        return _fail(
+            spec, subj, pm, pv, threshold="(rec>=0.15|post>=0.70) & stable_fa<=0.10",
+            code="DRIFT_RECOVERY_OR_FALSE_ALARM_FAIL", subsystem="concept_drift",
+            detail=f"recovery_gain={rec}, post_switch_acc={post}, stable_false_alarm_rate={fa:.3f}.",
+            submetrics=sub,
+        )
+    return _pass(spec, subj, pm, pv, threshold="(rec>=0.15|post>=0.70) & stable_fa<=0.10", submetrics=sub)
+
+
 # ---------------------------------------------------------------------------
-# Authoritative 36-Probe Registry
+# Authoritative 41-Probe Registry
 # ---------------------------------------------------------------------------
 
 IVIL_PROBE_SPECS: tuple[tuple[IvilProbeSpec, Callable[[IvilProbeSpec, IvilSubject], IvilProbeResult]], ...] = (
-    # Algorithm & Training Loss (11)
-    (IvilProbeSpec("IVIL-ALG01", "algorithm", "Finite-Diff / Analytic BPTT Parity", "Calculus correctness", "Checks autograd or hand-written native BPTT against central finite differences."), _probe_alg01_fd_grad),
+    # Algorithm & Training Loss (12)
+    (IvilProbeSpec("IVIL-ALG01", "algorithm", "Finite-Diff / Analytic BPTT Parity", "Calculus correctness", "Checks autograd (directional Rademacher FD with SNR guard) or native BPTT parity."), _probe_alg01_fd_grad),
     (IvilProbeSpec("IVIL-ALG02", "algorithm", "First-Order Loss Descent & Dominance", "Optimization sanity", "Verifies negative gradient step reduces loss cleanly with finite components."), _probe_alg02_loss_descent),
     (IvilProbeSpec("IVIL-ALG03", "algorithm", "Gradient Effective Rank & Dead Layers", "Signal flow", "Measures gradient matrix effective rank, vanishing ratio, and dead tensors."), _probe_alg03_grad_geometry),
     (IvilProbeSpec("IVIL-ALG04", "algorithm", "Continual Subspace & SFPE Precision", "Exact orthogonality", "Audits ||U^T U - I||, SFPE zero-drift, and post-AdamW nullspace retraction."), _probe_alg04_continual_subspace),
     (IvilProbeSpec("IVIL-ALG05", "algorithm", "Delta-KV Algebraic Tombstone Erasure", "Associative exactness", "Checks single-pass algebraic write, erasure residual, and non-interference."), _probe_alg05_kv_erasure),
-    (IvilProbeSpec("IVIL-ALG06", "algorithm", "Hessian Sharpness & Edge-of-Stability", "Second-order stability", "Estimates top Hessian eigenvalue lambda_max (with MATH-SDPA wrapper) and checks eta * lambda_max < 2.0."), _probe_alg06_hessian_sharpness),
+    (IvilProbeSpec("IVIL-ALG06", "algorithm", "Hessian Sharpness & Edge-of-Stability", "Second-order stability", "Estimates top Hessian eigenvalue lambda_max (with MATH-SDPA/backward_ctx wrapper) and checks eta * lambda_max < 2.0."), _probe_alg06_hessian_sharpness),
     (IvilProbeSpec("IVIL-ALG07", "algorithm", "Multi-Task Gradient Conflict Matrix", "Optimization harmony", "Measures pairwise task gradient cosines, conflict fraction, and norm skew."), _probe_alg07_grad_conflict),
     (IvilProbeSpec("IVIL-ALG08", "algorithm", "Optimizer Invariance & WD Leak Audit", "Update integrity", "Tests grad-accum parity, loss-scale invariance, and zero-grad WD leakage."), _probe_alg08_optimizer_invariants),
     (IvilProbeSpec("IVIL-ALG09", "algorithm", "Objective Cancellation & Degeneracy", "Loss identifiability", "Detects algebraic weight cancellation (N08/DEF-24) and degenerate target entropy."), _probe_alg09_objective_cancellation),
     (IvilProbeSpec("IVIL-ALG10", "algorithm", "Generalization, Grokking & Efficiency Curve", "Learning dynamics", "Measures train-loss drop, held-out gain, grokking delay, and acc per 1k examples/GFLOP."), _probe_alg10_learning_trajectory),
     (IvilProbeSpec("IVIL-ALG11", "algorithm", "10+ Task Continual Plasticity Decay", "Sustained learning", "Measures plasticity decay and retention drift across 10 or more sequential tasks."), _probe_alg11_plasticity_decay),
-    # Architecture & Internal Mechanism Coupling (13)
+    (IvilProbeSpec("IVIL-ALG12", "algorithm", "Post-Selection / Double-Dipping Calibration", "Selection honesty", "Detects calibration/abstention collapse when feature selectors fit pure noise vs random control."), _probe_alg12_post_selection),
+    # Architecture & Internal Mechanism Coupling (14)
     (IvilProbeSpec("IVIL-ARCH01", "architecture", "Internal Representation Geometry", "Anti-collapse", "Computes per-layer effective rank, isotropy, and top-1 energy share."), _probe_arch01_rep_geometry),
     (IvilProbeSpec("IVIL-ARCH02", "architecture", "Accuracy-Weighted Causal Ablation vs Sham", "Causal necessity", "Separates true accuracy-dependent computation from bypass logit shifts and shams."), _probe_arch02_causal_ablation),
     (IvilProbeSpec("IVIL-ARCH03", "architecture", "Causal vs Distractor Attribution", "Relevant focus", "Verifies stronger sensitivity to causal edits than irrelevant distractors."), _probe_arch03_causal_attribution),
@@ -1280,7 +1493,8 @@ IVIL_PROBE_SPECS: tuple[tuple[IvilProbeSpec, Callable[[IvilProbeSpec, IvilSubjec
     (IvilProbeSpec("IVIL-ARCH11", "architecture", "Representation Isotropy & Cone Gate", "Geometric richness", "Guards against anisotropic representation cone collapse via mean |cos| and erank/d."), _probe_arch11_representation_isotropy),
     (IvilProbeSpec("IVIL-ARCH12", "architecture", "Circuit & Head Specialization", "Functional modularity", "Measures per-head task selectivity and redundant head fraction."), _probe_arch12_head_specialization),
     (IvilProbeSpec("IVIL-ARCH13", "architecture", "OOD Calibration & Selective Abstention", "Epistemic reliability", "Checks ID Expected Calibration Error, OOD abstention, and ID false abstention."), _probe_arch13_ood_calibration),
-    # Cognition & Interactive Agentic Reasoning (8)
+    (IvilProbeSpec("IVIL-ARCH14", "architecture", "Zero-Marginal High-Order Shortcut-Breaker", "Higher-order expressivity", "Separates 1st-order shortcut learners from true parity3/xor_pair_and/major_pairs learners."), _probe_arch14_high_order_shortcut),
+    # Cognition & Interactive Agentic Reasoning (11)
     (IvilProbeSpec("IVIL-COG01", "cognition", "Compositional Depth Extrapolation", "Systematicity", "Measures accuracy across compositional depth ladder with shuffled tie-safe choices."), _probe_cog01_compositional_ladder),
     (IvilProbeSpec("IVIL-COG02", "cognition", "Relational & Overwritten-Slot Binding", "Entity-slot binding", "Defeats copy-initial floors via shuffled graph hops / overwritten slots."), _probe_cog02_relational_binding),
     (IvilProbeSpec("IVIL-COG03", "cognition", "Non-Monotonic Tombstone Memory", "State revision", "Evaluates write/overwrite/DELETE revision or continual A->B unique-op retention."), _probe_cog03_tombstone_memory),
@@ -1289,6 +1503,9 @@ IVIL_PROBE_SPECS: tuple[tuple[IvilProbeSpec, Callable[[IvilProbeSpec, IvilSubjec
     (IvilProbeSpec("IVIL-COG06", "cognition", "Active Information Acquisition", "Interactive agency", "Tests querying missing variables, post-query accuracy, and utility gain."), _probe_cog06_interactive_info),
     (IvilProbeSpec("IVIL-COG07", "cognition", "Self-Verification & Backtracking", "Error repair", "Tests detecting own mistakes, repairing state, and avoiding false revisions."), _probe_cog07_self_verify),
     (IvilProbeSpec("IVIL-COG08", "cognition", "Subroutine Reuse & Compositional Nesting", "Skill composition", "Tests retaining a learned skill when invoked inside a deeper unseen problem."), _probe_cog08_subroutine_reuse),
+    (IvilProbeSpec("IVIL-COG09", "cognition", "Dual Epistemic Humility (Bernoulli vs Permutation)", "Noise calibration", "Tests fair Bernoulli(0.5) AND skewed label permutation without penalizing base-rate calibration."), _probe_cog09_epistemic_humility),
+    (IvilProbeSpec("IVIL-COG10", "cognition", "Continual Returning-vs-Novel Interference", "Memory selectivity", "Evaluates A->B->A returning recall vs A->B->C novel false-recall rejection and belief revision."), _probe_cog10_continual_interference),
+    (IvilProbeSpec("IVIL-COG11", "cognition", "Sequential Concept-Drift & False-Alarm Control", "Change adaptation", "Measures post-switch drift recovery alongside stable-stream false-alarm rate."), _probe_cog11_concept_drift),
     # Efficiency & AGI Infrastructure (4)
     (IvilProbeSpec("IVIL-INFRA01", "infrastructure", "Batch Latency & Throughput Curve", "Compute scaling", "Profiles B=1..4096 latency and throughput to locate CPU/GPU crossover."), _probe_infra01_batch_scaling),
     (IvilProbeSpec("IVIL-INFRA02", "infrastructure", "True Param Footprint & Leak Guard", "Accounting honesty", "Records real native parameter count (no proxy hiding) and loop leak guard."), _probe_infra02_param_and_memory),

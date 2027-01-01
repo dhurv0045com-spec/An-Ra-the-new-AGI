@@ -314,6 +314,37 @@ def run_ivil_self_calibration() -> dict[str, Any]:
         {"subroutine_reuse_fn": lambda: {"isolated_acc": 0.90, "nested_acc": 0.25, "reuse_retention": 0.278}},
         {"subroutine_reuse_fn": lambda: {"isolated_acc": float("nan"), "nested_acc": 0.8, "reuse_retention": 0.8}},
     )
+    # IVIL v3.1 probes (IVIL-ALG12, IVIL-ARCH14, IVIL-COG09..11)
+    _reg(
+        "IVIL-ALG12",
+        {"post_selection_fn": lambda: {"selected_brier": 0.251, "random_brier": 0.250, "selected_abstain": 0.90, "random_abstain": 0.92, "selected_mean_conf": 0.52, "random_mean_conf": 0.51}},
+        {"post_selection_fn": lambda: {"selected_brier": 0.340, "random_brier": 0.250, "selected_abstain": 0.40, "random_abstain": 0.90, "selected_mean_conf": 0.78, "random_mean_conf": 0.51}},
+        {"post_selection_fn": lambda: {"brier_degradation": float("nan")}},
+    )
+    _reg(
+        "IVIL-ARCH14",
+        {"high_order_shortcut_fn": lambda: {"task_accuracies": {"parity3": 0.84, "xor_pair_and": 0.82, "major_pairs": 0.79}}},
+        {"high_order_shortcut_fn": lambda: {"task_accuracies": {"parity3": 0.51, "xor_pair_and": 0.49, "major_pairs": 0.50}}},
+        {"high_order_shortcut_fn": lambda: {"mean_acc": float("nan"), "min_task_acc": 0.5}},
+    )
+    _reg(
+        "IVIL-COG09",
+        {"epistemic_humility_fn": lambda: {"bernoulli_acc": 0.50, "bernoulli_brier": 0.25, "bernoulli_abstain": 0.85, "perm_acc": 0.557, "perm_brier": 0.2466, "perm_base_rate": 0.55}},
+        {"epistemic_humility_fn": lambda: {"bernoulli_acc": 0.62, "bernoulli_brier": 0.35, "bernoulli_abstain": 0.05, "perm_acc": 0.75, "perm_brier": 0.35, "perm_base_rate": 0.55}},
+        {"epistemic_humility_fn": lambda: {"bernoulli_acc": float("nan"), "bernoulli_brier": 0.25, "perm_acc": 0.5, "perm_brier": 0.25, "perm_base_rate": 0.5}},
+    )
+    _reg(
+        "IVIL-COG10",
+        {"continual_interference_fn": lambda: {"returning_acc": 0.88, "novel_false_recall_rate": 0.04, "negative_transfer": 0.01, "rollback_recovery_rate": 0.90, "belief_revision_acc": 0.86}},
+        {"continual_interference_fn": lambda: {"returning_acc": 0.35, "novel_false_recall_rate": 0.55, "negative_transfer": -0.25, "rollback_recovery_rate": 0.20, "belief_revision_acc": 0.30}},
+        {"continual_interference_fn": lambda: {"returning_acc": float("nan"), "novel_false_recall_rate": 0.0, "negative_transfer": 0.0}},
+    )
+    _reg(
+        "IVIL-COG11",
+        {"concept_drift_fn": lambda: {"drift_recovery_gain": 0.32, "post_switch_acc": 0.85, "stable_false_alarm_rate": 0.03}},
+        {"concept_drift_fn": lambda: {"drift_recovery_gain": 0.02, "post_switch_acc": 0.42, "stable_false_alarm_rate": 0.35}},
+        {"concept_drift_fn": lambda: {"drift_recovery_gain": float("nan"), "stable_false_alarm_rate": 0.0}},
+    )
 
     # Note: IVIL-INFRA01 measures scaling curves honestly without imposing an arbitrary hardware floor.
     # For calibration, verify pass=valid curve, fail=explicit unsupported/NaN check handled cleanly below.
@@ -345,11 +376,59 @@ def run_ivil_self_calibration() -> dict[str, Any]:
         if not ok:
             failures.append({"probe_id": pid, **details[pid]})
 
+    # Mandatory grad_checkpointing=True + sdpa_kernel(MATH) backward_ctx calibration check
+    # Guards against CheckpointError in IVIL-ALG01/02/03/06 on S50/S100 models.
+    from torch.utils.checkpoint import checkpoint as torch_ckpt
+
+    from gauntlet.ivil.diagnostics import _math_sdpa_context
+
+    torch.manual_seed(43)
+    cp_qkv = nn.Linear(8, 24)
+    cp_out = nn.Linear(8, 4)
+    cp_x = torch.randn(2, 6, 8)
+    cp_y = torch.tensor([0, 1], dtype=torch.long)
+
+    def _ckpt_attn_block(inp: torch.Tensor) -> torch.Tensor:
+        q, k, v = cp_qkv(inp).chunk(3, dim=-1)
+        a = nn.functional.scaled_dot_product_attention(q.unsqueeze(1), k.unsqueeze(1), v.unsqueeze(1), is_causal=True)
+        return a.squeeze(1)
+
+    def _ckpt_loss_eval() -> torch.Tensor:
+        h = torch_ckpt(_ckpt_attn_block, cp_x, use_reentrant=False)
+        return nn.functional.cross_entropy(cp_out(h.mean(dim=1)), cp_y)
+
+    s_cp = _make_base_subject("grad_ckpt_sdpa_fixture")
+    s_cp.loss_step_fn = lambda: {
+        "loss": _eval_with_math_ctx(_ckpt_loss_eval, _math_sdpa_context),
+        "params": list(cp_qkv.parameters()) + list(cp_out.parameters()),
+        "eval_loss_fn": _ckpt_loss_eval,
+        "components": {"ce": _eval_with_math_ctx(_ckpt_loss_eval, _math_sdpa_context)},
+        "probe_lr": 1e-3,
+        "backward_ctx": _math_sdpa_context,
+    }
+    cp_ok = True
+    cp_errors: list[str] = []
+    for cp_pid in ("IVIL-ALG01", "IVIL-ALG02", "IVIL-ALG03", "IVIL-ALG06"):
+        sp, fn = next((s, f) for s, f in IVIL_PROBE_SPECS if s.probe_id == cp_pid)
+        vr = execute_ivil_probe(sp, fn, s_cp)
+        if vr.status != IvilStatus.PASS:
+            cp_ok = False
+            cp_errors.append(f"{cp_pid}:{vr.status.value}:{vr.reason}")
+    if not cp_ok:
+        failures.append({"probe_id": "GRAD_CHECKPOINT_SDPA", "calibrated": False, "errors": cp_errors})
+    else:
+        details["IVIL-ALG01"]["grad_checkpoint_sdpa"] = "PASS"
+
     return {
         "schema": IVIL_CALIBRATION_SCHEMA,
         "total_probes": len(IVIL_PROBE_SPECS),
-        "calibrated_count": len(IVIL_PROBE_SPECS) - len(failures),
+        "calibrated_count": len(IVIL_PROBE_SPECS) - sum(1 for f in failures if f["probe_id"] in details),
         "passed": len(failures) == 0,
         "failures": failures,
         "details": details,
     }
+
+
+def _eval_with_math_ctx(fn: Any, ctx_factory: Any) -> Any:
+    with ctx_factory():
+        return fn()

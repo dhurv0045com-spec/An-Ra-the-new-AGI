@@ -51,6 +51,7 @@ class LiveEvalContext:
     weighted_loss_fn: Callable[[Sequence[float]], torch.Tensor] | None = None
     train_step_fn: Callable[[str], torch.Tensor] | None = None
     arm_reports: Sequence[Mapping[str, Any]] = ()
+    baseline_model_id: str | None = None
     sealed_cases: Mapping[str, Any] | None = None
     limits: Mapping[str, Any] = field(default_factory=dict)
     comparisons_path: Path | None = None
@@ -60,6 +61,8 @@ class LiveEvalContext:
     eval_case_counts: dict[str, int] = field(default_factory=dict)
     eval_latencies_ms: dict[str, float] = field(default_factory=dict)
     case_outcomes: dict[str, bool] = field(default_factory=dict)
+    case_scores: dict[str, float] = field(default_factory=dict)
+    domain_axes: dict[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.initial_digest is None and self.adapter is not None:
@@ -249,10 +252,21 @@ def _build_stage_report(
     verdicts: Sequence[TesterVerdict],
     ctx: LiveEvalContext,
     elapsed_ms: float,
+    role: str | None = None,
+    domain_axes: Mapping[str, float] | None = None,
+    domain_axes_higher_is_better: Mapping[str, bool] | None = None,
+    case_scores: Mapping[str, float] | None = None,
+    score_higher_is_better: bool = True,
+    continual_metrics: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
     counts = _summarize_verdicts(verdicts)
     has_blocking = counts["FAIL"] > 0 or counts["ADAPTER_ERROR"] > 0
-    return {
+    failure_summary = [
+        f"{v.test_id}:{(v.root_cause or {}).get('code', v.status.value)}:{((v.root_cause or {}).get('detail') or v.reason or '')[:120]}"
+        for v in verdicts
+        if v.status in (VerdictStatus.FAIL, VerdictStatus.ADAPTER_ERROR)
+    ]
+    rep: dict[str, Any] = {
         "schema": "gauntlet-v4-stage-report",
         "stage": stage,
         "generated_at": datetime.now(UTC).isoformat(),
@@ -263,10 +277,25 @@ def _build_stage_report(
         "elapsed_ms": round(elapsed_ms, 2),
         "counts": counts,
         "preflight_passed": not has_blocking,
+        "failure_summary": failure_summary,
         "verdicts": [v.to_dict() for v in verdicts],
         "case_outcomes": dict(ctx.case_outcomes),
         "training_metadata": dict(ctx.adapter.training_metadata) if ctx.adapter is not None else {},
     }
+    if role is not None:
+        rep["role"] = str(role)
+    merged_axes = dict(domain_axes) if domain_axes is not None else dict(ctx.domain_axes)
+    if merged_axes:
+        rep["domain_axes"] = merged_axes
+    if domain_axes_higher_is_better is not None:
+        rep["domain_axes_higher_is_better"] = dict(domain_axes_higher_is_better)
+    merged_scores = dict(case_scores) if case_scores is not None else dict(ctx.case_scores)
+    if merged_scores:
+        rep["case_scores"] = merged_scores
+        rep["score_higher_is_better"] = bool(score_higher_is_better)
+    if continual_metrics is not None:
+        rep["continual_metrics"] = dict(continual_metrics)
+    return rep
 
 
 def run_stage0_preflight(
@@ -327,12 +356,19 @@ def run_stage1_checkpoint(
     out_dir: str | Path | None = None,
     leaderboard_path: str | Path | None = None,
     tester_overrides: Mapping[str, Callable[[TesterSpec, LiveEvalContext], TesterVerdict]] | None = None,
+    role: str | None = None,
+    domain_axes: Mapping[str, float] | None = None,
+    domain_axes_higher_is_better: Mapping[str, bool] | None = None,
+    case_scores: Mapping[str, float] | None = None,
+    score_higher_is_better: bool = True,
+    continual_metrics: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Stage 1 (Live GPU Checkpoint): Integrity, Architecture ablation/halting, Cognition (C01-C07), Efficiency."""
+    """Stage 1 (Live GPU Checkpoint): Integrity, Architecture ablation/halting, Cognition (C01-C11), Efficiency."""
     t0 = time.perf_counter()
     if batch_size is not None:
         adapter.batch_size = max(1, int(batch_size))
-    ctx = LiveEvalContext(adapter=adapter, limits=dict(limits or {}))
+    resolved_axes = dict(domain_axes) if domain_axes is not None else (adapter.get_domain_axes() or {})
+    ctx = LiveEvalContext(adapter=adapter, limits=dict(limits or {}), domain_axes=resolved_axes)
     overrides = dict(tester_overrides or {})
     verdicts: list[TesterVerdict] = []
     for spec, fn in V4_TESTER_SPECS:
@@ -350,6 +386,12 @@ def run_stage1_checkpoint(
         verdicts=verdicts,
         ctx=ctx,
         elapsed_ms=(time.perf_counter() - t0) * 1000.0,
+        role=role,
+        domain_axes=resolved_axes or None,
+        domain_axes_higher_is_better=domain_axes_higher_is_better,
+        case_scores=case_scores,
+        score_higher_is_better=score_higher_is_better,
+        continual_metrics=continual_metrics,
     )
     if out_dir is not None:
         paths = write_gpu_scorecard(rep, out_dir, leaderboard_path=leaderboard_path)
@@ -360,6 +402,7 @@ def run_stage1_checkpoint(
 def run_stage2_campaign(
     arm_reports: Sequence[Mapping[str, Any]],
     *,
+    baseline_model_id: str | None = None,
     sealed_cases: Mapping[str, Any] | None = None,
     out_dir: str | Path | None = None,
     leaderboard_path: str | Path | None = None,
@@ -368,6 +411,7 @@ def run_stage2_campaign(
 ) -> dict[str, Any]:
     """Stage 2 (Campaign End): Matched exposure, paired stats, regression matrix, sealed confirmation.
 
+    Requires explicit `role: "baseline" | "candidate"` on arm reports or `baseline_model_id=`.
     Persists comparisons incrementally (JSONL) and saves replay inputs for independent Stage 2 replay
     without retraining whenever `out_dir` (or explicit paths) is supplied.
     """
@@ -387,6 +431,7 @@ def run_stage2_campaign(
         replay_payload = {
             "schema": "gauntlet-v4-stage2-replay-inputs-v1",
             "saved_at": datetime.now(UTC).isoformat(),
+            "baseline_model_id": baseline_model_id,
             "arm_reports": [
                 dict(r) if isinstance(r, Mapping) else r
                 for r in arm_reports
@@ -395,7 +440,12 @@ def run_stage2_campaign(
         }
         replay_p.write_text(serialize_json(replay_payload), encoding="utf-8")
 
-    ctx = LiveEvalContext(arm_reports=list(arm_reports), sealed_cases=sealed_cases, comparisons_path=comp_p)
+    ctx = LiveEvalContext(
+        arm_reports=list(arm_reports),
+        baseline_model_id=baseline_model_id,
+        sealed_cases=sealed_cases,
+        comparisons_path=comp_p,
+    )
     verdicts = [_execute_tester_isolated(spec, fn, ctx) for spec, fn in V4_TESTER_SPECS if spec.stage == 2]
     rep = _build_stage_report(
         stage=2,
@@ -420,6 +470,7 @@ def run_stage2_campaign(
 def replay_stage2_from_saved(
     inputs_path: str | Path,
     *,
+    baseline_model_id: str | None = None,
     sealed_cases: Mapping[str, Any] | None = None,
     out_dir: str | Path | None = None,
     leaderboard_path: str | Path | None = None,
@@ -436,8 +487,10 @@ def replay_stage2_from_saved(
     arm_reports = payload.get("arm_reports")
     if not isinstance(arm_reports, Sequence) or isinstance(arm_reports, (str, bytes)):
         raise TypeError("Saved replay inputs missing valid 'arm_reports' sequence")
+    eff_base = baseline_model_id if baseline_model_id is not None else payload.get("baseline_model_id")
     rep = run_stage2_campaign(
         arm_reports,
+        baseline_model_id=eff_base,
         sealed_cases=sealed_cases,
         out_dir=out_dir,
         leaderboard_path=leaderboard_path,
@@ -455,6 +508,7 @@ def run_single_tester(
     weighted_loss_fn: Callable[[Sequence[float]], torch.Tensor] | None = None,
     train_step_fn: Callable[[str], torch.Tensor] | None = None,
     arm_reports: Sequence[Mapping[str, Any]] = (),
+    baseline_model_id: str | None = None,
     sealed_cases: Mapping[str, Any] | None = None,
     limits: Mapping[str, Any] | None = None,
 ) -> TesterVerdict:
@@ -467,6 +521,7 @@ def run_single_tester(
         weighted_loss_fn=weighted_loss_fn,
         train_step_fn=train_step_fn,
         arm_reports=arm_reports,
+        baseline_model_id=baseline_model_id,
         sealed_cases=sealed_cases,
         limits=dict(limits or {}),
     )

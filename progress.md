@@ -1686,3 +1686,10 @@ otebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb (owner must push
 - Expanded `GAUNTLET-NOVA` to `T1..T10`, added LPT dual-GPU load balancing, `CURRICULUM_VERSION` resume guard (rejects legacy v1 archives), and `--session-minutes 660`.
 - Verified `ruff`, `pytest` (**9/9 PASS**), RTX 4050 CUDA checks on `S20` (`774 MB`), `S50-sham` (`1020 MB`), `S100 Nova 1` (`1975 MB`), `S100 Nova 2` (`2478 MB`), and end-to-end pilot (`66s`, `T9=58.33`, `0 ADAPTER_ERROR`).
 - Repinned `notebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb` to `95cca694f6ea53576ce6a59a1049e0006d30f2c5` (`sha256=27e4ae352135...`).
+
+### 2027-01-01 | Antigravity | Sync Palantiri Level-10 Production Hardening & GAUNTLET v4.1/IVIL v3.1.0
+- Synced nra_v5/{planthir,palantiri,planter}, gauntlet/, 3-way mirrored manuals, GAUNTLET_AGENT.md, and Level-10/production/GAUNTLET test suites from palantiri (ebb48348) and upstream origin/gauntlet (498e7d3).
+- Preserved branch-specific experiments/, 
+otebooks/, gent.md, AGENTS.md, and prior progress.md history.
+- Verified on CPU via python -m anra_v5.palantiri boot-all: BOOT_GREEN (20/20 L10, 5/5 prod, 32/32 v4.1, 41/41 IVIL v3.1; based on d0c617b4, 1904/0 native hygiene, 5.469s, GAUNTLET diff=0). Live CUDA/TPU/native hardware sweeps remain pending.
+

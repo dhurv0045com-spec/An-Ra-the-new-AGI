@@ -76,6 +76,11 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
         "downgrade_if_missing": "No optimizer or learning-dynamics attribution",
         "palantiri_hooks": (
             "GenericExperimentTrainer",
+            "PalantiriExperimentSession",
+            "audit_token_starvation_and_compute_ledger",
+            "calibrate_and_lock_budget",
+            "deterministic_kernel_context",
+            "audit_optimizer_param_binding",
             "audit_matched_exposure",
             "verify_recovery_next_step_parity",
             "compute_incremental_invalidation",
@@ -153,6 +158,11 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
             "plan_remaining_updates_wave",
             "AttemptReservationLedger",
             "export_session_archives",
+            "audit_portable_archive_hygiene",
+            "verify_campaign_bundle_completeness",
+            "verify_commit_pushed_to_remote",
+            "run_boot_all",
+            "LaptopGuard",
             "TpuCampaignLauncher",
             "plan_tpu_v5e8_sessions",
             "save_portable_tpu_checkpoint",
@@ -160,6 +170,39 @@ CAPABILITY_CATALOG: dict[str, dict[str, Any]] = {
         ),
         "gauntlet_hooks": ("GauntletBridge.build_job_resolver", "GauntletBridge.export_v4_handoff_bundle"),
         "summary": "Multi-worker lane isolation, dual-reserve remaining-update admission, CAS retries, and ZIP custody exports.",
+    },
+    "gauntlet": {
+        "id": "gauntlet",
+        "version": "1.0.0",
+        "status": "implemented_and_tested",
+        "requires": ("core", "measurement"),
+        "minimum_observables": ("causal_mask_fn", "ablate_fn", "stopping_diag_fn", "checkpoint_roundtrip_fn"),
+        "downgrade_if_missing": "ADAPTER_ERROR on unverified hook return schemas",
+        "palantiri_hooks": (
+            "GauntletBridge.validate_ivil_subject_hooks",
+            "GauntletBridge.run_ivil_stage0_kill_gate",
+            "GauntletBridge.diagnostic_probe_context",
+            "GauntletBridge.preflight_all_variants",
+            "GauntletBridge.merge_stage1_leaderboards",
+        ),
+        "gauntlet_hooks": (
+            "run_ivil_stage0_kill_gate",
+            "run_ivil_suite",
+            "run_stage0_preflight",
+            "run_stage1_checkpoint",
+            "run_stage2_campaign",
+        ),
+        "hook_return_keys": {
+            "causal_mask_fn": "{max_future_leak: float, future_sensitivity: float}",
+            "ablate_fn": "{mute_delta: float, sham_delta: float, clean_acc?: float, mute_acc?: float, sham_acc?: float}",
+            "stopping_diag_fn": "{stop_steps: list[int], mean_stop: float, ...}",
+            "checkpoint_roundtrip_fn": "{max_diff: float, sha_match: bool}",
+            "continual_probe_fn": "{task0_after_task0: float, task0_after_task1: float, task1_acc: float}",
+            "kv_memory_probe_fn": "{stale_leak_err: float, retained_acc: float}",
+            "batch_bench_fn(B)": "{latency_ms: float, samples_per_sec?: float}",
+            "determinism_parity_fn": "{repeat_max_diff: float, batch_serial_max_diff?: float}",
+        },
+        "summary": "GAUNTLET v4 + IVIL v3.0 hook return-key contract, Stage-0 kill gate, variant preflight, and race-free leaderboards.",
     },
 }
 
@@ -428,6 +471,10 @@ def generate_agent_brief(
         hooks = ", ".join(f"`{h}`" for h in ent["palantiri_hooks"][:4])
         obs = ", ".join(ent["minimum_observables"][:4])
         lines.append(f"- **`{cid}`**: hooks [{hooks}]; requires [{obs}]; missing -> {ent['downgrade_if_missing']}")
+        if isinstance(ent.get("hook_return_keys"), Mapping):
+            lines.append("  - **Hook Return Keys:**")
+            for hk, hsig in ent["hook_return_keys"].items():
+                lines.append(f"    - `{hk}` -> `{hsig}`")
 
     relevant_fb = [e for e in fb_index["entries"] if e.get("relevance", 0) > 0 or e.get("fix_available_in_current_version")]
     if relevant_fb:

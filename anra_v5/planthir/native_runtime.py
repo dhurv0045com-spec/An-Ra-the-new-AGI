@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import math
-from collections.abc import Mapping, Sequence
+import os
+from collections.abc import Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -19,6 +22,8 @@ NATIVE_BINARY_CUSTODY_SCHEMA = "anra-planthir-native-binary-custody-v1"
 NATIVE_PROFILE_RECEIPT_SCHEMA = "anra-planthir-native-profile-receipt-v1"
 HARDWARE_PRECISION_AUDIT_SCHEMA = "anra-planthir-hardware-precision-audit-v1"
 RESUME_BIT_EXACTNESS_SCHEMA = "anra-planthir-resume-bit-exactness-v1"
+OPTIMIZER_BINDING_AUDIT_SCHEMA = "anra-planthir-optimizer-binding-audit-v1"
+DUAL_GPU_SAFETY_AUDIT_SCHEMA = "anra-planthir-dual-gpu-safety-v1"
 PROXY_PARAM_AUDIT_SCHEMA = "anra-planthir-proxy-param-audit-v1"
 ABLATION_RESTORATION_AUDIT_SCHEMA = "anra-planthir-ablation-restoration-audit-v1"
 SERIAL_BATCH_PARITY_SCHEMA = "anra-planthir-serial-batch-parity-v1"
@@ -976,6 +981,177 @@ def _default_resume_step_runner(*, total_steps: int, resume_at_step: int | None)
     }
 
 
+@contextmanager
+def deterministic_kernel_context(*, warn_only: bool = False) -> Iterator[None]:
+    """Enforce deterministic CuBLAS, CuDNN, and Math SDPA kernels (prevents T4 SDPA backward nondeterminism)."""
+
+    prev_cublas = os.environ.get("CUBLAS_WORKSPACE_CONFIG")
+    prev_cudnn_det = getattr(torch.backends.cudnn, "deterministic", None)
+    prev_cudnn_bench = getattr(torch.backends.cudnn, "benchmark", None)
+    prev_det_algo = torch.are_deterministic_algorithms_enabled()
+    prev_flash = prev_mem = prev_math = None
+    has_sdp = hasattr(torch.backends.cuda, "flash_sdp_enabled") and hasattr(
+        torch.backends.cuda, "enable_flash_sdp"
+    )
+    if has_sdp:
+        prev_flash = torch.backends.cuda.flash_sdp_enabled()
+        prev_mem = torch.backends.cuda.mem_efficient_sdp_enabled()
+        prev_math = torch.backends.cuda.math_sdp_enabled()
+
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    if prev_cudnn_det is not None:
+        torch.backends.cudnn.deterministic = True
+    if prev_cudnn_bench is not None:
+        torch.backends.cudnn.benchmark = False
+    if has_sdp:
+        torch.backends.cuda.enable_flash_sdp(False)
+        torch.backends.cuda.enable_mem_efficient_sdp(False)
+        torch.backends.cuda.enable_math_sdp(True)
+    torch.use_deterministic_algorithms(True, warn_only=bool(warn_only))
+    try:
+        yield
+    finally:
+        torch.use_deterministic_algorithms(prev_det_algo)
+        if has_sdp and prev_flash is not None and prev_mem is not None and prev_math is not None:
+            torch.backends.cuda.enable_flash_sdp(prev_flash)
+            torch.backends.cuda.enable_mem_efficient_sdp(prev_mem)
+            torch.backends.cuda.enable_math_sdp(prev_math)
+        if prev_cudnn_det is not None:
+            torch.backends.cudnn.deterministic = prev_cudnn_det
+        if prev_cudnn_bench is not None:
+            torch.backends.cudnn.benchmark = prev_cudnn_bench
+        if prev_cublas is None:
+            os.environ.pop("CUBLAS_WORKSPACE_CONFIG", None)
+        else:
+            os.environ["CUBLAS_WORKSPACE_CONFIG"] = prev_cublas
+
+
+def audit_optimizer_param_binding(
+    model: torch.nn.Module,
+    optimizer: torch.optim.Optimizer,
+    *,
+    allow_frozen_excluded: bool = True,
+) -> dict[str, Any]:
+    """Catch stale/orphaned optimizer parameters and unbound trainable model parameters on resume."""
+
+    model_params = {id(p): name for name, p in model.named_parameters()}
+    expected_ids = {
+        id(p): name
+        for name, p in model.named_parameters()
+        if (p.requires_grad if allow_frozen_excluded else True)
+    }
+    opt_ids: set[int] = set()
+    for group in optimizer.param_groups:
+        for p in group.get("params", ()):
+            opt_ids.add(id(p))
+
+    unbound = sorted(name for pid, name in expected_ids.items() if pid not in opt_ids)
+    orphaned_count = sum(1 for pid in opt_ids if pid not in model_params)
+    defects: list[dict[str, Any]] = []
+    if unbound:
+        defects.append(
+            {
+                "code": "UNBOUND_MODEL_PARAMETERS",
+                "count": len(unbound),
+                "sample": unbound[:20],
+                "detail": f"{len(unbound)} model parameters are not bound in optimizer.param_groups",
+            }
+        )
+    if orphaned_count > 0:
+        defects.append(
+            {
+                "code": "ORPHANED_OPTIMIZER_PARAMETERS",
+                "count": orphaned_count,
+                "detail": (
+                    f"{orphaned_count} optimizer parameters do not belong to the active model "
+                    "(classic bug: model reloaded AFTER constructing optimizer)"
+                ),
+            }
+        )
+    passed = len(defects) == 0
+    return {
+        "schema": OPTIMIZER_BINDING_AUDIT_SCHEMA,
+        "passed": passed,
+        "status": "BINDING_VERIFIED" if passed else defects[0]["code"],
+        "expected_param_count": len(expected_ids),
+        "optimizer_param_count": len(opt_ids),
+        "unbound_parameters": unbound[:20],
+        "orphaned_param_count": orphaned_count,
+        "defects": defects,
+    }
+
+
+def audit_dual_gpu_worker_safety(source_or_path: str | Path) -> dict[str, Any]:
+    """Static AST guard catching ThreadPoolExecutor + CUDA races and global RNG races in parallel workers."""
+
+    src_label = "<source>"
+    if isinstance(source_or_path, Path) or (
+        isinstance(source_or_path, str)
+        and "\n" not in source_or_path
+        and Path(source_or_path).is_file()
+    ):
+        p = Path(source_or_path)
+        src_label = str(p)
+        source_text = p.read_text(encoding="utf-8")
+    else:
+        source_text = str(source_or_path)
+
+    tree = ast.parse(source_text)
+    uses_threadpool = False
+    cuda_tokens_found: list[str] = []
+    global_rng_calls: list[dict[str, Any]] = []
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id == "ThreadPoolExecutor":
+            uses_threadpool = True
+        elif isinstance(node, ast.Attribute) and node.attr == "ThreadPoolExecutor":
+            uses_threadpool = True
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            low = node.value.lower()
+            if "cuda" in low or "cuda_visible_devices" in node.value:
+                cuda_tokens_found.append(node.value[:40])
+        elif isinstance(node, ast.Attribute) and node.attr == "cuda":
+            cuda_tokens_found.append(".cuda")
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr in ("seed", "manual_seed"):
+                base = ast.unparse(node.func) if hasattr(ast, "unparse") else node.func.attr
+                if base in ("random.seed", "torch.manual_seed", "np.random.seed"):
+                    global_rng_calls.append({"call": base, "lineno": getattr(node, "lineno", 0)})
+
+    defects: list[dict[str, Any]] = []
+    if uses_threadpool and cuda_tokens_found:
+        defects.append(
+            {
+                "code": "UNSAFE_CUDA_THREADPOOL_RACE",
+                "detail": (
+                    "ThreadPoolExecutor detected alongside CUDA usage; use OS subprocess isolation "
+                    "with CUDA_VISIBLE_DEVICES={gpu_idx} instead of threads."
+                ),
+                "evidence": sorted(set(cuda_tokens_found))[:6],
+            }
+        )
+    if uses_threadpool and global_rng_calls:
+        defects.append(
+            {
+                "code": "GLOBAL_RNG_RACE_IN_THREADPOOL",
+                "detail": (
+                    "Global RNG seeding detected inside a ThreadPoolExecutor module; "
+                    "use local random.Random(seed) and torch.Generator instead."
+                ),
+                "calls": global_rng_calls[:10],
+            }
+        )
+    passed = len(defects) == 0
+    return {
+        "schema": DUAL_GPU_SAFETY_AUDIT_SCHEMA,
+        "passed": passed,
+        "status": "DUAL_GPU_SAFE" if passed else defects[0]["code"],
+        "source": src_label,
+        "uses_threadpool": uses_threadpool,
+        "defects": defects,
+    }
+
+
 def verify_interrupt_resume_bit_exactness(
     step_runner_factory: Any = None,
     *,
@@ -983,12 +1159,18 @@ def verify_interrupt_resume_bit_exactness(
     resume_at_step: int = 4,
     loss_atol: float = 1e-6,
     lr_atol: float = 1e-12,
+    enforce_deterministic: bool = True,
 ) -> dict[str, Any]:
     """L10-RESUME shield verifying N uninterrupted steps match N/2 -> save -> reload -> N/2."""
 
     runner = step_runner_factory if step_runner_factory is not None else _default_resume_step_runner
-    uninterrupted = dict(runner(total_steps=int(total_steps), resume_at_step=None))
-    resumed = dict(runner(total_steps=int(total_steps), resume_at_step=int(resume_at_step)))
+    if enforce_deterministic:
+        with deterministic_kernel_context(warn_only=True):
+            uninterrupted = dict(runner(total_steps=int(total_steps), resume_at_step=None))
+            resumed = dict(runner(total_steps=int(total_steps), resume_at_step=int(resume_at_step)))
+    else:
+        uninterrupted = dict(runner(total_steps=int(total_steps), resume_at_step=None))
+        resumed = dict(runner(total_steps=int(total_steps), resume_at_step=int(resume_at_step)))
 
     defects: list[dict[str, Any]] = []
     if str(uninterrupted.get("weight_hash")) != str(resumed.get("weight_hash")):
@@ -1044,6 +1226,7 @@ def verify_interrupt_resume_bit_exactness(
         "status": "RESUME_BIT_EXACT" if passed else "RESUME_DRIFT_DETECTED",
         "total_steps": int(total_steps),
         "resume_at_step": int(resume_at_step),
+        "deterministic_kernels_enforced": bool(enforce_deterministic),
         "loss_diff": loss_diff,
         "uninterrupted": uninterrupted,
         "resumed": resumed,
@@ -1053,12 +1236,14 @@ def verify_interrupt_resume_bit_exactness(
 
 __all__ = [
     "ABLATION_RESTORATION_AUDIT_SCHEMA",
+    "DUAL_GPU_SAFETY_AUDIT_SCHEMA",
     "HARDWARE_PRECISION_AUDIT_SCHEMA",
     "HYBRID_PLAN_SCHEMA",
     "MECHANISTIC_PROOF_PROBES",
     "NATIVE_BINARY_CUSTODY_SCHEMA",
     "NATIVE_PROFILE_RECEIPT_SCHEMA",
     "NATIVE_RUNTIME_SPEC_SCHEMA",
+    "OPTIMIZER_BINDING_AUDIT_SCHEMA",
     "PROXY_PARAM_AUDIT_SCHEMA",
     "RESUME_BIT_EXACTNESS_SCHEMA",
     "RETRY_EXPOSURE_AUDIT_SCHEMA",
@@ -1070,12 +1255,15 @@ __all__ = [
     "NativeProfileReceipt",
     "NativeRuntimeSpec",
     "audit_attempted_vs_successful_retries",
+    "audit_dual_gpu_worker_safety",
     "audit_hardware_precision_honesty",
     "audit_no_tracked_native_binaries",
+    "audit_optimizer_param_binding",
     "audit_serial_vs_batched_parity",
     "audit_true_parameter_count",
     "compile_ivil_hybrid_plan",
     "compute_module_weight_digest",
+    "deterministic_kernel_context",
     "verify_ablation_weight_restoration",
     "verify_interrupt_resume_bit_exactness",
     "verify_native_binary_custody",
