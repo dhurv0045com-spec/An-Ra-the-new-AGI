@@ -1099,3 +1099,8 @@ Published 18 model records, original archive, matched analysis, replay diagnosis
 - Built the offline matched campaign with three-path ablation, three-panel selection, tool consolidation, frozen fallback and transfer diagnostics.
 - RTX 4050 matched pilot at 1,600 updates per size. Repaired 20M and 50M scored 89.08% and 88.91%. Plain execution and noisy transfer remain weak.
 - Passed 12 tests, interruption parity, checkpoint replay, CPU demos, smoke run, archive audit and 12 weight hashes. Full Kaggle training and sealed confirmation remain pending.
+
+### 2027-01-01 | Antigravity (Neon) | Xavier 23 TPU v5e-8 offline campaign (`xavier23-tpu-v5e8`)
+- Built real causal Byte-Level BPE (`vocab=4096`) `20M`/`50M` (`reference` vs `integrated`) trainer, 2.5x paired `exposure.py` contract, real-corpus preparer (`dolly15k`/`oasst1`/`simplewiki`), 8-angle evaluator, and synced canonical `gauntlet/` from `f498e7d3` (v4.1 `32/32 PASS`, IVIL v3.1 `41/41 PASS`).
+- Pinned offline notebook `notebooks/XAVIER23_TPU_V5E8_OFFLINE.ipynb` (`58,005` B, `source_commit=559d9b86`) and hoisted `train23.py` logging `.item()` syncs + fixed per-file `audit_tpu_xla_hygiene` checks.
+- Verified locally (`TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST`): `pytest` `7/7 passed` (`64.56s`), `native-audit PASS`, `tpu-preflight` `passed=true` (`0` blocking defects, `2.47 GB / 16 GB` HBM est.), RTX 4050 BF16 spot-checks (`43-44°C`), and real-data tiny smoke archives (`audit23.py PASS`, weights/shards kept outside Git). Live Kaggle TPU v5e-8 execution pending.

@@ -1,0 +1,345 @@
+{
+  "archives": {
+    "models_bytes": 11870943,
+    "models_sha256": "d8c3a52b76643f9f8e772f6154c0b5c48d3fd17d4f3ab0b8d718ca0255e2db25",
+    "models_zip": "C:\\Users\\ankit\\Downloads\\Xavier23_Work\\smoke_run\\XAVIER23_MODELS.zip",
+    "results_bytes": 97899,
+    "results_sha256": "e71b887109897d1cc1ca19ac0d2f54b1c0d482747e0fc5b8313bbef1928f85e4",
+    "results_zip": "C:\\Users\\ankit\\Downloads\\Xavier23_Work\\smoke_run\\XAVIER23_RESULTS.zip"
+  },
+  "cycles": 2,
+  "data_check": {
+    "data_kind": "real_human_corpus",
+    "passed": true,
+    "splits": {
+      "sealed_confirm": {
+        "sha256_ok": true,
+        "valid_targets": 305920,
+        "windows": 2390
+      },
+      "test": {
+        "sha256_ok": true,
+        "valid_targets": 343552,
+        "windows": 2684
+      },
+      "train": {
+        "sha256_ok": true,
+        "valid_targets": 6519552,
+        "windows": 50934
+      },
+      "val": {
+        "sha256_ok": true,
+        "valid_targets": 366720,
+        "windows": 2865
+      }
+    },
+    "tokenizer_sha256": "50a63995c2baea29931f501f672384802da6b171a21c4f91976dbe69226142f9"
+  },
+  "exposure_audit": {
+    "checked": false
+  },
+  "hbm_50m_estimate": {
+    "activations_gb": 0.0396,
+    "estimated_total_gb": 2.107,
+    "fits_16gb_hbm": true,
+    "grads_gb": 0.0946,
+    "headroom_gb": 13.893,
+    "mode": "sweep_8way",
+    "optimizer": "adamw",
+    "optimizer_gb": 0.3783,
+    "per_chip_limit_gb": 16.0,
+    "precision": "bf16",
+    "schema": "anra-planthir-tpu-hbm-budget-v1",
+    "weights_gb": 0.0946,
+    "xla_headroom_gb": 1.5
+  },
+  "honesty_tag": "TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST",
+  "jobs": [
+    {
+      "elapsed_s": 1.108,
+      "eval_summary": {
+        "cache_parity_exact": true,
+        "ece": 0.08995,
+        "null_abstention": 0.0,
+        "phase1_acc": 0.25,
+        "shift_acc": 0.125,
+        "test_bpb": 3.448404,
+        "val_bpb": 3.695735
+      },
+      "final_weight_sha256": "acfb7e55fe2b5b65350b9bcaed7fa2c37b2527e57c0bb9e86589884a74fdda76",
+      "honesty_tag": "TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST",
+      "id": "x23-tiny-2003-reference",
+      "job_id": "x23-tiny-2003-reference",
+      "loss_curve": [
+        {
+          "grad_norm": 1.2608,
+          "loss": 8.34176,
+          "lr": 0.0003,
+          "step": 1
+        },
+        {
+          "grad_norm": 1.0793,
+          "loss": 8.31826,
+          "lr": 0.0003,
+          "step": 2
+        },
+        {
+          "grad_norm": 1.1471,
+          "loss": 8.27331,
+          "lr": 0.00029186,
+          "step": 3
+        },
+        {
+          "grad_norm": 1.2012,
+          "loss": 8.24807,
+          "lr": 0.00026842,
+          "step": 4
+        },
+        {
+          "grad_norm": 6.4212,
+          "loss": 8.61691,
+          "lr": 0.0002325,
+          "step": 5
+        },
+        {
+          "grad_norm": 1.1045,
+          "loss": 8.20174,
+          "lr": 0.00018844,
+          "step": 6
+        },
+        {
+          "grad_norm": 1.2921,
+          "loss": 8.20094,
+          "lr": 0.00014156,
+          "step": 7
+        },
+        {
+          "grad_norm": 1.0989,
+          "loss": 8.16339,
+          "lr": 9.75e-05,
+          "step": 8
+        },
+        {
+          "grad_norm": 0.9974,
+          "loss": 8.16644,
+          "lr": 6.158e-05,
+          "step": 9
+        },
+        {
+          "grad_norm": 5.2244,
+          "loss": 8.42101,
+          "lr": 3.814e-05,
+          "step": 10
+        }
+      ],
+      "matched_weight_sha256": null,
+      "mode": "smoke",
+      "nonfinite_events": 0,
+      "param_inventory": {
+        "buffer_elements": 0,
+        "frozen_params": 0,
+        "rel_diff_from_target": -0.1444,
+        "separate_patch_capacity": 0,
+        "target_params": 1000000,
+        "tied_embed_lm_head": true,
+        "unique_trainable_params": 855559
+      },
+      "prefix_sha256": "33dda470472a3f5bfbfe6b3cc3117d3b457eecbf67741790965f43e45c124c7c",
+      "real_target_tokens": 8192,
+      "real_windows": 64,
+      "recipe": "reference",
+      "schema": "xavier23-job-receipt-v1",
+      "seed": 2003,
+      "sham_mode": false,
+      "shared_prefix_updates": 10,
+      "size_m": 1,
+      "skill_episodes": 16,
+      "stage0": {
+        "counts": {
+          "ADAPTER_ERROR": 0,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 6,
+          "PASS": 4
+        },
+        "has_adapter_error": false,
+        "preflight_passed": true
+      },
+      "stage1": {
+        "counts": {
+          "ADAPTER_ERROR": 0,
+          "FAIL": 11,
+          "NOT_APPLICABLE": 2,
+          "PASS": 5
+        },
+        "has_adapter_error": false,
+        "warnings": []
+      },
+      "successful_updates": 10,
+      "targets_per_window_contract": 128,
+      "tokenizer_sha256": "50a63995c2baea29931f501f672384802da6b171a21c4f91976dbe69226142f9",
+      "total_presentations": 80,
+      "training_metadata": {
+        "attempted_updates": 10,
+        "effective_batch_size": 8,
+        "n_seeds": 1,
+        "seed": 2003,
+        "successful_updates": 10
+      }
+    },
+    {
+      "elapsed_s": 1.598,
+      "eval_summary": {
+        "cache_parity_exact": true,
+        "ece": 0.267744,
+        "null_abstention": 0.0,
+        "phase1_acc": 0.25,
+        "shift_acc": 0.125,
+        "test_bpb": 3.433689,
+        "val_bpb": 3.669876
+      },
+      "final_weight_sha256": "e5a035de217ec79f9014c4020fc1be2558093e06d72b12813824217f01e456f9",
+      "honesty_tag": "TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST",
+      "id": "x23-tiny-2003-integrated",
+      "job_id": "x23-tiny-2003-integrated",
+      "loss_curve": [
+        {
+          "grad_norm": 1.6897,
+          "loss": 8.34113,
+          "lr": 0.0003,
+          "step": 1
+        },
+        {
+          "grad_norm": 1.4865,
+          "loss": 8.31131,
+          "lr": 0.0003,
+          "step": 2
+        },
+        {
+          "grad_norm": 1.3837,
+          "loss": 8.25314,
+          "lr": 0.00029186,
+          "step": 3
+        },
+        {
+          "grad_norm": 1.2445,
+          "loss": 8.22366,
+          "lr": 0.00026842,
+          "step": 4
+        },
+        {
+          "grad_norm": 7.2201,
+          "loss": 8.43007,
+          "lr": 0.0002325,
+          "step": 5
+        },
+        {
+          "grad_norm": 1.0833,
+          "loss": 8.16291,
+          "lr": 0.00018844,
+          "step": 6
+        },
+        {
+          "grad_norm": 1.2351,
+          "loss": 8.14257,
+          "lr": 0.00014156,
+          "step": 7
+        },
+        {
+          "grad_norm": 1.1296,
+          "loss": 8.12442,
+          "lr": 9.75e-05,
+          "step": 8
+        },
+        {
+          "grad_norm": 0.994,
+          "loss": 8.14107,
+          "lr": 6.158e-05,
+          "step": 9
+        },
+        {
+          "grad_norm": 5.4115,
+          "loss": 8.23886,
+          "lr": 3.814e-05,
+          "step": 10
+        }
+      ],
+      "matched_weight_sha256": null,
+      "mode": "smoke",
+      "nonfinite_events": 0,
+      "param_inventory": {
+        "buffer_elements": 0,
+        "frozen_params": 0,
+        "rel_diff_from_target": -0.0618,
+        "separate_patch_capacity": 0,
+        "target_params": 1000000,
+        "tied_embed_lm_head": true,
+        "unique_trainable_params": 938249
+      },
+      "prefix_sha256": "33dda470472a3f5bfbfe6b3cc3117d3b457eecbf67741790965f43e45c124c7c",
+      "real_target_tokens": 8192,
+      "real_windows": 64,
+      "recipe": "integrated",
+      "schema": "xavier23-job-receipt-v1",
+      "seed": 2003,
+      "sham_mode": false,
+      "shared_prefix_updates": 10,
+      "size_m": 1,
+      "skill_episodes": 16,
+      "stage0": {
+        "counts": {
+          "ADAPTER_ERROR": 0,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 6,
+          "PASS": 4
+        },
+        "has_adapter_error": false,
+        "preflight_passed": true
+      },
+      "stage1": {
+        "counts": {
+          "ADAPTER_ERROR": 0,
+          "FAIL": 11,
+          "NOT_APPLICABLE": 2,
+          "PASS": 5
+        },
+        "has_adapter_error": false,
+        "warnings": []
+      },
+      "successful_updates": 10,
+      "targets_per_window_contract": 128,
+      "tokenizer_sha256": "50a63995c2baea29931f501f672384802da6b171a21c4f91976dbe69226142f9",
+      "total_presentations": 80,
+      "training_metadata": {
+        "attempted_updates": 10,
+        "effective_batch_size": 8,
+        "n_seeds": 1,
+        "seed": 2003,
+        "successful_updates": 10
+      }
+    }
+  ],
+  "mode": "smoke",
+  "pending_queue": [],
+  "schema": "xavier23-campaign-summary-v1",
+  "scientifically_complete": false,
+  "session_plan_summary": {
+    "fits_single_session": null,
+    "parallel_workers": 8,
+    "session_count": null
+  },
+  "source_commit": "e0fa4338",
+  "stage2": {
+    "baseline_model_id": "x23-tiny-2003-reference",
+    "counts": {
+      "ADAPTER_ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "PASS": 2
+    },
+    "has_adapter_error": false,
+    "warnings": []
+  },
+  "tpu_available": false,
+  "tpu_mode": "sweep_8way",
+  "xla_hygiene_passed": true
+}

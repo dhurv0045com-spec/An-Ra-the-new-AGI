@@ -1,0 +1,89 @@
+{
+  "schema": "xavier23-checks-v1",
+  "honesty_tag": "TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST",
+  "branch": "xavier23-tpu-v5e8",
+  "base_commit": "e0fa4338213f7203d535088dc2399a8c8eff97ac",
+  "code_commit": "559d9b86aeebbfbd96cb150098549f8aa2ab57c4",
+  "pinned_refs": {
+    "anra_hexcore": "ad1230e2562feab78b91435306bc18a0ccaa5998",
+    "balah": "d0c617b4d5ca343ea9300ae731700a1672b24eaa",
+    "palantiri_l10": "59f8221dac22364213af1e6606e709f67a82325a",
+    "gauntlet_v41_ivil31": "f498e7d38a1ef4138ef48a325d03bfbe2a6cc86e"
+  },
+  "notebook": {
+    "path": "notebooks/XAVIER23_TPU_V5E8_OFFLINE.ipynb",
+    "bytes": 58005,
+    "byte_limit": 900000,
+    "sha256": "751997a125f1652cdfc4e471bbda992ecaafb75120d1b6216b623262301a2be3",
+    "payload_sha256": "97c25e19944566011d12f1c88d01c09524a2405afd81ec4f3e97a6339d7ff9d0",
+    "embedded_files": 10,
+    "source_commit": "559d9b86aeebbfbd96cb150098549f8aa2ab57c4"
+  },
+  "unique_trainable_params": {
+    "tiny": {"reference": 855559, "integrated": 938249},
+    "20M": {"reference": 20205579, "integrated": 20739089},
+    "50M": {"reference": 50366989, "integrated": 50778645}
+  },
+  "platform_and_judge_gates": {
+    "all_10_gates_passed": true,
+    "calibrate_v4_testers": "32/32 PASS",
+    "calibrate_ivil_probes": "41/41 PASS",
+    "native_audit": "PASS"
+  },
+  "pytest": {
+    "command": "python -B -m pytest -v research/green/xavier_campaigns/Xavier23/tests23.py",
+    "passed": 7,
+    "failed": 0,
+    "duration_s": 64.56,
+    "status": "PASS"
+  },
+  "tpu_preflight": {
+    "mode": "sweep_8way",
+    "passed": true,
+    "hygiene_passed": true,
+    "blocking_defects": 0,
+    "hbm_estimated_total_gb": 2.4735,
+    "hbm_headroom_gb": 13.5265,
+    "fits_16gb_hbm": true,
+    "single_notebook_feasible": true,
+    "per_file_warnings": {
+      "audit23.py": 0,
+      "eval23.py": 3,
+      "exposure.py": 0,
+      "launch23.py": 0,
+      "model23.py": 6,
+      "predict23.py": 0,
+      "skills23.py": 0,
+      "tokenizer23.py": 0,
+      "train23.py": 1
+    },
+    "train23_remaining_warning": "RAW_TORCH_SAVE_ON_TPU at line 50 (atomic temp save + rename; logging .item() calls hoisted into _extract_scalar_metrics)"
+  },
+  "ruff_summary": {
+    "select_F_B_count": 8,
+    "runtime_or_syntax_errors": 0,
+    "note": "Only minor style/unused-import/zip-strict lints; exposure.py left byte-identical to handoff."
+  },
+  "rtx4050_bf16_spot_checks": {
+    "20M_reference": {"loss": 8.4202, "peak_vram_mb": 278.1, "temp_c": 43},
+    "20M_integrated": {"loss": 8.3925, "peak_vram_mb": 452.0, "temp_c": 44},
+    "50M_reference": {"loss": 8.4289, "peak_vram_mb": 447.5, "temp_c": 44},
+    "50M_integrated": {"loss": 8.4542, "peak_vram_mb": 603.7, "temp_c": 44}
+  },
+  "smoke_run_artifacts_outside_git": {
+    "results_zip_bytes": 97899,
+    "results_zip_sha256": "e71b887109897d1cc1ca19ac0d2f54b1c0d482747e0fc5b8313bbef1928f85e4",
+    "models_zip_bytes": 11870943,
+    "models_zip_sha256": "d8c3a52b76643f9f8e772f6154c0b5c48d3fd17d4f3ab0b8d718ca0255e2db25",
+    "audit23_passed": true,
+    "stage0_per_job": "4 PASS / 0 FAIL / 6 NOT_APPLICABLE / 0 ADAPTER_ERROR",
+    "stage1_per_job": "5 PASS / 11 FAIL / 2 NOT_APPLICABLE / 0 ADAPTER_ERROR",
+    "stage2_paired": "2 PASS / 0 FAIL / 2 NOT_APPLICABLE / 0 ADAPTER_ERROR",
+    "note": "Stage 1 FAIL counts reflect untrained 10-update tiny smoke models, not adapter errors. DATA_MANIFEST_SAMPLE.json was generated prior to the skip_special_tokens=False fix in tokenizer23.py; current tokenizer23.py passes roundtrip_exact_rate == 1.0 in pytest."
+  },
+  "unresolved_cloud_items": [
+    "Full Kaggle TPU v5e-8 execution (20M: 37,500 updates / 50M: 93,750 updates, seeds 2003 & 2011, reference & integrated) not yet executed on live TPU hardware.",
+    "Real TPU XLA compile count, HBM utilization, step time, and throughput remain unmeasured (TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST).",
+    "Re-run prepare_data23.py --mode full on current tokenizer23.py before uploading Kaggle dataset shards so DATA_MANIFEST.json records roundtrip_exact_rate == 1.0."
+  ]
+}
