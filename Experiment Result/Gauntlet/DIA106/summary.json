@@ -1,0 +1,328 @@
+{
+  "schema": "janus-dia106-pilot-v1",
+  "splits": {
+    "TRAIN": {
+      "rows": 384,
+      "pairs": 1056,
+      "unique_semantics": 2208,
+      "max_encoded": 107,
+      "layouts": 12,
+      "fingerprint": "bc52f32ebf6011a9067e566d2b5d5879f4a3711578b2947927bfa65afffbbc84"
+    },
+    "VALIDATION": {
+      "rows": 80,
+      "pairs": 192,
+      "unique_semantics": 384,
+      "max_encoded": 107,
+      "layouts": 4,
+      "fingerprint": "761283506061a4ec9e366bd9d68c560cd74b5122764fc87be1fa297c4159b3f4"
+    },
+    "DEV_STRESS": {
+      "rows": 104,
+      "pairs": 272,
+      "unique_semantics": 560,
+      "max_encoded": 149,
+      "layouts": 4,
+      "fingerprint": "51eae4501bb61ad757f2c8653aaa08f7e60813179358c2a896316ae99578d03d"
+    },
+    "LOCKED_TEST": {
+      "rows": 128,
+      "pairs": 352,
+      "unique_semantics": 736,
+      "max_encoded": 149,
+      "layouts": 4,
+      "fingerprint": "4610cdaf2076b96017addd55a51639114afe7750fc78c867f0064c58c08b55d6"
+    }
+  },
+  "controls": {
+    "first": {
+      "A": [
+        0,
+        32
+      ],
+      "B": [
+        9,
+        32
+      ],
+      "C": [
+        8,
+        32
+      ],
+      "D": [
+        0,
+        32
+      ],
+      "E": [
+        9,
+        32
+      ],
+      "F": [
+        0,
+        32
+      ],
+      "G": [
+        0,
+        32
+      ],
+      "H": [
+        8,
+        32
+      ],
+      "I": [
+        0,
+        32
+      ],
+      "J": [
+        0,
+        32
+      ],
+      "K": [
+        0,
+        32
+      ],
+      "changed": [
+        0,
+        224
+      ],
+      "flipped": [
+        0,
+        224
+      ],
+      "single_FIRST": [
+        9,
+        24
+      ],
+      "single_LATEST": [
+        10,
+        72
+      ],
+      "single_PLAN": [
+        8,
+        32
+      ],
+      "stable": [
+        34,
+        128
+      ]
+    },
+    "last": {
+      "A": [
+        0,
+        32
+      ],
+      "B": [
+        0,
+        32
+      ],
+      "C": [
+        0,
+        32
+      ],
+      "D": [
+        0,
+        32
+      ],
+      "E": [
+        0,
+        32
+      ],
+      "F": [
+        0,
+        32
+      ],
+      "G": [
+        0,
+        32
+      ],
+      "H": [
+        8,
+        32
+      ],
+      "I": [
+        0,
+        32
+      ],
+      "J": [
+        0,
+        32
+      ],
+      "K": [
+        0,
+        32
+      ],
+      "changed": [
+        0,
+        224
+      ],
+      "flipped": [
+        0,
+        224
+      ],
+      "single_FIRST": [
+        2,
+        24
+      ],
+      "single_LATEST": [
+        28,
+        72
+      ],
+      "single_PLAN": [
+        8,
+        32
+      ],
+      "stable": [
+        8,
+        128
+      ]
+    },
+    "literal_latest": {
+      "A": [
+        32,
+        32
+      ],
+      "B": [
+        32,
+        32
+      ],
+      "C": [
+        32,
+        32
+      ],
+      "D": [
+        32,
+        32
+      ],
+      "E": [
+        32,
+        32
+      ],
+      "F": [
+        32,
+        32
+      ],
+      "G": [
+        0,
+        32
+      ],
+      "H": [
+        8,
+        32
+      ],
+      "I": [
+        32,
+        32
+      ],
+      "J": [
+        0,
+        32
+      ],
+      "K": [
+        32,
+        32
+      ],
+      "changed": [
+        160,
+        224
+      ],
+      "flipped": [
+        160,
+        224
+      ],
+      "single_FIRST": [
+        16,
+        24
+      ],
+      "single_LATEST": [
+        35,
+        72
+      ],
+      "single_PLAN": [
+        8,
+        32
+      ],
+      "stable": [
+        104,
+        128
+      ]
+    },
+    "v3_transfer": {
+      "A": [
+        0,
+        32
+      ],
+      "B": [
+        6,
+        32
+      ],
+      "C": [
+        9,
+        32
+      ],
+      "D": [
+        0,
+        32
+      ],
+      "E": [
+        8,
+        32
+      ],
+      "F": [
+        0,
+        32
+      ],
+      "G": [
+        0,
+        32
+      ],
+      "H": [
+        8,
+        32
+      ],
+      "I": [
+        0,
+        32
+      ],
+      "J": [
+        0,
+        32
+      ],
+      "K": [
+        0,
+        32
+      ],
+      "changed": [
+        0,
+        224
+      ],
+      "flipped": [
+        0,
+        224
+      ],
+      "single_FIRST": [
+        1,
+        24
+      ],
+      "single_LATEST": [
+        12,
+        72
+      ],
+      "single_PLAN": [
+        8,
+        32
+      ],
+      "stable": [
+        31,
+        128
+      ]
+    }
+  },
+  "data_gate": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_APPLICABLE": 0,
+    "ADAPTER_ERROR": 0
+  },
+  "branch_base": "8ff7c848",
+  "held_out_unit": "semantic problem, with multiple views per pair",
+  "legacy_cold_digest": "120a36a6b1f17b409c293ee35a2563177bf2011fd7d7360192ae309bfd1b9e17"
+}

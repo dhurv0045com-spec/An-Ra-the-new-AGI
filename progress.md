@@ -1724,3 +1724,9 @@ otebooks/, gent.md, AGENTS.md, and prior progress.md history.
 - `DIA-101`/`102` (`aec48947`): Repaired offline NB (`nova3-resume-v2`, fail-closed, `1.19e-7` resume, `Stage0 10/10`, `HOOKS_VALID`), prefix (`0.0`), pad-mask (`0.0`), `A03`, `curriculum.py` `ValueError`+`UNLOCK`; built 4-split disjoint benchmark (9 shortcuts `<=13.9%` vs oracle `100%`).
 - `DIA-103`/`104` (`21fa6439`): Proved `54.3%` syntax vs `2.69%` answer grad share; `E_pairwise_cf_ranking` gave **`2.64x`** untouched `LOCKED_TEST` CF (`nova2`: `4.2%->11.1%`); `ResidualProposer` matched exhaustive (`100%`, `5.45x` fewer ops); `Nova3V3` `+2.2pp` vs `v2` (`8.5%` vs `6.3%`).
 - `DIA-105`: `JanusWorldV2` eliminated reward loops (`repeat_open=-0.24`, `0%` goals) & rule leak; in-family `wm_adaptive_h5` hit `37.5–45.8%` vs `4.2%` rand (`EIG>MPC`), zero-shot combo `4.2%`; no-task-ID replay `37.3%`; early-exit saved `75%` ops (`16.3x` faster). Checkpoints outside Git.
+
+### 2027-01-02 | Codex | BALAH DIA-106 through DIA-110 local CPU pilot
+- Replaced the old comparison with a separate compact panel. First-option control tied the previous DIA-104 11.1% and all old arms scored zero on changing pairs.
+- Three mixed-spacing readers solved 224/224 changing pairs each against 191–196 matched attention. Supplied three-byte names and query types. Base failed all four transfer/guard challenges. Separate temporal routing experiment in docs/BALAH/DIA110.md.
+- Integrated reader plus learned test likelihoods scored 95/96 two-lock decisions per seed with a supplied planner. Original world script still wins. Checkpoints and offline demo in sibling Janus-110.
+- 20 tests passed, data probes and bounded causal gate passed. Four IVIL algorithm hooks unsupported. No GPU qualification or S20 training.

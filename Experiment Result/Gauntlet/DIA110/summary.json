@@ -1,0 +1,971 @@
+{
+  "schema": "janus-dia110-pilot-v1",
+  "status": "CPU_PILOT",
+  "post_freeze_challenge": {
+    "7": {
+      "A": [
+        64,
+        64
+      ],
+      "D": [
+        61,
+        64
+      ],
+      "K": [
+        64,
+        64
+      ],
+      "conditional": [
+        0,
+        64
+      ],
+      "copy": [
+        0,
+        64
+      ],
+      "move": [
+        0,
+        64
+      ],
+      "swap": [
+        0,
+        64
+      ],
+      "privileged_timing": {
+        "before": [
+          96,
+          96
+        ],
+        "after": [
+          0,
+          96
+        ],
+        "destination": [
+          0,
+          96
+        ]
+      }
+    },
+    "19": {
+      "A": [
+        63,
+        64
+      ],
+      "D": [
+        59,
+        64
+      ],
+      "K": [
+        64,
+        64
+      ],
+      "conditional": [
+        0,
+        64
+      ],
+      "copy": [
+        0,
+        64
+      ],
+      "move": [
+        0,
+        64
+      ],
+      "swap": [
+        0,
+        64
+      ],
+      "privileged_timing": {
+        "before": [
+          96,
+          96
+        ],
+        "after": [
+          0,
+          96
+        ],
+        "destination": [
+          0,
+          96
+        ]
+      }
+    },
+    "31": {
+      "A": [
+        64,
+        64
+      ],
+      "D": [
+        58,
+        64
+      ],
+      "K": [
+        64,
+        64
+      ],
+      "conditional": [
+        0,
+        64
+      ],
+      "copy": [
+        0,
+        64
+      ],
+      "move": [
+        0,
+        64
+      ],
+      "swap": [
+        0,
+        64
+      ],
+      "privileged_timing": {
+        "before": [
+          96,
+          96
+        ],
+        "after": [
+          0,
+          96
+        ],
+        "destination": [
+          0,
+          96
+        ]
+      }
+    }
+  },
+  "timing_extension_early": {
+    "7": {
+      "base": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 0,
+        "UPDATE": 48
+      },
+      "learned": {
+        "COPY": 48,
+        "MOVE": 48,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 26
+      },
+      "replace_prefix_with_now": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 48,
+        "UPDATE": 17
+      }
+    },
+    "19": {
+      "base": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 0,
+        "UPDATE": 48
+      },
+      "learned": {
+        "COPY": 48,
+        "MOVE": 47,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 32
+      },
+      "replace_prefix_with_now": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 48,
+        "UPDATE": 20
+      }
+    },
+    "31": {
+      "base": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 0,
+        "UPDATE": 48
+      },
+      "learned": {
+        "COPY": 48,
+        "MOVE": 48,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 31
+      },
+      "replace_prefix_with_now": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 48,
+        "UPDATE": 25
+      }
+    }
+  },
+  "timing_extension_fresh": {
+    "7": {
+      "base": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 0,
+        "UPDATE": 48
+      },
+      "learned": {
+        "COPY": 48,
+        "MOVE": 48,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 32
+      },
+      "fallback": {
+        "COPY": 48,
+        "MOVE": 48,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 48
+      },
+      "replace_prefix_with_now": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 48,
+        "UPDATE": 48
+      }
+    },
+    "19": {
+      "base": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 0,
+        "UPDATE": 48
+      },
+      "learned": {
+        "COPY": 48,
+        "MOVE": 48,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 28
+      },
+      "fallback": {
+        "COPY": 48,
+        "MOVE": 48,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 48
+      },
+      "replace_prefix_with_now": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 48,
+        "UPDATE": 48
+      }
+    },
+    "31": {
+      "base": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 0,
+        "UPDATE": 48
+      },
+      "learned": {
+        "COPY": 48,
+        "MOVE": 47,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 29
+      },
+      "fallback": {
+        "COPY": 48,
+        "MOVE": 47,
+        "SWAP": 48,
+        "COND_UPDATE": 48,
+        "UPDATE": 48
+      },
+      "replace_prefix_with_now": {
+        "COPY": 0,
+        "MOVE": 0,
+        "SWAP": 0,
+        "COND_UPDATE": 48,
+        "UPDATE": 48
+      }
+    }
+  },
+  "seeds": [
+    7,
+    19,
+    31
+  ],
+  "agent": {
+    "7": {
+      "sha": "dced18ed718dcc968119c5b721fc9203833e0f131dca96c6956c81e59ce78eb0",
+      "params": 6619,
+      "normal": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": [
+          32,
+          32
+        ],
+        "D": [
+          32,
+          32
+        ],
+        "E": [
+          32,
+          32
+        ],
+        "F": [
+          32,
+          32
+        ],
+        "G": [
+          32,
+          32
+        ],
+        "H": [
+          18,
+          32
+        ],
+        "I": [
+          32,
+          32
+        ],
+        "J": [
+          32,
+          32
+        ],
+        "K": [
+          32,
+          32
+        ],
+        "changed": [
+          224,
+          224
+        ],
+        "flipped": [
+          224,
+          224
+        ],
+        "single_FIRST": [
+          24,
+          24
+        ],
+        "single_LATEST": [
+          59,
+          72
+        ],
+        "single_PLAN": [
+          19,
+          32
+        ],
+        "stable": [
+          114,
+          128
+        ]
+      },
+      "no_address": {
+        "A": [
+          1,
+          32
+        ],
+        "B": [
+          5,
+          32
+        ],
+        "C": [
+          6,
+          32
+        ],
+        "D": [
+          0,
+          32
+        ],
+        "E": [
+          3,
+          32
+        ],
+        "F": [
+          0,
+          32
+        ],
+        "G": [
+          0,
+          32
+        ],
+        "H": [
+          9,
+          32
+        ],
+        "I": [
+          8,
+          32
+        ],
+        "J": [
+          0,
+          32
+        ],
+        "K": [
+          0,
+          32
+        ],
+        "changed": [
+          9,
+          224
+        ],
+        "flipped": [
+          12,
+          224
+        ],
+        "single_FIRST": [
+          9,
+          24
+        ],
+        "single_LATEST": [
+          24,
+          72
+        ],
+        "single_PLAN": [
+          11,
+          32
+        ],
+        "stable": [
+          23,
+          128
+        ]
+      },
+      "no_revision": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": [
+          32,
+          32
+        ],
+        "D": [
+          32,
+          32
+        ],
+        "E": [
+          32,
+          32
+        ],
+        "F": [
+          32,
+          32
+        ],
+        "G": [
+          32,
+          32
+        ],
+        "H": [
+          17,
+          32
+        ],
+        "I": [
+          4,
+          32
+        ],
+        "J": [
+          19,
+          32
+        ],
+        "K": [
+          9,
+          32
+        ],
+        "changed": [
+          160,
+          224
+        ],
+        "flipped": [
+          175,
+          224
+        ],
+        "single_FIRST": [
+          16,
+          24
+        ],
+        "single_LATEST": [
+          34,
+          72
+        ],
+        "single_PLAN": [
+          18,
+          32
+        ],
+        "stable": [
+          113,
+          128
+        ]
+      }
+    },
+    "19": {
+      "sha": "ba1a6cffa780063e43977e3af6546e40f45c0d8f7d4c015fd8206d029262d4df",
+      "params": 6619,
+      "normal": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": [
+          32,
+          32
+        ],
+        "D": [
+          32,
+          32
+        ],
+        "E": [
+          32,
+          32
+        ],
+        "F": [
+          32,
+          32
+        ],
+        "G": [
+          32,
+          32
+        ],
+        "H": [
+          17,
+          32
+        ],
+        "I": [
+          32,
+          32
+        ],
+        "J": [
+          32,
+          32
+        ],
+        "K": [
+          32,
+          32
+        ],
+        "changed": [
+          224,
+          224
+        ],
+        "flipped": [
+          224,
+          224
+        ],
+        "single_FIRST": [
+          24,
+          24
+        ],
+        "single_LATEST": [
+          59,
+          72
+        ],
+        "single_PLAN": [
+          17,
+          32
+        ],
+        "stable": [
+          113,
+          128
+        ]
+      },
+      "no_address": {
+        "A": [
+          1,
+          32
+        ],
+        "B": [
+          5,
+          32
+        ],
+        "C": [
+          6,
+          32
+        ],
+        "D": [
+          0,
+          32
+        ],
+        "E": [
+          3,
+          32
+        ],
+        "F": [
+          0,
+          32
+        ],
+        "G": [
+          0,
+          32
+        ],
+        "H": [
+          6,
+          32
+        ],
+        "I": [
+          8,
+          32
+        ],
+        "J": [
+          0,
+          32
+        ],
+        "K": [
+          0,
+          32
+        ],
+        "changed": [
+          9,
+          224
+        ],
+        "flipped": [
+          11,
+          224
+        ],
+        "single_FIRST": [
+          9,
+          24
+        ],
+        "single_LATEST": [
+          25,
+          72
+        ],
+        "single_PLAN": [
+          13,
+          32
+        ],
+        "stable": [
+          20,
+          128
+        ]
+      },
+      "no_revision": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": [
+          32,
+          32
+        ],
+        "D": [
+          32,
+          32
+        ],
+        "E": [
+          32,
+          32
+        ],
+        "F": [
+          32,
+          32
+        ],
+        "G": [
+          32,
+          32
+        ],
+        "H": [
+          20,
+          32
+        ],
+        "I": [
+          6,
+          32
+        ],
+        "J": [
+          1,
+          32
+        ],
+        "K": [
+          8,
+          32
+        ],
+        "changed": [
+          143,
+          224
+        ],
+        "flipped": [
+          157,
+          224
+        ],
+        "single_FIRST": [
+          17,
+          24
+        ],
+        "single_LATEST": [
+          37,
+          72
+        ],
+        "single_PLAN": [
+          21,
+          32
+        ],
+        "stable": [
+          116,
+          128
+        ]
+      }
+    },
+    "31": {
+      "sha": "87d520aae0a2d045fc91e4f730b05e624e37d53f3d203f964a63922f71b3815a",
+      "params": 6619,
+      "normal": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": [
+          32,
+          32
+        ],
+        "D": [
+          32,
+          32
+        ],
+        "E": [
+          32,
+          32
+        ],
+        "F": [
+          32,
+          32
+        ],
+        "G": [
+          32,
+          32
+        ],
+        "H": [
+          19,
+          32
+        ],
+        "I": [
+          32,
+          32
+        ],
+        "J": [
+          32,
+          32
+        ],
+        "K": [
+          32,
+          32
+        ],
+        "changed": [
+          224,
+          224
+        ],
+        "flipped": [
+          224,
+          224
+        ],
+        "single_FIRST": [
+          24,
+          24
+        ],
+        "single_LATEST": [
+          56,
+          72
+        ],
+        "single_PLAN": [
+          19,
+          32
+        ],
+        "stable": [
+          115,
+          128
+        ]
+      },
+      "no_address": {
+        "A": [
+          1,
+          32
+        ],
+        "B": [
+          5,
+          32
+        ],
+        "C": [
+          6,
+          32
+        ],
+        "D": [
+          0,
+          32
+        ],
+        "E": [
+          3,
+          32
+        ],
+        "F": [
+          0,
+          32
+        ],
+        "G": [
+          0,
+          32
+        ],
+        "H": [
+          9,
+          32
+        ],
+        "I": [
+          8,
+          32
+        ],
+        "J": [
+          0,
+          32
+        ],
+        "K": [
+          0,
+          32
+        ],
+        "changed": [
+          9,
+          224
+        ],
+        "flipped": [
+          11,
+          224
+        ],
+        "single_FIRST": [
+          9,
+          24
+        ],
+        "single_LATEST": [
+          22,
+          72
+        ],
+        "single_PLAN": [
+          11,
+          32
+        ],
+        "stable": [
+          23,
+          128
+        ]
+      },
+      "no_revision": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": [
+          32,
+          32
+        ],
+        "D": [
+          32,
+          32
+        ],
+        "E": [
+          32,
+          32
+        ],
+        "F": [
+          32,
+          32
+        ],
+        "G": [
+          32,
+          32
+        ],
+        "H": [
+          19,
+          32
+        ],
+        "I": [
+          15,
+          32
+        ],
+        "J": [
+          21,
+          32
+        ],
+        "K": [
+          12,
+          32
+        ],
+        "changed": [
+          176,
+          224
+        ],
+        "flipped": [
+          191,
+          224
+        ],
+        "single_FIRST": [
+          13,
+          24
+        ],
+        "single_LATEST": [
+          44,
+          72
+        ],
+        "single_PLAN": [
+          19,
+          32
+        ],
+        "stable": [
+          115,
+          128
+        ]
+      }
+    }
+  },
+  "platform": [
+    "boot-all exit 0",
+    "doctor exit 0",
+    "shield exit 0",
+    "scientific-shield exit 0",
+    "level9-shield exit 0",
+    "level10-shield exit 0",
+    "check-ivil-subject exit 0",
+    "native-audit exit 0",
+    "selfcheck exit 0",
+    "calibrate-v4 exit 0",
+    "calibrate-ivil exit 0"
+  ],
+  "kill_probes": {
+    "IVIL-ARCH05": "PASS",
+    "IVIL-ALG01": "UNSUPPORTED",
+    "IVIL-ALG02": "UNSUPPORTED",
+    "IVIL-ALG06": "UNSUPPORTED",
+    "IVIL-ALG09": "UNSUPPORTED"
+  },
+  "tests": "20 passed in 14.89s"
+}
