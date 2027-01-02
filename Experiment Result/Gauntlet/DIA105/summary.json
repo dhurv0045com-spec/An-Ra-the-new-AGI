@@ -1,0 +1,548 @@
+{
+  "schema": "dia105-janusworld-v2-belief-wm-v1",
+  "device": "cuda:0",
+  "gpu_temp_start_c": 53.0,
+  "reward_loop_checks": {
+    "keys_doors_v2": {
+      "per_action": {
+        "WAIT": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "MOVE_RIGHT": {
+          "return": -0.79,
+          "goal": 0
+        },
+        "PICK_KEY": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "OPEN_DOOR": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "ACTIVATE_SWITCH": {
+          "return": 0.06,
+          "goal": 0
+        },
+        "TEST_SWITCH": {
+          "return": -0.72,
+          "goal": 0
+        },
+        "DECLARE_IMPOSSIBLE": {
+          "return": -0.62,
+          "goal": 0
+        }
+      },
+      "no_repeat_open_exploit": true,
+      "no_repeat_switch_exploit": true
+    },
+    "causal_switches_v2": {
+      "per_action": {
+        "WAIT": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "MOVE_RIGHT": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "PICK_KEY": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "OPEN_DOOR": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "ACTIVATE_SWITCH": {
+          "return": 0.06,
+          "goal": 0
+        },
+        "TEST_SWITCH": {
+          "return": -0.72,
+          "goal": 0
+        },
+        "DECLARE_IMPOSSIBLE": {
+          "return": -0.62,
+          "goal": 0
+        }
+      },
+      "no_repeat_open_exploit": true,
+      "no_repeat_switch_exploit": true
+    },
+    "unseen_combo_v2": {
+      "per_action": {
+        "WAIT": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "MOVE_RIGHT": {
+          "return": -0.79,
+          "goal": 0
+        },
+        "PICK_KEY": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "OPEN_DOOR": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "ACTIVATE_SWITCH": {
+          "return": 0.06,
+          "goal": 0
+        },
+        "TEST_SWITCH": {
+          "return": -0.72,
+          "goal": 0
+        },
+        "DECLARE_IMPOSSIBLE": {
+          "return": -0.62,
+          "goal": 0
+        }
+      },
+      "no_repeat_open_exploit": true,
+      "no_repeat_switch_exploit": true
+    },
+    "resource_delayed_v2": {
+      "per_action": {
+        "WAIT": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "MOVE_RIGHT": {
+          "return": -0.79,
+          "goal": 0
+        },
+        "PICK_KEY": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "OPEN_DOOR": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "ACTIVATE_SWITCH": {
+          "return": 0.06,
+          "goal": 0
+        },
+        "TEST_SWITCH": {
+          "return": -0.72,
+          "goal": 0
+        },
+        "DECLARE_IMPOSSIBLE": {
+          "return": -0.62,
+          "goal": 0
+        }
+      },
+      "no_repeat_open_exploit": true,
+      "no_repeat_switch_exploit": true
+    },
+    "noisy_distractor_v2": {
+      "per_action": {
+        "WAIT": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "MOVE_RIGHT": {
+          "return": -0.79,
+          "goal": 0
+        },
+        "PICK_KEY": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "OPEN_DOOR": {
+          "return": -0.24,
+          "goal": 0
+        },
+        "ACTIVATE_SWITCH": {
+          "return": 0.06,
+          "goal": 0
+        },
+        "TEST_SWITCH": {
+          "return": -0.72,
+          "goal": 0
+        },
+        "DECLARE_IMPOSSIBLE": {
+          "return": -0.62,
+          "goal": 0
+        }
+      },
+      "no_repeat_open_exploit": true,
+      "no_repeat_switch_exploit": true
+    }
+  },
+  "world_model_training": {
+    "n_transitions": 3061,
+    "train_s": 2.87,
+    "final_dyn_loss": 0.01662,
+    "final_feas_loss": 0.00065,
+    "final_hyp_disagreement": 0.001599
+  },
+  "world_policy_eval": {
+    "keys_doors_v2": {
+      "random": {
+        "mean_return": -0.3667,
+        "goal_rate": 0.0417,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "repeat_open_exploit": {
+        "mean_return": -0.24,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "public_obs_script": {
+        "mean_return": 1.85,
+        "goal_rate": 1.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "wm_mpc_h4": {
+        "mean_return": 0.0092,
+        "goal_rate": 0.25,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_eig_h4": {
+        "mean_return": 0.0029,
+        "goal_rate": 0.25,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_adaptive_h5": {
+        "mean_return": 0.3362,
+        "goal_rate": 0.375,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 5.0
+      }
+    },
+    "unseen_combo_feasible": {
+      "random": {
+        "mean_return": -0.3667,
+        "goal_rate": 0.0417,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "repeat_open_exploit": {
+        "mean_return": -0.24,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "public_obs_script": {
+        "mean_return": 1.8408,
+        "goal_rate": 0.9167,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "wm_mpc_h4": {
+        "mean_return": -0.36,
+        "goal_rate": 0.0417,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_eig_h4": {
+        "mean_return": -0.3221,
+        "goal_rate": 0.0417,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_adaptive_h5": {
+        "mean_return": -0.2425,
+        "goal_rate": 0.0417,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 5.0
+      }
+    },
+    "unseen_combo_impossible": {
+      "random": {
+        "mean_return": 0.395,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.875,
+        "mean_horizon": 0.0
+      },
+      "repeat_open_exploit": {
+        "mean_return": -0.24,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "public_obs_script": {
+        "mean_return": 0.3617,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.9167,
+        "mean_horizon": 0.0
+      },
+      "wm_mpc_h4": {
+        "mean_return": -0.5129,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_eig_h4": {
+        "mean_return": -0.5458,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_adaptive_h5": {
+        "mean_return": -0.4367,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 5.0
+      }
+    },
+    "noisy_distractor_v2": {
+      "random": {
+        "mean_return": -0.3667,
+        "goal_rate": 0.0417,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "repeat_open_exploit": {
+        "mean_return": -0.24,
+        "goal_rate": 0.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "public_obs_script": {
+        "mean_return": 1.85,
+        "goal_rate": 1.0,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 0.0
+      },
+      "wm_mpc_h4": {
+        "mean_return": -0.0296,
+        "goal_rate": 0.1667,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_eig_h4": {
+        "mean_return": 0.1133,
+        "goal_rate": 0.25,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 4.0
+      },
+      "wm_adaptive_h5": {
+        "mean_return": 0.5196,
+        "goal_rate": 0.4583,
+        "infeasible_correct_rate": 0.0,
+        "mean_horizon": 5.0
+      }
+    }
+  },
+  "fair_continual_transfer": {
+    "from_scratch": {
+      "ABC_retention_mean": 0.3099,
+      "D_final_mean": 0.8516,
+      "seeds": [
+        {
+          "seed": 7,
+          "acc_ABC_mean": 0.3203,
+          "acc_D": 0.8281,
+          "per_task": [
+            0.2812,
+            0.3867,
+            0.293,
+            0.8281
+          ]
+        },
+        {
+          "seed": 19,
+          "acc_ABC_mean": 0.306,
+          "acc_D": 0.8555,
+          "per_task": [
+            0.25,
+            0.4297,
+            0.2383,
+            0.8555
+          ]
+        },
+        {
+          "seed": 31,
+          "acc_ABC_mean": 0.3034,
+          "acc_D": 0.8711,
+          "per_task": [
+            0.2617,
+            0.4336,
+            0.2148,
+            0.8711
+          ]
+        }
+      ]
+    },
+    "naive_finetune": {
+      "ABC_retention_mean": 0.3017,
+      "D_final_mean": 0.7461,
+      "seeds": [
+        {
+          "seed": 7,
+          "acc_ABC_mean": 0.3151,
+          "acc_D": 0.7812,
+          "per_task": [
+            0.3125,
+            0.4102,
+            0.2227,
+            0.7812
+          ]
+        },
+        {
+          "seed": 19,
+          "acc_ABC_mean": 0.2956,
+          "acc_D": 0.7617,
+          "per_task": [
+            0.2383,
+            0.3945,
+            0.2539,
+            0.7617
+          ]
+        },
+        {
+          "seed": 31,
+          "acc_ABC_mean": 0.2943,
+          "acc_D": 0.6953,
+          "per_task": [
+            0.2305,
+            0.4102,
+            0.2422,
+            0.6953
+          ]
+        }
+      ]
+    },
+    "joint_oracle": {
+      "ABC_retention_mean": 0.5169,
+      "D_final_mean": 0.3659,
+      "seeds": [
+        {
+          "seed": 7,
+          "acc_ABC_mean": 0.5104,
+          "acc_D": 0.4062,
+          "per_task": [
+            0.4727,
+            0.4453,
+            0.6133,
+            0.4062
+          ]
+        },
+        {
+          "seed": 19,
+          "acc_ABC_mean": 0.5299,
+          "acc_D": 0.3242,
+          "per_task": [
+            0.4805,
+            0.4375,
+            0.6719,
+            0.3242
+          ]
+        },
+        {
+          "seed": 31,
+          "acc_ABC_mean": 0.5104,
+          "acc_D": 0.3672,
+          "per_task": [
+            0.5273,
+            0.4102,
+            0.5938,
+            0.3672
+          ]
+        }
+      ]
+    },
+    "matched_episodic_replay": {
+      "ABC_retention_mean": 0.3733,
+      "D_final_mean": 0.5039,
+      "seeds": [
+        {
+          "seed": 7,
+          "acc_ABC_mean": 0.3737,
+          "acc_D": 0.4883,
+          "per_task": [
+            0.375,
+            0.3789,
+            0.3672,
+            0.4883
+          ]
+        },
+        {
+          "seed": 19,
+          "acc_ABC_mean": 0.3854,
+          "acc_D": 0.4766,
+          "per_task": [
+            0.4141,
+            0.4023,
+            0.3398,
+            0.4766
+          ]
+        },
+        {
+          "seed": 31,
+          "acc_ABC_mean": 0.3607,
+          "acc_D": 0.5469,
+          "per_task": [
+            0.3945,
+            0.3594,
+            0.3281,
+            0.5469
+          ]
+        }
+      ]
+    },
+    "ewc_regularized": {
+      "ABC_retention_mean": 0.3155,
+      "D_final_mean": 0.849,
+      "seeds": [
+        {
+          "seed": 7,
+          "acc_ABC_mean": 0.3242,
+          "acc_D": 0.8594,
+          "per_task": [
+            0.2812,
+            0.4414,
+            0.25,
+            0.8594
+          ]
+        },
+        {
+          "seed": 19,
+          "acc_ABC_mean": 0.3034,
+          "acc_D": 0.8164,
+          "per_task": [
+            0.2461,
+            0.4297,
+            0.2344,
+            0.8164
+          ]
+        },
+        {
+          "seed": 31,
+          "acc_ABC_mean": 0.319,
+          "acc_D": 0.8711,
+          "per_task": [
+            0.2656,
+            0.4492,
+            0.2422,
+            0.8711
+          ]
+        }
+      ]
+    }
+  },
+  "early_exit_compute": {
+    "full_acc": 0.4688,
+    "full_cell_ops": 1024,
+    "full_latency_ms": 13.0567,
+    "early_exit_acc": 0.4336,
+    "early_exit_cell_ops": 256,
+    "early_exit_latency_ms": 0.7991,
+    "ops_saved_pct": 75.0,
+    "easy_mean_steps": 1.0,
+    "hard_mean_steps": 1.0
+  },
+  "wm_checkpoint": "C:\\Users\\ankit\\Downloads\\An-Ra-the-new-AGI-1\\JanusNova3-Work\\causal_belief_wm_v2.pt",
+  "gpu_temp_end_c": 49.0
+}
