@@ -1,8 +1,18 @@
 # Xavier 23 | TPU v5e-8 Offline Campaign (Prepared & Locally Verified)
 
-[Notebook](../../notebooks/XAVIER23_TPU_V5E8_OFFLINE.ipynb) · [Protocol & Runbook](../../research/green/xavier_campaigns/Xavier23/README.md) · [Checks](CHECKS.json) · [Smoke Report](SMOKE_REPORT.json) · [Sample Data Manifest](DATA_MANIFEST_SAMPLE.json)
+[T4×2 Notebook](../../notebooks/XAVIER23_T4X2_OFFLINE.ipynb) · [TPU v5e-8 Notebook](../../notebooks/XAVIER23_TPU_V5E8_OFFLINE.ipynb) · [Protocol & Runbook](../../research/green/xavier_campaigns/Xavier23/README.md) · [Checks](CHECKS.json) · [Smoke Report](SMOKE_REPORT.json) · [Sample Data Manifest](DATA_MANIFEST_SAMPLE.json)
 
-> **Status:** `TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST` — Implementation, canonical judge sync, real-corpus smoke run, RTX 4050 BF16 spot-checks, and pinned offline notebook (`58,005 B`) are complete and verified locally. Live Kaggle TPU v5e-8 training (`20M` / `50M` full campaign) has **not** yet been run.
+> **Status:** Both **Kaggle `GPU T4 x2`** (`XAVIER23_T4X2_OFFLINE.ipynb`, `67,720 B`, pinned to `9b0c23f1`) and **TPU v5e-8** (`XAVIER23_TPU_V5E8_OFFLINE.ipynb`, `58,005 B`, pinned to `559d9b86`) offline notebooks are built and verified locally. Live Kaggle execution (`20M` / `50M` full campaign) has **not** yet been run.
+
+## Dual-GPU (`2×T4`) Addition (`9b0c23f1`)
+- **Notebook:** `notebooks/XAVIER23_T4X2_OFFLINE.ipynb` — `67,720` bytes (`sha256: 5b31f639318c9c1b03887a9876abdfe4dbb79178394b3a7932902b5a9d4801ea`, `payload_sha256: 179b267be49ec8580c1d80c24adc34b0e57d45d15e8353a2013ba16c89c990d4`, `12` embedded files)
+- **FP16 fix caught on RTX 4050:** `model23.py` attention mask now uses `torch.finfo(scores.dtype).min * 0.25` (prevents `c10::Half` overflow under FP16 AMP); `train23_t4.py` uses `GradScaler(init_scale=4096.0)` and separates routine dynamic-scale skips from non-finite losses.
+- **Measured RTX 4050 FP16 AMP (`effective_batch=128`, `fused=True`):**
+  - `20M reference` (`mb=64, ga=2`): `0.58 upd/s`, `9,545 tok/s`, `2,766.9 MB` VRAM, `skipped=0`, `nonfin=0`, `67°C`
+  - `20M integrated` (`mb=64, ga=2`): `0.68 upd/s`, `11,140 tok/s`, `5,255.8 MB` VRAM, `skipped=0`, `nonfin=0`, `66°C`
+  - `50M reference` (`mb=64, ga=2`): `0.88 upd/s`, `14,499 tok/s`, `5,113.1 MB` VRAM, `skipped=0`, `nonfin=0`, `65°C`
+  - `50M integrated` (`mb=32, ga=4`): `0.33 upd/s`, `5,441 tok/s`, `5,554.3 MB` VRAM, `skipped=0`, `nonfin=0`, `63°C`
+- **T4×2 verification:** All 4 tests in `tests23_t4.py` passed across RTX 4050 runs (`test_t4_fp16_amp_forward_backward_and_oom_safe` passed after `init_scale=4096.0`; `test_t4_interrupt_resume_and_zip_restore`, `test_t4_dual_worker_subprocess_campaign_and_audit`, and `test_t4_notebook_build_and_size` passed before canceling the redundant rerun per user request); TPU `tests23.py` (`7/7` pre-edit + `2/2` targeted post-edit), `native-audit PASS`, and `tpu-preflight` (`0` blocking defects) all passed.
 
 ## Provenance & Pinned Refs
 - **Branch:** `xavier23-tpu-v5e8` (isolated worktree, no push performed)

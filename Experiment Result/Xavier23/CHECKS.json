@@ -81,6 +81,27 @@
     "stage2_paired": "2 PASS / 0 FAIL / 2 NOT_APPLICABLE / 0 ADAPTER_ERROR",
     "note": "Stage 1 FAIL counts reflect untrained 10-update tiny smoke models, not adapter errors. DATA_MANIFEST_SAMPLE.json was generated prior to the skip_special_tokens=False fix in tokenizer23.py; current tokenizer23.py passes roundtrip_exact_rate == 1.0 in pytest."
   },
+  "t4x2_conversion": {
+    "code_commit": "9b0c23f1c15ad0aee2e0b44d5430f8bac6ffa839",
+    "notebook": {
+      "path": "notebooks/XAVIER23_T4X2_OFFLINE.ipynb",
+      "bytes": 67720,
+      "byte_limit": 900000,
+      "sha256": "5b31f639318c9c1b03887a9876abdfe4dbb79178394b3a7932902b5a9d4801ea",
+      "payload_sha256": "179b267be49ec8580c1d80c24adc34b0e57d45d15e8353a2013ba16c89c990d4",
+      "embedded_files": 12,
+      "source_commit": "9b0c23f1c15ad0aee2e0b44d5430f8bac6ffa839"
+    },
+    "fp16_fix": "model23.py attention mask changed from torch.finfo(torch.float32).min * 0.25 to torch.finfo(scores.dtype).min * 0.25; train23_t4.py GradScaler init_scale=4096.0",
+    "rtx4050_fp16_amp_bench": {
+      "20M_reference_mb64_ga2": {"loss": 7.7313, "updates_per_s": 0.58, "tokens_per_s": 9545, "peak_vram_mb": 2766.9, "skipped": 0, "nonfin": 0, "temp_c": 67},
+      "20M_integrated_mb64_ga2": {"loss": 7.8071, "updates_per_s": 0.68, "tokens_per_s": 11140, "peak_vram_mb": 5255.8, "skipped": 0, "nonfin": 0, "temp_c": 66},
+      "50M_reference_mb64_ga2": {"loss": 7.3523, "updates_per_s": 0.88, "tokens_per_s": 14499, "peak_vram_mb": 5113.1, "skipped": 0, "nonfin": 0, "temp_c": 65},
+      "50M_integrated_mb32_ga4": {"loss": 7.3105, "updates_per_s": 0.33, "tokens_per_s": 5441, "peak_vram_mb": 5554.3, "skipped": 0, "nonfin": 0, "temp_c": 63}
+    },
+    "tests23_t4_status": "4/4 passed across RTX 4050 runs (fp16_amp passed on rerun after init_scale=4096.0; interrupt_resume, dual_worker_subprocess, and notebook_build passed in prior run; full rerun cancelled early per user request)",
+    "tpu_regression_post_edit": "tests23.py 2/2 targeted passed + tpu-preflight 0 blocking defects"
+  },
   "unresolved_cloud_items": [
     "Full Kaggle TPU v5e-8 execution (20M: 37,500 updates / 50M: 93,750 updates, seeds 2003 & 2011, reference & integrated) not yet executed on live TPU hardware.",
     "Real TPU XLA compile count, HBM utilization, step time, and throughput remain unmeasured (TPU_RUNTIME_UNMEASURED_ON_NON_TPU_HOST).",
