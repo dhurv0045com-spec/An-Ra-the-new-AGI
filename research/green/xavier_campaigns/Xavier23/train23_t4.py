@@ -35,8 +35,12 @@ if len(HERE.parents) >= 4 and (HERE.parents[3] / "anra_v5").is_dir():
     if _repo not in sys.path:
         sys.path.insert(0, _repo)
 
-from anra_v5.palantiri import GauntletBridge
+try:
+    from anra_v5.palantiri import GauntletBridge
+except ImportError:
+    GauntletBridge = None  # type: ignore[assignment]
 from eval23 import (
+    HAS_GAUNTLET_RUNTIME,
     build_x23_gauntlet_adapter,
     build_x23_ivil_subject,
     run_full_8angle_evaluation,
@@ -291,8 +295,15 @@ def run_x23_t4_job(
         return fp
 
     # Stage 0 GAUNTLET 4.1 + IVIL 3.1 preflight gate before step 1
-    s0_summary: dict[str, Any] = {"skipped": True}
-    if run_gauntlet_checks and int(state["step"]) == 0:
+    effective_gauntlet = bool(run_gauntlet_checks and HAS_GAUNTLET_RUNTIME and GauntletBridge is not None)
+    if run_gauntlet_checks and not effective_gauntlet and int(state["step"]) == 0:
+        print(f"{log_prefix}STANDALONE_MODE: skipping GAUNTLET Stage 0/1 (anra_v5/gauntlet not attached)", flush=True)
+    s0_summary: dict[str, Any] = (
+        {"skipped": True, "reason": "STANDALONE_NO_GAUNTLET_PACKAGE"}
+        if (run_gauntlet_checks and not effective_gauntlet)
+        else {"skipped": True}
+    )
+    if effective_gauntlet and int(state["step"]) == 0:
         adp = build_x23_gauntlet_adapter(
             model, tok, model_id=job_id,
             training_metadata={
@@ -543,9 +554,13 @@ def run_x23_t4_job(
     )
     _atomic_json_save(out_dir / "eval_8angle.json", eval_report)
 
-    s1_summary: dict[str, Any] = {"skipped": True}
+    s1_summary: dict[str, Any] = (
+        {"skipped": True, "reason": "STANDALONE_NO_GAUNTLET_PACKAGE"}
+        if (run_gauntlet_checks and not effective_gauntlet)
+        else {"skipped": True}
+    )
     case_outcomes: dict[str, bool] = {}
-    if run_gauntlet_checks:
+    if effective_gauntlet:
         adp = build_x23_gauntlet_adapter(
             model, tok, model_id=job_id,
             training_metadata={

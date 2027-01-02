@@ -14,17 +14,32 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from anra_v5.palantiri import GauntletBridge, build_tpu_gauntlet_adapter, detect_tpu_runtime
-from gauntlet.ivil.contracts import IvilSubject
-from gauntlet.ivil.diagnostics import (
-    audit_causal_future_mask,
-    audit_objective_cancellation,
-    audit_optimizer_invariants,
-    audit_signal_propagation,
-    compute_gradient_conflict_matrix,
-    estimate_hessian_top_eigenvalue,
-)
-from gauntlet.v4.io_contract import StructuredTaskCase
+try:
+    from anra_v5.palantiri import GauntletBridge, build_tpu_gauntlet_adapter, detect_tpu_runtime
+    from gauntlet.ivil.contracts import IvilSubject
+    from gauntlet.ivil.diagnostics import (
+        audit_causal_future_mask,
+        audit_objective_cancellation,
+        audit_optimizer_invariants,
+        audit_signal_propagation,
+        compute_gradient_conflict_matrix,
+        estimate_hessian_top_eigenvalue,
+    )
+    from gauntlet.v4.io_contract import StructuredTaskCase
+    HAS_GAUNTLET_RUNTIME = True
+except ImportError:
+    GauntletBridge = None  # type: ignore[assignment]
+    build_tpu_gauntlet_adapter = None  # type: ignore[assignment]
+    detect_tpu_runtime = None  # type: ignore[assignment]
+    IvilSubject = Any  # type: ignore[misc,assignment]
+    audit_causal_future_mask = None  # type: ignore[assignment]
+    audit_objective_cancellation = None  # type: ignore[assignment]
+    audit_optimizer_invariants = None  # type: ignore[assignment]
+    audit_signal_propagation = None  # type: ignore[assignment]
+    compute_gradient_conflict_matrix = None  # type: ignore[assignment]
+    estimate_hessian_top_eigenvalue = None  # type: ignore[assignment]
+    StructuredTaskCase = Any  # type: ignore[misc,assignment]
+    HAS_GAUNTLET_RUNTIME = False
 
 from model23 import Xavier23LM, score_choice_sequences, weight_digest
 from skills23 import (
@@ -386,7 +401,10 @@ def run_full_8angle_evaluation(
     file_tasks = run_sandbox_file_tasks(n_tasks=8, seed=23001)
     infer = eval_inference_latency_and_parity(model, tok, max_new_tokens=12)
 
-    rt = detect_tpu_runtime()
+    if detect_tpu_runtime is not None:
+        rt = detect_tpu_runtime()
+    else:
+        rt = {"honesty_tag": "STANDALONE_RUNTIME", "tpu_available": False}
     tpu_info = dict(tpu_telemetry or {})
     tpu_info.setdefault("honesty_tag", rt["honesty_tag"])
     tpu_info.setdefault("tpu_available", rt["tpu_available"])
@@ -444,6 +462,8 @@ def build_x23_ivil_subject(
     backend_kind: str = "pytorch_xla_cpu_mirror",
 ) -> IvilSubject:
     """Build GAUNTLET IVIL v3.1 (41 probes) subject with backward_ctx & grad-checkpointing safety."""
+    if not HAS_GAUNTLET_RUNTIME:
+        raise RuntimeError("GAUNTLET_RUNTIME_UNAVAILABLE")
     dev = model.embed.weight.device
     g = torch.Generator(device="cpu").manual_seed(int(seed))
     inp = torch.randint(14, min(260, model.spec.vocab_size), (4, 32), generator=g).to(dev)
@@ -621,6 +641,8 @@ def build_x23_gauntlet_adapter(
     use_tpu_bridge: bool = True,
 ) -> Any:
     """Wrap Xavier23LM for GAUNTLET v4.1 using either TPU CPU-mirror bridge or native device adapter."""
+    if not HAS_GAUNTLET_RUNTIME or GauntletBridge is None:
+        raise RuntimeError("GAUNTLET_RUNTIME_UNAVAILABLE")
 
     def _score_choices(prompts: Sequence[str], cands_list: Sequence[Sequence[str]]) -> list[dict[str, float]]:
         return score_choice_sequences(model, tok, prompts, cands_list)
@@ -692,6 +714,8 @@ def run_gauntlet_stage2_paired(
     leaderboard_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run GAUNTLET v4.1 Stage 2 with explicit baseline role (zero MISSING_BASELINE_ROLE errors)."""
+    if not HAS_GAUNTLET_RUNTIME:
+        raise RuntimeError("GAUNTLET_RUNTIME_UNAVAILABLE")
     from gauntlet.v4.runner import run_stage2_campaign
 
     enriched = []

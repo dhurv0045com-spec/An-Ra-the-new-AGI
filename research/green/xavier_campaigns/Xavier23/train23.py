@@ -22,14 +22,22 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from anra_v5.palantiri import (
-    GauntletBridge,
-    StaticShapeBucketer,
-    TpuStepEngine,
-    XlaCompileGuard,
-    detect_tpu_runtime,
-    tpu_mark_step,
-)
+try:
+    from anra_v5.palantiri import (
+        GauntletBridge,
+        StaticShapeBucketer,
+        TpuStepEngine,
+        XlaCompileGuard,
+        detect_tpu_runtime,
+        tpu_mark_step,
+    )
+except ImportError:
+    GauntletBridge = None  # type: ignore[assignment]
+    StaticShapeBucketer = None  # type: ignore[assignment]
+    TpuStepEngine = None  # type: ignore[assignment]
+    XlaCompileGuard = None  # type: ignore[assignment]
+    detect_tpu_runtime = None  # type: ignore[assignment]
+    tpu_mark_step = None  # type: ignore[assignment]
 
 from eval23 import (
     build_x23_gauntlet_adapter,

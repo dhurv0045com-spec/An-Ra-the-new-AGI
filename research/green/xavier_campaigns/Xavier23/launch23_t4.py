@@ -35,7 +35,7 @@ if len(HERE.parents) >= 4 and (HERE.parents[3] / "anra_v5").is_dir():
     if _repo not in sys.path:
         sys.path.insert(0, _repo)
 
-from eval23 import run_gauntlet_stage2_paired
+from eval23 import HAS_GAUNTLET_RUNTIME, run_gauntlet_stage2_paired
 from exposure import audit as audit_exposure_contract
 from exposure import plan as make_exposure_plan
 from prepare_data23 import verify_shards_and_manifest
@@ -460,8 +460,11 @@ def run_t4_campaign(
         exposure_audit["checked"] = True
 
     # 6. GAUNTLET v4.1 Stage 2 paired comparison
-    s2_summary: dict[str, Any] = {"skipped": True}
-    if run_gauntlet_checks and len(receipts) >= 2:
+    if run_gauntlet_checks and not HAS_GAUNTLET_RUNTIME:
+        s2_summary: dict[str, Any] = {"skipped": True, "reason": "STANDALONE_NO_GAUNTLET_PACKAGE"}
+    else:
+        s2_summary = {"skipped": True}
+    if run_gauntlet_checks and HAS_GAUNTLET_RUNTIME and len(receipts) >= 2:
         pref_base = "x23-20-2003-reference"
         baseline_id = pref_base if any(r["job_id"] == pref_base for r in receipts) else receipts[0]["job_id"]
         arm_reports = [
