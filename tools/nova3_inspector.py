@@ -22,7 +22,23 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from janus_nova_three.nova3_model import JanusNovaThree, Nova3Spec
+from janus_nova_two.gauntlet_wiring import weight_digest
 from janus_nova_two.specs import collate_byte_batch, encode_bytes
+
+
+def load_nova3_checkpoint(ckpt_path: Path, device: str | torch.device = "cpu") -> tuple[JanusNovaThree, dict]:
+    """Strictly load FP32 or FP16 `JanusNovaThree` checkpoints with schema & spec validation."""
+    ck = torch.load(str(ckpt_path), map_location="cpu", weights_only=True)
+    if not isinstance(ck, dict) or "spec" not in ck or "state_dict" not in ck:
+        raise ValueError(f"Invalid Nova3 checkpoint schema at {ckpt_path}: missing 'spec' or 'state_dict'")
+    spec = Nova3Spec(**ck["spec"])
+    m = JanusNovaThree(spec).eval()
+    sd = {k: (v.float() if v.is_floating_point() and v.dtype != torch.float32 else v) for k, v in ck["state_dict"].items()}
+    m.load_state_dict(sd, strict=True)
+    m.to(device)
+    meta = {k: v for k, v in ck.items() if k != "state_dict"}
+    meta["recomputed_weight_sha256_fp32"] = weight_digest(m)
+    return m, meta
 
 
 def inspect_prompt(model: JanusNovaThree, prompt: str, candidates: tuple[str, ...]) -> dict:
@@ -32,7 +48,7 @@ def inspect_prompt(model: JanusNovaThree, prompt: str, candidates: tuple[str, ..
         aux = model.forward_with_aux(ids)
         base_sc = model.score_choices([prompt], [candidates])[0]
         ablation_shifts = {}
-        for mode in ("zero_delta_memory", "zero_adaptive_depth", "mute"):
+        for mode in ("zero_delta_memory", "sham", "zero_mem_read", "zero_mem_write", "zero_adaptive_depth", "zero_pred_residual", "mute"):
             model.set_ablation(mode)
             sc = model.score_choices([prompt], [candidates])[0]
             model.set_ablation(None)
@@ -59,12 +75,11 @@ def main() -> None:
     ap.add_argument("--candidates", default="0,1,2,3")
     args = ap.parse_args()
 
-    ck = torch.load(str(args.ckpt), map_location="cpu", weights_only=True)
-    spec = Nova3Spec(**ck["spec"])
-    m = JanusNovaThree(spec).eval()
-    m.load_state_dict(ck["state_dict"], strict=True)
+    m, meta = load_nova3_checkpoint(args.ckpt, device="cpu")
     cands = tuple(c.strip() for c in args.candidates.split(",") if c.strip())
-    print(json.dumps(inspect_prompt(m, args.prompt, cands), indent=2))
+    out = inspect_prompt(m, args.prompt, cands)
+    out["checkpoint_meta"] = {k: meta[k] for k in ("param_count", "weight_sha256", "recomputed_weight_sha256_fp32", "arch_name", "config_fingerprint") if k in meta}
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

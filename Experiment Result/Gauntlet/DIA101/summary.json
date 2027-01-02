@@ -1,0 +1,54 @@
+{
+  "schema": "dia101-foundation-verification-v1",
+  "device": "cuda:0",
+  "pilot_params": 866073,
+  "pilot_diagnostics": {
+    "max_future_leak": 0.0,
+    "halt_delta_on_scored_0_to_T_minus_2": 0.007332,
+    "t_minus_1_bug_fixed": true,
+    "batch_serial_max_diff": 3e-07,
+    "alg07_magnitude_ratio": 5.118,
+    "alg07_pass_under_100": true,
+    "ablation_deltas": {
+      "zero_delta_memory": 0.09793,
+      "zero_adaptive_depth": 0.02166,
+      "mute": 0.09793
+    },
+    "weights_restored_exact": true
+  },
+  "supported_ablations_nova3": [
+    "zero_attn",
+    "zero_delta_memory",
+    "mute",
+    "sham",
+    "zero_mem_read",
+    "zero_mem_write",
+    "permute_memory_state",
+    "zero_adaptive_depth",
+    "zero_pred_residual",
+    "random_pred_residual",
+    "detach_pred_residual"
+  ],
+  "prefix_max_diff": 0.0,
+  "pad_dyn_loss_diff": 0.0,
+  "pad_ent_loss_diff": 0.0,
+  "seeded_init_order_invariant": true,
+  "ivil_hook_validation": {
+    "passed": true,
+    "status": "HOOKS_VALID",
+    "checked_probe_count": 21,
+    "adapter_error_count": 0
+  },
+  "stage0_preflight": {
+    "preflight_passed": true,
+    "counts": {
+      "PASS": 10,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "ADAPTER_ERROR": 0
+    },
+    "has_adapter_error": false
+  },
+  "s20_param_count": 20948523,
+  "s20_note": "Instantiated and verified parameter count only; no trained S20 checkpoint exists yet."
+}

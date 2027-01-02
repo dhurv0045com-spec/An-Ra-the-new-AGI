@@ -1,0 +1,619 @@
+{
+  "schema": "dia102-disjoint-benchmark-v1",
+  "seed": 102000,
+  "disjointness": {
+    "exact_byte_overlaps": {
+      "TRAIN_vs_VALIDATION": 0,
+      "TRAIN_vs_DEV_STRESS": 0,
+      "TRAIN_vs_LOCKED_TEST": 0,
+      "VALIDATION_vs_DEV_STRESS": 0,
+      "VALIDATION_vs_LOCKED_TEST": 0,
+      "DEV_STRESS_vs_LOCKED_TEST": 0
+    },
+    "semantic_hash_overlaps": {
+      "TRAIN_vs_VALIDATION": 23,
+      "TRAIN_vs_DEV_STRESS": 20,
+      "TRAIN_vs_LOCKED_TEST": 19,
+      "VALIDATION_vs_DEV_STRESS": 8,
+      "VALIDATION_vs_LOCKED_TEST": 6,
+      "DEV_STRESS_vs_LOCKED_TEST": 11
+    },
+    "entity_overlaps": {
+      "TRAIN_vs_VALIDATION": 0,
+      "TRAIN_vs_DEV_STRESS": 0,
+      "TRAIN_vs_LOCKED_TEST": 0,
+      "VALIDATION_vs_DEV_STRESS": 0,
+      "VALIDATION_vs_LOCKED_TEST": 0,
+      "DEV_STRESS_vs_LOCKED_TEST": 0
+    },
+    "plan_perm_overlaps": {
+      "TRAIN_vs_VALIDATION": 0,
+      "TRAIN_vs_DEV_STRESS": 0,
+      "TRAIN_vs_LOCKED_TEST": 0,
+      "VALIDATION_vs_DEV_STRESS": 0,
+      "VALIDATION_vs_LOCKED_TEST": 0,
+      "DEV_STRESS_vs_LOCKED_TEST": 0
+    },
+    "all_zero_byte_overlap": true,
+    "all_zero_entity_overlap": true,
+    "all_zero_perm_overlap": true
+  },
+  "splits": {
+    "TRAIN": {
+      "n_examples": 660,
+      "families": {
+        "memory": 360,
+        "planning": 180,
+        "memory_hop": 120
+      },
+      "planning_gold_dist": {
+        "LEFT": 45,
+        "RIGHT": 45,
+        "PICKUP": 45,
+        "UNLOCK": 45
+      },
+      "memory_gold_dist": {
+        "3": 113,
+        "1": 104,
+        "NONE": 82,
+        "0": 92,
+        "2": 89
+      },
+      "n_cf_pairs": 0
+    },
+    "VALIDATION": {
+      "n_examples": 192,
+      "families": {
+        "memory": 96,
+        "planning": 64,
+        "memory_hop": 32
+      },
+      "planning_gold_dist": {
+        "LEFT": 16,
+        "RIGHT": 16,
+        "PICKUP": 16,
+        "UNLOCK": 16
+      },
+      "memory_gold_dist": {
+        "1": 28,
+        "NONE": 24,
+        "3": 29,
+        "0": 20,
+        "2": 27
+      },
+      "n_cf_pairs": 216
+    },
+    "DEV_STRESS": {
+      "n_examples": 192,
+      "families": {
+        "memory": 96,
+        "planning": 64,
+        "memory_hop": 32
+      },
+      "planning_gold_dist": {
+        "LEFT": 16,
+        "RIGHT": 16,
+        "PICKUP": 16,
+        "UNLOCK": 16
+      },
+      "memory_gold_dist": {
+        "0": 28,
+        "3": 22,
+        "NONE": 29,
+        "1": 24,
+        "2": 25
+      },
+      "n_cf_pairs": 216
+    },
+    "LOCKED_TEST": {
+      "n_examples": 192,
+      "families": {
+        "memory": 96,
+        "planning": 64,
+        "memory_hop": 32
+      },
+      "planning_gold_dist": {
+        "LEFT": 16,
+        "RIGHT": 16,
+        "PICKUP": 16,
+        "UNLOCK": 16
+      },
+      "memory_gold_dist": {
+        "3": 30,
+        "2": 29,
+        "1": 24,
+        "0": 27,
+        "NONE": 18
+      },
+      "n_cf_pairs": 216
+    }
+  },
+  "shortcut_controls": {
+    "VALIDATION": {
+      "majority_class": {
+        "privileged": false,
+        "single_acc": 0.25,
+        "cf_pair_mean": 0.0278,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.0,
+          "C_consistent_rename": 0.0,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "always_first_value": {
+        "privileged": false,
+        "single_acc": 0.3125,
+        "cf_pair_mean": 0.1389,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.3333,
+          "C_consistent_rename": 0.3333,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.3333,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "always_last_value": {
+        "privileged": false,
+        "single_acc": 0.2812,
+        "cf_pair_mean": 0.0787,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.1667,
+          "C_consistent_rename": 0.2917,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "fourth_write_copy": {
+        "privileged": false,
+        "single_acc": 0.3073,
+        "cf_pair_mean": 0.1019,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.1667,
+          "C_consistent_rename": 0.25,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.25,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "any_delete_detector": {
+        "privileged": false,
+        "single_acc": 0.3021,
+        "cf_pair_mean": 0.1389,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.3333,
+          "C_consistent_rename": 0.3333,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.3333,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "recency_weighted": {
+        "privileged": false,
+        "single_acc": 0.3021,
+        "cf_pair_mean": 0.1481,
+        "cf_by_family": {
+          "A_relevant_edit": 0.125,
+          "B_irrelevant_edit": 0.2917,
+          "C_consistent_rename": 0.5,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.1667,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "bag_of_bytes": {
+        "privileged": false,
+        "single_acc": 0.3177,
+        "cf_pair_mean": 0.1343,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2917,
+          "C_consistent_rename": 0.25,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.25,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.4167,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "char_bigram": {
+        "privileged": false,
+        "single_acc": 0.3333,
+        "cf_pair_mean": 0.1204,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2917,
+          "C_consistent_rename": 0.2917,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.2917,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.2083,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "nearest_train_example": {
+        "privileged": false,
+        "single_acc": 0.2448,
+        "cf_pair_mean": 0.0926,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.25,
+          "C_consistent_rename": 0.0833,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.25,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "PRIVILEGED_STRUCTURED_ORACLE": {
+        "privileged": true,
+        "single_acc": 1.0,
+        "cf_pair_mean": 1.0,
+        "cf_by_family": {
+          "A_relevant_edit": 1.0,
+          "B_irrelevant_edit": 1.0,
+          "C_consistent_rename": 1.0,
+          "D_entity_swap": 1.0,
+          "E_distance_shift": 1.0,
+          "F_query_change_same_history": 1.0,
+          "G_early_causal_hop": 1.0,
+          "H_unordered_field_reorder": 1.0,
+          "I_temporal_order_flip": 1.0
+        }
+      }
+    },
+    "DEV_STRESS": {
+      "majority_class": {
+        "privileged": false,
+        "single_acc": 0.2552,
+        "cf_pair_mean": 0.0278,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.0,
+          "C_consistent_rename": 0.0,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "always_first_value": {
+        "privileged": false,
+        "single_acc": 0.3073,
+        "cf_pair_mean": 0.0972,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2083,
+          "C_consistent_rename": 0.2083,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.2083,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "always_last_value": {
+        "privileged": false,
+        "single_acc": 0.2656,
+        "cf_pair_mean": 0.0741,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.1667,
+          "C_consistent_rename": 0.2083,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0417,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "fourth_write_copy": {
+        "privileged": false,
+        "single_acc": 0.2552,
+        "cf_pair_mean": 0.1065,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2083,
+          "C_consistent_rename": 0.2083,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.2083,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0833
+        }
+      },
+      "any_delete_detector": {
+        "privileged": false,
+        "single_acc": 0.2969,
+        "cf_pair_mean": 0.0972,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2083,
+          "C_consistent_rename": 0.2083,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.2083,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "recency_weighted": {
+        "privileged": false,
+        "single_acc": 0.2812,
+        "cf_pair_mean": 0.1065,
+        "cf_by_family": {
+          "A_relevant_edit": 0.125,
+          "B_irrelevant_edit": 0.25,
+          "C_consistent_rename": 0.25,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0417,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0417
+        }
+      },
+      "bag_of_bytes": {
+        "privileged": false,
+        "single_acc": 0.276,
+        "cf_pair_mean": 0.037,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.0,
+          "C_consistent_rename": 0.0,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.3333,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "char_bigram": {
+        "privileged": false,
+        "single_acc": 0.3125,
+        "cf_pair_mean": 0.0231,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.0,
+          "C_consistent_rename": 0.0,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.2083,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "nearest_train_example": {
+        "privileged": false,
+        "single_acc": 0.2188,
+        "cf_pair_mean": 0.1389,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.3333,
+          "C_consistent_rename": 0.2917,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.3333,
+          "F_query_change_same_history": 0.0417,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "PRIVILEGED_STRUCTURED_ORACLE": {
+        "privileged": true,
+        "single_acc": 1.0,
+        "cf_pair_mean": 1.0,
+        "cf_by_family": {
+          "A_relevant_edit": 1.0,
+          "B_irrelevant_edit": 1.0,
+          "C_consistent_rename": 1.0,
+          "D_entity_swap": 1.0,
+          "E_distance_shift": 1.0,
+          "F_query_change_same_history": 1.0,
+          "G_early_causal_hop": 1.0,
+          "H_unordered_field_reorder": 1.0,
+          "I_temporal_order_flip": 1.0
+        }
+      }
+    },
+    "LOCKED_TEST": {
+      "majority_class": {
+        "privileged": false,
+        "single_acc": 0.2292,
+        "cf_pair_mean": 0.0278,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.0,
+          "C_consistent_rename": 0.0,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "always_first_value": {
+        "privileged": false,
+        "single_acc": 0.2552,
+        "cf_pair_mean": 0.125,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2917,
+          "C_consistent_rename": 0.2917,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.2917,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "always_last_value": {
+        "privileged": false,
+        "single_acc": 0.2917,
+        "cf_pair_mean": 0.0694,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.125,
+          "C_consistent_rename": 0.2083,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0417,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "fourth_write_copy": {
+        "privileged": false,
+        "single_acc": 0.3125,
+        "cf_pair_mean": 0.1111,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2083,
+          "C_consistent_rename": 0.25,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.25,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0417
+        }
+      },
+      "any_delete_detector": {
+        "privileged": false,
+        "single_acc": 0.276,
+        "cf_pair_mean": 0.125,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.2917,
+          "C_consistent_rename": 0.2917,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.2917,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "recency_weighted": {
+        "privileged": false,
+        "single_acc": 0.3021,
+        "cf_pair_mean": 0.1481,
+        "cf_by_family": {
+          "A_relevant_edit": 0.2083,
+          "B_irrelevant_edit": 0.25,
+          "C_consistent_rename": 0.375,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.1667,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0833
+        }
+      },
+      "bag_of_bytes": {
+        "privileged": false,
+        "single_acc": 0.2812,
+        "cf_pair_mean": 0.088,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.125,
+          "C_consistent_rename": 0.0833,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0417,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.5417,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "char_bigram": {
+        "privileged": false,
+        "single_acc": 0.224,
+        "cf_pair_mean": 0.0556,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.125,
+          "C_consistent_rename": 0.0833,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.0833,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.2083,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "nearest_train_example": {
+        "privileged": false,
+        "single_acc": 0.2344,
+        "cf_pair_mean": 0.0833,
+        "cf_by_family": {
+          "A_relevant_edit": 0.0,
+          "B_irrelevant_edit": 0.25,
+          "C_consistent_rename": 0.0833,
+          "D_entity_swap": 0.0,
+          "E_distance_shift": 0.1667,
+          "F_query_change_same_history": 0.0,
+          "G_early_causal_hop": 0.0,
+          "H_unordered_field_reorder": 0.25,
+          "I_temporal_order_flip": 0.0
+        }
+      },
+      "PRIVILEGED_STRUCTURED_ORACLE": {
+        "privileged": true,
+        "single_acc": 1.0,
+        "cf_pair_mean": 1.0,
+        "cf_by_family": {
+          "A_relevant_edit": 1.0,
+          "B_irrelevant_edit": 1.0,
+          "C_consistent_rename": 1.0,
+          "D_entity_swap": 1.0,
+          "E_distance_shift": 1.0,
+          "F_query_change_same_history": 1.0,
+          "G_early_causal_hop": 1.0,
+          "H_unordered_field_reorder": 1.0,
+          "I_temporal_order_flip": 1.0
+        }
+      }
+    }
+  }
+}

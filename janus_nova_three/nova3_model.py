@@ -113,6 +113,7 @@ class JanusNovaThree(nn.Module):
         # Small learnable residual gate so early LM gradients flow unimpeded through RoPE attention
         self.workspace_gamma = nn.Parameter(torch.full((1,), 0.08))
         self.ablate_workspace = False
+        self.pred_mode: str = "normal"  # "normal" | "zero" | "random" | "detach"
 
         # Tied byte LM head
         self.lm_head = nn.Linear(spec.d_model, BYTE_VOCAB, bias=False)
@@ -174,30 +175,46 @@ class JanusNovaThree(nn.Module):
             halt_probs = torch.ones(h.shape[0], h.shape[1], 1, device=h.device, dtype=h.dtype)
             exp_steps = torch.ones(h.shape[0], h.shape[1], device=h.device, dtype=h.dtype)
 
-        # Multi-hypothesis scale-invariant cosine dynamics loss over ALL positions 0..T-2!
+        # Multi-hypothesis scale-invariant cosine dynamics loss + prefix-consistent residual!
+        # Prefix-consistency fix (DIA-101 / P1.14): apply predictive residual at EVERY position
+        # 0..T-1 so appending a token never alters the former final position's logits.
+        # Restrict ONLY `dyn_loss` and `hyp_ent_loss` to valid non-pad tokens/transitions (P1.15).
+        valid_pos = (input_ids != BYTE_PAD)  # [B, T]
         dyn_loss = torch.zeros((), device=h.device, dtype=torch.float32)
         hyp_weights = F.softmax(self.hyp_gate(h), dim=-1)  # [B, T, H]
-        # Load-balancing entropy regularization prevents collapse onto hypothesis 0!
-        mean_hw = hyp_weights.float().mean(dim=(0, 1)).clamp(min=1e-6)
+        vp_f = valid_pos.unsqueeze(-1).float()
+        mean_hw = ((hyp_weights.float() * vp_f).sum(dim=(0, 1)) / vp_f.sum().clamp(min=1.0)).clamp(min=1e-6)
         target_ent = math.log(float(self.spec.n_hyp))
         cur_ent = -(mean_hw * mean_hw.log()).sum()
         hyp_ent_loss = (target_ent - cur_ent).clamp(min=0.0)
         hyp_disagree = torch.zeros((), device=h.device, dtype=torch.float32)
+
+        preds_all = torch.stack([hp(h).float() for hp in self.hyp_preds], dim=2)  # [B, T, H, D]
+        if preds_all.shape[2] >= 2:
+            hyp_disagree = preds_all.var(dim=2, unbiased=False).mean().detach()
+
         if t >= 2:
             hf = h.float()
             zt = F.normalize(hf[:, 1:, :].detach(), dim=-1)  # [B, T-1, D]
-            preds = torch.stack([hp(h[:, :-1, :]).float() for hp in self.hyp_preds], dim=2)  # [B, T-1, H, D]
-            pn = F.normalize(preds, dim=-1)
+            pn = F.normalize(preds_all[:, :-1, :, :], dim=-1)
             cos_errs = 1.0 - (pn * zt.unsqueeze(2)).sum(dim=-1)  # [B, T-1, H]
             w_prev = hyp_weights[:, :-1, :]
-            # Soft EM specialization + uniform floor + entropy load balancing
-            dyn_loss = (w_prev * cos_errs).sum(dim=-1).mean() + 0.15 * cos_errs.mean() + 0.05 * hyp_ent_loss
-            hyp_disagree = preds.var(dim=2).mean().detach()
-            # Predictive anticipation residual wired pointwise across ALL positions 0..T-2!
-            pred_mix = (w_prev.unsqueeze(-1) * preds).sum(dim=2)
-            # Zero-padded future offset preserves strict causality (pred at pos i uses ONLY <= i!)
-            zero_head = torch.zeros_like(h[:, :1, :])
-            h = h + 0.03 * torch.cat([pred_mix.to(h.dtype), zero_head], dim=1)
+            valid_trans = (valid_pos[:, :-1] & valid_pos[:, 1:]).float()  # [B, T-1]
+            vt_sum = valid_trans.sum().clamp(min=1.0)
+            weighted_err = ((w_prev * cos_errs).sum(dim=-1) * valid_trans).sum() / vt_sum
+            mean_err = (cos_errs.mean(dim=-1) * valid_trans).sum() / vt_sum
+            dyn_loss = weighted_err + 0.15 * mean_err + 0.05 * hyp_ent_loss
+
+        # Prefix-consistent predictive anticipation residual across ALL positions 0..T-1
+        if self.pred_mode != "zero":
+            pred_mix = (hyp_weights.unsqueeze(-1) * preds_all).sum(dim=2)  # [B, T, D]
+            if self.pred_mode == "detach":
+                pred_mix = pred_mix.detach()
+            elif self.pred_mode == "random":
+                g_rnd = torch.Generator(device="cpu").manual_seed(9103)
+                noise = torch.randn(pred_mix.shape, generator=g_rnd, dtype=pred_mix.dtype).to(pred_mix.device)
+                pred_mix = noise * pred_mix.detach().std().clamp(min=1e-4)
+            h = h + 0.03 * pred_mix.to(h.dtype)
 
         # Pointwise causal epistemic calibration temperature
         null_logit_seq = self.null_head(h)  # [B, T, 1]
@@ -223,10 +240,36 @@ class JanusNovaThree(nn.Module):
 
     def set_ablation(self, mode: str | None) -> None:
         self.ablate_workspace = (mode == "zero_adaptive_depth")
+        if mode == "zero_pred_residual":
+            self.pred_mode = "zero"
+        elif mode == "random_pred_residual":
+            self.pred_mode = "random"
+        elif mode == "detach_pred_residual":
+            self.pred_mode = "detach"
+        else:
+            self.pred_mode = "normal"
+
         for blk in self.blocks:
             blk.attn.ablate_zero = (mode == "zero_attn")
             if blk.delta_mem is not None:
-                blk.delta_mem.ablate_zero = (mode in ("zero_delta_memory", "mute"))
+                if mode is None:
+                    blk.delta_mem.ablate_zero = False
+                    blk.delta_mem.ablate_mode = None
+                    blk.delta_mem.sham_mode = blk.delta_mem._base_sham_mode
+                elif mode in ("zero_delta_memory", "mute"):
+                    blk.delta_mem.ablate_zero = True
+                    blk.delta_mem.ablate_mode = "zero"
+                elif mode == "sham":
+                    blk.delta_mem.ablate_zero = False
+                    blk.delta_mem.ablate_mode = "sham"
+                    blk.delta_mem.sham_mode = True
+                elif mode in ("zero_mem_read", "zero_mem_write", "permute_memory_state"):
+                    blk.delta_mem.ablate_zero = False
+                    blk.delta_mem.ablate_mode = mode
+                else:
+                    blk.delta_mem.ablate_zero = False
+                    blk.delta_mem.ablate_mode = None
+                    blk.delta_mem.sham_mode = blk.delta_mem._base_sham_mode
 
     def parameter_count(self) -> int:
         seen: set[int] = set()

@@ -99,3 +99,17 @@ Every citation below was verified directly from primary arXiv metadata. No paper
 | Nova 2 KV half-life `4.6–5.0` bytes; `4/240` distant pairs; confounder shortcuts | `Gated DeltaNet` / `Titans` / `DreamerV3` / `MuZero` | `DIA-93`: `DeltaObjectMemory` + `MultiHypothesisWorldModel` + EIG active probing + `LatentMPCPlanner` |
 | `T-1` halting/dynamics discarded by choice scorer; slow relearning across tasks | Pointwise causal depth + modular consolidation | `DIA-94`: Causally wired adaptive workspace + continual `World A→D` transfer |
 | Fragmented benchmark heads | Unified world state $W_t = \{E_t, R_t, B_t, M_t, D_t\}$ | `DIA-95`: `JanusNovaThree` + component-removal ablations + Kaggle `2×T4` notebook |
+
+---
+
+## 6. Additional Verified Primary Sources (`DIA-101..DIA-105`)
+
+- **DBC (Deep Bisimulation for Control):** Zhang, A., McAllister, R., Calandra, R., Gal, Y., & Levine, S. (2020/2021). *Learning Invariant Representations for Reinforcement Learning without Reconstruction*. ICLR 2021 (Oral). [arXiv:2006.10742](https://arxiv.org/abs/2006.10742)
+  - *Core mechanism:* Trains latent state distances to match bisimulation metrics (reward + transition similarity) without pixel reconstruction, discarding task-irrelevant distractors.
+  - *Relevance to Janus:* Directly motivates `EffectBoundEntityReader` (`DIA-104`) and `CausalBeliefWorldModel` (`DIA-105`) ignoring aleatoric noise dim `12` in `noisy_distractor_v2`.
+- **Deep Adaptive Design (DAD):** Foster, A., Ivanova, D. R., Malik, I., & Rainforth, T. (2021). *Deep Adaptive Design: Amortizing Sequential Bayesian Experimental Design*. ICML 2021. [arXiv:2103.02438](https://arxiv.org/abs/2103.02438)
+  - *Core mechanism:* Amortizes sequential expected information gain (EIG) experiment selection into a learned policy conditioned on prior observation-action history.
+  - *Relevance to Janus:* Grounding for `EIGBeliefPlanner` (`DIA-105`), which chooses `TEST_SWITCH` when hypothesis disagreement is high rather than chasing irreducible noise.
+- **Elastic Weight Consolidation (EWC):** Kirkpatrick, J., et al. (2017). *Overcoming catastrophic forgetting in neural networks*. PNAS / [arXiv:1612.00796](https://arxiv.org/abs/1612.00796)
+  - *Core mechanism:* Fisher-information diagonal quadratic penalty protecting parameters important to prior tasks during continual learning.
+  - *Relevance to Janus:* Included as an exact matched-exposure, task-ID-free baseline in `DIA-105`'s repaired `World A -> B -> C -> D` transfer comparison.

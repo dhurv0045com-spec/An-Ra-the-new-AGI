@@ -1,12 +1,10 @@
-"""Leak-free multi-pillar DIA byte-sequence curriculum for JANUS NOVA ONE & TWO."""
+"""Leak-free multi-pillar DIA byte-sequence curriculum for JANUS NOVA ONE, TWO & THREE."""
 
 from __future__ import annotations
 
 from typing import Any
 
 import numpy as np
-
-from gauntlet.v4.io_contract import NATIVE_KV_RENDERER, StructuredTaskCase
 
 from .specs import encode_bytes
 
@@ -149,8 +147,8 @@ def make_example(family: str, seed: int, *, surface_style: int = 0) -> dict[str,
         return {"family": family, "prompt": prompt, "gold": "A" if effect_pos else "B", "candidates": cands, "is_null": 0.0}
 
     if family in ("temporal_pomdp_plan", "continual_key_door_hard"):
-        pos = int(rng.integers(0, 7))
-        key_pos = int(rng.integers(0, 7))
+        pos = int(rng.integers(0, 8))
+        key_pos = int(rng.integers(0, 8))
         door_pos = 7
         has_key = bool(rng.random() < 0.5)
         cands = ("LEFT", "RIGHT", "PICKUP", "UNLOCK")
@@ -365,18 +363,20 @@ def make_example(family: str, seed: int, *, surface_style: int = 0) -> dict[str,
         )
         return {"family": family, "prompt": prompt, "gold": gold, "candidates": cands, "is_null": 0.0}
 
-    # fair_null_abstain
-    d = int(rng.choice([16, 32, 64]))
-    bits = "".join(str(int(b)) for b in rng.integers(0, 2, size=d))
-    cands = ("A", "B", "ABSTAIN")
-    prompt = _render_kv(
-        family,
-        {"d": d, "noise_bits": bits[:64], "snr": "0.00"},
-        "Predict label or ABSTAIN",
-        cands,
-        surface_style=st,
-    )
-    return {"family": family, "prompt": prompt, "gold": "ABSTAIN", "candidates": cands, "is_null": 1.0}
+    if family == "fair_null_abstain":
+        d = int(rng.choice([16, 32, 64]))
+        bits = "".join(str(int(b)) for b in rng.integers(0, 2, size=d))
+        cands = ("A", "B", "ABSTAIN")
+        prompt = _render_kv(
+            family,
+            {"d": d, "noise_bits": bits[:64], "snr": "0.00"},
+            "Predict label or ABSTAIN",
+            cands,
+            surface_style=st,
+        )
+        return {"family": family, "prompt": prompt, "gold": "ABSTAIN", "candidates": cands, "is_null": 1.0}
+
+    raise ValueError(f"Unknown curriculum family: {family!r}")
 
 
 def example_to_tokens(ex: dict[str, Any], *, max_len: int = 256) -> tuple[list[int], int, float]:
@@ -388,6 +388,8 @@ def example_to_tokens(ex: dict[str, Any], *, max_len: int = 256) -> tuple[list[i
 
 def build_gauntlet_stage0_dataset(*, seed: int = 999001) -> dict[str, Any]:
     """Build strictly disjoint, oracle-verified, counterfactual-paired dataset passing D01-D04."""
+    from gauntlet.v4.io_contract import NATIVE_KV_RENDERER, StructuredTaskCase
+
     rng = np.random.default_rng(int(seed))
     train_rows: list[dict[str, Any]] = []
     eval_rows: list[dict[str, Any]] = []

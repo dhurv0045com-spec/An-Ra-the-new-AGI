@@ -83,6 +83,28 @@ def weight_digest(module: torch.nn.Module) -> str:
     return h.hexdigest()
 
 
+def supported_ablations(model: torch.nn.Module) -> tuple[str, ...]:
+    """Return architecture-specific supported ablation modes (zero silent aliasing)."""
+    arch = str(getattr(model, "arch_name", ""))
+    if "nova_three" in arch:
+        return (
+            "zero_attn",
+            "zero_delta_memory",
+            "mute",
+            "sham",
+            "zero_mem_read",
+            "zero_mem_write",
+            "permute_memory_state",
+            "zero_adaptive_depth",
+            "zero_pred_residual",
+            "random_pred_residual",
+            "detach_pred_residual",
+        )
+    if "nova_two" in arch:
+        return ("zero_attn", "zero_ssm", "zero_kv_memory", "zero_ssm_kv", "mute", "sham")
+    return ("zero_attn", "mute")
+
+
 def build_v4_adapter(
     model: Any,
     *,
@@ -90,7 +112,7 @@ def build_v4_adapter(
     training_metadata: Mapping[str, Any] | None = None,
     device: str = "auto",
 ) -> Any:
-    """Wrap `JanusNovaOneScaledLM` or `JanusNovaTwoModel` as a typed `CHOICE_SCORER` live adapter."""
+    """Wrap `JanusNovaOneScaledLM`, `JanusNovaTwoModel`, or `JanusNovaThree` as a typed `CHOICE_SCORER` live adapter."""
     dev = next(model.parameters()).device
     dev_str = str(dev) if device == "auto" else str(device)
 
@@ -104,26 +126,46 @@ def build_v4_adapter(
         before = weight_digest(model)
         prompts = [renderer.render(c) for c in cases]
         cands = [c.candidates for c in cases]
-        # Snapshot reversible sham_mode flags across SSM/KV blocks so A03 "sham" truly intervenes
         saved_sham: list[tuple[Any, bool]] = []
-        is_nova2 = "nova_two" in str(getattr(model, "arch_name", ""))
+        arch_s = str(getattr(model, "arch_name", ""))
+        is_nova2 = "nova_two" in arch_s
+        is_nova3 = "nova_three" in arch_s
         try:
-            if mode in ("zero_attn", "zero_ssm", "zero_kv_memory", "zero_ssm_kv"):
-                model.set_ablation(mode)
-            elif mode == "mute":
-                model.set_ablation("zero_ssm_kv" if is_nova2 else "zero_attn")
-            elif mode == "sham":
-                for blk in getattr(model, "blocks", ()):
-                    for sub_name in ("ssm", "kv_mem"):
-                        sub = getattr(blk, sub_name, None)
-                        if sub is not None and hasattr(sub, "sham_mode"):
-                            saved_sham.append((sub, bool(sub.sham_mode)))
-                            sub.sham_mode = True
-                if not saved_sham and not is_nova2:
-                    # Nova 1 has no recurrent/KV memory; sham suppresses attention context strictly
-                    model.set_ablation("zero_attn")
+            if is_nova3:
+                if mode is None:
+                    model.set_ablation(None)
+                elif mode in supported_ablations(model):
+                    model.set_ablation(mode)
+                else:
+                    raise NotImplementedError(f"Unsupported ablation mode {mode!r} for {arch_s}")
+            elif is_nova2:
+                if mode in ("zero_attn", "zero_ssm", "zero_kv_memory", "zero_ssm_kv"):
+                    model.set_ablation(mode)
+                elif mode == "mute":
+                    model.set_ablation("zero_ssm_kv")
+                elif mode == "sham":
+                    for blk in getattr(model, "blocks", ()):
+                        for sub_name in ("ssm", "kv_mem"):
+                            sub = getattr(blk, sub_name, None)
+                            if sub is not None and hasattr(sub, "sham_mode"):
+                                saved_sham.append((sub, bool(sub.sham_mode)))
+                                sub.sham_mode = True
+                elif mode is None:
+                    model.set_ablation(None)
+                else:
+                    raise NotImplementedError(f"Unsupported ablation mode {mode!r} for {arch_s}")
             else:
-                model.set_ablation(None)
+                # Pure-attention Nova 1: never silently alias 'sham' to 'zero_attn'!
+                if mode in ("zero_attn", "mute"):
+                    model.set_ablation("zero_attn")
+                elif mode == "sham":
+                    raise NotImplementedError(
+                        f"Unsupported intervention 'sham' on pure-attention {arch_s} (no auxiliary memory module)."
+                    )
+                elif mode is None:
+                    model.set_ablation(None)
+                else:
+                    raise NotImplementedError(f"Unsupported ablation mode {mode!r} for {arch_s}")
             out = model.score_choices(prompts, cands, batch_size=32)
         finally:
             model.set_ablation(None)

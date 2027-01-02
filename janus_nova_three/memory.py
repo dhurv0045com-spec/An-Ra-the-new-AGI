@@ -156,7 +156,9 @@ class ChunkedDeltaMemory(nn.Module):
         self.d_val = d_val
         self.chunk_size = chunk_size
         self.sham_mode = bool(sham_mode)
+        self._base_sham_mode = bool(sham_mode)
         self.ablate_zero = False
+        self.ablate_mode: str | None = None
 
         self.k_proj = nn.Linear(d_model, n_heads * d_key, bias=False)
         self.q_proj = nn.Linear(d_model, n_heads * d_key, bias=False)
@@ -180,7 +182,7 @@ class ChunkedDeltaMemory(nn.Module):
         return torch.matmul(torch.matmul(eye - m, eye + m2), torch.matmul(eye + m4, eye + m8))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if self.ablate_zero:
+        if self.ablate_zero or self.ablate_mode == "zero":
             return torch.zeros_like(x)
         b, t, _d = x.shape
         h, dk, dv, c = self.n_heads, self.d_key, self.d_val, self.chunk_size
@@ -190,8 +192,10 @@ class ChunkedDeltaMemory(nn.Module):
         vf = self.v_proj(x).float().view(b, t, h, dv).transpose(1, 2)
         alpha = torch.sigmoid(self.alpha_gate(x).float()).transpose(1, 2).clamp(min=1e-4, max=1.0 - 1e-5)  # [B, H, T]
         beta = torch.sigmoid(self.beta_gate(x).float()).transpose(1, 2)  # [B, H, T]
+        if self.ablate_mode == "zero_mem_write":
+            beta = torch.zeros_like(beta)
 
-        if self.sham_mode:
+        if self.sham_mode or self.ablate_mode == "sham":
             diag = (qf * kf).sum(dim=-1, keepdim=True)
             y_sham = (vf * beta.unsqueeze(-1) * diag).transpose(1, 2).reshape(b, t, h * dv)
             return self.res_gamma.to(x.dtype) * self.out_proj(y_sham.to(x.dtype))
@@ -244,8 +248,20 @@ class ChunkedDeltaMemory(nn.Module):
             rhs = b_i * (v_i - eg_i * ks)
             u_i = torch.bmm(a_inv[:, ci], rhs)  # [BH, C, dv]
             # Output inside chunk
-            qs = torch.bmm(q_i, state.transpose(-2, -1))  # [BH, C, dv]
-            y_i = eg_i * qs + torch.bmm(qk[:, ci], u_i)
+            if self.ablate_mode == "zero_mem_read":
+                # Suppress inter-chunk and strictly-causal past reads (keep only current diagonal self-write)
+                diag_qk = torch.diag_embed(torch.diagonal(qk[:, ci], dim1=-2, dim2=-1))
+                y_i = torch.bmm(diag_qk, u_i)
+            elif self.ablate_mode == "permute_memory_state":
+                if b > 1:
+                    st_perm = state.view(b, h, dv, dk).roll(shifts=1, dims=0).reshape(bh, dv, dk)
+                else:
+                    st_perm = state.flip(-1)
+                qs = torch.bmm(q_i, st_perm.transpose(-2, -1))
+                y_i = eg_i * qs + torch.bmm(qk[:, ci], u_i)
+            else:
+                qs = torch.bmm(q_i, state.transpose(-2, -1))  # [BH, C, dv]
+                y_i = eg_i * qs + torch.bmm(qk[:, ci], u_i)
             out_chunks.append(y_i)
             # Update carry state for next chunk
             g_last = torch.exp(g[:, ci, -1].clamp(min=-30.0)).view(bh, 1, 1)
