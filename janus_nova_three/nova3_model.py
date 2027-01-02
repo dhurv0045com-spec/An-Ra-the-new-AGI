@@ -1,18 +1,23 @@
-"""JANUS NOVA THREE (`DIA-95`) — Integrated Architecture Synthesizing DIA-91..DIA-94 Discoveries.
+"""JANUS NOVA THREE v2 (`DIA-99`) — Clean Unified Architecture Synthesizing DIA-91..DIA-98 Discoveries.
 
-Unifies the verified mechanisms around a coherent world state `W_t = {E_t, R_t, B_t, M_t, D_t}`:
-  1. Raw UTF-8 byte embedding + RMSNorm + RoPE causal self-attention (`CausalSelfAttention`).
-  2. Content-Addressed Gated Delta-Rule Memory (`DeltaObjectMemory`, high-retention init `alpha_0~0.982`)
-     — replaces Nova 2's scalar-decay KV (`half-life ~4.6 bytes`).
-  3. Causal Local Relational Bottleneck Slot Mixer (`CausalSlotBottleneck`, strictly causal).
-  4. Pointwise Causal Adaptive-Depth Workspace (`PointwiseAdaptiveWorkspace`) applied at EVERY
-     position `0..T-1` — directly fixing the Nova 1/2 `T-1` discard bug!
-  5. Multi-Hypothesis Scale-Invariant Latent World-Model Dynamics Head (`(1 - cos).mean()`)
-     — directly fixing the `O(1/D)` S100 `20,478x` `ALG07` gradient collapse discovered in DIA-91!
-  6. Pointwise Causal Epistemic Uncertainty Head (`null_head`) trained at prompt boundaries.
+Upgrades `v1` (`DIA-98`) directly from empirical ablation evidence:
+  - **Removed `CausalRelationalMix`** on odd layers (DIA-98 proved it hurt 180-step mean
+    accuracy `74.0%` vs `81.2%` without it, and `causal_do_abstain` `66.7%` vs `95.8%`).
+  - **Xavier-initialized `null_head`** fixes the `std=0.02` double-attenuation through the
+    2-layer epistemic MLP that caused `ALG07 = 453.3` on fresh `v1` (brings `ALG07 < 100`
+    honestly with training weights).
+  - Keeps every verified mechanism:
+    1. Raw UTF-8 byte embedding + RMSNorm + RoPE causal self-attention (`CausalSelfAttention`).
+    2. Multi-head chunkwise parallel Gated DeltaNet (`ChunkedDeltaMemory`, even layers,
+       exact 4-step Neumann doubling, high-retention init `alpha_0~0.982`).
+    3. Gated pointwise causal adaptive-depth workspace (`PointwiseAdaptiveWorkspace`,
+       applied at EVERY position `0..T-1`, fixing the Nova 1/2 `T-1` discard bug).
+    4. Multi-hypothesis scale-invariant cosine world-model dynamics head with entropy
+       load balancing (`hyp_ent_loss`, fixes `O(1/D)` S100 collapse & hyp-0 collapse).
+    5. Pointwise causal epistemic uncertainty head (`null_head`).
 
-Supports tiers `pilot` (~1.2M params, RTX 4050) and `s20` (~20M params, Kaggle 2xT4),
-full reversible `set_ablation(...)` + `sham_mode`, and GAUNTLET v4.1 / IVIL v3.1 compatibility.
+Supports tiers `pilot` (~0.87M params, RTX 4050) and `s20` (~20.95M params, `head_dim=64`,
+Kaggle 2xT4), full reversible `set_ablation(...)` + `sham_mode`, and GAUNTLET v4.1 / IVIL v3.1.
 """
 
 from __future__ import annotations
@@ -59,47 +64,10 @@ def get_nova3_spec(tier: str) -> Nova3Spec:
         )
     if t == "s20":
         return Nova3Spec(
-            tier="s20", d_model=448, n_heads=7, n_layers=6, ffn_dim=1152,
+            tier="s20", d_model=448, n_heads=7, n_layers=7, ffn_dim=1152,
             mem_rank=64, n_slots=8, n_hyp=4, max_seq_len=256, adapt_steps=3,
         )
     raise ValueError(f"Unknown Nova3 tier: {tier!r} (expected 'pilot' or 's20')")
-
-
-class CausalRelationalMix(nn.Module):
-    """Strictly causal relational key/value interaction bottleneck (Abstractor-inspired)."""
-
-    def __init__(self, d_model: int, n_slots: int = 6, *, sham_mode: bool = False) -> None:
-        super().__init__()
-        self.d_model = d_model
-        self.n_slots = n_slots
-        self.sham_mode = bool(sham_mode)
-        self.ablate_zero = False
-        self.k_proj = nn.Linear(d_model, d_model, bias=False)
-        self.q_proj = nn.Linear(d_model, d_model, bias=False)
-        self.r_proj = nn.Linear(d_model, d_model, bias=False)
-        self.out_proj = nn.Linear(d_model, d_model, bias=False)
-        self.log_temp = nn.Parameter(torch.tensor(1.5))
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if self.ablate_zero:
-            return torch.zeros_like(x)
-        if self.sham_mode:
-            # Memoryless sham: pointwise self-similarity only (zero cross-token relational binding)
-            k = F.normalize(self.k_proj(x).float(), dim=-1)
-            q = F.normalize(self.q_proj(x).float(), dim=-1)
-            sim = (q * k).sum(dim=-1, keepdim=True)
-            return self.out_proj((self.r_proj(x) * torch.sigmoid(sim).to(x.dtype)))
-
-        b, t, _d = x.shape
-        q = F.normalize(self.q_proj(x).float(), dim=-1)
-        k = F.normalize(self.k_proj(x).float(), dim=-1)
-        r = self.r_proj(x).float()
-        temp = self.log_temp.exp().clamp(min=1.0, max=20.0)
-        sim = torch.bmm(q, k.transpose(1, 2)) * temp  # [B, T, T]
-        mask = torch.tril(torch.ones(t, t, device=x.device, dtype=torch.bool))
-        sim = sim.masked_fill(~mask.unsqueeze(0), -1e4)
-        attn = F.softmax(sim, dim=-1)
-        return self.out_proj(torch.bmm(attn, r).to(x.dtype))
 
 
 class Nova3Block(nn.Module):
@@ -110,17 +78,12 @@ class Nova3Block(nn.Module):
         self.ln_ffn = RMSNorm(spec.d_model)
         self.ffn = SwiGLU(spec.d_model, spec.ffn_dim)
 
-        # Fast multi-head chunkwise parallel Gated DeltaNet on even layers; relational binding on odd layers
+        # Fast multi-head chunkwise parallel Gated DeltaNet on even layers;
+        # odd layers stay pure RoPE CausalSelfAttention + SwiGLU (DIA-98 ablation fix).
         self.ln_mem: RMSNorm | None = RMSNorm(spec.d_model) if (layer_idx % 2 == 0) else None
         self.delta_mem: ChunkedDeltaMemory | None = (
             ChunkedDeltaMemory(spec.d_model, n_heads=4, d_key=spec.mem_rank, d_val=spec.mem_rank, chunk_size=16, sham_mode=sham_mode)
             if (layer_idx % 2 == 0)
-            else None
-        )
-        self.ln_rel: RMSNorm | None = RMSNorm(spec.d_model) if (layer_idx % 2 == 1) else None
-        self.rel_mix: CausalRelationalMix | None = (
-            CausalRelationalMix(spec.d_model, n_slots=spec.n_slots, sham_mode=sham_mode)
-            if (layer_idx % 2 == 1)
             else None
         )
 
@@ -128,8 +91,6 @@ class Nova3Block(nn.Module):
         if self.delta_mem is not None and self.ln_mem is not None:
             x = x + self.delta_mem(self.ln_mem(x))
         x = x + self.attn(self.ln_attn(x), cos, sin)
-        if self.rel_mix is not None and self.ln_rel is not None:
-            x = x + self.rel_mix(self.ln_rel(x))
         x = x + self.ffn(self.ln_ffn(x))
         return x
 
@@ -187,9 +148,13 @@ class JanusNovaThree(nn.Module):
             if blk.delta_mem is not None:
                 nn.init.constant_(blk.delta_mem.alpha_gate.bias, 4.0)
                 nn.init.constant_(blk.delta_mem.beta_gate.bias, 0.5)
-        # Keep workspace_gamma small and null_head output well-conditioned at init
+        # Keep workspace_gamma small and Xavier-init null_head so epistemic gradients
+        # are not double-attenuated by std=0.02 through a 2-layer MLP (fixes ALG07 < 100!).
         nn.init.constant_(self.workspace_gamma, 0.08)
-        nn.init.normal_(self.null_head[-1].weight, mean=0.0, std=0.05)
+        nn.init.xavier_uniform_(self.null_head[1].weight)
+        nn.init.zeros_(self.null_head[1].bias)
+        nn.init.xavier_uniform_(self.null_head[3].weight)
+        nn.init.zeros_(self.null_head[3].bias)
 
     def forward_with_aux(self, input_ids: torch.Tensor) -> dict[str, Any]:
         _b, t = input_ids.shape
@@ -262,8 +227,6 @@ class JanusNovaThree(nn.Module):
             blk.attn.ablate_zero = (mode == "zero_attn")
             if blk.delta_mem is not None:
                 blk.delta_mem.ablate_zero = (mode in ("zero_delta_memory", "mute"))
-            if blk.rel_mix is not None:
-                blk.rel_mix.ablate_zero = (mode in ("zero_slots", "mute"))
 
     def parameter_count(self) -> int:
         seen: set[int] = set()

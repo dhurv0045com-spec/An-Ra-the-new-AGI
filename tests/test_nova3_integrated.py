@@ -1,12 +1,14 @@
-"""DIA-95 unit & contract tests for integrated `JanusNovaThree`."""
+"""DIA-95 / DIA-99 unit & contract tests for integrated `JanusNovaThree v2`."""
 
 from __future__ import annotations
 
 import torch
+from torch.nn import functional as F
 
-from gauntlet.ivil.diagnostics import audit_causal_future_mask
+from gauntlet.ivil.diagnostics import audit_causal_future_mask, compute_gradient_conflict_matrix
 from janus_nova_three.nova3_model import JanusNovaThree, get_nova3_spec
-from janus_nova_two.gauntlet_wiring import weight_digest
+from janus_nova_two.gauntlet_wiring import _calibration_batch, prompt_null_loss, weight_digest
+from janus_nova_two.specs import BYTE_PAD
 
 
 def test_nova3_causality_t_minus_1_fix_and_ablation_restore() -> None:
@@ -26,9 +28,9 @@ def test_nova3_causality_t_minus_1_fix_and_ablation_restore() -> None:
         m.workspace.halt_gate.bias.data.copy_(ob)
     assert float((y0[:, :-1, :] - y1[:, :-1, :]).abs().max().item()) > 1e-4
 
-    # 3. Reversible ablations preserve exact weight digest
+    # 3. Reversible ablations preserve exact weight digest (v2: no CausalRelationalMix)
     d0 = weight_digest(m)
-    for mode in ("zero_attn", "zero_delta_memory", "zero_slots", "zero_adaptive_depth", "mute"):
+    for mode in ("zero_attn", "zero_delta_memory", "zero_adaptive_depth", "mute"):
         m.set_ablation(mode)
         _ = m.forward(inp)
         m.set_ablation(None)
@@ -37,6 +39,20 @@ def test_nova3_causality_t_minus_1_fix_and_ablation_restore() -> None:
     # 4. Sham matches exact parameter count
     sham = JanusNovaThree(get_nova3_spec("pilot"), sham_mode=True)
     assert sham.parameter_count() == m.parameter_count()
+
+
+def test_nova3_v2_alg07_balanced_under_100() -> None:
+    torch.manual_seed(23)
+    m = JanusNovaThree(get_nova3_spec("pilot"))
+    ids, lengths, labels = _calibration_batch(9507, torch.device("cpu"))
+    aux = m.forward_with_aux(ids[:, :-1])
+    l_ce = F.cross_entropy(aux["logits"].float().flatten(0, 1), ids[:, 1:].reshape(-1), ignore_index=BYTE_PAD)
+    l_null = prompt_null_loss(m, aux, lengths, labels)
+    alg07 = compute_gradient_conflict_matrix(
+        {"ce": l_ce, "null_cal_w": 0.05 * l_null, "latent_dyn_cos": aux["dyn_loss"]},
+        list(m.parameters())[:16],
+    )
+    assert float(alg07["magnitude_ratio"]) < 100.0, f"ALG07 ratio too high: {alg07}"
 
 
 def test_nova3_s20_param_budget_and_choice_scoring() -> None:

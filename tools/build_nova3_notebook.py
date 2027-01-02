@@ -39,10 +39,12 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 from janus_nova_three.nova3_model import JanusNovaThree, get_nova3_spec
 from janus_nova_two import JanusNovaOneScaledLM, JanusNovaTwoModel, get_tier_spec
-from janus_nova_two.curriculum import example_to_tokens, make_example
+from janus_nova_two.curriculum import PILLARS_PHASE1, example_to_tokens, make_example
 from janus_nova_two.specs import BYTE_PAD, collate_byte_batch
 
-PILLARS = ("long_range_assoc_recall", "causal_do_abstain", "key_door_plan", "direction_pred")
+# Real curriculum.py family names (fixes silent fair_null_abstain fallback bug!)
+PILLARS = ("long_range_assoc_recall", "causal_do_abstain", "temporal_pomdp_plan", "chaotic_seq_physics")
+assert all(p in PILLARS_PHASE1 for p in PILLARS), f"Invalid pillar name in {PILLARS}"
 
 def make_batch(bs, seed, dev):
     rng = random.Random(seed)

@@ -5,7 +5,7 @@ Shows REAL internal model computation (zero fabricated explanations):
   - Multi-hypothesis belief weights across H=4 dynamics heads
   - Mean epistemic null/abstention probability
   - Pointwise adaptive-depth expected steps
-  - Reversible component-ablation score shifts (`mute`, `zero_delta_memory`, `zero_slots`, `zero_adaptive_depth`)
+  - Reversible component-ablation score shifts (`mute`, `zero_delta_memory`, `zero_adaptive_depth`)
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def inspect_prompt(model: JanusNovaThree, prompt: str, candidates: tuple[str, ..
         aux = model.forward_with_aux(ids)
         base_sc = model.score_choices([prompt], [candidates])[0]
         ablation_shifts = {}
-        for mode in ("zero_delta_memory", "zero_slots", "zero_adaptive_depth", "mute"):
+        for mode in ("zero_delta_memory", "zero_adaptive_depth", "mute"):
             model.set_ablation(mode)
             sc = model.score_choices([prompt], [candidates])[0]
             model.set_ablation(None)

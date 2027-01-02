@@ -1,0 +1,157 @@
+{
+  "schema": "dia100-surprise-peaks-and-hard-demo-v1",
+  "device": "cuda:0",
+  "models": {
+    "LevelC2_SurpriseSeg": {
+      "mean_pair_acc": 0.1429,
+      "panels_mean_pair_acc": {
+        "canon_renamed": 0.2344,
+        "canon_shuffled_far": 0.1563,
+        "canon_chain3": 0.125,
+        "canon_fork": 0.1719,
+        "prose_chain2_unseen": 0.1719,
+        "levelE_unseen_json": 0.0,
+        "unseen_wording": 0.1406
+      },
+      "seeds": [
+        {
+          "seed": 7,
+          "train_s": 7.09,
+          "mean_pair_acc": 0.1205,
+          "panels": {
+            "canon_renamed": 0.1562,
+            "canon_shuffled_far": 0.0938,
+            "canon_chain3": 0.125,
+            "canon_fork": 0.1562,
+            "prose_chain2_unseen": 0.1875,
+            "levelE_unseen_json": 0.0,
+            "unseen_wording": 0.125
+          },
+          "info": {
+            "mean_boundaries": 41.176
+          }
+        },
+        {
+          "seed": 19,
+          "train_s": 6.58,
+          "mean_pair_acc": 0.1652,
+          "panels": {
+            "canon_renamed": 0.3125,
+            "canon_shuffled_far": 0.2188,
+            "canon_chain3": 0.125,
+            "canon_fork": 0.1875,
+            "prose_chain2_unseen": 0.1562,
+            "levelE_unseen_json": 0.0,
+            "unseen_wording": 0.1562
+          },
+          "info": {
+            "mean_boundaries": 22.736
+          }
+        }
+      ]
+    },
+    "LevelC3_SurprisePeaks": {
+      "mean_pair_acc": 0.0468,
+      "panels_mean_pair_acc": {
+        "canon_renamed": 0.0156,
+        "canon_shuffled_far": 0.0312,
+        "canon_chain3": 0.0156,
+        "canon_fork": 0.0312,
+        "prose_chain2_unseen": 0.2031,
+        "levelE_unseen_json": 0.0,
+        "unseen_wording": 0.0312
+      },
+      "seeds": [
+        {
+          "seed": 7,
+          "train_s": 13.16,
+          "mean_pair_acc": 0.0402,
+          "panels": {
+            "canon_renamed": 0.0,
+            "canon_shuffled_far": 0.0312,
+            "canon_chain3": 0.0312,
+            "canon_fork": 0.0625,
+            "prose_chain2_unseen": 0.125,
+            "levelE_unseen_json": 0.0,
+            "unseen_wording": 0.0312
+          },
+          "info": {
+            "mean_valid_peaks": 11.969,
+            "mean_peak_surprise": 1.893
+          }
+        },
+        {
+          "seed": 19,
+          "train_s": 13.28,
+          "mean_pair_acc": 0.0535,
+          "panels": {
+            "canon_renamed": 0.0312,
+            "canon_shuffled_far": 0.0312,
+            "canon_chain3": 0.0,
+            "canon_fork": 0.0,
+            "prose_chain2_unseen": 0.2812,
+            "levelE_unseen_json": 0.0,
+            "unseen_wording": 0.0312
+          },
+          "info": {
+            "mean_valid_peaks": 12.0,
+            "mean_peak_surprise": 2.097
+          }
+        }
+      ]
+    },
+    "LevelB2_SharpBinding": {
+      "mean_pair_acc": 0.721,
+      "panels_mean_pair_acc": {
+        "canon_renamed": 1.0,
+        "canon_shuffled_far": 0.9375,
+        "canon_chain3": 0.5312,
+        "canon_fork": 0.625,
+        "prose_chain2_unseen": 0.7188,
+        "levelE_unseen_json": 0.7188,
+        "unseen_wording": 0.5156
+      },
+      "seeds": [
+        {
+          "seed": 7,
+          "train_s": 10.2,
+          "mean_pair_acc": 0.933,
+          "panels": {
+            "canon_renamed": 1.0,
+            "canon_shuffled_far": 0.9688,
+            "canon_chain3": 0.9062,
+            "canon_fork": 0.9062,
+            "prose_chain2_unseen": 1.0,
+            "levelE_unseen_json": 0.9375,
+            "unseen_wording": 0.8125
+          },
+          "info": {}
+        },
+        {
+          "seed": 19,
+          "train_s": 10.5,
+          "mean_pair_acc": 0.5089,
+          "panels": {
+            "canon_renamed": 1.0,
+            "canon_shuffled_far": 0.9062,
+            "canon_chain3": 0.1562,
+            "canon_fork": 0.3438,
+            "prose_chain2_unseen": 0.4375,
+            "levelE_unseen_json": 0.5,
+            "unseen_wording": 0.2188
+          },
+          "info": {}
+        }
+      ]
+    }
+  },
+  "levelB2_learned_params": {
+    "id_weight": 4.3535,
+    "margin": 0.9129,
+    "temp": 40.0
+  },
+  "levelB2_soft_demo_baseline_unseen_wording": 0.3125,
+  "levelB2_hard_demo_tau1_unseen_wording": 0.3125,
+  "levelB2_hard_demo_tau0.5_unseen_wording": 0.3125,
+  "gpu_temp_end_c": 51.0
+}

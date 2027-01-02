@@ -111,7 +111,7 @@ def _verify_nova3_diagnostics(model: JanusNovaThree, dev: torch.device) -> dict[
     d0 = weight_digest(model)
     deltas = {}
     with torch.inference_mode():
-        for mode in ("zero_delta_memory", "zero_slots", "zero_adaptive_depth", "mute"):
+        for mode in ("zero_delta_memory", "zero_adaptive_depth", "mute"):
             model.set_ablation(mode)
             ym = model.forward(inp).float()
             model.set_ablation(None)
