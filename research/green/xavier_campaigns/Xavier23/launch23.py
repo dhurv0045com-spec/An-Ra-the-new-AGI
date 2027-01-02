@@ -115,11 +115,20 @@ def run_campaign(
     out_root.mkdir(parents=True, exist_ok=True)
     cfg = _mode_defaults(mode, cycles_override)
 
-    # 1. Per-file TPU/XLA static hygiene check across ALL Xavier 23 runtime modules
+    # 1. Per-file TPU/XLA static hygiene check across explicit TPU runtime allowlist
     x23_dir = Path(__file__).resolve().parent
-    runtime_py = [
-        p for p in sorted(x23_dir.glob("*.py")) if p.name not in ("tests23.py", "build23.py", "prepare_data23.py")
-    ]
+    tpu_runtime_allowlist = (
+        "audit23.py",
+        "eval23.py",
+        "exposure.py",
+        "launch23.py",
+        "model23.py",
+        "predict23.py",
+        "skills23.py",
+        "tokenizer23.py",
+        "train23.py",
+    )
+    runtime_py = [x23_dir / fn for fn in tpu_runtime_allowlist if (x23_dir / fn).is_file()]
     hyg_files: dict[str, dict[str, Any]] = {}
     hyg_blocking = 0
     hyg_warnings = 0

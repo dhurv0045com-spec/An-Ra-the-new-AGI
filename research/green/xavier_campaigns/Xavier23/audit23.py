@@ -40,18 +40,25 @@ def audit_archive(archive_path: str | Path) -> dict[str, Any]:
     if sum_data.get("mode") in ("pilot", "full") and not sum_data.get("pending_queue") and int(sum_data.get("cycles", 0)) % 20 == 0:
         exposure_ok = audit_exposure_contract(ledger_data, make_exposure_plan(cycles=int(sum_data["cycles"])))
 
+    backend = sum_data.get("accelerator_backend", "tpu_v5e_8")
+    xla_ok = bool(sum_data.get("xla_hygiene_passed", False))
+    cuda_ok = bool(backend == "cuda_t4x2" and sum_data.get("cuda_backend_verified", False))
+    backend_ok = cuda_ok if backend == "cuda_t4x2" else xla_ok
+
     return {
         "schema": "xavier23-archive-audit-v1",
         "archive": str(zp),
         "bytes": zp.stat().st_size,
         "mode": sum_data.get("mode"),
+        "accelerator_backend": backend,
         "honesty_tag": sum_data.get("honesty_tag"),
         "jobs": len(sum_data.get("jobs", [])),
         "pending_queue": sum_data.get("pending_queue", []),
         "missing_required": missing,
-        "xla_hygiene_passed": bool(sum_data.get("xla_hygiene_passed", False)),
+        "xla_hygiene_passed": xla_ok,
+        "cuda_backend_verified": bool(sum_data.get("cuda_backend_verified", False)),
         "exposure_audit": exposure_ok,
-        "passed": len(missing) == 0 and bool(sum_data.get("xla_hygiene_passed", False)),
+        "passed": len(missing) == 0 and backend_ok,
     }
 
 

@@ -441,6 +441,7 @@ def build_x23_ivil_subject(
     subject_id: str,
     source_commit: str,
     seed: int = 2307,
+    backend_kind: str = "pytorch_xla_cpu_mirror",
 ) -> IvilSubject:
     """Build GAUNTLET IVIL v3.1 (41 probes) subject with backward_ctx & grad-checkpointing safety."""
     dev = model.embed.weight.device
@@ -585,7 +586,7 @@ def build_x23_ivil_subject(
         subject_id=subject_id,
         display_name=subject_id,
         model_family=str(model.arch_name),
-        backend_kind="pytorch_xla_cpu_mirror",
+        backend_kind=str(backend_kind),
         source_branch="xavier23-tpu-v5e8",
         source_commit=source_commit,
         device=str(dev),
@@ -617,8 +618,9 @@ def build_x23_gauntlet_adapter(
     model_id: str,
     training_metadata: Mapping[str, Any],
     domain_axes: Mapping[str, float] | None = None,
+    use_tpu_bridge: bool = True,
 ) -> Any:
-    """Wrap Xavier23LM using Palantiri's TPU GAUNTLET v4.1 CPU-mirror adapter."""
+    """Wrap Xavier23LM for GAUNTLET v4.1 using either TPU CPU-mirror bridge or native device adapter."""
 
     def _score_choices(prompts: Sequence[str], cands_list: Sequence[Sequence[str]]) -> list[dict[str, float]]:
         return score_choice_sequences(model, tok, prompts, cands_list)
@@ -643,25 +645,42 @@ def build_x23_gauntlet_adapter(
         arr = np.full((len(seqs), mx), PAD_ID, dtype=np.int64)
         for i, s in enumerate(seqs):
             arr[i, : len(s)] = s
+        dev = model.embed.weight.device
         with torch.inference_mode():
-            hp = model.forward_with_aux(torch.tensor(arr, dtype=torch.long))["halt_probs"].float()
+            hp = model.forward_with_aux(torch.tensor(arr, dtype=torch.long, device=dev))["halt_probs"].float()
             spread = float(hp.max().item() - hp.min().item()) if hp.numel() else 0.0
         return {"coupling_delta": spread, "steps_vary": bool(spread > 1e-4), "mean_steps": float((1.0 - hp).sum(dim=-1).mean().item())}
 
-    adp = build_tpu_gauntlet_adapter(
-        model_id=model_id,
-        architecture_id=str(model.arch_name),
-        io_contract="choice_scorer",
-        module=model,
-        score_choices_fn=_score_choices,
-        ablate_fn=_ablate,
-        stopping_diag_fn=_stopping,
-        training_metadata={**dict(training_metadata), "actual_param_count": model.parameter_count()},
-        batch_size=32,
-        xla_compile_count=0,
-    )
+    meta = {**dict(training_metadata), "actual_param_count": model.parameter_count()}
     if domain_axes is not None:
-        adp.training_metadata["domain_axes"] = dict(domain_axes)
+        meta["domain_axes"] = dict(domain_axes)
+
+    if use_tpu_bridge:
+        adp = build_tpu_gauntlet_adapter(
+            model_id=model_id,
+            architecture_id=str(model.arch_name),
+            io_contract="choice_scorer",
+            module=model,
+            score_choices_fn=_score_choices,
+            ablate_fn=_ablate,
+            stopping_diag_fn=_stopping,
+            training_metadata=meta,
+            batch_size=32,
+            xla_compile_count=0,
+        )
+    else:
+        adp = GauntletBridge.build_live_adapter(
+            model_id=model_id,
+            architecture_id=str(model.arch_name),
+            io_contract="choice_scorer",
+            module=model,
+            device=str(model.embed.weight.device),
+            batch_size=32,
+            score_choices_fn=_score_choices,
+            ablate_fn=_ablate,
+            stopping_diag_fn=_stopping,
+            training_metadata=meta,
+        )
     return adp
 
 

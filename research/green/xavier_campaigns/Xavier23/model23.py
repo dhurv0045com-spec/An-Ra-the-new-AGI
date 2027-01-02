@@ -221,7 +221,7 @@ class DocAwareCausalAttention(nn.Module):
         diag_ok = (q_pos == k_pos).unsqueeze(0).unsqueeze(0)
         allow = allow | diag_ok
 
-        neg_mask = torch.finfo(torch.float32).min * 0.25
+        neg_mask = torch.finfo(scores.dtype).min * 0.25
         scores = scores.masked_fill(~allow, neg_mask)
         attn = F.softmax(scores, dim=-1).to(x.dtype)
         y = torch.matmul(attn, v).transpose(1, 2).contiguous().view(b, t, d)
