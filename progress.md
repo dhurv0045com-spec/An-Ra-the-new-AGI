@@ -1693,3 +1693,8 @@ otebooks/BALAH_JANUS_NOVA1_NOVA2_S20_S50_S100_KAGGLE_T4X2.ipynb (owner must push
 otebooks/, gent.md, AGENTS.md, and prior progress.md history.
 - Verified on CPU via python -m anra_v5.palantiri boot-all: BOOT_GREEN (20/20 L10, 5/5 prod, 32/32 v4.1, 41/41 IVIL v3.1; based on d0c617b4, 1904/0 native hygiene, 5.469s, GAUNTLET diff=0). Live CUDA/TPU/native hardware sweeps remain pending.
 
+### 2027-01-02 | Codex | Nova 1 & 2 deep v2 frozen checkpoint audit
+- Replayed v4.0 at d0c617b4. All 1,600 saved outcomes matched. Every fit failed I02, A03 and C01–C07. All four matched schedule groups passed G01.
+- Scored 420 probes per fit on RTX 4050. Planning fell from 120/120 to 16/120 after field reordering. Distant overwrite gave 4/240 complete pairs. KV removal changed 127/720 memory decisions across five standard hybrids.
+- HOLD. ALG06 on S100 Nova 2 and an ALG07 hook issue on S20 Nova 1 need review. Diagnostic bundle verification reports open obligations and no confirmation receipt. No training or changes to the judge.
+- Added CPU comparison lab and verified live scoring and KV ablation. Fast-forwarded to c87ebdf2 after the audit. Updated boot green, 13 Nova tests passed, Ruff clean. Raw evidence and weights remain outside Git.

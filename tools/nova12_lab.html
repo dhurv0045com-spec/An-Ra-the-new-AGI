@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janus · Nova lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f35;background:#f4f5f1;font:15px/1.5 "Segoe UI",sans-serif}
+main,header>div{max-width:1160px;margin:auto;padding:0 28px}header{background:#123237;color:#f7fffc}
+header>div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{height:65px}header b{font-size:17px;letter-spacing:.09em}header span{color:#b9ddd1;font-size:13px}
+svg{vertical-align:middle;margin-right:10px}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;margin:26px 0 4px;line-height:1.2}
+p{margin:0 0 16px;color:#4f6569}section,article{border:1px solid #dbe1db;background:white;border-radius:14px;padding:20px}
+.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start;margin:24px 0}
+.cards{display:grid;gap:14px}h2{font-size:18px;margin:0}label,.tag,small{font-size:13px;color:#425b60}
+label,.tag{font-weight:600;display:block;margin:12px 0 5px}.tag{margin:0;letter-spacing:.06em;text-transform:uppercase}
+select,textarea,button,input{font:inherit}select,textarea{width:100%;border:1px solid #bacac9;background:#fbfcfa;padding:9px;color:#133238;border-radius:7px}
+textarea{display:block;font:14px/1.55 Consolas,monospace;resize:vertical}button{cursor:pointer;color:#144743;border:1px solid #c5d5cf;background:#f5f9f6;border-radius:8px;padding:8px 13px;font-weight:600}
+button:hover{filter:brightness(.96)}button:disabled{opacity:.6;cursor:wait}#run{background:#00675e;color:white;width:100%;border:0;padding:13px;margin-top:12px}
+select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #e4ad54;outline-offset:2px}
+article{border-top:4px solid var(--accent)}article select{font-weight:600;margin:8px 0 12px}
+#result{border-radius:9px;padding:12px 16px;background:#e0ece6;color:#16483e;overflow-wrap:anywhere}
+.track{background:#edf1ef;height:7px;border-radius:7px;margin:4px 0 10px}.bar{height:100%;background:var(--accent);border-radius:7px}
+strong{overflow-wrap:anywhere}.mono{font:13px Consolas,monospace}.fine{margin:0 2px 20px;font-size:13px}
+input{accent-color:#00675e;vertical-align:middle}#position{font-size:13px}.bad{color:#9d3307}
+@media(max-width:800px){.layout{grid-template-columns:1fr}main,header>div{padding:0 14px}section,article{padding:15px}header span{font-size:11px}}
+</style>
+<header><div><b><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><g stroke="#87e1c1" fill="none" stroke-width="2.7"><circle cx="13" cy="18" r="11"/><circle cx="23" cy="18" r="11"/></g></svg>JANUS</b><span>Nova 1 &amp; 2 &nbsp; / &nbsp; Local CPU</span></div></header>
+<main>
+<h1>Compare checkpoints</h1>
+<p>Give two trained models the same question. Change one fact and see which answer moves.</p>
+<div class="layout">
+<section>
+<div class="line"><h2>Test case</h2><div class="line"><button id="prev" aria-label="Previous case">←</button><span id="position"></span><button id="next" aria-label="Next case">→</button></div></div>
+<label for="task">Probe</label><select id="task"></select>
+<div class="line"><label for="prompt">Prompt</label><small id="count"></small></div>
+<textarea rows="7" spellcheck="false" id="prompt"></textarea>
+<label for="choices">Answer options · one per line</label><textarea rows="4" spellcheck="false" id="choices"></textarea>
+<label><input type="checkbox" id="off"> Also score Nova 2 with the KV block disabled</label>
+<button id="run" disabled>Compare answers</button>
+</section>
+<div class="cards">
+<article style="--accent:#007969"><div class="line"><label class="tag" for="a">Model A</label><small id="aSize"></small></div><select id="a"></select><div id="aScores"></div></article>
+<article style="--accent:#6655af"><div class="line"><label class="tag" for="b">Model B</label><small id="bSize"></small></div><select id="b"></select><div id="bScores"></div></article>
+<div role="status" id="result">Checking the archive…</div>
+<p class="fine">Scores are mean log probabilities over answer bytes and the end token. Higher is better. Bars show relative preference within this list. They do not measure the probability of being correct. Disabling KV removes the entire block.</p>
+</div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names={recent:"Memory · recent write",distant:"Memory · distant write",renamed:"Memory · renamed keys",two_maps:"Reasoning · two lookups",parity:"Reasoning · 64 bits",evidence:"Abstention · verified evidence",codebook:"Causality · answer key",adjacent:"Planning · adjacent key",reordered:"Planning · reordered fields",left:"Planning · key to the left",direction:"Dynamics · next direction"};
+let catalog,index=0,revision=0;
+function text(el,s){$(el).textContent=s}
+function add(el,tag,s,cls=''){let n=document.createElement(tag);n.className=cls;n.textContent=s;el.append(n);return n}
+function reset(){
+ revision++;
+ for(let id of ['a','b']){
+  text(id+'Scores','');text(id+'Size',catalog.models[$(id).value].params.toLocaleString('en-US')+' parameters');
+ }
+ let bytes=new TextEncoder().encode($('prompt').value).length;
+ text('count',bytes+' / 223 bytes');$('count').className=bytes>223?'bad':'';
+ text('result','Ready to compare. The first load can take a few seconds.');
+}
+function show(i){
+ const rows=catalog.examples[$('task').value];index=(i+rows.length)%rows.length;
+ $('prompt').value=rows[index].prompt;$('choices').value=rows[index].choices.join('\n');
+ text('position',(index+1)+' / '+rows.length);reset()
+}
+function draw(id,row,choices){
+ const el=$(id+'Scores');el.replaceChildren();
+ const best=s=>choices.reduce((a,b)=>s[b]>s[a]?b:a);
+ let win=best(row.scores),total=choices.reduce((n,c)=>n+Math.exp(row.scores[c]-row.scores[win]),0);
+ for(let c of choices){
+  let line=add(el,'div','','line');add(line,c===win?'strong':'span',c+(c===win?'  · pick':''));
+  add(line,'span',row.scores[c].toFixed(4),'mono');
+  add(add(el,'div','','track'),'div','','bar').style.width=100*Math.exp(row.scores[c]-row.scores[win])/total+'%';
+ }
+ if(row.off)add(el,'small','KV off → '+best(row.off)+'  ·  '+choices.map(c=>c+' '+row.off[c].toFixed(3)).join(' / '));
+ return win
+}
+async function compare(){
+ const version=revision, choices=$('choices').value.split('\n').filter(c=>c.trim());
+ $('run').disabled=true;text('result','Scoring both models locally…');
+ try{
+  let res=await fetch('/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({models:[$('a').value,$('b').value],prompt:$('prompt').value,choices,ablate:$('off').checked})});
+  let data=await res.json();if(version!==revision)return;
+  if(!res.ok)throw Error(data.error);
+  let picks=data.rows.map((row,i)=>draw(i?'b':'a',row,choices));
+  text('result',(data.gold===null?'Custom case · ungraded':'Expected '+data.gold+' · '+picks.filter(x=>x===data.gold).length+' of 2 correct')+' · '+(picks[0]===picks[1]?'Same answer':'Different answers'));
+ }catch(e){if(version===revision)text('result',e.message)}
+ finally{$('run').disabled=false}
+}
+fetch('/catalog').then(r=>r.json()).then(data=>{
+ catalog=data;
+ for(let [k,v] of Object.entries(names))$('task').add(new Option(v,k));
+ for(let id of ['a','b']){
+  for(let k of Object.keys(data.models))$(id).add(new Option(k.replace('nova','Nova ').replaceAll('_',' · ').replace('sham','temporal sham'),k));
+  $(id).value=(id==='a'?'nova1':'nova2')+'_s20_s7';
+ }
+ for(let id of ['a','b','prompt','choices','off'])$(id).oninput=reset;
+ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('task').onchange=()=>show(0);
+ $('run').onclick=compare;$('run').disabled=false;show(0)
+}).catch(()=>text('result','Could not read the local catalog.'));
+</script></html>
