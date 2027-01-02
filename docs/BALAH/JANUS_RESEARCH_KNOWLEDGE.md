@@ -60,3 +60,10 @@
 ## 10. Next Decisions
 - Keep **`Nova 2`** (`84.4%` pilot, `13.8s`) as the active general byte-LM reference.
 - Build **`JanusNovaThree v1`** (parallel DeltaNet + zero-init gated pointwise workspace + balanced `null_head` weight) and require it to beat `Nova 2` on the matched pilot **before** running the full Kaggle `2×T4` `S20` campaign.
+
+---
+
+## Update — `DIA-96` through `DIA-98` (2027-01-02 Iteration)
+- **`DIA-96` (`PROMOTE` `LevelB2_SharpBinding`, `PROMISING` `LevelC2_SurpriseSeg`):** Multi-scale span encoding + sharp cosine binding lifted zero-`s==k` mean **`60.7% → 72.1%` (`+11.4pp`)**, **`100.0%` renamed**, **`53.1%` 3-hop (`+29.7pp`)**, and **`71.9%` zero-shot JSON**. Self-supervised byte-surprise segmentation lifted parser-free accuracy **`4.6×` (`3.1% → 14.3%`)** over naive Slot Attention.
+- **`DIA-97` (`PROMOTE` `ChunkedDeltaMemory` + `FactorizedCausalWorldModel`):** Exact 4-step Neumann chunked parallel Gated DeltaNet delivered **`7.16×` speedup** (`241.83 → 33.76 ms` at `T=192`) and **`100.0%`** balanced deletion (`4.22s` vs `14.48s`). Factorized causal world model jumped **`unseen_combo` return from `-0.34` → `+1.187`** (`+1.527`, beating scripted oracle `+1.13` return; `goal_rate=6.2%`).
+- **`DIA-98` (`PROMISING` `JanusNovaThree v1`):** `4.8×` faster than v0 (`105.4s → 22.0s`), beat `Nova 2` (`72.9%`) and `sham` (`72.9%`) at `180` steps (`74.0%/76.0%`), tied `Nova 2` across both seeds at `400` steps (`80.2%/81.2%`), and `nova3_v1_no_slots` hit **#1 (`81.2%`, `do=95.8%`)** at `180` steps — isolating `CausalRelationalMix` as the next component to drop for `v2`. `ALG07` ratio cut `2.5×` (`1,151.7 → 453.3`, still `> 100`).

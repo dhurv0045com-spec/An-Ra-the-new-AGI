@@ -1,0 +1,196 @@
+{
+  "schema": "dia98-janus-nova3-v1-vs-nova2",
+  "device": "cuda:0",
+  "gpu_temp_start_c": 52.0,
+  "nova3_v1_diagnostics": {
+    "max_future_leak": 0.0,
+    "halt_delta_on_scored_0_to_T_minus_2": 0.005279,
+    "t_minus_1_bug_fixed": true,
+    "batch_serial_max_diff": 3e-07,
+    "alg07_magnitude_ratio": 453.3,
+    "alg07_pass_under_100": false,
+    "ablation_deltas": {
+      "zero_delta_memory": 0.05849,
+      "zero_slots": 0.58337,
+      "zero_adaptive_depth": 0.01833,
+      "mute": 0.5865
+    },
+    "weights_restored_exact": true
+  },
+  "matched_180": {
+    "nova1_pilot_s7": {
+      "params": 796805,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 6.56,
+      "scores": {
+        "long_range_assoc_recall": 0.2083,
+        "causal_do_abstain": 1.0,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8021
+      }
+    },
+    "nova2_pilot_s7": {
+      "params": 732809,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 14.83,
+      "scores": {
+        "long_range_assoc_recall": 0.25,
+        "causal_do_abstain": 0.6667,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7292
+      }
+    },
+    "nova3_v1_pilot_s7": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 22.0,
+      "scores": {
+        "long_range_assoc_recall": 0.2917,
+        "causal_do_abstain": 0.6667,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7396
+      }
+    },
+    "nova3_v1_pilot_s19": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 19,
+      "train_s": 22.3,
+      "scores": {
+        "long_range_assoc_recall": 0.2917,
+        "causal_do_abstain": 0.75,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7604
+      }
+    },
+    "nova3_v1_sham_s7": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 8.42,
+      "scores": {
+        "long_range_assoc_recall": 0.2083,
+        "causal_do_abstain": 0.7083,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7292
+      }
+    },
+    "nova3_v1_no_mem": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 7.12,
+      "scores": {
+        "long_range_assoc_recall": 0.25,
+        "causal_do_abstain": 0.6667,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7292
+      }
+    },
+    "nova3_v1_no_slots": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 21.1,
+      "scores": {
+        "long_range_assoc_recall": 0.2917,
+        "causal_do_abstain": 0.9583,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8125
+      }
+    },
+    "nova3_v1_no_ws": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 20.61,
+      "scores": {
+        "long_range_assoc_recall": 0.2083,
+        "causal_do_abstain": 0.8333,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7604
+      }
+    },
+    "nova3_v1_no_wm": {
+      "params": 931738,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 21.65,
+      "scores": {
+        "long_range_assoc_recall": 0.2917,
+        "causal_do_abstain": 0.6667,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7396
+      }
+    }
+  },
+  "matched_400": {
+    "nova2_pilot_s7": {
+      "params": 732809,
+      "steps": 400,
+      "seed": 7,
+      "train_s": 30.37,
+      "scores": {
+        "long_range_assoc_recall": 0.2083,
+        "causal_do_abstain": 1.0,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8021
+      }
+    },
+    "nova2_pilot_s19": {
+      "params": 732809,
+      "steps": 400,
+      "seed": 19,
+      "train_s": 34.93,
+      "scores": {
+        "long_range_assoc_recall": 0.25,
+        "causal_do_abstain": 1.0,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8125
+      }
+    },
+    "nova3_v1_pilot_s7": {
+      "params": 931738,
+      "steps": 400,
+      "seed": 7,
+      "train_s": 56.25,
+      "scores": {
+        "long_range_assoc_recall": 0.2083,
+        "causal_do_abstain": 1.0,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8021
+      }
+    },
+    "nova3_v1_pilot_s19": {
+      "params": 931738,
+      "steps": 400,
+      "seed": 19,
+      "train_s": 53.17,
+      "scores": {
+        "long_range_assoc_recall": 0.25,
+        "causal_do_abstain": 1.0,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8125
+      }
+    }
+  },
+  "best_local_checkpoint": "C:\\Users\\ankit\\Downloads\\An-Ra-the-new-AGI-1\\JanusNova3-Work\\nova3_v1_pilot_best.pt",
+  "best_local_checkpoint_sha256": "29e3f7dd9477dea9f2796bd63f21b5bccc61b5978ea27d74ef8e7d6bcf1abcfd",
+  "gpu_temp_end_c": 55.0
+}

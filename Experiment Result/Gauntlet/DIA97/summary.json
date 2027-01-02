@@ -1,0 +1,64 @@
+{
+  "schema": "dia97-chunked-deltanet-and-factorized-wm-v1",
+  "device": "cuda:0",
+  "speed_benchmark": {
+    "seq_ms": 241.83,
+    "chunked_ms": 33.76,
+    "speedup_x": 7.16
+  },
+  "memory_benchmark": {
+    "chunked_delta": {
+      "overwrite_T48": {
+        "acc": 0.2246,
+        "train_s": 4.22
+      },
+      "overwrite_T96": {
+        "acc": 0.2598,
+        "train_s": 6.0
+      },
+      "delete_T48": {
+        "acc": 1.0,
+        "train_s": 3.37
+      }
+    },
+    "delta": {
+      "overwrite_T48": {
+        "acc": 0.2363,
+        "train_s": 14.48
+      },
+      "overwrite_T96": {
+        "acc": 0.2559,
+        "train_s": 29.18
+      },
+      "delete_T48": {
+        "acc": 1.0,
+        "train_s": 12.25
+      }
+    },
+    "attn": {
+      "overwrite_T48": {
+        "acc": 0.5176,
+        "train_s": 1.11
+      },
+      "overwrite_T96": {
+        "acc": 0.459,
+        "train_s": 1.5
+      },
+      "delete_T48": {
+        "acc": 1.0,
+        "train_s": 0.89
+      }
+    }
+  },
+  "factorized_world_model": {
+    "keys_doors": {
+      "mean_return": 2.3688,
+      "goal_rate": 0.1875
+    },
+    "unseen_combo": {
+      "mean_return": 1.1872,
+      "goal_rate": 0.0625
+    }
+  },
+  "gpu_temp_end_c": 52.0
+}

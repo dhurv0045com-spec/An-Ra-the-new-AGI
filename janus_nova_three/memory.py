@@ -130,6 +130,133 @@ class CausalAttnMemoryBaseline(nn.Module):
         return self.out(y.transpose(1, 2).contiguous().view(b, t, d))
 
 
+class ChunkedDeltaMemory(nn.Module):
+    """Exact multi-head chunkwise parallel Gated DeltaNet (`Yang et al. 2412.06464`).
+
+    Uses exact 4-step Neumann doubling `(I+M)^-1 = (I-M)(I+M^2)(I+M^4)(I+M^8)` for
+    strictly lower-triangular `C x C` (`C=16`) intra-chunk solve (zero cuSOLVER overhead,
+    zero future leak, `O(T/C)` inter-chunk carry instead of `T` sequential Python steps!).
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        n_heads: int = 4,
+        d_key: int = 32,
+        d_val: int = 32,
+        chunk_size: int = 16,
+        *,
+        sham_mode: bool = False,
+    ) -> None:
+        super().__init__()
+        assert chunk_size == 16, "Exact 4-step Neumann doubling is specialized for chunk_size=16"
+        self.d_model = d_model
+        self.n_heads = n_heads
+        self.d_key = d_key
+        self.d_val = d_val
+        self.chunk_size = chunk_size
+        self.sham_mode = bool(sham_mode)
+        self.ablate_zero = False
+
+        self.k_proj = nn.Linear(d_model, n_heads * d_key, bias=False)
+        self.q_proj = nn.Linear(d_model, n_heads * d_key, bias=False)
+        self.v_proj = nn.Linear(d_model, n_heads * d_val, bias=False)
+        self.alpha_gate = nn.Linear(d_model, n_heads, bias=True)
+        self.beta_gate = nn.Linear(d_model, n_heads, bias=True)
+        self.out_proj = nn.Linear(n_heads * d_val, d_model, bias=False)
+        # Small residual gate so early LM gradients flow smoothly through RoPE attention first
+        self.res_gamma = nn.Parameter(torch.full((1,), 0.15))
+
+        nn.init.constant_(self.alpha_gate.bias, 4.0)  # alpha_0 ~ 0.982 (high retention!)
+        nn.init.constant_(self.beta_gate.bias, 0.5)
+
+    @staticmethod
+    def _invert_unit_lower_16(m: torch.Tensor) -> torch.Tensor:
+        """Exact `(I + M)^-1` for strictly lower-triangular `16x16` matrix `M` (`M^16 == 0`)."""
+        eye = torch.eye(16, device=m.device, dtype=m.dtype)
+        m2 = torch.matmul(m, m)
+        m4 = torch.matmul(m2, m2)
+        m8 = torch.matmul(m4, m4)
+        return torch.matmul(torch.matmul(eye - m, eye + m2), torch.matmul(eye + m4, eye + m8))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.ablate_zero:
+            return torch.zeros_like(x)
+        b, t, _d = x.shape
+        h, dk, dv, c = self.n_heads, self.d_key, self.d_val, self.chunk_size
+
+        kf = F.normalize(self.k_proj(x).float().view(b, t, h, dk), dim=-1).transpose(1, 2)  # [B, H, T, dk]
+        qf = F.normalize(self.q_proj(x).float().view(b, t, h, dk), dim=-1).transpose(1, 2)
+        vf = self.v_proj(x).float().view(b, t, h, dv).transpose(1, 2)
+        alpha = torch.sigmoid(self.alpha_gate(x).float()).transpose(1, 2).clamp(min=1e-4, max=1.0 - 1e-5)  # [B, H, T]
+        beta = torch.sigmoid(self.beta_gate(x).float()).transpose(1, 2)  # [B, H, T]
+
+        if self.sham_mode:
+            diag = (qf * kf).sum(dim=-1, keepdim=True)
+            y_sham = (vf * beta.unsqueeze(-1) * diag).transpose(1, 2).reshape(b, t, h * dv)
+            return self.res_gamma.to(x.dtype) * self.out_proj(y_sham.to(x.dtype))
+
+        pad = (c - (t % c)) % c
+        if pad > 0:
+            kf = F.pad(kf, (0, 0, 0, pad))
+            qf = F.pad(qf, (0, 0, 0, pad))
+            vf = F.pad(vf, (0, 0, 0, pad))
+            alpha = F.pad(alpha, (0, pad), value=1.0)
+            beta = F.pad(beta, (0, pad), value=0.0)
+        n_chunks = kf.shape[2] // c
+        bh = b * h
+
+        kc = kf.reshape(bh, n_chunks, c, dk)
+        qc = qf.reshape(bh, n_chunks, c, dk)
+        vc = vf.reshape(bh, n_chunks, c, dv)
+        log_a = torch.log(alpha.reshape(bh, n_chunks, c))
+        bc = beta.reshape(bh, n_chunks, c)
+
+        # Cumulative log-decay inside every chunk (strictly causal)
+        g = torch.cumsum(log_a, dim=-1)  # [BH, N, C]
+        # Pairwise decay diff: g_t - g_j for j <= t
+        g_diff = (g.unsqueeze(-1) - g.unsqueeze(-2)).clamp(min=-30.0, max=0.0)
+        tril_strict = torch.tril(torch.ones(c, c, device=x.device, dtype=torch.bool), diagonal=-1)
+        tril_incl = torch.tril(torch.ones(c, c, device=x.device, dtype=torch.bool), diagonal=0)
+        dec_strict = torch.exp(g_diff) * tril_strict.float()
+        dec_incl = torch.exp(g_diff) * tril_incl.float()
+
+        # Batched parallel intra-chunk WY inverse across ALL (B*H*N) chunks at once!
+        kk = torch.matmul(kc, kc.transpose(-2, -1))  # [BH, N, C, C]
+        m_mat = (bc.unsqueeze(-1) * dec_strict) * kk
+        a_inv = self._invert_unit_lower_16(m_mat.reshape(bh * n_chunks, c, c)).view(bh, n_chunks, c, c)
+
+        qk = torch.matmul(qc, kc.transpose(-2, -1)) * dec_incl  # [BH, N, C, C]
+        eg = torch.exp(g.clamp(min=-30.0))  # [BH, N, C]
+        eg_end_minus = torch.exp((g[:, :, -1:] - g).clamp(min=-30.0, max=0.0))  # [BH, N, C]
+
+        # Short inter-chunk state carry (only N = T/16 iterations!)
+        state = torch.zeros(bh, dv, dk, device=x.device, dtype=torch.float32)
+        out_chunks: list[torch.Tensor] = []
+        for ci in range(n_chunks):
+            k_i = kc[:, ci]
+            q_i = qc[:, ci]
+            v_i = vc[:, ci]
+            b_i = bc[:, ci].unsqueeze(-1)  # [BH, C, 1]
+            eg_i = eg[:, ci].unsqueeze(-1)  # [BH, C, 1]
+            # RHS: beta_t * (v_t - e^{g_t} S_0 k_t)
+            ks = torch.bmm(k_i, state.transpose(-2, -1))  # [BH, C, dv]
+            rhs = b_i * (v_i - eg_i * ks)
+            u_i = torch.bmm(a_inv[:, ci], rhs)  # [BH, C, dv]
+            # Output inside chunk
+            qs = torch.bmm(q_i, state.transpose(-2, -1))  # [BH, C, dv]
+            y_i = eg_i * qs + torch.bmm(qk[:, ci], u_i)
+            out_chunks.append(y_i)
+            # Update carry state for next chunk
+            g_last = torch.exp(g[:, ci, -1].clamp(min=-30.0)).view(bh, 1, 1)
+            k_dec = k_i * eg_end_minus[:, ci].unsqueeze(-1)  # [BH, C, dk]
+            state = g_last * state + torch.bmm(u_i.transpose(-2, -1), k_dec)
+
+        y_all = torch.stack(out_chunks, dim=1).reshape(b, h, n_chunks * c, dv)[:, :, :t, :]
+        y_flat = y_all.transpose(1, 2).contiguous().reshape(b, t, h * dv)
+        return self.res_gamma.to(x.dtype) * self.out_proj(y_flat.to(x.dtype))
+
+
 class AssociativeMemoryHarness(nn.Module):
     """Unified wrapper evaluating memory architectures on overwrite, deletion & long-range recall."""
 
@@ -145,6 +272,8 @@ class AssociativeMemoryHarness(nn.Module):
         self.ln = nn.LayerNorm(d_model)
         if mem_kind == "delta":
             self.mem: nn.Module = DeltaObjectMemory(d_model, d_key=32, d_val=32)
+        elif mem_kind == "chunked_delta":
+            self.mem = ChunkedDeltaMemory(d_model, n_heads=4, d_key=32, d_val=32, chunk_size=16)
         elif mem_kind == "scalar_kv":
             self.mem = ScalarDecayKVMemory(d_model, d_key=32, d_val=32)
         elif mem_kind == "gru":

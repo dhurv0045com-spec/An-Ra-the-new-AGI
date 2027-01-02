@@ -199,3 +199,53 @@ def balanced_abstain_utility(preds: np.ndarray, golds: np.ndarray, confs: np.nda
     sel_acc = float(correct[ans_mask].mean()) if ans_mask.any() else 0.0
     _ = math.isfinite
     return {"utility": round(float(util.mean()), 4), "coverage": round(cov, 4), "selective_acc": round(sel_acc, 4)}
+
+
+class FactorizedCausalWorldModel(nn.Module):
+    """DIA-97: Action-routed factorized residual dynamics operating directly on public obs dims.
+
+    Decomposes transitions into independent causal mechanisms (spatial/key/door vs switch/energy/probe)
+    so rules learned in `keys_doors` and `causal_confound` compose cleanly onto `unseen_combo`!
+    """
+
+    def __init__(self, obs_dim: int = OBS_DIM, n_actions: int = N_ACTIONS, d_hidden: int = 32) -> None:
+        super().__init__()
+        self.obs_dim = obs_dim
+        self.n_actions = n_actions
+        # Separate learned transition MLPs per action mechanism (shared dynamics invariance!)
+        self.action_nets = nn.ModuleList([
+            nn.Sequential(nn.Linear(obs_dim, d_hidden), nn.SiLU(), nn.Linear(d_hidden, obs_dim))
+            for _ in range(n_actions)
+        ])
+        self.reward_nets = nn.ModuleList([
+            nn.Sequential(nn.Linear(obs_dim, d_hidden), nn.SiLU(), nn.Linear(d_hidden, 1))
+            for _ in range(n_actions)
+        ])
+
+    def predict_step(self, obs: torch.Tensor, action: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        # obs: [B, D], action: [B]
+        b, d = obs.shape
+        d_out = torch.zeros(b, d, device=obs.device, dtype=obs.dtype)
+        r_out = torch.zeros(b, device=obs.device, dtype=obs.dtype)
+        for a in range(self.n_actions):
+            mask = action == a
+            if mask.any():
+                d_out[mask] = self.action_nets[a](obs[mask])
+                r_out[mask] = self.reward_nets[a](obs[mask]).squeeze(-1)
+        return obs + d_out, r_out
+
+    def forward_loss(self, obs: torch.Tensor, action: torch.Tensor, next_obs: torch.Tensor, reward: torch.Tensor) -> torch.Tensor:
+        pred_n, pred_r = self.predict_step(obs, action)
+        return F.smooth_l1_loss(pred_n, next_obs) + F.smooth_l1_loss(pred_r, reward)
+
+    @torch.inference_mode()
+    def plan_action(self, obs: np.ndarray, *, horizon: int = 5, n_candidates: int = 96, seed: int = 0, device: torch.device = torch.device("cpu")) -> int:
+        rng = torch.Generator(device="cpu").manual_seed(int(seed))
+        o = torch.tensor(obs, dtype=torch.float32, device=device).unsqueeze(0).expand(n_candidates, -1).clone()
+        seqs = torch.randint(0, self.n_actions, (n_candidates, horizon), generator=rng).to(device)
+        ret = torch.zeros(n_candidates, device=device)
+        for h in range(horizon):
+            o, r = self.predict_step(o, seqs[:, h])
+            o = o.clamp(-1.0, 2.0)
+            ret = ret + r
+        return int(seqs[int(ret.argmax().item()), 0].item())
