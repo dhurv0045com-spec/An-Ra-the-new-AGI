@@ -26,18 +26,18 @@ class _TinyCausalNet(nn.Module):
 def test_bridge_discover_and_calibrate_ivil() -> None:
     disc = GauntletBridge.discover_ivil_probes()
     assert disc["schema"] == "anra-planthir-gauntlet-ivil-discovery-v1"
-    assert disc["gauntlet_ivil_version"] == "3.0.0"
-    assert disc["total_probes"] == 36
-    assert disc["matched_count"] == 36
+    assert disc["gauntlet_ivil_version"] == "3.1.0"
+    assert disc["total_probes"] == 41
+    assert disc["matched_count"] == 41
     assert len(disc["agi_primitives"]) == 6
 
     alg_only = GauntletBridge.discover_ivil_probes(category="algorithm")
-    assert alg_only["matched_count"] == 11
+    assert alg_only["matched_count"] == 12
     assert all(p["pillar"].lower() == "algorithm" for p in alg_only["probes"])
 
     cal = GauntletBridge.calibrate_ivil()
     assert cal["passed"] is True
-    assert cal["total_probes"] == 36
+    assert cal["total_probes"] == 41
 
 
 def test_bridge_run_ivil_discovery_artifacts_and_routing_honesty(tmp_path: Path) -> None:
@@ -70,7 +70,7 @@ def test_bridge_run_ivil_discovery_artifacts_and_routing_honesty(tmp_path: Path)
         bench_repeats=1,
     )
 
-    assert report["gauntlet_ivil_version"] == "3.0.0"
+    assert report["gauntlet_ivil_version"] == "3.1.0"
     routing = report["routing_summary"]
     assert routing["schema"] == "anra-planthir-ivil-routing-v1"
     assert "totals" in routing
@@ -99,15 +99,15 @@ def test_doctor_and_cli_expose_ivil_v3(capsys) -> None:
     assert doc["platform_level"] == 10
     gi = doc["checks"]["gauntlet_integration"]
     assert gi["ivil_available"] is True
-    assert gi["gauntlet_ivil_version"] == "3.0.0"
-    assert gi["ivil_probes"] == 36
+    assert gi["gauntlet_ivil_version"] == "3.1.0"
+    assert gi["ivil_probes"] == 41
 
     capsys.readouterr()
     rc = planthir_cli_main(["gauntlet-ivil-discover"])
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["total_probes"] == 36
-    assert out["gauntlet_ivil_version"] == "3.0.0"
+    assert out["total_probes"] == 41
+    assert out["gauntlet_ivil_version"] == "3.1.0"
 
 
 def test_bridge_ivil_stage0_kill_gate_and_multiseed_horizon(tmp_path: Path) -> None:

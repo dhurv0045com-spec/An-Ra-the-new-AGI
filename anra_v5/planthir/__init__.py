@@ -2,6 +2,19 @@
 
 from __future__ import annotations
 
+from .active_science import (
+    ACTIVE_CHUNK_PARITY_SCHEMA,
+    DETERMINISTIC_AUDIT_SCHEMA,
+    DISJOINT_ACTIVE_SPLITS_SCHEMA,
+    LAPTOP_GUARD_SCHEMA,
+    POST_SELECTION_AUDIT_SCHEMA,
+    ContinualEpisodeLedger,
+    LaptopGuard,
+    audit_active_chunk_schedule_parity,
+    audit_disjoint_active_splits,
+    audit_post_selection_double_dipping,
+    verify_deterministic_audit,
+)
 from .adapters.v8_adapter import V8EnvironmentKernel, V8KernelState, V8ObservablePolicy
 from .adapters.x1_rd2_adapter import (
     X1ObservablePolicy,
@@ -23,6 +36,7 @@ from .agent_tools import (
     inspect_run,
     planthir_doctor,
     planthir_spec_schema,
+    run_boot_all,
     validate_spec_document,
 )
 from .backend import (
@@ -90,7 +104,9 @@ from .archives import (
     CHECKPOINT_TYPE_MANIFEST_NAME,
     CHECKPOINT_TYPE_MANIFEST_SCHEMA,
     DEFAULT_CHECKPOINT_CHUNK_BYTES,
+    PORTABLE_ARCHIVE_HYGIENE_SCHEMA,
     assert_exact_resume_capable,
+    audit_portable_archive_hygiene,
     audit_zip_binary_members,
     collect_minimal_checkpoint_files,
     estimate_export_disk_bytes,
@@ -107,6 +123,13 @@ from .archives import (
     win_long_path,
     write_chunked_member_manifest,
     write_typed_checkpoint_manifest,
+)
+from .compute_ledger import (
+    CALIBRATED_BUDGET_LOCK_SCHEMA,
+    HARDWARE_PEAK_TFLOPS,
+    TOKEN_COMPUTE_LEDGER_SCHEMA,
+    audit_token_starvation_and_compute_ledger,
+    calibrate_and_lock_budget,
 )
 from .discovery_scorecard import (
     DEFAULT_ISO_QUALITY_THRESHOLDS,
@@ -247,6 +270,7 @@ from .instrument import (
     run_level8_scientific_shield_suite,
     run_level9_scientific_shield_suite,
     run_level10_scientific_shield_suite,
+    run_production_hardening_shield_suite,
     run_scientific_shortcut_calibration,
     score_crossover_panel,
     validate_byte_decoder_resilience,
@@ -260,12 +284,14 @@ from .instrument import (
 )
 from .native_runtime import (
     ABLATION_RESTORATION_AUDIT_SCHEMA,
+    DUAL_GPU_SAFETY_AUDIT_SCHEMA,
     HARDWARE_PRECISION_AUDIT_SCHEMA,
     HYBRID_PLAN_SCHEMA,
     MECHANISTIC_PROOF_PROBES,
     NATIVE_BINARY_CUSTODY_SCHEMA,
     NATIVE_PROFILE_RECEIPT_SCHEMA,
     NATIVE_RUNTIME_SPEC_SCHEMA,
+    OPTIMIZER_BINDING_AUDIT_SCHEMA,
     PROXY_PARAM_AUDIT_SCHEMA,
     RESUME_BIT_EXACTNESS_SCHEMA,
     RETRY_EXPOSURE_AUDIT_SCHEMA,
@@ -277,12 +303,15 @@ from .native_runtime import (
     NativeProfileReceipt,
     NativeRuntimeSpec,
     audit_attempted_vs_successful_retries,
+    audit_dual_gpu_worker_safety,
     audit_hardware_precision_honesty,
     audit_no_tracked_native_binaries,
+    audit_optimizer_param_binding,
     audit_serial_vs_batched_parity,
     audit_true_parameter_count,
     compile_ivil_hybrid_plan,
     compute_module_weight_digest,
+    deterministic_kernel_context,
     verify_ablation_weight_restoration,
     verify_interrupt_resume_bit_exactness,
     verify_native_binary_custody,
@@ -297,7 +326,12 @@ from .notebooks import (
     build_pinned_kaggle_notebook,
     build_pinned_kaggle_tpu_notebook,
     serialize_pinned_notebook,
+    verify_commit_pushed_to_remote,
     verify_pinned_notebook_bytes,
+)
+from .session import (
+    SESSION_MANIFEST_SCHEMA,
+    PalantiriExperimentSession,
 )
 from .tpu import (
     StaticShapeBucketer,
@@ -965,4 +999,32 @@ __all__ = [
     "verify_dispatch_multiset",
     "verify_launcher_compatibility",
     "verify_selection_receipt",
+    "ACTIVE_CHUNK_PARITY_SCHEMA",
+    "CALIBRATED_BUDGET_LOCK_SCHEMA",
+    "DETERMINISTIC_AUDIT_SCHEMA",
+    "DISJOINT_ACTIVE_SPLITS_SCHEMA",
+    "DUAL_GPU_SAFETY_AUDIT_SCHEMA",
+    "HARDWARE_PEAK_TFLOPS",
+    "LAPTOP_GUARD_SCHEMA",
+    "OPTIMIZER_BINDING_AUDIT_SCHEMA",
+    "PORTABLE_ARCHIVE_HYGIENE_SCHEMA",
+    "POST_SELECTION_AUDIT_SCHEMA",
+    "SESSION_MANIFEST_SCHEMA",
+    "TOKEN_COMPUTE_LEDGER_SCHEMA",
+    "ContinualEpisodeLedger",
+    "LaptopGuard",
+    "PalantiriExperimentSession",
+    "audit_active_chunk_schedule_parity",
+    "audit_disjoint_active_splits",
+    "audit_dual_gpu_worker_safety",
+    "audit_optimizer_param_binding",
+    "audit_portable_archive_hygiene",
+    "audit_post_selection_double_dipping",
+    "audit_token_starvation_and_compute_ledger",
+    "calibrate_and_lock_budget",
+    "deterministic_kernel_context",
+    "run_boot_all",
+    "run_production_hardening_shield_suite",
+    "verify_commit_pushed_to_remote",
+    "verify_deterministic_audit",
 ]

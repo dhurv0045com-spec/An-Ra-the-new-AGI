@@ -22,9 +22,10 @@
 2. **Pull compact task brief & design checklist (saves tokens):** Run:
    ```bash
    python -m anra_v5.palantiri brief --focus core <module>
-   python -m anra_v5.palantiri design --focus core measurement delivery
+   python -m anra_v5.palantiri brief --focus gauntlet
+   python -m anra_v5.palantiri design --focus core measurement delivery   # --capabilities alias also accepted
    ```
-   Read [`anra_v5/planthir/EXPERIMENT_DESIGN.md`](anra_v5/planthir/EXPERIMENT_DESIGN.md) and `context.md` (if present). This surfaces prior curated findings, exact hooks, and past `PALANTIRI_FEEDBACK` fixes before you write code.
+   Read [`anra_v5/planthir/EXPERIMENT_DESIGN.md`](anra_v5/planthir/EXPERIMENT_DESIGN.md) and `context.md` (if present). This surfaces prior curated findings, exact hooks (including the `IvilSubject` / `LiveModelAdapter` return-key cheat-sheet), and past `PALANTIRI_FEEDBACK` fixes before you write code.
 3. **Read your role & judge guides automatically (no hesitation on single-agent runs):**
    - Planning / designing → [`orchestrator_agent.md`](orchestrator_agent.md)
    - Building / executing / verifying → [`execution_agent.md`](execution_agent.md)
@@ -32,13 +33,20 @@
    - Kaggle TPU v5e-8 execution → [`research/planthir/TPU_V5E8_GUIDE.md`](research/planthir/TPU_V5E8_GUIDE.md) (mandatory before any TPU code or notebook)
    - **Single-Agent End-to-End Rule:** If you are invoked alone to run an experiment end-to-end (*"read `PALANTIRI_AGENT.md` and execute the experiment"*), do **not** stop or ask whether you are the Orchestrator or Execution agent — execute **both roles in order**: follow `orchestrator_agent.md` first (lock hypothesis, matched controls, obligations, `IOContract`), then execute `execution_agent.md` + `GAUNTLET_AGENT.md` + `GAUNTLET_INTEGRATION_GUIDE.md` (and `TPU_V5E8_GUIDE.md` on TPU) through verified delivery and closed feedback.
 4. **Run mandatory platform & judge gates before building or launching:**
+   Preferred single-process boot (cuts cold-start overhead ~5x and writes signed `BOOT_RECEIPT.json`):
+   ```bash
+   python -m anra_v5.palantiri boot-all --out <boot_dir>
+   ```
+   Individual gates (equivalently):
    ```bash
    python -m anra_v5.palantiri doctor
    python -m anra_v5.palantiri shield
    python -m anra_v5.palantiri scientific-shield
    python -m anra_v5.palantiri level9-shield
    python -m anra_v5.palantiri level10-shield
+   python -m anra_v5.palantiri production-shield
    python -m anra_v5.palantiri check-ivil-subject --self-check
+   python -m anra_v5.palantiri native-audit
    python -m gauntlet selfcheck
    python -m gauntlet calibrate-v4
    python -m gauntlet calibrate-ivil
@@ -99,14 +107,20 @@ Use the connected 3-stage pipeline inside every GPU run (keeps the trained `nn.M
      - **GAUNTLET IVIL v3.0.0 (`36/36`) Stage-0 Kill Gate, Multi-Seed Power & Hybrid Compiler:** Before step 1 of causal LM / 20M+ runs, call `GauntletBridge.run_ivil_stage0_kill_gate(subject, require_causal_mask=True, fail_fast=True)`. Call `GauntletBridge.run_ivil_discovery(...)` to map the 6 AGI primitives and 4-stage earliest causal bottlenecks, `GauntletBridge.compile_ivil_hybrid_plan(ivil_report, source_commit=..., protocol_sha256=...)` to turn only verified donor proposals (citing passing `IVIL-ARCH02`/`ARCH09`/`ALG04`/`ALG05` mechanistic proof, zero `ADAPTER_ERROR`s) into 4-arm preregistered hybrid plans (baseline, donor, hybrid, norm-matched sham), and `GauntletBridge.aggregate_ivil_multiseed(arm_seed_reports, min_seeds=3, out_dir=...)` at campaign end to distinguish `CONFIRMED_LAW` from `PRELIMINARY_LOW_SEED` / `UNDERTRAINED_HORIZON`.
      - **Native Multi-Language Runtime Custody (`anra_v5/planthir/native_runtime.py`):** Wrap Python/C++20/Rust engines with `NativeRuntimeSpec`, reject proxy parameter underreporting via `audit_true_parameter_count`, verify compiled binary SHA-256 via `verify_native_binary_custody`, and block tracked `.exe`/`.dll`/`.so`/`.xirs`/`.x12s` via `audit_no_tracked_native_binaries` (`python -m anra_v5.palantiri native-audit ...`).
      - **Post-V10 / Post-Y11 Hard Gates:** Confirm causal ablations restore weights identically (`compute_module_weight_digest` + `verify_ablation_weight_restoration`), enforce serial-vs-batched parity before cognitive scoring (`audit_serial_vs_batched_parity`), and reject FP16 overflow retry skew across arms (`audit_attempted_vs_successful_retries`).
-     - **V9.5 / VX9.5 Unified Multi-Session Recovery:** Use `run_dual_gpu_campaign`, `load_resume_state`, `discover_resume_archive`, `SelectionReceipt` + `verify_selection_receipt`, `exact_dedup_key`, `estimate_export_disk_bytes`, and `export_session_archives(..., summary_first=True, fallback_on_enospc=True)` (`STORAGE.json` external weight split).
+   - **Production Hardening (`production-shield`, `5/5`) & Unified Session (`PalantiriExperimentSession`):**
+     - **Single-Object Lifecycle:** Prefer `PalantiriExperimentSession(campaign_id, work_dir, source_commit=..., protocol_sha256=...)` (`preflight` → `lock_budget` → `verify_resume_binding` → `record_arm` → `finalize`) so preflight receipts, `CALIBRATED_BUDGET_LOCK.json`, 3-axis scorecards, `AGI_DISCOVERY_SYNTHESIS.md`, `joint_comparison.json`, and portable completeness-verified ZIPs are produced automatically.
+     - **Token Starvation, Compute Ledger & Locked Budgets:** Audit real non-pad tokens, padding waste, supervision density, 6ND FLOPs, MFU, and iso-token skew via `audit_token_starvation_and_compute_ledger` / `python -m anra_v5.palantiri audit-tokens`. Lock immutable `stage_steps` once with OOM microbatch halving via `calibrate_and_lock_budget` (resumed runs reuse `lock_sha256` and never recalibrate).
+     - **Deterministic Resume, Optimizer Binding & Dual-GPU Safety:** Wrap critical training/resume verification in `deterministic_kernel_context` (`verify_interrupt_resume_bit_exactness(..., enforce_deterministic=True)`), verify resumed optimizer parameter binding via `audit_optimizer_param_binding`, and check dual-GPU worker scripts for `ThreadPoolExecutor`/shared-RNG hazards via `audit_dual_gpu_worker_safety`. Use `GauntletBridge.diagnostic_probe_context` (disables `grad_checkpointing` during tiny probes) and `GauntletBridge.preflight_all_variants` before notebook generation; write per-job Stage-1 leaderboards (`per_job_leaderboard_dir`) and merge in Stage 2 (`merge_stage1_leaderboards`).
+     - **Portable Archives & Remote-Pinned Notebooks:** Verify forward-slash ZIP members and JSON manifests via `audit_portable_archive_hygiene` / `python -m anra_v5.palantiri audit-zip-portability` (enforced inside `verify-campaign-bundle` for `.zip` files). Verify commits exist on `origin` before pinning via `verify_commit_pushed_to_remote` / `build_pinned_kaggle_notebook(..., verify_remote=True)`. **Exact argument order:** `verify_pinned_notebook_bytes(notebook_path, expected_notebook)` (path first, dict second).
+     - **Active-Science & Continual-Episode Helpers:** Use `ContinualEpisodeLedger` / `audit_active_chunk_schedule_parity` (e.g. `(16, 16)` vs `(32,)`), `audit_disjoint_active_splits` (`train ∩ active_queries ∩ eval == ∅`), `audit_post_selection_double_dipping`, `LaptopGuard` (CPU thread cap + thermal abort), and `verify_deterministic_audit` / `python -m anra_v5.palantiri verify-deterministic-audit`.
+   - **V9.5 / VX9.5 Unified Multi-Session Recovery:** Use `run_dual_gpu_campaign` (crash-safe `finally:` `PARTIAL_JOB_STATES.json` + optional `mirror_working_dir`), `load_resume_state` (supports both `.zip` and auto-unzipped Kaggle `jobs/*/DONE.json` dirs + `expected_curriculum_version`/`expected_protocol_sha256`), `discover_resume_archive`, `SelectionReceipt` + `verify_selection_receipt`, `exact_dedup_key`, `estimate_export_disk_bytes`, and `export_session_archives(..., summary_first=True, fallback_on_enospc=True)` (`STORAGE.json` external weight split).
 
 ---
 
 ## 4. Two-Agent Protocol, Paths 1–2 & Quality-First Override Law
 
 Use [`orchestrator_agent.md`](orchestrator_agent.md) to design hypotheses, controls, obligations, and compute budgets, and [`execution_agent.md`](execution_agent.md) to build, run, verify, and archive on `git branch --show-current`.
-- **Path 1 (Existing arms / CLI):** `doctor`, `schema`, `init`, `validate`, `preflight`, `design`, `brief`, `shield`, `scientific-shield`, `level9-shield`, `level10-shield`, `check-ivil-subject`, `verify-campaign-bundle`, `gauntlet-discover`, `gauntlet-v4-discover`, `gauntlet-ivil-discover`, `gauntlet-ivil-calibrate`, `native-audit`, `tpu-info`, `tpu-preflight`, `compile-plan`, `run`, `resume`, `inspect-run`, `status`, `obligations`, `plan-notebooks`, `verify-bundle --bundle-dir <dir>`, `replay-bundle --bundle-dir <dir>`, `gauntlet-v4-eval-bundle --bundle <zip>`, `verify-archive --archive <zip>`, `replay-archive --archive <zip>`, `replay-v91 <zip>`, `explain-error --code <CODE>`.
+- **Path 1 (Existing arms / CLI):** `boot-all`, `doctor`, `schema`, `init`, `validate`, `preflight`, `design` (`--capabilities` alias for `--focus`), `brief` (`--focus gauntlet`), `shield`, `scientific-shield`, `level9-shield`, `level10-shield`, `production-shield`, `check-ivil-subject`, `verify-campaign-bundle`, `audit-tokens`, `audit-zip-portability`, `verify-deterministic-audit`, `gauntlet-discover`, `gauntlet-v4-discover`, `gauntlet-ivil-discover`, `gauntlet-ivil-calibrate`, `native-audit`, `tpu-info`, `tpu-preflight`, `compile-plan`, `run`, `resume`, `inspect-run`, `status`, `obligations`, `plan-notebooks`, `verify-bundle --bundle-dir <dir>`, `replay-bundle --bundle-dir <dir>`, `gauntlet-v4-eval-bundle --bundle <zip>`, `verify-archive --archive <zip>`, `replay-archive --archive <zip>`, `replay-v91 <zip>`, `explain-error --code <CODE>`.
 - **Path 2 (New architecture / env / loss):** Governed by the **6-Rule Zero-Degradation Specification** (preserve question, treatment, matched controls, hard cases, compute budget, decision rule; compile via `CampaignDesignSpec` or `ExperimentModule`, check `diff_planned_vs_resolved_scope`, verify cold replay via `replay_archive` + `verify.py`).
 
 ### Quality-First Override Law & Closed Feedback Loop

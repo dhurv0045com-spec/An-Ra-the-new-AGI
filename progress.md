@@ -1090,6 +1090,12 @@ Published 18 model records, original archive, matched analysis, replay diagnosis
 - Published paired Janus confirmation and pilot evidence. Explicit planning solved 32/32 synthetic goals per arm. Direct reasoning and transfer remain weak.
 - Six-hour offline Kaggle campaign and independent confirmation remain pending.
 
+### 2027-01-01 | Antigravity | Sync Palantiri Level-10 Production Hardening & GAUNTLET v4.1/IVIL v3.1.0
+- Synced nra_v5/{planthir,palantiri,planter}, gauntlet/, 3-way mirrored manuals, GAUNTLET_AGENT.md, and Level-10/production/GAUNTLET test suites from palantiri (ebb48348) and upstream origin/gauntlet (498e7d3).
+- Preserved branch-specific experiments/, 
+otebooks/, gent.md, AGENTS.md, and prior progress.md history.
+- Verified on CPU via python -m anra_v5.palantiri boot-all: BOOT_GREEN (20/20 L10, 5/5 prod, 32/32 v4.1, 41/41 IVIL v3.1; ff-preserved ad1230e2, 2311/0 native hygiene, 7.241s, GAUNTLET diff=0). Live CUDA/TPU/native hardware sweeps remain pending.
+
 ### 2027-01-01 | Codex | Xavier 21 paired scaling and learned execution
 - Built a fixed 80,000-update offline notebook with 20M and 50M models, three seeds, two historical controls, validation fallback and Neon comparisons.
 - RTX 4050 pilot matched 76,800 presentations per size. Fresh final averages were 65.45% and 65.57%. The difference is inconclusive.
