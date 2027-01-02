@@ -1,0 +1,212 @@
+{
+  "schema": "dia93-memory-world-model-v1",
+  "device": "cuda:0",
+  "gpu_temp_start_c": 45.0,
+  "memory_benchmark": {
+    "delta": {
+      "overwrite_T48": {
+        "acc": 0.2461,
+        "train_s": 12.85
+      },
+      "overwrite_T96": {
+        "acc": 0.2598,
+        "train_s": 28.82
+      },
+      "delete_T48": {
+        "acc": 1.0,
+        "train_s": 12.61
+      }
+    },
+    "scalar_kv": {
+      "overwrite_T48": {
+        "acc": 0.2402,
+        "train_s": 1.36
+      },
+      "overwrite_T96": {
+        "acc": 0.2559,
+        "train_s": 1.92
+      },
+      "delete_T48": {
+        "acc": 0.5078,
+        "train_s": 1.35
+      }
+    },
+    "gru": {
+      "overwrite_T48": {
+        "acc": 0.2676,
+        "train_s": 1.01
+      },
+      "overwrite_T96": {
+        "acc": 0.2598,
+        "train_s": 1.47
+      },
+      "delete_T48": {
+        "acc": 0.5078,
+        "train_s": 1.11
+      }
+    },
+    "attn": {
+      "overwrite_T48": {
+        "acc": 0.4922,
+        "train_s": 1.13
+      },
+      "overwrite_T96": {
+        "acc": 0.4219,
+        "train_s": 1.47
+      },
+      "delete_T48": {
+        "acc": 1.0,
+        "train_s": 0.92
+      }
+    },
+    "sham": {
+      "overwrite_T48": {
+        "acc": 0.2402,
+        "train_s": 1.29
+      },
+      "overwrite_T96": {
+        "acc": 0.252,
+        "train_s": 1.77
+      },
+      "delete_T48": {
+        "acc": 0.5078,
+        "train_s": 1.31
+      }
+    }
+  },
+  "causal_and_uncertainty": {
+    "obs_only_shortcut": {
+      "in_dist": {
+        "overall_acc": 0.955,
+        "probed_acc": 0.9563,
+        "unprobed_acc": 0.9536,
+        "ece": 0.00552,
+        "brier": 0.04304,
+        "utility": 0.901,
+        "coverage": 1.0,
+        "selective_acc": 0.955
+      },
+      "confounder_shift": {
+        "overall_acc": 0.045,
+        "probed_acc": 0.0549,
+        "unprobed_acc": 0.0351,
+        "ece": 0.9043,
+        "brier": 0.86074,
+        "utility": -1.101,
+        "coverage": 1.0,
+        "selective_acc": 0.045
+      }
+    },
+    "probe_aware_model": {
+      "in_dist": {
+        "overall_acc": 0.9775,
+        "probed_acc": 1.0,
+        "unprobed_acc": 0.9536,
+        "ece": 0.00579,
+        "brier": 0.02146,
+        "utility": 0.9505,
+        "coverage": 1.0,
+        "selective_acc": 0.9775
+      },
+      "confounder_shift": {
+        "overall_acc": 0.5188,
+        "probed_acc": 1.0,
+        "unprobed_acc": 0.0351,
+        "ece": 0.46248,
+        "brier": 0.44918,
+        "utility": -0.0587,
+        "coverage": 1.0,
+        "selective_acc": 0.5188
+      }
+    },
+    "always_abstain_utility": 0.0,
+    "always_answer_constant_utility": -0.067
+  },
+  "world_model_and_planning": {
+    "world_models": {
+      "single_hyp_H1": {
+        "total": 0.01746,
+        "dyn_cos": 0.00402,
+        "var_loss": 0.0001,
+        "rew_loss": 0.01294,
+        "rec_loss": 0.00192,
+        "hyp_disagreement": 0.0
+      },
+      "multi_hyp_H4": {
+        "total": 0.01858,
+        "dyn_cos": 0.00509,
+        "var_loss": 0.0,
+        "rew_loss": 0.01302,
+        "rec_loss": 0.00186,
+        "hyp_disagreement": 0.00118
+      }
+    },
+    "planning": {
+      "keys_doors": {
+        "random": {
+          "mean_return": 1.0437,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 0.0
+        },
+        "reactive_greedy": {
+          "mean_return": 1.95,
+          "goal_rate": 1.0,
+          "mean_compute_ops": 0.0
+        },
+        "latent_mpc_H1": {
+          "mean_return": 2.25,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 1920.0
+        },
+        "latent_mpc_H4": {
+          "mean_return": 2.1078,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 1920.0
+        },
+        "active_mpc_H4": {
+          "mean_return": 2.0047,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 1752.0
+        },
+        "oracle_ceiling": {
+          "mean_return": 1.95,
+          "goal_rate": 1.0,
+          "mean_compute_ops": 0.0
+        }
+      },
+      "unseen_combo": {
+        "random": {
+          "mean_return": 0.3256,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 0.0
+        },
+        "reactive_greedy": {
+          "mean_return": 0.31,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 0.0
+        },
+        "latent_mpc_H1": {
+          "mean_return": -0.1619,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 2304.0
+        },
+        "latent_mpc_H4": {
+          "mean_return": -0.3384,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 2304.0
+        },
+        "active_mpc_H4": {
+          "mean_return": -0.3275,
+          "goal_rate": 0.0,
+          "mean_compute_ops": 2136.0
+        },
+        "oracle_ceiling": {
+          "mean_return": 1.1306,
+          "goal_rate": 0.4062,
+          "mean_compute_ops": 0.0
+        }
+      }
+    }
+  },
+  "gpu_temp_end_c": 52.0
+}

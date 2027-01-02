@@ -1,0 +1,62 @@
+# BALAH / JANUS NOVA — Central Research Knowledge Base
+
+**Updated:** 2027-01-02 · **Branch:** `BALAH` · **Experiments Covered:** Through `DIA-95`
+
+> A strictly evidence-based ledger of discoveries, failures, mathematical insights, and next decisions. Every number traces to committed curated JSON under `Experiment Result/Gauntlet/`.
+
+---
+
+## 1. Established Findings
+1. **Scaling alone does not fix relational or memory bottlenecks (`NOVA12_AUDIT`):** Across `S20/S50/S100`, all 10 fits scored `120/120` on familiar planning yet dropped to `16/120` on reordered fields and `4/240` on complete distant counterfactual overwrite pairs (`4.60–5.02` byte KV half-life).
+2. **`MSE` on L2-normalized vectors causes exact $O(1/D)$ world-model gradient collapse (`DIA-91`):** On real frozen `nova2_s100_s7` ($D=640$), switching `F.mse_loss(normalize(p), normalize(t))` to `(1 - cos(p, t)).mean()` amplified `latent_dyn` gradient by **`320.07×`** (exact theory $D/2 = 320.00\times$) and collapsed `ALG07` imbalance from **`19,286×` → `3.01×`** (with `0.05 * null_cal`).
+3. **`A03` intervention contract repaired & verified (`DIA-91`):** Mapping `"mute"` → `"zero_ssm_kv"` (`"zero_attn"` on Nova 1) and `"sham"` → reversible `sham_mode=True` gives `8.7–14.7` score deltas with exact `weight_digest` restoration across real checkpoints.
+4. **Original `T-1` halting discard bug confirmed and structurally solved (`DIA-91`, `DIA-94`, `DIA-95`):** Nova 1/2 `halt_heads` moved only position `T-1` (dropped by `score_choices`). Pointwise causal `PointwiseAdaptiveWorkspace` gives `halt_delta = 0.0788–0.1607` on scored positions `0..T-2` with `max_future_leak = 0.0`.
+5. **Exact string equality `s == k` is replaceable (`DIA-92`):** `LevelB_LearnedBinding` (zero `s == k`) achieved **`98.4%`** renamed, **`85.9%`** far, and **`60.9%`** zero-shot JSON transfer (`Ctrl_FlatByte`: `12.5%`).
+6. **Outcome-grounded demonstration conditioning defeats wording fragility (`DIA-92`):** Across 3 operations (`FIRST`, `LATEST`, `SECOND_LATEST`) on completely disjoint wording, `DemoConditionedOpInferer` hit **`100.0%`** vs `LiteralLookup` (`33.3%`) and `CharTrigram` (`27.8%`).
+
+## 2. Strong Evidence
+- **Targeted explicit deletion (`DIA-93`):** Under balanced 50/50 deletion (no always-delete shortcut), `DeltaObjectMemory` scored **`100.0%`** (tying full causal attention) vs **`50.8%`** for Nova 2 scalar-decay KV, GRU, and sham (`+49.2pp`).
+- **Causal probing defeats confounder inversion (`DIA-93`):** Under `0.95 → 0.05` inversion, `obs_only` collapsed to **`4.5%`** (`u=-1.101`) while `probe_aware` achieved **`100.0%`** on probed cases (`u=-0.059`).
+- **Learned latent MPC beats reactive baselines (`DIA-93`):** Zero-simulator-access `LatentMPCPlanner` reached **`+2.25`** (`H=1`) and **`+2.11`** (`H=4`) on `keys_doors` vs `reactive_greedy` (`+1.95`) and `random` (`+1.04`).
+- **Consolidate after diversity, not prematurely (`DIA-94`):** `consolidate_after_ABC` hit **#1 retention (`85.5%`)** and **`84.4%`** on World D (vs `61.6%` / `47.5%` when prematurely freezing after World A alone).
+
+## 3. Promising Hypotheses
+- **Chunkwise parallel DeltaNet scan + zero-init gated workspace residual (`JanusNovaThree v1`):** Likely removes both the `15.5×` speed penalty and early-training interference observed in `DIA-95`.
+- **Self-supervised surprise-peak boundary segmentation:** Proposed fix for `LevelC_RawSlotReader`'s failure to discover record boundaries from raw bytes.
+- **Multi-hop temperature annealing in `LevelB_LearnedBinding`:** Sharpens soft cosine matching to lift `3-hop` accuracy (`23.4% → >90%`).
+
+## 4. Rejected Hypotheses
+- **Naive end-to-end competitive Slot Attention from 4-way final-answer CE alone (`DIA-92`, `REJECT`):** `LevelC_RawSlotReader` collapsed to **`3.1%`** (worse than `Ctrl_FlatByte`'s `24.1%`).
+- **Premature single-world core freezing (`DIA-94`, `REJECT`):** Freezing after World A blinded the representation to World B/C/D latent factors (`D=47.5%`).
+- **Current `JanusNovaThree v0` as a replacement for `Nova 2` (`DIA-95`, `HOLD / REVISE`):** Scored `68.8%` (`105s`) vs `Nova 2` (`84.4%`, `13.8s`) and `nova3_sham` (`78.1%`).
+
+## 5. Unresolved Contradictions
+- `DeltaObjectMemory` achieved `100.0%` on balanced explicit deletion yet only `24.6–26.0%` on 4-value overwrite (`attn`: `49.2%` / `42.2%`) in 220 steps. Orthogonal key initialization or larger `d_key` should resolve this.
+- `LatentMPCPlanner` beat heuristics on `keys_doors` (`+2.25`) yet failed on `unseen_combo` (`-0.16` to `-0.34` vs oracle `+1.13`).
+- `JanusNovaThree` fresh-init `ALG07` ratio (`1,151.72`) remains above `100` due to `null_head` vs `lm_head` scale at step 0.
+
+## 6. Important Mathematical Insights
+- $\|p/\|p\| - t/\|t\|\|_2^2 / D = \frac{2}{D}(1 - \cos(p, t))$ — any dimension-averaged MSE over normalized vectors silently shrinks world-model gradients by $D/2$ (`DIA-91`).
+- Record-boundary segmentation, not string equality, dominates the gap between parsed (`97.8%`) and raw-byte (`3.1%`) relational reasoning (`DIA-92`).
+
+## 7. Useful Mechanisms (Promoted)
+- Scale-invariant cosine dynamics loss `(1 - cos(p, t)).mean()` (`DIA-91`).
+- `A03` real `mute`/`sham` reversible intervention contract (`DIA-91`).
+- `LevelB_LearnedBinding` cosine span binder & `DemoConditionedOpInferer` (`DIA-92`).
+- `DeltaObjectMemory` for key-targeted erasure (`DIA-93`, pending parallel scan for LM embedding).
+- `PointwiseAdaptiveWorkspace` (with zero-init residual gate planned for v1) & `consolidate_after_ABC` (`DIA-94`).
+
+## 8. Known Limitations
+- All new `DIA-92`–`DIA-95` experiments ran on compact local RTX 4050 prototypes (`pilot` scale, synthetic/structured environments), not full-scale `S20/S50` language corpora or open-world agents.
+- `BALAH_JANUS_NOVA12_RESUME.zip` lacks optimizer state; existing `S20/S50/S100` weights remain read-only references.
+- Live Kaggle `2×T4` execution of `BALAH_JANUS_NOVA3_KAGGLE_T4X2.ipynb` is pending.
+
+## 9. Research Opportunities
+1. Add self-supervised byte-level surprise boundary loss to `LevelC_RawSlotReader`.
+2. Replace sequential loop in `DeltaObjectMemory` with chunkwise parallel DeltaNet scan (`arXiv:2412.06464`).
+3. Pair `DemoConditionedOpInferer` with `LevelB_LearnedBinding` so zero-wording generalization runs without exact `s == k`.
+4. Test compositional dynamics generalization (`unseen_combo`) with modular factorized transition heads.
+
+## 10. Next Decisions
+- Keep **`Nova 2`** (`84.4%` pilot, `13.8s`) as the active general byte-LM reference.
+- Build **`JanusNovaThree v1`** (parallel DeltaNet + zero-init gated pointwise workspace + balanced `null_head` weight) and require it to beat `Nova 2` on the matched pilot **before** running the full Kaggle `2×T4` `S20` campaign.

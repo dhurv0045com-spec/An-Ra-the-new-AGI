@@ -104,14 +104,31 @@ def build_v4_adapter(
         before = weight_digest(model)
         prompts = [renderer.render(c) for c in cases]
         cands = [c.candidates for c in cases]
+        # Snapshot reversible sham_mode flags across SSM/KV blocks so A03 "sham" truly intervenes
+        saved_sham: list[tuple[Any, bool]] = []
+        is_nova2 = "nova_two" in str(getattr(model, "arch_name", ""))
         try:
-            if mode in ("zero_attn", "zero_ssm", "zero_kv_memory"):
+            if mode in ("zero_attn", "zero_ssm", "zero_kv_memory", "zero_ssm_kv"):
                 model.set_ablation(mode)
+            elif mode == "mute":
+                model.set_ablation("zero_ssm_kv" if is_nova2 else "zero_attn")
+            elif mode == "sham":
+                for blk in getattr(model, "blocks", ()):
+                    for sub_name in ("ssm", "kv_mem"):
+                        sub = getattr(blk, sub_name, None)
+                        if sub is not None and hasattr(sub, "sham_mode"):
+                            saved_sham.append((sub, bool(sub.sham_mode)))
+                            sub.sham_mode = True
+                if not saved_sham and not is_nova2:
+                    # Nova 1 has no recurrent/KV memory; sham suppresses attention context strictly
+                    model.set_ablation("zero_attn")
             else:
                 model.set_ablation(None)
             out = model.score_choices(prompts, cands, batch_size=32)
         finally:
             model.set_ablation(None)
+            for sub, orig in saved_sham:
+                sub.sham_mode = orig
         after = weight_digest(model)
         if before != after:
             raise RuntimeError(f"WEIGHT_MUTATION_DURING_ABLATION: mode={mode}")

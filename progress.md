@@ -1704,3 +1704,9 @@ otebooks/, gent.md, AGENTS.md, and prior progress.md history.
 - Qualified four S20 backbones under v4.1, each with 10 Stage 0 passes and 5/11/2/0 Stage 1. Trained 28 small readouts on cached observations with equal exposure and exact optimizer restart checks.
 - Repeated reads with key-conditioned timing solved 1,680/1,728 cold pairs versus 1,614 for literal lookup and 1,728 for the interpreter. Broader question transfer was weak. No backbone training or promotion.
 - All 18 tests passed. Reproduced cold results exactly and verified the external summary ZIP. Obligations and independent confirmation remain open.
+
+### 2027-01-02 | Antigravity (Neon) | BALAH Janus Nova DIA-91..DIA-95 research programme
+- Added primary literature review (`JANUS_LITERATURE_REVIEW.md`), central knowledge base (`JANUS_RESEARCH_KNOWLEDGE.md`), `janus_nova_three/`, `DIA91..DIA95` reports/curated JSONs, `nova3_inspector.py`, and `build_nova3_notebook.py`.
+- Key measured discoveries: `DIA-91` proved S100 `ALG07` collapse was exact $O(1/D)$ MSE scaling (`19,286x -> 3.01x`, `320.07x` gain = `640/2`) and repaired `A03`; `DIA-92` `LevelB_LearnedBinding` hit `98.4%` renamed / `60.9%` zero-shot JSON without `s==k` and `DemoConditionedOpInferer` hit `100.0%` on unseen wording, while naive `LevelC` slot attention failed (`3.1%`).
+- `DIA-93` `DeltaObjectMemory` hit `100.0%` balanced deletion (`+49.2pp` vs Nova 2 KV/GRU), `probe_aware` hit `100.0%` probed causal shift vs `4.5%` obs-only, latent MPC beat greedy (`+2.25` vs `+1.95`, ID only); `DIA-94` `consolidate_after_ABC` led retention (`85.5%`) and fixed `T-1` halting discard (`halt_delta=0.1607`).
+- `DIA-95` honest result: `JanusNovaThree` v0 (`68.8%`, `105s`) lost to `Nova 2` (`84.4%`, `13.8s`) and `sham` (`78.1%`); ablations isolated sequential Python Delta loop & un-gated workspace residual. Hold v0, keep `Nova 2` reference, build parallel DeltaNet v1 next. Raw checkpoints remain outside Git.

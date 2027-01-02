@@ -1,0 +1,163 @@
+{
+  "schema": "dia95-janus-nova3-integrated-v1",
+  "device": "cuda:0",
+  "gpu_temp_start_c": 52.0,
+  "matched_steps": 180,
+  "matched_batch_size": 16,
+  "models": {
+    "nova1_pilot_s7": {
+      "params": 796805,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 5.77,
+      "scores": {
+        "long_range_assoc_recall": 0.4375,
+        "causal_do_abstain": 0.8125,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8125
+      },
+      "ablate_mode": null,
+      "use_dyn_loss": false
+    },
+    "nova2_pilot_s7": {
+      "params": 732809,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 13.77,
+      "scores": {
+        "long_range_assoc_recall": 0.4375,
+        "causal_do_abstain": 0.9375,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.8438
+      },
+      "ablate_mode": null,
+      "use_dyn_loss": true
+    },
+    "nova3_pilot_s7": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 105.36,
+      "scores": {
+        "long_range_assoc_recall": 0.125,
+        "causal_do_abstain": 0.625,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.6875
+      },
+      "ablate_mode": null,
+      "use_dyn_loss": true
+    },
+    "nova3_pilot_s19": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 19,
+      "train_s": 101.82,
+      "scores": {
+        "long_range_assoc_recall": 0.125,
+        "causal_do_abstain": 0.625,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.6875
+      },
+      "ablate_mode": null,
+      "use_dyn_loss": true
+    },
+    "nova3_sham_s7": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 8.03,
+      "scores": {
+        "long_range_assoc_recall": 0.1875,
+        "causal_do_abstain": 0.9375,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7812
+      },
+      "ablate_mode": null,
+      "use_dyn_loss": true
+    },
+    "nova3_no_delta_mem": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 6.79,
+      "scores": {
+        "long_range_assoc_recall": 0.3125,
+        "causal_do_abstain": 0.8125,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7812
+      },
+      "ablate_mode": "zero_delta_memory",
+      "use_dyn_loss": true
+    },
+    "nova3_no_slots": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 101.52,
+      "scores": {
+        "long_range_assoc_recall": 0.125,
+        "causal_do_abstain": 0.625,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.6875
+      },
+      "ablate_mode": "zero_slots",
+      "use_dyn_loss": true
+    },
+    "nova3_no_adapt_depth": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 100.08,
+      "scores": {
+        "long_range_assoc_recall": 0.4375,
+        "causal_do_abstain": 0.625,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7656
+      },
+      "ablate_mode": "zero_adaptive_depth",
+      "use_dyn_loss": true
+    },
+    "nova3_no_wm_loss": {
+      "params": 831627,
+      "steps": 180,
+      "seed": 7,
+      "train_s": 100.71,
+      "scores": {
+        "long_range_assoc_recall": 0.3125,
+        "causal_do_abstain": 0.625,
+        "key_door_plan": 1.0,
+        "direction_pred": 1.0,
+        "mean_acc": 0.7344
+      },
+      "ablate_mode": null,
+      "use_dyn_loss": false
+    }
+  },
+  "nova3_diagnostics": {
+    "max_future_leak": 0.0,
+    "halt_delta_on_scored_0_to_T_minus_2": 0.078768,
+    "t_minus_1_bug_fixed": true,
+    "batch_serial_max_diff": 4e-07,
+    "alg07_magnitude_ratio": 1151.72,
+    "alg07_pass_under_100": false,
+    "ablation_deltas": {
+      "zero_delta_memory": 0.25668,
+      "zero_slots": 0.66329,
+      "zero_adaptive_depth": 0.25436,
+      "mute": 0.65412
+    },
+    "weights_restored_exact": true
+  },
+  "best_local_checkpoint": "C:\\Users\\ankit\\Downloads\\An-Ra-the-new-AGI-1\\JanusNova3-Work\\nova3_pilot_best.pt",
+  "best_local_checkpoint_sha256": "9ab58ad5353ab599b8a5bc63654b7c1aff3c8bcdb1fbc4b7f4088d3fa3515b42",
+  "s20_param_count": 19502351,
+  "gpu_temp_end_c": 51.0
+}

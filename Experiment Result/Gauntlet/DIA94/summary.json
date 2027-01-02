@@ -1,0 +1,150 @@
+{
+  "schema": "dia94-adaptive-transfer-v1",
+  "device": "cuda:0",
+  "gpu_temp_start_c": 52.0,
+  "adaptive_depth": {
+    "fixed_K1": {
+      "overall_acc": 0.9629,
+      "acc_1hop_easy": 0.9648,
+      "acc_3hop_hard": 0.9609,
+      "mean_steps_1hop": 1.0,
+      "mean_steps_3hop": 1.0,
+      "halt_causal_logit_delta": 0.0,
+      "train_s": 3.55,
+      "eval_ms": 1.03
+    },
+    "fixed_K4": {
+      "overall_acc": 0.9727,
+      "acc_1hop_easy": 0.9766,
+      "acc_3hop_hard": 0.9688,
+      "mean_steps_1hop": 4.0,
+      "mean_steps_3hop": 4.0,
+      "halt_causal_logit_delta": 0.0,
+      "train_s": 5.0,
+      "eval_ms": 2.87
+    },
+    "adaptive_ACT": {
+      "overall_acc": 0.9688,
+      "acc_1hop_easy": 0.9805,
+      "acc_3hop_hard": 0.957,
+      "mean_steps_1hop": 1.002,
+      "mean_steps_3hop": 1.004,
+      "halt_causal_logit_delta": 0.16071,
+      "train_s": 5.69,
+      "eval_ms": 2.28
+    }
+  },
+  "continual_transfer": {
+    "from_scratch": {
+      "final_acc": {
+        "W0": 0.2773,
+        "W1": 0.2344,
+        "W2": 0.1875,
+        "W3": 0.9023
+      },
+      "mean_retention_ABC": 0.2331,
+      "worldD_final": 0.9023,
+      "worldD_steps_to_80": 80,
+      "worldD_curve": [
+        0.2695,
+        0.3027,
+        0.4551,
+        0.6641,
+        0.8145,
+        0.8555,
+        0.8438,
+        0.8984,
+        0.9023
+      ]
+    },
+    "naive_finetune": {
+      "final_acc": {
+        "W0": 0.7559,
+        "W1": 0.6367,
+        "W2": 0.9141,
+        "W3": 0.8906
+      },
+      "mean_retention_ABC": 0.7689,
+      "worldD_final": 0.8906,
+      "worldD_steps_to_80": 80,
+      "worldD_curve": [
+        0.207,
+        0.4922,
+        0.6348,
+        0.7324,
+        0.8496,
+        0.8691,
+        0.8535,
+        0.8926,
+        0.8906
+      ]
+    },
+    "episodic_replay": {
+      "final_acc": {
+        "W0": 0.877,
+        "W1": 0.6309,
+        "W2": 0.9121,
+        "W3": 0.9102
+      },
+      "mean_retention_ABC": 0.8067,
+      "worldD_final": 0.9102,
+      "worldD_steps_to_80": 80,
+      "worldD_curve": [
+        0.1953,
+        0.5117,
+        0.6094,
+        0.7383,
+        0.8457,
+        0.8691,
+        0.8535,
+        0.916,
+        0.9102
+      ]
+    },
+    "modular_consolidation": {
+      "final_acc": {
+        "W0": 0.9375,
+        "W1": 0.332,
+        "W2": 0.5781,
+        "W3": 0.4746
+      },
+      "mean_retention_ABC": 0.6159,
+      "worldD_final": 0.4746,
+      "worldD_steps_to_80": null,
+      "worldD_curve": [
+        0.2871,
+        0.459,
+        0.5,
+        0.498,
+        0.4805,
+        0.4863,
+        0.4922,
+        0.4922,
+        0.4746
+      ]
+    },
+    "consolidate_after_ABC": {
+      "final_acc": {
+        "W0": 0.8809,
+        "W1": 0.7383,
+        "W2": 0.9473,
+        "W3": 0.8438
+      },
+      "mean_retention_ABC": 0.8555,
+      "worldD_final": 0.8438,
+      "worldD_steps_to_80": 80,
+      "worldD_curve": [
+        0.2012,
+        0.5449,
+        0.6914,
+        0.7969,
+        0.8203,
+        0.8262,
+        0.8184,
+        0.8594,
+        0.8438
+      ]
+    }
+  },
+  "gpu_temp_end_c": 52.0
+}

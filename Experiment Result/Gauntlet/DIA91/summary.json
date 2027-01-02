@@ -1,0 +1,290 @@
+{
+  "schema": "dia91-foundation-audit-v1",
+  "device": "cuda:0",
+  "gpu_temp_start_c": 47.0,
+  "archive_sha256": "41ab92e1e88aee534044fa5135c757e18b9bca4dbde6aa7b6fcb1ecced492015",
+  "checkpoints": {
+    "nova1_s20_s7": {
+      "param_count": 20092043,
+      "alg07": {
+        "d_model": 384,
+        "theoretical_mse_to_cos_scale_factor": 192.0,
+        "original_mse_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.003379
+            ],
+            [
+              -0.003379,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.272898,
+            "null_cal": 21.440074
+          },
+          "min_cosine": -0.0033791680472803976,
+          "mean_cosine": -0.0033791680472803976,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 78.56441165585156
+        }
+      },
+      "a03_repaired": {
+        "mute_max_score_delta": 11.466128,
+        "sham_max_score_delta": 11.466128,
+        "restored_exact_weights": true,
+        "restored_exact_scores": true,
+        "pass": true
+      },
+      "t_minus_1_discard": {
+        "halt_diff_on_scored_positions_0_to_T_minus_2": 0.0,
+        "halt_diff_on_last_position_T_minus_1": 0.85097694,
+        "discard_bug_confirmed": true
+      }
+    },
+    "nova2_s20_s7": {
+      "param_count": 20152725,
+      "alg07": {
+        "d_model": 384,
+        "theoretical_mse_to_cos_scale_factor": 192.0,
+        "original_mse_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal",
+            "latent_dyn"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.004708,
+              -0.02473
+            ],
+            [
+              -0.004708,
+              1.0,
+              0.041515
+            ],
+            [
+              -0.02473,
+              0.041515,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.261624,
+            "null_cal": 18.731491,
+            "latent_dyn": 0.000938
+          },
+          "min_cosine": -0.024729922519969787,
+          "mean_cosine": 0.004025940726023941,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 19962.288559077384
+        },
+        "cosine_dyn_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal",
+            "latent_dyn_cos"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.004708,
+              -0.02473
+            ],
+            [
+              -0.004708,
+              1.0,
+              0.041507
+            ],
+            [
+              -0.02473,
+              0.041507,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.261624,
+            "null_cal": 18.731491,
+            "latent_dyn_cos": 0.180159
+          },
+          "min_cosine": -0.024729905446806706,
+          "mean_cosine": 0.004023172093396533,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 103.97185258305187
+        },
+        "balanced_obj_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal_w",
+            "latent_dyn_cos"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.004708,
+              -0.02473
+            ],
+            [
+              -0.004708,
+              1.0,
+              0.041507
+            ],
+            [
+              -0.02473,
+              0.041507,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.261624,
+            "null_cal_w": 0.936575,
+            "latent_dyn_cos": 0.180159
+          },
+          "min_cosine": -0.024729906302632425,
+          "mean_cosine": 0.004023177185161078,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 5.198592770334388
+        },
+        "dyn_grad_gain_x": 192.07
+      },
+      "a03_repaired": {
+        "mute_max_score_delta": 8.702986,
+        "sham_max_score_delta": 12.601609,
+        "restored_exact_weights": true,
+        "restored_exact_scores": true,
+        "pass": true
+      },
+      "t_minus_1_discard": {
+        "halt_diff_on_scored_positions_0_to_T_minus_2": 0.0,
+        "halt_diff_on_last_position_T_minus_1": 0.4896698,
+        "discard_bug_confirmed": true
+      }
+    },
+    "nova2_s100_s7": {
+      "param_count": 100055717,
+      "alg07": {
+        "d_model": 640,
+        "theoretical_mse_to_cos_scale_factor": 320.0,
+        "original_mse_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal",
+            "latent_dyn"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.006096,
+              -0.000512
+            ],
+            [
+              -0.006096,
+              1.0,
+              -0.020674
+            ],
+            [
+              -0.000512,
+              -0.020674,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.305487,
+            "null_cal": 9.994605,
+            "latent_dyn": 0.000518
+          },
+          "min_cosine": -0.020674157053953632,
+          "mean_cosine": -0.00909414819412862,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 19286.3766243276
+        },
+        "cosine_dyn_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal",
+            "latent_dyn_cos"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.006096,
+              -0.00051
+            ],
+            [
+              -0.006096,
+              1.0,
+              -0.020734
+            ],
+            [
+              -0.00051,
+              -0.020734,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.305487,
+            "null_cal": 9.994605,
+            "latent_dyn_cos": 0.165797
+          },
+          "min_cosine": -0.020734409876650532,
+          "mean_cosine": -0.009113576373919092,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 60.282089949564956
+        },
+        "balanced_obj_alg07": {
+          "task_names": [
+            "ce",
+            "null_cal_w",
+            "latent_dyn_cos"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.006096,
+              -0.00051
+            ],
+            [
+              -0.006096,
+              1.0,
+              -0.020734
+            ],
+            [
+              -0.00051,
+              -0.020734,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.305487,
+            "null_cal_w": 0.49973,
+            "latent_dyn_cos": 0.165797
+          },
+          "min_cosine": -0.020734409119498996,
+          "mean_cosine": -0.009113576886738034,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 3.014103896232904
+        },
+        "dyn_grad_gain_x": 320.07
+      },
+      "a03_repaired": {
+        "mute_max_score_delta": 12.73928,
+        "sham_max_score_delta": 14.711377,
+        "restored_exact_weights": true,
+        "restored_exact_scores": true,
+        "pass": true
+      },
+      "t_minus_1_discard": {
+        "halt_diff_on_scored_positions_0_to_T_minus_2": 0.0,
+        "halt_diff_on_last_position_T_minus_1": 0.56347656,
+        "discard_bug_confirmed": true
+      }
+    }
+  },
+  "gpu_temp_end_c": 50.0
+}

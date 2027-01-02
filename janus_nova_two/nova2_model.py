@@ -315,9 +315,9 @@ class JanusNovaTwoModel(nn.Module):
         for blk in self.blocks:
             blk.attn.ablate_zero = (mode == "zero_attn")
             if blk.ssm is not None:
-                blk.ssm.ablate_zero = (mode == "zero_ssm")
+                blk.ssm.ablate_zero = (mode in ("zero_ssm", "zero_ssm_kv"))
             if blk.kv_mem is not None:
-                blk.kv_mem.ablate_zero = (mode == "zero_kv_memory")
+                blk.kv_mem.ablate_zero = (mode in ("zero_kv_memory", "zero_ssm_kv"))
 
     def parameter_count(self) -> int:
         return int(sum(p.numel() for p in self.parameters()))
