@@ -1,0 +1,2794 @@
+{
+  "wording": {
+    "nova1_s20_s7": {
+      "correct": 68,
+      "all_rotations_both": 2,
+      "phrase_counts": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        0,
+        4,
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        4,
+        0,
+        4,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+      ]
+    },
+    "nova2_s20_s7": {
+      "correct": 84,
+      "all_rotations_both": 6,
+      "phrase_counts": [
+        0,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "nova1_s20_s19": {
+      "correct": 68,
+      "all_rotations_both": 4,
+      "phrase_counts": [
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        4,
+        0,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        0,
+        4
+      ]
+    },
+    "nova2_s20_s19": {
+      "correct": 68,
+      "all_rotations_both": 1,
+      "phrase_counts": [
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4,
+        0,
+        4,
+        0,
+        0,
+        4
+      ]
+    },
+    "trigram": {
+      "correct": 68,
+      "all_rotations_both": 2
+    }
+  },
+  "archive": "41ab92e1e88aee534044fa5135c757e18b9bca4dbde6aa7b6fcb1ecced492015",
+  "design": {
+    "primary": "bound",
+    "comparison": [
+      "linear",
+      "unlinked",
+      "single",
+      "walk",
+      "local",
+      "bound",
+      "literal"
+    ],
+    "seeds": [
+      20397013,
+      928232
+    ],
+    "endpoint": "both sides of one edit",
+    "cold_groups": [
+      "near",
+      "shuffled",
+      "renamed",
+      "far",
+      "joint",
+      "chain2",
+      "chain3",
+      "paraphrase",
+      "fork"
+    ],
+    "frozen_source": {
+      "janus_nova_two/relations.py": "4cebde67deb754b6a76045b3e57498d45cd776c4365bd922ed114a1780795bb5",
+      "janus_nova_two/relation_reader.py": "21592fd03bb57cc7ea917d300a4c591b8cd822a6979e821d8440cb8208fee551",
+      "tools/nova_relation_fit.py": "e6ab7981d73a5753cd127e2dc01e26c2e206d011d4f04a88fed0f50b129ed8fa",
+      "tools/nova_relation_features.py": "49cb46d4e6950f22ed24377c78232455d6a8102b1f04221240a9e7e61c61c342"
+    }
+  },
+  "diagnostics": {
+    "nova1_s20_s7": {
+      "IVIL-ALG06": [
+        "PASS",
+        {
+          "lambda_max": 2195.914262106126,
+          "learning_rate": 0.0003,
+          "eta_lambda_max": 0.6587742786318377,
+          "edge_of_stability_lr_bound": 0.0009107823718407737,
+          "converged": false,
+          "trace_est": -13651.110111791439
+        }
+      ],
+      "IVIL-ALG07": [
+        "PASS",
+        {
+          "task_names": [
+            "ce",
+            "null_cal"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.014928
+            ],
+            [
+              -0.014928,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.260457,
+            "null_cal": 21.410841
+          },
+          "min_cosine": -0.014928437869723038,
+          "mean_cosine": -0.014928437869723038,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 82.20476260137393
+        }
+      ]
+    },
+    "nova2_s100_s7": {
+      "IVIL-ALG06": [
+        "PASS",
+        {
+          "lambda_max": 7650.933562586987,
+          "learning_rate": 0.00015,
+          "eta_lambda_max": 1.147640034388048,
+          "edge_of_stability_lr_bound": 0.00026140600799097073,
+          "converged": true,
+          "trace_est": 7645.189125864579
+        }
+      ],
+      "IVIL-ALG07": [
+        "FAIL",
+        {
+          "task_names": [
+            "ce",
+            "null_cal",
+            "latent_dyn"
+          ],
+          "cosine_matrix": [
+            [
+              1.0,
+              -0.007887,
+              0.000761
+            ],
+            [
+              -0.007887,
+              1.0,
+              -0.043236
+            ],
+            [
+              0.000761,
+              -0.043236,
+              1.0
+            ]
+          ],
+          "task_grad_norms": {
+            "ce": 0.292663,
+            "null_cal": 10.203195,
+            "latent_dyn": 0.000498
+          },
+          "min_cosine": -0.043236158901315394,
+          "mean_cosine": -0.016787208273542725,
+          "conflict_fraction": 0.0,
+          "magnitude_ratio": 20478.337857940136
+        }
+      ]
+    }
+  },
+  "backbones": {
+    "nova1_s20_s7": {
+      "model_id": "nova1_s20_s7",
+      "digest": "79db729fdf74d7f3bf24f1ed37fe18b02ce62036a9e90afb258bd2153b715ef9",
+      "role": "baseline",
+      "device": "cuda:0",
+      "training_metadata": {
+        "attempted_updates": 8000,
+        "effective_batch_size": 48,
+        "grad_accum": 2,
+        "n_seeds": 1,
+        "seed": 7,
+        "successful_updates": 8000
+      },
+      "stage0": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 0,
+        "ADAPTER_ERROR": 0
+      },
+      "counts": {
+        "PASS": 5,
+        "FAIL": 11,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "coverage_summary": {
+        "measured": 16,
+        "pass": 5,
+        "fail": 11,
+        "not_applicable": 2,
+        "adapter_error": 0,
+        "cognitive_measured": 9,
+        "cognitive_not_applicable": 2
+      },
+      "warnings": []
+    },
+    "nova2_s20_s7": {
+      "model_id": "nova2_s20_s7",
+      "digest": "cd34168bc1661ba212eef4573f0660dd9f6548fa3d405af15a26d9d59941fedd",
+      "role": "candidate",
+      "device": "cuda:0",
+      "training_metadata": {
+        "attempted_updates": 8000,
+        "effective_batch_size": 48,
+        "grad_accum": 2,
+        "n_seeds": 1,
+        "seed": 7,
+        "successful_updates": 8000
+      },
+      "stage0": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 0,
+        "ADAPTER_ERROR": 0
+      },
+      "counts": {
+        "PASS": 5,
+        "FAIL": 11,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "coverage_summary": {
+        "measured": 16,
+        "pass": 5,
+        "fail": 11,
+        "not_applicable": 2,
+        "adapter_error": 0,
+        "cognitive_measured": 9,
+        "cognitive_not_applicable": 2
+      },
+      "warnings": []
+    },
+    "nova1_s20_s19": {
+      "model_id": "nova1_s20_s19",
+      "digest": "b021e4f9511b8dba0f63ec706e9b4e09149a2bce91f2e1e58322f8b90a5e4c6d",
+      "role": "baseline",
+      "device": "cuda:0",
+      "training_metadata": {
+        "attempted_updates": 8000,
+        "effective_batch_size": 48,
+        "grad_accum": 2,
+        "n_seeds": 1,
+        "seed": 19,
+        "successful_updates": 8000
+      },
+      "stage0": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 0,
+        "ADAPTER_ERROR": 0
+      },
+      "counts": {
+        "PASS": 5,
+        "FAIL": 11,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "coverage_summary": {
+        "measured": 16,
+        "pass": 5,
+        "fail": 11,
+        "not_applicable": 2,
+        "adapter_error": 0,
+        "cognitive_measured": 9,
+        "cognitive_not_applicable": 2
+      },
+      "warnings": []
+    },
+    "nova2_s20_s19": {
+      "model_id": "nova2_s20_s19",
+      "digest": "3ef4cb00b0ffd8625e1fdc05a83d0bc72a034085fb3991ecb029e5a2404ca0db",
+      "role": "candidate",
+      "device": "cuda:0",
+      "training_metadata": {
+        "attempted_updates": 8000,
+        "effective_batch_size": 48,
+        "grad_accum": 2,
+        "n_seeds": 1,
+        "seed": 19,
+        "successful_updates": 8000
+      },
+      "stage0": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 0,
+        "ADAPTER_ERROR": 0
+      },
+      "counts": {
+        "PASS": 5,
+        "FAIL": 11,
+        "NOT_APPLICABLE": 2,
+        "ADAPTER_ERROR": 0
+      },
+      "coverage_summary": {
+        "measured": 16,
+        "pass": 5,
+        "fail": 11,
+        "not_applicable": 2,
+        "adapter_error": 0,
+        "cognitive_measured": 9,
+        "cognitive_not_applicable": 2
+      },
+      "warnings": []
+    }
+  },
+  "stage2": {
+    "7": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "19": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 2,
+      "ADAPTER_ERROR": 0
+    },
+    "nova1_s20_s7": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1,
+      "ADAPTER_ERROR": 0
+    },
+    "nova2_s20_s7": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1,
+      "ADAPTER_ERROR": 0
+    },
+    "nova1_s20_s19": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1,
+      "ADAPTER_ERROR": 0
+    },
+    "nova2_s20_s19": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1,
+      "ADAPTER_ERROR": 0
+    }
+  },
+  "readouts": {
+    "nova1_s20_s7": {
+      "linear": {
+        "sha": "24344f2b1e281cc00a702f26fbc031e3389c2bdcabee8b4ef2792b9ec3731172",
+        "trainable": 1540,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 1.1144013966687416,
+        "loss_end": 0.8064288753895439,
+        "resume_exact": true,
+        "seconds": 5.469,
+        "parity": 1.9984014443252818e-15
+      },
+      "unlinked": {
+        "sha": "38eed5bfb484c5acdab8bdeb9a543d73ecada68c6fcd30a27d0b704a7189a5eb",
+        "trainable": 385,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.49816715418358576,
+        "loss_end": 0.7654393593877307,
+        "resume_exact": true,
+        "seconds": 0.64,
+        "parity": 3.552713678800501e-15
+      },
+      "single": {
+        "sha": "4f3cd24c91ee5062309089402f2e3641b0697ad68991d6ca9e233735d20ef6e6",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.3978668934562678,
+        "loss_end": 0.6096822382298118,
+        "resume_exact": true,
+        "seconds": 0.625,
+        "parity": 3.552713678800501e-15
+      },
+      "walk": {
+        "sha": "732cf68adba99d8e0174987ab7e305d565f9df4d82c7dba5a18aaea50669b2bb",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.22098945998219352,
+        "loss_end": 0.20375436247232895,
+        "resume_exact": true,
+        "seconds": 2.656,
+        "parity": 4.440892098500626e-15
+      },
+      "local": {
+        "sha": "61b66e79aac44b080483030452f6140ab3d443770d98ed2ed1874b821d0f4184",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.20544272859046664,
+        "loss_end": 0.157428294339264,
+        "resume_exact": true,
+        "seconds": 2.5,
+        "parity": 3.552713678800501e-15
+      },
+      "bound": {
+        "sha": "841528ec6d942e74670cdb7805ad4cc734c893bd0c33f03c0c997f1884583a81",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.025595719874078677,
+        "loss_end": 0.006599637074013577,
+        "resume_exact": true,
+        "seconds": 3.625,
+        "parity": 7.105427357601002e-15
+      },
+      "literal": {
+        "sha": "bd27bb1c5e3b13f48e520027263d35f11ec336d510c0fd947ca8e93e54fafb3a",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.03588846331034052,
+        "loss_end": 0.010856308076304725,
+        "resume_exact": true,
+        "seconds": 0.781,
+        "parity": 0.0
+      }
+    },
+    "nova2_s20_s7": {
+      "linear": {
+        "sha": "b2d3792fad0d44d7bc786a6a59e49a102a3990fa8c4b1d7dbe67dd0159ba2662",
+        "trainable": 1540,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 1.238822256730753,
+        "loss_end": 0.861288365849939,
+        "resume_exact": true,
+        "seconds": 7.75,
+        "parity": 1.2212453270876722e-15
+      },
+      "unlinked": {
+        "sha": "5d53ef85cf6a3f36512dd66c2a8ca349e22ec8370e5ecdab3159feba440bff00",
+        "trainable": 385,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.4981861934901812,
+        "loss_end": 0.7657643030266511,
+        "resume_exact": true,
+        "seconds": 0.391,
+        "parity": 0.0
+      },
+      "single": {
+        "sha": "4b9ee9a959b7c2aa2945730987eca32be0fbc0819d16810bbb65539756223a95",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.3978258917694733,
+        "loss_end": 0.6100176132030085,
+        "resume_exact": true,
+        "seconds": 0.968,
+        "parity": 3.552713678800501e-15
+      },
+      "walk": {
+        "sha": "09cea9e083a7351711f34debde136486e3968c20891071a40dc08dbfc432263c",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.2209344884094346,
+        "loss_end": 0.20370990032392156,
+        "resume_exact": true,
+        "seconds": 0.578,
+        "parity": 3.552713678800501e-15
+      },
+      "local": {
+        "sha": "e20fdef7e42e63cbae3002b50860fbdfc2eabebdcd485c86b3ae01c6d3fb0866",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.20541658397509022,
+        "loss_end": 0.15742692784905032,
+        "resume_exact": true,
+        "seconds": 0.485,
+        "parity": 3.552713678800501e-15
+      },
+      "bound": {
+        "sha": "63182ef3aca97f0082d1e66be322f8c5d7bd8bc54ddf694232b98306c1b4ede2",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.02551972166418189,
+        "loss_end": 0.006582691110869685,
+        "resume_exact": true,
+        "seconds": 0.672,
+        "parity": 0.0
+      },
+      "literal": {
+        "sha": "fdd692c13c098b957cfdf071381e7188dbe7ced228ebe4bd146929f76faa0d99",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.03588846331034052,
+        "loss_end": 0.010856308076304725,
+        "resume_exact": true,
+        "seconds": 0.797,
+        "parity": 0.0
+      }
+    },
+    "nova1_s20_s19": {
+      "linear": {
+        "sha": "aa892887070bad7ef75ed9fa70ac99c105aa7b2813a44c61a576f86888c33be8",
+        "trainable": 1540,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 1.1554317400165348,
+        "loss_end": 1.1256008215533868,
+        "resume_exact": true,
+        "seconds": 0.281,
+        "parity": 1.3322676295501878e-15
+      },
+      "unlinked": {
+        "sha": "488aed13c1e2327625b570e18391e69ac2ca63a38f5bb54cd9bc06e4ade09e20",
+        "trainable": 385,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.5598263261150772,
+        "loss_end": 0.5513846374806431,
+        "resume_exact": true,
+        "seconds": 0.625,
+        "parity": 3.552713678800501e-15
+      },
+      "single": {
+        "sha": "72063c16fbccdc4b88674474f461c0d63dcbf2307542cee1b9ea3691f3aae36a",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.47951434386362707,
+        "loss_end": 0.41254280347505007,
+        "resume_exact": true,
+        "seconds": 1.531,
+        "parity": 3.552713678800501e-15
+      },
+      "walk": {
+        "sha": "3f7e876a5417fd33cf7533ff735d5eaded2f642564faf476d8c0b4574566bbbe",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.2965708295618854,
+        "loss_end": 0.1328660215655903,
+        "resume_exact": true,
+        "seconds": 0.656,
+        "parity": 2.6645352591003757e-15
+      },
+      "local": {
+        "sha": "8d57443ba4058d65528fd06b34d82c012a7cd11a057e3128c808d8ee3c33721b",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.15860367196693573,
+        "loss_end": 0.11096765589636472,
+        "resume_exact": true,
+        "seconds": 0.469,
+        "parity": 3.552713678800501e-15
+      },
+      "bound": {
+        "sha": "e1b3e510e053c0dfe803fb9ef40e291ed73e06bcf4d18997394a9b4a6fcd07f5",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.02209812014116537,
+        "loss_end": 0.00730265737070912,
+        "resume_exact": true,
+        "seconds": 0.828,
+        "parity": 1.0658141036401503e-14
+      },
+      "literal": {
+        "sha": "9b03e0fb965c8413d352cbca80a2bcbc116f384b715cdb70289abc966a337c59",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.030477022847337977,
+        "loss_end": 0.011406103781497812,
+        "resume_exact": true,
+        "seconds": 1.016,
+        "parity": 0.0
+      }
+    },
+    "nova2_s20_s19": {
+      "linear": {
+        "sha": "f9c5d761b93b3184156ae5b708b8b7d3590907af5aa77297cffb348ee3fa0e07",
+        "trainable": 1540,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 1.1544753848265579,
+        "loss_end": 1.0168589092575508,
+        "resume_exact": true,
+        "seconds": 2.375,
+        "parity": 6.661338147750939e-16
+      },
+      "unlinked": {
+        "sha": "2abd40f72b0a8fa36a9d25cb9ed3e169e9bbc5a5dda8e202f78625c7331f95fc",
+        "trainable": 385,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.558973191210315,
+        "loss_end": 0.5511638155703689,
+        "resume_exact": true,
+        "seconds": 0.219,
+        "parity": 1.7763568394002505e-15
+      },
+      "single": {
+        "sha": "f181ecc5e62b7445933a55f6891758afc074f3103f96658df08e468953a5f81a",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.47949571227992727,
+        "loss_end": 0.4125631015448586,
+        "resume_exact": true,
+        "seconds": 0.344,
+        "parity": 2.6645352591003757e-15
+      },
+      "walk": {
+        "sha": "beb9809beef5482050b44325b0b2de30fd12f48d77ad38e6792e6f58bd72c5cd",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.29606424256227015,
+        "loss_end": 0.1327407957986812,
+        "resume_exact": true,
+        "seconds": 0.671,
+        "parity": 5.329070518200751e-15
+      },
+      "local": {
+        "sha": "56572a82a8289cfad1a2a5c6be1407bcb19018ee1a7fdbf0e4f35488f9063499",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.15857116450017336,
+        "loss_end": 0.11096605011806525,
+        "resume_exact": true,
+        "seconds": 0.5,
+        "parity": 5.329070518200751e-15
+      },
+      "bound": {
+        "sha": "cdeefed824de38bc66598bf269f7445f1af98d38dbedca5a779328e3ba445e3a",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.022022286993923276,
+        "loss_end": 0.007281566416380308,
+        "resume_exact": true,
+        "seconds": 1.031,
+        "parity": 3.552713678800501e-15
+      },
+      "literal": {
+        "sha": "10e151023a2b999b0950827b8d28f6fd6b8a6fc1a7fda6fc54e7c5bd397952b7",
+        "trainable": 386,
+        "stage0": {
+          "PASS": 7,
+          "FAIL": 0,
+          "NOT_APPLICABLE": 0,
+          "ADAPTER_ERROR": 0
+        },
+        "update_count": 160,
+        "bs": 32,
+        "loss_mid": 0.030477022847337977,
+        "loss_end": 0.011406103781497812,
+        "resume_exact": true,
+        "seconds": 0.828,
+        "parity": 0.0
+      }
+    }
+  },
+  "development": {
+    "nova1_s20_s7": {
+      "frozen": {
+        "train": 3,
+        "near": 1,
+        "shuffled": 8,
+        "renamed": 5,
+        "far": 1,
+        "joint": 2,
+        "chain2": 1,
+        "chain3": 1,
+        "paraphrase": 2,
+        "archive_recent": 5,
+        "archive_distant": 1,
+        "archive_renamed": 1
+      },
+      "interpreter": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "linear": {
+        "train": 46,
+        "near": 10,
+        "shuffled": 4,
+        "renamed": 2,
+        "far": 2,
+        "joint": 0,
+        "chain2": 0,
+        "chain3": 0,
+        "paraphrase": 0,
+        "archive_recent": 0,
+        "archive_distant": 0,
+        "archive_renamed": 0
+      },
+      "unlinked": {
+        "train": 54,
+        "near": 17,
+        "shuffled": 17,
+        "renamed": 17,
+        "far": 20,
+        "joint": 20,
+        "chain2": 19,
+        "chain3": 19,
+        "paraphrase": 16,
+        "archive_recent": 0,
+        "archive_distant": 6,
+        "archive_renamed": 6
+      },
+      "single": {
+        "train": 78,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 16,
+        "chain3": 16,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "walk": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 31,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "local": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 19,
+        "chain3": 12,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "bound": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "literal": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 13,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      }
+    },
+    "nova2_s20_s7": {
+      "frozen": {
+        "train": 13,
+        "near": 4,
+        "shuffled": 7,
+        "renamed": 2,
+        "far": 0,
+        "joint": 6,
+        "chain2": 1,
+        "chain3": 2,
+        "paraphrase": 0,
+        "archive_recent": 3,
+        "archive_distant": 0,
+        "archive_renamed": 0
+      },
+      "interpreter": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "linear": {
+        "train": 45,
+        "near": 11,
+        "shuffled": 1,
+        "renamed": 4,
+        "far": 0,
+        "joint": 0,
+        "chain2": 0,
+        "chain3": 2,
+        "paraphrase": 0,
+        "archive_recent": 0,
+        "archive_distant": 0,
+        "archive_renamed": 0
+      },
+      "unlinked": {
+        "train": 54,
+        "near": 17,
+        "shuffled": 17,
+        "renamed": 17,
+        "far": 20,
+        "joint": 20,
+        "chain2": 19,
+        "chain3": 19,
+        "paraphrase": 16,
+        "archive_recent": 0,
+        "archive_distant": 6,
+        "archive_renamed": 6
+      },
+      "single": {
+        "train": 78,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 16,
+        "chain3": 16,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "walk": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 31,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "local": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 19,
+        "chain3": 12,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "bound": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "literal": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 13,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      }
+    },
+    "nova1_s20_s19": {
+      "frozen": {
+        "train": 5,
+        "near": 2,
+        "shuffled": 4,
+        "renamed": 7,
+        "far": 0,
+        "joint": 1,
+        "chain2": 3,
+        "chain3": 1,
+        "paraphrase": 0,
+        "archive_recent": 4,
+        "archive_distant": 1,
+        "archive_renamed": 0
+      },
+      "interpreter": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "linear": {
+        "train": 40,
+        "near": 7,
+        "shuffled": 3,
+        "renamed": 1,
+        "far": 2,
+        "joint": 1,
+        "chain2": 1,
+        "chain3": 1,
+        "paraphrase": 1,
+        "archive_recent": 1,
+        "archive_distant": 2,
+        "archive_renamed": 0
+      },
+      "unlinked": {
+        "train": 57,
+        "near": 21,
+        "shuffled": 21,
+        "renamed": 21,
+        "far": 18,
+        "joint": 18,
+        "chain2": 18,
+        "chain3": 18,
+        "paraphrase": 16,
+        "archive_recent": 2,
+        "archive_distant": 4,
+        "archive_renamed": 4
+      },
+      "single": {
+        "train": 78,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 18,
+        "chain3": 18,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "walk": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 30,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "local": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 19,
+        "chain3": 12,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "bound": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "literal": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 14,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      }
+    },
+    "nova2_s20_s19": {
+      "frozen": {
+        "train": 6,
+        "near": 4,
+        "shuffled": 6,
+        "renamed": 2,
+        "far": 0,
+        "joint": 3,
+        "chain2": 0,
+        "chain3": 2,
+        "paraphrase": 1,
+        "archive_recent": 7,
+        "archive_distant": 0,
+        "archive_renamed": 2
+      },
+      "interpreter": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 32,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "linear": {
+        "train": 38,
+        "near": 8,
+        "shuffled": 6,
+        "renamed": 4,
+        "far": 1,
+        "joint": 1,
+        "chain2": 2,
+        "chain3": 2,
+        "paraphrase": 3,
+        "archive_recent": 0,
+        "archive_distant": 2,
+        "archive_renamed": 2
+      },
+      "unlinked": {
+        "train": 57,
+        "near": 21,
+        "shuffled": 21,
+        "renamed": 21,
+        "far": 18,
+        "joint": 18,
+        "chain2": 18,
+        "chain3": 18,
+        "paraphrase": 10,
+        "archive_recent": 2,
+        "archive_distant": 4,
+        "archive_renamed": 4
+      },
+      "single": {
+        "train": 78,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 18,
+        "chain3": 18,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "walk": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 30,
+        "paraphrase": 0,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "local": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 19,
+        "chain3": 12,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "bound": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 16,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      },
+      "literal": {
+        "train": 96,
+        "near": 32,
+        "shuffled": 32,
+        "renamed": 32,
+        "far": 32,
+        "joint": 32,
+        "chain2": 32,
+        "chain3": 32,
+        "paraphrase": 14,
+        "archive_recent": 24,
+        "archive_distant": 24,
+        "archive_renamed": 24
+      }
+    }
+  },
+  "cold": {
+    "nova1_s20_s7": {
+      "frozen": {
+        "near": 2,
+        "shuffled": 4,
+        "renamed": 4,
+        "far": 3,
+        "joint": 3,
+        "chain2": 4,
+        "chain3": 0,
+        "paraphrase": 6,
+        "fork": 5
+      },
+      "interpreter": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "linear": {
+        "near": 9,
+        "shuffled": 5,
+        "renamed": 3,
+        "far": 4,
+        "joint": 0,
+        "chain2": 0,
+        "chain3": 0,
+        "paraphrase": 0,
+        "fork": 0
+      },
+      "unlinked": {
+        "near": 24,
+        "shuffled": 24,
+        "renamed": 24,
+        "far": 27,
+        "joint": 27,
+        "chain2": 28,
+        "chain3": 28,
+        "paraphrase": 24,
+        "fork": 6
+      },
+      "single": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 24,
+        "chain3": 25,
+        "paraphrase": 24,
+        "fork": 11
+      },
+      "walk": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 45,
+        "paraphrase": 48,
+        "fork": 36
+      },
+      "local": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 26,
+        "chain3": 15,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "bound": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "literal": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 19,
+        "fork": 48
+      }
+    },
+    "nova2_s20_s7": {
+      "frozen": {
+        "near": 4,
+        "shuffled": 3,
+        "renamed": 4,
+        "far": 0,
+        "joint": 1,
+        "chain2": 4,
+        "chain3": 2,
+        "paraphrase": 4,
+        "fork": 4
+      },
+      "interpreter": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "linear": {
+        "near": 10,
+        "shuffled": 7,
+        "renamed": 7,
+        "far": 4,
+        "joint": 2,
+        "chain2": 2,
+        "chain3": 2,
+        "paraphrase": 2,
+        "fork": 3
+      },
+      "unlinked": {
+        "near": 24,
+        "shuffled": 24,
+        "renamed": 24,
+        "far": 27,
+        "joint": 27,
+        "chain2": 28,
+        "chain3": 28,
+        "paraphrase": 24,
+        "fork": 6
+      },
+      "single": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 24,
+        "chain3": 25,
+        "paraphrase": 24,
+        "fork": 11
+      },
+      "walk": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 45,
+        "paraphrase": 24,
+        "fork": 36
+      },
+      "local": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 26,
+        "chain3": 15,
+        "paraphrase": 24,
+        "fork": 48
+      },
+      "bound": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 24,
+        "fork": 48
+      },
+      "literal": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 19,
+        "fork": 48
+      }
+    },
+    "nova1_s20_s19": {
+      "frozen": {
+        "near": 7,
+        "shuffled": 3,
+        "renamed": 13,
+        "far": 2,
+        "joint": 1,
+        "chain2": 2,
+        "chain3": 1,
+        "paraphrase": 2,
+        "fork": 2
+      },
+      "interpreter": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "linear": {
+        "near": 9,
+        "shuffled": 3,
+        "renamed": 3,
+        "far": 5,
+        "joint": 1,
+        "chain2": 1,
+        "chain3": 0,
+        "paraphrase": 1,
+        "fork": 0
+      },
+      "unlinked": {
+        "near": 25,
+        "shuffled": 25,
+        "renamed": 25,
+        "far": 27,
+        "joint": 27,
+        "chain2": 27,
+        "chain3": 27,
+        "paraphrase": 24,
+        "fork": 6
+      },
+      "single": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 25,
+        "chain3": 25,
+        "paraphrase": 24,
+        "fork": 11
+      },
+      "walk": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 39,
+        "paraphrase": 24,
+        "fork": 36
+      },
+      "local": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 26,
+        "chain3": 15,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "bound": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "literal": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 20,
+        "fork": 48
+      }
+    },
+    "nova2_s20_s19": {
+      "frozen": {
+        "near": 3,
+        "shuffled": 11,
+        "renamed": 4,
+        "far": 1,
+        "joint": 2,
+        "chain2": 2,
+        "chain3": 1,
+        "paraphrase": 4,
+        "fork": 7
+      },
+      "interpreter": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 48,
+        "fork": 48
+      },
+      "linear": {
+        "near": 16,
+        "shuffled": 5,
+        "renamed": 5,
+        "far": 2,
+        "joint": 2,
+        "chain2": 3,
+        "chain3": 3,
+        "paraphrase": 1,
+        "fork": 3
+      },
+      "unlinked": {
+        "near": 25,
+        "shuffled": 25,
+        "renamed": 25,
+        "far": 27,
+        "joint": 27,
+        "chain2": 27,
+        "chain3": 27,
+        "paraphrase": 16,
+        "fork": 6
+      },
+      "single": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 25,
+        "chain3": 25,
+        "paraphrase": 24,
+        "fork": 11
+      },
+      "walk": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 40,
+        "paraphrase": 0,
+        "fork": 36
+      },
+      "local": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 26,
+        "chain3": 15,
+        "paraphrase": 24,
+        "fork": 48
+      },
+      "bound": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 24,
+        "fork": 48
+      },
+      "literal": {
+        "near": 48,
+        "shuffled": 48,
+        "renamed": 48,
+        "far": 48,
+        "joint": 48,
+        "chain2": 48,
+        "chain3": 48,
+        "paraphrase": 20,
+        "fork": 48
+      }
+    }
+  },
+  "aggregated": {
+    "frozen": {
+      "near": [
+        129,
+        16
+      ],
+      "shuffled": [
+        139,
+        21
+      ],
+      "renamed": [
+        148,
+        25
+      ],
+      "far": [
+        103,
+        6
+      ],
+      "joint": [
+        113,
+        7
+      ],
+      "chain2": [
+        120,
+        12
+      ],
+      "chain3": [
+        111,
+        4
+      ],
+      "paraphrase": [
+        128,
+        16
+      ],
+      "fork": [
+        110,
+        18
+      ]
+    },
+    "interpreter": {
+      "near": [
+        384,
+        192
+      ],
+      "shuffled": [
+        384,
+        192
+      ],
+      "renamed": [
+        384,
+        192
+      ],
+      "far": [
+        384,
+        192
+      ],
+      "joint": [
+        384,
+        192
+      ],
+      "chain2": [
+        384,
+        192
+      ],
+      "chain3": [
+        384,
+        192
+      ],
+      "paraphrase": [
+        384,
+        192
+      ],
+      "fork": [
+        384,
+        192
+      ]
+    },
+    "linear": {
+      "near": [
+        169,
+        44
+      ],
+      "shuffled": [
+        125,
+        20
+      ],
+      "renamed": [
+        127,
+        18
+      ],
+      "far": [
+        128,
+        15
+      ],
+      "joint": [
+        109,
+        5
+      ],
+      "chain2": [
+        105,
+        6
+      ],
+      "chain3": [
+        106,
+        5
+      ],
+      "paraphrase": [
+        103,
+        4
+      ],
+      "fork": [
+        102,
+        6
+      ]
+    },
+    "unlinked": {
+      "near": [
+        226,
+        98
+      ],
+      "shuffled": [
+        226,
+        98
+      ],
+      "renamed": [
+        226,
+        98
+      ],
+      "far": [
+        252,
+        108
+      ],
+      "joint": [
+        252,
+        108
+      ],
+      "chain2": [
+        252,
+        110
+      ],
+      "chain3": [
+        252,
+        110
+      ],
+      "paraphrase": [
+        186,
+        88
+      ],
+      "fork": [
+        122,
+        24
+      ]
+    },
+    "single": {
+      "near": [
+        384,
+        192
+      ],
+      "shuffled": [
+        384,
+        192
+      ],
+      "renamed": [
+        384,
+        192
+      ],
+      "far": [
+        384,
+        192
+      ],
+      "joint": [
+        384,
+        192
+      ],
+      "chain2": [
+        244,
+        98
+      ],
+      "chain3": [
+        252,
+        100
+      ],
+      "paraphrase": [
+        192,
+        96
+      ],
+      "fork": [
+        156,
+        44
+      ]
+    },
+    "single_no_match": {
+      "near": [
+        230,
+        98
+      ],
+      "shuffled": [
+        230,
+        98
+      ],
+      "renamed": [
+        230,
+        98
+      ],
+      "far": [
+        242,
+        98
+      ],
+      "joint": [
+        242,
+        98
+      ],
+      "chain2": [
+        244,
+        98
+      ],
+      "chain3": [
+        252,
+        100
+      ],
+      "paraphrase": [
+        198,
+        89
+      ],
+      "fork": [
+        156,
+        44
+      ]
+    },
+    "single_no_query": {
+      "near": [
+        192,
+        96
+      ],
+      "shuffled": [
+        192,
+        96
+      ],
+      "renamed": [
+        192,
+        96
+      ],
+      "far": [
+        192,
+        96
+      ],
+      "joint": [
+        192,
+        96
+      ],
+      "chain2": [
+        192,
+        96
+      ],
+      "chain3": [
+        192,
+        96
+      ],
+      "paraphrase": [
+        192,
+        96
+      ],
+      "fork": [
+        120,
+        24
+      ]
+    },
+    "single_no_order": {
+      "near": [
+        192,
+        52
+      ],
+      "shuffled": [
+        192,
+        52
+      ],
+      "renamed": [
+        192,
+        52
+      ],
+      "far": [
+        176,
+        60
+      ],
+      "joint": [
+        176,
+        60
+      ],
+      "chain2": [
+        124,
+        24
+      ],
+      "chain3": [
+        124,
+        24
+      ],
+      "paraphrase": [
+        177,
+        60
+      ],
+      "fork": [
+        80,
+        4
+      ]
+    },
+    "walk": {
+      "near": [
+        384,
+        192
+      ],
+      "shuffled": [
+        384,
+        192
+      ],
+      "renamed": [
+        384,
+        192
+      ],
+      "far": [
+        384,
+        192
+      ],
+      "joint": [
+        384,
+        192
+      ],
+      "chain2": [
+        384,
+        192
+      ],
+      "chain3": [
+        351,
+        169
+      ],
+      "paraphrase": [
+        192,
+        96
+      ],
+      "fork": [
+        312,
+        144
+      ]
+    },
+    "walk_no_match": {
+      "near": [
+        216,
+        96
+      ],
+      "shuffled": [
+        216,
+        96
+      ],
+      "renamed": [
+        216,
+        96
+      ],
+      "far": [
+        216,
+        96
+      ],
+      "joint": [
+        216,
+        96
+      ],
+      "chain2": [
+        216,
+        96
+      ],
+      "chain3": [
+        216,
+        96
+      ],
+      "paraphrase": [
+        201,
+        80
+      ],
+      "fork": [
+        152,
+        44
+      ]
+    },
+    "walk_no_query": {
+      "near": [
+        192,
+        96
+      ],
+      "shuffled": [
+        192,
+        96
+      ],
+      "renamed": [
+        192,
+        96
+      ],
+      "far": [
+        192,
+        96
+      ],
+      "joint": [
+        192,
+        96
+      ],
+      "chain2": [
+        192,
+        96
+      ],
+      "chain3": [
+        192,
+        96
+      ],
+      "paraphrase": [
+        192,
+        96
+      ],
+      "fork": [
+        192,
+        96
+      ]
+    },
+    "walk_no_order": {
+      "near": [
+        192,
+        52
+      ],
+      "shuffled": [
+        192,
+        52
+      ],
+      "renamed": [
+        192,
+        52
+      ],
+      "far": [
+        176,
+        60
+      ],
+      "joint": [
+        176,
+        60
+      ],
+      "chain2": [
+        186,
+        64
+      ],
+      "chain3": [
+        176,
+        60
+      ],
+      "paraphrase": [
+        180,
+        61
+      ],
+      "fork": [
+        0,
+        0
+      ]
+    },
+    "local": {
+      "near": [
+        384,
+        192
+      ],
+      "shuffled": [
+        384,
+        192
+      ],
+      "renamed": [
+        384,
+        192
+      ],
+      "far": [
+        384,
+        192
+      ],
+      "joint": [
+        384,
+        192
+      ],
+      "chain2": [
+        264,
+        104
+      ],
+      "chain3": [
+        208,
+        60
+      ],
+      "paraphrase": [
+        288,
+        144
+      ],
+      "fork": [
+        384,
+        192
+      ]
+    },
+    "local_no_match": {
+      "near": [
+        296,
+        120
+      ],
+      "shuffled": [
+        296,
+        120
+      ],
+      "renamed": [
+        296,
+        120
+      ],
+      "far": [
+        197,
+        56
+      ],
+      "joint": [
+        196,
+        56
+      ],
+      "chain2": [
+        197,
+        56
+      ],
+      "chain3": [
+        196,
+        56
+      ],
+      "paraphrase": [
+        162,
+        43
+      ],
+      "fork": [
+        384,
+        192
+      ]
+    },
+    "local_no_query": {
+      "near": [
+        192,
+        96
+      ],
+      "shuffled": [
+        192,
+        96
+      ],
+      "renamed": [
+        192,
+        96
+      ],
+      "far": [
+        192,
+        96
+      ],
+      "joint": [
+        192,
+        96
+      ],
+      "chain2": [
+        192,
+        96
+      ],
+      "chain3": [
+        194,
+        95
+      ],
+      "paraphrase": [
+        192,
+        96
+      ],
+      "fork": [
+        26,
+        0
+      ]
+    },
+    "local_no_order": {
+      "near": [
+        192,
+        52
+      ],
+      "shuffled": [
+        192,
+        52
+      ],
+      "renamed": [
+        192,
+        52
+      ],
+      "far": [
+        176,
+        60
+      ],
+      "joint": [
+        175,
+        60
+      ],
+      "chain2": [
+        180,
+        62
+      ],
+      "chain3": [
+        186,
+        63
+      ],
+      "paraphrase": [
+        182,
+        61
+      ],
+      "fork": [
+        0,
+        0
+      ]
+    },
+    "bound": {
+      "near": [
+        384,
+        192
+      ],
+      "shuffled": [
+        384,
+        192
+      ],
+      "renamed": [
+        384,
+        192
+      ],
+      "far": [
+        384,
+        192
+      ],
+      "joint": [
+        384,
+        192
+      ],
+      "chain2": [
+        384,
+        192
+      ],
+      "chain3": [
+        384,
+        192
+      ],
+      "paraphrase": [
+        288,
+        144
+      ],
+      "fork": [
+        384,
+        192
+      ]
+    },
+    "bound_no_match": {
+      "near": [
+        148,
+        24
+      ],
+      "shuffled": [
+        148,
+        24
+      ],
+      "renamed": [
+        148,
+        24
+      ],
+      "far": [
+        124,
+        24
+      ],
+      "joint": [
+        124,
+        24
+      ],
+      "chain2": [
+        124,
+        24
+      ],
+      "chain3": [
+        124,
+        24
+      ],
+      "paraphrase": [
+        124,
+        24
+      ],
+      "fork": [
+        80,
+        4
+      ]
+    },
+    "bound_no_query": {
+      "near": [
+        192,
+        96
+      ],
+      "shuffled": [
+        192,
+        96
+      ],
+      "renamed": [
+        192,
+        96
+      ],
+      "far": [
+        192,
+        96
+      ],
+      "joint": [
+        192,
+        96
+      ],
+      "chain2": [
+        192,
+        96
+      ],
+      "chain3": [
+        192,
+        96
+      ],
+      "paraphrase": [
+        192,
+        96
+      ],
+      "fork": [
+        0,
+        0
+      ]
+    },
+    "bound_no_order": {
+      "near": [
+        192,
+        52
+      ],
+      "shuffled": [
+        192,
+        52
+      ],
+      "renamed": [
+        192,
+        52
+      ],
+      "far": [
+        176,
+        60
+      ],
+      "joint": [
+        178,
+        60
+      ],
+      "chain2": [
+        182,
+        60
+      ],
+      "chain3": [
+        186,
+        64
+      ],
+      "paraphrase": [
+        175,
+        60
+      ],
+      "fork": [
+        0,
+        0
+      ]
+    },
+    "literal": {
+      "near": [
+        384,
+        192
+      ],
+      "shuffled": [
+        384,
+        192
+      ],
+      "renamed": [
+        384,
+        192
+      ],
+      "far": [
+        384,
+        192
+      ],
+      "joint": [
+        384,
+        192
+      ],
+      "chain2": [
+        384,
+        192
+      ],
+      "chain3": [
+        384,
+        192
+      ],
+      "paraphrase": [
+        182,
+        78
+      ],
+      "fork": [
+        384,
+        192
+      ]
+    },
+    "literal_no_match": {
+      "near": [
+        148,
+        24
+      ],
+      "shuffled": [
+        148,
+        24
+      ],
+      "renamed": [
+        148,
+        24
+      ],
+      "far": [
+        124,
+        24
+      ],
+      "joint": [
+        124,
+        24
+      ],
+      "chain2": [
+        124,
+        24
+      ],
+      "chain3": [
+        124,
+        24
+      ],
+      "paraphrase": [
+        124,
+        24
+      ],
+      "fork": [
+        80,
+        4
+      ]
+    },
+    "literal_no_query": {
+      "near": [
+        192,
+        96
+      ],
+      "shuffled": [
+        192,
+        96
+      ],
+      "renamed": [
+        192,
+        96
+      ],
+      "far": [
+        182,
+        78
+      ],
+      "joint": [
+        182,
+        78
+      ],
+      "chain2": [
+        188,
+        64
+      ],
+      "chain3": [
+        188,
+        64
+      ],
+      "paraphrase": [
+        182,
+        78
+      ],
+      "fork": [
+        0,
+        0
+      ]
+    },
+    "literal_no_order": {
+      "near": [
+        192,
+        52
+      ],
+      "shuffled": [
+        192,
+        52
+      ],
+      "renamed": [
+        192,
+        52
+      ],
+      "far": [
+        176,
+        60
+      ],
+      "joint": [
+        176,
+        60
+      ],
+      "chain2": [
+        180,
+        60
+      ],
+      "chain3": [
+        186,
+        64
+      ],
+      "paraphrase": [
+        184,
+        62
+      ],
+      "fork": [
+        0,
+        0
+      ]
+    }
+  },
+  "resources": {
+    "max_sample_C": 68,
+    "min_free_MiB": 4934
+  }
+}

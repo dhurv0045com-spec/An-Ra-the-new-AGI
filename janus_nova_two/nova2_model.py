@@ -84,6 +84,11 @@ def _parallel_causal_ssm_scan(
     return out[:, :t, :]
 
 
+def _accum(x: torch.Tensor) -> torch.Tensor:
+    """Accumulate in FP32 for training and retain FP64 for gradient checks."""
+    return x if x.dtype == torch.float64 else x.float()
+
+
 class CausalSelectiveSSMBlock(nn.Module):
     """Strictly causal gated diagonal selective recurrence (generalizing DIA-86 surprise-RLS).
 
@@ -110,8 +115,8 @@ class CausalSelectiveSSMBlock(nn.Module):
         g_raw, u_raw, z_raw = self.proj_in(x).chunk(3, dim=-1)
         u = torch.tanh(u_raw)
         z = torch.sigmoid(z_raw + 0.5)  # bounded non-vanishing output gate (~0.62 at init)
-        g = torch.sigmoid(g_raw.float() + self.gate_bias.float())
-        uf = u.float()
+        g = torch.sigmoid(_accum(g_raw) + _accum(self.gate_bias))
+        uf = _accum(u)
         if self.sham_mode:
             # Strictly memoryless sham control (h_{t-1} == 0, zero temporal carry; gate_bias & proj_in remain live)
             h_sham = ((1.0 - g) * uf).to(x.dtype)
@@ -145,16 +150,16 @@ class CausalFastDeltaKVBlock(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if self.ablate_zero:
             return torch.zeros_like(x)
-        q = F.elu(self.q_proj(x).float()) + 1.0
-        k = F.elu(self.k_proj(x).float()) + 1.0
-        v = self.v_proj(x).float()
-        beta = torch.sigmoid(self.w_gate(x).float())  # write gate [B, T, 1]
+        q = F.elu(_accum(self.q_proj(x))) + 1.0
+        k = F.elu(_accum(self.k_proj(x))) + 1.0
+        v = _accum(self.v_proj(x))
+        beta = torch.sigmoid(_accum(self.w_gate(x)))  # write gate [B, T, 1]
 
         if self.sham_mode:
             # Strictly memoryless sham control (diagonal self-match q_t . k_t only; zero cross-token lookup; log_decay live)
             diag_w = torch.sigmoid(
                 (q * k).sum(dim=-1, keepdim=True) * (1.0 / math.sqrt(float(self.rank)))
-                - 0.05 * F.softplus(self.log_decay.float())
+                - 0.05 * F.softplus(_accum(self.log_decay))
             )
             return self.out_proj((v * beta * diag_w).to(x.dtype))
 
@@ -164,7 +169,7 @@ class CausalFastDeltaKVBlock(nn.Module):
         pos = torch.arange(t, device=x.device, dtype=torch.float32)
         dist = (pos.unsqueeze(1) - pos.unsqueeze(0)).clamp(min=0.0)
         mask = torch.tril(torch.ones(t, t, device=x.device, dtype=torch.bool))
-        decay = torch.exp(-F.softplus(self.log_decay.float()) * dist)
+        decay = torch.exp(-F.softplus(_accum(self.log_decay)) * dist.to(q.dtype))
         qk = qk.masked_fill(~mask.unsqueeze(0), 0.0) * decay.unsqueeze(0) * beta.transpose(-2, -1)
         denom = qk.sum(dim=-1, keepdim=True).clamp(min=1.0)
         retrieved = torch.matmul(qk / denom, v)

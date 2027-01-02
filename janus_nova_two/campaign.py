@@ -41,6 +41,8 @@ from .gauntlet_wiring import (
     build_ivil_subject,
     build_stage0_loss_fns,
     build_v4_adapter,
+    peak_lr,
+    prompt_null_loss,
 )
 from .nova1_scaled import JanusNovaOneScaledLM
 from .nova2_model import JanusNovaTwoModel
@@ -169,7 +171,7 @@ def run_single_job(
         raise RuntimeError(f"Stage 0 ADAPTER_ERROR for {job_id}: {s0.get('adapter_errors')}")
 
     # 2. Training Phase 1 (base) + Phase 2 (continual adaptation + 40% Phase-1 replay)
-    base_lr = 4e-4 if job["tier"] == "pilot" else (3e-4 if job["tier"] == "s20" else (2e-4 if job["tier"] == "s50" else 1.5e-4))
+    base_lr = peak_lr(job["tier"])
     opt = torch.optim.AdamW(model.parameters(), lr=base_lr, betas=(0.9, 0.95), weight_decay=0.05)
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     total_steps = int(job["p1_steps"]) + int(job["p2_steps"])
@@ -243,7 +245,7 @@ def run_single_job(
                         logits.reshape(-1, logits.shape[-1]), tgt.reshape(-1), reduction="none"
                     ).view(tgt.shape)
                     lm_loss = (tok_ce * w_mask).sum() / w_mask.sum().clamp(min=1.0)
-                    null_loss = F.binary_cross_entropy_with_logits(aux["null_logit"].float(), null_t)
+                    null_loss = prompt_null_loss(model, aux, p_lens, null_t)
                     dyn_loss = aux.get("dyn_loss", torch.zeros((), device=dev, dtype=torch.float32))
                     halt_reg = aux["halt_probs"].float().mean()
                     micro_loss = lm_loss + 0.20 * null_loss + 0.15 * dyn_loss + 0.02 * halt_reg
@@ -585,6 +587,7 @@ def main() -> None:
     ]
     s2 = GauntletBridge.run_v4_stage2_campaign(
         arm_reports,
+        baseline_model_id=arm_reports[0]["model_id"],
         out_dir=out_root / "stage2",
         leaderboard_path=out_root / "GAUNTLET_LEADERBOARD.jsonl",
     )

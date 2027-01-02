@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import copy
 import hashlib
 import io
 import math
@@ -25,6 +26,40 @@ from gauntlet.ivil.diagnostics import (
 )
 
 from .specs import BYTE_BOS, BYTE_PAD, collate_byte_batch, encode_bytes
+
+
+def peak_lr(tier: str) -> float:
+    """One schedule source for the optimizer and the pre-training stability probes."""
+    return {"pilot": 4e-4, "s20": 3e-4, "s50": 2e-4, "s100": 1.5e-4}[tier]
+
+
+def prompt_null_loss(model, aux, lengths, labels):
+    """Classify at each prompt boundary, before the answer and any batch padding."""
+    h = aux["hidden"]
+    ends = torch.as_tensor(lengths, device=h.device) - 1
+    logits = model.null_head(h[torch.arange(len(ends), device=h.device), ends])
+    return F.binary_cross_entropy_with_logits(logits.flatten().float(), labels.float())
+
+
+def _calibration_batch(seed, device):
+    from .curriculum import example_to_tokens, make_example
+
+    # Both labels occur within the same family. Never select examples by model response.
+    counts = [0, 0]
+    rows = []
+    for i in range(128):
+        row = example_to_tokens(make_example("causal_do_abstain", seed + i))
+        label = int(row[2])
+        if counts[label] < 2:
+            counts[label] += 1
+            rows.append(row)
+        if len(rows) == 4:
+            break
+    if counts != [2, 2]:
+        raise ValueError("Missing calibration class")
+    seq, lengths, labels = zip(*rows, strict=True)
+    ids, _ = collate_byte_batch(seq, device=device, max_len=256)
+    return ids, lengths, torch.tensor(labels, device=device)
 
 
 @contextlib.contextmanager
@@ -124,45 +159,37 @@ def build_v4_adapter(
 def build_stage0_loss_fns(model: Any, *, seed: int = 9901) -> tuple[Callable[[torch.Tensor], torch.Tensor], Callable[[Sequence[float]], torch.Tensor], Callable[[str], torch.Tensor]]:
     """Build deterministic Stage-0 `loss_fn`, `weighted_loss_fn`, and `train_step_fn`."""
     dev = next(model.parameters()).device
-    g = torch.Generator(device="cpu").manual_seed(int(seed))
-    x = torch.randint(32, 122, (8, 32), generator=g).to(dev)
-    x[:, 0] = BYTE_BOS
-    y = x[:, 1:].contiguous()
+    ids, lengths, labels = _calibration_batch(seed, dev)
+
+    def components(sl):
+        x = ids[sl]
+        with _without_grad_checkpointing(model):
+            aux = model.forward_with_aux(x[:, :-1])
+        logits = aux["logits"].float()
+        # Fixed denominator so two half batches have exactly the full loss scale.
+        ce = F.cross_entropy(logits.flatten(0, 1), x[:, 1:].reshape(-1),
+                             ignore_index=BYTE_PAD, reduction="sum") / (ids[:, 1:] != BYTE_PAD).sum()
+        fraction = len(x) / len(ids)
+        null = prompt_null_loss(model, aux, lengths[sl], labels[sl])
+        dyn = aux.get("dyn_loss", logits.new_zeros(()))
+        return torch.stack([ce, fraction * null, fraction * dyn, fraction * aux["halt_probs"].float().mean()])
 
     def _loss_fn(weights: torch.Tensor | None = None) -> torch.Tensor:
-        with _without_grad_checkpointing(model):
-            aux = model.forward_with_aux(x)
-        logits = aux["logits"].float()
-        ce = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.shape[-1]), y.reshape(-1), ignore_index=BYTE_PAD)
-        null_l = F.binary_cross_entropy_with_logits(aux["null_logit"].float(), torch.zeros(x.shape[0], device=dev))
-        dyn = aux.get("dyn_loss", logits.float().pow(2).mean() * 1e-3)
-        reg = logits.float().pow(2).mean() * 1e-3
-        if weights is None:
-            return ce + 0.2 * null_l + 0.15 * dyn
-        # Genuine weighted multi-objective loss wrt caller-provided `w` (float64/32 vector)
-        w = weights.to(device=dev)
-        return (
-            w[0] * ce.to(w.dtype)
-            + (w[1] * null_l.to(w.dtype) if w.numel() > 1 else 0.0)
-            + (w[2] * dyn.to(w.dtype) if w.numel() > 2 else 0.0)
-            + (w[3] * reg.to(w.dtype) if w.numel() > 3 else 0.0)
-        )
+        terms = components(slice(None))
+        w = terms.new_tensor([1., .20, .15, .02]) if weights is None else weights.to(dev)
+        return (terms[:len(w)].to(w.dtype) * w).sum()
 
     def _weighted_loss_fn(weights: Sequence[float]) -> torch.Tensor:
-        with _without_grad_checkpointing(model):
-            aux = model.forward_with_aux(x)
-        logits = aux["logits"].float()
-        ce = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.shape[-1]), y.reshape(-1), ignore_index=BYTE_PAD)
-        dyn = aux.get("dyn_loss", torch.zeros((), device=dev, dtype=torch.float32))
-        null_l = F.binary_cross_entropy_with_logits(aux["null_logit"].float(), torch.zeros(x.shape[0], device=dev))
-        w0 = float(weights[0]) if len(weights) > 0 else 1.0
-        w1 = float(weights[1]) if len(weights) > 1 else 0.15
-        w2 = float(weights[2]) if len(weights) > 2 else 0.20
-        return w0 * ce + w1 * dyn + w2 * null_l
+        return _loss_fn(torch.as_tensor(weights, device=dev))
 
     def _train_step_fn(mode: str) -> torch.Tensor:
-        loss = _loss_fn() if mode != "aux" else _weighted_loss_fn([1.0, 0.15, 0.20])
-        return loss
+        parts = (slice(0, 2), slice(2, 4)) if mode == "micro" else (slice(None),)
+        params = list(model.null_head.parameters())
+        result = []
+        for sl in parts:
+            loss = components(sl) @ labels.new_tensor([1., .20, .15, .02])
+            result.append(torch.cat([t.flatten() for t in torch.autograd.grad(loss, params)]))
+        return sum(result)
 
     return _loss_fn, _weighted_loss_fn, _train_step_fn
 
@@ -174,9 +201,14 @@ def build_ivil_subject(
     display_name: str,
     source_commit: str,
     seed: int = 9902,
+    learning_rate: float | None = None,
+    double_check: bool = False,
 ) -> IvilSubject:
     """Construct a full GAUNTLET IVIL v3.0.0 `IvilSubject` with real live probes."""
     dev = next(model.parameters()).device
+    lr = peak_lr(model.spec.tier) if learning_rate is None else float(learning_rate)
+    if not math.isfinite(lr) or lr <= 0:
+        raise ValueError("Invalid stability probe learning rate")
     g = torch.Generator(device="cpu").manual_seed(int(seed))
     inp = torch.randint(32, 122, (4, 32), generator=g).to(dev)
     inp[:, 0] = BYTE_BOS
@@ -197,6 +229,18 @@ def build_ivil_subject(
             torch.backends.cuda.matmul.allow_tf32 = prev_tf32
 
     def _loss_step() -> dict[str, Any]:
+        if double_check:
+            # v3.1 perturbs a complete tensor in four directions. On a trained
+            # checkpoint the FP32 step can be outside the local linear regime.
+            # Evaluate the same CE and exact descent on an isolated FP64 copy.
+            shadow = copy.deepcopy(model).double().eval()
+            def loss64():
+                with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
+                    logits = shadow(inp)
+                return F.cross_entropy(logits[:, :-1].flatten(0, 1), tgt.flatten())
+            loss = loss64()
+            return {"loss": loss, "params": list(shadow.parameters()), "eval_loss_fn": loss64,
+                    "components": {"ce": loss}, "probe_lr": lr}
         # Exclude 1D RMSNorm gains & bias vectors from FP32 central-FD probe (norm ~1e-3 suffers
         # IEEE FP32 cancellation over loss ~5.6; verified cos_f64=0.999+ independently).
         # Rank candidates by pure autograd gradient SNR at the 4 IVIL-ALG01 probe indices so
@@ -219,7 +263,7 @@ def build_ivil_subject(
         ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
         fd_params = [item[2] for item in ranked]
         loss = _ce_loss()
-        return {"loss": loss, "params": fd_params, "eval_loss_fn": _ce_loss, "components": {"ce": loss}, "probe_lr": 3e-4}
+        return {"loss": loss, "params": fd_params, "eval_loss_fn": _ce_loss, "components": {"ce": loss}, "probe_lr": lr}
 
     def _causal_mask() -> dict[str, Any]:
         return audit_causal_future_mask(model, seq_len=24, vocab_size=128, device=dev, seed=31)
@@ -232,18 +276,22 @@ def build_ivil_subject(
         return audit_signal_propagation([aux["mid_hidden"], aux["hidden"]], loss)
 
     def _hessian() -> dict[str, Any]:
-        return estimate_hessian_top_eigenvalue(_ce_loss, list(model.parameters())[:16], learning_rate=3e-4)
+        return estimate_hessian_top_eigenvalue(_ce_loss, list(model.parameters())[:16], learning_rate=lr)
 
-    def _grad_conflict() -> dict[str, Any]:
+    def _calibration_losses():
+        ids, lengths, labels = _calibration_batch(seed, dev)
         with _without_grad_checkpointing(model):
-            aux = model.forward_with_aux(inp)
+            aux = model.forward_with_aux(ids[:, :-1])
         logits = aux["logits"].float()
-        l_ce = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.shape[-1]), tgt.reshape(-1), ignore_index=BYTE_PAD)
-        l_null = F.binary_cross_entropy_with_logits(aux["null_logit"].float(), torch.zeros(inp.shape[0], device=dev))
+        l_ce = F.cross_entropy(logits.flatten(0, 1), ids[:, 1:].reshape(-1), ignore_index=BYTE_PAD)
+        l_null = prompt_null_loss(model, aux, lengths, labels)
         losses = {"ce": l_ce, "null_cal": l_null}
         if "dyn_loss" in aux:
             losses["latent_dyn"] = aux["dyn_loss"]
-        return compute_gradient_conflict_matrix(losses, list(model.parameters())[:16])
+        return losses
+
+    def _grad_conflict() -> dict[str, Any]:
+        return compute_gradient_conflict_matrix(_calibration_losses(), list(model.parameters())[:16])
 
     def _optimizer_audit() -> dict[str, Any]:
         def _mk_mod_loss() -> tuple[torch.nn.Module, Callable[[int, int], torch.Tensor]]:
@@ -252,15 +300,12 @@ def build_ivil_subject(
                 bx = torch.randn(bs, 8, device=dev)
                 return tiny(bx).pow(2).mean()
             return tiny, _l
-        return audit_optimizer_invariants(_mk_mod_loss, lambda ps: torch.optim.AdamW(ps, lr=3e-4))
+        return audit_optimizer_invariants(_mk_mod_loss, lambda ps: torch.optim.AdamW(ps, lr=lr))
 
     def _objective_audit() -> dict[str, Any]:
         def _obj(ws: Sequence[float]) -> torch.Tensor:
-            with _without_grad_checkpointing(model):
-                aux = model.forward_with_aux(inp)
-            logits = aux["logits"].float()
-            l_ce = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.shape[-1]), tgt.reshape(-1), ignore_index=BYTE_PAD)
-            l_null = F.binary_cross_entropy_with_logits(aux["null_logit"].float(), torch.zeros(inp.shape[0], device=dev))
+            losses = _calibration_losses()
+            l_ce, l_null = losses["ce"], losses["null_cal"]
             w0 = float(ws[0]) if len(ws) > 0 else 1.0
             w1 = float(ws[1]) if len(ws) > 1 else 0.2
             return w0 * l_ce + w1 * l_null

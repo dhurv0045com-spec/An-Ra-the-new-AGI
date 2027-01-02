@@ -1698,3 +1698,9 @@ otebooks/, gent.md, AGENTS.md, and prior progress.md history.
 - Scored 420 probes per fit on RTX 4050. Planning fell from 120/120 to 16/120 after field reordering. Distant overwrite gave 4/240 complete pairs. KV removal changed 127/720 memory decisions across five standard hybrids.
 - HOLD. ALG06 on S100 Nova 2 and an ALG07 hook issue on S20 Nova 1 need review. Diagnostic bundle verification reports open obligations and no confirmation receipt. No training or changes to the judge.
 - Added CPU comparison lab and verified live scoring and KV ablation. Fast-forwarded to c87ebdf2 after the audit. Updated boot green, 13 Nova tests passed, Ruff clean. Raw evidence and weights remain outside Git.
+
+### 2027-01-02 | Codex | S20 learned assignment reader and diagnostic repair
+- Pushed audit 8c3ffcf4. Unified peak learning rates and moved uncertainty supervision to the prompt boundary. Original S100 ALG06 and S20 ALG07 now pass. A separate S100 gradient conflict remains open.
+- Qualified four S20 backbones under v4.1, each with 10 Stage 0 passes and 5/11/2/0 Stage 1. Trained 28 small readouts on cached observations with equal exposure and exact optimizer restart checks.
+- Repeated reads with key-conditioned timing solved 1,680/1,728 cold pairs versus 1,614 for literal lookup and 1,728 for the interpreter. Broader question transfer was weak. No backbone training or promotion.
+- All 18 tests passed. Reproduced cold results exactly and verified the external summary ZIP. Obligations and independent confirmation remain open.
