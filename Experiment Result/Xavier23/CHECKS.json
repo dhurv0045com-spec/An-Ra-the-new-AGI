@@ -82,15 +82,17 @@
     "note": "Stage 1 FAIL counts reflect untrained 10-update tiny smoke models, not adapter errors. DATA_MANIFEST_SAMPLE.json was generated prior to the skip_special_tokens=False fix in tokenizer23.py; current tokenizer23.py passes roundtrip_exact_rate == 1.0 in pytest."
   },
   "t4x2_conversion": {
-    "code_commit": "9b0c23f1c15ad0aee2e0b44d5430f8bac6ffa839",
+    "code_commit": "9623f73ab7333f30a9807f282b761803ffc05732",
     "notebook": {
       "path": "notebooks/XAVIER23_T4X2_OFFLINE.ipynb",
-      "bytes": 67720,
+      "bytes": 70896,
       "byte_limit": 900000,
-      "sha256": "5b31f639318c9c1b03887a9876abdfe4dbb79178394b3a7932902b5a9d4801ea",
-      "payload_sha256": "179b267be49ec8580c1d80c24adc34b0e57d45d15e8353a2013ba16c89c990d4",
+      "sha256": "8c0e04f1bdf8a1414653f22dae2b237db556c4f683480474e3bcb7db0838f571",
+      "payload_sha256": "efe6e2b2a2bccdbc593ff772fb8987e7f5a5fab3e18b4d5a17da7b51d77f632e",
       "embedded_files": 12,
-      "source_commit": "9b0c23f1c15ad0aee2e0b44d5430f8bac6ffa839"
+      "source_commit": "9623f73ab7333f30a9807f282b761803ffc05732",
+      "standalone_without_repo": true,
+      "dataset_hint": "mewto"
     },
     "fp16_fix": "model23.py attention mask changed from torch.finfo(torch.float32).min * 0.25 to torch.finfo(scores.dtype).min * 0.25; train23_t4.py GradScaler init_scale=4096.0",
     "rtx4050_fp16_amp_bench": {

@@ -2,10 +2,10 @@
 
 [T4×2 Notebook](../../notebooks/XAVIER23_T4X2_OFFLINE.ipynb) · [TPU v5e-8 Notebook](../../notebooks/XAVIER23_TPU_V5E8_OFFLINE.ipynb) · [Protocol & Runbook](../../research/green/xavier_campaigns/Xavier23/README.md) · [Checks](CHECKS.json) · [Smoke Report](SMOKE_REPORT.json) · [Sample Data Manifest](DATA_MANIFEST_SAMPLE.json)
 
-> **Status:** Both **Kaggle `GPU T4 x2`** (`XAVIER23_T4X2_OFFLINE.ipynb`, `67,720 B`, pinned to `9b0c23f1`) and **TPU v5e-8** (`XAVIER23_TPU_V5E8_OFFLINE.ipynb`, `58,005 B`, pinned to `559d9b86`) offline notebooks are built and verified locally. Live Kaggle execution (`20M` / `50M` full campaign) has **not** yet been run.
+> **Status:** Both **Kaggle `GPU T4 x2`** (`XAVIER23_T4X2_OFFLINE.ipynb`, `70,896 B`, pinned to `9623f73a`, 100% standalone with `mewto` auto-discovery) and **TPU v5e-8** (`XAVIER23_TPU_V5E8_OFFLINE.ipynb`, `58,005 B`, pinned to `559d9b86`) offline notebooks are built and verified locally. Live Kaggle execution (`20M` / `50M` full campaign) has **not** yet been run.
 
-## Dual-GPU (`2×T4`) Addition (`9b0c23f1`)
-- **Notebook:** `notebooks/XAVIER23_T4X2_OFFLINE.ipynb` — `67,720` bytes (`sha256: 5b31f639318c9c1b03887a9876abdfe4dbb79178394b3a7932902b5a9d4801ea`, `payload_sha256: 179b267be49ec8580c1d80c24adc34b0e57d45d15e8353a2013ba16c89c990d4`, `12` embedded files)
+## Dual-GPU (`2×T4`) Addition (`9b0c23f1` → standalone `9623f73a`)
+- **Notebook:** `notebooks/XAVIER23_T4X2_OFFLINE.ipynb` — `70,896` bytes (`sha256: 8c0e04f1bdf8a1414653f22dae2b237db556c4f683480474e3bcb7db0838f571`, `payload_sha256: efe6e2b2a2bccdbc593ff772fb8987e7f5a5fab3e18b4d5a17da7b51d77f632e`, `12` embedded files)
 - **FP16 fix caught on RTX 4050:** `model23.py` attention mask now uses `torch.finfo(scores.dtype).min * 0.25` (prevents `c10::Half` overflow under FP16 AMP); `train23_t4.py` uses `GradScaler(init_scale=4096.0)` and separates routine dynamic-scale skips from non-finite losses.
 - **Measured RTX 4050 FP16 AMP (`effective_batch=128`, `fused=True`):**
   - `20M reference` (`mb=64, ga=2`): `0.58 upd/s`, `9,545 tok/s`, `2,766.9 MB` VRAM, `skipped=0`, `nonfin=0`, `67°C`
